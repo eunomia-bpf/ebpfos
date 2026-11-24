@@ -1,0 +1,257 @@
+{
+  "sha": "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+  "node_id": "C_kwDOCzVlWdoAKDc2OWUxNDNiMTE1YTRhZjc1ZWNiYzZkNGUzOWQ1OGIzZTZmZTIwOTk",
+  "commit": {
+    "author": {
+      "name": "Mateusz Guzik",
+      "email": "mjguzik@gmail.com",
+      "date": "2026-04-21T18:25:36Z"
+    },
+    "committer": {
+      "name": "Christian Brauner",
+      "email": "brauner@kernel.org",
+      "date": "2026-05-11T21:12:28Z"
+    },
+    "message": "fs: add icount_read_once() and stop open-coding ->i_count loads\n\nSimilarly to inode_state_read_once(), it makes the caller spell out\nthey acknowledge instability of the returned value.\n\nSigned-off-by: Mateusz Guzik <mjguzik@gmail.com>\nLink: https://patch.msgid.link/20260421182538.1215894-2-mjguzik@gmail.com\nReviewed-by: Jan Kara <jack@suse.cz>\nSigned-off-by: Christian Brauner <brauner@kernel.org>",
+    "tree": {
+      "sha": "0a7f60cf4f5f39aca2505890e0f625abd715dff2",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/0a7f60cf4f5f39aca2505890e0f625abd715dff2"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRAhzRXHqcMeLMyaSiRxhvAZXjcogUCagJGPAAKCRCRxhvAZXjc\noi2/AP0c0rJpQ7C0eihYh4HxLIelYuKNWER7Bam7Sb108QpmRgD/a2Ntrxoci917\nHZPEfIMp0ikxi34eH8mySfBw6l8ukAw=\n=DJyn\n-----END PGP SIGNATURE-----",
+      "payload": "tree 0a7f60cf4f5f39aca2505890e0f625abd715dff2\nparent 254f49634ee16a731174d2ae34bc50bd5f45e731\nauthor Mateusz Guzik <mjguzik@gmail.com> 1776795936 +0200\ncommitter Christian Brauner <brauner@kernel.org> 1778533948 +0200\n\nfs: add icount_read_once() and stop open-coding ->i_count loads\n\nSimilarly to inode_state_read_once(), it makes the caller spell out\nthey acknowledge instability of the returned value.\n\nSigned-off-by: Mateusz Guzik <mjguzik@gmail.com>\nLink: https://patch.msgid.link/20260421182538.1215894-2-mjguzik@gmail.com\nReviewed-by: Jan Kara <jack@suse.cz>\nSigned-off-by: Christian Brauner <brauner@kernel.org>\n",
+      "verified_at": "2026-05-27T06:19:51Z"
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+  "html_url": "https://github.com/gregkh/linux/commit/769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/comments",
+  "author": {
+    "login": "mjguzik",
+    "id": 9325157,
+    "node_id": "MDQ6VXNlcjkzMjUxNTc=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/9325157?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/mjguzik",
+    "html_url": "https://github.com/mjguzik",
+    "followers_url": "https://api.github.com/users/mjguzik/followers",
+    "following_url": "https://api.github.com/users/mjguzik/following{/other_user}",
+    "gists_url": "https://api.github.com/users/mjguzik/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/mjguzik/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/mjguzik/subscriptions",
+    "organizations_url": "https://api.github.com/users/mjguzik/orgs",
+    "repos_url": "https://api.github.com/users/mjguzik/repos",
+    "events_url": "https://api.github.com/users/mjguzik/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/mjguzik/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "brauner",
+    "id": 7353573,
+    "node_id": "MDQ6VXNlcjczNTM1NzM=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7353573?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/brauner",
+    "html_url": "https://github.com/brauner",
+    "followers_url": "https://api.github.com/users/brauner/followers",
+    "following_url": "https://api.github.com/users/brauner/following{/other_user}",
+    "gists_url": "https://api.github.com/users/brauner/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/brauner/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/brauner/subscriptions",
+    "organizations_url": "https://api.github.com/users/brauner/orgs",
+    "repos_url": "https://api.github.com/users/brauner/repos",
+    "events_url": "https://api.github.com/users/brauner/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/brauner/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "254f49634ee16a731174d2ae34bc50bd5f45e731",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/254f49634ee16a731174d2ae34bc50bd5f45e731",
+      "html_url": "https://github.com/gregkh/linux/commit/254f49634ee16a731174d2ae34bc50bd5f45e731"
+    }
+  ],
+  "stats": {
+    "total": 53,
+    "additions": 33,
+    "deletions": 20
+  },
+  "files": [
+    {
+      "sha": "f6de8c1169d5bfc794c6cca535cf29c7fd417610",
+      "filename": "arch/powerpc/platforms/cell/spufs/file.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/arch%2Fpowerpc%2Fplatforms%2Fcell%2Fspufs%2Ffile.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/arch%2Fpowerpc%2Fplatforms%2Fcell%2Fspufs%2Ffile.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/arch%2Fpowerpc%2Fplatforms%2Fcell%2Fspufs%2Ffile.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -1430,7 +1430,7 @@ static int spufs_mfc_open(struct inode *inode, struct file *file)\n \tif (ctx->owner != current->mm)\n \t\treturn -EINVAL;\n \n-\tif (icount_read(inode) != 1)\n+\tif (icount_read_once(inode) != 1)\n \t\treturn -EBUSY;\n \n \tmutex_lock(&ctx->mapping_lock);"
+    },
+    {
+      "sha": "7dc1b8168278292915b03dab40fe1a4f192ee200",
+      "filename": "fs/btrfs/inode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fbtrfs%2Finode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fbtrfs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fbtrfs%2Finode.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -4745,7 +4745,7 @@ static void btrfs_prune_dentries(struct btrfs_root *root)\n \n \tinode = btrfs_find_first_inode(root, min_ino);\n \twhile (inode) {\n-\t\tif (icount_read(&inode->vfs_inode) > 1)\n+\t\tif (icount_read_once(&inode->vfs_inode) > 1)\n \t\t\td_prune_aliases(&inode->vfs_inode);\n \n \t\tmin_ino = btrfs_ino(inode) + 1;"
+    },
+    {
+      "sha": "0edb6a25150121266737c09188f3037097fa44f7",
+      "filename": "fs/ceph/mds_client.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fceph%2Fmds_client.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fceph%2Fmds_client.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fceph%2Fmds_client.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -2267,7 +2267,7 @@ static int trim_caps_cb(struct inode *inode, int mds, void *arg)\n \t\t\tint count;\n \t\t\tdput(dentry);\n \t\t\td_prune_aliases(inode);\n-\t\t\tcount = icount_read(inode);\n+\t\t\tcount = icount_read_once(inode);\n \t\t\tif (count == 1)\n \t\t\t\t(*remaining)--;\n \t\t\tdoutc(cl, \"%p %llx.%llx cap %p pruned, count now %d\\n\","
+    },
+    {
+      "sha": "8c80d50875167880a63230937ca85d8581b2d66f",
+      "filename": "fs/ext4/ialloc.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fext4%2Fialloc.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fext4%2Fialloc.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fialloc.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -252,10 +252,10 @@ void ext4_free_inode(handle_t *handle, struct inode *inode)\n \t\t       \"nonexistent device\\n\", __func__, __LINE__);\n \t\treturn;\n \t}\n-\tif (icount_read(inode) > 1) {\n+\tif (icount_read_once(inode) > 1) {\n \t\text4_msg(sb, KERN_ERR, \"%s:%d: inode #%llu: count=%d\",\n \t\t\t __func__, __LINE__, inode->i_ino,\n-\t\t\t icount_read(inode));\n+\t\t\t icount_read_once(inode));\n \t\treturn;\n \t}\n \tif (inode->i_nlink) {"
+    },
+    {
+      "sha": "1b4fcf760aadcd5eb88c1ffc028bfa1f53c451b8",
+      "filename": "fs/hpfs/inode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fhpfs%2Finode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fhpfs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fhpfs%2Finode.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -184,7 +184,7 @@ void hpfs_write_inode(struct inode *i)\n \tstruct hpfs_inode_info *hpfs_inode = hpfs_i(i);\n \tstruct inode *parent;\n \tif (i->i_ino == hpfs_sb(i->i_sb)->sb_root) return;\n-\tif (hpfs_inode->i_rddir_off && !icount_read(i)) {\n+\tif (hpfs_inode->i_rddir_off && !icount_read_once(i)) {\n \t\tif (*hpfs_inode->i_rddir_off)\n \t\t\tpr_err(\"write_inode: some position still there\\n\");\n \t\tkfree(hpfs_inode->i_rddir_off);"
+    },
+    {
+      "sha": "3338ef2710999936f0c05c3d4dda8be1fda9baca",
+      "filename": "fs/inode.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Finode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Finode.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -902,7 +902,7 @@ void evict_inodes(struct super_block *sb)\n again:\n \tspin_lock(&sb->s_inode_list_lock);\n \tlist_for_each_entry(inode, &sb->s_inodes, i_sb_list) {\n-\t\tif (icount_read(inode))\n+\t\tif (icount_read_once(inode))\n \t\t\tcontinue;\n \n \t\tspin_lock(&inode->i_lock);\n@@ -1920,7 +1920,7 @@ static void iput_final(struct inode *inode)\n \tint drop;\n \n \tWARN_ON(inode_state_read(inode) & I_NEW);\n-\tVFS_BUG_ON_INODE(atomic_read(&inode->i_count) != 0, inode);\n+\tVFS_BUG_ON_INODE(icount_read(inode) != 0, inode);\n \n \tif (op->drop_inode)\n \t\tdrop = op->drop_inode(inode);\n@@ -1939,7 +1939,7 @@ static void iput_final(struct inode *inode)\n \t * Re-check ->i_count in case the ->drop_inode() hooks played games.\n \t * Note we only execute this if the verdict was to drop the inode.\n \t */\n-\tVFS_BUG_ON_INODE(atomic_read(&inode->i_count) != 0, inode);\n+\tVFS_BUG_ON_INODE(icount_read(inode) != 0, inode);\n \n \tif (drop) {\n \t\tinode_state_set(inode, I_FREEING);\n@@ -1983,7 +1983,7 @@ void iput(struct inode *inode)\n \t * equal to one, then two CPUs racing to further drop it can both\n \t * conclude it's fine.\n \t */\n-\tVFS_BUG_ON_INODE(atomic_read(&inode->i_count) < 1, inode);\n+\tVFS_BUG_ON_INODE(icount_read_once(inode) < 1, inode);\n \n \tif (atomic_add_unless(&inode->i_count, -1, 1))\n \t\treturn;\n@@ -2017,7 +2017,7 @@ EXPORT_SYMBOL(iput);\n void iput_not_last(struct inode *inode)\n {\n \tVFS_BUG_ON_INODE(inode_state_read_once(inode) & (I_FREEING | I_CLEAR), inode);\n-\tVFS_BUG_ON_INODE(atomic_read(&inode->i_count) < 2, inode);\n+\tVFS_BUG_ON_INODE(icount_read_once(inode) < 2, inode);\n \n \tWARN_ON(atomic_sub_return(1, &inode->i_count) == 0);\n }\n@@ -3040,7 +3040,7 @@ void dump_inode(struct inode *inode, const char *reason)\n \t}\n \n \tstate = inode_state_read_once(inode);\n-\tcount = atomic_read(&inode->i_count);\n+\tcount = icount_read_once(inode);\n \n \tif (!sb ||\n \t    get_kernel_nofault(s_type, &sb->s_type) || !s_type ||"
+    },
+    {
+      "sha": "cd9930dee00e26034158d8b08dfad0ca9ed2d4b9",
+      "filename": "fs/nfs/inode.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fnfs%2Finode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fnfs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fnfs%2Finode.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -608,7 +608,7 @@ nfs_fhget(struct super_block *sb, struct nfs_fh *fh, struct nfs_fattr *fattr)\n \t\tinode->i_sb->s_id,\n \t\t(unsigned long long)NFS_FILEID(inode),\n \t\tnfs_display_fhandle_hash(fh),\n-\t\ticount_read(inode));\n+\t\ticount_read_once(inode));\n \n out:\n \treturn inode;\n@@ -2255,7 +2255,7 @@ static int nfs_update_inode(struct inode *inode, struct nfs_fattr *fattr)\n \tdfprintk(VFS, \"NFS: %s(%s/%llu fh_crc=0x%08x ct=%d info=0x%llx)\\n\",\n \t\t\t__func__, inode->i_sb->s_id, inode->i_ino,\n \t\t\tnfs_display_fhandle_hash(NFS_FH(inode)),\n-\t\t\ticount_read(inode), fattr->valid);\n+\t\t\ticount_read_once(inode), fattr->valid);\n \n \tif (!(fattr->valid & NFS_ATTR_FATTR_FILEID)) {\n \t\t/* Only a mounted-on-fileid? Just exit */"
+    },
+    {
+      "sha": "b3e7db1fd6c34b60768c21b338d2f6d7a24cbbc4",
+      "filename": "fs/smb/client/inode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fsmb%2Fclient%2Finode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fsmb%2Fclient%2Finode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fsmb%2Fclient%2Finode.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -2843,7 +2843,7 @@ int cifs_revalidate_dentry_attr(struct dentry *dentry)\n \t}\n \n \tcifs_dbg(FYI, \"Update attributes: %s inode 0x%p count %d dentry: 0x%p d_time %ld jiffies %ld\\n\",\n-\t\t full_path, inode, icount_read(inode),\n+\t\t full_path, inode, icount_read_once(inode),\n \t\t dentry, cifs_get_time(dentry), jiffies);\n \n again:"
+    },
+    {
+      "sha": "38972786817e7cc5a38b6e22ed5e78652577a6c5",
+      "filename": "fs/ubifs/super.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fubifs%2Fsuper.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fubifs%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fubifs%2Fsuper.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -358,7 +358,7 @@ static void ubifs_evict_inode(struct inode *inode)\n \t\tgoto out;\n \n \tdbg_gen(\"inode %llu, mode %#x\", inode->i_ino, (int)inode->i_mode);\n-\tubifs_assert(c, !icount_read(inode));\n+\tubifs_assert(c, !icount_read_once(inode));\n \n \ttruncate_inode_pages_final(&inode->i_data);\n "
+    },
+    {
+      "sha": "4f659eba6ae518f5d0feb27f92a9473ca46a4e6b",
+      "filename": "fs/xfs/xfs_inode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fxfs%2Fxfs_inode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fxfs%2Fxfs_inode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fxfs%2Fxfs_inode.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -1046,7 +1046,7 @@ xfs_itruncate_extents_flags(\n \tint\t\t\terror = 0;\n \n \txfs_assert_ilocked(ip, XFS_ILOCK_EXCL);\n-\tif (icount_read(VFS_I(ip)))\n+\tif (icount_read_once(VFS_I(ip)))\n \t\txfs_assert_ilocked(ip, XFS_IOLOCK_EXCL);\n \tif (whichfork == XFS_DATA_FORK)\n \t\tASSERT(new_size <= XFS_ISIZE(ip));"
+    },
+    {
+      "sha": "f87c738d84b2484b9d041ed6f6c9fd3082ee9b61",
+      "filename": "fs/xfs/xfs_trace.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fxfs%2Fxfs_trace.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/fs%2Fxfs%2Fxfs_trace.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fxfs%2Fxfs_trace.h?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -1158,7 +1158,7 @@ DECLARE_EVENT_CLASS(xfs_iref_class,\n \tTP_fast_assign(\n \t\t__entry->dev = VFS_I(ip)->i_sb->s_dev;\n \t\t__entry->ino = ip->i_ino;\n-\t\t__entry->count = icount_read(VFS_I(ip));\n+\t\t__entry->count = icount_read_once(VFS_I(ip));\n \t\t__entry->pincount = atomic_read(&ip->i_pincount);\n \t\t__entry->iflags = ip->i_flags;\n \t\t__entry->caller_ip = caller_ip;"
+    },
+    {
+      "sha": "61ce251ad83ef79a89a3a738d7980304363cf117",
+      "filename": "include/linux/fs.h",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/include%2Flinux%2Ffs.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/include%2Flinux%2Ffs.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/include%2Flinux%2Ffs.h?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -2218,8 +2218,21 @@ static inline void mark_inode_dirty_sync(struct inode *inode)\n \t__mark_inode_dirty(inode, I_DIRTY_SYNC);\n }\n \n+/*\n+ * returns the refcount on the inode. it can change arbitrarily.\n+ */\n+static inline int icount_read_once(const struct inode *inode)\n+{\n+\treturn atomic_read(&inode->i_count);\n+}\n+\n+/*\n+ * returns the refcount on the inode. The lock guarantees no new references\n+ * are added, but references can be dropped as long as the result is > 0.\n+ */\n static inline int icount_read(const struct inode *inode)\n {\n+\tlockdep_assert_held(&inode->i_lock);\n \treturn atomic_read(&inode->i_count);\n }\n "
+    },
+    {
+      "sha": "c8c8847bb6f6667980d700808fa5048d65289203",
+      "filename": "include/trace/events/filelock.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/include%2Ftrace%2Fevents%2Ffilelock.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/include%2Ftrace%2Fevents%2Ffilelock.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/include%2Ftrace%2Fevents%2Ffilelock.h?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -190,7 +190,7 @@ TRACE_EVENT(generic_add_lease,\n \t\t__entry->i_ino = inode->i_ino;\n \t\t__entry->wcount = atomic_read(&inode->i_writecount);\n \t\t__entry->rcount = atomic_read(&inode->i_readcount);\n-\t\t__entry->icount = icount_read(inode);\n+\t\t__entry->icount = icount_read_once(inode);\n \t\t__entry->owner = fl->c.flc_owner;\n \t\t__entry->flags = fl->c.flc_flags;\n \t\t__entry->type = fl->c.flc_type;"
+    },
+    {
+      "sha": "32d560f12dbd3819bceff77409b35fbc34f4e4d6",
+      "filename": "security/landlock/fs.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/security%2Flandlock%2Ffs.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/769e143b115a4af75ecbc6d4e39d58b3e6fe2099/security%2Flandlock%2Ffs.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/security%2Flandlock%2Ffs.c?ref=769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "patch": "@@ -1278,7 +1278,7 @@ static void hook_sb_delete(struct super_block *const sb)\n \t\tstruct landlock_object *object;\n \n \t\t/* Only handles referenced inodes. */\n-\t\tif (!icount_read(inode))\n+\t\tif (!icount_read_once(inode))\n \t\t\tcontinue;\n \n \t\t/*"
+    }
+  ]
+}

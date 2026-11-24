@@ -1,0 +1,214 @@
+{
+  "sha": "0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+  "node_id": "C_kwDOCzVlWdoAKDA3OTNkMzllYzhiYWIyYjIyNTVlM2EyODg4OTRjMzllODhjZTVhNzU",
+  "commit": {
+    "author": {
+      "name": "Linus Torvalds",
+      "email": "torvalds@linux-foundation.org",
+      "date": "2026-06-14T21:55:36Z"
+    },
+    "committer": {
+      "name": "Linus Torvalds",
+      "email": "torvalds@linux-foundation.org",
+      "date": "2026-06-14T21:55:36Z"
+    },
+    "message": "Merge tag 'vfs-7.2-rc1.super' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs\n\nPull vfs superblock updates from Christian Brauner:\n \"This retires sget().\n\n  CIFS plus the two ext4 KUnit tests (extents-test, mballoc-test) were\n  the last in-tree callers, and all three convert cleanly to sget_fc().\n\n  That lets sget() and its prototype come out, taking ~60 lines that\n  only existed to be kept in lockstep with sget_fc() on every\n  publish-path change\"\n\n* tag 'vfs-7.2-rc1.super' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs:\n  fs: retire sget()\n  smb: client: convert cifs_smb3_do_mount() to sget_fc()\n  ext4: convert mballoc KUnit test to sget_fc()\n  ext4: convert extents KUnit test to sget_fc()",
+    "tree": {
+      "sha": "7dfb1928b48c9a4081be709a410cde4bbc3a09a8",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/7dfb1928b48c9a4081be709a410cde4bbc3a09a8"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+  "html_url": "https://github.com/gregkh/linux/commit/0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/0793d39ec8bab2b2255e3a288894c39e88ce5a75/comments",
+  "author": {
+    "login": "torvalds",
+    "id": 1024025,
+    "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/torvalds",
+    "html_url": "https://github.com/torvalds",
+    "followers_url": "https://api.github.com/users/torvalds/followers",
+    "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+    "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+    "organizations_url": "https://api.github.com/users/torvalds/orgs",
+    "repos_url": "https://api.github.com/users/torvalds/repos",
+    "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/torvalds/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "torvalds",
+    "id": 1024025,
+    "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/torvalds",
+    "html_url": "https://github.com/torvalds",
+    "followers_url": "https://api.github.com/users/torvalds/followers",
+    "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+    "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+    "organizations_url": "https://api.github.com/users/torvalds/orgs",
+    "repos_url": "https://api.github.com/users/torvalds/repos",
+    "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/torvalds/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "50b900c564b0f0307c126de9f17c21d3a1ba039b",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/50b900c564b0f0307c126de9f17c21d3a1ba039b",
+      "html_url": "https://github.com/gregkh/linux/commit/50b900c564b0f0307c126de9f17c21d3a1ba039b"
+    },
+    {
+      "sha": "2c6f0c248a6b49a6fc8c301c84d367860c56ccd8",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/2c6f0c248a6b49a6fc8c301c84d367860c56ccd8",
+      "html_url": "https://github.com/gregkh/linux/commit/2c6f0c248a6b49a6fc8c301c84d367860c56ccd8"
+    }
+  ],
+  "stats": {
+    "total": 172,
+    "additions": 73,
+    "deletions": 99
+  },
+  "files": [
+    {
+      "sha": "636154861d7cf75c6199732410e3c45d6d4e02a3",
+      "filename": "fs/btrfs/super.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fbtrfs%2Fsuper.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fbtrfs%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fbtrfs%2Fsuper.c?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -2052,7 +2052,7 @@ static int btrfs_get_tree_subvol(struct fs_context *fc)\n \t * then open_ctree will properly initialize the file system specific\n \t * settings later.  btrfs_init_fs_info initializes the static elements\n \t * of the fs_info (locks and such) to make cleanup easier if we find a\n-\t * superblock with our given fs_devices later on at sget() time.\n+\t * superblock with our given fs_devices later on at sget_fc() time.\n \t */\n \tfs_info = kvzalloc_obj(struct btrfs_fs_info);\n \tif (!fs_info)"
+    },
+    {
+      "sha": "bd7795a82607d1b68e10cec393f95c6eb88d1146",
+      "filename": "fs/ext4/extents-test.c",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 4,
+      "changes": 22,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fext4%2Fextents-test.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fext4%2Fextents-test.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fextents-test.c?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -37,6 +37,7 @@\n \n #include <kunit/test.h>\n #include <kunit/static_stub.h>\n+#include <linux/fs_context.h>\n #include <linux/gfp_types.h>\n #include <linux/stddef.h>\n \n@@ -130,14 +131,20 @@ static void ext_kill_sb(struct super_block *sb)\n \tgeneric_shutdown_super(sb);\n }\n \n-static int ext_set(struct super_block *sb, void *data)\n+static int ext_init_fs_context(struct fs_context *fc)\n+{\n+\treturn 0;\n+}\n+\n+static int ext_set(struct super_block *sb, struct fs_context *fc)\n {\n \treturn 0;\n }\n \n static struct file_system_type ext_fs_type = {\n-\t.name = \"extents test\",\n-\t.kill_sb = ext_kill_sb,\n+\t.name\t\t = \"extents test\",\n+\t.init_fs_context = ext_init_fs_context,\n+\t.kill_sb\t = ext_kill_sb,\n };\n \n static void extents_kunit_exit(struct kunit *test)\n@@ -223,6 +230,7 @@ static int extents_kunit_init(struct kunit *test)\n \tstruct ext4_inode_info *ei;\n \tstruct inode *inode;\n \tstruct super_block *sb;\n+\tstruct fs_context *fc;\n \tstruct ext4_sb_info *sbi = NULL;\n \tstruct kunit_ext_test_param *param =\n \t\t(struct kunit_ext_test_param *)(test->param_value);\n@@ -232,7 +240,13 @@ static int extents_kunit_init(struct kunit *test)\n \tif (sbi == NULL)\n \t\treturn -ENOMEM;\n \n-\tsb = sget(&ext_fs_type, NULL, ext_set, 0, NULL);\n+\tfc = fs_context_for_mount(&ext_fs_type, 0);\n+\tif (IS_ERR(fc)) {\n+\t\tkfree(sbi);\n+\t\treturn PTR_ERR(fc);\n+\t}\n+\tsb = sget_fc(fc, NULL, ext_set);\n+\tput_fs_context(fc);\n \tif (IS_ERR(sb)) {\n \t\tkfree(sbi);\n \t\treturn PTR_ERR(sb);"
+    },
+    {
+      "sha": "d90da44aadbda05ee85ef8515ce6260f962f1dcb",
+      "filename": "fs/ext4/mballoc-test.c",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 2,
+      "changes": 17,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fext4%2Fmballoc-test.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fext4%2Fmballoc-test.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fmballoc-test.c?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -5,6 +5,7 @@\n \n #include <kunit/test.h>\n #include <kunit/static_stub.h>\n+#include <linux/fs_context.h>\n #include <linux/random.h>\n \n #include \"ext4.h\"\n@@ -63,8 +64,14 @@ static void mbt_kill_sb(struct super_block *sb)\n \tgeneric_shutdown_super(sb);\n }\n \n+static int mbt_init_fs_context(struct fs_context *fc)\n+{\n+\treturn 0;\n+}\n+\n static struct file_system_type mbt_fs_type = {\n \t.name\t\t\t= \"mballoc test\",\n+\t.init_fs_context\t= mbt_init_fs_context,\n \t.kill_sb\t\t= mbt_kill_sb,\n };\n \n@@ -127,7 +134,7 @@ static void mbt_mb_release(struct super_block *sb)\n \tkfree(sb->s_bdev);\n }\n \n-static int mbt_set(struct super_block *sb, void *data)\n+static int mbt_set(struct super_block *sb, struct fs_context *fc)\n {\n \treturn 0;\n }\n@@ -136,13 +143,19 @@ static struct super_block *mbt_ext4_alloc_super_block(void)\n {\n \tstruct mbt_ext4_super_block *fsb;\n \tstruct super_block *sb;\n+\tstruct fs_context *fc;\n \tstruct ext4_sb_info *sbi;\n \n \tfsb = kzalloc_obj(*fsb);\n \tif (fsb == NULL)\n \t\treturn NULL;\n \n-\tsb = sget(&mbt_fs_type, NULL, mbt_set, 0, NULL);\n+\tfc = fs_context_for_mount(&mbt_fs_type, 0);\n+\tif (IS_ERR(fc))\n+\t\tgoto out;\n+\n+\tsb = sget_fc(fc, NULL, mbt_set);\n+\tput_fs_context(fc);\n \tif (IS_ERR(sb))\n \t\tgoto out;\n "
+    },
+    {
+      "sha": "834859fbd527d835d614e7c6464f2361f6f68899",
+      "filename": "fs/smb/client/cifsfs.c",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 17,
+      "changes": 43,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fcifsfs.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fcifsfs.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fsmb%2Fclient%2Fcifsfs.c?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -12,6 +12,7 @@\n \n #include <linux/module.h>\n #include <linux/fs.h>\n+#include <linux/fs_context.h>\n #include <linux/filelock.h>\n #include <linux/mount.h>\n #include <linux/slab.h>\n@@ -970,26 +971,19 @@ cifs_get_root(struct smb3_fs_context *ctx, struct super_block *sb)\n \treturn dentry;\n }\n \n-static int cifs_set_super(struct super_block *sb, void *data)\n-{\n-\tstruct cifs_mnt_data *mnt_data = data;\n-\tsb->s_fs_info = mnt_data->cifs_sb;\n-\treturn set_anon_super(sb, NULL);\n-}\n-\n struct dentry *\n-cifs_smb3_do_mount(struct file_system_type *fs_type,\n-\t      int flags, struct smb3_fs_context *old_ctx)\n+cifs_smb3_do_mount(struct fs_context *fc, struct smb3_fs_context *old_ctx)\n {\n \tstruct cifs_mnt_data mnt_data;\n \tstruct cifs_sb_info *cifs_sb;\n \tstruct super_block *sb;\n \tstruct dentry *root;\n+\tunsigned int saved_sb_flags;\n \tint rc;\n \n \tif (cifsFYI) {\n-\t\tcifs_dbg(FYI, \"%s: devname=%s flags=0x%x\\n\", __func__,\n-\t\t\t old_ctx->source, flags);\n+\t\tcifs_dbg(FYI, \"%s: devname=%s sb_flags=0x%x\\n\", __func__,\n+\t\t\t old_ctx->source, fc->sb_flags);\n \t} else {\n \t\tcifs_info(\"Attempting to mount %s\\n\", old_ctx->source);\n \t}\n@@ -1016,7 +1010,7 @@ cifs_smb3_do_mount(struct file_system_type *fs_type,\n \n \trc = cifs_mount(cifs_sb, cifs_sb->ctx);\n \tif (rc) {\n-\t\tif (!(flags & SB_SILENT))\n+\t\tif (!(fc->sb_flags & SB_SILENT))\n \t\t\tcifs_dbg(VFS, \"cifs_mount failed w/return code = %d\\n\",\n \t\t\t\t rc);\n \t\troot = ERR_PTR(rc);\n@@ -1025,12 +1019,27 @@ cifs_smb3_do_mount(struct file_system_type *fs_type,\n \n \tmnt_data.ctx = cifs_sb->ctx;\n \tmnt_data.cifs_sb = cifs_sb;\n-\tmnt_data.flags = flags;\n-\n-\t/* BB should we make this contingent on mount parm? */\n-\tflags |= SB_NODIRATIME | SB_NOATIME;\n+\tmnt_data.flags = 0;\n \n-\tsb = sget(fs_type, cifs_match_super, cifs_set_super, flags, &mnt_data);\n+\t/*\n+\t * sb->s_flags is set from fc->sb_flags by alloc_super(). CIFS has\n+\t * historically forced SB_NODIRATIME | SB_NOATIME on every mount and\n+\t * ignored the caller-supplied SB_* flags. Preserve that behaviour by\n+\t * overriding fc->sb_flags around the sget_fc() call.\n+\t *\n+\t * Hand cifs_sb to sget_fc() via fc->s_fs_info; sget_fc() copies it\n+\t * onto sb->s_fs_info before running set() and clears fc->s_fs_info\n+\t * on successful publish. Pass the rest of the per-mount context to\n+\t * cifs_match_super() through fc->sget_key.\n+\t */\n+\tsaved_sb_flags = fc->sb_flags;\n+\tfc->sb_flags = SB_NODIRATIME | SB_NOATIME;\n+\tfc->s_fs_info = cifs_sb;\n+\tfc->sget_key = &mnt_data;\n+\tsb = sget_fc(fc, cifs_match_super, set_anon_super_fc);\n+\tfc->sget_key = NULL;\n+\tfc->s_fs_info = NULL;\n+\tfc->sb_flags = saved_sb_flags;\n \tif (IS_ERR(sb)) {\n \t\tcifs_umount(cifs_sb);\n \t\treturn ERR_CAST(sb);"
+    },
+    {
+      "sha": "008b1d373245842d711c4e8342cff055e066cdb6",
+      "filename": "fs/smb/client/cifsfs.h",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fcifsfs.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fcifsfs.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fsmb%2Fclient%2Fcifsfs.h?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -147,8 +147,9 @@ ssize_t cifs_file_copychunk_range(unsigned int xid, struct file *src_file,\n long cifs_ioctl(struct file *filep, unsigned int command, unsigned long arg);\n void cifs_setsize(struct inode *inode, loff_t offset);\n \n+struct fs_context;\n struct smb3_fs_context;\n-struct dentry *cifs_smb3_do_mount(struct file_system_type *fs_type, int flags,\n+struct dentry *cifs_smb3_do_mount(struct fs_context *fc,\n \t\t\t\t  struct smb3_fs_context *old_ctx);\n \n char *cifs_silly_fullpath(struct dentry *dentry);"
+    },
+    {
+      "sha": "c4ababcb51a388e90336ba78331a8577ee1d93c7",
+      "filename": "fs/smb/client/cifsproto.h",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fcifsproto.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fcifsproto.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fsmb%2Fclient%2Fcifsproto.h?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -19,6 +19,7 @@\n struct statfs;\n struct smb_rqst;\n struct smb3_fs_context;\n+struct fs_context;\n \n /*\n  *****************************************************************\n@@ -235,7 +236,7 @@ void cifs_mount_put_conns(struct cifs_mount_ctx *mnt_ctx);\n int cifs_mount_get_session(struct cifs_mount_ctx *mnt_ctx);\n int cifs_is_path_remote(struct cifs_mount_ctx *mnt_ctx);\n int cifs_mount_get_tcon(struct cifs_mount_ctx *mnt_ctx);\n-int cifs_match_super(struct super_block *sb, void *data);\n+int cifs_match_super(struct super_block *sb, struct fs_context *fc);\n int cifs_mount(struct cifs_sb_info *cifs_sb, struct smb3_fs_context *ctx);\n void cifs_umount(struct cifs_sb_info *cifs_sb);\n void cifs_mark_open_files_invalid(struct cifs_tcon *tcon);"
+    },
+    {
+      "sha": "79762e6bbe50caa274a932318cae43a0bfe8c272",
+      "filename": "fs/smb/client/connect.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fconnect.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Fconnect.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fsmb%2Fclient%2Fconnect.c?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -6,6 +6,7 @@\n  *\n  */\n #include <linux/fs.h>\n+#include <linux/fs_context.h>\n #include <linux/net.h>\n #include <linux/string.h>\n #include <linux/sched/mm.h>\n@@ -2991,9 +2992,9 @@ static int match_prepath(struct super_block *sb,\n }\n \n int\n-cifs_match_super(struct super_block *sb, void *data)\n+cifs_match_super(struct super_block *sb, struct fs_context *fc)\n {\n-\tstruct cifs_mnt_data *mnt_data = data;\n+\tstruct cifs_mnt_data *mnt_data = fc->sget_key;\n \tstruct smb3_fs_context *ctx;\n \tstruct cifs_sb_info *cifs_sb;\n \tstruct TCP_Server_Info *tcp_srv;"
+    },
+    {
+      "sha": "9bb41114237f62a487f41df5ae82979b12114368",
+      "filename": "fs/smb/client/fs_context.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Ffs_context.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsmb%2Fclient%2Ffs_context.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fsmb%2Fclient%2Ffs_context.c?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -889,7 +889,7 @@ static int smb3_get_tree_common(struct fs_context *fc)\n \tstruct dentry *root;\n \tint rc = 0;\n \n-\troot = cifs_smb3_do_mount(fc->fs_type, 0, ctx);\n+\troot = cifs_smb3_do_mount(fc, ctx);\n \tif (IS_ERR(root))\n \t\treturn PTR_ERR(root);\n "
+    },
+    {
+      "sha": "5fe8cea9f8fee8e99f4481f06871055cbd1b6ca8",
+      "filename": "fs/super.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 66,
+      "changes": 71,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsuper.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/fs%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fsuper.c?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -328,7 +328,7 @@ static struct super_block *alloc_super(struct file_system_type *type, int flags,\n \tinit_rwsem(&s->s_umount);\n \tlockdep_set_class(&s->s_umount, &type->s_umount_key);\n \t/*\n-\t * sget() can have s_umount recursion.\n+\t * sget_fc() can have s_umount recursion.\n \t *\n \t * When it cannot find a suitable sb, it allocates a new\n \t * one (this one), and tries again to find a suitable old\n@@ -439,7 +439,7 @@ static void kill_super_notify(struct super_block *sb)\n \n \t/*\n \t * Remove it from @fs_supers so it isn't found by new\n-\t * sget{_fc}() walkers anymore. Any concurrent mounter still\n+\t * sget_fc() walkers anymore. Any concurrent mounter still\n \t * managing to grab a temporary reference is guaranteed to\n \t * already see SB_DYING and will wait until we notify them about\n \t * SB_DEAD.\n@@ -517,7 +517,7 @@ EXPORT_SYMBOL(deactivate_super);\n  * @sb: superblock to acquire\n  *\n  * Acquire a temporary reference on a superblock and try to trade it for\n- * an active reference. This is used in sget{_fc}() to wait for a\n+ * an active reference. This is used in sget_fc() to wait for a\n  * superblock to either become SB_BORN or for it to pass through\n  * sb->kill() and be marked as SB_DEAD.\n  *\n@@ -673,11 +673,11 @@ void generic_shutdown_super(struct super_block *sb)\n \t/*\n \t * Broadcast to everyone that grabbed a temporary reference to this\n \t * superblock before we removed it from @fs_supers that the superblock\n-\t * is dying. Every walker of @fs_supers outside of sget{_fc}() will now\n+\t * is dying. Every walker of @fs_supers outside of sget_fc() will now\n \t * discard this superblock and treat it as dead.\n \t *\n \t * We leave the superblock on @fs_supers so it can be found by\n-\t * sget{_fc}() until we passed sb->kill_sb().\n+\t * sget_fc() until we passed sb->kill_sb().\n \t */\n \tsuper_wake(sb, SB_DYING);\n \tsuper_unlock_excl(sb);\n@@ -808,67 +808,6 @@ struct super_block *sget_fc(struct fs_context *fc,\n }\n EXPORT_SYMBOL(sget_fc);\n \n-/**\n- *\tsget\t-\tfind or create a superblock\n- *\t@type:\t  filesystem type superblock should belong to\n- *\t@test:\t  comparison callback\n- *\t@set:\t  setup callback\n- *\t@flags:\t  mount flags\n- *\t@data:\t  argument to each of them\n- */\n-struct super_block *sget(struct file_system_type *type,\n-\t\t\tint (*test)(struct super_block *,void *),\n-\t\t\tint (*set)(struct super_block *,void *),\n-\t\t\tint flags,\n-\t\t\tvoid *data)\n-{\n-\tstruct user_namespace *user_ns = current_user_ns();\n-\tstruct super_block *s = NULL;\n-\tstruct super_block *old;\n-\tint err;\n-\n-retry:\n-\tspin_lock(&sb_lock);\n-\tif (test) {\n-\t\thlist_for_each_entry(old, &type->fs_supers, s_instances) {\n-\t\t\tif (!test(old, data))\n-\t\t\t\tcontinue;\n-\t\t\tif (user_ns != old->s_user_ns) {\n-\t\t\t\tspin_unlock(&sb_lock);\n-\t\t\t\tdestroy_unused_super(s);\n-\t\t\t\treturn ERR_PTR(-EBUSY);\n-\t\t\t}\n-\t\t\tif (!grab_super(old))\n-\t\t\t\tgoto retry;\n-\t\t\tdestroy_unused_super(s);\n-\t\t\treturn old;\n-\t\t}\n-\t}\n-\tif (!s) {\n-\t\tspin_unlock(&sb_lock);\n-\t\ts = alloc_super(type, flags, user_ns);\n-\t\tif (!s)\n-\t\t\treturn ERR_PTR(-ENOMEM);\n-\t\tgoto retry;\n-\t}\n-\n-\terr = set(s, data);\n-\tif (err) {\n-\t\tspin_unlock(&sb_lock);\n-\t\tdestroy_unused_super(s);\n-\t\treturn ERR_PTR(err);\n-\t}\n-\ts->s_type = type;\n-\tstrscpy(s->s_id, type->name, sizeof(s->s_id));\n-\tlist_add_tail(&s->s_list, &super_blocks);\n-\thlist_add_head(&s->s_instances, &type->fs_supers);\n-\tspin_unlock(&sb_lock);\n-\tget_filesystem(type);\n-\tshrinker_register(s->s_shrink);\n-\treturn s;\n-}\n-EXPORT_SYMBOL(sget);\n-\n void drop_super(struct super_block *sb)\n {\n \tsuper_unlock_shared(sb);"
+    },
+    {
+      "sha": "a220d14b1f91a6502f7384b97b86830be9522eb0",
+      "filename": "include/linux/fs.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/0793d39ec8bab2b2255e3a288894c39e88ce5a75/include%2Flinux%2Ffs.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/0793d39ec8bab2b2255e3a288894c39e88ce5a75/include%2Flinux%2Ffs.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/include%2Flinux%2Ffs.h?ref=0793d39ec8bab2b2255e3a288894c39e88ce5a75",
+      "patch": "@@ -2340,10 +2340,6 @@ void free_anon_bdev(dev_t);\n struct super_block *sget_fc(struct fs_context *fc,\n \t\t\t    int (*test)(struct super_block *, struct fs_context *),\n \t\t\t    int (*set)(struct super_block *, struct fs_context *));\n-struct super_block *sget(struct file_system_type *type,\n-\t\t\tint (*test)(struct super_block *,void *),\n-\t\t\tint (*set)(struct super_block *,void *),\n-\t\t\tint flags, void *data);\n struct super_block *sget_dev(struct fs_context *fc, dev_t dev);\n \n /* Alas, no aliases. Too much hassle with bringing module.h everywhere */"
+    }
+  ]
+}

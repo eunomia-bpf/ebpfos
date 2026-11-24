@@ -1,0 +1,105 @@
+{
+  "sha": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+  "node_id": "C_kwDOCzVlWdoAKDU3NmM3ODNjYzBkNjM5NWZlYWE1NmQ0YTg5ZjJiN2I0OTMzYTVhM2Q",
+  "commit": {
+    "author": {
+      "name": "Matthew Wilcox (Oracle)",
+      "email": "willy@infradead.org",
+      "date": "2026-05-28T17:31:25Z"
+    },
+    "committer": {
+      "name": "Christian Brauner",
+      "email": "brauner@kernel.org",
+      "date": "2026-06-04T08:28:07Z"
+    },
+    "message": "ext4; Convert __ext4_read_bh() to bh_submit()\n\nAvoid an extra indirect function call and changing the buffer refcount\nby converting ext4_end_bitmap_read() from bh_end_io_t to bio_end_io_t\nand calling bh_submit().\n\nSigned-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>\nLink: https://patch.msgid.link/20260528173150.1093780-13-willy@infradead.org\nReviewed-by: Jan Kara <jack@suse.cz>\nCc: linux-ext4@vger.kernel.org\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>",
+    "tree": {
+      "sha": "c0b1e1b68cbce3a3dc66e779e131d4c4d4ddc0f8",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/c0b1e1b68cbce3a3dc66e779e131d4c4d4ddc0f8"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRAhzRXHqcMeLMyaSiRxhvAZXjcogUCaiE3FwAKCRCRxhvAZXjc\not86APwMton/5N6Hms+lsB0hza2L6f5q/vDg3wl4/agB2rxk3AEA/3/l/THypX26\nMXUf9TpNMd9YIfLgaTP+pmzsplCmUw8=\n=duCd\n-----END PGP SIGNATURE-----",
+      "payload": "tree c0b1e1b68cbce3a3dc66e779e131d4c4d4ddc0f8\nparent cc81507980f2d482ed5a0e9e3483306158f06665\nauthor Matthew Wilcox (Oracle) <willy@infradead.org> 1779989485 +0100\ncommitter Christian Brauner <brauner@kernel.org> 1780561687 +0200\n\next4; Convert __ext4_read_bh() to bh_submit()\n\nAvoid an extra indirect function call and changing the buffer refcount\nby converting ext4_end_bitmap_read() from bh_end_io_t to bio_end_io_t\nand calling bh_submit().\n\nSigned-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>\nLink: https://patch.msgid.link/20260528173150.1093780-13-willy@infradead.org\nReviewed-by: Jan Kara <jack@suse.cz>\nCc: linux-ext4@vger.kernel.org\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>\n",
+      "verified_at": "2026-06-08T07:48:18Z"
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+  "html_url": "https://github.com/gregkh/linux/commit/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d/comments",
+  "author": null,
+  "committer": {
+    "login": "brauner",
+    "id": 7353573,
+    "node_id": "MDQ6VXNlcjczNTM1NzM=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7353573?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/brauner",
+    "html_url": "https://github.com/brauner",
+    "followers_url": "https://api.github.com/users/brauner/followers",
+    "following_url": "https://api.github.com/users/brauner/following{/other_user}",
+    "gists_url": "https://api.github.com/users/brauner/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/brauner/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/brauner/subscriptions",
+    "organizations_url": "https://api.github.com/users/brauner/orgs",
+    "repos_url": "https://api.github.com/users/brauner/repos",
+    "events_url": "https://api.github.com/users/brauner/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/brauner/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "cc81507980f2d482ed5a0e9e3483306158f06665",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/cc81507980f2d482ed5a0e9e3483306158f06665",
+      "html_url": "https://github.com/gregkh/linux/commit/cc81507980f2d482ed5a0e9e3483306158f06665"
+    }
+  ],
+  "stats": {
+    "total": 28,
+    "additions": 15,
+    "deletions": 13
+  },
+  "files": [
+    {
+      "sha": "6af11f0ff1c584a04d50e62cf2f2730945be506b",
+      "filename": "fs/ext4/ext4.h",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/gregkh/linux/blob/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d/fs%2Fext4%2Fext4.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d/fs%2Fext4%2Fext4.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fext4.h?ref=576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "patch": "@@ -2959,7 +2959,7 @@ extern unsigned long ext4_count_dirs(struct super_block *);\n extern void ext4_mark_bitmap_end(int start_bit, int end_bit, char *bitmap);\n extern int ext4_init_inode_table(struct super_block *sb,\n \t\t\t\t ext4_group_t group, int barrier);\n-extern void ext4_end_bitmap_read(struct buffer_head *bh, int uptodate);\n+void ext4_end_bitmap_read(struct bio *bio);\n \n /* fast_commit.c */\n int ext4_fc_info_show(struct seq_file *seq, void *v);\n@@ -3184,10 +3184,10 @@ extern struct buffer_head *ext4_sb_bread_unmovable(struct super_block *sb,\n \t\t\t\t\t\t   sector_t block);\n extern struct buffer_head *ext4_sb_bread_nofail(struct super_block *sb,\n \t\t\t\t\t\tsector_t block);\n-extern void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\t\tbh_end_io_t *end_io, bool simu_fail);\n-extern int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\tbh_end_io_t *end_io, bool simu_fail);\n+void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n+\t\tbio_end_io_t end_io, bool simu_fail);\n+int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n+\t\tbio_end_io_t end_io, bool simu_fail);\n extern int ext4_read_bh_lock(struct buffer_head *bh, blk_opf_t op_flags, bool wait);\n extern void ext4_sb_breadahead_unmovable(struct super_block *sb, sector_t block);\n extern int ext4_seq_options_show(struct seq_file *seq, void *offset);"
+    },
+    {
+      "sha": "9aacd629a683589da79c47656d59eb53d9f1d563",
+      "filename": "fs/ext4/ialloc.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "blob_url": "https://github.com/gregkh/linux/blob/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d/fs%2Fext4%2Fialloc.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d/fs%2Fext4%2Fialloc.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fialloc.c?ref=576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "patch": "@@ -66,14 +66,16 @@ void ext4_mark_bitmap_end(int start_bit, int end_bit, char *bitmap)\n \t\tmemset(bitmap + (i >> 3), 0xff, (end_bit - i) >> 3);\n }\n \n-void ext4_end_bitmap_read(struct buffer_head *bh, int uptodate)\n+void ext4_end_bitmap_read(struct bio *bio)\n {\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n+\n \tif (uptodate) {\n \t\tset_buffer_uptodate(bh);\n \t\tset_bitmap_uptodate(bh);\n \t}\n \tunlock_buffer(bh);\n-\tput_bh(bh);\n }\n \n static int ext4_validate_inode_bitmap(struct super_block *sb,"
+    },
+    {
+      "sha": "bc7faedcb8e428027cf411d94ce62607d944f732",
+      "filename": "fs/ext4/super.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "blob_url": "https://github.com/gregkh/linux/blob/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d/fs%2Fext4%2Fsuper.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d/fs%2Fext4%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fsuper.c?ref=576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "patch": "@@ -161,7 +161,7 @@ MODULE_ALIAS(\"ext3\");\n \n \n static inline void __ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\t\t  bh_end_io_t *end_io, bool simu_fail)\n+\t\t\t\t  bio_end_io_t end_io, bool simu_fail)\n {\n \tif (simu_fail) {\n \t\tclear_buffer_uptodate(bh);\n@@ -176,13 +176,13 @@ static inline void __ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n \t */\n \tclear_buffer_verified(bh);\n \n-\tbh->b_end_io = end_io ? end_io : end_buffer_read_sync;\n-\tget_bh(bh);\n-\tsubmit_bh(REQ_OP_READ | op_flags, bh);\n+\tif (!end_io)\n+\t\tend_io = bh_end_read;\n+\tbh_submit(bh, REQ_OP_READ | op_flags, end_io);\n }\n \n void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\t bh_end_io_t *end_io, bool simu_fail)\n+\t\t\t bio_end_io_t end_io, bool simu_fail)\n {\n \tBUG_ON(!buffer_locked(bh));\n \n@@ -194,7 +194,7 @@ void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n }\n \n int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t bh_end_io_t *end_io, bool simu_fail)\n+\t\t bio_end_io_t end_io, bool simu_fail)\n {\n \tBUG_ON(!buffer_locked(bh));\n "
+    }
+  ]
+}

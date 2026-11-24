@@ -1,0 +1,113 @@
+{
+  "sha": "7f473f971382d73a58e386afa7efdaac294b89f0",
+  "node_id": "C_kwDOCzVlWdoAKDdmNDczZjk3MTM4MmQ3M2E1OGUzODZhZmE3ZWZkYWFjMjk0Yjg5ZjA",
+  "commit": {
+    "author": {
+      "name": "Li Chen",
+      "email": "me@linux.beauty",
+      "date": "2026-05-15T09:18:22Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-03T14:26:35Z"
+    },
+    "message": "ext4: lockdep: handle i_data_sem subclassing for special inodes\n\nFast commit can hold s_fc_lock while writing journal blocks. Mapping the\njournal inode can take its i_data_sem. Normal inode update paths can take a\ndata inode i_data_sem and then s_fc_lock, which makes lockdep report a\ncircular dependency.\n\nlockdep treats all i_data_sem instances as one lock class and cannot\ndistinguish the journal inode i_data_sem from a regular inode i_data_sem.\nThe journal inode is not tracked by fast commit and no FC waiters ever\ndepend on it, so this is not a real ABBA deadlock. Assign the journal inode\na dedicated i_data_sem lockdep subclass to avoid the false positive.\n\nInode cache objects can be recycled, so also reset i_data_sem to\nI_DATA_SEM_NORMAL when allocating an ext4 inode. Otherwise a new inode may\ninherit an old subclass (journal/quota/ea) and trigger lockdep warnings.\n\nSigned-off-by: Li Chen <chenl311@chinatelecom.cn>\nLink: https://patch.msgid.link/20260515091829.194810-3-me@linux.beauty\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "39dd0643c77449551793739489ca0df9d829beed",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/39dd0643c77449551793739489ca0df9d829beed"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/7f473f971382d73a58e386afa7efdaac294b89f0",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/7f473f971382d73a58e386afa7efdaac294b89f0",
+  "html_url": "https://github.com/gregkh/linux/commit/7f473f971382d73a58e386afa7efdaac294b89f0",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/7f473f971382d73a58e386afa7efdaac294b89f0/comments",
+  "author": {
+    "login": "FirstLoveLife",
+    "id": 37442588,
+    "node_id": "MDQ6VXNlcjM3NDQyNTg4",
+    "avatar_url": "https://avatars.githubusercontent.com/u/37442588?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/FirstLoveLife",
+    "html_url": "https://github.com/FirstLoveLife",
+    "followers_url": "https://api.github.com/users/FirstLoveLife/followers",
+    "following_url": "https://api.github.com/users/FirstLoveLife/following{/other_user}",
+    "gists_url": "https://api.github.com/users/FirstLoveLife/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/FirstLoveLife/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/FirstLoveLife/subscriptions",
+    "organizations_url": "https://api.github.com/users/FirstLoveLife/orgs",
+    "repos_url": "https://api.github.com/users/FirstLoveLife/repos",
+    "events_url": "https://api.github.com/users/FirstLoveLife/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/FirstLoveLife/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "html_url": "https://github.com/gregkh/linux/commit/e9c6e0b8e096255feb71ec996c77bdfbe9c36e91"
+    }
+  ],
+  "stats": {
+    "total": 12,
+    "additions": 11,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "115a3c94db16b40b71437243a9b13d1c894a92ec",
+      "filename": "fs/ext4/ext4.h",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/7f473f971382d73a58e386afa7efdaac294b89f0/fs%2Fext4%2Fext4.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/7f473f971382d73a58e386afa7efdaac294b89f0/fs%2Fext4%2Fext4.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fext4.h?ref=7f473f971382d73a58e386afa7efdaac294b89f0",
+      "patch": "@@ -1015,12 +1015,14 @@ do {\t\t\t\t\t\t\t\t\t\t\\\n  *\t\t\t  than the first\n  *  I_DATA_SEM_QUOTA  - Used for quota inodes only\n  *  I_DATA_SEM_EA     - Used for ea_inodes only\n+ *  I_DATA_SEM_JOURNAL - Used for journal inode only\n  */\n enum {\n \tI_DATA_SEM_NORMAL = 0,\n \tI_DATA_SEM_OTHER,\n \tI_DATA_SEM_QUOTA,\n-\tI_DATA_SEM_EA\n+\tI_DATA_SEM_EA,\n+\tI_DATA_SEM_JOURNAL\n };\n \n struct ext4_fc_inode_snap;"
+    },
+    {
+      "sha": "7c484a53c62ef5c24c84885d18eec8179f5fd8c1",
+      "filename": "fs/ext4/super.c",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "blob_url": "https://github.com/gregkh/linux/blob/7f473f971382d73a58e386afa7efdaac294b89f0/fs%2Fext4%2Fsuper.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/7f473f971382d73a58e386afa7efdaac294b89f0/fs%2Fext4%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fsuper.c?ref=7f473f971382d73a58e386afa7efdaac294b89f0",
+      "patch": "@@ -1431,6 +1431,9 @@ static struct inode *ext4_alloc_inode(struct super_block *sb)\n \text4_fc_init_inode(&ei->vfs_inode);\n \tspin_lock_init(&ei->i_fc_lock);\n \tmmb_init(&ei->i_metadata_bhs, &ei->vfs_inode.i_data);\n+#ifdef CONFIG_LOCKDEP\n+\tlockdep_set_subclass(&ei->i_data_sem, I_DATA_SEM_NORMAL);\n+#endif\n \treturn &ei->vfs_inode;\n }\n \n@@ -5910,6 +5913,11 @@ static struct inode *ext4_get_journal_inode(struct super_block *sb,\n \t\treturn ERR_PTR(-EFSCORRUPTED);\n \t}\n \n+#ifdef CONFIG_LOCKDEP\n+\tlockdep_set_subclass(&EXT4_I(journal_inode)->i_data_sem,\n+\t\t\t     I_DATA_SEM_JOURNAL);\n+#endif\n+\n \text4_debug(\"Journal inode found at %p: %lld bytes\\n\",\n \t\t  journal_inode, journal_inode->i_size);\n \treturn journal_inode;"
+    }
+  ]
+}

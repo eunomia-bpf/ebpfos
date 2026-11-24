@@ -1,0 +1,81 @@
+{
+  "sha": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+  "node_id": "C_kwDOCzVlWdoAKGNmM2M3MWVlZDBiN2MwODlmOTY5MDVmZGZlM2NlYzk5NDczN2YyNGY",
+  "commit": {
+    "author": {
+      "name": "Matthew Wilcox (Oracle)",
+      "email": "willy@infradead.org",
+      "date": "2026-05-28T17:31:26Z"
+    },
+    "committer": {
+      "name": "Christian Brauner",
+      "email": "brauner@kernel.org",
+      "date": "2026-06-04T08:28:07Z"
+    },
+    "message": "ext4: Convert ext4_fc_submit_bh() to bh_submit()\n\nAvoid an extra indirect function call by converting\next4_end_buffer_io_sync() from bh_end_io_t to bio_end_io_t and\ncalling bh_submit().\n\nSigned-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>\nLink: https://patch.msgid.link/20260528173150.1093780-14-willy@infradead.org\nReviewed-by: Jan Kara <jack@suse.cz>\nCc: linux-ext4@vger.kernel.org\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>",
+    "tree": {
+      "sha": "1c5b003e6c37eee37c390b71b742f235d6d7f156",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/1c5b003e6c37eee37c390b71b742f235d6d7f156"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRAhzRXHqcMeLMyaSiRxhvAZXjcogUCaiE3FwAKCRCRxhvAZXjc\nop03AP9I70Bgow4zkOr4+4IE6heYcfqsLkR4Fv+SZkVvdrUcDgD/aKmmtpBrLG1r\njh/HPl3xQhkUBAD5lzoI2UcCBLtVnQg=\n=1Sca\n-----END PGP SIGNATURE-----",
+      "payload": "tree 1c5b003e6c37eee37c390b71b742f235d6d7f156\nparent 576c783cc0d6395feaa56d4a89f2b7b4933a5a3d\nauthor Matthew Wilcox (Oracle) <willy@infradead.org> 1779989486 +0100\ncommitter Christian Brauner <brauner@kernel.org> 1780561687 +0200\n\next4: Convert ext4_fc_submit_bh() to bh_submit()\n\nAvoid an extra indirect function call by converting\next4_end_buffer_io_sync() from bh_end_io_t to bio_end_io_t and\ncalling bh_submit().\n\nSigned-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>\nLink: https://patch.msgid.link/20260528173150.1093780-14-willy@infradead.org\nReviewed-by: Jan Kara <jack@suse.cz>\nCc: linux-ext4@vger.kernel.org\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>\n",
+      "verified_at": "2026-06-08T07:48:18Z"
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+  "html_url": "https://github.com/gregkh/linux/commit/cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/cf3c71eed0b7c089f96905fdfe3cec994737f24f/comments",
+  "author": null,
+  "committer": {
+    "login": "brauner",
+    "id": 7353573,
+    "node_id": "MDQ6VXNlcjczNTM1NzM=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7353573?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/brauner",
+    "html_url": "https://github.com/brauner",
+    "followers_url": "https://api.github.com/users/brauner/followers",
+    "following_url": "https://api.github.com/users/brauner/following{/other_user}",
+    "gists_url": "https://api.github.com/users/brauner/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/brauner/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/brauner/subscriptions",
+    "organizations_url": "https://api.github.com/users/brauner/orgs",
+    "repos_url": "https://api.github.com/users/brauner/repos",
+    "events_url": "https://api.github.com/users/brauner/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/brauner/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "html_url": "https://github.com/gregkh/linux/commit/576c783cc0d6395feaa56d4a89f2b7b4933a5a3d"
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "additions": 5,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "5773b85e43cbcd77e7804da7accd15a69a1b582d",
+      "filename": "fs/ext4/fast_commit.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "blob_url": "https://github.com/gregkh/linux/blob/cf3c71eed0b7c089f96905fdfe3cec994737f24f/fs%2Fext4%2Ffast_commit.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/cf3c71eed0b7c089f96905fdfe3cec994737f24f/fs%2Fext4%2Ffast_commit.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Ffast_commit.c?ref=cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+      "patch": "@@ -184,8 +184,11 @@\n #include <trace/events/ext4.h>\n static struct kmem_cache *ext4_fc_dentry_cachep;\n \n-static void ext4_end_buffer_io_sync(struct buffer_head *bh, int uptodate)\n+static void ext4_end_buffer_io_sync(struct bio *bio)\n {\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n+\n \tBUFFER_TRACE(bh, \"\");\n \tif (uptodate) {\n \t\text4_debug(\"%s: Block %lld up-to-date\",\n@@ -659,8 +662,7 @@ static void ext4_fc_submit_bh(struct super_block *sb, bool is_tail)\n \tlock_buffer(bh);\n \tset_buffer_dirty(bh);\n \tset_buffer_uptodate(bh);\n-\tbh->b_end_io = ext4_end_buffer_io_sync;\n-\tsubmit_bh(REQ_OP_WRITE | write_flags, bh);\n+\tbh_submit(bh, REQ_OP_WRITE | write_flags, ext4_end_buffer_io_sync);\n \tEXT4_SB(sb)->s_fc_bh = NULL;\n }\n "
+    }
+  ]
+}

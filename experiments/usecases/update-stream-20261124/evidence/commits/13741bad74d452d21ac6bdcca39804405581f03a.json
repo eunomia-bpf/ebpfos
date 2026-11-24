@@ -1,0 +1,101 @@
+{
+  "sha": "13741bad74d452d21ac6bdcca39804405581f03a",
+  "node_id": "C_kwDOCzVlWdoAKDEzNzQxYmFkNzRkNDUyZDIxYWM2YmRjY2EzOTgwNDQwNTU4MWYwM2E",
+  "commit": {
+    "author": {
+      "name": "Longjun Tang",
+      "email": "tanglongjun@kylinos.cn",
+      "date": "2026-06-29T02:42:30Z"
+    },
+    "committer": {
+      "name": "Greg Kroah-Hartman",
+      "email": "gregkh@linuxfoundation.org",
+      "date": "2026-07-24T14:20:35Z"
+    },
+    "message": "virtio_net: disable cb when NAPI is busy-polled\n\n[ Upstream commit 1eb8fc67ca41db71c90866ff76c990d85247daef ]\n\nWhen busy-poll is active, napi_schedule_prep() returns false in\nvirtqueue_napi_schedule(), so virtqueue_disable_cb() is skipped.\nThe device may keep firing irqs until reaches virtqueue_napi_complete().\nUnder load (received == budget), it will lead to a large number\nof spurious interrupts.\n\nFix it by disabling the callback at the virtnet_poll() entry.\nThis keeps the callback off while we poll and it is re-enabled by\nvirtqueue_napi_complete() when going idle.\n\nFixes: ceef438d613f (\"virtio_net: remove custom busy_poll\")\nAcked-by: Michael S. Tsirkin <mst@redhat.com>\nSigned-off-by: Longjun Tang <tanglongjun@kylinos.cn>\nLink: https://patch.msgid.link/20260629024230.37325-1-lange_tang@163.com\nSigned-off-by: Jakub Kicinski <kuba@kernel.org>\nSigned-off-by: Sasha Levin <sashal@kernel.org>",
+    "tree": {
+      "sha": "fd810c85b6f3422d89d66bae63ec6f7dee392cdd",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/fd810c85b6f3422d89d66bae63ec6f7dee392cdd"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/13741bad74d452d21ac6bdcca39804405581f03a",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/13741bad74d452d21ac6bdcca39804405581f03a",
+  "html_url": "https://github.com/gregkh/linux/commit/13741bad74d452d21ac6bdcca39804405581f03a",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/13741bad74d452d21ac6bdcca39804405581f03a/comments",
+  "author": {
+    "login": "LangeTang",
+    "id": 130639684,
+    "node_id": "U_kgDOB8lnRA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/130639684?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/LangeTang",
+    "html_url": "https://github.com/LangeTang",
+    "followers_url": "https://api.github.com/users/LangeTang/followers",
+    "following_url": "https://api.github.com/users/LangeTang/following{/other_user}",
+    "gists_url": "https://api.github.com/users/LangeTang/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/LangeTang/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/LangeTang/subscriptions",
+    "organizations_url": "https://api.github.com/users/LangeTang/orgs",
+    "repos_url": "https://api.github.com/users/LangeTang/repos",
+    "events_url": "https://api.github.com/users/LangeTang/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/LangeTang/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "gregkh",
+    "id": 14953,
+    "node_id": "MDQ6VXNlcjE0OTUz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/14953?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/gregkh",
+    "html_url": "https://github.com/gregkh",
+    "followers_url": "https://api.github.com/users/gregkh/followers",
+    "following_url": "https://api.github.com/users/gregkh/following{/other_user}",
+    "gists_url": "https://api.github.com/users/gregkh/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/gregkh/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/gregkh/subscriptions",
+    "organizations_url": "https://api.github.com/users/gregkh/orgs",
+    "repos_url": "https://api.github.com/users/gregkh/repos",
+    "events_url": "https://api.github.com/users/gregkh/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/gregkh/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "c3e5cac47519d77ad36b9c03a1df1536aaa0c4a1",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/c3e5cac47519d77ad36b9c03a1df1536aaa0c4a1",
+      "html_url": "https://github.com/gregkh/linux/commit/c3e5cac47519d77ad36b9c03a1df1536aaa0c4a1"
+    }
+  ],
+  "stats": {
+    "total": 3,
+    "additions": 3,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "3e2a5876c6c8cea27661c89cf73b1e413e5ebc65",
+      "filename": "drivers/net/virtio_net.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/gregkh/linux/blob/13741bad74d452d21ac6bdcca39804405581f03a/drivers%2Fnet%2Fvirtio_net.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/13741bad74d452d21ac6bdcca39804405581f03a/drivers%2Fnet%2Fvirtio_net.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/drivers%2Fnet%2Fvirtio_net.c?ref=13741bad74d452d21ac6bdcca39804405581f03a",
+      "patch": "@@ -3011,6 +3011,9 @@ static int virtnet_poll(struct napi_struct *napi, int budget)\n \tunsigned int xdp_xmit = 0;\n \tbool napi_complete;\n \n+\tif (budget)\n+\t\tvirtqueue_disable_cb(rq->vq);\n+\n \tvirtnet_poll_cleantx(rq, budget);\n \n \treceived = virtnet_receive(rq, budget, &xdp_xmit);"
+    }
+  ]
+}

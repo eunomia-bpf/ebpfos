@@ -1,0 +1,125 @@
+{
+  "sha": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+  "node_id": "C_kwDOCzVlWdoAKDNmYjgwM2NkZmJiMWEyYzMxYTc3YjFjMGU2YjZlMjAyMmYyOWFmOTc",
+  "commit": {
+    "author": {
+      "name": "Abdellah Ouhbi",
+      "email": "abdououhbi1@gmail.com",
+      "date": "2026-04-24T15:43:07Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-01T12:25:38Z"
+    },
+    "message": "ext4: Use %pe to print PTR_ERR()\n\nReplace %ld with %pe and PTR_ERR(path) with path pointer.\nThe %pe specifier automatically converts error pointers to\nhuman-readable error names instead of raw error codes.\n\nThese changes were found by coccicheck.\n\nSigned-off-by: Abdellah Ouhbi <abdououhbi1@gmail.com>\nLink: https://patch.msgid.link/20260424154307.169881-1-abdououhbi1@gmail.com\nLink: https://patch.msgid.link/20260424155508.186235-1-abdououhbi1@gmail.com\nLink: https://patch.msgid.link/20260424152245.142308-1-abdououhbi1@gmail.com\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "12ab778747f2f7c8fed09121a88c939a3a80f08f",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/12ab778747f2f7c8fed09121a88c939a3a80f08f"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+  "html_url": "https://github.com/gregkh/linux/commit/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97/comments",
+  "author": {
+    "login": "Scha77en",
+    "id": 108201784,
+    "node_id": "U_kgDOBnMHOA",
+    "avatar_url": "https://avatars.githubusercontent.com/u/108201784?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Scha77en",
+    "html_url": "https://github.com/Scha77en",
+    "followers_url": "https://api.github.com/users/Scha77en/followers",
+    "following_url": "https://api.github.com/users/Scha77en/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Scha77en/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Scha77en/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Scha77en/subscriptions",
+    "organizations_url": "https://api.github.com/users/Scha77en/orgs",
+    "repos_url": "https://api.github.com/users/Scha77en/repos",
+    "events_url": "https://api.github.com/users/Scha77en/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Scha77en/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+      "html_url": "https://github.com/gregkh/linux/commit/d99748ef1695ce17eaf51c64b7a06952fa7cddab"
+    }
+  ],
+  "stats": {
+    "total": 12,
+    "additions": 6,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "91c97af64b31778edd70f46362b0722e66584ff3",
+      "filename": "fs/ext4/extents.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97/fs%2Fext4%2Fextents.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97/fs%2Fext4%2Fextents.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fextents.c?ref=3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "patch": "@@ -3268,8 +3268,8 @@ static struct ext4_ext_path *ext4_split_extent_at(handle_t *handle,\n \t */\n \tpath = ext4_find_extent(inode, ee_block, NULL, flags | EXT4_EX_NOFAIL);\n \tif (IS_ERR(path)) {\n-\t\tEXT4_ERROR_INODE(inode, \"Failed split extent on %u, err %ld\",\n-\t\t\t\t split, PTR_ERR(path));\n+\t\tEXT4_ERROR_INODE(inode, \"Failed split extent on %u, err %pe\",\n+\t\t\t\t split, path);\n \t\tgoto out_path;\n \t}\n "
+    },
+    {
+      "sha": "c0cabf1720200c20624f35868dcfaed88d2ed55b",
+      "filename": "fs/ext4/namei.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97/fs%2Fext4%2Fnamei.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97/fs%2Fext4%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fnamei.c?ref=3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "patch": "@@ -145,9 +145,9 @@ static struct buffer_head *__ext4_read_dirblock(struct inode *inode,\n \tif (IS_ERR(bh)) {\n \t\t__ext4_warning(inode->i_sb, func, line,\n \t\t\t       \"inode #%llu: lblock %lu: comm %s: \"\n-\t\t\t       \"error %ld reading directory block\",\n+\t\t\t       \"error %pe reading directory block\",\n \t\t\t       inode->i_ino, (unsigned long)block,\n-\t\t\t       current->comm, PTR_ERR(bh));\n+\t\t\t       current->comm, bh);\n \n \t\treturn bh;\n \t}"
+    },
+    {
+      "sha": "4b69e087973112cfc706b92a303d4699c36d27f8",
+      "filename": "fs/ext4/super.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97/fs%2Fext4%2Fsuper.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97/fs%2Fext4%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fsuper.c?ref=3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "patch": "@@ -5977,8 +5977,8 @@ static struct file *ext4_get_journal_blkdev(struct super_block *sb,\n \t\tsb, &fs_holder_ops);\n \tif (IS_ERR(bdev_file)) {\n \t\text4_msg(sb, KERN_ERR,\n-\t\t\t \"failed to open journal device unknown-block(%u,%u) %ld\",\n-\t\t\t MAJOR(j_dev), MINOR(j_dev), PTR_ERR(bdev_file));\n+\t\t\t \"failed to open journal device unknown-block(%u,%u) %pe\",\n+\t\t\t MAJOR(j_dev), MINOR(j_dev), bdev_file);\n \t\treturn bdev_file;\n \t}\n "
+    }
+  ]
+}

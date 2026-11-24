@@ -1,0 +1,101 @@
+{
+  "sha": "ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27",
+  "node_id": "C_kwDOCzVlWdoAKGVkNTZkYzhiYmY5ZGZhZDRhNWIyZjhkMjkzNDQ1OTRiMWNmOGNhMjc",
+  "commit": {
+    "author": {
+      "name": "Christian Brauner",
+      "email": "brauner@kernel.org",
+      "date": "2026-05-29T08:43:41Z"
+    },
+    "committer": {
+      "name": "Christian Brauner",
+      "email": "brauner@kernel.org",
+      "date": "2026-06-03T07:09:50Z"
+    },
+    "message": "ext4: convert mballoc KUnit test to sget_fc()\n\nSame treatment as the extents KUnit test. The mballoc test uses sget()\nas a thin \"give me an initialized superblock\" wrapper for a fake\nfile_system_type. Move it onto sget_fc() so sget() can go away.\n\nAdd a no-op mbt_init_fs_context() so fs_context_for_mount() has\nsomething to call on the fake fs_type. mbt_set() now takes a struct\nfs_context * (still a no-op). mbt_ext4_alloc_super_block() allocates\nthe fc, hands it to sget_fc() and drops the fc reference once the sb\nis published.\n\nNo functional change.\n\nLink: https://patch.msgid.link/20260529-work-sget-v2-2-57bbe08604e4@kernel.org\nReviewed-by: Jan Kara <jack@suse.cz>\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>",
+    "tree": {
+      "sha": "4cca6816a190a7625333086cac93b4dc550e3f90",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/4cca6816a190a7625333086cac93b4dc550e3f90"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRAhzRXHqcMeLMyaSiRxhvAZXjcogUCah/TPgAKCRCRxhvAZXjc\nopV5AP9vpHmQ/aJU6BwBFEkkPQA5TbPU7xZfIriKca7SUO2EDQEA0+2zrnn4bTzr\nTxw00qRQZBWfejVMnF7UWCPYQfd6vww=\n=g54p\n-----END PGP SIGNATURE-----",
+      "payload": "tree 4cca6816a190a7625333086cac93b4dc550e3f90\nparent badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74\nauthor Christian Brauner <brauner@kernel.org> 1780044221 +0200\ncommitter Christian Brauner <brauner@kernel.org> 1780470590 +0200\n\next4: convert mballoc KUnit test to sget_fc()\n\nSame treatment as the extents KUnit test. The mballoc test uses sget()\nas a thin \"give me an initialized superblock\" wrapper for a fake\nfile_system_type. Move it onto sget_fc() so sget() can go away.\n\nAdd a no-op mbt_init_fs_context() so fs_context_for_mount() has\nsomething to call on the fake fs_type. mbt_set() now takes a struct\nfs_context * (still a no-op). mbt_ext4_alloc_super_block() allocates\nthe fc, hands it to sget_fc() and drops the fc reference once the sb\nis published.\n\nNo functional change.\n\nLink: https://patch.msgid.link/20260529-work-sget-v2-2-57bbe08604e4@kernel.org\nReviewed-by: Jan Kara <jack@suse.cz>\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>\n",
+      "verified_at": "2026-06-08T07:48:17Z"
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27",
+  "html_url": "https://github.com/gregkh/linux/commit/ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27/comments",
+  "author": {
+    "login": "brauner",
+    "id": 7353573,
+    "node_id": "MDQ6VXNlcjczNTM1NzM=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7353573?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/brauner",
+    "html_url": "https://github.com/brauner",
+    "followers_url": "https://api.github.com/users/brauner/followers",
+    "following_url": "https://api.github.com/users/brauner/following{/other_user}",
+    "gists_url": "https://api.github.com/users/brauner/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/brauner/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/brauner/subscriptions",
+    "organizations_url": "https://api.github.com/users/brauner/orgs",
+    "repos_url": "https://api.github.com/users/brauner/repos",
+    "events_url": "https://api.github.com/users/brauner/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/brauner/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "brauner",
+    "id": 7353573,
+    "node_id": "MDQ6VXNlcjczNTM1NzM=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7353573?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/brauner",
+    "html_url": "https://github.com/brauner",
+    "followers_url": "https://api.github.com/users/brauner/followers",
+    "following_url": "https://api.github.com/users/brauner/following{/other_user}",
+    "gists_url": "https://api.github.com/users/brauner/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/brauner/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/brauner/subscriptions",
+    "organizations_url": "https://api.github.com/users/brauner/orgs",
+    "repos_url": "https://api.github.com/users/brauner/repos",
+    "events_url": "https://api.github.com/users/brauner/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/brauner/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+      "html_url": "https://github.com/gregkh/linux/commit/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74"
+    }
+  ],
+  "stats": {
+    "total": 17,
+    "additions": 15,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "d90da44aadbda05ee85ef8515ce6260f962f1dcb",
+      "filename": "fs/ext4/mballoc-test.c",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 2,
+      "changes": 17,
+      "blob_url": "https://github.com/gregkh/linux/blob/ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27/fs%2Fext4%2Fmballoc-test.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27/fs%2Fext4%2Fmballoc-test.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fmballoc-test.c?ref=ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27",
+      "patch": "@@ -5,6 +5,7 @@\n \n #include <kunit/test.h>\n #include <kunit/static_stub.h>\n+#include <linux/fs_context.h>\n #include <linux/random.h>\n \n #include \"ext4.h\"\n@@ -63,8 +64,14 @@ static void mbt_kill_sb(struct super_block *sb)\n \tgeneric_shutdown_super(sb);\n }\n \n+static int mbt_init_fs_context(struct fs_context *fc)\n+{\n+\treturn 0;\n+}\n+\n static struct file_system_type mbt_fs_type = {\n \t.name\t\t\t= \"mballoc test\",\n+\t.init_fs_context\t= mbt_init_fs_context,\n \t.kill_sb\t\t= mbt_kill_sb,\n };\n \n@@ -127,7 +134,7 @@ static void mbt_mb_release(struct super_block *sb)\n \tkfree(sb->s_bdev);\n }\n \n-static int mbt_set(struct super_block *sb, void *data)\n+static int mbt_set(struct super_block *sb, struct fs_context *fc)\n {\n \treturn 0;\n }\n@@ -136,13 +143,19 @@ static struct super_block *mbt_ext4_alloc_super_block(void)\n {\n \tstruct mbt_ext4_super_block *fsb;\n \tstruct super_block *sb;\n+\tstruct fs_context *fc;\n \tstruct ext4_sb_info *sbi;\n \n \tfsb = kzalloc_obj(*fsb);\n \tif (fsb == NULL)\n \t\treturn NULL;\n \n-\tsb = sget(&mbt_fs_type, NULL, mbt_set, 0, NULL);\n+\tfc = fs_context_for_mount(&mbt_fs_type, 0);\n+\tif (IS_ERR(fc))\n+\t\tgoto out;\n+\n+\tsb = sget_fc(fc, NULL, mbt_set);\n+\tput_fs_context(fc);\n \tif (IS_ERR(sb))\n \t\tgoto out;\n "
+    }
+  ]
+}

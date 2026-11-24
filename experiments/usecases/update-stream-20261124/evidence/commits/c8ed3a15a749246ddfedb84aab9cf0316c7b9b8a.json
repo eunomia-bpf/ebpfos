@@ -1,0 +1,346 @@
+{
+  "sha": "c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+  "node_id": "C_kwDOCzVlWdoAKGM4ZWQzYTE1YTc0OTI0NmRkZmVkYjg0YWFiOWNmMDMxNmM3YjliOGE",
+  "commit": {
+    "author": {
+      "name": "Linus Torvalds",
+      "email": "torvalds@linux-foundation.org",
+      "date": "2026-06-14T22:06:08Z"
+    },
+    "committer": {
+      "name": "Linus Torvalds",
+      "email": "torvalds@linux-foundation.org",
+      "date": "2026-06-14T22:06:08Z"
+    },
+    "message": "Merge tag 'vfs-7.2-rc1.bh' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs\n\nPull buffer_head updates from Christian Brauner:\n \"This removes b_end_io from struct buffer_head.\n\n  Instead of setting bio->bi_end_io to end_bio_bh_io_sync() which then\n  calls bh->b_end_io(), the new bh_submit() and __bh_submit() interfaces\n  set bio->bi_end_io to the appropriate completion handler directly,\n  replacing two indirect function calls in the completion path with one.\n  It is also one fewer function pointer in the middle of a writable data\n  structure that can be corrupted, it shrinks struct buffer_head from\n  104 to 96 bytes allowing roughly 7% more buffer_heads to be cached in\n  the same amount of memory, and it removes some atomic operations as\n  the buffer refcount is no longer incremented before calling the end_io\n  handler.\n\n  All in-tree users (fs/buffer.c itself, ext4, jbd2, ocfs2, gfs2,\n  nilfs2, and md-bitmap) are converted, and submit_bh(),\n  mark_buffer_async_write(), and end_buffer_write_sync() are removed\"\n\n* tag 'vfs-7.2-rc1.bh' of git://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs: (34 commits)\n  buffer: Remove end_buffer_write_sync()\n  buffer: Change calling convention for end_buffer_read_sync()\n  buffer: Remove b_end_io\n  buffer: Remove submit_bh()\n  md-bitmap: Convert read_file_page and write_file_page to bh_submit()\n  nilfs2: Convert nilfs_mdt_submit_block to bh_submit()\n  nilfs2: Convert nilfs_gccache_submit_read_data to bh_submit()\n  nilfs2: Convert nilfs_btnode_submit_block to bh_submit()\n  buffer: Remove mark_buffer_async_write()\n  gfs2: Convert gfs2_aspace_write_folio to bh_submit()\n  gfs2: Remove use of b_end_io in gfs2_meta_read_endio()\n  gfs2: Convert gfs2_dir_readahead to bh_submit()\n  gfs2: Convert gfs2_metapath_ra to bh_submit()\n  ocfs2: Convert ocfs2_write_super_or_backup to bh_submit()\n  ocfs2: Convert ocfs2_read_blocks to bh_submit()\n  ocfs2: Convert ocfs2_read_block to bh_submit()\n  ocfs2: Convert ocfs2_write_block to bh_submit()\n  jbd2: Convert jbd2_write_superblock() to bh_submit()\n  jbd2: Convert journal commit to bh_submit()\n  ext4: Convert ext4_commit_super() to bh_submit()\n  ...",
+    "tree": {
+      "sha": "d4e216fa54148d4e0c34d500a7dc4dc386184258",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/d4e216fa54148d4e0c34d500a7dc4dc386184258"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+  "html_url": "https://github.com/gregkh/linux/commit/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/comments",
+  "author": {
+    "login": "torvalds",
+    "id": 1024025,
+    "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/torvalds",
+    "html_url": "https://github.com/torvalds",
+    "followers_url": "https://api.github.com/users/torvalds/followers",
+    "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+    "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+    "organizations_url": "https://api.github.com/users/torvalds/orgs",
+    "repos_url": "https://api.github.com/users/torvalds/repos",
+    "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/torvalds/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "torvalds",
+    "id": 1024025,
+    "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/torvalds",
+    "html_url": "https://github.com/torvalds",
+    "followers_url": "https://api.github.com/users/torvalds/followers",
+    "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+    "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+    "organizations_url": "https://api.github.com/users/torvalds/orgs",
+    "repos_url": "https://api.github.com/users/torvalds/repos",
+    "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/torvalds/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "c17fdf62aeecbbaf2c2fd5c494e2089c02b0e75b",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/c17fdf62aeecbbaf2c2fd5c494e2089c02b0e75b",
+      "html_url": "https://github.com/gregkh/linux/commit/c17fdf62aeecbbaf2c2fd5c494e2089c02b0e75b"
+    },
+    {
+      "sha": "f0d857543e4d37464759c338f46ad6c85a618a2e",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/f0d857543e4d37464759c338f46ad6c85a618a2e",
+      "html_url": "https://github.com/gregkh/linux/commit/f0d857543e4d37464759c338f46ad6c85a618a2e"
+    }
+  ],
+  "stats": {
+    "total": 584,
+    "additions": 288,
+    "deletions": 296
+  },
+  "files": [
+    {
+      "sha": "a27aca42fd8573ef3bbea68dd916bf4ceb4fd5e6",
+      "filename": "Documentation/filesystems/locking.rst",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 14,
+      "changes": 14,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/Documentation%2Ffilesystems%2Flocking.rst",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/Documentation%2Ffilesystems%2Flocking.rst",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/Documentation%2Ffilesystems%2Flocking.rst?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -416,20 +416,6 @@ lm_open_conflict\tyes\t\tno\t\t\tno\n lm_breaker_timedout     yes             no                      no\n ======================\t=============\t=================\t=========\n \n-buffer_head\n-===========\n-\n-prototypes::\n-\n-\tvoid (*b_end_io)(struct buffer_head *bh, int uptodate);\n-\n-locking rules:\n-\n-called from interrupts. In other words, extreme care is needed here.\n-bh is locked, but that's all warranties we have here. Currently only RAID1,\n-highmem, fs/buffer.c, and fs/ntfs/aops.c are providing these. Block devices\n-call this method upon the IO completion.\n-\n block_device_operations\n =======================\n prototypes::"
+    },
+    {
+      "sha": "2ed1b96e440be4b7bf3e20b6168509c00d26728f",
+      "filename": "Documentation/trace/ftrace.rst",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/Documentation%2Ftrace%2Fftrace.rst",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/Documentation%2Ftrace%2Fftrace.rst",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/Documentation%2Ftrace%2Fftrace.rst?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -1624,7 +1624,7 @@ function-trace, we get a much larger output::\n    => blk_queue_bio\n    => submit_bio_noacct\n    => submit_bio\n-   => submit_bh\n+   => bh_submit\n    => __ext3_get_inode_loc\n    => ext3_iget\n    => ext3_lookup\n@@ -1909,7 +1909,7 @@ tracers.\n    => blk_queue_bio\n    => submit_bio_noacct\n    => submit_bio\n-   => submit_bh\n+   => bh_submit\n    => ext3_bread\n    => ext3_dir_bread\n    => htree_dirblock_to_tree"
+    },
+    {
+      "sha": "7d778fe1c47cab13b4a6f05021e14bcd06cf3904",
+      "filename": "drivers/md/md-bitmap.c",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 13,
+      "changes": 27,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/drivers%2Fmd%2Fmd-bitmap.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/drivers%2Fmd%2Fmd-bitmap.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/drivers%2Fmd%2Fmd-bitmap.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -502,6 +502,18 @@ static void write_sb_page(struct bitmap *bitmap, unsigned long pg_index,\n static void md_bitmap_file_kick(struct bitmap *bitmap);\n \n #ifdef CONFIG_MD_BITMAP_FILE\n+static void end_bitmap_write(struct bio *bio)\n+{\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n+\tstruct bitmap *bitmap = bh->b_private;\n+\n+\tif (!uptodate)\n+\t\tset_bit(BITMAP_WRITE_ERROR, &bitmap->flags);\n+\tif (atomic_dec_and_test(&bitmap->pending_writes))\n+\t\twake_up(&bitmap->write_wait);\n+}\n+\n static void write_file_page(struct bitmap *bitmap, struct page *page, int wait)\n {\n \tstruct buffer_head *bh = page_buffers(page);\n@@ -510,7 +522,7 @@ static void write_file_page(struct bitmap *bitmap, struct page *page, int wait)\n \t\tatomic_inc(&bitmap->pending_writes);\n \t\tset_buffer_locked(bh);\n \t\tset_buffer_mapped(bh);\n-\t\tsubmit_bh(REQ_OP_WRITE | REQ_SYNC, bh);\n+\t\tbh_submit(bh, REQ_OP_WRITE | REQ_SYNC, end_bitmap_write);\n \t\tbh = bh->b_this_page;\n \t}\n \n@@ -519,16 +531,6 @@ static void write_file_page(struct bitmap *bitmap, struct page *page, int wait)\n \t\t\t   atomic_read(&bitmap->pending_writes) == 0);\n }\n \n-static void end_bitmap_write(struct buffer_head *bh, int uptodate)\n-{\n-\tstruct bitmap *bitmap = bh->b_private;\n-\n-\tif (!uptodate)\n-\t\tset_bit(BITMAP_WRITE_ERROR, &bitmap->flags);\n-\tif (atomic_dec_and_test(&bitmap->pending_writes))\n-\t\twake_up(&bitmap->write_wait);\n-}\n-\n static void free_buffers(struct page *page)\n {\n \tstruct buffer_head *bh;\n@@ -592,12 +594,11 @@ static int read_file_page(struct file *file, unsigned long index,\n \t\t\telse\n \t\t\t\tcount -= blocksize;\n \n-\t\t\tbh->b_end_io = end_bitmap_write;\n \t\t\tbh->b_private = bitmap;\n \t\t\tatomic_inc(&bitmap->pending_writes);\n \t\t\tset_buffer_locked(bh);\n \t\t\tset_buffer_mapped(bh);\n-\t\t\tsubmit_bh(REQ_OP_READ, bh);\n+\t\t\tbh_submit(bh, REQ_OP_READ, end_bitmap_write);\n \t\t}\n \t\tblk_cur++;\n \t\tbh = bh->b_this_page;"
+    },
+    {
+      "sha": "1dfa60a41d91f8a6af00c21839464967f74ad287",
+      "filename": "drivers/md/raid5.h",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/drivers%2Fmd%2Fraid5.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/drivers%2Fmd%2Fraid5.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/drivers%2Fmd%2Fraid5.h?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -38,7 +38,7 @@\n  *  Clean -> Dirty  - on compute_parity to satisfy write/sync (RECONSTRUCT or RMW)\n  *\n  * The Want->Empty, Want->Clean, Dirty->Clean, transitions\n- * all happen in b_end_io at interrupt time.\n+ * all happen in end_io at interrupt time.\n  * Each sets the Uptodate bit before releasing the Lock bit.\n  * This leaves one multi-stage transition:\n  *    Want->Dirty->Clean\n@@ -64,7 +64,7 @@\n  * together, but we are not guaranteed of that so we allow for more.\n  *\n  * If a buffer is on the read list when the associated cache buffer is\n- * Uptodate, the data is copied into the read buffer and it's b_end_io\n+ * Uptodate, the data is copied into the read buffer and it's end_io\n  * routine is called.  This may happen in the end_request routine only\n  * if the buffer has just successfully been read.  end_request should\n  * remove the buffers from the list and then set the Uptodate bit on\n@@ -76,7 +76,7 @@\n  * into the cache buffer, which is then marked dirty, and moved onto a\n  * third list, the written list (bh_written).  Once both the parity\n  * block and the cached buffer are successfully written, any buffer on\n- * a written list can be returned with b_end_io.\n+ * a written list can be returned with end_io.\n  *\n  * The write list and read list both act as fifos.  The read list,\n  * write list and written list are protected by the device_lock."
+    },
+    {
+      "sha": "7ed8dd77d221c8e2ee2c04f89ddc543c73e126ec",
+      "filename": "fs/buffer.c",
+      "status": "modified",
+      "additions": 202,
+      "deletions": 183,
+      "changes": 385,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fbuffer.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fbuffer.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fbuffer.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -54,9 +54,6 @@\n \n #include \"internal.h\"\n \n-static void submit_bh_wbc(blk_opf_t opf, struct buffer_head *bh,\n-\t\t\t  enum rw_hint hint, struct writeback_control *wbc);\n-\n #define BH_ENTRY(list) list_entry((list), struct buffer_head, b_assoc_buffers)\n \n inline void touch_buffer(struct buffer_head *bh)\n@@ -132,15 +129,43 @@ static void buffer_io_error(struct buffer_head *bh, char *msg)\n \t\t\tbh->b_bdev, (unsigned long long)bh->b_blocknr, msg);\n }\n \n-/*\n- * End-of-IO handler helper function which does not touch the bh after\n- * unlocking it.\n- * Note: unlock_buffer() sort-of does touch the bh after unlocking it, but\n- * a race there is benign: unlock_buffer() only use the bh's address for\n- * hashing after unlocking the buffer, so it doesn't actually touch the bh\n- * itself.\n+/**\n+ * bio_endio_bh - Discard the bio used to submit a buffer.\n+ * @bio: The bio.\n+ * @bhp: Where to return the buffer_head.\n+ *\n+ * Call this in your bio_end_io handler to retrieve the buffer_head\n+ * submitted in bh_submit().  If you did not call bh_submit(), do not\n+ * call this function; it will return garbage.\n+ *\n+ * This function consumes the bio refcount which will probably free the\n+ * bio.\n+ *\n+ * Return: True if the I/O succeeded.\n  */\n-static void __end_buffer_read_notouch(struct buffer_head *bh, int uptodate)\n+bool bio_endio_bh(struct bio *bio, struct buffer_head **bhp)\n+{\n+\tbool success = bio->bi_status == BLK_STS_OK;\n+\tstruct buffer_head *bh = bio->bi_private;\n+\n+\tif (unlikely(bio_flagged(bio, BIO_QUIET)))\n+\t\tset_bit(BH_Quiet, &bh->b_state);\n+\tbio_put(bio);\n+\n+\t*bhp = bh;\n+\treturn success;\n+}\n+EXPORT_SYMBOL(bio_endio_bh);\n+\n+/**\n+ * end_buffer_read_sync - Handle buffer reads finishing\n+ * @bh: The buffer.\n+ * @uptodate: True if the read was successful.\n+ *\n+ * If a buffer is read through a mechanism that isn't bh_submit(), you\n+ * can call this function to finish the read.\n+ */\n+void end_buffer_read_sync(struct buffer_head *bh, int uptodate)\n {\n \tif (uptodate) {\n \t\tset_buffer_uptodate(bh);\n@@ -150,31 +175,45 @@ static void __end_buffer_read_notouch(struct buffer_head *bh, int uptodate)\n \t}\n \tunlock_buffer(bh);\n }\n+EXPORT_SYMBOL(end_buffer_read_sync);\n \n-/*\n- * Default synchronous end-of-IO handler..  Just mark it up-to-date and\n- * unlock the buffer.\n+/**\n+ * bh_end_read - I/O end handler for reads\n+ * @bio: The bio being completed.\n+ *\n+ * Pass this function to bh_submit() if you're reading into the buffer,\n+ * unless you need your own special I/O end handler.\n  */\n-void end_buffer_read_sync(struct buffer_head *bh, int uptodate)\n+void bh_end_read(struct bio *bio)\n {\n-\tput_bh(bh);\n-\t__end_buffer_read_notouch(bh, uptodate);\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n+\tend_buffer_read_sync(bh, uptodate);\n }\n-EXPORT_SYMBOL(end_buffer_read_sync);\n+EXPORT_SYMBOL(bh_end_read);\n \n-void end_buffer_write_sync(struct buffer_head *bh, int uptodate)\n+/**\n+ * bh_end_write - I/O end handler for writes\n+ * @bio: The bio being completed.\n+ *\n+ * Pass this function to bh_submit() if you're writing from the buffer,\n+ * unless you need your own special I/O end handler.\n+ */\n+void bh_end_write(struct bio *bio)\n {\n-\tif (uptodate) {\n+\tstruct buffer_head *bh;\n+\tbool success = bio_endio_bh(bio, &bh);\n+\n+\tif (success) {\n \t\tset_buffer_uptodate(bh);\n \t} else {\n \t\tbuffer_io_error(bh, \", lost sync page write\");\n \t\tmark_buffer_write_io_error(bh);\n \t\tclear_buffer_uptodate(bh);\n \t}\n \tunlock_buffer(bh);\n-\tput_bh(bh);\n }\n-EXPORT_SYMBOL(end_buffer_write_sync);\n+EXPORT_SYMBOL(bh_end_write);\n \n static struct buffer_head *\n __find_get_block_slow(struct block_device *bdev, sector_t block, bool atomic)\n@@ -342,11 +381,13 @@ static void decrypt_bh(struct work_struct *work)\n }\n \n /*\n- * I/O completion handler for block_read_full_folio() - pages\n+ * I/O completion handler for block_read_full_folio() - folios\n  * which come unlocked at the end of I/O.\n  */\n-static void end_buffer_async_read_io(struct buffer_head *bh, int uptodate)\n+static void bh_end_async_read(struct bio *bio)\n {\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n \tstruct inode *inode = bh->b_folio->mapping->host;\n \tbool decrypt = fscrypt_inode_uses_fs_layer_crypto(inode);\n \tstruct fsverity_info *vi = NULL;\n@@ -371,17 +412,24 @@ static void end_buffer_async_read_io(struct buffer_head *bh, int uptodate)\n \t\t\t}\n \t\t\treturn;\n \t\t}\n-\t\tuptodate = 0;\n+\t\tuptodate = false;\n \t}\n \tend_buffer_async_read(bh, uptodate);\n }\n \n-/*\n- * Completion handler for block_write_full_folio() - folios which are unlocked\n- * during I/O, and which have the writeback flag cleared upon I/O completion.\n+/**\n+ * bh_end_async_write - I/O end handler for async folio writes\n+ * @bio: The bio being completed.\n+ *\n+ * Pass this function to bh_submit() if you're doing the equivalent of\n+ * block_write_full_folio().  That is, the folio is unlocked, and will\n+ * have its writeback flag cleared once all async write buffers have\n+ * completed.\n  */\n-static void end_buffer_async_write(struct buffer_head *bh, int uptodate)\n+void bh_end_async_write(struct bio *bio)\n {\n+\tstruct buffer_head *bh;\n+\tbool success = bio_endio_bh(bio, &bh);\n \tunsigned long flags;\n \tstruct buffer_head *first;\n \tstruct buffer_head *tmp;\n@@ -390,7 +438,7 @@ static void end_buffer_async_write(struct buffer_head *bh, int uptodate)\n \tBUG_ON(!buffer_async_write(bh));\n \n \tfolio = bh->b_folio;\n-\tif (uptodate) {\n+\tif (success) {\n \t\tset_buffer_uptodate(bh);\n \t} else {\n \t\tbuffer_io_error(bh, \", lost async page write\");\n@@ -418,46 +466,7 @@ static void end_buffer_async_write(struct buffer_head *bh, int uptodate)\n still_busy:\n \tspin_unlock_irqrestore(&first->b_uptodate_lock, flags);\n }\n-\n-/*\n- * If a page's buffers are under async readin (end_buffer_async_read\n- * completion) then there is a possibility that another thread of\n- * control could lock one of the buffers after it has completed\n- * but while some of the other buffers have not completed.  This\n- * locked buffer would confuse end_buffer_async_read() into not unlocking\n- * the page.  So the absence of BH_Async_Read tells end_buffer_async_read()\n- * that this buffer is not under async I/O.\n- *\n- * The page comes unlocked when it has no locked buffer_async buffers\n- * left.\n- *\n- * PageLocked prevents anyone starting new async I/O reads any of\n- * the buffers.\n- *\n- * PageWriteback is used to prevent simultaneous writeout of the same\n- * page.\n- *\n- * PageLocked prevents anyone from starting writeback of a page which is\n- * under read I/O (PageWriteback is only ever set against a locked page).\n- */\n-static void mark_buffer_async_read(struct buffer_head *bh)\n-{\n-\tbh->b_end_io = end_buffer_async_read_io;\n-\tset_buffer_async_read(bh);\n-}\n-\n-static void mark_buffer_async_write_endio(struct buffer_head *bh,\n-\t\t\t\t\t  bh_end_io_t *handler)\n-{\n-\tbh->b_end_io = handler;\n-\tset_buffer_async_write(bh);\n-}\n-\n-void mark_buffer_async_write(struct buffer_head *bh)\n-{\n-\tmark_buffer_async_write_endio(bh, end_buffer_async_write);\n-}\n-EXPORT_SYMBOL(mark_buffer_async_write);\n+EXPORT_SYMBOL(bh_end_async_write);\n \n \n /*\n@@ -916,7 +925,6 @@ static sector_t folio_init_buffers(struct folio *folio,\n \n \tdo {\n \t\tif (!buffer_mapped(bh)) {\n-\t\t\tbh->b_end_io = NULL;\n \t\t\tbh->b_private = NULL;\n \t\t\tbh->b_bdev = bdev;\n \t\t\tbh->b_blocknr = block;\n@@ -1157,16 +1165,91 @@ void __bforget(struct buffer_head *bh)\n }\n EXPORT_SYMBOL(__bforget);\n \n+static void buffer_set_crypto_ctx(struct bio *bio, const struct buffer_head *bh,\n+\t\t\t\t  gfp_t gfp_mask)\n+{\n+\tconst struct address_space *mapping = folio_mapping(bh->b_folio);\n+\n+\t/*\n+\t * The ext4 journal (jbd2) can submit a buffer_head it directly created\n+\t * for a non-pagecache page.  fscrypt doesn't care about these.\n+\t */\n+\tif (!mapping)\n+\t\treturn;\n+\tfscrypt_set_bio_crypt_ctx(bio, mapping->host,\n+\t\t\tfolio_pos(bh->b_folio) + bh_offset(bh), gfp_mask);\n+}\n+\n+static void __bh_submit(struct buffer_head *bh, blk_opf_t opf,\n+\t\tenum rw_hint write_hint, struct writeback_control *wbc,\n+\t\tbio_end_io_t end_bio)\n+{\n+\tconst enum req_op op = opf & REQ_OP_MASK;\n+\tstruct bio *bio;\n+\n+\tBUG_ON(!buffer_locked(bh));\n+\tBUG_ON(!buffer_mapped(bh));\n+\tBUG_ON(buffer_delay(bh));\n+\tBUG_ON(buffer_unwritten(bh));\n+\n+\t/*\n+\t * Only clear out a write error when rewriting\n+\t */\n+\tif (test_set_buffer_req(bh) && (op == REQ_OP_WRITE))\n+\t\tclear_buffer_write_io_error(bh);\n+\n+\tif (buffer_meta(bh))\n+\t\topf |= REQ_META;\n+\tif (buffer_prio(bh))\n+\t\topf |= REQ_PRIO;\n+\n+\tbio = bio_alloc(bh->b_bdev, 1, opf, GFP_NOIO);\n+\n+\tif (IS_ENABLED(CONFIG_FS_ENCRYPTION))\n+\t\tbuffer_set_crypto_ctx(bio, bh, GFP_NOIO);\n+\n+\tbio->bi_iter.bi_sector = bh->b_blocknr * (bh->b_size >> 9);\n+\tbio->bi_write_hint = write_hint;\n+\n+\tbio_add_folio_nofail(bio, bh->b_folio, bh->b_size, bh_offset(bh));\n+\n+\tbio->bi_end_io = end_bio;\n+\tbio->bi_private = bh;\n+\n+\t/* Take care of bh's that straddle the end of the device */\n+\tguard_bio_eod(bio);\n+\n+\tif (wbc) {\n+\t\twbc_init_bio(wbc, bio);\n+\t\twbc_account_cgroup_owner(wbc, bh->b_folio, bh->b_size);\n+\t}\n+\n+\tblk_crypto_submit_bio(bio);\n+}\n+\n+/**\n+ * bh_submit - Start I/O against a buffer head\n+ * @bh: The buffer head to perform I/O on.\n+ * @opf: Operation and flags for bio.\n+ * @end_io: The routine to call when I/O has completed.\n+ *\n+ * If you need to do I/O on an individual bh (instead of allowing the\n+ * page cache to do I/O on the folio that it is in), call this function.\n+ */\n+void bh_submit(struct buffer_head *bh, blk_opf_t opf, bio_end_io_t end_io)\n+{\n+\t__bh_submit(bh, opf, WRITE_LIFE_NOT_SET, NULL, end_io);\n+}\n+EXPORT_SYMBOL(bh_submit);\n+\n static struct buffer_head *__bread_slow(struct buffer_head *bh)\n {\n \tlock_buffer(bh);\n \tif (buffer_uptodate(bh)) {\n \t\tunlock_buffer(bh);\n \t\treturn bh;\n \t} else {\n-\t\tget_bh(bh);\n-\t\tbh->b_end_io = end_buffer_read_sync;\n-\t\tsubmit_bh(REQ_OP_READ, bh);\n+\t\tbh_submit(bh, REQ_OP_READ, bh_end_read);\n \t\twait_on_buffer(bh);\n \t\tif (buffer_uptodate(bh))\n \t\t\treturn bh;\n@@ -1716,15 +1799,15 @@ static struct buffer_head *folio_create_buffers(struct folio *folio,\n \n /*\n  * While block_write_full_folio is writing back the dirty buffers under\n- * the page lock, whoever dirtied the buffers may decide to clean them\n+ * the folio lock, whoever dirtied the buffers may decide to clean them\n  * again at any time.  We handle that by only looking at the buffer\n  * state inside lock_buffer().\n  *\n  * If block_write_full_folio() is called for regular writeback\n- * (wbc->sync_mode == WB_SYNC_NONE) then it will redirty a page which has a\n- * locked buffer.   This only can happen if someone has written the buffer\n- * directly, with submit_bh().  At the address_space level PageWriteback\n- * prevents this contention from occurring.\n+ * (wbc->sync_mode == WB_SYNC_NONE) then it will redirty a folio which\n+ * has a locked buffer.   This only can happen if someone has written\n+ * the buffer directly, with bh_submit().  At the address_space level\n+ * the folio writeback flag prevents this contention from occurring.\n  *\n  * If block_write_full_folio() is called with wbc->sync_mode ==\n  * WB_SYNC_ALL, the writes are posted using REQ_SYNC; this\n@@ -1810,8 +1893,7 @@ int __block_write_full_folio(struct inode *inode, struct folio *folio,\n \t\t\tcontinue;\n \t\t}\n \t\tif (test_clear_buffer_dirty(bh)) {\n-\t\t\tmark_buffer_async_write_endio(bh,\n-\t\t\t\tend_buffer_async_write);\n+\t\t\tset_buffer_async_write(bh);\n \t\t} else {\n \t\t\tunlock_buffer(bh);\n \t\t}\n@@ -1827,8 +1909,9 @@ int __block_write_full_folio(struct inode *inode, struct folio *folio,\n \tdo {\n \t\tstruct buffer_head *next = bh->b_this_page;\n \t\tif (buffer_async_write(bh)) {\n-\t\t\tsubmit_bh_wbc(REQ_OP_WRITE | write_flags, bh,\n-\t\t\t\t      inode->i_write_hint, wbc);\n+\t\t\t__bh_submit(bh, REQ_OP_WRITE | write_flags,\n+\t\t\t\t\tinode->i_write_hint, wbc,\n+\t\t\t\t\tbh_end_async_write);\n \t\t\tnr_underway++;\n \t\t}\n \t\tbh = next;\n@@ -1841,7 +1924,7 @@ int __block_write_full_folio(struct inode *inode, struct folio *folio,\n \t\t/*\n \t\t * The folio was marked dirty, but the buffers were\n \t\t * clean.  Someone wrote them back by hand with\n-\t\t * write_dirty_buffer/submit_bh.  A rare case.\n+\t\t * write_dirty_buffer/bh_submit.  A rare case.\n \t\t */\n \t\tfolio_end_writeback(folio);\n \n@@ -1865,8 +1948,7 @@ int __block_write_full_folio(struct inode *inode, struct folio *folio,\n \t\tif (buffer_mapped(bh) && buffer_dirty(bh) &&\n \t\t    !buffer_delay(bh)) {\n \t\t\tlock_buffer(bh);\n-\t\t\tmark_buffer_async_write_endio(bh,\n-\t\t\t\tend_buffer_async_write);\n+\t\t\tset_buffer_async_write(bh);\n \t\t} else {\n \t\t\t/*\n \t\t\t * The buffer may have been set dirty during\n@@ -1882,8 +1964,9 @@ int __block_write_full_folio(struct inode *inode, struct folio *folio,\n \t\tstruct buffer_head *next = bh->b_this_page;\n \t\tif (buffer_async_write(bh)) {\n \t\t\tclear_buffer_dirty(bh);\n-\t\t\tsubmit_bh_wbc(REQ_OP_WRITE | write_flags, bh,\n-\t\t\t\t      inode->i_write_hint, wbc);\n+\t\t\t__bh_submit(bh, REQ_OP_WRITE | write_flags,\n+\t\t\t\t\tinode->i_write_hint, wbc,\n+\t\t\t\t\tbh_end_async_write);\n \t\t\tnr_underway++;\n \t\t}\n \t\tbh = next;\n@@ -2339,9 +2422,33 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)\n \t\t\tcontinue;\n \t\t}\n \n-\t\tmark_buffer_async_read(bh);\n+\t\t/*\n+\t\t * If a folio's buffers are under async readin\n+\t\t * (end_buffer_async_read completion) then there is a\n+\t\t * possibility that another thread of control could lock\n+\t\t * one of the buffers after it has completed but while\n+\t\t * some of the other buffers have not completed.  This\n+\t\t * locked buffer would confuse end_buffer_async_read()\n+\t\t * into not unlocking the folio.  So the absence of\n+\t\t * BH_Async_Read tells end_buffer_async_read() that this\n+\t\t * buffer is not under async I/O.\n+\t\t *\n+\t\t * The folio comes unlocked when it has no locked\n+\t\t * buffer_async buffers left.\n+\t\t *\n+\t\t * The folio lock prevents anyone starting new async\n+\t\t * I/O reads into any of the buffers.\n+\t\t *\n+\t\t * The writeback flag is used to prevent simultaneous\n+\t\t * writeout of the same folio.\n+\t\t *\n+\t\t * The folio lock prevents anyone from starting writeback\n+\t\t * of a folio which is under read I/O (the writeback\n+\t\t * flag is only ever set on a locked folio).\n+\t\t */\n+\t\tset_buffer_async_read(bh);\n \t\tif (prev)\n-\t\t\tsubmit_bh(REQ_OP_READ, prev);\n+\t\t\tbh_submit(prev, REQ_OP_READ, bh_end_async_read);\n \t\tprev = bh;\n \t} while (iblock++, (bh = bh->b_this_page) != head);\n \n@@ -2355,7 +2462,7 @@ int block_read_full_folio(struct folio *folio, get_block_t *get_block)\n \t * in this folio.\n \t */\n \tif (prev)\n-\t\tsubmit_bh(REQ_OP_READ, prev);\n+\t\tbh_submit(prev, REQ_OP_READ, bh_end_async_read);\n \telse\n \t\tfolio_end_read(folio, !page_error);\n \n@@ -2663,96 +2770,14 @@ sector_t generic_block_bmap(struct address_space *mapping, sector_t block,\n }\n EXPORT_SYMBOL(generic_block_bmap);\n \n-static void end_bio_bh_io_sync(struct bio *bio)\n-{\n-\tstruct buffer_head *bh = bio->bi_private;\n-\n-\tif (unlikely(bio_flagged(bio, BIO_QUIET)))\n-\t\tset_bit(BH_Quiet, &bh->b_state);\n-\n-\tbh->b_end_io(bh, !bio->bi_status);\n-\tbio_put(bio);\n-}\n-\n-static void buffer_set_crypto_ctx(struct bio *bio, const struct buffer_head *bh,\n-\t\t\t\t  gfp_t gfp_mask)\n-{\n-\tconst struct address_space *mapping = folio_mapping(bh->b_folio);\n-\n-\t/*\n-\t * The ext4 journal (jbd2) can submit a buffer_head it directly created\n-\t * for a non-pagecache page.  fscrypt doesn't care about these.\n-\t */\n-\tif (!mapping)\n-\t\treturn;\n-\tfscrypt_set_bio_crypt_ctx(bio, mapping->host,\n-\t\t\tfolio_pos(bh->b_folio) + bh_offset(bh), gfp_mask);\n-}\n-\n-static void submit_bh_wbc(blk_opf_t opf, struct buffer_head *bh,\n-\t\t\t  enum rw_hint write_hint,\n-\t\t\t  struct writeback_control *wbc)\n-{\n-\tconst enum req_op op = opf & REQ_OP_MASK;\n-\tstruct bio *bio;\n-\n-\tBUG_ON(!buffer_locked(bh));\n-\tBUG_ON(!buffer_mapped(bh));\n-\tBUG_ON(!bh->b_end_io);\n-\tBUG_ON(buffer_delay(bh));\n-\tBUG_ON(buffer_unwritten(bh));\n-\n-\t/*\n-\t * Only clear out a write error when rewriting\n-\t */\n-\tif (test_set_buffer_req(bh) && (op == REQ_OP_WRITE))\n-\t\tclear_buffer_write_io_error(bh);\n-\n-\tif (buffer_meta(bh))\n-\t\topf |= REQ_META;\n-\tif (buffer_prio(bh))\n-\t\topf |= REQ_PRIO;\n-\n-\tbio = bio_alloc(bh->b_bdev, 1, opf, GFP_NOIO);\n-\n-\tif (IS_ENABLED(CONFIG_FS_ENCRYPTION))\n-\t\tbuffer_set_crypto_ctx(bio, bh, GFP_NOIO);\n-\n-\tbio->bi_iter.bi_sector = bh->b_blocknr * (bh->b_size >> 9);\n-\tbio->bi_write_hint = write_hint;\n-\n-\tbio_add_folio_nofail(bio, bh->b_folio, bh->b_size, bh_offset(bh));\n-\n-\tbio->bi_end_io = end_bio_bh_io_sync;\n-\tbio->bi_private = bh;\n-\n-\t/* Take care of bh's that straddle the end of the device */\n-\tguard_bio_eod(bio);\n-\n-\tif (wbc) {\n-\t\twbc_init_bio(wbc, bio);\n-\t\twbc_account_cgroup_owner(wbc, bh->b_folio, bh->b_size);\n-\t}\n-\n-\tblk_crypto_submit_bio(bio);\n-}\n-\n-void submit_bh(blk_opf_t opf, struct buffer_head *bh)\n-{\n-\tsubmit_bh_wbc(opf, bh, WRITE_LIFE_NOT_SET, NULL);\n-}\n-EXPORT_SYMBOL(submit_bh);\n-\n void write_dirty_buffer(struct buffer_head *bh, blk_opf_t op_flags)\n {\n \tlock_buffer(bh);\n \tif (!test_clear_buffer_dirty(bh)) {\n \t\tunlock_buffer(bh);\n \t\treturn;\n \t}\n-\tbh->b_end_io = end_buffer_write_sync;\n-\tget_bh(bh);\n-\tsubmit_bh(REQ_OP_WRITE | op_flags, bh);\n+\tbh_submit(bh, REQ_OP_WRITE | op_flags, bh_end_write);\n }\n EXPORT_SYMBOL(write_dirty_buffer);\n \n@@ -2775,9 +2800,7 @@ int __sync_dirty_buffer(struct buffer_head *bh, blk_opf_t op_flags)\n \t\t\treturn -EIO;\n \t\t}\n \n-\t\tget_bh(bh);\n-\t\tbh->b_end_io = end_buffer_write_sync;\n-\t\tsubmit_bh(REQ_OP_WRITE | op_flags, bh);\n+\t\tbh_submit(bh, REQ_OP_WRITE | op_flags, bh_end_write);\n \t\twait_on_buffer(bh);\n \t\tif (!buffer_uptodate(bh))\n \t\t\treturn -EIO;\n@@ -3009,9 +3032,7 @@ int __bh_read(struct buffer_head *bh, blk_opf_t op_flags, bool wait)\n \n \tBUG_ON(!buffer_locked(bh));\n \n-\tget_bh(bh);\n-\tbh->b_end_io = end_buffer_read_sync;\n-\tsubmit_bh(REQ_OP_READ | op_flags, bh);\n+\tbh_submit(bh, REQ_OP_READ | op_flags, bh_end_read);\n \tif (wait) {\n \t\twait_on_buffer(bh);\n \t\tif (!buffer_uptodate(bh))\n@@ -3053,9 +3074,7 @@ void __bh_read_batch(int nr, struct buffer_head *bhs[],\n \t\t\tcontinue;\n \t\t}\n \n-\t\tbh->b_end_io = end_buffer_read_sync;\n-\t\tget_bh(bh);\n-\t\tsubmit_bh(REQ_OP_READ | op_flags, bh);\n+\t\tbh_submit(bh, REQ_OP_READ | op_flags, bh_end_read);\n \t}\n }\n EXPORT_SYMBOL(__bh_read_batch);"
+    },
+    {
+      "sha": "6af11f0ff1c584a04d50e62cf2f2730945be506b",
+      "filename": "fs/ext4/ext4.h",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fext4.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fext4.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fext4.h?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -2959,7 +2959,7 @@ extern unsigned long ext4_count_dirs(struct super_block *);\n extern void ext4_mark_bitmap_end(int start_bit, int end_bit, char *bitmap);\n extern int ext4_init_inode_table(struct super_block *sb,\n \t\t\t\t ext4_group_t group, int barrier);\n-extern void ext4_end_bitmap_read(struct buffer_head *bh, int uptodate);\n+void ext4_end_bitmap_read(struct bio *bio);\n \n /* fast_commit.c */\n int ext4_fc_info_show(struct seq_file *seq, void *v);\n@@ -3184,10 +3184,10 @@ extern struct buffer_head *ext4_sb_bread_unmovable(struct super_block *sb,\n \t\t\t\t\t\t   sector_t block);\n extern struct buffer_head *ext4_sb_bread_nofail(struct super_block *sb,\n \t\t\t\t\t\tsector_t block);\n-extern void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\t\tbh_end_io_t *end_io, bool simu_fail);\n-extern int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\tbh_end_io_t *end_io, bool simu_fail);\n+void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n+\t\tbio_end_io_t end_io, bool simu_fail);\n+int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n+\t\tbio_end_io_t end_io, bool simu_fail);\n extern int ext4_read_bh_lock(struct buffer_head *bh, blk_opf_t op_flags, bool wait);\n extern void ext4_sb_breadahead_unmovable(struct super_block *sb, sector_t block);\n extern int ext4_seq_options_show(struct seq_file *seq, void *offset);"
+    },
+    {
+      "sha": "5773b85e43cbcd77e7804da7accd15a69a1b582d",
+      "filename": "fs/ext4/fast_commit.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Ffast_commit.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Ffast_commit.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Ffast_commit.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -184,8 +184,11 @@\n #include <trace/events/ext4.h>\n static struct kmem_cache *ext4_fc_dentry_cachep;\n \n-static void ext4_end_buffer_io_sync(struct buffer_head *bh, int uptodate)\n+static void ext4_end_buffer_io_sync(struct bio *bio)\n {\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n+\n \tBUFFER_TRACE(bh, \"\");\n \tif (uptodate) {\n \t\text4_debug(\"%s: Block %lld up-to-date\",\n@@ -659,8 +662,7 @@ static void ext4_fc_submit_bh(struct super_block *sb, bool is_tail)\n \tlock_buffer(bh);\n \tset_buffer_dirty(bh);\n \tset_buffer_uptodate(bh);\n-\tbh->b_end_io = ext4_end_buffer_io_sync;\n-\tsubmit_bh(REQ_OP_WRITE | write_flags, bh);\n+\tbh_submit(bh, REQ_OP_WRITE | write_flags, ext4_end_buffer_io_sync);\n \tEXT4_SB(sb)->s_fc_bh = NULL;\n }\n "
+    },
+    {
+      "sha": "a40cb27f8116cb62eb2e65ad772c6e2aeb495926",
+      "filename": "fs/ext4/ialloc.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fialloc.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fialloc.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fialloc.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -66,14 +66,16 @@ void ext4_mark_bitmap_end(int start_bit, int end_bit, char *bitmap)\n \t\tmemset(bitmap + (i >> 3), 0xff, (end_bit - i) >> 3);\n }\n \n-void ext4_end_bitmap_read(struct buffer_head *bh, int uptodate)\n+void ext4_end_bitmap_read(struct bio *bio)\n {\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n+\n \tif (uptodate) {\n \t\tset_buffer_uptodate(bh);\n \t\tset_bitmap_uptodate(bh);\n \t}\n \tunlock_buffer(bh);\n-\tput_bh(bh);\n }\n \n static int ext4_validate_inode_bitmap(struct super_block *sb,"
+    },
+    {
+      "sha": "7ce361484b382155935f6e8b9aeebef0d8c294cd",
+      "filename": "fs/ext4/mmp.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "changes": 5,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fmmp.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fmmp.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fmmp.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -46,9 +46,8 @@ static int write_mmp_block_thawed(struct super_block *sb,\n \n \text4_mmp_csum_set(sb, mmp);\n \tlock_buffer(bh);\n-\tbh->b_end_io = end_buffer_write_sync;\n-\tget_bh(bh);\n-\tsubmit_bh(REQ_OP_WRITE | REQ_SYNC | REQ_META | REQ_PRIO, bh);\n+\tbh_submit(bh, REQ_OP_WRITE | REQ_SYNC | REQ_META | REQ_PRIO,\n+\t\t\tbh_end_write);\n \twait_on_buffer(bh);\n \tif (unlikely(!buffer_uptodate(bh)))\n \t\treturn -EIO;"
+    },
+    {
+      "sha": "7283108d7609171fd56531cf9e94d1135523ec6e",
+      "filename": "fs/ext4/super.c",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 10,
+      "changes": 18,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fsuper.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fext4%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fsuper.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -161,7 +161,7 @@ MODULE_ALIAS(\"ext3\");\n \n \n static inline void __ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\t\t  bh_end_io_t *end_io, bool simu_fail)\n+\t\t\t\t  bio_end_io_t end_io, bool simu_fail)\n {\n \tif (simu_fail) {\n \t\tclear_buffer_uptodate(bh);\n@@ -176,13 +176,13 @@ static inline void __ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n \t */\n \tclear_buffer_verified(bh);\n \n-\tbh->b_end_io = end_io ? end_io : end_buffer_read_sync;\n-\tget_bh(bh);\n-\tsubmit_bh(REQ_OP_READ | op_flags, bh);\n+\tif (!end_io)\n+\t\tend_io = bh_end_read;\n+\tbh_submit(bh, REQ_OP_READ | op_flags, end_io);\n }\n \n void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t\t bh_end_io_t *end_io, bool simu_fail)\n+\t\t\t bio_end_io_t end_io, bool simu_fail)\n {\n \tBUG_ON(!buffer_locked(bh));\n \n@@ -194,7 +194,7 @@ void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,\n }\n \n int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,\n-\t\t bh_end_io_t *end_io, bool simu_fail)\n+\t\t bio_end_io_t end_io, bool simu_fail)\n {\n \tBUG_ON(!buffer_locked(bh));\n \n@@ -6316,12 +6316,10 @@ static int ext4_commit_super(struct super_block *sb)\n \t\tclear_buffer_write_io_error(sbh);\n \t\tset_buffer_uptodate(sbh);\n \t}\n-\tget_bh(sbh);\n \t/* Clear potential dirty bit if it was journalled update */\n \tclear_buffer_dirty(sbh);\n-\tsbh->b_end_io = end_buffer_write_sync;\n-\tsubmit_bh(REQ_OP_WRITE | REQ_SYNC |\n-\t\t  (test_opt(sb, BARRIER) ? REQ_FUA : 0), sbh);\n+\tbh_submit(sbh, REQ_OP_WRITE | REQ_SYNC |\n+\t\t  (test_opt(sb, BARRIER) ? REQ_FUA : 0), bh_end_write);\n \twait_on_buffer(sbh);\n \tif (buffer_write_io_error(sbh)) {\n \t\text4_msg(sb, KERN_ERR, \"I/O error while writing \""
+    },
+    {
+      "sha": "d158c4b7413ddba1589a8f5e5ecebef482838fe5",
+      "filename": "fs/gfs2/bmap.c",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 6,
+      "changes": 13,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fgfs2%2Fbmap.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fgfs2%2Fbmap.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fgfs2%2Fbmap.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -304,14 +304,15 @@ static void gfs2_metapath_ra(struct gfs2_glock *gl, __be64 *start, __be64 *end)\n \t\trabh = gfs2_getbuf(gl, be64_to_cpu(*t), CREATE);\n \t\tif (trylock_buffer(rabh)) {\n \t\t\tif (!buffer_uptodate(rabh)) {\n-\t\t\t\trabh->b_end_io = end_buffer_read_sync;\n-\t\t\t\tsubmit_bh(REQ_OP_READ | REQ_RAHEAD | REQ_META |\n-\t\t\t\t\t  REQ_PRIO, rabh);\n-\t\t\t\tcontinue;\n+\t\t\t\tbh_submit(rabh,\n+\t\t\t\t\tREQ_OP_READ | REQ_RAHEAD | REQ_META |\n+\t\t\t\t\tREQ_PRIO,\n+\t\t\t\t\tbh_end_read);\n+\t\t\t} else {\n+\t\t\t\tunlock_buffer(rabh);\n \t\t\t}\n-\t\t\tunlock_buffer(rabh);\n \t\t}\n-\t\tbrelse(rabh);\n+\t\tput_bh(rabh);\n \t}\n }\n "
+    },
+    {
+      "sha": "0237b36b9eb16562ab3a3415b53547c43ab26f52",
+      "filename": "fs/gfs2/dir.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 7,
+      "changes": 12,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fgfs2%2Fdir.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fgfs2%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fgfs2%2Fdir.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -1505,15 +1505,13 @@ static void gfs2_dir_readahead(struct inode *inode, unsigned hsize, u32 index,\n \t\tif (trylock_buffer(bh)) {\n \t\t\tif (buffer_uptodate(bh)) {\n \t\t\t\tunlock_buffer(bh);\n-\t\t\t\tbrelse(bh);\n-\t\t\t\tcontinue;\n+\t\t\t} else {\n+\t\t\t\tbh_submit(bh, REQ_OP_READ | REQ_RAHEAD |\n+\t\t\t\t\t\tREQ_META | REQ_PRIO,\n+\t\t\t\t\t\tbh_end_read);\n \t\t\t}\n-\t\t\tbh->b_end_io = end_buffer_read_sync;\n-\t\t\tsubmit_bh(REQ_OP_READ | REQ_RAHEAD | REQ_META |\n-\t\t\t\t  REQ_PRIO, bh);\n-\t\t\tcontinue;\n \t\t}\n-\t\tbrelse(bh);\n+\t\tput_bh(bh);\n \t}\n }\n "
+    },
+    {
+      "sha": "a87cfbf0df38706e6b7c63cc55f5251765d6b398",
+      "filename": "fs/gfs2/meta_io.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 7,
+      "changes": 13,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fgfs2%2Fmeta_io.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fgfs2%2Fmeta_io.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fgfs2%2Fmeta_io.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -59,7 +59,7 @@ static void gfs2_aspace_write_folio(struct folio *folio,\n \t\t\tcontinue;\n \t\t}\n \t\tif (test_clear_buffer_dirty(bh)) {\n-\t\t\tmark_buffer_async_write(bh);\n+\t\t\tset_buffer_async_write(bh);\n \t\t} else {\n \t\t\tunlock_buffer(bh);\n \t\t}\n@@ -75,7 +75,8 @@ static void gfs2_aspace_write_folio(struct folio *folio,\n \tdo {\n \t\tstruct buffer_head *next = bh->b_this_page;\n \t\tif (buffer_async_write(bh)) {\n-\t\t\tsubmit_bh(REQ_OP_WRITE | write_flags, bh);\n+\t\t\tbh_submit(bh, REQ_OP_WRITE | write_flags,\n+\t\t\t\t\tbh_end_async_write);\n \t\t\tnr_underway++;\n \t\t}\n \t\tbh = next;\n@@ -212,7 +213,7 @@ static void gfs2_meta_read_endio(struct bio *bio)\n \t\tdo {\n \t\t\tstruct buffer_head *next = bh->b_this_page;\n \t\t\tlen -= bh->b_size;\n-\t\t\tbh->b_end_io(bh, !bio->bi_status);\n+\t\t\tend_buffer_read_sync(bh, bio->bi_status == BLK_STS_OK);\n \t\t\tbh = next;\n \t\t} while (bh && len);\n \t}\n@@ -221,7 +222,7 @@ static void gfs2_meta_read_endio(struct bio *bio)\n \n /*\n  * Submit several consecutive buffer head I/O requests as a single bio I/O\n- * request.  (See submit_bh_wbc.)\n+ * request.  (See bh_submit.)\n  */\n static void gfs2_submit_bhs(blk_opf_t opf, struct buffer_head *bhs[], int num)\n {\n@@ -275,7 +276,6 @@ int gfs2_meta_read(struct gfs2_glock *gl, u64 blkno, int flags,\n \t\tunlock_buffer(bh);\n \t\tflags &= ~DIO_WAIT;\n \t} else {\n-\t\tbh->b_end_io = end_buffer_read_sync;\n \t\tget_bh(bh);\n \t\tbhs[num++] = bh;\n \t}\n@@ -286,11 +286,10 @@ int gfs2_meta_read(struct gfs2_glock *gl, u64 blkno, int flags,\n \t\tlock_buffer(bh);\n \t\tif (buffer_uptodate(bh)) {\n \t\t\tunlock_buffer(bh);\n-\t\t\tbrelse(bh);\n \t\t} else {\n-\t\t\tbh->b_end_io = end_buffer_read_sync;\n \t\t\tbhs[num++] = bh;\n \t\t}\n+\t\tbrelse(bh);\n \t}\n \n \tgfs2_submit_bhs(REQ_OP_READ | REQ_META | REQ_PRIO, bhs, num);"
+    },
+    {
+      "sha": "4e91593d27e5d0a2d4715ae320a150e6c0a7ee66",
+      "filename": "fs/jbd2/commit.c",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 6,
+      "changes": 13,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fjbd2%2Fcommit.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fjbd2%2Fcommit.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fjbd2%2Fcommit.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -29,8 +29,10 @@\n /*\n  * IO end handler for temporary buffer_heads handling writes to the journal.\n  */\n-static void journal_end_buffer_io_sync(struct buffer_head *bh, int uptodate)\n+static void journal_end_buffer_io_sync(struct bio *bio)\n {\n+\tstruct buffer_head *bh;\n+\tbool uptodate = bio_endio_bh(bio, &bh);\n \tstruct buffer_head *orig_bh = bh->b_private;\n \n \tBUFFER_TRACE(bh, \"\");\n@@ -147,13 +149,12 @@ static int journal_submit_commit_record(journal_t *journal,\n \tlock_buffer(bh);\n \tclear_buffer_dirty(bh);\n \tset_buffer_uptodate(bh);\n-\tbh->b_end_io = journal_end_buffer_io_sync;\n \n \tif (journal->j_flags & JBD2_BARRIER &&\n \t    !jbd2_has_feature_async_commit(journal))\n \t\twrite_flags |= REQ_PREFLUSH | REQ_FUA;\n \n-\tsubmit_bh(write_flags, bh);\n+\tbh_submit(bh, write_flags, journal_end_buffer_io_sync);\n \t*cbh = bh;\n \treturn 0;\n }\n@@ -751,9 +752,9 @@ void jbd2_journal_commit_transaction(journal_t *journal)\n \t\t\t\tlock_buffer(bh);\n \t\t\t\tclear_buffer_dirty(bh);\n \t\t\t\tset_buffer_uptodate(bh);\n-\t\t\t\tbh->b_end_io = journal_end_buffer_io_sync;\n-\t\t\t\tsubmit_bh(REQ_OP_WRITE | JBD2_JOURNAL_REQ_FLAGS,\n-\t\t\t\t\t  bh);\n+\t\t\t\tbh_submit(bh,\n+\t\t\t\t\tREQ_OP_WRITE | JBD2_JOURNAL_REQ_FLAGS,\n+\t\t\t\t\tjournal_end_buffer_io_sync);\n \t\t\t}\n \t\t\tcond_resched();\n "
+    },
+    {
+      "sha": "2040af8c84cb8fd94e7fd2ec61435f0b0caa2ffe",
+      "filename": "fs/jbd2/journal.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fjbd2%2Fjournal.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fjbd2%2Fjournal.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fjbd2%2Fjournal.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -1820,9 +1820,7 @@ static int jbd2_write_superblock(journal_t *journal, blk_opf_t write_flags)\n \t}\n \tif (jbd2_journal_has_csum_v2or3(journal))\n \t\tsb->s_checksum = jbd2_superblock_csum(sb);\n-\tget_bh(bh);\n-\tbh->b_end_io = end_buffer_write_sync;\n-\tsubmit_bh(REQ_OP_WRITE | write_flags, bh);\n+\tbh_submit(bh, REQ_OP_WRITE | write_flags, bh_end_write);\n \twait_on_buffer(bh);\n \tif (buffer_write_io_error(bh)) {\n \t\tclear_buffer_write_io_error(bh);"
+    },
+    {
+      "sha": "680e4009a30da080f8f5ea7236cf9f84d5c1e0f9",
+      "filename": "fs/nilfs2/btnode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fnilfs2%2Fbtnode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fnilfs2%2Fbtnode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fnilfs2%2Fbtnode.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -134,9 +134,7 @@ int nilfs_btnode_submit_block(struct address_space *btnc, __u64 blocknr,\n \t}\n \tset_buffer_mapped(bh);\n \tbh->b_blocknr = pblocknr; /* set block address for read */\n-\tbh->b_end_io = end_buffer_read_sync;\n-\tget_bh(bh);\n-\tsubmit_bh(opf, bh);\n+\tbh_submit(bh, opf, bh_end_read);\n \tbh->b_blocknr = blocknr; /* set back to the given block address */\n \t*submit_ptr = pblocknr;\n \terr = 0;"
+    },
+    {
+      "sha": "85379ac23ae2f234f9392d081fc26b917eed7b5a",
+      "filename": "fs/nilfs2/gcinode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fnilfs2%2Fgcinode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fnilfs2%2Fgcinode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fnilfs2%2Fgcinode.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -83,9 +83,7 @@ int nilfs_gccache_submit_read_data(struct inode *inode, sector_t blkoff,\n \tif (!buffer_mapped(bh))\n \t\tset_buffer_mapped(bh);\n \tbh->b_blocknr = pbn;\n-\tbh->b_end_io = end_buffer_read_sync;\n-\tget_bh(bh);\n-\tsubmit_bh(REQ_OP_READ, bh);\n+\tbh_submit(bh, REQ_OP_READ, bh_end_read);\n \tif (vbn)\n \t\tbh->b_blocknr = vbn;\n  out:"
+    },
+    {
+      "sha": "2a435349fd219d85be72d081c4707dcb62a67ee6",
+      "filename": "fs/nilfs2/mdt.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fnilfs2%2Fmdt.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Fnilfs2%2Fmdt.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fnilfs2%2Fmdt.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -148,9 +148,7 @@ nilfs_mdt_submit_block(struct inode *inode, unsigned long blkoff, blk_opf_t opf,\n \t}\n \tmap_bh(bh, inode->i_sb, (sector_t)blknum);\n \n-\tbh->b_end_io = end_buffer_read_sync;\n-\tget_bh(bh);\n-\tsubmit_bh(opf, bh);\n+\tbh_submit(bh, opf, bh_end_read);\n \tret = 0;\n \n \ttrace_nilfs2_mdt_submit_block(inode, inode->i_ino, blkoff,"
+    },
+    {
+      "sha": "8e67eba706748378cb8d4a62226841cfbc2f5bda",
+      "filename": "fs/ocfs2/buffer_head_io.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 12,
+      "changes": 16,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Focfs2%2Fbuffer_head_io.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/fs%2Focfs2%2Fbuffer_head_io.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Focfs2%2Fbuffer_head_io.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -62,9 +62,7 @@ int ocfs2_write_block(struct ocfs2_super *osb, struct buffer_head *bh,\n \t/* remove from dirty list before I/O. */\n \tclear_buffer_dirty(bh);\n \n-\tget_bh(bh); /* for end_buffer_write_sync() */\n-\tbh->b_end_io = end_buffer_write_sync;\n-\tsubmit_bh(REQ_OP_WRITE, bh);\n+\tbh_submit(bh, REQ_OP_WRITE, bh_end_write);\n \n \twait_on_buffer(bh);\n \n@@ -145,9 +143,7 @@ int ocfs2_read_blocks_sync(struct ocfs2_super *osb, u64 block,\n #endif\n \t\t}\n \n-\t\tget_bh(bh); /* for end_buffer_read_sync() */\n-\t\tbh->b_end_io = end_buffer_read_sync;\n-\t\tsubmit_bh(REQ_OP_READ, bh);\n+\t\tbh_submit(bh, REQ_OP_READ, bh_end_read);\n \t}\n \n read_failure:\n@@ -323,11 +319,9 @@ int ocfs2_read_blocks(struct ocfs2_caching_info *ci, u64 block, int nr,\n \t\t\t\tcontinue;\n \t\t\t}\n \n-\t\t\tget_bh(bh); /* for end_buffer_read_sync() */\n \t\t\tif (validate)\n \t\t\t\tset_buffer_needs_validate(bh);\n-\t\t\tbh->b_end_io = end_buffer_read_sync;\n-\t\t\tsubmit_bh(REQ_OP_READ, bh);\n+\t\t\tbh_submit(bh, REQ_OP_READ, bh_end_read);\n \t\t\tcontinue;\n \t\t}\n \t}\n@@ -446,10 +440,8 @@ int ocfs2_write_super_or_backup(struct ocfs2_super *osb,\n \t/* remove from dirty list before I/O. */\n \tclear_buffer_dirty(bh);\n \n-\tget_bh(bh); /* for end_buffer_write_sync() */\n-\tbh->b_end_io = end_buffer_write_sync;\n \tocfs2_compute_meta_ecc(osb->sb, bh->b_data, &di->i_check);\n-\tsubmit_bh(REQ_OP_WRITE, bh);\n+\tbh_submit(bh, REQ_OP_WRITE, bh_end_write);\n \n \twait_on_buffer(bh);\n "
+    },
+    {
+      "sha": "8b23bc9a244cb31c1bdf2c202ec72ab91a3812e0",
+      "filename": "include/linux/buffer_head.h",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 7,
+      "changes": 16,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/include%2Flinux%2Fbuffer_head.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/include%2Flinux%2Fbuffer_head.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/include%2Flinux%2Fbuffer_head.h?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -46,7 +46,6 @@ enum bh_state_bits {\n struct page;\n struct buffer_head;\n struct address_space;\n-typedef void (bh_end_io_t)(struct buffer_head *bh, int uptodate);\n \n /*\n  * Historically, a buffer_head was used to map a single block\n@@ -55,7 +54,7 @@ typedef void (bh_end_io_t)(struct buffer_head *bh, int uptodate);\n  * is the bio, and buffer_heads are used for extracting block\n  * mappings (via a get_block_t call), for tracking state within\n  * a folio (via a folio_mapping) and for wrapping bio submission\n- * for backward compatibility reasons (e.g. submit_bh).\n+ * for backward compatibility reasons (e.g. bh_submit).\n  */\n struct buffer_head {\n \tunsigned long b_state;\t\t/* buffer state bitmap (see above) */\n@@ -70,8 +69,7 @@ struct buffer_head {\n \tchar *b_data;\t\t\t/* pointer to data within the page */\n \n \tstruct block_device *b_bdev;\n-\tbh_end_io_t *b_end_io;\t\t/* I/O completion */\n- \tvoid *b_private;\t\t/* reserved for b_end_io */\n+\tvoid *b_private;\t\t/* reserved for bio_end_io */\n \tstruct list_head b_assoc_buffers; /* associated with another mapping */\n \tstruct mapping_metadata_bhs *b_mmb; /* head of the list of metadata bhs\n \t\t\t\t\t     * this buffer is associated with */\n@@ -203,7 +201,12 @@ struct buffer_head *alloc_page_buffers(struct page *page, unsigned long size);\n struct buffer_head *create_empty_buffers(struct folio *folio,\n \t\tunsigned long blocksize, unsigned long b_state);\n void end_buffer_read_sync(struct buffer_head *bh, int uptodate);\n-void end_buffer_write_sync(struct buffer_head *bh, int uptodate);\n+bool bio_endio_bh(struct bio *bio, struct buffer_head **bhp);\n+\n+/* Completion routines suitable for passing to bh_submit() */\n+void bh_end_read(struct bio *bio);\n+void bh_end_write(struct bio *bio);\n+void bh_end_async_write(struct bio *bio);\n \n /* Things to do with metadata buffers list */\n void mmb_mark_buffer_dirty(struct buffer_head *bh, struct mapping_metadata_bhs *mmb);\n@@ -218,7 +221,6 @@ static inline void clean_bdev_bh_alias(struct buffer_head *bh)\n \tclean_bdev_aliases(bh->b_bdev, bh->b_blocknr, 1);\n }\n \n-void mark_buffer_async_write(struct buffer_head *bh);\n void __wait_on_buffer(struct buffer_head *);\n wait_queue_head_t *bh_waitq_head(struct buffer_head *bh);\n struct buffer_head *__find_get_block(struct block_device *bdev, sector_t block,\n@@ -239,7 +241,7 @@ void __lock_buffer(struct buffer_head *bh);\n int sync_dirty_buffer(struct buffer_head *bh);\n int __sync_dirty_buffer(struct buffer_head *bh, blk_opf_t op_flags);\n void write_dirty_buffer(struct buffer_head *bh, blk_opf_t op_flags);\n-void submit_bh(blk_opf_t, struct buffer_head *);\n+void bh_submit(struct buffer_head *, blk_opf_t, bio_end_io_t);\n void write_boundary_block(struct block_device *bdev,\n \t\t\tsector_t bblock, unsigned blocksize);\n int bh_uptodate_or_lock(struct buffer_head *bh);"
+    },
+    {
+      "sha": "67231d3189ef3f0887526175da12a744b01ec471",
+      "filename": "mm/vmscan.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/mm%2Fvmscan.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a/mm%2Fvmscan.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/mm%2Fvmscan.c?ref=c8ed3a15a749246ddfedb84aab9cf0316c7b9b8a",
+      "patch": "@@ -1449,7 +1449,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,\n \t\t * is possible for a folio to have the dirty flag set,\n \t\t * but it is actually clean (all its buffers are clean).\n \t\t * This happens if the buffers were written out directly,\n-\t\t * with submit_bh(). ext3 will do this, as well as\n+\t\t * with bh_submit(). ext3 will do this, as well as\n \t\t * the blockdev mapping.  filemap_release_folio() will\n \t\t * discover that cleanness and will drop the buffers\n \t\t * and mark the folio clean - it can be freed."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "repository": "gregkh/linux",
+  "commits": "evidence/commits/*.json",
+  "versions": [],
+  "components": {
+    "drivers/net/virtio_net.c": "virtio-net",
+    "fs/ext4/hash.c": "ext4 directory hash",
+    "fs/ext4/fast_commit.c": "ext4 fast commit",
+    "fs/ext4/inode.c": "ext4 inode/writeback",
+    "fs/ext4/namei.c": "ext4 directory operations",
+    "fs/ext4/super.c": "ext4 superblock",
+    "fs/ext4/mballoc.c": "ext4 allocation",
+    "fs/ext4/ioctl.c": "ext4 ioctl",
+    "fs/ext4/mmp.c": "ext4 MMP"
+  },
+  "producer_entries": [
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+    "experiments/obligations/loader-side/upstream-20261123/retained-packages/virtio-net/entries.json.gz"
+  ],
+  "membership_column": "retained_component_ids",
+  "missing_membership_reason": "no exact declared member in supplied ext4/virtio-net maps; new/static/other-subsystem or file-scope change requires producer closure"
+}

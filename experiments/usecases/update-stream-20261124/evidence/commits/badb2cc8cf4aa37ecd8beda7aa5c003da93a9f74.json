@@ -1,0 +1,101 @@
+{
+  "sha": "badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+  "node_id": "C_kwDOCzVlWdoAKGJhZGIyY2M4Y2Y0YWEzN2VjZDhiZWRhN2FhNWMwMDNkYTkzYTlmNzQ",
+  "commit": {
+    "author": {
+      "name": "Christian Brauner",
+      "email": "brauner@kernel.org",
+      "date": "2026-05-29T08:43:40Z"
+    },
+    "committer": {
+      "name": "Christian Brauner",
+      "email": "brauner@kernel.org",
+      "date": "2026-06-03T07:09:50Z"
+    },
+    "message": "ext4: convert extents KUnit test to sget_fc()\n\nThe extents KUnit test uses sget() to get an initialized superblock for\nits fake file_system_type. sget() predates fs_context and we want to\nretire it. Switch this caller over to sget_fc().\n\nAdd a no-op ext_init_fs_context() so fs_context_for_mount() has\nsomething to call on the fake fs_type. ext_set() now takes a struct\nfs_context * (still a no-op). extents_kunit_init() allocates the fc,\nhands it to sget_fc() and drops the fc reference once the sb is\npublished. sget_fc() does not retain a pointer to it.\n\nNo functional change for the test.\n\nLink: https://patch.msgid.link/20260529-work-sget-v2-1-57bbe08604e4@kernel.org\nReviewed-by: Jan Kara <jack@suse.cz>\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>",
+    "tree": {
+      "sha": "44d2bd6a7d2faa6fa77cdc3fa5951d695f4f12d8",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/44d2bd6a7d2faa6fa77cdc3fa5951d695f4f12d8"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQRAhzRXHqcMeLMyaSiRxhvAZXjcogUCah/TPgAKCRCRxhvAZXjc\nojfJAP9PpqVmCtupCqbv5ixhXIWAgpGRn6t4M+cUWio/fM7o5AEAsDJPT8NWtgq3\n7gnhfVG+wvZEergKj6X/jcejBn3lfAE=\n=VkmG\n-----END PGP SIGNATURE-----",
+      "payload": "tree 44d2bd6a7d2faa6fa77cdc3fa5951d695f4f12d8\nparent 254f49634ee16a731174d2ae34bc50bd5f45e731\nauthor Christian Brauner <brauner@kernel.org> 1780044220 +0200\ncommitter Christian Brauner <brauner@kernel.org> 1780470590 +0200\n\next4: convert extents KUnit test to sget_fc()\n\nThe extents KUnit test uses sget() to get an initialized superblock for\nits fake file_system_type. sget() predates fs_context and we want to\nretire it. Switch this caller over to sget_fc().\n\nAdd a no-op ext_init_fs_context() so fs_context_for_mount() has\nsomething to call on the fake fs_type. ext_set() now takes a struct\nfs_context * (still a no-op). extents_kunit_init() allocates the fc,\nhands it to sget_fc() and drops the fc reference once the sb is\npublished. sget_fc() does not retain a pointer to it.\n\nNo functional change for the test.\n\nLink: https://patch.msgid.link/20260529-work-sget-v2-1-57bbe08604e4@kernel.org\nReviewed-by: Jan Kara <jack@suse.cz>\nSigned-off-by: Christian Brauner (Amutable) <brauner@kernel.org>\n",
+      "verified_at": "2026-06-08T07:48:18Z"
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+  "html_url": "https://github.com/gregkh/linux/commit/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74/comments",
+  "author": {
+    "login": "brauner",
+    "id": 7353573,
+    "node_id": "MDQ6VXNlcjczNTM1NzM=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7353573?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/brauner",
+    "html_url": "https://github.com/brauner",
+    "followers_url": "https://api.github.com/users/brauner/followers",
+    "following_url": "https://api.github.com/users/brauner/following{/other_user}",
+    "gists_url": "https://api.github.com/users/brauner/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/brauner/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/brauner/subscriptions",
+    "organizations_url": "https://api.github.com/users/brauner/orgs",
+    "repos_url": "https://api.github.com/users/brauner/repos",
+    "events_url": "https://api.github.com/users/brauner/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/brauner/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "brauner",
+    "id": 7353573,
+    "node_id": "MDQ6VXNlcjczNTM1NzM=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7353573?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/brauner",
+    "html_url": "https://github.com/brauner",
+    "followers_url": "https://api.github.com/users/brauner/followers",
+    "following_url": "https://api.github.com/users/brauner/following{/other_user}",
+    "gists_url": "https://api.github.com/users/brauner/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/brauner/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/brauner/subscriptions",
+    "organizations_url": "https://api.github.com/users/brauner/orgs",
+    "repos_url": "https://api.github.com/users/brauner/repos",
+    "events_url": "https://api.github.com/users/brauner/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/brauner/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "254f49634ee16a731174d2ae34bc50bd5f45e731",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/254f49634ee16a731174d2ae34bc50bd5f45e731",
+      "html_url": "https://github.com/gregkh/linux/commit/254f49634ee16a731174d2ae34bc50bd5f45e731"
+    }
+  ],
+  "stats": {
+    "total": 22,
+    "additions": 18,
+    "deletions": 4
+  },
+  "files": [
+    {
+      "sha": "bd7795a82607d1b68e10cec393f95c6eb88d1146",
+      "filename": "fs/ext4/extents-test.c",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 4,
+      "changes": 22,
+      "blob_url": "https://github.com/gregkh/linux/blob/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74/fs%2Fext4%2Fextents-test.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74/fs%2Fext4%2Fextents-test.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fextents-test.c?ref=badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+      "patch": "@@ -37,6 +37,7 @@\n \n #include <kunit/test.h>\n #include <kunit/static_stub.h>\n+#include <linux/fs_context.h>\n #include <linux/gfp_types.h>\n #include <linux/stddef.h>\n \n@@ -130,14 +131,20 @@ static void ext_kill_sb(struct super_block *sb)\n \tgeneric_shutdown_super(sb);\n }\n \n-static int ext_set(struct super_block *sb, void *data)\n+static int ext_init_fs_context(struct fs_context *fc)\n+{\n+\treturn 0;\n+}\n+\n+static int ext_set(struct super_block *sb, struct fs_context *fc)\n {\n \treturn 0;\n }\n \n static struct file_system_type ext_fs_type = {\n-\t.name = \"extents test\",\n-\t.kill_sb = ext_kill_sb,\n+\t.name\t\t = \"extents test\",\n+\t.init_fs_context = ext_init_fs_context,\n+\t.kill_sb\t = ext_kill_sb,\n };\n \n static void extents_kunit_exit(struct kunit *test)\n@@ -223,6 +230,7 @@ static int extents_kunit_init(struct kunit *test)\n \tstruct ext4_inode_info *ei;\n \tstruct inode *inode;\n \tstruct super_block *sb;\n+\tstruct fs_context *fc;\n \tstruct ext4_sb_info *sbi = NULL;\n \tstruct kunit_ext_test_param *param =\n \t\t(struct kunit_ext_test_param *)(test->param_value);\n@@ -232,7 +240,13 @@ static int extents_kunit_init(struct kunit *test)\n \tif (sbi == NULL)\n \t\treturn -ENOMEM;\n \n-\tsb = sget(&ext_fs_type, NULL, ext_set, 0, NULL);\n+\tfc = fs_context_for_mount(&ext_fs_type, 0);\n+\tif (IS_ERR(fc)) {\n+\t\tkfree(sbi);\n+\t\treturn PTR_ERR(fc);\n+\t}\n+\tsb = sget_fc(fc, NULL, ext_set);\n+\tput_fs_context(fc);\n \tif (IS_ERR(sb)) {\n \t\tkfree(sbi);\n \t\treturn PTR_ERR(sb);"
+    }
+  ]
+}

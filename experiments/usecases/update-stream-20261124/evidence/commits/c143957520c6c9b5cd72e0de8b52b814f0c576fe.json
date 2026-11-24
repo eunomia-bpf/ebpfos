@@ -1,0 +1,101 @@
+{
+  "sha": "c143957520c6c9b5cd72e0de8b52b814f0c576fe",
+  "node_id": "C_kwDOCzVlWdoAKGMxNDM5NTc1MjBjNmM5YjVjZDcyZTBkZThiNTJiODE0ZjBjNTc2ZmU",
+  "commit": {
+    "author": {
+      "name": "Yun Zhou",
+      "email": "yun.zhou@windriver.com",
+      "date": "2026-06-08T15:25:21Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-10T14:53:50Z"
+    },
+    "message": "ext4: validate donor file superblock early in EXT4_IOC_MOVE_EXT\n\nReject the EXT4_IOC_MOVE_EXT ioctl early if the donor file does not\nbelong to the same superblock as the original file.  Currently, this\nvalidation is performed inside ext4_move_extents() by\nmext_check_validity(), but only after lock_two_nondirectories() has\nalready acquired the inode locks.  When the donor fd refers to a file\non a different filesystem (e.g., overlayfs), this late validation\ncreates a circular lock dependency:\n\n  CPU0 (overlayfs write)            CPU1 (ext4 ioctl)\n  ----                              ----\n  inode_lock(ovl_inode)\n                                    mnt_want_write_file(filp)\n                                      sb_start_write(ext4_sb)   [sb_writers]\n    backing_file_write_iter()\n      vfs_iter_write(real_file)\n        file_start_write(real_file)\n          sb_start_write(ext4_sb)   [blocked by freeze]\n                                    lock_two_nondirectories()\n                                      inode_lock(ovl_inode)     [blocked]\n\nWith a concurrent freeze operation holding sb_writers write side, this\nforms a deadlock cycle: CPU0 waits for freeze to complete, freeze waits\nfor CPU1's sb_writers reader to exit, CPU1 waits for CPU0's inode lock.\n\nSince EXT4_IOC_MOVE_EXT exchanges physical extents between two files,\nit fundamentally requires both files to reside on the same ext4\nfilesystem.  Moving the superblock check before any lock acquisition\nis both semantically correct and eliminates the circular dependency\nby ensuring that cross-filesystem donor fds are rejected before\nsb_writers or inode locks are taken.\n\nFixes: fcf6b1b729bc (\"ext4: refactor ext4_move_extents code base\")\nReported-by: syzbot+ad6118a7584b607c67f2@syzkaller.appspotmail.com\nCloses: https://syzkaller.appspot.com/bug?extid=ad6118a7584b607c67f2\nSigned-off-by: Yun Zhou <yun.zhou@windriver.com>\nReviewed-by: Jan Kara <jack@suse.cz>\nReviewed-by: Andreas Dilger <adilger@dilger.ca>\nLink: https://patch.msgid.link/20260608152521.1292656-1-yun.zhou@windriver.com\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "b3fff1c3a2ee8bc086a2d5790562db6046b2e51f",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/b3fff1c3a2ee8bc086a2d5790562db6046b2e51f"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/c143957520c6c9b5cd72e0de8b52b814f0c576fe",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/c143957520c6c9b5cd72e0de8b52b814f0c576fe",
+  "html_url": "https://github.com/gregkh/linux/commit/c143957520c6c9b5cd72e0de8b52b814f0c576fe",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/c143957520c6c9b5cd72e0de8b52b814f0c576fe/comments",
+  "author": {
+    "login": "zhouyun1306",
+    "id": 57512543,
+    "node_id": "MDQ6VXNlcjU3NTEyNTQz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57512543?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zhouyun1306",
+    "html_url": "https://github.com/zhouyun1306",
+    "followers_url": "https://api.github.com/users/zhouyun1306/followers",
+    "following_url": "https://api.github.com/users/zhouyun1306/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zhouyun1306/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zhouyun1306/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zhouyun1306/subscriptions",
+    "organizations_url": "https://api.github.com/users/zhouyun1306/orgs",
+    "repos_url": "https://api.github.com/users/zhouyun1306/repos",
+    "events_url": "https://api.github.com/users/zhouyun1306/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zhouyun1306/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+      "html_url": "https://github.com/gregkh/linux/commit/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d"
+    }
+  ],
+  "stats": {
+    "total": 3,
+    "additions": 3,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "c8387e6a2c6e90d200f36cee9468ae26d93a2c09",
+      "filename": "fs/ext4/ioctl.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/gregkh/linux/blob/c143957520c6c9b5cd72e0de8b52b814f0c576fe/fs%2Fext4%2Fioctl.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/c143957520c6c9b5cd72e0de8b52b814f0c576fe/fs%2Fext4%2Fioctl.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fioctl.c?ref=c143957520c6c9b5cd72e0de8b52b814f0c576fe",
+      "patch": "@@ -1656,6 +1656,9 @@ static long __ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)\n \t\tif (!(fd_file(donor)->f_mode & FMODE_WRITE))\n \t\t\treturn -EBADF;\n \n+\t\tif (file_inode(filp)->i_sb != file_inode(fd_file(donor))->i_sb)\n+\t\t\treturn -EXDEV;\n+\n \t\terr = mnt_want_write_file(filp);\n \t\tif (err)\n \t\t\treturn err;"
+    }
+  ]
+}

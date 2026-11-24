@@ -1,0 +1,113 @@
+{
+  "sha": "d06df6e447a8510f86db44b2522d5375362a9499",
+  "node_id": "C_kwDOCzVlWdoAKGQwNmRmNmU0NDdhODUxMGY4NmRiNDRiMjUyMmQ1Mzc1MzYyYTk0OTk",
+  "commit": {
+    "author": {
+      "name": "Li Chen",
+      "email": "me@linux.beauty",
+      "date": "2026-05-13T08:58:17Z"
+    },
+    "committer": {
+      "name": "Greg Kroah-Hartman",
+      "email": "gregkh@linuxfoundation.org",
+      "date": "2026-07-24T14:19:30Z"
+    },
+    "message": "ext4: fix fast commit wait/wake bit mapping on 64-bit\n\n[ Upstream commit 8b3bc93fee6771775243665a0cf31857d6659775 ]\n\nOn 64-bit, ext4 dynamic inode states live in the upper half of i_flags,\nand ext4_test_inode_state() applies the corresponding +32 offset.\n\nThe fast-commit wait and wake paths open-coded the wait key with the raw\nEXT4_STATE_* value. Add small helpers for the state wait word and bit,\nand use them for the FC_COMMITTING and FC_FLUSHING_DATA waits so the wait\nkey follows the same mapping as the state helpers.\n\nFixes: 857d32f26181 (\"ext4: rework fast commit commit path\")\nReported-by: Sashiko AI review <sashiko-bot@kernel.org>\nSigned-off-by: Li Chen <chenl311@chinatelecom.cn>\nReviewed-by: Baokun Li <libaokun@linux.alibaba.com>\nReviewed-by: Zhang Yi <yi.zhang@huawei.com>\nReviewed-by: Jan Kara <jack@suse.cz>\nLink: https://patch.msgid.link/20260513085818.552432-1-me@linux.beauty\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>\nSigned-off-by: Sasha Levin <sashal@kernel.org>",
+    "tree": {
+      "sha": "79eb6189d1216e638451be3883ae1369c981034f",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/79eb6189d1216e638451be3883ae1369c981034f"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/d06df6e447a8510f86db44b2522d5375362a9499",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/d06df6e447a8510f86db44b2522d5375362a9499",
+  "html_url": "https://github.com/gregkh/linux/commit/d06df6e447a8510f86db44b2522d5375362a9499",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/d06df6e447a8510f86db44b2522d5375362a9499/comments",
+  "author": {
+    "login": "FirstLoveLife",
+    "id": 37442588,
+    "node_id": "MDQ6VXNlcjM3NDQyNTg4",
+    "avatar_url": "https://avatars.githubusercontent.com/u/37442588?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/FirstLoveLife",
+    "html_url": "https://github.com/FirstLoveLife",
+    "followers_url": "https://api.github.com/users/FirstLoveLife/followers",
+    "following_url": "https://api.github.com/users/FirstLoveLife/following{/other_user}",
+    "gists_url": "https://api.github.com/users/FirstLoveLife/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/FirstLoveLife/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/FirstLoveLife/subscriptions",
+    "organizations_url": "https://api.github.com/users/FirstLoveLife/orgs",
+    "repos_url": "https://api.github.com/users/FirstLoveLife/repos",
+    "events_url": "https://api.github.com/users/FirstLoveLife/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/FirstLoveLife/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "gregkh",
+    "id": 14953,
+    "node_id": "MDQ6VXNlcjE0OTUz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/14953?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/gregkh",
+    "html_url": "https://github.com/gregkh",
+    "followers_url": "https://api.github.com/users/gregkh/followers",
+    "following_url": "https://api.github.com/users/gregkh/following{/other_user}",
+    "gists_url": "https://api.github.com/users/gregkh/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/gregkh/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/gregkh/subscriptions",
+    "organizations_url": "https://api.github.com/users/gregkh/orgs",
+    "repos_url": "https://api.github.com/users/gregkh/repos",
+    "events_url": "https://api.github.com/users/gregkh/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/gregkh/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0cfc9b30ebe6a650a1b98d1bc9c633115ed63dac",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/0cfc9b30ebe6a650a1b98d1bc9c633115ed63dac",
+      "html_url": "https://github.com/gregkh/linux/commit/0cfc9b30ebe6a650a1b98d1bc9c633115ed63dac"
+    }
+  ],
+  "stats": {
+    "total": 70,
+    "additions": 38,
+    "deletions": 32
+  },
+  "files": [
+    {
+      "sha": "6569d1d575a01a682d5a54d4116c1f5b75327631",
+      "filename": "fs/ext4/ext4.h",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 0,
+      "changes": 20,
+      "blob_url": "https://github.com/gregkh/linux/blob/d06df6e447a8510f86db44b2522d5375362a9499/fs%2Fext4%2Fext4.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/d06df6e447a8510f86db44b2522d5375362a9499/fs%2Fext4%2Fext4.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fext4.h?ref=d06df6e447a8510f86db44b2522d5375362a9499",
+      "patch": "@@ -2000,6 +2000,8 @@ EXT4_INODE_BIT_FNS(flag, flags, 0)\n static inline int ext4_test_inode_state(struct inode *inode, int bit);\n static inline void ext4_set_inode_state(struct inode *inode, int bit);\n static inline void ext4_clear_inode_state(struct inode *inode, int bit);\n+static inline unsigned long *ext4_inode_state_wait_word(struct inode *inode);\n+static inline int ext4_inode_state_wait_bit(int bit);\n #if (BITS_PER_LONG < 64)\n EXT4_INODE_BIT_FNS(state, state_flags, 0)\n \n@@ -2015,6 +2017,24 @@ static inline void ext4_clear_state_flags(struct ext4_inode_info *ei)\n \t/* We depend on the fact that callers will set i_flags */\n }\n #endif\n+\n+static inline unsigned long *ext4_inode_state_wait_word(struct inode *inode)\n+{\n+#if (BITS_PER_LONG < 64)\n+\treturn &EXT4_I(inode)->i_state_flags;\n+#else\n+\treturn &EXT4_I(inode)->i_flags;\n+#endif\n+}\n+\n+static inline int ext4_inode_state_wait_bit(int bit)\n+{\n+#if (BITS_PER_LONG < 64)\n+\treturn bit;\n+#else\n+\treturn bit + 32;\n+#endif\n+}\n #else\n /* Assume that user mode programs are passing in an ext4fs superblock, not\n  * a kernel struct super_block.  This will allow us to call the feature-test"
+    },
+    {
+      "sha": "1775bce9649a938922be664a2285146c97259c9f",
+      "filename": "fs/ext4/fast_commit.c",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 32,
+      "changes": 50,
+      "blob_url": "https://github.com/gregkh/linux/blob/d06df6e447a8510f86db44b2522d5375362a9499/fs%2Fext4%2Ffast_commit.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/d06df6e447a8510f86db44b2522d5375362a9499/fs%2Fext4%2Ffast_commit.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Ffast_commit.c?ref=d06df6e447a8510f86db44b2522d5375362a9499",
+      "patch": "@@ -239,6 +239,8 @@ void ext4_fc_del(struct inode *inode)\n \tstruct ext4_inode_info *ei = EXT4_I(inode);\n \tstruct ext4_fc_dentry_update *fc_dentry;\n \twait_queue_head_t *wq;\n+\tunsigned long *wait_word = ext4_inode_state_wait_word(inode);\n+\tint wait_bit = ext4_inode_state_wait_bit(EXT4_STATE_FC_FLUSHING_DATA);\n \tint alloc_ctx;\n \n \tif (ext4_fc_disabled(inode->i_sb))\n@@ -268,17 +270,9 @@ void ext4_fc_del(struct inode *inode)\n \tWARN_ON(ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING)\n \t\t&& !ext4_test_mount_flag(inode->i_sb, EXT4_MF_FC_INELIGIBLE));\n \twhile (ext4_test_inode_state(inode, EXT4_STATE_FC_FLUSHING_DATA)) {\n-#if (BITS_PER_LONG < 64)\n-\t\tDEFINE_WAIT_BIT(wait, &ei->i_state_flags,\n-\t\t\t\tEXT4_STATE_FC_FLUSHING_DATA);\n-\t\twq = bit_waitqueue(&ei->i_state_flags,\n-\t\t\t\t   EXT4_STATE_FC_FLUSHING_DATA);\n-#else\n-\t\tDEFINE_WAIT_BIT(wait, &ei->i_flags,\n-\t\t\t\tEXT4_STATE_FC_FLUSHING_DATA);\n-\t\twq = bit_waitqueue(&ei->i_flags,\n-\t\t\t\t   EXT4_STATE_FC_FLUSHING_DATA);\n-#endif\n+\t\tDEFINE_WAIT_BIT(wait, wait_word, wait_bit);\n+\n+\t\twq = bit_waitqueue(wait_word, wait_bit);\n \t\tprepare_to_wait(wq, &wait.wq_entry, TASK_UNINTERRUPTIBLE);\n \t\tif (ext4_test_inode_state(inode, EXT4_STATE_FC_FLUSHING_DATA)) {\n \t\t\text4_fc_unlock(inode->i_sb, alloc_ctx);\n@@ -542,6 +536,8 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)\n {\n \tstruct ext4_inode_info *ei = EXT4_I(inode);\n \twait_queue_head_t *wq;\n+\tunsigned long *wait_word = ext4_inode_state_wait_word(inode);\n+\tint wait_bit = ext4_inode_state_wait_bit(EXT4_STATE_FC_COMMITTING);\n \tint ret;\n \n \tif (S_ISDIR(inode->i_mode))\n@@ -564,17 +560,9 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)\n \tlockdep_assert_not_held(&ei->i_data_sem);\n \n \twhile (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING)) {\n-#if (BITS_PER_LONG < 64)\n-\t\tDEFINE_WAIT_BIT(wait, &ei->i_state_flags,\n-\t\t\t\tEXT4_STATE_FC_COMMITTING);\n-\t\twq = bit_waitqueue(&ei->i_state_flags,\n-\t\t\t\t   EXT4_STATE_FC_COMMITTING);\n-#else\n-\t\tDEFINE_WAIT_BIT(wait, &ei->i_flags,\n-\t\t\t\tEXT4_STATE_FC_COMMITTING);\n-\t\twq = bit_waitqueue(&ei->i_flags,\n-\t\t\t\t   EXT4_STATE_FC_COMMITTING);\n-#endif\n+\t\tDEFINE_WAIT_BIT(wait, wait_word, wait_bit);\n+\n+\t\twq = bit_waitqueue(wait_word, wait_bit);\n \t\tprepare_to_wait(wq, &wait.wq_entry, TASK_UNINTERRUPTIBLE);\n \t\tif (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING))\n \t\t\tschedule();\n@@ -1034,6 +1022,8 @@ static int ext4_fc_perform_commit(journal_t *journal)\n \tint ret = 0;\n \tu32 crc = 0;\n \tint alloc_ctx;\n+\tint flushing_wait_bit =\n+\t\text4_inode_state_wait_bit(EXT4_STATE_FC_FLUSHING_DATA);\n \n \t/*\n \t * Step 1: Mark all inodes on s_fc_q[MAIN] with\n@@ -1059,11 +1049,8 @@ static int ext4_fc_perform_commit(journal_t *journal)\n \tlist_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {\n \t\text4_clear_inode_state(&iter->vfs_inode,\n \t\t\t\t       EXT4_STATE_FC_FLUSHING_DATA);\n-#if (BITS_PER_LONG < 64)\n-\t\twake_up_bit(&iter->i_state_flags, EXT4_STATE_FC_FLUSHING_DATA);\n-#else\n-\t\twake_up_bit(&iter->i_flags, EXT4_STATE_FC_FLUSHING_DATA);\n-#endif\n+\t\twake_up_bit(ext4_inode_state_wait_word(&iter->vfs_inode),\n+\t\t\t    flushing_wait_bit);\n \t}\n \n \t/*\n@@ -1279,6 +1266,8 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)\n \tstruct ext4_inode_info *ei;\n \tstruct ext4_fc_dentry_update *fc_dentry;\n \tint alloc_ctx;\n+\tint committing_wait_bit =\n+\t\text4_inode_state_wait_bit(EXT4_STATE_FC_COMMITTING);\n \n \tif (full && sbi->s_fc_bh)\n \t\tsbi->s_fc_bh = NULL;\n@@ -1315,11 +1304,8 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)\n \t\t * barrier in prepare_to_wait() in ext4_fc_track_inode().\n \t\t */\n \t\tsmp_mb();\n-#if (BITS_PER_LONG < 64)\n-\t\twake_up_bit(&ei->i_state_flags, EXT4_STATE_FC_COMMITTING);\n-#else\n-\t\twake_up_bit(&ei->i_flags, EXT4_STATE_FC_COMMITTING);\n-#endif\n+\t\twake_up_bit(ext4_inode_state_wait_word(&ei->vfs_inode),\n+\t\t\t    committing_wait_bit);\n \t}\n \n \twhile (!list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN])) {"
+    }
+  ]
+}

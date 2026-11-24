@@ -1,0 +1,101 @@
+{
+  "sha": "d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+  "node_id": "C_kwDOCzVlWdoAKGQ5OTc0OGVmMTY5NWNlMTdlYWY1MWM2NGI3YTA2OTUyZmE3Y2RkYWI",
+  "commit": {
+    "author": {
+      "name": "Zhang Yi",
+      "email": "yi.zhang@huawei.com",
+      "date": "2026-04-24T10:42:01Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-01T12:25:38Z"
+    },
+    "message": "ext4: fix LOGFLUSH shutdown ordering to allow ordered-mode data writeback\n\nIn EXT4_GOING_FLAGS_LOGFLUSH mode, the EXT4_FLAGS_SHUTDOWN flag was set\nbefore calling ext4_force_commit().  This caused ordered-mode data\nwriteback (triggered by journal commit) to fail with -EIO, since\next4_do_writepages() checks for the shutdown flag.  The journal would\nthen be aborted prematurely before the commit could succeed.\n\nFix this by calling ext4_force_commit() first, then setting the\nshutdown flag, so that pending data can be written back correctly.\n\nNote that moving ext4_force_commit() before setting the shutdown flag\ncreates a small window in which new writes may occur and generate new\njournal transactions.  When the journal is subsequently aborted, the\nnew transactions will not be able to write to disk.  This is intentional\nbecause LOGFLUSH's semantics are to flush pre-existing journal entries\nbefore shutdown, not to guarantee atomicity for writes that race with\nthe ioctl.\n\nFixes: 783d94854499 (\"ext4: add EXT4_IOC_GOINGDOWN ioctl\")\nSigned-off-by: Zhang Yi <yi.zhang@huawei.com>\nReviewed-by: Baokun Li <libaokun@linux.alibaba.com>\nReviewed-by: Jan Kara <jack@suse.cz>\nLink: https://patch.msgid.link/20260424104201.1930823-1-yi.zhang@huaweicloud.com\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "c34fac8989e12b8b872b5f6dd0560fcf87f235d0",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/c34fac8989e12b8b872b5f6dd0560fcf87f235d0"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+  "html_url": "https://github.com/gregkh/linux/commit/d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/d99748ef1695ce17eaf51c64b7a06952fa7cddab/comments",
+  "author": {
+    "login": "zhangyi089",
+    "id": 35446410,
+    "node_id": "MDQ6VXNlcjM1NDQ2NDEw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/35446410?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zhangyi089",
+    "html_url": "https://github.com/zhangyi089",
+    "followers_url": "https://api.github.com/users/zhangyi089/followers",
+    "following_url": "https://api.github.com/users/zhangyi089/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zhangyi089/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zhangyi089/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zhangyi089/subscriptions",
+    "organizations_url": "https://api.github.com/users/zhangyi089/orgs",
+    "repos_url": "https://api.github.com/users/zhangyi089/repos",
+    "events_url": "https://api.github.com/users/zhangyi089/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zhangyi089/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+      "html_url": "https://github.com/gregkh/linux/commit/4bdba812279bb1fd64450cf575f58f3546aa7e9e"
+    }
+  ],
+  "stats": {
+    "total": 12,
+    "additions": 9,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "110e3fb194ec6bb6ef4c0038e0eb5750f7427d52",
+      "filename": "fs/ext4/ioctl.c",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 3,
+      "changes": 12,
+      "blob_url": "https://github.com/gregkh/linux/blob/d99748ef1695ce17eaf51c64b7a06952fa7cddab/fs%2Fext4%2Fioctl.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/d99748ef1695ce17eaf51c64b7a06952fa7cddab/fs%2Fext4%2Fioctl.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fioctl.c?ref=d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+      "patch": "@@ -830,11 +830,17 @@ int ext4_force_shutdown(struct super_block *sb, u32 flags)\n \t\tbdev_thaw(sb->s_bdev);\n \t\tbreak;\n \tcase EXT4_GOING_FLAGS_LOGFLUSH:\n+\t\t/*\n+\t\t * Call ext4_force_commit() before setting EXT4_FLAGS_SHUTDOWN.\n+\t\t * This is because in data=ordered mode, journal commit\n+\t\t * triggers data writeback which fails if shutdown is already\n+\t\t * set, causing the journal to be aborted prematurely before\n+\t\t * the commit succeeds.\n+\t\t */\n+\t\t(void) ext4_force_commit(sb);\n \t\tset_bit(EXT4_FLAGS_SHUTDOWN, &sbi->s_ext4_flags);\n-\t\tif (sbi->s_journal && !is_journal_aborted(sbi->s_journal)) {\n-\t\t\t(void) ext4_force_commit(sb);\n+\t\tif (sbi->s_journal && !is_journal_aborted(sbi->s_journal))\n \t\t\tjbd2_journal_abort(sbi->s_journal, -ESHUTDOWN);\n-\t\t}\n \t\tbreak;\n \tcase EXT4_GOING_FLAGS_NOLOGFLUSH:\n \t\tset_bit(EXT4_FLAGS_SHUTDOWN, &sbi->s_ext4_flags);"
+    }
+  ]
+}

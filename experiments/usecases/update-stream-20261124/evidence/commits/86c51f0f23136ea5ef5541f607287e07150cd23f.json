@@ -1,0 +1,81 @@
+{
+  "sha": "86c51f0f23136ea5ef5541f607287e07150cd23f",
+  "node_id": "C_kwDOCzVlWdoAKDg2YzUxZjBmMjMxMzZlYTVlZjU1NDFmNjA3Mjg3ZTA3MTUwY2QyM2Y",
+  "commit": {
+    "author": {
+      "name": "Paolo Abeni",
+      "email": "pabeni@redhat.com",
+      "date": "2026-06-11T16:36:48Z"
+    },
+    "committer": {
+      "name": "Jakub Kicinski",
+      "email": "kuba@kernel.org",
+      "date": "2026-06-12T23:38:32Z"
+    },
+    "message": "virtio_net: do not allow tunnel csum offload for non GSO packets\n\nFiona reports broken connectivity for virtio net setup using UDP tunnel\ninside the guest and NIC with not UDP tunnel TSO support in the host.\n\nCurrently the virtio_net driver exposes csum offload for UDP-tunneled,\nTCP non GSO packets. Such packet reach the host as CSUM_PARTIAL ones\nwith the 'encapsulation' flag cleared, as the virtio specification do\nnot support this specific kind of offload.\n\nHW NICs with UDP tunnel TSO support - and those drivers directly\naccessing skb->csum_start/csum_offset - are still capable of computing\nthe needed csum correctly, but otherwise the packets reach the wire with\nbad csum on both the inner and outer transport header.\n\nAddress the issue explicitly disabling csum offload for UDP tunneled,\nnon GSO packets via the ndo_features_check op.\n\nFixes: 56a06bd40fab (\"virtio_net: enable gso over UDP tunnel support.\")\nReported-by: Fiona Ebner <f.ebner@proxmox.com>\nCloses: https://bugzilla.proxmox.com/show_bug.cgi?id=7627\nTested-by: Fiona Ebner <f.ebner@proxmox.com>\nTested-by: Gabriel Goller <g.goller@proxmox.com>\nAcked-by: Michael S. Tsirkin <mst@redhat.com>\nSigned-off-by: Paolo Abeni <pabeni@redhat.com>\nReviewed-by: Gabriel Goller <g.goller@proxmox.com>\nTested-by: Gabriel Goller <g.goller@proxmox.com>\nLink: https://patch.msgid.link/6c3b6c47fb05c100f384630dc48f3975cf37b67a.1781195144.git.pabeni@redhat.com\nSigned-off-by: Jakub Kicinski <kuba@kernel.org>",
+    "tree": {
+      "sha": "7e6583ab53badc4e53e98b550c98591bbbdddf51",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/7e6583ab53badc4e53e98b550c98591bbbdddf51"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/86c51f0f23136ea5ef5541f607287e07150cd23f",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/86c51f0f23136ea5ef5541f607287e07150cd23f",
+  "html_url": "https://github.com/gregkh/linux/commit/86c51f0f23136ea5ef5541f607287e07150cd23f",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/86c51f0f23136ea5ef5541f607287e07150cd23f/comments",
+  "author": null,
+  "committer": {
+    "login": "kuba-moo",
+    "id": 6732289,
+    "node_id": "MDQ6VXNlcjY3MzIyODk=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/6732289?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/kuba-moo",
+    "html_url": "https://github.com/kuba-moo",
+    "followers_url": "https://api.github.com/users/kuba-moo/followers",
+    "following_url": "https://api.github.com/users/kuba-moo/following{/other_user}",
+    "gists_url": "https://api.github.com/users/kuba-moo/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/kuba-moo/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/kuba-moo/subscriptions",
+    "organizations_url": "https://api.github.com/users/kuba-moo/orgs",
+    "repos_url": "https://api.github.com/users/kuba-moo/repos",
+    "events_url": "https://api.github.com/users/kuba-moo/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/kuba-moo/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "cdf19f380e46192e7084be559638aab1f6ed86a2",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/cdf19f380e46192e7084be559638aab1f6ed86a2",
+      "html_url": "https://github.com/gregkh/linux/commit/cdf19f380e46192e7084be559638aab1f6ed86a2"
+    }
+  ],
+  "stats": {
+    "total": 15,
+    "additions": 14,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "7d2eeb9b12266735d5e4cbdb25540506add6ac21",
+      "filename": "drivers/net/virtio_net.c",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1,
+      "changes": 15,
+      "blob_url": "https://github.com/gregkh/linux/blob/86c51f0f23136ea5ef5541f607287e07150cd23f/drivers%2Fnet%2Fvirtio_net.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/86c51f0f23136ea5ef5541f607287e07150cd23f/drivers%2Fnet%2Fvirtio_net.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/drivers%2Fnet%2Fvirtio_net.c?ref=86c51f0f23136ea5ef5541f607287e07150cd23f",
+      "patch": "@@ -6222,6 +6222,19 @@ static void virtnet_free_irq_moder(struct virtnet_info *vi)\n \trtnl_unlock();\n }\n \n+static netdev_features_t virtnet_features_check(struct sk_buff *skb,\n+\t\t\t\t\t\tstruct net_device *dev,\n+\t\t\t\t\t\tnetdev_features_t features)\n+{\n+\t/* Inner csum offload is only available for GSO packets. */\n+\tif (skb->encapsulation &&\n+\t    (!skb_is_gso(skb) || netif_needs_gso(skb, features)))\n+\t\treturn features & ~NETIF_F_CSUM_MASK;\n+\n+\t/* Passthru. */\n+\treturn features;\n+}\n+\n static const struct net_device_ops virtnet_netdev = {\n \t.ndo_open            = virtnet_open,\n \t.ndo_stop   \t     = virtnet_close,\n@@ -6235,7 +6248,7 @@ static const struct net_device_ops virtnet_netdev = {\n \t.ndo_bpf\t\t= virtnet_xdp,\n \t.ndo_xdp_xmit\t\t= virtnet_xdp_xmit,\n \t.ndo_xsk_wakeup         = virtnet_xsk_wakeup,\n-\t.ndo_features_check\t= passthru_features_check,\n+\t.ndo_features_check\t= virtnet_features_check,\n \t.ndo_get_phys_port_name\t= virtnet_get_phys_port_name,\n \t.ndo_set_features\t= virtnet_set_features,\n \t.ndo_tx_timeout\t\t= virtnet_tx_timeout,"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ Use pinned commits; retain the parent, full source, IR, failures and verdicts.
 """
 import argparse
 import csv
+import gzip
 from functools import partial
 import json
 from pathlib import Path
@@ -136,7 +137,10 @@ def inventory_main(argv):
                         function=name+macro['suffix'],coordinates='new macro invocation',kind='macro_generated_function',unmapped_lines=0,error=''))
     membership={}
     for path in config.get('producer_entries',[]):
-        for entry in json.loads(Path(path).read_text()):
+        source=Path(path)
+        with (gzip.open(source,'rt') if source.suffix=='.gz' else source.open()) as stream:
+            entries=json.load(stream)
+        for entry in entries:
             for name in entry.get('members',[]):
                 membership.setdefault(name,set()).add(entry.get('component_id')or entry['target'])
     fields=['commit','subject','path','component','function','coordinates','kind','unmapped_lines','error']
@@ -144,11 +148,12 @@ def inventory_main(argv):
         writer=csv.DictWriter(stream,fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
     names=sorted({(r['component'],r['path'],r['function'])for r in rows if r['function']})
     with (args.out/'component-membership.csv').open('w',newline='')as stream:
-        writer=csv.DictWriter(stream,['component','path','function','retained_ext4_component_ids','basis'],lineterminator='\n');writer.writeheader()
+        member_column=config.get('membership_column','retained_ext4_component_ids')
+        writer=csv.DictWriter(stream,['component','path','function',member_column,'basis'],lineterminator='\n');writer.writeheader()
         for component,path,name in names:
             writer.writerow(dict(component=component,path=path,function=name,
-                retained_ext4_component_ids=';'.join(sorted(membership.get(name,()))),
-                basis='exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census'if name in membership else'no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored'))
+                **{member_column:';'.join(sorted(membership.get(name,())))},
+                basis='exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census'if name in membership else config.get('missing_membership_reason','no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored')))
     features=[]
     for version in config.get('versions',[]):
         for path in config['paths']:

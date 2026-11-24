@@ -1,0 +1,101 @@
+{
+  "sha": "e6b8463b7d791f3886d7584259d6e9f06a69f12e",
+  "node_id": "C_kwDOCzVlWdoAKGU2Yjg0NjNiN2Q3OTFmMzg4NmQ3NTg0MjU5ZDZlOWYwNmE2OWYxMmU",
+  "commit": {
+    "author": {
+      "name": "Xiang Mei",
+      "email": "xmei5@asu.edu",
+      "date": "2026-06-16T04:28:37Z"
+    },
+    "committer": {
+      "name": "Greg Kroah-Hartman",
+      "email": "gregkh@linuxfoundation.org",
+      "date": "2026-07-24T14:20:18Z"
+    },
+    "message": "virtio-net: fix len check in receive_big()\n\n[ Upstream commit 9e5ad06ea826322ce8c58b4a68442a96f600c3c4 ]\n\nreceive_big() bounds the device-announced length by\n(big_packets_num_skbfrags + 1) * PAGE_SIZE.  That is still too loose:\nadd_recvbuf_big() sets sg[1] to start at offset\nsizeof(struct padded_vnet_hdr) into the first page, so the chain\nactually carries hdr_len + (PAGE_SIZE - sizeof(padded_vnet_hdr)) +\nbig_packets_num_skbfrags * PAGE_SIZE bytes -- 20 bytes less than the\ncheck allows for the common hdr_len == 12 case.\n\nA malicious virtio backend can announce a len in that gap.  page_to_skb()\nthen walks one frag past the page chain, storing a NULL page->private\ninto skb_shinfo()->frags[MAX_SKB_FRAGS], which is both an out-of-bounds\nwrite past the static frag array and a NULL frag handed up the rx path.\n\nBound len by the size add_recvbuf_big() actually advertised.\n\nFixes: 0c716703965f (\"virtio-net: fix received length check in big packets\")\nReported-by: Weiming Shi <bestswngs@gmail.com>\nSigned-off-by: Xiang Mei <xmei5@asu.edu>\nReviewed-by: Xuan Zhuo <xuanzhuo@linux.alibaba.com>\nAcked-by: Michael S. Tsirkin <mst@redhat.com>\nReviewed-by: Bui Quang Minh <minhquangbui99@gmail.com>\nLink: https://patch.msgid.link/20260616042837.2249468-1-xmei5@asu.edu\nSigned-off-by: Jakub Kicinski <kuba@kernel.org>\nSigned-off-by: Sasha Levin <sashal@kernel.org>",
+    "tree": {
+      "sha": "37819c37d672019b58ab17167ba03ba5624dc37d",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/37819c37d672019b58ab17167ba03ba5624dc37d"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/e6b8463b7d791f3886d7584259d6e9f06a69f12e",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/e6b8463b7d791f3886d7584259d6e9f06a69f12e",
+  "html_url": "https://github.com/gregkh/linux/commit/e6b8463b7d791f3886d7584259d6e9f06a69f12e",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/e6b8463b7d791f3886d7584259d6e9f06a69f12e/comments",
+  "author": {
+    "login": "n132",
+    "id": 27342439,
+    "node_id": "MDQ6VXNlcjI3MzQyNDM5",
+    "avatar_url": "https://avatars.githubusercontent.com/u/27342439?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/n132",
+    "html_url": "https://github.com/n132",
+    "followers_url": "https://api.github.com/users/n132/followers",
+    "following_url": "https://api.github.com/users/n132/following{/other_user}",
+    "gists_url": "https://api.github.com/users/n132/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/n132/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/n132/subscriptions",
+    "organizations_url": "https://api.github.com/users/n132/orgs",
+    "repos_url": "https://api.github.com/users/n132/repos",
+    "events_url": "https://api.github.com/users/n132/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/n132/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "gregkh",
+    "id": 14953,
+    "node_id": "MDQ6VXNlcjE0OTUz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/14953?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/gregkh",
+    "html_url": "https://github.com/gregkh",
+    "followers_url": "https://api.github.com/users/gregkh/followers",
+    "following_url": "https://api.github.com/users/gregkh/following{/other_user}",
+    "gists_url": "https://api.github.com/users/gregkh/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/gregkh/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/gregkh/subscriptions",
+    "organizations_url": "https://api.github.com/users/gregkh/orgs",
+    "repos_url": "https://api.github.com/users/gregkh/repos",
+    "events_url": "https://api.github.com/users/gregkh/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/gregkh/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "d654af91739a0b21c17044e8c726274cd9c48d37",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/d654af91739a0b21c17044e8c726274cd9c48d37",
+      "html_url": "https://github.com/gregkh/linux/commit/d654af91739a0b21c17044e8c726274cd9c48d37"
+    }
+  ],
+  "stats": {
+    "total": 9,
+    "additions": 6,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "26afa6341d16118885b2364fb66638e7ea88f3ed",
+      "filename": "drivers/net/virtio_net.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 3,
+      "changes": 9,
+      "blob_url": "https://github.com/gregkh/linux/blob/e6b8463b7d791f3886d7584259d6e9f06a69f12e/drivers%2Fnet%2Fvirtio_net.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/e6b8463b7d791f3886d7584259d6e9f06a69f12e/drivers%2Fnet%2Fvirtio_net.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/drivers%2Fnet%2Fvirtio_net.c?ref=e6b8463b7d791f3886d7584259d6e9f06a69f12e",
+      "patch": "@@ -1999,15 +1999,18 @@ static struct sk_buff *receive_big(struct net_device *dev,\n \t\t\t\t   struct virtnet_rq_stats *stats)\n {\n \tstruct page *page = buf;\n+\tunsigned long max_len;\n \tstruct sk_buff *skb;\n \n+\tmax_len = (vi->big_packets_num_skbfrags + 1) * PAGE_SIZE -\n+\t\t  sizeof(struct padded_vnet_hdr) + vi->hdr_len;\n+\n \t/* Make sure that len does not exceed the size allocated in\n \t * add_recvbuf_big.\n \t */\n-\tif (unlikely(len > (vi->big_packets_num_skbfrags + 1) * PAGE_SIZE)) {\n+\tif (unlikely(len > max_len)) {\n \t\tpr_debug(\"%s: rx error: len %u exceeds allocated size %lu\\n\",\n-\t\t\t dev->name, len,\n-\t\t\t (vi->big_packets_num_skbfrags + 1) * PAGE_SIZE);\n+\t\t\t dev->name, len, max_len);\n \t\tgoto err;\n \t}\n "
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "sha": "22d887e06a57261df58404c8dce50c4ef37549ed",
+  "node_id": "C_kwDOCzVlWdoAKDIyZDg4N2UwNmE1NzI2MWRmNTg0MDRjOGRjZTUwYzRlZjM3NTQ5ZWQ",
+  "commit": {
+    "author": {
+      "name": "Li Chen",
+      "email": "me@linux.beauty",
+      "date": "2026-05-15T09:18:25Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-03T14:26:36Z"
+    },
+    "message": "ext4: fast commit: avoid i_data_sem by dropping ext4_map_blocks() in snapshots\n\nCommit-time snapshots run under jbd2_journal_lock_updates(), so the work\ndone there must stay bounded.\n\nThe snapshot path still used ext4_map_blocks() to build data ranges. This\ncan take i_data_sem and pulls the mapping code into the snapshot logic.\nBuild inode data range snapshots from the extent status tree instead.\n\nThe extent status tree is a cache, not an authoritative source. If the\nneeded information is missing or unstable (e.g. delayed allocation), treat\nthe transaction as fast commit ineligible and fall back to full commit.\n\nAlso cap the number of inodes and ranges snapshotted per fast commit and\nallocate range records from a dedicated slab cache. The inode pointer\narray is allocated outside the updates-locked window.\n\nTesting: QEMU/KVM guest, virtio-pmem + dax, ext4 -O fast_commit, mounted\ndax,noatime. Ran python3 500x {4K write + fsync}, fallocate 256M, and\npython3 500x {creat + fsync(dir)} without lockdep splats or errors.\n\nSigned-off-by: Li Chen <chenl311@chinatelecom.cn>\nLink: https://patch.msgid.link/20260515091829.194810-6-me@linux.beauty\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "8f0d998867f6e0ebc2d840aaae621a0873f5c1db",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/8f0d998867f6e0ebc2d840aaae621a0873f5c1db"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/22d887e06a57261df58404c8dce50c4ef37549ed",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/22d887e06a57261df58404c8dce50c4ef37549ed",
+  "html_url": "https://github.com/gregkh/linux/commit/22d887e06a57261df58404c8dce50c4ef37549ed",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/22d887e06a57261df58404c8dce50c4ef37549ed/comments",
+  "author": {
+    "login": "FirstLoveLife",
+    "id": 37442588,
+    "node_id": "MDQ6VXNlcjM3NDQyNTg4",
+    "avatar_url": "https://avatars.githubusercontent.com/u/37442588?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/FirstLoveLife",
+    "html_url": "https://github.com/FirstLoveLife",
+    "followers_url": "https://api.github.com/users/FirstLoveLife/followers",
+    "following_url": "https://api.github.com/users/FirstLoveLife/following{/other_user}",
+    "gists_url": "https://api.github.com/users/FirstLoveLife/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/FirstLoveLife/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/FirstLoveLife/subscriptions",
+    "organizations_url": "https://api.github.com/users/FirstLoveLife/orgs",
+    "repos_url": "https://api.github.com/users/FirstLoveLife/repos",
+    "events_url": "https://api.github.com/users/FirstLoveLife/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/FirstLoveLife/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/2b9b216628fd9352f9c791701c8990d05736aa90",
+      "html_url": "https://github.com/gregkh/linux/commit/2b9b216628fd9352f9c791701c8990d05736aa90"
+    }
+  ],
+  "stats": {
+    "total": 253,
+    "additions": 179,
+    "deletions": 74
+  },
+  "files": [
+    {
+      "sha": "9e73c83b0e25f9d069671acd96cee42aab02543e",
+      "filename": "fs/ext4/fast_commit.c",
+      "status": "modified",
+      "additions": 179,
+      "deletions": 74,
+      "changes": 253,
+      "blob_url": "https://github.com/gregkh/linux/blob/22d887e06a57261df58404c8dce50c4ef37549ed/fs%2Fext4%2Ffast_commit.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/22d887e06a57261df58404c8dce50c4ef37549ed/fs%2Fext4%2Ffast_commit.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Ffast_commit.c?ref=22d887e06a57261df58404c8dce50c4ef37549ed",
+      "patch": "@@ -184,6 +184,15 @@\n \n #include <trace/events/ext4.h>\n static struct kmem_cache *ext4_fc_dentry_cachep;\n+static struct kmem_cache *ext4_fc_range_cachep;\n+\n+/*\n+ * Avoid spending unbounded time/memory snapshotting highly fragmented files\n+ * under jbd2_journal_lock_updates(). If we exceed this limit, fall back to\n+ * full commit.\n+ */\n+#define EXT4_FC_SNAPSHOT_MAX_INODES\t1024\n+#define EXT4_FC_SNAPSHOT_MAX_RANGES\t2048\n \n static void ext4_end_buffer_io_sync(struct buffer_head *bh, int uptodate)\n {\n@@ -939,7 +948,7 @@ static void ext4_fc_free_ranges(struct list_head *head)\n \n \tlist_for_each_entry_safe(range, range_n, head, list) {\n \t\tlist_del(&range->list);\n-\t\tkfree(range);\n+\t\tkmem_cache_free(ext4_fc_range_cachep, range);\n \t}\n }\n \n@@ -957,16 +966,19 @@ static void ext4_fc_free_inode_snap(struct inode *inode)\n }\n \n static int ext4_fc_snapshot_inode_data(struct inode *inode,\n-\t\t\t\t       struct list_head *ranges)\n+\t\t\t\t       struct list_head *ranges,\n+\t\t\t\t       unsigned int nr_ranges_total,\n+\t\t\t\t       unsigned int *nr_rangesp)\n {\n \tstruct ext4_inode_info *ei = EXT4_I(inode);\n+\tunsigned int nr_ranges = 0;\n \text4_lblk_t start_lblk, end_lblk, cur_lblk;\n-\tstruct ext4_map_blocks map;\n-\tint ret;\n \n \tspin_lock(&ei->i_fc_lock);\n \tif (ei->i_fc_lblk_len == 0) {\n \t\tspin_unlock(&ei->i_fc_lock);\n+\t\tif (nr_rangesp)\n+\t\t\t*nr_rangesp = 0;\n \t\treturn 0;\n \t}\n \tstart_lblk = ei->i_fc_lblk_start;\n@@ -980,61 +992,82 @@ static int ext4_fc_snapshot_inode_data(struct inode *inode,\n \t\t   (unsigned long long)inode->i_ino);\n \n \twhile (cur_lblk <= end_lblk) {\n+\t\tstruct extent_status es;\n \t\tstruct ext4_fc_range *range;\n+\t\text4_lblk_t len;\n+\t\tu64 remaining = (u64)end_lblk - cur_lblk + 1;\n \n-\t\tmap.m_lblk = cur_lblk;\n-\t\tmap.m_len = end_lblk - cur_lblk + 1;\n-\t\tret = ext4_map_blocks(NULL, inode, &map,\n-\t\t\t\t      EXT4_GET_BLOCKS_IO_SUBMIT |\n-\t\t\t\t      EXT4_EX_NOCACHE);\n-\t\tif (ret < 0)\n-\t\t\treturn -ECANCELED;\n+\t\tif (!ext4_es_lookup_extent(inode, cur_lblk, NULL, &es, NULL))\n+\t\t\treturn -EAGAIN;\n+\n+\t\tif (ext4_es_is_delayed(&es))\n+\t\t\treturn -EAGAIN;\n \n-\t\tif (map.m_len == 0) {\n+\t\tlen = es.es_len - (cur_lblk - es.es_lblk);\n+\t\tif (len > remaining)\n+\t\t\tlen = remaining;\n+\t\tif (len == 0) {\n \t\t\tcur_lblk++;\n \t\t\tcontinue;\n \t\t}\n \n-\t\trange = kmalloc(sizeof(*range), GFP_NOFS);\n+\t\tif (nr_ranges_total + nr_ranges >= EXT4_FC_SNAPSHOT_MAX_RANGES)\n+\t\t\treturn -E2BIG;\n+\n+\t\trange = kmem_cache_alloc(ext4_fc_range_cachep, GFP_NOFS);\n \t\tif (!range)\n \t\t\treturn -ENOMEM;\n+\t\tnr_ranges++;\n \n-\t\trange->lblk = map.m_lblk;\n-\t\trange->len = map.m_len;\n+\t\trange->lblk = cur_lblk;\n+\t\trange->len = len;\n \t\trange->pblk = 0;\n \t\trange->unwritten = false;\n \n-\t\tif (ret == 0) {\n+\t\tif (ext4_es_is_hole(&es)) {\n \t\t\trange->tag = EXT4_FC_TAG_DEL_RANGE;\n-\t\t} else {\n-\t\t\tunsigned int max = (map.m_flags & EXT4_MAP_UNWRITTEN) ?\n-\t\t\t\tEXT_UNWRITTEN_MAX_LEN : EXT_INIT_MAX_LEN;\n-\n-\t\t\t/* Limit the number of blocks in one extent */\n-\t\t\tmap.m_len = min(max, map.m_len);\n+\t\t} else if (ext4_es_is_written(&es) ||\n+\t\t\t   ext4_es_is_unwritten(&es)) {\n+\t\t\tunsigned int max;\n \n \t\t\trange->tag = EXT4_FC_TAG_ADD_RANGE;\n-\t\t\trange->len = map.m_len;\n-\t\t\trange->pblk = map.m_pblk;\n-\t\t\trange->unwritten = !!(map.m_flags & EXT4_MAP_UNWRITTEN);\n+\t\t\trange->pblk = ext4_es_pblock(&es) +\n+\t\t\t\t      (cur_lblk - es.es_lblk);\n+\t\t\trange->unwritten = ext4_es_is_unwritten(&es);\n+\n+\t\t\tmax = range->unwritten ? EXT_UNWRITTEN_MAX_LEN :\n+\t\t\t\t\t\t EXT_INIT_MAX_LEN;\n+\t\t\tif (range->len > max)\n+\t\t\t\trange->len = max;\n+\t\t} else {\n+\t\t\tkmem_cache_free(ext4_fc_range_cachep, range);\n+\t\t\treturn -EAGAIN;\n \t\t}\n \n \t\tINIT_LIST_HEAD(&range->list);\n \t\tlist_add_tail(&range->list, ranges);\n \n-\t\tcur_lblk += map.m_len;\n+\t\tif ((u64)range->len > (u64)end_lblk - cur_lblk)\n+\t\t\tbreak;\n+\n+\t\tcur_lblk += range->len;\n \t}\n \n+\tif (nr_rangesp)\n+\t\t*nr_rangesp = nr_ranges;\n \treturn 0;\n }\n \n-static int ext4_fc_snapshot_inode(struct inode *inode)\n+static int ext4_fc_snapshot_inode(struct inode *inode,\n+\t\t\t\t  unsigned int nr_ranges_total,\n+\t\t\t\t  unsigned int *nr_rangesp)\n {\n \tstruct ext4_inode_info *ei = EXT4_I(inode);\n \tstruct ext4_fc_inode_snap *snap;\n \tint inode_len = EXT4_GOOD_OLD_INODE_SIZE;\n \tstruct ext4_iloc iloc;\n \tLIST_HEAD(ranges);\n+\tunsigned int nr_ranges = 0;\n \tint ret;\n \tint alloc_ctx;\n \n@@ -1058,7 +1091,8 @@ static int ext4_fc_snapshot_inode(struct inode *inode)\n \tmemcpy(snap->inode_buf, (u8 *)ext4_raw_inode(&iloc), inode_len);\n \tbrelse(iloc.bh);\n \n-\tret = ext4_fc_snapshot_inode_data(inode, &ranges);\n+\tret = ext4_fc_snapshot_inode_data(inode, &ranges, nr_ranges_total,\n+\t\t\t\t\t  &nr_ranges);\n \tif (ret) {\n \t\tkfree(snap);\n \t\text4_fc_free_ranges(&ranges);\n@@ -1071,10 +1105,11 @@ static int ext4_fc_snapshot_inode(struct inode *inode)\n \tlist_splice_tail_init(&ranges, &snap->data_list);\n \text4_fc_unlock(inode->i_sb, alloc_ctx);\n \n+\tif (nr_rangesp)\n+\t\t*nr_rangesp = nr_ranges;\n \treturn 0;\n }\n \n-\n /* Flushes data of all the inodes in the commit queue. */\n static int ext4_fc_flush_data(journal_t *journal)\n {\n@@ -1153,49 +1188,32 @@ static int ext4_fc_commit_dentry_updates(journal_t *journal, u32 *crc)\n \treturn 0;\n }\n \n-static int ext4_fc_snapshot_inodes(journal_t *journal)\n+static int ext4_fc_alloc_snapshot_inodes(struct super_block *sb,\n+\t\t\t\t\t struct inode ***inodesp,\n+\t\t\t\t\t unsigned int *nr_inodesp);\n+\n+static int ext4_fc_snapshot_inodes(journal_t *journal, struct inode **inodes,\n+\t\t\t\t   unsigned int inodes_size)\n {\n \tstruct super_block *sb = journal->j_private;\n \tstruct ext4_sb_info *sbi = EXT4_SB(sb);\n \tstruct ext4_inode_info *iter;\n \tstruct ext4_fc_dentry_update *fc_dentry;\n-\tstruct inode **inodes;\n-\tunsigned int nr_inodes = 0;\n \tunsigned int i = 0;\n+\tunsigned int idx;\n+\tunsigned int nr_ranges = 0;\n \tint ret = 0;\n \tint alloc_ctx;\n \n-\talloc_ctx = ext4_fc_lock(sb);\n-\tlist_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list)\n-\t\tnr_inodes++;\n-\n-\tlist_for_each_entry(fc_dentry, &sbi->s_fc_dentry_q[FC_Q_MAIN], fcd_list) {\n-\t\tstruct ext4_inode_info *ei;\n-\n-\t\tif (fc_dentry->fcd_op != EXT4_FC_TAG_CREAT)\n-\t\t\tcontinue;\n-\t\tif (list_empty(&fc_dentry->fcd_dilist))\n-\t\t\tcontinue;\n-\n-\t\t/* See the comment in ext4_fc_commit_dentry_updates(). */\n-\t\tei = list_first_entry(&fc_dentry->fcd_dilist,\n-\t\t\t\t      struct ext4_inode_info, i_fc_dilist);\n-\t\tif (!list_empty(&ei->i_fc_list))\n-\t\t\tcontinue;\n-\n-\t\tnr_inodes++;\n-\t}\n-\text4_fc_unlock(sb, alloc_ctx);\n-\n-\tif (!nr_inodes)\n+\tif (!inodes_size)\n \t\treturn 0;\n \n-\tinodes = kvcalloc(nr_inodes, sizeof(*inodes), GFP_NOFS);\n-\tif (!inodes)\n-\t\treturn -ENOMEM;\n-\n \talloc_ctx = ext4_fc_lock(sb);\n \tlist_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {\n+\t\tif (i >= inodes_size) {\n+\t\t\tret = -E2BIG;\n+\t\t\tgoto unlock;\n+\t\t}\n \t\tinodes[i++] = &iter->vfs_inode;\n \t}\n \n@@ -1215,6 +1233,10 @@ static int ext4_fc_snapshot_inodes(journal_t *journal)\n \t\tif (!list_empty(&ei->i_fc_list))\n \t\t\tcontinue;\n \n+\t\tif (i >= inodes_size) {\n+\t\t\tret = -E2BIG;\n+\t\t\tgoto unlock;\n+\t\t}\n \t\t/*\n \t\t * Create-only inodes may only be referenced via fcd_dilist and\n \t\t * not appear on s_fc_q[MAIN]. They may hit the last iput while\n@@ -1226,15 +1248,22 @@ static int ext4_fc_snapshot_inodes(journal_t *journal)\n \t\text4_set_inode_state(inode, EXT4_STATE_FC_COMMITTING);\n \t\tinodes[i++] = inode;\n \t}\n+unlock:\n \text4_fc_unlock(sb, alloc_ctx);\n \n-\tfor (nr_inodes = 0; nr_inodes < i; nr_inodes++) {\n-\t\tret = ext4_fc_snapshot_inode(inodes[nr_inodes]);\n+\tif (ret)\n+\t\treturn ret;\n+\n+\tfor (idx = 0; idx < i; idx++) {\n+\t\tunsigned int inode_ranges = 0;\n+\n+\t\tret = ext4_fc_snapshot_inode(inodes[idx], nr_ranges,\n+\t\t\t\t\t     &inode_ranges);\n \t\tif (ret)\n \t\t\tbreak;\n+\t\tnr_ranges += inode_ranges;\n \t}\n \n-\tkvfree(inodes);\n \treturn ret;\n }\n \n@@ -1245,6 +1274,8 @@ static int ext4_fc_perform_commit(journal_t *journal)\n \tstruct ext4_inode_info *iter;\n \tstruct ext4_fc_head head;\n \tstruct inode *inode;\n+\tstruct inode **inodes;\n+\tunsigned int inodes_size;\n \tstruct blk_plug plug;\n \tint ret = 0;\n \tu32 crc = 0;\n@@ -1294,6 +1325,10 @@ static int ext4_fc_perform_commit(journal_t *journal)\n \t\treturn ret;\n \n \n+\tret = ext4_fc_alloc_snapshot_inodes(sb, &inodes, &inodes_size);\n+\tif (ret)\n+\t\treturn ret;\n+\n \t/* Step 4: Mark all inodes as being committed. */\n \tjbd2_journal_lock_updates(journal);\n \t/*\n@@ -1309,8 +1344,9 @@ static int ext4_fc_perform_commit(journal_t *journal)\n \t}\n \text4_fc_unlock(sb, alloc_ctx);\n \n-\tret = ext4_fc_snapshot_inodes(journal);\n+\tret = ext4_fc_snapshot_inodes(journal, inodes, inodes_size);\n \tjbd2_journal_unlock_updates(journal);\n+\tkvfree(inodes);\n \tif (ret)\n \t\treturn ret;\n \n@@ -1366,6 +1402,64 @@ static int ext4_fc_perform_commit(journal_t *journal)\n \treturn ret;\n }\n \n+static unsigned int ext4_fc_count_snapshot_inodes(struct super_block *sb)\n+{\n+\tstruct ext4_sb_info *sbi = EXT4_SB(sb);\n+\tstruct ext4_inode_info *iter;\n+\tstruct ext4_fc_dentry_update *fc_dentry;\n+\tunsigned int nr_inodes = 0;\n+\tint alloc_ctx;\n+\n+\talloc_ctx = ext4_fc_lock(sb);\n+\tlist_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list)\n+\t\tnr_inodes++;\n+\n+\tlist_for_each_entry(fc_dentry, &sbi->s_fc_dentry_q[FC_Q_MAIN], fcd_list) {\n+\t\tstruct ext4_inode_info *ei;\n+\n+\t\tif (fc_dentry->fcd_op != EXT4_FC_TAG_CREAT)\n+\t\t\tcontinue;\n+\t\tif (list_empty(&fc_dentry->fcd_dilist))\n+\t\t\tcontinue;\n+\n+\t\t/* See the comment in ext4_fc_commit_dentry_updates(). */\n+\t\tei = list_first_entry(&fc_dentry->fcd_dilist,\n+\t\t\t\t      struct ext4_inode_info, i_fc_dilist);\n+\t\tif (!list_empty(&ei->i_fc_list))\n+\t\t\tcontinue;\n+\n+\t\tnr_inodes++;\n+\t}\n+\text4_fc_unlock(sb, alloc_ctx);\n+\n+\treturn nr_inodes;\n+}\n+\n+static int ext4_fc_alloc_snapshot_inodes(struct super_block *sb,\n+\t\t\t\t\t struct inode ***inodesp,\n+\t\t\t\t\t unsigned int *nr_inodesp)\n+{\n+\tunsigned int nr_inodes = ext4_fc_count_snapshot_inodes(sb);\n+\tstruct inode **inodes;\n+\n+\t*inodesp = NULL;\n+\t*nr_inodesp = 0;\n+\n+\tif (!nr_inodes)\n+\t\treturn 0;\n+\n+\tif (nr_inodes > EXT4_FC_SNAPSHOT_MAX_INODES)\n+\t\treturn -E2BIG;\n+\n+\tinodes = kvcalloc(nr_inodes, sizeof(*inodes), GFP_NOFS);\n+\tif (!inodes)\n+\t\treturn -ENOMEM;\n+\n+\t*inodesp = inodes;\n+\t*nr_inodesp = nr_inodes;\n+\treturn 0;\n+}\n+\n static void ext4_fc_update_stats(struct super_block *sb, int status,\n \t\t\t\t u64 commit_time, int nblks, tid_t commit_tid)\n {\n@@ -1458,7 +1552,10 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)\n \tfc_bufs_before = (sbi->s_fc_bytes + bsize - 1) / bsize;\n \tret = ext4_fc_perform_commit(journal);\n \tif (ret < 0) {\n-\t\tstatus = EXT4_FC_STATUS_FAILED;\n+\t\tif (ret == -EAGAIN || ret == -E2BIG || ret == -ECANCELED)\n+\t\t\tstatus = EXT4_FC_STATUS_INELIGIBLE;\n+\t\telse\n+\t\t\tstatus = EXT4_FC_STATUS_FAILED;\n \t\tgoto fallback;\n \t}\n \tnblks = (sbi->s_fc_bytes + bsize - 1) / bsize - fc_bufs_before;\n@@ -1539,26 +1636,27 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)\n \n \twhile (!list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN])) {\n \t\tfc_dentry = list_first_entry(&sbi->s_fc_dentry_q[FC_Q_MAIN],\n-\t\t\t\t\t     struct ext4_fc_dentry_update,\n-\t\t\t\t\t     fcd_list);\n+\t\t\t\t\t\t struct ext4_fc_dentry_update,\n+\t\t\t\t\t\t fcd_list);\n \t\tlist_del_init(&fc_dentry->fcd_list);\n \t\tif (fc_dentry->fcd_op == EXT4_FC_TAG_CREAT &&\n-\t\t    !list_empty(&fc_dentry->fcd_dilist)) {\n+\t\t\t!list_empty(&fc_dentry->fcd_dilist)) {\n \t\t\t/* See the comment in ext4_fc_commit_dentry_updates(). */\n \t\t\tei = list_first_entry(&fc_dentry->fcd_dilist,\n-\t\t\t\t\t      struct ext4_inode_info,\n-\t\t\t\t\t      i_fc_dilist);\n+\t\t\t\t\t\t  struct ext4_inode_info,\n+\t\t\t\t\t\t  i_fc_dilist);\n \t\t\text4_fc_free_inode_snap(&ei->vfs_inode);\n \t\t\tspin_lock(&ei->i_fc_lock);\n \t\t\text4_clear_inode_state(&ei->vfs_inode,\n-\t\t\t\t\t       EXT4_STATE_FC_REQUEUE);\n+\t\t\t\t\t\t   EXT4_STATE_FC_REQUEUE);\n \t\t\text4_clear_inode_state(&ei->vfs_inode,\n-\t\t\t\t\t       EXT4_STATE_FC_COMMITTING);\n+\t\t\t\t\t\t   EXT4_STATE_FC_COMMITTING);\n \t\t\tspin_unlock(&ei->i_fc_lock);\n \t\t\t/*\n \t\t\t * Make sure clearing of EXT4_STATE_FC_COMMITTING is\n-\t\t\t * visible before we send the wakeup. Pairs with implicit\n-\t\t\t * barrier in prepare_to_wait() in ext4_fc_del().\n+\t\t\t * visible before we send the wakeup. Pairs with\n+\t\t\t * implicit barrier in prepare_to_wait() in\n+\t\t\t * ext4_fc_del().\n \t\t\t */\n \t\t\tsmp_mb();\n \t\t\text4_fc_wake_inode_state(&ei->vfs_inode,\n@@ -2538,13 +2636,20 @@ int __init ext4_fc_init_dentry_cache(void)\n \text4_fc_dentry_cachep = KMEM_CACHE(ext4_fc_dentry_update,\n \t\t\t\t\t   SLAB_RECLAIM_ACCOUNT);\n \n-\tif (ext4_fc_dentry_cachep == NULL)\n+\tif (!ext4_fc_dentry_cachep)\n \t\treturn -ENOMEM;\n \n+\text4_fc_range_cachep = KMEM_CACHE(ext4_fc_range, SLAB_RECLAIM_ACCOUNT);\n+\tif (!ext4_fc_range_cachep) {\n+\t\tkmem_cache_destroy(ext4_fc_dentry_cachep);\n+\t\treturn -ENOMEM;\n+\t}\n+\n \treturn 0;\n }\n \n void ext4_fc_destroy_dentry_cache(void)\n {\n+\tkmem_cache_destroy(ext4_fc_range_cachep);\n \tkmem_cache_destroy(ext4_fc_dentry_cachep);\n }"
+    }
+  ]
+}

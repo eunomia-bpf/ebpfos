@@ -1,0 +1,101 @@
+{
+  "sha": "4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+  "node_id": "C_kwDOCzVlWdoAKDRiZGJhODEyMjc5YmIxZmQ2NDQ1MGNmNTc1ZjU4ZjM1NDZhYTdlOWU",
+  "commit": {
+    "author": {
+      "name": "Ryota Sakamoto",
+      "email": "sakamo.ryota@gmail.com",
+      "date": "2026-01-27T14:23:23Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-01T12:25:38Z"
+    },
+    "message": "ext4: replace KUnit tests for memcmp() with KUNIT_ASSERT_MEMEQ()\n\nReplace KUnit tests for memcmp() with KUNIT_ASSERT_MEMEQ() to improve\ndebugging that prints the hex dump of the buffers when the assertion fails,\nwhereas memcmp() only returns an integer difference.\n\nSigned-off-by: Ryota Sakamoto <sakamo.ryota@gmail.com>\nLink: https://patch.msgid.link/20260127-fix-fs_ext4-memcmp-v1-1-5c269ae906b6@gmail.com\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "bbab83e120956503858d6b34f5f566f0513399ed",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/bbab83e120956503858d6b34f5f566f0513399ed"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+  "html_url": "https://github.com/gregkh/linux/commit/4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/4bdba812279bb1fd64450cf575f58f3546aa7e9e/comments",
+  "author": {
+    "login": "ryota-sakamoto",
+    "id": 18019529,
+    "node_id": "MDQ6VXNlcjE4MDE5NTI5",
+    "avatar_url": "https://avatars.githubusercontent.com/u/18019529?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/ryota-sakamoto",
+    "html_url": "https://github.com/ryota-sakamoto",
+    "followers_url": "https://api.github.com/users/ryota-sakamoto/followers",
+    "following_url": "https://api.github.com/users/ryota-sakamoto/following{/other_user}",
+    "gists_url": "https://api.github.com/users/ryota-sakamoto/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/ryota-sakamoto/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/ryota-sakamoto/subscriptions",
+    "organizations_url": "https://api.github.com/users/ryota-sakamoto/orgs",
+    "repos_url": "https://api.github.com/users/ryota-sakamoto/repos",
+    "events_url": "https://api.github.com/users/ryota-sakamoto/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/ryota-sakamoto/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5200f5f493f79f14bbdc349e402a40dfb32f23c8",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/5200f5f493f79f14bbdc349e402a40dfb32f23c8",
+      "html_url": "https://github.com/gregkh/linux/commit/5200f5f493f79f14bbdc349e402a40dfb32f23c8"
+    }
+  ],
+  "stats": {
+    "total": 9,
+    "additions": 3,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "3bd8ef087b287ba4de1fa61e6fe209b65faa34fd",
+      "filename": "fs/ext4/mballoc-test.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 6,
+      "changes": 9,
+      "blob_url": "https://github.com/gregkh/linux/blob/4bdba812279bb1fd64450cf575f58f3546aa7e9e/fs%2Fext4%2Fmballoc-test.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/4bdba812279bb1fd64450cf575f58f3546aa7e9e/fs%2Fext4%2Fmballoc-test.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fmballoc-test.c?ref=4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+      "patch": "@@ -714,8 +714,7 @@ do_test_generate_buddy(struct kunit *test, struct super_block *sb, void *bitmap,\n \text4_mb_generate_buddy_test(sb, ext4_buddy, bitmap, TEST_GOAL_GROUP,\n \t\t\t       ext4_grp);\n \n-\tKUNIT_ASSERT_EQ(test, memcmp(mbt_buddy, ext4_buddy, sb->s_blocksize),\n-\t\t\t0);\n+\tKUNIT_ASSERT_MEMEQ(test, mbt_buddy, ext4_buddy, sb->s_blocksize);\n \tmbt_validate_group_info(test, mbt_grp, ext4_grp);\n }\n \n@@ -776,8 +775,7 @@ test_mb_mark_used_range(struct kunit *test, struct ext4_buddy *e4b,\n \t\tgrp->bb_counters[i] = 0;\n \text4_mb_generate_buddy_test(sb, buddy, bitmap, 0, grp);\n \n-\tKUNIT_ASSERT_EQ(test, memcmp(buddy, e4b->bd_buddy, sb->s_blocksize),\n-\t\t\t0);\n+\tKUNIT_ASSERT_MEMEQ(test, buddy, e4b->bd_buddy, sb->s_blocksize);\n \tmbt_validate_group_info(test, grp, e4b->bd_info);\n }\n \n@@ -841,8 +839,7 @@ test_mb_free_blocks_range(struct kunit *test, struct ext4_buddy *e4b,\n \t\tgrp->bb_counters[i] = 0;\n \text4_mb_generate_buddy_test(sb, buddy, bitmap, 0, grp);\n \n-\tKUNIT_ASSERT_EQ(test, memcmp(buddy, e4b->bd_buddy, sb->s_blocksize),\n-\t\t\t0);\n+\tKUNIT_ASSERT_MEMEQ(test, buddy, e4b->bd_buddy, sb->s_blocksize);\n \tmbt_validate_group_info(test, grp, e4b->bd_info);\n \n }"
+    }
+  ]
+}

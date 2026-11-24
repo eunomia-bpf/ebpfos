@@ -1,0 +1,101 @@
+{
+  "sha": "1b7831675b4040a22f8bc9133e781cc0ebaa92a8",
+  "node_id": "C_kwDOCzVlWdoAKDFiNzgzMTY3NWI0MDQwYTIyZjhiYzkxMzNlNzgxY2MwZWJhYTkyYTg",
+  "commit": {
+    "author": {
+      "name": "Hongling Zeng",
+      "email": "zenghongling@kylinos.cn",
+      "date": "2026-06-04T07:36:47Z"
+    },
+    "committer": {
+      "name": "Greg Kroah-Hartman",
+      "email": "gregkh@linuxfoundation.org",
+      "date": "2026-07-24T14:19:44Z"
+    },
+    "message": "ext4: fix ERR_PTR(0) in ext4_mkdir()\n\n[ Upstream commit 8e1c43af7cf5091d99db38b7c8129e394d7f45b5 ]\n\nWhen mkdir succeeds, ext4_mkdir() returns ERR_PTR(0) which is incorrect.\nIt should return NULL instead for success and ERR_PTR() only with\nnegative error codes for failure.\n\nFixes: 88d5baf69082 (\"Change inode_operations.mkdir to return struct dentry *\")\nSigned-off-by: Hongling Zeng <zenghongling@kylinos.cn>\nReviewed-by: Jan Kara <jack@suse.cz>\nReviewed-by: Baokun Li <libaokun@linux.alibaba.com>\nLink: https://patch.msgid.link/20260604073647.211279-1-zenghongling@kylinos.cn\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>\nSigned-off-by: Sasha Levin <sashal@kernel.org>",
+    "tree": {
+      "sha": "6d2152d0ccac99fe297d8b385e8c9cbfbdd7a7dc",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/6d2152d0ccac99fe297d8b385e8c9cbfbdd7a7dc"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/1b7831675b4040a22f8bc9133e781cc0ebaa92a8",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/1b7831675b4040a22f8bc9133e781cc0ebaa92a8",
+  "html_url": "https://github.com/gregkh/linux/commit/1b7831675b4040a22f8bc9133e781cc0ebaa92a8",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/1b7831675b4040a22f8bc9133e781cc0ebaa92a8/comments",
+  "author": {
+    "login": "zenghongling0719",
+    "id": 119293814,
+    "node_id": "U_kgDOBxxHdg",
+    "avatar_url": "https://avatars.githubusercontent.com/u/119293814?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/zenghongling0719",
+    "html_url": "https://github.com/zenghongling0719",
+    "followers_url": "https://api.github.com/users/zenghongling0719/followers",
+    "following_url": "https://api.github.com/users/zenghongling0719/following{/other_user}",
+    "gists_url": "https://api.github.com/users/zenghongling0719/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/zenghongling0719/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/zenghongling0719/subscriptions",
+    "organizations_url": "https://api.github.com/users/zenghongling0719/orgs",
+    "repos_url": "https://api.github.com/users/zenghongling0719/repos",
+    "events_url": "https://api.github.com/users/zenghongling0719/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/zenghongling0719/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "gregkh",
+    "id": 14953,
+    "node_id": "MDQ6VXNlcjE0OTUz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/14953?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/gregkh",
+    "html_url": "https://github.com/gregkh",
+    "followers_url": "https://api.github.com/users/gregkh/followers",
+    "following_url": "https://api.github.com/users/gregkh/following{/other_user}",
+    "gists_url": "https://api.github.com/users/gregkh/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/gregkh/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/gregkh/subscriptions",
+    "organizations_url": "https://api.github.com/users/gregkh/orgs",
+    "repos_url": "https://api.github.com/users/gregkh/repos",
+    "events_url": "https://api.github.com/users/gregkh/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/gregkh/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "881c149497c99f0d65307a482d6a0c1045514c4b",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/881c149497c99f0d65307a482d6a0c1045514c4b",
+      "html_url": "https://github.com/gregkh/linux/commit/881c149497c99f0d65307a482d6a0c1045514c4b"
+    }
+  ],
+  "stats": {
+    "total": 2,
+    "additions": 1,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "8cadaeb15b2bd21e3d0fb314e873a9e7af0d2140",
+      "filename": "fs/ext4/namei.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/gregkh/linux/blob/1b7831675b4040a22f8bc9133e781cc0ebaa92a8/fs%2Fext4%2Fnamei.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/1b7831675b4040a22f8bc9133e781cc0ebaa92a8/fs%2Fext4%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fnamei.c?ref=1b7831675b4040a22f8bc9133e781cc0ebaa92a8",
+      "patch": "@@ -3054,7 +3054,7 @@ static struct dentry *ext4_mkdir(struct mnt_idmap *idmap, struct inode *dir,\n out_retry:\n \tif (err == -ENOSPC && ext4_should_retry_alloc(dir->i_sb, &retries))\n \t\tgoto retry;\n-\treturn ERR_PTR(err);\n+\treturn err ? ERR_PTR(err) : NULL;\n }\n \n /*"
+    }
+  ]
+}

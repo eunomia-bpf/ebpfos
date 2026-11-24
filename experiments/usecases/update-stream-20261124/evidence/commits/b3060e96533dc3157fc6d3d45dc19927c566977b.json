@@ -1,0 +1,113 @@
+{
+  "sha": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+  "node_id": "C_kwDOCzVlWdoAKGIzMDYwZTk2NTMzZGMzMTU3ZmM2ZDNkNDVkYzE5OTI3YzU2Njk3N2I",
+  "commit": {
+    "author": {
+      "name": "Li Chen",
+      "email": "me@linux.beauty",
+      "date": "2026-05-15T09:18:23Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-03T14:26:35Z"
+    },
+    "message": "ext4: fast commit: avoid waiting for FC_COMMITTING\n\next4_fc_track_inode() can be called while holding i_data_sem (e.g.\nfallocate). Waiting for EXT4_STATE_FC_COMMITTING in that case risks an\nABBA deadlock: i_data_sem -> wait(FC_COMMITTING) vs FC_COMMITTING ->\nwait(i_data_sem) in the commit task.\n\nNow that fast commit snapshots inode state at commit time, updates during\nlog writing do not need to block. Drop the wait and lockdep assertion in\next4_fc_track_inode(), and make ext4_fc_del() wait for FC_COMMITTING so an\ninode cannot be removed while the commit thread is still using it.\n\nWhen an inode is modified during a fast commit, mark it with\nEXT4_STATE_FC_REQUEUE so cleanup keeps it queued for the next fast commit.\nThis is needed because jbd2_fc_end_commit() invokes the cleanup callback\nwith tid == 0, so tid-based requeue logic would requeue every inode.\n\nTesting: tracepoint ext4:ext4_fc_commit_stop with two fsyncs in the same\ntransaction. nblks is the number of journal blocks written for that fast\ncommit. Before this change, the second fsync still wrote almost the same\nfast commit log (nblks 10->9), because tid == 0 in jbd2_fc_end_commit()\ncaused the tid-based requeue logic to keep all inodes queued. After this\nchange, only inodes modified during the commit are requeued, and the\nsecond fsync wrote a nearly empty fast commit (nblks 10->1).\n\nSigned-off-by: Li Chen <chenl311@chinatelecom.cn>\nLink: https://patch.msgid.link/20260515091829.194810-4-me@linux.beauty\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "c58d34c4e377613852699a2921e1a1db98bcbcef",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/c58d34c4e377613852699a2921e1a1db98bcbcef"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/b3060e96533dc3157fc6d3d45dc19927c566977b",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/b3060e96533dc3157fc6d3d45dc19927c566977b",
+  "html_url": "https://github.com/gregkh/linux/commit/b3060e96533dc3157fc6d3d45dc19927c566977b",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/b3060e96533dc3157fc6d3d45dc19927c566977b/comments",
+  "author": {
+    "login": "FirstLoveLife",
+    "id": 37442588,
+    "node_id": "MDQ6VXNlcjM3NDQyNTg4",
+    "avatar_url": "https://avatars.githubusercontent.com/u/37442588?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/FirstLoveLife",
+    "html_url": "https://github.com/FirstLoveLife",
+    "followers_url": "https://api.github.com/users/FirstLoveLife/followers",
+    "following_url": "https://api.github.com/users/FirstLoveLife/following{/other_user}",
+    "gists_url": "https://api.github.com/users/FirstLoveLife/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/FirstLoveLife/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/FirstLoveLife/subscriptions",
+    "organizations_url": "https://api.github.com/users/FirstLoveLife/orgs",
+    "repos_url": "https://api.github.com/users/FirstLoveLife/repos",
+    "events_url": "https://api.github.com/users/FirstLoveLife/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/FirstLoveLife/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/7f473f971382d73a58e386afa7efdaac294b89f0",
+      "html_url": "https://github.com/gregkh/linux/commit/7f473f971382d73a58e386afa7efdaac294b89f0"
+    }
+  ],
+  "stats": {
+    "total": 107,
+    "additions": 51,
+    "deletions": 56
+  },
+  "files": [
+    {
+      "sha": "927173bc8381ab7e6389c282e9b397f87ce3b4c0",
+      "filename": "fs/ext4/ext4.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/gregkh/linux/blob/b3060e96533dc3157fc6d3d45dc19927c566977b/fs%2Fext4%2Fext4.h",
+      "raw_url": "https://github.com/gregkh/linux/raw/b3060e96533dc3157fc6d3d45dc19927c566977b/fs%2Fext4%2Fext4.h",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Fext4.h?ref=b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "patch": "@@ -1991,6 +1991,7 @@ enum {\n \tEXT4_STATE_FC_COMMITTING,\t/* Fast commit ongoing */\n \tEXT4_STATE_FC_FLUSHING_DATA,\t/* Fast commit flushing data */\n \tEXT4_STATE_ORPHAN_FILE,\t\t/* Inode orphaned in orphan file */\n+\tEXT4_STATE_FC_REQUEUE,\t\t/* Inode modified during fast commit */\n };\n \n #define EXT4_INODE_BIT_FNS(name, field, offset)\t\t\t\t\\"
+    },
+    {
+      "sha": "673668860e2dae979112db1731cfbfdcc8144abd",
+      "filename": "fs/ext4/fast_commit.c",
+      "status": "modified",
+      "additions": 50,
+      "deletions": 56,
+      "changes": 106,
+      "blob_url": "https://github.com/gregkh/linux/blob/b3060e96533dc3157fc6d3d45dc19927c566977b/fs%2Fext4%2Ffast_commit.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/b3060e96533dc3157fc6d3d45dc19927c566977b/fs%2Fext4%2Ffast_commit.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Ffast_commit.c?ref=b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "patch": "@@ -62,9 +62,8 @@\n  *     setting \"EXT4_STATE_FC_COMMITTING\" state, and snapshot the inode state\n  *     needed for log writing.\n  * [5] Unlock the journal by calling jbd2_journal_unlock_updates(). This allows\n- *     starting of new handles. If new handles try to start an update on\n- *     any of the inodes that are being committed, ext4_fc_track_inode()\n- *     will block until those inodes have finished the fast commit.\n+ *     starting of new handles. Updates to inodes being fast committed are\n+ *     tracked for requeue rather than blocking.\n  * [6] Commit all the directory entry updates in the fast commit space.\n  * [7] Commit all the changed inodes in the fast commit space.\n  * [8] Write tail tag (this tag ensures the atomicity, please read the following\n@@ -218,6 +217,7 @@ void ext4_fc_init_inode(struct inode *inode)\n \n \text4_fc_reset_inode(inode);\n \text4_clear_inode_state(inode, EXT4_STATE_FC_COMMITTING);\n+\text4_clear_inode_state(inode, EXT4_STATE_FC_REQUEUE);\n \tINIT_LIST_HEAD(&ei->i_fc_list);\n \tINIT_LIST_HEAD(&ei->i_fc_dilist);\n \tei->i_fc_snap = NULL;\n@@ -245,7 +245,10 @@ void ext4_fc_del(struct inode *inode)\n \tstruct ext4_fc_dentry_update *fc_dentry;\n \twait_queue_head_t *wq;\n \tunsigned long *wait_word = ext4_inode_state_wait_word(inode);\n-\tint wait_bit = ext4_inode_state_wait_bit(EXT4_STATE_FC_FLUSHING_DATA);\n+\tint committing_wait_bit =\n+\t\text4_inode_state_wait_bit(EXT4_STATE_FC_COMMITTING);\n+\tint flushing_wait_bit =\n+\t\text4_inode_state_wait_bit(EXT4_STATE_FC_FLUSHING_DATA);\n \tint alloc_ctx;\n \n \tif (ext4_fc_disabled(inode->i_sb))\n@@ -259,26 +262,26 @@ void ext4_fc_del(struct inode *inode)\n \t}\n \n \t/*\n-\t * Since ext4_fc_del is called from ext4_evict_inode while having a\n-\t * handle open, there is no need for us to wait here even if a fast\n-\t * commit is going on. That is because, if this inode is being\n-\t * committed, ext4_mark_inode_dirty would have waited for inode commit\n-\t * operation to finish before we come here. So, by the time we come\n-\t * here, inode's EXT4_STATE_FC_COMMITTING would have been cleared. So,\n-\t * we shouldn't see EXT4_STATE_FC_COMMITTING to be set on this inode\n-\t * here.\n-\t *\n-\t * We may come here without any handles open in the \"no_delete\" case of\n-\t * ext4_evict_inode as well. However, if that happens, we first mark the\n-\t * file system as fast commit ineligible anyway. So, even in that case,\n-\t * it is okay to remove the inode from the fc list.\n+\t * Wait for ongoing fast commit to finish. We cannot remove the inode\n+\t * from fast commit lists while it is being committed.\n \t */\n-\tWARN_ON(ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING)\n-\t\t&& !ext4_test_mount_flag(inode->i_sb, EXT4_MF_FC_INELIGIBLE));\n+\twhile (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING)) {\n+\t\tDEFINE_WAIT_BIT(wait, wait_word, committing_wait_bit);\n+\n+\t\twq = bit_waitqueue(wait_word, committing_wait_bit);\n+\t\tprepare_to_wait(wq, &wait.wq_entry, TASK_UNINTERRUPTIBLE);\n+\t\tif (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING)) {\n+\t\t\text4_fc_unlock(inode->i_sb, alloc_ctx);\n+\t\t\tschedule();\n+\t\t\talloc_ctx = ext4_fc_lock(inode->i_sb);\n+\t\t}\n+\t\tfinish_wait(wq, &wait.wq_entry);\n+\t}\n+\n \twhile (ext4_test_inode_state(inode, EXT4_STATE_FC_FLUSHING_DATA)) {\n-\t\tDEFINE_WAIT_BIT(wait, wait_word, wait_bit);\n+\t\tDEFINE_WAIT_BIT(wait, wait_word, flushing_wait_bit);\n \n-\t\twq = bit_waitqueue(wait_word, wait_bit);\n+\t\twq = bit_waitqueue(wait_word, flushing_wait_bit);\n \t\tprepare_to_wait(wq, &wait.wq_entry, TASK_UNINTERRUPTIBLE);\n \t\tif (ext4_test_inode_state(inode, EXT4_STATE_FC_FLUSHING_DATA)) {\n \t\t\text4_fc_unlock(inode->i_sb, alloc_ctx);\n@@ -287,19 +290,22 @@ void ext4_fc_del(struct inode *inode)\n \t\t}\n \t\tfinish_wait(wq, &wait.wq_entry);\n \t}\n+\n \text4_fc_free_inode_snap(inode);\n \tlist_del_init(&ei->i_fc_list);\n \n \t/*\n-\t * Since this inode is getting removed, let's also remove all FC\n-\t * dentry create references, since it is not needed to log it anyways.\n+\t * Since this inode is getting removed, let's also remove all FC dentry\n+\t * create references, since it is not needed to log it anyways.\n \t */\n \tif (list_empty(&ei->i_fc_dilist)) {\n \t\text4_fc_unlock(inode->i_sb, alloc_ctx);\n \t\treturn;\n \t}\n \n-\tfc_dentry = list_first_entry(&ei->i_fc_dilist, struct ext4_fc_dentry_update, fcd_dilist);\n+\tfc_dentry = list_first_entry(&ei->i_fc_dilist,\n+\t\t\t\t     struct ext4_fc_dentry_update,\n+\t\t\t\t     fcd_dilist);\n \tWARN_ON(fc_dentry->fcd_op != EXT4_FC_TAG_CREAT);\n \tlist_del_init(&fc_dentry->fcd_list);\n \tlist_del_init(&fc_dentry->fcd_dilist);\n@@ -371,6 +377,8 @@ static int ext4_fc_track_template(\n \n \ttid = handle->h_transaction->t_tid;\n \tspin_lock(&ei->i_fc_lock);\n+\tif (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING))\n+\t\text4_set_inode_state(inode, EXT4_STATE_FC_REQUEUE);\n \tif (tid == ei->i_sync_tid) {\n \t\tupdate = true;\n \t} else {\n@@ -541,10 +549,6 @@ static int __track_inode(handle_t *handle, struct inode *inode, void *arg,\n \n void ext4_fc_track_inode(handle_t *handle, struct inode *inode)\n {\n-\tstruct ext4_inode_info *ei = EXT4_I(inode);\n-\twait_queue_head_t *wq;\n-\tunsigned long *wait_word = ext4_inode_state_wait_word(inode);\n-\tint wait_bit = ext4_inode_state_wait_bit(EXT4_STATE_FC_COMMITTING);\n \tint ret;\n \n \tif (S_ISDIR(inode->i_mode))\n@@ -560,21 +564,11 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)\n \t\treturn;\n \n \t/*\n-\t * If we come here, we may sleep while waiting for the inode to\n-\t * commit. We shouldn't be holding i_data_sem when we go to sleep since\n-\t * the commit path needs to grab the lock while committing the inode.\n+\t * Fast commit snapshots inode state at commit time, so there's no need\n+\t * to wait for EXT4_STATE_FC_COMMITTING here. If the inode is already\n+\t * on the commit queue, ext4_fc_cleanup() will requeue it for the new\n+\t * transaction once the current commit finishes.\n \t */\n-\tlockdep_assert_not_held(&ei->i_data_sem);\n-\n-\twhile (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING)) {\n-\t\tDEFINE_WAIT_BIT(wait, wait_word, wait_bit);\n-\n-\t\twq = bit_waitqueue(wait_word, wait_bit);\n-\t\tprepare_to_wait(wq, &wait.wq_entry, TASK_UNINTERRUPTIBLE);\n-\t\tif (ext4_test_inode_state(inode, EXT4_STATE_FC_COMMITTING))\n-\t\t\tschedule();\n-\t\tfinish_wait(wq, &wait.wq_entry);\n-\t}\n \n \t/*\n \t * From this point on, this inode will not be committed either\n@@ -1499,32 +1493,32 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)\n \n \talloc_ctx = ext4_fc_lock(sb);\n \twhile (!list_empty(&sbi->s_fc_q[FC_Q_MAIN])) {\n+\t\tbool requeue;\n+\n \t\tei = list_first_entry(&sbi->s_fc_q[FC_Q_MAIN],\n \t\t\t\t\tstruct ext4_inode_info,\n \t\t\t\t\ti_fc_list);\n \t\tlist_del_init(&ei->i_fc_list);\n \t\text4_fc_free_inode_snap(&ei->vfs_inode);\n+\t\tspin_lock(&ei->i_fc_lock);\n+\t\tif (full)\n+\t\t\trequeue = !tid_geq(tid, ei->i_sync_tid);\n+\t\telse\n+\t\t\trequeue = ext4_test_inode_state(&ei->vfs_inode,\n+\t\t\t\t\t\t\tEXT4_STATE_FC_REQUEUE);\n+\t\tif (!requeue)\n+\t\t\text4_fc_reset_inode(&ei->vfs_inode);\n+\t\text4_clear_inode_state(&ei->vfs_inode, EXT4_STATE_FC_REQUEUE);\n \t\text4_clear_inode_state(&ei->vfs_inode,\n \t\t\t\t       EXT4_STATE_FC_COMMITTING);\n-\t\tif (tid_geq(tid, ei->i_sync_tid)) {\n-\t\t\text4_fc_reset_inode(&ei->vfs_inode);\n-\t\t} else if (full) {\n-\t\t\t/*\n-\t\t\t * We are called after a full commit, inode has been\n-\t\t\t * modified while the commit was running. Re-enqueue\n-\t\t\t * the inode into STAGING, which will then be splice\n-\t\t\t * back into MAIN. This cannot happen during\n-\t\t\t * fastcommit because the journal is locked all the\n-\t\t\t * time in that case (and tid doesn't increase so\n-\t\t\t * tid check above isn't reliable).\n-\t\t\t */\n+\t\tspin_unlock(&ei->i_fc_lock);\n+\t\tif (requeue)\n \t\t\tlist_add_tail(&ei->i_fc_list,\n \t\t\t\t      &sbi->s_fc_q[FC_Q_STAGING]);\n-\t\t}\n \t\t/*\n \t\t * Make sure clearing of EXT4_STATE_FC_COMMITTING is\n \t\t * visible before we send the wakeup. Pairs with implicit\n-\t\t * barrier in prepare_to_wait() in ext4_fc_track_inode().\n+\t\t * barrier in prepare_to_wait() in ext4_fc_del().\n \t\t */\n \t\tsmp_mb();\n \t\twake_up_bit(ext4_inode_state_wait_word(&ei->vfs_inode),"
+    }
+  ]
+}

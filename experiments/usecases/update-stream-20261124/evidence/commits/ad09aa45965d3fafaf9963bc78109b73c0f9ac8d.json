@@ -1,0 +1,101 @@
+{
+  "sha": "ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+  "node_id": "C_kwDOCzVlWdoAKGFkMDlhYTQ1OTY1ZDNmYWZhZjk5NjNiYzc4MTA5YjczYzBmOWFjOGQ",
+  "commit": {
+    "author": {
+      "name": "Aditya Prakash Srivastava",
+      "email": "aditya.ansh182@gmail.com",
+      "date": "2026-06-08T06:52:27Z"
+    },
+    "committer": {
+      "name": "Theodore Ts'o",
+      "email": "tytso@mit.edu",
+      "date": "2026-06-10T14:53:50Z"
+    },
+    "message": "ext4: fix kernel BUG in ext4_write_inline_data_end\n\nWhen the data=journal mount option is used, the ext4_journalled_write_end()\nfunction incorrectly calls ext4_write_inline_data_end() without checking\nif the EXT4_STATE_MAY_INLINE_DATA flag is still set on the inode.\n\nIf a previous attempt to convert the inline data to an extent failed (e.g.\ndue to ENOSPC), the EXT4_STATE_MAY_INLINE_DATA flag is cleared, but\nthe EXT4_INODE_INLINE_DATA flag remains set. In this scenario, the next\ncall to ext4_write_begin() will not prepare the inline data xattr for\nwriting, but ext4_journalled_write_end() will incorrectly attempt to write\nto it, triggering a BUG_ON(pos + len > EXT4_I(inode)->i_inline_size) in\next4_write_inline_data() since i_inline_size was not expanded.\n\nFix this by ensuring that ext4_journalled_write_end() only calls\next4_write_inline_data_end() if the EXT4_STATE_MAY_INLINE_DATA flag is\nset, mirroring the behavior of ext4_write_end() and ext4_da_write_end().\n\nReported-by: syzbot+0c89d865531d053abb2d@syzkaller.appspotmail.com\nCloses: https://syzkaller.appspot.com/bug?extid=0c89d865531d053abb2d\nFixes: 3fdcfb668fd7 (\"ext4: add journalled write support for inline data\")\nSigned-off-by: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>\nReviewed-by: Jan Kara <jack@suse.cz>\nLink: https://patch.msgid.link/20260608065227.3018-1-aditya.ansh182@gmail.com\nSigned-off-by: Theodore Ts'o <tytso@mit.edu>",
+    "tree": {
+      "sha": "f83e9e1b1adfa076fe83ae41852bfca711326f5b",
+      "url": "https://api.github.com/repos/gregkh/linux/git/trees/f83e9e1b1adfa076fe83ae41852bfca711326f5b"
+    },
+    "url": "https://api.github.com/repos/gregkh/linux/git/commits/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/gregkh/linux/commits/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+  "html_url": "https://github.com/gregkh/linux/commit/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+  "comments_url": "https://api.github.com/repos/gregkh/linux/commits/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d/comments",
+  "author": {
+    "login": "aditya2999",
+    "id": 28831440,
+    "node_id": "MDQ6VXNlcjI4ODMxNDQw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/28831440?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/aditya2999",
+    "html_url": "https://github.com/aditya2999",
+    "followers_url": "https://api.github.com/users/aditya2999/followers",
+    "following_url": "https://api.github.com/users/aditya2999/following{/other_user}",
+    "gists_url": "https://api.github.com/users/aditya2999/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/aditya2999/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/aditya2999/subscriptions",
+    "organizations_url": "https://api.github.com/users/aditya2999/orgs",
+    "repos_url": "https://api.github.com/users/aditya2999/repos",
+    "events_url": "https://api.github.com/users/aditya2999/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/aditya2999/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "tytso",
+    "id": 51416,
+    "node_id": "MDQ6VXNlcjUxNDE2",
+    "avatar_url": "https://avatars.githubusercontent.com/u/51416?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/tytso",
+    "html_url": "https://github.com/tytso",
+    "followers_url": "https://api.github.com/users/tytso/followers",
+    "following_url": "https://api.github.com/users/tytso/following{/other_user}",
+    "gists_url": "https://api.github.com/users/tytso/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/tytso/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/tytso/subscriptions",
+    "organizations_url": "https://api.github.com/users/tytso/orgs",
+    "repos_url": "https://api.github.com/users/tytso/repos",
+    "events_url": "https://api.github.com/users/tytso/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/tytso/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "8e1c43af7cf5091d99db38b7c8129e394d7f45b5",
+      "url": "https://api.github.com/repos/gregkh/linux/commits/8e1c43af7cf5091d99db38b7c8129e394d7f45b5",
+      "html_url": "https://github.com/gregkh/linux/commit/8e1c43af7cf5091d99db38b7c8129e394d7f45b5"
+    }
+  ],
+  "stats": {
+    "total": 3,
+    "additions": 2,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "ce99807c5f5b2cd68ee0247a1dc92424951df422",
+      "filename": "fs/ext4/inode.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/gregkh/linux/blob/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d/fs%2Fext4%2Finode.c",
+      "raw_url": "https://github.com/gregkh/linux/raw/ad09aa45965d3fafaf9963bc78109b73c0f9ac8d/fs%2Fext4%2Finode.c",
+      "contents_url": "https://api.github.com/repos/gregkh/linux/contents/fs%2Fext4%2Finode.c?ref=ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+      "patch": "@@ -1560,7 +1560,8 @@ static int ext4_journalled_write_end(const struct kiocb *iocb,\n \n \tBUG_ON(!ext4_handle_valid(handle));\n \n-\tif (ext4_has_inline_data(inode))\n+\tif (ext4_has_inline_data(inode) &&\n+\t    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))\n \t\treturn ext4_write_inline_data_end(inode, pos, len, copied,\n \t\t\t\t\t\t  folio);\n "
+    }
+  ]
+}
