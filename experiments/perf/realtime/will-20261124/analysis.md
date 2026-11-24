@@ -32,3 +32,27 @@ existing table commands and creates restore-native-slot.request on completion
 or cohort error. The coordinator restores/cmp-checks c642 and writes a fresh
 native-slot-restored-UTC marker. Active old-base consumers must finish first.
 No new timed arm, stock boot or completed loop producer is claimed here.
+
+## Two-lane continuation and actual readiness
+
+Coordinator19:32 leaves case3 timing with VERIFY and gives case2/case5/
+W2/W3 to USECASE. Timed-plan.json records the40-arm command with explicit
+quiet.lock ownership,held from CLI entry through cleanup and removed on
+normal/error exit. Host control1424 passes; dry-run leaves no marker.
+The full case3 preview currently fails only at the actual missing candidate
+files.json,not at CLI parsing. Producer1400 is still discovering components;
+there are0 new timed arms. Its running state is not a timed-cohort result.
+
+Native1357 and AOT1409 continue the functional retirement workload beside
+1400. Retained serial prefixes show843 loaded rows each,including the one
+map_create prerequisite and842 candidate roots; AOT reaches live capture.
+Native binding/loading remains in progress. Previous1356 took about57
+minutes; duration alone is not a stuck verdict. No reference/callback/pass
+counts are inferred before complete receipts. Original serials and host
+observations remain live raw data. Neither functional exposure is timing.
+
+Once the actual loop package exists,perform metadata packing and clean
+Native/AOT qualifications. The40 timed arms run after existing guests/host
+work finish,with the shared marker. Then release the marker and hand the
+priority to USECASE's case2 agent loop before VERIFY's item26 triples.
+No second agent-loop cohort is prepared here. Frozen settings and paper stay.

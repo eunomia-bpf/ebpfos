@@ -39,5 +39,7 @@
   "priority": "Case3 timed40, then item26 triple120; case2/case5/W2/W3 owned by USECASE",
   "image_CC": 0,
   "image_LD": 0,
-  "image_AR": 0
+  "image_AR": 0,
+  "dry_run_returncode": 1,
+  "preview_scope": "Full command preview records the actual missing loop package until1400 produces it; no placeholder package substituted"
 }

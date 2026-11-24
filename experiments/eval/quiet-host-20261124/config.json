@@ -36,7 +36,7 @@
         "--quiet-lock",
         "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -77,7 +77,7 @@
         "--quiet-lock",
         "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -118,7 +118,7 @@
         "--quiet-lock",
         "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -150,7 +150,7 @@
         "--quiet-lock",
         "/workspaces/.agent-state/coordinator/quiet.lock"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
@@ -207,7 +207,7 @@
   "component_frontends": 0,
   "queue": "Run each thirty-arm stock/Native/AOT cohort alone; no other will experiment job runs in these windows. Keep other heavy/KVM groups paused and retain every arm.",
   "host_observations": "existing per-arm host load, CPU counters, vCPU schedstat runqueue_wait_ns and raw traces; no new quiet threshold or benchmark tuning",
-  "priority": "After case study3 clean qualifications and40 timed arms; before remaining retirement repetitions,W1,stream21",
+  "priority": "Case3 timed40 first; then USECASE owns case2 agent loop per19:15/19:32, then item26 triple120. VERIFY retains retirement,W1,item21 functional work outside quiet windows.",
   "result": "four triple CLI/shell previews0, one focused host control0; stock baseline staged, no triple timing arm executed",
   "stock_input": "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
   "stock_overlay": "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko",
@@ -243,5 +243,15 @@
     "image_AR": 0
   },
   "shared_lane_protocol": "Coordinator19:32: VERIFY owns quiet.lock from timed CLI entry to exit (including cleanup); USECASE starts no guest and no heavy host work while it exists. Inspect actual running jobs before the timed invocation; no automatic queue policy is added.",
-  "lane_assignment": "VERIFY: case3 timed arms, item26 triples, retirement, W1, item21. USECASE: case2 agent loop, case5, W2/W3."
+  "lane_assignment": "VERIFY: case3 timed arms, item26 triples, retirement, W1, item21. USECASE: case2 agent loop, case5, W2/W3.",
+  "quiet_lock_control": {
+    "job": 1424,
+    "returncode": 0,
+    "seconds": 3.74,
+    "normal_exit_removes_marker": true,
+    "exception_removes_marker": true,
+    "dry_run_creates_no_marker": true,
+    "new_test_nodes": 0,
+    "new_guest": 0
+  }
 }

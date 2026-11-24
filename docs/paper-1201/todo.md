@@ -279,3 +279,5 @@ USECASE item8 18:52补充：原四臂2356–59 trace_fmt/variadic失败保留。
 ## 11-24 19:32 will 双 lane 接续
 
 VERIFY 继续 case3 timed40、item26 triple120、退役重复、W1、item21；case2 agent loop、case5、W2/W3 已交 USECASE，不在 VERIFY 队列重复提交。两条计时 runner 及 case3 已接明确 quiet.lock 参数：cohort CLI 开始创建 /workspaces/.agent-state/coordinator/quiet.lock，正常/异常结束清除，dry-run 不创建；USECASE 在它存在时不启动 guest/重宿主任务。计时启动前读取实际运行状态，已在跑的功能任务先结束。当前新 case3 timed 仍为0，1400尚在组件发现，不能把其运行中当作计时已开始；1357/1409仍在真实加载/捕获阶段，上一1356同协议耗时约57分钟，未据运行较久直接判卡死。镜像/Native/参数/论文不改。
+
+VERIFY quiet 接口结果（RQ7/RQ6）：1424现有host节点3.740s通过，含正常/异常清除marker及dry-run不创建，四条三kernel命令新flag预演0；共用quiet_main仅管实验协调，无queue/pipeline改动。case3完整CLI预演因真实loop/candidate/files.json尚缺返回1，1400未完成发现，因此新timed臂仍0。功能1357/1409串口各843加载行含map_create1+候选842，AOT已live捕获；未以运行中冒充退役通过。case3结束释放quiet.lock后优先交USECASE case2，随后VERIFY再开始26 triples。收据在quiet-host-20261124/controls/1424，论文未改。

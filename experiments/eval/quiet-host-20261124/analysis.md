@@ -75,3 +75,34 @@ stock error-counter summary control. It repeats the same existing test node,
 adds no node,and retains the earlier1406 pass and1405 invocation error.
 All evidence is under controls/1408. Triple KVM arms remain0; this is host
 preparation,not a result for any kernel or application.
+
+## Two will lanes and the requested quiet marker
+
+Coordinator19:32 assigns case2 agent loop,case5 and W2/W3 to USECASE.
+VERIFY keeps case3 timed arms,item26 triples,retirement,W1 and item21.
+The planned timed commands now pass --quiet-lock with the shared path
+/workspaces/.agent-state/coordinator/quiet.lock. The common CLI wrapper
+creates the marker exclusively on entry,records its owner PID/program,
+and removes it on normal return,exception or handled SIGTERM. Dry-run/help
+creates no marker. The guest compilation payload remains independent of
+host tools and does not acquire another marker. No image pipeline or
+queue dispatch policy changes.
+
+Host node1424 passes in3.740s,testing normal/exception removal and dry-run
+absence; four triple command/shell previews return0. Actual timed guests
+remain0. The case3 complete-command preview records missing
+raw/final-real-components/loop/candidate/files.json while producer1400
+still runs; no placeholder package supplies that missing input.
+
+Before actual timing,finish already active functional guests and heavy host
+work,then own the marker for the whole timed invocation. USECASE starts no
+new guest/heavy host work during VERIFY's quiet window. A SIGKILL cannot
+run cleanup; an orphaned marker's PID identifies the stopped owner for
+manual recovery. No host-load threshold or new compiled-function gate is
+introduced. Workload parameters and the frozen paper remain unchanged.
+
+Priority after case3 is USECASE's case2 agent loop,then this item26 table,
+as specified19:15 and the19:32 task split. Release the marker after case3
+and publish its actual result/handoff before starting the triple table.
+VERIFY's remaining functional repetitions or source preparation may run
+outside another lane's timed window. No case2 or case5 guest is duplicated.
