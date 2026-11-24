@@ -2140,3 +2140,9 @@ Recorded 2026-11-24 about 07:50 UTC, after the coordinator's answer listing seve
 > 你要确保把这个 RQ 写进 plan
 
 Applied: the research questions are a section of the evaluation plan docs/evaluation.md ("研究问题"), the priority block of docs/paper-1201/todo.md points to it, and every experiment and lane task names the RQ it answers. eval.tex is reordered by RQ when paper edits resume.
+
+Recorded 2026-11-24 about 08:00 UTC, after the RQ section and todo items 21-23 were added:
+
+> 我们的之前的 eval 方案冻结, 明确记住, 禁止修改? 还是说你觉得可能还有啥不符合 osdi 标准, 要改? 从 rveiewer 角度来看
+
+Applied: the recorded freeze (todo rules, operator 2026-11-22) covers the images, kernel and Native, the census/live/benchmark settings, the story (abstract and introduction claims, the case-study list), docs/design.md and formal/design.md, and the published six numbers; it does not name the evaluation plan's experiment list. Everything in that freeze stays as it is. The coordinator's reviewer reading keeps items 21-23 and adds item 24: every whole-component replacement so far ran all 842 ext4 programs in the trusted tier, so the verified share of the upstream packages and a replacement run in the verified tier where the programs verify are needed for RQ2 and RQ5. Must for a reviewer: the 2472 retirement fix and its regression, the stock Linux baseline (22), quiet-host or within-boot timing for every performance number, claim and evidence matching for policies and system calls (23), and item 24. Should: the update stream (21) and a comparison table against livepatch/kpatch, sched_ext/struct_ops and virtual machines.

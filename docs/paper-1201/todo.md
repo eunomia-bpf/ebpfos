@@ -52,6 +52,7 @@
 21. 真实更新流（operator 11-24："你要看 osdi/sosp 论文是怎么 eval 的? 我们的 RQ 和 eval plane 和他们的差距?"，见 docs/paper-1201/rq.md）：ext4、virtio-net 从 v7.1.8 到 v7.2-rc1 之间的上游改动，按提交或按发布逐个在应用运行时换上、回滚；再把真实修复对里的修复后版本当成一串在线更新。报告能在线换上的比例、每个失败的原因、切换停顿的分布。
 22. 原版 Linux 基线（同上）：用上游已编好的同版本内核二进制（v7.1.8），不重编，同一 rootfs、同一负载跑真实应用表，报告它和我们 Native、AOT 的差距，并写明配置差异。
 23. 策略和系统调用类组件（同上）：一个策略类组件（TCP 拥塞控制或调度类）和一个系统调用的实现，换成另一个上游实现，在应用运行时替换、回滚，测出差别。
+24. 整组件替换的 verified 层（operator 11-24："还是说你觉得可能还有啥不符合 osdi 标准, 要改? 从 rveiewer 角度来看"）：到现在为止，整组件替换里 ext4 的 842 个程序全部走 trusted 层，加载时跳过安全证明。报告上游 ext4、virtio-net 包里有多少程序能通过普通 verifier；能通过的按 verified 层加载，再跑一次替换和回滚，并写明还剩哪些走 trusted 层、各自卡在哪类拒绝。对应 RQ2、RQ5。
 
     VERIFY 宿主机准备完成（0080e0e9ae）：experiments/case5-verified-view/view-20261123 已交付实际1368/2218 verified定义请求、716 trusted/134 unknown/206 absent排除表，Native/outside/scoped三臂计划及handoff。1242实际数据准备rc0；最终1245主机控制133/133，均CC/LD/AR0/0/0。六个selftest/公开复现候选的14条函数记录均在compiled image，只有ovl_mmap一条在所请求视图，未把历史缺陷当本内核漏洞。现有--verified-only无强制语义、普通加载实际trusted且未替换调用保留baseline，因此完整verified-only隔离仍open；返回实际可绑定入口/flags、容器和peer性能、已有复现程序结果，不重编来填缺失输入。guest/producer未在VERIFY运行，条目整体仍OPEN，论文暂停。
 
