@@ -114,6 +114,8 @@
     - 组合五条：依赖闭包、共享效果、共享不变量、布局、层级；
     - 加载卸载五条：只在操作边界切换、卸载前排空、提供者在依赖者之后卸载、逆操作和回滚状态、入口始终可运行。
 
+    VERIFY virtio退休补充（RQ2/RQ5）：新还原包1290/1291扫描101 ELF、0错、59地址sink记录；字段/交付契约复核后80自动stored-site行，加C第6参数DIM factory的1条人工Source记录，共81已知站点/76名字（含地址identity用途），非触发数/完整IR分析。1292/1293从原2353/2354事务和live程序读出每臂101实际图、81站点0未映射；保留whole-version策略的历史bytes_jited2,968,980及memlock1,486,848分别列，不作物理内存增量。1294/1295用既有checker读取这些新站点及原pre-unlink state，每臂81覆盖行均open：无跨回滚的独立holder PID/FD/fdinfo记录，Source IR59与完整drain仍缺。旧全义务四报告不替换、不增加重复分母；新报告与逐类退休条件在upstream-packages-20261124/retained-virtio-restore及analysis.md。全CC/LD/AR0/0/0，未guest/producer/接pipeline。
+
     04:05决定续：standalone retirement已新增stored_address_sites及逐图held_program_refs覆盖，直接读已审CSV/实际object→provider对应，输出escaped-addresses.csv；验证版本、program_id、fdinfo、holder存活与取得时序。持有引用仅延后物理释放，未知完整census及仍可达却拟物理退休的provider继续open。1253主机142/142；实验侧holder与Native复现/内存计划已交接callback-release-20261124/holder/handoff.md，未接pipeline，无guest执行声明。
 
     退休/排空义务11-24补充：2472已有释放后work回调跳入int3的执行反例；entry_release_work→entry_all_quiescent→entry_free及operations/view→bpf_entry_code_put的引用与宽限期已逐项核对，原始对象字段地址不持有program引用。具体链、stored-callback-sites.csv和13类退休条件见experiments/obligations/loader-side/callback-release-20261124/analysis.md；全量IR及2472同boot最后释放journal仍缺，不把284条静态ELF/producer记录当动态引用全枚举。1249 rc0/CCLDAR0，report-only，无pipeline或内核更改。

@@ -52,6 +52,80 @@ Incomplete loads remain a separate population from stock verifier refusals.
 | Normal-verifier counts and classes | no guest result yet |
 | Verified-tier replacement and rollback | no guest result yet |
 
+## Virtio stored-address retirement inventory (RQ2/RQ5)
+
+While the full Native retirement prerequisite runtime bytes are restored,
+1290/1291 run the existing standalone callback_release survey on the actual
+101 virtio-net objects. It reads59 unique ELF address-sink records,0 object
+errors:20 direct memory stores,33 call arguments,3 stack stores and3
+unresolved materializations. These are static sites, not executed callbacks.
+Retained operations.tsv supplies48 table-field bindings across six tables.
+The reviewed automatic stored-site output has80 rows; generic synchronous
+call arguments are not all promoted to persistent registrations.
+
+Manual source review adds one independently justified site for
+virtnet_rx_dim_work: the object materializes it in virtnet_probe at instruction
+1072, with BTF candidate source line6208. The frozen C API accepts it as
+argument6 of net_dim_init_irq_moder, stores it in irq_moder.rx_dim_work,
+then net_dim_setting installs it in receive_queue.dim.work.func. The simple
+five-register ELF sink walk leaves this materialization unresolved; that
+raw limit is preserved. stored-sites-reviewed.csv contains the80 automatic
+rows plus this labelled source-handoff row,81 known sites/76 names. This
+includes an integer identity address use, not76 observed invoked callbacks.
+No59-IR census or complete escape-analysis claim is made.
+
+The Source review and common contracts are data in callback-fields.json;
+all code remains in the existing top-level standalone verifier. Important
+object lifetimes are:
+
+| Stored class | Required before code-owner references can end |
+|---|---|
+|Config/rx-mode work and DIM callback factory|Remove future scheduling and factory uses; cancel/drain work while code stays held; a live netdev can recreate work later|
+|NAPI poll and watchdog timer|Stop producers/IRQs and NAPI polling, drain scheduled polls/timers, and remove live poll slots before reclaiming|
+|Virtqueue callback descriptors/slots|Temporary vqs_info descriptors feed persistent queue callbacks; disable notification, synchronize in-flight IRQ users and delete unreachable queues before final release|
+|IRQ affinity notify/release/work|Unregister the notifier, cancel/drain its work and account for its final kref release callback|
+|Page-pool delayed release|Outstanding RX pages can keep retry work alive after queue/device teardown; keep code through last page return and final retry completion|
+|devres release/free|Keep callbacks until device resource teardown and all release/free invocations finish|
+|RCU/irq_work/once or generic work|Stop new enqueues/requeues and use the corresponding barrier/drain after the last producer; an ordinary module ref is not a BPF program lease|
+|Operations-table fields|Withdraw affected fields and wait for readers/in-flight users; independently account for pointers copied into long-lived objects|
+
+virtqueue_resize/reset recycle callbacks in the reviewed frozen implementation
+are called synchronously inside those functions. Their argument records stay
+in address-sites.csv, with no new persistent slot inferred merely from an
+argument. Likewise not every generic/helper address resolves to private BPF
+code: exact ownership still requires loader/JIT relocation observations.
+Whole-version retention is the conservative authorized rule while coverage
+and target ownership remain partial.
+
+1292/1293 reuse the existing holder's retention-plan function and join actual
+transaction object/program-ID pairs with the historical2353/2354 live
+inventories. Each image has101 candidate programs (the outer map_create
+owner is excluded),101 object bindings and81 known sites with0 unmapped
+objects. Per image, the retained observations sum2,968,980 bytes_jited and
+1,486,848 bytes_memlock. Keep these two reported fields separate: neither
+their sum nor two separate guests is an actual physical retention increment.
+The plans create no holder, and historical IDs are never reused in a new VM.
+
+1294(AOT)/1295(Native) invoke the existing obligations checker on those
+descriptions and their actual retained pre-unlink state. Each81-site coverage
+table is open: no matching independent holder PID/FD/fdinfo record covers
+the version through retirement. The live pids/program snapshots establish
+resident graphs, not a post-rollback holder lease. Full retirement also lacks
+complete Source escape coverage, old-object/queued/running callback closure
+and a coherent retirement snapshot. All10 whole obligations per description
+remain open in these retained evidence runs. This is a missing-evidence
+result, not162 callback faults, a new admission rule or a fresh will binding
+measurement. The direct per-site reasons, retained plans and full reports
+are in retained-virtio-restore/; original2353/2354 captures stay unchanged.
+
+All1290–1295 jobs return0, CC/LD/AR0/0/0, no guest/producer. For any future
+publication of this package, acquire one program-FD lease per actual graph
+before detach and retain all101 graphs while old slots remain reachable,
+using the existing experiment holder. Do not release on logical rollback,
+controller exit, a delay or one flush. This finite inventory and reference
+review is complete; normal-verifier execution still follows both actual
+retirement regressions.
+
 Only selected component versions and host/workload tools may be built;
 image CC/LD/AR remain0/0/0. Report host compilation separately. Retain program
 references and the callback witness for the ext4 replacement arm. A verified

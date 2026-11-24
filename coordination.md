@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY virtio地址退休/RQ2/RQ5有限补充完成：新包101ELF0错，80自动+1人工第6参数DIM handoff=81已知stored sites，含work/NAPI/IRQ notifier/virtqueue/page-pool延迟释放。1292/93关联历史两臂各101程序、81站点0未映射；JIT2,968,980B、memlock1,486,848B分别计，未建holder。1294/95复用standalone checker，逐臂81 held-reference覆盖open（独立回滚后FD/fdinfo与完整drain缺），不是162故障或新will绑定；原四报告分母不增。完整Source IR59仍缺，实际Native完整回归仍先读runtime-input-handoff列的map_create/bpftool，完整marker前无producer。
+
 VERIFY1289（RQ2/RQ5）纠正virtio缺输入判断：实际Git transport已有101对象/205runtime文件，已由现有restorer数据还原到raw/virtio-net-retained-runtime-20261124，missing0/source-size差异0，未producer/编译。item24命令已指向此map。59IR/94独立pool中间件仍缺（195entry引用行）与可加载merged对象区分，结果在upstream-packages-20261124/retained-virtio-restore。正常verifier guest仍排两退役回归后。
 
 VERIFY Native实际资格结果1288（RQ2/RQ4/RQ5）：KVM1、rc0、tsc/tsc，713库存记录701读取成功/12缺bpftool；10 release及2 callback probe注册均EINVAL。完整archive/serial与结果在callback-release-20261124/will-20261124/native-preflight。无组件发布/2472触发，不能称0 released-text dispatch；map_create runtime原包与capture binary精确缺口已交接，不变kernel/设置。CC/LD/AR0/0/0。

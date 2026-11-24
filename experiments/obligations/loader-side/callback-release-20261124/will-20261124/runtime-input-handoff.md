@@ -14,7 +14,9 @@ The AOT successor reads the corresponding existing
 the restored inputs or the tracked runtime archives. No regeneration is
 needed if those retained runtime bytes are exported. The shared restoration
 of build/src/units also supplies the existing frozen bpftool capture binary
-at build/tools/bpf/bpftool/bpftool. No different version is requested.
+at build/tools/bpf/bpftool/bpftool. The current holder also reads its live
+prog/link PID inventories, so this binary is a holder prerequisite as well
+as a capture input. No different version is requested.
 
 The frozen syscall.c map_create privileged-map switch omits OPERATIONS and
 falls through to its unsupported-type EPERM path. That is why omitting the
@@ -28,3 +30,13 @@ including each probe registration error and the explicitly missing bpftool.
 It loads/publishes no component and is not a qualifying2472 regression.
 The full11-segment/10-switch regression follows with the original settings,
 then AOT/item24/case3/item8. No image or new component is compiled here.
+
+Native qualification1288 has now completed: KVM1,rc0,713 capture records,
+701 successful reads and12 missing-bpftool commands;10 release and2 callback
+probe registrations returnedEINVAL. Raw archive/serial and precise results
+are in native-preflight/. No component was published or2472 event triggered.
+The original preflight assumption that virtio had only Git metadata was also
+corrected:1289 restores its101 entries/205 runtime files, no missing file,
+at raw/virtio-net-retained-runtime-20261124. Item24 commands use that actual
+map, still after both full retirement regressions. These steps do not supply
+the missing map_create runtime bytes.
