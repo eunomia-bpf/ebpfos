@@ -71,9 +71,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer done; see its exact trial receipt and per-stage result",
       "job": "1433",
-      "receipt": "/workspaces/store/queue/job-1433/trials/1795550220970540261/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1433/trials/1795550220970540261/receipt.json",
+      "actual_queue_state": "Done",
+      "actual_start": "2026-11-24T20:00:56.905731749Z",
+      "actual_end": "2026-11-24T20:02:35.237891428Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 4,
@@ -142,9 +146,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer done; see its exact trial receipt and per-stage result",
       "job": "1434",
-      "receipt": "/workspaces/store/queue/job-1434/trials/1795550221746980441/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1434/trials/1795550221746980441/receipt.json",
+      "actual_queue_state": "Done",
+      "actual_start": "2026-11-24T20:00:57.209457139Z",
+      "actual_end": "2026-11-24T20:04:19.979906628Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 8,
@@ -223,9 +231,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1435",
-      "receipt": "/workspaces/store/queue/job-1435/trials/1795550222523494282/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1435/trials/1795550222523494282/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:06:51.297625008Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 9,
@@ -304,9 +316,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer done; see its exact trial receipt and per-stage result",
       "job": "1436",
-      "receipt": "/workspaces/store/queue/job-1436/trials/1795550223283141661/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1436/trials/1795550223283141661/receipt.json",
+      "actual_queue_state": "Done",
+      "actual_start": "2026-11-24T20:06:51.620482732Z",
+      "actual_end": "2026-11-24T20:12:55.129348974Z",
+      "actual_queue_result": "Success"
     },
     {
       "order": 10,
@@ -385,9 +401,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1437",
-      "receipt": "/workspaces/store/queue/job-1437/trials/1795550224061277967/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1437/trials/1795550224061277967/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:13:20.233824352Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 11,
@@ -468,9 +488,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1438",
-      "receipt": "/workspaces/store/queue/job-1438/trials/1795550224826032191/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1438/trials/1795550224826032191/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:13:20.656413115Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 12,
@@ -553,9 +577,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1439",
-      "receipt": "/workspaces/store/queue/job-1439/trials/1795550225623400549/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1439/trials/1795550225623400549/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:16:04.706980522Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 13,
@@ -639,9 +667,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1440",
-      "receipt": "/workspaces/store/queue/job-1440/trials/1795550226415490140/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1440/trials/1795550226415490140/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:16:12.227107709Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 14,
@@ -726,9 +758,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1441",
-      "receipt": "/workspaces/store/queue/job-1441/trials/1795550227210819217/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1441/trials/1795550227210819217/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:18:42.526703347Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 16,
@@ -814,9 +850,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1442",
-      "receipt": "/workspaces/store/queue/job-1442/trials/1795550228018499346/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1442/trials/1795550228018499346/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:18:55.803811078Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 17,
@@ -903,9 +943,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1443",
-      "receipt": "/workspaces/store/queue/job-1443/trials/1795550228847242294/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1443/trials/1795550228847242294/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:18:57.509795880Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 18,
@@ -992,9 +1036,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1444",
-      "receipt": "/workspaces/store/queue/job-1444/trials/1795550229660776634/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1444/trials/1795550229660776634/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:19:21.950046409Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 19,
@@ -1081,9 +1129,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1445",
-      "receipt": "/workspaces/store/queue/job-1445/trials/1795550230438850243/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1445/trials/1795550230438850243/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:19:31.292388245Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "order": 20,
@@ -1170,9 +1222,13 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "queued with exact frozen Native ABI facts",
+      "state": "actual producer running; see its exact trial receipt and per-stage result",
       "job": "1446",
-      "receipt": "/workspaces/store/queue/job-1446/trials/1795550231250761781/receipt.json"
+      "receipt": "/workspaces/store/queue/job-1446/trials/1795550231250761781/receipt.json",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:19:41.647778860Z",
+      "actual_end": null,
+      "actual_queue_result": null
     }
   ],
   "image_CC": 0,

@@ -315,7 +315,11 @@
       "returncode": 0,
       "result": "experiments/obligations/loader-side/callback-release-20261124/will-20261124/aot-held-1409/summary.json",
       "paired_callbacks": 100,
-      "observed_released_text_dispatches": 0
+      "observed_released_text_dispatches": 0,
+      "actual_queue_state": "Done",
+      "actual_start": "2026-11-24T18:43:15.645912749Z",
+      "actual_end": "2026-11-24T19:33:58.634941263Z",
+      "actual_queue_result": "Success"
     },
     {
       "image": "aot",
@@ -358,7 +362,11 @@
       "dry_run_returncode": 0,
       "job": "1412",
       "receipt": "/workspaces/store/queue/job-1412/trials/1795546140850353469/receipt.json",
-      "state": "started after1409 success; unchanged command"
+      "state": "started after1409 success; unchanged command",
+      "actual_queue_state": "Done",
+      "actual_start": "2026-11-24T19:36:42.935864454Z",
+      "actual_end": "2026-11-24T20:09:32.970827064Z",
+      "actual_queue_result": "Success"
     },
     {
       "image": "aot",
@@ -401,7 +409,11 @@
       "dry_run_returncode": 0,
       "job": "1413",
       "receipt": "/workspaces/store/queue/job-1413/trials/1795546141574942092/receipt.json",
-      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:13:19.847999682Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "image": "aot",
@@ -444,7 +456,11 @@
       "dry_run_returncode": 0,
       "job": "1414",
       "receipt": "/workspaces/store/queue/job-1414/trials/1795546142341010154/receipt.json",
-      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:25:04.320408864Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "image": "aot",
@@ -487,7 +503,11 @@
       "dry_run_returncode": 0,
       "job": "1415",
       "receipt": "/workspaces/store/queue/job-1415/trials/1795546143106528795/receipt.json",
-      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency",
+      "actual_queue_state": "Running",
+      "actual_start": "2026-11-24T20:25:14.039235131Z",
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "image": "aot",
@@ -530,7 +550,11 @@
       "dry_run_returncode": 0,
       "job": "1416",
       "receipt": "/workspaces/store/queue/job-1416/trials/1795546143894370603/receipt.json",
-      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency",
+      "actual_queue_state": "Queued",
+      "actual_start": null,
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "image": "aot",
@@ -573,7 +597,11 @@
       "dry_run_returncode": 0,
       "job": "1417",
       "receipt": "/workspaces/store/queue/job-1417/trials/1795546144658802814/receipt.json",
-      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency",
+      "actual_queue_state": "Queued",
+      "actual_start": null,
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "image": "aot",
@@ -616,7 +644,11 @@
       "dry_run_returncode": 0,
       "job": "1418",
       "receipt": "/workspaces/store/queue/job-1418/trials/1795546145422973070/receipt.json",
-      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency",
+      "actual_queue_state": "Queued",
+      "actual_start": null,
+      "actual_end": null,
+      "actual_queue_result": null
     },
     {
       "image": "aot",
@@ -659,7 +691,11 @@
       "dry_run_returncode": 0,
       "job": "1419",
       "receipt": "/workspaces/store/queue/job-1419/trials/1795546146162758490/receipt.json",
-      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency",
+      "actual_queue_state": "Queued",
+      "actual_start": null,
+      "actual_end": null,
+      "actual_queue_result": null
     }
   ],
   "image_CC": 0,
