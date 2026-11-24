@@ -346,7 +346,11 @@ def loader_capture_command(label, image, run, moment, transaction, sequence='', 
     root='/output/capture/'+label+'/'+image+'/'+run
     options=''.join(' --capture-jit-program '+shlex.quote(name) for name in jit_programs)
     if release_trace_offset is not None:options+=' --capture-release-trace-offset '+str(release_trace_offset)
-    return ('/usr/bin/python3.12 /measure-observations.py --guest-loader-capture --moment '+moment+
+    setup=''
+    if moment=='live' and release_trace_offset is not None:
+        from runtime.measure.native_trace import tracefs_mount
+        setup=tracefs_mount()
+    return (setup+'/usr/bin/python3.12 /measure-observations.py --guest-loader-capture --moment '+moment+
             ' --output '+shlex.quote(root)+('/"'+sequence+'"' if sequence else '')+
             ' --transaction '+transaction+options+'\n')
 

@@ -17,14 +17,18 @@ EVENT_LINE = re.compile(
 DETAIL_FIELDS = re.compile(r'(\w+)=([^\s]+)')
 
 
+def tracefs_mount():
+    """Expose the guest's existing tracefs without changing trace settings."""
+    return '\n'.join(['trace_root=/sys/kernel/tracing',
+        '/bin/busybox mkdir -p "$trace_root"',
+        'if [ ! -e "$trace_root/tracing_on" ]; then',
+        ' /bin/busybox mount -t tracefs tracefs "$trace_root"', 'fi'])+'\n'
+
+
 def capture_start(event_names, *, filters=None, stack_events=(), buffer_kb=4096,
                   stream_prefix=None, parallel=False):
     """Prepare the guest's existing tracefs events for an untimed diagnostic."""
-    lines = ['trace_root=/sys/kernel/tracing',
-             '/bin/busybox mkdir -p "$trace_root"',
-             'if [ ! -e "$trace_root/tracing_on" ]; then',
-             ' /bin/busybox mount -t tracefs tracefs "$trace_root"', 'fi',
-             'echo 0 > "$trace_root/tracing_on"',
+    lines = tracefs_mount().splitlines()+['echo 0 > "$trace_root/tracing_on"',
              'echo nop > "$trace_root/current_tracer"',
              'echo mono > "$trace_root/trace_clock"',
              f'echo {int(buffer_kb)} > "$trace_root/buffer_size_kb"',
