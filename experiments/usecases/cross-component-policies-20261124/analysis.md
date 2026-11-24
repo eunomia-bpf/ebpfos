@@ -5,8 +5,8 @@ deadline and tenant kernel-memory policies, and which parts can the frozen
 cohort actually exercise?
 
 Setup: the sole c6426300d kernel checkout and the restored tree's
-kernel.config, read on 2026-11-24. No image, Native, compiler or source build
-was run for this preparation. The component producer remains
+kernel.config, read on 2026-11-24. No image, Native or compiler-tool build
+was run. Source-only component compilations are recorded below. The producer remains
 runtime.link.source_proposal; multi-file changes use the existing
 runtime.link.source_projection adapter. `components.csv` names the original
 source functions and the shared state crossing each boundary. This is a
@@ -64,7 +64,7 @@ preference portion: route the existing buddy/bulk-allocator node arguments
 and the slab entry/cache/slow-entry node arguments to node 1. It preserves the existing allocation
 calls, GFP flags, nodemask, initialization, accounting and lifetime code.
 It adds no check or helper. It is an experimental component input only and
-has not been applied to the kernel checkout, compiled or run. The slab entry
+has not been applied to the kernel checkout or run. The slab entry
 is inline, so its containing holders must be discovered and versioned through
 the existing component machinery; replacing one out-of-line allocator alone
 does not replace its inlined users.
@@ -79,8 +79,8 @@ is claimed. The current frozen image has no node 1 allocator; this input is
 not submitted to that image and the image is not rebuilt to add NUMA.
 
 Both source patches pass git apply --check against the sole c6426300d checkout;
-neither was applied to that checkout. This preparation runs no compiler,
-guest, source producer, image build or toolchain build. It does not install
+neither was applied to that checkout. This preparation runs no
+guest, image build or toolchain build. It does not install
 the added fields or connect a new check to the pipeline.
 
 The first Source attempts 1485/W2 and 1486/W3 stopped before C compilation:
@@ -92,6 +92,19 @@ standard diff context, then calls the unchanged shared projector. It creates
 no checkout, branch or source tree and does not change the kernel's index.
 It does not increase fuzz or weaken context matching. Source compilation is
 still a separate result and does not establish runtime layout installation.
+
+| Source job | Existing producer result | Limits |
+|---|---|---|
+| W2 1487, trial 1795555647970671623 | All three translation units completed; bio_init, __bio_clone, blk_mq_rq_ctx_init and the three merge roots emitted compiled objects | blk_mq_bio_to_request did not emit separately; blk_rq_prep_clone is absent with CONFIG_BLK_MQ_STACKING unset |
+| W3 1488, trial 1795555648770173383 | Both translation units completed; every requested root emitted a compiled object | UMA input only; this establishes neither two-node placement nor admission |
+
+`source-results.csv` records every requested root, including the two W2
+non-emissions. The adapter's unit-level `lowered` status means all returned
+units compiled; it must not be read as a claim that every requested function
+was emitted. Retained JSON and queue return codes are in source-results/.
+These are host C/eBPF lowering results, not normal verifier or KVM evidence.
+The bio-to-request helper's containing blk_mq_submit_bio root needs lowering
+in the next source step, together with explicit reset/reuse marker handling.
 
 Conclusion: the cross-component inventory, W2 block marker source and expanded
 W3 allocation source hunks are prepared. Executable W2, the remainder of W3, normal
