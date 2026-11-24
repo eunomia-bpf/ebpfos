@@ -2416,6 +2416,11 @@ verified tiers for the exact census-selected names, and the existing loader's
 application runner. No kernel image is built. Requested definitions, actual bound entries
 and runtime verified-tier enforcement remain distinct.
 It is invoked manually and is outside the product pipeline.
+The case2 will [prepare.py](../experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py)
+splices its profiled kernel_init_pages proposal into one flat component input
+and calls the shared source producer, binder and packager. It builds no image
+and makes no admission or publication decision. The shared application runner's
+`profile-summarize` action symbolizes retained samples without another guest.
 Its [site_load.py](../verifier/tools/componentizer/effects/site_load.py)
 adapter observes copied syscall buffers while delegating to the unchanged
 census logger. [bytecode.py](../verifier/tools/componentizer/effects/bytecode.py)

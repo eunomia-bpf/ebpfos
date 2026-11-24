@@ -23,8 +23,8 @@ the candidate is not published.
 |---|---|
 | Linux co-run script | Shell syntax preview passed; BUILD events bracket the original build |
 | libbpf co-run script | Shell syntax preview passed |
-| Guest profile | Linux job 1448 started; libbpf job 1449 queued; results pending |
-| Proposed C versions | None: selection awaits the real profile |
+| Guest profile | Linux 1448 retained and symbolized; libbpf 1449 running |
+| Proposed C versions | kernel_init_pages loop-unroll proposal, not compiled or run yet |
 | Item 19 / scoped publication / retention | Not run |
 | First kept gain / task delta / service p99 / integrity | Unmeasured |
 
@@ -60,3 +60,36 @@ not candidate runs or retention measurements. No C version is proposed before
 the samples are available. The queue's heavy and KVM groups were paused;
 1427 and 1448 were started individually with quiet.lock absent, leaving other
 jobs and group settings intact. No new guest result is claimed here.
+
+## Linux profile and first proposal
+
+The real 1448 guest completed its BUILD bracket. The first reader returned
+1 because it searched `guest/profile-kallsyms.gz`, whereas the application
+runner exports `run/profile-kallsyms.gz`. The reader now uses the actual
+export path, preserving the older layout as a fallback. `profile-summarize`
+reprocessed the retained samples without a second boot. The recovered record
+has sampling_valid and collection_valid true: 360 all-vCPU samples over the
+host-observed BUILD interval, of which 37 resolved to kernel_init_pages and
+37 to queued_spin_lock_slowpath. User and unknown RIPs remain unresolved.
+This mixed-service profile does not establish per-task hot-path attribution.
+
+The build's own clock reports 6.409944712 s, return code/ELF check 0/0,
+568,274 output bytes. Diagnostic nginx p99 is 717.11 ms and PostgreSQL p99
+471.677 ms; nginx request error counters are all zero. The unchanged runner's
+application/byte/integrity checks completed, including pg_amcheck. These are
+one instrumented, concurrently loaded control's absolute observations, not
+an isolated baseline or a gain. Job 1449 uses the same restored Native and
+unchanged settings for libbpf, with the repaired reader.
+
+The first proposed version is `kernel_init_pages.c`. It unrolls four
+successive calls to the original clear_highpage_kasan_tagged operation and
+retains the original remainder loop and KASAN disable/enable interval. It
+does not remove clearing or specialize the function for particular inputs.
+The hypothesis is reduced induction/branch overhead; the profile alone does
+not predict a task-time improvement. `prepare.py` is this experiment's thin
+adapter over the existing source proposal, binding and packaging functions.
+It splices only this definition into a flat component input, leaves the
+single c6426300d kernel checkout unchanged, and compiles only this component.
+Its CLI preview passed. Compilation, ordinary verifier/site-provenance
+verdict, publication, task delta and keep/withdraw decision remain pending.
+No proposed version will execute before its item 19 result is recorded.
