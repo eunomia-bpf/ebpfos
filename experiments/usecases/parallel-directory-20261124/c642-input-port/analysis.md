@@ -34,3 +34,8 @@ This closes the named fop typedef input defect. The full W1 layout/protocol
 and composition task remains open. Image CC/LD/AR0/0/0,guest0. Continue
 untimed production of the14 item21 candidates instead of waiting for this
 Source trial or1400; retain their actual errors and package outcomes.
+
+The completed1429 result is retained in producer-1429:655 compiled/619
+producer_error/19 source_missing of1293. No fop_flags_t errors remain.
+Eight independent later API/header dependencies are named with full logs;
+no composed/runnable W1 component is claimed. Image CC/LD/AR0/0/0.

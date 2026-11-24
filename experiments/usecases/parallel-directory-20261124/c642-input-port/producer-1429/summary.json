@@ -1,0 +1,20 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1429,
+  "source_roots": 1293,
+  "counts": {
+    "compiled": 655,
+    "producer_error": 619,
+    "source_missing": 19
+  },
+  "fop_flags_type_errors": 0,
+  "remaining_failed_TUs": 4,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "guest": 0,
+  "component_frontend_attempts": 26,
+  "component_composition": 0
+}
