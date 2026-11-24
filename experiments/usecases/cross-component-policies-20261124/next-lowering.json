@@ -17,6 +17,9 @@
     "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124"
   ],
   "dry_run": "passed",
-  "status": "prepared; not submitted during task-time pair1527",
-  "limits": "Component Source only; no task-side population, application lease setter, binding, admission or guest; run after1527 and only if quiet absent"
+  "status": "completed: three selected TUs lowered; queue rc0",
+  "limits": "Component Source only; task side population/application lease setter/async ownership remain absent. No binding, admission, layout install or guest. __blk_mq_do_dispatch_sched not emitted independently.",
+  "job": 1529,
+  "trial": "1795561861797290885",
+  "returncode": 0
 }

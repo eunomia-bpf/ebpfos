@@ -129,3 +129,9 @@ W3,1525,1795561093514907333,mm/slub.c,__kmem_cache_alloc_bulk,compiled,,/workspa
 W3,1525,1795561093514907333,mm/slub.c,kmem_cache_prefill_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
 W3,1525,1795561093514907333,mm/slub.c,kmem_cache_refill_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
 W3,1525,1795561093514907333,mm/slub.c,kmem_cache_return_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W2,1529,1795561861797290885,kernel/fork.c,dup_task_struct,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1529,1795561861797290885,kernel/fork.c,copy_process,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1529,1795561861797290885,block/blk-core.c,submit_bio,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1529,1795561861797290885,block/blk-mq-sched.c,sched_rq_cmp,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1529,1795561861797290885,block/blk-mq-sched.c,__blk_mq_do_dispatch_sched,not_emitted,not emitted independently; dispatch holder compiled,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1529,1795561861797290885,block/blk-mq-sched.c,blk_mq_sched_dispatch_requests,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124

@@ -297,3 +297,16 @@ claimed. Background writeback and other async submitters still need the
 original request's object marker rather than their current worker's identity.
 The two changed TUs and earlier changed scheduler TU can be compiled as
 source diagnostics after the current task-time pair.
+
+Focused W2 job1529/trial1795561861797290885 returned0 after1527 finished:
+kernel/fork.c emitted copy_process and dup_task_struct; block/blk-core.c
+emitted submit_bio; block/blk-mq-sched.c emitted sched_rq_cmp and
+blk_mq_sched_dispatch_requests. __blk_mq_do_dispatch_sched was not emitted
+independently. Thus the explicit task-marker input, noninheritance on fork,
+lease-to-bio value transfer and no-elevator batch source all pass the existing
+frontend/BPF lowering step. This does not validate side-layout mapping or an
+executable origin producer. Existing-task initialization, lease set/clear,
+receive/socket, wakeup/CPU scheduling, cache/writeback ownership, physical
+population/retirement and normal admission/publication remain open. No
+image/kernel/compiler-tool build or guest was performed for this step.
+Exact projection, per-unit logs and queue evidence: source-results/W2-1529.
