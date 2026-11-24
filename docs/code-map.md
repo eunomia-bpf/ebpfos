@@ -2373,6 +2373,11 @@ combine_load_files and the unchanged normal-load syscall logger to replay
 retained packages at level15, preserving per-note attribution limits.
 The manual high-frequency operation reader is
 [switch_records.py](../verifier/tools/componentizer/effects/switch_records.py).
+The manual [callback_release.py](../verifier/tools/componentizer/effects/callback_release.py)
+surveys function-address relocations and supported same-block stores/call
+arguments in retained component ELF archives, reusing the ELF, BTF line and
+BPF readers. It preserves unresolved materializations and missing IR; it
+neither establishes complete escape coverage nor changes code retirement.
 It joins task/file entry/return records, scoped policy transitions and
 generation-specific work completions, preserving loss/unknown observations.
 [high_frequency.py](../experiments/usecases/component-composition/high_frequency.py) uses the frozen fixed-prototype `bpf_trace_vprintk` formatter for the same task/PID/TGID/pipe records, enabling its existing trace event;
