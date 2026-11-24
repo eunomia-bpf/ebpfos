@@ -46,3 +46,30 @@ separately. Each retention job has image CC/LD/AR0/0/0 and guest0.
 Native/AOT ordinary-verifier census and the verified-tier replacement come
 first; case3 timed arms run alone when their exact workload inputs exist.
 These packages require no further component production for the item8 runs.
+
+## Queued actual arms after verified publication
+
+Native virtio1338 now completes actual21 verified/80 trusted publication and
+rollback. The exact case3 ROS2 bundle and loop runtime objects remain
+absent; no isolated timed case3 arm can run beside the active census.
+The available item8 functional observations therefore proceed after the
+third Native retirement boot1339. Four KVM jobs1340–1343 queue serially:
+Native fixed, Native switch, AOT fixed, AOT switch. Queued-runs.json retains
+the exact commands, dependencies and trials. No result is asserted here.
+
+Each command already passed its CLI dry-run during preparation; current
+setup/controller/launch shell syntax checks also return0 for all four.
+Repeating the first preparation dry-run encounters the retained exclusive
+preparation/inputs.json and returns1. That previous evidence is preserved;
+the actual guest records inputs.json at a separate root, which is absent
+before submission. No check is relaxed, old raw record overwritten or new
+image/component built to repeat preparation.
+
+The existing settings remain2000 cycles/4000 updates,20ms hold,2s drain,
+6144MiB/four vCPUs, nginx selected/peer and PostgreSQL. Fixed controls use
+the same instruments and workloads. Concurrent census is explicit: mixed
+operation and scope observations can be assessed, while measured pauses
+are concurrent-host diagnostics and not isolated performance estimates.
+Actual A/B load receipts, policy transitions and zero-loss trace coverage
+must arrive before any mixed-operation denominator or success is reported.
+Image CC/LD/AR0/0/0 and additional component frontends0 for all submissions.

@@ -40,7 +40,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "prepared; no runtime result"
+      "result": "queued; no runtime result",
+      "job": "1340",
+      "receipt": "/workspaces/store/queue/job-1340/trials/1795525218727325569/receipt.json",
+      "after": "1339"
     },
     {
       "command": [
@@ -62,7 +65,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "prepared; no runtime result"
+      "result": "queued; no runtime result",
+      "job": "1341",
+      "receipt": "/workspaces/store/queue/job-1341/trials/1795525219518878737/receipt.json",
+      "after": "1340"
     },
     {
       "command": [
@@ -84,7 +90,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "prepared; no runtime result"
+      "result": "queued; no runtime result",
+      "job": "1342",
+      "receipt": "/workspaces/store/queue/job-1342/trials/1795525220355061015/receipt.json",
+      "after": "1341"
     },
     {
       "command": [
@@ -106,7 +115,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "will-producer-20261124/config.json dry_runs; generated shell syntax rechecked before submission",
-      "result": "prepared; no runtime result"
+      "result": "queued; no runtime result",
+      "job": "1343",
+      "receipt": "/workspaces/store/queue/job-1343/trials/1795525221154563442/receipt.json",
+      "after": "1342"
     }
   ]
 }
