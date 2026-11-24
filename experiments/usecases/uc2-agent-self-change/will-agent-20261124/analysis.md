@@ -362,3 +362,11 @@ groups. The original arm omits the package. Commands, guest memory, CPUs,
 workload disk, build workers and service windows are unchanged. This is a
 focused agent decision run with item19 still open, not an item19 acceptance
 or an official isolated performance number.
+
+The two exact arm shell preparations passed. Job1516/trial1795557787618107989
+started with quiet.lock absent and 20 GiB host available memory. It runs the
+original arm then the selected version sequentially through the existing
+switch-pairs controller, at raw/usecase-applications/20261124-will-agent-atime-measure.
+The original arm has reached CASE_REALTIME_START; no completed arm result
+or actual publication is inferred at this point. execution-manifest.tsv
+retains the explicit verified-tier request, not an execution receipt.

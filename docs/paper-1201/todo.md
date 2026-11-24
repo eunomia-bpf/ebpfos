@@ -2,7 +2,7 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
-USECASE 11-24 will（RQ7/RQ5/RQ2，21:50）：Linux1448/libbpf1449真实build+三服务profile已保留，只作诊断。五个C提案已编译；1457 kernel_init_pages原/新版普通拒绝，1465 filemap普通接受但站点拒绝。1489/1503拒绝全保留；修正逻辑源码路径和最终绑定丢原版字段事实后，1506–1509组件编译0，1510四候选全部normal verified；item19 atime/stat/clockevents三open（47/86/46项pending），filemap拒绝（协议顺序、39pending）。均未发布，无任务收益/首个保留收益，继续站点对应证据；不加检查例外。case5 Native1463/AOT1464外侧字节/pg_amcheck0，dev/splice0、cow缺pagemap、gup24skip、overlayfs5pass/2fail；HTTP超时40/61、27/20保留。内侧1459 normal1067verified后OOM未发布，完整inside/outside open。W2/W3源码1487/1488、扩展1493/1495宿主C/eBPF编译0；W2含reset/reuse/merge/submit调用者，W3含bulk/refill/no-lock，未输出根逐行保留。完整deadline、布局生命周期、回收迁移仍open；NUMA未启用，无两节点放置结果。数据见will-agent-20261124、reproducers-will-20261124、cross-component-policies-20261124；冻结项未改。
+USECASE 11-24 will（RQ7/RQ5/RQ2，22:09）：Linux1448/libbpf1449真实build+三服务profile已保留。五C提案及历次拒绝完整保留；绑定字段事实修复后1510四候选全部normal verified，item19 atime/stat/clockevents三open（47/86/46pending）、filemap协议顺序拒绝。核对条目19“只报告、不接入pipeline”，移除本lane额外施加的open即停条件；atime经源码复核、保持报告open，按explicit verified+build专属scope启动原版/候选libbpf服务比较1516，两个shell预演0，尚无完成结果/首次保留收益。filemap仍不发布。case5 Native1463/AOT1464外侧字节/pg_amcheck0；dev/splice0、cow缺pagemap、gup24skip、overlayfs5pass/2fail，失败点已定位为mount创建及mountinfo断言；HTTP超时40/61、27/20保留。内侧1459 verified1067后OOM未发布，整项open。W2扩展1513/1514现有producer编译0，补partial completion/bio转移、flush批次和postflush保留；W3迁移目标源码1515零模糊投影0，但CONFIG_MIGRATION/recipe缺失明确未编译；原allocator/no-lock等1495编译0。完整deadline、布局生命周期、回收迁移仍open，NUMA未启用。数据见will-agent-20261124、reproducers-will-20261124、cross-component-policies-20261124；冻结项未改。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
