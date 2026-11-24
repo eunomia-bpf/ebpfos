@@ -20,7 +20,7 @@
 - A2. 第 24 项：整组件替换的 verified 层。RQ2、RQ5。
 - A3. 第 22 项：原版 Linux 基线（上游已编好的同版本内核二进制，不重编）。RQ6。
 - A4. 第 26 项：在安静的主机上重测性能。真实应用表（nginx、PostgreSQL、Redis、编译）和 ext4 Native 的同一次启动内比较，放到 will 上跑（负载约 0.1），每组记录主机负载和运行队列等待；共享主机上的旧结果保留，单列。RQ6、RQ2。
-- A5. 第 23 项：策略和系统调用类组件，让摘要的"策略和系统调用"有证据。RQ2。
+- A5. 第 23 项：主线做不了的复杂策略（ext4 块分配、TCP 丢包恢复、锁算法）和路径查找系统调用，让摘要的"策略和系统调用"有证据。RQ2。
 - A6. 第 8 项：高频切换，数千次，数混用两个版本的操作。RQ4。
 - A7. case study 的决定性数字：case 3 在 will 上单独跑计时组（安静主机正好满足它的前提）；case 2 真实 agent；case 5 的 gVisor/VM 对照和缺陷复现结论；case 1 的 AOT 调试组和开销已完成，只差汇总。RQ7。
 
@@ -30,8 +30,8 @@
 - B3. 第 7 项：执行过的函数数（目前观察到 996 个入口，是下界）。RQ1。
 
 用上以前做过的东西：
-- namei_ext（2026-06 至 07，提交 4918f88536 到 623fcce634；源码在 git 历史里：bpf/policies、bench/workloads/namei_ext_bench.c、bench/fxmark、experiments/agent_workspace、docs/paper/namei_ext.pdf）。它给路径查找加了钩子和策略，要改内核。用法：(1) 第 23 项的策略类组件：把它的策略（例如 select_portal）写成路径查找函数的 eBPFOS 新版本，不加钩子、不改内核，按作用域发布；和 namei_ext 的钩子版对照功能和开销。(2) 它的 agent_workspace 负载给 case 2 用。(3) 写进第 25 项对照表，作为"加钩子"这条路的实例。
-- sched_ext 切换（experiments/eval/sched-ext-switch-20261026）：scx_simple 挂上约 74–76 ms，卸下约 38–50 ms。作为第 25 项里调度策略切换的对照，也作为第 23 项调度类组件的比较对象。
+- namei_ext（2026-06 至 07，提交 4918f88536 到 623fcce634；源码在 git 历史里：bpf/policies、bench/workloads/namei_ext_bench.c、bench/fxmark、experiments/agent_workspace、docs/paper/namei_ext.pdf）。它给路径查找加了钩子和策略，要改内核。用法：(1) 第 23 项的系统调用部分：把它的策略（例如 select_portal）写成路径查找函数的 eBPFOS 新版本，不加钩子、不改内核，按作用域发布；和 namei_ext 的钩子版对照功能和开销。(2) 它的 agent_workspace 负载给 case 2 用。(3) 写进第 25 项对照表，作为"加钩子"这条路的实例。
+- sched_ext 切换（experiments/eval/sched-ext-switch-20261026）：scx_simple 挂上约 74–76 ms，卸下约 38–50 ms。只作为第 25 项对照表里"主线已经能做"的一行（operator 11-24："sched_ext 之类的 ebpf 能做的就不要了"）。
 - 按文件命名函数的代价（experiments/eval/named-file-costs、named-measure）：方法和工具给 case 4 和 RQ6 复用，数字要在冻结镜像上重测。
 
 ## 规则（operator 2026-11-22："不允许改动的不让改, 也不要调优, 只要确保实现正确加上功能一致"）
@@ -74,7 +74,12 @@
 20. case study 5 的运行组（coordinator 11-23 09:40，operator 目标第 2 条"5 verified 视图：只有路径上的 verified 份额 61.7%；漏洞那组和 gVisor/VM 对比跑不起来"）：容器在 verified 视图里（只把 verified 版本发布到它的作用域）和视图外各跑一组，旁边跑可信服务，和 native 对比。报告容器的开销、可信服务相对 native 的性能，以及已知缺陷复现程序在视图内外的结果；复现程序只用镜像里确实存在的函数。gVisor 和 VM 对照按编译负载的数据盘方式提供，镜像不重编。→ case study 5 段。（coordinator 11-23 13:50：宿主机侧准备由 VERIFY 做，包括组件源码、检查器、运行计划和交接文件；生成器和 guest 运行由 USECASE 在 phobos-vt 上跑，一个 Workspace 只放一套镜像。） 15:45续：2352数据准备1368请求/1plan完成；2360 Native容器臂已成功、overlay及文件copy-up/mmap/完整字节检查0，2361 AOT外臂结束，2362 census-view内臂运行中。已保留archive只含mremap_vdso候选，另5个candidate可执行输入缺失；历史census标签不冒充runtime verified。 15:53续：2360–2362三臂实际全结束、overlay/copy-up/mmap/完整字节一致；内臂1368trusted加载、1334入口发布及回滚、错误0。mremap虽rc0但TAP因smaps缺失SKIP，另外5个reproducer可执行文件缺失，未有漏洞复现/阻断数字。单窗口三服务吞吐/尾延迟与host-load均在phobos exports，仅诊断，非paired开销。
 21. 真实更新流（operator 11-24："你要看 osdi/sosp 论文是怎么 eval 的? 我们的 RQ 和 eval plane 和他们的差距?"，见 docs/paper-1201/rq.md）：ext4、virtio-net 从 v7.1.8 到 v7.2-rc1 之间的上游改动，按提交或按发布逐个在应用运行时换上、回滚；再把真实修复对里的修复后版本当成一串在线更新。报告能在线换上的比例、每个失败的原因、切换停顿的分布。
 22. 原版 Linux 基线（同上）：用上游已编好的同版本内核二进制（v7.1.8），不重编，同一 rootfs、同一负载跑真实应用表，报告它和我们 Native、AOT 的差距，并写明配置差异。
-23. 策略和系统调用类组件（同上）：一个策略类组件（TCP 拥塞控制或调度类）和一个系统调用的实现，换成另一个上游实现，在应用运行时替换、回滚，测出差别。（11-24 补充：策略类优先用 namei_ext 的路径查找策略，写成路径查找函数的 eBPFOS 新版本，不加钩子，和 namei_ext 的钩子版对照；调度类和 2026-10-26 的 sched_ext 切换测量对照。）
+23. 主线做不了的复杂策略，以及一个系统调用实现（operator 11-24："sched_ext 之类的 ebpf 能做的就不要了. 这里要的就是主线做不了的策略? 你想想还有没有别的策略我们能做的主线做不了的, 最好是很复杂的"）。入选条件：策略写在函数体内部，没有钩子；sched_ext、struct_ops（含拥塞控制、BPF qdisc）、cache_ext、bpf_fault、LSM、kprobe 都表达不了；跨多个函数、带状态；有真实负载和能测的结果。按这个顺序做：
+    - P1 ext4 块分配策略（mballoc），按文件或按 cgroup：数据库文件按条带对齐、连续预分配，日志文件用另一种。主线只有挂载选项和全局参数。复用已经做通的 ext4 组件流程。负载：PostgreSQL 长时间运行后的碎片程度和吞吐，另一个 cgroup 用原策略做对照。
+    - P2 TCP 丢包恢复和 ACK 处理（拥塞控制已有 struct_ops，不算）：把 RACK-TLP、延迟 ACK 的处理换成另一个上游版本或研究变体，按套接字或按 cgroup 发布。负载：nginx、Redis 在 netem 制造的丢包和乱序下，看尾延迟和吞吐。
+    - P3 锁算法，最复杂：把一类内核锁（例如 inode 的 i_rwsem 或 mmap_lock 的慢路径）换成另一种算法，例如 NUMA 感知、读者优先或带优先级继承。锁操作内联在大量调用者里，要整组件替换所有用到它的函数；同一把锁被多个作用域共享时必须用同一种算法，正好检验组合检查对共享数据布局和不变量的约束；只属于一个作用域的对象上的锁可以按作用域换。已有工作要改内核或打补丁（Concord SOSP'23、ShflLocks SOSP'19）。负载：PostgreSQL、编译、mmap 密集的应用。
+    - 系统调用：路径查找（namei/openat）的策略版本，用 namei_ext 的策略（git 历史 4918f88536 到 623fcce634，bpf/policies），写成路径查找函数的 eBPFOS 新版本，不加钩子；和 namei_ext 加钩子的做法对照。
+    每项都要做到：在应用运行时发布、回滚，两个作用域同时跑新旧策略，测出差别，并写明回答 RQ2。sched_ext 只作为第 25 项对照表里"主线已经能做"的一行。
 24. 整组件替换的 verified 层（operator 11-24："还是说你觉得可能还有啥不符合 osdi 标准, 要改? 从 rveiewer 角度来看"）：到现在为止，整组件替换里 ext4 的 842 个程序全部走 trusted 层，加载时跳过安全证明。报告上游 ext4、virtio-net 包里有多少程序能通过普通 verifier；能通过的按 verified 层加载，再跑一次替换和回滚，并写明还剩哪些走 trusted 层、各自卡在哪类拒绝。对应 RQ2、RQ5。
 25. 和现有机制的对照表（operator 11-24："修改 todo, 和实验 plan, 确保这些都做掉, 补充完整"）：livepatch/kpatch、sched_ext/struct_ops、namei_ext 这类加钩子的扩展、容器和虚拟机，各自能换什么、要不要改内核、粒度、切换停顿；能在冻结前提下测的就测（sched_ext 用 2026-10-26 的数），其余写清依据。RQ2、RQ7。
 26. 在安静主机上重测性能（同上）：真实应用表（nginx、PostgreSQL、Redis、编译）和 ext4 Native 的同一次启动内比较放到 will 上跑，每组记录主机负载和运行队列等待；共享主机上的旧结果保留，单列。RQ6、RQ2。
