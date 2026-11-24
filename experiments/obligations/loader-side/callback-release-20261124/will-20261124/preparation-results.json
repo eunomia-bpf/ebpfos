@@ -1,0 +1,46 @@
+[
+  {
+    "job": 1258,
+    "trial": "1795506162680766836",
+    "returncode": 0,
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "kind": "host tool targets libcomponent.so and image-link; host compilation nonzero"
+  },
+  {
+    "job": 1263,
+    "trial": "1795506271557792370",
+    "returncode": 0,
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "kind": "six workload applications; workload compilation nonzero"
+  },
+  {
+    "job": 1264,
+    "trial": "1795506424874327894",
+    "returncode": 1,
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "kind": "ROS download-only; HTTPS catalog transport failed"
+  },
+  {
+    "job": 1265,
+    "trial": "1795506505277154289",
+    "returncode": 1,
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "kind": "ROS download-only; exact recorded root versions absent from current apt catalog"
+  }
+]

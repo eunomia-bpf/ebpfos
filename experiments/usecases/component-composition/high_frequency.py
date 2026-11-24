@@ -184,7 +184,7 @@ exit "$status"
     mapped=out/'controller-files.json';mapped.write_text(json.dumps({k:str(v) for k,v in files.items()},indent=2)+'\n')
     for path in (setup_path,control_path):subprocess.run(['sh','-n',path],check=True)
     argv=['--tree',str(args.tree),'--image',args.image,'--run',run,'--peer-services','--repeat-clients',
-        '--guest-memory-mib','6144','--service-data-disk',str(args.tree/'inputs/workloads/e4/disk.raw'),
+        '--guest-memory-mib','6144','--service-data-disk',str(args.service_data_disk or args.tree/'inputs/workloads/e4/disk.raw'),
         '--workload-controller',str(control_path),'--workload-files',str(mapped),'switch-run']
     return case.switch_workload(case.argument_parser().parse_args(argv),execute=not args.dry_run)
 
@@ -198,6 +198,7 @@ def main():
     parser.add_argument('--kernel',type=Path,default=ROOT/'kernel')
     parser.add_argument('--revision',default=REVISION)
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
+    parser.add_argument('--service-data-disk',type=Path,help='existing ext4 workload device; defaults to the tree e4 fixture')
     parser.add_argument('--sources',type=Path,default=HERE/'high-frequency-20261123/versions')
     parser.add_argument('--label',choices=('A','B'),help='one independent producer job per version')
     parser.add_argument('--estimated-additional-gib',type=float,help='pre-job estimate from retained producer sizes')

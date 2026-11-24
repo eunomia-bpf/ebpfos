@@ -57,6 +57,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    11-24 will准备增量：1258仅重建libcomponent/image-link用户态工具，查询API已就绪；1263六个原记录版本应用全部成功（nginx1.27.0/Redis7.2.5/wrk4.2.0/PG16.4），镜像CC/LD/AR0/0/0，用户态编译单列。ROS2精确五版本在当前APT目录缺失（1265，失败日志保留）；未换版本。原e4盘规格从现有Makefile找回为320MiB/256MiB payload，配置在will-20261124/run-plan.json，独立raw数据路径避免覆盖正在恢复的inputs。继续补组件和实际回归输入，论文不动。
+
     11-24 will执行准备继续（operator06:50不停）：Native2470/AOT2395的Git运行包已由1254/1257还原到will共享tree，各842 entries/1687映射文件、missing0；工作负载数据盘1256已从4275个已安装文件和424份tracked libbpf/tools文件组装，镜像CC/LD/AR0/0/0。1255发现dpkg残留gdb的-W成功但-L失败，已修“真正installed”选择并在原输出就地重试成功，旧日志保留。callback-release-20261124/will-20261124/{inputs.md,run-plan.json}列出Native→AOT→case3独占计时→item8顺序和全部输入；restored.marker尚未出现。本地缺原apps/static及ROS2包、loop runtime对象、Native/AOT map_create包；现有libcomponent还缺rt_kernel_rule_query_program。上述非镜像payload已明确记录供同一归档恢复/现有准备继续补齐，未把旧库或缺失依赖当可运行，未改设置/镜像/论文，继续准备不停止。
 
 14. 加载器里的组合与加载卸载检查，做成独立的检查步骤，只报告：

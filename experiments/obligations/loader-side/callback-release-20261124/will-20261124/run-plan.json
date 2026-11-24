@@ -1,20 +1,185 @@
 {
-  "tree":"/workspaces/store/trees/edit-loop-native",
-  "restored_marker":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-  "image_compile":{"CC":0,"LD":0,"AR":0},
-  "order":["native-retirement","aot-retirement","case3-qualifications","case3-timed-alone","item8-produce","item8-runs","remaining-todo"],
-  "retirement_common":["python3","experiments/perf/driver-upgrade/network.py","--tree","/workspaces/store/trees/edit-loop-native","--applications","/workspaces/store/apps/static","--within-boot-switches","10","--segment-seconds","30","--workload-disk","/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw","--build-data-disk","/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4","--capture-loader","--capture-jit-program","ext4_alloc_inode","--capture-jit-program","ext4_destroy_inode","--capture-release-trace-offset","72","--retain-stored-addresses"],
-  "native_retirement":["--run","20261124-will-ext4-native-held-01","--image","native","--package","/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470","--map-create-package","/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native","--retained-version","ext4/upstream-native-2470"],
-  "aot_retirement":["--run","20261124-will-ext4-aot-held-01","--image","aot","--package","/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395","--map-create-package","/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot","--retained-version","ext4/upstream-aot-2395"],
-  "retirement_repetitions":{"planned_native_boots":10,"planned_qualifying_post_rollback_work":100,"scope":"targets only; only observed same-boot inode/work/callback and release/reference evidence counts"},
-  "case3_source":"experiments/measure/restore-wait-20261123/case3/commands.json",
-  "case3_loop_package":"/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
-  "case3_timed":["python3","experiments/perf/realtime/run.py","--tree","/workspaces/store/trees/edit-loop-native","--applications","/workspaces/store/apps/static","--loop-package","/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate","--run","20261124-will-ros2-scopes","--compare-loop-scopes","--map-create-native-package","/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native","--map-create-aot-package","/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot","ros2-pairs"],
-  "case3_settings":{"period_us":1000,"priority":80,"threads":4,"guest_memory_mib":4096,"duration_seconds":60,"warmup_seconds":5,"pairs":10,"planned_arms":40,"queue":"one timed arm at a time; no other guest/producer/whole-image job alongside"},
-  "item8_producer_common":["python3","experiments/usecases/component-composition/high_frequency.py","produce","--tree","/workspaces/store/trees/edit-loop-native","--sources","experiments/usecases/component-composition/high-frequency-20261123/versions","--out","/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124"],
-  "item8_labels":["A","B"],
-  "item8_run_common":["python3","experiments/usecases/component-composition/high_frequency.py","run","--tree","/workspaces/store/trees/edit-loop-native","--out","/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124"],
-  "item8_arms":[["--image","native","--arm","fixed","--run","20261124-will-m10-native-fixed"],["--image","native","--arm","switch","--run","20261124-will-m10-native-switch"],["--image","aot","--arm","fixed","--run","20261124-will-m10-aot-fixed"],["--image","aot","--arm","switch","--run","20261124-will-m10-aot-switch"]],
-  "item8_settings":{"cycles":2000,"policy_updates":4000,"guest_memory_mib":6144,"cpus":4,"hold_ms":20,"drain_seconds":2},
-  "execution":"Existing commands, not a new pipeline; build no image; record component/workload compilation separately. Config preparation does not claim a guest run."
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "restored_marker": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+  "image_compile": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "order": [
+    "native-retirement",
+    "aot-retirement",
+    "case3-qualifications",
+    "case3-timed-alone",
+    "item8-produce",
+    "item8-runs",
+    "remaining-todo"
+  ],
+  "retirement_common": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--within-boot-switches",
+    "10",
+    "--segment-seconds",
+    "30",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4",
+    "--capture-loader",
+    "--capture-jit-program",
+    "ext4_alloc_inode",
+    "--capture-jit-program",
+    "ext4_destroy_inode",
+    "--capture-release-trace-offset",
+    "72",
+    "--retain-stored-addresses"
+  ],
+  "native_retirement": [
+    "--run",
+    "20261124-will-ext4-native-held-01",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--retained-version",
+    "ext4/upstream-native-2470"
+  ],
+  "aot_retirement": [
+    "--run",
+    "20261124-will-ext4-aot-held-01",
+    "--image",
+    "aot",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+    "--retained-version",
+    "ext4/upstream-aot-2395"
+  ],
+  "retirement_repetitions": {
+    "planned_native_boots": 10,
+    "planned_qualifying_post_rollback_work": 100,
+    "scope": "targets only; only observed same-boot inode/work/callback and release/reference evidence counts"
+  },
+  "case3_source": "experiments/measure/restore-wait-20261123/case3/commands.json",
+  "case3_loop_package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+  "case3_timed": [
+    "python3",
+    "experiments/perf/realtime/run.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--loop-package",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+    "--run",
+    "20261124-will-ros2-scopes",
+    "--compare-loop-scopes",
+    "--map-create-native-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--map-create-aot-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+    "ros2-pairs"
+  ],
+  "case3_settings": {
+    "period_us": 1000,
+    "priority": 80,
+    "threads": 4,
+    "guest_memory_mib": 4096,
+    "duration_seconds": 60,
+    "warmup_seconds": 5,
+    "pairs": 10,
+    "planned_arms": 40,
+    "queue": "one timed arm at a time; no other guest/producer/whole-image job alongside"
+  },
+  "item8_producer_common": [
+    "python3",
+    "experiments/usecases/component-composition/high_frequency.py",
+    "produce",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--sources",
+    "experiments/usecases/component-composition/high-frequency-20261123/versions",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124"
+  ],
+  "item8_labels": [
+    "A",
+    "B"
+  ],
+  "item8_run_common": [
+    "python3",
+    "experiments/usecases/component-composition/high_frequency.py",
+    "run",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124",
+    "--service-data-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw"
+  ],
+  "item8_arms": [
+    [
+      "--image",
+      "native",
+      "--arm",
+      "fixed",
+      "--run",
+      "20261124-will-m10-native-fixed"
+    ],
+    [
+      "--image",
+      "native",
+      "--arm",
+      "switch",
+      "--run",
+      "20261124-will-m10-native-switch"
+    ],
+    [
+      "--image",
+      "aot",
+      "--arm",
+      "fixed",
+      "--run",
+      "20261124-will-m10-aot-fixed"
+    ],
+    [
+      "--image",
+      "aot",
+      "--arm",
+      "switch",
+      "--run",
+      "20261124-will-m10-aot-switch"
+    ]
+  ],
+  "item8_settings": {
+    "cycles": 2000,
+    "policy_updates": 4000,
+    "guest_memory_mib": 6144,
+    "cpus": 4,
+    "hold_ms": 20,
+    "drain_seconds": 2
+  },
+  "execution": "Existing commands, not a new pipeline; build no image; record component/workload compilation separately. Config preparation does not claim a guest run.",
+  "service_data_prepare": [
+    "make",
+    "-f",
+    "runtime/measure/Makefile",
+    "T=/workspaces/store/trees/edit-loop-native",
+    "OUT=/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw"
+  ],
+  "service_data_settings": {
+    "disk_mib": 320,
+    "payload_mib": 256,
+    "source": "existing runtime/measure/Makefile e4 fixture and e4-policy/config.json",
+    "compilation": false
+  }
 }

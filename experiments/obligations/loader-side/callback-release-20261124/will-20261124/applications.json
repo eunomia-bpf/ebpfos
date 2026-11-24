@@ -1,0 +1,43 @@
+{
+  "applications": {
+    "nginx": {
+      "ok": true,
+      "bytes": 3793128,
+      "raw": "/workspaces/store/apps/static/raw/nginx-1795506273304306595"
+    },
+    "redis-server": {
+      "ok": true,
+      "bytes": 10277896,
+      "raw": "/workspaces/store/apps/static/raw/redis-server-1795506273405797334"
+    },
+    "redis-cli": {
+      "ok": true,
+      "bytes": 1629448,
+      "raw": "/workspaces/store/apps/static/raw/redis-cli-1795506294787202750"
+    },
+    "redis-benchmark": {
+      "ok": true,
+      "bytes": 1071448,
+      "raw": "/workspaces/store/apps/static/raw/redis-benchmark-1795506289805740135"
+    },
+    "wrk": {
+      "ok": true,
+      "bytes": 5297768,
+      "raw": "/workspaces/store/apps/static/raw/wrk-1795506273337300537"
+    },
+    "postgres": {
+      "ok": true,
+      "bytes": 10236496,
+      "raw": "/workspaces/store/apps/static/raw/postgres-1795506283716977244"
+    }
+  },
+  "built": [
+    "nginx",
+    "postgres",
+    "redis-benchmark",
+    "redis-cli",
+    "redis-server",
+    "wrk"
+  ],
+  "failed": []
+}
