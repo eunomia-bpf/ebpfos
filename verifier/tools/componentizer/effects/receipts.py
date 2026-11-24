@@ -38,10 +38,26 @@ def retirement_run(run, out, sites):
                                       if ':'in line for key,value in [line.split(':',1)]}
     state=dict(providers=[dict(id='bpf_prog:'+str(p['id']),program_id=p['id'],resident=True,observed=p)
                           for p in programs],held_program_refs=[],operation=dict(unlink_order=[]))
+    fresh_fdinfo=0;fdinfo_errors=[]
     for ref in ledger['held_program_refs']:
-        state['held_program_refs'].append(dict(ref,kind='program_pid_inventory',
+        observed=dict(ref,kind='program_pid_inventory',
             evidence_file=str(capture),fd=None,
-            observation='current kernel program/PID ownership; startup FD number is not a fresh observation'))
+            observation='current kernel program/PID ownership; startup FD number is not a fresh observation')
+        path=capture.parent/'fdinfo'/str(ref['holder_pid'])/(str(ref['fd'])+'.gz.gz')
+        if path.exists():
+            try:
+                text=gzip.decompress(gzip.decompress(path.read_bytes())).decode()
+                identity=next((int(line.split(':',1)[1])for line in text.splitlines()
+                               if line.startswith('prog_id:')),None)
+                if identity==ref['program_id']:
+                    observed.update(kind='program_fd',fd=ref['fd'],fd_open=True,
+                        fdinfo_program_id=identity,evidence_file=str(path),
+                        observation='fresh rollback fdinfo and current program/PID inventory')
+                    fresh_fdinfo+=1
+                else:fdinfo_errors.append(dict(file=str(path),observed_program_id=identity,expected=ref['program_id']))
+            except (OSError,EOFError,ValueError)as error:
+                fdinfo_errors.append(dict(file=str(path),error=str(error)))
+        state['held_program_refs'].append(observed)
     coverage,gaps=escaped_addresses(package,state)
     ready=read(guest/'callback-witness/ready.json.gz')
     done=read(guest/'callback-witness/done.json.gz')
@@ -105,6 +121,7 @@ def retirement_run(run, out, sites):
         segments=controller['segments'],transitions=len(controller['transitions']),
         holder_pid=ledger['holder_pid'],held_programs=len(ledger['programs']),
         current_holder_programs=len(resident),held_sites=sum(r['status']=='discharged'for r in coverage),
+        fresh_holder_fdinfo_refs=fresh_fdinfo,holder_fdinfo_errors=fdinfo_errors,
         open_sites=sum(r['status']=='open'for r in coverage),retirement_gaps=gaps,
         bytes_jited=ledger['bytes_jited'],bytes_memlock=ledger['bytes_memlock'],
         holder_startup_rss_bytes=ledger['holder_rss_bytes'],
