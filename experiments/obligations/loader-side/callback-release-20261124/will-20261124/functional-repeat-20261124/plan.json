@@ -6,7 +6,7 @@
   "authorization": "Coordinator2026-11-24 18:42: non-timed retirement repetitions and W1 production run alongside1400; only timed cohorts require quiet queue",
   "target_native_boots": 10,
   "target_aot_boots": 10,
-  "completed_native_boots": 5,
+  "completed_native_boots": 6,
   "completed_native_workload_passes": 2,
   "completed_aot_boots": 7,
   "retained_failures": "Native1339/1356 guest OOM are retained failed whole workloads; not replaced in the ten-boot denominator",
@@ -703,5 +703,6 @@
   "image_AR": 0,
   "component_frontends": 0,
   "completed_aot_workload_passes": 3,
-  "completed_aot_workload_failures": 4
+  "completed_aot_workload_failures": 4,
+  "completed_native_workload_failures": 4
 }

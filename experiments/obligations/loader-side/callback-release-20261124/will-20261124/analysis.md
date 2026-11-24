@@ -264,3 +264,5 @@ AOT1413 fourth boot fails: guest OOM cc1PID29134/fifth build2 plus8HTTP continui
 AOT1414/1415 each fail only the retained HTTP continuity contract (8 workers each); both guest workloads have10validbuilds/ELFs,all four guest returncodes0,Redis8000/0 and OOM0. Paired/correlated150/28 and100/23,observedreleaseddispatch0withinbothpopulations. AOTsixboot totals665paired69correlated,3wholepasses3wholefailures. Full archives and phase evidence in each run directory.
 
 AOT1416 seventhboot returns2 fromguestOOMcc1PID17835,6validbuilds then7thfails. HostHTTP/Redispasses0continuityfailures/8000keys0mismatch.100pairedcallbacks3correlations0observedreleaseddispatch withinpopulation,842FD/284knownrowscovered,800/36pub-rest0. AOT7total765callbacks72correlations,3wholepass4fail; fullarchive/serial/captures in aot-held-1416.
+
+Native1358 sixthboot fails: guestOOMcc1PID9189 and8HTTP closures(status200/payloadmatches/sameconnectionID/will_close true). Real failed-worker timestamp prefixes fullyretained. Callbackpaired/correlated102/1,observedreleaseddispatch0withinpopulation. Native6total646paired/26correlated,2wholepass4fail. Fullraw in native-held-1358.

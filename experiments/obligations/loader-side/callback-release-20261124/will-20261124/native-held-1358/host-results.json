@@ -1,0 +1,2579 @@
+{
+  "baseline_only": true,
+  "upgrade_executed": false,
+  "passed": false,
+  "seconds": 330.0,
+  "ports": {
+    "selected": 42361,
+    "peer": 50629,
+    "redis": 49121,
+    "replica": 43747
+  },
+  "connections": [
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 0,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035860.865604572
+        }
+      ],
+      "requests": 425554,
+      "max_response_gap_ns": 2747501825,
+      "server_connection": "1",
+      "local_endpoint": [
+        "127.0.0.1",
+        39984
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "1",
+        "observed_connection": "1",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-selected-0.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 1,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035860.85232982
+        }
+      ],
+      "requests": 493312,
+      "max_response_gap_ns": 2746715839,
+      "server_connection": "2",
+      "local_endpoint": [
+        "127.0.0.1",
+        39994
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "2",
+        "observed_connection": "2",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-selected-1.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 2,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035860.9087108
+        }
+      ],
+      "requests": 467608,
+      "max_response_gap_ns": 2742364315,
+      "server_connection": "3",
+      "local_endpoint": [
+        "127.0.0.1",
+        40008
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "3",
+        "observed_connection": "3",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-selected-2.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "selected",
+      "worker": 3,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035860.844038377
+        }
+      ],
+      "requests": 468001,
+      "max_response_gap_ns": 2740262340,
+      "server_connection": "4",
+      "local_endpoint": [
+        "127.0.0.1",
+        40014
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "4",
+        "observed_connection": "4",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-selected-3.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 0,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035860.931909924
+        }
+      ],
+      "requests": 526318,
+      "max_response_gap_ns": 2735986498,
+      "server_connection": "5",
+      "local_endpoint": [
+        "127.0.0.1",
+        35386
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "5",
+        "observed_connection": "5",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-peer-0.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 1,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035860.942965219
+        }
+      ],
+      "requests": 447128,
+      "max_response_gap_ns": 2734458005,
+      "server_connection": "6",
+      "local_endpoint": [
+        "127.0.0.1",
+        35400
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "6",
+        "observed_connection": "6",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-peer-1.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 2,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035860.9477595
+        }
+      ],
+      "requests": 449556,
+      "max_response_gap_ns": 2733992545,
+      "server_connection": "7",
+      "local_endpoint": [
+        "127.0.0.1",
+        35416
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "7",
+        "observed_connection": "7",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-peer-2.json.gz"
+    },
+    {
+      "kind": "http",
+      "side": "peer",
+      "worker": 3,
+      "errors": [
+        {
+          "type": "ValueError",
+          "detail": "HTTP connection identity or payload changed",
+          "host_monotonic": 10035861.07524657
+        }
+      ],
+      "requests": 451950,
+      "max_response_gap_ns": 2737608253,
+      "server_connection": "8",
+      "local_endpoint": [
+        "127.0.0.1",
+        35424
+      ],
+      "http_failure": {
+        "status": 200,
+        "body_bytes": 4096,
+        "body_matches_expected": true,
+        "will_close": true,
+        "expected_connection": "8",
+        "observed_connection": "8",
+        "same_socket": false
+      },
+      "raw_latencies": "latencies-http-peer-3.json.gz"
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 0,
+      "errors": [],
+      "requests": 478123,
+      "max_response_gap_ns": 2751330088,
+      "replicas_acknowledging": 1,
+      "raw_latencies": "latencies-redis-selected-0.json.gz"
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 1,
+      "errors": [],
+      "requests": 475031,
+      "max_response_gap_ns": 2773224069,
+      "replicas_acknowledging": 1,
+      "raw_latencies": "latencies-redis-selected-1.json.gz"
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 2,
+      "errors": [],
+      "requests": 473465,
+      "max_response_gap_ns": 2770993252,
+      "replicas_acknowledging": 1,
+      "raw_latencies": "latencies-redis-selected-2.json.gz"
+    },
+    {
+      "kind": "redis",
+      "side": "selected",
+      "worker": 3,
+      "errors": [],
+      "requests": 475325,
+      "max_response_gap_ns": 2773045445,
+      "replicas_acknowledging": 1,
+      "raw_latencies": "latencies-redis-selected-3.json.gz"
+    },
+    {
+      "kind": "redis-get",
+      "side": "selected",
+      "worker": 0,
+      "errors": [],
+      "requests": 475261,
+      "max_response_gap_ns": 2761351104,
+      "raw_latencies": "latencies-redis-get-selected-0.json.gz"
+    },
+    {
+      "kind": "redis-get",
+      "side": "selected",
+      "worker": 1,
+      "errors": [],
+      "requests": 475515,
+      "max_response_gap_ns": 2763499990,
+      "raw_latencies": "latencies-redis-get-selected-1.json.gz"
+    },
+    {
+      "kind": "redis-get",
+      "side": "selected",
+      "worker": 2,
+      "errors": [],
+      "requests": 475776,
+      "max_response_gap_ns": 2770900970,
+      "raw_latencies": "latencies-redis-get-selected-2.json.gz"
+    },
+    {
+      "kind": "redis-get",
+      "side": "selected",
+      "worker": 3,
+      "errors": [],
+      "requests": 475941,
+      "max_response_gap_ns": 2749199412,
+      "raw_latencies": "latencies-redis-get-selected-3.json.gz"
+    }
+  ],
+  "errors": [
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035860.865604572
+    },
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035860.85232982
+    },
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035860.9087108
+    },
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035860.844038377
+    },
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035860.931909924
+    },
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035860.942965219
+    },
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035860.9477595
+    },
+    {
+      "type": "ValueError",
+      "detail": "HTTP connection identity or payload changed",
+      "host_monotonic": 10035861.07524657
+    }
+  ],
+  "startup_error": null,
+  "late_completions": 6910052,
+  "keys_checked": 8000,
+  "mismatched_keys": [],
+  "replication_sync_delta": {
+    "sync_full": 0,
+    "sync_partial_ok": 0,
+    "sync_partial_err": 0
+  },
+  "replica_before": {
+    "role": "slave",
+    "master_host": "127.0.0.1",
+    "master_port": "49121",
+    "master_link_status": "up",
+    "master_last_io_seconds_ago": "0",
+    "master_sync_in_progress": "0",
+    "slave_read_repl_offset": "14",
+    "slave_repl_offset": "14",
+    "slave_priority": "100",
+    "slave_read_only": "1",
+    "replica_announced": "1",
+    "connected_slaves": "0",
+    "master_failover_state": "no-failover",
+    "master_replid": "e78ff7c06e37d107a512504365810ab7b7759015",
+    "master_replid2": "0000000000000000000000000000000000000000",
+    "master_repl_offset": "14",
+    "second_repl_offset": "-1",
+    "repl_backlog_active": "1",
+    "repl_backlog_size": "1048576",
+    "repl_backlog_first_byte_offset": "15",
+    "repl_backlog_histlen": "0"
+  },
+  "replica_after": {
+    "role": "slave",
+    "master_host": "127.0.0.1",
+    "master_port": "49121",
+    "master_link_status": "up",
+    "master_last_io_seconds_ago": "1",
+    "master_sync_in_progress": "0",
+    "slave_read_repl_offset": "588191949",
+    "slave_repl_offset": "588191949",
+    "slave_priority": "100",
+    "slave_read_only": "1",
+    "replica_announced": "1",
+    "connected_slaves": "0",
+    "master_failover_state": "no-failover",
+    "master_replid": "e78ff7c06e37d107a512504365810ab7b7759015",
+    "master_replid2": "0000000000000000000000000000000000000000",
+    "master_repl_offset": "588191949",
+    "second_repl_offset": "-1",
+    "repl_backlog_active": "1",
+    "repl_backlog_size": "1048576",
+    "repl_backlog_first_byte_offset": "587130382",
+    "repl_backlog_histlen": "1061568"
+  },
+  "http_continuity_failures": 8,
+  "measurement_window": {
+    "measured_window": true,
+    "continuous": false,
+    "segmented": true,
+    "events": [
+      {
+        "phase": "segment_begin",
+        "segment": 0,
+        "variant": "image",
+        "guest_monotonic_ns": 3548096500611,
+        "guest_realtime_ns": 1795560462096502611,
+        "host_monotonic": 10035781.908327712,
+        "snapshot": {
+          "wall_ns": 1795560462814197054,
+          "monotonic_ns": 10035781908331713,
+          "loadavg": "14.06 16.80 17.52 10/1599 902140",
+          "cpu_stat": [
+            "cpu  2299883282 45987156 703496066 12654614628 271575752 0 20818323 568510 319017451 1050587",
+            "cpu0 140850385 2687515 44546040 790756812 16995501 0 2878104 38779 19689230 65964",
+            "cpu1 144259854 2858190 43943110 790179818 16902754 0 1746413 36449 21081930 60887",
+            "cpu2 145333535 2954964 43963525 789711528 16802792 0 1370121 35846 20921609 63519",
+            "cpu3 145978777 2906433 43708875 789471767 16816898 0 1234794 35595 21391061 64682",
+            "cpu4 140779628 2832604 44448634 792414009 17257222 0 1439417 34830 19431846 67477",
+            "cpu5 144709629 2977786 43964932 790097371 17041270 0 1196737 35730 19977872 70210",
+            "cpu6 145058649 2924402 43788028 790106872 16824754 0 1032780 34639 19983820 70401",
+            "cpu7 144711197 2968717 43737674 790513570 16927274 0 1061099 35542 19874174 57807",
+            "cpu8 144529876 2965011 43775169 790543990 16960089 0 1006385 34473 19932596 71291",
+            "cpu9 140046708 2825593 44465066 793329112 17169319 0 1385689 34544 18870402 70156",
+            "cpu10 142779082 2833520 44107618 792103752 17036797 0 1096544 35126 19691216 65146",
+            "cpu11 144691566 2803922 43829694 790759607 16946858 0 1009514 35350 19440074 64258",
+            "cpu12 145344466 2867348 43740494 790192587 16915175 0 1000110 35372 19513934 69874",
+            "cpu13 145137214 2850936 43572405 790420956 16927357 0 1060198 35676 20419443 65153",
+            "cpu14 145326898 2883320 43799082 790191606 16875750 0 986063 35372 20157522 61904",
+            "cpu15 140345811 2846888 44105712 793821264 17175933 0 1314348 35178 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1145011148054,
+                2293098416607,
+                1287237
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1113348230036,
+                2312853426368,
+                1250067
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1138320267781,
+                2308179622093,
+                1353326
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1163608017615,
+                2312989331104,
+                1377748
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=53.93 avg60=55.27 avg300=54.84 total=303705558539\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 0,
+        "variant": "image",
+        "guest_monotonic_ns": 3578097104981,
+        "guest_realtime_ns": 1795560492097111141,
+        "host_monotonic": 10035812.172743106,
+        "snapshot": {
+          "wall_ns": 1795560493078613317,
+          "monotonic_ns": 10035812172747786,
+          "loadavg": "14.03 16.56 17.42 12/1653 902353",
+          "cpu_stat": [
+            "cpu  2299898558 45987156 703500975 12654642263 271575861 0 20818530 568513 319027430 1050587",
+            "cpu0 140853092 2687515 44546338 790756812 16995501 0 2878125 38779 19691802 65964",
+            "cpu1 144262485 2858190 43943479 790179818 16902754 0 1746438 36450 21084380 60887",
+            "cpu2 145336173 2954964 43963881 789711528 16802792 0 1370153 35846 20924076 63519",
+            "cpu3 145981474 2906433 43709181 789471767 16816898 0 1234817 35595 21393551 64682",
+            "cpu4 140779743 2832604 44448914 792416590 17257229 0 1439428 34830 19431846 67477",
+            "cpu5 144709728 2977786 43965230 790099942 17041290 0 1196750 35730 19977872 70210",
+            "cpu6 145058746 2924402 43788343 790109436 16824761 0 1032792 34639 19983820 70401",
+            "cpu7 144714223 2968717 43737674 790513570 16927274 0 1061099 35542 19874174 57807",
+            "cpu8 144530048 2965011 43775578 790546394 16960101 0 1006393 34473 19932596 71291",
+            "cpu9 140046822 2825593 44465254 793331784 17169330 0 1385697 34544 18870402 70156",
+            "cpu10 142779181 2833520 44108106 792106154 17036803 0 1096554 35126 19691216 65146",
+            "cpu11 144691699 2803922 43830047 790762106 16946868 0 1009521 35351 19440074 64258",
+            "cpu12 145344598 2867348 43740973 790194963 16915181 0 1000120 35372 19513934 69874",
+            "cpu13 145137397 2850936 43572730 790423434 16927371 0 1060205 35676 20419443 65153",
+            "cpu14 145327146 2883320 43799249 790194175 16875758 0 986072 35373 20157522 61904",
+            "cpu15 140345996 2846888 44105989 793823784 17175942 0 1314358 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1157931394813,
+                2309843923503,
+                1301681
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1126106036865,
+                2329715744034,
+                1265620
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1151007901166,
+                2325184478613,
+                1370756
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1176402230403,
+                2330099317921,
+                1391855
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=57.04 avg60=56.44 avg300=55.19 total=303723363042\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 1,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3578522259566,
+        "guest_realtime_ns": 1795560492522261636,
+        "host_monotonic": 10035812.680706453,
+        "snapshot": {
+          "wall_ns": 1795560493586575502,
+          "monotonic_ns": 10035812680709981,
+          "loadavg": "13.79 16.46 17.38 13/1650 902353",
+          "cpu_stat": [
+            "cpu  2299898818 45987156 703501049 12654642736 271575862 0 20818533 568513 319027605 1050587",
+            "cpu0 140853141 2687515 44546340 790756812 16995501 0 2878125 38779 19691850 65964",
+            "cpu1 144262535 2858190 43943481 790179818 16902754 0 1746438 36450 21084430 60887",
+            "cpu2 145336216 2954964 43963888 789711528 16802792 0 1370154 35846 20924112 63519",
+            "cpu3 145981518 2906433 43709188 789471767 16816898 0 1234818 35595 21393592 64682",
+            "cpu4 140779744 2832604 44448922 792416632 17257229 0 1439428 34830 19431846 67477",
+            "cpu5 144709728 2977786 43965230 790099991 17041290 0 1196751 35730 19977872 70210",
+            "cpu6 145058746 2924402 43788372 790109456 16824761 0 1032792 34639 19983820 70401",
+            "cpu7 144714274 2968717 43737674 790513570 16927274 0 1061099 35542 19874174 57807",
+            "cpu8 144530049 2965011 43775578 790546442 16960101 0 1006393 34473 19932596 71291",
+            "cpu9 140046835 2825593 44465255 793331820 17169330 0 1385697 34544 18870402 70156",
+            "cpu10 142779181 2833520 44108106 792106203 17036803 0 1096554 35126 19691216 65146",
+            "cpu11 144691699 2803922 43830048 790762154 16946868 0 1009521 35351 19440074 64258",
+            "cpu12 145344599 2867348 43740974 790195012 16915181 0 1000120 35372 19513934 69874",
+            "cpu13 145137397 2850936 43572742 790423472 16927371 0 1060205 35676 20419443 65153",
+            "cpu14 145327146 2883320 43799250 790194225 16875758 0 986073 35373 20157522 61904",
+            "cpu15 140346004 2846888 44105991 793823826 17175942 0 1314358 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1158168450703,
+                2310100691053,
+                1301848
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1126356705925,
+                2329955703704,
+                1265762
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1151193459746,
+                2325504865043,
+                1370949
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1176592624813,
+                2330404444731,
+                1392511
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=57.04 avg60=56.44 avg300=55.19 total=303723660814\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 1,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3608542915852,
+        "guest_realtime_ns": 1795560522542919772,
+        "host_monotonic": 10035842.5268942,
+        "snapshot": {
+          "wall_ns": 1795560523432763362,
+          "monotonic_ns": 10035842526898551,
+          "loadavg": "16.80 16.85 17.48 13/1639 902493",
+          "cpu_stat": [
+            "cpu  2299914688 45987156 703508313 12654665207 271576730 0 20819145 568516 319036972 1050587",
+            "cpu0 140855630 2687515 44546766 790756825 16995546 0 2878153 38780 19694066 65964",
+            "cpu1 144265214 2858190 43943732 790179823 16902782 0 1746461 36450 21086908 60887",
+            "cpu2 145338820 2954964 43964195 789711537 16802833 0 1370193 35846 20926431 63519",
+            "cpu3 145984122 2906433 43709508 789471770 16816935 0 1234849 35595 21395946 64682",
+            "cpu4 140779984 2832604 44449385 792418755 17257260 0 1439480 34830 19431846 67477",
+            "cpu5 144709938 2977786 43965701 790102145 17041323 0 1196807 35730 19977872 70210",
+            "cpu6 145059149 2924402 43788848 790111055 16825165 0 1032830 34639 19983820 70401",
+            "cpu7 144717084 2968717 43737746 790513657 16927278 0 1061104 35542 19874174 57807",
+            "cpu8 144530251 2965011 43775965 790548689 16960131 0 1006436 34473 19932596 71291",
+            "cpu9 140047053 2825593 44465715 793333974 17169366 0 1385746 34544 18870402 70156",
+            "cpu10 142779415 2833520 44108646 792108295 17036834 0 1096589 35126 19691216 65146",
+            "cpu11 144691970 2803922 43830464 790764301 16946903 0 1009570 35351 19440074 64258",
+            "cpu12 145344876 2867348 43741517 790197036 16915211 0 1000167 35373 19513934 69874",
+            "cpu13 145137629 2850936 43573354 790425482 16927400 0 1060246 35676 20419443 65153",
+            "cpu14 145327368 2883320 43799806 790196295 16875791 0 986114 35373 20157522 61904",
+            "cpu15 140346178 2846888 44106958 793825560 17175962 0 1314392 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1176573475808,
+                2319958396713,
+                1357575
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1146754913051,
+                2338059964053,
+                1285221
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1170532714293,
+                2334701979351,
+                1393929
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1195855671311,
+                2339843617778,
+                1417362
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=23.30 avg60=46.40 avg300=53.00 total=303733213710\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 2,
+        "variant": "image",
+        "guest_monotonic_ns": 3608604050315,
+        "guest_realtime_ns": 1795560522604052145,
+        "host_monotonic": 10035842.5334552,
+        "snapshot": {
+          "wall_ns": 1795560523439323132,
+          "monotonic_ns": 10035842533457521,
+          "loadavg": "16.80 16.85 17.48 29/1639 902493",
+          "cpu_stat": [
+            "cpu  2299914692 45987156 703508315 12654665209 271576730 0 20819146 568516 319036974 1050587",
+            "cpu0 140855631 2687515 44546766 790756825 16995546 0 2878153 38780 19694066 65964",
+            "cpu1 144265215 2858190 43943732 790179823 16902782 0 1746461 36450 21086908 60887",
+            "cpu2 145338821 2954964 43964195 789711537 16802833 0 1370193 35846 20926431 63519",
+            "cpu3 145984123 2906433 43709508 789471770 16816935 0 1234849 35595 21395947 64682",
+            "cpu4 140779984 2832604 44449385 792418755 17257260 0 1439480 34830 19431846 67477",
+            "cpu5 144709938 2977786 43965701 790102145 17041323 0 1196807 35730 19977872 70210",
+            "cpu6 145059149 2924402 43788848 790111055 16825165 0 1032830 34639 19983820 70401",
+            "cpu7 144717084 2968717 43737746 790513658 16927278 0 1061104 35542 19874174 57807",
+            "cpu8 144530251 2965011 43775965 790548689 16960131 0 1006436 34473 19932596 71291",
+            "cpu9 140047053 2825593 44465715 793333975 17169366 0 1385746 34544 18870402 70156",
+            "cpu10 142779415 2833520 44108646 792108295 17036834 0 1096589 35126 19691216 65146",
+            "cpu11 144691971 2803922 43830464 790764302 16946903 0 1009570 35351 19440074 64258",
+            "cpu12 145344876 2867348 43741517 790197036 16915211 0 1000167 35373 19513934 69874",
+            "cpu13 145137629 2850936 43573354 790425482 16927400 0 1060246 35676 20419443 65153",
+            "cpu14 145327368 2883320 43799806 790196296 16875791 0 986114 35373 20157522 61904",
+            "cpu15 140346178 2846888 44106958 793825560 17175962 0 1314393 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1176576593738,
+                2319960983213,
+                1357600
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1146760246331,
+                2338061013273,
+                1285248
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1170538292193,
+                2334702520061,
+                1393941
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1195859565911,
+                2339846110778,
+                1417372
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=23.30 avg60=46.40 avg300=53.00 total=303733215812\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 2,
+        "variant": "image",
+        "guest_monotonic_ns": 3638613897926,
+        "guest_realtime_ns": 1795560552613903436,
+        "host_monotonic": 10035872.411762854,
+        "snapshot": {
+          "wall_ns": 1795560553317633045,
+          "monotonic_ns": 10035872411767884,
+          "loadavg": "24.02 18.59 18.04 16/1633 902538",
+          "cpu_stat": [
+            "cpu  2299931304 45987156 703517859 12654683644 271577700 0 20820265 568520 319043361 1050587",
+            "cpu0 140857916 2687515 44547226 790756908 16995664 0 2878182 38780 19695574 65964",
+            "cpu1 144267604 2858190 43944098 790179918 16902882 0 1746487 36450 21088580 60887",
+            "cpu2 145341193 2954964 43964568 789711622 16802951 0 1370218 35847 20928018 63519",
+            "cpu3 145986536 2906433 43709870 789471875 16817008 0 1234871 35596 21397569 64682",
+            "cpu4 140780319 2832604 44450084 792420459 17257309 0 1439579 34831 19431846 67477",
+            "cpu5 144710297 2977786 43966366 790103884 17041377 0 1196890 35730 19977872 70210",
+            "cpu6 145059815 2924402 43789392 790112618 16825212 0 1032907 34639 19983820 70401",
+            "cpu7 144717457 2968717 43738387 790515373 16927345 0 1061201 35543 19874174 57807",
+            "cpu8 144532570 2965011 43776191 790549056 16960144 0 1006466 34473 19932596 71291",
+            "cpu9 140047438 2825593 44466434 793335612 17169414 0 1385830 34544 18870402 70156",
+            "cpu10 142779815 2833520 44109374 792109921 17036884 0 1096684 35127 19691216 65146",
+            "cpu11 144692354 2803922 43831204 790765934 16946954 0 1009659 35351 19440074 64258",
+            "cpu12 145345265 2867348 43742252 790198670 16915260 0 1000257 35373 19513934 69874",
+            "cpu13 145138026 2850936 43574137 790427059 16927451 0 1060337 35677 20419443 65153",
+            "cpu14 145327765 2883320 43800608 790197840 16875837 0 986217 35373 20157522 61904",
+            "cpu15 140346925 2846888 44107661 793826889 17176002 0 1314473 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1192869138167,
+                2329322948551,
+                1408408
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1164081989059,
+                2346206855491,
+                1317456
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1187013798450,
+                2344153015619,
+                1429767
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1212861877778,
+                2349008054477,
+                1452795
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=32.27 avg60=38.63 avg300=50.33 total=303741317367\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 3,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3638698604475,
+        "guest_realtime_ns": 1795560552698607065,
+        "host_monotonic": 10035872.914943753,
+        "snapshot": {
+          "wall_ns": 1795560553820813693,
+          "monotonic_ns": 10035872914948792,
+          "loadavg": "23.22 18.51 18.02 16/1633 902538",
+          "cpu_stat": [
+            "cpu  2299931584 45987156 703517964 12654684035 271577706 0 20820274 568520 319043415 1050587",
+            "cpu0 140857962 2687515 44547231 790756908 16995664 0 2878182 38780 19695591 65964",
+            "cpu1 144267655 2858190 43944098 790179918 16902882 0 1746487 36450 21088586 60887",
+            "cpu2 145341243 2954964 43964568 789711622 16802951 0 1370218 35847 20928026 63519",
+            "cpu3 145986584 2906433 43709873 789471875 16817008 0 1234871 35596 21397591 64682",
+            "cpu4 140780322 2832604 44450098 792420488 17257310 0 1439580 34831 19431846 67477",
+            "cpu5 144710301 2977786 43966370 790103924 17041378 0 1196891 35730 19977872 70210",
+            "cpu6 145059817 2924402 43789409 790112647 16825212 0 1032909 34639 19983820 70401",
+            "cpu7 144717460 2968717 43738391 790515413 16927346 0 1061202 35543 19874174 57807",
+            "cpu8 144532620 2965011 43776191 790549056 16960144 0 1006466 34473 19932596 71291",
+            "cpu9 140047442 2825593 44466439 793335651 17169414 0 1385830 34544 18870402 70156",
+            "cpu10 142779818 2833520 44109380 792109960 17036885 0 1096684 35127 19691216 65146",
+            "cpu11 144692359 2803922 43831208 790765972 16946954 0 1009660 35351 19440074 64258",
+            "cpu12 145345269 2867348 43742256 790198709 16915261 0 1000257 35373 19513934 69874",
+            "cpu13 145138029 2850936 43574142 790427098 16927451 0 1060337 35677 20419443 65153",
+            "cpu14 145327768 2883320 43800613 790197879 16875837 0 986218 35373 20157522 61904",
+            "cpu15 140346927 2846888 44107688 793826910 17176002 0 1314473 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1193068661897,
+                2329625978641,
+                1409045
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1164153687959,
+                2346633818881,
+                1317538
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1187123574910,
+                2344533061149,
+                1429902
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1213110878658,
+                2349272024487,
+                1453047
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=32.27 avg60=38.63 avg300=50.33 total=303741543666\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 3,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3668725602228,
+        "guest_realtime_ns": 1795560582725606528,
+        "host_monotonic": 10035902.8877476,
+        "snapshot": {
+          "wall_ns": 1795560583793616722,
+          "monotonic_ns": 10035902887751341,
+          "loadavg": "16.67 17.38 17.66 9/1636 902596",
+          "cpu_stat": [
+            "cpu  2299943889 45987156 703522819 12654714132 271577763 0 20820515 568522 319050116 1050587",
+            "cpu0 140860072 2687515 44547743 790757187 16995664 0 2878229 38780 19697243 65964",
+            "cpu1 144269767 2858190 43944594 790180204 16902882 0 1746536 36450 21090179 60887",
+            "cpu2 145343366 2954964 43965035 789711924 16802951 0 1370269 35847 20929640 63519",
+            "cpu3 145988784 2906433 43710371 789472091 16817008 0 1234901 35596 21399433 64682",
+            "cpu4 140780367 2832604 44450401 792423095 17257314 0 1439590 34831 19431846 67477",
+            "cpu5 144710370 2977786 43966481 790106715 17041382 0 1196905 35730 19977872 70210",
+            "cpu6 145059877 2924402 43789827 790115142 16825215 0 1032913 34639 19983820 70401",
+            "cpu7 144717519 2968717 43738857 790517861 16927349 0 1061205 35543 19874174 57807",
+            "cpu8 144535617 2965011 43776191 790549056 16960144 0 1006466 34473 19932596 71291",
+            "cpu9 140047509 2825593 44466675 793338317 17169417 0 1385833 34545 18870402 70156",
+            "cpu10 142779878 2833520 44109490 792112765 17036887 0 1096690 35127 19691216 65146",
+            "cpu11 144692443 2803922 43831305 790768746 16946976 0 1009665 35351 19440074 64258",
+            "cpu12 145345359 2867348 43742419 790201427 16915265 0 1000262 35373 19513934 69874",
+            "cpu13 145138113 2850936 43574298 790429826 16927455 0 1060343 35677 20419443 65153",
+            "cpu14 145327833 2883320 43800902 790200498 16875843 0 986221 35373 20157522 61904",
+            "cpu15 140347008 2846888 44108222 793829270 17176005 0 1314478 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1211794018994,
+                2334070493451,
+                1463792
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1181477042496,
+                2351094733280,
+                1359536
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1204586339817,
+                2349020886259,
+                1471914
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1234545636875,
+                2353012138927,
+                1494488
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=21.09 avg60=32.33 avg300=47.67 total=303748326036\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 4,
+        "variant": "image",
+        "guest_monotonic_ns": 3668726473797,
+        "guest_realtime_ns": 1795560582726474387,
+        "host_monotonic": 10035902.889326304,
+        "snapshot": {
+          "wall_ns": 1795560583795192825,
+          "monotonic_ns": 10035902889327174,
+          "loadavg": "16.67 17.38 17.66 13/1636 902596",
+          "cpu_stat": [
+            "cpu  2299943890 45987156 703522819 12654714134 271577763 0 20820515 568522 319050116 1050587",
+            "cpu0 140860072 2687515 44547743 790757187 16995664 0 2878229 38780 19697243 65964",
+            "cpu1 144269767 2858190 43944594 790180204 16902882 0 1746536 36450 21090179 60887",
+            "cpu2 145343366 2954964 43965035 789711924 16802951 0 1370269 35847 20929640 63519",
+            "cpu3 145988785 2906433 43710371 789472091 16817008 0 1234901 35596 21399433 64682",
+            "cpu4 140780367 2832604 44450401 792423095 17257314 0 1439590 34831 19431846 67477",
+            "cpu5 144710370 2977786 43966481 790106715 17041382 0 1196905 35730 19977872 70210",
+            "cpu6 145059877 2924402 43789827 790115142 16825215 0 1032913 34639 19983820 70401",
+            "cpu7 144717519 2968717 43738857 790517861 16927349 0 1061205 35543 19874174 57807",
+            "cpu8 144535618 2965011 43776191 790549056 16960144 0 1006466 34473 19932596 71291",
+            "cpu9 140047509 2825593 44466675 793338317 17169417 0 1385833 34545 18870402 70156",
+            "cpu10 142779878 2833520 44109490 792112765 17036887 0 1096690 35127 19691216 65146",
+            "cpu11 144692443 2803922 43831305 790768746 16946976 0 1009665 35351 19440074 64258",
+            "cpu12 145345359 2867348 43742419 790201427 16915265 0 1000262 35373 19513934 69874",
+            "cpu13 145138113 2850936 43574298 790429826 16927455 0 1060343 35677 20419443 65153",
+            "cpu14 145327833 2883320 43800902 790200498 16875843 0 986221 35373 20157522 61904",
+            "cpu15 140347008 2846888 44108222 793829270 17176005 0 1314478 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1211795004384,
+                2334070687131,
+                1463800
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1181478713936,
+                2351097379730,
+                1359540
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1204586523357,
+                2349021110129,
+                1471917
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1234546703925,
+                2353015168407,
+                1494504
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=21.09 avg60=32.33 avg300=47.67 total=303748327178\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 4,
+        "variant": "image",
+        "guest_monotonic_ns": 3698727267241,
+        "guest_realtime_ns": 1795560612727271141,
+        "host_monotonic": 10035932.707858302,
+        "snapshot": {
+          "wall_ns": 1795560613613727413,
+          "monotonic_ns": 10035932707861872,
+          "loadavg": "13.26 16.48 17.35 8/1640 902752",
+          "cpu_stat": [
+            "cpu  2299955650 45987156 703528048 12654744059 271577809 0 20820809 568524 319056875 1050587",
+            "cpu0 140862045 2687515 44548315 790757488 16995664 0 2878291 38781 19698940 65964",
+            "cpu1 144271723 2858190 43945180 790180512 16902882 0 1746615 36451 21091773 60887",
+            "cpu2 145345300 2954964 43965614 789712257 16802951 0 1370342 35847 20931249 63519",
+            "cpu3 145990850 2906433 43710961 789472312 16817008 0 1234940 35596 21401293 64682",
+            "cpu4 140780429 2832604 44450491 792425878 17257317 0 1439599 34831 19431846 67477",
+            "cpu5 144710451 2977786 43966593 790109479 17041382 0 1196917 35730 19977872 70210",
+            "cpu6 145059956 2924402 43789925 790117923 16825216 0 1032915 34640 19983820 70401",
+            "cpu7 144717580 2968717 43739187 790520434 16927349 0 1061207 35543 19874174 57807",
+            "cpu8 144538599 2965011 43776191 790549056 16960144 0 1006466 34474 19932596 71291",
+            "cpu9 140047587 2825593 44466828 793341043 17169418 0 1385835 34545 18870402 70156",
+            "cpu10 142779939 2833520 44110126 792115033 17036890 0 1096694 35127 19691216 65146",
+            "cpu11 144692511 2803922 43831658 790771259 16947008 0 1009667 35351 19440074 64258",
+            "cpu12 145345470 2867348 43742786 790203914 16915265 0 1000265 35373 19513934 69874",
+            "cpu13 145138180 2850936 43574705 790432316 16927455 0 1060345 35677 20419443 65153",
+            "cpu14 145327914 2883320 43801033 790203244 16875844 0 986223 35373 20157522 61904",
+            "cpu15 140347107 2846888 44108448 793831902 17176007 0 1314480 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1231482300080,
+                2337615014031,
+                1516299
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1198786091821,
+                2355006559870,
+                1405949
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1222366982132,
+                2352680217289,
+                1519965
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1257204165054,
+                2355808668145,
+                1538812
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=20.37 avg60=27.65 avg300=45.01 total=303754599886\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 5,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3698728126281,
+        "guest_realtime_ns": 1795560612728126831,
+        "host_monotonic": 10035932.70967435,
+        "snapshot": {
+          "wall_ns": 1795560613615540991,
+          "monotonic_ns": 10035932709675360,
+          "loadavg": "13.26 16.48 17.35 9/1640 902752",
+          "cpu_stat": [
+            "cpu  2299955651 45987156 703528048 12654744061 271577809 0 20820809 568524 319056876 1050587",
+            "cpu0 140862045 2687515 44548315 790757488 16995664 0 2878291 38781 19698940 65964",
+            "cpu1 144271723 2858190 43945180 790180512 16902882 0 1746615 36451 21091773 60887",
+            "cpu2 145345301 2954964 43965614 789712257 16802951 0 1370342 35847 20931249 63519",
+            "cpu3 145990850 2906433 43710961 789472312 16817008 0 1234940 35596 21401293 64682",
+            "cpu4 140780429 2832604 44450491 792425878 17257317 0 1439599 34831 19431846 67477",
+            "cpu5 144710451 2977786 43966593 790109479 17041382 0 1196917 35730 19977872 70210",
+            "cpu6 145059956 2924402 43789925 790117923 16825216 0 1032915 34640 19983820 70401",
+            "cpu7 144717580 2968717 43739187 790520435 16927349 0 1061207 35543 19874174 57807",
+            "cpu8 144538599 2965011 43776191 790549056 16960144 0 1006466 34474 19932596 71291",
+            "cpu9 140047587 2825593 44466828 793341044 17169418 0 1385835 34545 18870402 70156",
+            "cpu10 142779939 2833520 44110126 792115033 17036890 0 1096694 35127 19691216 65146",
+            "cpu11 144692511 2803922 43831658 790771259 16947008 0 1009667 35351 19440074 64258",
+            "cpu12 145345470 2867348 43742786 790203914 16915265 0 1000265 35373 19513934 69874",
+            "cpu13 145138180 2850936 43574705 790432316 16927455 0 1060345 35677 20419443 65153",
+            "cpu14 145327914 2883320 43801034 790203244 16875844 0 986223 35373 20157522 61904",
+            "cpu15 140347107 2846888 44108448 793831902 17176007 0 1314480 35179 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1231482300080,
+                2337615014031,
+                1516299
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1198787091421,
+                2355006559870,
+                1405949
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1222367981652,
+                2352680217289,
+                1519965
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1257206167224,
+                2355808668145,
+                1538812
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=20.37 avg60=27.65 avg300=45.01 total=303754600491\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 5,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3728733505780,
+        "guest_realtime_ns": 1795560642733509300,
+        "host_monotonic": 10035962.906261535,
+        "snapshot": {
+          "wall_ns": 1795560643812129928,
+          "monotonic_ns": 10035962906264277,
+          "loadavg": "18.07 17.28 17.58 9/1656 902889",
+          "cpu_stat": [
+            "cpu  2299972571 45987156 703540732 12654753131 271583981 0 20822420 568532 319064549 1050587",
+            "cpu0 140864246 2687515 44548871 790757612 16995684 0 2878358 38781 19700874 65964",
+            "cpu1 144273885 2858190 43945710 790180673 16902920 0 1746685 36451 21093625 60887",
+            "cpu2 145347570 2954964 43966075 789712399 16802980 0 1370406 35848 20933224 63519",
+            "cpu3 145993060 2906433 43711482 789472457 16817040 0 1234999 35597 21403205 64682",
+            "cpu4 140780828 2832604 44451266 792426744 17258022 0 1439717 34831 19431846 67477",
+            "cpu5 144710875 2977786 43967456 790110310 17042021 0 1197039 35731 19977872 70210",
+            "cpu6 145060433 2924402 43790867 790118711 16825768 0 1033025 34640 19983820 70401",
+            "cpu7 144718054 2968717 43740202 790521134 16927888 0 1061353 35544 19874174 57807",
+            "cpu8 144541618 2965011 43776191 790549056 16960144 0 1006466 34474 19932596 71291",
+            "cpu9 140048036 2825593 44467749 793341861 17169975 0 1385943 34545 18870402 70156",
+            "cpu10 142780384 2833520 44111111 792115787 17037488 0 1096794 35127 19691216 65146",
+            "cpu11 144692969 2803922 43832548 790772107 16947561 0 1009775 35352 19440074 64258",
+            "cpu12 145345965 2867348 43743700 790204726 16915799 0 1000380 35374 19513934 69874",
+            "cpu13 145138676 2850936 43575718 790433051 16927959 0 1060471 35677 20419443 65153",
+            "cpu14 145328410 2883320 43802121 790203943 16876313 0 986353 35374 20157522 61904",
+            "cpu15 140347554 2846888 44109657 793832552 17176410 0 1314650 35180 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1252262555097,
+                2343487736719,
+                1580379
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1218309903549,
+                2360271242589,
+                1456896
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1242963547489,
+                2357517637997,
+                1555852
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1277952910090,
+                2361595922414,
+                1582407
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=27.26 avg60=27.27 avg300=43.19 total=303762716727\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 6,
+        "variant": "image",
+        "guest_monotonic_ns": 3728735114316,
+        "guest_realtime_ns": 1795560642735114856,
+        "host_monotonic": 10035962.90781278,
+        "snapshot": {
+          "wall_ns": 1795560643813679351,
+          "monotonic_ns": 10035962907813710,
+          "loadavg": "18.07 17.28 17.58 9/1656 902889",
+          "cpu_stat": [
+            "cpu  2299972572 45987156 703540732 12654753132 271583982 0 20822420 568532 319064549 1050587",
+            "cpu0 140864246 2687515 44548871 790757612 16995684 0 2878358 38781 19700874 65964",
+            "cpu1 144273885 2858190 43945710 790180673 16902920 0 1746685 36451 21093625 60887",
+            "cpu2 145347570 2954964 43966075 789712399 16802980 0 1370406 35848 20933224 63519",
+            "cpu3 145993060 2906433 43711482 789472457 16817040 0 1234999 35597 21403205 64682",
+            "cpu4 140780828 2832604 44451266 792426744 17258022 0 1439717 34831 19431846 67477",
+            "cpu5 144710875 2977786 43967456 790110310 17042021 0 1197039 35731 19977872 70210",
+            "cpu6 145060433 2924402 43790867 790118711 16825768 0 1033025 34640 19983820 70401",
+            "cpu7 144718054 2968717 43740202 790521134 16927888 0 1061353 35544 19874174 57807",
+            "cpu8 144541618 2965011 43776191 790549056 16960144 0 1006466 34474 19932596 71291",
+            "cpu9 140048036 2825593 44467749 793341861 17169975 0 1385943 34545 18870402 70156",
+            "cpu10 142780384 2833520 44111111 792115787 17037488 0 1096794 35127 19691216 65146",
+            "cpu11 144692969 2803922 43832548 790772107 16947561 0 1009775 35352 19440074 64258",
+            "cpu12 145345965 2867348 43743700 790204726 16915799 0 1000380 35374 19513934 69874",
+            "cpu13 145138676 2850936 43575718 790433051 16927959 0 1060471 35677 20419443 65153",
+            "cpu14 145328410 2883320 43802121 790203943 16876313 0 986353 35374 20157522 61904",
+            "cpu15 140347554 2846888 44109657 793832552 17176410 0 1314650 35180 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1252263555747,
+                2343487736719,
+                1580379
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1218311908329,
+                2360271242589,
+                1456896
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1242963547489,
+                2357517637997,
+                1555852
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1277955022270,
+                2361595967344,
+                1582409
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=27.26 avg60=27.27 avg300=43.19 total=303762716967\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 6,
+        "variant": "image",
+        "guest_monotonic_ns": 3758743628876,
+        "guest_realtime_ns": 1795560672743696388,
+        "host_monotonic": 10035992.65490984,
+        "snapshot": {
+          "wall_ns": 1795560673560778562,
+          "monotonic_ns": 10035992654913021,
+          "loadavg": "21.22 18.12 17.85 23/1659 903015",
+          "cpu_stat": [
+            "cpu  2299990275 45987156 703554972 12654756811 271591746 0 20824409 568541 319072113 1050587",
+            "cpu0 140866372 2687515 44549453 790757699 16995727 0 2878446 38781 19702727 65964",
+            "cpu1 144276145 2858190 43946189 790180762 16902958 0 1746753 36451 21095541 60887",
+            "cpu2 145349723 2954964 43966552 789712548 16803044 0 1370477 35848 20935080 63519",
+            "cpu3 145995301 2906433 43711985 789472555 16817070 0 1235064 35597 21405145 64682",
+            "cpu4 140781750 2832604 44452050 792427039 17258727 0 1439835 34832 19431846 67477",
+            "cpu5 144711458 2977786 43968459 790110645 17042800 0 1197169 35731 19977872 70210",
+            "cpu6 145060940 2924402 43791859 790119054 16826552 0 1033172 34641 19983820 70401",
+            "cpu7 144718582 2968717 43741249 790521458 16928617 0 1061517 35544 19874174 57807",
+            "cpu8 144543592 2965011 43776705 790549130 16960425 0 1006514 34474 19932596 71291",
+            "cpu9 140048533 2825593 44468884 793342149 17170683 0 1386079 34546 18870402 70156",
+            "cpu10 142780949 2833520 44112162 792116108 17038197 0 1096941 35128 19691216 65146",
+            "cpu11 144693834 2803922 43833481 790772395 16948169 0 1009890 35352 19440074 64258",
+            "cpu12 145346520 2867348 43744801 790205029 16916468 0 1000526 35374 19513934 69874",
+            "cpu13 145139233 2850936 43576948 790433313 16928550 0 1060617 35678 20419443 65153",
+            "cpu14 145329259 2883320 43803188 790204157 16876845 0 986511 35374 20157522 61904",
+            "cpu15 140348075 2846888 44111002 793832763 17176907 0 1314890 35180 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1271993206473,
+                2349798525668,
+                1640703
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1238459921395,
+                2365720068668,
+                1501096
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1262539000787,
+                2362272261667,
+                1596409
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1298031428697,
+                2368334432622,
+                1625203
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=27.71 avg60=27.33 avg300=41.64 total=303771015604\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 7,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3758744733131,
+        "guest_realtime_ns": 1795560672744733641,
+        "host_monotonic": 10035992.662168443,
+        "snapshot": {
+          "wall_ns": 1795560673568035026,
+          "monotonic_ns": 10035992662169415,
+          "loadavg": "21.22 18.12 17.85 11/1659 903015",
+          "cpu_stat": [
+            "cpu  2299990278 45987156 703554974 12654756812 271591747 0 20824409 568541 319072114 1050587",
+            "cpu0 140866372 2687515 44549453 790757699 16995727 0 2878446 38781 19702728 65964",
+            "cpu1 144276146 2858190 43946189 790180762 16902958 0 1746753 36451 21095541 60887",
+            "cpu2 145349723 2954964 43966552 789712548 16803044 0 1370477 35848 20935080 63519",
+            "cpu3 145995301 2906433 43711985 789472555 16817070 0 1235064 35597 21405145 64682",
+            "cpu4 140781750 2832604 44452050 792427039 17258727 0 1439835 34832 19431846 67477",
+            "cpu5 144711458 2977786 43968459 790110645 17042800 0 1197169 35731 19977872 70210",
+            "cpu6 145060940 2924402 43791859 790119054 16826552 0 1033172 34641 19983820 70401",
+            "cpu7 144718582 2968717 43741249 790521458 16928618 0 1061517 35544 19874174 57807",
+            "cpu8 144543592 2965011 43776706 790549130 16960425 0 1006515 34474 19932596 71291",
+            "cpu9 140048533 2825593 44468884 793342149 17170683 0 1386079 34546 18870402 70156",
+            "cpu10 142780949 2833520 44112162 792116108 17038197 0 1096941 35128 19691216 65146",
+            "cpu11 144693834 2803922 43833481 790772396 16948169 0 1009890 35352 19440074 64258",
+            "cpu12 145346521 2867348 43744801 790205029 16916468 0 1000526 35374 19513934 69874",
+            "cpu13 145139234 2850936 43576948 790433313 16928550 0 1060617 35678 20419443 65153",
+            "cpu14 145329259 2883320 43803188 790204157 16876845 0 986511 35374 20157522 61904",
+            "cpu15 140348075 2846888 44111002 793832763 17176907 0 1314890 35180 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1271994464913,
+                2349798789298,
+                1640710
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1238459921395,
+                2365720068668,
+                1501096
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1262539203007,
+                2362272646817,
+                1596412
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1298032041987,
+                2368334600892,
+                1625205
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=27.71 avg60=27.33 avg300=41.64 total=303771016639\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 7,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3788748300969,
+        "guest_realtime_ns": 1795560702748305289,
+        "host_monotonic": 10036022.85757462,
+        "snapshot": {
+          "wall_ns": 1795560703763443412,
+          "monotonic_ns": 10036022857578081,
+          "loadavg": "24.11 19.12 18.20 36/1658 903307",
+          "cpu_stat": [
+            "cpu  2300008145 45987156 703569344 12654760607 271599637 0 20826441 568551 319079902 1050587",
+            "cpu0 140868449 2687515 44550097 790757801 16995767 0 2878544 38781 19704515 65964",
+            "cpu1 144278496 2858190 43946601 790180864 16902991 0 1746823 36452 21097665 60887",
+            "cpu2 145351960 2954964 43967008 789712690 16803092 0 1370550 35848 20937023 63519",
+            "cpu3 145997564 2906433 43712488 789472670 16817103 0 1235125 35597 21407078 64682",
+            "cpu4 140782310 2832604 44452936 792427429 17259585 0 1439978 34832 19431846 67477",
+            "cpu5 144711932 2977786 43969451 790111025 17043647 0 1197319 35732 19977872 70210",
+            "cpu6 145061467 2924402 43792852 790119404 16827351 0 1033306 34642 19983820 70401",
+            "cpu7 144719110 2968717 43742354 790521769 16929352 0 1061659 35545 19874174 57807",
+            "cpu8 144544262 2965011 43777754 790549416 16961106 0 1006648 34475 19932596 71291",
+            "cpu9 140049130 2825593 44469998 793342396 17171393 0 1386212 34547 18870402 70156",
+            "cpu10 142782124 2833520 44112993 792116334 17038726 0 1097052 35129 19691216 65146",
+            "cpu11 144694392 2803922 43834697 790772675 16948804 0 1010034 35353 19440074 64258",
+            "cpu12 145347122 2867348 43746012 790205272 16917095 0 1000682 35375 19513934 69874",
+            "cpu13 145141248 2850936 43577437 790433411 16928822 0 1060681 35679 20419443 65153",
+            "cpu14 145329939 2883320 43804349 790204438 16877400 0 986680 35375 20157522 61904",
+            "cpu15 140348634 2846888 44112311 793833006 17177396 0 1315142 35181 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1291584497962,
+                2356371271935,
+                1715439
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1260368171452,
+                2370119386187,
+                1538862
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1282915033403,
+                2367067833277,
+                1632660
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1318549549865,
+                2374733231459,
+                1666955
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=26.82 avg60=27.34 avg300=40.25 total=303779458112\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 8,
+        "variant": "image",
+        "guest_monotonic_ns": 3788749576268,
+        "guest_realtime_ns": 1795560702749576768,
+        "host_monotonic": 10036022.8659864,
+        "snapshot": {
+          "wall_ns": 1795560703771854390,
+          "monotonic_ns": 10036022865988879,
+          "loadavg": "24.11 19.12 18.20 32/1658 903307",
+          "cpu_stat": [
+            "cpu  2300008154 45987156 703569347 12654760608 271599638 0 20826442 568551 319079904 1050587",
+            "cpu0 140868450 2687515 44550097 790757801 16995767 0 2878544 38781 19704516 65964",
+            "cpu1 144278496 2858190 43946601 790180864 16902991 0 1746823 36452 21097666 60887",
+            "cpu2 145351961 2954964 43967008 789712690 16803092 0 1370550 35848 20937024 63519",
+            "cpu3 145997564 2906433 43712488 789472670 16817103 0 1235125 35597 21407078 64682",
+            "cpu4 140782310 2832604 44452936 792427429 17259585 0 1439978 34832 19431846 67477",
+            "cpu5 144711933 2977786 43969451 790111025 17043647 0 1197319 35732 19977872 70210",
+            "cpu6 145061467 2924402 43792853 790119405 16827351 0 1033306 34642 19983820 70401",
+            "cpu7 144719110 2968717 43742354 790521769 16929352 0 1061659 35545 19874174 57807",
+            "cpu8 144544262 2965011 43777754 790549416 16961106 0 1006648 34475 19932596 71291",
+            "cpu9 140049131 2825593 44469998 793342396 17171393 0 1386212 34547 18870402 70156",
+            "cpu10 142782125 2833520 44112993 792116334 17038726 0 1097052 35129 19691216 65146",
+            "cpu11 144694393 2803922 43834697 790772675 16948804 0 1010035 35353 19440074 64258",
+            "cpu12 145347123 2867348 43746012 790205272 16917095 0 1000682 35375 19513934 69874",
+            "cpu13 145141249 2850936 43577437 790433411 16928822 0 1060681 35679 20419443 65153",
+            "cpu14 145329940 2883320 43804349 790204438 16877400 0 986680 35375 20157522 61904",
+            "cpu15 140348634 2846888 44112311 793833006 17177396 0 1315142 35181 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1291591938802,
+                2356371907875,
+                1715452
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1260375413082,
+                2370119849377,
+                1538872
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1282921722193,
+                2367069044087,
+                1632668
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1318552979975,
+                2374740009029,
+                1666973
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=26.82 avg60=27.34 avg300=40.25 total=303779462907\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 8,
+        "variant": "image",
+        "guest_monotonic_ns": 3818749870881,
+        "guest_realtime_ns": 1795560732749875451,
+        "host_monotonic": 10036052.647378393,
+        "snapshot": {
+          "wall_ns": 1795560733553247423,
+          "monotonic_ns": 10036052647382042,
+          "loadavg": "20.17 18.74 18.10 7/1643 903390",
+          "cpu_stat": [
+            "cpu  2300022364 45987156 703578772 12654778304 271603403 0 20827599 568557 319086999 1050587",
+            "cpu0 140870496 2687515 44550679 790757982 16995780 0 2878628 38782 19706284 65964",
+            "cpu1 144280452 2858190 43947210 790181080 16903017 0 1746910 36452 21099277 60887",
+            "cpu2 145354078 2954964 43967497 789712910 16803104 0 1370624 35849 20938812 63519",
+            "cpu3 145999723 2906433 43713028 789472851 16817109 0 1235173 35597 21409004 64682",
+            "cpu4 140784970 2832604 44453044 792427476 17259703 0 1439998 34833 19431846 67477",
+            "cpu5 144712144 2977786 43970127 790112539 17044039 0 1197428 35732 19977872 70210",
+            "cpu6 145061707 2924402 43793478 790120964 16827720 0 1033386 34642 19983820 70401",
+            "cpu7 144719362 2968717 43743002 790523320 16929707 0 1061732 35546 19874174 57807",
+            "cpu8 144544531 2965011 43778469 790550853 16961476 0 1006716 34475 19932596 71291",
+            "cpu9 140049402 2825593 44470705 793343905 17171719 0 1386271 34547 18870402 70156",
+            "cpu10 142782624 2833520 44113445 792117912 17039036 0 1097101 35129 19691216 65146",
+            "cpu11 144694682 2803922 43835305 790774266 16949124 0 1010101 35353 19440074 64258",
+            "cpu12 145347407 2867348 43746598 790206854 16917441 0 1000747 35376 19513934 69874",
+            "cpu13 145141644 2850936 43577981 790434978 16929130 0 1060746 35679 20419443 65153",
+            "cpu14 145330231 2883320 43805038 790205964 16877687 0 986763 35376 20157522 61904",
+            "cpu15 140348904 2846888 44113159 793834443 17177605 0 1315269 35181 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1311434606140,
+                2361402252343,
+                1774295
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1278500461739,
+                2375018150086,
+                1592970
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1302350530420,
+                2371182923795,
+                1673652
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1340320976201,
+                2379294476359,
+                1710833
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=22.64 avg60=25.83 avg300=38.63 total=303786569388\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 9,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3818750577057,
+        "guest_realtime_ns": 1795560732750577517,
+        "host_monotonic": 10036052.653295208,
+        "snapshot": {
+          "wall_ns": 1795560733559165079,
+          "monotonic_ns": 10036052653299708,
+          "loadavg": "20.17 18.74 18.10 9/1643 903390",
+          "cpu_stat": [
+            "cpu  2300022368 45987156 703578773 12654778318 271603403 0 20827599 568557 319087000 1050587",
+            "cpu0 140870497 2687515 44550679 790757982 16995780 0 2878628 38782 19706285 65964",
+            "cpu1 144280453 2858190 43947211 790181080 16903017 0 1746910 36452 21099277 60887",
+            "cpu2 145354078 2954964 43967498 789712910 16803104 0 1370624 35849 20938812 63519",
+            "cpu3 145999724 2906433 43713028 789472851 16817109 0 1235173 35597 21409004 64682",
+            "cpu4 140784971 2832604 44453044 792427476 17259703 0 1439998 34833 19431846 67477",
+            "cpu5 144712144 2977786 43970127 790112540 17044039 0 1197428 35732 19977872 70210",
+            "cpu6 145061707 2924402 43793478 790120965 16827720 0 1033386 34642 19983820 70401",
+            "cpu7 144719362 2968717 43743002 790523321 16929707 0 1061732 35546 19874174 57807",
+            "cpu8 144544531 2965011 43778469 790550854 16961476 0 1006716 34475 19932596 71291",
+            "cpu9 140049402 2825593 44470705 793343906 17171719 0 1386271 34547 18870402 70156",
+            "cpu10 142782624 2833520 44113445 792117913 17039036 0 1097101 35129 19691216 65146",
+            "cpu11 144694682 2803922 43835305 790774268 16949124 0 1010101 35353 19440074 64258",
+            "cpu12 145347407 2867348 43746598 790206855 16917441 0 1000747 35376 19513934 69874",
+            "cpu13 145141644 2850936 43577981 790434979 16929130 0 1060746 35679 20419443 65153",
+            "cpu14 145330231 2883320 43805038 790205965 16877687 0 986763 35376 20157522 61904",
+            "cpu15 140348904 2846888 44113159 793834444 17177605 0 1315269 35181 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1311444643890,
+                2361402682933,
+                1774316
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1278505297989,
+                2375022502886,
+                1593000
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1302354049590,
+                2371183985905,
+                1673682
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1340325880311,
+                2379295592999,
+                1710867
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=22.64 avg60=25.83 avg300=38.63 total=303786573811\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 9,
+        "variant": "upstream",
+        "guest_monotonic_ns": 3848755236729,
+        "guest_realtime_ns": 1795560762755240749,
+        "host_monotonic": 10036082.988043057,
+        "snapshot": {
+          "wall_ns": 1795560763893912266,
+          "monotonic_ns": 10036082988046985,
+          "loadavg": "15.47 17.75 17.80 8/1642 903497",
+          "cpu_stat": [
+            "cpu  2300034245 45987156 703584180 12654808648 271603445 0 20827942 568559 319093815 1050587",
+            "cpu0 140872535 2687515 44551284 790758231 16995780 0 2878692 38782 19708045 65964",
+            "cpu1 144282397 2858190 43947814 790181388 16903017 0 1746993 36452 21100831 60887",
+            "cpu2 145356003 2954964 43968102 789713228 16803104 0 1370713 35849 20940316 63519",
+            "cpu3 146001860 2906433 43713584 789473091 16817109 0 1235206 35598 21411002 64682",
+            "cpu4 140788001 2832604 44453044 792427476 17259703 0 1440000 34833 19431846 67477",
+            "cpu5 144712218 2977786 43970500 790115087 17044045 0 1197446 35733 19977872 70210",
+            "cpu6 145061767 2924402 43793586 790123797 16827725 0 1033391 34642 19983820 70401",
+            "cpu7 144719450 2968717 43743220 790526020 16929709 0 1061747 35546 19874174 57807",
+            "cpu8 144544597 2965011 43778803 790553462 16961478 0 1006720 34475 19932596 71291",
+            "cpu9 140049479 2825593 44470976 793346557 17171725 0 1386276 34547 18870402 70156",
+            "cpu10 142782709 2833520 44113564 792120716 17039039 0 1097103 35129 19691216 65146",
+            "cpu11 144694737 2803922 43835659 790776871 16949125 0 1010105 35353 19440074 64258",
+            "cpu12 145347482 2867348 43746749 790209632 16917443 0 1000752 35376 19513934 69874",
+            "cpu13 145141712 2850936 43578434 790437465 16929136 0 1060751 35679 20419443 65153",
+            "cpu14 145330305 2883320 43805341 790208602 16877689 0 986764 35376 20157522 61904",
+            "cpu15 140348985 2846888 44113512 793837020 17177608 0 1315274 35182 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1332554744427,
+                2364820354841,
+                1830575
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1296464302196,
+                2379142302666,
+                1641053
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1319737966286,
+                2375439240915,
+                1721690
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1364506720576,
+                2381433514689,
+                1753450
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=20.30 avg60=23.55 avg300=36.80 total=303792823785\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_begin",
+        "segment": 10,
+        "variant": "image",
+        "guest_monotonic_ns": 3848756085798,
+        "guest_realtime_ns": 1795560762756086308,
+        "host_monotonic": 10036082.995527575,
+        "snapshot": {
+          "wall_ns": 1795560763901395255,
+          "monotonic_ns": 10036082995529614,
+          "loadavg": "15.47 17.75 17.80 13/1642 903497",
+          "cpu_stat": [
+            "cpu  2300034248 45987156 703584181 12654808654 271603445 0 20827942 568559 319093815 1050587",
+            "cpu0 140872536 2687515 44551284 790758231 16995780 0 2878692 38782 19708046 65964",
+            "cpu1 144282397 2858190 43947814 790181388 16903017 0 1746993 36452 21100831 60887",
+            "cpu2 145356003 2954964 43968102 789713228 16803104 0 1370713 35849 20940316 63519",
+            "cpu3 146001860 2906433 43713585 789473091 16817109 0 1235206 35598 21411003 64682",
+            "cpu4 140788002 2832604 44453044 792427476 17259703 0 1440000 34833 19431846 67477",
+            "cpu5 144712218 2977786 43970500 790115087 17044045 0 1197446 35733 19977872 70210",
+            "cpu6 145061767 2924402 43793586 790123798 16827725 0 1033391 34642 19983820 70401",
+            "cpu7 144719450 2968717 43743220 790526020 16929709 0 1061747 35546 19874174 57807",
+            "cpu8 144544597 2965011 43778803 790553462 16961478 0 1006720 34475 19932596 71291",
+            "cpu9 140049479 2825593 44470976 793346558 17171725 0 1386276 34547 18870402 70156",
+            "cpu10 142782709 2833520 44113564 792120717 17039039 0 1097103 35129 19691216 65146",
+            "cpu11 144694737 2803922 43835659 790776871 16949125 0 1010105 35353 19440074 64258",
+            "cpu12 145347482 2867348 43746749 790209632 16917443 0 1000752 35376 19513934 69874",
+            "cpu13 145141712 2850936 43578434 790437466 16929136 0 1060751 35679 20419443 65153",
+            "cpu14 145330305 2883320 43805341 790208602 16877689 0 986764 35376 20157522 61904",
+            "cpu15 140348986 2846888 44113512 793837020 17177608 0 1315274 35182 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1332559670047,
+                2364821007851,
+                1830589
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1296465660186,
+                2379142692366,
+                1641067
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1319738642716,
+                2375442284545,
+                1721701
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1364513799306,
+                2381433901069,
+                1753466
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=20.30 avg60=23.55 avg300=36.80 total=303792825021\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "segment_end",
+        "segment": 10,
+        "variant": "image",
+        "guest_monotonic_ns": 3878756935104,
+        "guest_realtime_ns": 1795560792756939854,
+        "host_monotonic": 10036112.832434954,
+        "snapshot": {
+          "wall_ns": 1795560793738304775,
+          "monotonic_ns": 10036112832439764,
+          "loadavg": "12.29 16.76 17.46 10/1641 904418",
+          "cpu_stat": [
+            "cpu  2300046266 45987156 703589952 12654837598 271603472 0 20828310 568561 319100293 1050587",
+            "cpu0 140874515 2687515 44551864 790758505 16995780 0 2878757 38782 19709723 65964",
+            "cpu1 144284232 2858190 43948418 790181755 16903017 0 1747072 36452 21102320 60887",
+            "cpu2 145357894 2954964 43968728 789713511 16803104 0 1370806 35849 20941759 63519",
+            "cpu3 146003933 2906433 43714164 789473318 16817109 0 1235244 35598 21412871 64682",
+            "cpu4 140790981 2832604 44453044 792427476 17259703 0 1440004 34833 19431846 67477",
+            "cpu5 144712321 2977786 43970690 790117732 17044048 0 1197474 35733 19977872 70210",
+            "cpu6 145061891 2924402 43793791 790126409 16827734 0 1033398 34643 19983820 70401",
+            "cpu7 144719601 2968717 43743480 790528555 16929715 0 1061762 35546 19874174 57807",
+            "cpu8 144544704 2965011 43779116 790555993 16961480 0 1006726 34475 19932596 71291",
+            "cpu9 140049591 2825593 44471515 793348861 17171726 0 1386282 34547 18870402 70156",
+            "cpu10 142782817 2833520 44114006 792123120 17039041 0 1097109 35129 19691216 65146",
+            "cpu11 144694815 2803922 43836018 790779386 16949126 0 1010109 35354 19440074 64258",
+            "cpu12 145347602 2867348 43747024 790212188 16917446 0 1000756 35376 19513934 69874",
+            "cpu13 145141837 2850936 43578714 790440015 16929137 0 1060756 35679 20419443 65153",
+            "cpu14 145330414 2883320 43805570 790211215 16877689 0 986770 35376 20157522 61904",
+            "cpu15 140349114 2846888 44113803 793839552 17177609 0 1315278 35182 18640713 61851"
+          ],
+          "vcpus": [
+            {
+              "vcpu": 0,
+              "tid": 817767,
+              "host_cpus": [
+                0
+              ],
+              "schedstat": [
+                1352588135433,
+                2368492011091,
+                1884694
+              ],
+              "actual_host_cpus": [
+                0
+              ]
+            },
+            {
+              "vcpu": 1,
+              "tid": 817768,
+              "host_cpus": [
+                1
+              ],
+              "schedstat": [
+                1314010009281,
+                2382704643346,
+                1689774
+              ],
+              "actual_host_cpus": [
+                1
+              ]
+            },
+            {
+              "vcpu": 2,
+              "tid": 817769,
+              "host_cpus": [
+                2
+              ],
+              "schedstat": [
+                1336451957464,
+                2380006783365,
+                1769391
+              ],
+              "actual_host_cpus": [
+                2
+              ]
+            },
+            {
+              "vcpu": 3,
+              "tid": 817770,
+              "host_cpus": [
+                3
+              ],
+              "schedstat": [
+                1387438170442,
+                2384164576658,
+                1797530
+              ],
+              "actual_host_cpus": [
+                3
+              ]
+            }
+          ],
+          "cpu_pressure": "some avg10=19.48 avg60=22.07 avg300=35.14 total=303798935283\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+        }
+      },
+      {
+        "phase": "upgrade_done",
+        "host_monotonic": 10036473.266170382
+      }
+    ],
+    "start": 10032261.883700998,
+    "end": 10036473.274757564
+  },
+  "within_boot": {
+    "planned_segments": 11,
+    "observed_complete_segments": 11,
+    "planned_adjacent_pairs": 10,
+    "ratios": {
+      "http_selected_throughput_upstream_over_image": {
+        "observed": 1,
+        "median": 1.0094435777966362,
+        "min": 1.0094435777966362,
+        "max": 1.0094435777966362
+      },
+      "http_selected_p99_upstream_over_image": {
+        "observed": 1,
+        "median": 1.6413124851550278,
+        "min": 1.6413124851550278,
+        "max": 1.6413124851550278
+      },
+      "http_peer_throughput_upstream_over_image": {
+        "observed": 1,
+        "median": 1.128016313744927,
+        "min": 1.128016313744927,
+        "max": 1.128016313744927
+      },
+      "http_peer_p99_upstream_over_image": {
+        "observed": 1,
+        "median": 1.6199437590738608,
+        "min": 1.6199437590738608,
+        "max": 1.6199437590738608
+      },
+      "redis_selected_throughput_upstream_over_image": {
+        "observed": 10,
+        "median": 1.045981135562218,
+        "min": 0.746461584044559,
+        "max": 6.767892467784497
+      },
+      "redis_selected_p99_upstream_over_image": {
+        "observed": 10,
+        "median": 1.014204545886734,
+        "min": 0.06898058583133405,
+        "max": 1.9102588841526857
+      },
+      "redis-get_selected_throughput_upstream_over_image": {
+        "observed": 10,
+        "median": 1.043410393666484,
+        "min": 0.7503040012704819,
+        "max": 6.745415905394551
+      },
+      "redis-get_selected_p99_upstream_over_image": {
+        "observed": 10,
+        "median": 1.0197709549641742,
+        "min": 0.05919966179404315,
+        "max": 1.9175248531992237
+      }
+    },
+    "scope": "Adjacent pairs share segments; not independent replicates. Requests are assigned by issue time and late completions retained. Host-received UART boundaries have scheduling uncertainty."
+  }
+}

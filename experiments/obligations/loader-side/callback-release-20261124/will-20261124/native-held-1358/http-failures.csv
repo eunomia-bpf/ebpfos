@@ -1,0 +1,9 @@
+side,worker,successful_prefix_requests,retained_timestamp_pairs,seconds_since_window_start,status,body_bytes,body_matches_expected,will_close,expected_connection,observed_connection,same_socket
+peer,0,526318,526318,3599.048208925873,200,4096,True,True,5,5,False
+peer,1,447128,447128,3599.0592642202973,200,4096,True,True,6,6,False
+peer,2,449556,449556,3599.0640585012734,200,4096,True,True,7,7,False
+peer,3,451950,451950,3599.191545572132,200,4096,True,True,8,8,False
+selected,0,425554,425554,3598.981903573498,200,4096,True,True,1,1,False
+selected,1,493312,493312,3598.9686288218945,200,4096,True,True,2,2,False
+selected,2,467608,467608,3599.0250098016113,200,4096,True,True,3,3,False
+selected,3,468001,468001,3598.9603373780847,200,4096,True,True,4,4,False
