@@ -1,4 +1,4 @@
-"""Read archive metadata/configuration without retaining a second kernel build."""
+"""Read prebuilt stock baseline inputs without building a kernel."""
 import argparse
 import csv
 import io
@@ -65,12 +65,8 @@ def read_url(url):
         return response.read()
 
 
-def run_stock_table(args, config):
-    """Replace the one Native slot, run existing table commands, request restore."""
-    args.out.mkdir(parents=True, exist_ok=True)
-    slot=args.tree/'inputs/native.bzImage'
-    before=slot.stat()
-    commands=json.loads(args.table_commands.read_text())['table_commands']
+def stock_boot(config):
+    """Read the pinned prebuilt boot member without extracting a build tree."""
     package=read_url(config['image'])
     result=subprocess.run(['dpkg-deb','--fsys-tarfile','/dev/stdin'],
                           input=package,capture_output=True,check=True)
@@ -78,10 +74,32 @@ def run_stock_table(args, config):
         member=next(m for m in archive if m.isfile()and
                     m.name.endswith('/boot/vmlinuz-'+config['release']))
         payload=archive.extractfile(member).read()
+    return payload, dict(source=config['image'],release=config['release'],member=member.name,
+                        package_bytes=len(package),bytes=len(payload),image_CC=0,image_LD=0,image_AR=0)
+
+
+def stage_kernel(args, config):
+    """Retain the stock baseline input beside the unchanged c642 build outputs."""
+    args.out.mkdir(parents=True,exist_ok=True)
+    payload,record=stock_boot(config)
+    target=args.tree/'inputs/stock.vmlinuz'
+    target.write_bytes(payload)
+    record.update(path=str(target.resolve()),staged_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+    (args.out/'stock-kernel.json').write_text(json.dumps(record,indent=2)+'\n')
+    print(json.dumps(record))
+    return 0
+
+
+def run_stock_table(args, config):
+    """Historical single-slot cohort; new triples use the separate stock input."""
+    args.out.mkdir(parents=True, exist_ok=True)
+    slot=args.tree/'inputs/native.bzImage'
+    before=slot.stat()
+    commands=json.loads(args.table_commands.read_text())['table_commands']
+    payload,record=stock_boot(config)
     # All prior image readers finish before this queued command is started.
     # The original base is already archived off Workspace; no local copy.
-    installed=dict(source=config['image'],release=config['release'],member=member.name,
-        package_bytes=len(package),slot=str(slot.resolve()),bytes=len(payload),
+    installed=dict(record,slot=str(slot.resolve()),
         previous_bytes=before.st_size,previous_mtime_ns=before.st_mtime_ns,
         installed_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
         image_CC=0,image_LD=0,image_AR=0)
@@ -202,6 +220,8 @@ def main():
                         default=Path('/workspaces/.agent-state/coordinator/restore-native-slot.request'))
     parser.add_argument('--stage-modules', action='store_true',
                         help='extract the prebuilt overlay module and its dependency closure; retain no boot binary')
+    parser.add_argument('--stage-kernel',action='store_true',
+                        help='retain the prebuilt baseline as inputs/stock.vmlinuz; leave c642 slots unchanged')
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--build-data-disk', type=Path,
@@ -213,7 +233,7 @@ def main():
     config = json.loads(args.config.read_text())
     if args.dry_run:
         print(json.dumps(dict(config=config, image_build=False, guest=False,
-                              binary_retained=False, source_tree_created=False)))
+                              binary_retained=bool(args.stage_kernel), source_tree_created=False)))
         return
     if args.guest_plan or args.run_guest:
         workload_plan(args, config)
@@ -223,6 +243,8 @@ def main():
     if args.stage_modules:
         stage_modules(config, args.out)
         return
+    if args.stage_kernel:
+        return stage_kernel(args,config)
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     if args.stock_config:

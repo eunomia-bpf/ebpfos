@@ -13,7 +13,7 @@
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
-        "20261124-will-quiet-nginx",
+        "20261124-will-quiet-triples-nginx",
         "--applications",
         "/workspaces/store/apps/static",
         "--apps",
@@ -30,9 +30,18 @@
         "1000000",
         "--cpus",
         "0-3",
-        "--pin-vcpus"
+        "--pin-vcpus",
+        "--stock-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": null,
+      "planned_arms": 30,
+      "order": [
+        "stock",
+        "native",
+        "aot"
+      ],
+      "status": "prepared; dry-run and case3 completion precede submission"
     },
     {
       "name": "postgres",
@@ -43,7 +52,7 @@
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
-        "20261124-will-quiet-postgres",
+        "20261124-will-quiet-triples-postgres",
         "--applications",
         "/workspaces/store/apps/static",
         "--apps",
@@ -60,9 +69,18 @@
         "1000000",
         "--cpus",
         "0-3",
-        "--pin-vcpus"
+        "--pin-vcpus",
+        "--stock-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": null,
+      "planned_arms": 30,
+      "order": [
+        "stock",
+        "native",
+        "aot"
+      ],
+      "status": "prepared; dry-run and case3 completion precede submission"
     },
     {
       "name": "redis",
@@ -73,7 +91,7 @@
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
-        "20261124-will-quiet-redis",
+        "20261124-will-quiet-triples-redis",
         "--applications",
         "/workspaces/store/apps/static",
         "--apps",
@@ -90,9 +108,18 @@
         "1000000",
         "--cpus",
         "0-3",
-        "--pin-vcpus"
+        "--pin-vcpus",
+        "--stock-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": null,
+      "planned_arms": 30,
+      "order": [
+        "stock",
+        "native",
+        "aot"
+      ],
+      "status": "prepared; dry-run and case3 completion precede submission"
     },
     {
       "name": "compilation",
@@ -105,13 +132,24 @@
         "--disk",
         "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4",
         "--out",
-        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-quiet-compilation",
+        "/workspaces/store/trees/edit-loop-native/raw/attribution/20261124-will-quiet-triples-compilation",
         "--workload",
         "libbpf",
         "--pairs",
-        "10"
+        "10",
+        "--stock-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
+        "--stock-module",
+        "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": null,
+      "planned_arms": 30,
+      "order": [
+        "stock",
+        "native",
+        "aot"
+      ],
+      "status": "prepared; dry-run and case3 completion precede submission"
     },
     {
       "name": "ext4-within-boot",
@@ -159,8 +197,18 @@
   "image_LD": 0,
   "image_AR": 0,
   "component_frontends": 0,
-  "queue": "one timed cohort/guest at a time; heavy discovery/producers remain paused; finish current functional guests and census first",
+  "queue": "Run each thirty-arm stock/Native/AOT cohort alone; no other will experiment job runs in these windows. Keep other heavy/KVM groups paused and retain every arm.",
   "host_observations": "existing per-arm host load, CPU counters, vCPU schedstat runqueue_wait_ns and raw traces; no new quiet threshold or benchmark tuning",
-  "priority": "case3 and stock first where their exact missing inputs are recovered; continue available must work when external payload is absent",
-  "result": "five commands dry-run only; no quiet performance result"
+  "priority": "After case study3 clean qualifications and40 timed arms; before remaining retirement repetitions,W1,stream21",
+  "result": "preparation only; no triple arm executed",
+  "stock_input": "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
+  "stock_overlay": "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko",
+  "triple_cycles": 10,
+  "application_table_arms": 120,
+  "reported_value_ratios": [
+    "aot_over_stock",
+    "native_over_stock",
+    "aot_over_native"
+  ],
+  "authorization": "Coordinator2026-11-24 17:02: prebuilt stock baseline is its own input; c642 Native/AOT build slots remain unchanged"
 }

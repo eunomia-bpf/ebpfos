@@ -262,7 +262,10 @@ def application_results(out, tree, run):
     paired=(raw/'pairs.csv').is_file()
     records='pairs.csv'if paired else'arms.csv'
     shutil.copyfile(raw/records,out/records)
-    images=('native','aot')if paired else tuple(sorted({row['image']for row in csv.DictReader((raw/records).open())}))
+    if paired:
+        first=next(csv.DictReader((raw/records).open()))
+        images=('stock','native','aot') if 'stock' in first else ('native','aot')
+    else:images=tuple(sorted({row['image']for row in csv.DictReader((raw/records).open())}))
     memory, host, programs = [], [], []
     for cycle in sorted(raw.glob('cycle*'), key=lambda p: int(p.name[5:])):
         for arm in images:
@@ -564,14 +567,25 @@ def compilation_results(out, tree, run):
     for cycle in sorted({row['cycle'] for row in rows}):
         pair={r['image']:r for r in rows if r['cycle']==cycle}
         if 'aot' in pair and 'native' in pair:
-            ratios.append(dict(cycle=cycle,aot_over_native=pair['aot']['wall_seconds']/pair['native']['wall_seconds']))
-    write_csv(out/'pairs.csv',ratios,fields=['cycle','aot_over_native'])
+            row=dict(cycle=cycle,aot_over_native=pair['aot']['wall_seconds']/pair['native']['wall_seconds'])
+            if 'stock' in pair:
+                row.update(aot_over_stock=pair['aot']['wall_seconds']/pair['stock']['wall_seconds'],
+                           native_over_stock=pair['native']['wall_seconds']/pair['stock']['wall_seconds'])
+            ratios.append(row)
+    write_csv(out/'pairs.csv',ratios,fields=list(ratios[0]) if ratios else ['cycle','aot_over_native'])
+    triple_summary={}
+    if ratios and 'aot_over_stock' in ratios[0]:
+        for field in ('aot_over_stock','native_over_stock','aot_over_native'):
+            values=[r[field] for r in ratios]
+            triple_summary.update({field+'_median':statistics.median(values),
+                field+'_min':min(values),field+'_max':max(values)})
     return dict(arms=len(rows),pairs=len(ratios),successful=sum(r['returncode']==0 and r['elf_returncode']==0 for r in rows),
         paired_wall_ratio_median=statistics.median(r['aot_over_native'] for r in ratios) if ratios else None,
         paired_wall_ratio_min=min((r['aot_over_native'] for r in ratios),default=None),
         paired_wall_ratio_max=max((r['aot_over_native'] for r in ratios),default=None),
         native_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='native') if any(r['image']=='native'for r in rows) else None,
         aot_median_seconds=statistics.median(r['wall_seconds'] for r in rows if r['image']=='aot') if any(r['image']=='aot'for r in rows) else None,
+        **triple_summary,
         host_load_min=min(r['host_load1_max'] for r in rows),host_load_max=max(r['host_load1_max'] for r in rows),
         scope='Installed-toolchain guest workload inside unchanged Native/AOT boots. '
               'Shared-host paired wall ratios retain all arms. Kernel/toolchain/application executables remain as built.')

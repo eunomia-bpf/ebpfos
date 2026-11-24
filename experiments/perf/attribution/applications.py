@@ -1,10 +1,12 @@
-"""Steady-state application costs on ten alternating Native/compiled pairs.
+"""Steady-state application costs on alternating pairs or stock/Native/AOT triples.
 
 Clients and servers share four guest vCPUs; all data is on tmpfs. These are
 end-to-end CPU/cache costs, not storage-device throughput.
 Application executables come from CORE's shared guest base. This driver builds
 no application or image. Rates use Native/compiled; latencies use compiled/Native,
 so cost ratios above one always mean a slowdown. Raw rates remain available.
+Triple reports additionally retain direct AOT/stock,Native/stock,AOT/Native
+value ratios; their direction follows the stated metric unit.
 """
 import argparse
 import csv
@@ -501,6 +503,11 @@ def checkpoint(raw, rows):
         summary.append(dict(mode=mode,pairs=len(samples),unit=samples[0]['unit'],
                             request_error_pairs=sum(any(r.get(side+'_'+kind,0) for side in ('native','aot') for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')) for r in samples),
                             cost_ratio_median=statistics.median(ratios),cost_ratio_min=min(ratios),cost_ratio_max=max(ratios)))
+        if 'stock' in samples[0]:
+            for field in ('aot_over_stock','native_over_stock','aot_over_native'):
+                values=[r[field] for r in samples]
+                summary[-1].update({field+'_median':statistics.median(values),
+                    field+'_min':min(values),field+'_max':max(values)})
     (raw/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
@@ -513,6 +520,8 @@ def main():
     parser.add_argument('--single-image',choices=('native','aot'),
                         help='measure one installed image slot for each repetition; report arms, no paired ratio')
     parser.add_argument('--system-label',help='actual system label for the single-image arm, such as stock Linux')
+    parser.add_argument('--stock-kernel',type=Path,
+                        help='run ten stock/native/aot triples using this prebuilt baseline input')
     parser.add_argument('--cpus',default='0-3')
     parser.add_argument('--pin-vcpus',action='store_true',
                         help='pin each guest vCPU to its corresponding selected host CPU and retain the mapping')
@@ -534,9 +543,10 @@ def main():
         files['measure-observations.py'] = ROOT/'runtime/measure/host_contention.py'
         script = observed_launch(application_launch(args.apps, args.database, args.warmup,
                                                     args.duration, args.redis_requests),
-                                 describe_system=bool(args.system_label))
+                                 describe_system=bool(args.system_label or args.stock_kernel))
         subprocess.run(['bash', '-n'], input=script, text=True, check=True)
-        print(json.dumps(dict(pairs=args.pairs, order=args.single_image or 'alternating native/aot',
+        print(json.dumps(dict(pairs=args.pairs, order='stock/native/aot' if args.stock_kernel else args.single_image or 'alternating native/aot',
+            stock_kernel=str(args.stock_kernel) if args.stock_kernel else None,
             system=args.system_label,
             files={name:str(path) for name,path in files.items()}, launch=script,
             host_observation='shared per-arm load, vCPU scheduling and guest CPU counters')))
@@ -565,7 +575,7 @@ def main():
             files.update(application_files(args.applications.resolve(),args.apps,args.database))
             if 'database' in args.apps and args.database=='postgres':
                 launch=application_launch(args.apps,args.database,args.warmup,args.duration,args.redis_requests)
-        launch = observed_launch(launch,describe_system=bool(args.system_label))
+        launch = observed_launch(launch,describe_system=bool(args.system_label or args.stock_kernel))
         subprocess.run(['bash','-n'],input=launch,text=True,check=True)
         if args.resume:
             if (raw/'launch.sh').read_text()!=launch:
@@ -578,6 +588,7 @@ def main():
                 sql.write_text(sqlite_work())
             files['sqlite-work.sql']=sql
         extra=[Path(__file__),raw/'launch.sh',*files.values()]
+        if args.stock_kernel:extra.append(args.stock_kernel)
         if args.base_receipt:
             extra.append(args.base_receipt)
         if args.applications and (args.applications/'applications.json').is_file():
@@ -603,9 +614,11 @@ def main():
             original=(raw/'launch.sh').resolve();stat=original.stat();record=recorded[original]
             if (stat.st_size,stat.st_mtime_ns)!=(record['bytes'],record['mtime_ns']):
                 raise ValueError('frozen launch attributes changed')
+        kernels={image:tree/'inputs'/(image+'.bzImage')
+                 for image in ((args.single_image,) if args.single_image else ('native','aot'))}
+        if args.stock_kernel:kernels['stock']=args.stock_kernel.resolve()
         expected_images={image:next((r['bytes'],r['mtime_ns']) for r in metadata['artifacts']
-                                   if r['path']==str((tree/'inputs'/(image+'.bzImage')).resolve()))
-                         for image in ((args.single_image,) if args.single_image else ('native','aot'))}
+                                   if r['path']==str(path.resolve())) for image,path in kernels.items()}
     source_states={}
     if not args.summarize_only:
         for path in files.values():
@@ -621,6 +634,7 @@ def main():
     for cycle in cycles:
         arms={};order=('native','aot') if cycle%2==0 else ('aot','native')
         if args.single_image:order=(args.single_image,)
+        if args.stock_kernel:order=('stock','native','aot')
         for image in order:
             out=raw/('cycle'+str(cycle))/image
             out.mkdir(parents=True,exist_ok=True)
@@ -628,7 +642,7 @@ def main():
                 if args.resume and any(out.iterdir()):
                     raise ValueError('partial guest retained; refusing to overwrite '+str(out))
                 unchanged_sources()
-                kernel=tree/'inputs'/(image+'.bzImage')
+                kernel=kernels[image]
                 stat=kernel.stat()
                 state=(stat.st_size,stat.st_mtime_ns)
                 if state!=expected_images[image]:
@@ -694,14 +708,19 @@ def main():
             cost=native['value']/aot['value'] if native['rate'] else aot['value']/native['value']
             row=dict(pair=cycle,order='-'.join(order),mode=mode,unit=native['unit'],
                      native=native['value'],aot=aot['value'],rate=native['rate'],cost_ratio=cost)
-            for side,metric in (('native',native),('aot',aot)):
+            if args.stock_kernel:
+                stock=arms['stock'][mode]
+                row.update(stock=stock['value'],aot_over_stock=aot['value']/stock['value'],
+                    native_over_stock=native['value']/stock['value'],aot_over_native=aot['value']/native['value'])
+            for side,metric in arms.items():
+                metric=metric[mode]
                 row.update({side+'_'+kind:metric.get('errors',{}).get(kind,0)
                             for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')})
             rows.append(row)
         summary=checkpoint(raw,rows)
         print(json.dumps(dict(completed_pairs=len({row["pair"] for row in rows}),summary=summary)),flush=True)
 
-    if any(r.get(side+'_'+kind,0) for r in rows for side in ('native','aot')
+    if any(r.get(side+'_'+kind,0) for r in rows for side in ('stock','native','aot')
            for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')):
         raise ValueError('application request errors recorded; full results retained')
 

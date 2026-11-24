@@ -562,6 +562,12 @@ class MeasurementIOAssertions:
             paired=applications.checkpoint(root,[dict(pair=0,mode='nginx.requests',
                 unit='requests/s',cost_ratio=1.25)])
             self.assertEqual(paired[0]['cost_ratio_median'],1.25)
+            triple=applications.checkpoint(root,[dict(pair=0,mode='nginx.requests',
+                unit='requests/s',stock=100,native=80,aot=40,cost_ratio=2,
+                aot_over_stock=.4,native_over_stock=.8,aot_over_native=.5)])
+            self.assertEqual(triple[0]['aot_over_stock_median'],.4)
+            self.assertEqual(triple[0]['native_over_stock_median'],.8)
+            self.assertEqual(triple[0]['aot_over_native_median'],.5)
             stock_launch=applications.observed_launch('echo workload',describe_system=True)
             subprocess.run(['bash','-n'],input=stock_launch,text=True,check=True)
             self.assertLess(stock_launch.index('/output/system'),stock_launch.index('CASE_APPLICATIONS_START'))
@@ -587,12 +593,36 @@ class MeasurementIOAssertions:
             self.assertEqual(slot.read_bytes(),b'new slot')
             self.assertTrue(args.restore_request.is_file())
             self.assertEqual(list((tree/'inputs').iterdir()),[slot])
+            slot.write_bytes(b'c642 stays')
+            with patch.object(stock,'read_url',return_value=b'package'),patch.object(
+                    stock.subprocess,'run',return_value=decoded),patch('sys.stdout',io.StringIO()):
+                stock.stage_kernel(args,dict(image='official',release='test'))
+            self.assertEqual((tree/'inputs/stock.vmlinuz').read_bytes(),b'new slot')
+            self.assertEqual(slot.read_bytes(),b'c642 stays')
             args.restore_request=root/'exception.request'
             with patch.object(stock,'read_url',return_value=b'package'),patch.object(
                     stock.subprocess,'run',side_effect=[decoded,RuntimeError('cohort failed')]):
                 with self.assertRaisesRegex(RuntimeError,'cohort failed'):
                     stock.run_stock_table(args,dict(image='official',release='test'))
             self.assertTrue(args.restore_request.is_file())
+        with tempfile.TemporaryDirectory() as directory:
+            compiler=import_module('experiments.perf.attribution.compilation')
+            root=Path(directory);stock_path=root/'stock.vmlinuz';module=root/'overlay.ko'
+            calls=[]
+            def compile_arm(*args):
+                calls.append(args)
+                return dict(returncode=0,validation_returncode=0,wall_ns=100,
+                            library_bytes=10,elf_returncode=0)
+            argv=['compilation','--tree',str(root),'--disk',str(root/'disk'),
+                '--out',str(root/'run'),'--stock-kernel',str(stock_path),
+                '--stock-module',str(module),'--pairs','2']
+            with patch.object(sys,'argv',argv),patch.object(compiler,'one',side_effect=compile_arm):
+                compiler.main()
+            self.assertEqual([r[3]for r in calls],['stock','native','aot']*2)
+            self.assertEqual([r[-2]for r in calls],[stock_path,None,None]*2)
+            self.assertEqual([r[-3]for r in calls],[[module],[],[]]*2)
+            self.assertTrue(all(r[-1]for r in calls))
+            self.assertEqual(len(list(csv.DictReader((root/'run/results.csv').open()))),6)
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

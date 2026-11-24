@@ -137,14 +137,14 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
         script = script.replace(text, f'/bin/busybox cat /proc/stat > /output/contention-{name}.stat\n'+text)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (output/'launch.sh').write_text(script)
-    boot_image = tree/'inputs'/(image+'.bzImage')
+    boot_image = Path(config['boot_image']) if config.get('boot_image') else tree/'inputs'/(image+'.bzImage')
     boot_stat = boot_image.stat()
     (output/'configuration.json').write_text(json.dumps(dict(
         requested_rung=json.loads((tree/'inputs/measurement.json').read_text()).get('measurement_rung'),
         requested_kernel_config=(tree/'kernel.config').read_text(),
         selected_boot_image=dict(path=str(boot_image), bytes=boot_stat.st_size,
                                  mtime_ns=boot_stat.st_mtime_ns)), indent=2)+'\n')
-    record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), *files.values()))
+    record_inputs(tree, output, config['host_cpus'], extra=(HERE/'config.json', Path(__file__), boot_image, *files.values()))
     stop, started = threading.Event(), threading.Event()
     rips, pinned = [], []
     publication_rips,publication_records,publication_errors=[],[],{}
@@ -201,7 +201,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
         if worker:
             worker.start()
         try:
-            guest(Path(scratch), output, tree/'inputs'/(image+'.bzImage'), files,
+            guest(Path(scratch), output, boot_image, files,
                   script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
                   extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off',
                                    *config.get('extra_qemu_args',())),
