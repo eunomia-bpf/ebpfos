@@ -524,3 +524,11 @@ p99, integrity, candidate gain or normal restoration claim follows. Full
 raw output remains at tree/raw/usecase-applications/20261124-will-agent-controller-diagnostic;
 controller-1518 retains the queue failure, serial, sampler and generated
 scripts. No identical guest replay is queued.
+
+Exit-status diagnostic1524/trial1795561012459765624 is started on the same
+original Native, libbpf and three service workloads. Source e62456a9fb uses
+the existing optional serial diagnostic to follow build metrics and command
+exit records without touching lifecycle files. The previous mixed-vCPU
+profiler is omitted. Generated launch/hold shell syntax passes; workload
+commands and parameters match1518. No candidate, measurement baseline or
+new timeout is introduced. Actual task/client outcomes remain pending.

@@ -26,6 +26,9 @@
   "workloads_unchanged": true,
   "parameters_unchanged": true,
   "profile": false,
-  "guest_submitted": false,
-  "limits": "Serial diagnostic observes partial results only; no candidate, performance baseline or timeout change"
+  "guest_submitted": true,
+  "limits": "Serial diagnostic observes partial results only; no candidate, performance baseline or timeout change",
+  "job": 1524,
+  "trial": "1795561012459765624",
+  "result": "started; no outcome yet"
 }
