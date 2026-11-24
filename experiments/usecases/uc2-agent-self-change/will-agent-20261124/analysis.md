@@ -592,3 +592,22 @@ The complete runtime restoration is observed here, unlike1516. No first kept
 gain has occurred. measurement-1527 retains windows, pairing, scripts, full
 serial/metrics/completion status and queue receipt; both full raw archives
 remain at the recorded paths. This comparison changes no frozen setting.
+
+Clockevents/Linux tools/lib/api pair1533/trial1795562021083460600 is
+started on the same frozen Native/2GiB/4CPU/four make workers and existing
+three-service workloads. Both arms use the same optional serial diagnostic;
+profile sampling is off. Ordinary1510 VERIFIED and site OPEN46 remain
+separate; the reviewed nested short-circuit fallback retains the original
+device/helper order and shared-device timing remains a limitation. Arm
+preparation passes with workload definitions and parameters equal to the
+earlier prepared Linux pair. Actual candidate task/publication/restore
+results are pending.
+
+The remaining atime/libbpf pair is also prepared, not submitted during1533.
+It uses the same corrected controller and output telemetry validated by
+1524/1527 rather than replaying1516's old shell. The earlier incomplete
+original/candidate outputs remain intact. Both new atime arm scripts pass
+syntax preparation with unchanged workload commands and parameters.
+Ordinary1510 VERIFIED/site OPEN47 remain distinct. Exact plan:
+atime-exit-measurement.json. No duplicate source compilation or checker
+change is needed for these unchanged r3 objects.
