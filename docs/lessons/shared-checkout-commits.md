@@ -788,3 +788,15 @@ when another lane is moving files.
 
 
 2026-11-20T07:56:52Z: USECASE repeated the shared-index trap in e43fd75ec3: explicit add selected the native-extraction removal, while ordinary commit also captured concurrent staged network results, image-observation records and measurement-reader changes. CORE and CONFIGS were told the exact commit in the local coordination file and their lane inboxes. The committed foreign bytes stayed intact, and subsequent commits used git commit --only with owned paths. The source change's host controls passed separately; that does not attribute the other lanes' work or their validation to USECASE.
+
+On November24,the shared main had VERIFY commits while another lane's
+new prepare.py was already on origin/main and remained locally untracked
+with a newer working draft. The existing integration helper reported an
+add/add conflict before changing files. After reviewing that one incoming
+addition,its fetched Git blob was installed as the index base only (there
+was no previous index entry); the existing helper then merged both layers
+and refreshed clean files normally. The working draft was checked byte for
+byte unchanged and remained unstaged against the fetched file. No foreign
+source was edited or committed.172b099743 records the integration. This
+case differs from an already staged foreign change or two independent
+implementations; it does not resolve their conflicts automatically.

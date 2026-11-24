@@ -1,0 +1,16 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "job": 1552,
+  "returncode": 0,
+  "mapped_files": 14991,
+  "scope": "Existing1530 baseline package and current1393Kilted payload; original shared-workload ROS2 script syntax/mapping only; candidate qualification unexecuted",
+  "guest": false,
+  "compile": false,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

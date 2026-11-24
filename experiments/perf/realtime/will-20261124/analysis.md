@@ -5,7 +5,7 @@ currently running1331,1356 and1386; queued stream discovery and remaining
 retirement repeats are retained. A timed cohort will run by itself.
 
 The frozen timing settings are1000us period,priority80,four threads,
-4096MiB,five-second warmup,60-second load and ten alternating Native/AOT
+4096MiB,five-second PostgreSQL warmup and ten alternating Native/AOT
 pairs for workloads/process scopes (40 arms). Original approved map_create
 packages and the installed stress/cyclic tools exist. The original ROS2
 runtime closure and loop load objects do not. Metadata and dry-run commands
@@ -162,3 +162,20 @@ is not a full-IR escape census. Actual candidate program IDs and held-FD
 coverage are still required from the qualification guests. The earlier one-
 program control cannot cover these740 graphs. The whole-version holder
 therefore remains the stated experiment retirement policy until shutdown.
+
+## Timing-plan field interpretation
+
+The existing config.json duration_seconds=60 drives cyclictest; it does
+not set the ROS2 interference arm. collect_ros2 already uses10-second
+pgbench,15-second stress timeout and a4-second ROS2 frequency probe. The
+ROS2 manager/controller interactions also keep their existing timeouts.
+The plan now distinguishes those actual launch values from the unchanged
+base configuration field. No workload command,setting or duration is changed.
+The earlier plan's unqualified60-second-load description is corrected.
+
+1552 completes the actual baseline ROS2 workload-scope payload preview:
+14,991 mapped files,generated launch/shared-workload/map-create scripts
+pass the existing shell syntax checks,return0. It uses the unchanged1393
+Kilted installation and emitted1530 baseline,not a placeholder candidate.
+No guest is launched and no admission or timing result is inferred. Exact
+request,receipt and generated script bytes are retained in baseline-payload-1552.
