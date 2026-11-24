@@ -187,6 +187,9 @@ def census_tiers(files_path, census_path, output, *, dry_run=False):
         output.mkdir(parents=True,exist_ok=True)
         (output/'image.tsv').write_text(''.join('\t'.join(row)+'\n' for row in plan))
         files['image.tsv']=str(output/'image.tsv')
+        for name in ('entries.json','catalog.json','catalog.json.gz'):
+            metadata=Path(files_path).resolve().parent/name
+            if metadata.is_file():files.setdefault(name,str(metadata))
         (output/'files.json').write_text(json.dumps(files,indent=2)+'\n')
         (output/'tier-requests.json').write_text(json.dumps(result,indent=2)+'\n')
         with (output/'tier-requests.csv').open('w',newline='')as stream:

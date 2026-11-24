@@ -616,8 +616,10 @@ static int load_object_attempt(struct object *object)
   unsigned trusted_flag = ((verification_only && !verify_trusted) ||
                           (load_verified_tiers && entry->tier != BPF_PROG_TIER_TRUSTED))
                           ? 0 : BPF_F_TRUSTED_KERNEL;
-  bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
-                       trusted_flag);
+  unsigned program_flags = bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT | trusted_flag;
+  if (load_verified_tiers && entry->tier != BPF_PROG_TIER_TRUSTED)
+   program_flags &= ~BPF_F_TRUSTED_KERNEL;
+  bpf_program__set_flags(program, program_flags);
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {
