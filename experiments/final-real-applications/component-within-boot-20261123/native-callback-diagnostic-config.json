@@ -56,5 +56,24 @@
     "bpf_prog_free",
     "bpf_jit_free"
   ],
-  "input_package": "immutable actual Native2470 package; no recompilation"
+  "input_package": "immutable actual Native2470 package; no recompilation",
+  "job": 2494,
+  "trial": "1795481247669574789",
+  "retention_job": 2493,
+  "retention_result": {
+    "before_bytes": 389326832,
+    "after_bytes": 18271645,
+    "files": 153
+  },
+  "validation": {
+    "cli_dry_run": 0,
+    "generated_shell_syntax": 0,
+    "retained_aot_program_name_matches": [
+      156,
+      158
+    ],
+    "frozen_part_builds": 0,
+    "additional_raw_estimate_bytes": 209715200,
+    "projected_volume_fraction": 0.8995443370490391
+  }
 }
