@@ -35,6 +35,38 @@ AOT regression still needs the exact map_create runtime package and restored
 capture binary named in runtime-input-handoff.md; producer work waits for
 the full marker. No timed benchmark, publication or2472 trigger is counted.
 
+## Actual Native program-FD holder control
+
+After the original bpftool arrived with the build/src restoration,1296/
+trial1795515008742017912 prepares only metadata for the existing frozen
+inputs/prepared map_create object. Its table-only request is preserved;
+no body, IR, component or image is generated.1297/trial1795515014953787628
+boots Native and actually calls the existing segment controller retain_version
+through a thin guest control. Kernel, library, loader and holder semantics
+are unchanged. The metadata is separate from the missing one-case-fixed
+map_create package needed by the full regression.
+
+The control passes: original image-link and its direct child have exited,
+the independent holder is alive, the program is resident, and its only
+nonstdio FD is the acquired program FD3 with fdinfo program_id6. The
+post-loader bpftool inventory independently names that holder for ID6.
+One trusted program was loaded; the loader created an empty entry link
+(publication_attempted=true), with0 text entries and0 operation tables
+published/restored. It replaced no code and never called this map_create
+body. The result therefore establishes real FD acquisition/inheritance and
+code residency after original-owner exit, not a normal verifier result,
+an842-program holder stress result or an ext4 callback regression.
+
+The control reports9,042 bytes_jited,8,192 bytes_memlock and15,998,976B
+holder RSS separately. The RSS includes runtime/shared pages, and these
+fields are not summed into a physical retention increment. The holder stays
+alive through this guest's forced shutdown; no early object teardown/release
+is attempted. Native-fd-control/ retains all actual outputs and compact
+results. Both jobs return0, CC/LD/AR0/0/0; no new component or image is built.
+The full Native old-inode/rsv-work regression still needs the fixed map_create
+runtime bytes. A build/src marker alone is not the full producer marker;
+the shared kernel checkout remains unchanged as instructed.
+
 ## Setup
 
 There is one checkout/kernel/build/image/base. The coordinator restores the

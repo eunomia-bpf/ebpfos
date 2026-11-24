@@ -1,0 +1,17 @@
+kind,job,trial,metric,value,unit,scope
+host,1296,1795515008742017912,returncode,0,status,metadata for original frozen table-only object; no producer
+guest,1297,1795515014953787628,returncode,0,status,actual FD holder control
+guest,1297,1795515014953787628,passed,1,boolean,original owners exited and sole nonstdio program FD remains live
+guest,1297,1795515014953787628,held_programs,1,program,fresh program_id6; not reused in later boots
+guest,1297,1795515014953787628,nonstdio_holder_fds,1,fd,exactly acquired program FD3; no inherited link/map FD
+guest,1297,1795515014953787628,bytes_jited,9042,B,kernel-reported program field
+guest,1297,1795515014953787628,bytes_memlock,8192,B,kernel-reported program field
+guest,1297,1795515014953787628,holder_rss_bytes,15998976,B,observed RSS; not an exclusive physical increment
+guest,1297,1795515014953787628,loaded_trusted,1,program,ordinary loader default; not a normal verifier result
+guest,1297,1795515014953787628,linked_entries,0,entries,empty entry link; no text replacement
+guest,1297,1795515014953787628,restored_entries,0,entries,empty entry link
+guest,1297,1795515014953787628,linked_operations,0,tables,no operation map or fixed map_create version needed
+guest,1297,1795515014953787628,qualifying_2472_events,0,events,no stored callback instance or workload
+guest,1297,1795515014953787628,CC,0,invocations,no compilation
+guest,1297,1795515014953787628,LD,0,invocations,no compilation
+guest,1297,1795515014953787628,AR,0,invocations,no compilation

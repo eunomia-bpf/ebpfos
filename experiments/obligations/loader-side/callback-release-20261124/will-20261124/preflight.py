@@ -1,4 +1,4 @@
-"""Prepare a frozen Native inventory/trace qualification with shared readers."""
+"""Prepare frozen Native inventory and FD-holder controls with shared readers."""
 import argparse
 import json
 from pathlib import Path

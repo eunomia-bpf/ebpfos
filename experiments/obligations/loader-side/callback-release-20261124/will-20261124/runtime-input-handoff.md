@@ -40,3 +40,12 @@ corrected:1289 restores its101 entries/205 runtime files, no missing file,
 at raw/virtio-net-retained-runtime-20261124. Item24 commands use that actual
 map, still after both full retirement regressions. These steps do not supply
 the missing map_create runtime bytes.
+
+10:10 status: bpftool is now present, with build/src-restored marker10:03.
+Native FD control1297 actually uses it and the existing holder: one original
+table-only program stays resident under the independent holder after the
+loader and direct child exit. Its sole nonstdio FD matches program_id6.
+The empty entry link replaces0 text entries/0 tables; the frozen original
+map_create body is never called. This validates the real program-FD lease
+path and supplies no one-case-fixed component. That fixed Native package
+is still absent; full producer work remains behind the full restored marker.
