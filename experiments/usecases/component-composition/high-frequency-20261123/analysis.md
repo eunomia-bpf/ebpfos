@@ -116,3 +116,41 @@ queued at the existing lower priority. The2000-cycle switch commands are
 also prepared;actual loading,nonempty operation records and kernel-rule
 results remain guest observations. No new mixed-operation denominator is
 claimed from production alone.
+
+## will execution,2026-11-24 (RQ4)
+
+The four frozen-parameter runs are now complete. Will-results-20261124.csv
+links their actual guest and standalone-report jobs to exact denominators;
+each run directory retains raw archive parts, compressed operation/work/
+transition rows, receipts and limitations. Native fixed1364's guest succeeds
+but its original host summary returns1 for absent diagnostic snapshots;
+1369 recovers the summary from the same raw with missing snapshots null.
+The remaining guest jobs1372–1374 and readers1371/1375–1377 return0.
+
+| Image/arm | Paired operations | Mixed | Peer entries | Successful updates | Operations spanning update | Cross-update scope work | Unfinished selected work |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Native fixed|774870|0|0|0|0|0|93|
+|Native switch|816749|0|0|4000|288|5807|96|
+|AOT fixed|630265|0|0|0|0|0|120|
+|AOT switch|656769|0|0|4000|281|5980|118|
+
+Four-CPU capture loss counters are zero in every arm. Both labels occur in
+each switching denominator. The Native prefix example separately observes
+an A operation's inner call after the first B update returns, followed by
+a new B operation; it remains excluded from the strict window denominator.
+All A/B loads are actually trusted2/verified0, with2 entries published and
+restored per label and zero errors. Existing144 host controls and the
+focused application-image test pass. The operation reader reuses the shared
+parallel CPU decoder, retained gzip framing and explicit window markers;
+no check runs in the guest or publication path. Additional image CC/LD/AR
+and component compilation are0/0/0 and0 during execution.
+
+These are finite observed mixtures and scope entries. Unfinished selected
+work, the Native window-prefix censor, missing generic midrun snapshots,
+callback composition inheritance and an all-CPU quiescent pause remain
+explicit open boundaries. Scope-work timing alone does not close callback
+lifetime or decision premises. Policy syscall distributions remain separate
+from those open fields. Concurrent census precludes an isolated performance
+comparison, and none of these observations is promoted to a proof for all
+executions. Item8's four-arm experiment is reported; the ext4 normal census
+and repeated held-retirement experiments continue separately.

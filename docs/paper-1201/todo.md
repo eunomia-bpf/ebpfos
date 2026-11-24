@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY item8四组执行与报告完成，边界保留open（RQ4）：Native fixed774,870/switch816,749，AOT fixed630,265/switch656,769完整两函数操作，四组混用0、peer/unknown entry0、四CPU loss0。两switch各4000更新全成功，跨完整更新操作288/281、跨更新scope-origin完成5807/5980（operation-owned179/204）；未完selected work依次93/96/120/118，Native切换1个窗口边界操作已以原始prefix说明旧决定保留，callback版本继承/全CPU停顿仍open。AOT独立1376/1377返回0，四臂均A/B各2trusted、未伪称verified；全矩阵will-results-20261124.csv、四目录分片raw/逐操作/收据与analysis已留，固定Native原host1及恢复汇总1369也保留。镜像CC/LD/AR0/0/0、无新组件编译；回到第24项ext4 census1329/1331和独立Native退役1356–1362，论文不改。
+
     VERIFY item8 Native切换1372/reader1375完成（RQ4）：2000预加载策略切换/回滚周期、4000更新全成功；816,749完整两函数操作（A407,822/B408,927）混用0、peer/unknown entry0，288操作跨完整更新，5807 scope-origin延后完成跨更新、其中179 operation-owned，四CPU loss0。96未完selected work和窗口起点前进入的1个操作使覆盖仍open；精确prefix表显示PID115在切B前进入A、切B返回后inner仍A、下一操作取B，未增加严格窗口分母。控制syscall中位232/233us，非全CPU停顿；原始分片/逐操作/收据在will-native-switch-1372。AOT1373/74也已运行结束，独立读取待做；镜像CC/LD/AR0/0/0、组件前端0。
 
     VERIFY item8 Native固定A对照已给实际分母（RQ4）：1364 guest0、A/B各2trusted/0verified并各2entry发布恢复0错误，固定policy/三服务worker/pg_amcheck均0；原host汇总1系通用midrun快照缺失，1369只读同raw恢复汇总0且三缺失保持null。独立1371读774,870完整两函数操作、混用0、peer/unknown scope entry0，四CPU trace loss0；固定组0 transitions及93未完selected work使覆盖仍open，不声称切换/回调决策继承/全CPU停顿已证。144 controls1368及聚焦1370通过，完整分片raw/逐操作/收据在high-frequency-20261123/will-native-fixed-1364；剩余原命令1372 Native switch、1373/74 AOT fixed/switch排队，不重跑固定guest。镜像CC/LD/AR0/0/0、组件前端0。

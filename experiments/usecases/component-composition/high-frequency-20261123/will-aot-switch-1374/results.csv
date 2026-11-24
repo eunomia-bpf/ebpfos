@@ -1,0 +1,2 @@
+image,arm,job,job_returncode,standalone_job,actual_trusted_per_version,actual_verified_per_version,paired_selected_operations,mixed_selected_operations,other_scope_entries,unknown_scope_entries,successful_transitions,failed_transitions,operations_spanning_transition,deferred_completed_after_switch,operation_owned_deferred_after_switch,unfinished_selected_work,orphan_inner_enter,orphan_outer_exit,capture_lost,coverage,CC,LD,AR,component_C_frontends
+aot,switch,1374,0,1377,2,0,656769,0,0,0,4000,0,281,5980,204,118,0,0,0,open,0,0,0,0

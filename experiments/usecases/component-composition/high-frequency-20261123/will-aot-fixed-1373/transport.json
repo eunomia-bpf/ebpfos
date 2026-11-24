@@ -1,0 +1,17 @@
+{
+  "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-aot-fixed-r2/run-output.tar.gz",
+  "source_bytes": 103592659,
+  "parts": [
+    {
+      "file": "run-output.tar.gz.part-00",
+      "bytes": 67108864
+    },
+    {
+      "file": "run-output.tar.gz.part-01",
+      "bytes": 36483795
+    }
+  ],
+  "restore": "Concatenate listed parts in order to recover unchanged gzip archive.",
+  "serial_raw_retained": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-aot-fixed-r2/run-serial.log.gz",
+  "serial_bytes": 104615294
+}

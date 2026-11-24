@@ -1,0 +1,5 @@
+image,arm,job,paired_operations,version_1_operations,version_2_operations,mixed_operations,peer_entries,unknown_scope_entries,updates,failed_updates,operations_spanning_transition,deferred_completions_after_switch,operation_owned_deferred,unfinished_selected_work,window_orphan_outer_exits,capture_lost,coverage,CC,LD,AR
+native,fixed,1364,774870,774870,0,0,0,0,0,0,0,0,0,93,0,0,open,0,0,0
+native,switch,1372,816749,407822,408927,0,0,0,4000,0,288,5807,179,96,1,0,open,0,0,0
+aot,fixed,1373,630265,630265,0,0,0,0,0,0,0,0,0,120,0,0,open,0,0,0
+aot,switch,1374,656769,330943,325826,0,0,0,4000,0,281,5980,204,118,0,0,open,0,0,0

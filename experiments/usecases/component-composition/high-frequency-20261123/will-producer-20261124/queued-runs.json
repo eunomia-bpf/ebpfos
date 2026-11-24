@@ -40,7 +40,7 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "KVM completed return0 and custom fixed policy0; original host summary failed on absent diagnostic midrun snapshots, recovered summary1369rc0; standalone1371 finds774870paired/0mixed/0peer,loss0,coverageopen",
+      "result": "guest execution complete; actual trusted2/verified0 per A/B; original host summary1 recovered by1369 from same raw",
       "job": "1364",
       "receipt": "/workspaces/store/queue/job-1364/trials/1795527417261977830/receipt.json",
       "after": null,
@@ -115,7 +115,7 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "resubmitted unchanged after recovered fixed-control host summary1369; guest result pending",
+      "result": "completed return0; actual trusted2/verified0 per A/B; standalone report preserves unfinished work and other open premises",
       "job": "1372",
       "receipt": "/workspaces/store/queue/job-1372/trials/1795528759336894965/receipt.json",
       "after": "1369",
@@ -220,7 +220,7 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "resubmitted unchanged after recovered fixed-control host summary1369; guest result pending",
+      "result": "completed return0; actual trusted2/verified0 per A/B; standalone report preserves unfinished work and other open premises",
       "job": "1373",
       "receipt": "/workspaces/store/queue/job-1373/trials/1795528760159893060/receipt.json",
       "after": "1372",
@@ -325,7 +325,7 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "resubmitted unchanged after recovered fixed-control host summary1369; guest result pending",
+      "result": "completed return0; actual trusted2/verified0 per A/B; standalone report preserves unfinished work and other open premises",
       "job": "1374",
       "receipt": "/workspaces/store/queue/job-1374/trials/1795528760951565936/receipt.json",
       "after": "1373",
@@ -410,5 +410,6 @@
         }
       ]
     }
-  ]
+  ],
+  "actual_reports": "../will-results-20261124.csv"
 }
