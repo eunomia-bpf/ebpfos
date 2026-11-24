@@ -29,6 +29,13 @@ def retirement_run(run, out, sites):
         package=holder.bind_retained_sites(dict(ledger),list(csv.DictReader(stream)),transaction)
     capture,=list((guest/'capture').glob('*/*/*/*/rollback/programs.json.gz'))
     programs=read(capture)
+    map_ids={identity for program in ledger['programs']for identity in program.get('map_ids',[])}
+    maps={row['id']:row for row in read(capture.parent/'maps.json.gz')if row['id']in map_ids}
+    trace_stats={}
+    for path in (capture.parent/'trace/per_cpu').glob('cpu*/stats.gz.gz'):
+        text=gzip.decompress(gzip.decompress(path.read_bytes())).decode()
+        trace_stats[path.parent.name]={key.strip():value.strip()for line in text.splitlines()
+                                      if ':'in line for key,value in [line.split(':',1)]}
     state=dict(providers=[dict(id='bpf_prog:'+str(p['id']),program_id=p['id'],resident=True,observed=p)
                           for p in programs],held_program_refs=[],operation=dict(unlink_order=[]))
     for ref in ledger['held_program_refs']:
@@ -97,12 +104,19 @@ def retirement_run(run, out, sites):
         open_sites=sum(r['status']=='open'for r in coverage),retirement_gaps=gaps,
         bytes_jited=ledger['bytes_jited'],bytes_memlock=ledger['bytes_memlock'],
         holder_startup_rss_bytes=ledger['holder_rss_bytes'],
+        referenced_maps=len(map_ids),resident_referenced_maps=len(maps),
+        referenced_map_memlock_bytes=sum(row.get('bytes_memlock',0)for row in maps.values()),
+        referenced_map_memlock_complete=map_ids==maps.keys()and all('bytes_memlock'in row for row in maps.values()),
         memory_boundary=ledger['memory_boundary'],callback_addresses=sorted(callbacks),
         callback_owner_programs=sorted(owners),callback_owners_still_held=bool(owners)and owners<=resident,
         workqueue_filters_enabled=registration,post_loader_barrier_upper_ns=barrier,
         paired_post_loader_callbacks=len(completed),
         witness_write_correlated_callbacks=sum(r['witness_write_matches']==1 for r in completed),
         source_writes=len(writes),witness_done_writes=done['writes'],unmatched_trace_events=dict(unmatched),
+        unpaired_trace_queues=sum(map(len,pending.values())),unfinished_trace_executions=sum(map(len,running.values())),
+        trace_cpu_statistics=trace_stats,
+        trace_loss_counters={key:sum(int(row.get(key,'0'))for row in trace_stats.values())
+                             for key in('overrun','commit overrun','dropped events')},
         panic_before_upgrade_done=panic,CC=0,LD=0,AR=0,report_only=True,
         limits=['Original full IR escape census and physical reclamation remain open.',
             'Current kernel PID ownership establishes a program reference, not the old FD number.',
