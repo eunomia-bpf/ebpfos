@@ -1,0 +1,41 @@
+# Whole-component normal verification and execution tiers
+
+This experiment answers RQ2 and RQ5: how much of each actual upstream package
+passes the stock verifier, and whether a replacement and rollback execute
+those programs in the verified tier. It follows the Native and AOT retirement
+regressions. Kernel, image, Native baseline and verifier budgets stay frozen.
+
+The existing loader defaults to trusted loads for every publication, even
+when the manifest says verified. The explicit experiment option
+`image-link --load-verified-tiers` requests normal verification for manifest
+verified/auto entries, keeping the existing trusted retry and its refusal
+receipt. The shared network runner forwards it only when explicitly requested.
+Normal loads use the same target binding and BTF stack path as verify-only;
+trusted entries keep their prior path. No standalone checker runs in the
+publication path, and no pipeline or image-build command selects this option.
+This is a host loader mode for the coordinator08:02 experiment, not a new
+admission gate. The actual kernel-returned execution_tier, context flags,
+program IDs, publication and restoration receipts determine the result.
+
+## Current inputs and limits
+
+Native2470 and AOT2395 ext4 runtime bytes are restored from Git on will, each
+842 entries. The retained virtio-net records contain metadata, not all runtime
+ELFs; its actual package is still required. The restored-set marker and boot
+executables have not arrived at this preparation step. No normal-verifier
+share or mixed-tier guest success is claimed yet. Config.json records the
+existing log15/6144MiB/4vCPU/4worker/60CPU-second/512-entry census settings.
+Incomplete loads remain a separate population from stock verifier refusals.
+
+| Step | Result |
+|---|---|
+| Data and run ordering | prepared |
+| Explicit host loader mode | implemented, host build/guest validation pending |
+| Normal-verifier counts and classes | no guest result yet |
+| Verified-tier replacement and rollback | no guest result yet |
+
+Only selected component versions and host/workload tools may be built;
+image CC/LD/AR remain0/0/0. Report host compilation separately. Retain program
+references and the callback witness for the ext4 replacement arm. A verified
+label does not supply the loader-side composition or escaped-address drain
+premises, which remain independent report-only obligations.

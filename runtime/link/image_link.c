@@ -84,6 +84,9 @@ static size_t count;
 static int source_fd;
 static bool keep_native_components;
 static bool verification_only;
+/* Explicit experiment mode (todo24): normal-load manifest verified entries.
+ * Ordinary image publication keeps its existing trusted loading policy. */
+static bool load_verified_tiers;
 /* Verify-only loads normally run the safety proof. A byte comparison also loads
  * the same compiled definition trusted, so the two written decisions are
  * compared on identical inputs; the only difference is this flag. */
@@ -258,7 +261,7 @@ static int prepare_program(struct bpf_program *program,
   * supplies the legacy compiler stack sizes the kernel would otherwise take from BTF
   * alone. A verify-only run loads untrusted, so it keeps the old split. */
  opts->trusted_stack_sizes = NULL;opts->trusted_stack_size_cnt = 0;
- if (verification_only && entry->tier != BPF_PROG_TIER_TRUSTED) return 0;
+ if ((verification_only || load_verified_tiers) && entry->tier != BPF_PROG_TIER_TRUSTED) return 0;
  if (!opts->func_info_cnt || opts->func_info_rec_size < sizeof(struct bpf_func_info))
   return 0; /* The kernel validates BTF and may supply native frame records. */
  free(entry->sizes);
@@ -610,7 +613,9 @@ static int load_object_attempt(struct object *object)
    * VERIFIED are measuring. */
   /* A verdict labels the body. Only an explicit verification run requests
    * another normal load; publication does not add an admission policy. */
-  unsigned trusted_flag = verification_only && !verify_trusted ? 0 : BPF_F_TRUSTED_KERNEL;
+  unsigned trusted_flag = ((verification_only && !verify_trusted) ||
+                          (load_verified_tiers && entry->tier != BPF_PROG_TIER_TRUSTED))
+                          ? 0 : BPF_F_TRUSTED_KERNEL;
   bpf_program__set_flags(program, bpf_program__flags(program) | BPF_F_EBPFOS_COMPONENT |
                        trusted_flag);
   /* One reusable buffer bounds memory independently of image size. Preserve
@@ -659,7 +664,7 @@ static int load_object_attempt(struct object *object)
      entry->target_id = id;target = btf__name_by_offset(source_types, function->name_off);
     }
    }
-   if (verification_only && entry->tier != BPF_PROG_TIER_TRUSTED) {
+   if ((verification_only || load_verified_tiers) && entry->tier != BPF_PROG_TIER_TRUSTED) {
     rc = bpf_program__set_attach_target(program, 0, target);
     if (rc) return rc;
    }
@@ -873,6 +878,7 @@ int main(int argc, char **argv)
   arg += 2;
  }
  if (argc > arg && !strcmp(argv[arg], "--jit-metadata")) {observe_jit = true;++arg;}
+ if (argc > arg && !strcmp(argv[arg], "--load-verified-tiers")) {load_verified_tiers = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
  /* Accept the old spelling without restoring its withdrawn publication gate. */
  if (argc > arg && !strcmp(argv[arg], "--verified-only")) ++arg;
@@ -891,7 +897,7 @@ int main(int argc, char **argv)
  }
  if (argc > arg && !strcmp(argv[arg], "--objects")) {object_scope = true;++arg;}
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--verified-only] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] [--process-tree PID] [--objects] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--load-verified-tiers] [--keep-native] [--verified-only] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] [--process-tree PID] [--objects] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);

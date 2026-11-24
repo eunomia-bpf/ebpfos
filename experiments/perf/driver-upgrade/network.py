@@ -474,7 +474,7 @@ echo baseline-complete > /output/complete
 
 
 def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False,
-                       measured_window=False, captures=None,loader_diagnostic=False):
+                       measured_window=False, captures=None,loader_diagnostic=False,load_verified_tiers=False):
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
     captures=captures or dict(before='',live='',rollback='')
     child=captures['live']+'/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done'
@@ -506,7 +506,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
     scope="--cgroup $group"
    fi
    {captures['before']}
-   {'/usr/local/bin/strace -qq -ttt -T -e trace=bpf,close -o /output/switch-syscalls-$round-$rule.log' if measured_window else ''} /image-link --result /output/tx-$round-$rule.json --jit-metadata $scope "$plan" -- \
+   {'/usr/local/bin/strace -qq -ttt -T -e trace=bpf,close -o /output/switch-syscalls-$round-$rule.log' if measured_window else ''} /image-link --result /output/tx-$round-$rule.json --jit-metadata {'--load-verified-tiers' if load_verified_tiers else ''} $scope "$plan" -- \
     $bb sh -c {shlex.quote(child)} sh "$round" "$rule" \
     > /output/link-$round-$rule.log 2>&1 &
    {observation}
@@ -573,7 +573,7 @@ def segmented_publication_script(a,captures=None):
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
 '''+('('+captures['before']+') || :\n'if captures else'')+'''
-/image-link --result /output/tx-1-1.json --jit-metadata /switch/image.tsv -- '''+child+''' > /output/link-1-1.log 2>&1 &
+/image-link --result /output/tx-1-1.json --jit-metadata '''+('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+'''/switch/image.tsv -- '''+child+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
 monitor_pid=$!
@@ -690,7 +690,7 @@ done
             setup=segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
         else:
-            setup='';publication=publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False))
+            setup='';publication=publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False))
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
             setup+'echo CS2_NETWORK_READY > /dev/console\n'+publication)
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
@@ -838,6 +838,7 @@ def main():
     parser.add_argument('--workload-disk', type=Path, help='existing ext4 workload data, QEMU snapshot writes only')
     parser.add_argument('--scope-pair', action='store_true')
     parser.add_argument('--capture-loader',action='store_true',help='read exposed binding/rule/provider/reference interfaces before/live/after rollback')
+    parser.add_argument('--load-verified-tiers',action='store_true',help='explicit item24 arm: stock-verifier loads for manifest verified entries; receipt records actual execution tiers')
     parser.add_argument('--capture-jit-program',action='append',default=[],help='diagnostic JIT/function inventories mirrored to serial for these program names')
     parser.add_argument('--capture-release-trace-offset',type=int,help='diagnostic release kprobes using the retained BTF byte offset of bpf_prog.bpf_func')
     parser.add_argument('--rules', type=int, default=1)

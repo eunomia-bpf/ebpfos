@@ -118,12 +118,19 @@ def controls(out, *, reader=None, checker=None):
         if child.poll() is None:child.terminate();child.wait()
     from types import SimpleNamespace
     network=import_module('experiments.perf.driver-upgrade.network')
-    script=network.segmented_publication_script(SimpleNamespace(segment_seconds=30,
+    segment_args=SimpleNamespace(segment_seconds=30,
         within_boot_switches=10,build_data_disk=None,retain_stored_addresses=True,
-        retained_version='candidate',callback_witness=True))
+        retained_version='candidate',callback_witness=True)
+    script=network.segmented_publication_script(segment_args)
+    assert '--load-verified-tiers' not in script
     assert script.index('wait "$loader_pid"')<script.index('touch /output/callback-witness/go')
     shell=out/'callback-segments.sh';shell.write_text(script)
     subprocess.run(['sh','-n',str(shell)],check=True)
+    segment_args.load_verified_tiers=True
+    mixed=network.segmented_publication_script(segment_args)
+    assert '--jit-metadata --load-verified-tiers /switch/image.tsv' in mixed
+    shell.with_name('verified-segments.sh').write_text(mixed)
+    subprocess.run(['sh','-n',str(shell.with_name('verified-segments.sh'))],check=True)
     rows.append(dict(case='callback-post-loader-barrier',result='pass',
         detail='post-rollback I/O follows the original loader exit; shell syntax valid; timed segment settings unchanged'))
 
