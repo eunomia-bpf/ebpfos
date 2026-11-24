@@ -1,0 +1,197 @@
+{
+  "policy": "W3",
+  "patch": "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-placement.patch",
+  "files": [
+    "mm/migrate.c",
+    "mm/page_alloc.c",
+    "mm/slub.c"
+  ],
+  "units": {
+    "mm/slub.c": [
+      "kmem_cache_alloc_noprof",
+      "kmem_cache_alloc_lru_noprof",
+      "kmem_cache_alloc_node_noprof",
+      "kmem_cache_alloc_bulk_noprof",
+      "__kmalloc_node_noprof",
+      "__kmalloc_noprof",
+      "__kmalloc_cache_noprof",
+      "__kmalloc_cache_node_noprof",
+      "kmalloc_nolock_noprof",
+      "refill_objects",
+      "__kmem_cache_alloc_bulk",
+      "kmem_cache_prefill_sheaf",
+      "kmem_cache_refill_sheaf",
+      "kmem_cache_return_sheaf"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "mm/migrate.c": {
+      "functions": [
+        "alloc_migration_target"
+      ],
+      "reason": "CONFIG_MIGRATION absent and restored build/mm/.migrate.o.cmd unavailable; source projection only"
+    }
+  },
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "mm/migrate.c",
+      "mm/page_alloc.c",
+      "mm/slub.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file mm/migrate.c\nchecking file mm/page_alloc.c\nchecking file mm/slub.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/migrate.c\npatching file mm/page_alloc.c\npatching file mm/slub.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "mm/slub.c",
+      "functions": [
+        "kmem_cache_alloc_noprof",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_alloc_bulk_noprof",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_cache_node_noprof",
+        "kmalloc_nolock_noprof",
+        "refill_objects",
+        "__kmem_cache_alloc_bulk",
+        "kmem_cache_prefill_sheaf",
+        "kmem_cache_refill_sheaf",
+        "kmem_cache_return_sheaf"
+      ],
+      "recipe": "mm/.slub.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "3",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/3/program.o",
+          "error": "",
+          "function": "kmalloc_nolock_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/3/lowered.bc"
+        },
+        {
+          "id": "9",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/9/program.o",
+          "error": "",
+          "function": "kmem_cache_alloc_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/9/lowered.bc"
+        },
+        {
+          "id": "11",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/11/program.o",
+          "error": "",
+          "function": "kmem_cache_alloc_lru_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/11/lowered.bc"
+        },
+        {
+          "id": "13",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/13/program.o",
+          "error": "",
+          "function": "kmem_cache_alloc_node_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/13/lowered.bc"
+        },
+        {
+          "id": "14",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/14/program.o",
+          "error": "",
+          "function": "kmem_cache_prefill_sheaf",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/14/lowered.bc"
+        },
+        {
+          "id": "15",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/15/program.o",
+          "error": "",
+          "function": "__kmem_cache_alloc_bulk",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/15/lowered.bc"
+        },
+        {
+          "id": "17",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/17/program.o",
+          "error": "",
+          "function": "kmem_cache_return_sheaf",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/17/lowered.bc"
+        },
+        {
+          "id": "18",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/18/program.o",
+          "error": "",
+          "function": "kmem_cache_refill_sheaf",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/18/lowered.bc"
+        },
+        {
+          "id": "25",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/25/program.o",
+          "error": "",
+          "function": "__kmalloc_node_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/25/lowered.bc"
+        },
+        {
+          "id": "26",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/26/program.o",
+          "error": "",
+          "function": "__kmalloc_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/26/lowered.bc"
+        },
+        {
+          "id": "29",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/29/program.o",
+          "error": "",
+          "function": "__kmalloc_cache_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/29/lowered.bc"
+        },
+        {
+          "id": "30",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/30/program.o",
+          "error": "",
+          "function": "__kmalloc_cache_node_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/30/lowered.bc"
+        },
+        {
+          "id": "49",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/49/program.o",
+          "error": "",
+          "function": "kmem_cache_alloc_bulk_noprof",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124/units/mm/slub.c/compiled/49/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": [
+        "refill_objects"
+      ]
+    }
+  ]
+}

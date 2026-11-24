@@ -1,0 +1,12 @@
+{
+  "job": 1524,
+  "trial": "1795561012459765624",
+  "state": "running",
+  "build_task_returncode": 0,
+  "build_elf_returncode": 0,
+  "build_controller_returncode": 0,
+  "nginx_client_returncode": 0,
+  "database_client_returncode": 0,
+  "redis_client_returncode": null,
+  "limits": "Partial serial observations: no complete service/integrity/output-archive result; no baseline/gain claim"
+}

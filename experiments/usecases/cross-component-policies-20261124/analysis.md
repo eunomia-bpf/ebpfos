@@ -249,3 +249,10 @@ a sheaf, calls executing outside the proposed scope, and existing shared slab
 freelists still need an ownership/transition protocol. It does not migrate
 objects or supply strict NUMA placement. Only the changed slub TU needs
 another focused source lowering.
+
+W3 return-source job1525/trial1795561093514907333 returned0: mm/slub.c
+lowered and kmem_cache_return_sheaf was emitted alongside the prefill/refill
+roots. refill_objects remains not independently emitted. This validates only
+the source frontend/BPF lowering step, with no binding/admission, layout
+installation, guest or NUMA/performance claim. Diagnostics and exact inputs
+are retained in source-results/W3-1525 and raw W3-placement-source-20261124.

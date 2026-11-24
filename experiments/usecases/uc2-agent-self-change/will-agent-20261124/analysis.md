@@ -532,3 +532,12 @@ exit records without touching lifecycle files. The previous mixed-vCPU
 profiler is omitted. Generated launch/hold shell syntax passes; workload
 commands and parameters match1518. No candidate, measurement baseline or
 new timeout is introduced. Actual task/client outcomes remain pending.
+
+While1524 is still running, serial output has now retained build.done0,
+build ELF validation0, build-controller.rc0 and nginx/database client rc0.
+Redis client completion has not appeared. This run therefore progressed
+through the build and its outer controller; the remaining hold currently
+awaits a service client, rather than the build marker. This does not establish
+what happened in1516/1518 or a Redis/kernel root cause. The retained serial
+prefix and partial-observations.json in exit-1524 are not a complete cohort,
+request-integrity result or performance baseline.
