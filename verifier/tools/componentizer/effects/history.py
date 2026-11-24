@@ -68,6 +68,8 @@ def inventory_main(argv):
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--kernel',type=Path,default=ROOT/'kernel')
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--collect-only',action='store_true',help='reuse retained spans and feature observations, without fetching source again')
+    parser.add_argument('--observations',type=Path,help='retained source observations for a new collection output')
     args=parser.parse_args(argv);config=json.loads(args.inventory.read_text())
     records=[json.loads(path.read_text()) for path in sorted(args.inventory.parent.glob(config['commits']))]
     requests={};files={}
@@ -89,8 +91,11 @@ def inventory_main(argv):
         print(json.dumps(dict(commits=len(records),source_reads=len(requests),compile=False,guest=False,
             source_storage='memory only; no second source tree')));return
     args.out.mkdir(parents=True,exist_ok=True)
-    with ProcessPoolExecutor(max_workers=os.cpu_count() or 1)as pool:
-        results=list(pool.map(inventory_source,requests.values()))
+    if args.collect_only:
+        results=json.loads((args.observations or args.out/'source-observations.json').read_text())
+    else:
+        with ProcessPoolExecutor(max_workers=os.cpu_count() or 1)as pool:
+            results=list(pool.map(inventory_source,requests.values()))
     indexed={(r['repo'],r['revision'],r['path']):r for r in results}
     rows=[]
     for commit in records:
@@ -118,9 +123,32 @@ def inventory_main(argv):
                 rows.append(dict(commit=commit['sha'],subject=commit['commit']['message'].splitlines()[0],
                     path=path,component=component,function='',coordinates='',kind='file_scope_or_unresolved',
                     unmapped_lines=unmapped,error='; '.join(errors) if patch else 'patch absent from upstream API capture'))
+    # Macro-generated wrappers are named by the retained patch itself. Keep
+    # them distinct from parsed C definitions and from operation-table fields.
+    for commit in records:
+        for item in commit.get('files',[]):
+            if not item['filename'].endswith('.c'):continue
+            for macro in config.get('macro_functions',[]):
+                names=re.findall(r'^\+\s*'+re.escape(macro['macro'])+r'\(\s*(\w+)\s*\)',item.get('patch',''),re.M)
+                for name in names:
+                    rows.append(dict(commit=commit['sha'],subject=commit['commit']['message'].splitlines()[0],
+                        path=item['filename'],component=config.get('components',{}).get(item['filename'],'/'.join(item['filename'].split('/')[:2])),
+                        function=name+macro['suffix'],coordinates='new macro invocation',kind='macro_generated_function',unmapped_lines=0,error=''))
+    membership={}
+    for path in config.get('producer_entries',[]):
+        for entry in json.loads(Path(path).read_text()):
+            for name in entry.get('members',[]):
+                membership.setdefault(name,set()).add(entry.get('component_id')or entry['target'])
     fields=['commit','subject','path','component','function','coordinates','kind','unmapped_lines','error']
     with (args.out/'functions.csv').open('w',newline='')as stream:
         writer=csv.DictWriter(stream,fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
+    names=sorted({(r['component'],r['path'],r['function'])for r in rows if r['function']})
+    with (args.out/'component-membership.csv').open('w',newline='')as stream:
+        writer=csv.DictWriter(stream,['component','path','function','retained_ext4_component_ids','basis'],lineterminator='\n');writer.writeheader()
+        for component,path,name in names:
+            writer.writerow(dict(component=component,path=path,function=name,
+                retained_ext4_component_ids=';'.join(sorted(membership.get(name,()))),
+                basis='retained producer declared members; not a physical-copy census'if name in membership else'no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored'))
     features=[]
     for version in config.get('versions',[]):
         for path in config['paths']:
@@ -132,6 +160,7 @@ def inventory_main(argv):
     (args.out/'source-observations.json').write_text(json.dumps(results,indent=2)+'\n')
     summary=dict(commits=len(records),source_reads=len(requests),source_errors=sum(bool(r['error'])for r in results),
         function_rows=sum(r['kind']=='function'for r in rows),unresolved_or_file_rows=sum(r['kind']!='function'for r in rows),
+        macro_function_rows=sum(r['kind']=='macro_generated_function'for r in rows),
         compile=False,guest=False,source_storage='Only spans/selected evidence lines retained; source bytes parsed in memory',
         limits='Existing producer lexical function scanner, not a complete C AST; file-scope/header changes and unreadable sources stay explicit')
     (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
