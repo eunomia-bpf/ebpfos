@@ -18,11 +18,14 @@ def main():
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--function',default='kernel_init_pages')
+    parser.add_argument('--source',default='mm/page_alloc.c')
+    parser.add_argument('--recipe',type=Path,default=Path('mm/.page_alloc.o.cmd'))
     args=parser.parse_args()
-    target='kernel_init_pages'
-    source=ROOT/'kernel/mm/page_alloc.c'
+    target=args.function
+    source=ROOT/'kernel'/args.source
     definition=Path(__file__).with_name(target+'.c')
-    recipe=Path('mm/.page_alloc.o.cmd')
+    recipe=args.recipe
     record=dict(target=target,source=str(source),definition=str(definition),recipe=str(recipe),
         image_build=False,guest=False,publication=False,site_review='pending')
     if args.dry_run:
@@ -36,7 +39,7 @@ def main():
     _,begin,end=next(span for span in spans(original)if span[0]==target)
     replacement=definition.read_text().strip()
     args.out.mkdir(parents=True,exist_ok=True)
-    changed=args.out/'page_alloc.c'
+    changed=args.out/source.name
     write_if_changed(changed,original[:begin]+'\n'+replacement+original[end:])
     entries=prepare(args.tree,recipe,[target],args.out/'component',source=changed,targets=[target])
     compiler=args.tree/'compiler'

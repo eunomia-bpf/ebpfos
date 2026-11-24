@@ -1,0 +1,19 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "filemap-original",
+      "baseline": "filemap-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": ["filemap_get_entry"]
+    },
+    {
+      "id": "filemap-retry-reset",
+      "baseline": "filemap-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-filemap-get-entry-20261124/package/files.json",
+      "functions": ["filemap_get_entry"]
+    }
+  ]
+}

@@ -121,3 +121,15 @@ time to the first kept gain. The 1448 service values above belong to its
 control only. The compiler, verifier, JIT, image and benchmark settings are
 not changed to obtain admission. This completes this proposal's decision,
 not the whole agent-loop case study.
+
+The libbpf control 1449 subsequently completed with collection_valid true,
+1,244 all-vCPU samples, build/ELF 0/0 and 31.522074285 s task time. Its nginx
+and PostgreSQL p99 values were 23.58 and 128.001 ms respectively; full
+application metrics, host context and guest bytes are in
+`libbpf-profile-1449/`. This is a second diagnostic control, not a before/after
+comparison. A second proposal, filemap-retry-reset, preserves the reference,
+reload and retry ordering while avoiding an initial reset of XA_STATE's
+already-initialized restart state. filemap_get_entry appeared once in this
+mixed-service sample, so a build-time benefit is only a hypothesis. Its C
+source and exact ordinary/site replay pair are committed for the existing
+producer; no runtime execution or benefit is claimed.

@@ -82,6 +82,26 @@ will be recorded after submission/execution. No paper or frozen input changed.
 | AOT outside | 1458 / 1795551452478707139 | Running; verdict pending |
 | AOT census view | 1459 / 1795551457811225549 | Running; verdict pending |
 
+The first AOT outside guest 1458 exported real test outputs but its controller
+failed before a publication receipt: the nginx client ended at guest uptime
+77.54 s, while the before-publication capture began at 78.80 s, after nginx
+had already been stopped. This is an experiment controller lifetime defect.
+The shared container runner now holds services through its final capture,
+then stops them; workload commands and their 30-second windows stay unchanged.
+
+1458's upstream test results remain separate: dev_in_maps and splice_read
+returned 0; set_layers_via_fds returned 1 (5 pass, 2 fail); cow returned 1
+because opening pagemap failed; gup_longterm returned 1 (8 fail, 16 skip).
+The frozen configuration explicitly has CONFIG_PROC_PAGE_MONITOR unset.
+The long-term pin test's local mkstemp path embedded the absolute host source
+path via __FILE__; the userland builder now compiles from its source directory
+with relative source names, matching upstream invocation and preserving local
+temporary-file semantics. It does not edit the test or kernel. Job 1461 rebuilt
+the same canonical three binaries and all build/ELF checks returned 0; the old
+1450 commands and outputs are retained. Corrected guests use fresh `-r2` names.
+Neither the configuration-limited tests nor the two overlayfs failures are
+reported as successful isolation or defect reproduction.
+
 1455's serial log, memory record, manifest, queue receipt and worker failure
 are retained in `native-out-1455/`. The panic recommends different boot
 options, but this experiment keeps its frozen configuration. It supplies no
