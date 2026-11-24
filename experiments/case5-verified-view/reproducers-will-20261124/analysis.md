@@ -102,6 +102,25 @@ the same canonical three binaries and all build/ELF checks returned 0; the old
 Neither the configuration-limited tests nor the two overlayfs failures are
 reported as successful isolation or defect reproduction.
 
+The inside run 1459 exported its partial loading receipt and guest OOM log
+in `aot-view-1459/`. Its receipt records 1,067 verified loads, zero trusted
+loads, and `publication_attempted: false`, linked/restored entries 0/0.
+Guest OOM killed python3.12 and then image-link; the outer publication process
+status is 137. The progress receipt's returncode 0 is not a completed success.
+Its 301 pipeline_bugs entries are unfinished placeholders after the kill, not
+301 independently observed verifier refusals. No container workload or peer
+service result follows from this run. Verified loads demonstrate the requested
+normal-loading mode, not a successfully published verified view. No inside
+retry of this known OOM input is submitted; its frozen 2 GiB setting remains.
+
+The corrected outside Native command is job 1463/trial1795552153826704870,
+raw `20261124-will-case5-native-out-selftests-r2`; the corrected AOT outside
+command is job 1464/trial1795552210937629788,
+raw `20261124-will-case5-aot-out-selftests-r2`. Both reside beneath
+`raw/usecase-applications/`, keep the original service commands and windows,
+and use the canonical binaries rebuilt by 1461. Their CLI/shell preparation
+passed. The complete inside/outside comparison remains open.
+
 1455's serial log, memory record, manifest, queue receipt and worker failure
 are retained in `native-out-1455/`. The panic recommends different boot
 options, but this experiment keeps its frozen configuration. It supplies no
