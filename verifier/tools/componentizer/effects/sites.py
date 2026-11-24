@@ -112,7 +112,7 @@ def replay_requests(config, tree, image):
              for item in requests], selection)
 
 
-def replay(config, tree, out, image, *, dry_run=False):
+def replay(config, tree, out, image, *, dry_run=False, prepare_only=False):
     """Data-only plan selection followed by unchanged export --verify-only."""
     requests, selection = replay_requests(config, tree, image)
     unavailable = [dict(request, status='inputs_unavailable', missing_record=request['files'])
@@ -141,15 +141,15 @@ def replay(config, tree, out, image, *, dry_run=False):
         record['relative_origins'] = str(Path(plan['origins']).relative_to(out / image))
         record['relative_run'] = str((folder / 'guest').relative_to(out / image))
         record['relative_output'] = str((folder / 'verdict').relative_to(out / image))
-        if not dry_run:
+        if not dry_run and not prepare_only:
             folder.mkdir(parents=True, exist_ok=True)
             with (folder / 'worker.log').open('w') as log:
                 record['returncode'] = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
         commands.append(record)
     result = dict(image=image, plans=commands, dry_run=dry_run, build=False, producer=False,
                   unavailable=unavailable, retained_selection=selection,
-                  status='inputs_unavailable' if not requests else 'planned' if dry_run else 'replayed',
-                  guest=bool(commands) and not dry_run,
+                  status='inputs_unavailable' if not requests else 'planned' if dry_run else 'prepared' if prepare_only else 'replayed',
+                  guest=bool(commands) and not dry_run and not prepare_only,
                   boundary='same retained objects; normal verify-only requests, no program execution')
     if not dry_run:
         (out / image).mkdir(parents=True, exist_ok=True)
@@ -1156,12 +1156,15 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--image', choices=['native', 'aot'], default='aot')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--prepare-only', action='store_true',
+                        help='retain replay inputs without a guest; review reports missing normal captures as open')
     parser.add_argument('--contracts', type=Path)
     parser.add_argument('--object', type=Path)
     parser.add_argument('--function')
     args = parser.parse_args()
     if args.action == 'replay':
-        result = replay(read(args.config), args.tree.resolve(), args.out.resolve(), args.image, dry_run=args.dry_run)
+        result = replay(read(args.config), args.tree.resolve(), args.out.resolve(), args.image,
+                        dry_run=args.dry_run, prepare_only=args.prepare_only)
     elif args.action == 'collect':
         result = collect(args.out)
         (args.out / 'notes.json').write_text(json.dumps(result, indent=2) + '\n')

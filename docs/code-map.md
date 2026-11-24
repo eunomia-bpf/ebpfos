@@ -2374,6 +2374,9 @@ Standalone site evidence for item19 lives in
 [sites.py](../verifier/tools/componentizer/effects/sites.py). It reuses
 combine_load_files and the unchanged normal-load syscall logger to replay
 retained packages at level15, preserving per-note attribution limits.
+Its explicit replay `--prepare-only` mode retains the same inputs and planned
+normal-load command without a guest; review reports missing normal captures
+as open. It makes no new admission decision from a host ELF inspection.
 The manual high-frequency operation reader is
 [switch_records.py](../verifier/tools/componentizer/effects/switch_records.py).
 It joins task/file entry/return records, scoped policy transitions and
