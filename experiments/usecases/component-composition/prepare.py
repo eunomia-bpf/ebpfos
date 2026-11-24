@@ -415,13 +415,19 @@ def extractor_products(tree, out, evidence, action):
 
 
 def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None,retain_intermediates=False,
-                  reuse_captured=False,native_formals=None,native_entry_abi=False,native_pointer_fields=None):
+                  reuse_captured=False,native_formals=None,native_entry_abi=False,native_pointer_fields=None,
+                  source_projection=None):
     """Lower changed translation units before composing their shared closures."""
     from runtime.link.source_proposal import prepare as proposal
     from tools.common import thread_map
-    sources = subsystem_sources(tree, prefixes)
+    projection=json.loads(Path(source_projection).read_text())if source_projection else None
+    sources = subsystem_sources(tree, ['/'+path.lstrip('/')for path in projection['source_inputs']]
+                                if projection else prefixes)
+    if projection:sources={path:names for path,names in sources.items()if path in projection['source_inputs']}
     image_release = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'rev-parse', 'HEAD'], text=True).strip()
-    if reuse_captured:
+    if projection:
+        chosen={path:dict(source=projection['source_inputs'][path],release=projection['commit'])for path in sources}
+    elif reuse_captured:
         chosen=json.loads((out/'release-selection.json').read_text())['per_file']
     else:
         rows, accepted = probe_sources(tree, ROOT/'kernel', sources, releases, out/'release-probe',
@@ -461,6 +467,7 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
                     share(frontend,captured)
             result=proposal(tree, recipe, sources[path], folder,
                             source=None if captured else Path(chosen[path]['source']),
+                            overlay=Path(projection['overlay'])if projection and not captured else None,
                             bitcode=captured,lower_only=True,codegen_options=(),
                             source_identities=restoration,native_formals=native_formals,
                             native_entry_abi=native_entry_abi,native_pointer_fields=native_pointer_fields)
@@ -504,7 +511,10 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
         writer.writerows(sorted(units.items()))
     (out/'release-selection.json').write_text(json.dumps(dict(image_release=image_release,
         requested_releases=releases, per_file=chosen, producer_results=compiled,
-        source_functions=len(selected), unchanged='image headers, declarations, storage and Native',
+        source_functions=len(selected), unchanged=('image and Native; proposal headers/declarations are explicit overlays'
+            if projection else'image headers, declarations, storage and Native'),
+        source_projection=str(source_projection)if projection else None,
+        unresolved_runtime_stages=projection.get('unresolved_runtime_stages',[])if projection else [],
         captured_frontend_reused=reuse_captured,native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         private_calls='all proposed units replace the shared providers before component composition'), indent=2)+'\n')
     return path

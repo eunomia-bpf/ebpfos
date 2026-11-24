@@ -333,6 +333,25 @@ class MeasurementIOAssertions:
             conflict=project_files({'test.c':original},patch_path,root/'conflict',directions=('forward',))
             self.assertEqual(conflict['status'],'patch_did_not_apply')
             self.assertEqual(original.read_text(),'int value = 3;\n')
+            from runtime.link import source_proposal
+            tree=root/'tree';(tree/'units').mkdir(parents=True)
+            (tree/'units/compilation.json').write_text('[]')
+            overlay=root/'overlay.json';overlay.write_text('{"version":0,"roots":[]}')
+            proposal=root/'projection.json';proposal.write_text(json.dumps(dict(commit='retained',
+                source_inputs={'fs/inode.c':str(original),'include/linux/fs.h':str(original)},
+                overlay=str(overlay),unresolved_runtime_stages=[])))
+            def lowered(*arguments,**options):
+                self.assertEqual(options['source'],original)
+                self.assertEqual(options['overlay'],overlay)
+                self.assertTrue(options['lower_only'])
+                return [dict(function='root',stage='compiled',unit=str(root/'root.bc'))]
+            with patch.object(producer,'subsystem_sources',return_value={
+                    'fs/inode.c':['root'],'fs/kernfs/inode.c':['unrelated']}), \
+                    patch.object(producer.subprocess,'check_output',return_value='kernel\n'), \
+                    patch.object(source_proposal,'prepare',side_effect=lowered)as compile_source:
+                producer.release_units(tree,None,['retained'],root/'producer',jobs=2,source_projection=proposal)
+            self.assertEqual(compile_source.call_count,1)
+            self.assertNotIn('unrelated',(root/'producer/candidate-units.tsv').read_text())
         # Keep line-dependent generated entry names stable after shorter and
         # longer replacement bodies. Preprocessing emits no object/image.
         original = ('#define STUB(name) int name(void) { return __LINE__; }\n\n'

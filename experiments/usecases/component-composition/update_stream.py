@@ -89,7 +89,27 @@ def main():
     parser.add_argument('--plan',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--lower-stage',type=int,help='lower one retained proposal through the existing shared Source producer')
+    parser.add_argument('--jobs',type=int,default=2)
     args=parser.parse_args()
+    if args.lower_stage is not None:
+        from importlib import import_module
+        producer=import_module('experiments.usecases.component-composition.prepare')
+        projection=args.out.resolve()/('stage-'+str(args.lower_stage).zfill(2))/'projection.json'
+        record=json.loads(projection.read_text());destination=projection.parent/'producer'
+        sources=producer.subsystem_sources(args.tree,['/'+path.lstrip('/')for path in record['source_inputs']])
+        sources={path:names for path,names in sources.items()if path in record['source_inputs']}
+        result=dict(stage=args.lower_stage,commit=record['commit'],source_projection=str(projection),
+                    translation_units={path:len(names)for path,names in sources.items()},
+                    source_functions=sum(map(len,sources.values())),jobs=args.jobs,image_build=False,guest=False,
+                    prefix_complete=record.get('candidate_is_complete_prefix',False))
+        if not args.dry_run:
+            destination.mkdir(exist_ok=True)
+            units=producer.release_units(args.tree.resolve(),None,[record['commit']],destination,jobs=args.jobs,
+                retain_intermediates=True,native_entry_abi=True,source_projection=projection)
+            result.update(units=str(units),selection=str(destination/'release-selection.json'))
+            write_if_changed(destination/'result.json',json.dumps(result,indent=2)+'\n')
+        print(json.dumps(result));return
     result=project_stream(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),dry_run=args.dry_run)
     if not args.dry_run:write_if_changed(args.out/'summary.json',json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))
