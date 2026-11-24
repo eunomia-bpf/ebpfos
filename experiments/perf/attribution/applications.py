@@ -341,11 +341,14 @@ def loader_capture_files(tree, package, output, scope='global'):
     return files
 
 
-def loader_capture_command(label, image, run, moment, transaction, sequence=''):
+def loader_capture_command(label, image, run, moment, transaction, sequence='', *,
+                           jit_programs=(),release_trace_offset=None):
     root='/output/capture/'+label+'/'+image+'/'+run
+    options=''.join(' --capture-jit-program '+shlex.quote(name) for name in jit_programs)
+    if release_trace_offset is not None:options+=' --capture-release-trace-offset '+str(release_trace_offset)
     return ('/usr/bin/python3.12 /measure-observations.py --guest-loader-capture --moment '+moment+
             ' --output '+shlex.quote(root)+('/"'+sequence+'"' if sequence else '')+
-            ' --transaction '+transaction+'\n')
+            ' --transaction '+transaction+options+'\n')
 
 
 def application_files(directory, apps, database, *, postgres_tools=()):

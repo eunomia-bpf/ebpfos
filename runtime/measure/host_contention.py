@@ -13,7 +13,8 @@ def trace_lossless(statistics):
     return retained_trace_lossless(statistics)
 
 
-def guest_loader_capture(output, moment, bpftool, transaction=None):
+def guest_loader_capture(output, moment, bpftool, transaction=None, *,
+                         jit_programs=(), release_trace_offset=None):
     """Read the frozen guest interfaces; missing inventories remain partial."""
     import csv,shutil
     from concurrent.futures import ThreadPoolExecutor
@@ -71,6 +72,64 @@ def guest_loader_capture(output, moment, bpftool, transaction=None):
             return data if isinstance(data,list) else [data]
         except (OSError,ValueError):return []
     programs=parsed('programs.json');links=parsed('links.begin.json')
+    if moment == 'live' and release_trace_offset is not None:
+        # Diagnostic tracing uses the frozen kernel's existing kprobe events.
+        # Stream to the console so a later panic cannot erase the only copy.
+        trace=Path('/sys/kernel/tracing')
+        probes=[('entry_release','entry_release_work','work=$arg1:x64'),
+                ('entry_free','entry_free','set=$arg1:x64'),
+                ('code_put','bpf_entry_code_put','set=$arg1:x64'),
+                ('prog_free','bpf_prog_free',
+                 f'prog=$arg1:x64 function=+{release_trace_offset}($arg1):x64'),
+                ('jit_free','bpf_jit_free',
+                 f'prog=$arg1:x64 function=+{release_trace_offset}($arg1):x64')]
+        observations=[]
+        for event,symbol,arguments in probes:
+            definition=f'p:usecase_release/{event} {symbol} {arguments}\n'
+            try:
+                with (trace/'kprobe_events').open('a') as stream:stream.write(definition)
+                (trace/'events/usecase_release'/event/'enable').write_text('1\n')
+                observations.append(dict(definition=definition,error=None))
+            except OSError as error:observations.append(dict(definition=definition,error=str(error)))
+        try:
+            (trace/'tracing_on').write_text('1\n')
+            with Path('/dev/console').open('wb',buffering=0) as console:
+                reader=subprocess.Popen(['/bin/busybox','cat',str(trace/'trace_pipe')],stdout=console)
+            observations.append(dict(trace_reader_pid=reader.pid))
+        except OSError as error:observations.append(dict(trace_reader_error=str(error)))
+        records.append(command('release-trace.json',value=json.dumps(observations).encode()))
+        print('LOADER_RELEASE_TRACE\t'+json.dumps(observations),flush=True)
+    if jit_programs:
+        wanted={name[:15] for name in jit_programs}
+        def jit_program(row):
+            import struct
+            snapshot=guest_program_snapshot(row['id'],jit_details=True)
+            records.append(command('jit/'+str(row['id'])+'.json.gz',
+                                   value=gzip.compress(json.dumps(snapshot).encode(),compresslevel=1)))
+            exports=[];errors=list(snapshot['errors'])
+            for program in snapshot['programs']:
+                try:
+                    done=subprocess.run([str(bpftool),'-j','btf','dump','id',str(program['btf_id'])],capture_output=True)
+                    records.append(command('jit/'+str(row['id'])+'-btf.json',value=done.stdout))
+                    if done.returncode:
+                        errors.append(dict(operation='btf_dump',returncode=done.returncode,
+                                           stderr=done.stderr.decode(errors='replace')))
+                        continue
+                    types={item['id']:item for item in json.loads(done.stdout)['types']}
+                    info=bytes.fromhex(program.get('func_info',''))
+                    for index,(address,length) in enumerate(zip(program.get('jited_ksyms',()),program.get('jited_func_lens',()))):
+                        _,type_id=struct.unpack_from('<II',info,index*program['func_info_record_size'])
+                        exports.append(dict(program_id=program['id'],btf_id=program['btf_id'],
+                            type_id=type_id,function=types.get(type_id,{}).get('name'),
+                            address=address,length=length))
+                except (OSError,ValueError,KeyError,struct.error) as error:
+                    errors.append(dict(operation='jit_export_names',error=str(error)))
+            result=dict(moment=moment,program_id=row['id'],program_name=row.get('name'),
+                        functions=exports,errors=errors)
+            records.append(command('jit/'+str(row['id'])+'-functions.json',value=json.dumps(result).encode()))
+            print('LOADER_JIT_FUNCTIONS\t'+json.dumps(result),flush=True)
+        with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+            list(pool.map(jit_program,[row for row in programs if row.get('name') in wanted]))
     policies={row.get('prog_id') for row in links if row.get('type')=='kernel_rule'}
     maps={identity for row in programs for identity in row.get('map_ids',[])}
     batch([dict(name='policy-'+str(identity)+'.json',argv=[bpftool,'-j','prog','dump','xlated','id',identity])
@@ -891,6 +950,8 @@ if __name__ == '__main__':
     parser.add_argument('--moment',choices=('before','live','rollback'))
     parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
     parser.add_argument('--transaction',type=Path)
+    parser.add_argument('--capture-jit-program',action='append',default=[])
+    parser.add_argument('--capture-release-trace-offset',type=int)
     parser.add_argument('--guest-jit-details',action='store_true')
     parser.add_argument('--program-id',type=int)
     parser.add_argument('--function-type-id',type=int)
@@ -907,7 +968,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.guest_loader_capture:
         if args.dry_run:print(json.dumps(dict(moment=args.moment,report_only=True,guest_reads=False)))
-        else:print(json.dumps(guest_loader_capture(args.output,args.moment,args.bpftool,args.transaction)))
+        else:print(json.dumps(guest_loader_capture(args.output,args.moment,args.bpftool,args.transaction,
+            jit_programs=args.capture_jit_program,release_trace_offset=args.capture_release_trace_offset)))
     elif args.perf_report:
         if args.dry_run:print(json.dumps(dict(report_only=True,guest=False,output=str(args.output))))
         else:

@@ -1,0 +1,60 @@
+{
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261124-ext4-native-callback-release-diagnostic",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--within-boot-switches",
+    "10",
+    "--segment-seconds",
+    "30",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+    "--capture-loader",
+    "--capture-jit-program",
+    "ext4_alloc_inode",
+    "--capture-jit-program",
+    "ext4_destroy_inode",
+    "--capture-release-trace-offset",
+    "72"
+  ],
+  "retention_command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--compress-records",
+    "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261118T211847Z",
+    "--record-suffix",
+    ".json",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/closed-census-json-retention-20261124"
+  ],
+  "scope": "Untimed callback lifetime diagnosis; timing metrics are not a benchmark result",
+  "frozen_bpf_prog_btf": {
+    "id": 73336,
+    "size": 96,
+    "bpf_func_bits_offset": 576,
+    "bpf_func_byte_offset": 72
+  },
+  "trace_symbols": [
+    "entry_release_work",
+    "entry_free",
+    "bpf_entry_code_put",
+    "bpf_prog_free",
+    "bpf_jit_free"
+  ],
+  "input_package": "immutable actual Native2470 package; no recompilation"
+}

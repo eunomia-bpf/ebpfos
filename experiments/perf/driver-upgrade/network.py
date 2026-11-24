@@ -662,7 +662,10 @@ done
             from experiments.perf.attribution.applications import loader_capture_command
             captures={moment:loader_capture_command(a.package.parent.name,a.image,a.run,moment,
                 '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
-                '$1-$2' if moment=='live' else '$round-$rule') for moment in ('before','live','rollback')}
+                '$1-$2' if moment=='live' else '$round-$rule',
+                jit_programs=getattr(a,'capture_jit_program',()),
+                release_trace_offset=getattr(a,'capture_release_trace_offset',None))
+                for moment in ('before','live','rollback')}
         if getattr(a,'within_boot_switches',0):
             setup=segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
@@ -808,6 +811,8 @@ def main():
     parser.add_argument('--workload-disk', type=Path, help='existing ext4 workload data, QEMU snapshot writes only')
     parser.add_argument('--scope-pair', action='store_true')
     parser.add_argument('--capture-loader',action='store_true',help='read exposed binding/rule/provider/reference interfaces before/live/after rollback')
+    parser.add_argument('--capture-jit-program',action='append',default=[],help='diagnostic JIT/function inventories mirrored to serial for these program names')
+    parser.add_argument('--capture-release-trace-offset',type=int,help='diagnostic release kprobes using the retained BTF byte offset of bpf_prog.bpf_func')
     parser.add_argument('--rules', type=int, default=1)
     parser.add_argument('--switch-rounds', type=int, default=3)
     parser.add_argument('--switch-hold', type=int, default=5)
