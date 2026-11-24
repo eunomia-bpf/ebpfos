@@ -64,6 +64,74 @@ def read_url(url):
         return response.read()
 
 
+def stage_modules(config, out):
+    """Extract only the prebuilt overlay module and its recorded dependencies."""
+    from tools.aot.outputs import restore_retained
+    out.mkdir(parents=True, exist_ok=True)
+    package = read_url(config['modules'])
+    result = subprocess.run(['dpkg-deb', '--fsys-tarfile', '/dev/stdin'],
+                            input=package, capture_output=True)
+    (out/'dpkg.stderr').write_bytes(result.stderr)
+    result.check_returncode()
+    records = {}
+    with tarfile.open(fileobj=io.BytesIO(result.stdout), mode='r:*') as archive:
+        members = {member.name:member for member in archive if member.isfile()}
+        pending = ['overlay']
+        while pending:
+            name = pending.pop()
+            if name in records:
+                continue
+            matches = [member for path,member in members.items()
+                if '/lib/modules/'+config['release']+'/' in path
+                and Path(path).name.split('.ko')[0].replace('-', '_') == name.replace('-', '_')
+                and '.ko' in Path(path).name]
+            if len(matches) != 1:
+                raise RuntimeError('module package member not unique: '+name)
+            member = matches[0]
+            target = out/Path(member.name).name
+            target.write_bytes(archive.extractfile(member).read())
+            metadata = subprocess.run(['modinfo', str(target)], text=True,
+                                      capture_output=True, check=True).stdout
+            fields = {}
+            for line in metadata.splitlines():
+                key, separator, value = line.partition(':')
+                if separator:
+                    fields.setdefault(key, []).append(value.strip())
+            dependencies = [item for value in fields.get('depends', [])
+                            for item in value.split(',') if item]
+            decoded = target
+            if target.suffix == '.zst':
+                decoded = target.with_suffix('')
+                restore_retained([decoded], out/('decode-'+name), jobs=1)
+            elif target.suffix in ('.xz', '.gz'):
+                import gzip, lzma
+                decoded = target.with_suffix('')
+                decoded.write_bytes((lzma.decompress if target.suffix == '.xz'
+                                     else gzip.decompress)(target.read_bytes()))
+            records[name] = dict(name=name, member=member.name,
+                package_member_bytes=member.size, path=str(decoded.resolve()),
+                bytes=decoded.stat().st_size, depends=dependencies,
+                vermagic=fields.get('vermagic', []), metadata=fields)
+            pending.extend(dependencies)
+    ordered = []
+    def visit(name):
+        if name in ordered:
+            return
+        for dependency in records[name]['depends']:
+            visit(dependency)
+        ordered.append(name)
+    visit('overlay')
+    summary = dict(research_question='RQ6', source=config['modules'],
+        package_bytes=len(package), expected_release=config['release'],
+        modules=[records[name] for name in ordered], load_order=ordered,
+        image_CC=0, image_LD=0, image_AR=0, component_frontends=0,
+        binary_retained=False, guest=False,
+        scope='prebuilt module dependency payload only; actual insmod and boot identity remain runtime observations')
+    (out/'modules.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps({key:value for key,value in summary.items() if key != 'modules'}))
+    return summary
+
+
 def config_values(text):
     result = {}
     for line in text.splitlines():
@@ -86,6 +154,8 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--guest-plan', action='store_true')
     parser.add_argument('--run-guest', action='store_true')
+    parser.add_argument('--stage-modules', action='store_true',
+                        help='extract the prebuilt overlay module and its dependency closure; retain no boot binary')
     parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--build-data-disk', type=Path,
@@ -101,6 +171,9 @@ def main():
         return
     if args.guest_plan or args.run_guest:
         workload_plan(args, config)
+        return
+    if args.stage_modules:
+        stage_modules(config, args.out)
         return
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
