@@ -147,9 +147,9 @@ def build_reproducers(args):
             command=['cc','-Wall','-O2','-Wunreachable-code','-U_FORTIFY_SOURCE',
                 '-I'+str(destination),'-I'+str(source.parent),
                 '-I'+str(ROOT/'kernel/tools/include/uapi'),
-                str(source/(name+'.c'))]
+                name+'.c']
             if name!='splice_read':
-                command += [str(source/'vm_util.c'),str(source/'thp_settings.c'),'-lrt','-lpthread','-lm',*uring]
+                command += ['vm_util.c','thp_settings.c','-lrt','-lpthread','-lm',*uring]
             commands.append((name,source/(name+'.c'),command+['-o',str(destination/name)]))
         if args.dry_run:
             print(json.dumps(dict(commands=[c for _,_,c in commands],kernel_build=False,guest=False)))
@@ -163,8 +163,8 @@ def build_reproducers(args):
         def build(spec):
             name,source,command=spec
             with (args.out/(name+'.build.log')).open('a') as log:
-                result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
-            return dict(describe(name,source,destination/name,result.returncode),command=command)
+                result=subprocess.run(command,cwd=source.parent,stdout=log,stderr=subprocess.STDOUT)
+            return dict(describe(name,source,destination/name,result.returncode),command=command,cwd=str(source.parent))
         with ThreadPoolExecutor(max_workers=3) as pool:records=list(pool.map(build,commands))
         (args.out/'build.json').write_text(json.dumps(dict(kernel_build=False,guest=False,
             optional_liburing=optional.returncode==0,records=records),indent=2)+'\n')

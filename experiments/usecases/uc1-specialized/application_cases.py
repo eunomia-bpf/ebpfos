@@ -1048,6 +1048,7 @@ def switch_workload(a, execute=False):
     out.mkdir(parents=True, exist_ok=True)
     files = application_files(a.applications, tuple(app for app in apps if app!='peer'), 'postgres', postgres_tools=('pg_amcheck',))
     build_disk = getattr(a, 'build_data_disk', None)
+    hold_services=bool(build_disk or getattr(a,'container_hook',None))
     if build_disk:
         from experiments.perf.attribution.compilation import DISK_SETUP, stage_files, disk_args
         files.update(stage_files())
@@ -1103,7 +1104,7 @@ while [ ! -e /output/service-stop ]; do
  iteration=$((iteration+1))
 done
 '''
-        if build_disk:
+        if hold_services:
             phase+='while [ ! -e /output/servers-stop ]; do $bb sleep 0.05; done\n'
         body = body.replace(command+'\n', phase, 1)
         header = f'''set -eu
@@ -1375,8 +1376,6 @@ build_pid=$!
 echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_workload), 1)
         script = script.replace('echo CASE_REALTIME_END > /dev/console',
             'wait "$build_pid"\n'+ 'echo CASE_REALTIME_END > /dev/console', 1)
-        script = script.replace('status=$publication_status\n',
-            '$bb touch /output/servers-stop\nstatus=$publication_status\n',1)
         if a.profile_kernel:
             build_command='/usr/bin/python3.12 /compile-workload.py --guest --workload '
             script=script.replace(build_command,
@@ -1385,6 +1384,9 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
             script=script.replace('$bb cat /proc/uptime > /output/build-end.uptime',
                 'echo USECASE_PROFILE_BUILD_END > /dev/console\n'
                 ' $bb cat /proc/uptime > /output/build-end.uptime',1)
+    if hold_services:
+        script=script.replace('status=$publication_status\n',
+            '$bb touch /output/servers-stop\nstatus=$publication_status\n',1)
     if getattr(a,'workload_setup',None):
         files['workload-setup.sh']=a.workload_setup
         script=script.replace('[ "$ready" -eq 1 ] || exit 124\n',
