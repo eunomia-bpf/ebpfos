@@ -202,5 +202,15 @@
     "item8": [
       "RQ4"
     ]
-  }
+  },
+  "current_order_20261124_1513": [
+    "finish-current-evidence1331-1356-1386",
+    "case3-timed-alone",
+    "stock-linux22",
+    "quiet-host26",
+    "remaining-retirement-repetitions",
+    "W1-item23",
+    "item21"
+  ],
+  "current_queue": "heavy/kvm paused after running tasks; exact case3 and stock restoration handoffs in realtime/will-20261124"
 }

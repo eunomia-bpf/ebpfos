@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY15:30 must顺序（RQ7/RQ6/RQ2）：源码已对齐c642，投影1389为13/14projected、11完整前缀；后续stream deferred。case3的原ROS2/loop输入缺口已逐文件交付experiments/perf/realtime/will-20261124/input-request.md（loop1755原dirs仅53在will，另1702未恢复，优先64MB runtime）。stock1390提取overlay519169B/依赖0；同表stock四命令dry0、1392聚焦pass，slot恢复handoff同目录stock-slot-handoff.md。quiet-host五命令dry0；当前1331/1356/1386继续取真实结果，heavy/kvm随后停发直到独占计时安排，queued retirement/stream保留。无新timed guest/性能数，镜像CC/LD/AR0/0/0。
+
 VERIFY第24项virtio Native1314（RQ2/RQ5）：guest/编排rc0，101条=21 verified/78 rejected/0 incomplete/2 infrastructure，确认21/101=20.79%。两个未裁决为virtnet_destroy_page_pools与virtnet_get_strings，原attempt均child_status9/SIGKILL、无syscall结果；该guest kernel无OOM/panic/softlockup记录，不能套用ext4的OOM归因。原始attempt/全部101行/完整logs在upstream-packages-20261124/virtio-native-first；仅重放两未知，维持原per-load参数。AOT1315与Native持引用复测1330运行中，镜像CC/LD/AR0/0/0，无实际verified层发布结论。
 
 VERIFY第24项ext4 AOT首轮1313（RQ2/RQ5）：842条=46 verified/131 rejected/660 incomplete/5 infrastructure，confirmed5.46%仅当前下界；guest rc1/137、batch000 512无direct结果且600s静默、batch001 kernel实际OOM证据完整保留。665未知继续同样20-entry分区隔离，6GiB/4CPU/4loads/60CPU/log15/16MiB、代码及镜像不变；不把46 vs45解释为隔离kernel模式收益。结果在upstream-packages-20261124/ext4-aot-first，virtio1314已开始，镜像CC/LD/AR0/0/0、未有verified层发布结论。

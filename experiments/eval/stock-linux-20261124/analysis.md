@@ -90,3 +90,15 @@ retirement regressions, item24, case3 and item8; it does not replace their
 current image while restoration is in progress. A result would compare
 two configured systems, not isolate a verifier/compiler cost. The paper,
 benchmark settings and frozen kernels are unchanged.
+
+## Must-item continuation on will
+
+[modules-1390/analysis.md](modules-1390/analysis.md) supplies the actual
+prebuilt overlay payload,519169B,zero declared dependencies,matching recorded
+vermagic;1390 returns0 and image CC/LD/AR0/0/0. The previous co-run plan is
+historical preparation; commands.json table_commands now reuse the exact
+original per-application/compilation measurements in single-image mode.
+Four actual CLI/shell dry-runs return0;1392 focused host test passes. A stock
+boot and whole cohort are pending the single-slot transition between current
+runs and the coordinator's external-archive restoration path. Direct will
+SSH remains unavailable; no second base or replacement workload is created.
