@@ -36,5 +36,7 @@
   "image_LD": 0,
   "image_AR": 0,
   "planned_component_frontends": 5,
-  "result": "prepared cumulative second runtime stage; no verifier or publication outcome"
+  "result": "submitted after dry-run0; actual five-TU/326-root lowering outcome pending",
+  "job": "1388",
+  "receipt": "/workspaces/store/queue/job-1388/trials/1795533140183931091/receipt.json"
 }

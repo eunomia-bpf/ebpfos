@@ -48,3 +48,28 @@ records. Raw bitcode/objects remain in the one persistent tree recorded in
 those mappings. Next: package the complete first-stage closure through the
 existing producer and evaluate actual ordinary loads and composition gaps;
 retain the fast-commit layout/provider/callback-ABI requirements explicitly.
+
+The single source checkout differs from image c642 only in eight BPF/tool
+paths according to git diff --stat c6426300d8 HEAD. All30 changed stream
+source/header paths are outside that list; the two HEAD identities remain
+separate in the records. This does not equate the whole source configurations.
+
+Original-holder discovery1387/trial1795533096424818693 reuses the existing
+root-limited subsystem_catalog reader for fs/inode.c and fs/ext4/ialloc.c,
+with all3 original IR modules and its Native/inline inputs present. It is
+queued in heavy after the current AOT census; no full1.4GB compressed catalog
+is materialized in Python. The actual holder set and any additional unit
+requests will come from that reader's result.
+
+The next runtime stream stage is order4,3fb803cdfbb1 (Use %pe to print
+PTR_ERR()). Its cumulative five configured translation units contain326
+selected functions. CLI dry-run0 precedes producer1388; its actual outcome
+is pending. No stock-verifier or online acceptance count is asserted.
+
+Stage18's first hunk spans the include/cache declarations and the callback
+signature. Earlier snapshot stages add ext4_fc_range_cachep, limit macros
+and ext4_fc_set_snap_err between that context and the unchanged callback
+signature. This explains the exact-context mismatch; a reconciled complete
+patch is still required. The changed bio callback ABI and bh_submit provider
+requirements remain separate composition obligations even after that source
+reconciliation. The untouched first conflict and failed dry-run stay retained.
