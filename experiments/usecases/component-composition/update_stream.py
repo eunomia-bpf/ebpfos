@@ -105,9 +105,11 @@ def main():
                     prefix_complete=record.get('candidate_is_complete_prefix',False))
         if not args.dry_run:
             destination.mkdir(exist_ok=True)
+            previous=producer.preserve_producer_records(destination)
             units=producer.release_units(args.tree.resolve(),None,[record['commit']],destination,jobs=args.jobs,
                 retain_intermediates=True,native_entry_abi=True,source_projection=projection)
-            result.update(units=str(units),selection=str(destination/'release-selection.json'))
+            result.update(units=str(units),selection=str(destination/'release-selection.json'),
+                          previous_records=str(previous)if previous else None)
             write_if_changed(destination/'result.json',json.dumps(result,indent=2)+'\n')
         print(json.dumps(result));return
     result=project_stream(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),dry_run=args.dry_run)
