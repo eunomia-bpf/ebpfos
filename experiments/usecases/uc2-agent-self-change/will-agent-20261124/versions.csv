@@ -9,6 +9,6 @@ stat-output-merge-r2,vfs_getattr_nosec,1500,1503,rejected,rejected,false,refused
 clockevents-compact-fallback-r2,clockevents_program_event,1501,1503,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-retry-sites-20261124
 filemap-retry-reset-r2,filemap_get_entry,1502,1503,verified,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-retry-sites-20261124
 atime-filter-order-r3,atime_needs_update,1506,1510,verified,open,true,not_kept_incomplete_comparison,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure/pair-00-upstream
-stat-output-merge-r3,vfs_getattr_nosec,1507,1510,verified,open,false,measurement_prepared_site_report_open,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-binding-sites-20261124
+stat-output-merge-r3,vfs_getattr_nosec,1507,1510,verified,open,true,withdrawn_no_observed_task_gain,1.1179215410000012,8.64,84.921,sampled_phase_bytes_and_pg_amcheck_0,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits/pair-00-upstream
 clockevents-compact-fallback-r3,clockevents_program_event,1508,1510,verified,open,false,measurement_prepared_site_report_open,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-binding-sites-20261124
 filemap-retry-reset-r3,filemap_get_entry,1509,1510,verified,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-binding-sites-20261124

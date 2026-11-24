@@ -13,8 +13,8 @@
   "scope_from_start": true,
   "load_verified_tiers": true,
   "pairs": 1,
-  "status": "started; pair outcome pending",
-  "limits": "Single pair/shared host/serial diagnostic on both arms; ordinary verified and site OPEN86 remain distinct; no complete safety/equivalence proof. No old timeout as baseline.",
+  "status": "completed both arms0; verified publication and normal restoration1/1",
+  "limits": "One pair/shared host/serial diagnostic on both arms; differing host contention prevents causal slowdown claim. Item19 remains OPEN86; no complete safety/equivalence proof, no target-hit witness or first kept gain.",
   "command": [
     "python3",
     "experiments/usecases/uc1-specialized/application_cases.py",
@@ -40,7 +40,7 @@
     "switch-run"
   ],
   "arm_shell_previews": "both syntax passed with shell-owned build-controller.rc; workload objects unchanged",
-  "publication": "not attempted",
+  "publication": "verified1/trusted0/linked1/restored1/errors0",
   "previous_preparation": "20261124-will-agent-stat-measure",
   "controller_source": "e62456a9fb",
   "previews": [
@@ -63,5 +63,8 @@
   "profile": false,
   "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits",
   "job": 1527,
-  "trial": "1795561533120813401"
+  "trial": "1795561533120813401",
+  "decision": "withdrawn: no observed task-time gain",
+  "build_delta_seconds": 1.1179215410000012,
+  "build_delta_percent": 3.917358864995621
 }

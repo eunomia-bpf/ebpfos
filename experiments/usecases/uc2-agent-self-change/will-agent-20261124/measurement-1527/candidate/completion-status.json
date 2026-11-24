@@ -1,0 +1,16 @@
+{
+  "database.worker-rc": "0",
+  "database-integrity.rc": "0",
+  "redis.worker-rc": "0",
+  "nginx.worker-rc": "0",
+  "after-withdraw.integrity-rc": "0",
+  "before-withdraw.integrity-rc": "0",
+  "redis.client-rc": "0",
+  "build-controller.rc": "0",
+  "build.done": "0",
+  "nginx.client-rc": "0",
+  "database.client-rc": "0",
+  "published.integrity-rc": "0",
+  "midrun.integrity-rc": "0",
+  "before-publication.integrity-rc": "0"
+}

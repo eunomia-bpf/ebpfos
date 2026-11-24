@@ -564,3 +564,31 @@ commands/parameters match completed1524. The existing source review and
 normal1510 VERIFIED/site OPEN86 are retained as separate statements; this
 is not a completed equivalence proof. Actual publication, task, service and
 restoration results are pending.
+
+Stat candidate pair1527/trial1795561533120813401 completed both arms0.
+Original libbpf28.537634144s; candidate29.655555685s, a measured increase
+of1.117921541s (3.917358865%). The candidate actually loaded VERIFIED1,
+trusted0, program5/JIT441B, and linked/restored1/1 with publication,
+restoration and pipeline errors0. Ordinary load and site OPEN86 remain
+distinct. No direct target-function hit counter was collected.
+
+| Observation | Original | Stat candidate |
+|---|---:|---:|
+| nginx p99 ms | 8.23 | 8.64 |
+| PostgreSQL p99 ms | 79.647 | 84.921 |
+| Redis SET p99 ms | 16.199 | 18.047 |
+| Redis GET p99 ms | 2.767 | 2.807 |
+| Task/controller/ELF exit | 0 | 0 |
+| Three client/worker exits | all0 | all0 |
+| Four-phase sampled bytes / pg_amcheck | all0 | all0 |
+| Host load1 maximum | 5.27 | 10.39 |
+| Aggregate vCPU host runqueue wait ms | 53.02542 | 138.66387 |
+
+Decision: withdrawn, not kept as a gain. The one pair shows no task-time
+benefit; its differing shared-host contention and serial observation preclude
+a causal claim that the source edit itself caused the slowdown. Integrity
+checks sample HTTP/Redis values and database structure, not every response.
+The complete runtime restoration is observed here, unlike1516. No first kept
+gain has occurred. measurement-1527 retains windows, pairing, scripts, full
+serial/metrics/completion status and queue receipt; both full raw archives
+remain at the recorded paths. This comparison changes no frozen setting.
