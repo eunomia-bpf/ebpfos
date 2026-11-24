@@ -258,3 +258,5 @@ triples/25 correlations. Reader/export0 do not turn this into a passed
 workload. Image CC/LD/AR0/0/0.
 
 Third AOT boot1412 passes,100 paired callbacks/0 writer correlations/0 observed released-text dispatches in that population,24 valid builds. Three AOT boots total312 callbacks/6 correlations; physical/system-wide retirement coverage remains open. See aot-held-1412.
+
+AOT1413 fourth boot fails: guest OOM cc1PID29134/fifth build2 plus8HTTP continuity errors at~1h.103paired/12correlated/0observedreleaseddispatch in that population,842FD/284knownsite rowscovered; four AOT total415callbacks18correlations,3wholepasses1failure. Full evidence and prefix-retention control in aot-held-1413.

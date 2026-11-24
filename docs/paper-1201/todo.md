@@ -307,3 +307,5 @@ VERIFY20:56磁盘执行（RQ2）：六个已发布stage的xz -1任务1467–1472
 VERIFY21:00第21项生产最终结果（RQ2）：14请求均rc0（orchestration），824个component/version行中emit43、producer失败781；逐版本CSV/缺provider诊断齐全，14版均不完整，不报43个独立函数或verifier接受。八个paused wrapper的Source独立session实际上20:44–49已完成，恢复即结束；分批最多2个结清收据时均>25GB，未重跑Source，producer-result-times.csv与disk-resume日志记录该暂停边界。先发布八stage结果和xz预演，再压缩，guest不动；CC/LD/AR0/0/0。
 
 VERIFY21:02磁盘处置完成（RQ2）：14个已完成stage均先发布结果再xz -1，1467–1480全rc0；共5740个>=64KiB中间文件从2959943864B保留为1198328048B，节省逻辑1761615816B。当前/workspaces空闲44357746688B（包含协调器并行压缩贡献，不全归因于此）；每stage占用/路径映射/收据见production-20261124。所有producer已结束，恢复批次最多2个且每次>25GB，现有guest未动；14版824行仍为43emit/781producer失败，完整更新0，未运行verifier/live，CC/LD/AR0/0/0。
+
+VERIFY21:37退役回归（RQ2/RQ4/RQ5）：AOT1413实际rc1，4有效build后第5次因guest OOM cc1PID29134失败，同时selected/peer各4HTTP连续性失败；整体失败保留。103配对callback/12写相关、观察群释放文本派发0，842freshFD/284已知地址覆盖，800入口36表pub-rest0错；AOT四boot=3全负载pass/1fail，累计415callback18相关。原始HTTP成功前缀2,501,713请求但旧worker异常跳过timestamp保存，现已修正只保留数据、不改判定/参数；1494夹具端点漏配导致控制内存异常后单独终止，1496加2GiB上限现有节点3.845s通过，两者原始记录保留。结果aot-held-1413，CC/LD/AR0/0/0。

@@ -1,0 +1,9 @@
+side,worker,completed_prefix_requests,last_bucket,error_host_monotonic,seconds_since_window_start,error,failed_predicate
+peer,0,301922,3600,10030265.34832548,3601.291790433228,HTTP connection identity or payload changed,unrecorded
+peer,1,304725,3600,10030265.89058994,3601.8340548928827,HTTP connection identity or payload changed,unrecorded
+peer,2,307616,3600,10030266.355574936,3602.299039889127,HTTP connection identity or payload changed,unrecorded
+peer,3,311202,3600,10030266.93419738,3602.8776623327285,HTTP connection identity or payload changed,unrecorded
+selected,0,281223,3599,10030263.801925085,3599.7453900389373,HTTP connection identity or payload changed,unrecorded
+selected,1,331780,3600,10030264.836692806,3600.7801577597857,HTTP connection identity or payload changed,unrecorded
+selected,2,332733,3599,10030264.350336,3600.2938009537756,HTTP connection identity or payload changed,unrecorded
+selected,3,330512,3602,10030267.532703316,3603.4761682692915,HTTP connection identity or payload changed,unrecorded

@@ -1,0 +1,135 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ4",
+    "RQ5"
+  ],
+  "run": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261124-will-ext4-aot-held-04",
+  "version": "ext4/upstream-aot-2395",
+  "publication": {
+    "returncode": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 842
+    },
+    "linked_entries": 800,
+    "restored_entries": 800,
+    "linked_operations": 36,
+    "restored_operations": 36,
+    "publication_error": 0,
+    "restoration_error": 0
+  },
+  "segments": 11,
+  "transitions": 10,
+  "holder_pid": 24056,
+  "held_programs": 842,
+  "current_holder_programs": 842,
+  "held_sites": 284,
+  "fresh_holder_fdinfo_refs": 842,
+  "holder_fdinfo_errors": [],
+  "open_sites": 0,
+  "retirement_gaps": [
+    "complete stored-address site inventory unavailable"
+  ],
+  "bytes_jited": 24413052,
+  "bytes_memlock": 14872576,
+  "holder_startup_rss_bytes": 15130624,
+  "referenced_maps": 1241,
+  "resident_referenced_maps": 1241,
+  "referenced_map_memlock_bytes": 6415880,
+  "referenced_map_memlock_complete": true,
+  "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+  "callback_addresses": [
+    18446744072100474880
+  ],
+  "callback_owner_programs": [
+    158
+  ],
+  "callback_owners_still_held": true,
+  "workqueue_filters_enabled": true,
+  "post_loader_barrier_upper_ns": 3871870000000,
+  "paired_post_loader_callbacks": 103,
+  "witness_write_correlated_callbacks": 12,
+  "source_writes": 100,
+  "witness_done_writes": 100,
+  "unmatched_trace_events": {},
+  "unparsed_workqueue_lines": 0,
+  "unpaired_trace_queues": 0,
+  "unfinished_trace_executions": 0,
+  "trace_cpu_statistics": {
+    "cpu0": {
+      "entries": "0",
+      "overrun": "0",
+      "commit overrun": "0",
+      "bytes": "0",
+      "oldest event ts": "3699.841280",
+      "now ts": "3971.481176",
+      "dropped events": "0",
+      "read events": "278"
+    },
+    "cpu1": {
+      "entries": "0",
+      "overrun": "0",
+      "commit overrun": "0",
+      "bytes": "0",
+      "oldest event ts": "3874.062370",
+      "now ts": "3971.480923",
+      "dropped events": "0",
+      "read events": "160"
+    },
+    "cpu3": {
+      "entries": "0",
+      "overrun": "0",
+      "commit overrun": "0",
+      "bytes": "56",
+      "oldest event ts": "3873.426218",
+      "now ts": "3971.480290",
+      "dropped events": "0",
+      "read events": "392"
+    },
+    "cpu2": {
+      "entries": "0",
+      "overrun": "0",
+      "commit overrun": "0",
+      "bytes": "0",
+      "oldest event ts": "3569.738672",
+      "now ts": "3971.480595",
+      "dropped events": "0",
+      "read events": "94"
+    }
+  },
+  "trace_loss_counters": {
+    "overrun": 0,
+    "commit overrun": 0,
+    "dropped events": 0
+  },
+  "panic_before_upgrade_done": false,
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "report_only": true,
+  "limits": [
+    "Original full IR escape census and physical reclamation remain open.",
+    "Current kernel PID ownership establishes a program reference, not the old FD number.",
+    "Tracepoint filters bind callback addresses; displayed symbol aliases are not ownership.",
+    "Constructor return probe failed; write correlation does not give an observed inode/work pointer join.",
+    "Partial streamed trace is not complete callback/release coverage; repeated boots remain required."
+  ],
+  "job": 1413,
+  "whole_workload_passed": false,
+  "wrapper_returncode": 1,
+  "successful_builds": 4,
+  "failed_builds": 1,
+  "guest_returns": {
+    "./segment-pg-check.rc": "0",
+    "./segment-pgbench.rc": "0",
+    "./segment-build-loop.rc": "2",
+    "./segment-loader.rc": "0"
+  },
+  "guest_oom_kills": 1,
+  "http_continuity_failures": 8,
+  "http_completed_prefix_requests": 2501713,
+  "observed_released_text_dispatches": 0,
+  "systemwide_released_text_dispatches": null,
+  "released_text_observation_scope": "103 paired post-loader callbacks with their recorded code-owner program158 still held; complete system-wide release/dispatch history remains open."
+}
