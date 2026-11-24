@@ -27,7 +27,7 @@ def source_snapshot(tree,plan,out,repository,reference,*,jobs=8,dry_run=False):
     from urllib.request import urlopen
     from urllib.error import URLError
     from tools.common import thread_map
-    rows=list(csv.DictReader(plan.open()))
+    with plan.open() as stream:rows=list(csv.DictReader(stream))
     evidence=plan.parent/'evidence/commits'
     paths=sorted({f['filename'] for row in rows for f in json.loads(
         (evidence/(row['commit']+'.json')).read_text())['files']
