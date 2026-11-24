@@ -38,6 +38,12 @@ This validates the owner-PID capture correction on an actual guest, while
 the full IR inventory, direct inode/work join and repeated-boot plan remain
 open. Separate memory fields and raw records accompany that report.
 
+The unchanged third Native boot1339/trial1795524402962976246 is queued
+after the actual virtio mixed-tier guest1338. Its CLI/generated-shell
+dry-run returns0 and native-held-03-plan.json records every input. This
+continues the requested repeated retirement stress, with image CC/LD/AR
+0/0/0 and no new component production. It has no result at submission.
+
 Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
 final set, and04-isolation-restored.marker will not appear. The selective
 unit request in unit-requests/analysis.md is now written for item8 (RQ4),

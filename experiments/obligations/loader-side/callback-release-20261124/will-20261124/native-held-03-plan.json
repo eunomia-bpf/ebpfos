@@ -1,6 +1,6 @@
 {
-  "job": null,
-  "receipt": null,
+  "job": "1339",
+  "receipt": "/workspaces/store/queue/job-1339/trials/1795524402962976246/receipt.json",
   "research_questions": [
     "RQ2",
     "RQ4",
@@ -45,7 +45,7 @@
   "LD": 0,
   "AR": 0,
   "scope": "Third Native held-version boot, after virtio verified-tier guest; unchanged callback and held-reference diagnostics. Concurrent census; no isolated performance claim.",
-  "result": "prepared; Native third held boot, no result yet",
+  "result": "submitted; third Native boot result pending",
   "after": "1338",
   "dry_run_returncode": 0
 }

@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY第三轮Native退休回归1339 after1338（item1/item14，RQ2/RQ4/RQ5）：原2GiB4CPU/11x30s/10updates及同一842程序包，CLI/生成shell dry-run0；延续重复回调条件、逐FD持有证据和分列内存记录，尚无新结果。命令will-20261124/native-held-03-plan.json，镜像CC/LD/AR0/0/0，无新producer。
+
     VERIFY第24项实际分层guest1338已提交（RQ2/RQ5）：virtio Native21 verified/80 trusted请求（78普通拒绝、2证明仍open），沿用11x30s/10updates/2GiB4CPU/原HTTP-Redis，持有程序引用至guest退出并采before/live/rollback。CLI/生成shell dry-run0；执行tier/发布恢复结果待实际收据，未提前声称成功。精确命令upstream-packages-20261124/virtio-native-tiered-run.json；镜像CC/LD/AR0/0/0，producer0。
 
     VERIFY第24项virtio AOT1315（RQ2/RQ5）：101=21 verified/78 rejected/0 incomplete/2 infrastructure，与Native首轮相同；guest/编排rc0。两条同名未完成证明保留SIGKILL且精确来源缺失，AOT kernel log无OOM/panic/softlockup。原记录在upstream-packages-20261124/virtio-aot-first；Native两未知1333已运行，AOT两未知1337 after1333，原per-load参数不变。既有tier数据准备1335生成21 verified/80 trusted请求，补充未知证明的helper保留已知裁决，144 controls1334通过；virtio Native实际分层发布/回滚命令和shell已dry-run0，实际tier仍待guest收据。镜像CC/LD/AR0/0/0，producer0。
