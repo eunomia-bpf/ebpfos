@@ -28,6 +28,8 @@
   "image_AR": 0,
   "restore_request": "/workspaces/.agent-state/coordinator/restore-native-slot.request",
   "restore_service": "coordinator copies archived c642 Native back, cmp compares bytes, writes raw/native-slot-restored-<UTC>.marker",
-  "queue": "KVM paused; start this one selected job after current1356/1386/1331 consumers finish; avoid resuming queued retirement repeats or stream discovery",
-  "actual_stock_result": "pending"
+  "queue": "selected1395 force-started after1393/1394 passed and Native1356/1386 ended; heavy/kvm groups remain paused for all other tasks",
+  "actual_stock_result": "running; no result yet",
+  "started_after_native_consumers": true,
+  "concurrency": "AOT census1331 still running with three aot.bzImage guests; current stock cohort records that exposure and is not a quiet-host measurement"
 }
