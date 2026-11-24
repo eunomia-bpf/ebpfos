@@ -236,3 +236,13 @@ No kernel/Native/image build, pipeline integration, paper change or timing
 setting change occurred. The next guest is the Native retirement regression,
 with the existing map_create prerequisite, after restored.marker. Case3
 paired timing runs alone in will's queue.
+
+## Second AOT retirement boot completed (RQ2/RQ4)
+
+[aot-held-1409/analysis.md](aot-held-1409/analysis.md) reports100 paired
+post-loader callbacks/5 write-correlated,0 observed dispatches to released
+text within that population,842 fresh holder FD matches,800 entries/36
+tables restored and8 valid builds;all service/integrity checks pass. The
+full release-event history remains open. Together with1306,AOT has2 boots,
+212 paired callbacks/6 write-correlated.1412 starts next;1413–1416 keep
+unchanged queued commands. Image CC/LD/AR0/0/0,no performance attribution.

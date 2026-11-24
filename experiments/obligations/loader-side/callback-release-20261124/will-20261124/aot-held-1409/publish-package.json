@@ -1,0 +1,6 @@
+{
+  "id": "raw/candidate",
+  "scope": "global",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395/files.json",
+  "evidence_basis": "Actual retained package; exposed guest inventories are partial"
+}
