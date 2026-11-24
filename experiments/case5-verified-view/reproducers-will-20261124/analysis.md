@@ -121,6 +121,32 @@ raw `20261124-will-case5-aot-out-selftests-r2`. Both reside beneath
 and use the canonical binaries rebuilt by 1461. Their CLI/shell preparation
 passed. The complete inside/outside comparison remains open.
 
+## Corrected Native outside result, job 1463
+
+1463 completed with launch/controller status 0, container overlay/root mount
+0/0, container file readback 0, sampled HTTP byte comparisons 0, and
+pg_amcheck 0. The complete guest archive, serial, host context, application
+metrics and queue receipt are retained in `native-out-1463/`. The raw tree
+path is `raw/usecase-applications/20261124-will-case5-native-out-selftests-r2`.
+The changed controller kept services alive until the final byte captures;
+the original 30-second client commands were unchanged. This run builds no
+image or kernel; worker CC/LD/AR are 0/0/0.
+
+`guest-results.csv` preserves each upstream program's outcome. dev_in_maps
+and splice_read returned 0, and the spliced output equals the file-operation
+record's expected bytes. set_layers_via_fds still has 5 pass / 2 fail.
+cow exits 1 because pagemap is unavailable in the frozen configuration.
+gup_longterm now returns 0 with 0 pass / 0 fail / 24 skip: fixing the local
+temporary-file path removed the prior eight fixture failures, but supplies
+no successful page-pin test. Historical mremap has not been rerun.
+
+The services were under concurrent host work: selected nginx p99 1590 ms,
+peer nginx p99 1530 ms, with 40 and 61 timeout errors respectively. These
+absolute observations are retained; they do not establish zero service
+errors or an isolated performance result. PostgreSQL completed with
+pg_amcheck success. This is the Native outside control only; the verified
+inside publication remains the failed 1459 attempt.
+
 1455's serial log, memory record, manifest, queue receipt and worker failure
 are retained in `native-out-1455/`. The panic recommends different boot
 options, but this experiment keeps its frozen configuration. It supplies no
