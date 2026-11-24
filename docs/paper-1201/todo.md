@@ -309,3 +309,5 @@ VERIFY21:00第21项生产最终结果（RQ2）：14请求均rc0（orchestration�
 VERIFY21:02磁盘处置完成（RQ2）：14个已完成stage均先发布结果再xz -1，1467–1480全rc0；共5740个>=64KiB中间文件从2959943864B保留为1198328048B，节省逻辑1761615816B。当前/workspaces空闲44357746688B（包含协调器并行压缩贡献，不全归因于此）；每stage占用/路径映射/收据见production-20261124。所有producer已结束，恢复批次最多2个且每次>25GB，现有guest未动；14版824行仍为43emit/781producer失败，完整更新0，未运行verifier/live，CC/LD/AR0/0/0。
 
 VERIFY21:37退役回归（RQ2/RQ4/RQ5）：AOT1413实际rc1，4有效build后第5次因guest OOM cc1PID29134失败，同时selected/peer各4HTTP连续性失败；整体失败保留。103配对callback/12写相关、观察群释放文本派发0，842freshFD/284已知地址覆盖，800入口36表pub-rest0错；AOT四boot=3全负载pass/1fail，累计415callback18相关。原始HTTP成功前缀2,501,713请求但旧worker异常跳过timestamp保存，现已修正只保留数据、不改判定/参数；1494夹具端点漏配导致控制内存异常后单独终止，1496加2GiB上限现有节点3.845s通过，两者原始记录保留。结果aot-held-1413，CC/LD/AR0/0/0。
+
+VERIFY21:45第21项组合重试（RQ2）：615目录和marker全到位后1491/1492只复用Source、解压94/303单位，不重跑C/ABI；stage1 emit0/fail45，stage4 emit2/fail45，当前真实原因含_raw_spin_lock Source-type mismatch，非旧missing-unit原因/非verifier拒绝。1498原单位identity控制先缺igrab的units/0_6888（134成员仅此1目录缺），已追加恢复清单；未据未完成identity控制认定真实协议变化或放松frozen linker。完整当前block诊断/预演在recomposition-20261124，先推结果再xz保留，CC/LD/AR0/0/0。

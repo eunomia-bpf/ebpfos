@@ -1,0 +1,55 @@
+{
+  "commands": [
+    {
+      "stage": 1,
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/producer",
+        "--record-suffix",
+        ".bc",
+        "--record-suffix",
+        ".o",
+        "--retention-codec",
+        "xz",
+        "--retention-level",
+        "1",
+        "--retention-min-bytes",
+        "65536",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/xz-after-recomposition"
+      ],
+      "dry_run_returncode": 0
+    },
+    {
+      "stage": 4,
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/producer",
+        "--record-suffix",
+        ".bc",
+        "--record-suffix",
+        ".o",
+        "--retention-codec",
+        "xz",
+        "--retention-level",
+        "1",
+        "--retention-min-bytes",
+        "65536",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/xz-after-recomposition"
+      ],
+      "dry_run_returncode": 0
+    }
+  ],
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0
+}
