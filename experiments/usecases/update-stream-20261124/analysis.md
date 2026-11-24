@@ -128,3 +128,7 @@ receipts remain missing. Real-fix post versions remain the separately
 retained item19 population; they are a later labelled stream, not mixed
 into this upstream denominator. All results and receipts stay here; the
 paper and frozen configuration are unchanged.
+
+## First cumulative producer step on will
+
+See [will-source-1384/analysis.md](will-source-1384/analysis.md):13 of14 runtime patches project,11 complete prefixes, stage18 exact-context gap. First stage105/105 selected functions lower through the existing producer after correcting restored header/index handling. No ordinary load or live update result is claimed. Image CC/LD/AR0/0/0;4 component frontend invocations (2 failed,2 successful).

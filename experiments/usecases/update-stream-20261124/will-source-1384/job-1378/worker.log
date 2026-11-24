@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: _application_image_contracts (tools.eval.test_measure.Measurement._application_image_contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspaces/repository/tools/eval/test_measure_io.py", line 302, in _application_image_contracts
+    with patch.object(host_contention,'Path',side_effect=guest_path), \
+         ^^^^^
+UnboundLocalError: cannot access local variable 'patch' where it is not associated with a value
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (errors=1)
