@@ -165,6 +165,15 @@ def controls(out, *, reader=None, checker=None):
     assert [row[3] for row in changed]==['verified','verified','trusted','trusted']
     assert all(before[:3]+before[4:]==after[:3]+after[4:] for before,after in zip(plan_rows,changed))
     assert {k:v for k,v in json.loads((tiered/'output/files.json').read_text()).items() if k!='image.tsv'}=={k:v for k,v in mapping.items() if k!='image.tsv'}
+    (tiered/'retry.json').write_text(json.dumps([
+        dict(object='b.o',program='entry',function='same',status='verified'),
+        dict(object='c.o',program='entry',function='unknown',status='verified')]))
+    supplemented=census_tiers(tiered/'files.json',tiered/'census.json',tiered/'supplemented',
+                             supplemental=[tiered/'retry.json'])
+    assert supplemented['verified_requests']==2 and supplemented['trusted_requests']==1
+    with(tiered/'supplemented/tier-requests.csv').open()as stream:joined=list(csv.DictReader(stream))
+    assert next(row for row in joined if row['object']=='b.o')['census_status']=='rejected'
+    assert next(row for row in joined if row['object']=='c.o')['census_source'].endswith('/retry.json')
     rows.append(dict(case='normal-census-runtime-tier-data',result='pass',
         detail='object/program/target correspondence keeps aliases together and distinguishes same names; absent rows remain separate, runtime bytes and binding columns unchanged'))
 

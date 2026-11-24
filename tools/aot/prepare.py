@@ -148,7 +148,7 @@ def combine_load_files(requests, output, *, dry_run=False):
     return plans
 
 
-def census_tiers(files_path, census_path, output, *, dry_run=False):
+def census_tiers(files_path, census_path, output, *, dry_run=False, supplemental=()):
     """Relabel an existing runtime plan from normal-load census rows as data.
 
     This does not admit programs: the explicitly selected loader mode runs the
@@ -157,11 +157,18 @@ def census_tiers(files_path, census_path, output, *, dry_run=False):
     """
     files=json.loads(Path(files_path).read_text())
     census_path=Path(census_path)
-    verdicts=json.loads(gzip.decompress(census_path.read_bytes())
-                       if census_path.suffix=='.gz' else census_path.read_text())
     by_entry=defaultdict(list)
-    for verdict in verdicts:
-        by_entry[verdict['object'],verdict['program'],verdict['function']].append(verdict)
+    for source in (census_path,*map(Path,supplemental)):
+        verdicts=json.loads(gzip.decompress(source.read_bytes())
+                           if source.suffix=='.gz' else source.read_text())
+        current=defaultdict(list)
+        for verdict in verdicts:
+            current[verdict['object'],verdict['program'],verdict['function']].append(
+                dict(verdict,census_source=str(source.resolve())))
+        for key,values in current.items():
+            prior=by_entry.get(key,[])
+            if prior and all(row['status']in('verified','rejected')for row in prior):continue
+            by_entry[key]=values
     plan=[line.split('\t') for line in Path(files['image.tsv']).read_text().splitlines()]
     groups=defaultdict(list)
     for row in plan:groups[tuple(row[:2])].append(row)
@@ -177,9 +184,11 @@ def census_tiers(files_path, census_path, output, *, dry_run=False):
         records.append(dict(object=row[0],program=row[1],function=row[2],requested_tier=row[3],
             census_status=';'.join(sorted({v['status'] for v in observed})) or 'absent',
             census_class=';'.join(sorted({v.get('first_error_class') or '' for v in observed})),
+            census_source=';'.join(sorted({v['census_source']for v in observed})),
             cause=';'.join((v.get('first_diagnostic') or '')[:200] for v in observed)))
     output=Path(output).resolve()
     result=dict(source_files=str(Path(files_path).resolve()),census=str(census_path.resolve()),
+        supplemental_censuses=[str(Path(path).resolve())for path in supplemental],
         entries=len(plan),programs=len(tiers),verified_requests=sum(v=='verified' for v in tiers.values()),
         trusted_requests=sum(v=='trusted' for v in tiers.values()),files=str(output/'files.json'),
         compile=False,guest=False,scope='plan requests only; kernel execution_tier must be observed after normal verification')
@@ -205,12 +214,15 @@ def main():
     inputs.add_argument('--requests',type=Path,help='retained loader-map/function selections as JSON data')
     inputs.add_argument('--files',type=Path,help='existing runtime file map, for data-only census tier requests')
     parser.add_argument('--census',type=Path,help='normal-load diagnostics.json for --files; explicit experiment only')
+    parser.add_argument('--supplemental-census',type=Path,action='append',default=[],
+        help='unknown-only replay diagnostics; retain prior verified/rejected rows and exact result source')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
     if args.files:
         if not args.census:parser.error('--files needs --census')
-        print(json.dumps(census_tiers(args.files,args.census,args.output,dry_run=args.dry_run)))
+        print(json.dumps(census_tiers(args.files,args.census,args.output,dry_run=args.dry_run,
+                                     supplemental=args.supplemental_census)))
         return
     if args.requests:
         print(json.dumps(dict(plans=combine_load_files(json.loads(args.requests.read_text()),args.output,
