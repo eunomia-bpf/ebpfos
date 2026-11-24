@@ -1,0 +1,121 @@
+{
+  "basis": "Manual source review of emitted direct-store sites in actual1530 baseline ELF/BTF, frozen source c6426300d8. Field names explain stores, not write authority, admission, dynamic reachability or drain. The unresolved-materialization rows are unchanged.",
+  "kernel_commit": "c6426300d8",
+  "research_questions": [
+    "RQ7",
+    "RQ4"
+  ],
+  "callbacks": {
+    "migration_cpu_stop": {
+      "object_field": "cpu_stop_work.fn",
+      "reviewed_source": "kernel/kernel/stop_machine.c:384-389; kernel/kernel/sched/core.c:2669,2957,3029,8464; kernel/kernel/sched/fair.c:12322",
+      "class": "cpu_stop_work"
+    },
+    "push_cpu_stop": {
+      "object_field": "cpu_stop_work.fn",
+      "reviewed_source": "kernel/kernel/stop_machine.c:384-389; kernel/kernel/sched/core.c:2669,2957,3029,8464; kernel/kernel/sched/fair.c:12322",
+      "class": "cpu_stop_work"
+    },
+    "__balance_push_cpu_stop": {
+      "object_field": "cpu_stop_work.fn",
+      "reviewed_source": "kernel/kernel/stop_machine.c:384-389; kernel/kernel/sched/core.c:2669,2957,3029,8464; kernel/kernel/sched/fair.c:12322",
+      "class": "cpu_stop_work"
+    },
+    "active_load_balance_cpu_stop": {
+      "object_field": "cpu_stop_work.fn",
+      "reviewed_source": "kernel/kernel/stop_machine.c:384-389; kernel/kernel/sched/core.c:2669,2957,3029,8464; kernel/kernel/sched/fair.c:12322",
+      "class": "cpu_stop_work"
+    },
+    "pull_dl_task": {
+      "object_field": "balance_callback.func",
+      "reviewed_source": "kernel/kernel/sched/sched.h:2086-2102; kernel/kernel/sched/deadline.c:638,643; kernel/kernel/sched/rt.c:389,394",
+      "class": "scheduler_balance"
+    },
+    "pull_rt_task": {
+      "object_field": "balance_callback.func",
+      "reviewed_source": "kernel/kernel/sched/sched.h:2086-2102; kernel/kernel/sched/deadline.c:638,643; kernel/kernel/sched/rt.c:389,394",
+      "class": "scheduler_balance"
+    },
+    "push_dl_tasks": {
+      "object_field": "balance_callback.func",
+      "reviewed_source": "kernel/kernel/sched/sched.h:2086-2102; kernel/kernel/sched/deadline.c:638,643; kernel/kernel/sched/rt.c:389,394",
+      "class": "scheduler_balance"
+    },
+    "push_rt_tasks": {
+      "object_field": "balance_callback.func",
+      "reviewed_source": "kernel/kernel/sched/sched.h:2086-2102; kernel/kernel/sched/deadline.c:638,643; kernel/kernel/sched/rt.c:389,394",
+      "class": "scheduler_balance"
+    },
+    "posix_cpu_nsleep_restart": {
+      "object_field": "restart_block.fn",
+      "reviewed_source": "kernel/include/linux/thread_info.h:83-86; kernel/kernel/time/posix-cpu-timers.c:1652; kernel/kernel/time/hrtimer.c:2352",
+      "class": "syscall_restart"
+    },
+    "hrtimer_nanosleep_restart": {
+      "object_field": "restart_block.fn",
+      "reviewed_source": "kernel/include/linux/thread_info.h:83-86; kernel/kernel/time/posix-cpu-timers.c:1652; kernel/kernel/time/hrtimer.c:2352",
+      "class": "syscall_restart"
+    },
+    "clockevents_handle_noop": {
+      "object_field": "clock_event_device.event_handler",
+      "reviewed_source": "kernel/kernel/time/tick-common.c:234,428; kernel/kernel/time/tick-broadcast.c:144,181,265,522-524; kernel/kernel/time/tick-internal.h:94",
+      "class": "clock_event"
+    },
+    "tick_handle_periodic_broadcast": {
+      "object_field": "clock_event_device.event_handler",
+      "reviewed_source": "kernel/kernel/time/tick-common.c:234,428; kernel/kernel/time/tick-broadcast.c:144,181,265,522-524; kernel/kernel/time/tick-internal.h:94",
+      "class": "clock_event"
+    },
+    "tick_handle_periodic": {
+      "object_field": "clock_event_device.event_handler",
+      "reviewed_source": "kernel/kernel/time/tick-common.c:234,428; kernel/kernel/time/tick-broadcast.c:144,181,265,522-524; kernel/kernel/time/tick-internal.h:94",
+      "class": "clock_event"
+    },
+    "tick_oneshot_wakeup_handler": {
+      "object_field": "clock_event_device.event_handler",
+      "reviewed_source": "kernel/kernel/time/tick-common.c:234,428; kernel/kernel/time/tick-broadcast.c:144,181,265,522-524; kernel/kernel/time/tick-internal.h:94",
+      "class": "clock_event"
+    },
+    "err_broadcast": {
+      "object_field": "clock_event_device.broadcast",
+      "reviewed_source": "kernel/kernel/time/tick-broadcast.c:242",
+      "class": "clock_event"
+    },
+    "posix_cpu_timers_work": {
+      "object_field": "task_struct.posix_cputimers_work.work.func (callback_head.func)",
+      "reviewed_source": "kernel/kernel/time/posix-cpu-timers.c:1243-1250; kernel/include/linux/task_work.h:11-14",
+      "class": "task_work"
+    },
+    "clocksource_watchdog": {
+      "object_field": "timer_list.function (watchdog_timer)",
+      "reviewed_source": "kernel/kernel/time/clocksource.c:686; timer_setup -> timer_init_key -> do_init_timer",
+      "class": "timer"
+    },
+    "klist_children_get": {
+      "object_field": "device_private.klist_children.get (klist.get)",
+      "reviewed_source": "kernel/drivers/base/core.c:3605; kernel/lib/klist.c:84-91",
+      "class": "object_hook"
+    },
+    "klist_children_put": {
+      "object_field": "device_private.klist_children.put (klist.put)",
+      "reviewed_source": "kernel/drivers/base/core.c:3605-3606; kernel/lib/klist.c:84-91",
+      "class": "object_hook"
+    },
+    "fair_server_pick_task": {
+      "object_field": "sched_dl_entity.server_pick_task",
+      "reviewed_source": "kernel/kernel/sched/fair.c:9330; kernel/kernel/sched/deadline.c:1830-1834",
+      "class": "scheduler_server"
+    },
+    "rto_push_irq_work_func": {
+      "object_field": "root_domain.rto_push_work.func (irq_work.func)",
+      "reviewed_source": "kernel/kernel/sched/topology.c:549; kernel/include/linux/irq_work.h:18-22",
+      "class": "irq_work"
+    },
+    "rcu_iw_handler": {
+      "object_field": "rcu_data.rcu_iw.func (irq_work.func)",
+      "reviewed_source": "kernel/kernel/rcu/tree.c:4274; kernel/include/linux/irq_work.h:18-22",
+      "class": "irq_work"
+    }
+  },
+  "handoffs": {}
+}
