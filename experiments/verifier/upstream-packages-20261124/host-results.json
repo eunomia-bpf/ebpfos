@@ -42,5 +42,16 @@
       "LD": 0,
       "AR": 0
     }
+  },
+  {
+    "job": 1277,
+    "trial": "1795508142490126472",
+    "returncode": 0,
+    "kind": "145 focused host controls pass; one host write round; guest still100 I/O triggers",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 ]

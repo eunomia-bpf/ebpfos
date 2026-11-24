@@ -9,8 +9,9 @@ escaped-incomplete-census,pass,missing premise remains open
 escaped-unmapped-copy,pass,missing premise remains open
 escaped-physical-retirement,pass,missing premise remains open
 holder-version-id-and-memory,pass,distinct program IDs counted once; other loader excluded
-callback-workload-held-inodes,pass,"10 original open inodes and100 post-barrier writes; host diagnostic only, no callback execution inferred"
+callback-workload-held-inodes,pass,"10 original open inodes and one round of10 post-barrier writes; host diagnostic only, no callback execution inferred"
 callback-post-loader-barrier,pass,post-rollback I/O follows the original loader exit; shell syntax valid; timed segment settings unchanged
+normal-census-runtime-tier-data,pass,"object/program/target correspondence keeps aliases together and distinguishes same names; absent rows remain separate, runtime bytes and binding columns unchanged"
 stale-commit,pass,binding snapshot is absent or differs from commit snapshot
 stale-package,pass,package link snapshot differs from current binding snapshot
 missing-callee,pass,entry: unresolved entry helper in target scope
