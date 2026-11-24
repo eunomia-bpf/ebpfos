@@ -1,0 +1,137 @@
+{
+  "sha": "571df50928b44eb2876ad5cc7e872b3dd2349036",
+  "node_id": "C_kwDOADyTstoAKDU3MWRmNTA5MjhiNDRlYjI4NzZhZDVjYzdlODcyYjNkZDIzNDkwMzY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2024-11-29T03:42:50Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:25Z"
+    },
+    "message": "VFS: Add ability to exclusively lock any dentry\n\nd_alloc_parallel() already locks an in-lookup dentry before returning\nit, and dentry_unlock() will unlock it.\n\nThis patch extends dentry locking to all hashed dentries and adds\ndentry_lock() which waits for a lock, and dentry_trylock() which locks\nonly if it doesn't need to wait.  dentry_lock_two() locks two dentries\nfor rename.\n\nIt is planned for this to be used to provide name-based exclusive access\nto create (mkdir, mknod, symlink, link, create) a name, to remove\n(unlink, rmdir) a name, to rename between 2 names (rename) or to open\n(atomic_open) a name.  This will allow i_rwsem to largely be deprecated\nfor directories, though individual filesystems may still choose to use\nit.\n\nWhen given an in-lookup dentry, dentry_lock() and dentry_trylock() will\nimmediately succeed as the lock is already held by *this* task.  This\nmeans that d_alloc_parallel() can safely be followed by dentry_lock() to\nget a locked dentry.\n\nOnce the exclusive lock is obtained on the dentry we must make sure it\nwasn't unlinked or renamed while we slept.  If it was, dentry_lock()\nwill fail so the (in-cache) lookup can be repeated.\n\nWith this patch the locking interfaces are introduced but we don't\nactually take the lock anywhere new.\n\nThere are 3 lockdep locking classes:\n 1/ DLOCK_NORMAL context, no other dentry locks held\n 2/ DLOCK_RENAME when locking the second name for rename.\n 3/ DLOCK_DYING_WAIT when waiting in rmdir_lock() for a child of a\n    locked parent to be unlocked.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "3599e91303cde136d5794bc883c08758ccd645e0",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/3599e91303cde136d5794bc883c08758ccd645e0"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/571df50928b44eb2876ad5cc7e872b3dd2349036",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/571df50928b44eb2876ad5cc7e872b3dd2349036",
+  "html_url": "https://github.com/neilbrown/linux/commit/571df50928b44eb2876ad5cc7e872b3dd2349036",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/571df50928b44eb2876ad5cc7e872b3dd2349036/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "d07413cd66b2a2b960a68552320eece45f43e4b1",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/d07413cd66b2a2b960a68552320eece45f43e4b1",
+      "html_url": "https://github.com/neilbrown/linux/commit/d07413cd66b2a2b960a68552320eece45f43e4b1"
+    }
+  ],
+  "stats": {
+    "total": 208,
+    "additions": 204,
+    "deletions": 4
+  },
+  "files": [
+    {
+      "sha": "62df15e1d2d7b2412225b9196ef7494ee866b217",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 188,
+      "deletions": 3,
+      "changes": 191,
+      "blob_url": "https://github.com/neilbrown/linux/blob/571df50928b44eb2876ad5cc7e872b3dd2349036/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/571df50928b44eb2876ad5cc7e872b3dd2349036/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=571df50928b44eb2876ad5cc7e872b3dd2349036",
+      "patch": "@@ -2695,6 +2695,28 @@ static void __d_rehash(struct dentry *entry)\n \thlist_bl_nulls_lock_add_head(&entry->d_hash, b, d_nulls(hash));\n }\n \n+/*\n+ * dentry locking for updates.\n+ * When modifying a directory the target dentry will be locked by\n+ * setting DCACHE_LOCKED under ->d_lock.  If it is already set,\n+ * DCACHE_LOCK_WAITERS is set to ensure a wakeup is sent, and we wait\n+ * using wait_var_event_any_lock().\n+ * Conceptually the name in the parent is locked, so if a dentry has no\n+ * name or parent is cannot be locked.  So an IS_ROOT() dentry is never\n+ * locked.\n+ */\n+\n+static bool check_dentry_locked(struct dentry *de)\n+{\n+\tif (d_unhashed(de))\n+\t\treturn false;\n+\tif (!(de->d_flags & DCACHE_LOCKED))\n+\t\treturn false;\n+\tif (!(de->d_flags & DCACHE_LOCK_WAITERS))\n+\t\tde->d_flags |= DCACHE_LOCK_WAITERS;\n+\treturn true;\n+}\n+\n void d_wait_locked(struct dentry *dentry, unsigned int subclass)\n {\n \tif (likely(dentry->d_flags & DCACHE_LOCKED)) {\n@@ -2710,12 +2732,175 @@ void d_wait_locked(struct dentry *dentry, unsigned int subclass)\n \n \t\tdentry->d_flags |= DCACHE_LOCK_WAITERS;\n \t\twait_var_event_spinlock(&dentry->d_flags,\n-\t\t\t\t\t!(dentry->d_flags & DCACHE_LOCKED) ||\n-\t\t\t\t\td_unhashed(dentry),\n+\t\t\t\t\t!check_dentry_locked(dentry),\n \t\t\t\t\t&dentry->d_lock);\n \t}\n }\n \n+static bool __dentry_lock(struct dentry *dentry,\n+\t\t\t  struct dentry *base, const struct qstr *last,\n+\t\t\t  unsigned int subclass, unsigned int seq,\n+\t\t\t  unsigned int lookup_flags)\n+{\n+\tstruct dentry *parent;\n+\tstruct inode *dir;\n+\tint err;\n+\n+\tif (d_in_lookup(dentry))\n+\t\t/* always already locked */\n+\t\treturn true;\n+retry:\n+\tlock_acquire_exclusive(&dentry->lock_map, subclass, 0, NULL, _THIS_IP_);\n+\tspin_lock(&dentry->d_lock);\n+\terr = wait_var_event_any_lock(&dentry->d_flags,\n+\t\t\t\t      !check_dentry_locked(dentry),\n+\t\t\t\t      &dentry->d_lock, spin, TASK_KILLABLE);\n+\tif (err ||\n+\t    !dentry_matches(dentry, base, last, seq) ||\n+\t    ((lookup_flags & LOOKUP_EXCL) && dentry->d_inode)) {\n+\t\tspin_unlock(&dentry->d_lock);\n+\t\tlock_map_release(&dentry->lock_map);\n+\t\treturn false;\n+\t}\n+\tparent = dentry->d_parent;\n+\t/*\n+\t * memory barrier ensures rmdir_lock() will see the lock,\n+\t * or we will subsequently see S_DYING or S_DEAD\n+\t */\n+\tsmp_store_mb(dentry->d_flags, dentry->d_flags | DCACHE_LOCKED);\n+\tif (!(parent->d_inode->i_flags & (S_DYING | S_DEAD))) {\n+\t\tspin_unlock(&dentry->d_lock);\n+\t\treturn true;\n+\t}\n+\t/*\n+\t * Cannot lock while parent is dying.  If parent is dying\n+\t * we normally wait, but for DLOCK_RENAME there is already\n+\t * a locked dentry which could have the same parent, so\n+\t * we need to fail and trigger a retry.\n+\t */\n+\tdentry->d_flags &= ~DCACHE_LOCKED;\n+\tif (IS_DEADDIR(parent->d_inode) || subclass == DLOCK_RENAME) {\n+\t\tspin_unlock(&dentry->d_lock);\n+\t\tlock_map_release(&dentry->lock_map);\n+\t\treturn false;\n+\t}\n+\tspin_unlock(&dentry->d_lock);\n+\tlock_map_release(&dentry->lock_map);\n+\n+\tparent = dget_parent(dentry);\n+\tdir = parent->d_inode;\n+\n+\terr = wait_var_event_killable(&dir->i_flags,\n+\t\t\t\t      !(dir->i_flags & S_DYING));\n+\tdput(parent);\n+\tif (err)\n+\t\treturn false;\n+\n+\tgoto retry;\n+}\n+\n+/**\n+ * dentry_lock - lock a dentry in preparation for create/remove/rename\n+ * @dentry:\tthe dentry to be locked\n+ * @base:\tthe parent the dentry must still have after being locked, or %NULL\n+ * @last:\tthe name the dentry must still have after being locked, or %NULL\n+ * @seq:\trename_lock seq from before lookup, only if @base not %NULL.\n+ * @lookup_flags: LOOKUP_EXCL if dentry must remain negative\n+ *\n+ * This function locks a dentry in preparation for create/remove/rename.\n+ * While the lock is held no other process will change the parent, name,\n+ * or inode of this dentry.\n+ * The only case where a process might hold locks on two dentries is when\n+ * performing a rename operation.  In that case DCACHE_RENAME_LOCK must\n+ * already be set so there is no risk of AB-BA deadlock.\n+ *\n+ * Returns: %true if lock was successfully applied, or %false if the\n+ * process was signalled or if @base and @last are given but the dentry\n+ * was renamed or unlinked while waiting for the lock.\n+ */\n+bool dentry_lock(struct dentry *dentry,\n+\t\t struct dentry *base, const struct qstr *last,\n+\t\t unsigned int seq, unsigned int lookup_flags)\n+{\n+\treturn __dentry_lock(dentry, base, last, DLOCK_NORMAL, seq,\n+\t\t\t     lookup_flags);\n+}\n+\n+static bool dentry_lock_nested(struct dentry *dentry,\n+\t\t\t       struct dentry *base, const struct qstr *last,\n+\t\t\t       unsigned int seq, unsigned int lookup_flags)\n+{\n+\treturn __dentry_lock(dentry, base, last, DLOCK_RENAME, seq,\n+\t\t\t     lookup_flags);\n+}\n+\n+/**\n+ * dentry_trylock - attempt to lock a dentry without waiting\n+ * @dentry:\tthe dentry to be locked\n+ *\n+ * This function locks a dentry in preparation for create/remove/rename if it\n+ * is not already locked.\n+ *\n+ * Returns: %true if the dentry was not locked but now is.  %false if\n+ * the dentry was already locked.\n+ */\n+bool dentry_trylock(struct dentry *dentry)\n+{\n+\tint ret = false;\n+\n+\tif (d_in_lookup(dentry))\n+\t\t/* always already locked */\n+\t\treturn true;\n+\n+\tspin_lock(&dentry->d_lock);\n+\tif (!(dentry->d_flags & DCACHE_LOCKED)) {\n+\t\tlock_map_acquire_try(&dentry->lock_map);\n+\t\tdentry->d_flags |= DCACHE_LOCKED;\n+\t\tret = true;\n+\t}\n+\tspin_unlock(&dentry->d_lock);\n+\n+\treturn ret;\n+}\n+\n+bool dentry_lock_two(struct dentry *d1, struct qstr *n1,\n+\t\t     struct dentry *d2, struct qstr *n2,\n+\t\t     unsigned int seq, unsigned int lookup_flags2)\n+{\n+\t/*\n+\t * This is the only place where two dentires are locked, though\n+\t * rmdir_lock() will wait for a child to unlock while the parent\n+\t * is locked.\n+\t * Both dentries must have DCACHE_RENAME_LOCK set so the\n+\t * parents are stable, though the name might have changed since lookup.\n+\t * DCACHE_RENAME_LOCK ensures no other thread could try to\n+\t * lock both of these, so it is safe to lock in any order.\n+\t * Wait for S_DYING on the second dentry before taking any lock\n+\t * as dentry_lock_nested() won't wait, it will fail and we will retry.\n+\t *\n+\t * d2 could already be locked if in-lookup, so we lock it\n+\t * first as it is never safe to call dentry_lock() while holding\n+\t * a lock on another dentry in the same dir, due to S_DYING.\n+\t */\n+\tstruct dentry *p1 = d1->d_parent, *p2 = d2->d_parent;\n+\n+\tif (!d_in_lookup(d2)) {\n+\t\twait_var_event(&p1->d_inode->i_flags,\n+\t\t\t       !(p1->d_inode->i_flags & S_DYING));\n+\t\tif (!dentry_lock(d2, p2, n2, seq, lookup_flags2))\n+\t\t\treturn false;\n+\t}\n+\t/* d2 is locked */\n+\tif (d1 != d2) {\n+\t\tif (!dentry_lock_nested(d1, p1, n1, seq, 0)) {\n+\t\t\tdentry_unlock(d2);\n+\t\t\treturn false;\n+\t\t}\n+\t}\n+\t/* Both are locked */\n+\treturn true;\n+}\n+\n static void __d_lock_unhash_wake(struct dentry *dentry)\n {\n \tspin_lock(&dentry->d_lock);\n@@ -2857,7 +3042,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t * somebody is likely to be still doing lookup for it;\n \t * wait for them to finish\n \t */\n-\td_wait_locked(dentry, 0);\n+\td_wait_locked(dentry, DLOCK_NORMAL);\n \t/*\n \t * it's not in-lookup anymore.  We dropped the lock and d_seq\n \t * isn't much use as it is likely that an inode was attached."
+    },
+    {
+      "sha": "9e718261b8baae2b5be5f2d55647157c46a9d288",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/571df50928b44eb2876ad5cc7e872b3dd2349036/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/571df50928b44eb2876ad5cc7e872b3dd2349036/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=571df50928b44eb2876ad5cc7e872b3dd2349036",
+      "patch": "@@ -244,6 +244,13 @@ extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name, unsigned *seq);\n void d_wait_locked(struct dentry *dentry, unsigned int subclass);\n+bool dentry_trylock(struct dentry *dentry);\n+bool dentry_lock(struct dentry *dentry,\n+\t\t struct dentry *base, const struct qstr *last,\n+\t\t unsigned int seq, unsigned int lookup_flags);\n+bool dentry_lock_two(struct dentry *d1, struct qstr *n1,\n+\t\t     struct dentry *d2, struct qstr *n2,\n+\t\t     unsigned int seq, unsigned int lookup_flags2);\n #define D_LOOKUP_NEEDS_RETRY ((void*)1)\n \n bool dentry_matches(struct dentry *dentry,"
+    },
+    {
+      "sha": "fda0013be3f7f1a57dd56d88d6d588ab34d39d58",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/571df50928b44eb2876ad5cc7e872b3dd2349036/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/571df50928b44eb2876ad5cc7e872b3dd2349036/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=571df50928b44eb2876ad5cc7e872b3dd2349036",
+      "patch": "@@ -1900,7 +1900,8 @@ void rmdir_lock(struct dentry *dentry, int class)\n \t\tdget_dlock(child);\n \t\tspin_unlock(&dentry->d_lock);\n \n-\t\td_wait_locked(child, 1);\n+\t\td_wait_locked(child, DLOCK_DYING_WAIT);\n+\n \t\tspin_unlock(&child->d_lock);\n \t\tdput(child);\n \t\tgoto again;"
+    },
+    {
+      "sha": "7ae322371beca069136f5c81668686744101d847",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/571df50928b44eb2876ad5cc7e872b3dd2349036/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/571df50928b44eb2876ad5cc7e872b3dd2349036/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=571df50928b44eb2876ad5cc7e872b3dd2349036",
+      "patch": "@@ -249,6 +249,13 @@ enum dentry_flags {\n #define DCACHE_MANAGED_DENTRY \\\n \t(DCACHE_MOUNTED|DCACHE_NEED_AUTOMOUNT|DCACHE_MANAGE_TRANSIT)\n \n+/* Nesting levels for DCACHE_LOCKED */\n+enum {\n+\tDLOCK_NORMAL,\n+\tDLOCK_RENAME,\t\t/* dentry with higher address in rename */\n+\tDLOCK_DYING_WAIT,\t/* child of a locked parent that is dying */\n+};\n+\n /*\n  * These are the low-level FS interfaces to the dcache..\n  */"
+    }
+  ]
+}

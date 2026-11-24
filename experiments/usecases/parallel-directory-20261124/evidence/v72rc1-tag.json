@@ -1,0 +1,24 @@
+{
+  "node_id": "TA_kwDOACN7MtoAKDcyOGU2OGE4ODliY2YyNTdiMWU2NzI5OGIxMmMzNjBlNWMzYTEzZTA",
+  "sha": "728e68a889bcf257b1e67298b12c360e5c3a13e0",
+  "url": "https://api.github.com/repos/torvalds/linux/git/tags/728e68a889bcf257b1e67298b12c360e5c3a13e0",
+  "tagger": {
+    "name": "Linus Torvalds",
+    "email": "torvalds@linux-foundation.org",
+    "date": "2026-06-28T19:01:31Z"
+  },
+  "object": {
+    "sha": "dc59e4fea9d83f03bad6bddf3fa2e52491777482",
+    "type": "commit",
+    "url": "https://api.github.com/repos/torvalds/linux/git/commits/dc59e4fea9d83f03bad6bddf3fa2e52491777482"
+  },
+  "tag": "v7.2-rc1",
+  "message": "Linux 7.2-rc1\n-----BEGIN PGP SIGNATURE-----\n\niQFSBAABCgA8FiEEq68RxlopcLEwq+PEeb4+QwBBGIYFAmpBb4seHHRvcnZhbGRz\nQGxpbnV4LWZvdW5kYXRpb24ub3JnAAoJEHm+PkMAQRiGjV8H/iFiGxRTgdNwWJsH\n5BQpc9kAmQHBMuzc2yM1HeeKVOm+zfxEmZV7kFabPEGYB1ltV52vspKI5vPUCWhP\n9VVqhIQy8ZfALEUIhQOoieJAboRgNDySldnuS8E2MFyfgKC0Tg8dkolmRFuh8Xhu\nR88kBeS1+DfpjFrnNLH98iUdtE9HabVt2VGfdrIpTYLC8VqyyuI77dXTEFkkwSCp\nNacpX5KYzD9dlDjlH6Hpqy/jqv7Y7JsEynFVUU05IQU9VojV7o1cbMQlKoe1yNeU\ndCoDCSwHhc8DUrGx1Tj6lsAS8k0R2it5FIW1eCF7cVKzZ8CbojyhluW6YPCOC0wE\n0louZxg=\n=5vas\n-----END PGP SIGNATURE-----\n",
+  "verification": {
+    "verified": false,
+    "reason": "unknown_key",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\niQFSBAABCgA8FiEEq68RxlopcLEwq+PEeb4+QwBBGIYFAmpBb4seHHRvcnZhbGRz\nQGxpbnV4LWZvdW5kYXRpb24ub3JnAAoJEHm+PkMAQRiGjV8H/iFiGxRTgdNwWJsH\n5BQpc9kAmQHBMuzc2yM1HeeKVOm+zfxEmZV7kFabPEGYB1ltV52vspKI5vPUCWhP\n9VVqhIQy8ZfALEUIhQOoieJAboRgNDySldnuS8E2MFyfgKC0Tg8dkolmRFuh8Xhu\nR88kBeS1+DfpjFrnNLH98iUdtE9HabVt2VGfdrIpTYLC8VqyyuI77dXTEFkkwSCp\nNacpX5KYzD9dlDjlH6Hpqy/jqv7Y7JsEynFVUU05IQU9VojV7o1cbMQlKoe1yNeU\ndCoDCSwHhc8DUrGx1Tj6lsAS8k0R2it5FIW1eCF7cVKzZ8CbojyhluW6YPCOC0wE\n0louZxg=\n=5vas\n-----END PGP SIGNATURE-----\n",
+    "payload": "object dc59e4fea9d83f03bad6bddf3fa2e52491777482\ntype commit\ntag v7.2-rc1\ntagger Linus Torvalds <torvalds@linux-foundation.org> 1782673291 -0700\n\nLinux 7.2-rc1\n",
+    "verified_at": null
+  }
+}

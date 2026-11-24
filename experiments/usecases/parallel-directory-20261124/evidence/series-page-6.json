@@ -1,0 +1,1647 @@
+[
+  {
+    "sha": "5fb48f107cb124219ff9d40dbefbdac836a047dc",
+    "node_id": "C_kwDOADyTstoAKDVmYjQ4ZjEwN2NiMTI0MjE5ZmY5ZDQwZGJlZmJkYWM4MzZhMDQ3ZGM",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2025-02-26T00:55:32Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-04T21:42:17Z"
+      },
+      "message": "nfs: remove d_drop()/d_alloc_parallel() from nfs_atomic_open()\n\nIt is important that two non-create NFS \"open\"s of a negative dentry\ndon't race.  They both have only a shared lock on i_rwsem and so could\nrun concurrently, but they might both try to call d_splice_alias() at\nthe same time which is confusing at best.\n\nnfs_atomic_open() currently avoids this by discarding the negative\ndentry and creating a new one using d_alloc_parallel().  Only one thread\ncan successfully get the d_in_lookup() dentry, the other will wait for\nthe first to finish, and can use the result of that first lookup.\n\nA proposed locking change inverts the order between i_rwsem and\nd_alloc_parallel() so it will not be safe to call d_alloc_parallel()\nwhile holding i_rwsem - even shared.\n\nWe can achieve the same effect by causing ->d_revalidate to invalidate a\nnegative dentry when LOOKUP_OPEN is set.  Doing this is consistent with\nthe \"close to open\" caching semantics of NFS which requires the server\nto be queried whenever opening a file - cached information must not be\ntrusted.\n\nWith this change to ->d_revaliate (implemented in nfs_neg_need_reval) we\ncan be sure that we have exclusive access to any dentry that reaches\nnfs_atomic_open().  Either O_CREAT was requested and so the parent is\nlocked exclusively, or the dentry will have DCACHE_PAR_LOOKUP set.\n\nThis means that the d_drop() and d_alloc_parallel() calls in\nnfs_atomic_lookup() are no longer needed to provide exclusion\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "43930dac4ce693dd54827eb795a298fc65fcf7ac",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/43930dac4ce693dd54827eb795a298fc65fcf7ac"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5fb48f107cb124219ff9d40dbefbdac836a047dc",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/5fb48f107cb124219ff9d40dbefbdac836a047dc",
+    "html_url": "https://github.com/neilbrown/linux/commit/5fb48f107cb124219ff9d40dbefbdac836a047dc",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5fb48f107cb124219ff9d40dbefbdac836a047dc/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+        "html_url": "https://github.com/neilbrown/linux/commit/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9"
+      }
+    ]
+  },
+  {
+    "sha": "d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+    "node_id": "C_kwDOADyTstoAKGQyM2Y3YWE2MGFmMWRmYTU3YzlhOTBiZDRlNDFiZDlmNDA0MTNkZDk",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-03T21:55:37Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-04T21:42:17Z"
+      },
+      "message": "nfs: fix nfs_call_unlink()\n\nnfs_call_unlink() calls d_alloc_parallel() on a dentry which has not had\nthe d_hash calculated.  d_alloc_parallel() assume this is calculated and\ndoesn't calculate it itself.\nSo this will never find an existing dentry and so will not detect\nthe races it aims to detect.\n\nThis dentry (\"alias\") is never hashed so there is no last inconsistency\nin the dcache.\n\nFixes: 565277f63c61 (\"NFS: Fix a race in sillyrename\")\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "66076a0f74a476f749b2fc4b03629d536ba657b9",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/66076a0f74a476f749b2fc4b03629d536ba657b9"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+    "html_url": "https://github.com/neilbrown/linux/commit/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "7915a776cf461de2739214b3e9582d6e9bc604c8",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/7915a776cf461de2739214b3e9582d6e9bc604c8",
+        "html_url": "https://github.com/neilbrown/linux/commit/7915a776cf461de2739214b3e9582d6e9bc604c8"
+      }
+    ]
+  },
+  {
+    "sha": "7915a776cf461de2739214b3e9582d6e9bc604c8",
+    "node_id": "C_kwDOADyTstoAKDc5MTVhNzc2Y2Y0NjFkZTI3MzkyMTRiM2U5NTgyZDZlOWJjNjA0Yzg",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-03T12:05:06Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-04T21:42:17Z"
+      },
+      "message": "nfs: fix open-blocking with d_fsdata\n\nThe logic described in block_revalidate() that ->d_lock must be taken in\nlookup_open() missed the fact that sometimes lookup_open() isn't called.\n\nIf open_last_lookups() is called while still in RCU-walk and\nlookup_fast() finds a dentry, it does not take ->d_lock or increment\nd_count() before calling d_revalidate() - only afterwards.\n\nSo on that path d_count() can be incremented and the file opened *after*\nnfs_unlink() has checked d_count() and set NFS_FSDATA_BLOCKED.  So an\napplication could have the file open when it is unlinked on the server.\n\nTo fix this we need block block_revalidate() to ensure the RCU-walk path\nis blocked as well. This is easily done with\n  write_seqcount_invalidate(&dentry->d_seq);\n\nlegitimize_path() will increment d_count() and then check d_seq.\nThe write_seqcount_invalidate() call with cause that check to fail if\nnfs_unlink() has already seen d_count() being 1.  So the RCU-walk will\nfail with -ECHILD and it will be retried as a ref-walk.\n\nAlso the smp_load_acquire() in __nfs_lookup_revalidate() is pointless.\nwait_var_event() contains the required barriers (a spinlock in\nprepare_to_wait_event()) to ensure the correct value is read after any\nwakeup.\n\nThat barrier does apply for the very first test of the condition in\nwait_var_event) but the locking of ->d_lock described above provides\nsufficient barriers.\n\nFixes: 99bc9f2eb3f7 (\"NFS: add barriers when testing for NFS_FSDATA_BLOCKED\")\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "5bd6e29a061d6ae25dd0b7ba9c7d75eead6db03d",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/5bd6e29a061d6ae25dd0b7ba9c7d75eead6db03d"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/7915a776cf461de2739214b3e9582d6e9bc604c8",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/7915a776cf461de2739214b3e9582d6e9bc604c8",
+    "html_url": "https://github.com/neilbrown/linux/commit/7915a776cf461de2739214b3e9582d6e9bc604c8",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/7915a776cf461de2739214b3e9582d6e9bc604c8/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "e2b106f9e15bf8c8bed563598a58555589217ca3",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/e2b106f9e15bf8c8bed563598a58555589217ca3",
+        "html_url": "https://github.com/neilbrown/linux/commit/e2b106f9e15bf8c8bed563598a58555589217ca3"
+      }
+    ]
+  },
+  {
+    "sha": "e2b106f9e15bf8c8bed563598a58555589217ca3",
+    "node_id": "C_kwDOADyTstoAKGUyYjEwNmY5ZTE1YmY4YzhiZWQ1NjM1OThhNTg1NTU1ODkyMTdjYTM",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-04T01:37:55Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-04T21:38:53Z"
+      },
+      "message": "VFS: reserve a d_flags bit for fs-specific usage\n\nDCACHE_PRIVATE may be used by any filesystem for its own purposes, much\nlike d_fsdata and d_time.\nI plan to use this in a similar manner the way nfs stores\nNFS_FSDATA_BLOCKED in d_fsdata.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "a676fc6ba4ddffb32a3a8f118ab7dc929efa8f41",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/a676fc6ba4ddffb32a3a8f118ab7dc929efa8f41"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/e2b106f9e15bf8c8bed563598a58555589217ca3",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/e2b106f9e15bf8c8bed563598a58555589217ca3",
+    "html_url": "https://github.com/neilbrown/linux/commit/e2b106f9e15bf8c8bed563598a58555589217ca3",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/e2b106f9e15bf8c8bed563598a58555589217ca3/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "373e3fc4b89e086dc826e06206be872a1f1f2083",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/373e3fc4b89e086dc826e06206be872a1f1f2083",
+        "html_url": "https://github.com/neilbrown/linux/commit/373e3fc4b89e086dc826e06206be872a1f1f2083"
+      }
+    ]
+  },
+  {
+    "sha": "373e3fc4b89e086dc826e06206be872a1f1f2083",
+    "node_id": "C_kwDOADyTstoAKDM3M2UzZmM0Yjg5ZTA4NmRjODI2ZTA2MjA2YmU4NzJhMWYxZjIwODM",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-05-07T07:12:05Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-04T21:36:44Z"
+      },
+      "message": "VFS: add lockdep monitoring of DCACHE_PAR_LOOKUP lock.\n\nDCACHE_PAR_LOOKUP acts like a lock in that threads can block waiting for\nit to clear.  As we plan to make changes to lock order for this lock,\nteach lockdep to monitor it so as to help detect bugs early.\n\nAs NFS allocates an in-lookup dentry to unlink a silly-renamed file, and\ncompletes the lookup in a different thread, we need interfaces to\nrelease and the acquire ownership of the lock.  This avoids lockdep\ncomplaining that a lock is still held on return to user-space.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "11c4ca6dc68248e4e5029e0b3212a59951747764",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/11c4ca6dc68248e4e5029e0b3212a59951747764"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/373e3fc4b89e086dc826e06206be872a1f1f2083",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/373e3fc4b89e086dc826e06206be872a1f1f2083",
+    "html_url": "https://github.com/neilbrown/linux/commit/373e3fc4b89e086dc826e06206be872a1f1f2083",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/373e3fc4b89e086dc826e06206be872a1f1f2083/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+        "html_url": "https://github.com/neilbrown/linux/commit/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd"
+      }
+    ]
+  },
+  {
+    "sha": "0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+    "node_id": "C_kwDOADyTstoAKDBhNDJjYmU5OTUxNjc0ZDI5MDlkNWM3ZDBhZDU2MDFjMWQ0ZGUwZmQ",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2025-10-23T02:28:04Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-02T22:40:07Z"
+      },
+      "message": "VFS: Add LOOKUP_SHARED flag.\n\nSome ->lookup handlers will need to drop and retake the parent lock, so\nthey can safely use d_alloc_parallel().\n\n->lookup can be called with the parent lock either exclusive or shared.\n\nA new flag, LOOKUP_SHARED, tells ->lookup how the parent is locked.\n\nThis is rather ugly, but will be gone soon after we move\nd_alloc_parallel() out of the directory lock as ->lookup() will *always*\ncalled with a shared lock on the parent.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "9399e7e66e72832224a2229cd17f394a13fa293d",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/9399e7e66e72832224a2229cd17f394a13fa293d"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+    "html_url": "https://github.com/neilbrown/linux/commit/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+        "html_url": "https://github.com/neilbrown/linux/commit/b162a5e7f2aa6f24056338904e5dd214eb0601ae"
+      }
+    ]
+  },
+  {
+    "sha": "b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+    "node_id": "C_kwDOADyTstoAKGIxNjJhNWU3ZjJhYTZmMjQwNTYzMzg5MDRlNWRkMjE0ZWIwNjAxYWU",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-03-06T03:06:46Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-02T22:40:07Z"
+      },
+      "message": "VFS: add d_duplicate()\n\nOccasionally a single operation can require two sub-operations on the\nsame name, and it is important that a d_alloc_parallel() (once that can\nbe run unlocked) does not create another dentry with the same name\nbetween the operations.\n\nTwo examples:\n1/ rename where the target name (a positive dentry) needs to be\n  \"silly-renamed\" to a temporary name so it will remain available on the\n  server (NFS and AFS).  Here the same name needs to be the subject\n  of one rename, and the target of another.\n2/ rename where the subject needs to be replaced with a white-out\n  (shmemfs).  Here the same name need to be the subject of a rename\n  and the target of a mknod()\n\nIn both cases the original dentry is renamed to something else, and a\nreplacement is instantiated, possibly as the target of d_move(), possibly\nby d_instantiate().\n\nCurrently d_alloc() is used to create the dentry and the exclusive lock\non the parent ensures no other dentry is created.  When\nd_alloc_parallel() is moved out of the parent lock, this will no longer\nbe sufficient.  In particular if the original is renamed away before the\nnew is instantiated, there is a window where d_alloc_parallel() could\ncreate another name.  \"silly-rename\" does work in this order.  shmemfs\nwhiteout doesn't open this hole but is essentially the same pattern and\nshould use the same approach.\n\nThe new d_duplicate() creates an in-lookup dentry with the same name as\nthe original dentry, which must be hashed.  There is no need to check if\nan in-lookup dentry exists with the same name as d_alloc_parallel() will\nnever try add one while the hashed dentry exists.  Once the new\nin-lookup is created, d_alloc_parallel() will find it and wait for it to\ncomplete, then use it.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "a735743d54c9e4b7f4790f64c531a025408c52ab",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/a735743d54c9e4b7f4790f64c531a025408c52ab"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+    "html_url": "https://github.com/neilbrown/linux/commit/b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/b162a5e7f2aa6f24056338904e5dd214eb0601ae/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+        "html_url": "https://github.com/neilbrown/linux/commit/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb"
+      }
+    ]
+  },
+  {
+    "sha": "76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+    "node_id": "C_kwDOADyTstoAKDc2YzIxMmEwYTU2ZWQxN2M5OWM0NTAzZDZkYjBkZDZkNWYyMGM1ZWI",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2025-06-25T00:54:25Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-02T22:40:07Z"
+      },
+      "message": "VFS: introduce d_alloc_trylock()\n\nSeveral filesystems use the results of readdir to prime the dcache.\nThese filesystems use d_alloc_parallel() which can block if there is a\nconcurrent lookup.  Blocking in that case is pointless as the lookup\nwill add info to the dcache and there is no value in the readdir waiting\nto see if it should add the info too.\n\nAlso these calls to d_alloc_parallel() are made while the parent\ndirectory is locked.  A proposed change to locking will lock the parent\nlater, after d_alloc_parallel().  This means it won't be safe to wait in\nd_alloc_parallel() while holding the directory lock.\n\nSo this patch introduces d_alloc_trylock() which doesn't block but\ninstead returns ERR_PTR(-EWOULDBLOCK).  Filesystems that prime the\ndcache (smb/client, nfs, fuse, cephfs) can now use that and ignore\n-EWOULDBLOCK errors as harmless.\n\nUnlike d_alloc_parallel(), d_alloc_trylock() calculates the hash and\nperforms a lookup before an allocation, as that is what all callers\nwant.  This is done using try_lookup_noperm(), necessitating the\ninclusion of namei.h in dcache.c.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "20a483dba621628face1a8cdaa34b46c328ade48",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/20a483dba621628face1a8cdaa34b46c328ade48"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+    "html_url": "https://github.com/neilbrown/linux/commit/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+        "html_url": "https://github.com/neilbrown/linux/commit/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c"
+      }
+    ]
+  },
+  {
+    "sha": "00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+    "node_id": "C_kwDOADyTstoAKDAwZWIxMWMzYWQ3NTQyNWNlOWUyZmI3ZDRmYjAwMTUxNDNiMzZkNmM",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-03-02T02:40:50Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-02T22:40:07Z"
+      },
+      "message": "VFS: enhance d_splice_alias() to handle hashed dentries\n\nWe currently have three interfaces for attaching existing inodes to\nnormal filesystems(*).\n- d_add() requires an unhashed or in-lookup dentry and doesn't handle\n  splicing in case a directory already has dentry\n- d_instantiate() requires a hashed dentry, and also doesn't handle\n  splicing.\n- d_splice_alias() requires unhashed or in-lookup and does handle\n  splicing, and can return an alternate dentry.\n\nSo there is no interface that supports both hashed and in-lookup, which\nis what ->atomic_open needs to deal with.\n\nSome filesystems check for in-lookup in their atomic_open and if found,\nperform a ->lookup and can subsequently use d_instantiate() if the\ndentry is still negative.  Others d_drop() the dentry so they can use\nd_splice_alias().\n\nThis last will cause a problem for proposed changes to locking which\nrequire the dentry to remain hashed while an operation proceeds on it.\n\nThere is also no interface which splices a directory (which might\nalready have a dentry) to a hashed dentry.  Filesystems which need to do\nthis d_drop() first.\n\nSome filesystems (NFS) skip ->lookup processing for\n  LOOKUP_CREATE|LOOKUP_EXCL\nwhich includes mknod, link, symlink etc.  So these inode operations\nmight get an unhashed or a hashed-negative dentry.  There is no\ninterface for instantiating these so again they need to unhash\nfirst (nfs_link)\n\nSo with this patch d_splice_alias() can handle hashed, unhashed, or\nin-lookup dentries.  This makes it suitable for ->lookup, ->atomic_open,\nand ->mkdir as well as others.\n\nAs a side effect d_add() will also now handle hashed dentries, but\nI have plans to remove d_add() as there is no benefit having it as\nwell as the others.\n\nOnce updated to handle nr_dentry_negative as is required for hashed\ndentrties, __d_add() contains code that is identical to\n__d_instantiate(), so the former is changed to call the later so now:\n\n- d_add() calls __d_add() which hashes and might call __d_instantiate.\n- d_instantiate() calls __d_instantiate() with appropriate locks.\n\nIt was suggested by Al Viro\n   https://lore.kernel.org/all/20250813050717.GD222315@ZenIV/\nthat rather than allow d_splice_alias() to handle both hashed and\nunhashed, we should have a new d_splice_alias_hashed().\nI chose not to follow this path because, as noted above, there\nare several cases where the filesystem has no a priori knowledge\nof the state of the dentry, and so would need\n  if (d_unhashed(dentry))\n      alias = d_splice_alias(inode, dentry);\n  else\n      alias = d_splice_alias_hashed(inode, dentry);\nwhich is clumsy.\nAlso I hope to minimise the distinction between hashed and in-lookup\n(they will both be hashed, just with different DCACHE_ENTRY_TYPE)\nand reduce the use of unhashed dentries.\nUnhashed dentries would only be created by d_alloc_name() and all\nof those are passed to d_make_persistent() (though configfs passes\nsome to d_add(dentry, NULL) first!).  So the use-case for\nd_splice_alias() on unhashed dentries would disappear.\nNote that d_make_persistent() already handles both hashed and\nunhashed dentries - just not in-lookup.\n\n* There is also d_make_persistent() for filesystems which are\n  dcache-based and don't support mkdir, create etc, and\n  d_instantiate_new() for newly created inodes that are still locked.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "e888d6286d173026196e96f32e4e6c4344a2ac97",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/e888d6286d173026196e96f32e4e6c4344a2ac97"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+    "html_url": "https://github.com/neilbrown/linux/commit/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+        "html_url": "https://github.com/neilbrown/linux/commit/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed"
+      }
+    ]
+  },
+  {
+    "sha": "6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+    "node_id": "C_kwDOADyTstoAKDZmYjhhMjVjYjRlMDA1YTVmY2Q4OTZkNWZmZWIzMjUxOWQyZGNhZWQ",
+    "commit": {
+      "author": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-02-24T23:29:20Z"
+      },
+      "committer": {
+        "name": "NeilBrown",
+        "email": "neil@brown.name",
+        "date": "2026-09-02T22:40:06Z"
+      },
+      "message": "VFS: fix various typos in documentation for start_creating start_removing etc\n\nVarious typos fixes.\nstart_creating_dentry() now documented as *creating*, not *removing* the\nentry.\nUnwanted spaces in Documentation/filesystems/porting.rst removed.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+      "tree": {
+        "sha": "4f6008bee44683603e1808b452ae355fe5d7a69a",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/4f6008bee44683603e1808b452ae355fe5d7a69a"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+    "html_url": "https://github.com/neilbrown/linux/commit/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed/comments",
+    "author": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "neilbrown",
+      "id": 57437,
+      "node_id": "MDQ6VXNlcjU3NDM3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neilbrown",
+      "html_url": "https://github.com/neilbrown",
+      "followers_url": "https://api.github.com/users/neilbrown/followers",
+      "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+      "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+      "repos_url": "https://api.github.com/users/neilbrown/repos",
+      "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "89a312991dc6e638a36adc43ccb91dbc25504c04",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/89a312991dc6e638a36adc43ccb91dbc25504c04",
+        "html_url": "https://github.com/neilbrown/linux/commit/89a312991dc6e638a36adc43ccb91dbc25504c04"
+      }
+    ]
+  },
+  {
+    "sha": "89a312991dc6e638a36adc43ccb91dbc25504c04",
+    "node_id": "C_kwDOADyTstoAKDg5YTMxMjk5MWRjNmU2MzhhMzZhZGM0M2NjYjkxZGJjMjU1MDRjMDQ",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-09-01T20:37:14Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-09-01T20:37:14Z"
+      },
+      "message": "Merge tag 'cifs-fixes-7.3-rc2' of https://git.manguebit.org/linux\n\nPull smb client fixes from Paulo Alcantara:\n\n - Fixes for fallocate range operations (insert, collapse, zero, punch\n   hole)\n\n   The insert range implementation copied overlapping chunks in the\n   wrong direction, corrupting file data on every server except Windows.\n\n   Several related issues in the same area are also addressed — stale\n   page cache and FS-Cache readback, an integer truncation on large\n   files, missing RLIMIT_FSIZE validation and missing sparse file\n   marking.\n\n - Data corruption fixes in the O_TRUNC open path: one where i_size was\n   zeroed before the server confirmed the truncate and another where the\n   lack of locking allowed concurrent buffered writes to be silently\n   discarded\n\n - Heap overflow fixes in legacy SMB1 paths: one in extended attribute\n   writes and one in POSIX ACL handling, both exploitable via\n   unprivileged setxattr(2)\n\n - Fix for multiuser mount with krb5 failing because the username option\n   was not propagated to new per-user connections\n\n - Fix for split debug message in __release_mid() after a printk\n   conversion\n\n* tag 'cifs-fixes-7.3-rc2' of https://git.manguebit.org/linux:\n  smb: client: reject SetEA requests that do not fit the request buffer\n  smb: client: fix data corruption with concurrent writes and O_TRUNC\n  cifs: don't update i_size in cifs_do_truncate without a cached handle\n  smb: client: fix heap overflow in cifs_do_set_acl()\n  smb: client: fix multiuser mount with krb5\n  smb: client: transport: Fix debug printing in __release_mid()\n  smb/client: invalidate fscache for fallocate range operations\n  smb/client: fix stale page cache in insert/collapse range\n  smb/client: fix integer truncation in collapse range\n  smb/client: fix data corruption in emulated insert range\n  smb/client: mark file sparse before emulating insert range\n  smb/client: validate new EOF for zero range\n  smb/client: validate new EOF for insert range\n  cifs: add revalidation on FSCTL failure in smb2_duplicate_extents()",
+      "tree": {
+        "sha": "0c5c6eb4c4213f6289a43c16d3bc1fc9bd5b6131",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/0c5c6eb4c4213f6289a43c16d3bc1fc9bd5b6131"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/89a312991dc6e638a36adc43ccb91dbc25504c04",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/89a312991dc6e638a36adc43ccb91dbc25504c04",
+    "html_url": "https://github.com/neilbrown/linux/commit/89a312991dc6e638a36adc43ccb91dbc25504c04",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/89a312991dc6e638a36adc43ccb91dbc25504c04/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "9a58da80053f992b285b6b7bebc694b0f284c443",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/9a58da80053f992b285b6b7bebc694b0f284c443",
+        "html_url": "https://github.com/neilbrown/linux/commit/9a58da80053f992b285b6b7bebc694b0f284c443"
+      },
+      {
+        "sha": "4aa2c106aef4bf3dfd97c30842db0767b26e8428",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/4aa2c106aef4bf3dfd97c30842db0767b26e8428",
+        "html_url": "https://github.com/neilbrown/linux/commit/4aa2c106aef4bf3dfd97c30842db0767b26e8428"
+      }
+    ]
+  },
+  {
+    "sha": "9a58da80053f992b285b6b7bebc694b0f284c443",
+    "node_id": "C_kwDOADyTstoAKDlhNThkYTgwMDUzZjk5MmIyODViNmI3YmViYzY5NGIwZjI4NGM0NDM",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-09-01T15:17:01Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-09-01T15:17:01Z"
+      },
+      "message": "Merge tag 'ksmbd-for-7.3-rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb\n\nPull smb server fixes from Namjae Jeon:\n\n - Prevent unintended data exposure by clearing pipe compound padding\n   and the response buffer\n\n - Initialize missing fields in FS_OBJECT_ID_INFORMATION,\n   FS_CONTROL_INFORMATION, and FS_POSIX_INFORMATION\n\n - Propagate DACL parsing and allocation failures so malformed security\n   descriptors are rejected\n\n - Rate-limit errors for unmapped SIDs to prevent kernel log flooding\n\n - Drain multichannel sessions during LOGOFF, wake deferred locks and\n   cancellable requests, and ensure cancellation callbacks run only once\n\n - Fix listener kthread reference handling and teardown ordering during\n   netdevice events\n\n - Validate normalized-name and IPC share configuration response lengths\n\n - Update the KSMBD MAINTAINERS entry and add Paulo Alcantara as an\n   SMBDIRECT co-maintainer\n\n* tag 'ksmbd-for-7.3-rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb:\n  ksmbd: validate normalized name response length\n  ksmbd: fix listener task lifetime on netdev events\n  ksmbd: prevent out-of-bounds reads in share config responses\n  ksmbd: rate limit unmapped SID errors\n  ksmbd: propagate DACL parsing errors\n  ksmbd: zero pipe read compound padding\n  ksmbd: safely drain sessions during logoff\n  MAINTAINERS: Update the KSMBD entry\n  MAINTAINERS: Add Paulo Alcantara as an SMBDIRECT co-maintainer\n  ksmbd: fill in FileSysIdentifier in FS_POSIX_INFORMATION\n  ksmbd: initialize FileSystemControlFlags in FS_CONTROL_INFORMATION\n  ksmbd: zero the FS_OBJECT_ID_INFORMATION buffer before filling it in",
+      "tree": {
+        "sha": "100bb5aa8acd494958dcbe23e2c9350d8b075224",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/100bb5aa8acd494958dcbe23e2c9350d8b075224"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/9a58da80053f992b285b6b7bebc694b0f284c443",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/9a58da80053f992b285b6b7bebc694b0f284c443",
+    "html_url": "https://github.com/neilbrown/linux/commit/9a58da80053f992b285b6b7bebc694b0f284c443",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/9a58da80053f992b285b6b7bebc694b0f284c443/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "786262be6048deab760f68c8acc2c85607165894",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/786262be6048deab760f68c8acc2c85607165894",
+        "html_url": "https://github.com/neilbrown/linux/commit/786262be6048deab760f68c8acc2c85607165894"
+      },
+      {
+        "sha": "ba9572bc43d04d71ba52ae7f20645f1eafe86875",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/ba9572bc43d04d71ba52ae7f20645f1eafe86875",
+        "html_url": "https://github.com/neilbrown/linux/commit/ba9572bc43d04d71ba52ae7f20645f1eafe86875"
+      }
+    ]
+  },
+  {
+    "sha": "786262be6048deab760f68c8acc2c85607165894",
+    "node_id": "C_kwDOADyTstoAKDc4NjI2MmJlNjA0OGRlYWI3NjBmNjhjOGFjYzJjODU2MDcxNjU4OTQ",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-09-01T03:10:39Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-09-01T03:10:39Z"
+      },
+      "message": "Merge tag 'edac_updates_for_v7.3_rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/ras/ras\n\nPull forgotten EDAC updates from Borislav Petkov:\n \"Somewhat belated (and forgotten :-\\) EDAC updates lineup for v7.3:\n\n   - Mark the mpc85xx and ThunderX EDAC drivers as orphaned due to lack\n     of access to hardware\n\n   - Remove the unused fake error injection interface from the EDAC\n     debugfs code due to potential races between logging a fake and a\n     real hw error\n\n   - edac_mc_sysfs: Use sysfs_emit_at() for proper bounds checking\n\n   - Remove Mark Gross from maintainer entries and move him to CREDITS\n\n   - Load the AMD address translation library only on systems which can\n     actually make use of it (have ECC memory) instead of on every AMD\n     Zen system out there\n\n   - In edac_altera, detect the SoC variant using the ECC manager's\n     compatible string instead of the build architecture to select the\n     correct interrupt layout, and remove leftover architecture-specific\n     ifdeffery from the double-bit error handling path\n\n   - Add a new reviewer for the Xilinx EDAC drivers\n\n   - Unify address translation logic in Intel client EDAC drivers igen6\n     and ie31200 along with detecting memory controller counts at boot\n     time instead of relying on hardcoded, platform specific numbers.\n     Also, fix a bunch of issues in them; work by Qiuxu Zhuo\n\n   - Add support for a new Intel processor platform Starfire which is a\n     derivative of Panther Lake SoCs\n\n   - The usual cleanups and fixlets all over\"\n\n* tag 'edac_updates_for_v7.3_rc2' of git://git.kernel.org/pub/scm/linux/kernel/git/ras/ras: (24 commits)\n  EDAC/thunderx: Orphan it\n  EDAC/device_sysfs: Cleanup around edac_device_ctl_poll_msec_store()\n  EDAC/device_sysfs: Use kstrtouint() for poll_msec to prevent truncation\n  EDAC/igen6: Add Intel Starfire SoCs support\n  EDAC/igen6: Refactor address translation logic\n  EDAC/igen6: Remove redundant resource configuration tables\n  EDAC/igen6: Detect present memory controllers at runtime\n  EDAC/igen6: Simplify compute die ID comments\n  EDAC/igen6: Remove unnecessary XOR on the zero-valued interleave bit\n  EDAC/igen6: Fix Raptor Lake-P logged error address\n  EDAC/igen6: Fix channel address decode for non-hash mode\n  EDAC/igen6: Fix channel selection hash\n  EDAC/igen6: Fix interleave boundary condition\n  EDAC/ie31200: Decouple DIMM width decoding from enum order\n  RAS/AMD/ATL: Remove conditional return with no effect\n  EDAC: Remove redundant dev_err()\n  MAINTAINERS: Add Radhey Shyam Pandey as Xilinx EDAC reviewer\n  EDAC/altera: Remove remaining CONFIG_64BIT ifdefs in the DB-error path\n  EDAC/altera: Use ECC manager compatible to select A10/S10 IRQ layout\n  RAS/AMD/ATL, EDAC/amd64: Only load ATL when needed\n  ...",
+      "tree": {
+        "sha": "c32764601cbf7e70c93a20712a081d90d9ba6b64",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/c32764601cbf7e70c93a20712a081d90d9ba6b64"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/786262be6048deab760f68c8acc2c85607165894",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/786262be6048deab760f68c8acc2c85607165894",
+    "html_url": "https://github.com/neilbrown/linux/commit/786262be6048deab760f68c8acc2c85607165894",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/786262be6048deab760f68c8acc2c85607165894/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "abdf623ddb75b24659018d3952d8f61937306ae5",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/abdf623ddb75b24659018d3952d8f61937306ae5",
+        "html_url": "https://github.com/neilbrown/linux/commit/abdf623ddb75b24659018d3952d8f61937306ae5"
+      },
+      {
+        "sha": "68c90773f40f91f48a557e9fa65e2a72cebc58df",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/68c90773f40f91f48a557e9fa65e2a72cebc58df",
+        "html_url": "https://github.com/neilbrown/linux/commit/68c90773f40f91f48a557e9fa65e2a72cebc58df"
+      }
+    ]
+  },
+  {
+    "sha": "68c90773f40f91f48a557e9fa65e2a72cebc58df",
+    "node_id": "C_kwDOADyTstoAKDY4YzkwNzczZjQwZjkxZjQ4YTU1N2U5ZmE2NWUyYTcyY2ViYzU4ZGY",
+    "commit": {
+      "author": {
+        "name": "Borislav Petkov (AMD)",
+        "email": "bp@alien8.de",
+        "date": "2026-09-01T02:29:47Z"
+      },
+      "committer": {
+        "name": "Borislav Petkov (AMD)",
+        "email": "bp@alien8.de",
+        "date": "2026-09-01T02:29:47Z"
+      },
+      "message": "Merge remote-tracking branches 'ras/edac-misc', 'ras/edac-drivers' and 'ras/edac-amd-atl' into edac-updates\n\n* ras/edac-misc:\n  EDAC/thunderx: Orphan it\n  EDAC/device_sysfs: Cleanup around edac_device_ctl_poll_msec_store()\n  EDAC/device_sysfs: Use kstrtouint() for poll_msec to prevent truncation\n  MAINTAINERS: Add Radhey Shyam Pandey as Xilinx EDAC reviewer\n  MAINTAINERS: Remove Mark Gross from relevant entries\n  EDAC/sysfs: Use sysfs_emit_at() in dimmdev_location_show()\n  EDAC/mpc85xx: Orphan it\n\n* ras/edac-drivers:\n  EDAC/igen6: Add Intel Starfire SoCs support\n  EDAC/igen6: Refactor address translation logic\n  EDAC/igen6: Remove redundant resource configuration tables\n  EDAC/igen6: Detect present memory controllers at runtime\n  EDAC/igen6: Simplify compute die ID comments\n  EDAC/igen6: Remove unnecessary XOR on the zero-valued interleave bit\n  EDAC/igen6: Fix Raptor Lake-P logged error address\n  EDAC/igen6: Fix channel address decode for non-hash mode\n  EDAC/igen6: Fix channel selection hash\n  EDAC/igen6: Fix interleave boundary condition\n  EDAC/ie31200: Decouple DIMM width decoding from enum order\n  EDAC: Remove redundant dev_err()\n  EDAC/altera: Remove remaining CONFIG_64BIT ifdefs in the DB-error path\n  EDAC/altera: Use ECC manager compatible to select A10/S10 IRQ layout\n\n* ras/edac-amd-atl:\n  RAS/AMD/ATL: Remove conditional return with no effect\n  RAS/AMD/ATL, EDAC/amd64: Only load ATL when needed\n  EDAC/debugfs: Remove the fake_inject debugfs interface\n\nSigned-off-by: Borislav Petkov (AMD) <bp@alien8.de>",
+      "tree": {
+        "sha": "547356a51c865863718744096e1a3bb785bb5255",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/547356a51c865863718744096e1a3bb785bb5255"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/68c90773f40f91f48a557e9fa65e2a72cebc58df",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/68c90773f40f91f48a557e9fa65e2a72cebc58df",
+    "html_url": "https://github.com/neilbrown/linux/commit/68c90773f40f91f48a557e9fa65e2a72cebc58df",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/68c90773f40f91f48a557e9fa65e2a72cebc58df/comments",
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "d6eac3868143568cc68ab3cc4817227f4af115d3",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/d6eac3868143568cc68ab3cc4817227f4af115d3",
+        "html_url": "https://github.com/neilbrown/linux/commit/d6eac3868143568cc68ab3cc4817227f4af115d3"
+      },
+      {
+        "sha": "1713cc6b0e1904cf2c2b477ff25faf163c43cbdf",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/1713cc6b0e1904cf2c2b477ff25faf163c43cbdf",
+        "html_url": "https://github.com/neilbrown/linux/commit/1713cc6b0e1904cf2c2b477ff25faf163c43cbdf"
+      },
+      {
+        "sha": "0c4775d3a756b923c815327dc585ee167057ed52",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/0c4775d3a756b923c815327dc585ee167057ed52",
+        "html_url": "https://github.com/neilbrown/linux/commit/0c4775d3a756b923c815327dc585ee167057ed52"
+      }
+    ]
+  },
+  {
+    "sha": "abdf623ddb75b24659018d3952d8f61937306ae5",
+    "node_id": "C_kwDOADyTstoAKGFiZGY2MjNkZGI3NWIyNDY1OTAxOGQzOTUyZDhmNjE5MzczMDZhZTU",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T21:38:40Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T21:38:40Z"
+      },
+      "message": "Merge tag 'wq-for-7.3-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/wq\n\nPull workqueue fixes from Tejun Heo:\n\n - An unbound worker pool could be freed while still reachable through\n   the pending-activation list, leading to a use-after-free. Unlink\n   before dropping the reference\n\n - On PREEMPT_RT, the BH workqueue kick raised softirqs from preemptible\n   context, tripping a lockdep assertion and possibly losing\n   concurrently raised softirq bits\n\n - Draining BH work off a dead CPU nests two pools' callback locks,\n   which lockdep misreported as recursive locking. The nesting cannot\n   deadlock. Annotate it\n\n - Reject watchdog thresholds that overflow the conversion to jiffies\n\n - Make the drgn workqueue dump script work again on kernels and vmcores\n   from before the workqueue attrs field rename\n\n* tag 'wq-for-7.3-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/wq:\n  tools/workqueue/wq_dump.py: Support backward compatibility for wq->attrs rename\n  workqueue: reject watchdog thresholds that overflow jiffies\n  workqueue: Fix unbound pool lifetime for pending pwqs\n  workqueue: Use raise_softirq() to trigger softirq in irq_work handler\n  workqueue: Annotate cb_lock nesting when draining a dead BH pool",
+      "tree": {
+        "sha": "b8a9cf22a71ed06e06de944ee4f91c0ad0086259",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/b8a9cf22a71ed06e06de944ee4f91c0ad0086259"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/abdf623ddb75b24659018d3952d8f61937306ae5",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/abdf623ddb75b24659018d3952d8f61937306ae5",
+    "html_url": "https://github.com/neilbrown/linux/commit/abdf623ddb75b24659018d3952d8f61937306ae5",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/abdf623ddb75b24659018d3952d8f61937306ae5/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "c3b510de420d70def08190083d388e0873c1aa84",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/c3b510de420d70def08190083d388e0873c1aa84",
+        "html_url": "https://github.com/neilbrown/linux/commit/c3b510de420d70def08190083d388e0873c1aa84"
+      },
+      {
+        "sha": "93e257938aa67a6c957217db94091d9d9e5d403f",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/93e257938aa67a6c957217db94091d9d9e5d403f",
+        "html_url": "https://github.com/neilbrown/linux/commit/93e257938aa67a6c957217db94091d9d9e5d403f"
+      }
+    ]
+  },
+  {
+    "sha": "c3b510de420d70def08190083d388e0873c1aa84",
+    "node_id": "C_kwDOADyTstoAKGMzYjUxMGRlNDIwZDcwZGVmMDgxOTAwODNkMzg4ZTA4NzNjMWFhODQ",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T21:20:32Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T21:20:32Z"
+      },
+      "message": "Merge tag 'cgroup-for-7.3-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup\n\nPull cgroup fixes from Tejun Heo:\n\n - After cgroup.kill was written to a cgroup, every child cloned into it\n   with CLONE_INTO_CGROUP was spuriously killed because the fork path\n   snapshotted the kill counter before resolving the target cgroup\n\n - Releasing an isolated cpuset partition dropped the isolation of CPUs\n   isolated on the kernel command line\n\n - Selftest and documentation fixes\n\n* tag 'cgroup-for-7.3-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup:\n  selftests/cgroup: test clone3() into a previously killed cgroup\n  cgroup: fix spurious SIGKILL of CLONE_INTO_CGROUP children\n  selftests/cgroup: Add test for preserving boot-isolated CPUs\n  cgroup/cpuset: Preserve boot-isolated CPUs on partition release\n  selftests/cgroup: Drop invalid boot isolation comparison\n  docs: cgroup-v2: fix misc.events key format description\n  selftests/cgroup: Fix cg_run_in_subcgroups ignoring arg parameter\n  selftests/cgroup: set the test plan after the setup checks",
+      "tree": {
+        "sha": "1d0d579d44f65ef86cb39ff509ff3a82693ed4d4",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/1d0d579d44f65ef86cb39ff509ff3a82693ed4d4"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/c3b510de420d70def08190083d388e0873c1aa84",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/c3b510de420d70def08190083d388e0873c1aa84",
+    "html_url": "https://github.com/neilbrown/linux/commit/c3b510de420d70def08190083d388e0873c1aa84",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/c3b510de420d70def08190083d388e0873c1aa84/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "bf1079577a116f0685e7025b9ee2547345ee1c63",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/bf1079577a116f0685e7025b9ee2547345ee1c63",
+        "html_url": "https://github.com/neilbrown/linux/commit/bf1079577a116f0685e7025b9ee2547345ee1c63"
+      },
+      {
+        "sha": "3f4b7d1a49c5c826f3be9b684313eea5b83ac232",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/3f4b7d1a49c5c826f3be9b684313eea5b83ac232",
+        "html_url": "https://github.com/neilbrown/linux/commit/3f4b7d1a49c5c826f3be9b684313eea5b83ac232"
+      }
+    ]
+  },
+  {
+    "sha": "93e257938aa67a6c957217db94091d9d9e5d403f",
+    "node_id": "C_kwDOADyTstoAKDkzZTI1NzkzOGFhNjdhNmM5NTcyMTdkYjk0MDkxZDlkOWU1ZDQwM2Y",
+    "commit": {
+      "author": {
+        "name": "Aaron Tomlin",
+        "email": "atomlin@atomlin.com",
+        "date": "2026-08-31T18:15:53Z"
+      },
+      "committer": {
+        "name": "Tejun Heo",
+        "email": "tj@kernel.org",
+        "date": "2026-08-31T20:17:08Z"
+      },
+      "message": "tools/workqueue/wq_dump.py: Support backward compatibility for wq->attrs rename\n\nCommit 464e454e1cb4 (\"workqueue: rename wq->unbound_attrs to wq->attrs\")\nrenamed wq->unbound_attrs to wq->attrs. When running wq_dump.py against\nolder running kernels or vmcores where struct workqueue_struct still\ncontains unbound_attrs, drgn raises an AttributeError.\n\nAdd a wq_attrs() helper to allow wq_dump.py to inspect both older and newer\nkernel versions seamlessly.\n\nFixes: 464e454e1cb4 (\"workqueue: rename wq->unbound_attrs to wq->attrs\")\nSigned-off-by: Aaron Tomlin <atomlin@atomlin.com>\nSigned-off-by: Tejun Heo <tj@kernel.org>",
+      "tree": {
+        "sha": "bd7bb053c63b166ce0e1ea3fd394f6b04643853a",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/bd7bb053c63b166ce0e1ea3fd394f6b04643853a"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/93e257938aa67a6c957217db94091d9d9e5d403f",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/93e257938aa67a6c957217db94091d9d9e5d403f",
+    "html_url": "https://github.com/neilbrown/linux/commit/93e257938aa67a6c957217db94091d9d9e5d403f",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/93e257938aa67a6c957217db94091d9d9e5d403f/comments",
+    "author": {
+      "login": "aarontomlin",
+      "id": 3260295,
+      "node_id": "MDQ6VXNlcjMyNjAyOTU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3260295?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/aarontomlin",
+      "html_url": "https://github.com/aarontomlin",
+      "followers_url": "https://api.github.com/users/aarontomlin/followers",
+      "following_url": "https://api.github.com/users/aarontomlin/following{/other_user}",
+      "gists_url": "https://api.github.com/users/aarontomlin/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/aarontomlin/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/aarontomlin/subscriptions",
+      "organizations_url": "https://api.github.com/users/aarontomlin/orgs",
+      "repos_url": "https://api.github.com/users/aarontomlin/repos",
+      "events_url": "https://api.github.com/users/aarontomlin/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/aarontomlin/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "htejun",
+      "id": 1051723,
+      "node_id": "MDQ6VXNlcjEwNTE3MjM=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1051723?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/htejun",
+      "html_url": "https://github.com/htejun",
+      "followers_url": "https://api.github.com/users/htejun/followers",
+      "following_url": "https://api.github.com/users/htejun/following{/other_user}",
+      "gists_url": "https://api.github.com/users/htejun/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/htejun/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/htejun/subscriptions",
+      "organizations_url": "https://api.github.com/users/htejun/orgs",
+      "repos_url": "https://api.github.com/users/htejun/repos",
+      "events_url": "https://api.github.com/users/htejun/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/htejun/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "068c35b5d0546c8625b3d7c61910f73775cf1216",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/068c35b5d0546c8625b3d7c61910f73775cf1216",
+        "html_url": "https://github.com/neilbrown/linux/commit/068c35b5d0546c8625b3d7c61910f73775cf1216"
+      }
+    ]
+  },
+  {
+    "sha": "bf1079577a116f0685e7025b9ee2547345ee1c63",
+    "node_id": "C_kwDOADyTstoAKGJmMTA3OTU3N2ExMTZmMDY4NWU3MDI1YjllZTI1NDczNDVlZTFjNjM",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T20:13:35Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T20:13:35Z"
+      },
+      "message": "Merge tag 'sched_ext-for-7.3-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext\n\nPull sched_ext fixes from Tejun Heo:\n\n - The task ownership check in the dispatch queue move operation raced\n   against the task exiting or moving to a different sub-scheduler,\n   spuriously triggering scheduler aborts. Fix by moving the check under\n   the queue lock\n\n - The cgroup bandwidth change callback runs in a sleepable context but\n   sleepable implementations were rejected at load time. Allow them and\n   add a marker so userspace can detect the capability\n\n - Sync tooling headers with the scx repo for accumulated compatibility\n   improvements\n\n - Example scheduler fixes: ignored timer re-arm failures and vtime\n   credit loss on cgroup migration\n\n - Documentation and comment fixes\n\n* tag 'sched_ext-for-7.3-rc1-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext:\n  sched_ext: Fix missing @slice and @vtime descriptions in finish_dispatch() kernel-doc\n  sched_ext: Fix several comment issues\n  sched_ext: Check bpf_timer_start return values in scx_qmap\n  sched_ext: Fix vtime delta loss in scx_flatcg cgroup migration\n  sched_ext: Fix timer pinning and return value in scx_central\n  docs/sched_ext: document that cgroup CPU knobs are scheduler-dependent\n  sched_ext: Fix spurious aborts in scx_bpf_dsq_move() on ownership change races\n  sched_ext: Sync common and compat headers from the scx repo\n  sched_ext: Sync tools autogen enum headers from the scx repo\n  Docs/admin-guide/cgroup-v2: document BPF scheduler callbacks for cpu.max and cpu.idle\n  sched_ext: Fix nonexistent field in sched-ext.rst example\n  sched_ext: Allow ops.cgroup_set_bandwidth() to be sleepable",
+      "tree": {
+        "sha": "3f1895f7119f66933ef998cad8b113e75efcc706",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/3f1895f7119f66933ef998cad8b113e75efcc706"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/bf1079577a116f0685e7025b9ee2547345ee1c63",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/bf1079577a116f0685e7025b9ee2547345ee1c63",
+    "html_url": "https://github.com/neilbrown/linux/commit/bf1079577a116f0685e7025b9ee2547345ee1c63",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/bf1079577a116f0685e7025b9ee2547345ee1c63/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68",
+        "html_url": "https://github.com/neilbrown/linux/commit/a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68"
+      },
+      {
+        "sha": "068e5a0bc57e57d24cbf38def29cc5fb4db9a0df",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/068e5a0bc57e57d24cbf38def29cc5fb4db9a0df",
+        "html_url": "https://github.com/neilbrown/linux/commit/068e5a0bc57e57d24cbf38def29cc5fb4db9a0df"
+      }
+    ]
+  },
+  {
+    "sha": "a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68",
+    "node_id": "C_kwDOADyTstoAKGE3ZjI1ZGMyM2ZmNmQyMzhlZDcwZThhM2E4YTM3OTJjZGUzYmNjNjg",
+    "commit": {
+      "author": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T17:45:40Z"
+      },
+      "committer": {
+        "name": "Linus Torvalds",
+        "email": "torvalds@linux-foundation.org",
+        "date": "2026-08-31T17:45:40Z"
+      },
+      "message": "Merge tag 'xfs-fixes-7.3-rc2' of gitolite.kernel.org:/pub/scm/fs/xfs/xfs-linux\n\nPull xfs fixes from Carlos Maiolino:\n \"This contains a few fixes for the zoned storage support, a possible\n  deadlock vector fix, some code refactoring patches and a quota evasion\n  fix on XFS while exporting it via NFS.\n\n  Please note that for the quota evasion fix, a couple patches for the\n  capability subsystem are included in the pull request. Those have been\n  ack'ed by the respective maintainer which also agreed to have them\n  going through the xfs tree.\n\n  This also includes a patch for the quota subsystem to stop issuing\n  audit messages during quota enforcing. Quota maintainer also ack'ed\n  and agreed with this going through xfs tree\"\n\n* tag 'xfs-fixes-7.3-rc2' of gitolite.kernel.org:/pub/scm/fs/xfs/xfs-linux:\n  capability: unexport has_capability_noaudit\n  xfs: replace ns_capable_noaudit\n  quota: Don't issue audit messages on quota enforcing\n  capability: Add new capable_noaudit\n  xfs: fix capability check in xfs\n  xfs: restore bi_bdev in xfs_zone_gc_write_chunk\n  xfs: split ioend handling into a separate source file\n  xfs: factor out a xfs_iomap_set_anon_write helper\n  xfs: fix zoned write iomap flags assignments\n  xfs: fix racy open zone caching\n  xfs: handle NULL open_zone for merged ioends in xfs_ioend_put_open_zones\n  xfs: use inode_init_always_gfp with __GFP_NOFAIL in xfs_inode_alloc\n  xfs: remove kmem_to_page()\n  xfs: don't flush and invalidate internal RT device twice in xfs_shutdown_devices\n  xfs: split an assert in xfs_trans_log_buf\n  xfs: don't hold buffer locks across sync transaction commit in xfs_sync_sb_buf",
+      "tree": {
+        "sha": "6ccd3c24672cd33db3585ee2c1b20a3df4ccf244",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/6ccd3c24672cd33db3585ee2c1b20a3df4ccf244"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68",
+    "html_url": "https://github.com/neilbrown/linux/commit/a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/a7f25dc23ff6d238ed70e8a3a8a3792cde3bcc68/comments",
+    "author": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "torvalds",
+      "id": 1024025,
+      "node_id": "MDQ6VXNlcjEwMjQwMjU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1024025?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/torvalds",
+      "html_url": "https://github.com/torvalds",
+      "followers_url": "https://api.github.com/users/torvalds/followers",
+      "following_url": "https://api.github.com/users/torvalds/following{/other_user}",
+      "gists_url": "https://api.github.com/users/torvalds/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/torvalds/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/torvalds/subscriptions",
+      "organizations_url": "https://api.github.com/users/torvalds/orgs",
+      "repos_url": "https://api.github.com/users/torvalds/repos",
+      "events_url": "https://api.github.com/users/torvalds/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/torvalds/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "cee9395acd8043be0644b25c34bfa86623f2b935",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/cee9395acd8043be0644b25c34bfa86623f2b935",
+        "html_url": "https://github.com/neilbrown/linux/commit/cee9395acd8043be0644b25c34bfa86623f2b935"
+      },
+      {
+        "sha": "412f89fb3988a344175899776c8bc7073524ad84",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/412f89fb3988a344175899776c8bc7073524ad84",
+        "html_url": "https://github.com/neilbrown/linux/commit/412f89fb3988a344175899776c8bc7073524ad84"
+      }
+    ]
+  },
+  {
+    "sha": "068c35b5d0546c8625b3d7c61910f73775cf1216",
+    "node_id": "C_kwDOADyTstoAKDA2OGMzNWI1ZDA1NDZjODYyNWIzZDdjNjE5MTBmNzM3NzVjZjEyMTY",
+    "commit": {
+      "author": {
+        "name": "Jiacheng Xu",
+        "email": "stitch@zju.edu.cn",
+        "date": "2026-08-25T07:03:15Z"
+      },
+      "committer": {
+        "name": "Tejun Heo",
+        "email": "tj@kernel.org",
+        "date": "2026-08-31T17:31:46Z"
+      },
+      "message": "workqueue: reject watchdog thresholds that overflow jiffies\n\nThe watchdog threshold is supplied in seconds but is multiplied by HZ\nbefore being used as a jiffies interval. Reject values that exceed\nMAX_JIFFY_OFFSET / HZ so the multiplication cannot wrap and the\ntime_after() comparisons remain within their supported range.\n\nThe check is performed before changing the threshold or watchdog timer.\nZero remains the value used to disable the watchdog.\n\nFixes: 82607adcf9cdf (\"workqueue: implement lockup detector\")\nSigned-off-by: Jiacheng Xu <stitch@zju.edu.cn>\nSigned-off-by: Tejun Heo <tj@kernel.org>",
+      "tree": {
+        "sha": "68550bc15545b7ab677c676ef280300a55f4eef0",
+        "url": "https://api.github.com/repos/neilbrown/linux/git/trees/68550bc15545b7ab677c676ef280300a55f4eef0"
+      },
+      "url": "https://api.github.com/repos/neilbrown/linux/git/commits/068c35b5d0546c8625b3d7c61910f73775cf1216",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/068c35b5d0546c8625b3d7c61910f73775cf1216",
+    "html_url": "https://github.com/neilbrown/linux/commit/068c35b5d0546c8625b3d7c61910f73775cf1216",
+    "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/068c35b5d0546c8625b3d7c61910f73775cf1216/comments",
+    "author": {
+      "login": "m0ck1ng",
+      "id": 37474507,
+      "node_id": "MDQ6VXNlcjM3NDc0NTA3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37474507?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/m0ck1ng",
+      "html_url": "https://github.com/m0ck1ng",
+      "followers_url": "https://api.github.com/users/m0ck1ng/followers",
+      "following_url": "https://api.github.com/users/m0ck1ng/following{/other_user}",
+      "gists_url": "https://api.github.com/users/m0ck1ng/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/m0ck1ng/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/m0ck1ng/subscriptions",
+      "organizations_url": "https://api.github.com/users/m0ck1ng/orgs",
+      "repos_url": "https://api.github.com/users/m0ck1ng/repos",
+      "events_url": "https://api.github.com/users/m0ck1ng/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/m0ck1ng/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "htejun",
+      "id": 1051723,
+      "node_id": "MDQ6VXNlcjEwNTE3MjM=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1051723?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/htejun",
+      "html_url": "https://github.com/htejun",
+      "followers_url": "https://api.github.com/users/htejun/followers",
+      "following_url": "https://api.github.com/users/htejun/following{/other_user}",
+      "gists_url": "https://api.github.com/users/htejun/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/htejun/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/htejun/subscriptions",
+      "organizations_url": "https://api.github.com/users/htejun/orgs",
+      "repos_url": "https://api.github.com/users/htejun/repos",
+      "events_url": "https://api.github.com/users/htejun/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/htejun/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "cf9c8aaea0d47410df8708bec195889f3a85cd3c",
+        "url": "https://api.github.com/repos/neilbrown/linux/commits/cf9c8aaea0d47410df8708bec195889f3a85cd3c",
+        "html_url": "https://github.com/neilbrown/linux/commit/cf9c8aaea0d47410df8708bec195889f3a85cd3c"
+      }
+    ]
+  }
+]

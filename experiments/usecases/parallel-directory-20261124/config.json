@@ -1,0 +1,27 @@
+{
+  "research_question": "RQ2",
+  "todo": "23 W1",
+  "mode": "host-only upstream series and shared-protocol inventory; no build or execution",
+  "baseline": "v7.1.8",
+  "candidate": "v7.2-rc1",
+  "later": [
+    "v7.3",
+    "mainline 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc"
+  ],
+  "series": {
+    "repo": "neilbrown/linux",
+    "preparation": "e2b106f9e15bf8c8bed563598a58555589217ca3",
+    "head": "d92c3d7e9857cdb53fd59d527bd345d50e77335b",
+    "merge_base": "89a312991dc6e638a36adc43ccb91dbc25504c04"
+  },
+  "input_policy": "Cached Git history and public upstream API metadata/patches; no additional checkout, kernel source tree, image or base",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "runtime_switch_markers": [
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-inputs-restored.marker"
+  ]
+}

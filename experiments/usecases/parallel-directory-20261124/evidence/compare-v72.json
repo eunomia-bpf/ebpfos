@@ -1,0 +1,2422 @@
+{
+  "repository_full_name": "neilbrown/linux",
+  "base": "dc59e4fea9d83f03bad6bddf3fa2e52491777482",
+  "head": "d92c3d7e9857cdb53fd59d527bd345d50e77335b",
+  "status": "ahead",
+  "ahead_by": 19914,
+  "behind_by": 0,
+  "total_commits": 10000,
+  "too_large": null,
+  "base_commit": {
+    "sha": "dc59e4fea9d83f03bad6bddf3fa2e52491777482",
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/dc59e4fea9d83f03bad6bddf3fa2e52491777482",
+    "html_url": "https://github.com/neilbrown/linux/commit/dc59e4fea9d83f03bad6bddf3fa2e52491777482"
+  },
+  "merge_base_commit": {
+    "sha": "dc59e4fea9d83f03bad6bddf3fa2e52491777482",
+    "url": "https://api.github.com/repos/neilbrown/linux/commits/dc59e4fea9d83f03bad6bddf3fa2e52491777482",
+    "html_url": "https://github.com/neilbrown/linux/commit/dc59e4fea9d83f03bad6bddf3fa2e52491777482"
+  },
+  "files": [
+    {
+      "filename": ".clang-format",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": ".get_maintainer.ignore",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": ".mailmap",
+      "status": "modified",
+      "additions": 49,
+      "deletions": 9,
+      "changes": 58,
+      "previous_filename": null
+    },
+    {
+      "filename": "CREDITS",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 0,
+      "changes": 46,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/README",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/obsolete/sysfs-bus-usb",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/stable/configfs-nvmet",
+      "status": "added",
+      "additions": 352,
+      "deletions": 0,
+      "changes": 352,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/stable/sysfs-nvme",
+      "status": "added",
+      "additions": 453,
+      "deletions": 0,
+      "changes": 453,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/amdpmf-interface",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0,
+      "changes": 73,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/configfs-rdma_cm",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/configfs-thunderbolt_stream",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 0,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/configfs-usb-gadget-uac1_legacy",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/debugfs-cdns-pcie",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/debugfs-vfio",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 0,
+      "changes": 26,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/procfs-nfsd-reply_cache_stats",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0,
+      "changes": 38,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-block-zram",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-cxl",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 4,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-dax",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 0,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-iio",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 9,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-iio-adc-ad7192",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-iio-flow",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-iio-frequency",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-iio-frequency-adf4350",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 10,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-nvdimm",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-pci",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-pci-drivers-btintel_pcie",
+      "status": "added",
+      "additions": 15,
+      "deletions": 0,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-pci-drivers-xhci_hcd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-bus-usb",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-class-issei",
+      "status": "added",
+      "additions": 73,
+      "deletions": 0,
+      "changes": 73,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-class-power",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-class-power-bd71828",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-class-spi-master",
+      "status": "added",
+      "additions": 34,
+      "deletions": 0,
+      "changes": 34,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-devices-platform-stratix10-rsu",
+      "status": "modified",
+      "additions": 58,
+      "deletions": 0,
+      "changes": 58,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-driver-intel-xe-hwmon",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-driver-intel-xe-ras",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-driver-lenovo-yb9-kbdock",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-driver-uniwill-laptop",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 0,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-edac-memory-repair",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-firmware-gsmi",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-firmware-sev-vulnerabilities",
+      "status": "added",
+      "additions": 19,
+      "deletions": 0,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-fs-f2fs",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 0,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-kernel-mm-damon",
+      "status": "modified",
+      "additions": 155,
+      "deletions": 94,
+      "changes": 249,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-kernel-slab",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 6,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-nvme",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 13,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-platform-dfl-port",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/ABI/testing/sysfs-uevent",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/PCI/controller/index.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/PCI/controller/pci-controller-drivers.rst",
+      "status": "added",
+      "additions": 402,
+      "deletions": 0,
+      "changes": 402,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/RCU/Design/Expedited-Grace-Periods/Expedited-Grace-Periods.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/RCU/Design/Memory-Ordering/TreeRCU-gp.svg",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/RCU/Design/Memory-Ordering/TreeRCU-qs.svg",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/RCU/Design/Requirements/Requirements.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/RCU/rcu_dereference.rst",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/LSM/landlock.rst",
+      "status": "modified",
+      "additions": 105,
+      "deletions": 1,
+      "changes": 106,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/binfmt-misc.rst",
+      "status": "modified",
+      "additions": 243,
+      "deletions": 3,
+      "changes": 246,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/blockdev/zoned_loop.rst",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 7,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/blockdev/zram.rst",
+      "status": "modified",
+      "additions": 53,
+      "deletions": 21,
+      "changes": 74,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/bootconfig.rst",
+      "status": "modified",
+      "additions": 81,
+      "deletions": 0,
+      "changes": 81,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/cgroup-v1/cpusets.rst",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 27,
+      "changes": 44,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/cgroup-v1/memcg_test.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/cgroup-v1/rdma.rst",
+      "status": "modified",
+      "additions": 74,
+      "deletions": 0,
+      "changes": 74,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/cgroup-v2.rst",
+      "status": "modified",
+      "additions": 117,
+      "deletions": 34,
+      "changes": 151,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/device-mapper/dm-ima.rst",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/device-mapper/dm-inlinecrypt.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/device-mapper/dm-integrity.rst",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/ext4.rst",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 5,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/kernel-parameters.txt",
+      "status": "modified",
+      "additions": 132,
+      "deletions": 53,
+      "changes": 185,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/laptops/thinkpad-acpi.rst",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 0,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/laptops/uniwill-laptop.rst",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 0,
+      "changes": 27,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/media/bttv.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/media/em28xx-cardlist.rst",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/mm/damon/usage.rst",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 7,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/mm/pagemap.rst",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 7,
+      "changes": 21,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/mm/transhuge.rst",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/mm/userfaultfd.rst",
+      "status": "modified",
+      "additions": 263,
+      "deletions": 6,
+      "changes": 269,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/pm/amd-pstate.rst",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 22,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/pm/cpufreq.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/pm/intel_idle.rst",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 23,
+      "changes": 54,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/sysctl/crypto.rst",
+      "status": "modified",
+      "additions": 36,
+      "deletions": 0,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/sysctl/kernel.rst",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/sysctl/vm.rst",
+      "status": "modified",
+      "additions": 80,
+      "deletions": 3,
+      "changes": 83,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/admin-guide/thunderbolt.rst",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/arm64/cpu-feature-registers.rst",
+      "status": "modified",
+      "additions": 364,
+      "deletions": 229,
+      "changes": 593,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/arm64/cpu-hotplug.rst",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 12,
+      "changes": 28,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/arm64/mpam.rst",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 0,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/arm64/silicon-errata.rst",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/riscv/hwprobe.rst",
+      "status": "modified",
+      "additions": 127,
+      "deletions": 97,
+      "changes": 224,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/x86/amd-debugging.rst",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/x86/amd-memory-encryption.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/x86/amd_hsmp.rst",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 1,
+      "changes": 35,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/arch/x86/x86_64/fsgs.rst",
+      "status": "modified",
+      "additions": 97,
+      "deletions": 0,
+      "changes": 97,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/block/biovecs.rst",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/block/blk-mq.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/block/inline-encryption.rst",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 26,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/block/ublk.rst",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 7,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/bpf/bpf_devel_QA.rst",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/bpf/index.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/bpf/kfuncs.rst",
+      "status": "modified",
+      "additions": 90,
+      "deletions": 9,
+      "changes": 99,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/bpf/signing.rst",
+      "status": "added",
+      "additions": 497,
+      "deletions": 0,
+      "changes": 497,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/conf.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/SMP.rst",
+      "status": "added",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/dma-api.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/dma-attributes.rst",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 0,
+      "changes": 29,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/entry.rst",
+      "status": "modified",
+      "additions": 44,
+      "deletions": 16,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/errseq.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/index.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/list.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/maple_tree.rst",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 4,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/min_heap.rst",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 13,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/mm-api.rst",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/packing.rst",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/real-time/hardware.rst",
+      "status": "modified",
+      "additions": 104,
+      "deletions": 0,
+      "changes": 104,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/real-time/index.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/real-time/kernel-configuration.rst",
+      "status": "added",
+      "additions": 307,
+      "deletions": 0,
+      "changes": 307,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/swiotlb.rst",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/core-api/workqueue.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/architecture.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/libcrypto-auth-encryption.rst",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/libcrypto-blockcipher.rst",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/libcrypto-hash.rst",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 18,
+      "changes": 38,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/libcrypto-signature.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/libcrypto-unauth-encryption.rst",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0,
+      "changes": 49,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/libcrypto.rst",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/crypto/userspace-if.rst",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 3,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/dev-tools/container.rst",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/dev-tools/kmemleak.rst",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/dev-tools/kunit/faq.rst",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 19,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/dev-tools/kunit/style.rst",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/Makefile",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/airoha,en7581-chip-scu.yaml",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/altera.yaml",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/apple.yaml",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 0,
+      "changes": 37,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/apple/apple,pmgr.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/arm,juno-fpga-apb-regs.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/arm,vexpress-juno.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/arm,vexpress-scc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/firmware/linaro,optee-tz.yaml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/fsl.yaml",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 2,
+      "changes": 36,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/mediatek.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/omap/l4.txt",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 37,
+      "changes": 37,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/psci.yaml",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/qcom,coresight-ctcu.yaml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/qcom,coresight-tnoc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/qcom,coresight-tpdm.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/qcom-soc.yaml",
+      "status": "modified",
+      "additions": 58,
+      "deletions": 38,
+      "changes": 96,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/qcom.yaml",
+      "status": "modified",
+      "additions": 297,
+      "deletions": 250,
+      "changes": 547,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/rockchip.yaml",
+      "status": "modified",
+      "additions": 67,
+      "deletions": 0,
+      "changes": 67,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/rockchip/pmu.yaml",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 1,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/samsung/samsung-soc.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/sunxi.yaml",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/tegra.yaml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/ti/k3.yaml",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/xen.txt",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 62,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/arm/xen.yaml",
+      "status": "added",
+      "additions": 110,
+      "deletions": 0,
+      "changes": 110,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/ata/st,ahci.yaml",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 11,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/board/fsl,fpga-qixis.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/bus/fsl,spba-bus.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/bus/ti,da850-mstpri.txt",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 20,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/bus/ti,da850-mstpri.yaml",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0,
+      "changes": 37,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/bus/ti,omap-l4.yaml",
+      "status": "added",
+      "additions": 140,
+      "deletions": 0,
+      "changes": 140,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/cache/qcom,llcc.yaml",
+      "status": "modified",
+      "additions": 34,
+      "deletions": 29,
+      "changes": 63,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/amlogic,a9-aoclkc.yaml",
+      "status": "added",
+      "additions": 76,
+      "deletions": 0,
+      "changes": 76,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/amlogic,a9-peripherals-clkc.yaml",
+      "status": "added",
+      "additions": 164,
+      "deletions": 0,
+      "changes": 164,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/eswin,eic7700-hspcrg.yaml",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0,
+      "changes": 63,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/keystone-gate.txt",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 27,
+      "changes": 27,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/mediatek,mt8173-mfgtop.yaml",
+      "status": "added",
+      "additions": 70,
+      "deletions": 0,
+      "changes": 70,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/mediatek,pericfg.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,a53pll.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,dispcc-sm8x50.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-apq8064.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-apq8084.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-ipq6018.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-ipq8064.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-mdm9607.yaml",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 3,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-mdm9615.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-msm8660.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-msm8909.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-msm8916.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-msm8953.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-msm8974.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gcc-sdm660.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,glymur-evacc.yaml",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0,
+      "changes": 72,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,glymur-gcc.yaml",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,glymur-tcsr.yaml",
+      "status": "added",
+      "additions": 146,
+      "deletions": 0,
+      "changes": 146,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,gpucc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,hawi-gcc.yaml",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 3,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,ipq5018-gcc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,ipq9574-gcc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,ipq9574-nsscc.yaml",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,qca8k-nsscc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,qcm2290-dispcc.yaml",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,qcm2290-gpucc.yaml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,rpmcc.yaml",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 30,
+      "changes": 67,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml",
+      "status": "modified",
+      "additions": 35,
+      "deletions": 30,
+      "changes": 65,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sc7280-lpasscorecc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sc8280xp-lpasscc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,shikra-audiocorecc.yaml",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0,
+      "changes": 55,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,shikra-gcc.yaml",
+      "status": "added",
+      "additions": 70,
+      "deletions": 0,
+      "changes": 70,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sm6115-lpasscc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sm8350-videocc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sm8450-camcc.yaml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 7,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sm8450-gpucc.yaml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sm8450-videocc.yaml",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 8,
+      "changes": 17,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 15,
+      "changes": 34,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,videocc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/qcom,x1e80100-camcc.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/renesas,r8a78000-cpg.yaml",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0,
+      "changes": 55,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/renesas,rcar-usb2-clock-sel.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/renesas,rzv2h-cpg.yaml",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/renesas,versaclock7.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/rockchip,rv1106-cru.yaml",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,exynos5260-clock.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,exynos5410-clock.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,exynos5433-clock.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,exynos7-clock.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,exynos850-clock.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,exynosautov9-clock.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,exynosautov920-clock.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/samsung,s5pv210-clock.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/silabs,si544.yaml",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 3,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/st,stm32mp21-rcc.yaml",
+      "status": "modified",
+      "additions": 70,
+      "deletions": 70,
+      "changes": 140,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/st,stm32mp25-rcc.yaml",
+      "status": "modified",
+      "additions": 80,
+      "deletions": 80,
+      "changes": 160,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/ti,keystone,psc-clock.yaml",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/ti/apll.txt",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 43,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/ti/clockdomain.txt",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 25,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/ti/ti,apll-clock.yaml",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0,
+      "changes": 89,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/ti/ti,clockdomain.yaml",
+      "status": "added",
+      "additions": 44,
+      "deletions": 0,
+      "changes": 44,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/ti/ti,gate-clock.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/ultrarisc,dp1000-clk.yaml",
+      "status": "added",
+      "additions": 60,
+      "deletions": 0,
+      "changes": 60,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/xlnx,clocking-wizard.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/xlnx,versal-clk.yaml",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 72,
+      "changes": 93,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/clock/xlnx,zynqmp-clk.yaml",
+      "status": "added",
+      "additions": 68,
+      "deletions": 0,
+      "changes": 68,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 6,
+      "changes": 27,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/crypto/qcom,prng.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/crypto/qcom-qce.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/devfreq/event/samsung,exynos-ppmu.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/bridge/renesas,dsi.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/bridge/renesas,r9a08g046-lvds.yaml",
+      "status": "added",
+      "additions": 120,
+      "deletions": 0,
+      "changes": 120,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/fsl,ls1021a-dcu.yaml",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 0,
+      "changes": 22,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,cec.yaml",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 4,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/msm/dsi-controller-main.yaml",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 10,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/msm/gmu.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/msm/gpu.yaml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/msm/qcom,qcm2290-dpu.yaml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 7,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/anbernic,td4310.yaml",
+      "status": "added",
+      "additions": 66,
+      "deletions": 0,
+      "changes": 66,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/chipone,icna3512.yaml",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "changes": 79,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/himax,hx83121a.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/ilitek,ili7807s.yaml",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0,
+      "changes": 71,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/ilitek,ili9488.yaml",
+      "status": "added",
+      "additions": 63,
+      "deletions": 0,
+      "changes": 63,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/jadard,jd9365da-h3.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/novatek,nt36536.yaml",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0,
+      "changes": 91,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/panel-lvds.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/panel-simple.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/renesas,r63419.yaml",
+      "status": "added",
+      "additions": 98,
+      "deletions": 0,
+      "changes": 98,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/rocktech,jh057n00900.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/panel/samsung,atna33xc20.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 1,
+      "changes": 26,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/rockchip/rockchip,analogix-dp.yaml",
+      "status": "modified",
+      "additions": 45,
+      "deletions": 2,
+      "changes": 47,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/samsung/samsung,fimd.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/tegra/nvidia,tegra124-vic.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-host1x.yaml",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 1,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/ti/ti,am65x-dss.yaml",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/ti/ti,j721e-dss.yaml",
+      "status": "modified",
+      "additions": 49,
+      "deletions": 49,
+      "changes": 98,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/ti/ti,k2g-dss.yaml",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 21,
+      "changes": 42,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/display/verisilicon,dc.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dma/altr,msgdma.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dma/mediatek,uart-dma.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dma/xilinx/xlnx,axi-dma.yaml",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 4,
+      "changes": 13,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dpll/microchip,zl30731.yaml",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 6,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dsp/mediatek,mt8195-dsp.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dts-coding-style.rst",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 7,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/dvfs/performance-domain.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/firmware/arm,scmi.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/firmware/arm,scpi.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/firmware/qcom,scm.yaml",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/firmware/xilinx/xlnx,zynqmp-firmware.yaml",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 2,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpio/cdns,gpio.yaml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpio/fsl,mpc8323-qe-pario-bank.yaml",
+      "status": "added",
+      "additions": 84,
+      "deletions": 0,
+      "changes": 84,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpio/gpio-pca95xx.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpio/realtek,rtd1625-gpio.yaml",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0,
+      "changes": 71,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpio/rockchip,gpio-bank.yaml",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpio/st,nomadik-gpio.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpu/host1x/nvidia,tegra210-nvdec.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpu/host1x/nvidia,tegra210-nvenc.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpu/host1x/nvidia,tegra210-nvjpg.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpu/host1x/nvidia,tegra234-nvdec.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpu/img,powervr-rogue.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/gpu/img,powervr-sgx.yaml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/adi,adm1275.yaml",
+      "status": "modified",
+      "additions": 32,
+      "deletions": 11,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/adi,adt7470.yaml",
+      "status": "added",
+      "additions": 58,
+      "deletions": 0,
+      "changes": 58,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/amphenol,chipcap2.yaml",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/eswin,eic7700-pvt.yaml",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0,
+      "changes": 72,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/hpe,gxp-fan-ctrl.yaml",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 13,
+      "changes": 16,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/pmbus/adi,max20830.yaml",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 1,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/pmbus/adi,vt7505.yaml",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0,
+      "changes": 85,
+      "previous_filename": null
+    },
+    {
+      "filename": "Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "changes": 5,
+      "previous_filename": null
+    }
+  ]
+}
