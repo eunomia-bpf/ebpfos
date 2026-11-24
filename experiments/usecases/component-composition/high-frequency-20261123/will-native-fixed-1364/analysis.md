@@ -40,6 +40,15 @@ return0 and their complete final loss counters are zero. These are finite
 instrumented observations, not a proof that all possible executions are
 unmixed.
 
+Call-surface.csv also records all four prepared A/B Native/AOT objects.
+At outer instruction932 each has an external call relocation to
+splice_folio_into_pipe, which is undefined in that outer object and emitted
+as its separate entry object. Thus the retained object does not carry a
+defined inner body under that name. This is static call-surface evidence;
+the fixed trace's literal label alone does not identify a particular inner
+program ID or prove the final JIT call-target path. That runtime attribution
+limit remains separate from the observed task/version pairs.
+
 Standalone reader1371 reuses the shared parallel CPU-trace decoder and
 double-gzip export handling. It streams the explicit controller window and
 small probe streams in integer timestamp order. Existing144 host controls
