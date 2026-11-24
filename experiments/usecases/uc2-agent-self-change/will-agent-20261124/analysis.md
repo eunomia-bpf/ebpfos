@@ -238,3 +238,11 @@ does not admit this version under the assigned site requirement. It is
 refused and was never published; task delta, service p99 and integrity for
 candidate execution, and time to first kept gain, remain unmeasured. No
 checker exception, threshold or verifier rule was changed.
+
+The proposal adapter now uses the existing VFS overlay intake instead of
+passing the raw input filename as the translation unit's logical name. The
+same changed flat file and overlay mapping remain retained; the restored
+Kbuild prefix maps supply the same /ebpfos/source identity for the same file.
+This corrects input naming before compilation. It does not rename retained
+ELFs, assert original-site inheritance, or remove the original 1465 refusal.
+A fresh ordinary load and unchanged item 19 review are still required.

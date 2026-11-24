@@ -41,7 +41,16 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     changed=args.out/source.name
     write_if_changed(changed,original[:begin]+'\n'+replacement+original[end:])
-    entries=prepare(args.tree,recipe,[target],args.out/'component',source=changed,targets=[target])
+    # Compile the changed contents as the same logical source file. Existing
+    # Kbuild prefix maps then preserve its identity; the overlay and flat input
+    # retain which contents were actually proposed. This is not a debug rename
+    # of an already compiled object or an original-site inheritance verdict.
+    overlay=args.out/'source-overlay.json'
+    write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
+        name=str(source.resolve()),**{'external-contents':str(changed.resolve()),
+        'use-external-name':False})]),indent=2)+'\n')
+    entries=prepare(args.tree,recipe,[target],args.out/'component',source=source,
+        overlay=overlay,targets=[target])
     compiler=args.tree/'compiler'
     image=args.tree/'inputs/native.vmlinux'
     resolver=TargetBindings(image,census=compiler/'census-unit',ids=compiler/'koperation-ids')
@@ -49,7 +58,8 @@ def main():
     bind(entries,resolver,bound,codegen=compiler/'bpf-codegen',bind_pools=True)
     entries=json.loads((bound/'entries.json').read_text())
     package(entries,args.out/'package')
-    record.update(package=str(args.out/'package'),entries=entries)
+    record.update(package=str(args.out/'package'),changed_source=str(changed),
+        overlay=str(overlay),entries=entries)
     (args.out/'preparation.json').write_text(json.dumps(record,indent=2)+'\n')
     print(json.dumps(dict(record,entries=len(entries))))
 
