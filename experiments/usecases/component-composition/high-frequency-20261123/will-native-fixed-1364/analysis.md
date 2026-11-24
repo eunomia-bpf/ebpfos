@@ -49,6 +49,13 @@ the fixed trace's literal label alone does not identify a particular inner
 program ID or prove the final JIT call-target path. That runtime attribution
 limit remains separate from the observed task/version pairs.
 
+Registered-counters.csv and the retained112 counter snapshots record0
+registered BPF invocations for IDs9/16/17/21. This image's direct entry calls
+can bypass those ordinary counters, as the shared recorder already states.
+Those zeros neither establish unused code nor supply per-program runtime
+attribution. The operation denominator comes from the emitted literal
+entry/return records, with the call-target attribution limit above retained.
+
 Standalone reader1371 reuses the shared parallel CPU-trace decoder and
 double-gzip export handling. It streams the explicit controller window and
 small probe streams in integer timestamp order. Existing144 host controls
