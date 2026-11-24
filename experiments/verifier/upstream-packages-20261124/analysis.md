@@ -231,3 +231,13 @@ scheduled here. AOT1331 is still running and retains its separate population.
 Data-only1385 prepares106 verified/736 trusted requests; actual ext4 mixed-tier
 replacement1386 is running with original workload and held references.
 Its actual execution-tier and full outcome are pending.
+
+## Actual ext4 verified-tier result
+
+[ext4-native-tiered-1386/analysis.md](ext4-native-tiered-1386/analysis.md)
+now confirms106 verified/736 trusted in both loader and kernel,normal/trusted
+flags1024/3072,800 entries and36 tables published/restored with0 errors,
+23 successful builds and application checks0. All842 fresh holder references
+match;100 complete post-loader callbacks include9 writer-time correlations.
+This closes the requested Native ext4 actual mixed-tier publication step;
+AOT unknown-only census remains separate and incomplete proofs stay open.

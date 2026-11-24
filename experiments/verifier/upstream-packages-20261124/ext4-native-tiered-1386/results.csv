@@ -1,0 +1,2 @@
+job,returncode,verified,trusted,tier_mismatches,entries_published,entries_restored,tables_published,tables_restored,pub_errors,restore_errors,segments,updates,successful_builds,pg_check_rc,held_programs,known_held_sites,callback_triples,write_correlated,CC,LD,AR
+1386,0,106,736,0,800,800,36,36,0,0,11,10,23,0,842,284,100,9,0,0,0

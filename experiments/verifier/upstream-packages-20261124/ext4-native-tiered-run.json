@@ -56,9 +56,10 @@
   "component_frontends": 0,
   "prepare_job": "1385",
   "settings": "Frozen2GiB/4vCPU/11x30s/10updates; same data disks, whole-version held references and callback witness. Concurrent census: functional evidence, no isolated performance claim.",
-  "result": "submitted after dry-run0 and generated-shell0; actual tiers, publication, restoration and workload pending",
+  "result": "actual106verified736trusted,all842kernel tiers match,800entries36tables publication/restoration0errors,23successfulbuilds,allappchecks0;noisolatedperformanceclaim",
   "dry_run_returncode": 0,
   "generated_shell_returncode": 0,
   "job": "1386",
-  "receipt": "/workspaces/store/queue/job-1386/trials/1795532769083103207/receipt.json"
+  "receipt": "/workspaces/store/queue/job-1386/trials/1795532769083103207/receipt.json",
+  "returncode": 0
 }
