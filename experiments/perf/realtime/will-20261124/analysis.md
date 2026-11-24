@@ -99,3 +99,10 @@ The existing Native FD-liveness control now exercises this exec wrapper;
 its new queued result and actual Native/AOT ROS2 qualification are required.
 The holder JSON records program IDs,JIT/memlock bytes and its separate RSS;
 these are partial charged fields,not total physical memory.
+
+Native1534 exercises the new exec wrapper on the frozen map_create control:
+return0; original loader and workload child both exited; the independent
+holder still owns its sole program FD,confirmed by fdinfo and bpftool.
+Program JIT9,042B,memlock8,192B,holder RSS15,994,880B. This is one real
+Native load-only control,not sched/time package admission or a callback
+regression result. Full receipts and guest captures remain in holder-exec-1534.

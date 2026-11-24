@@ -1,0 +1,16 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ4"
+  ],
+  "code_commit": "1b793be70d",
+  "job": 1534,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-loop-holder-exec-control",
+  "guest_config": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-loop-holder-exec-control/guest.json",
+  "scope": "Actual Native load-only original map_create program; no text replacement, no ROS2 or callback dispatch claim",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
