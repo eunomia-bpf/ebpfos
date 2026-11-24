@@ -1,0 +1,98 @@
+# Path lookup as an eBPFOS policy component (todo item 23, system-call bullet)
+
+Question: can a namei_ext path-view policy, which needed new hooks in a
+modified kernel, be written instead as a new eBPFOS version of the
+unmodified path-lookup function itself, produced by the existing component
+producer, checked by item 19, and published to one scope?
+
+Frozen inputs: kernel c6426300d8, the restored Native and images on will,
+the existing producer and item 19 checker. Nothing was rebuilt except one
+component version through the producer.
+
+## 1. Policy chosen from namei_ext
+
+namei_ext (commits 4918f88536..623fcce634) added a `cgroup/namei_ext` hook
+to lookup and readdir. Its policies return PASS, HIDE, REDIRECT or
+SELECT_TARGET. `select_portal` and the `ws` branch of
+`agent_workspace_view` need registered lower objects (target ids) supplied
+through the hook context; the unmodified kernel has no such registry. The
+HIDE branch of `agent_workspace_view.bpf.c` needs none: a lookup of the
+whiteout name `deleted.txt` in the agent's cgroup returns ENOENT, while other
+cgroups see the file. This is W2 Agent Workspaces, namei_ext's headline
+workload (AgentFS/BranchFS/YoloFS whiteouts).
+
+Where it lives in fs/namei.c of v7.1.8: every name component of a path walk
+goes through `walk_component` (inlined into `link_path_walk`), and the last
+component of openat through `open_last_lookups` -> `lookup_fast_for_open`
+(inlined into `path_openat`). Both call `lookup_fast` (line 1838) first, for
+cached and uncached names, in RCU and ref walk, before `lookup_slow`.
+`lookup_fast` is its own component in the image (object-0_13173.o), as are
+`__lookup_slow`, `link_path_walk` and `path_openat`. One version of
+`lookup_fast` therefore covers stat/open/access/exec and intermediate
+directories. Its first statement tests `nd->last` (length 11, then bytes)
+and returns ERR_PTR(-ENOENT). `may_lookup` in `link_path_walk` has already
+run, and -ENOENT in RCU mode is an existing outcome (negative dentries)
+released by `terminate_walk`. The rest of the body is the original.
+Outside this one component: readdir listing (namei_ext also hid readdir
+entries; that is `iterate_dir`/filldir), `lookup_one_qstr_excl` used by
+unlink/mkdir/rename, and O_CREAT|O_EXCL, which skips `lookup_fast`.
+Source: `lookup_fast.c`.
+
+## 2. How a single component version is produced and checked here
+
+From USECASE's case 2 (uc2-agent-self-change/will-agent-20261124):
+`prepare.py` splices one C definition into the original translation unit
+through a clang VFS overlay, compiles it with the unit's own Kbuild recipe,
+extracts the function, binds its calls to image koperations and packages it
+(`package/files.json`). Item 19 is the standalone report-only checker
+`verifier.tools.componentizer.effects.sites`: `inspect` reads the ELF on the
+host; `replay` normal-loads original and candidate in a guest (verify-only,
+log level 15, 6 GiB, 4 vCPU); `review` compares candidate sites with the
+original's. Scoped execution uses `uc1-specialized/application_cases.py
+--switch-package P --switch-application build --scope-from-start`: the
+package is published to the build cgroup while nginx, Redis and PostgreSQL
+run in their own cgroups with the original, and it is withdrawn during the
+run (before/after-withdraw byte checks). Our `prepare.py` is USECASE's
+adapter with the repository-root depth and defaults changed to
+lookup_fast / fs/namei.c / fs/.namei.o.cmd.
+
+## 3. The version, its producer job and item 19
+
+Producer job 1535 (heavy, trial 1795562737809801901) returned 0 in 13 s:
+one component, program `lookup_fast`, tier auto, at
+`raw/namei-lookup_fast-hide-20261124/package` beneath the edit-loop-native
+tree. No kernel, Native or image was built. Receipt, preparation record,
+frontend proposal and codegen log: `producer-1535/`.
+
+The emitted eBPF begins with the policy as written: instruction 3 compares
+`nd->last.len` with 11, instructions 5-27 compare the 11 name bytes, and a
+match sets -2 (ENOENT) and returns; any other length falls through after
+3 loads and one branch. Host item 19 `inspect` (`item19-host/`):
+
+| Object | Bytes | eBPF insns | Writes | Unknown |
+|---|---|---|---|---|
+| image original lookup_fast (object-0_13173.o) | 680 | 85 | 0 | 2 |
+| producer's own compile of the unmodified source | 3,496 | 437 | 48 | 26 |
+| hide version | 3,704 | 463 | 48 | 26 |
+
+The policy adds 26 instructions to what the same producer emits for the
+unmodified source. The 380-instruction gap to the image original is the
+producer's, not the policy's: in the image, `lookup_fast` calls the
+`try_to_unlazy` and `try_to_unlazy_next` components; the frontend output
+of the changed unit still calls them (`component/source.bc`), but after
+single-function extraction the producer's stage passes inline them
+(load.bc calls `__legitimize_mnt`, `lockref_get_not_dead`, ...).
+
+Item 19 guest replay job 1537 (kvm, trial 1795563110576287358) returned 0
+(`site-review-1537/`): the image original normal-loads `verified`
+(105 insns processed) and is accepted by reflexive inheritance. The hide
+version is `rejected` by the normal verifier, load_error -22, at instruction
+49: `value -103079215104 makes ptr_or_null_ pointer be out of bounds`, in
+the inlined `legitimize_links` loop over `nd->stack[nd->depth-1]`
+(namei.c:823-826). The name-byte reads at 4-27 were accepted on that path.
+The unchanged `review` then reports status rejected: the normal rejection
+plus 8 new_shared_write sites (writes to nd->depth, nd->path.dentry/mnt,
+nd->flags, nd->seq, nd->next_seq from inlined `drop_links`/
+`try_to_unlazy[_next]`, delayed_call.h:28 and namei.c:943), and 232 pending
+correspondences. All 8 writes are in inlined callee code; the policy itself
+only reads `nd->last`. The version is not admitted to the verified tier.
