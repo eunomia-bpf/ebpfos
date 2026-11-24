@@ -141,6 +141,14 @@ def integrate_remote(root, revision='origin/main'):
         dirty = _git(root, 'diff-files', '--no-renames', '--name-only', '-z',
                      '--ignore-submodules=all', index=temporary).split(b'\0')
         dirty = [path.decode() for path in dirty if path]
+        # A concurrent publisher may have committed a path that is still
+        # untracked here. Preserve its local bytes in the working draft so
+        # Git can merge identical additions or report a real add/add conflict.
+        incoming = set(_git(root, 'diff-tree', '--no-commit-id', '--name-only',
+                            '-r', '-z', head, commit).split(b'\0'))
+        untracked = _git(root, 'ls-files', '--others', '--exclude-standard',
+                         '-z').split(b'\0')
+        dirty.extend(path.decode() for path in untracked if path and path in incoming)
         if dirty:
             _git(root, 'add', '--', *dirty, index=temporary)
         working = _git(root, 'write-tree', index=temporary).decode().strip()

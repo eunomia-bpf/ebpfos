@@ -58,6 +58,36 @@ class OwnedRowTests(unittest.TestCase):
     self.assertFalse((root/'.git/index.lock').exists())
     pinned=incoming_child
 
+   # Incoming additions can already exist as another publisher's untracked
+   # file. Adopt identical bytes without rewriting them; preserve a distinct
+   # local draft and both tracked draft layers on Git's add/add refusal.
+   unrelated=root/'still-untracked';unrelated.write_text('unrelated draft\n')
+   for name,local,incoming in [('concurrent-input',b'incoming source\n',b'incoming source\n'),
+                               ('draft-input',b'local unfinished\n',b'remote source\n')]:
+    candidate=root/name;candidate.write_bytes(local);before=candidate.stat()
+    parent=git(root,'rev-parse','HEAD');index=(root/'.git/index').read_bytes()
+    entries=git(root,'ls-tree','HEAD').splitlines()
+    blob=git(root,'hash-object','-w','--stdin',data=incoming)
+    entries.append(b'100644 blob '+blob+b'\t'+name.encode())
+    tree=git(root,'mktree',data=b'\n'.join(entries)+b'\n')
+    remote=git(root,'commit-tree',tree.decode(),'-p',parent.decode(),'-m','incoming addition')
+    if local==incoming:
+     integrate_remote(root,remote.decode())
+     self.assertEqual(git(root,'rev-parse','HEAD'),remote)
+     self.assertEqual(git(root,'show',':'+name),incoming.strip())
+    else:
+     with self.assertRaises(RuntimeError):integrate_remote(root,remote.decode())
+     self.assertEqual(git(root,'rev-parse','HEAD'),parent)
+     self.assertEqual((root/'.git/index').read_bytes(),index)
+    self.assertEqual(candidate.read_bytes(),local)
+    self.assertEqual((candidate.stat().st_ino,candidate.stat().st_mtime_ns),
+                     (before.st_ino,before.st_mtime_ns))
+    self.assertEqual(git(root,'show',':foreign'),b'staged')
+    self.assertEqual((root/'foreign').read_text(),'working')
+    self.assertEqual(unrelated.read_text(),'unrelated draft\n')
+    self.assertEqual(git(root,'ls-files','--','still-untracked'),b'')
+    self.assertFalse((root/'.git/index.lock').exists())
+
    # Publication commits actual current rows despite a stale queued snapshot,
    # preserving unrelated staged and working edits through real Git.
    import publication

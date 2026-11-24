@@ -9,6 +9,15 @@ files change; real conflicts still leave HEAD, index and drafts untouched.
 Existing host controls and the same controls with real Git in KVM pass. The
 actual role-table conflict still needed an explicit resolution retaining
 incoming roles and pending removals; the helper does not guess that intent.
+
+On November24 an incoming gVisor source path was already present as another
+worker's untracked file. Both rebase and the integration helper stopped at
+the collision. The existing helper now includes only incoming-path untracked
+collisions in its private working draft. Git adopts identical additions
+without rewriting the file; distinct add/add drafts keep Git's conflict
+result and leave HEAD, the shared index and local files untouched. Unrelated
+untracked paths remain outside the snapshot. The existing real-Git control
+covers these additions alongside preserved staged and unstaged tracked edits.
 TEST subsequently found an older negative publication test still expecting
 non-conflicting dirty divergence to refuse. The existing case now checks
 successful integration, both retained histories, uncommitted draft layers and

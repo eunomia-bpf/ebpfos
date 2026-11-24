@@ -2256,7 +2256,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Commit explicit evidence paths and owned table rows without foreign hunks. | [owned_rows.py](../tools/eval/whole_image/owned_rows.py) |
 | Refresh named deltas and emitted closure using existing P9 artifacts only. | [prefix_refresh.py](../tools/eval/whole_image/prefix_refresh.py) |
 | Derive cause-first clusters and matched closure movement from frozen snapshots. | [prefix_report.py](../tools/eval/whole_image/prefix_report.py) |
-| One durable WK publication phase across all background publishers. | [publication.py](../tools/eval/whole_image/publication.py) |
+| One durable WK publication phase across all background publishers; upstream integration preserves tracked draft layers and incoming-path untracked additions through Git's normal merge. | [publication.py](../tools/eval/whole_image/publication.py) |
 | Publish an explicit verified WK selection through the shared Git workflow. | [publish_step.py](../tools/eval/whole_image/publish_step.py) |
 | Reuse source-graph closures across mutually recursive functions. | [reachability.py](../tools/eval/whole_image/reachability.py) |
 | Report saved closure claims and LLVM metadata disagreements without an admission verdict. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
