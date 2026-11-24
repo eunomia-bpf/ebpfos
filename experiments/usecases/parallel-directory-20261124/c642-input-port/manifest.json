@@ -1,0 +1,13 @@
+{
+  "patch": "fop-flags.patch",
+  "files": {
+    "include/linux/fs.h": "fs.h"
+  },
+  "reason": "The branch relocates the unchanged unsigned int __bitwise typedef from fs.h to types.h. The frozen v7.1.8/c642 types.h lacks the moved declaration; retain its exact baseline typedef in the candidate fs.h only.",
+  "declaration": "typedef unsigned int __bitwise fop_flags_t;",
+  "baseline_reference": "v7.1.8:include/linux/fs.h:1924; c6426300d8:include/linux/fs.h:1931",
+  "branch_reference": "neilbrown/linux@d92c3d7e9857:include/linux/types.h:156",
+  "source": "https://lists.openwall.net/linux-ext4/2026/06/16/23",
+  "changes_kernel": false,
+  "changes_image": false
+}

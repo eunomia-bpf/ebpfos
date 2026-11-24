@@ -17,6 +17,37 @@ from runtime.link.source_projection import project_files
 from tools.aot.outputs import write_if_changed
 
 
+def write_source_overlay(tree,sources,folder):
+    overlay=folder/'source-overlay.json'
+    write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
+        name=str(tree/'kernel'/path),**{'external-contents':str(Path(source).resolve()),
+            'use-external-name':False})for path,source in sorted(sources.items())]),indent=2)+'\n')
+    return overlay
+
+
+def adapt_source_projection(tree,projection,manifest,out,*,dry_run=False):
+    """Apply a retained component-input port while preserving other providers."""
+    original=json.loads(projection.read_text());port=json.loads(manifest.read_text())
+    stage=out/projection.parent.name
+    result=dict(source_projection=str(projection),input_port=str(manifest),
+        changed_paths=list(port['files']),image_build=False,guest=False)
+    if dry_run:return result
+    stage.mkdir(parents=True,exist_ok=True)
+    inputs={name:Path(original['source_inputs'][path])for path,name in port['files'].items()}
+    patch=manifest.parent/port['patch']
+    applied=project_files(inputs,patch,stage/'input-port',directions=('forward',))
+    sources=dict(original['source_inputs'])
+    if applied['status']=='projected':
+        sources.update({path:str((stage/'input-port/new'/name).resolve())for path,name in port['files'].items()})
+    overlay=write_source_overlay(tree,sources,stage)
+    record=dict(original,source_inputs=sources,overlay=str(overlay.resolve()),
+        input_port=str(manifest),input_port_result=applied)
+    write_if_changed(stage/'projection.json',json.dumps(record,indent=2)+'\n')
+    result.update(status=applied['status'],projection=str(stage/'projection.json'))
+    write_if_changed(out/'summary.json',json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def source_snapshot(tree,plan,out,repository,reference,*,jobs=8,dry_run=False):
     """Read only the series' changed C/header files as flat proposal inputs.
 
@@ -50,10 +81,7 @@ def source_snapshot(tree,plan,out,repository,reference,*,jobs=8,dry_run=False):
         return dict(path=path,url=url,status='read',source=str(target.resolve()),bytes=len(body))
     with thread_map(one,list(enumerate(paths)),jobs=jobs)as mapped:records=list(mapped)
     sources={r['path']:r['source']for r in records if r['status']=='read'}
-    overlay=stage/'source-overlay.json'
-    write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
-        name=str(tree/'kernel'/path),**{'external-contents':source,'use-external-name':False})
-        for path,source in sources.items()]),indent=2)+'\n')
+    overlay=write_source_overlay(tree,sources,stage)
     record=dict(commit=reference,source_inputs=sources,overlay=str(overlay.resolve()),
         source_head=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'rev-parse','HEAD'],text=True).strip(),
         candidate_is_complete_prefix=False,unresolved_runtime_stages=[],
@@ -113,10 +141,7 @@ def project_stream(tree,plan,out,*,dry_run=False):
             record['candidate_is_complete_prefix']=result['status']=='projected'and not gaps
             record['reason']='Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.'
         record.update(applied_runtime_stages=list(applied),unresolved_runtime_stages=list(gaps))
-        overlay=folder/'source-overlay.json'
-        write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
-            name=str(tree/'kernel'/path),**{'external-contents':str(Path(source).resolve()),
-                                          'use-external-name':False})for path,source in sorted(current.items())]),indent=2)+'\n')
+        overlay=write_source_overlay(tree,current,folder)
         record.update(source_inputs=dict(current),overlay=str(overlay))
         write_if_changed(folder/'projection.json',json.dumps(record,indent=2)+'\n');records.append(record)
     write_if_changed(out/'projections.json',json.dumps(records,indent=2)+'\n')
@@ -143,7 +168,13 @@ def main():
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--snapshot-ref',help='retain exact changed-file branch text instead of applying a partial patch prefix')
     parser.add_argument('--snapshot-repository',help='public GitHub repository for the pinned source snapshot')
+    parser.add_argument('--adapt-projection',type=Path,help='retained source projection to port through an input-only patch')
+    parser.add_argument('--input-port',type=Path,help='JSON manifest of flat input names and the retained patch')
     args=parser.parse_args()
+    if args.adapt_projection:
+        print(json.dumps(adapt_source_projection(args.tree.resolve(),args.adapt_projection.resolve(),
+            args.input_port.resolve(),args.out.resolve(),dry_run=args.dry_run)))
+        return
     if args.snapshot_ref:
         print(json.dumps(source_snapshot(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),
             args.snapshot_repository,args.snapshot_ref,jobs=args.jobs,dry_run=args.dry_run)))

@@ -1,0 +1,5 @@
+
+struct offset_ctx;
+
+typedef unsigned int __bitwise fop_flags_t;
+
