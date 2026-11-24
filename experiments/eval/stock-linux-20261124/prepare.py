@@ -3,10 +3,60 @@ import argparse
 import csv
 import io
 import json
+from importlib import import_module
 from pathlib import Path
 import subprocess
+import sys
 import tarfile
 from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+
+def workload_plan(args, config):
+    """Reuse the retained co-run workload and its ordinary guest observer."""
+    case = import_module('experiments.usecases.uc1-specialized.application_cases')
+    parsed = case.argument_parser().parse_args([
+        '--tree', str(args.tree), '--applications', str(args.applications),
+        '--run', args.run, '--image', 'native', '--build-workload', 'libbpf',
+        '--build-data-disk', str(args.build_data_disk), 'switch-prepare'])
+    prepared = case.switch_workload(parsed, execute=False)
+    files, script, out = prepared['files'], prepared['script'], prepared['out']
+    files['stock-overlay.ko'] = args.overlay_module
+    files['stock.config'] = args.stock_config
+    script = ('/bin/busybox insmod /stock-overlay.ko > /output/stock-overlay.stdout '
+              '2> /output/stock-overlay.stderr\n'
+              'echo $? > /output/stock-overlay.rc\n'
+              '/bin/busybox cat /proc/modules > /output/stock-modules\n'
+              '/bin/busybox cat /proc/cmdline > /output/stock-cmdline\n'+script)
+    subprocess.run(['sh', '-n'], input=script, text=True, check=True)
+    (out/'stock-launch.sh').write_text(script)
+    plan = dict(research_question='RQ6', archive=config,
+                boot_storage=str(args.tree/'inputs/native.bzImage'),
+                boot_identity='Ubuntu mainline7.1.8-070108-generic; native is the storage slot name',
+                settings=dict(host_cpus=[0,1,2,3], threads=4, guest_memory_mib=2048,
+                              warmup_seconds=5, service_seconds=30, redis_requests=1000000),
+                workload=prepared['manifest'],
+                files={name:str(path) for name,path in files.items()},
+                missing_inputs=[str(path) for path in files.values() if not path.is_file()],
+                limits='Preparation only; replace the single active base via archive restore before this guest. '
+                       'The common runner requested-rung/config metadata describes its legacy tree; '
+                       'this stock identity, stock.config, uname, cmdline and boot path identify this arm.')
+    (out/'stock-plan.json').write_text(json.dumps(plan, indent=2)+'\n')
+    if args.run_guest:
+        from experiments.perf.attribution.compilation import disk_args
+        from experiments.perf.realtime.run import execute
+        execute(args.tree, out/'execution', 'native',
+                dict(host_cpus=[0,1,2,3], threads=4, guest_memory_mib=2048,
+                     extra_qemu_args=disk_args(args.build_data_disk)),
+                30, files, script, timeout_seconds=600)
+        # The common co-run reader consumes out/run. Preserve the actual
+        # execution layout explicitly; it is never a replacement receipt.
+        print(json.dumps(dict(execution=str(out/'execution'), plan=str(out/'stock-plan.json'))))
+    else:
+        print(json.dumps(dict(plan=str(out/'stock-plan.json'),
+                              missing_inputs=plan['missing_inputs'], image_build=False, guest=False)))
 
 
 def read_url(url):
@@ -34,11 +84,23 @@ def main():
     parser.add_argument('--stock-config', type=Path,
                         help='reuse the retained text configuration after Native restoration')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--guest-plan', action='store_true')
+    parser.add_argument('--run-guest', action='store_true')
+    parser.add_argument('--tree', type=Path, default=Path('/workspaces/store/trees/edit-loop-native'))
+    parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
+    parser.add_argument('--build-data-disk', type=Path,
+        default=Path('/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4'))
+    parser.add_argument('--overlay-module', type=Path,
+        default=Path('/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko'))
+    parser.add_argument('--run', default='20261124-will-stock-linux-plan')
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     if args.dry_run:
         print(json.dumps(dict(config=config, image_build=False, guest=False,
                               binary_retained=False, source_tree_created=False)))
+        return
+    if args.guest_plan or args.run_guest:
+        workload_plan(args, config)
         return
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -82,7 +144,10 @@ def main():
                    native_config=dict(path=str(args.native_config.resolve()),
                                       bytes=stat.st_size, mtime_ns=stat.st_mtime_ns),
                    native_options=len(before), stock_options=len(after),
-                   different_options=len(rows), locations=locations,
+                   different_options=len(rows),
+                   different_recorded_values=sum(row['native']!='absent' and row['stock']!='absent' for row in rows),
+                   absent_from_one_config=sum(row['native']=='absent' or row['stock']=='absent' for row in rows),
+                   locations=locations,
                    package_members=package_members, CC=0, LD=0, AR=0,
                    guest=0, binary_retained=False,
                    limits='Configuration text only; no boot/config equivalence or performance result')
