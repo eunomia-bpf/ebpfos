@@ -1,0 +1,45 @@
+{
+  "commands": [
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-native-tuned-pair1-stock16/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/0"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-real-q2-native-scale/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/1"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-native-sync-only-candidate-v2/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/2"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-native-policy-admission-original/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/3"
+    ]
+  ],
+  "scope": "closed November14 launch inputs only; lossless retention, no raw deleted"
+}
