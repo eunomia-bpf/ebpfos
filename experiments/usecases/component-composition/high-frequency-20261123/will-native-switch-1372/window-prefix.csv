@@ -1,0 +1,10 @@
+event,time_ns,pid,version,selection,cycle,rc,task,object,cpu,capture_line,source
+outer_enter,56266054000,115,1,,,,ffff88810469adc0,ffff8881002d5600,1,159629,witness.cpu1.trace.gz.gz
+window_begin,56266696000,2192,,,,,,,1,159658,witness.cpu1.trace.gz.gz
+transition_begin,56266719000,2192,,2,0,,,,1,159659,witness.cpu1.trace.gz.gz
+transition_end,56269876000,2192,,2,0,0,,,1,159720,witness.cpu1.trace.gz.gz
+inner_enter,56270213000,115,1,,,,ffff88810469adc0,ffff8881002d5600,1,159730,witness.cpu1.trace.gz.gz
+outer_exit,56270215000,115,1,,,,ffff88810469adc0,ffff8881002d5600,1,159732,witness.cpu1.trace.gz.gz
+outer_enter,56271245000,115,2,,,,ffff88810469adc0,ffff8881002d5600,1,159751,witness.cpu1.trace.gz.gz
+inner_enter,56271247000,115,2,,,,ffff88810469adc0,ffff8881002d5600,1,159753,witness.cpu1.trace.gz.gz
+outer_exit,56271250000,115,2,,,,ffff88810469adc0,ffff8881002d5600,1,159755,witness.cpu1.trace.gz.gz

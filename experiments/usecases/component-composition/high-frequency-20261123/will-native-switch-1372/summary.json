@@ -1,0 +1,118 @@
+{
+  "report_only": true,
+  "counts": {
+    "cancelled_selected_work": 31568,
+    "replaced_pending_work": 3147253,
+    "entry_events": 1633499,
+    "other_scope_entries": 0,
+    "unknown_scope_entries": 0,
+    "orphan_inner_enter": 1,
+    "orphan_outer_exit": 1,
+    "unfinished_operations": 0,
+    "unfinished_transitions": 0,
+    "unfinished_work": 507,
+    "unfinished_selected_work": 96,
+    "closed_operations": 816749,
+    "paired_selected_operations": 816749,
+    "mixed_selected_operations": 0,
+    "closed_without_inner": 0,
+    "transitions": 4000,
+    "successful_transitions": 4000,
+    "failed_transitions": 0,
+    "operations_spanning_transition": 288,
+    "deferred_completed_after_switch": 5807,
+    "operation_owned_deferred_after_switch": 179,
+    "completed_origin_work": 164611
+  },
+  "coverage": "open",
+  "open_reasons": [
+    "unfinished_selected_work:96",
+    "orphan_outer_exit:1"
+  ],
+  "control_latency": {
+    "1": {
+      "count": 2000,
+      "status": "observed",
+      "min_ns": 26000,
+      "median_ns": 232000.0,
+      "p95_ns": 1659000,
+      "p99_ns": 3068000,
+      "max_ns": 17343000
+    },
+    "2": {
+      "count": 2000,
+      "status": "observed",
+      "min_ns": 23000,
+      "median_ns": 233000.0,
+      "p95_ns": 1748000,
+      "p99_ns": 3157000,
+      "max_ns": 10560000
+    }
+  },
+  "overlapping_probe_completion_gap": {
+    "selected": {
+      "count": 4000,
+      "status": "observed",
+      "min_ns": 1069043,
+      "median_ns": 1825658.0,
+      "p95_ns": 5322931,
+      "p99_ns": 145276193,
+      "max_ns": 807788398
+    },
+    "peer": {
+      "count": 4000,
+      "status": "observed",
+      "min_ns": 1055452,
+      "median_ns": 1810223.0,
+      "p95_ns": 4938803,
+      "p99_ns": 6783632,
+      "max_ns": 782679963
+    }
+  },
+  "quiescent_pause": {
+    "status": "open",
+    "reason": "policy syscall duration and probe gaps do not measure an all-CPU quiescent interval"
+  },
+  "deferred_version_inheritance": {
+    "status": "open",
+    "reason": "work completion timing alone does not record the callback composition decision"
+  },
+  "boundary": "finite instrumented observations; zero observed mixtures requires its denominator and retained capture-loss record",
+  "window_policy": "explicit controller window for streamed per-CPU capture",
+  "capture_loss": {
+    "status": "observed",
+    "complete_cpus": true,
+    "lost_counter_sum": 0,
+    "observations": [
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 0,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-native-switch-r2/run/trace-stats/after/per_cpu/cpu0/stats.gz"
+      },
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 1,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-native-switch-r2/run/trace-stats/after/per_cpu/cpu1/stats.gz"
+      },
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 2,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-native-switch-r2/run/trace-stats/after/per_cpu/cpu2/stats.gz"
+      },
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 3,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-native-switch-r2/run/trace-stats/after/per_cpu/cpu3/stats.gz"
+      }
+    ],
+    "reason": "complete zero-loss per-CPU snapshots"
+  }
+}

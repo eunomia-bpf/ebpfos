@@ -1,0 +1,17 @@
+{
+  "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-native-switch-r2/run-output.tar.gz",
+  "source_bytes": 122222779,
+  "parts": [
+    {
+      "file": "run-output.tar.gz.part-00",
+      "bytes": 67108864
+    },
+    {
+      "file": "run-output.tar.gz.part-01",
+      "bytes": 55113915
+    }
+  ],
+  "restore": "Concatenate listed parts in order to recover the unchanged gzip archive.",
+  "serial_raw_retained": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-native-switch-r2/run-serial.log.gz",
+  "serial_bytes": 123431379
+}
