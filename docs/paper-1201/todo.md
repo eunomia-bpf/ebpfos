@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY Native1303首boot结果（item1/item14，RQ2/RQ4/RQ5）：真实rc0、842trusted/0verified，800entry/36tables发布恢复全0错误，11段/10updates；独立holder在回滚库存仍持有842程序，284已审stored sites的held-reference子义务全部discharged，完整692IR/实际物理退休/更多boots仍open。post-loader实际私有rsv callback配对100 queue/start/end，8与保留inode写入PID/时间对应，不能把100 trigger writes视作100指定inode回调；ctor及release probes EINVAL仍无直接指针/last-free join，trace loss0/0/0。独立checker支持现有内核program/PID持有证据（非startup FD号新鲜声明），host144控制及global无cgroupfs采集fixture通过。JIT24,425,202、program memlock14,872,576、1241 maps memlock6,415,880、holder启动RSS15,126,528B分列。raw/逐事件CSV在callback-release-20261124/will-20261124/native-held-1303；AOT1306实际运行中，镜像CC/LD/AR0/0/0，无论文改动。
+
     VERIFY11:03按10:58选择恢复指令（RQ2/RQ4）：1305实际读取原provider依赖并写协调器units-request.txt，435目录union（A/B5、W1187、stream285）；1309依赖行和363无原unit名称原因在callback-release-20261124/will-20261124/unit-requests。pair的5目录为0_21192/0_17581/0_14891/0_17686/0_4841；新版本新增imports继续按实际记录扩展。inputs/build/src已final，full marker不再出现，准备计划改为逐目录marker。CC/LD/AR0/0/0，无新增producer/guest；现有Native1303已11段/10次切换、正在收尾采集，最终引用/回调结论只读实际回执。
 
     VERIFY will host准备分析已落callback-release-20261124/will-20261124/analysis.md/results.csv（RQ2/RQ4/RQ5/RQ7）。最新1278宿主linker rc0、1279聚焦145/145通过；四个normal-census命令参数dry-run均0。实际guest数仍0：restored.marker及Native/AOT bzImage/vmlinux未到，map_create/loop/A-B生产须读恢复后的实际输入；原ROS2包/virtio runtime ELF缺口逐项列明。未把准备数据/触发I/O/host控制算作回归成功，镜像CC/LD/AR0/0/0，下一实际guest仍Native退役。

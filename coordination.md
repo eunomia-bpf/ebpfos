@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY Native1303首boot完成（RQ2/RQ4/RQ5）：rc0，842trusted/0verified，800entry+36tables发布/恢复全0错误，11段/10updates。独立holder3596回滚后仍由内核清单确认持有842程序；284已审stored sites的held-graph子义务discharged，完整IR/物理退休仍open。post-loader私有rsv callback按work值配对100 queue/start/end、其中8与保留inode写入的PID/时间对应，不能称100次指定inode回调；ctor/释放probes EINVAL缺口保留，trace loss三计数0。JIT24,425,202B/program memlock14,872,576B/maps memlock6,415,880B/启动holder RSS15,126,528B分列不相加。raw及小表在will-20261124/native-held-1303；host144控制+全局owner fdinfo采集fixture通过。AOT1306已开始，整项不标完成，所有镜像CC/LD/AR0/0/0。
+
 VERIFY11:03（RQ2/RQ4）：1305按冻结provider map及原inputs/provider-units记录已写/workspaces/.agent-state/coordinator/units-request.txt，435个exact目录；item8 A/B5、W1187、stream285（有重叠），详见will-20261124/unit-requests。pair需0_21192/0_17581/0_14891/0_17686/0_4841；空private-import列表仍有native Source ABI读取。363无原unit名明确列因，不冒充缺435+363归档目录；新增candidate imports以后扩展。已删除运行计划对完整marker的依赖，按单目录marker；Native1303不读这些units继续运行。全CC/LD/AR0/0/0，无producer/guest新增。
 
 VERIFY10:36（RQ2/RQ4/RQ5）：批准map_create唯一C前端1299完成；1300旧宿主adapter参数失败已由1301现有target更新+1302同IR重试解决，组件未再次C编译。源码一行case/目标/寄存器ABI投影与Git recipe核对，镜像CC/LD/AR0/0/0。Native全842程序退役1303已实际进入KVM（11x30s/10切换/2048MiB/4CPU）；不等完整units marker，完整事件/引用/内存结论只按实际guest输出。

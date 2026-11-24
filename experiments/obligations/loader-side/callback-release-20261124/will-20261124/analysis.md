@@ -9,6 +9,16 @@ settings. The host preparation itself establishes no guest execution result.
 
 ## Native runtime qualification after the inputs marker
 
+The first full Native held-version boot1303 completes with return0:842
+trusted programs,800 entries/36 tables published and restored,11 complete
+segments/10 successful updates. Its independent holder still owns all842
+programs at rollback; all284 reviewed stored-address sites have held graph
+coverage. Native-held-1303/analysis.md reports100 paired post-loader private
+callback executions,8 correlated with a kept-file write, and the exact
+constructor/free-event gaps. It preserves memory fields separately and
+does not declare the repeated-boot experiment or physical reclamation done.
+AOT1306/trial1795519077530387774 is now running, after CLI/shell dry-run0.
+
 Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
 final set, and04-isolation-restored.marker will not appear. The selective
 unit request in unit-requests/analysis.md is now written for item8 (RQ4),
