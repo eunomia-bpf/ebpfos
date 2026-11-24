@@ -1,0 +1,14 @@
+I1124 23:36:50.154246       1 cli.go:282] **************** gVisor ****************
+I1124 23:36:50.154366       1 cli.go:283] Version release-20261123.0, go1.27.3, amd64, 4 CPUs, linux, PID 1, PPID 0, UID 0, GID 0
+I1124 23:36:50.154378       1 cli.go:285] Args: [runsc-gofer --debug-log=/output/runsc/ --overlay2=none --network=host --ignore-cgroups=true --root=/tmp/runsc-state --debug-log-fd=3 gofer --bundle /gvisor/bundle --gofer-mount-confs=lisafs:none --spec-fd=4 --mounts-fd=5 --io-fds=6 --sync-chroot-fd=7 case5-nginx]
+I1124 23:36:50.154831       1 config.go:697] Platform: systrap
+I1124 23:36:50.154876       1 config.go:698] RootDir: /tmp/runsc-state
+I1124 23:36:50.154887       1 config.go:699] FileAccess: exclusive / Directfs: true / Overlay: none
+I1124 23:36:50.154904       1 config.go:700] Network: host
+I1124 23:36:50.154911       1 config.go:701] UseCPUNums: false
+W1124 23:36:50.154916       1 config.go:706] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+I1124 23:36:50.154930       1 cli.go:294] **************** gVisor ****************
+W1124 23:36:50.232369       1 gofer_mount.go:186] Failed to copy /etc/localtime: open /etc/localtime: no such file or directory. UTC timezone will be used.
+I1124 23:36:51.279707       1 caps_unsafe.go:162] Capabilities applied to all threads: bounding=0x4001f effective=0x4001f permitted=0x4001f inheritable=0x4001f ambient=0x4001f
+I1124 23:36:51.291442       1 gofer.go:367] Process chroot'd to "/root"
+I1124 23:36:54.150501       1 gofer.go:438] Serving "/" mapped to "/root" on FD 6 (ro: false)

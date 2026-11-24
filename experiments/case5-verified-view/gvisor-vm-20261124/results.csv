@@ -1,0 +1,5 @@
+arm,job,run,status,nginx_rps,nginx_p99_ms,nginx_timeouts,peer_rps,peer_p99_ms,peer_timeouts,pg_tps,pg_p99_ms,container_processes,container_rss_kib,qemu_peak_rss_kib,file_bytes_equal,launch_rc
+"native-out (USECASE, with reproducers)",1463,20261124-will-case5-native-out-selftests-r2,ok,543.25,1590.0,40,592.85,1530.0,61,22.983754,4159.124,1,452,453044,True,0
+gvisor,1540,20261125-will-case5-gvisor-01,ok,97.3,1660.0,19,2551.11,992.32,0,48.767793,1813.802,13,60412,539332,True,0
+vm-stock,1545,20261125-will-case5-vm-stock-01,ok,2861.47,92.92,0,3198.13,90.72,0,628.263182,177.426,2,1500,556484,True,0
+native-control,1548,20261125-will-case5-native-control-01,no-metrics,,,,,,,,,,,,,
