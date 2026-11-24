@@ -49,16 +49,59 @@ diff --git a/mm/slub.c b/mm/slub.c
  
  #ifdef CONFIG_NUMA
  	if (static_branch_unlikely(&strict_numa) &&
-@@ -4847,6 +4851,8 @@
- {
+@@ -4848,6 +4852,8 @@
  	void *object;
  	bool init = false;
-+
-+	node = 1;
  
++	node = 1;
++
  	s = slab_pre_alloc_hook(s, gfpflags);
  	if (unlikely(!s))
-@@ -7223,7 +7229,7 @@
+ 		return NULL;
+@@ -4968,9 +4974,7 @@
+ struct slab_sheaf *
+ kmem_cache_prefill_sheaf(struct kmem_cache *s, gfp_t gfp, unsigned int size)
+ {
+-	struct slub_percpu_sheaves *pcs;
+ 	struct slab_sheaf *sheaf = NULL;
+-	struct node_barn *barn;
+ 
+ 	if (unlikely(!size))
+ 		return NULL;
+@@ -5000,30 +5004,8 @@
+ 		return sheaf;
+ 	}
+ 
+-	local_lock(&s->cpu_sheaves->lock);
+-	pcs = this_cpu_ptr(s->cpu_sheaves);
+-
+-	if (pcs->spare) {
+-		sheaf = pcs->spare;
+-		pcs->spare = NULL;
+-		stat(s, SHEAF_PREFILL_FAST);
+-	} else {
+-		barn = get_barn(s);
+-
+-		stat(s, SHEAF_PREFILL_SLOW);
+-		if (barn)
+-			sheaf = barn_get_full_or_empty_sheaf(barn);
+-		if (sheaf && sheaf->size)
+-			stat(s, BARN_GET);
+-		else
+-			stat(s, BARN_GET_FAIL);
+-	}
+-
+-	local_unlock(&s->cpu_sheaves->lock);
+-
+-
+-	if (!sheaf)
+-		sheaf = alloc_empty_sheaf(s, gfp);
++	/* Fill a fresh sheaf through the node-directed allocation path. */
++	sheaf = alloc_empty_sheaf(s, gfp);
+ 
+ 	if (sheaf) {
+ 		sheaf->capacity = s->sheaf_capacity;
+@@ -7223,7 +7205,7 @@
  refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
  	       unsigned int max)
  {
@@ -67,7 +110,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  	unsigned int refilled;
  	struct slab *slab;
  
-@@ -7272,7 +7278,7 @@
+@@ -7272,7 +7254,7 @@
  	if (IS_ENABLED(CONFIG_SLUB_TINY) || kmem_cache_debug(s)) {
  		for (i = 0; i < size; i++) {
  
@@ -76,7 +119,7 @@ diff --git a/mm/slub.c b/mm/slub.c
  					     s->object_size);
  			if (unlikely(!p[i]))
  				goto error;
-@@ -7325,7 +7331,8 @@
+@@ -7325,7 +7307,8 @@
  		size--;
  	}
  

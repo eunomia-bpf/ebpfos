@@ -121,6 +121,19 @@ filled or shared sheaves still need an ownership and transition protocol.
 The source manifest includes the no-lock and sheaf/refill containing roots
 so their emission status is explicit in the next producer run.
 
+The explicit sheaf prefill entry now obtains an empty sheaf through its
+existing allocator instead of taking an already populated per-CPU spare or
+barn sheaf. Its original refill, pfmemalloc retry, failure cleanup and oversize
+paths remain. This directs newly filled objects through the proposed refill
+node preference without adding a node check, lock or ownership registry.
+It may allocate where the original could reuse cached objects; its cost and
+allocation-failure behavior have not been measured. Existing nonempty sheaves
+can still satisfy kmem_cache_refill_sheaf without refilling, and the original
+return path can still place unused objects in shared pools. Publication
+transition, previously held sheaves and shared-object ownership remain open.
+Only mm/slub.c needs another component lowering for this source step; the
+adapter's --unit selection leaves unchanged allocator compilation alone.
+
 The migration target source now also passes node 1 through the existing
 alloc_migration_target callback, including its hugetlb and ordinary-folio
 allocation paths. It keeps the original nodemask, GFP adjustments, order,

@@ -24,11 +24,14 @@ def main():
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--project-only',action='store_true',
         help='retain changed source inputs without repeating unchanged component compilation')
+    parser.add_argument('--unit',action='append',
+        help='lower only this translation unit; repeat for multiple changed units')
     args=parser.parse_args()
     spec=json.loads((HERE/'sources.json').read_text())[args.policy]
+    units={name:spec['units'][name] for name in args.unit} if args.unit else spec['units']
     files=[*spec['headers'],*spec.get('projection_only',{}),*spec['units']]
     record=dict(policy=args.policy,patch=str(HERE/spec['patch']),files=files,
-        units=spec['units'],lower_only=True,layout_install=False,publication=False,
+        units=units,lower_only=True,layout_install=False,publication=False,
         image_build=False,guest=False,projection_only=spec.get('projection_only',{}),
         project_only=args.project_only)
     if args.dry_run:
@@ -81,9 +84,9 @@ def main():
         folder.mkdir(parents=True,exist_ok=True)
         (folder/'result.json').write_text(json.dumps(detail,indent=2)+'\n')
         return detail
-    workers=min(len(spec['units']),memory_workers(None,root=args.out/'units'))
+    workers=min(len(units),memory_workers(None,root=args.out/'units'))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        records=list(pool.map(lower,spec['units'].items()))
+        records=list(pool.map(lower,units.items()))
     record.update(projection=projected,records=records)
     (args.out/'source-results.json').write_text(json.dumps(record,indent=2)+'\n')
     print(json.dumps(dict(policy=args.policy,results=[dict(source=r['source'],status=r['status'])
