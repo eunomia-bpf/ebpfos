@@ -52,7 +52,8 @@ def loop_binding(config):
         files['segment-control.py']=ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py'
         files['libcomponent.so']=HOME/'llvm-bpf/bin/libcomponent.so'
         files['usr/local/bin/bpftool']=Path(config['tree'])/'build/tools/bpf/bpftool/bpftool'
-        files.update(runtime_dependencies({'libcomponent.so':files['libcomponent.so']},()))
+        files.update(runtime_dependencies({name:files[name] for name in
+            ('libcomponent.so','usr/local/bin/bpftool','usr/local/bin/image-link')},()))
         retained_prefix=('/usr/bin/python3.12 /segment-control.py --library /libcomponent.so '
             '--retained-version '+shlex.quote(str(package))+
             ' --retention-result /output/retained-loop-version.json --retained-command ')
