@@ -1,0 +1,459 @@
+component,path,function,retained_ext4_component_ids,basis
+VFS name operations,fs/namei.c,__lookup_slow,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,__start_dirop,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,__start_renaming,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,__start_renaming_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,ancestor_unlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,ancestors_lock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,atomic_open,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,common_ancestor,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,end_dirop,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,end_renaming,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,follow_dotdot,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,follow_dotdot_rcu,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,handle_dots,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,inode_lock_shared_state,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lock_rename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lock_rename_child,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lock_two_directories,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_fast,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_noperm,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_noperm_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_one,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_one_positive_killable,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_one_positive_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_one_qstr,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_one_qstr_excl,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_one_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_open,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_slow,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,lookup_slow_killable,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,may_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,nd_jump_link,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,nd_jump_root,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,path_init,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,path_pts,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,rmdir_lock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,rmdir_unlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_creating,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_creating_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_creating_killable,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_creating_noperm,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_dirop,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_removing,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_removing_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_removing_killable,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_removing_noperm,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,start_renaming_two_dentries,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,step_into_slowpath,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,unlock_rename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_create,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_link,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_mknod,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_mkobj,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_rename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_rmdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_symlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,vfs_unlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS name operations,fs/namei.c,wait_not_renaming,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,__d_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,__dentry_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,__prepend_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,d_absolute_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,d_path,function:__ext4_error_file;function:kiocb_invalidate_post_direct_write;operations:ext4_file_operations,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+VFS path rendering,fs/d_path.c,d_prepend,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,d_prepend_name,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,dentry_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,dentry_path_raw,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,extract_string,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,prepend,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,prepend_char,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,prepend_done,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,prepend_name,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,prepend_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,prepend_restart,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,prepend_str,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+VFS path rendering,fs/d_path.c,simple_dname,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+arch/powerpc,arch/powerpc/platforms/cell/spufs/inode.c,spufs_create_root,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+arch/powerpc,arch/powerpc/platforms/cell/spufs/inode.c,spufs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+arch/powerpc,arch/powerpc/platforms/cell/spufs/inode.c,spufs_mkgang,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+arch/s390,arch/s390/hypfs/inode.c,hypfs_create_file,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,___d_drop,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_add,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_alloc,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_alloc_parallel,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_init,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_instantiate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lock_unhash_wake,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup_other_rcu,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup_rcu,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup_rcu_op_compare,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup_rcu_retry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup_unhash,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup_unhash_wake,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_lookup_unhash_wake_unlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_move,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_move_sibs,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_rehash,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_unalias,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_wake_in_lookup_waiters,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__d_wake_in_lookup_waiters_unlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__dentry_lock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,__do_d_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,check_dentry_locked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_add,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_add_ci,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_add_waiter,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_alloc,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_alloc_anon,operations:ext4_context_ops,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+dcache,fs/dcache.c,d_alloc_cursor,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_alloc_name,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_alloc_parallel,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_alloc_trylock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_delete,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_duplicate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_exchange,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_hash,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_hash_and_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_init_cursor,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_instantiate,function:ext4_load_and_init_journal;operations:def_blk_fops;operations:ext4_context_ops;operations:ext4_dir_inode_operations,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+dcache,fs/dcache.c,d_invalidate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_make_persistent,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_move,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_next_sibling_sched,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_nulls,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_rehash,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_relookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_set_mounted,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_splice_alias,operations:ext4_dir_inode_operations,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+dcache,fs/dcache.c,d_splice_alias_ops,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_tmpfile,operations:ext4_dir_inode_operations,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+dcache,fs/dcache.c,d_wait_locked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_wait_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,d_walk,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_kill,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_lock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_lock_nested,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_lock_two,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_matches,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_trylock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_unlist,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,dentry_unlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,do_one_tree,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,end_dir_add,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,find_submount,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,in_lookup_hash,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,is_subdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,move_to_shrink_list,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,path_check_mount,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,path_has_submounts,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,select_collect,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,select_collect2,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,select_collect_umount,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,shrink_dcache_parent,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,shrink_dcache_tree,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,start_dir_add,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,take_dentry_name_snapshot,function:__ext4_fc_track_create;function:__ext4_fc_track_link;function:__ext4_fc_track_unlink,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+dcache,fs/dcache.c,umount_check,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+dcache,fs/dcache.c,vfs_caches_init_early,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+drivers/android,drivers/android/binder/rust_binderfs.c,binderfs_create_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+drivers/android,drivers/android/binder/rust_binderfs.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+drivers/android,drivers/android/binderfs.c,binderfs_create_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+drivers/android,drivers/android/binderfs.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+drivers/virt,drivers/virt/coco/efi_secret/efi_secret.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+ext4 name operations,fs/ext4/namei.c,ext4_add_nondir,function:ext4_add_nondir,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+ext4 name operations,fs/ext4/namei.c,ext4_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+ext4 name operations,fs/ext4/namei.c,ext4_rename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/9p,fs/9p/vfs_inode.c,v9fs_init_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/9p,fs/9p/vfs_inode.c,v9fs_vfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/9p,fs/9p/vfs_inode_dotl.c,v9fs_vfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/adfs,fs/adfs/dir.c,adfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/affs,fs/affs/dir.c,affs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_create_success,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_d_revalidate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_d_revalidate_rcu,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_do_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_lookup_atsys,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_rename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_rename_edit_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_rename_exchange_edit_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_rename_put,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_rmdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_rmdir_put,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_unlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_unlink_put,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir.c,afs_vnode_new_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir_silly.c,afs_silly_iput,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dir_silly.c,afs_sillyrename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/dynroot.c,afs_dynroot_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/internal.h,afs_update_dentry_version,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/mntpt.c,afs_mntpt_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/afs,fs/afs/super.c,afs_alloc_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/expire.c,autofs_check_leaves,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/expire.c,autofs_expire_indirect,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/expire.c,autofs_tree_busy,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/expire.c,get_next_positive_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/expire.c,get_next_positive_subdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/expire.c,positive_after,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/root.c,autofs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/root.c,autofs_mountpoint_changed,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/waitq.c,autofs_wait,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/autofs,fs/autofs/waitq.c,validate_request,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/befs,fs/befs/linuxvfs.c,befs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/bfs,fs/bfs/dir.c,bfs_create,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/bfs,fs/bfs/dir.c,bfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/btrfs,fs/btrfs/inode.c,btrfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/btrfs,fs/btrfs/ioctl.c,btrfs_ioctl_snap_destroy,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/btrfs,fs/btrfs/ioctl.c,btrfs_mksubvol,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/btrfs,fs/btrfs/ioctl.c,create_snapshot,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/btrfs,fs/btrfs/ioctl.c,create_subvol,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/dir.c,ceph_finish_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/dir.c,ceph_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/dir.c,ceph_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/file.c,ceph_finish_async_create,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/inode.c,ceph_fill_trace,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/inode.c,ceph_readdir_prepopulate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/inode.c,splice_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/mds_client.c,ceph_mdsc_build_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/mds_client.c,drop_negative_children,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ceph,fs/ceph/mds_client.c,handle_lease,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/coda,fs/coda/cache.c,coda_flag_children,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/coda,fs/coda/dir.c,coda_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/coda,fs/coda/dir.c,coda_symlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,configfs_attach_group,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,configfs_attach_item,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,configfs_create_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,configfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,configfs_register_subsystem,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,configfs_unregister_group,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,configfs_unregister_subsystem,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,create_default_group,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/dir.c,detach_groups,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/configfs,fs/configfs/mount.c,configfs_fill_super,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/cramfs,fs/cramfs/inode.c,cramfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/debugfs,fs/debugfs/inode.c,debugfs_create_automount,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/debugfs,fs/debugfs/inode.c,debugfs_create_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/debugfs,fs/debugfs/inode.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/devpts,fs/devpts/inode.c,devpts_pty_kill,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ecryptfs,fs/ecryptfs/inode.c,ecryptfs_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ecryptfs,fs/ecryptfs/inode.c,ecryptfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/efivarfs,fs/efivarfs/inode.c,efivarfs_get_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/efivarfs,fs/efivarfs/inode.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/efivarfs,fs/efivarfs/super.c,efivarfs_alloc_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/efivarfs,fs/efivarfs/super.c,efivarfs_create_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/efivarfs,fs/efivarfs/super.c,efivarfs_variable_is_present,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/erofs,fs/erofs/namei.c,erofs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/exfat,fs/exfat/namei.c,exfat_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ext2,fs/ext2/namei.c,ext2_add_nondir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ext2,fs/ext2/namei.c,ext2_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ext2,fs/ext2/namei.c,ext2_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ext2,fs/ext2/namei.c,ext2_symlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/f2fs,fs/f2fs/namei.c,f2fs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/f2fs,fs/f2fs/namei.c,f2fs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fat,fs/fat/namei_msdos.c,msdos_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fat,fs/fat/namei_vfat.c,vfat_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fhandle.c,fs/fhandle.c,vfs_dentry_acceptable,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fuse,fs/fuse/control.c,fuse_ctl_add_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fuse,fs/fuse/dir.c,create_new_entry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fuse,fs/fuse/dir.c,fuse_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fuse,fs/fuse/dir.c,fuse_reverse_inval_entry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/fuse,fs/fuse/readdir.c,fuse_direntplus_link,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/gfs2,fs/gfs2/dir.c,gfs2_dir_add,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/gfs2,fs/gfs2/inode.c,gfs2_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hfs,fs/hfs/dir.c,hfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hfs,fs/hfs/inode.c,hfs_file_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hfsplus,fs/hfsplus/dir.c,hfsplus_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hostfs,fs/hostfs/hostfs_kern.c,hostfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hostfs,fs/hostfs/hostfs_kern.c,hostfs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hpfs,fs/hpfs/namei.c,hpfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hugetlbfs,fs/hugetlbfs/inode.c,hugetlbfs_get_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hugetlbfs,fs/hugetlbfs/inode.c,hugetlbfs_get_root,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/hugetlbfs,fs/hugetlbfs/inode.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/internal.h,fs/internal.h,ancestor_unlock_one,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/internal.h,fs/internal.h,d_detach_cursor,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/isofs,fs/isofs/dir.c,isofs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/jffs2,fs/jffs2/dir.c,jffs2_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/jffs2,fs/jffs2/fs.c,jffs2_iget,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/jfs,fs/jfs/namei.c,jfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/kernfs,fs/kernfs/dir.c,kernfs_iop_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,__simple_recursive_removal,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,__simple_rmdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,d_scan_positives,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,dcache_dir_lseek,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,dcache_readdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,empty_dir_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,find_positive_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,offset_dir_emit,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,offset_dir_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,offset_iterate_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,offset_readdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,scan_positives,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,simple_empty,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,simple_offset_add,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,simple_offset_init,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/libfs.c,fs/libfs.c,simple_rename_exchange,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/minix,fs/minix/namei.c,add_nondir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/minix,fs/minix/namei.c,minix_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/minix,fs/minix/namei.c,minix_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/minix,fs/minix/namei.c,minix_symlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,__nfs_lookup_revalidate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,block_revalidate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_add_or_obtain,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_atomic_open,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_clear_verifier_delegated,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_clear_verifier_directory,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_clear_verifier_file,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_d_release,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_dentry_verify_change,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_drop_nlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_instantiate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_is_exclusive_create,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_link,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_neg_need_reval,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_prime_dcache,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_rename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_rmdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_set_verifier_locked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_unlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,nfs_verifier_is_delegated,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/dir.c,unblock_revalidate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/getroot.c,nfs_get_root,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/inode.c,nfs_alloc_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/inode.c,nfs_free_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/inode.c,nfs_inode_init_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/namespace.c,nfs_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/nfs3proc.c,nfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/nfs4proc.c,_nfs4_open_and_get_state,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/nfs4proc.c,nfs4_dec_nlink_locked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/nfs4proc.c,nfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/proc.c,nfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/unlink.c,nfs_async_unlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/unlink.c,nfs_async_unlink_release,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/unlink.c,nfs_call_unlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfs,fs/nfs/unlink.c,nfs_sillyrename,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nfsd,fs/nfsd/nfsctl.c,nfsd_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nilfs2,fs/nilfs2/namei.c,nilfs_add_nondir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nilfs2,fs/nilfs2/namei.c,nilfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nilfs2,fs/nilfs2/namei.c,nilfs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/nilfs2,fs/nilfs2/namei.c,nilfs_symlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/dnotify/dnotify.c,dnotify_flush,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/dnotify/dnotify.c,dnotify_handle_event,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/dnotify/dnotify.c,dnotify_recalc_inode_mask,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/dnotify/dnotify.c,fcntl_dirnotify,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/fsnotify.c,fsnotify_set_children_dentry_flags,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/mark.c,fsnotify_conn_set_children_dentry_flags,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/mark.c,fsnotify_recalc_mask,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/notify,fs/notify/mark.c,fsnotify_recalc_mask_noupdate,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ntfs,fs/ntfs/namei.c,ntfs_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ntfs,fs/ntfs/namei.c,ntfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ntfs3,fs/ntfs3/namei.c,WRAP_DIR_LOOKUP,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ntfs3,fs/ntfs3/namei.c,ntfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ocfs2,fs/ocfs2/dlmfs/dlmfs.c,dlmfs_get_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ocfs2,fs/ocfs2/dlmfs/dlmfs.c,dlmfs_get_root_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ocfs2,fs/ocfs2/dlmfs/dlmfs.c,simple_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ocfs2,fs/ocfs2/namei.c,ocfs2_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ocfs2,fs/ocfs2/namei.c,ocfs2_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/omfs,fs/omfs/dir.c,omfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/omfs,fs/omfs/inode.c,omfs_iget,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/omfs,fs/omfs/inode.c,omfs_new_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/open.c,fs/open.c,finish_no_open,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/open.c,fs/open.c,finish_open,operations:ext4_dir_inode_operations,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+fs/openpromfs,fs/openpromfs/inode.c,openpromfs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/orangefs,fs/orangefs/namei.c,orangefs_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/overlayfs,fs/overlayfs/dir.c,ovl_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/overlayfs,fs/overlayfs/export.c,ovl_lookup_real,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/overlayfs,fs/overlayfs/namei.c,ovl_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/overlayfs,fs/overlayfs/readdir.c,ovl_cache_update,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/overlayfs,fs/overlayfs/readdir.c,ovl_check_whiteouts,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/base.c,proc_attr_dir_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/base.c,proc_fill_cache,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/base.c,proc_map_files_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/base.c,proc_task_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/base.c,proc_tgid_base_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/base.c,proc_tid_base_lookup_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/fd.c,proc_lookupfd_unlocked,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/proc,fs/proc/proc_sysctl.c,proc_sys_fill_cache,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/pstore,fs/pstore/inode.c,pstore_fill_super,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ramfs,fs/ramfs/inode.c,ramfs_get_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/smb,fs/smb/client/cifsfs.h,cifs_get_time,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/smb,fs/smb/client/cifsfs.h,cifs_set_time,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/smb,fs/smb/client/dir.c,__cifs_do_create,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/smb,fs/smb/client/inode.c,__cifs_unlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/smb,fs/smb/client/inode.c,cifs_invalidate_cached_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/smb,fs/smb/client/inode.c,cifs_mkdir_qinfo,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/smb,fs/smb/client/readdir.c,cifs_prime_dcache,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/tracefs,fs/tracefs/event_inode.c,eventfs_create_events_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/tracefs,fs/tracefs/inode.c,__create_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ubifs,fs/ubifs/dir.c,ubifs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/udf,fs/udf/inode.c,udf_read_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/udf,fs/udf/namei.c,udf_add_nondir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/udf,fs/udf/namei.c,udf_symlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ufs,fs/ufs/namei.c,ufs_add_nondir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ufs,fs/ufs/namei.c,ufs_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/ufs,fs/ufs/namei.c,ufs_symlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/xfs,fs/xfs/scrub/dirtree_repair.c,xrep_dirtree_purge_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/xfs,fs/xfs/scrub/orphanage.c,xrep_adoption_zap_dcache,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/xfs,fs/xfs/xfs_iops.c,xfs_vn_ci_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+fs/zonefs,fs/zonefs/super.c,zonefs_fill_super,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/d_path.h,d_extract_string,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/d_path.h,d_path_trim,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/d_path.h,d_prepend_done,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/d_path.h,d_prepend_restart,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/fs.h,HAS_UNMAPPED_ID,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/fs.h,inode_clear_link_count,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/list.h,hlist_add_fake,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/list.h,hlist_move_before,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/list.h,hlist_move_behind,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/list_nulls.h,INIT_HLIST_NULLS_NODE,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/list_nulls.h,is_a_nulls,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/rculist_bl_nulls.h,hlist_bl_nulls_first,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/rculist_bl_nulls.h,hlist_bl_nulls_lock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/rculist_bl_nulls.h,hlist_bl_nulls_lock_add_head,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/rculist_bl_nulls.h,hlist_bl_nulls_lock_del,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+include/linux,include/linux/rculist_bl_nulls.h,hlist_bl_nulls_unlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+inode link-count protocol,fs/inode.c,__address_space_init_once,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+inode link-count protocol,fs/inode.c,__drop_nlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+inode link-count protocol,fs/inode.c,__inc_nlink,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+inode link-count protocol,fs/inode.c,clear_nlink,function:__ext4_iget;function:__ext4_new_inode;function:ext4_ext_migrate;function:ext4_fc_init;function:ext4_inc_count;function:ext4_init_journal_params;function:ext4_init_new_dir;function:ext4_try_create_inline_dir;function:ext4_xattr_inode_update_ref;function:swap_inode_boot_loader;operations:ext4_dir_inode_operations,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+inode link-count protocol,fs/inode.c,drop_nlink,function:__ext4_link;function:__ext4_unlink;function:ext4_add_nondir;function:ext4_update_dir_count;operations:ext4_dir_inode_operations,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+inode link-count protocol,fs/inode.c,drop_nlink_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+inode link-count protocol,fs/inode.c,inc_nlink,function:ext4_inc_count,"exact spelling in producer declared members; source-file identity unrecorded, not a physical-copy census"
+inode link-count protocol,fs/inode.c,inc_nlink_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+inode link-count protocol,fs/inode.c,inode_init_always_gfp,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+ipc/mqueue.c,ipc/mqueue.c,mqueue_get_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+ipc/mqueue.c,ipc/mqueue.c,prepare_open,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+kernel/auditsc.c,kernel/auditsc.c,handle_path,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+kernel/bpf,kernel/bpf/inode.c,bpf_mkdir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+kernel/bpf,kernel/bpf/inode.c,bpf_obj_do_pin,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+mm/shmem.c,mm/shmem.c,__shmem_get_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+mm/shmem.c,mm/shmem.c,shmem_whiteout,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+net/sunrpc,net/sunrpc/rpc_pipe.c,rpc_get_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+net/sunrpc,net/sunrpc/rpc_pipe.c,rpc_new_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+security/apparmor,security/apparmor/apparmorfs.c,__aafs_setup_d_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+security/inode.c,security/inode.c,securityfs_create_dentry,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+security/selinux,security/selinux/selinuxfs.c,sel_make_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+security/selinux,security/selinux/selinuxfs.c,sel_make_swapover_dir,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_count,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_first_positive,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_flags_negative,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_in_lookup,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_inode,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_is_negative,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_lock_acquire,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_lock_release,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_lookup_acquire,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_lookup_done,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_lookup_release,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_next_positive,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,d_unhashed,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,dget,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,dget_dlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+shared dentry layout/protocol,include/linux/dcache.h,dput_dlock,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored
+superblock lifetime,fs/super.c,alloc_super,,no member in supplied ext4 package; global VFS/dcache producer catalog not yet restored

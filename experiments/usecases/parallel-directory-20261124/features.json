@@ -1,0 +1,1503 @@
+[
+  {
+    "version": "v7.1.8",
+    "path": "fs/namei.c",
+    "feature": "start_creating",
+    "present": true,
+    "matches": [
+      {
+        "line": 3385,
+        "text": "* start_creating - prepare to create a given name with permission checking"
+      },
+      {
+        "line": 3400,
+        "text": "struct dentry *start_creating(struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3409,
+        "text": "EXPORT_SYMBOL(start_creating);"
+      },
+      {
+        "line": 3439,
+        "text": "* start_creating_killable - prepare to create a given name with permission checking"
+      },
+      {
+        "line": 3455,
+        "text": "struct dentry *start_creating_killable(struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3465,
+        "text": "EXPORT_SYMBOL(start_creating_killable);"
+      },
+      {
+        "line": 3499,
+        "text": "* start_creating_noperm - prepare to create a given name without permission checking"
+      },
+      {
+        "line": 3510,
+        "text": "struct dentry *start_creating_noperm(struct dentry *parent,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/namei.c",
+    "feature": "start_removing",
+    "present": true,
+    "matches": [
+      {
+        "line": 2958,
+        "text": "static struct dentry *__start_removing_path(int dfd, struct filename *name,"
+      },
+      {
+        "line": 3026,
+        "text": "struct dentry *start_removing_path(const char *name, struct path *path)"
+      },
+      {
+        "line": 3029,
+        "text": "return __start_removing_path(AT_FDCWD, filename, path);"
+      },
+      {
+        "line": 3032,
+        "text": "struct dentry *start_removing_user_path_at(int dfd,"
+      },
+      {
+        "line": 3037,
+        "text": "return __start_removing_path(dfd, filename, path);"
+      },
+      {
+        "line": 3039,
+        "text": "EXPORT_SYMBOL(start_removing_user_path_at);"
+      },
+      {
+        "line": 3412,
+        "text": "* start_removing - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3427,
+        "text": "struct dentry *start_removing(struct mnt_idmap *idmap, struct dentry *parent,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/namei.c",
+    "feature": "start_dirop",
+    "present": true,
+    "matches": [
+      {
+        "line": 2901,
+        "text": "static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2923,
+        "text": "* start_dirop - begin a create or remove dirop, performing locking and lookup"
+      },
+      {
+        "line": 2935,
+        "text": "struct dentry *start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2938,
+        "text": "return __start_dirop(parent, name, lookup_flags, TASK_NORMAL);"
+      },
+      {
+        "line": 2943,
+        "text": "* @de: the dentry which was returned by start_dirop or similar."
+      },
+      {
+        "line": 2973,
+        "text": "d = start_dirop(parent_path.dentry, &last, 0);"
+      },
+      {
+        "line": 3407,
+        "text": "return start_dirop(parent, name, LOOKUP_CREATE);"
+      },
+      {
+        "line": 3434,
+        "text": "return start_dirop(parent, name, 0);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/namei.c",
+    "feature": "vfs_lookup_open",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/namei.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/namei.c",
+    "feature": "LOOKUP_SHARED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/dcache.c",
+    "feature": "d_alloc_trylock",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/dcache.c",
+    "feature": "d_duplicate",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/dcache.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/dcache.c",
+    "feature": "dentry_matches",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/ext4/namei.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/ext4/namei.c",
+    "feature": "set_nlink",
+    "present": true,
+    "matches": [
+      {
+        "line": 2764,
+        "text": "set_nlink(inode, 1);"
+      },
+      {
+        "line": 2984,
+        "text": "set_nlink(inode, 2);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "fs/inode.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_LOCKED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_PRIVATE",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "include/linux/dcache.h",
+    "feature": "d_version",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_rename_lock",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.1.8",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_vfs_rename_mutex",
+    "present": true,
+    "matches": [
+      {
+        "line": 218,
+        "text": "struct mutex\t\t\t\ts_vfs_rename_mutex;\t/* Kludge */"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/namei.c",
+    "feature": "start_creating",
+    "present": true,
+    "matches": [
+      {
+        "line": 3384,
+        "text": "* start_creating - prepare to create a given name with permission checking"
+      },
+      {
+        "line": 3399,
+        "text": "struct dentry *start_creating(struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3408,
+        "text": "EXPORT_SYMBOL(start_creating);"
+      },
+      {
+        "line": 3438,
+        "text": "* start_creating_killable - prepare to create a given name with permission checking"
+      },
+      {
+        "line": 3454,
+        "text": "struct dentry *start_creating_killable(struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3464,
+        "text": "EXPORT_SYMBOL(start_creating_killable);"
+      },
+      {
+        "line": 3498,
+        "text": "* start_creating_noperm - prepare to create a given name without permission checking"
+      },
+      {
+        "line": 3509,
+        "text": "struct dentry *start_creating_noperm(struct dentry *parent,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/namei.c",
+    "feature": "start_removing",
+    "present": true,
+    "matches": [
+      {
+        "line": 2962,
+        "text": "struct dentry *start_removing_path(const char *name, struct path *path)"
+      },
+      {
+        "line": 3411,
+        "text": "* start_removing - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3426,
+        "text": "struct dentry *start_removing(struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3435,
+        "text": "EXPORT_SYMBOL(start_removing);"
+      },
+      {
+        "line": 3467,
+        "text": "* start_removing_killable - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3485,
+        "text": "struct dentry *start_removing_killable(struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3495,
+        "text": "EXPORT_SYMBOL(start_removing_killable);"
+      },
+      {
+        "line": 3521,
+        "text": "* start_removing_noperm - prepare to remove a given name without permission checking"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/namei.c",
+    "feature": "start_dirop",
+    "present": true,
+    "matches": [
+      {
+        "line": 2905,
+        "text": "static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2927,
+        "text": "* start_dirop - begin a create or remove dirop, performing locking and lookup"
+      },
+      {
+        "line": 2939,
+        "text": "struct dentry *start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2942,
+        "text": "return __start_dirop(parent, name, lookup_flags, TASK_NORMAL);"
+      },
+      {
+        "line": 2947,
+        "text": "* @de: the dentry which was returned by start_dirop or similar."
+      },
+      {
+        "line": 2979,
+        "text": "d = start_dirop(parent_path.dentry, &last, 0);"
+      },
+      {
+        "line": 3406,
+        "text": "return start_dirop(parent, name, LOOKUP_CREATE);"
+      },
+      {
+        "line": 3433,
+        "text": "return start_dirop(parent, name, 0);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/namei.c",
+    "feature": "vfs_lookup_open",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/namei.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/namei.c",
+    "feature": "LOOKUP_SHARED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/dcache.c",
+    "feature": "d_alloc_trylock",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/dcache.c",
+    "feature": "d_duplicate",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/dcache.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/dcache.c",
+    "feature": "dentry_matches",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/ext4/namei.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/ext4/namei.c",
+    "feature": "set_nlink",
+    "present": true,
+    "matches": [
+      {
+        "line": 2764,
+        "text": "set_nlink(inode, 1);"
+      },
+      {
+        "line": 2984,
+        "text": "set_nlink(inode, 2);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "fs/inode.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_LOCKED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_PRIVATE",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "include/linux/dcache.h",
+    "feature": "d_version",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_rename_lock",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.2-rc1",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_vfs_rename_mutex",
+    "present": true,
+    "matches": [
+      {
+        "line": 219,
+        "text": "struct mutex\t\t\t\ts_vfs_rename_mutex;\t/* Kludge */"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/namei.c",
+    "feature": "start_creating",
+    "present": true,
+    "matches": [
+      {
+        "line": 3384,
+        "text": "* start_creating - prepare to create a given name with permission checking"
+      },
+      {
+        "line": 3399,
+        "text": "struct dentry *start_creating(struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3408,
+        "text": "EXPORT_SYMBOL(start_creating);"
+      },
+      {
+        "line": 3438,
+        "text": "* start_creating_killable - prepare to create a given name with permission checking"
+      },
+      {
+        "line": 3454,
+        "text": "struct dentry *start_creating_killable(struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3464,
+        "text": "EXPORT_SYMBOL(start_creating_killable);"
+      },
+      {
+        "line": 3498,
+        "text": "* start_creating_noperm - prepare to create a given name without permission checking"
+      },
+      {
+        "line": 3509,
+        "text": "struct dentry *start_creating_noperm(struct dentry *parent,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/namei.c",
+    "feature": "start_removing",
+    "present": true,
+    "matches": [
+      {
+        "line": 2962,
+        "text": "struct dentry *start_removing_path(const char *name, struct path *path)"
+      },
+      {
+        "line": 3411,
+        "text": "* start_removing - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3426,
+        "text": "struct dentry *start_removing(struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3435,
+        "text": "EXPORT_SYMBOL(start_removing);"
+      },
+      {
+        "line": 3467,
+        "text": "* start_removing_killable - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3485,
+        "text": "struct dentry *start_removing_killable(struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3495,
+        "text": "EXPORT_SYMBOL(start_removing_killable);"
+      },
+      {
+        "line": 3521,
+        "text": "* start_removing_noperm - prepare to remove a given name without permission checking"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/namei.c",
+    "feature": "start_dirop",
+    "present": true,
+    "matches": [
+      {
+        "line": 2905,
+        "text": "static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2927,
+        "text": "* start_dirop - begin a create or remove dirop, performing locking and lookup"
+      },
+      {
+        "line": 2939,
+        "text": "struct dentry *start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2942,
+        "text": "return __start_dirop(parent, name, lookup_flags, TASK_NORMAL);"
+      },
+      {
+        "line": 2947,
+        "text": "* @de: the dentry which was returned by start_dirop or similar."
+      },
+      {
+        "line": 2979,
+        "text": "d = start_dirop(parent_path.dentry, &last, 0);"
+      },
+      {
+        "line": 3406,
+        "text": "return start_dirop(parent, name, LOOKUP_CREATE);"
+      },
+      {
+        "line": 3433,
+        "text": "return start_dirop(parent, name, 0);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/namei.c",
+    "feature": "vfs_lookup_open",
+    "present": true,
+    "matches": [
+      {
+        "line": 4603,
+        "text": "* vfs_lookup_open - open and possibly create a regular file"
+      },
+      {
+        "line": 4625,
+        "text": "struct file *vfs_lookup_open(struct path *parent, struct qstr *last,"
+      },
+      {
+        "line": 4696,
+        "text": "EXPORT_SYMBOL_FOR_MODULES(vfs_lookup_open, \"nfsd\");"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/namei.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/namei.c",
+    "feature": "LOOKUP_SHARED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/dcache.c",
+    "feature": "d_alloc_trylock",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/dcache.c",
+    "feature": "d_duplicate",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/dcache.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/dcache.c",
+    "feature": "dentry_matches",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/ext4/namei.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/ext4/namei.c",
+    "feature": "set_nlink",
+    "present": true,
+    "matches": [
+      {
+        "line": 2766,
+        "text": "set_nlink(inode, 1);"
+      },
+      {
+        "line": 2986,
+        "text": "set_nlink(inode, 2);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "fs/inode.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_LOCKED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_PRIVATE",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "include/linux/dcache.h",
+    "feature": "d_version",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_rename_lock",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "v7.3",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_vfs_rename_mutex",
+    "present": true,
+    "matches": [
+      {
+        "line": 223,
+        "text": "struct mutex\t\t\t\ts_vfs_rename_mutex;\t/* Kludge */"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/namei.c",
+    "feature": "start_creating",
+    "present": true,
+    "matches": [
+      {
+        "line": 3390,
+        "text": "* start_creating - prepare to access or create a given name with permission checking"
+      },
+      {
+        "line": 3405,
+        "text": "struct dentry *start_creating(const struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3414,
+        "text": "EXPORT_SYMBOL(start_creating);"
+      },
+      {
+        "line": 3444,
+        "text": "* start_creating_killable - prepare to create a given name with permission checking"
+      },
+      {
+        "line": 3460,
+        "text": "struct dentry *start_creating_killable(const struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3470,
+        "text": "EXPORT_SYMBOL(start_creating_killable);"
+      },
+      {
+        "line": 3504,
+        "text": "* start_creating_noperm - prepare to create a given name without permission checking"
+      },
+      {
+        "line": 3515,
+        "text": "struct dentry *start_creating_noperm(struct dentry *parent,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/namei.c",
+    "feature": "start_removing",
+    "present": true,
+    "matches": [
+      {
+        "line": 2968,
+        "text": "struct dentry *start_removing_path(const char *name, struct path *path)"
+      },
+      {
+        "line": 3417,
+        "text": "* start_removing - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3432,
+        "text": "struct dentry *start_removing(const struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3441,
+        "text": "EXPORT_SYMBOL(start_removing);"
+      },
+      {
+        "line": 3473,
+        "text": "* start_removing_killable - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3491,
+        "text": "struct dentry *start_removing_killable(const struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3501,
+        "text": "EXPORT_SYMBOL(start_removing_killable);"
+      },
+      {
+        "line": 3527,
+        "text": "* start_removing_noperm - prepare to remove a given name without permission checking"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/namei.c",
+    "feature": "start_dirop",
+    "present": true,
+    "matches": [
+      {
+        "line": 2911,
+        "text": "static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2933,
+        "text": "* start_dirop - begin a create or remove dirop, performing locking and lookup"
+      },
+      {
+        "line": 2945,
+        "text": "struct dentry *start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 2948,
+        "text": "return __start_dirop(parent, name, lookup_flags, TASK_NORMAL);"
+      },
+      {
+        "line": 2953,
+        "text": "* @de: the dentry which was returned by start_dirop or similar."
+      },
+      {
+        "line": 2985,
+        "text": "d = start_dirop(parent_path.dentry, &last, 0);"
+      },
+      {
+        "line": 3412,
+        "text": "return start_dirop(parent, name, LOOKUP_CREATE);"
+      },
+      {
+        "line": 3439,
+        "text": "return start_dirop(parent, name, 0);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/namei.c",
+    "feature": "vfs_lookup_open",
+    "present": true,
+    "matches": [
+      {
+        "line": 4611,
+        "text": "* vfs_lookup_open - open and possibly create a regular file"
+      },
+      {
+        "line": 4633,
+        "text": "struct file *vfs_lookup_open(struct path *parent, struct qstr *last,"
+      },
+      {
+        "line": 4704,
+        "text": "EXPORT_SYMBOL_FOR_MODULES(vfs_lookup_open, \"nfsd\");"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/namei.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/namei.c",
+    "feature": "LOOKUP_SHARED",
+    "present": true,
+    "matches": [
+      {
+        "line": 1942,
+        "text": "res = __lookup_slow(name, dir, flags | LOOKUP_SHARED);"
+      },
+      {
+        "line": 1956,
+        "text": "res = __lookup_slow(name, dir, flags | LOOKUP_SHARED);"
+      },
+      {
+        "line": 4456,
+        "text": "shared_flag = (open_flag & O_CREAT) ? 0 : LOOKUP_SHARED;"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/dcache.c",
+    "feature": "d_alloc_trylock",
+    "present": true,
+    "matches": [
+      {
+        "line": 3040,
+        "text": "* d_alloc_trylock() - find or allocate a new dentry"
+      },
+      {
+        "line": 3048,
+        "text": "* If the existing dentry is d_in_lookup(), d_alloc_trylock()"
+      },
+      {
+        "line": 3061,
+        "text": "struct dentry *d_alloc_trylock(struct dentry *parent,"
+      },
+      {
+        "line": 3071,
+        "text": "EXPORT_SYMBOL(d_alloc_trylock);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/dcache.c",
+    "feature": "d_duplicate",
+    "present": true,
+    "matches": [
+      {
+        "line": 2070,
+        "text": "* d_duplicate - duplicate a dentry for combined atomic operation"
+      },
+      {
+        "line": 2082,
+        "text": "* before one is renamed.  d_duplicate() provides for this.  Given a"
+      },
+      {
+        "line": 2096,
+        "text": "struct dentry *d_duplicate(struct dentry *dentry)"
+      },
+      {
+        "line": 2120,
+        "text": "EXPORT_SYMBOL(d_duplicate);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/dcache.c",
+    "feature": "dentry_lock_two",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/dcache.c",
+    "feature": "dentry_matches",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/ext4/namei.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/ext4/namei.c",
+    "feature": "set_nlink",
+    "present": true,
+    "matches": [
+      {
+        "line": 2766,
+        "text": "set_nlink(inode, 1);"
+      },
+      {
+        "line": 2986,
+        "text": "set_nlink(inode, 2);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "fs/inode.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_LOCKED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_PRIVATE",
+    "present": true,
+    "matches": [
+      {
+        "line": 243,
+        "text": "DCACHE_PRIVATE\t\t\t= BIT(31)\t/* fs-specific flag */"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "include/linux/dcache.h",
+    "feature": "d_version",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_rename_lock",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "mainline-20261123",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_vfs_rename_mutex",
+    "present": true,
+    "matches": [
+      {
+        "line": 230,
+        "text": "struct mutex\t\t\t\ts_vfs_rename_mutex;\t/* Kludge */"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/namei.c",
+    "feature": "start_creating",
+    "present": true,
+    "matches": [
+      {
+        "line": 3376,
+        "text": "* start_creating - prepare to access or create a given name with permission checking"
+      },
+      {
+        "line": 3394,
+        "text": "struct dentry *start_creating(struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3403,
+        "text": "EXPORT_SYMBOL(start_creating);"
+      },
+      {
+        "line": 3436,
+        "text": "* start_creating_noperm - prepare to create a given name without permission checking"
+      },
+      {
+        "line": 3447,
+        "text": "struct dentry *start_creating_noperm(struct dentry *parent,"
+      },
+      {
+        "line": 3456,
+        "text": "EXPORT_SYMBOL(start_creating_noperm);"
+      },
+      {
+        "line": 3484,
+        "text": "* start_creating_dentry - prepare to access or create a given dentry"
+      },
+      {
+        "line": 3498,
+        "text": "struct dentry *start_creating_dentry(struct dentry *parent,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/namei.c",
+    "feature": "start_removing",
+    "present": true,
+    "matches": [
+      {
+        "line": 3049,
+        "text": "struct dentry *start_removing_path(const char *name, struct path *path)"
+      },
+      {
+        "line": 3406,
+        "text": "* start_removing - prepare to remove a given name with permission checking"
+      },
+      {
+        "line": 3424,
+        "text": "struct dentry *start_removing(struct mnt_idmap *idmap, struct dentry *parent,"
+      },
+      {
+        "line": 3433,
+        "text": "EXPORT_SYMBOL(start_removing);"
+      },
+      {
+        "line": 3459,
+        "text": "* start_removing_noperm - prepare to remove a given name without permission checking"
+      },
+      {
+        "line": 3472,
+        "text": "struct dentry *start_removing_noperm(struct dentry *parent,"
+      },
+      {
+        "line": 3481,
+        "text": "EXPORT_SYMBOL(start_removing_noperm);"
+      },
+      {
+        "line": 3519,
+        "text": "* start_removing_dentry - prepare to remove a given dentry"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/namei.c",
+    "feature": "start_dirop",
+    "present": true,
+    "matches": [
+      {
+        "line": 2997,
+        "text": "* start_dirop - begin a create or remove dirop, performing locking and lookup"
+      },
+      {
+        "line": 3011,
+        "text": "struct dentry *start_dirop(struct dentry *parent, struct qstr *name,"
+      },
+      {
+        "line": 3034,
+        "text": "* @de: the dentry which was returned by start_dirop or similar."
+      },
+      {
+        "line": 3066,
+        "text": "d = start_dirop(parent_path.dentry, &last, 0);"
+      },
+      {
+        "line": 3401,
+        "text": "return start_dirop(parent, name, LOOKUP_CREATE);"
+      },
+      {
+        "line": 3431,
+        "text": "return start_dirop(parent, name, 0);"
+      },
+      {
+        "line": 3454,
+        "text": "return start_dirop(parent, name, LOOKUP_CREATE);"
+      },
+      {
+        "line": 3479,
+        "text": "return start_dirop(parent, name, 0);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/namei.c",
+    "feature": "vfs_lookup_open",
+    "present": true,
+    "matches": [
+      {
+        "line": 4684,
+        "text": "* vfs_lookup_open - open and possibly create a regular file"
+      },
+      {
+        "line": 4706,
+        "text": "struct file *vfs_lookup_open(struct path *parent, struct qstr *last,"
+      },
+      {
+        "line": 4777,
+        "text": "EXPORT_SYMBOL_FOR_MODULES(vfs_lookup_open, \"nfsd\");"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/namei.c",
+    "feature": "dentry_lock_two",
+    "present": true,
+    "matches": [
+      {
+        "line": 3928,
+        "text": "if (!dentry_lock_two(d1, old_last, d2, new_last, seq, target_flags))"
+      },
+      {
+        "line": 4029,
+        "text": "if (dentry_lock_two(old_dentry, NULL, d2, new_last, seq, target_flags))"
+      },
+      {
+        "line": 4118,
+        "text": "if (!dentry_lock_two(old_dentry, NULL, new_dentry, NULL, seq,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/namei.c",
+    "feature": "LOOKUP_SHARED",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/dcache.c",
+    "feature": "d_alloc_trylock",
+    "present": true,
+    "matches": [
+      {
+        "line": 3106,
+        "text": "* d_alloc_trylock() - find or allocate a new dentry"
+      },
+      {
+        "line": 3114,
+        "text": "* If the existing dentry is d_in_lookup(), d_alloc_trylock()"
+      },
+      {
+        "line": 3127,
+        "text": "struct dentry *d_alloc_trylock(struct dentry *parent,"
+      },
+      {
+        "line": 3137,
+        "text": "EXPORT_SYMBOL(d_alloc_trylock);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/dcache.c",
+    "feature": "d_duplicate",
+    "present": true,
+    "matches": [
+      {
+        "line": 1888,
+        "text": "* d_duplicate - duplicate a dentry for combined atomic operation"
+      },
+      {
+        "line": 1899,
+        "text": "* before one is renamed.  d_duplicate() provides for this.  Given a"
+      },
+      {
+        "line": 1913,
+        "text": "struct dentry *d_duplicate(struct dentry *dentry)"
+      },
+      {
+        "line": 1938,
+        "text": "EXPORT_SYMBOL(d_duplicate);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/dcache.c",
+    "feature": "dentry_lock_two",
+    "present": true,
+    "matches": [
+      {
+        "line": 2867,
+        "text": "bool dentry_lock_two(struct dentry *d1, struct qstr *n1,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/dcache.c",
+    "feature": "dentry_matches",
+    "present": true,
+    "matches": [
+      {
+        "line": 2760,
+        "text": "!dentry_matches(dentry, base, last, seq) ||"
+      },
+      {
+        "line": 2920,
+        "text": "bool dentry_matches(struct dentry *dentry,"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/ext4/namei.c",
+    "feature": "inc_nlink_dir",
+    "present": false,
+    "matches": [],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/ext4/namei.c",
+    "feature": "set_nlink",
+    "present": true,
+    "matches": [
+      {
+        "line": 2766,
+        "text": "set_nlink(inode, 1);"
+      },
+      {
+        "line": 2986,
+        "text": "set_nlink(inode, 2);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "fs/inode.c",
+    "feature": "inc_nlink_dir",
+    "present": true,
+    "matches": [
+      {
+        "line": 449,
+        "text": "* When used at all, inc_nlink_dir() and drop_nlink_dir() must be"
+      },
+      {
+        "line": 538,
+        "text": "* inc_nlink_dir - directly increment link count of parent directory"
+      },
+      {
+        "line": 545,
+        "text": "* to populate the tree, it needs some other exclusion.  inc_nlink_dir()"
+      },
+      {
+        "line": 548,
+        "text": "void inc_nlink_dir(struct inode *inode)"
+      },
+      {
+        "line": 558,
+        "text": "EXPORT_SYMBOL(inc_nlink_dir);"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_LOCKED",
+    "present": true,
+    "matches": [
+      {
+        "line": 241,
+        "text": "DCACHE_LOCKED\t\t\t= BIT(24),\t/* Locked against access */"
+      },
+      {
+        "line": 255,
+        "text": "/* Nesting levels for DCACHE_LOCKED */"
+      },
+      {
+        "line": 575,
+        "text": "* d_lock_release - release ownership of DCACHE_LOCKED lock"
+      },
+      {
+        "line": 586,
+        "text": "if (dentry->d_flags & DCACHE_LOCKED)"
+      },
+      {
+        "line": 591,
+        "text": "* d_lock_acquire - acquire ownership of DCACHE_LOCKED lock"
+      },
+      {
+        "line": 596,
+        "text": "* thread now owns the DCACHE_LOCKED lock."
+      },
+      {
+        "line": 600,
+        "text": "if (dentry->d_flags & DCACHE_LOCKED)"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "include/linux/dcache.h",
+    "feature": "DCACHE_PRIVATE",
+    "present": true,
+    "matches": [
+      {
+        "line": 249,
+        "text": "DCACHE_PRIVATE\t\t\t= BIT(31)\t/* fs-specific flag */"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "include/linux/dcache.h",
+    "feature": "d_version",
+    "present": true,
+    "matches": [
+      {
+        "line": 114,
+        "text": "u64 d_version;\t\t\t/* like d_time but more precise */"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_rename_lock",
+    "present": true,
+    "matches": [
+      {
+        "line": 226,
+        "text": "* When any ->d_parent in the filesystem changes, ->s_rename_lock"
+      },
+      {
+        "line": 231,
+        "text": "seqlock_t\t\t\t\ts_rename_lock;"
+      }
+    ],
+    "error": ""
+  },
+  {
+    "version": "pdirops-next",
+    "path": "include/linux/fs/super_types.h",
+    "feature": "s_vfs_rename_mutex",
+    "present": false,
+    "matches": [],
+    "error": ""
+  }
+]

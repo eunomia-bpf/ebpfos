@@ -1,20 +1,134 @@
-# W1 upstream preparation (RQ2)
+# W1 parallel directory operations (RQ2)
 
-The retained primary API captures identify NeilBrown pdirops-next at
-d92c3d7e9857cdb53fd59d527bd345d50e77335b. It is103 commits beyond the
-pdirops preparation tip, and110 commits beyond their mainline merge base.
-Git ancestry differs from semantic merging: release source must also be
-checked for equivalent prep changes before labeling an individual patch.
-The full branch is not yet selected for execution. It contains VFS/dcache
-protocol and data-layout changes; ext4 parallel writer locking is an
-independent requirement, not established by this branch's existence.
+## Question and selected series
 
-Current inputs are six retained commit-list pages, pinned v7.2-rc1/v7.3 tag
-objects, current mainline commit metadata, five core protocol patches and
-comparison metadata. The v7.2 comparison exceeds the API's10000-commit and
-300-file presentation limits; it is not used as a complete touched-file
-inventory. The bounded103-commit branch interval is the input for that work.
+The host task identifies an unmerged directory-operation protocol, separates
+already merged preparation, and lists its composition boundary. No kernel,
+image, Native, producer or guest is run; CC/LD/AR are0/0/0.
 
-Next: source-level membership by release, touched functions grouped by
-component, shared-object protocol conditions, and selection of an actually
-unmerged series. No guest/compiler/producer runs; image CC/LD/AR0/0/0.
+Selected study input: NeilBrown's
+[pdirops-next at d92c3d7e9857](https://github.com/neilbrown/linux/tree/d92c3d7e9857cdb53fd59d527bd345d50e77335b).
+The dependency interval has110 commits above mainline base89a312991dc6:
+seven preparation commits through pdirops tip e2b106f9e15b, then103 follow-up
+commits. [series.csv](series.csv) gives the ordered parent chain and touched
+files; evidence/ retains all110 commit/patch responses. The API reports110
+branch-only commits against both v7.3 and pinned November23 mainline.
+Ancestry alone is not a semantic merge test, so release source was inspected.
+
+This selects the unmerged VFS/dcache name-lock and rename protocol for W1
+study, not a ready ext4 parallel-writer package. The final
+[lock-movement patch](https://github.com/neilbrown/linux/commit/b2b7ee29443180ded1c1cc06382c19de11e289aa)
+still locks the parent inode immediately around filesystem modification
+callbacks, including create/unlink/mkdir and rename. It also records an
+unfinished audit in its message. Ext4 internal writer locking remains a
+further requirement; no new performance benefit is inferred.
+
+## Release membership
+
+[features.json](features.json) and [release-matrix.csv](release-matrix.csv)
+retain selected source lines at immutable revisions. The later-mainline
+snapshot is8d7fe9885c62, dated November23. All725 reads succeeded. The
+existing producer scanner parsed source in memory; no second source tree
+or checkout was created. The large v7.2 ancestry comparison exceeds API
+presentation limits and is not used as a complete changed-file inventory.
+
+| Interface/protocol |v7.1.8|v7.2-rc1|v7.3|mainline Nov23|Selected branch|
+|---|---|---|---|---|---|
+|start_creating/start_removing/start_dirop preparation|present|present|present|present|present|
+|vfs_lookup_open|absent|absent|present|present|present|
+|d_alloc_trylock/d_duplicate preparation|absent|absent|absent|present|present|
+|LOOKUP_SHARED intermediate protocol|absent|absent|absent|present|removed by follow-up|
+|DCACHE_PRIVATE bit|absent|absent|absent|present|present|
+|DCACHE_LOCKED and dentry_lock_two|absent|absent|absent|absent|present|
+|Per-superblock s_rename_lock|absent|absent|absent|absent|present|
+|Added d_version declaration|absent|absent|absent|absent|present|
+|inc_nlink_dir in fs/inode.c|absent|absent|absent|absent|present|
+
+These establish observed interfaces, not equivalence of every patch body.
+Ordinary parallel lookup/d_alloc_parallel already exists in the baseline;
+it is not the concurrent directory modification sought by W1. Some
+preparation has merged independently. The full name-lock/rename protocol
+remains unmerged in the inspected later snapshots, so the instruction to
+substitute a different unmerged series is not triggered.
+
+The2024 shared-inode-operation and2025 async proposals are earlier attempts,
+not the selected code. The maintainer's
+[September2026 preparation thread](https://lore.landau.one/lkml/20260904215142.1060510-3-neilb%40ownmail.net/T/)
+also separates preparation from further locking work. The pinned branch
+and release snapshots supply the reproducible comparison.
+
+## Functions and component boundary
+
+[functions.csv](functions.csv) lists710 changed-function rows across commits,
+61 macro-generated wrappers and159 file-scope/unresolved rows. These are
+not unique-function or executed-code counts. Source paths, old/new
+coordinates and unparsed declarations/table changes remain explicit.
+[components.csv](components.csv) groups the actual names.
+
+| Group | Representative changed functions/interfaces |
+|---|---|
+|VFS name operations|start_dirop/end_dirop, lookup_open/atomic_open, start_renaming family, vfs_create/mkdir/unlink/rmdir/link/symlink/rename|
+|dcache|d_alloc_parallel, dentry_matches, dentry_lock/dentry_lock_two, dentry_unlock, d_splice_alias, lookup/hash/reclaim and child iterators|
+|Path/superblock lifetime|d_path/prepend helpers, alloc_super, ancestor and rename sequence handling|
+|Inode link counts|set_nlink/inc_nlink/drop_nlink and inc_nlink_dir protocol|
+|Ext4 name operations|ext4_add_nondir, ext4_rename, generated ext4_lookup_unlocked and ext4_dir_inode_operations.lookup|
+|Other participants|libfs, fsnotify, audit, NFS/AFS/SMB, autofs, btrfs and the remaining groups in components.csv|
+
+Ext4's branch changes are its lookup wrapper/table adaptation and link
+counts. They do not supply htree/leaf-block writer locking. WRAP_DIR_LOOKUP
+takes the shared parent lock in the generated filesystem wrapper after
+VFS lock ownership moves. Generated names are separate from C definitions.
+
+[component-membership.csv](component-membership.csv) joins exact function
+spellings to declared members of the retained842-entry Native ext4 package.
+This has no source-file identity or physical-copy census. VFS/dcache roots
+and new wrappers are not established by that ext4-only transport; missing
+mappings remain named. No compiler component IDs are invented.
+
+## Shared objects and scope agreement
+
+[shared-protocol.csv](shared-protocol.csv) lists nine classes and existing
+loader obligation names. The boundary is the shared object/protocol:
+
+- One directory inode needs one parent-lock ownership, link-count and
+  create/remove/rename protocol across every accessing scope.
+- One dentry/name needs coherent lookup/instantiate, alias, rename, waiter
+  wakeup and lifetime rules. Old VFS plus the new wrapper can duplicate
+  lock ownership; new VFS plus an old callback can omit required protection.
+- Global hash buckets can contain entries from different directories.
+  Separate directories do not isolate old readers from a changed indexing
+  or list representation.
+- A superblock connects rename writers, path readers and audit observers.
+  Per-superblock sequencing and ancestor exclusion extend beyond one
+  directory, especially when rename crosses two directories/scopes.
+- Child lists, RCU/refcount users, filesystem-private dentry fields and
+  operation tables cross these boundaries too. Deferred observers can
+  remain after the initiating task returns.
+- Ext4 buffers, htree state and journal transactions still need coherent
+  filesystem writer locking; VFS changes alone do not establish it.
+
+Different task scopes therefore cannot simply select unrelated locking
+protocols for one shared directory. The standalone report still needs
+dependency closure, shared-effect/invariant contracts, layout compatibility,
+operation decisions and reference/drain evidence for the affected set.
+This inventory supplies no missing contract or pipeline refusal.
+
+## Freeze feasibility and results
+
+The selected WIP adds/uses shared fields such as s_rename_lock and changes
+d_time/d_fsdata/d_version interpretation and dentry hashing. No candidate
+BTF layout, compatible migration with inverse, or side-table port is
+provided. It cannot be assumed to implement new declarations against
+unchanged frozen headers. This is host preparation, not a claim of a
+drop-in function-only update.
+
+1280 scanned725 source versions with0 errors.1281 added wrapper/member
+collection;1282 corrected the summary to distinguish61 generated rows
+from159 file-scope rows. All return0 and retain raw results/receipts.
+Final710/61/159 populations are static records. Compilation and guest
+counts are0; no guest safety result is claimed.
+
+The host research step is complete: an unmerged protocol is named, merged
+preparation separated, changed functions grouped, and shared-object
+conditions listed. W1 execution and an ext4 writer-locking port remain open.
+Next is item21. Either restored marker takes priority for Native retirement.
