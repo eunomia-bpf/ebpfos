@@ -26,6 +26,10 @@ package and this regenerated prerequisite. The11x30s/10switch/2048MiB/4CPU
 settings and data disks are unchanged. Map-create-regeneration.json retains
 the exact preparation jobs, accounting and historical comparison references.
 This submission itself establishes no callback execution or regression pass.
+The guest has actually loaded the regenerated map_create in the trusted tier
+and reports linked1. AOT prerequisite projection1304 is queued behind1303;
+it reuses the captured IR and runs no component C frontend. Its completion
+and the Native final retirement result are not yet recorded here.
 
 Job1287/trial1795512897678669068 prepares the existing mapper/capture with
 647 files and BTF offsets;1288/trial1795512905116110225 actually boots the

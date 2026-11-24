@@ -2,5 +2,12 @@
   {"job":1287,"trial":"1795512897678669068","returncode":0,"scope":"inventory/trace configuration;647 existing runtime files","CC":0,"LD":0,"AR":0,"guest":0},
   {"job":1288,"trial":"1795512905116110225","returncode":0,"scope":"Native inventory/trace qualification; no component publication","CC":0,"LD":0,"AR":0,"guest":1},
   {"job":1296,"trial":"1795515008742017912","returncode":0,"scope":"existing frozen table-only object metadata;668 existing runtime files","CC":0,"LD":0,"AR":0,"guest":0},
-  {"job":1297,"trial":"1795515014953787628","returncode":0,"scope":"Native program-FD holder after loader/direct-child exit; empty entry link","CC":0,"LD":0,"AR":0,"guest":1}
+  {"job":1297,"trial":"1795515014953787628","returncode":0,"scope":"Native program-FD holder after loader/direct-child exit; empty entry link","CC":0,"LD":0,"AR":0,"guest":1},
+  {"job":1298,"trial":"1795516308125363391","returncode":0,"scope":"existing component stage recipe metadata only","CC":0,"LD":0,"AR":0,"guest":0},
+  {"job":1299,"trial":"1795516316606889846","returncode":0,"scope":"approved map_create regeneration; component C frontend 1, image compilation 0","CC":0,"LD":0,"AR":0,"component_C_frontends":1,"guest":0},
+  {"job":1300,"trial":"1795516381373810462","returncode":1,"scope":"old host adapter lacks --source-register-abi; no component C frontend","CC":0,"LD":0,"AR":0,"guest":0},
+  {"job":1301,"trial":"1795516423242803648","returncode":0,"scope":"existing host source adapter target only; host CXX object 1 and executable link 1, no image compilation","CC":0,"LD":0,"AR":0,"host_CXX_objects":1,"host_executable_links":1,"guest":0},
+  {"job":1302,"trial":"1795516530064978373","returncode":0,"scope":"Native register ABI projection and bindings using the same captured IR","CC":0,"LD":0,"AR":0,"component_C_frontends":0,"guest":0},
+  {"job":1303,"trial":"1795516587020528408","returncode":null,"scope":"Native full held-version retirement, actual KVM running; final result unrecorded","CC":0,"LD":0,"AR":0,"guest":1},
+  {"job":1304,"trial":"1795516712525746021","returncode":null,"scope":"AOT syscall projection preparation queued behind Native1303; same captured IR","CC":0,"LD":0,"AR":0,"guest":0}
 ]
