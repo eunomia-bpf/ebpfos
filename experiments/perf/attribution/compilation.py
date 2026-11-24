@@ -106,8 +106,8 @@ echo done > /output/done
         for index,module in enumerate(prebuilt_modules):
             name=f'prebuilt-module-{index}.ko';files[name]=module
             setup+=f'/bin/busybox insmod /{name} > /output/{name}.stdout 2> /output/{name}.stderr\n'
+        setup+=system_description()
         script=SETUP+setup+DISK_SETUP+body
-        script=system_description()+script
     case=import_module('experiments.usecases.uc1-specialized.application_cases')
     if package:
         out.mkdir(parents=True,exist_ok=True)
