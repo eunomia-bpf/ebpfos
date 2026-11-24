@@ -385,3 +385,22 @@ tier, the same startup build scope and unchanged services/input disk/settings.
 All four arm shell preparations passed. Their manifests and workload records
 are in execution-preparations/. No guest is submitted for them while1516 is
 running; no measurement or publication result is inferred from preparation.
+
+The1516 original arm subsequently stopped after the unchanged 600-second
+console-inactivity limit. Its last markers are CASE_APPLICATIONS_START and
+CASE_REALTIME_START; the child returns1 with "run guest incomplete". No
+build metrics, service tails or integrity results were exported, so none is
+assigned a zero or used as a performance baseline. The memory record reports
+configured_ram_mib2048, free_mib_before20570 and peak_rss_kib725464; it does
+not attribute the failure to OOM. The available transcript does not locate
+the stalled workload/check phase more precisely.
+
+measurement-1516/control retains the serial, memory, command and host records,
+plus the worker traceback; windows.csv and measurement-results.csv preserve
+the failed arm. The unchanged controller has continued to the candidate arm.
+That arm can supply functional/loading observations if it finishes, but this
+pair cannot establish a task-time gain without a completed original arm.
+No timeout, memory, load or benchmark parameter was changed and the incomplete
+original was not rerun. W2 logical-release source verification is queued as
+1517/trial1795558630836427726 after1516, without starting host compilation
+during this comparison.
