@@ -3,8 +3,8 @@
     "RQ7"
   ],
   "authorization": "Coordinator2026-11-24 15:45: regenerate the loop component on will using the recorded producer",
-  "job": 1400,
-  "receipt": "/workspaces/store/queue/job-1400/trials/1795536863639567189/receipt.json",
+  "job": 1530,
+  "receipt": "/workspaces/store/queue/job-1530/trials/1795561947478998415/receipt.json",
   "command": [
     "python3",
     "experiments/usecases/component-composition/prepare.py",
@@ -32,8 +32,8 @@
   "image_LD": 0,
   "image_AR": 0,
   "scope": "existing same-source unroll4 component producer; no kernel/image or new whole-image Source build",
-  "queue": "selected1400 starts after stock ends; existing wait-only marker wrapper delays the component producer until the final requested unit marker. Heavy group otherwise stays paused; no image targets execute.",
-  "actual_producer_result": "pending",
+  "queue": "1530 is the identical replacement command; started by id while heavy group remains paused",
+  "actual_producer_result": "running; no package or timed result inferred",
   "previous_submissions": [
     {
       "job": 1396,
@@ -58,6 +58,48 @@
         "/workspaces/store/trees/edit-loop-native/raw/units-0_9987-restored.marker"
       ],
       "state": "never started; queued metadata archived before removing this superseded queue entry; original raw request retained"
+    },
+    {
+      "job": 1400,
+      "receipt": "/workspaces/store/queue/job-1400/trials/1795536863639567189/receipt.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--config",
+        "experiments/final-real-applications/component-variant.json",
+        "--source-prefix",
+        "/kernel/sched/",
+        "--source-prefix",
+        "/kernel/time/",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop",
+        "--retain-intermediates",
+        "--estimated-additional-gib",
+        "6",
+        "--wait-for",
+        "/workspaces/store/trees/edit-loop-native/raw/units-0_9987-restored.marker"
+      ],
+      "state": "cancelled by coordinator after confirming obsolete11-17 remark scan; exact reader pid222506 also stopped",
+      "partial": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/discovery-1400-old-reader-at-cancel-20261124T2315Z"
     }
-  ]
+  ],
+  "reader_repair": {
+    "authority": "Coordinator2026-11-24 23:17UTC",
+    "source": "34e829dea4",
+    "parallel_address_use_changes": [
+      "45e8a21133",
+      "e6105123ae"
+    ],
+    "host_CXX_objects": 1,
+    "host_links": 1,
+    "elapsed_seconds": 40,
+    "returncode": 0,
+    "image_CC": 0,
+    "image_LD": 0,
+    "image_AR": 0,
+    "old_binary": "compiler/link-units.20261117",
+    "build_evidence": "/workspaces/store/trees/edit-loop-native/raw/link-units-reader-20261124"
+  }
 }

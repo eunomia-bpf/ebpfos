@@ -34,9 +34,9 @@
     "queue": "one timed arm at a time; no other guest/producer/whole-image job alongside"
   },
   "actual_timed_arms": 0,
-  "prerequisites": "Actual1400 producer package and clean Native/AOT qualifications using ONE1393Kilted installation; finish already active functional guests/host work before timed run",
+  "prerequisites": "Actual1530 producer package and clean Native/AOT qualifications using ONE1393Kilted installation; finish already active functional guests/host work before timed run",
   "quiet_lock": "/workspaces/.agent-state/coordinator/quiet.lock",
-  "priority": "Case3 timed40, then item26 triple120; case2/case5/W2/W3 owned by USECASE",
+  "priority": "Case3 timed40, then USECASE case2 agent loop, then VERIFY item26 triple120",
   "image_CC": 0,
   "image_LD": 0,
   "image_AR": 0,

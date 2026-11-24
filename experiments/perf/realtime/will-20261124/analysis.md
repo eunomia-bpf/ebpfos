@@ -56,3 +56,28 @@ Native/AOT qualifications. The40 timed arms run after existing guests/host
 work finish,with the shared marker. Then release the marker and hand the
 priority to USECASE's case2 agent loop before VERIFY's item26 triples.
 No second agent-loop cohort is prepared here. Frozen settings and paper stay.
+
+## Reader replacement, coordinator23:17 (RQ7)
+
+Job1400 used the November17 link-units binary. The component address-use
+scan predated45e8a21133/e6105123ae; discovery.log stayed at COMPONENT_POOL
+remark-scan from17:22. The coordinator cancelled1400 and stopped its exact
+reader PID222506 after5h50 of reader time. Its partial outputs remain at
+raw/final-real-components/loop/discovery-1400-old-reader-at-cancel-20261124T2315Z;
+the old binary remains compiler/link-units.20261117 as historical evidence.
+This diagnosis is the known reader implementation,not duration alone.
+
+The coordinator rebuilt only the host reader from34e829dea4: one CXX
+object,one link,40s,return0. Raw build.log/README are preserved and mirrored
+here under reader-1530. The earlier phobos2049–2051 comparison matched
+59/59virtio-net component records and found692ext4 components in142s versus
+41,432s of old-scan time; these are earlier controls,not a new will result.
+The installed compiler/link-units now uses parallel address-use analysis.
+Image CC/LD/AR0/0/0; no kernel,image,Native or application build.
+
+Replacement1530/trial1795561947478998415 runs the identical recorded
+producer command,started by id with the heavy group paused. Continue from
+its actual discovery/compilation/package outputs. Timed arms remain0;
+metadata packing,clean Native/AOT qualifications and quiet.lock ownership
+precede the unchanged40-arm cohort. Existing functional guests finish before
+quiet timing; no additional retirement run is started across that boundary.
