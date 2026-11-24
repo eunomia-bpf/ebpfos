@@ -110,7 +110,7 @@ def retained_cases(args):
     import importlib
     kst=importlib.import_module('experiments.correctness.kselftest.run')
     archive=args.tree/'raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz'
-    available=kst.retained_archive(archive)
+    available=kst.retained_archive(archive) if archive.is_file() else []
     wanted=('filesystems__overlayfs__dev_in_maps','filesystems__overlayfs__set_layers_via_fds','x86__test_mremap_vdso_64')
     selected=[name for name in available if any(name.endswith(w)for w in wanted)]
     if args.dry_run:
@@ -118,7 +118,8 @@ def retained_cases(args):
         return
     destination=args.tree/'raw/case5-view-20261123/retained';destination.mkdir(parents=True,exist_ok=True)
     if selected:kst.retained_archive(archive,destination,names=selected)
-    records=[dict(case=name,available=any(path.endswith(name)for path in selected),archive=str(archive))for name in wanted]
+    records=[dict(case=name,available=any(path.endswith(name)for path in selected),archive=str(archive),
+        archive_available=archive.is_file())for name in wanted]
     for name in ('CVE-2023-0386','CVE-2022-0847','CVE-2016-5195'):
         path=args.tree/('inputs/correctness/case5/'+name)
         records.append(dict(case=name,available=path.is_file(),checked_path=str(path)))
