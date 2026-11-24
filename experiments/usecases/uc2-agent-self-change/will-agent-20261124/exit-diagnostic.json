@@ -30,5 +30,6 @@
   "limits": "Serial diagnostic observes partial results only; no candidate, performance baseline or timeout change",
   "job": 1524,
   "trial": "1795561012459765624",
-  "result": "started; no outcome yet"
+  "result": "completed",
+  "returncode": 0
 }

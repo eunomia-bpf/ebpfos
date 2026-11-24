@@ -541,3 +541,17 @@ awaits a service client, rather than the build marker. This does not establish
 what happened in1516/1518 or a Redis/kernel root cause. The retained serial
 prefix and partial-observations.json in exit-1524 are not a complete cohort,
 request-integrity result or performance baseline.
+
+Native exit diagnostic1524 completed with queue and guest returncode0 at
+23:01:45 UTC. The original libbpf task took45.766867058s, task/controller/ELF
+checks0; nginx, Redis and database client/worker exits were all0. Sampled
+HTTP/Redis checks in all four publication phases and pg_amcheck returned0.
+Service p99s were nginx364.18ms, PostgreSQL402.714ms, Redis SET41.055ms and
+GET9.103ms; these are one diagnostic window on a shared host with serial
+observation, not a candidate comparison or a gain. Redis completed after
+the earlier partial snapshot, so it was not proved deadlocked. Completion
+of this run does not establish the cause of1516/1518 or that instrumentation
+fixed it. Full archive remains under the recorded raw path; exit-1524 retains
+metrics, statuses, serial and queue evidence. A fresh pair can now observe
+the same exit/output paths on both arms; no old timeout window is reused as
+a performance baseline.
