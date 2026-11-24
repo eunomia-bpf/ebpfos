@@ -241,3 +241,15 @@ flags1024/3072,800 entries and36 tables published/restored with0 errors,
 match;100 complete post-loader callbacks include9 writer-time correlations.
 This closes the requested Native ext4 actual mixed-tier publication step;
 AOT unknown-only census remains separate and incomplete proofs stay open.
+
+## AOT ext4 census completed
+
+[ext4-aot-retry-1331/analysis.md](ext4-aot-retry-1331/analysis.md) closes the
+665-entry replay: joined842 has99 verified/375 ordinary refusals/353
+incomplete/15 infrastructure, confirmed11.76% and368 explicitly open.
+All368 missing records,15 console timeouts and8 exported OOM batches with
+28 kills remain named, with full diagnostics/raws. Ext4-final-counts.csv
+records both whole-package joins and the separately observed Native1386
+publication. Earlier running/pending statements above describe preparation;
+1331 and1386 are now completed. No additional identical replay or AOT
+publication is claimed. Image CC/LD/AR0/0/0, producer0, RQ2/RQ5.

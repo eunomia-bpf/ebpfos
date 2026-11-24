@@ -1,0 +1,14 @@
+{
+  "eligible_entries": 665,
+  "statuses": [
+    "incomplete",
+    "load_infrastructure"
+  ],
+  "sample_interval": 1,
+  "sample_offset": 0,
+  "selected_entries": 665,
+  "order": "object,function,program",
+  "source_census": "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/ext4-aot",
+  "matched_plan_entries": 665,
+  "missing_selected_entries": []
+}

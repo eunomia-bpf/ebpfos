@@ -1,0 +1,20 @@
+object-620.o.gz	mb_regenerate_buddy	mb_regenerate_buddy	auto	frames-620.tsv
+object-621.o.gz	mb_set_bits	mb_set_bits	auto	frames-621.tsv
+object-622.o.gz	mb_set_largest_free_order	mb_set_largest_free_order	auto	frames-622.tsv
+object-623.o.gz	mb_update_avg_fragment_size	mb_update_avg_fragment_size	auto	frames-623.tsv
+object-624.o.gz	mext_folio_double_unlock	mext_folio_double_unlock	auto	frames-624.tsv
+object-625.o.gz	mext_folio_mkwrite	mext_folio_mkwrite	auto	frames-625.tsv
+object-626.o.gz	mpage_folio_done	mpage_folio_done	auto	frames-626.tsv
+object-627.o.gz	mpage_prepare_extent_to_map	mpage_prepare_extent_to_map	auto	frames-627.tsv
+object-628.o.gz	mpage_process_page_bufs	mpage_process_page_bufs	auto	frames-628.tsv
+object-629.o.gz	mpage_release_unused_pages	mpage_release_unused_pages	auto	frames-629.tsv
+object-630.o.gz	next_uptodate_folio	next_uptodate_folio	auto	frames-630.tsv
+object-631.o.gz	num_clusters_in_group	num_clusters_in_group	auto	frames-631.tsv
+object-632.o.gz	pagecache_init	pagecache_init	auto	frames-632.tsv	0	table
+object-633.o.gz	read_cache_folio	read_cache_folio	auto	frames-633.tsv	0	table
+object-634.o.gz	read_cache_page	read_cache_page	auto	frames-634.tsv	0	table
+object-635.o.gz	read_cache_page_gfp	read_cache_page_gfp	auto	frames-635.tsv	0	table
+object-636.o.gz	read_mmp_block	read_mmp_block	auto	frames-636.tsv
+object-637.o.gz	register_as_ext3	register_as_ext3	auto	frames-637.tsv
+object-638.o.gz	release_system_zone	release_system_zone	auto	frames-638.tsv
+object-639.o.gz	replace_page_cache_folio	replace_page_cache_folio	auto	frames-639.tsv	0	table

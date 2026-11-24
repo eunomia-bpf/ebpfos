@@ -1,0 +1,11 @@
+first_error_class,entries
+call_structure,14
+global_linkage,22
+memory_alignment,2
+memory_bounds,49
+offset_bounds,47
+other,2
+pointer_member_access,2
+pointer_provenance,211
+register_initialization,22
+stack,4
