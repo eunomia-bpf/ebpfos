@@ -1,0 +1,20 @@
+{
+  "source": "51eeac4496",
+  "command": [
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2",
+    "--unit",
+    "net/core/skbuff.c",
+    "--unit",
+    "net/ipv4/tcp.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124"
+  ],
+  "dry_run": "passed",
+  "status": "prepared; no compile while1533 task-time pair is active",
+  "limits": "Value-only explicit task lease to skb urgency aggregate; no setter, receive reassembly, byte-range ownership, split/trim/ACK closure, side-layout install/admission/publication/guest. Earlier1529 results retained separately."
+}
