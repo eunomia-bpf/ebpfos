@@ -1,6 +1,130 @@
 # Upstream update stream (RQ2)
 
-Host preparation in progress. Immutable tag/DAG evidence and exact commit
-patches will be retained here; no image, kernel or guest compilation.
-The source interval is a divergent stable/mainline comparison, not a
-chronological sequence of releases.
+## Question and inputs
+
+Which ext4 and virtio-net upstream changes form the requested live update
+stream from v7.1.8 to v7.2-rc1, and which retained components do they affect?
+This completes the host inventory step. The online experiment remains open.
+CC/LD/AR0/0/0; guest0; no source tree, image or kernel is copied or built.
+
+The primary [tag comparison](https://github.com/gregkh/linux/compare/v7.1.8...v7.2-rc1)
+is divergent: baseline25c76bea853d (August9), targetdc59e4fea9d8 (June28),
+common ancestor8cd9520d35a6 (v7.1, June14). The target has14395 commits
+absent by identity from the baseline and the baseline has3935 absent from
+the target. Those are whole-kernel ancestry counts, not update candidates.
+The API caps its displayed comparison at10000 commits/300 files; this
+capped view is retained but is not used to enumerate subsystem changes.
+
+Instead, evidence/ retains the first100 path-history records at each of
+the baseline, target and common ancestor for fs/ext4 and
+drivers/net/virtio_net.c. In each of the four endpoint lists, all unique
+records precede a common suffix in the captured common-ancestor history;
+no endpoint-only record appears after that overlap. Target ext4 has27
+records (24 ordinary plus3 merges); target virtio-net has2 ordinary.
+Baseline ext4 has5 and baseline virtio-net3. All37 unique commit responses
+and patches are retained, including files outside the requested paths.
+The three merge patches are inventories of integrated dependencies, not
+three extra function updates. Path-history simplification and lexical
+function parsing are explicit limits; no whole-kernel source closure is
+claimed from two path filters.
+
+## Ordered stream and baseline reconciliation
+
+[stream.csv](stream.csv) lists all26 target ordinary commits in an
+execution-plan order. Within each subsystem, it reverses the captured
+path history and enforces every direct parent edge within the selected
+set. Ext4 stages precede virtio-net stages. Parent revisions, selected
+edges, all changed files, functions, declared component IDs and exact
+remaining causes are included. Parents skipped by the path filter still
+need dependency closure before an exact cumulative source stage exists.
+This plan is not a chronological release chain or an executed patch stack.
+
+| Target ordinary rows | Count | Treatment |
+|---|---:|---|
+|Fix already backported into v7.1.8|7|Retain source/control step; contributes no new fix coverage|
+|KUnit-only/export or comment change|5|Retain provenance; no production behavior update claimed|
+|New runtime change candidate|14|Produce/project and report actual code/contract/load outcome|
+
+[backports.csv](backports.csv) joins the original commit named verbatim in
+each stable commit message. Seven pairs have exactly identical added and
+deleted patch lines (context/line coordinates are not compared). This
+supports edit correspondence, not semantic equivalence of entire files.
+These seven account for both target virtio-net changes and five ext4 fixes.
+
+The eighth stable commit,13741bad74d4, backports1eb8fc67ca41,
+`virtio_net: disable cb when NAPI is busy-polled`. It is absent from the
+target path history. A literal v7.2-rc1 endpoint would remove this later
+baseline repair. Keep two explicitly labelled endpoints: the cumulative
+projection preserves that baseline repair; the literal upstream endpoint
+records its removal and corresponding shared-effect difference. Do not
+quietly count a removed repair as an update benefit. No Git revert or
+worktree mutation is used to describe either endpoint.
+
+## Component mapping and composition requirements
+
+Queued host job1283 reads204 pinned source versions in memory,0 errors,
+using the existing component producer scanner through standalone history.py.
+It emits297 changed-function rows and43 file-scope/unresolved rows across
+the37 commit records, including merge and baseline records. These are
+static rows, not unique functions or guest executions. All file/header
+changes remain explicit. [functions.csv](functions.csv) retains the spans;
+[component-membership.csv](component-membership.csv) joins exact names to
+declared members in the retained842-entry ext4 and101-entry virtio-net maps.
+This is not a physical-copy census and lacks source-file identity. New
+functions, static spelling mismatches and external subsystem functions
+remain unmapped rather than receiving invented producer component IDs.
+
+The14 new runtime candidates divide into: shared inode-refcount helpers
+and callers; ext4 diagnostic formatting; seven fast-commit snapshot,
+locking, cleanup, trace and statistics changes; directory hash processing;
+and four buffer-head submission conversions. Review each affected closure,
+including inline helpers and every constructor/callback graph. In particular:
+
+- e9c6e0b8e096 adds ext4_inode_info.i_fc_snap. Existing inode initialization,
+  snapshot/cleanup/eviction users, journal-update barriers and inverse state
+  compatibility must compose. Later fast-commit fixes cannot be treated
+  as independent changes of one entry.
+- 56bb0b64f4b1 adds ext4_sb_info.s_fc_snap_stats. A compatible shared layout
+  and migration/inverse are absent; new declarations do not fit frozen
+  headers merely because a function body was selected.
+- 576c783cc0d6 and the next three conversions require bh_submit,
+  bio_endio_bh, bh_end_read/write and a changed completion callback ABI.
+  Frozen c642 include/linux/buffer_head.h retains bh_end_io_t and b_end_io,
+  and has no declarations for those new helpers. Provider closure and
+  old/new completion coexistence/drain remain open, including callbacks
+  installed before rollback. No new provider is presumed in the image.
+- 769e143b115a changes icount_read's locking contract, adds
+  icount_read_once and touches14 files across VFS/filesystems/security.
+  Frozen include/linux/fs.h has icount_read but no icount_read_once.
+  A source inline expansion may be expressible, but all affected callers
+  and the shared inode contract still need review.
+
+These are preparation findings, not pipeline gates or predicted rejection
+verdicts. Stored-address versions keep the experiment-side program holder
+through live objects and callback drain, following the2472 regression plan.
+
+## Run plan and remaining records
+
+After the prioritized Native/AOT retirement regressions and item24,
+use the existing component producer and binding/rollback runner on the
+single restored tree. Keep the image and workload settings unchanged.
+For each26-row source stage, retain actual source/projection differences,
+producer component/member map, code/native exceptions and normal-verifier
+receipts. Empty/no-change/test stages remain explicit. Publish cumulative
+new code while nginx/PostgreSQL/Redis run, capture same-boot bindings,
+operation decisions, held references and inverse, then rollback and check
+bytes/service integrity. Hold every earlier stored-address version that
+still has reachable objects; record distinct-version memory, not a fixed
+delay. Run original and selected scopes together. Record failures at the
+stage that actually emits/loads/publishes them, with original raw errors.
+
+Only the existing runner's publication timestamps and observation method
+support a switch distribution; they do not automatically establish all-CPU
+pause or absence of mixed-version operations. The requested successful
+online fraction has no numerator yet:26 plan rows are not26 loads, and14
+runtime candidates are not14 admitted packages. Exact intermediate
+producer inputs, binding inventories, application results and switch
+receipts remain missing. Real-fix post versions remain the separately
+retained item19 population; they are a later labelled stream, not mixed
+into this upstream denominator. All results and receipts stay here; the
+paper and frozen configuration are unchanged.

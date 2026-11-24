@@ -1,0 +1,12 @@
+{
+  "commits": 37,
+  "source_reads": 204,
+  "source_errors": 0,
+  "function_rows": 297,
+  "unresolved_or_file_rows": 43,
+  "macro_function_rows": 0,
+  "compile": false,
+  "guest": false,
+  "source_storage": "Only spans/selected evidence lines retained; source bytes parsed in memory",
+  "limits": "Existing producer lexical function scanner, not a complete C AST; file-scope/header changes and unreadable sources stay explicit"
+}

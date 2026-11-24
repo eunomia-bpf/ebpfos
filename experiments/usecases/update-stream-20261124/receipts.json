@@ -1,0 +1,10 @@
+{
+  "job":1283,
+  "trial":"1795511766512676171",
+  "commit":"7dd8d6b7dd",
+  "returncode":0,
+  "CC":0,"LD":0,"AR":0,"guest":0,
+  "source_reads":204,"source_errors":0,
+  "function_rows":297,"file_scope_or_unresolved_rows":43,
+  "raw":"results/update-stream-inventory-20261124"
+}

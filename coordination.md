@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY item21宿主清单（RQ2）：update-stream-20261124有26目标ordinary步骤（7已回移修复/5测试注释/14新runtime候选），逐项函数/声明组件/共享前提。两tag分叉，另一个baseline virtio busy-poll修复target缺失已单列，不能把literal target冒充纯增量。1283读204源码0错、CC/LD/AR0/0/0，实际在线流仍open。转item22预编译stock来源/config/同rootfs命令准备；marker优先原Native退役顺序。
+
 VERIFY W1宿主步（RQ2）已完成：experiments/usecases/parallel-directory-20261124 保留110提交、五版本接口对照、710函数行/61宏wrapper/159文件级行与9类共享协议。pdirops-next核心name-lock/rename尚未合入，部分准备已合入；该上游WIP仍保留ext4修改回调外层串行锁，不能宣称ext4并行writer已实现。1280–1282均rc0、CC/LD/AR0/0/0。接item21提交流；恢复marker优先Native退役，无论文编辑。
 
 VERIFY item25（RQ2/RQ7）恢复前数据步：8行机制对照与原sched_ext summary8行已落experiments/eval/mechanism-comparison-20261124，来源分别标source/config/历史KVM。两copy的attach75.9354655/73.6069185ms、detach50.0091865/38.032566ms原样引用，非prepared-policy update或all-CPU pause；无统一加速比。未新增guest/编译、未动论文。可行runtime补项依赖恢复及case5同负载，仍排Native/AOT退役和item24之后。
