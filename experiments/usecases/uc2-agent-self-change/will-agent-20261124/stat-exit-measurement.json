@@ -13,7 +13,7 @@
   "scope_from_start": true,
   "load_verified_tiers": true,
   "pairs": 1,
-  "status": "prepared; no guest submitted",
+  "status": "started; pair outcome pending",
   "limits": "Single pair/shared host/serial diagnostic on both arms; ordinary verified and site OPEN86 remain distinct; no complete safety/equivalence proof. No old timeout as baseline.",
   "command": [
     "python3",
@@ -61,5 +61,7 @@
   ],
   "diagnostic": true,
   "profile": false,
-  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits"
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits",
+  "job": 1527,
+  "trial": "1795561533120813401"
 }

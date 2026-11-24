@@ -555,3 +555,12 @@ fixed it. Full archive remains under the recorded raw path; exit-1524 retains
 metrics, statuses, serial and queue evidence. A fresh pair can now observe
 the same exit/output paths on both arms; no old timeout window is reused as
 a performance baseline.
+
+Stat-output candidate measurement1527/trial1795561533120813401 is started
+as one fresh original/candidate pair with identical optional serial diagnostic
+on both arms, unchanged libbpf/three services and explicit verified-tier build
+scope. Both generated arm scripts pass syntax preparation and their workload
+commands/parameters match completed1524. The existing source review and
+normal1510 VERIFIED/site OPEN86 are retained as separate statements; this
+is not a completed equivalence proof. Actual publication, task, service and
+restoration results are pending.
