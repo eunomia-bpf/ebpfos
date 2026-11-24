@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY1289（RQ2/RQ5）纠正virtio缺输入判断：实际Git transport已有101对象/205runtime文件，已由现有restorer数据还原到raw/virtio-net-retained-runtime-20261124，missing0/source-size差异0，未producer/编译。item24命令已指向此map。59IR/94独立pool中间件仍缺（195entry引用行）与可加载merged对象区分，结果在upstream-packages-20261124/retained-virtio-restore。正常verifier guest仍排两退役回归后。
+
 VERIFY Native实际资格结果1288（RQ2/RQ4/RQ5）：KVM1、rc0、tsc/tsc，713库存记录701读取成功/12缺bpftool；10 release及2 callback probe注册均EINVAL。完整archive/serial与结果在callback-release-20261124/will-20261124/native-preflight。无组件发布/2472触发，不能称0 released-text dispatch；map_create runtime原包与capture binary精确缺口已交接，不变kernel/设置。CC/LD/AR0/0/0。
 
 VERIFY09:22指令接续：Native库存/trace资格guest先实际启动，复用既有capture/guest实现，RQ2/RQ4/RQ5；不把它算作2472条件/切换回归。完整Native/AOT前置runtime字节的精确交接在callback-release-20261124/will-20261124/runtime-input-handoff.md，已核实原map_create权限switch对OPERATIONS走EPERM，不省略已批准的原固定版本。producer依完整marker，kernel checkout不动。

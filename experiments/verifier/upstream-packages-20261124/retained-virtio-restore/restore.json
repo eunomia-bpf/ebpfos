@@ -1,0 +1,1004 @@
+{
+  "parts": [
+    "experiments/obligations/loader-side/upstream-20261123/retained-packages/virtio-net"
+  ],
+  "out": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124",
+  "archive_members": 207,
+  "entries": 101,
+  "files": 205,
+  "missing": [],
+  "image_compile": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "before": {
+    "total": 518843850752,
+    "used": 473946890240,
+    "free": 44880183296
+  },
+  "after": {
+    "total": 518843850752,
+    "used": 473986113536,
+    "free": 44840960000
+  },
+  "transport_byte_differences": [],
+  "missing_nonruntime_references": [
+    {
+      "target": "__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-0.o"
+    },
+    {
+      "target": "__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-0/component-0.package.bc"
+    },
+    {
+      "target": "check_sq_full_and_disable",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-1.o"
+    },
+    {
+      "target": "check_sq_full_and_disable",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-1/component-0.package.bc"
+    },
+    {
+      "target": "mergeable_buf_free",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-2.o"
+    },
+    {
+      "target": "mergeable_buf_free",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-2/component-0.package.bc"
+    },
+    {
+      "target": "page_to_skb",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-3.o"
+    },
+    {
+      "target": "page_to_skb",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-3/component-0.package.bc"
+    },
+    {
+      "target": "put_xdp_frags",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-4.o"
+    },
+    {
+      "target": "put_xdp_frags",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-4/component-0.package.bc"
+    },
+    {
+      "target": "receive_buf",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-5.o"
+    },
+    {
+      "target": "receive_buf",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-5/component-0.package.bc"
+    },
+    {
+      "target": "receive_mergeable_xdp",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-6.o"
+    },
+    {
+      "target": "receive_mergeable_xdp",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-6/component-0.package.bc"
+    },
+    {
+      "target": "receive_small_xdp",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-7.o"
+    },
+    {
+      "target": "receive_small_xdp",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-7/component-0.package.bc"
+    },
+    {
+      "target": "try_fill_recv",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-8.o"
+    },
+    {
+      "target": "try_fill_recv",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-8/component-0.package.bc"
+    },
+    {
+      "target": "tx_may_stop",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-9/component-0.package.bc"
+    },
+    {
+      "target": "virtio_net_driver_init",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-10.o"
+    },
+    {
+      "target": "virtio_net_driver_init",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-10/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_build_skb",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-11.o"
+    },
+    {
+      "target": "virtnet_build_skb",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-11/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_clean_affinity",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-12/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_commit_rss_command",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-13.o"
+    },
+    {
+      "target": "virtnet_commit_rss_command",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-13/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_cpu_dead",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-14.o"
+    },
+    {
+      "target": "virtnet_cpu_dead",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-14/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_cpu_down_prep",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-15/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_cpu_notif_add",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-16.o"
+    },
+    {
+      "target": "virtnet_cpu_notif_add",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-16/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_cpu_online",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-17.o"
+    },
+    {
+      "target": "virtnet_cpu_online",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-17/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_destroy_page_pools",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-18.o"
+    },
+    {
+      "target": "virtnet_destroy_page_pools",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-18/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_disable_queue_pair",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-19.o"
+    },
+    {
+      "target": "virtnet_disable_queue_pair",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-19/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_fill_stats",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-20.o"
+    },
+    {
+      "target": "virtnet_fill_stats",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-20/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_free_irq_moder",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-21.o"
+    },
+    {
+      "target": "virtnet_free_irq_moder",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-21/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_free_queues",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-22.o"
+    },
+    {
+      "target": "virtnet_free_queues",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-22/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_hw_stats",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-23.o"
+    },
+    {
+      "target": "virtnet_get_hw_stats",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-23/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_stats_string",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-24.o"
+    },
+    {
+      "target": "virtnet_get_stats_string",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-24/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_napi_disable",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-25.o"
+    },
+    {
+      "target": "virtnet_napi_disable",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-25/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_napi_do_enable",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-26.o"
+    },
+    {
+      "target": "virtnet_napi_do_enable",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-26/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_napi_enable",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-27.o"
+    },
+    {
+      "target": "virtnet_napi_enable",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-27/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_napi_tx_disable",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-28.o"
+    },
+    {
+      "target": "virtnet_napi_tx_disable",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-28/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_napi_tx_enable",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-29.o"
+    },
+    {
+      "target": "virtnet_napi_tx_enable",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-29/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_rq_bind_xsk_pool",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-30.o"
+    },
+    {
+      "target": "virtnet_rq_bind_xsk_pool",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-30/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_rq_get_buf",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-31.o"
+    },
+    {
+      "target": "virtnet_rq_get_buf",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-31/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_rq_submit",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-32.o"
+    },
+    {
+      "target": "virtnet_rq_submit",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-32/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_rx_pause",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-33.o"
+    },
+    {
+      "target": "virtnet_rx_pause",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-33/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_rx_resume_all",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-34.o"
+    },
+    {
+      "target": "virtnet_rx_resume_all",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-34/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_send_command_reply",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-35.o"
+    },
+    {
+      "target": "virtnet_send_command_reply",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-35/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_send_ctrl_coal_vq_cmd",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-36.o"
+    },
+    {
+      "target": "virtnet_send_ctrl_coal_vq_cmd",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-36/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_send_rx_ctrl_coal_vq_cmd",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-37.o"
+    },
+    {
+      "target": "virtnet_send_rx_ctrl_coal_vq_cmd",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-37/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_send_tx_ctrl_coal_vq_cmd",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-38.o"
+    },
+    {
+      "target": "virtnet_send_tx_ctrl_coal_vq_cmd",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-38/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_affinity",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-39.o"
+    },
+    {
+      "target": "virtnet_set_affinity",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-39/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_guest_offloads",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-40.o"
+    },
+    {
+      "target": "virtnet_set_guest_offloads",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-40/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_queues",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-41.o"
+    },
+    {
+      "target": "virtnet_set_queues",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-41/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_sq_bind_xsk_pool",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-42.o"
+    },
+    {
+      "target": "virtnet_sq_bind_xsk_pool",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-42/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_stats_ctx_init",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-43/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_stats_sprintf",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-44/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_tx_pause",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-45.o"
+    },
+    {
+      "target": "virtnet_tx_pause",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-45/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_tx_resume",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-46.o"
+    },
+    {
+      "target": "virtnet_tx_resume",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-46/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_tx_wake_queue",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-47.o"
+    },
+    {
+      "target": "virtnet_tx_wake_queue",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-47/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_update_settings",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-48/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_xdp_handler",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-49.o"
+    },
+    {
+      "target": "virtnet_xdp_handler",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-49/component-0.package.bc"
+    },
+    {
+      "target": "virtqueue_napi_schedule",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-50.o"
+    },
+    {
+      "target": "virtqueue_napi_schedule",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-50/component-0.package.bc"
+    },
+    {
+      "target": "xdp_linearize_page",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-51.o"
+    },
+    {
+      "target": "xdp_linearize_page",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-51/component-0.package.bc"
+    },
+    {
+      "target": "xsk_wakeup",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-52.o"
+    },
+    {
+      "target": "xsk_wakeup",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-52/component-0.package.bc"
+    },
+    {
+      "target": "mergeable_rx_buffer_size_show",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-53.o"
+    },
+    {
+      "target": "mergeable_rx_buffer_size_show",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-53/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_config_changed",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-54.o"
+    },
+    {
+      "target": "virtnet_config_changed",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-54/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_probe",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-55.o"
+    },
+    {
+      "target": "virtnet_probe",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-54/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_remove",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-56.o"
+    },
+    {
+      "target": "virtnet_remove",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-54/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_validate",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-57.o"
+    },
+    {
+      "target": "virtnet_validate",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-54/component-0.package.bc"
+    },
+    {
+      "target": "ethtool_op_get_link",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-58.o"
+    },
+    {
+      "target": "ethtool_op_get_link",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "ethtool_op_get_ts_info",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-59.o"
+    },
+    {
+      "target": "ethtool_op_get_ts_info",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_channels",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-60.o"
+    },
+    {
+      "target": "virtnet_get_channels",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_coalesce",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-61.o"
+    },
+    {
+      "target": "virtnet_get_coalesce",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_drvinfo",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-62.o"
+    },
+    {
+      "target": "virtnet_get_drvinfo",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_ethtool_stats",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-63.o"
+    },
+    {
+      "target": "virtnet_get_ethtool_stats",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_hashflow",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-64.o"
+    },
+    {
+      "target": "virtnet_get_hashflow",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_link_ksettings",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-65.o"
+    },
+    {
+      "target": "virtnet_get_link_ksettings",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_per_queue_coalesce",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-66.o"
+    },
+    {
+      "target": "virtnet_get_per_queue_coalesce",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_ringparam",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-67.o"
+    },
+    {
+      "target": "virtnet_get_ringparam",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_rx_ring_count",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-68.o"
+    },
+    {
+      "target": "virtnet_get_rx_ring_count",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_rxfh",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-69.o"
+    },
+    {
+      "target": "virtnet_get_rxfh",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_rxfh_indir_size",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-70.o"
+    },
+    {
+      "target": "virtnet_get_rxfh_indir_size",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_rxfh_key_size",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-71.o"
+    },
+    {
+      "target": "virtnet_get_rxfh_key_size",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_sset_count",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-72.o"
+    },
+    {
+      "target": "virtnet_get_sset_count",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_strings",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-73.o"
+    },
+    {
+      "target": "virtnet_get_strings",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_channels",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-74.o"
+    },
+    {
+      "target": "virtnet_set_channels",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_coalesce",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-75.o"
+    },
+    {
+      "target": "virtnet_set_coalesce",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_hashflow",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-76.o"
+    },
+    {
+      "target": "virtnet_set_hashflow",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_link_ksettings",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-77.o"
+    },
+    {
+      "target": "virtnet_set_link_ksettings",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_per_queue_coalesce",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-78.o"
+    },
+    {
+      "target": "virtnet_set_per_queue_coalesce",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_ringparam",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-79.o"
+    },
+    {
+      "target": "virtnet_set_ringparam",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_rxfh",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-80.o"
+    },
+    {
+      "target": "virtnet_set_rxfh",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-55/component-0.package.bc"
+    },
+    {
+      "target": "eth_validate_addr",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-81.o"
+    },
+    {
+      "target": "eth_validate_addr",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "start_xmit",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-82.o"
+    },
+    {
+      "target": "start_xmit",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_close",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-83.o"
+    },
+    {
+      "target": "virtnet_close",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_features_check",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-84.o"
+    },
+    {
+      "target": "virtnet_features_check",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_phys_port_name",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-85.o"
+    },
+    {
+      "target": "virtnet_get_phys_port_name",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_open",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-86.o"
+    },
+    {
+      "target": "virtnet_open",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_features",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-87.o"
+    },
+    {
+      "target": "virtnet_set_features",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_mac_address",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-88.o"
+    },
+    {
+      "target": "virtnet_set_mac_address",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_set_rx_mode",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-89.o"
+    },
+    {
+      "target": "virtnet_set_rx_mode",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_stats",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-90.o"
+    },
+    {
+      "target": "virtnet_stats",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_tx_timeout",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-91.o"
+    },
+    {
+      "target": "virtnet_tx_timeout",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_vlan_rx_add_vid",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-92.o"
+    },
+    {
+      "target": "virtnet_vlan_rx_add_vid",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_vlan_rx_kill_vid",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-93.o"
+    },
+    {
+      "target": "virtnet_vlan_rx_kill_vid",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_xdp",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-94.o"
+    },
+    {
+      "target": "virtnet_xdp",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_xdp_xmit",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-95.o"
+    },
+    {
+      "target": "virtnet_xdp_xmit",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_xsk_wakeup",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-96.o"
+    },
+    {
+      "target": "virtnet_xsk_wakeup",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-56/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_base_stats",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-97.o"
+    },
+    {
+      "target": "virtnet_get_base_stats",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-57/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_queue_stats_rx",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-98.o"
+    },
+    {
+      "target": "virtnet_get_queue_stats_rx",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-57/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_get_queue_stats_tx",
+      "field": "constant_pool",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/constants-99.o"
+    },
+    {
+      "target": "virtnet_get_queue_stats_tx",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-57/component-0.package.bc"
+    },
+    {
+      "target": "virtnet_xdp_rx_hash",
+      "field": "load_ir",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/compiler-candidate/source/component-58/component-0.package.bc"
+    }
+  ]
+}

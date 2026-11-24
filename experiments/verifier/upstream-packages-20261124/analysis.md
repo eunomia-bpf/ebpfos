@@ -20,10 +20,28 @@ program IDs, publication and restoration receipts determine the result.
 ## Current inputs and limits
 
 Native2470 and AOT2395 ext4 runtime bytes are restored from Git on will, each
-842 entries. The retained virtio-net records contain metadata, not all runtime
-ELFs; its actual package is still required. The restored-set marker and boot
-executables have not arrived at this preparation step. No normal-verifier
-share or mixed-tier guest success is claimed yet. Config.json records the
+842 entries. The earlier assertion that retained virtio-net had only metadata
+was incorrect: its per-file Git transport includes the actual compressed
+runtime objects. Job1289/trial1795513030836073198 restores101 entries and205
+runtime files using the existing restoration tool, missing0 and transport
+source-size differences0. It copies already-gzipped object bytes unchanged
+and decompresses only files originally stored as plain text. image.tsv joins
+entry metadata to those actual merged load objects; originals are retained.
+No codegen, linking, producer or image build runs. The earlier unsupported
+missing-runtime conclusion is replaced by this actual transport result.
+
+retained-virtio-restore/ records every copy and remaining reference:59 unique
+producer IRs and94 separate constant-pool intermediates are absent (195
+entry-reference rows). They are not among the205 runtime files; they remain
+missing for source/effect inspection rather than being silently discarded.
+The runtime map points at merged load objects, not those unavailable producer
+intermediates. Config/commands now point at the restored runtime transport.
+
+The inputs-restored marker and both frozen boot executables have arrived.
+Normal census execution remains after Native/AOT retirement; their historical
+map_create version and capture bpftool are still missing. Producer work waits
+for the full restored marker. No normal-verifier share or mixed-tier guest
+success is claimed yet. Config.json records the
 existing log15/6144MiB/4vCPU/4worker/60CPU-second/512-entry census settings.
 Incomplete loads remain a separate population from stock verifier refusals.
 

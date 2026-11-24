@@ -7,9 +7,9 @@
   "packages": {
     "ext4-native": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/files.json",
     "ext4-aot": "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395/files.json",
-    "virtio-net": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/candidate/files.json"
+    "virtio-net": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/files.json"
   },
-  "missing_record": "virtio-net runtime objects not present in Git package metadata; use restored actual runtime package before any producer",
+  "missing_record": "Runtime virtio-net files restored from retained Git transport1289:205files/101entries/missing0. Optional producer IR59 and94 separate constant-pool intermediates remain absent; normal verifier results not yet run. Retirement prerequisite map_create runtime and capture binary remain missing.",
   "settings": {
     "memory_mib": 6144,
     "cpus": 4,

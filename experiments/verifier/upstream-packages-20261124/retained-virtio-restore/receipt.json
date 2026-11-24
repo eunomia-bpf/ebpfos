@@ -1,0 +1,9 @@
+{
+  "research_questions":["RQ2","RQ5"],
+  "job":1289,"trial":"1795513030836073198",
+  "commit":"3c688d6522","returncode":0,
+  "entries":101,"runtime_files":205,"missing_runtime_files":0,
+  "transport_source_size_differences":0,
+  "missing_unique_producer_IR":59,"missing_unique_separate_pools":94,
+  "CC":0,"LD":0,"AR":0,"guest":0,"producer":0
+}
