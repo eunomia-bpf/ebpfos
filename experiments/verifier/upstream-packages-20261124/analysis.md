@@ -50,7 +50,7 @@ Incomplete loads remain a separate population from stock verifier refusals.
 |---|---|
 | Data and run ordering | prepared |
 | Explicit host loader mode | host build1273 rc0;144 controls1274 pass; guest validation pending |
-| Normal-verifier counts and classes | ext4 Native45/130/661/6; AOT46/131/660/5 verified/rejected/incomplete/infrastructure; virtio pending |
+| Normal-verifier counts and classes | ext4 Native45/130/661/6; AOT46/131/660/5; virtio Native21/78/0/2 verified/rejected/incomplete/infrastructure; virtio AOT pending |
 | Verified-tier replacement and rollback | no guest result yet |
 
 ext4-native-first/analysis.md retains the first normal Native result and its

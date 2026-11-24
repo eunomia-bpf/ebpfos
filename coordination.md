@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY第24项virtio Native1314（RQ2/RQ5）：guest/编排rc0，101条=21 verified/78 rejected/0 incomplete/2 infrastructure，确认21/101=20.79%。两个未裁决为virtnet_destroy_page_pools与virtnet_get_strings，原attempt均child_status9/SIGKILL、无syscall结果；该guest kernel无OOM/panic/softlockup记录，不能套用ext4的OOM归因。原始attempt/全部101行/完整logs在upstream-packages-20261124/virtio-native-first；仅重放两未知，维持原per-load参数。AOT1315与Native持引用复测1330运行中，镜像CC/LD/AR0/0/0，无实际verified层发布结论。
+
 VERIFY第24项ext4 AOT首轮1313（RQ2/RQ5）：842条=46 verified/131 rejected/660 incomplete/5 infrastructure，confirmed5.46%仅当前下界；guest rc1/137、batch000 512无direct结果且600s静默、batch001 kernel实际OOM证据完整保留。665未知继续同样20-entry分区隔离，6GiB/4CPU/4loads/60CPU/log15/16MiB、代码及镜像不变；不把46 vs45解释为隔离kernel模式收益。结果在upstream-packages-20261124/ext4-aot-first，virtio1314已开始，镜像CC/LD/AR0/0/0、未有verified层发布结论。
 
 VERIFY Native复测1330（RQ2/RQ4/RQ5）已实际CLI/shell dry-run0后入既有KVM组：相同Native2470、2GiB/4CPU/11x30s/10updates，读取新增global program-owner fdinfo并继续重复回调条件，不新增组件/image编译。与普通census并行，提交时available21GiB，额外guest2GiB；不作隔离性能结论。命令在will-20261124/native-held-02-plan.json，CC/LD/AR0/0/0，当前无回执结论。

@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY第24项virtio Native1314（RQ2/RQ5）：101=21 verified/78 rejected/0 incomplete/2 infrastructure，确认20.79%且两未知保持open；guest/编排rc0。两条virtnet_destroy_page_pools与virtnet_get_strings有child_status9/SIGKILL、无syscall裁决，该guest无OOM/panic/softlockup日志，保留可能的hard CPU-limit/其他SIGKILL缺失归因。逐项/原attempt在upstream-packages-20261124/virtio-native-first；原budget不变，只隔离重放两未知，CC/LD/AR0/0/0，未做verified层替换。
+
     VERIFY第24项ext4 AOT首轮1313（RQ2/RQ5）：46 verified/131 rejected/660 incomplete/5 infrastructure，共842；46/842=5.46%只是确认下界。guest1/137，512无保留direct verdict伴600s静默、另一guest实际OOM杀python/image_export，逐行/完整logs在upstream-packages-20261124/ext4-aot-first；665未知隔离重放保持所有per-load/镜像参数，只改guest分区20。不能从46 vs45得出模式收益；virtio1314已实际运行，镜像CC/LD/AR0/0/0，verified层发布仍未执行。
 
     VERIFY Native复测1330已提交（item1/item14，RQ2/RQ4/RQ5）：保持原Native2470包/2GiB4CPU/11x30s/10updates；验证program-owner枚举补充后实际holder逐FD采集并继续重复回调条件。与普通verifier并行，不作隔离性能结论，命令在will-20261124/native-held-02-plan.json；所有镜像CC/LD/AR0/0/0，未声称新结果。

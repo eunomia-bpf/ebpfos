@@ -1,0 +1,128 @@
+[
+  {
+    "object": "object-0.o",
+    "program": "__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6",
+    "function": "__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6",
+    "bodies": 2
+  },
+  {
+    "object": "object-10.o",
+    "program": "virtio_net_driver_init",
+    "function": "virtio_net_driver_init",
+    "bodies": 1
+  },
+  {
+    "object": "object-20.o",
+    "program": "virtnet_fill_stats",
+    "function": "virtnet_fill_stats",
+    "bodies": 1
+  },
+  {
+    "object": "object-27.o",
+    "program": "virtnet_napi_enable",
+    "function": "virtnet_napi_enable",
+    "bodies": 2
+  },
+  {
+    "object": "object-43.o",
+    "program": "virtnet_stats_ctx_init",
+    "function": "virtnet_stats_ctx_init",
+    "bodies": 1
+  },
+  {
+    "object": "object-48.o",
+    "program": "virtnet_update_settings",
+    "function": "virtnet_update_settings",
+    "bodies": 1
+  },
+  {
+    "object": "object-52.o",
+    "program": "xsk_wakeup",
+    "function": "xsk_wakeup",
+    "bodies": 2
+  },
+  {
+    "object": "object-54.o",
+    "program": "virtnet_config_changed",
+    "function": "virtnet_config_changed",
+    "bodies": 2
+  },
+  {
+    "object": "object-58.o",
+    "program": "ethtool_op_get_link",
+    "function": "ethtool_op_get_link",
+    "bodies": 1
+  },
+  {
+    "object": "object-59.o",
+    "program": "ethtool_op_get_ts_info",
+    "function": "ethtool_op_get_ts_info",
+    "bodies": 1
+  },
+  {
+    "object": "object-60.o",
+    "program": "virtnet_get_channels",
+    "function": "virtnet_get_channels",
+    "bodies": 1
+  },
+  {
+    "object": "object-64.o",
+    "program": "virtnet_get_hashflow",
+    "function": "virtnet_get_hashflow",
+    "bodies": 1
+  },
+  {
+    "object": "object-65.o",
+    "program": "virtnet_get_link_ksettings",
+    "function": "virtnet_get_link_ksettings",
+    "bodies": 1
+  },
+  {
+    "object": "object-68.o",
+    "program": "virtnet_get_rx_ring_count",
+    "function": "virtnet_get_rx_ring_count",
+    "bodies": 1
+  },
+  {
+    "object": "object-70.o",
+    "program": "virtnet_get_rxfh_indir_size",
+    "function": "virtnet_get_rxfh_indir_size",
+    "bodies": 1
+  },
+  {
+    "object": "object-71.o",
+    "program": "virtnet_get_rxfh_key_size",
+    "function": "virtnet_get_rxfh_key_size",
+    "bodies": 1
+  },
+  {
+    "object": "object-72.o",
+    "program": "virtnet_get_sset_count",
+    "function": "virtnet_get_sset_count",
+    "bodies": 3
+  },
+  {
+    "object": "object-77.o",
+    "program": "virtnet_set_link_ksettings",
+    "function": "virtnet_set_link_ksettings",
+    "bodies": 2
+  },
+  {
+    "object": "object-81.o",
+    "program": "eth_validate_addr",
+    "function": "eth_validate_addr",
+    "bodies": 1
+  },
+  {
+    "object": "object-84.o",
+    "program": "virtnet_features_check",
+    "function": "virtnet_features_check",
+    "bodies": 1
+  },
+  {
+    "object": "object-89.o",
+    "program": "virtnet_set_rx_mode",
+    "function": "virtnet_set_rx_mode",
+    "bodies": 2
+  }
+]
