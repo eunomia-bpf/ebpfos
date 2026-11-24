@@ -184,3 +184,14 @@ inspect its actual owned descendants as well as its receipt; queue removal
 alone does not stop those descendants.
 
 2026-11-22 08:23 UTC recurrence: cancelling marker-waiting component preparation1948 left its Python608881 reparented toPID1 with PGID608881 even though the trial receipt returned1/Killed. It had not seen04 restored or compiled anything. SentTERM to that own group, preserving raw, before independently submitting corrected1953. Replacement avoids the already-imported toolchain.path call; queued1949 loads the corrected source. The same day, cancelling marker-only disassembly1960 left Python/PGID644881 alive after its Killed receipt; TERM ended that own group before corrected1961 was submitted. No disassembly had started; wait metadata and trial logs were retained. A completed cancellation receipt alone still does not establish that its Python or make descendants ended.
+
+On November24, will item21 jobs1439–1446 repeated the SIGSTOP boundary.
+The coordinator paused the queue wrappers near20:45 during disk pressure;
+the commands had their own sessions and wrote final producer results through
+20:49:21. Resuming1439/1440 at20:55:54 completed their wrappers immediately.
+The remaining six wrappers also finalized in pairs without rerunning Source.
+Exact producer-result and queue-end times, free-space observations and all
+partial/final data are retained in
+[production-20261124](../../experiments/usecases/update-stream-20261124/production-20261124/analysis.md).
+A Paused label describes the wrapper; it does not establish that the separate
+producer session has stopped. No image, kernel or guest setting changed.
