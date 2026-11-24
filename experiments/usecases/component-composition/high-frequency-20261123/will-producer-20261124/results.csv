@@ -1,0 +1,5 @@
+label,image,entries,mapped_files,splice_folio_into_pipe_text_bytes,filemap_splice_read_text_bytes,guest_runs,execution_tier,CC,LD,AR
+A,native,2,5,736,8384,0,unobserved,0,0,0
+B,native,2,5,736,8384,0,unobserved,0,0,0
+A,aot,2,5,736,8384,0,unobserved,0,0,0
+B,aot,2,5,736,8384,0,unobserved,0,0,0

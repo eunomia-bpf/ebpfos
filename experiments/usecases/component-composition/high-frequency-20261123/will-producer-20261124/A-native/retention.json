@@ -1,0 +1,19 @@
+{
+  "package": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124/A/native",
+  "files": 5,
+  "entries": 2,
+  "load_ir": 0,
+  "estimated_additional_bytes": 152842,
+  "disk_before": {
+    "total": 518843850752,
+    "used": 470845251584,
+    "free": 47981821952
+  },
+  "disk_after": {
+    "total": 518843850752,
+    "used": 470845517824,
+    "free": 47981555712
+  },
+  "source_ir": "immutable retained inode links; runtime objects and metadata copied",
+  "compile": false
+}

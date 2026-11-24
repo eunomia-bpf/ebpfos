@@ -1,0 +1,21 @@
+{
+  "research_question": "RQ4",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "image": "frozen final isolation c6426300d8; Native/AOT inputs",
+  "source_versions": "experiments/usecases/component-composition/high-frequency-20261123/versions",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124",
+  "original_unit_directories": ["units/0_21192", "units/0_17581", "units/0_14891", "units/0_17686", "units/0_4841"],
+  "steps": [
+    {"job":1317,"trial":"1795520655077898555","label":"A","returncode":0,"component_C_frontends":2,"CC":0,"LD":0,"AR":0},
+    {"job":1318,"trial":"1795520655883201515","label":"B","returncode":0,"component_C_frontends":2,"CC":0,"LD":0,"AR":0},
+    {"job":1321,"trial":"1795521025898518587","action":"bind both labels to Native using captured IR","returncode":0,"component_C_frontends":0,"CC":0,"LD":0,"AR":0},
+    {"job":1322,"trial":"1795521158220579467","action":"retain A-native runtime","returncode":0,"CC":0,"LD":0,"AR":0},
+    {"job":1323,"trial":"1795521158995349166","action":"retain B-native runtime","returncode":0,"CC":0,"LD":0,"AR":0},
+    {"job":1324,"trial":"1795521159788827815","action":"retain A-aot runtime","returncode":0,"CC":0,"LD":0,"AR":0},
+    {"job":1325,"trial":"1795521160576101988","action":"retain B-aot runtime","returncode":0,"CC":0,"LD":0,"AR":0}
+  ],
+  "dry_runs": {"native-fixed":0,"native-switch":0,"aot-fixed":0,"aot-switch":0},
+  "guest_runs": 0,
+  "actual_execution_tier": "unobserved",
+  "order": "Existing item24 census/verified publication and available isolated case3 arms precede item8 runtime. No full unit-restoration marker is required."
+}

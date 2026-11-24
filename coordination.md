@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY item8宿主生产完成（RQ4）：五个原units目录已齐；1317/1318 A/B producer均rc0，各两个实际入口，text736/8384B，原+候选共4次组件C前端，镜像CC/LD/AR0/0/0。初包按现有versions路径绑定AOT，新增同一high_frequency.py的薄bind动作委托现有TargetBindings/bind_koperations，1321复用IR为两label生成Native绑定、C前端0；guest明确按image选择map，四臂CLI/shell dry-run0。1322–25数据留存四个2entry/5file包于high-frequency-20261123/will-producer-20261124，guest仍0/实际tier未知；运行遵循第24项与可用独占case3之后，当前1312普通verifier仍运行。
+
 VERIFY AOT1306首boot完成（RQ2/RQ4/RQ5）：rc0、842trusted/0verified，800entry+36tables发布恢复全0错误，11段/10updates，回滚后同一holder25367仍持有842程序、284已审地址站点引用覆盖。post-loader私有callback配对112，其中1与保留文件写入PID/时间对应；reader原先漏读被并发JSON前缀的barrier已修复，Native同reader重读仍100/8。JIT24,413,052B/program memlock14,872,576B/map memlock6,415,880B/启动RSS15,110,144B分列；完整IR、直接inode/work join、last-free及重复boots仍open。raw与逐事件CSV在will-20261124/aot-held-1306，CC/LD/AR0/0/0；普通verifier1312已实际运行。M10所需5units现齐，原producer1317/1318 A/B均rc0，各2实际非stub入口，镜像未编译，实际tier/切换未运行。
 
 VERIFY第24项（RQ2/RQ5）1312–1315已按原四条命令实际dry-run0并排在AOT1306之后：ext4 Native/AOT、virtio Native/AOT顺序，log15/6144MiB/4vCPU/4loads/60CPU秒/512batch不变、现有guest宽度按实际内存核数。只verify-only，原runtime包/冻结driver直接读取，不需要units/full marker；当前尚无普通verifier verdict，不发布/重编镜像，CC/LD/AR0/0/0。逐job/trial/dependency在upstream-packages-20261124/queued-runs.json。

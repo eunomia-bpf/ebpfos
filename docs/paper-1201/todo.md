@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY item8 will生产完成（RQ4）：1317/1318原producer成功，五units已逐目录恢复，A/B各2实际入口、text736/8384B，原+候选共4次组件C前端，镜像CC/LD/AR0/0/0。初包是AOT绑定；1321通过同一high_frequency.py薄bind动作复用IR+现有binder生成Native绑定，未再C前端，stager按image明确选择map。四个固定/切换Native/AOT命令dry-run及shell语法全0，1322–25只读留存四包；runtime及实际tier尚未观测。结果在high-frequency-20261123/will-producer-20261124；第24项1312等仍优先，case3计时独占，无论文改动。
+
     VERIFY AOT1306首boot完成（item1/item14，RQ2/RQ4/RQ5）：rc0、842trusted/0verified，800entry/36tables发布恢复0错误、11段/10updates；回滚后独立holder25367仍持有842程序，284已审stored-site引用子义务discharged。post-loader回调112组完整queue/start/end，其中1组关联保留文件写入；并发JSON前缀barrier漏读已统一修复，Native控制仍100/8。全CPU trace loss0，JIT24,413,052/program memlock14,872,576/map memlock6,415,880/启动RSS15,110,144B分别记录。完整IR、直接inode/work指针join、last-free及更多boots仍open，未标整项完成；raw在will-20261124/aot-held-1306，镜像CC/LD/AR0/0/0。第24项普通verifier1312已运行；A/B五units到齐后原producer1317/1318均成功，运行留在第24项/可用case3之后。
 
     VERIFY第24项1312–1315已预演并排队（RQ2/RQ5）：四条实际runtime包verify-only命令dry-run均0，依次after AOT1306/ext4 Native/ext4 AOT/virtio Native；log15/6144MiB/4vCPU/4loads/60CPU秒/512batch原设置，现有capacity决定guest并行度。条目只报告准备/提交，不提前算verified份额或替换成功；不需要原units/full marker，CC/LD/AR0/0/0，精确trial见upstream-packages-20261124/queued-runs.json。
