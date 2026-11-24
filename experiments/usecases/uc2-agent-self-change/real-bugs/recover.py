@@ -335,7 +335,8 @@ def main():
 
 
 def project(tree, output, recovery):
-    from tools.aot.outputs import write_if_changed, publish
+    from tools.aot.outputs import write_if_changed
+    from runtime.link.source_projection import project_files
     # tree/kernel is the producer's materialized source, not a git checkout.
     kernel = json.loads((tree/'sync.json').read_text())['head']
     records = {}
@@ -349,42 +350,9 @@ def project(tree, output, recovery):
             continue
         patch = output/commit/'change.patch'
         write_if_changed(patch, gzip.decompress((output/commit/'change.patch.gz').read_bytes()).decode())
-        baseline = folder/'baseline'
-        baseline.mkdir(exist_ok=True)
         files = [row['path'] for row in historical.get('files', [])]
-        for name in files:
-            original = tree/'kernel'/name
-            if original.is_file():
-                target = baseline/name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                publish(original, target)
-        attempts, direction = [], None
-        for mode in ['reverse', 'forward']:
-            argv = ['patch', '-p1', '--batch', '--fuzz=0', '--no-backup-if-mismatch',
-                    '--reverse' if mode=='reverse' else '--forward', '-i', str(patch)]
-            probe = subprocess.run([*argv, '--dry-run'], cwd=baseline, capture_output=True, text=True)
-            attempts.append(dict(direction=mode, returncode=probe.returncode,
-                                 stdout=probe.stdout, stderr=probe.stderr))
-            if probe.returncode == 0:
-                direction = mode
-                for version in ['old', 'new']:
-                    destination = folder/version
-                    destination.mkdir(exist_ok=True)
-                    for name in files:
-                        original = baseline/name
-                        if original.is_file():
-                            target = destination/name
-                            target.parent.mkdir(parents=True, exist_ok=True)
-                            publish(original, target)
-                destination = folder/('old' if mode=='reverse' else 'new')
-                applied = subprocess.run(argv, cwd=destination, capture_output=True, text=True)
-                attempts.append(dict(direction=mode, applied=True, returncode=applied.returncode,
-                                     stdout=applied.stdout, stderr=applied.stderr))
-                if applied.returncode:
-                    direction = None
-                break
-        current = dict(kernel=kernel, direction=direction, files=files, attempts=attempts,
-                       status='projected' if direction else 'patch_did_not_apply')
+        current = dict(kernel=kernel, **project_files(
+            {name:tree/'kernel'/name for name in files},patch,folder))
         write_if_changed(record, json.dumps(current, indent=2)+chr(10))
         records[commit] = current
     write_if_changed(output/'projections.json', json.dumps(records, indent=2)+chr(10))

@@ -1,0 +1,98 @@
+"""Prepare baseline-preserving upstream component inputs from retained patches.
+
+Changed files are flat proposal artifacts, not another kernel tree. This
+command builds no image or component, performs no admission and publishes none.
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT))
+from runtime.link.source_projection import project_files
+from tools.aot.outputs import write_if_changed
+
+
+def project_stream(tree,plan,out,*,dry_run=False):
+    rows=sorted(csv.DictReader(plan.open()),key=lambda row:int(row['order']))
+    evidence=plan.parent/'evidence/commits'
+    changes={row['commit']:json.loads((evidence/(row['commit']+'.json')).read_text())['files']for row in rows}
+    paths=sorted({file['filename']for files in changes.values()for file in files})
+    # Names/order identify these data artifacts; no content digest or private
+    # source checkout is introduced. Includes still resolve in the shared tree.
+    names={path:f'{index:04d}-'+Path(path).name for index,path in enumerate(paths)}
+    if dry_run:
+        return dict(stages=len(rows),runtime_stages=sum(r['class']=='new_runtime_candidate'for r in rows),
+                    changed_paths=len(paths),source_tree=str(tree/'kernel'),output=str(out),
+                    source_projection_only=True,compile=False,image_build=False,guest=False)
+    out.mkdir(parents=True,exist_ok=True)
+    current={};applied=[];gaps=[];records=[]
+    source_head=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'rev-parse','HEAD'],text=True).strip()
+    for row in rows:
+        folder=out/('stage-'+row['order'].zfill(2));folder.mkdir(exist_ok=True)
+        record=dict(order=int(row['order']),commit=row['commit'],subject=row['subject'],
+            classification=row['class'],changed_paths=[f['filename']for f in changes[row['commit']]],
+            source_head=source_head,image_kernel='c6426300d8',prior_unresolved_stages=list(gaps),
+            cumulative_prefix_complete=not gaps,compiler_observed=False)
+        if row['class']!='new_runtime_candidate':
+            record.update(status='baseline_preserved'if row['class']=='already_in_baseline'else'non_runtime_record',
+                reason='Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.')
+        else:
+            files=changes[row['commit']];patch=[];originals={};bindings=[]
+            for file in files:
+                path=file['filename'];name=names[path]
+                originals[name]=Path(current.get(path,tree/'kernel'/path))
+                bindings.append(dict(path=path,artifact=name,original=str(originals[name]),change_kind=file['status']))
+                if 'patch'not in file:continue
+                old='/dev/null'if file['status']=='added'else'a/'+name
+                new='/dev/null'if file['status']=='removed'else'b/'+name
+                patch.append('--- '+old+'\n+++ '+new+'\n'+file['patch'].rstrip('\n')+'\n')
+            patch_path=folder/'change.patch';write_if_changed(patch_path,''.join(patch))
+            missing=[file['filename']for file in files if 'patch'not in file]
+            result=(dict(status='retained_patch_missing',direction=None,files=list(originals),attempts=[],missing_patches=missing)
+                    if missing else project_files(originals,patch_path,folder/'projection',directions=('forward',)))
+            record.update(result,bindings=bindings)
+            if result['status']=='projected':
+                for binding in bindings:
+                    current[binding['path']]=str(folder/'projection/new'/binding['artifact'])
+                applied.append(row['commit'])
+            else:gaps.append(row['commit'])
+            record['candidate_is_complete_prefix']=result['status']=='projected'and not gaps
+            record['reason']='Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.'
+        record.update(applied_runtime_stages=list(applied),unresolved_runtime_stages=list(gaps))
+        overlay=folder/'source-overlay.json'
+        write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
+            name=str(tree/'kernel'/path),**{'external-contents':str(Path(source).resolve()),
+                                          'use-external-name':False})for path,source in sorted(current.items())]),indent=2)+'\n')
+        record.update(source_inputs=dict(current),overlay=str(overlay))
+        write_if_changed(folder/'projection.json',json.dumps(record,indent=2)+'\n');records.append(record)
+    write_if_changed(out/'projections.json',json.dumps(records,indent=2)+'\n')
+    with(out/'results.csv').open('w',newline='')as stream:
+        fields=['order','commit','classification','status','cumulative_prefix_complete','candidate_is_complete_prefix',
+                'compiler_observed','changed_paths','unresolved_runtime_stages']
+        writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
+        for record in records:writer.writerow({key:json.dumps(record.get(key))if isinstance(record.get(key),(list,dict))else record.get(key)for key in fields})
+    return dict(stages=len(rows),runtime_stages=sum(r['class']=='new_runtime_candidate'for r in rows),
+        projected_runtime_stages=sum(r['status']=='projected'for r in records),
+        complete_prefix_candidates=sum(r.get('candidate_is_complete_prefix',False)for r in records),
+        unresolved_runtime_stages=gaps,source_head=source_head,image_kernel='c6426300d8',
+        sources='flat changed-file proposal inputs; original tree untouched',CC=0,LD=0,AR=0,
+        component_frontends=0,guest=0,output=str(out),research_questions=['RQ2'])
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree',type=Path,required=True)
+    parser.add_argument('--plan',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--dry-run',action='store_true')
+    args=parser.parse_args()
+    result=project_stream(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),dry_run=args.dry_run)
+    if not args.dry_run:write_if_changed(args.out/'summary.json',json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result))
+
+
+if __name__=='__main__':main()
