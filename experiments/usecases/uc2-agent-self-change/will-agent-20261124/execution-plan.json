@@ -18,5 +18,5 @@
   "trial": "1795557787618107989",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure",
   "preparation": "both arm shell syntax checks passed",
-  "result": "original arm incomplete after600s console silence; candidate arm running; no task-time comparison"
+  "result": "original arm incomplete after600s console silence; candidate verified1/trusted0 linked1, workload running; no task-time comparison"
 }

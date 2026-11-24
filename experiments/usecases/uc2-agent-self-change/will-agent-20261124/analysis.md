@@ -424,3 +424,13 @@ and the absence of a runtime failure-path test. New run names end in
 -measure-controller; the earlier preparations and1516 scripts are retained.
 next-execution-plans.json now names these revised preparations. No additional
 guest or completed measurement is claimed here.
+
+The live1516 candidate transcript later records atime_needs_update loaded
+as verified (program5, JIT376 bytes), verified1/trusted0, control publish
+332335871ns and linked1, followed by CASE_REALTIME_START. The complete
+observed prefix is retained in measurement-1516/candidate. This establishes
+ordinary verified loading and publication in the requested build scope,
+not a completed workload, withdrawal, target-function hit or isolation proof.
+No final receipt, task timing, service tail or integrity result is available
+from that prefix. versions.csv records published=true while keeping site=open
+and decision=published_comparison_incomplete. No gain or keep decision follows.
