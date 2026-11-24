@@ -1450,8 +1450,18 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
         names = ('controller.stderr', 'publication.stdout', 'publication.stderr',
                  'nginx.worker.stderr', 'redis.worker.stderr', 'database.worker.stderr')
         paths = ' '.join('/output/'+name for name in names)
+        observations = ''
+        if build_disk:
+            # Follow lifecycle files without creating them: hold uses their
+            # existence to distinguish pending work from completed commands.
+            observed = ('build-controller.stdout', 'build-controller.stderr',
+                        'build-controller.rc', 'build.done', 'build-metrics.json',
+                        'nginx.txt', 'redis.csv', 'database.txt', 'database.stderr')
+            observed += tuple(app+'.'+suffix for app in ('nginx','redis','database')
+                              for suffix in ('client-rc','worker-rc'))
+            observations = ' '+' '.join('/output/'+name for name in observed)
         script = ('/bin/busybox dmesg -n 8\n/bin/busybox touch '+paths+'\n'
-                  '/bin/busybox tail -n +1 -F '+paths+' > /dev/console &\n'
+                  '/bin/busybox tail -n +1 -F '+paths+observations+' > /dev/console &\n'
                   'diagnostic_tail=$!\necho COMPONENT_PHASE setup > /dev/console\n'+script)
         if build_disk:
             script = script.replace(DISK_SETUP, 'echo COMPONENT_PHASE data-mount > /dev/console\n'+

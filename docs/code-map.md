@@ -2500,6 +2500,8 @@ For large prepared versions, `application_cases.py --preload-switch` reuses the 
 Its startup scope mode uses the selected application cgroup, moves the
 experiment controller into its separate cgroup before spawning work, and
 keeps a build version published until compilation and service windows finish.
+Its optional serial diagnostic follows build/client exit records without
+creating their lifecycle marker files, retaining partial output on a stall.
 The workload's existing scope helpers place servers and the build child;
 the clients and experiment controller retain the base view.
 
