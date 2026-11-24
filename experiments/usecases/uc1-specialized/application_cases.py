@@ -1190,7 +1190,8 @@ exit "$status"
 '''
     if build_disk:
         hold = hold.replace('/bin/busybox sleep 1',
-            'while [ ! -e /output/build.done ]; do /bin/busybox sleep 0.05; done\n'
+            'while [ ! -e /output/build-controller.rc ]; do /bin/busybox sleep 0.05; done\n'
+            '[ "$(/bin/busybox cat /output/build-controller.rc)" = 0 ]\n'
             '[ "$(/bin/busybox cat /output/build.done)" = 0 ]\n'
             'for app in nginx redis database; do\n'
             ' while [ ! -e /output/$app.client-rc ]; do /bin/busybox sleep 0.05; done\n'
@@ -1370,8 +1371,13 @@ exit "$status"
  echo 0 > /sys/fs/cgroup/case4-build/cgroup.procs
  while [ ! -e /output/clients-go ]; do $bb sleep 0.01; done
  $bb cat /proc/uptime > /output/build-start.uptime
+ set +e
  /usr/bin/python3.12 /compile-workload.py --guest --workload @BUILD_WORKLOAD@ > /output/build-controller.stdout 2> /output/build-controller.stderr
+ build_status=$?
+ set -e
+ echo "$build_status" > /output/build-controller.rc
  $bb cat /proc/uptime > /output/build-end.uptime
+ exit "$build_status"
 ) &
 build_pid=$!
 echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_workload), 1)

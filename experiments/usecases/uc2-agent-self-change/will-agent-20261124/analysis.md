@@ -404,3 +404,15 @@ No timeout, memory, load or benchmark parameter was changed and the incomplete
 original was not rerun. W2 logical-release source verification is queued as
 1517/trial1795558630836427726 after1516, without starting host compilation
 during this comparison.
+
+Source inspection also found a controller failure path independent of the
+unknown1516 stall: the build subshell inherited set-e, and hold waited only
+for build.done, which Python writes after its metrics. If Python fails earlier,
+the subshell exits without that file and hold cannot notice its exit. The
+shared runner now records build-controller.rc in the outer shell, waits for
+that lifecycle record, and still requires the original build.done success.
+The original command's exit code is retained by the subshell. Build commands,
+internal task timing, service windows and all existing timeout values stay
+unchanged. This does not establish that an early Python exit caused1516;
+that run's transcript lacks the necessary process/output record. Its existing
+candidate arm uses its already generated script, without this later change.
