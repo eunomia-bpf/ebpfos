@@ -245,18 +245,20 @@ def build_one(name, sources, output, jobs):
     return name, dict(ok=True, bytes=size, raw=str(raw), log=log[-2000:])
 
 
-def stage_ros2(record, sources, output, *, jobs, dry_run=False):
+def stage_ros2(record, sources, output, *, jobs, dry_run=False, current=False):
     """Extract the recorded public ROS packages into the existing app base.
 
     Apt resolves/downloads userspace payload only; no host installation,
     component producer, kernel or boot-image build occurs here.
     """
     manifest=json.loads(record.read_text())
-    requested=[row['Package']+'='+row['Version'] for row in manifest['packages']]
+    names=[row['Package'] for row in manifest['packages']]
+    requested=names if current else [row['Package']+'='+row['Version'] for row in manifest['packages']]
     work=sources.parent/'ros2-apt'
     if dry_run:
         print(json.dumps(dict(requested=requested,work=str(work),output=str(output),
-            compile=False,image_build=False,host_install=False)))
+            compile=False,image_build=False,host_install=False,current=current,
+            authentication='APT Signed-By keyring, insecure repositories and unauthenticated packages disabled')))
         return
     import urllib.request
     work.mkdir(parents=True,exist_ok=True)
@@ -276,18 +278,36 @@ def stage_ros2(record, sources, output, *, jobs, dry_run=False):
         'Components: main\nArchitectures: amd64\nSigned-By: '+str(keyring)+'\n')
     command=['apt-get','-o','Dir::Etc::sourcelist=/dev/null','-o',
         'Dir::Etc::sourceparts='+str(work/'sources.list.d'),'-o','Dir::State::lists='+str(work/'lists'),
-        '-o','Dir::Cache::archives='+str(work/'archives')]
+        '-o','Dir::Cache::archives='+str(work/'archives'),
+        '-o','Acquire::AllowInsecureRepositories=false',
+        '-o','Acquire::AllowDowngradeToInsecureRepositories=false',
+        '-o','APT::Get::AllowUnauthenticated=false']
+    resolved=[]
     with (work/'download.log').open('a')as log:
-        subprocess.run(command+['update'],stdout=log,stderr=subprocess.STDOUT,check=True)
+        subprocess.run(command+['-o','Debug::Acquire::gpgv=true','update'],
+                       stdout=log,stderr=subprocess.STDOUT,check=True)
+        if current:
+            for name in names:
+                policy=subprocess.run(['apt-cache',*command[1:],'policy',name],
+                                      text=True,capture_output=True,check=True).stdout
+                (work/(name+'-policy.txt')).write_text(policy)
+                candidate=next(line.split(':',1)[1].strip()for line in policy.splitlines()
+                               if line.strip().startswith('Candidate:'))
+                resolved.append(dict(Package=name,Version=candidate))
+            requested=[row['Package']+'='+row['Version']for row in resolved]
         subprocess.run(command+['--download-only','--yes','--no-install-recommends','install',*requested],
                        stdout=log,stderr=subprocess.STDOUT,check=True)
     output.mkdir(parents=True,exist_ok=True)
     archives=sorted((work/'archives').glob('*.deb'))
     def extract_one(path):
+        fields=subprocess.run(['dpkg-deb','--field',str(path),'Package','Version','Architecture'],
+                              text=True,capture_output=True,check=True).stdout
         subprocess.run(['dpkg-deb','-x',str(path),str(output)],check=True)
-        return dict(archive=str(path),bytes=path.stat().st_size)
+        return dict(archive=str(path),bytes=path.stat().st_size,metadata=fields)
     with ThreadPool(min(jobs,len(archives)) or 1)as pool:rows=pool.map(extract_one,archives)
-    result=dict(requested=requested,archives=rows,output=str(output),host_install=False,
+    result=dict(requested=requested,resolved_current=resolved,archives=rows,output=str(output),host_install=False,
+                current=current,signature_log=str(work/'download.log'),
+                authentication='APT signed repository metadata and package verification; no unauthenticated override',
                 image_build=False,compilation=dict(CC=0,LD=0,AR=0))
     (work/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(archives=len(rows),output=str(output),image_build=False)))
@@ -300,10 +320,13 @@ def main():
     parser.add_argument('--jobs', type=int, default=multiprocessing.cpu_count())
     parser.add_argument('--only', default='')
     parser.add_argument('--ros2-record',type=Path,help='data-only extraction of recorded versioned ROS2 packages')
+    parser.add_argument('--ros2-current',action='store_true',
+                        help='resolve the same recorded package names from the current signed official repository')
     parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
     if args.ros2_record:
-        stage_ros2(args.ros2_record,args.sources,args.output,jobs=args.jobs,dry_run=args.dry_run)
+        stage_ros2(args.ros2_record,args.sources,args.output,jobs=args.jobs,dry_run=args.dry_run,
+                   current=args.ros2_current)
         return
     names = [n for n in args.only.split(',') if n] or list(PROGRAMS)
     unknown = [n for n in names if n not in PROGRAMS]
