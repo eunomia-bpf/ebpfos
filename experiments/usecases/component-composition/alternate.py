@@ -39,6 +39,7 @@ def scan(text):
     """
     code = list(text)
     index, end, masked = 0, len(text), []
+    directives = []
     while index < end:
         two = text[index:index+2]
         if two == '/*':
@@ -55,6 +56,7 @@ def scan(text):
             while close < end and text[close] != '\n':
                 close += 2 if text[close] == '\\' else 1
             masked.append((index, close))
+            directives.append((index, close))
             index = close
         elif text[index] in '"\'':
             quote, close = text[index], index+1
@@ -99,6 +101,10 @@ def scan(text):
             # the blank line that separates it from the previous definition.
             blank = code.rfind('\n\n', 0, match.start())
             start_of_head = blank + 1 if blank >= 0 else 0
+        # Directives between the previous body and this declaration belong
+        # to the surrounding translation unit, not to the replaced body.
+        start_of_head = max([start_of_head, *[close+1 for start, close in directives
+            if start >= start_of_head and close < match.start()]])
         prefix = code[start_of_head:match.start()]
         if (';' in code[index:brace] or not prefix.strip()
                 or any(word in prefix.split() for word in NOT_A_DEFINITION)

@@ -27,4 +27,13 @@ Cheap checks that catch it, in order of how early they fire:
 The same rule covers a variant produced by any tool that copies ranges: `sed -n 'A,Bp'`, an
 `awk` block matcher, an edit that moves a body between files. The diff costs a second; the
 compile costs minutes and its error points at the wrong line.
+
+2026-11-24: proposal 1483 for clockevents_program_event failed before lowering
+because the shared definition scanner's start included the preceding `#endif`.
+Replacing that span left CONFIG_GENERIC_CLOCKEVENTS_COUPLED unterminated.
+The failed projected input and frontend log are retained in
+experiments/usecases/uc2-agent-self-change/will-agent-20261124/clockevents-producer-1483.
+The scanner now keeps preceding preprocessor directives outside the definition
+span, using its existing comment/string/directive scan. This is a source-input
+splice repair; no kernel, compiler, verifier or image is changed.
 2026-11-22: whole virtio-net proposal1949 passed image-header syntax but later failed composing the original generated initstub. Its original name embeds counter981/line7295; the upstream body's three removed lines changed the generated name to counter981/line7292. The old name was selected and therefore never lowered in the candidate. Restoring subsequent logical source line numbers with standard #line directives in the existing splice preserves untouched macro-generated entry identities, for both longer and shorter replacements. All roots stay in the catalog; this is source preparation, not a replaceability filter or a verifier/loader refusal. The completed baseline and selected catalog are reused; failed logs remain raw.
