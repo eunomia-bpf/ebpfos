@@ -1,0 +1,46 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261124-will-virtio-native-tiered-01",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/virtio-net-native-tiered",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--within-boot-switches",
+    "10",
+    "--segment-seconds",
+    "30",
+    "--load-verified-tiers",
+    "--capture-loader",
+    "--retain-stored-addresses",
+    "--retained-version",
+    "virtio-net/upstream-retained"
+  ],
+  "dry_run_returncode": 0,
+  "requested_tiers": {
+    "verified": 21,
+    "trusted": 80
+  },
+  "trusted_reasons": {
+    "ordinary_refusals": 78,
+    "unknown_stopped_proofs": 2
+  },
+  "settings": "Unchanged whole-virtio within-boot2GiB/4vCPU/11x30s/10updates. Shared HTTP/Redis, no ext4 data/build workload; no performance isolation claim beside census.",
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "producer": 0,
+  "result": "prepared; actual execution tiers and restoration pending"
+}

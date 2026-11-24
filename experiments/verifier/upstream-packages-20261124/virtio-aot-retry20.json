@@ -3,8 +3,8 @@
     "RQ2",
     "RQ5"
   ],
-  "job": null,
-  "receipt": null,
+  "job": "1337",
+  "receipt": "/workspaces/store/queue/job-1337/trials/1795524287177050684/receipt.json",
   "after": "1333",
   "command": [
     "python3",
@@ -57,5 +57,5 @@
   "CC": 0,
   "LD": 0,
   "AR": 0,
-  "result": "dry run complete; not queued"
+  "result": "queued; no new verdict"
 }

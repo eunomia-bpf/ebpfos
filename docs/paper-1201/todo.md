@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY第24项virtio AOT1315（RQ2/RQ5）：101=21 verified/78 rejected/0 incomplete/2 infrastructure，与Native首轮相同；guest/编排rc0。两条同名未完成证明保留SIGKILL且精确来源缺失，AOT kernel log无OOM/panic/softlockup。原记录在upstream-packages-20261124/virtio-aot-first；Native两未知1333已运行，AOT两未知1337 after1333，原per-load参数不变。既有tier数据准备1335生成21 verified/80 trusted请求，补充未知证明的helper保留已知裁决，144 controls1334通过；virtio Native实际分层发布/回滚命令和shell已dry-run0，实际tier仍待guest收据。镜像CC/LD/AR0/0/0，producer0。
+
     VERIFY第24项virtio Native1314（RQ2/RQ5）：101=21 verified/78 rejected/0 incomplete/2 infrastructure，确认20.79%且两未知保持open；guest/编排rc0。两条virtnet_destroy_page_pools与virtnet_get_strings有child_status9/SIGKILL、无syscall裁决，该guest无OOM/panic/softlockup日志，保留可能的hard CPU-limit/其他SIGKILL缺失归因。逐项/原attempt在upstream-packages-20261124/virtio-native-first；原budget不变，只隔离重放两未知，CC/LD/AR0/0/0，未做verified层替换。
 
     VERIFY第24项ext4 AOT首轮1313（RQ2/RQ5）：46 verified/131 rejected/660 incomplete/5 infrastructure，共842；46/842=5.46%只是确认下界。guest1/137，512无保留direct verdict伴600s静默、另一guest实际OOM杀python/image_export，逐行/完整logs在upstream-packages-20261124/ext4-aot-first；665未知隔离重放保持所有per-load/镜像参数，只改guest分区20。不能从46 vs45得出模式收益；virtio1314已实际运行，镜像CC/LD/AR0/0/0，verified层发布仍未执行。

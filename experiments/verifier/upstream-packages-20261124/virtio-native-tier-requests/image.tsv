@@ -1,0 +1,101 @@
+object-0.o	__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6	__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6	verified	frames-0.tsv	0	table
+object-1.o	check_sq_full_and_disable	check_sq_full_and_disable	trusted	frames-1.tsv
+object-2.o	mergeable_buf_free	mergeable_buf_free	trusted	frames-2.tsv
+object-3.o	page_to_skb	page_to_skb	trusted	frames-3.tsv
+object-4.o	put_xdp_frags	put_xdp_frags	trusted	frames-4.tsv
+object-5.o	receive_buf	receive_buf	trusted	frames-5.tsv
+object-6.o	receive_mergeable_xdp	receive_mergeable_xdp	trusted	frames-6.tsv
+object-7.o	receive_small_xdp	receive_small_xdp	trusted	frames-7.tsv
+object-8.o	try_fill_recv	try_fill_recv	trusted	frames-8.tsv
+object-9.o	tx_may_stop	tx_may_stop	trusted	frames-9.tsv
+object-10.o	virtio_net_driver_init	virtio_net_driver_init	verified	frames-10.tsv	0	table
+object-11.o	virtnet_build_skb	virtnet_build_skb	trusted	frames-11.tsv
+object-12.o	virtnet_clean_affinity	virtnet_clean_affinity	trusted	frames-12.tsv
+object-13.o	virtnet_commit_rss_command	virtnet_commit_rss_command	trusted	frames-13.tsv
+object-14.o	virtnet_cpu_dead	virtnet_cpu_dead	trusted	frames-14.tsv	0	table
+object-15.o	virtnet_cpu_down_prep	virtnet_cpu_down_prep	trusted	frames-15.tsv	0	table
+object-16.o	virtnet_cpu_notif_add	virtnet_cpu_notif_add	trusted	frames-16.tsv
+object-17.o	virtnet_cpu_online	virtnet_cpu_online	trusted	frames-17.tsv	0	table
+object-18.o	virtnet_destroy_page_pools	virtnet_destroy_page_pools	trusted	frames-18.tsv
+object-19.o	virtnet_disable_queue_pair	virtnet_disable_queue_pair	trusted	frames-19.tsv
+object-20.o	virtnet_fill_stats	virtnet_fill_stats	verified	frames-20.tsv
+object-21.o	virtnet_free_irq_moder	virtnet_free_irq_moder	trusted	frames-21.tsv
+object-22.o	virtnet_free_queues	virtnet_free_queues	trusted	frames-22.tsv
+object-23.o	virtnet_get_hw_stats	virtnet_get_hw_stats	trusted	frames-23.tsv
+object-24.o	virtnet_get_stats_string	virtnet_get_stats_string	trusted	frames-24.tsv
+object-25.o	virtnet_napi_disable	virtnet_napi_disable	trusted	frames-25.tsv
+object-26.o	virtnet_napi_do_enable	virtnet_napi_do_enable	trusted	frames-26.tsv
+object-27.o	virtnet_napi_enable	virtnet_napi_enable	verified	frames-27.tsv
+object-28.o	virtnet_napi_tx_disable	virtnet_napi_tx_disable	trusted	frames-28.tsv
+object-29.o	virtnet_napi_tx_enable	virtnet_napi_tx_enable	trusted	frames-29.tsv
+object-30.o	virtnet_rq_bind_xsk_pool	virtnet_rq_bind_xsk_pool	trusted	frames-30.tsv
+object-31.o	virtnet_rq_get_buf	virtnet_rq_get_buf	trusted	frames-31.tsv
+object-32.o	virtnet_rq_submit	virtnet_rq_submit	trusted	frames-32.tsv
+object-33.o	virtnet_rx_pause	virtnet_rx_pause	trusted	frames-33.tsv
+object-34.o	virtnet_rx_resume_all	virtnet_rx_resume_all	trusted	frames-34.tsv
+object-35.o	virtnet_send_command_reply	virtnet_send_command_reply	trusted	frames-35.tsv
+object-36.o	virtnet_send_ctrl_coal_vq_cmd	virtnet_send_ctrl_coal_vq_cmd	trusted	frames-36.tsv
+object-37.o	virtnet_send_rx_ctrl_coal_vq_cmd	virtnet_send_rx_ctrl_coal_vq_cmd	trusted	frames-37.tsv
+object-38.o	virtnet_send_tx_ctrl_coal_vq_cmd	virtnet_send_tx_ctrl_coal_vq_cmd	trusted	frames-38.tsv
+object-39.o	virtnet_set_affinity	virtnet_set_affinity	trusted	frames-39.tsv
+object-40.o	virtnet_set_guest_offloads	virtnet_set_guest_offloads	trusted	frames-40.tsv
+object-41.o	virtnet_set_queues	virtnet_set_queues	trusted	frames-41.tsv
+object-42.o	virtnet_sq_bind_xsk_pool	virtnet_sq_bind_xsk_pool	trusted	frames-42.tsv
+object-43.o	virtnet_stats_ctx_init	virtnet_stats_ctx_init	verified	frames-43.tsv
+object-44.o	virtnet_stats_sprintf	virtnet_stats_sprintf	trusted	frames-44.tsv
+object-45.o	virtnet_tx_pause	virtnet_tx_pause	trusted	frames-45.tsv
+object-46.o	virtnet_tx_resume	virtnet_tx_resume	trusted	frames-46.tsv
+object-47.o	virtnet_tx_wake_queue	virtnet_tx_wake_queue	trusted	frames-47.tsv
+object-48.o	virtnet_update_settings	virtnet_update_settings	verified	frames-48.tsv
+object-49.o	virtnet_xdp_handler	virtnet_xdp_handler	trusted	frames-49.tsv
+object-50.o	virtqueue_napi_schedule	virtqueue_napi_schedule	trusted	frames-50.tsv
+object-51.o	xdp_linearize_page	xdp_linearize_page	trusted	frames-51.tsv
+object-52.o	xsk_wakeup	xsk_wakeup	verified	frames-52.tsv
+object-53.o	mergeable_rx_buffer_size_show	mergeable_rx_buffer_size_show	trusted	frames-53.tsv	0	table
+object-54.o	virtnet_config_changed	virtnet_config_changed	verified	frames-54.tsv	0	table
+object-55.o	virtnet_probe	virtnet_probe	trusted	frames-55.tsv	0	table
+object-56.o	virtnet_remove	virtnet_remove	trusted	frames-56.tsv	0	table
+object-57.o	virtnet_validate	virtnet_validate	trusted	frames-57.tsv	0	table
+object-58.o	ethtool_op_get_link	ethtool_op_get_link	verified	frames-58.tsv	0	table
+object-59.o	ethtool_op_get_ts_info	ethtool_op_get_ts_info	verified	frames-59.tsv	0	table
+object-60.o	virtnet_get_channels	virtnet_get_channels	verified	frames-60.tsv	0	table
+object-61.o	virtnet_get_coalesce	virtnet_get_coalesce	trusted	frames-61.tsv	0	table
+object-62.o	virtnet_get_drvinfo	virtnet_get_drvinfo	trusted	frames-62.tsv	0	table
+object-63.o	virtnet_get_ethtool_stats	virtnet_get_ethtool_stats	trusted	frames-63.tsv	0	table
+object-64.o	virtnet_get_hashflow	virtnet_get_hashflow	verified	frames-64.tsv	0	table
+object-65.o	virtnet_get_link_ksettings	virtnet_get_link_ksettings	verified	frames-65.tsv	0	table
+object-66.o	virtnet_get_per_queue_coalesce	virtnet_get_per_queue_coalesce	trusted	frames-66.tsv	0	table
+object-67.o	virtnet_get_ringparam	virtnet_get_ringparam	trusted	frames-67.tsv	0	table
+object-68.o	virtnet_get_rx_ring_count	virtnet_get_rx_ring_count	verified	frames-68.tsv	0	table
+object-69.o	virtnet_get_rxfh	virtnet_get_rxfh	trusted	frames-69.tsv	0	table
+object-70.o	virtnet_get_rxfh_indir_size	virtnet_get_rxfh_indir_size	verified	frames-70.tsv	0	table
+object-71.o	virtnet_get_rxfh_key_size	virtnet_get_rxfh_key_size	verified	frames-71.tsv	0	table
+object-72.o	virtnet_get_sset_count	virtnet_get_sset_count	verified	frames-72.tsv	0	table
+object-73.o	virtnet_get_strings	virtnet_get_strings	trusted	frames-73.tsv	0	table
+object-74.o	virtnet_set_channels	virtnet_set_channels	trusted	frames-74.tsv	0	table
+object-75.o	virtnet_set_coalesce	virtnet_set_coalesce	trusted	frames-75.tsv	0	table
+object-76.o	virtnet_set_hashflow	virtnet_set_hashflow	trusted	frames-76.tsv	0	table
+object-77.o	virtnet_set_link_ksettings	virtnet_set_link_ksettings	verified	frames-77.tsv	0	table
+object-78.o	virtnet_set_per_queue_coalesce	virtnet_set_per_queue_coalesce	trusted	frames-78.tsv	0	table
+object-79.o	virtnet_set_ringparam	virtnet_set_ringparam	trusted	frames-79.tsv	0	table
+object-80.o	virtnet_set_rxfh	virtnet_set_rxfh	trusted	frames-80.tsv	0	table
+object-81.o	eth_validate_addr	eth_validate_addr	verified	frames-81.tsv	0	table
+object-82.o	start_xmit	start_xmit	trusted	frames-82.tsv	0	table
+object-83.o	virtnet_close	virtnet_close	trusted	frames-83.tsv	0	table
+object-84.o	virtnet_features_check	virtnet_features_check	verified	frames-84.tsv	0	table
+object-85.o	virtnet_get_phys_port_name	virtnet_get_phys_port_name	trusted	frames-85.tsv	0	table
+object-86.o	virtnet_open	virtnet_open	trusted	frames-86.tsv	0	table
+object-87.o	virtnet_set_features	virtnet_set_features	trusted	frames-87.tsv	0	table
+object-88.o	virtnet_set_mac_address	virtnet_set_mac_address	trusted	frames-88.tsv	0	table
+object-89.o	virtnet_set_rx_mode	virtnet_set_rx_mode	verified	frames-89.tsv	0	table
+object-90.o	virtnet_stats	virtnet_stats	trusted	frames-90.tsv	0	table
+object-91.o	virtnet_tx_timeout	virtnet_tx_timeout	trusted	frames-91.tsv	0	table
+object-92.o	virtnet_vlan_rx_add_vid	virtnet_vlan_rx_add_vid	trusted	frames-92.tsv	0	table
+object-93.o	virtnet_vlan_rx_kill_vid	virtnet_vlan_rx_kill_vid	trusted	frames-93.tsv	0	table
+object-94.o	virtnet_xdp	virtnet_xdp	trusted	frames-94.tsv	0	table
+object-95.o	virtnet_xdp_xmit	virtnet_xdp_xmit	trusted	frames-95.tsv	0	table
+object-96.o	virtnet_xsk_wakeup	virtnet_xsk_wakeup	trusted	frames-96.tsv	0	table
+object-97.o	virtnet_get_base_stats	virtnet_get_base_stats	trusted	frames-97.tsv	0	table
+object-98.o	virtnet_get_queue_stats_rx	virtnet_get_queue_stats_rx	trusted	frames-98.tsv	0	table
+object-99.o	virtnet_get_queue_stats_tx	virtnet_get_queue_stats_tx	trusted	frames-99.tsv	0	table
+object-100.o	virtnet_xdp_rx_hash	virtnet_xdp_rx_hash	trusted	frames-100.tsv	0	table

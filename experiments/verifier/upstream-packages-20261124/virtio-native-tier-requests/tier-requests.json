@@ -1,0 +1,13 @@
+{
+  "source_files": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/files.json",
+  "census": "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/virtio-net-native/diagnostics.json",
+  "supplemental_censuses": [],
+  "entries": 101,
+  "programs": 101,
+  "verified_requests": 21,
+  "trusted_requests": 80,
+  "files": "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/virtio-net-native-tiered/files.json",
+  "compile": false,
+  "guest": false,
+  "scope": "plan requests only; kernel execution_tier must be observed after normal verification"
+}
