@@ -49,6 +49,33 @@ class Components:
             return cls(json.load(stream, object_hook=_catalog_object))
 
     @classmethod
+    def from_entries(cls, entries):
+        """Recover only the holder graphs and bindings present in saved entries.
+
+        This is not full-image rediscovery: callers retain the missing changed
+        members and any unknown inlined holders as explicit experiment limits.
+        """
+        groups={};member_sets={}
+        for entry in entries:
+            identity=entry['component_id']
+            group=groups.setdefault(identity,dict(id=identity,kind=identity.split(':',1)[0],
+                members=[],entry_points=[],entry_bindings=[],bindings=[]))
+            seen=member_sets.setdefault(identity,set())
+            for member in entry['members']:
+                if member not in seen:
+                    group['members'].append(member);seen.add(member)
+            if entry['program']not in group['entry_points']:group['entry_points'].append(entry['program'])
+            if entry.get('text_target',True):
+                binding=dict(function=entry['program'],target=entry['target'])
+                if binding not in group['entry_bindings']:group['entry_bindings'].append(binding)
+            for binding in entry.get('operations_bindings',[]):
+                if binding not in group['bindings']:group['bindings'].append(dict(binding))
+        for group in groups.values():
+            group['private_members']=[name for name in group['members']if name not in group['entry_points']]
+        return cls(dict(components=list(groups.values()),
+            scope='Retained entry holder graphs only; missing caller/inline holders are not inferred'))
+
+    @classmethod
     def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=(),
                  build=None, source_tree=None, reader=None, task_view=False, source_modules=(), report_source=None, both_scopes=False):
         """Derive components, or needed per-view caller paths for changed members."""

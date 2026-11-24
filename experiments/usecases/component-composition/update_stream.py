@@ -158,6 +158,59 @@ def project_stream(tree,plan,out,*,dry_run=False):
         component_frontends=0,guest=0,output=str(out),research_questions=['RQ2'])
 
 
+def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False):
+    """Use the existing Source, composition, emission and target-binding paths."""
+    from importlib import import_module
+    from runtime.link.components import Components
+    from runtime.link.image_source import compile_components
+    producer=import_module('experiments.usecases.component-composition.prepare')
+    projection=out/('stage-'+str(number).zfill(2))/'projection.json'
+    record=json.loads(projection.read_text())
+    versions={r['commit']:r for r in csv.DictReader(plan.open())}
+    changed=set()
+    for identity in record.get('applied_runtime_stages',[]):
+        changed.update(name.rsplit(':',1)[-1]for name in versions[identity].get('functions','').split(';')if name)
+    intended=next(r for r in versions.values()if int(r['order'])==number)
+    changed.update(name.rsplit(':',1)[-1]for name in intended.get('functions','').split(';')if name)
+    originals=json.loads(entries_path.read_text())
+    all_holders=Components.from_entries(originals)
+    groups=[g for g in all_holders.list()if changed.intersection(g['members'])]
+    represented={name for g in groups for name in g['members']}
+    catalog=Components(dict(components=groups,source=str(entries_path),scope=all_holders.catalog['scope']))
+    result=dict(research_questions=['RQ2'],stage=number,commit=record['commit'],
+        prefix_complete=record.get('candidate_is_complete_prefix',False),
+        intended_projection_status=record['status'],retained_holder_source=str(entries_path),
+        selected_components=len(groups),changed_functions=sorted(changed),
+        changed_functions_without_retained_holder=sorted(changed-represented),
+        image_CC=0,image_LD=0,image_AR=0,guest=0)
+    if dry_run:return result
+    destination=projection.parent/'producer'
+    destination.mkdir(exist_ok=True)
+    previous=producer.preserve_producer_records(destination)
+    units=producer.release_units(tree,None,[record['commit']],destination,jobs=jobs,
+        retain_intermediates=True,native_entry_abi=True,source_projection=projection)
+    compiler=tree/'compiler';emitted=projection.parent/'component-version'
+    entries,native=compile_components(catalog,None,emitted,units=units,
+        linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
+        packager=compiler/'native-component',native_image=tree/'inputs/native.vmlinux',
+        environment={'EBPFOS_TYPE_BTF':str(tree/'inputs/native.vmlinux')},
+        codegen_options=(),continue_failures=True,retain_intermediates=True,retain_load_ir=True)
+    if entries:
+        from tools.aot.bind_koperations import TargetBindings,prepare as bind
+        bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
+        bind(entries,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
+             source_invariants=False,bind_pools=True,retain_load_ir=True)
+        entries=json.loads((emitted/'entries.json').read_text())
+    failures=json.loads((emitted/'producer-failures.json').read_text())
+    result.update(compiled_entries=len(entries),native_backend_exceptions=len(native),
+        producer_failures=len(failures),package=str(emitted/'files.json')if entries else None,
+        source_units=str(units),previous_records=str(previous)if previous else None,
+        unresolved_runtime_stages=record.get('unresolved_runtime_stages',[]),
+        scope='Actual retained-holder production; prefix gaps and unrepresented holders remain explicit. No verifier verdict or runtime success inferred.')
+    write_if_changed(projection.parent/'production-result.json',json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree',type=Path,required=True)
@@ -170,7 +223,13 @@ def main():
     parser.add_argument('--snapshot-repository',help='public GitHub repository for the pinned source snapshot')
     parser.add_argument('--adapt-projection',type=Path,help='retained source projection to port through an input-only patch')
     parser.add_argument('--input-port',type=Path,help='JSON manifest of flat input names and the retained patch')
+    parser.add_argument('--produce-stage',type=int,help='produce an update through the existing shared component pipeline')
+    parser.add_argument('--catalog-entries',type=Path,help='retained entries supplying actual holder membership and binding records')
     args=parser.parse_args()
+    if args.produce_stage is not None:
+        print(json.dumps(produce_stage(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),
+            args.produce_stage,args.catalog_entries.resolve(),jobs=args.jobs,dry_run=args.dry_run)))
+        return
     if args.adapt_projection:
         print(json.dumps(adapt_source_projection(args.tree.resolve(),args.adapt_projection.resolve(),
             args.input_port.resolve(),args.out.resolve(),dry_run=args.dry_run)))

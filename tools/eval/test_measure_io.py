@@ -281,6 +281,20 @@ class MeasurementIOAssertions:
         from importlib import import_module
         from types import SimpleNamespace
         from runtime.link.components import Components
+        from runtime.link.image import compiled_entry_records
+        retained=[dict(component_id='operations:table',program='first',target='first',
+            members=['first','second','helper'],text_target=True,operations_bindings=[]),
+            dict(component_id='operations:table',program='first',target='alias',
+            members=['first','second','helper'],text_target=True,operations_bindings=[]),
+            dict(component_id='operations:table',program='second',target='second',
+            members=['first','second','helper'],text_target=False,
+            operations_bindings=[dict(function='second',table='table',slot='read',bit_offset=64)])]
+        graph=Components.from_entries(retained).list()[0]
+        recovered=compiled_entry_records([dict(function=name,target=name,component=graph)
+                                         for name in graph['entry_points']],'object.o','load.bc')
+        self.assertEqual([(r['program'],r['target'],r['text_target'],r['operations_bindings'])for r in recovered],
+                         [(r['program'],r['target'],r['text_target'],r['operations_bindings'])for r in retained])
+        self.assertEqual(graph['private_members'],['helper'])
         from runtime.measure import host_contention
         from tools.common import quiet_main
         with tempfile.TemporaryDirectory()as directory:
