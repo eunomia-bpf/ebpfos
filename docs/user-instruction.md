@@ -2134,3 +2134,9 @@ Recorded 2026-11-24 about 06:45 UTC, on the coordinator's hourly report that all
 > 以后不允许这样随便停下来
 
 Applied: the experiments move to will while phobos-vt is offline. The final isolation set (c6426300d8, Native and AOT) is copied from the um760 archive into will's tree, which first moves its own census set (a8b5e8dcc9) to the archive, so will keeps one kernel and one image. VERIFY, the will assistant lane, runs the USECASE list in todo order from there, starting with the Native retirement regression of item 1. The coordinator writes the RQ and evaluation-plan comparison with OSDI/SOSP practice. No lane is left stopped while work exists in any Workspace.
+
+Recorded 2026-11-24 about 07:50 UTC, after the coordinator's answer listing seven research questions (RQ1 automation and coverage, RQ2 replacement by a different implementation, RQ3 composition, RQ4 guarantees, RQ5 safe admission, RQ6 cost, RQ7 use) and the gaps against OSDI/SOSP evaluation practice:
+
+> 你要确保把这个 RQ 写进 plan
+
+Applied: the research questions are a section of the evaluation plan docs/evaluation.md ("研究问题"), the priority block of docs/paper-1201/todo.md points to it, and every experiment and lane task names the RQ it answers. eval.tex is reordered by RQ when paper edits resume.

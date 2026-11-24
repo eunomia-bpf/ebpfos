@@ -9,6 +9,7 @@
     VERIFY04:05决定已实现为实验侧opt-in holder并交接USECASE（callback-release-20261124/holder/handoff.md）：首个detach前fork独立program-FD owner，控制器/loader回滚退出后仍保留该版本；无真实对象销毁证明则不提前释放。IR census不全时保留整个842-program候选，已按2494实际object/program_id把284已知站点全部对应到graphs；历史bytes_jited24,425,202B、program memlock14,872,576B分别列出，不冒充完整物理开销。独立item14新增逐站点held-FD覆盖与escaped-addresses.csv，未知census/错误或死holder/晚取得引用/物理退休仍open。1253主机控制142/142，1252计划生成rc0，完整Native CLI dry-run/生成shell语法通过；CC/LD/AR0/0/0，内核/加载器/镜像/论文未改。测试交接为保持原11段/10切换，在原owners结束后保留inode并真实queue/执行私有rsv work，计划≥10 Native boots合计≥100次符合条件事件、released-text dispatch0及逐版本内存；phobos离线，未声称新guest成功，全量692 IR仍待实际输入。
 2. 第 15 项：VERIFY 在真实的上游 ext4、virtio-net 包上跑加载器的组合与加载卸载检查，包已经存在。第 19 项按现有数字和写明的未定原因收尾，读取工具不再打磨。
 3. 之后才是各 case study 的决定性数字。
+4. 评估按 RQ1–RQ7 组织（operator 11-24："你要确保把这个 RQ 写进 plan"），见 docs/evaluation.md 的"研究问题"一节；每个实验、每条 lane 任务写明它回答哪个 RQ。
 
 ## 规则（operator 2026-11-22："不允许改动的不让改, 也不要调优, 只要确保实现正确加上功能一致"）
 
