@@ -1,0 +1,102 @@
+version,program_id,program,bytes_jited,bytes_memlock,map_ids
+virtio-net/aot-2354,57,virtnet_xdp_rx_hash,225,4096,[]
+virtio-net/aot-2354,60,virtnet_get_queue_stats_tx,4096,8192,"[27, 26]"
+virtio-net/aot-2354,63,virtnet_get_queue_stats_rx,4096,8192,"[30, 29]"
+virtio-net/aot-2354,65,virtnet_get_base_stats,1784,4096,"[31, 32]"
+virtio-net/aot-2354,68,virtnet_xsk_wakeup,12556,4096,"[34, 35]"
+virtio-net/aot-2354,70,virtnet_xdp_xmit,46900,16384,"[36, 37]"
+virtio-net/aot-2354,72,virtnet_xdp,196242,98304,"[39, 38]"
+virtio-net/aot-2354,74,virtnet_vlan_rx_kill_vid,45749,20480,"[41, 40]"
+virtio-net/aot-2354,76,virtnet_vlan_rx_add_vid,45749,20480,"[43, 42]"
+virtio-net/aot-2354,78,virtnet_tx_timeout,338,4096,"[45, 44]"
+virtio-net/aot-2354,80,virtnet_stats,369,4096,"[46, 47]"
+virtio-net/aot-2354,82,virtnet_set_rx_mode,4153,4096,"[48, 49]"
+virtio-net/aot-2354,84,virtnet_set_mac_address,52572,28672,"[51, 50]"
+virtio-net/aot-2354,86,virtnet_set_features,45868,24576,"[53, 52]"
+virtio-net/aot-2354,88,virtnet_open,101798,24576,"[54, 55]"
+virtio-net/aot-2354,90,virtnet_get_phys_port_name,4315,4096,"[57, 56]"
+virtio-net/aot-2354,92,virtnet_features_check,134,4096,"[58, 59]"
+virtio-net/aot-2354,94,virtnet_close,55835,12288,"[60, 61]"
+virtio-net/aot-2354,96,start_xmit,137196,57344,"[63, 62]"
+virtio-net/aot-2354,98,eth_validate_addr,50,4096,"[64, 65]"
+virtio-net/aot-2354,100,virtnet_set_rxfh,25331,8192,"[68, 67]"
+virtio-net/aot-2354,102,virtnet_set_ringparam,64055,36864,"[70, 69]"
+virtio-net/aot-2354,104,virtnet_set_per_queue_coalesce,37557,20480,"[72, 71]"
+virtio-net/aot-2354,106,virtnet_set_link_ksettings,174,4096,"[73, 74]"
+virtio-net/aot-2354,108,virtnet_set_hashflow,25331,8192,"[76, 75]"
+virtio-net/aot-2354,110,virtnet_set_coalesce,37557,20480,"[78, 77]"
+virtio-net/aot-2354,112,virtnet_set_channels,69468,36864,"[80, 79]"
+virtio-net/aot-2354,114,virtnet_get_strings,1296,4096,"[82, 81]"
+virtio-net/aot-2354,116,virtnet_get_sset_count,313,4096,"[83, 84]"
+virtio-net/aot-2354,118,virtnet_get_rxfh_key_size,22,4096,"[85, 86]"
+virtio-net/aot-2354,120,virtnet_get_rxfh_indir_size,22,4096,"[87, 88]"
+virtio-net/aot-2354,122,virtnet_get_rxfh,164,4096,"[89, 90]"
+virtio-net/aot-2354,124,virtnet_get_rx_ring_count,22,4096,"[91, 92]"
+virtio-net/aot-2354,126,virtnet_get_ringparam,132,4096,"[93, 94]"
+virtio-net/aot-2354,128,virtnet_get_per_queue_coalesce,17199,4096,"[95, 96]"
+virtio-net/aot-2354,130,virtnet_get_link_ksettings,41,4096,"[97, 98]"
+virtio-net/aot-2354,132,virtnet_get_hashflow,249,4096,"[99, 100]"
+virtio-net/aot-2354,134,virtnet_get_ethtool_stats,26665,16384,"[102, 101]"
+virtio-net/aot-2354,136,virtnet_get_drvinfo,4245,4096,"[104, 103]"
+virtio-net/aot-2354,138,virtnet_get_coalesce,128,4096,"[105, 106]"
+virtio-net/aot-2354,140,virtnet_get_channels,64,4096,"[107, 108]"
+virtio-net/aot-2354,142,ethtool_op_get_ts_info,30,4096,"[109, 110]"
+virtio-net/aot-2354,144,ethtool_op_get_link,60,4096,"[111, 112]"
+virtio-net/aot-2354,146,virtnet_validate,5308,4096,"[114, 115]"
+virtio-net/aot-2354,148,virtnet_remove,188202,49152,"[116, 117]"
+virtio-net/aot-2354,150,virtnet_probe,456640,249856,"[118, 119]"
+virtio-net/aot-2354,152,virtnet_config_changed,4142,4096,"[120, 121]"
+virtio-net/aot-2354,154,mergeable_rx_buffer_size_show,8320,4096,[123]
+virtio-net/aot-2354,156,xsk_wakeup,8192,4096,[124]
+virtio-net/aot-2354,158,xdp_linearize_page,21349,8192,"[125, 126]"
+virtio-net/aot-2354,160,virtqueue_napi_schedule,8381,4096,[127]
+virtio-net/aot-2354,162,virtnet_xdp_handler,58697,28672,"[129, 128]"
+virtio-net/aot-2354,164,virtnet_update_settings,165,4096,[]
+virtio-net/aot-2354,166,virtnet_tx_wake_queue,4341,4096,[130]
+virtio-net/aot-2354,168,virtnet_tx_resume,12779,4096,[131]
+virtio-net/aot-2354,170,virtnet_tx_pause,9073,4096,[132]
+virtio-net/aot-2354,172,virtnet_stats_sprintf,4412,4096,[]
+virtio-net/aot-2354,174,virtnet_stats_ctx_init,820,4096,[]
+virtio-net/aot-2354,176,virtnet_sq_bind_xsk_pool,8789,4096,"[134, 133]"
+virtio-net/aot-2354,178,virtnet_set_queues,52830,24576,"[136, 135]"
+virtio-net/aot-2354,180,virtnet_set_guest_offloads,33339,16384,"[138, 137]"
+virtio-net/aot-2354,182,virtnet_set_affinity,72040,36864,[139]
+virtio-net/aot-2354,184,virtnet_send_tx_ctrl_coal_vq_cmd,4096,4096,"[141, 140]"
+virtio-net/aot-2354,186,virtnet_send_rx_ctrl_coal_vq_cmd,4096,4096,"[143, 142]"
+virtio-net/aot-2354,188,virtnet_send_ctrl_coal_vq_cmd,33192,16384,"[145, 144]"
+virtio-net/aot-2354,190,virtnet_send_command_reply,37848,12288,"[147, 146]"
+virtio-net/aot-2354,192,virtnet_rx_resume_all,4096,8192,"[148, 149]"
+virtio-net/aot-2354,194,virtnet_rx_pause,177,4096,[150]
+virtio-net/aot-2354,196,virtnet_rq_submit,4740,4096,[151]
+virtio-net/aot-2354,198,virtnet_rq_get_buf,8192,8192,"[152, 153]"
+virtio-net/aot-2354,200,virtnet_rq_bind_xsk_pool,76521,24576,"[155, 154]"
+virtio-net/aot-2354,202,virtnet_napi_tx_enable,8192,4096,[156]
+virtio-net/aot-2354,204,virtnet_napi_tx_disable,46131,16384,[157]
+virtio-net/aot-2354,206,virtnet_napi_enable,8192,4096,[158]
+virtio-net/aot-2354,208,virtnet_napi_do_enable,29179,8192,[159]
+virtio-net/aot-2354,210,virtnet_napi_disable,46112,16384,[160]
+virtio-net/aot-2354,212,virtnet_get_stats_string,5440,8192,[161]
+virtio-net/aot-2354,214,virtnet_get_hw_stats,34669,20480,"[163, 162]"
+virtio-net/aot-2354,216,virtnet_free_queues,113101,32768,[164]
+virtio-net/aot-2354,218,virtnet_free_irq_moder,54129,20480,[165]
+virtio-net/aot-2354,220,virtnet_fill_stats,1227,4096,[166]
+virtio-net/aot-2354,222,virtnet_disable_queue_pair,43181,12288,[167]
+virtio-net/aot-2354,224,virtnet_destroy_page_pools,38403,12288,[168]
+virtio-net/aot-2354,226,virtnet_cpu_online,682,4096,[169]
+virtio-net/aot-2354,228,virtnet_cpu_notif_add,22033,8192,[170]
+virtio-net/aot-2354,230,virtnet_cpu_down_prep,207,4096,[]
+virtio-net/aot-2354,232,virtnet_cpu_dead,682,4096,[171]
+virtio-net/aot-2354,234,virtnet_commit_rss_command,4362,4096,"[173, 172]"
+virtio-net/aot-2354,236,virtnet_clean_affinity,191,4096,[]
+virtio-net/aot-2354,238,virtnet_build_skb,4424,4096,[174]
+virtio-net/aot-2354,240,virtio_net_driver_init,201,4096,[175]
+virtio-net/aot-2354,242,tx_may_stop,199,4096,[]
+virtio-net/aot-2354,244,try_fill_recv,25814,12288,"[176, 177]"
+virtio-net/aot-2354,246,receive_small_xdp,13008,8192,"[179, 178]"
+virtio-net/aot-2354,248,receive_mergeable_xdp,25657,12288,"[181, 180]"
+virtio-net/aot-2354,250,receive_buf,149943,86016,"[183, 182]"
+virtio-net/aot-2354,252,put_xdp_frags,13008,4096,"[184, 185]"
+virtio-net/aot-2354,254,page_to_skb,45177,24576,"[186, 187]"
+virtio-net/aot-2354,256,mergeable_buf_free,13008,4096,"[188, 189]"
+virtio-net/aot-2354,258,check_sq_full_and_disable,21281,12288,[190]
+virtio-net/aot-2354,260,__initstub__kmod_virtio_net__981_7295_virtio_net_driver_init6,220,4096,[191]

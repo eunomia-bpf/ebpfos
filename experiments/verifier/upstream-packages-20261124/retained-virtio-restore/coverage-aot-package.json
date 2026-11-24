@@ -1,0 +1,1622 @@
+{
+  "id": "virtio-net/aot-2354",
+  "scope": "global",
+  "files": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124/files.json",
+  "stored_address_sites": [
+    {
+      "id": "stored-address-1",
+      "version": "virtio-net/aot-2354",
+      "callback": "once_deferred",
+      "storing_function": "__do_once_done",
+      "object_field": "once_work.work.func",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-2",
+      "version": "virtio-net/aot-2354",
+      "callback": "kvfree_rcu_cb",
+      "storing_function": "__netif_set_xps_queue",
+      "object_field": "argument1:rcu_head.func (assigned by __call_rcu_common)",
+      "providers": [
+        "bpf_prog:182"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-3",
+      "version": "virtio-net/aot-2354",
+      "callback": "mmdrop_async_fn",
+      "storing_function": "__put_task_struct",
+      "object_field": "mm_struct.async_put_work.func",
+      "providers": [
+        "bpf_prog:216",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-4",
+      "version": "virtio-net/aot-2354",
+      "callback": "bpf_prog_put_deferred",
+      "storing_function": "bpf_prog_put",
+      "object_field": "bpf_prog_aux.work.func",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146",
+        "bpf_prog:98",
+        "bpf_prog:96",
+        "bpf_prog:94",
+        "bpf_prog:92",
+        "bpf_prog:90",
+        "bpf_prog:88",
+        "bpf_prog:86",
+        "bpf_prog:84",
+        "bpf_prog:82",
+        "bpf_prog:80",
+        "bpf_prog:78",
+        "bpf_prog:76",
+        "bpf_prog:74",
+        "bpf_prog:72",
+        "bpf_prog:70",
+        "bpf_prog:68"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-5",
+      "version": "virtio-net/aot-2354",
+      "callback": "devm_kmalloc_release",
+      "storing_function": "devm_kmalloc",
+      "object_field": "devres.release",
+      "providers": [
+        "bpf_prog:178",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-6",
+      "version": "virtio-net/aot-2354",
+      "callback": "dr_node_free",
+      "storing_function": "devm_kmalloc",
+      "object_field": "devres.node.free_node",
+      "providers": [
+        "bpf_prog:178",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-7",
+      "version": "virtio-net/aot-2354",
+      "callback": "dr_node_release",
+      "storing_function": "devm_kmalloc",
+      "object_field": "devres.node.release",
+      "providers": [
+        "bpf_prog:178",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-8",
+      "version": "virtio-net/aot-2354",
+      "callback": "dst_destroy_rcu",
+      "storing_function": "dst_release",
+      "object_field": "argument1:rcu_head.func (assigned by __call_rcu_common)",
+      "providers": [
+        "bpf_prog:98",
+        "bpf_prog:96",
+        "bpf_prog:94",
+        "bpf_prog:92",
+        "bpf_prog:90",
+        "bpf_prog:88",
+        "bpf_prog:86",
+        "bpf_prog:84",
+        "bpf_prog:82",
+        "bpf_prog:80",
+        "bpf_prog:78",
+        "bpf_prog:76",
+        "bpf_prog:74",
+        "bpf_prog:72",
+        "bpf_prog:70",
+        "bpf_prog:68"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-9",
+      "version": "virtio-net/aot-2354",
+      "callback": "mmdrop_async_fn",
+      "storing_function": "free_signal_struct",
+      "object_field": "mm_struct.async_put_work.func",
+      "providers": [
+        "bpf_prog:216",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-10",
+      "version": "virtio-net/aot-2354",
+      "callback": "hrtimer_wakeup",
+      "storing_function": "hrtimer_setup_sleeper_on_stack",
+      "object_field": "argument1:hrtimer.function",
+      "providers": [
+        "bpf_prog:210",
+        "bpf_prog:204"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-11",
+      "version": "virtio-net/aot-2354",
+      "callback": "mask_and_ack_8259A",
+      "storing_function": "init_8259A",
+      "object_field": "i8259A_chip.irq_mask_ack",
+      "providers": [
+        "bpf_prog:228",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-12",
+      "version": "virtio-net/aot-2354",
+      "callback": "autoremove_wake_function",
+      "storing_function": "init_wait_entry",
+      "object_field": "wait_queue_entry.func",
+      "providers": [
+        "bpf_prog:228",
+        "bpf_prog:218",
+        "bpf_prog:216",
+        "bpf_prog:182",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146",
+        "bpf_prog:144",
+        "bpf_prog:142",
+        "bpf_prog:140",
+        "bpf_prog:138",
+        "bpf_prog:136",
+        "bpf_prog:134",
+        "bpf_prog:132",
+        "bpf_prog:130",
+        "bpf_prog:128",
+        "bpf_prog:126",
+        "bpf_prog:124",
+        "bpf_prog:122",
+        "bpf_prog:120",
+        "bpf_prog:118",
+        "bpf_prog:116",
+        "bpf_prog:114",
+        "bpf_prog:112",
+        "bpf_prog:110",
+        "bpf_prog:108",
+        "bpf_prog:106",
+        "bpf_prog:104",
+        "bpf_prog:102",
+        "bpf_prog:100",
+        "bpf_prog:98",
+        "bpf_prog:96",
+        "bpf_prog:94",
+        "bpf_prog:92",
+        "bpf_prog:90",
+        "bpf_prog:88",
+        "bpf_prog:86",
+        "bpf_prog:84",
+        "bpf_prog:82",
+        "bpf_prog:80",
+        "bpf_prog:78",
+        "bpf_prog:76",
+        "bpf_prog:74",
+        "bpf_prog:72",
+        "bpf_prog:70",
+        "bpf_prog:68"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-13",
+      "version": "virtio-net/aot-2354",
+      "callback": "irq_affinity_notify",
+      "storing_function": "irq_set_affinity_notifier",
+      "object_field": "irq_affinity_notify.work.func",
+      "providers": [
+        "bpf_prog:216",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-14",
+      "version": "virtio-net/aot-2354",
+      "callback": "__put_task_struct_rcu_cb",
+      "storing_function": "kthread_stop",
+      "object_field": "argument1:rcu_head.func (assigned by __call_rcu_common)",
+      "providers": [
+        "bpf_prog:216",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-15",
+      "version": "virtio-net/aot-2354",
+      "callback": "kvfree_rcu_cb",
+      "storing_function": "kvfree_call_rcu",
+      "object_field": "argument1:rcu_head.func (assigned by __call_rcu_common)",
+      "providers": [
+        "bpf_prog:218",
+        "bpf_prog:182"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-16",
+      "version": "virtio-net/aot-2354",
+      "callback": "handle_level_irq",
+      "storing_function": "make_8259A_irq",
+      "object_field": "irq_desc.handle_irq",
+      "providers": [
+        "bpf_prog:228",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-17",
+      "version": "virtio-net/aot-2354",
+      "callback": "start_secondary",
+      "storing_function": "native_kick_ap",
+      "object_field": "initial_code (function address used as integer)",
+      "providers": [
+        "bpf_prog:228",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-18",
+      "version": "virtio-net/aot-2354",
+      "callback": "napi_watchdog",
+      "storing_function": "netif_napi_add_weight_locked",
+      "object_field": "argument1:hrtimer.function; assigned from argument2",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-19",
+      "version": "virtio-net/aot-2354",
+      "callback": "netif_napi_affinity_release",
+      "storing_function": "netif_napi_set_irq_locked",
+      "object_field": "napi_struct.notify.release",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-20",
+      "version": "virtio-net/aot-2354",
+      "callback": "netif_napi_irq_notify",
+      "storing_function": "netif_napi_set_irq_locked",
+      "object_field": "napi_struct.notify.notify",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-21",
+      "version": "virtio-net/aot-2354",
+      "callback": "delayed_work_timer_fn",
+      "storing_function": "page_pool_destroy",
+      "object_field": "page_pool.release_dw.timer.function",
+      "providers": [
+        "bpf_prog:224",
+        "bpf_prog:222",
+        "bpf_prog:200",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146",
+        "bpf_prog:98",
+        "bpf_prog:96",
+        "bpf_prog:94",
+        "bpf_prog:92",
+        "bpf_prog:90",
+        "bpf_prog:88",
+        "bpf_prog:86",
+        "bpf_prog:84",
+        "bpf_prog:82",
+        "bpf_prog:80",
+        "bpf_prog:78",
+        "bpf_prog:76",
+        "bpf_prog:74",
+        "bpf_prog:72",
+        "bpf_prog:70",
+        "bpf_prog:68"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-22",
+      "version": "virtio-net/aot-2354",
+      "callback": "page_pool_release_retry",
+      "storing_function": "page_pool_destroy",
+      "object_field": "page_pool.release_dw.work.func",
+      "providers": [
+        "bpf_prog:224",
+        "bpf_prog:222",
+        "bpf_prog:200",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146",
+        "bpf_prog:98",
+        "bpf_prog:96",
+        "bpf_prog:94",
+        "bpf_prog:92",
+        "bpf_prog:90",
+        "bpf_prog:88",
+        "bpf_prog:86",
+        "bpf_prog:84",
+        "bpf_prog:82",
+        "bpf_prog:80",
+        "bpf_prog:78",
+        "bpf_prog:76",
+        "bpf_prog:74",
+        "bpf_prog:72",
+        "bpf_prog:70",
+        "bpf_prog:68"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-23",
+      "version": "virtio-net/aot-2354",
+      "callback": "__put_task_struct_rcu_cb",
+      "storing_function": "put_task_struct",
+      "object_field": "argument1:rcu_head.func (assigned by __call_rcu_common)",
+      "providers": [
+        "bpf_prog:216",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-24",
+      "version": "virtio-net/aot-2354",
+      "callback": "__put_task_struct_rcu_cb",
+      "storing_function": "put_task_struct.13166",
+      "object_field": "argument1:rcu_head.func (assigned by __call_rcu_common)",
+      "providers": [
+        "bpf_prog:216",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-25",
+      "version": "virtio-net/aot-2354",
+      "callback": "__put_task_struct_rcu_cb",
+      "storing_function": "put_task_struct.7901",
+      "object_field": "argument1:rcu_head.func (assigned by __call_rcu_common)",
+      "providers": [
+        "bpf_prog:216",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-26",
+      "version": "virtio-net/aot-2354",
+      "callback": "rcu_iw_handler",
+      "storing_function": "rcutree_prepare_cpu",
+      "object_field": "rcu_data.rcu_iw.func",
+      "providers": [
+        "bpf_prog:228",
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-27",
+      "version": "virtio-net/aot-2354",
+      "callback": "skb_recv_done",
+      "storing_function": "virtnet_probe",
+      "object_field": "virtqueue_info.callback then virtqueue.callback",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-28",
+      "version": "virtio-net/aot-2354",
+      "callback": "skb_xmit_done",
+      "storing_function": "virtnet_probe",
+      "object_field": "virtqueue_info.callback then virtqueue.callback",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-29",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_config_changed_work",
+      "storing_function": "virtnet_probe",
+      "object_field": "virtnet_info.config_work.func",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-30",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_poll",
+      "storing_function": "virtnet_probe",
+      "object_field": "argument2:napi_struct.poll; assigned from argument3",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-31",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_poll_tx",
+      "storing_function": "virtnet_probe",
+      "object_field": "argument2:napi_struct.poll; assigned from argument3",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-32",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_rx_mode_work",
+      "storing_function": "virtnet_probe",
+      "object_field": "virtnet_info.rx_mode_work.func",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-33",
+      "version": "virtio-net/aot-2354",
+      "callback": "mergeable_rx_buffer_size_show",
+      "storing_function": "(producer table binding)",
+      "object_field": "mergeable_rx_buffer_size_attribute.show",
+      "providers": [
+        "bpf_prog:154"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-34",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_config_changed",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtio_net_driver.config_changed",
+      "providers": [
+        "bpf_prog:152"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-35",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_probe",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtio_net_driver.probe",
+      "providers": [
+        "bpf_prog:150"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-36",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_remove",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtio_net_driver.remove",
+      "providers": [
+        "bpf_prog:148"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-37",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_validate",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtio_net_driver.validate",
+      "providers": [
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-38",
+      "version": "virtio-net/aot-2354",
+      "callback": "ethtool_op_get_link",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_link",
+      "providers": [
+        "bpf_prog:144"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-39",
+      "version": "virtio-net/aot-2354",
+      "callback": "ethtool_op_get_ts_info",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_ts_info",
+      "providers": [
+        "bpf_prog:142"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-40",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_channels",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_channels",
+      "providers": [
+        "bpf_prog:140"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-41",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_coalesce",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_coalesce",
+      "providers": [
+        "bpf_prog:138"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-42",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_drvinfo",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_drvinfo",
+      "providers": [
+        "bpf_prog:136"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-43",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_ethtool_stats",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_ethtool_stats",
+      "providers": [
+        "bpf_prog:134"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-44",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_hashflow",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_rxfh_fields",
+      "providers": [
+        "bpf_prog:132"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-45",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_link_ksettings",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_link_ksettings",
+      "providers": [
+        "bpf_prog:130"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-46",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_per_queue_coalesce",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_per_queue_coalesce",
+      "providers": [
+        "bpf_prog:128"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-47",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_ringparam",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_ringparam",
+      "providers": [
+        "bpf_prog:126"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-48",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_rx_ring_count",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_rx_ring_count",
+      "providers": [
+        "bpf_prog:124"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-49",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_rxfh",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_rxfh",
+      "providers": [
+        "bpf_prog:122"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-50",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_rxfh_indir_size",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_rxfh_indir_size",
+      "providers": [
+        "bpf_prog:120"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-51",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_rxfh_key_size",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_rxfh_key_size",
+      "providers": [
+        "bpf_prog:118"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-52",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_sset_count",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_sset_count",
+      "providers": [
+        "bpf_prog:116"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-53",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_strings",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.get_strings",
+      "providers": [
+        "bpf_prog:114"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-54",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_channels",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.set_channels",
+      "providers": [
+        "bpf_prog:112"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-55",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_coalesce",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.set_coalesce",
+      "providers": [
+        "bpf_prog:110"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-56",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_hashflow",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.set_rxfh_fields",
+      "providers": [
+        "bpf_prog:108"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-57",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_link_ksettings",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.set_link_ksettings",
+      "providers": [
+        "bpf_prog:106"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-58",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_per_queue_coalesce",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.set_per_queue_coalesce",
+      "providers": [
+        "bpf_prog:104"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-59",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_ringparam",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.set_ringparam",
+      "providers": [
+        "bpf_prog:102"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-60",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_rxfh",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_ethtool_ops.set_rxfh",
+      "providers": [
+        "bpf_prog:100"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-61",
+      "version": "virtio-net/aot-2354",
+      "callback": "eth_validate_addr",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_validate_addr",
+      "providers": [
+        "bpf_prog:98"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-62",
+      "version": "virtio-net/aot-2354",
+      "callback": "start_xmit",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_start_xmit",
+      "providers": [
+        "bpf_prog:96"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-63",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_close",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_stop",
+      "providers": [
+        "bpf_prog:94"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-64",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_features_check",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_features_check",
+      "providers": [
+        "bpf_prog:92"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-65",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_phys_port_name",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_get_phys_port_name",
+      "providers": [
+        "bpf_prog:90"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-66",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_open",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_open",
+      "providers": [
+        "bpf_prog:88"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-67",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_features",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_set_features",
+      "providers": [
+        "bpf_prog:86"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-68",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_mac_address",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_set_mac_address",
+      "providers": [
+        "bpf_prog:84"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-69",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_set_rx_mode",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_set_rx_mode",
+      "providers": [
+        "bpf_prog:82"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-70",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_stats",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_get_stats64",
+      "providers": [
+        "bpf_prog:80"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-71",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_tx_timeout",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_tx_timeout",
+      "providers": [
+        "bpf_prog:78"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-72",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_vlan_rx_add_vid",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_vlan_rx_add_vid",
+      "providers": [
+        "bpf_prog:76"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-73",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_vlan_rx_kill_vid",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_vlan_rx_kill_vid",
+      "providers": [
+        "bpf_prog:74"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-74",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_xdp",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_bpf",
+      "providers": [
+        "bpf_prog:72"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-75",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_xdp_xmit",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_xdp_xmit",
+      "providers": [
+        "bpf_prog:70"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-76",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_xsk_wakeup",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_netdev.ndo_xsk_wakeup",
+      "providers": [
+        "bpf_prog:68"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-77",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_base_stats",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_stat_ops.get_base_stats",
+      "providers": [
+        "bpf_prog:65"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-78",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_queue_stats_rx",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_stat_ops.get_queue_stats_rx",
+      "providers": [
+        "bpf_prog:63"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-79",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_get_queue_stats_tx",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_stat_ops.get_queue_stats_tx",
+      "providers": [
+        "bpf_prog:60"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-80",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_xdp_rx_hash",
+      "storing_function": "(producer table binding)",
+      "object_field": "virtnet_xdp_metadata_ops.xmo_rx_hash",
+      "providers": [
+        "bpf_prog:57"
+      ],
+      "unmapped_objects": []
+    },
+    {
+      "id": "stored-address-81",
+      "version": "virtio-net/aot-2354",
+      "callback": "virtnet_rx_dim_work",
+      "storing_function": "virtnet_probe -> net_dim_init_irq_moder -> net_dim_setting",
+      "object_field": "net_device.irq_moder->rx_dim_work -> receive_queue.dim.work.func",
+      "providers": [
+        "bpf_prog:152",
+        "bpf_prog:150",
+        "bpf_prog:148",
+        "bpf_prog:146"
+      ],
+      "unmapped_objects": []
+    }
+  ],
+  "stored_address_sites_complete": false,
+  "program_bindings": [
+    {
+      "object": "object-0.o",
+      "provider": "bpf_prog:260",
+      "program_id": 260
+    },
+    {
+      "object": "object-1.o",
+      "provider": "bpf_prog:258",
+      "program_id": 258
+    },
+    {
+      "object": "object-10.o",
+      "provider": "bpf_prog:240",
+      "program_id": 240
+    },
+    {
+      "object": "object-100.o",
+      "provider": "bpf_prog:57",
+      "program_id": 57
+    },
+    {
+      "object": "object-11.o",
+      "provider": "bpf_prog:238",
+      "program_id": 238
+    },
+    {
+      "object": "object-12.o",
+      "provider": "bpf_prog:236",
+      "program_id": 236
+    },
+    {
+      "object": "object-13.o",
+      "provider": "bpf_prog:234",
+      "program_id": 234
+    },
+    {
+      "object": "object-14.o",
+      "provider": "bpf_prog:232",
+      "program_id": 232
+    },
+    {
+      "object": "object-15.o",
+      "provider": "bpf_prog:230",
+      "program_id": 230
+    },
+    {
+      "object": "object-16.o",
+      "provider": "bpf_prog:228",
+      "program_id": 228
+    },
+    {
+      "object": "object-17.o",
+      "provider": "bpf_prog:226",
+      "program_id": 226
+    },
+    {
+      "object": "object-18.o",
+      "provider": "bpf_prog:224",
+      "program_id": 224
+    },
+    {
+      "object": "object-19.o",
+      "provider": "bpf_prog:222",
+      "program_id": 222
+    },
+    {
+      "object": "object-2.o",
+      "provider": "bpf_prog:256",
+      "program_id": 256
+    },
+    {
+      "object": "object-20.o",
+      "provider": "bpf_prog:220",
+      "program_id": 220
+    },
+    {
+      "object": "object-21.o",
+      "provider": "bpf_prog:218",
+      "program_id": 218
+    },
+    {
+      "object": "object-22.o",
+      "provider": "bpf_prog:216",
+      "program_id": 216
+    },
+    {
+      "object": "object-23.o",
+      "provider": "bpf_prog:214",
+      "program_id": 214
+    },
+    {
+      "object": "object-24.o",
+      "provider": "bpf_prog:212",
+      "program_id": 212
+    },
+    {
+      "object": "object-25.o",
+      "provider": "bpf_prog:210",
+      "program_id": 210
+    },
+    {
+      "object": "object-26.o",
+      "provider": "bpf_prog:208",
+      "program_id": 208
+    },
+    {
+      "object": "object-27.o",
+      "provider": "bpf_prog:206",
+      "program_id": 206
+    },
+    {
+      "object": "object-28.o",
+      "provider": "bpf_prog:204",
+      "program_id": 204
+    },
+    {
+      "object": "object-29.o",
+      "provider": "bpf_prog:202",
+      "program_id": 202
+    },
+    {
+      "object": "object-3.o",
+      "provider": "bpf_prog:254",
+      "program_id": 254
+    },
+    {
+      "object": "object-30.o",
+      "provider": "bpf_prog:200",
+      "program_id": 200
+    },
+    {
+      "object": "object-31.o",
+      "provider": "bpf_prog:198",
+      "program_id": 198
+    },
+    {
+      "object": "object-32.o",
+      "provider": "bpf_prog:196",
+      "program_id": 196
+    },
+    {
+      "object": "object-33.o",
+      "provider": "bpf_prog:194",
+      "program_id": 194
+    },
+    {
+      "object": "object-34.o",
+      "provider": "bpf_prog:192",
+      "program_id": 192
+    },
+    {
+      "object": "object-35.o",
+      "provider": "bpf_prog:190",
+      "program_id": 190
+    },
+    {
+      "object": "object-36.o",
+      "provider": "bpf_prog:188",
+      "program_id": 188
+    },
+    {
+      "object": "object-37.o",
+      "provider": "bpf_prog:186",
+      "program_id": 186
+    },
+    {
+      "object": "object-38.o",
+      "provider": "bpf_prog:184",
+      "program_id": 184
+    },
+    {
+      "object": "object-39.o",
+      "provider": "bpf_prog:182",
+      "program_id": 182
+    },
+    {
+      "object": "object-4.o",
+      "provider": "bpf_prog:252",
+      "program_id": 252
+    },
+    {
+      "object": "object-40.o",
+      "provider": "bpf_prog:180",
+      "program_id": 180
+    },
+    {
+      "object": "object-41.o",
+      "provider": "bpf_prog:178",
+      "program_id": 178
+    },
+    {
+      "object": "object-42.o",
+      "provider": "bpf_prog:176",
+      "program_id": 176
+    },
+    {
+      "object": "object-43.o",
+      "provider": "bpf_prog:174",
+      "program_id": 174
+    },
+    {
+      "object": "object-44.o",
+      "provider": "bpf_prog:172",
+      "program_id": 172
+    },
+    {
+      "object": "object-45.o",
+      "provider": "bpf_prog:170",
+      "program_id": 170
+    },
+    {
+      "object": "object-46.o",
+      "provider": "bpf_prog:168",
+      "program_id": 168
+    },
+    {
+      "object": "object-47.o",
+      "provider": "bpf_prog:166",
+      "program_id": 166
+    },
+    {
+      "object": "object-48.o",
+      "provider": "bpf_prog:164",
+      "program_id": 164
+    },
+    {
+      "object": "object-49.o",
+      "provider": "bpf_prog:162",
+      "program_id": 162
+    },
+    {
+      "object": "object-5.o",
+      "provider": "bpf_prog:250",
+      "program_id": 250
+    },
+    {
+      "object": "object-50.o",
+      "provider": "bpf_prog:160",
+      "program_id": 160
+    },
+    {
+      "object": "object-51.o",
+      "provider": "bpf_prog:158",
+      "program_id": 158
+    },
+    {
+      "object": "object-52.o",
+      "provider": "bpf_prog:156",
+      "program_id": 156
+    },
+    {
+      "object": "object-53.o",
+      "provider": "bpf_prog:154",
+      "program_id": 154
+    },
+    {
+      "object": "object-54.o",
+      "provider": "bpf_prog:152",
+      "program_id": 152
+    },
+    {
+      "object": "object-55.o",
+      "provider": "bpf_prog:150",
+      "program_id": 150
+    },
+    {
+      "object": "object-56.o",
+      "provider": "bpf_prog:148",
+      "program_id": 148
+    },
+    {
+      "object": "object-57.o",
+      "provider": "bpf_prog:146",
+      "program_id": 146
+    },
+    {
+      "object": "object-58.o",
+      "provider": "bpf_prog:144",
+      "program_id": 144
+    },
+    {
+      "object": "object-59.o",
+      "provider": "bpf_prog:142",
+      "program_id": 142
+    },
+    {
+      "object": "object-6.o",
+      "provider": "bpf_prog:248",
+      "program_id": 248
+    },
+    {
+      "object": "object-60.o",
+      "provider": "bpf_prog:140",
+      "program_id": 140
+    },
+    {
+      "object": "object-61.o",
+      "provider": "bpf_prog:138",
+      "program_id": 138
+    },
+    {
+      "object": "object-62.o",
+      "provider": "bpf_prog:136",
+      "program_id": 136
+    },
+    {
+      "object": "object-63.o",
+      "provider": "bpf_prog:134",
+      "program_id": 134
+    },
+    {
+      "object": "object-64.o",
+      "provider": "bpf_prog:132",
+      "program_id": 132
+    },
+    {
+      "object": "object-65.o",
+      "provider": "bpf_prog:130",
+      "program_id": 130
+    },
+    {
+      "object": "object-66.o",
+      "provider": "bpf_prog:128",
+      "program_id": 128
+    },
+    {
+      "object": "object-67.o",
+      "provider": "bpf_prog:126",
+      "program_id": 126
+    },
+    {
+      "object": "object-68.o",
+      "provider": "bpf_prog:124",
+      "program_id": 124
+    },
+    {
+      "object": "object-69.o",
+      "provider": "bpf_prog:122",
+      "program_id": 122
+    },
+    {
+      "object": "object-7.o",
+      "provider": "bpf_prog:246",
+      "program_id": 246
+    },
+    {
+      "object": "object-70.o",
+      "provider": "bpf_prog:120",
+      "program_id": 120
+    },
+    {
+      "object": "object-71.o",
+      "provider": "bpf_prog:118",
+      "program_id": 118
+    },
+    {
+      "object": "object-72.o",
+      "provider": "bpf_prog:116",
+      "program_id": 116
+    },
+    {
+      "object": "object-73.o",
+      "provider": "bpf_prog:114",
+      "program_id": 114
+    },
+    {
+      "object": "object-74.o",
+      "provider": "bpf_prog:112",
+      "program_id": 112
+    },
+    {
+      "object": "object-75.o",
+      "provider": "bpf_prog:110",
+      "program_id": 110
+    },
+    {
+      "object": "object-76.o",
+      "provider": "bpf_prog:108",
+      "program_id": 108
+    },
+    {
+      "object": "object-77.o",
+      "provider": "bpf_prog:106",
+      "program_id": 106
+    },
+    {
+      "object": "object-78.o",
+      "provider": "bpf_prog:104",
+      "program_id": 104
+    },
+    {
+      "object": "object-79.o",
+      "provider": "bpf_prog:102",
+      "program_id": 102
+    },
+    {
+      "object": "object-8.o",
+      "provider": "bpf_prog:244",
+      "program_id": 244
+    },
+    {
+      "object": "object-80.o",
+      "provider": "bpf_prog:100",
+      "program_id": 100
+    },
+    {
+      "object": "object-81.o",
+      "provider": "bpf_prog:98",
+      "program_id": 98
+    },
+    {
+      "object": "object-82.o",
+      "provider": "bpf_prog:96",
+      "program_id": 96
+    },
+    {
+      "object": "object-83.o",
+      "provider": "bpf_prog:94",
+      "program_id": 94
+    },
+    {
+      "object": "object-84.o",
+      "provider": "bpf_prog:92",
+      "program_id": 92
+    },
+    {
+      "object": "object-85.o",
+      "provider": "bpf_prog:90",
+      "program_id": 90
+    },
+    {
+      "object": "object-86.o",
+      "provider": "bpf_prog:88",
+      "program_id": 88
+    },
+    {
+      "object": "object-87.o",
+      "provider": "bpf_prog:86",
+      "program_id": 86
+    },
+    {
+      "object": "object-88.o",
+      "provider": "bpf_prog:84",
+      "program_id": 84
+    },
+    {
+      "object": "object-89.o",
+      "provider": "bpf_prog:82",
+      "program_id": 82
+    },
+    {
+      "object": "object-9.o",
+      "provider": "bpf_prog:242",
+      "program_id": 242
+    },
+    {
+      "object": "object-90.o",
+      "provider": "bpf_prog:80",
+      "program_id": 80
+    },
+    {
+      "object": "object-91.o",
+      "provider": "bpf_prog:78",
+      "program_id": 78
+    },
+    {
+      "object": "object-92.o",
+      "provider": "bpf_prog:76",
+      "program_id": 76
+    },
+    {
+      "object": "object-93.o",
+      "provider": "bpf_prog:74",
+      "program_id": 74
+    },
+    {
+      "object": "object-94.o",
+      "provider": "bpf_prog:72",
+      "program_id": 72
+    },
+    {
+      "object": "object-95.o",
+      "provider": "bpf_prog:70",
+      "program_id": 70
+    },
+    {
+      "object": "object-96.o",
+      "provider": "bpf_prog:68",
+      "program_id": 68
+    },
+    {
+      "object": "object-97.o",
+      "provider": "bpf_prog:65",
+      "program_id": 65
+    },
+    {
+      "object": "object-98.o",
+      "provider": "bpf_prog:63",
+      "program_id": 63
+    },
+    {
+      "object": "object-99.o",
+      "provider": "bpf_prog:60",
+      "program_id": 60
+    }
+  ],
+  "evidence_basis": "Retained runtime bytes and historical2353/2354 live program/transaction correspondence. No current will publication or independent post-rollback holder observation;59 Source IRs absent."
+}
