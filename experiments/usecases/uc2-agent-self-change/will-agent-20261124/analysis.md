@@ -246,3 +246,12 @@ Kbuild prefix maps supply the same /ebpfos/source identity for the same file.
 This corrects input naming before compilation. It does not rename retained
 ELFs, assert original-site inheritance, or remove the original 1465 refusal.
 A fresh ordinary load and unchanged item 19 review are still required.
+
+Re-review of the same 1465 capture with the existing, unchanged
+site-provenance-20261123/filemap-boundary.json still rejects the candidate
+(two failures, 37 pending). This additional report stays beside the original
+bare review; adding the existing table does not authorize publication.
+agent-boundaries.json reuses that table and records pinned source coordinates
+for the three later functions. Those additional entries have no site/write
+grants or new contracts; they let the existing reviewer recover original
+body text where the frozen object's source strings are empty.

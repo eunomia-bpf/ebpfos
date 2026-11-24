@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "description": "Pinned original source coordinates only; filemap uses the unchanged existing source-derived boundary. No new grants.",
+  "functions": {
+    "filemap_get_entry": {
+      "schema": 1,
+      "argument_numbering": "BPF argument registers 1 through 5; inferred source preconditions stay external",
+      "function": "filemap_get_entry",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "mm/filemap.c",
+        "start_line": 1893,
+        "end_line": 1923
+      },
+      "contract_status": "Source-derived external contract; each bytecode correspondence is reported separately.",
+      "parameters": [
+        {
+          "index": 1,
+          "name": "mapping",
+          "type": "struct address_space *",
+          "nonnull": true,
+          "lifetime": "live for the call",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1895,
+            "kind": "source precondition inferred from &mapping->i_pages; not an annotation proving caller validity"
+          }
+        },
+        {
+          "index": 2,
+          "name": "index",
+          "type": "pgoff_t",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1893,
+            "kind": "function prototype"
+          }
+        }
+      ],
+      "returns": {
+        "alternatives": [
+          "NULL",
+          "xa_is_value tagged value entry",
+          "referenced folio"
+        ],
+        "origin": {
+          "path": "mm/filemap.c",
+          "line": 1908
+        }
+      },
+      "source_guards": [
+        {
+          "before": "folio_try_get(folio)",
+          "conditions": [
+            "folio != NULL",
+            "!xa_is_value(folio)"
+          ],
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1908
+          }
+        },
+        {
+          "after": "folio_try_get(folio) succeeds",
+          "before": "xas_reload(&xas)",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1911
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "spelling": "__acquires_shared(RCU)",
+          "subject": "rcu_read_lock",
+          "origin": {
+            "path": "include/linux/rcupdate.h",
+            "line": 834
+          }
+        },
+        {
+          "spelling": "__releases_shared(RCU)",
+          "subject": "rcu_read_unlock",
+          "origin": {
+            "path": "include/linux/rcupdate.h",
+            "line": 865
+          }
+        },
+        {
+          "spelling": "__rcu",
+          "subject": "struct xarray.xa_head",
+          "origin": {
+            "path": "include/linux/xarray.h",
+            "line": 304
+          }
+        }
+      ],
+      "shared_data": [
+        {
+          "object": "mapping->i_pages",
+          "permission": "lookup under rcu_read_lock",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1898
+          }
+        },
+        {
+          "object": "folio reference count",
+          "permission": "successful acquisition, release on lookup mismatch, or transfer reference with return",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1911
+          }
+        }
+      ],
+      "protocols": [
+        {
+          "id": "acquire-before-reload",
+          "function": "filemap_get_entry",
+          "kind": "call_order",
+          "before": "folio_try_get",
+          "after": "xas_reload",
+          "reset": [
+            "xas_load"
+          ],
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1861,
+            "description": "Lockless page-cache protocol comment and body1911--1917"
+          },
+          "requires": "actual named or inlined-operation correspondence; ordering alone does not prove successful same-folio acquisition"
+        },
+        {
+          "id": "reference-pair-or-return",
+          "function": "filemap_get_entry",
+          "kind": "reference_pairing",
+          "before": "folio_try_get",
+          "after": "folio_put",
+          "transfer": "return folio on a successful stable lookup",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1914
+          }
+        },
+        {
+          "id": "rcu-lookup-lifetime",
+          "function": "filemap_get_entry",
+          "kind": "rcu_pairing",
+          "before": "rcu_read_lock",
+          "after": "rcu_read_unlock",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1898
+          }
+        },
+        {
+          "id": "xarray-retry",
+          "function": "filemap_get_entry",
+          "kind": "retry",
+          "before": "xas_retry",
+          "after": "repeat",
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1902
+          }
+        }
+      ],
+      "return_views": [
+        {
+          "id": "xas-entry-as-folio",
+          "callee": "xas_load",
+          "type": "folio",
+          "tag_mask": 1,
+          "exclude_values": [
+            1026,
+            1030
+          ],
+          "origin": {
+            "path": "mm/filemap.c",
+            "line": 1902,
+            "description": "Original xas_retry, NULL and xa_is_value guards before dereferencing the lookup result; layout comes from the original retained program BTF."
+          }
+        }
+      ],
+      "event_templates": [
+        {
+          "id": "lookup-candidate",
+          "callee": "xas_load",
+          "initial_source": "folio = xas_load(&xas);",
+          "kind": "confirm_lookup",
+          "origin": "original filemap_get_entry lookup statement; other calls of this lookup are confirmations"
+        },
+        {
+          "id": "folio-reference-attempt",
+          "view": "xas-entry-as-folio",
+          "opcode": 195,
+          "immediate": 241,
+          "field": "_refcount",
+          "kind": "acquire_attempt",
+          "origin": "original retained BTF folio._refcount and inlined refcount CMPXCHG; only a necessary precursor to successful acquisition"
+        },
+        {
+          "id": "inline-xarray-confirmation",
+          "opcodes": [
+            29,
+            93
+          ],
+          "source": {
+            "file": "mm/filemap.c",
+            "expression": "if (unlikely(folio != xas_reload(&xas)))"
+          },
+          "kind": "confirm_lookup",
+          "origin": "Original mm/filemap.c1914 and its observed normalized equality comparison; annotates completion of the inlined reload at that expression, not an arbitrary header coordinate or numerical instruction order. Requires observed linfo and a register equality/inequality opcode."
+        }
+      ],
+      "site_grants": [],
+      "write_grants": [],
+      "unconditional_call_outputs": {},
+      "new_contracts": [],
+      "limits": [
+        "Table source facts are not automatic proofs of the changed bytecode.",
+        "Inlined reference/RCU/retry operations need an explicit instruction/source witness.",
+        "A newly added site/write grant is reported as an explicit external contract; no kernel policy changes."
+      ]
+    },
+    "atime_needs_update": {
+      "function": "atime_needs_update",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "fs/inode.c",
+        "start_line": 2249,
+        "end_line": 2294
+      },
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    },
+    "vfs_getattr_nosec": {
+      "function": "vfs_getattr_nosec",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "fs/stat.c",
+        "start_line": 166,
+        "end_line": 230
+      },
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    },
+    "clockevents_program_event": {
+      "function": "clockevents_program_event",
+      "original": {
+        "repository": "kernel",
+        "revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+        "path": "kernel/time/clockevents.c",
+        "start_line": 330,
+        "end_line": 387
+      },
+      "site_grants": [],
+      "write_grants": [],
+      "new_contracts": []
+    }
+  }
+}
