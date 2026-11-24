@@ -1,0 +1,40 @@
+{
+  "stage": 4,
+  "commit": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+  "source_projection": "/workspaces/store/trees/edit-loop-native/raw/update-stream-will-20261124/stage-04/projection.json",
+  "translation_units": {
+    "fs/inode.c": 92,
+    "fs/ext4/extents.c": 56,
+    "fs/ext4/ialloc.c": 13,
+    "fs/ext4/namei.c": 50,
+    "fs/ext4/super.c": 115
+  },
+  "source_functions": 326,
+  "jobs": 2,
+  "image_build": false,
+  "guest": false,
+  "prefix_complete": true,
+  "research_questions": [
+    "RQ2"
+  ],
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/update_stream.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--plan",
+    "experiments/usecases/update-stream-20261124/stream.csv",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-will-20261124",
+    "--lower-stage",
+    "4",
+    "--jobs",
+    "2"
+  ],
+  "dry_run_returncode": 0,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "planned_component_frontends": 5,
+  "result": "prepared cumulative second runtime stage; no verifier or publication outcome"
+}

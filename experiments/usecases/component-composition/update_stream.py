@@ -1,7 +1,8 @@
 """Prepare baseline-preserving upstream component inputs from retained patches.
 
 Changed files are flat proposal artifacts, not another kernel tree. This
-command builds no image or component, performs no admission and publishes none.
+command builds no image. Optional lower-stage uses the existing component
+producer; neither action performs admission or publication.
 """
 import argparse
 import csv
