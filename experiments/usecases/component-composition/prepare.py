@@ -1023,7 +1023,9 @@ def main():
         return
     if args.diagnose_component:
         if args.dry_run:
-            print(json.dumps(dict(component=args.diagnose_component,units=str(args.source_units),compile='composition only',image_build=False)))
+            print(json.dumps(dict(component=args.diagnose_component,units=str(args.source_units),
+                compile='retained Native ABI preparation and composition'if args.native_unit_inputs else'composition only',
+                C_frontends=0,image_build=False)))
         else:
             from runtime.link.image_source import compile_components
             opened=Components.open(args.catalog)
