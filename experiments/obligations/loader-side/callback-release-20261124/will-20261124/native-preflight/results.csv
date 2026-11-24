@@ -1,0 +1,15 @@
+kind,job,trial,metric,value,unit,scope
+host,1287,1795512897678669068,returncode,0,status,shared runtime mapper and BTF offsets; no guest
+guest,1288,1795512905116110225,returncode,0,status,Native inventory/trace qualification
+guest,1288,1795512905116110225,kvm_runs,1,guest,no component publication
+guest,1288,1795512905116110225,capture_records,713,records,before/live/rollback labels; no version update
+guest,1288,1795512905116110225,capture_rc0,701,records,proc/sys/BTF observations
+guest,1288,1795512905116110225,missing_bpftool,12,records,ENOENT; original capture binary not restored yet
+guest,1288,1795512905116110225,release_probe_attempts,10,attempts,five location-only controls and five argument probes
+guest,1288,1795512905116110225,release_probe_einval,10,attempts,registration failed; no release-event absence claim
+guest,1288,1795512905116110225,callback_probe_attempts,2,attempts,__queue_work/process_one_work
+guest,1288,1795512905116110225,callback_probe_einval,2,attempts,registration failed
+guest,1288,1795512905116110225,qualifying_2472_events,0,events,no upstream version or callback workload loaded
+guest,1288,1795512905116110225,CC,0,invocations,no compilation
+guest,1288,1795512905116110225,LD,0,invocations,no compilation
+guest,1288,1795512905116110225,AR,0,invocations,no compilation

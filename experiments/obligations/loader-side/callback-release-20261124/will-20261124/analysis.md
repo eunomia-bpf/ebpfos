@@ -5,7 +5,35 @@ RQ4 for item8. Coordinator06:50 moves USECASE execution to will while phobos
 is offline;08:02 inserts item24 (RQ2/RQ5) after both retirement regressions.
 The question is whether the existing frozen-image experiments can run here
 with their actual component bytes, retained callback owners and original
-settings. No guest execution result is claimed in this preparation.
+settings. The host preparation itself establishes no guest execution result.
+
+## Native runtime qualification after the inputs marker
+
+Job1287/trial1795512897678669068 prepares the existing mapper/capture with
+647 files and BTF offsets;1288/trial1795512905116110225 actually boots the
+restored Native kernel in KVM (2048MiB/4vCPU), return0, tsc before and after.
+The captured version is Linux7.1.8+, Clang18.1.3/LLD18.1.3. No component,
+new code or holder version is loaded. This is the first runtime preparation
+phase for RQ2/RQ4/RQ5, not a completed retirement regression.
+
+The713 capture records include701 successful reads and12 ENOENT bpftool
+commands. Native BTF gives ext4_inode_info.vfs_inode224,
+i_rsv_conversion_work952, work_struct.func24 and bpf_prog.bpf_func72;
+the callback slot is752 bytes after the returned VFS inode pointer.
+All10 release probe registrations (five location-only controls plus five
+argument probes) returnEINVAL; both queue/execute callback probes do too.
+Six requested symbols exist exactly in retained kallsyms; process_one_work
+has no exact spelling there. These observations do not establish the full
+reason for every rejection, and no frozen kernel/probe setting is changed.
+There are no loaded private callback addresses in this boot; missing joins
+and unavailable release events remain open, never a zero-dispatch result.
+
+native-preflight/ retains the full guest archive/serial, capture index,
+registration JSON and compact result rows. Original raw output remains in
+results/retirement-will-preflight-20261124. CC/LD/AR0/0/0. Full Native then
+AOT regression still needs the exact map_create runtime package and restored
+capture binary named in runtime-input-handoff.md; producer work waits for
+the full marker. No timed benchmark, publication or2472 trigger is counted.
 
 ## Setup
 

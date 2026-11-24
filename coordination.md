@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY Native实际资格结果1288（RQ2/RQ4/RQ5）：KVM1、rc0、tsc/tsc，713库存记录701读取成功/12缺bpftool；10 release及2 callback probe注册均EINVAL。完整archive/serial与结果在callback-release-20261124/will-20261124/native-preflight。无组件发布/2472触发，不能称0 released-text dispatch；map_create runtime原包与capture binary精确缺口已交接，不变kernel/设置。CC/LD/AR0/0/0。
+
 VERIFY09:22指令接续：Native库存/trace资格guest先实际启动，复用既有capture/guest实现，RQ2/RQ4/RQ5；不把它算作2472条件/切换回归。完整Native/AOT前置runtime字节的精确交接在callback-release-20261124/will-20261124/runtime-input-handoff.md，已核实原map_create权限switch对OPERATIONS走EPERM，不省略已批准的原固定版本。producer依完整marker，kernel checkout不动。
 
 VERIFY09:27恢复优先切换（RQ2/RQ4/RQ5）：inputs-restored marker09:22:26已到，Native/AOT bzImage/vmlinux在唯一tree；Native退役包/应用/盘已备。map_create prerequisite的现有producer还缺build/kernel/bpf/.syscall.o.cmd、units/compilation.json及src，capture还缺build/tools/bpf/bpftool/bpftool；三个map_create runtime包未在已恢复inputs/Git中。现有kernel工作区HEADa8b5与冻结c642有8文件变化（含bpf.h），不以其当前headers重新生成冻结前端；优先恢复原map_create runtime/Source输入。尚未启动guest或改其设置。stock host结果1284–1286收尾在stock-linux-20261124（RQ6），未替换任何底座；整项runtime仍按既定顺序。
