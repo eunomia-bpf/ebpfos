@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY item8 Native固定A对照已给实际分母（RQ4）：1364 guest0、A/B各2trusted/0verified并各2entry发布恢复0错误，固定policy/三服务worker/pg_amcheck均0；原host汇总1系通用midrun快照缺失，1369只读同raw恢复汇总0且三缺失保持null。独立1371读774,870完整两函数操作、混用0、peer/unknown scope entry0，四CPU trace loss0；固定组0 transitions及93未完selected work使覆盖仍open，不声称切换/回调决策继承/全CPU停顿已证。144 controls1368及聚焦1370通过，完整分片raw/逐操作/收据在high-frequency-20261123/will-native-fixed-1364；剩余原命令1372 Native switch、1373/74 AOT fixed/switch排队，不重跑固定guest。镜像CC/LD/AR0/0/0、组件前端0。
+
     VERIFY item8新r2任务已提交（RQ4）：1364 Native fixed已运行，1365 Native switch、1366 AOT fixed、1367 AOT switch依次排队，全部沿用原配置及组件；1363补建的是既有观测helper，镜像CC/LD/AR0/0/0、组件前端0。原1352启动前缺文件失败及1353–1355未执行状态均保留；新四组预演0、每组21个controller映射文件缺失0，尚无操作混用或切换成功结论。
 
     VERIFY item8宿主观测工具恢复（RQ4）：1352在QEMU前因trace-drain文件缺失返回1，1353–1355仅DependencyFailed、未运行guest；request/receipt/log/inputs留在host-staging-1352。现有共享target1363构建成功，仅host C对象1/静态可执行链接1，libbpf增量make无编译行，镜像CC/LD/AR0/0/0、组件前端0。四组新r2 run的CLI/生成shell预演0、controller所有映射文件在位，原A/B包与参数不改；精确新命令及旧失败状态在will-producer-20261124/queued-runs.json，尚无混用率结果。

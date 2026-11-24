@@ -1,0 +1,2 @@
+image,arm,job,original_job_returncode,guest_returncode,recovered_host_summary_job,recovered_host_summary_returncode,standalone_job,actual_trusted_per_version,actual_verified_per_version,paired_selected_operations,mixed_selected_operations,other_scope_entries,unknown_scope_entries,transitions,unfinished_selected_work,capture_lost,coverage,missing_midrun_snapshots,CC,LD,AR,component_C_frontends
+native,fixed,1364,1,0,1369,0,1371,2,0,774870,0,0,0,0,93,0,open,3,0,0,0,0

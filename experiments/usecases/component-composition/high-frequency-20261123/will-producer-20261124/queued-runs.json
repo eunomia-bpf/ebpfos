@@ -40,7 +40,7 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
+      "result": "KVM completed return0 and custom fixed policy0; original host summary failed on absent diagnostic midrun snapshots, recovered summary1369rc0; standalone1371 finds774870paired/0mixed/0peer,loss0,coverageopen",
       "job": "1364",
       "receipt": "/workspaces/store/queue/job-1364/trials/1795527417261977830/receipt.json",
       "after": null,
@@ -115,10 +115,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
-      "job": "1365",
-      "receipt": "/workspaces/store/queue/job-1365/trials/1795527417998014513/receipt.json",
-      "after": "1364",
+      "result": "resubmitted unchanged after recovered fixed-control host summary1369; guest result pending",
+      "job": "1372",
+      "receipt": "/workspaces/store/queue/job-1372/trials/1795528759336894965/receipt.json",
+      "after": "1369",
       "previous_submissions": [
         {
           "job": "1341",
@@ -165,6 +165,38 @@
           },
           "guest_started": false,
           "reason": "First host staging1352 failed before QEMU: missing trace-drain; remaining jobs DependencyFailed"
+        },
+        {
+          "job": "1365",
+          "receipt": "/workspaces/store/queue/job-1365/trials/1795527417998014513/receipt.json",
+          "after": "1364",
+          "command": [
+            "python3",
+            "experiments/usecases/component-composition/high_frequency.py",
+            "run",
+            "--tree",
+            "/workspaces/store/trees/edit-loop-native",
+            "--out",
+            "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124",
+            "--service-data-disk",
+            "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
+            "--image",
+            "native",
+            "--arm",
+            "switch",
+            "--run",
+            "20261124-will-m10-native-switch-r2"
+          ],
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:36:58.447150956Z",
+              "start": "2026-11-24T13:51:11.591150636Z",
+              "end": "2026-11-24T13:51:11.591152496Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false,
+          "reason": "DependencyFailed on original host summarizer; guest data for1364 recovered by1369 without another boot"
         }
       ]
     },
@@ -188,10 +220,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
-      "job": "1366",
-      "receipt": "/workspaces/store/queue/job-1366/trials/1795527418773271704/receipt.json",
-      "after": "1365",
+      "result": "resubmitted unchanged after recovered fixed-control host summary1369; guest result pending",
+      "job": "1373",
+      "receipt": "/workspaces/store/queue/job-1373/trials/1795528760159893060/receipt.json",
+      "after": "1372",
       "previous_submissions": [
         {
           "job": "1342",
@@ -238,6 +270,38 @@
           },
           "guest_started": false,
           "reason": "First host staging1352 failed before QEMU: missing trace-drain; remaining jobs DependencyFailed"
+        },
+        {
+          "job": "1366",
+          "receipt": "/workspaces/store/queue/job-1366/trials/1795527418773271704/receipt.json",
+          "after": "1365",
+          "command": [
+            "python3",
+            "experiments/usecases/component-composition/high_frequency.py",
+            "run",
+            "--tree",
+            "/workspaces/store/trees/edit-loop-native",
+            "--out",
+            "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124",
+            "--service-data-disk",
+            "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
+            "--image",
+            "aot",
+            "--arm",
+            "fixed",
+            "--run",
+            "20261124-will-m10-aot-fixed-r2"
+          ],
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:36:59.215448724Z",
+              "start": "2026-11-24T13:51:11.910327797Z",
+              "end": "2026-11-24T13:51:11.910330067Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false,
+          "reason": "DependencyFailed on original host summarizer; guest data for1364 recovered by1369 without another boot"
         }
       ]
     },
@@ -261,10 +325,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
-      "job": "1367",
-      "receipt": "/workspaces/store/queue/job-1367/trials/1795527419521980647/receipt.json",
-      "after": "1366",
+      "result": "resubmitted unchanged after recovered fixed-control host summary1369; guest result pending",
+      "job": "1374",
+      "receipt": "/workspaces/store/queue/job-1374/trials/1795528760951565936/receipt.json",
+      "after": "1373",
       "previous_submissions": [
         {
           "job": "1343",
@@ -311,6 +375,38 @@
           },
           "guest_started": false,
           "reason": "First host staging1352 failed before QEMU: missing trace-drain; remaining jobs DependencyFailed"
+        },
+        {
+          "job": "1367",
+          "receipt": "/workspaces/store/queue/job-1367/trials/1795527419521980647/receipt.json",
+          "after": "1366",
+          "command": [
+            "python3",
+            "experiments/usecases/component-composition/high_frequency.py",
+            "run",
+            "--tree",
+            "/workspaces/store/trees/edit-loop-native",
+            "--out",
+            "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124",
+            "--service-data-disk",
+            "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
+            "--image",
+            "aot",
+            "--arm",
+            "switch",
+            "--run",
+            "20261124-will-m10-aot-switch-r2"
+          ],
+          "queue_status": {
+            "Done": {
+              "enqueued_at": "2026-11-24T13:36:59.936862643Z",
+              "start": "2026-11-24T13:51:12.227063704Z",
+              "end": "2026-11-24T13:51:12.227065915Z",
+              "result": "DependencyFailed"
+            }
+          },
+          "guest_started": false,
+          "reason": "DependencyFailed on original host summarizer; guest data for1364 recovered by1369 without another boot"
         }
       ]
     }

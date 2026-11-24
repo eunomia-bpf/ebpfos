@@ -101,3 +101,17 @@ source; no implementation changes. Four fresh r2 CLI/generated-shell
 dry-runs return0 and every controller-file source is present. Exact commands
 and original failed submissions remain in queued-runs.json; no new guest
 outcome is claimed before execution.
+
+Native fixed1364 subsequently completes its guest: A/B each load2 trusted
+programs, publish/restore2 entries and return0; the fixed policy and all
+three application workers return0. Its original host summary fails on the
+custom controller's absent generic midrun snapshots. Host-only1369 rereads
+the same raw successfully with those three snapshots explicitly null/absent.
+The original job1 and actual guest0 remain distinct in the published report.
+Standalone1371 observes774,870 paired selected operations,0 mixtures and
+0 peer/unknown-scope entries, with four-CPU loss counters0. Fixed coverage
+stays open for0 transitions and93 unfinished selected work items. Full
+raw archive and operation rows are in will-native-fixed-1364/. Existing144
+host controls1368 and focused application-image test1370 pass. Unexecuted
+dependency-failed1365–1367 are preserved; unchanged remaining arms resubmit
+as1372–1374 after recovered summary1369, without another fixed-control boot.
