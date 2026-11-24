@@ -304,7 +304,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 2. **ext4 总分析没有更新。** experiments/final-real-applications/ext4-runtime-20261123/analysis.md（cb7107b457）开头写 "This item remains open"，只列 2335–2349 的失败。同一目录下的 2381、2394、2396、2397、2400 都报告全包干净发布。读者只看总分析会得出相反的结论。
 3. **case 1 汇总混用了旧镜像。** summary.md 写 7/7 次启动来自 "rung 04-isolation, 2026-11-17"，并说 cap_mmap_addr 在 14 次绑定启动中都是 verified 层。c642 上的 final-20261122 也是每臂 7 次启动，但实际加载层是 trusted（0 verified）。eval.tex 说的是最终镜像，和 summary 对不上。
 4. **真实修复有两套数。** 同一批 168 个变体，普查 1942 是 22 verified/66 拒绝/69 基础设施/11 未完成（numbers.tex 用的就是它）；位点溯源的直接加载（batched-review-1135）是 20/62/62/24。论文只写了前者。
-5. **A–F 有两套数。** census-option-reliance-20261122/analysis.md 的表全是 0 和 unknown（统计级日志）；04-log15 给出 A 306 等。另外 C 和 D 在入口级（1,484）和程序级（1,529）上完全相同，需要核对是否同一条记录被算了两次。
+5. **A–F 有两套数。** census-option-reliance-20261122/analysis.md 的表全是 0 和 unknown（统计级日志）；04-log15 给出 A 306 等。另外 C 和 D 在入口级（1,484）和程序级（1,529）上完全相同。04-log15/combinations.csv 里 C 和 D 总是成对出现，例如 C+D 778、B+C+D 364、A+B+C+D 121，没有只含其中一个的组合。也就是说，在这个样本里 C 和 D 区分不开。论文把它们写成两个独立的选项、给出两个计数，需要说明它们在同一处发出记录，或者合并成一个。
 6. **"修复"的说法不准确。** evaluation.md 的 RQ2/RQ4 状态写"退役缺口修复首次启动 Native 1303、AOT 1306 通过"。callback-release-20261124/analysis.md（1e91dc0e71）明确说冻结释放路径的缺口仍在，2494/2498 的成功"do not repair that gap"。现在的做法是实验侧 opt-in holder，把 842 个程序保活到 guest 退出，内存一直占着。
 7. **RQ3 的"还缺"写成"—"。** 但 2400 原文写明 "No peer instruction-body hit is claimed"，没有穷尽地证明 peer 零执行；两组合都是 trusted、不计时。
 8. **"match native Linux" 的 native 是自己的 Native 构建。** LTP/kselftest 比的是带补丁的 Native 和 AOT，不是原版 Linux，eval.tex Setup 也只写了一台共享主机。will 上的新运行（stock、第 8 项、退役、第 24 项）在另一台主机上，和 phobos 上的表混用时，主机不同这一点没有在论文里说明。
