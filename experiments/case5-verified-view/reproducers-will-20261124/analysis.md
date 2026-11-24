@@ -13,8 +13,8 @@ file map. Original retained executables and raw records remain untouched.
 
 | Executable | Build | Inside/outside |
 |---|---|---|
-| dev_in_maps | make -n shows the userspace command; actual build pending | Not run |
-| set_layers_via_fds | make -n shows the userspace command; actual build pending | Not run |
+| dev_in_maps | Job 1425: build 0, ELF check 0, 21,400 bytes | Not run |
+| set_layers_via_fds | Job 1425: build 0, ELF check 0, 135,072 bytes | Not run |
 | CVE-2023-0386 | Public FUSE reproducer still to prepare | Not run |
 | CVE-2022-0847 | Public disposable-file reproducer still to prepare | Not run |
 | CVE-2016-5195 | Public disposable-file reproducer still to prepare | Not run |
@@ -24,3 +24,10 @@ defect reproduction. Runtime tier flags must come from normal admission and
 the actual loaded-program receipts; the old trusted view is not relabelled
 verified. Guest data disk and the original view runtime package are absent
 on will at intake, so no guest is submitted from this preparation.
+
+Job 1425/trial1795548295206848252 ran committed 3057a71301 and returned 0.
+Both userspace compilations completed in under one second, in parallel with
+the existing functional jobs and without a quiet marker. The compiler log,
+make command, ELF descriptions and queue receipt accompany this report.
+No reproducer was executed on the host. The shared code is committed before
+the job, and the two binaries remain in the single canonical output set.

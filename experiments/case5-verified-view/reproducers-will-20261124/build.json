@@ -1,0 +1,32 @@
+{
+  "command": [
+    "make",
+    "--output-sync=target",
+    "-j2",
+    "-C",
+    "/workspaces/repository/kernel/tools/testing/selftests/filesystems/overlayfs",
+    "OUTPUT=/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/overlayfs",
+    "KHDR_INCLUDES=-isystem /workspaces/repository/kernel/tools/include/uapi",
+    "all"
+  ],
+  "kernel_build": false,
+  "guest": false,
+  "records": [
+    {
+      "case": "dev_in_maps",
+      "source": "/workspaces/repository/kernel/tools/testing/selftests/filesystems/overlayfs/dev_in_maps.c",
+      "binary": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/overlayfs/dev_in_maps",
+      "build_returncode": 0,
+      "elf_returncode": 0,
+      "bytes": 21400
+    },
+    {
+      "case": "set_layers_via_fds",
+      "source": "/workspaces/repository/kernel/tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c",
+      "binary": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/overlayfs/set_layers_via_fds",
+      "build_returncode": 0,
+      "elf_returncode": 0,
+      "bytes": 135072
+    }
+  ]
+}
