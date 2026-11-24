@@ -69,3 +69,12 @@ source-use coordinates. After those repairs the unchanged driver baseline and
 its retained candidate both load normally on Native and the isolation image;
 the process component advances to an independent stack-index refusal. The
 full evidence and remaining limits are in the [attribution analysis](../../experiments/perf/attribution/analysis.md).
+
+November 24's agent-loop replay1503 repeats that source-scope loss in an
+experiment adapter: source_proposal.prepare(original=True) retained limited
+original field facts, but bind_koperations.prepare was called without its
+existing original_entries parameter. Its final backend emission therefore
+lost those same facts. The adapter now passes its retained original prepared
+entries through that API; it does not apply the unmodified-source flag to a
+replacement. Earlier normal and site refusals remain in
+experiments/usecases/uc2-agent-self-change/will-agent-20261124/site-review-1503.

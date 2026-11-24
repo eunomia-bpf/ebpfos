@@ -56,7 +56,9 @@ def main():
     image=args.tree/'inputs/native.vmlinux'
     resolver=TargetBindings(image,census=compiler/'census-unit',ids=compiler/'koperation-ids')
     bound=args.out/'bound'
-    bind(entries,resolver,bound,codegen=compiler/'bpf-codegen',bind_pools=True)
+    original_entries=json.loads((args.out/'component/original/prepared/entries.json').read_text())
+    bind(entries,resolver,bound,codegen=compiler/'bpf-codegen',bind_pools=True,
+        original_entries=original_entries)
     entries=json.loads((bound/'entries.json').read_text())
     package(entries,args.out/'package')
     record.update(package=str(args.out/'package'),changed_source=str(changed),
