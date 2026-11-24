@@ -2410,7 +2410,9 @@ userspace sources concurrently, keeping optional-library configuration outside
 the kernel tree. Compiler and ELF receipts remain separate from guest results;
 guest arms stage the binaries with their dynamic dependencies. A supplied data
 disk and prepared view package can be reused after restoration. Census-view
-arms use the existing loader's `--load-verified-tiers` option through the shared
+arms use `--prepare-view` to reuse the shared retained-map adapter and request
+verified tiers for the exact census-selected names, and the existing loader's
+`--load-verified-tiers` option through the shared
 application runner. No kernel image is built. Requested definitions, actual bound entries
 and runtime verified-tier enforcement remain distinct.
 It is invoked manually and is outside the product pipeline.

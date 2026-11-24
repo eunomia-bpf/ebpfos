@@ -191,6 +191,23 @@ def build_reproducers(args):
     return result.returncode
 
 
+def prepare_view(args):
+    """Request normal admission for the already census-selected definitions."""
+    from tools.aot.prepare import combine_load_files
+    requests=json.loads((HERE/'view-20261123/prepared/requests.json').read_text())
+    output=args.view_package or args.tree/'raw/case5-view-20261123/prepared'
+    plans=combine_load_files(requests,output,dry_run=args.dry_run)
+    if not args.dry_run:
+        for plan in plans:
+            path=Path(json.loads(Path(plan['files']).read_text())['image.tsv'])
+            rows=[line.split('\t') for line in path.read_text().splitlines()]
+            for row in rows:row[3]='verified'
+            path.write_text(''.join('\t'.join(row)+'\n' for row in rows))
+    print(json.dumps(dict(plans=plans,requested_tier='verified',compile=False,
+        source='view-20261123/prepared/requests.json; exact census1802 accepted definitions',
+        execution='pending normal loader verdicts; no automatic trusted retry requested')))
+
+
 def application_arm(args):
     import importlib,subprocess
     from experiments.perf.attribution.applications import runtime_dependencies
@@ -263,6 +280,7 @@ def main():
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--prepare-runtime',action='store_true')
+    parser.add_argument('--prepare-view',action='store_true',help='prepare retained census-selected objects with explicit verified requests')
     parser.add_argument('--build-reproducers',action='store_true',help='compile upstream userland overlayfs selftests only')
     parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice'),default='overlayfs')
     parser.add_argument('--service-data-disk',type=Path)
@@ -274,6 +292,7 @@ def main():
     if args.guest_file_operations:raise SystemExit(file_operations())
     if args.build_reproducers:raise SystemExit(build_reproducers(args))
     if args.prepare_runtime:retained_cases(args);return
+    if args.prepare_view:prepare_view(args);return
     if args.arm:application_arm(args);return
     if args.dry_run:
         print(json.dumps(dict(paths=str(args.paths),verification=str(args.verification),files=str(args.files),
