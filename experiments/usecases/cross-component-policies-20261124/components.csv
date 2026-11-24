@@ -10,9 +10,19 @@ W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while 
 W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,retain originating request ownership after worker handoff,not_prepared
 W2,send,net/ipv4/tcp.c,tcp_sendmsg_locked,sock and sk_buff,complete the matching request without changing SO_TXTIME semantics,not_prepared
 W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,preserve identity across clone and retransmission,not_prepared
-W3,page-allocation,mm/page_alloc.c,__alloc_frozen_pages_noprof,page and alloc_context,node-preference source hunk only; strict placement and fallback remain open,not_compiled
-W3,slab-allocation,mm/slub.c,slab_alloc_node,kmem_cache and slab,inlined entry needs all containing holders; node-preference source hunk only,not_compiled
-W3,slab-cache,mm/slub.c,alloc_from_pcs,slub_percpu_sheaves,cover cached objects and bulk callers in addition to new slab pages,not_prepared
+W2,bio-init,block/bio.c,bio_init,bio,clear value-only request marker on original initialization,source_patch
+W2,bio-clone-split,block/bio.c,__bio_clone,bio,inherit marker for clone and bio_split callers,source_patch
+W2,request-init,block/blk-mq.c,blk_mq_rq_ctx_init,request,clear reused request marker in shared constructor,source_patch
+W2,bio-to-request,block/blk-mq.c,blk_mq_bio_to_request,bio and request,inherit explicit bio deadline and request identity,source_patch
+W2,request-clone,block/blk-mq.c,blk_rq_prep_clone,request,copy value marker with cloned original request,source_patch
+W2,request-merge,block/blk-merge.c,attempt_merge,request,retain earliest nonzero deadline and its identity under existing merge lock,source_patch
+W2,bio-back-merge,block/blk-merge.c,bio_attempt_back_merge,bio and request,retain earliest marker after successful merge,source_patch
+W2,bio-front-merge,block/blk-merge.c,bio_attempt_front_merge,bio and request,retain earliest marker after successful merge,source_patch
+W3,page-allocation,mm/page_alloc.c,__alloc_frozen_pages_noprof,page and alloc_context,node-preference source hunk only; strict placement and fallback remain open,source_patch
+W3,page-bulk,mm/page_alloc.c,alloc_pages_bulk_noprof,page array and alloc_context,set node preference before bulk per-CPU page selection,source_patch
+W3,slab-allocation,mm/slub.c,slab_alloc_node,kmem_cache and slab,inlined entry needs all containing holders; node-preference source hunk only,source_patch
+W3,slab-slow-entry,mm/slub.c,__slab_alloc_node,kmem_cache and slab,carry preferred node through existing slow allocation,source_patch
+W3,slab-cache,mm/slub.c,alloc_from_pcs,slub_percpu_sheaves,carry node preference to cached and bulk slab callers,source_patch
 W3,reclaim,mm/vmscan.c,shrink_node,scan_control and mem_cgroup,select by owner when reclaim runs in another task,not_prepared
 W3,background-reclaim,mm/vmscan.c,balance_pgdat,pglist_data and mem_cgroup,preserve tenant attribution outside the allocating cgroup,not_prepared
 W3,migration,mm/migrate.c,migrate_pages,folio and migration callbacks,account for pinned and shared objects and retain owner through callbacks,not_prepared

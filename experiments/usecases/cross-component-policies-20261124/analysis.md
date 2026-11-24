@@ -37,9 +37,31 @@ runtime check, kernel hook or separate state implementation is installed by
 this preparation. W2 replacement C and its complete ownership/retirement
 protocol remain outstanding; the source inventory is not a completed policy.
 
-For W3, `tenant-placement.patch` contains two source hunks for the allocation
-preference portion: route the existing buddy-allocator node argument and the
-slab entry's node argument to node 1. It preserves the existing allocation
+For W2, `request-deadline-block.patch` prepares the value-marker portion of
+the block path. bio and request each gain a monotonic-nanosecond deadline and
+an explicit request identity. Zero deadline means no request deadline.
+bio_init and the common reused-request constructor clear the marker; the bio
+clone path (also used by bio_split), bio-to-request conversion and request
+clone carry it. Successful request/bio merges use one common inline helper
+to retain the earliest nonzero deadline and that deadline's identity. Equal
+deadlines retain the earlier request's marker. Per-bio markers remain on the
+linked bios; the aggregate names the most urgent constituent, not every
+constituent. Existing merge decisions, IO priorities, accounting and ownership
+transfers are unchanged.
+
+The block source patch adds no independent registry, callback or reference
+count. Its new fields are component source input for the existing added-field
+layout mechanism, not an in-place expansion of frozen runtime objects. Side
+storage first-use/free ownership and all source users still need preparation
+before compilation/publication. The explicit lease-to-bio origin adapter,
+socket/scheduler/cache/writeback propagation, dispatch policy and completion
+boundary are outstanding. The marker alone changes no IO ordering and does
+not implement the full end-to-end deadline policy. No deadline is inferred
+from a TCP packet, PID or an unrelated scheduler timestamp.
+
+For W3, `tenant-placement.patch` contains five source hunks for the allocation
+preference portion: route the existing buddy/bulk-allocator node arguments
+and the slab entry/cache/slow-entry node arguments to node 1. It preserves the existing allocation
 calls, GFP flags, nodemask, initialization, accounting and lifetime code.
 It adds no check or helper. It is an experimental component input only and
 has not been applied to the kernel checkout, compiled or run. The slab entry
@@ -50,11 +72,18 @@ does not replace its inlined users.
 Those hunks express a preferred node, not strict placement of every kernel
 object: existing fallback, emergency reserves, cached/bulk slab paths,
 asynchronous allocation, reclamation, migration, shared objects and pinned
-objects remain in the inventory. No strict placement or performance result
+objects remain in the inventory. Ordinary bulk/cache entry paths now have
+source changes, while no-lock allocation, shared pools and emergency paths
+still need closure. No strict placement or performance result
 is claimed. The current frozen image has no node 1 allocator; this input is
 not submitted to that image and the image is not rebuilt to add NUMA.
 
-Conclusion: the initial cross-component source inventory and W3 allocation
-source hunks are prepared. W2 executable sources, the remainder of W3, normal
+Both source patches pass git apply --check against the sole c6426300d checkout;
+neither was applied to that checkout. This preparation runs no compiler,
+guest, source producer, image build or toolchain build. It does not install
+the added fields or connect a new check to the pipeline.
+
+Conclusion: the cross-component inventory, W2 block marker source and expanded
+W3 allocation source hunks are prepared. Executable W2, the remainder of W3, normal
 admission, scoped publication and application measurements are open. Runs
 remain after the timed cohorts and higher-priority agent/container work.
