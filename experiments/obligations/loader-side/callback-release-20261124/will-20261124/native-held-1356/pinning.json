@@ -1,0 +1,30 @@
+[
+  {
+    "vcpu": 0,
+    "tid": 7375,
+    "host_cpus": [
+      0
+    ]
+  },
+  {
+    "vcpu": 1,
+    "tid": 7376,
+    "host_cpus": [
+      1
+    ]
+  },
+  {
+    "vcpu": 2,
+    "tid": 7377,
+    "host_cpus": [
+      2
+    ]
+  },
+  {
+    "vcpu": 3,
+    "tid": 7378,
+    "host_cpus": [
+      3
+    ]
+  }
+]

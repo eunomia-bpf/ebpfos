@@ -432,5 +432,47 @@
   "resubmission_order": "Independent of M10 application results; after current Native normal census1329. At resubmission13GiB available, so the6GiB M10 fixed guest starts first, while extra retirement guests stay behind current census.",
   "completed_full_workload_passes_at_submission": 2,
   "completed_boots_with_callback_observations": 3,
-  "third_boot_workload_failure": "Guest OOM killed cc1; actual publication/retention/callback observations retained independently"
+  "third_boot_workload_failure": "Guest OOM killed cc1; actual publication/retention/callback observations retained independently",
+  "latest_native04": {
+    "job": 1356,
+    "returncode": 1,
+    "successful_builds": 6,
+    "failed_builds": 1,
+    "post_loader_callbacks": 102,
+    "write_correlated": 13,
+    "summary": "experiments/obligations/loader-side/callback-release-20261124/will-20261124/native-held-1356/summary.json"
+  },
+  "following_queue_states_20261124": {
+    "1357": {
+      "Queued": {
+        "enqueued_at": "2026-11-24T13:32:19.680250093Z"
+      }
+    },
+    "1358": {
+      "Queued": {
+        "enqueued_at": "2026-11-24T13:32:20.423070776Z"
+      }
+    },
+    "1359": {
+      "Queued": {
+        "enqueued_at": "2026-11-24T13:32:21.154082237Z"
+      }
+    },
+    "1360": {
+      "Queued": {
+        "enqueued_at": "2026-11-24T13:32:21.908703111Z"
+      }
+    },
+    "1361": {
+      "Queued": {
+        "enqueued_at": "2026-11-24T13:32:22.651116044Z"
+      }
+    },
+    "1362": {
+      "Queued": {
+        "enqueued_at": "2026-11-24T13:32:23.408780766Z"
+      }
+    }
+  },
+  "priority_update": "stock, locally regenerated case3/new signed Kilted, quiet reruns, then remaining repetitions; no failed-dependency boot counted"
 }
