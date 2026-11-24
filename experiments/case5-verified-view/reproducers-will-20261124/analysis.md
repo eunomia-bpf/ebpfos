@@ -121,6 +121,23 @@ an assertion that freeing user-space verifier log buffers would make the
 same complete view fit. No loader change or repeated inside arm was made
 on that assumption.
 
+The two overlayfs failures have the same assertion locations in both outside
+arms; overlay-assertions.csv records them. set_override_creds_nomknod stops
+at FSCONFIG_CMD_CREATE returning -1 (selftest line516), before mknodat and
+its expected EPERM at524--525. The raw kernel logs include "failed to clone
+upperpath", but the test does not retain that fsconfig call's errno or join
+each kernel message to a test PID. This is a mount-setup failure, not evidence
+that the later device-node operation was blocked by the view.
+
+set_layers_via_detached_mount_fds reaches its mountinfo scan and fails the
+layers_found assertion at711, then teardown also fails rmdir. Its source
+mounts tmpfs at /set_layers_via_fds_tmpfs, builds upper/work under u/upper
+and u/work, but scans mountinfo for /tmp/u, /tmp/w and /tmp/l* strings.
+That visible fixture/expectation mismatch needs distinction from kernel
+data corruption or successful exploit prevention. The original mountinfo
+text was not retained, so its exact rendered form cannot be reconstructed
+from this result. No selftest, kernel or fixture was changed for this read.
+
 The corrected outside Native command is job 1463/trial1795552153826704870,
 raw `20261124-will-case5-native-out-selftests-r2`; the corrected AOT outside
 command is job 1464/trial1795552210937629788,

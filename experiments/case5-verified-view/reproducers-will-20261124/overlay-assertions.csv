@@ -1,0 +1,5 @@
+job,arm,test,source,line,observed,reached_expected_security_assertion,limit
+1463,native-out,set_override_creds_nomknod,tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c,516,FSCONFIG_CMD_CREATE returned -1 instead of 0,false,mknodat/EPERM assertions at524-525 not reached; fsconfig errno not retained
+1463,native-out,set_layers_via_detached_mount_fds,tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c,711,layers_found[i] false; teardown rmdir also failed,not_applicable,failure is textual mountinfo expectation; original mountinfo text not retained
+1464,aot-out,set_override_creds_nomknod,tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c,516,FSCONFIG_CMD_CREATE returned -1 instead of 0,false,mknodat/EPERM assertions at524-525 not reached; fsconfig errno not retained
+1464,aot-out,set_layers_via_detached_mount_fds,tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c,711,layers_found[i] false; teardown rmdir also failed,not_applicable,failure is textual mountinfo expectation; original mountinfo text not retained
