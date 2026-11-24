@@ -169,6 +169,17 @@ def entry_segments(args):
     marker=args.marker.open('w',buffering=1)
     def emit(event,index,variant):
         marker.write(f'CS2_SEGMENT {event} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
+    def memory(event,index,variant):
+        if not getattr(args,'record_update_memory',False):return
+        values={}
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            key,value=line.split(':',1);fields=value.split()
+            if len(fields)==2 and fields[1]=='kB':values[key]=int(fields[0])
+        row=dict(event=event,index=index,variant=variant,monotonic_ns=time.monotonic_ns(),
+            meminfo_kib=values,held_programs=len(retained),entry_members=len(original['members']))
+        with args.result.with_name('update-memory.jsonl').open('a')as stream:
+            stream.write(json.dumps(row)+'\n')
+        marker.write(f"CS2_UPDATE_MEMORY {event} {index} {variant} {row['monotonic_ns']} MemAvailable_kib {values.get('MemAvailable')}\n")
     try:
         if args.retain_stored_addresses:
             programs=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
@@ -199,11 +210,13 @@ def entry_segments(args):
         callback_child=None
         for index in range(args.switches+1):
             selected=index%2;variant='upstream'if selected else'image'
+            memory('before-update'if index else'initial',index,variant)
             if index:
                 begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[selected],policies[current])
                 transitions.append(dict(index=index,selection=selected,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
                 args.result.write_text(json.dumps(dict(functions=len(functions),operations=len(maps),transitions=transitions),indent=2)+'\n')
                 checked(rc,'global policy update');current=selected
+                memory('after-update',index,variant)
             epoch=C.c_uint64();count=C.c_uint32();detached=C.c_uint32();policy=C.c_uint32()
             rc=lib.rt_component_rule_info(link,C.byref(epoch),C.byref(count),C.byref(detached),C.byref(policy))
             selections.append(dict(segment=index,variant=variant,returncode=rc,epoch=epoch.value,versions=count.value,detached=detached.value,policy_program_id=policy.value))
@@ -222,6 +235,7 @@ def entry_segments(args):
             emit('begin',index,variant)
             time.sleep(args.segment_seconds)
             emit('end',index,variant)
+            memory('segment-end',index,variant)
         result.update(functions=len(functions),operations=len(maps),transitions=transitions,selections=selections,
                     component_loads=1,policy_loads=2,segments=args.switches+1)
         return result
@@ -365,6 +379,8 @@ def main():
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--result',type=Path,default=Path('/output/segment-controller.json'))
     parser.add_argument('--retain-stored-addresses',action='store_true')
+    parser.add_argument('--record-update-memory',action='store_true',
+        help='observe guest meminfo before/after each policy update; no workload setting change')
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--retention-result',type=Path,default=Path('/output/retained-version.json'))
     parser.add_argument('--retained-command',nargs=argparse.REMAINDER,

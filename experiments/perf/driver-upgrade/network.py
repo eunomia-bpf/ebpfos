@@ -575,11 +575,13 @@ def segmented_publication_script(a,captures=None):
     if getattr(a,'retain_stored_addresses',False):
         control+=' --retain-stored-addresses --retained-version '+shlex.quote(a.retained_version)
     if getattr(a,'callback_witness',False):control+=' --callback-witness'
+    if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False)):control+=' --record-update-memory'
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
-'''+('('+captures['before']+') || :\n'if captures else'')+'''
+'''+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
+'''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
 /image-link --result /output/tx-1-1.json --jit-metadata '''+('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+'''/switch/image.tsv -- '''+child+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
@@ -596,6 +598,8 @@ $bb touch /output/segment-workloads-ready
 '''if a.build_data_disk else'')+'''
 wait "$loader_pid"
 echo $? > /output/segment-loader.rc
+'''+('''$bb cat /proc/meminfo > /output/segment-meminfo-after-loader
+'''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
 kill "$monitor_pid" "$tail_pid" 2>/dev/null
 '''+('''# The original image-link and segment controller have both exited.
 if [ -e /output/callback-witness/ready.json ]; then
@@ -867,6 +871,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--within-boot-switches',type=int,default=0,help='one prepared global graph, alternating image/upstream segments')
     parser.add_argument('--retain-stored-addresses',action='store_true',help='experiment-side program FD holder survives rollback until guest shutdown')
+    parser.add_argument('--record-update-memory',action='store_true',help='retain guest meminfo before load and before/after every segmented policy update')
     parser.add_argument('--callback-witness',action='store_true',help='keep upstream-created inodes and write after the original loader exits; separate untimed diagnostic')
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--segment-seconds',type=float,default=30)

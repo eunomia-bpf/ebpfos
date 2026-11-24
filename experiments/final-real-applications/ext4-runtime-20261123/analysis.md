@@ -3,7 +3,10 @@
 The question is whether the different upstream ext4 implementation can be
 loaded, published under the existing compilation/services workload, and
 rolled back on the frozen Native and AOT images, followed by two cgroups on
-different compositions. This item remains open.
+different compositions. Complete functional publication/rollback and two-cgroup
+runs have since passed: Native2381/2384 and2385,AOT2394 and2400,with
+retained reports below. Later2472 exposed the stored-callback retirement gap;
+that release-path property remains open despite the clean functional runs.
 
 The images are c6426300d8, with 2048MiB and four vCPUs on host pool0–3.
 The per-file upstream selection and image headers/data are retained. Job2308
@@ -102,12 +105,13 @@ retained in abi-2364. Native2348 has no complete guest export; its original
 serial and launch records remain in packed-2348. Native is not rerun with
 the same known-faulting input.
 
-The standalone VERIFY result remains0 discharged /80 open pending its
+Historical status at2355 (superseded by the later functional runs below):
+the standalone VERIFY result then remained0 discharged /80 open pending its
 review. Its capture handoff has arrived:2353/2354 collect exposed inventories
 on the proven virtio-net arms;2355 attempted the AOT ext4 scoped arm and
 has an incomplete guest, not a rollback receipt. These records supply no
 coherent full reference census or saved inverse journal. Two clean ext4
-compositions and the complete package remain open. Paper files remain
+compositions and the complete package were still open at2355. Paper files remain
 untouched.
 
 
