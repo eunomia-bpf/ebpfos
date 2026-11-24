@@ -1,0 +1,14 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ4"
+  ],
+  "job": 1550,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-loop-baseline-address-reviewed",
+  "scope": "Actual1530 baseline ELF/BTF only; no candidate, guest, complete IR census or complete drain claim",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

@@ -136,3 +136,29 @@ Native and the740 emitted siblings stay unchanged. The complete failure
 record and baseline entries/native inventories are gzip-retained here.
 The historical740-object/1,026-entry ROS2 package has the same emitted
 counts,but equality of those counts alone is not a byte/function comparison.
+
+## Baseline stored-address evidence (RQ7,RQ4)
+
+The existing standalone callback_release tool examined all740 emitted
+baseline objects,with0 parse errors.1547 reports160 distinct address/sink
+records:46 direct non-stack stores,71 call arguments,6 stack stores and
+37 unresolved materializations. Together with527 actual operations.tsv
+fields,the reviewed storing interfaces give609 stored-site rows and304
+distinct function names. These are static sites,not live callback counts.
+
+Manual frozen-source review names the fields of37 direct-store rows whose
+class was previously unresolved,covering22 callback names. Examples include
+cpu_stop_work.fn,balance_callback.func,restart_block.fn,irq_work.func,
+clock_event_device.event_handler/broadcast and sched_dl_entity.server_pick_task.
+loop-field-review.json cites the reviewed c6426300d8 assignments/macros.
+1550 reproduces all609 rows; classes now include9 cpu-stop,8 scheduler-
+balance,4 restart,9 clock-event and2 irq-work sites. The37 unresolved
+materializations in the address/sink table remain unresolved. Fields do not
+prove authority,complete aliases,dynamic reachability or drained queues.
+
+Both surveys are report-only and outside the publication pipeline. Baseline
+IR paths exist in the entry map; this ELF/BTF survey does not read them and
+is not a full-IR escape census. Actual candidate program IDs and held-FD
+coverage are still required from the qualification guests. The earlier one-
+program control cannot cover these740 graphs. The whole-version holder
+therefore remains the stated experiment retirement policy until shutdown.

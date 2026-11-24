@@ -1,0 +1,41 @@
+{
+  "report_only": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/baseline",
+  "archive_members": 0,
+  "objects": 740,
+  "ir_members": [],
+  "sites": 160,
+  "errors": [],
+  "sinks": {
+    "call_argument": 71,
+    "memory_store": 46,
+    "stack_store": 6,
+    "unresolved_materialization": 37
+  },
+  "stored_sites": 609,
+  "stored_callbacks": 304,
+  "operations_table_bindings": 527,
+  "classes": {
+    "clock_event": 9,
+    "cpu_stop_work": 9,
+    "global_registration": 4,
+    "irq_work": 2,
+    "kthread": 2,
+    "object_hook": 2,
+    "operations_table": 527,
+    "rcu": 32,
+    "scheduler_balance": 8,
+    "scheduler_server": 1,
+    "syscall_restart": 4,
+    "task_work": 1,
+    "timer": 2,
+    "wait_queue": 4,
+    "work": 2
+  },
+  "scope": "ELF/BTF cross-check only; no all-IR or complete escape-analysis claim",
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
