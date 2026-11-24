@@ -42,3 +42,5 @@ W3,background-reclaim,mm/vmscan.c,balance_pgdat,pglist_data and mem_cgroup,prese
 W3,migration,mm/migrate.c,migrate_pages,folio and migration callbacks,account for pinned and shared objects and retain owner through callbacks,not_prepared
 W3,migration-target,mm/migrate.c,alloc_migration_target,source folio and migration_target_control,prefer node 1 while preserving nodemask/GFP and existing callback transfer protocol,projection_only_no_recipe
 W3,sheaf-prefill,mm/slub.c,kmem_cache_prefill_sheaf,slab_sheaf and per-CPU/barn pools,fill a fresh sheaf through existing node-directed refill instead of reusing populated shared pools; prior sheaves and return ownership remain open,source_patch
+W2,block-scheduler-order,block/blk-mq-sched.c,sched_rq_cmp,already dequeued request list,retain hctx grouping then stable earliest nonzero deadline order; zero and equal markers retain input order,source_patch
+W2,block-scheduler-batch,block/blk-mq-sched.c,__blk_mq_do_dispatch_sched,local budget-owning request batch,apply existing synchronous list sort in single and multi hctx batches; queue selection and no-elevator paths remain unchanged,source_patch

@@ -239,3 +239,29 @@ diff --git a/block/blk-flush.c b/block/blk-flush.c
  
  	/*
  	 * In case of none scheduler, borrow tag from the first request
+diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
+--- a/block/blk-mq-sched.c
++++ b/block/blk-mq-sched.c
+@@ -50,7 +50,13 @@
+ 	struct request *rqa = container_of(a, struct request, queuelist);
+ 	struct request *rqb = container_of(b, struct request, queuelist);
+ 
+-	return rqa->mq_hctx > rqb->mq_hctx;
++	if (rqa->mq_hctx != rqb->mq_hctx)
++		return rqa->mq_hctx > rqb->mq_hctx;
++	if (!rqa->request_deadline_ns)
++		return !!rqb->request_deadline_ns;
++	if (!rqb->request_deadline_ns)
++		return 0;
++	return rqa->request_deadline_ns > rqb->request_deadline_ns;
+ }
+ 
+ static bool blk_mq_dispatch_hctx_list(struct list_head *rq_list)
+@@ -165,6 +171,7 @@
+ 			dispatched |= blk_mq_dispatch_hctx_list(&rq_list);
+ 		} while (!list_empty(&rq_list));
+ 	} else {
++		list_sort(NULL, &rq_list, sched_rq_cmp);
+ 		dispatched = blk_mq_dispatch_rq_list(hctx, &rq_list, false);
+ 	}
+ 

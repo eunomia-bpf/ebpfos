@@ -101,6 +101,26 @@ completion/flush ownership are outstanding. The marker alone changes no IO order
 not implement the full end-to-end deadline policy. No deadline is inferred
 from a TCP packet, PID or an unrelated scheduler timestamp.
 
+The next block source input consumes the marker in the existing scheduler
+batch comparator. Hardware-queue grouping remains the primary key; within
+one hctx, marked requests precede unmarked requests and earlier nonzero
+deadlines precede later ones. Zero/zero and equal-deadline comparisons return
+zero, retaining the existing stable list-sort order without subtracting u64
+timestamps. The single-hctx batch now invokes the same existing synchronous
+sort as the multi-hctx path. The callback was already present; it neither
+escapes nor creates new work. Dequeue selection, budget ownership, driver
+tags, busy-dispatch handling and resource retry code are unchanged.
+
+This only orders the batch already dequeued by an elevator. It does not
+select requests still held by that scheduler, alter the no-elevator dispatch
+path, preempt an issued request, implement starvation control, or establish
+device/flush ordering for a complete deadline policy. The restored config
+has neither mq-deadline nor kyber; source lowering alone cannot show this
+path executing. Request-origin propagation remains missing, so the marker
+would remain zero without an origin adapter. Only the newly changed
+block/blk-mq-sched.c translation unit is selected for this lowering step;
+no installed object layout or guest scheduling is changed.
+
 For W3, `tenant-placement.patch` supplies the allocation
 preference portion: route the existing buddy/bulk/no-lock allocator node arguments
 and the slab entry/cache/slow-entry node arguments to node 1. It preserves the existing allocation

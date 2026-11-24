@@ -34,6 +34,11 @@
         "blk_flush_complete_seq",
         "flush_end_io",
         "blk_insert_flush"
+      ],
+      "block/blk-mq-sched.c": [
+        "sched_rq_cmp",
+        "__blk_mq_do_dispatch_sched",
+        "blk_mq_sched_dispatch_requests"
       ]
     }
   },
