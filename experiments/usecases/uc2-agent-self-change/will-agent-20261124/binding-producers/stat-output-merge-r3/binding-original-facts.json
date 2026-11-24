@@ -1,0 +1,1 @@
+{"functions": {"vfs_getattr_nosec": ["arg0:path", "arg0:path+0", "arg0:path+8", "arg0:path+8+48", "arg0:path+8+48+16", "arg0:path+8+48+24", "arg1:stat"]}}

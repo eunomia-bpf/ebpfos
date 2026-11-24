@@ -8,3 +8,7 @@ atime-filter-order-r2,atime_needs_update,1499,1503,rejected,rejected,false,refus
 stat-output-merge-r2,vfs_getattr_nosec,1500,1503,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-retry-sites-20261124
 clockevents-compact-fallback-r2,clockevents_program_event,1501,1503,rejected,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-retry-sites-20261124
 filemap-retry-reset-r2,filemap_get_entry,1502,1503,verified,rejected,false,refused,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-retry-sites-20261124
+atime-filter-order-r3,atime_needs_update,1506,,not_run,open,false,awaiting_normal_capture,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124
+stat-output-merge-r3,vfs_getattr_nosec,1507,,not_run,open,false,awaiting_normal_capture,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-vfs_getattr_nosec-20261124
+clockevents-compact-fallback-r3,clockevents_program_event,1508,,not_run,open,false,awaiting_normal_capture,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124
+filemap-retry-reset-r3,filemap_get_entry,1509,,not_run,open,false,awaiting_normal_capture,,,,unmeasured,,/workspaces/store/trees/edit-loop-native/raw/agent-filemap-get-entry-20261124

@@ -302,3 +302,11 @@ loss class in component-package-keeps-its-compile-time-types.md, not evidence
 that the original field facts cannot work. The next adapter step carries
 the unchanged original entries through that existing binding API; it does
 not mark the candidate as unmodified source or widen the fact set.
+
+1506/1507/1508/1509 all returned 0 after this binding repair. The retained
+binding-producers/ logs now show --source-invariants-from on the final
+emission, and keep the exact limited original field sets used there.
+binding-site-config.json names four r3 pairs, with no C-body change or
+checker grant. The eight-input ordinary replay dry-run passed before
+submission. Source/binding success alone does not change any refusal into
+admission; a separate fresh capture and review decide it.

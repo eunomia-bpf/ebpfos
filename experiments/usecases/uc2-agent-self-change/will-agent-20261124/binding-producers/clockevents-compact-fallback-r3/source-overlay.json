@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/kernel/time/clockevents.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/clockevents.c",
+      "use-external-name": false
+    }
+  ]
+}
