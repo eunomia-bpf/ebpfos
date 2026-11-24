@@ -1,0 +1,75 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "metadata_command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop",
+    "--pack-runtime",
+    "--repackage-phase",
+    "candidate"
+  ],
+  "qualifications": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/perf/realtime/run.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--loop-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+        "--loop-mode",
+        "workloads",
+        "--retain-loop-version",
+        "--ros2-statistics",
+        "--run",
+        "20261124-will-ros2-qualify-native",
+        "--pilot-image",
+        "native",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "ros2-load-pilot"
+      ],
+      "state": "prepared, not submitted; actual candidate package precedes dry-run"
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/perf/realtime/run.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--loop-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+        "--loop-mode",
+        "workloads",
+        "--retain-loop-version",
+        "--ros2-statistics",
+        "--run",
+        "20261124-will-ros2-qualify-aot",
+        "--pilot-image",
+        "aot",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "ros2-load-pilot"
+      ],
+      "state": "prepared, not submitted; actual candidate package precedes dry-run"
+    }
+  ],
+  "sequence": "read1530 actual outputs; metadata dry-run and pack; qualification command dry-runs; actual Native/AOT qualifications; then quiet40-arm cohort after other guests/CPU work finish",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "timed_settings_changed": false
+}

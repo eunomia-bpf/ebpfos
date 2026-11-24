@@ -106,3 +106,14 @@ holder still owns its sole program FD,confirmed by fdinfo and bpftool.
 Program JIT9,042B,memlock8,192B,holder RSS15,994,880B. This is one real
 Native load-only control,not sched/time package admission or a callback
 regression result. Full receipts and guest captures remain in holder-exec-1534.
+
+The holder payload inspection on cd73142d49 maps29 actual fixture files,
+with0 missing inputs and valid shell syntax. The bpftool/image-link/library
+ELF closure is staged explicitly,including bpftool's libLLVM dependency.
+This read-only host control uses the existing load-only map_create metadata;
+it is not a substitute loop package and does not count as ROS2 admission.
+Qualification-plan.json names metadata packing and both original shared-
+workload load pilots using the single current Kilted installation. Actual
+candidate files are needed for their full command dry-runs; none are queued
+against placeholders. The four extra coordinator workers announced23:25
+own their directories/jobs and also respect the shared quiet marker.

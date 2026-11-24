@@ -1,0 +1,14 @@
+{
+  "code_commit": "cd73142d49",
+  "control": "holder payload mapping and shell syntax only; original load-only map_create fixture",
+  "mapped_files": 29,
+  "missing_inputs": 0,
+  "bpftool_dependencies": true,
+  "shell_returncode": 0,
+  "guest": false,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
