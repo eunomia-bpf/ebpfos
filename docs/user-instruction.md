@@ -2158,3 +2158,9 @@ Recorded 2026-11-24 about 08:25 UTC, on todo item 23 naming the sched_ext switch
 > sched_ext 之类的 ebpf 能做的就不要了. 这里要的就是主线做不了的策略? 你想想还有没有别的策略我们能做的主线做不了的, 最好是很复杂的
 
 Applied: item 23 lists only policies that live inside function bodies with no hook and that sched_ext, struct_ops (congestion control, BPF qdisc), cache_ext, bpf_fault, LSM and kprobes cannot express, are stateful across functions, and have a real workload: P1 the ext4 block allocator (mballoc) per file or cgroup, P2 TCP loss recovery and ACK processing per socket or cgroup, P3 a kernel lock algorithm (i_rwsem or the mmap_lock slow path; NUMA-aware, reader-preferring or priority-inheriting), and the path-lookup system call path with namei_ext's policies written as versions without hooks. sched_ext stays only as the "mainline can already do this" row of the comparison table (item 25).
+
+Recorded 2026-11-24 about 08:35 UTC, after item 23 was rewritten to the ext4 block allocator, TCP loss recovery, lock algorithms and the path-lookup system call path:
+
+> 你思考一下回答我有啥? 是不是可以狂野一点横跨多个组件并且现在没有 hook 的
+
+Applied: item 23 now leads with three policies that span several components and have no hook today, ahead of P1-P3: W1 an unmerged upstream cross-subsystem series applied live per scope (parallel directory operations across VFS, dcache and ext4; its merge status after v7.1.8 checked first), W2 an end-to-end request deadline carried from socket receive through wakeup scheduling, page-cache misses, block submission and writeback to transmit, and W3 one tenant's whole kernel memory (slab, page cache, network buffers, page tables, with matching reclaim and migration) placed on a chosen memory tier per cgroup.
