@@ -79,6 +79,49 @@ def retain_runtime_package(package, out, *, dry_run=False):
     print(json.dumps(report))
 
 
+def restore_runtime_parts(parts, out, *, dry_run=False):
+    """Restore an existing measured runtime package from its Git transport.
+
+    Only the object's existing data/ELF bytes and path metadata are handled;
+    no compiler, producer, image or toolchain build is invoked.
+    """
+    import io
+    import tarfile
+    import shutil
+    if dry_run:
+        print(json.dumps(dict(parts=list(map(str,parts)),out=str(out),
+            archive_bytes=sum(p.stat().st_size for p in parts),image_compile=False,compile=False)))
+        return
+    out.mkdir(parents=True,exist_ok=False)
+    before=shutil.disk_usage(out)
+    with tarfile.open(fileobj=io.BytesIO(b''.join(p.read_bytes() for p in parts))) as archive:
+        members=len(archive.getmembers())
+        archive.extractall(out,filter='data')
+    files=json.loads((out/'files.json').read_text())
+    (out/'transport-files.json').write_text(json.dumps(files,indent=2)+'\n')
+    common=Path(os.path.commonpath(list(files.values())))
+    if common.suffix:common=common.parent
+    def rebase(value):
+        path=Path(value)
+        try:return str(out/path.relative_to(common))
+        except ValueError:return value
+    files={name:rebase(value) for name,value in files.items()}
+    (out/'files.json').write_text(json.dumps(files,indent=2)+'\n')
+    entries=json.loads((out/'entries.json').read_text())
+    (out/'transport-entries.json').write_text(json.dumps(entries,indent=2)+'\n')
+    for entry in entries:
+        for key in ('object','constant_pool','load_ir'):
+            if entry.get(key):entry[key]=rebase(entry[key])
+    (out/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
+    missing=[dict(name=name,path=path)for name,path in files.items()if not Path(path).is_file()]
+    report=dict(parts=list(map(str,parts)),out=str(out),archive_members=members,
+        entries=len(entries),files=len(files),missing=missing,
+        image_compile=False,compilation=dict(CC=0,LD=0,AR=0),
+        before=before._asdict(),after=shutil.disk_usage(out)._asdict())
+    (out/'restore.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps(report))
+
+
 def pack_runtime(tree, out, phase):
     """Repackage retained objects, reporting metadata and executable equality."""
     import gzip, time, shutil
@@ -723,6 +766,7 @@ def main():
     parser.add_argument('--native-pointer-fields',type=Path,help='actual retained Native pointer-field call operands; project definitions and callers together')
     parser.add_argument('--retain-load-ir',action='store_true',help='compress final component IR between emission and per-IR target binding')
     parser.add_argument('--retain-runtime-package',type=Path,help='retain the actual measured component inputs before preparing the next version')
+    parser.add_argument('--restore-runtime-parts',type=Path,nargs='+',help='restore exact existing runtime package bytes from ordered Git tar parts')
     parser.add_argument('--pack-runtime', action='store_true',
         help='pack retained runtime objects with distinct symbolic KOperation records; no code generation')
     parser.add_argument('--recover-output-aliases',action='store_true',
@@ -786,6 +830,9 @@ def main():
                 qualify_register_abi(args.tree,args.abi_function,args.out,args.abi_recipe)
             else:
                 diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out,args.abi_package)
+        return
+    if args.restore_runtime_parts:
+        restore_runtime_parts(args.restore_runtime_parts,args.out,dry_run=args.dry_run)
         return
     if args.retain_runtime_package:
         retain_runtime_package(args.retain_runtime_package,args.out,dry_run=args.dry_run)
