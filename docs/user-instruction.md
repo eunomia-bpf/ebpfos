@@ -2170,3 +2170,9 @@ Recorded 2026-11-24 about 19:15 UTC:
 > 我们最重点是什么 caSE? 主要还差啥数据完全没有?
 
 Applied: the abstract names two use cases, per-request and per-file kernel functions (case study 4, measured) and an agent safely changing its own kernel code (case study 2). Case study 2's agent loop has no data at all (proposed versions 0: no version proposed, checked by the item 19 checker, published to the agent's own scope, measured, kept or withdrawn), so it moves right after the running case study 3 timed arms, ahead of item 26. Data with nothing measured yet: the case study 2 agent loop; case study 3 scoped against shared timing; case study 5 defect reproduction inside and outside the view, the view loaded in the verified tier, and gVisor/VM comparisons; runs of items 21 and 23; the item 26 quiet triples.
+
+Recorded 2026-11-24 about 19:30 UTC:
+
+> 还有啥不影响的可以并行一起做? 越快越好? 你想想?  你自己来?
+
+Applied: USECASE runs as the second assistant lane on will while phobos-vt is offline (two assistant lanes in all, as before), with case study 2's agent loop, case study 5's reproducers and verified-tier view, and item 23 W2/W3; VERIFY keeps case study 3's timed arms, the item 26 triples, the retirement repetitions, W1 and item 21. A quiet lock (/workspaces/.agent-state/coordinator/quiet.lock) holds other guests and heavy host work while a timed cohort runs. The coordinator itself keeps the RQ evidence ledger in docs/evaluation.md current from the published results.
