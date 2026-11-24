@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/bin/busybox",
+    "chroot",
+    "/guestroot",
+    "/usr/bin/make",
+    "--always-make",
+    "--output-sync=target",
+    "-j4",
+    "-C",
+    "/src/kernel-tools/tools/lib/bpf",
+    "OUTPUT=/build/",
+    "/build/libbpf.so"
+  ],
+  "workload": "libbpf",
+  "returncode": 0,
+  "wall_ns": 38580772533,
+  "child_user_seconds": 81.327032,
+  "child_system_seconds": 41.418969,
+  "maximum_child_rss_kib": 145316,
+  "library_bytes": 1975704,
+  "elf_returncode": 0,
+  "validation_returncode": 0
+}

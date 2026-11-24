@@ -260,3 +260,5 @@ workload. Image CC/LD/AR0/0/0.
 Third AOT boot1412 passes,100 paired callbacks/0 writer correlations/0 observed released-text dispatches in that population,24 valid builds. Three AOT boots total312 callbacks/6 correlations; physical/system-wide retirement coverage remains open. See aot-held-1412.
 
 AOT1413 fourth boot fails: guest OOM cc1PID29134/fifth build2 plus8HTTP continuity errors at~1h.103paired/12correlated/0observedreleaseddispatch in that population,842FD/284knownsite rowscovered; four AOT total415callbacks18correlations,3wholepasses1failure. Full evidence and prefix-retention control in aot-held-1413.
+
+AOT1414/1415 each fail only the retained HTTP continuity contract (8 workers each); both guest workloads have10validbuilds/ELFs,all four guest returncodes0,Redis8000/0 and OOM0. Paired/correlated150/28 and100/23,observedreleaseddispatch0withinbothpopulations. AOTsixboot totals665paired69correlated,3wholepasses3wholefailures. Full archives and phase evidence in each run directory.

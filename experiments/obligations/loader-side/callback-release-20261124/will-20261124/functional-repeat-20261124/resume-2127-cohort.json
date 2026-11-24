@@ -1,0 +1,25 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ4"
+  ],
+  "events": [
+    {
+      "job": 1358,
+      "request": "/workspaces/store/queue/job-1358/trials/1795527139995136055/request.json",
+      "dry_run_returncode": 0,
+      "free_bytes": 41430732800,
+      "settings": "unchanged original2GiB4vCPU11x30s10updates; no quiet timing"
+    },
+    {
+      "job": 1416,
+      "request": "/workspaces/store/queue/job-1416/trials/1795546143894370603/request.json",
+      "dry_run_returncode": 0,
+      "free_bytes": 41426915328,
+      "settings": "unchanged original2GiB4vCPU11x30s10updates; no quiet timing"
+    }
+  ],
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0
+}
