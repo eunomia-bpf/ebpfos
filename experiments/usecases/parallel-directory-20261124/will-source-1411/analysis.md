@@ -45,3 +45,5 @@ shared tree's raw/w1-parallel-directory-20261124/stage-110/producer paths.
 No raw file is deleted. The result is a bounded Source feasibility finding,
 with exact cause per missing row. Functional Native/AOT retirement runs
 continue alongside1400; case3 and item26 timing remain separate and quiet.
+
+Nested TU diagnostic files are retained using their actual per-file paths,including notification,overlay and security directories. This completes the diagnostic copy without a new compiler run or changed root verdict.

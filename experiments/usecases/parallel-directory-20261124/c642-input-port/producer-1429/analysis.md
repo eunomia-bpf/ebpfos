@@ -20,3 +20,5 @@ shared-layout porting,closure and runtime remain open. The exact typedef
 cause is closed and further untimed work proceeds on item21's14 proposals.
 Candidate frontends26,image CC/LD/AR0/0/0,guest0. No failure is hidden and
 no unexecuted safety or speed result is inferred.
+
+Nested TU diagnostic files are retained using their actual per-file paths,including notification,overlay and security directories. This completes the diagnostic copy without a new compiler run or changed root verdict.
