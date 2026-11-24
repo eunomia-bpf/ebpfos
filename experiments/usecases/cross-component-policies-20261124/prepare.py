@@ -22,12 +22,15 @@ def main():
     parser.add_argument('--policy',choices=('W2','W3'),required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--project-only',action='store_true',
+        help='retain changed source inputs without repeating unchanged component compilation')
     args=parser.parse_args()
     spec=json.loads((HERE/'sources.json').read_text())[args.policy]
     files=[*spec['headers'],*spec.get('projection_only',{}),*spec['units']]
     record=dict(policy=args.policy,patch=str(HERE/spec['patch']),files=files,
         units=spec['units'],lower_only=True,layout_install=False,publication=False,
-        image_build=False,guest=False,projection_only=spec.get('projection_only',{}))
+        image_build=False,guest=False,projection_only=spec.get('projection_only',{}),
+        project_only=args.project_only)
     if args.dry_run:
         print(json.dumps(record));return
     from runtime.link.source_projection import project_files
@@ -51,6 +54,12 @@ def main():
     (args.out/'projection.json').write_text(json.dumps(projected,indent=2)+'\n')
     if projected['status']!='projected':
         raise RuntimeError('policy component source projection failed; diagnostics retained')
+    if args.project_only:
+        record.update(projection=projected,lowering_performed=False)
+        (args.out/'projection-results.json').write_text(json.dumps(record,indent=2)+'\n')
+        print(json.dumps(dict(policy=args.policy,status=projected['status'],
+            compiler=False,guest=False,image_build=False,publication=False)))
+        return
     sources={name:args.out/'projection/new'/name for name in files}
     overlay=args.out/'overlay.json'
     overlay.write_text(json.dumps(dict(version=0,roots=[dict(type='file',
