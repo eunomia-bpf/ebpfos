@@ -41,5 +41,28 @@
     "4"
   ],
   "lower_dry_run_returncode": 0,
-  "actual_lower_scope": "Nine enabled changed TUs/540 original image function roots under the partial proposal overlay; incomplete110-stage prefix is explicit, not the full pdirops version"
+  "actual_lower_scope": "Nine enabled changed TUs/540 original image function roots under the partial proposal overlay; incomplete110-stage prefix is explicit, not the full pdirops version",
+  "exact_branch_trial": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "snapshot_job": 1422,
+    "source_job": 1423,
+    "branch": "neilbrown/linux@d92c3d7e9857cdb53fd59d527bd345d50e77335b",
+    "source_files": 131,
+    "source_read_errors": 0,
+    "translation_units": 26,
+    "function_roots": 1293,
+    "compiled": 0,
+    "producer_error": 1293,
+    "image_CC": 0,
+    "image_LD": 0,
+    "image_AR": 0,
+    "component_C_frontend_attempts": 26,
+    "component_composition": 0,
+    "guest": 0,
+    "publication": 0,
+    "first_stop_all_TUs": "frozen-baseline dependency fop_flags_t absent in the mixed declaration context"
+  },
+  "exact_branch_results": "experiments/usecases/parallel-directory-20261124/will-head-source-1423"
 }

@@ -160,3 +160,11 @@ errors across libfs/shmem/overlay readdir,and8 missing extraction names.
 Nine candidate C frontend attempts run; image CC/LD/AR0/0/0. The64 patch
 context gaps persist and explain undeclared d_add/d_duplicate/d_alloc_trylock.
 No complete W1 component,verified label or runtime result is claimed.
+
+[will-head-source-1423/analysis.md](will-head-source-1423/analysis.md) removes
+partial-hunk ambiguity:1422 reads131 exact branch C/header files with0
+errors,then1423 attempts26 TUs/1293 roots. All26 stop at the common missing
+later-baseline fop_flags_t declaration context; compiled/composed0. Actual
+frontend logs and every missing root remain. W1 remains a porting task,
+with shared-layout/protocol checks and runtime unexecuted. No second kernel
+or image is built; image CC/LD/AR0/0/0.

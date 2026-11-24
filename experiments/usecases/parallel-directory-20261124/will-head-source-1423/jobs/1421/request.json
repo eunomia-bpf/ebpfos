@@ -1,0 +1,1 @@
+{"command": ["python3", "-m", "unittest", "tools.eval.test_measure.Measurement.test_measurement_reads_built_images_and_calls_only_kvm_tools"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "light", "priority": 0, "memory_gib": 2.0, "task": "1421", "key": "job-1421", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1421"}
