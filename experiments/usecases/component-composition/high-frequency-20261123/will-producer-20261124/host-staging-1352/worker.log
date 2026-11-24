@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/experiments/usecases/component-composition/high_frequency.py", line 251, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspaces/repository/experiments/usecases/component-composition/high_frequency.py", line 236, in main
+    application_arm(args)
+  File "/workspaces/repository/experiments/usecases/component-composition/high_frequency.py", line 216, in application_arm
+    return case.switch_workload(case.argument_parser().parse_args(argv),execute=not args.dry_run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py", line 1520, in switch_workload
+    else:boot()
+         ^^^^^^
+  File "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py", line 1511, in boot
+    execute_guest(a.tree, out, a.image,
+  File "/workspaces/repository/experiments/perf/realtime/run.py", line 204, in execute
+    guest(Path(scratch), output, tree/'inputs'/(image+'.bzImage'), files,
+  File "/workspaces/repository/tools/kvm_guest/__init__.py", line 298, in guest
+    shutil.copyfile(source, target)
+  File "/usr/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/.agent-state/toolchain/llvm-bpf/bin/trace-drain'

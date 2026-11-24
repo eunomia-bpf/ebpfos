@@ -40,9 +40,9 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "prepared; fresh r2 run after host trace tool restoration",
-      "job": null,
-      "receipt": null,
+      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
+      "job": "1364",
+      "receipt": "/workspaces/store/queue/job-1364/trials/1795527417261977830/receipt.json",
       "after": null,
       "previous_submissions": [
         {
@@ -115,10 +115,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "prepared; fresh r2 run after host trace tool restoration",
-      "job": null,
-      "receipt": null,
-      "after": null,
+      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
+      "job": "1365",
+      "receipt": "/workspaces/store/queue/job-1365/trials/1795527417998014513/receipt.json",
+      "after": "1364",
       "previous_submissions": [
         {
           "job": "1341",
@@ -188,10 +188,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "prepared; fresh r2 run after host trace tool restoration",
-      "job": null,
-      "receipt": null,
-      "after": null,
+      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
+      "job": "1366",
+      "receipt": "/workspaces/store/queue/job-1366/trials/1795527418773271704/receipt.json",
+      "after": "1365",
       "previous_submissions": [
         {
           "job": "1342",
@@ -261,10 +261,10 @@
       ],
       "dry_run_returncode": 0,
       "dry_run_evidence": "Fresh r2 CLI and generated shell syntax return0 after trace-drain1363 build",
-      "result": "prepared; fresh r2 run after host trace tool restoration",
-      "job": null,
-      "receipt": null,
-      "after": null,
+      "result": "queued fresh r2 run after existing trace-drain1363 restoration; no guest result",
+      "job": "1367",
+      "receipt": "/workspaces/store/queue/job-1367/trials/1795527419521980647/receipt.json",
+      "after": "1366",
       "previous_submissions": [
         {
           "job": "1343",
