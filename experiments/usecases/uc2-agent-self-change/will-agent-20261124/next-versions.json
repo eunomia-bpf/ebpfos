@@ -1,0 +1,5 @@
+[
+  {"id":"atime-filter-order","function":"atime_needs_update","source":"fs/inode.c","recipe":"fs/.inode.o.cmd","profile":"libbpf1449","samples":1,"hypothesis":"short-circuit cheap no-atime filters before id-map work; retain current-time and atime-read order"},
+  {"id":"stat-output-merge","function":"vfs_getattr_nosec","source":"fs/stat.c","recipe":"fs/.stat.o.cmd","profile":"libbpf1449","samples":2,"hypothesis":"merge caller-owned output mask and attribute stores before unchanged filesystem callbacks"},
+  {"id":"clockevents-compact-fallback","function":"clockevents_program_event","source":"kernel/time/clockevents.c","recipe":"kernel/time/.clockevents.o.cmd","profile":"linux1448 and libbpf1449","samples":"11 and 29","hypothesis":"short-circuit the original nested fallback condition; preserve device-call and write order; code may be unchanged after optimization"}
+]
