@@ -6,7 +6,9 @@ publication, binding, normal load, image build or guest run.
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -32,8 +34,20 @@ def main():
     from runtime.link.source_proposal import prepare
     from tools.common import memory_workers
     args.out.mkdir(parents=True,exist_ok=True)
+    # Git accepts exact short-context inputs that GNU patch --fuzz=0 does not.
+    # Re-emit native Git's standard context without another source checkout.
+    normalization=args.out/'patch-normalization'
+    normalization.mkdir(exist_ok=True)
+    git_environment=dict(os.environ,GIT_INDEX_FILE=str((normalization/'index').resolve()))
+    command=['git','-C',str(ROOT/'kernel')]
+    subprocess.run([*command,'read-tree','HEAD'],env=git_environment,check=True)
+    subprocess.run([*command,'apply','--cached','--whitespace=nowarn',str(HERE/spec['patch'])],
+        env=git_environment,check=True)
+    normalized=args.out/'normalized.patch'
+    normalized.write_bytes(subprocess.check_output([*command,'diff','--cached','--binary','--no-ext-diff'],
+        env=git_environment))
     projected=project_files({name:ROOT/'kernel'/name for name in files},
-        HERE/spec['patch'],args.out/'projection',directions=('forward',))
+        normalized,args.out/'projection',directions=('forward',))
     (args.out/'projection.json').write_text(json.dumps(projected,indent=2)+'\n')
     if projected['status']!='projected':
         raise RuntimeError('policy component source projection failed; diagnostics retained')

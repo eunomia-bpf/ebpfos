@@ -83,6 +83,16 @@ neither was applied to that checkout. This preparation runs no compiler,
 guest, source producer, image build or toolchain build. It does not install
 the added fields or connect a new check to the pipeline.
 
+The first Source attempts 1485/W2 and 1486/W3 stopped before C compilation:
+the existing GNU patch --fuzz=0 projector did not accept several hand-written
+short-context hunks despite successful Git preflight. Their full projection
+diagnostics and queue receipts stay in projection-failures/. The adapter now
+uses a separate temporary Git index against the same kernel HEAD to re-emit
+standard diff context, then calls the unchanged shared projector. It creates
+no checkout, branch or source tree and does not change the kernel's index.
+It does not increase fuzz or weaken context matching. Source compilation is
+still a separate result and does not establish runtime layout installation.
+
 Conclusion: the cross-component inventory, W2 block marker source and expanded
 W3 allocation source hunks are prepared. Executable W2, the remainder of W3, normal
 admission, scoped publication and application measurements are open. Runs

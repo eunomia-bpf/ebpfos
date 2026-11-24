@@ -1,0 +1,19 @@
+{
+  "direction": null,
+  "files": [
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c"
+  ],
+  "attempts": [
+    {
+      "direction": "forward",
+      "returncode": 1,
+      "stdout": "checking file include/linux/blk_types.h\nchecking file include/linux/blk-mq.h\nHunk #1 succeeded at 122 (offset -4 lines).\nHunk #2 FAILED at 220.\n1 out of 2 hunks FAILED\nchecking file block/bio.c\nHunk #2 FAILED at 851.\n1 out of 2 hunks FAILED\nchecking file block/blk-mq.c\nHunk #3 FAILED at 3405.\n1 out of 3 hunks FAILED\nchecking file block/blk-merge.c\n",
+      "stderr": ""
+    }
+  ],
+  "status": "patch_did_not_apply"
+}
