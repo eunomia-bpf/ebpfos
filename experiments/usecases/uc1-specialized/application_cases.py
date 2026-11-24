@@ -1300,6 +1300,7 @@ echo "$request_status" > /output/request-choices.rc
         publication='/bin/busybox sh /workload-controller.sh '+shlex.quote(a.workload_argument or '')
     if getattr(a,'scope_from_start',False):
         publication='/bin/busybox sh /case4-snapshot.sh midrun'
+        if build_disk:publication+='\n/bin/busybox sh /case4-hold.sh'
     if getattr(a,'workload_files',None):
         files.update({name:Path(path) for name,path in json.loads(a.workload_files.read_text()).items()})
     if a.preload_switch and package:
@@ -1474,22 +1475,23 @@ exit "$status"
 '''
     if getattr(a,'scope_from_start',False) and package:
         child=out/'scoped-services.sh'
-        child.write_text(script.removeprefix(SETUP).replace('$bb mount -t cgroup2 none /sys/fs/cgroup\n','',1))
+        child.write_text('echo 0 > /sys/fs/cgroup/case4-controller/cgroup.procs\n'+
+            script.removeprefix(SETUP).replace('$bb mount -t cgroup2 none /sys/fs/cgroup\n','',1))
         files[child.name]=child
         script=SETUP+'''bb=/bin/busybox
 $bb mkdir -p /sys/fs/cgroup
 $bb mount -t cgroup2 none /sys/fs/cgroup
-$bb mkdir -p /sys/fs/cgroup/case4-nginx
+$bb mkdir -p /sys/fs/cgroup/case4-controller /sys/fs/cgroup/case4-@APPLICATION@
 $bb touch /output/publication.stdout /output/publication.stderr
 $bb tail -n +1 -F /output/publication.stdout /output/publication.stderr > /dev/console &
 publisher_tail=$!
 set +e
-/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/case4-nginx /switch/image.tsv -- /bin/busybox sh /scoped-services.sh > /output/publication.stdout 2> /output/publication.stderr
+/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/case4-@APPLICATION@ /switch/image.tsv -- /bin/busybox sh /scoped-services.sh > /output/publication.stdout 2> /output/publication.stderr
 status=$?
 kill "$publisher_tail"
 echo "$status" > /output/publication.rc
 exit "$status"
-'''
+'''.replace('@APPLICATION@',a.switch_application)
     if verified_option:
         # The outer startup/preloaded forms use their own loader command.
         script=script.replace('--jit-metadata --cgroup', '--jit-metadata '+verified_option+'--cgroup')
