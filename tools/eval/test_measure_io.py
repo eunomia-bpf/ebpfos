@@ -694,7 +694,8 @@ class MeasurementIOAssertions:
         with tempfile.TemporaryDirectory() as directory:
             network=import_module('experiments.perf.driver-upgrade.network')
             from unittest.mock import Mock
-            socket=Mock();client=Mock(sock=socket)
+            socket=Mock();socket.getsockname.return_value=('127.0.0.1',1234)
+            client=Mock(sock=socket)
             good=Mock(status=200,will_close=False)
             good.read.return_value=b'x'*4096;good.getheader.return_value='same connection'
             closed=Mock(status=200,will_close=True)

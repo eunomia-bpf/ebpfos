@@ -32,7 +32,10 @@
         "--reuse-source-units"
       ],
       "dry_run_returncode": 0,
-      "state": "prepared"
+      "state": "running composition-only",
+      "job": "1491",
+      "receipt": "/workspaces/store/queue/job-1491/trials/1795555837194259804/receipt.json",
+      "start_free_bytes": 42429018112
     },
     {
       "stage": 4,
@@ -58,7 +61,10 @@
         "--reuse-source-units"
       ],
       "dry_run_returncode": 0,
-      "state": "prepared"
+      "state": "running composition-only",
+      "job": "1492",
+      "receipt": "/workspaces/store/queue/job-1492/trials/1795555842178793791/receipt.json",
+      "start_free_bytes": 42428354560
     },
     {
       "stage": 8,
