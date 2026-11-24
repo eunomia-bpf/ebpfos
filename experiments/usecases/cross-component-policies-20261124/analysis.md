@@ -366,3 +366,12 @@ or kernel/image build. No source, budget or BPF codegen/JIT/verifier setting
 was changed for performance. Source-results/units-refresh-1553 retains the
 actual command/log/receipt, and units-refresh.json records the installed file
 size/mtime. The network component must still pass its own focused retry.
+
+Network retry1554/trial1795564314817513585 is submitted with the same
+source/producer command after1553. At the observed host availability of
+about10GiB it is waiting in the existing memory_workers12288MiB reserve
+loop before starting a fresh frontend. Its empty worker log and the old
+23:43 frontend logs are not evidence of a repeated extractor failure.
+The reserve and worker policy are unchanged; no atime guest is started
+while this memory condition remains. The lane stops until the actual retry
+can run, rather than changing settings or polling the wait.
