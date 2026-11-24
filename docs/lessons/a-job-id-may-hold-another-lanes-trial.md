@@ -43,3 +43,6 @@ steps are `tree.mk`'s `rung-build` and `live-in-window` targets over
 `tools/aot/tree.py`, so a `request.json` from today reads `make -f
 tools/aot/tree.mk ... rung-build` / `live-in-window`. The trial request files
 themselves are raw evidence and stay as they were written.
+
+
+2026-11-24 recurrence: raw `pueue status --json` also contains each job's saved environment, including credentials. Never send that complete document to tool output. Parse it within the shell process and emit only the needed task ID, status and trial/request path. This applies the existing no-environment/no-credentials-output rule; it adds no publication or job gate. USECASE accidentally emitted the unfiltered document once; the exposed credentials require rotation, and no values are copied here.

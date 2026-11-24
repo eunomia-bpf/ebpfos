@@ -100,7 +100,9 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         records.append(command('release-trace.json',value=json.dumps(observations).encode()))
         print('LOADER_RELEASE_TRACE\t'+json.dumps(observations),flush=True)
     if jit_programs:
-        wanted={name[:15] for name in jit_programs}
+        # bpftool may print the full BTF name while older program-info
+        # interfaces expose only the fixed-size name prefix. Keep both forms.
+        wanted={spelling for name in jit_programs for spelling in (name,name[:15],name[:16])}
         def jit_program(row):
             import struct
             snapshot=guest_program_snapshot(row['id'],jit_details=True)
