@@ -691,6 +691,26 @@ class MeasurementIOAssertions:
             self.assertEqual(conflict['unresolved'][0]['status'],'merge_conflict')
             self.assertIn('<<<<<<< image',(root/'conflict/stage-01/inputs/0000-example.c').read_text())
             self.assertEqual(original.read_text(),'baseline fix\nsecond\nthird\n')
+        with tempfile.TemporaryDirectory() as directory:
+            network=import_module('experiments.perf.driver-upgrade.network')
+            from unittest.mock import Mock
+            socket=Mock();client=Mock(sock=socket)
+            good=Mock(status=200,will_close=False)
+            good.read.return_value=b'x'*4096;good.getheader.return_value='same connection'
+            closed=Mock(status=200,will_close=True)
+            closed.read.return_value=b'x'*4096;closed.getheader.return_value='same connection'
+            client.getresponse.side_effect=[good,good,closed]
+            barrier=Mock();window=dict(start=network.time.monotonic(),continuous=True,
+                measured_window=True,segmented=True,events=[])
+            with patch.object(network.http.client,'HTTPConnection',return_value=client):
+                result=network.worker('http','selected',8080,0,barrier,window,Mock(is_set=lambda:False),Path(directory))
+            self.assertEqual(result['requests'],1)
+            self.assertEqual(len(result['errors']),1)
+            self.assertTrue(result['http_failure']['will_close'])
+            self.assertTrue(result['http_failure']['body_matches_expected'])
+            kept=json.loads(gzip.decompress((Path(directory)/result['raw_latencies']).read_bytes()))
+            self.assertEqual(len(kept),1)
+            self.assertIn('segment_samples',result)
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

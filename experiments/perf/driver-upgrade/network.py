@@ -209,6 +209,7 @@ def worker(kind, side, port, index, barrier, window, stop, out):
     result = dict(kind=kind, side=side, worker=index, buckets={}, errors=[], expected={}, requests=0,
                   max_response_gap_ns=0)
     client = None
+    observations=[]
     try:
         if kind == 'http':
             client = http.client.HTTPConnection('127.0.0.1', port, timeout=30)
@@ -225,14 +226,18 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             if kind=='redis-get':result['expected']={f'cs2:read:{index}:{i}':('r'*256).encode()for i in range(1000)}
         barrier.wait(timeout=30)
         previous = time.perf_counter_ns()
-        observations=[]
         while not stop.is_set() and (window.get('continuous') or time.monotonic() < window['end']):
             start = time.perf_counter_ns()
             if kind == 'http':
                 client.request('GET', '/', headers={'Connection':'keep-alive'})
                 response = client.getresponse(); body = response.read()
+                current_identity=response.getheader('X-CS2-Connection')
                 if (response.status != 200 or body != b'x'*4096 or response.will_close or
-                    response.getheader('X-CS2-Connection') != identity or client.sock is not original_socket):
+                    current_identity != identity or client.sock is not original_socket):
+                    result['http_failure']=dict(status=response.status,body_bytes=len(body),
+                        body_matches_expected=body==b'x'*4096,will_close=response.will_close,
+                        expected_connection=identity,observed_connection=current_identity,
+                        same_socket=client.sock is original_socket)
                     raise ValueError('HTTP connection identity or payload changed')
             elif kind=='redis-get':
                 key=f'cs2:read:{index}:{result["requests"]%1000}'
@@ -261,12 +266,6 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             for start,done in timed:
                 bucket=int(done/1e9-begin);result['buckets'].setdefault(bucket,[]).append(done-start)
             result['requests_after_rollback']=sum(done/1e9>=window.get('rollback_at',float('inf'))for start,done in observations)
-        if window.get('segmented'):
-            result['segment_samples']=group_segments(observations,window['events'])
-        if window.get('measured_window'):
-            raw=out/f'latencies-{kind}-{side}-{index}.json.gz'
-            raw.write_bytes(gzip.compress(json.dumps(observations).encode()))
-            result['raw_latencies']=raw.name
         if kind == 'redis':
             result['replicas_acknowledging'] = client.command('WAIT', 1, 10000)
             if result['replicas_acknowledging'] != 1: raise ValueError('replica did not acknowledge writes')
@@ -274,6 +273,14 @@ def worker(kind, side, port, index, barrier, window, stop, out):
         result['errors'].append(dict(type=type(error).__name__, detail=str(error), host_monotonic=time.monotonic()))
         barrier.abort()
     finally:
+        # Failures retain every completed request already observed. The
+        # failure stays a failure; a lost prefix must not become zero traffic.
+        if window.get('segmented'):
+            result['segment_samples']=group_segments(observations,window['events'])
+        if window.get('measured_window'):
+            raw=out/f'latencies-{kind}-{side}-{index}.json.gz'
+            raw.write_bytes(gzip.compress(json.dumps(observations).encode()))
+            result['raw_latencies']=raw.name
         if client:
             try: client.close()
             except OSError: pass
