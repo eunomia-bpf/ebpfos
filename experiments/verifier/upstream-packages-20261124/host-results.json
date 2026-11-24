@@ -20,5 +20,16 @@
       "AR": 0
     },
     "kind": "144 host controls; generated optional/default command syntax, no BPF guest execution"
+  },
+  {
+    "job": 1275,
+    "trial": "1795507979717138505",
+    "returncode": 1,
+    "kind": "host witness fdatasync timed out at10s on shared persistent volume during restoration; test inputs move to node scratch, raw ready/writes/logs retained; no guest failure",
+    "image_compile": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 ]

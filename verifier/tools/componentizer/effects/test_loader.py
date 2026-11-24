@@ -96,9 +96,13 @@ def controls(out, *, reader=None, checker=None):
     # Exercise only the userspace witness. Host files cannot establish that
     # the frozen guest dispatched a private callback or retained BPF code.
     import time
+    import tempfile
     witness=out/'callback-workload'
+    # The test's regenerable file contents use node scratch, while its ready,
+    # write and completion records remain with the retained control output.
+    witness_files=Path(tempfile.mkdtemp(prefix='verify-callback-fixture-',dir='/var/tmp'))
     child=subprocess.Popen([sys.executable,holder.__file__,'--callback-workload',
-        '--callback-root',str(witness/'files'),'--callback-output',str(witness/'records')])
+        '--callback-root',str(witness_files),'--callback-output',str(witness/'records')])
     try:
         ready=witness/'records/ready.json'
         deadline=time.monotonic()+10
