@@ -1,0 +1,31 @@
+debugfs 1.47.0 (5-Feb-2023)
+debugfs:  mkdir policy-rel
+debugfs:  mkdir policy-wal
+debugfs:  mkdir original-rel
+debugfs:  mkdir original-wal
+debugfs:  set_inode_field policy-rel projid 1
+debugfs:  set_inode_field original-rel projid 1
+debugfs:  set_inode_field policy-wal projid 2
+debugfs:  set_inode_field original-wal projid 2
+debugfs:  set_inode_field policy-rel flags 0x20080000
+debugfs:  set_inode_field original-rel flags 0x20080000
+debugfs:  set_inode_field policy-wal flags 0x20080000
+debugfs:  set_inode_field original-wal flags 0x20080000
+debugfs:  e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+mballoc-pg: 15/524288 files (0.0% non-contiguous), 58515/2097152 blocks
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x20080000 User:     0   Group:     0   Project:     1   Size: 4096  policy-rel
+Inode: 13   Type: directory    Mode:  0755   Flags: 0x20080000 User:     0   Group:     0   Project:     2   Size: 4096  policy-wal
+Inode: 14   Type: directory    Mode:  0755   Flags: 0x20080000 User:     0   Group:     0   Project:     1   Size: 4096  original-rel
+Inode: 15   Type: directory    Mode:  0755   Flags: 0x20080000 User:     0   Group:     0   Project:     2   Size: 4096  original-wal
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum project
+Block count:              2097152
+Block size:               4096
+RAID stride:              512
+RAID stripe width:        512
+Inode size:	          256
+Journal features:         (none)

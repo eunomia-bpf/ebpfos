@@ -112,11 +112,14 @@ reuse:
    original-allocator control.
 
 Prepared request, in order:
-- Host: one sparse ext4 image, `mkfs.ext4 -O project -E stride=512,stripe_width=512`,
-  with empty directories policy-rel (project 1), policy-wal (project 2),
-  original-rel and original-wal, each with PROJINHERIT (flag 0x20000000)
-  and the guest postgres uid, set with debugfs (set_inode_field projid /
-  flags / uid). Host mkfs.ext4, debugfs, filefrag and e2freefrag exist.
+- Host, done: prepare-disk.sh built
+  raw/mballoc-policy-20261124/pg-project.ext4 (8 GiB sparse, 69 MB used;
+  features include project and metadata_csum; RAID stride and stripe width
+  512 blocks). Directories policy-rel and original-rel carry project 1,
+  policy-wal and original-wal project 2, all with PROJINHERIT (flags
+  0x20080000); e2fsck -fn is clean (prepare-disk.log). Both arms carry the
+  same marks, so only the publication cgroup differs. Ownership for the
+  guest server user is set by the controller (busybox chown).
 - Guest controller (--workload-controller, files via --workload-files):
   initdb -X <arm>-wal for both clusters, CREATE TABLESPACE on <arm>-rel,
   start the policy cluster in case4-database after image-link publishes the
