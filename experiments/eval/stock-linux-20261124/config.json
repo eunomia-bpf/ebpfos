@@ -1,0 +1,12 @@
+{
+  "research_question":"RQ6",
+  "version":"v7.1.8",
+  "archive":"https://kernel.ubuntu.com/mainline/v7.1.8/",
+  "archive_commit":"61ff1f7fdc670cc16009d6509c1bf7dff549c2f8",
+  "release":"7.1.8-070108-generic",
+  "headers":"https://kernel.ubuntu.com/mainline/v7.1.8/amd64/linux-headers-7.1.8-070108-generic_7.1.8-070108.202608091934_amd64.deb",
+  "config_member":"./usr/src/linux-headers-7.1.8-070108-generic/.config",
+  "image":"https://kernel.ubuntu.com/mainline/v7.1.8/amd64/linux-image-unsigned-7.1.8-070108-generic_7.1.8-070108.202608091934_amd64.deb",
+  "modules":"https://kernel.ubuntu.com/mainline/v7.1.8/amd64/linux-modules-7.1.8-070108-generic_7.1.8-070108.202608091934_amd64.deb",
+  "materialization":"After the prioritized regressions, replace the one active base through the existing archive restore procedure. No second boot image or source tree is retained here."
+}

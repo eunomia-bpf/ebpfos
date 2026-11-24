@@ -2496,3 +2496,5 @@ The segment controller's optional callback witness keeps ten files created while
 `tools.aot.prepare --files --census` relabels an existing runtime plan from normal-load diagnostics for the explicit verified-tier experiment. It preserves runtime bytes/metadata/binding columns and reports unresolved census rows separately; the stock verifier supplies the actual proof during the requested load.
 
 The standalone upstream effects history module, verifier/tools/componentizer/effects/history.py --inventory, also inventories retained upstream commit patches and their changed function spans using the existing component producer scanner. Pinned release source is parsed in memory in parallel, with selected feature lines and source errors retained; no private kernel tree, compiler, admission or execution is involved.
+
+The item22 experiment's experiments/eval/stock-linux-20261124/prepare.py reads the Ubuntu mainline archive and the headers package in memory, saving only configuration text and differences. It locates the prebuilt image/modules without retaining another kernel build; guest workloads continue to use the existing application and KVM runners.
