@@ -265,3 +265,11 @@ diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
  		dispatched = blk_mq_dispatch_rq_list(hctx, &rq_list, false);
  	}
  
+@@ -310,6 +317,7 @@
+ 	if (need_dispatch)
+ 		return blk_mq_do_dispatch_ctx(hctx);
+ 	blk_mq_flush_busy_ctxs(hctx, &rq_list);
++	list_sort(NULL, &rq_list, sched_rq_cmp);
+ 	blk_mq_dispatch_rq_list(hctx, &rq_list, true);
+ 	return 0;
+ }

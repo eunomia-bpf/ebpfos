@@ -256,3 +256,16 @@ roots. refill_objects remains not independently emitted. This validates only
 the source frontend/BPF lowering step, with no binding/admission, layout
 installation, guest or NUMA/performance claim. Diagnostics and exact inputs
 are retained in source-results/W3-1525 and raw W3-placement-source-20261124.
+
+The no-elevator batch source now also sorts the local rq_list immediately
+after the existing blk_mq_flush_busy_ctxs and before its original
+blk_mq_dispatch_rq_list(..., true). It uses the same existing comparator:
+hctx first, earliest nonzero deadline next, stable zero/equal order.
+This consumes only the batch already collected by the original path and
+retains the existing budget acquisition, tags, resource handling and retry
+list lifetime. It adds no lock, allocation or escaping callback. The busy
+one-request context loop, residual dispatch list and direct-issue path
+remain unchanged; it is therefore a partial source policy rather than a
+complete block deadline scheduler. Unlike the previous elevator-only batch,
+this source path is configured in the frozen image, but compilation is not
+a runtime execution witness and markers still need their explicit origin.
