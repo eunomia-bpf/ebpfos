@@ -365,17 +365,22 @@ def escaped_addresses(package, state):
         for provider in required:
             record = providers.get(provider, {})
             matches = [r for r in references if r.get("provider") == provider and r.get("version") == version
-                       and r.get("kind") == "program_fd" and r.get("holder_alive") is True
+                       and r.get("holder_alive") is True
                        and r.get("acquired_before_retirement") is True
-                       and r.get("fd_open") is True and isinstance(r.get("holder_pid"), int)
-                       and r["holder_pid"] > 0 and isinstance(r.get("fd"), int) and r["fd"] >= 0
+                       and isinstance(r.get("holder_pid"), int) and r["holder_pid"] > 0
                        and record.get("program_id") is not None
                        and r.get("program_id") == record.get("program_id")
-                       and r.get("fdinfo_program_id") == record.get("program_id")]
+                       and ((r.get("kind") == "program_fd" and r.get("fd_open") is True
+                             and isinstance(r.get("fd"), int) and r["fd"] >= 0
+                             and r.get("fdinfo_program_id") == record.get("program_id"))
+                            or (r.get("kind") == "program_pid_inventory" and any(
+                                owner.get("pid") == r["holder_pid"]
+                                for owner in record.get("observed", {}).get("pids", []))))]
             if not matches or record.get("resident") is not True:
-                missing.append(f"{provider}: live matching holder program FD unavailable")
+                missing.append(f"{provider}: live matching holder program reference unavailable")
             else:
-                held.append(dict(provider=provider, holder_pid=matches[0]["holder_pid"], fd=matches[0]["fd"]))
+                held.append(dict(provider=provider, holder_pid=matches[0]["holder_pid"],
+                                 fd=matches[0].get("fd"), evidence=matches[0]["kind"]))
             if provider in retiring:
                 gaps.append(f"{identity}: reachable stored address still names a provider planned for retirement: {provider}")
         rows.append(dict(id=identity, version=version, storing_function=site.get("storing_function"),

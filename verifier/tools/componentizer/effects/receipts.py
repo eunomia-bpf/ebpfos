@@ -5,10 +5,120 @@ Keep the individually supported premises even when the whole obligation is open.
 Selections and package/cohort correspondence are explicit reviewed inputs.
 """
 import csv
+from collections import Counter, defaultdict, deque
+import gzip
+from importlib import import_module
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+
+def retirement_run(run, out, sites):
+    """Read a completed held-version run; never publish or retire anything."""
+    from runtime.link.link_units import read
+    from runtime.measure.native_trace import EVENT_LINE
+    from verifier.tools.componentizer.effects.loader import escaped_addresses
+    holder=import_module('experiments.usecases.component-composition.high-frequency-20261123.controller')
+    run,out=Path(run),Path(out)
+    guest=run/'guest'
+    ledger=read(guest/'retained-version.json.gz')
+    controller=read(guest/'segment-controller.json.gz')
+    transaction=read(guest/'tx-1-1.json.gz')
+    with Path(sites).open()as stream:
+        package=holder.bind_retained_sites(dict(ledger),list(csv.DictReader(stream)),transaction)
+    capture,=list((guest/'capture').glob('*/*/*/*/rollback/programs.json.gz'))
+    programs=read(capture)
+    state=dict(providers=[dict(id='bpf_prog:'+str(p['id']),program_id=p['id'],resident=True,observed=p)
+                          for p in programs],held_program_refs=[],operation=dict(unlink_order=[]))
+    for ref in ledger['held_program_refs']:
+        state['held_program_refs'].append(dict(ref,kind='program_pid_inventory',
+            evidence_file=str(capture),fd=None,
+            observation='current kernel program/PID ownership; startup FD number is not a fresh observation'))
+    coverage,gaps=escaped_addresses(package,state)
+    ready=read(guest/'callback-witness/ready.json.gz')
+    done=read(guest/'callback-witness/done.json.gz')
+    with gzip.open(guest/'callback-witness/writes.jsonl.gz','rt')as stream:
+        writes=[json.loads(line)for line in stream]
+    filters=read(capture.parent/'callback-trace.json.gz')if(capture.parent/'callback-trace.json.gz').exists()else None
+    # Registration happens at live; final inventories are captured at rollback.
+    live=capture.parent.parent/'live'
+    filters=filters or read(live/'callback-trace.json.gz')
+    callbacks=set(filters['callbacks'])
+    exports=[]
+    for path in (capture.parent/'jit').glob('*-functions.json.gz'):
+        exports.extend(read(path).get('functions',[]))
+    owners={row['program_id']for row in exports if row.get('address')in callbacks}
+    resident={p['id']for p in programs if any(o.get('pid')==ledger['holder_pid']for o in p.get('pids',[]))}
+    enabled={row['event']for row in filters['observations']if row.get('event')and row.get('error')is None}
+    registration={'workqueue_queue_work','workqueue_execute_start','workqueue_execute_end'}<=enabled
+    barrier=None;events=[];panic=False
+    with gzip.open(run/'guest-serial.log.gz','rt',errors='replace')as stream:
+        for number,line in enumerate(stream,1):
+            if line.startswith('CS2_CALLBACK_POST_LOADER '):
+                # /proc/uptime prints centiseconds. Use the end of that bin.
+                seconds,fraction=line.split()[1].split('.')
+                barrier=int(seconds)*10**9+int(fraction.ljust(9,'0'))+10**7
+            panic=panic or 'Kernel panic' in line or 'invalid opcode:' in line
+            if line.startswith('CS2_UPGRADE_DONE'):break
+            if ': workqueue_' not in line:continue
+            found=EVENT_LINE.match(line)
+            if found:
+                row=found.groupdict()
+                events.append(dict(row,monotonic_ns=int(row['seconds'])*10**9+
+                    int(row['fraction'].ljust(9,'0')[:9]),pid=int(row['pid']),line=number))
+    events.sort(key=lambda row:(row['monotonic_ns'],row['line']))
+    pending=defaultdict(deque);running=defaultdict(deque);completed=[];unmatched=Counter()
+    for row in events:
+        detail=row['detail']
+        # Stock tracepoint formats are retained beside callback-trace.json.
+        work=detail.split('work struct',1)[1].lstrip('= ').split()[0].rstrip(':')
+        event=row['event']
+        if event=='workqueue_queue_work':pending[work].append(row)
+        elif event=='workqueue_execute_start':
+            if pending[work]:running[work].append((pending[work].popleft(),row))
+            else:unmatched['start_without_queue']+=1
+        elif event=='workqueue_execute_end':
+            if not running[work]:unmatched['end_without_start']+=1;continue
+            queue,start=running[work].popleft()
+            if barrier is None or queue['monotonic_ns']<barrier:continue
+            linked=[w for w in writes if queue['pid']==ready['pid']and
+                    w['begin_ns']<=queue['monotonic_ns']<=w['end_ns']]
+            completed.append(dict(work=work,queue_pid=queue['pid'],queue_ns=queue['monotonic_ns'],
+                start_ns=start['monotonic_ns'],end_ns=row['monotonic_ns'],
+                queue_line=queue['line'],start_line=start['line'],end_line=row['line'],
+                witness_write_matches=len(linked),inode=linked[0]['inode']if len(linked)==1 else None))
+    summary=dict(research_questions=['RQ2','RQ4','RQ5'],run=str(run),version=ledger['version'],
+        publication={key:transaction.get(key)for key in('returncode','loaded_programs','linked_entries',
+            'restored_entries','linked_operations','restored_operations','publication_error','restoration_error')},
+        segments=controller['segments'],transitions=len(controller['transitions']),
+        holder_pid=ledger['holder_pid'],held_programs=len(ledger['programs']),
+        current_holder_programs=len(resident),held_sites=sum(r['status']=='discharged'for r in coverage),
+        open_sites=sum(r['status']=='open'for r in coverage),retirement_gaps=gaps,
+        bytes_jited=ledger['bytes_jited'],bytes_memlock=ledger['bytes_memlock'],
+        holder_startup_rss_bytes=ledger['holder_rss_bytes'],
+        memory_boundary=ledger['memory_boundary'],callback_addresses=sorted(callbacks),
+        callback_owner_programs=sorted(owners),callback_owners_still_held=bool(owners)and owners<=resident,
+        workqueue_filters_enabled=registration,post_loader_barrier_upper_ns=barrier,
+        paired_post_loader_callbacks=len(completed),
+        witness_write_correlated_callbacks=sum(r['witness_write_matches']==1 for r in completed),
+        source_writes=len(writes),witness_done_writes=done['writes'],unmatched_trace_events=dict(unmatched),
+        panic_before_upgrade_done=panic,CC=0,LD=0,AR=0,report_only=True,
+        limits=['Original full IR escape census and physical reclamation remain open.',
+            'Current kernel PID ownership establishes a program reference, not the old FD number.',
+            'Tracepoint filters bind callback addresses; displayed symbol aliases are not ownership.',
+            'Constructor return probe failed; write correlation does not give an observed inode/work pointer join.',
+            'Partial streamed trace is not complete callback/release coverage; repeated boots remain required.'])
+    out.mkdir(parents=True,exist_ok=True)
+    for name,rows in [('escaped-addresses.csv',coverage),('post-loader-callbacks.csv',completed)]:
+        with (out/name).open('w')as stream:
+            fields=list(rows[0])if rows else ['work']
+            writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
+            writer.writerows({k:json.dumps(v)if isinstance(v,(list,dict))else v for k,v in row.items()}for row in rows)
+    for name,value in [('retention-plan.json',package),('held-state.json',state),('summary.json',summary)]:
+        (out/name).write_text(json.dumps(value,indent=2)+'\n')
+    print(json.dumps(summary))
+    return summary
 
 
 def records(spec, base):

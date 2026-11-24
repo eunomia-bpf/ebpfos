@@ -143,6 +143,8 @@ def main(argv=None):
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--parts', type=Path, nargs='+')
     inputs.add_argument('--package', type=Path, help='existing runtime package directory; no producer')
+    inputs.add_argument('--retirement-run',type=Path,help='completed held-version guest run; read receipts/trace only')
+    parser.add_argument('--stored-sites',type=Path,help='reviewed CSV for a completed retirement run')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument('--annotations', type=Path, action='append',
@@ -152,6 +154,10 @@ def main(argv=None):
     if args.dry_run:
         print(json.dumps(dict(parts=list(map(str, args.parts or [])), package=str(args.package), out=str(args.out),
             report_only=True, compilation=False, guest=False, workers=args.workers)))
+        return 0
+    if args.retirement_run:
+        from verifier.tools.componentizer.effects.receipts import retirement_run
+        retirement_run(args.retirement_run,args.out,args.stored_sites)
         return 0
     objects = []
     archive_members, ir_members, operations = 0, [], []

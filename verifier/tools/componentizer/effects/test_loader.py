@@ -70,6 +70,15 @@ def controls(out, *, reader=None, checker=None):
     covered, gaps = escaped_addresses(p, s)
     assert covered[0]['status'] == 'discharged' and not gaps
     rows.append(dict(case='escaped-site-held-graph', result='pass', detail='actual program FD identity covers constructor graph'))
+    pp,ss=deepcopy(p),deepcopy(s)
+    ss['held_program_refs'][0].update(kind='program_pid_inventory')
+    ss['held_program_refs'][0].pop('fd')
+    ss['providers'][1]['observed']=dict(pids=[dict(pid=400)])
+    assert escaped_addresses(pp,ss)[0][0]['status']=='discharged'
+    ss['providers'][1]['observed']['pids']=[dict(pid=401)]
+    assert escaped_addresses(pp,ss)[0][0]['status']=='open'
+    rows.append(dict(case='escaped-current-program-owner',result='pass',
+        detail='current kernel program/PID ownership covers a held graph without asserting a fresh FD number; stale or different owner stays open'))
     for name, mutate in [
         ('dead-holder', lambda p,s: s['held_program_refs'][0].update(holder_alive=False)),
         ('wrong-program', lambda p,s: s['held_program_refs'][0].update(fdinfo_program_id=159)),

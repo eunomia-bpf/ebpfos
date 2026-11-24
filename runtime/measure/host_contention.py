@@ -191,7 +191,11 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
     batch([dict(name='policy-'+str(identity)+'.json',argv=[bpftool,'-j','prog','dump','xlated','id',identity])
            for identity in policies if identity is not None]+
           [dict(name='maps/'+str(identity)+'.json',argv=[bpftool,'-j','map','dump','id',identity]) for identity in sorted(maps)])
-    jobs=[];pids=set()
+    jobs=[]
+    # A global experiment need not mount cgroupfs. Program-owner inventories
+    # still expose independent holders after the original publisher exits.
+    pids={owner['pid']for program in programs for owner in program.get('pids',[])
+          if isinstance(owner.get('pid'),int)}
     scope=Path('/sys/fs/cgroup')
     for group in [scope,*scope.glob('*')]:
         if not group.is_dir():continue
@@ -210,6 +214,8 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
     for pid in sorted(pids):
         process=Path('/proc')/str(pid)
         jobs.append(dict(name='scope/process-'+str(pid)+'.cgroup',source=process/'cgroup'))
+        for name in ('comm','stat','statm'):
+            jobs.append(dict(name='processes/'+str(pid)+'/'+name,source=process/name))
         for task in (process/'task').glob('[0-9]*'):
             for name in ('stack','status','wchan'):
                 jobs.append(dict(name='tasks/'+str(pid)+'/'+task.name+'/'+name,source=task/name))
