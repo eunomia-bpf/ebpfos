@@ -46,7 +46,7 @@ def source_snapshot(tree,plan,out,repository,reference,*,jobs=8,dry_run=False):
             with urlopen(url,timeout=60)as response:body=response.read()
         except URLError as error:
             return dict(path=path,url=url,status='source_read_error',reason=str(error))
-        write_if_changed(target,body)
+        target.write_bytes(body)
         return dict(path=path,url=url,status='read',source=str(target.resolve()),bytes=len(body))
     with thread_map(one,list(enumerate(paths)),jobs=jobs)as mapped:records=list(mapped)
     sources={r['path']:r['source']for r in records if r['status']=='read'}

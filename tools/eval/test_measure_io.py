@@ -625,6 +625,24 @@ class MeasurementIOAssertions:
             self.assertTrue(all(r[-1]for r in calls))
             with (root/'run/results.csv').open() as stream:
                 self.assertEqual(len(list(csv.DictReader(stream))),6)
+        with tempfile.TemporaryDirectory() as directory:
+            stream=import_module('experiments.usecases.component-composition.update_stream')
+            root=Path(directory);evidence=root/'evidence/commits';evidence.mkdir(parents=True)
+            (evidence/'revision.json').write_text(json.dumps(dict(files=[dict(filename='fs/example.c')])))
+            plan=root/'plan.csv';plan.write_text('order,commit\n1,revision\n')
+            original=root/'tree/kernel/fs/example.c';original.parent.mkdir(parents=True)
+            original.write_bytes(b'original')
+            from contextlib import closing
+            with patch('urllib.request.urlopen',side_effect=lambda *a,**k:closing(io.BytesIO(b'/*\xff*/'))), \
+                    patch.object(stream.subprocess,'check_output',return_value='image\n'):
+                result=stream.source_snapshot(root/'tree',plan,root/'proposal','owner/repo','revision',jobs=2)
+            self.assertEqual(result['source_files_read'],1)
+            self.assertEqual(original.read_bytes(),b'original')
+            self.assertEqual((root/'proposal/stage-01/inputs/0000-example.c').read_bytes(),b'/*\xff*/')
+            record=json.loads((root/'proposal/stage-01/projection.json').read_text())
+            self.assertFalse(record['candidate_is_complete_prefix'])
+            self.assertEqual(record['source_records'][0]['url'],
+                             'https://raw.githubusercontent.com/owner/repo/revision/fs/example.c')
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream
