@@ -1748,6 +1748,14 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     assert [row['object'] for row in selected] == ['object-0.o', 'object-3.o']
     assert selection == dict(accepted_entries=4, sample_interval=2, sample_offset=0,
                              selected_entries=2, order='object,function,program')
+    partial=tmp_path/'partial';partial.mkdir()
+    original=[dict(object=f'object-{i}.o',function=f'f{i}',program=f'p{i}',status=status)
+              for i,status in enumerate(('verified','incomplete','rejected','load_infrastructure'))]
+    (partial/'diagnostics.json').write_text(json.dumps(original))
+    retry,scope=census_export.census_selection(partial,{'incomplete','load_infrastructure'})
+    assert [row['object']for row in retry]==['object-1.o','object-3.o']
+    assert scope['eligible_entries']==scope['selected_entries']==2
+    assert json.loads((partial/'diagnostics.json').read_text())==original
     objects = []
     rows = []
     for unit in range(4):

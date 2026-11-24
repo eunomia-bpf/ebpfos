@@ -28,13 +28,19 @@ from tools.common import write_csv_stream
 GUEST_CPUS = 4
 
 
-def accepted_selection(census, interval=1):
+def census_selection(census, statuses, interval=1):
     rows = json.loads((Path(census)/'diagnostics.json').read_text())
-    accepted = sorted((row for row in rows if row['status'] == 'verified'),
+    eligible = sorted((row for row in rows if row['status'] in statuses),
                       key=lambda row: (row['object'], row['function'], row['program']))
-    selected = accepted[::interval]
-    return selected, dict(accepted_entries=len(accepted), sample_interval=interval,
+    selected = eligible[::interval]
+    return selected, dict(eligible_entries=len(eligible), statuses=sorted(statuses), sample_interval=interval,
         sample_offset=0, selected_entries=len(selected), order='object,function,program')
+
+
+def accepted_selection(census, interval=1):
+    selected,summary=census_selection(census,{'verified'},interval)
+    summary['accepted_entries']=summary.pop('eligible_entries');summary.pop('statuses')
+    return selected,summary
 
 
 def guest_capacity(memory_mib, *, available_bytes=None, budget_bytes=None, cpus=None):
@@ -106,8 +112,13 @@ def _run(args):
     pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
     pools = pool_labels(files, pools)
     plan = Path(files['image.tsv']).read_text().splitlines()
-    if getattr(args, 'accepted_census', None):
-        selected, selection = accepted_selection(args.accepted_census, args.sample_interval)
+    if getattr(args, 'accepted_census', None) or getattr(args,'retry_census',None):
+        if getattr(args,'retry_census',None):
+            selected,selection=census_selection(args.retry_census,
+                {'incomplete','load_infrastructure'})
+            selection['source_census']=str(args.retry_census)
+        else:
+            selected, selection = accepted_selection(args.accepted_census, args.sample_interval)
         wanted = {(row['object'], row['function']) for row in selected}
         indices = [index for index, line in enumerate(plan)
                    if (line.split('\t')[0], line.split('\t')[2]) in wanted]
@@ -567,7 +578,10 @@ def main():
                         help='normal-load log level for the userspace syscall loader; never builds the exporter')
     parser.add_argument('--syscall-loader', action='store_true',
                         help='Python direct normal-load replay from unchanged exporter-prepared syscall inputs')
-    parser.add_argument('--accepted-census', type=Path, help='reload accepted object/function pairs from this census')
+    selected=parser.add_mutually_exclusive_group()
+    selected.add_argument('--accepted-census', type=Path, help='reload accepted object/function pairs from this census')
+    selected.add_argument('--retry-census',type=Path,
+        help='replay only incomplete/load-infrastructure entries from retained diagnostics; keep prior verdicts separate')
     parser.add_argument('--sample-interval', type=int, default=1,
                         help='select every Nth accepted entry in object/function/program order, offset zero')
     parser.add_argument('--dry-run', action='store_true', help='preview selection/inputs without building or booting')
@@ -585,7 +599,9 @@ def main():
     if args.syscall_loader:
         args.verify_only = True
     if args.dry_run:
-        selection = accepted_selection(args.accepted_census, args.sample_interval)[1] if args.accepted_census else None
+        selection=(census_selection(args.retry_census,{'incomplete','load_infrastructure'})[1]
+                   if args.retry_census else accepted_selection(args.accepted_census,args.sample_interval)[1]
+                   if args.accepted_census else None)
         print(json.dumps(dict(files=str(args.files), files_present=args.files.exists(),
             kernel_image=str(args.kernel_image), driver=str(args.driver), output=str(args.output),
             verifier_log_level=args.verifier_log_level, selection=selection,
