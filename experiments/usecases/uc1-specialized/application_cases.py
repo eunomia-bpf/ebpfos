@@ -185,7 +185,7 @@ done
     return text.replace('@DATABASE_COMMAND@', command) + '$bb dmesg > /output/dmesg\necho complete > /output/complete\n'
 
 
-def profile_application(out, duration, boot, image_elf):
+def profile_application(out, duration, boot, image_elf, *, roles=('DATABASE', 'PEER')):
     """Sample a bounded prefix of host-observed real application overlap."""
     interval = 0.1
     budget = max(1, math.ceil(duration / interval))
@@ -195,14 +195,14 @@ def profile_application(out, duration, boot, image_elf):
 
     def serial_callback(process, data):
         serial_seen.extend(data)
-        for role in ('DATABASE', 'PEER'):
+        for role in roles:
             for event in ('START', 'END'):
                 name = role+'_'+event
                 if name not in events and ('USECASE_PROFILE_'+name).encode() in serial_seen:
                     events[name] = time.monotonic()
-        if all(role+'_START' in events for role in ('DATABASE', 'PEER')):
+        if all(role+'_START' in events for role in roles):
             started.set()
-        if any(role+'_END' in events for role in ('DATABASE', 'PEER')):
+        if any(role+'_END' in events for role in roles):
             stop.set()
         del serial_seen[:-128]
 
@@ -233,7 +233,7 @@ def profile_application(out, duration, boot, image_elf):
         finally:
             stop.set()
             sampler.join(timeout=30)
-            ended = any(role+'_END' in events for role in ('DATABASE', 'PEER'))
+            ended = any(role+'_END' in events for role in roles)
             valid = (returned and started.is_set() and ended and bool(rips) and
                      not sampler.is_alive() and 'sampler_error' not in observer and
                      observer.get('sampler_exit_reason') != 'incomplete_qmp_stream')
@@ -242,7 +242,8 @@ def profile_application(out, duration, boot, image_elf):
                             rip_count=len(rips), phase_events=events,
                             overlap_end_observed=ended, sampling_valid=valid,
                             collection_valid=False, symbolization_status='pending',
-                            window='bounded prefix of host-observed application overlap',
+                            window='bounded prefix of host-observed '+('/'.join(roles))+' execution',
+                            attribution='all guest vCPUs, including concurrent services; not task-filtered',
                             event_timing='host serial polling; not exact guest task timestamps',
                             observer_cost_scope='sampler thread CPU only; excludes QEMU-side work and workload perturbation',
                             hit_requested_budget=len(rips) >= budget*4,
@@ -1367,6 +1368,14 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
             'wait "$build_pid"\n'+ 'echo CASE_REALTIME_END > /dev/console', 1)
         script = script.replace('status=$publication_status\n',
             '$bb touch /output/servers-stop\nstatus=$publication_status\n',1)
+        if a.profile_kernel:
+            build_command='/usr/bin/python3.12 /compile-workload.py --guest --workload '
+            script=script.replace(build_command,
+                '$bb cat /proc/kallsyms > /output/profile-kallsyms\n'
+                ' echo USECASE_PROFILE_BUILD_START > /dev/console\n '+build_command,1)
+            script=script.replace('$bb cat /proc/uptime > /output/build-end.uptime',
+                'echo USECASE_PROFILE_BUILD_END > /dev/console\n'
+                ' $bb cat /proc/uptime > /output/build-end.uptime',1)
     if getattr(a,'workload_setup',None):
         files['workload-setup.sh']=a.workload_setup
         script=script.replace('[ "$ready" -eq 1 ] || exit 124\n',
@@ -1514,7 +1523,9 @@ exit "$status"
                            tuple(['-drive','if=virtio,format=raw,snapshot=on,file='+str(a.service_data_disk)] if getattr(a,'service_data_disk',None) else ())+
                            tuple(extra)),
                   30, files, script, timeout_seconds=600,serial_observer=callback)
-    if a.jit_witness:
+    if a.profile_kernel and build_disk:
+        profile_application(out,a.duration,boot,a.tree/'inputs'/(a.image+'.vmlinux'),roles=('BUILD',))
+    elif a.jit_witness:
         observed_jit_boot(a.tree,a.image,out,boot,'postgres' if a.switch_application=='database' else a.switch_application,
                           inject_debug_list_fault if a.debug_list_fault else None)
     else:boot()

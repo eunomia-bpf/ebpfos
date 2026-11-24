@@ -81,7 +81,7 @@ def agent_sources(root,out):
     with ThreadPoolExecutor(max_workers=len(sources)) as pool:return list(pool.map(prepare,sources))
 
 
-def assemble(out, wine=False, agent=False,estimate=None):
+def assemble(out, wine=False, agent=False,estimate=None,linux_tools=False):
     out.mkdir(parents=True,exist_ok=True)
     volume_before=shutil.disk_usage(out)
     root=out/'root';root.mkdir(exist_ok=True)
@@ -165,7 +165,7 @@ def assemble(out, wine=False, agent=False,estimate=None):
             data=source.read_bytes()
             destination.write_bytes(data[:64]+b'Wine builtin DLL'+bytes(16)+data[96:])
     source=root/'src/kernel-tools'
-    paths=SOURCES+(['tools/lib/api','tools/lib/subcmd'] if agent else [])
+    paths=SOURCES+(['tools/lib/api','tools/lib/subcmd'] if agent or linux_tools else [])
     names=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'ls-files','--',*paths],text=True).splitlines()
     def source_copy(name):
         target=source/name;target.parent.mkdir(parents=True,exist_ok=True)
@@ -183,7 +183,7 @@ def assemble(out, wine=False, agent=False,estimate=None):
         subprocess.run(['/usr/sbin/mke2fs','-q','-t','ext4','-F','-d',str(root),str(image),'8G' if agent else '4G'],stdout=log,stderr=subprocess.STDOUT,check=True)
     result=dict(disk=str(image),packages=selected,installed_files=len(mapped),source_files=len(names),
         source='tracked userland libbpf and tools build/include support only; no kernel boot/source checkout',
-        wine=wine,agent=agent,additional_sources=additional_sources,host_compilation=False,kernel_build=False,
+        wine=wine,agent=agent,linux_tools=linux_tools,additional_sources=additional_sources,host_compilation=False,kernel_build=False,
         disk_observation=dict(estimated_additional_gib=estimate,before=volume_before._asdict(),after=shutil.disk_usage(out)._asdict()))
     (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(disk=str(image),installed_files=len(mapped),source_files=len(names),wine=wine)))
@@ -194,11 +194,12 @@ if __name__=='__main__':
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--wine',action='store_true')
     parser.add_argument('--agent-workloads',action='store_true')
+    parser.add_argument('--linux-tools',action='store_true',help='include the tracked Linux userland subtree without LLVM/npm downloads')
     parser.add_argument('--estimated-additional-gib',type=float)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     if args.dry_run:print(json.dumps(dict(packages=PACKAGES,source_paths=SOURCES,wine=args.wine,
-        agent=args.agent_workloads,estimated_additional_gib=args.estimated_additional_gib,
+        agent=args.agent_workloads,linux_tools=args.linux_tools,estimated_additional_gib=args.estimated_additional_gib,
         workload_sources=['LLVM 18.1.8','npm CLI 9.2.0'] if args.agent_workloads else [],
         dependency_lifecycle_scripts=False,host_compilation=False,boot_image_build=False)))
-    else:assemble(args.out,args.wine,args.agent_workloads,args.estimated_additional_gib)
+    else:assemble(args.out,args.wine,args.agent_workloads,args.estimated_additional_gib,args.linux_tools)
