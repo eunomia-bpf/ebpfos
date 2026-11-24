@@ -36,7 +36,14 @@
   "image_LD": 0,
   "image_AR": 0,
   "planned_component_frontends": 5,
-  "result": "submitted after dry-run0; actual five-TU/326-root lowering outcome pending",
+  "result": "326 selected:324 compiled,2 source_missing; no verifier/guest result; produced before source pin alignment",
   "job": "1388",
-  "receipt": "/workspaces/store/queue/job-1388/trials/1795533140183931091/receipt.json"
+  "receipt": "/workspaces/store/queue/job-1388/trials/1795533140183931091/receipt.json",
+  "returncode": 0,
+  "compiled_functions": 324,
+  "source_missing": [
+    "ext4_update_super.20087",
+    "init_once.20843"
+  ],
+  "component_frontends": 5
 }

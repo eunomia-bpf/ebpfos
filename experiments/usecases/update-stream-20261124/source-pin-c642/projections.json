@@ -1,0 +1,1916 @@
+[
+  {
+    "order": 1,
+    "commit": "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+    "subject": "fs: add icount_read_once() and stop open-coding ->i_count loads",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "arch/powerpc/platforms/cell/spufs/file.c",
+      "fs/btrfs/inode.c",
+      "fs/ceph/mds_client.c",
+      "fs/ext4/ialloc.c",
+      "fs/hpfs/inode.c",
+      "fs/inode.c",
+      "fs/nfs/inode.c",
+      "fs/smb/client/inode.c",
+      "fs/ubifs/super.c",
+      "fs/xfs/xfs_inode.c",
+      "fs/xfs/xfs_trace.h",
+      "include/linux/fs.h",
+      "include/trace/events/filelock.h",
+      "security/landlock/fs.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0000-file.c",
+      "0002-inode.c",
+      "0003-mds_client.c",
+      "0011-ialloc.c",
+      "0019-inode.c",
+      "0020-inode.c",
+      "0021-inode.c",
+      "0022-inode.c",
+      "0023-super.c",
+      "0024-xfs_inode.c",
+      "0025-xfs_trace.h",
+      "0026-fs.h",
+      "0028-filelock.h",
+      "0029-fs.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0000-file.c\nHunk #1 succeeded at 1432 (offset 2 lines).\nchecking file 0002-inode.c\nHunk #1 succeeded at 4797 (offset 52 lines).\nchecking file 0003-mds_client.c\nchecking file 0011-ialloc.c\nchecking file 0019-inode.c\nchecking file 0020-inode.c\nHunk #1 succeeded at 950 (offset 48 lines).\nHunk #2 succeeded at 1968 (offset 48 lines).\nHunk #3 succeeded at 1987 (offset 48 lines).\nHunk #4 succeeded at 2031 (offset 48 lines).\nHunk #5 succeeded at 2065 (offset 48 lines).\nHunk #6 succeeded at 3094 (offset 54 lines).\nchecking file 0021-inode.c\nchecking file 0022-inode.c\nHunk #1 succeeded at 2875 (offset 32 lines).\nchecking file 0023-super.c\nchecking file 0024-xfs_inode.c\nHunk #1 succeeded at 1040 (offset -6 lines).\nchecking file 0025-xfs_trace.h\nchecking file 0026-fs.h\nHunk #1 succeeded at 2225 (offset 7 lines).\nchecking file 0028-filelock.h\nchecking file 0029-fs.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0000-file.c\nHunk #1 succeeded at 1432 (offset 2 lines).\npatching file 0002-inode.c\nHunk #1 succeeded at 4797 (offset 52 lines).\npatching file 0003-mds_client.c\npatching file 0011-ialloc.c\npatching file 0019-inode.c\npatching file 0020-inode.c\nHunk #1 succeeded at 950 (offset 48 lines).\nHunk #2 succeeded at 1968 (offset 48 lines).\nHunk #3 succeeded at 1987 (offset 48 lines).\nHunk #4 succeeded at 2031 (offset 48 lines).\nHunk #5 succeeded at 2065 (offset 48 lines).\nHunk #6 succeeded at 3094 (offset 54 lines).\npatching file 0021-inode.c\npatching file 0022-inode.c\nHunk #1 succeeded at 2875 (offset 32 lines).\npatching file 0023-super.c\npatching file 0024-xfs_inode.c\nHunk #1 succeeded at 1040 (offset -6 lines).\npatching file 0025-xfs_trace.h\npatching file 0026-fs.h\nHunk #1 succeeded at 2225 (offset 7 lines).\npatching file 0028-filelock.h\npatching file 0029-fs.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "arch/powerpc/platforms/cell/spufs/file.c",
+        "artifact": "0000-file.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/arch/powerpc/platforms/cell/spufs/file.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/btrfs/inode.c",
+        "artifact": "0002-inode.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/btrfs/inode.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ceph/mds_client.c",
+        "artifact": "0003-mds_client.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ceph/mds_client.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/ialloc.c",
+        "artifact": "0011-ialloc.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/ialloc.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/hpfs/inode.c",
+        "artifact": "0019-inode.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/hpfs/inode.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/inode.c",
+        "artifact": "0020-inode.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/inode.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/nfs/inode.c",
+        "artifact": "0021-inode.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/nfs/inode.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/smb/client/inode.c",
+        "artifact": "0022-inode.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/smb/client/inode.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ubifs/super.c",
+        "artifact": "0023-super.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ubifs/super.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/xfs/xfs_inode.c",
+        "artifact": "0024-xfs_inode.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/xfs/xfs_inode.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/xfs/xfs_trace.h",
+        "artifact": "0025-xfs_trace.h",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/xfs/xfs_trace.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "include/linux/fs.h",
+        "artifact": "0026-fs.h",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/include/linux/fs.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "include/trace/events/filelock.h",
+        "artifact": "0028-filelock.h",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/include/trace/events/filelock.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "security/landlock/fs.c",
+        "artifact": "0029-fs.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/security/landlock/fs.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/source-overlay.json"
+  },
+  {
+    "order": 2,
+    "commit": "4bdba812279bb1fd64450cf575f58f3546aa7e9e",
+    "subject": "ext4: replace KUnit tests for memcmp() with KUNIT_ASSERT_MEMEQ()",
+    "classification": "test_or_comment",
+    "changed_paths": [
+      "fs/ext4/mballoc-test.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "status": "non_runtime_record",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-02/source-overlay.json"
+  },
+  {
+    "order": 3,
+    "commit": "d99748ef1695ce17eaf51c64b7a06952fa7cddab",
+    "subject": "ext4: fix LOGFLUSH shutdown ordering to allow ordered-mode data writeback",
+    "classification": "already_in_baseline",
+    "changed_paths": [
+      "fs/ext4/ioctl.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "status": "baseline_preserved",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-03/source-overlay.json"
+  },
+  {
+    "order": 4,
+    "commit": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+    "subject": "ext4: Use %pe to print PTR_ERR()",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/extents.c",
+      "fs/ext4/namei.c",
+      "fs/ext4/super.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0007-extents.c",
+      "0016-namei.c",
+      "0018-super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0007-extents.c\nchecking file 0016-namei.c\nchecking file 0018-super.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0007-extents.c\npatching file 0016-namei.c\npatching file 0018-super.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/extents.c",
+        "artifact": "0007-extents.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/extents.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/namei.c",
+        "artifact": "0016-namei.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/namei.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/super.c",
+        "artifact": "0018-super.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/super.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0018-super.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/source-overlay.json"
+  },
+  {
+    "order": 5,
+    "commit": "badb2cc8cf4aa37ecd8beda7aa5c003da93a9f74",
+    "subject": "ext4: convert extents KUnit test to sget_fc()",
+    "classification": "test_or_comment",
+    "changed_paths": [
+      "fs/ext4/extents-test.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "status": "non_runtime_record",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0018-super.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-05/source-overlay.json"
+  },
+  {
+    "order": 6,
+    "commit": "ed56dc8bbf9dfad4a5b2f8d29344594b1cf8ca27",
+    "subject": "ext4: convert mballoc KUnit test to sget_fc()",
+    "classification": "test_or_comment",
+    "changed_paths": [
+      "fs/ext4/mballoc-test.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "status": "non_runtime_record",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0018-super.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-06/source-overlay.json"
+  },
+  {
+    "order": 7,
+    "commit": "8b3bc93fee6771775243665a0cf31857d6659775",
+    "subject": "ext4: fix fast commit wait/wake bit mapping on 64-bit",
+    "classification": "already_in_baseline",
+    "changed_paths": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/fast_commit.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "status": "baseline_preserved",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0018-super.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-07/source-overlay.json"
+  },
+  {
+    "order": 8,
+    "commit": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+    "subject": "ext4: fast commit: snapshot inode state before writing log",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/fast_commit.c",
+      "fs/ext4/inode.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0005-ext4.h",
+      "0008-fast_commit.c",
+      "0012-inode.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0005-ext4.h\nchecking file 0008-fast_commit.c\nchecking file 0012-inode.c\nHunk #1 succeeded at 5026 (offset 1 line).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0005-ext4.h\npatching file 0008-fast_commit.c\npatching file 0012-inode.c\nHunk #1 succeeded at 5026 (offset 1 line).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/ext4.h",
+        "artifact": "0005-ext4.h",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/ext4.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/fast_commit.c",
+        "artifact": "0008-fast_commit.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/fast_commit.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/inode.c",
+        "artifact": "0012-inode.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/inode.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/source-overlay.json"
+  },
+  {
+    "order": 9,
+    "commit": "7f473f971382d73a58e386afa7efdaac294b89f0",
+    "subject": "ext4: lockdep: handle i_data_sem subclassing for special inodes",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/super.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0005-ext4.h",
+      "0018-super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0005-ext4.h\nchecking file 0018-super.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0005-ext4.h\npatching file 0018-super.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/ext4.h",
+        "artifact": "0005-ext4.h",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0005-ext4.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/super.c",
+        "artifact": "0018-super.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0018-super.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/source-overlay.json"
+  },
+  {
+    "order": 10,
+    "commit": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+    "subject": "ext4: fast commit: avoid waiting for FC_COMMITTING",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/fast_commit.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0005-ext4.h",
+      "0008-fast_commit.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0005-ext4.h\nchecking file 0008-fast_commit.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0005-ext4.h\npatching file 0008-fast_commit.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/ext4.h",
+        "artifact": "0005-ext4.h",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0005-ext4.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/fast_commit.c",
+        "artifact": "0008-fast_commit.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0008-fast_commit.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/source-overlay.json"
+  },
+  {
+    "order": 11,
+    "commit": "2b9b216628fd9352f9c791701c8990d05736aa90",
+    "subject": "ext4: fast commit: avoid self-deadlock in inode snapshotting",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/fast_commit.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0008-fast_commit.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0008-fast_commit.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0008-fast_commit.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/fast_commit.c",
+        "artifact": "0008-fast_commit.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/projection/new/0008-fast_commit.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/source-overlay.json"
+  },
+  {
+    "order": 12,
+    "commit": "22d887e06a57261df58404c8dce50c4ef37549ed",
+    "subject": "ext4: fast commit: avoid i_data_sem by dropping ext4_map_blocks() in snapshots",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/fast_commit.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0008-fast_commit.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0008-fast_commit.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0008-fast_commit.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/fast_commit.c",
+        "artifact": "0008-fast_commit.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/projection/new/0008-fast_commit.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/source-overlay.json"
+  },
+  {
+    "order": 13,
+    "commit": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+    "subject": "ext4: fast commit: add lock_updates tracepoint",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/fast_commit.c",
+      "include/trace/events/ext4.h"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0005-ext4.h",
+      "0008-fast_commit.c",
+      "0027-ext4.h"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0005-ext4.h\nchecking file 0008-fast_commit.c\nchecking file 0027-ext4.h\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0005-ext4.h\npatching file 0008-fast_commit.c\npatching file 0027-ext4.h\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/ext4.h",
+        "artifact": "0005-ext4.h",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/projection/new/0005-ext4.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/fast_commit.c",
+        "artifact": "0008-fast_commit.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/projection/new/0008-fast_commit.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "include/trace/events/ext4.h",
+        "artifact": "0027-ext4.h",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/include/trace/events/ext4.h",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/source-overlay.json"
+  },
+  {
+    "order": 14,
+    "commit": "56bb0b64f4b198bad5ce674509c10793d471148f",
+    "subject": "ext4: fast commit: export snapshot stats in fc_info",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/fast_commit.c",
+      "fs/ext4/super.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0005-ext4.h",
+      "0008-fast_commit.c",
+      "0018-super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0005-ext4.h\nchecking file 0008-fast_commit.c\nchecking file 0018-super.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0005-ext4.h\npatching file 0008-fast_commit.c\npatching file 0018-super.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/ext4.h",
+        "artifact": "0005-ext4.h",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0005-ext4.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/fast_commit.c",
+        "artifact": "0008-fast_commit.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0008-fast_commit.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/super.c",
+        "artifact": "0018-super.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/projection/new/0018-super.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/source-overlay.json"
+  },
+  {
+    "order": 15,
+    "commit": "3147cac6c1929f26b4687993b8c7af5b7b34496d",
+    "subject": "ext4: add Kunit coverage for directory hash computation",
+    "classification": "test_or_comment",
+    "changed_paths": [
+      "fs/ext4/Makefile",
+      "fs/ext4/hash-test.c",
+      "fs/ext4/hash.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "status": "non_runtime_record",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-15/source-overlay.json"
+  },
+  {
+    "order": 16,
+    "commit": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+    "subject": "ext4: improve str2hashbuf by processing 4-byte chunks and removing function pointers",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/hash.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0010-hash.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0010-hash.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0010-hash.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/hash.c",
+        "artifact": "0010-hash.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/hash.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/source-overlay.json"
+  },
+  {
+    "order": 17,
+    "commit": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+    "subject": "ext4; Convert __ext4_read_bh() to bh_submit()",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/ialloc.c",
+      "fs/ext4/super.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0005-ext4.h",
+      "0011-ialloc.c",
+      "0018-super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0005-ext4.h\nHunk #1 succeeded at 3045 (offset 86 lines).\nHunk #2 succeeded at 3271 (offset 87 lines).\nchecking file 0011-ialloc.c\nchecking file 0018-super.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0005-ext4.h\nHunk #1 succeeded at 3045 (offset 86 lines).\nHunk #2 succeeded at 3271 (offset 87 lines).\npatching file 0011-ialloc.c\npatching file 0018-super.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/ext4.h",
+        "artifact": "0005-ext4.h",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0005-ext4.h",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/ialloc.c",
+        "artifact": "0011-ialloc.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0011-ialloc.c",
+        "change_kind": "modified"
+      },
+      {
+        "path": "fs/ext4/super.c",
+        "artifact": "0018-super.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0018-super.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": true,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d"
+    ],
+    "unresolved_runtime_stages": [],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/source-overlay.json"
+  },
+  {
+    "order": 18,
+    "commit": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+    "subject": "ext4: Convert ext4_fc_submit_bh() to bh_submit()",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/fast_commit.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [],
+    "cumulative_prefix_complete": true,
+    "compiler_observed": false,
+    "direction": null,
+    "files": [
+      "0008-fast_commit.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file 0008-fast_commit.c\nHunk #1 FAILED at 184.\nHunk #2 succeeded at 688 (offset 29 lines).\n1 out of 2 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "bindings": [
+      {
+        "path": "fs/ext4/fast_commit.c",
+        "artifact": "0008-fast_commit.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": false,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/source-overlay.json"
+  },
+  {
+    "order": 19,
+    "commit": "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+    "subject": "ext4: Convert write_mmp_block_thawed() to bh_submit()",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/mmp.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0015-mmp.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0015-mmp.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0015-mmp.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/mmp.c",
+        "artifact": "0015-mmp.c",
+        "original": "/workspaces/store/trees/edit-loop-native/kernel/fs/ext4/mmp.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": false,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/source-overlay.json"
+  },
+  {
+    "order": 20,
+    "commit": "aa17449d60c7f088d4ffb77044d88c4692fc76bb",
+    "subject": "ext4: Convert ext4_commit_super() to bh_submit()",
+    "classification": "new_runtime_candidate",
+    "changed_paths": [
+      "fs/ext4/super.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "direction": "forward",
+    "files": [
+      "0018-super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file 0018-super.c\nHunk #1 succeeded at 6325 (offset 9 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file 0018-super.c\nHunk #1 succeeded at 6325 (offset 9 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "bindings": [
+      {
+        "path": "fs/ext4/super.c",
+        "artifact": "0018-super.c",
+        "original": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0018-super.c",
+        "change_kind": "modified"
+      }
+    ],
+    "candidate_is_complete_prefix": false,
+    "reason": "Exact zero-fuzz retained-patch context result; not a compiler or safety verdict.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+      "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/source-overlay.json"
+  },
+  {
+    "order": 21,
+    "commit": "4e3a55f44b42c2aabd4c1cc3bdb6a01a7107121d",
+    "subject": "ext4: remove mention of PageWriteback",
+    "classification": "test_or_comment",
+    "changed_paths": [
+      "fs/ext4/page-io.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "status": "non_runtime_record",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+      "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-21/source-overlay.json"
+  },
+  {
+    "order": 22,
+    "commit": "8e1c43af7cf5091d99db38b7c8129e394d7f45b5",
+    "subject": "ext4: fix ERR_PTR(0) in ext4_mkdir()",
+    "classification": "already_in_baseline",
+    "changed_paths": [
+      "fs/ext4/namei.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "status": "baseline_preserved",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+      "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-22/source-overlay.json"
+  },
+  {
+    "order": 23,
+    "commit": "ad09aa45965d3fafaf9963bc78109b73c0f9ac8d",
+    "subject": "ext4: fix kernel BUG in ext4_write_inline_data_end",
+    "classification": "already_in_baseline",
+    "changed_paths": [
+      "fs/ext4/inode.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "status": "baseline_preserved",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+      "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-23/source-overlay.json"
+  },
+  {
+    "order": 24,
+    "commit": "c143957520c6c9b5cd72e0de8b52b814f0c576fe",
+    "subject": "ext4: validate donor file superblock early in EXT4_IOC_MOVE_EXT",
+    "classification": "already_in_baseline",
+    "changed_paths": [
+      "fs/ext4/ioctl.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "status": "baseline_preserved",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+      "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-24/source-overlay.json"
+  },
+  {
+    "order": 25,
+    "commit": "86c51f0f23136ea5ef5541f607287e07150cd23f",
+    "subject": "virtio_net: do not allow tunnel csum offload for non GSO packets",
+    "classification": "already_in_baseline",
+    "changed_paths": [
+      "drivers/net/virtio_net.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "status": "baseline_preserved",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+      "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-25/source-overlay.json"
+  },
+  {
+    "order": 26,
+    "commit": "9e5ad06ea826322ce8c58b4a68442a96f600c3c4",
+    "subject": "virtio-net: fix len check in receive_big()",
+    "classification": "already_in_baseline",
+    "changed_paths": [
+      "drivers/net/virtio_net.c"
+    ],
+    "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "image_kernel": "c6426300d8",
+    "prior_unresolved_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "cumulative_prefix_complete": false,
+    "compiler_observed": false,
+    "status": "baseline_preserved",
+    "reason": "Keep baseline fixes; no new runtime behavior is claimed for a backport/test/comment row.",
+    "applied_runtime_stages": [
+      "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "786a9941c727d5cebdc40557bb28117c9d0c21ad",
+      "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+    ],
+    "unresolved_runtime_stages": [
+      "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+    ],
+    "source_inputs": {
+      "arch/powerpc/platforms/cell/spufs/file.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0000-file.c",
+      "fs/btrfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0002-inode.c",
+      "fs/ceph/mds_client.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0003-mds_client.c",
+      "fs/ext4/ialloc.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0011-ialloc.c",
+      "fs/hpfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0019-inode.c",
+      "fs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0020-inode.c",
+      "fs/nfs/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0021-inode.c",
+      "fs/smb/client/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0022-inode.c",
+      "fs/ubifs/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0023-super.c",
+      "fs/xfs/xfs_inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0024-xfs_inode.c",
+      "fs/xfs/xfs_trace.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0025-xfs_trace.h",
+      "include/linux/fs.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0026-fs.h",
+      "include/trace/events/filelock.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0028-filelock.h",
+      "security/landlock/fs.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/projection/new/0029-fs.c",
+      "fs/ext4/extents.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0007-extents.c",
+      "fs/ext4/namei.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/projection/new/0016-namei.c",
+      "fs/ext4/super.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/projection/new/0018-super.c",
+      "fs/ext4/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/projection/new/0005-ext4.h",
+      "fs/ext4/fast_commit.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "fs/ext4/inode.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/projection/new/0012-inode.c",
+      "include/trace/events/ext4.h": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0027-ext4.h",
+      "fs/ext4/hash.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+      "fs/ext4/mmp.c": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/projection/new/0015-mmp.c"
+    },
+    "overlay": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-26/source-overlay.json"
+  }
+]

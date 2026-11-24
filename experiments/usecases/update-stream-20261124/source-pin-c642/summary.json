@@ -1,0 +1,21 @@
+{
+  "stages": 26,
+  "runtime_stages": 14,
+  "projected_runtime_stages": 13,
+  "complete_prefix_candidates": 11,
+  "unresolved_runtime_stages": [
+    "cf3c71eed0b7c089f96905fdfe3cec994737f24f"
+  ],
+  "source_head": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "image_kernel": "c6426300d8",
+  "sources": "flat changed-file proposal inputs; original tree untouched",
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "component_frontends": 0,
+  "guest": 0,
+  "output": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+  "research_questions": [
+    "RQ2"
+  ]
+}

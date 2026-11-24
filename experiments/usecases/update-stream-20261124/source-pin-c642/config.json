@@ -31,5 +31,8 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124"
   ],
-  "priority": "case3 timed alone, stock Linux, quiet-host real applications, retirement repetitions, W1, then stream production; only requested source projection is redone now"
+  "priority": "case3 timed alone, stock Linux, quiet-host real applications, retirement repetitions, W1, then stream production; only requested source projection is redone now",
+  "projection_job": 1389,
+  "projection_returncode": 0,
+  "dry_run_returncode": 0
 }
