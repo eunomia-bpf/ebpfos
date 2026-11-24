@@ -330,6 +330,7 @@ def loader_capture_files(tree, package, output, scope='global'):
     binary=tree/'build/tools/bpf/bpftool/bpftool'
     files={'usr/local/bin/bpftool':binary}
     files.update(runtime_dependencies(files,()))
+    if package is None:return files
     for name in ('files.json','entries.json','catalog.json','catalog.json.gz'):
         path=package/name
         if path.exists():files['switch/'+name]=path
@@ -352,7 +353,7 @@ def loader_capture_command(label, image, run, moment, transaction, sequence='', 
         setup=tracefs_mount()
     return (setup+'/usr/bin/python3.12 /measure-observations.py --guest-loader-capture --moment '+moment+
             ' --output '+shlex.quote(root)+('/"'+sequence+'"' if sequence else '')+
-            ' --transaction '+transaction+options+'\n')
+            (' --transaction '+transaction if transaction else '')+options+'\n')
 
 
 def application_files(directory, apps, database, *, postgres_tools=()):

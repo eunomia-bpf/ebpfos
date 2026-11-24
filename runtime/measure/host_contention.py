@@ -76,21 +76,28 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         # Diagnostic tracing uses the frozen kernel's existing kprobe events.
         # Stream to the console so a later panic cannot erase the only copy.
         trace=Path('/sys/kernel/tracing')
-        probes=[('entry_release','entry_release_work','work=$arg1:x64'),
-                ('entry_free','entry_free','set=$arg1:x64'),
-                ('code_put','bpf_entry_code_put','set=$arg1:x64'),
+        probes=[('entry_release','entry_release_work','argument=%di:x64'),
+                ('entry_free','entry_free','argument=%di:x64'),
+                ('code_put','bpf_entry_code_put','argument=%di:x64'),
                 ('prog_free','bpf_prog_free',
-                 f'prog=$arg1:x64 function=+{release_trace_offset}($arg1):x64'),
+                 f'argument=%di:x64 function_candidate=+{release_trace_offset}(%di):x64'),
                 ('jit_free','bpf_jit_free',
-                 f'prog=$arg1:x64 function=+{release_trace_offset}($arg1):x64')]
+                 f'argument=%di:x64 function_candidate=+{release_trace_offset}(%di):x64')]
         observations=[]
-        for event,symbol,arguments in probes:
+        # A location-only control separates address registration from fetch
+        # argument parsing. Both are observations, never admission conditions.
+        definitions=[(event+'_control',symbol,'') for event,symbol,_ in probes]+probes
+        for event,symbol,arguments in definitions:
             definition=f'p:usecase_release/{event} {symbol} {arguments}\n'
             try:
                 with (trace/'kprobe_events').open('a') as stream:stream.write(definition)
                 (trace/'events/usecase_release'/event/'enable').write_text('1\n')
                 observations.append(dict(definition=definition,error=None))
-            except OSError as error:observations.append(dict(definition=definition,error=str(error)))
+            except OSError as error:
+                observation=dict(definition=definition,error=str(error))
+                try:observation['trace_error_log']=(trace/'error_log').read_text()
+                except OSError as diagnostic:observation['trace_error_log_error']=str(diagnostic)
+                observations.append(observation)
         try:
             (trace/'tracing_on').write_text('1\n')
             with Path('/dev/console').open('wb',buffering=0) as console:

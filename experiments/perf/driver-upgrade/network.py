@@ -675,8 +675,15 @@ done
             setup+'echo CS2_NETWORK_READY > /dev/console\n'+publication)
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
     else:
+        diagnostic=''
+        if getattr(a,'capture_loader',False):
+            from experiments.perf.attribution.applications import loader_capture_command
+            diagnostic=loader_capture_command('baseline',a.image,a.run,'live',None,
+                release_trace_offset=getattr(a,'capture_release_trace_offset',None))
+            script=script.replace('snapshot after\n',loader_capture_command(
+                'baseline',a.image,a.run,'rollback',None)+'snapshot after\n')
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
-                              '$bb touch /output/upgrade-done\necho CS2_NETWORK_READY > /dev/console')
+                              diagnostic+'$bb touch /output/upgrade-done\necho CS2_NETWORK_READY > /dev/console')
     return observed_launch(script)
 
 
@@ -893,10 +900,10 @@ def main():
         for prefix,package in (('switch',a.package),('peer-switch',a.peer_package)):
             if package:
                 files.update({prefix+'/'+name:Path(source) for name,source in json.loads((package/'files.json').read_text()).items()})
-        if getattr(a,'capture_loader',False):
-            from experiments.perf.attribution.applications import loader_capture_files
-            files.update(loader_capture_files(a.tree,a.package,out,
-                '/sys/fs/cgroup/nginx-selected' if a.scope_pair else 'global'))
+    if getattr(a,'capture_loader',False):
+        from experiments.perf.attribution.applications import loader_capture_files
+        files.update(loader_capture_files(a.tree,a.package,out,
+            '/sys/fs/cgroup/nginx-selected' if a.scope_pair else 'global'))
     if a.map_create_package:
         from importlib import import_module
         case=import_module('experiments.usecases.uc1-specialized.application_cases')
