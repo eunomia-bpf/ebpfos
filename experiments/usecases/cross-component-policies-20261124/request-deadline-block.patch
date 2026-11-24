@@ -273,3 +273,45 @@ diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
  	blk_mq_dispatch_rq_list(hctx, &rq_list, true);
  	return 0;
  }
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -841,6 +841,8 @@
+ 	/* Per task flags (PF_*), defined further below: */
+ 	unsigned int			flags;
+ 	unsigned int			ptrace;
++	u64				application_request_deadline_ns;
++	u64				application_request_id;
+ 
+ #ifdef CONFIG_MEM_ALLOC_PROFILING
+ 	struct alloc_tag		*alloc_tag;
+diff --git a/kernel/fork.c b/kernel/fork.c
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -925,6 +925,10 @@
+ 	if (err)
+ 		goto free_tsk;
+ 
++	/* A new task does not inherit the parent's active application lease. */
++	tsk->application_request_deadline_ns = 0;
++	tsk->application_request_id = 0;
++
+ 	err = alloc_thread_stack_node(tsk, node);
+ 	if (err)
+ 		goto free_tsk;
+diff --git a/block/blk-core.c b/block/blk-core.c
+--- a/block/blk-core.c
++++ b/block/blk-core.c
+@@ -915,6 +915,12 @@
+  */
+ void submit_bio(struct bio *bio)
+ {
++	/* Keep an already attributed bio's owner across worker handoffs. */
++	if (!bio->bi_request_deadline_ns) {
++		bio->bi_request_deadline_ns = current->application_request_deadline_ns;
++		bio->bi_request_id = current->application_request_id;
++	}
++
+ 	if (bio_op(bio) == REQ_OP_READ) {
+ 		task_io_account_read(bio->bi_iter.bi_size);
+ 		count_vm_events(PGPGIN, bio_sectors(bio));

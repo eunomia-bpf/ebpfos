@@ -3,7 +3,8 @@
     "patch": "request-deadline-block.patch",
     "headers": [
       "include/linux/blk_types.h",
-      "include/linux/blk-mq.h"
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h"
     ],
     "units": {
       "block/bio.c": [
@@ -39,6 +40,13 @@
         "sched_rq_cmp",
         "__blk_mq_do_dispatch_sched",
         "blk_mq_sched_dispatch_requests"
+      ],
+      "kernel/fork.c": [
+        "dup_task_struct",
+        "copy_process"
+      ],
+      "block/blk-core.c": [
+        "submit_bio"
       ]
     }
   },

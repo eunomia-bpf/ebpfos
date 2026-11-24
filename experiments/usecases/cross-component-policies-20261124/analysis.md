@@ -269,3 +269,31 @@ remain unchanged; it is therefore a partial source policy rather than a
 complete block deadline scheduler. Unlike the previous elevator-only batch,
 this source path is configured in the frozen image, but compilation is not
 a runtime execution witness and markers still need their explicit origin.
+
+The inspected existing rule ABI (include/uapi/linux/bpf_kernel_rule.h) carries
+scalar task/cgroup/object/binding/epoch selection identities, not an
+application request ID or deadline. The HTTP request experiment's lease is
+a controller-held worker/cgroup choice across one request. Its client serial
+number is an observation, not metadata delivered to the kernel. A rule
+generation or a recvmsg invocation therefore cannot supply W2 request identity.
+
+The next source input prepares that missing value boundary without inventing
+an origin: task_struct gains application_request_deadline_ns and
+application_request_id, separate from scheduler deadline fields. The fork
+path clears both after the architecture task copy so a new worker does not
+inherit an active application lease. submit_bio copies those explicit values
+only when a bio is not already attributed; a bio carrying another origin
+keeps it across resubmission/worker handoff. Existing accounting, ioprio and
+submission calls remain in order. No packet/PID/timestamp-derived request
+identity, setter ABI, state registry, lock, reference or callback is added.
+
+These are uninstalled added-field component inputs. Current/initial tasks,
+new-task side storage and all type users need the existing layout population
+protocol before publication; a native task copy does not copy side fields.
+The explicit application lease producer must set/clear both values at a
+genuine no-operation boundary before any task-to-bio use. It is not present
+in the frozen request-rule ABI, so no executable receive-to-bio origin is
+claimed. Background writeback and other async submitters still need the
+original request's object marker rather than their current worker's identity.
+The two changed TUs and earlier changed scheduler TU can be compiled as
+source diagnostics after the current task-time pair.
