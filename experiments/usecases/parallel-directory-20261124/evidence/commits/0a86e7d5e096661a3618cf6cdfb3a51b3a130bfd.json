@@ -1,0 +1,101 @@
+{
+  "sha": "0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd",
+  "node_id": "C_kwDOADyTstoAKDBhODZlN2Q1ZTA5NjY2MWEzNjE4Y2Y2Y2RmYjNhNTFiM2ExMzBiZmQ",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-06-25T00:54:25Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "fuse: Use d_alloc_trylock() in fuse_direntplus_link()\n\nfuse uses the results of readdir to prime the dcache.  Using\nd_alloc_parallel() can block if there is a concurrent lookup.  Blocking\nin that case is pointless as the lookup will add info to the dcache and\nthere is no value in the readdir waiting to see if it should add the\ninfo too.\n\nAlso this call to d_alloc_parallel() is made while the parent\ndirectory is locked.  A proposed change to locking will lock the parent\nlater, after d_alloc_parallel().  This means it won't be safe to wait in\nd_alloc_parallel() while holding the directory lock.\n\nSo change to use d_alloc_trylock(), which doesn't require full_name_hash\nand d_lookup to be called first.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "52092bd3ec47179395d5d54f7dba84d4d365b99b",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/52092bd3ec47179395d5d54f7dba84d4d365b99b"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd",
+  "html_url": "https://github.com/neilbrown/linux/commit/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "84a6496843158a83b7b224a14755c939c0e35e80",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/84a6496843158a83b7b224a14755c939c0e35e80",
+      "html_url": "https://github.com/neilbrown/linux/commit/84a6496843158a83b7b224a14755c939c0e35e80"
+    }
+  ],
+  "stats": {
+    "total": 14,
+    "additions": 8,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "709630e7b79c4f9b67e767b0d480b9e2a8b95a85",
+      "filename": "fs/fuse/readdir.c",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 6,
+      "changes": 14,
+      "blob_url": "https://github.com/neilbrown/linux/blob/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd/fs%2Ffuse%2Freaddir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd/fs%2Ffuse%2Freaddir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Ffuse%2Freaddir.c?ref=0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd",
+      "patch": "@@ -11,6 +11,7 @@\n #include <linux/pagemap.h>\n #include <linux/highmem.h>\n #include <linux/vmalloc.h>\n+#include <linux/namei.h>\n \n static bool fuse_use_readdirplus(struct inode *dir, struct dir_context *ctx)\n {\n@@ -195,14 +196,15 @@ static int fuse_direntplus_link(struct file *file,\n \tfc = get_fuse_conn(dir);\n \tepoch = atomic_read(&fc->epoch);\n \n-\tname.hash = full_name_hash(parent, name.name, name.len);\n-\tdentry = d_lookup(parent, &name);\n-\tif (!dentry) {\n retry:\n-\t\tdentry = d_alloc_parallel(parent, &name);\n-\t\tif (IS_ERR(dentry))\n-\t\t\treturn PTR_ERR(dentry);\n+\tdentry = d_alloc_trylock(parent, &name);\n+\tif (IS_ERR(dentry)) {\n+\t\tif (PTR_ERR(dentry) == -EWOULDBLOCK)\n+\t\t\t/* harmless */\n+\t\t\treturn 0;\n+\t\treturn PTR_ERR(dentry);\n \t}\n+\n \tif (!d_in_lookup(dentry)) {\n \t\tstruct fuse_inode *fi;\n \t\tinode = d_inode(dentry);"
+    }
+  ]
+}

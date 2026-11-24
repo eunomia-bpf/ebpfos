@@ -1,0 +1,101 @@
+{
+  "sha": "438da09fbdac598882797feaa76b39e5a5244068",
+  "node_id": "C_kwDOADyTstoAKDQzOGRhMDlmYmRhYzU5ODg4Mjc5N2ZlYWE3NmIzOWU1YTUyNDQwNjg",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-27T04:44:35Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:36Z"
+    },
+    "message": "VFS: Don't take rename_lock when renaming within a directory.\n\nWhen a dentry is renamed within the one directory there is no need to\ntake rename_lock and no need to make any change to the d_sib linkage.\nIt is sufficient to swap the names and rehash.\n\nThere is also no need to lock the parent.\n\nWith this change rename_lock is *only* responsible for stablising all\n->d_parent linkage.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "8e6da0046b4d838cc701e96d55394bb8aee07f63",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/8e6da0046b4d838cc701e96d55394bb8aee07f63"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/438da09fbdac598882797feaa76b39e5a5244068",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/438da09fbdac598882797feaa76b39e5a5244068",
+  "html_url": "https://github.com/neilbrown/linux/commit/438da09fbdac598882797feaa76b39e5a5244068",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/438da09fbdac598882797feaa76b39e5a5244068/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "41bf0d816426a81d0b54ebd7b739d65996f1365e",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/41bf0d816426a81d0b54ebd7b739d65996f1365e",
+      "html_url": "https://github.com/neilbrown/linux/commit/41bf0d816426a81d0b54ebd7b739d65996f1365e"
+    }
+  ],
+  "stats": {
+    "total": 112,
+    "additions": 93,
+    "deletions": 19
+  },
+  "files": [
+    {
+      "sha": "bf88f029cc601e9859aa63352cf7b35e211d966b",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 93,
+      "deletions": 19,
+      "changes": 112,
+      "blob_url": "https://github.com/neilbrown/linux/blob/438da09fbdac598882797feaa76b39e5a5244068/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/438da09fbdac598882797feaa76b39e5a5244068/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=438da09fbdac598882797feaa76b39e5a5244068",
+      "patch": "@@ -3144,20 +3144,16 @@ static void __d_move(struct dentry *dentry, struct dentry *target,\n \t} else {\n \t\ttarget->d_parent = old_parent;\n \t\tswap_names(dentry, target);\n-\t\tif (target->d_parent != dentry->d_parent) {\n-\t\t\tif (!hlist_unhashed(&target->d_sib))\n-\t\t\t\t__hlist_del(&target->d_sib);\n-\t\t\thlist_add_head(&target->d_sib,\n-\t\t\t\t       &target->d_parent->d_children);\n-\t\t}\n+\t\tif (!hlist_unhashed(&target->d_sib))\n+\t\t\t__hlist_del(&target->d_sib);\n+\t\thlist_add_head(&target->d_sib,\n+\t\t\t       &target->d_parent->d_children);\n \t\t__d_rehash(target);\n \t\tfsnotify_update_flags(target);\n \t}\n-\tif (dentry->d_parent != old_parent) {\n-\t\tif (!hlist_unhashed(&dentry->d_sib))\n-\t\t\t__hlist_del(&dentry->d_sib);\n-\t\thlist_add_head(&dentry->d_sib, &dentry->d_parent->d_children);\n-\t}\n+\tif (!hlist_unhashed(&dentry->d_sib))\n+\t\t__hlist_del(&dentry->d_sib);\n+\thlist_add_head(&dentry->d_sib, &dentry->d_parent->d_children);\n \n \t/*\n \t * Adjust parent refcounts if either d_children ended up empty.\n@@ -3188,6 +3184,78 @@ static void __d_move(struct dentry *dentry, struct dentry *target,\n \tspin_unlock(&dentry->d_lock);\n }\n \n+/*\n+ * __d_move - move a dentry without changing parent\n+ * @dentry: entry to move\n+ * @target: new dentry\n+ * @exchange: exchange the two dentries\n+ *\n+ * Update the dcache to reflect the move of a file name. Negative dcache\n+ * entries should not be moved in this way. Caller must hold the\n+ * i_rwsem of the parent directory (exclusively).\n+ */\n+static void __d_move_sibs(struct dentry *dentry, struct dentry *target,\n+\t\t\t  bool exchange)\n+{\n+\tstruct inode *dir = NULL;\n+\tunsigned n;\n+\n+\tWARN_ON(!dentry->d_inode);\n+\tif (WARN_ON(dentry == target))\n+\t\treturn;\n+\tif (WARN_ON(dentry->d_parent != target->d_parent))\n+\t\treturn;\n+\tif (WARN_ON(hlist_unhashed(&dentry->d_sib) ||\n+\t\t    hlist_unhashed(&target->d_sib)))\n+\t\treturn;\n+\n+\t/* This cannot deadlock as both dentries are locked\n+\t * by start_renaming() or similar so no other thread\n+\t * can try this on the same dentries in the reverse order.\n+\t */\n+\tspin_lock_nested(&dentry->d_lock, 2);\n+\tspin_lock_nested(&target->d_lock, 3);\n+\n+\tif (unlikely(d_in_lookup(target))) {\n+\t\tdir = target->d_parent->d_inode;\n+\t\tn = start_dir_add(dir);\n+\t\t__d_lookup_unhash(target);\n+\t}\n+\n+\twrite_seqcount_begin(&dentry->d_seq);\n+\twrite_seqcount_begin_nested(&target->d_seq, DENTRY_D_LOCK_NESTED);\n+\n+\t/* unhash both */\n+\tif (!d_unhashed(dentry))\n+\t\t___d_drop(dentry);\n+\tif (!d_unhashed(target))\n+\t\t___d_drop(target);\n+\n+\t/* ... and switch them in the tree */\n+\n+\tif (!exchange) {\n+\t\tcopy_name(dentry, target);\n+\t\ttarget->d_hash.pprev = NULL;\n+\t} else {\n+\t\tswap_names(dentry, target);\n+\t\t__d_rehash(target);\n+\t}\n+\n+\t__d_rehash(dentry);\n+\tfscrypt_handle_d_move(dentry);\n+\n+\twrite_seqcount_end(&target->d_seq);\n+\twrite_seqcount_end(&dentry->d_seq);\n+\n+\tif (dir) {\n+\t\tend_dir_add(dir, n);\n+\t\t__d_wake_in_lookup_waiters(target);\n+\t}\n+\n+\tspin_unlock(&target->d_lock);\n+\tspin_unlock(&dentry->d_lock);\n+}\n+\n /*\n  * d_move - move a dentry\n  * @dentry: entry to move\n@@ -3199,9 +3267,13 @@ static void __d_move(struct dentry *dentry, struct dentry *target,\n  */\n void d_move(struct dentry *dentry, struct dentry *target)\n {\n-\twrite_seqlock(&rename_lock);\n-\t__d_move(dentry, target, false);\n-\twrite_sequnlock(&rename_lock);\n+\tif (dentry->d_parent == target->d_parent)\n+\t\t__d_move_sibs(dentry, target, false);\n+\telse {\n+\t\twrite_seqlock(&rename_lock);\n+\t\t__d_move(dentry, target, false);\n+\t\twrite_sequnlock(&rename_lock);\n+\t}\n }\n EXPORT_SYMBOL(d_move);\n \n@@ -3212,16 +3284,18 @@ EXPORT_SYMBOL(d_move);\n  */\n void d_exchange(struct dentry *dentry1, struct dentry *dentry2)\n {\n-\twrite_seqlock(&rename_lock);\n-\n \tWARN_ON(!dentry1->d_inode);\n \tWARN_ON(!dentry2->d_inode);\n \tWARN_ON(IS_ROOT(dentry1));\n \tWARN_ON(IS_ROOT(dentry2));\n \n-\t__d_move(dentry1, dentry2, true);\n-\n-\twrite_sequnlock(&rename_lock);\n+\tif (dentry1->d_parent == dentry2->d_parent)\n+\t\t__d_move_sibs(dentry1, dentry2, true);\n+\telse {\n+\t\twrite_seqlock(&rename_lock);\n+\t\t__d_move(dentry1, dentry2, true);\n+\t\twrite_sequnlock(&rename_lock);\n+\t}\n }\n EXPORT_SYMBOL(d_exchange);\n "
+    }
+  ]
+}

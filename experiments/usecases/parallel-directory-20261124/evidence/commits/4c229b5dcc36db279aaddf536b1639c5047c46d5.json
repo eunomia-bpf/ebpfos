@@ -1,0 +1,101 @@
+{
+  "sha": "4c229b5dcc36db279aaddf536b1639c5047c46d5",
+  "node_id": "C_kwDOADyTstoAKDRjMjI5YjVkY2MzNmRiMjc5YWFkZGY1MzZiMTYzOWM1MDQ3YzQ2ZDU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-11T03:58:10Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:22Z"
+    },
+    "message": "coda: don't take rcu_read_lock() in coda_flag_children()\n\nAs described in Documentation/RCU/whatisRCU.rst sections on\nrcu_read_lock() and rcu_read_unlock(), spinlocks prevent the RCU grace\nperiod from ending so there is no need to call rcu_read_lock/unlock\ninside a spinlock protected section of code.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "85f6b37480f0f38c9b2f0b2a592b956ca3c01149",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/85f6b37480f0f38c9b2f0b2a592b956ca3c01149"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/4c229b5dcc36db279aaddf536b1639c5047c46d5",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/4c229b5dcc36db279aaddf536b1639c5047c46d5",
+  "html_url": "https://github.com/neilbrown/linux/commit/4c229b5dcc36db279aaddf536b1639c5047c46d5",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/4c229b5dcc36db279aaddf536b1639c5047c46d5/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "b1d5784bea31a7f4cffb0624082bf8c4796c3dbb",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/b1d5784bea31a7f4cffb0624082bf8c4796c3dbb",
+      "html_url": "https://github.com/neilbrown/linux/commit/b1d5784bea31a7f4cffb0624082bf8c4796c3dbb"
+    }
+  ],
+  "stats": {
+    "total": 2,
+    "additions": 0,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "970f0022ec528a2bc15687ede18776475721642b",
+      "filename": "fs/coda/cache.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/4c229b5dcc36db279aaddf536b1639c5047c46d5/fs%2Fcoda%2Fcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/4c229b5dcc36db279aaddf536b1639c5047c46d5/fs%2Fcoda%2Fcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fcoda%2Fcache.c?ref=4c229b5dcc36db279aaddf536b1639c5047c46d5",
+      "patch": "@@ -93,14 +93,12 @@ static void coda_flag_children(struct dentry *parent, int flag)\n \tstruct dentry *de;\n \n \tspin_lock(&parent->d_lock);\n-\trcu_read_lock();\n \thlist_for_each_entry(de, &parent->d_children, d_sib) {\n \t\tstruct inode *inode = d_inode_rcu(de);\n \t\t/* don't know what to do with negative dentries */\n \t\tif (inode)\n \t\t\tcoda_flag_inode(inode, flag);\n \t}\n-\trcu_read_unlock();\n \tspin_unlock(&parent->d_lock);\n }\n "
+    }
+  ]
+}

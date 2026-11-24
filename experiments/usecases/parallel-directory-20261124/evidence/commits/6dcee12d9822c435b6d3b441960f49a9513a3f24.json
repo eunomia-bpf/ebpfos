@@ -1,0 +1,125 @@
+{
+  "sha": "6dcee12d9822c435b6d3b441960f49a9513a3f24",
+  "node_id": "C_kwDOADyTstoAKDZkY2VlMTJkOTgyMmM0MzViNmQzYjQ0MTk2MGY0OWE5NTEzYTNmMjQ",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T00:15:12Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:27Z"
+    },
+    "message": "vfs: unify d_time and d_fsdata, and add d_version\n\nNo filesystem uses both d_time and d_fsdata.\nAny filesystem that has d_fsdata can store a d_time in there if it needs\none. So we don't need both at the same time.\n\nAlso, some filesystems really want a 64-bit d_time even on 32-bit hosts.\n\nSo create a union combining d_fsdata, d_time and a new 64bit d_version.\n\nOn 32 hosts this won't change the size of dentry.\nOn 64 bit it will make it 8 bytes smaller.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "a0b2cf6595d36b04bdef1341346e607d777db136",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/a0b2cf6595d36b04bdef1341346e607d777db136"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/6dcee12d9822c435b6d3b441960f49a9513a3f24",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/6dcee12d9822c435b6d3b441960f49a9513a3f24",
+  "html_url": "https://github.com/neilbrown/linux/commit/6dcee12d9822c435b6d3b441960f49a9513a3f24",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/6dcee12d9822c435b6d3b441960f49a9513a3f24/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a2caeab260b250e4726cbc04686f30215066430b",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/a2caeab260b250e4726cbc04686f30215066430b",
+      "html_url": "https://github.com/neilbrown/linux/commit/a2caeab260b250e4726cbc04686f30215066430b"
+    }
+  ],
+  "stats": {
+    "total": 19,
+    "additions": 16,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "8d5f39b5dd4eb422d4606507bacd5cab635ac199",
+      "filename": "Documentation/filesystems/porting.rst",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/6dcee12d9822c435b6d3b441960f49a9513a3f24/Documentation%2Ffilesystems%2Fporting.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/6dcee12d9822c435b6d3b441960f49a9513a3f24/Documentation%2Ffilesystems%2Fporting.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fporting.rst?ref=6dcee12d9822c435b6d3b441960f49a9513a3f24",
+      "patch": "@@ -1462,3 +1462,13 @@ than inode_lock() on the inode.  This both locks the inode and waits for\n any child dentrys which are locked, to be unlocked.  rmdir_unlock() is\n then called after %S_DEAD has been set, or after it has been decided not\n to set it.\n+\n+---\n+\n+**mandatory**\n+\n+d_time and d_fsdata cannot both be used at the same time as they are\n+now in a union.\n+\n+d_version also in the union is always 64bits and might sometimes be\n+more useful than d_time."
+    },
+    {
+      "sha": "7f923ebe84c6d073eb6247c2e1e59ceccd68f961",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/6dcee12d9822c435b6d3b441960f49a9513a3f24/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/6dcee12d9822c435b6d3b441960f49a9513a3f24/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=6dcee12d9822c435b6d3b441960f49a9513a3f24",
+      "patch": "@@ -1705,7 +1705,7 @@ static void __d_init(struct dentry *dentry, struct super_block *sb)\n \tdentry->d_sb = sb;\n \tdentry->d_op = sb->__s_d_op;\n \tdentry->d_flags = sb->s_d_flags;\n-\tdentry->d_fsdata = NULL;\n+\tdentry->d_version = 0; // also d_time and d_fsdata\n \tINIT_HLIST_NULLS_NODE(&dentry->d_hash);\n \tINIT_LIST_HEAD(&dentry->d_lru);\n \tINIT_HLIST_HEAD(&dentry->d_children);"
+    },
+    {
+      "sha": "9f1e3507c04261ec7439d4228ad9af02d90da269",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/6dcee12d9822c435b6d3b441960f49a9513a3f24/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/6dcee12d9822c435b6d3b441960f49a9513a3f24/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=6dcee12d9822c435b6d3b441960f49a9513a3f24",
+      "patch": "@@ -109,8 +109,11 @@ struct dentry {\n \t/* Ref lookup also touches following */\n \tconst struct dentry_operations *d_op;\n \tstruct super_block *d_sb;\t/* The root of the dentry tree */\n-\tunsigned long d_time;\t\t/* used by d_revalidate */\n-\tvoid *d_fsdata;\t\t\t/* fs-specific data */\n+\tunion {\n+\t\tunsigned long d_time;\t\t/* used by d_revalidate */\n+\t\tu64 d_version;\t\t\t/* like d_time but more precise */\n+\t\tvoid *d_fsdata;\t\t\t/* fs-specific data */\n+\t};\n \t/* --- cacheline 2 boundary (128 bytes) --- */\n \tstruct lockref d_lockref;\t/* per-dentry lock and refcount\n \t\t\t\t\t * keep separate from RCU lookup area if"
+    }
+  ]
+}

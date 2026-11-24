@@ -1,0 +1,101 @@
+{
+  "sha": "5ef1b644ae56f3deec4a0dcf734d183d582702f3",
+  "node_id": "C_kwDOADyTstoAKDVlZjFiNjQ0YWU1NmYzZGVlYzRhMGRjZjczNGQxODNkNTgyNzAyZjM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-15T04:15:05Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:23Z"
+    },
+    "message": "autofs: change get_next_positive_dentry() to NOT accept NULL for start-up\n\nRather than passing NULL to get_next_positive_dentry() to first time\nround, change callers to use a for loop which does the dget() explicitly\nto start the loop.\n\nI think this makes the code clearer.  Looking at\nget_next_positive_dentry() it isn't immediately obvious what that code\nis doing there.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "df5f4f4c79b06c213dc34e32acba91263155997b",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/df5f4f4c79b06c213dc34e32acba91263155997b"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5ef1b644ae56f3deec4a0dcf734d183d582702f3",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/5ef1b644ae56f3deec4a0dcf734d183d582702f3",
+  "html_url": "https://github.com/neilbrown/linux/commit/5ef1b644ae56f3deec4a0dcf734d183d582702f3",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5ef1b644ae56f3deec4a0dcf734d183d582702f3/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "abd698ecb60ce449e8dd5387158b5874cfc389a3",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/abd698ecb60ce449e8dd5387158b5874cfc389a3",
+      "html_url": "https://github.com/neilbrown/linux/commit/abd698ecb60ce449e8dd5387158b5874cfc389a3"
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "additions": 2,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "2a1844ba48c607461aba41ad8d55f19e3aaca4c4",
+      "filename": "fs/autofs/expire.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 6,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5ef1b644ae56f3deec4a0dcf734d183d582702f3/fs%2Fautofs%2Fexpire.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5ef1b644ae56f3deec4a0dcf734d183d582702f3/fs%2Fautofs%2Fexpire.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fautofs%2Fexpire.c?ref=5ef1b644ae56f3deec4a0dcf734d183d582702f3",
+      "patch": "@@ -83,9 +83,6 @@ static struct dentry *get_next_positive_dentry(struct dentry *prev,\n {\n \tstruct dentry *ret = NULL;\n \n-\tif (prev == NULL)\n-\t\treturn dget(root);\n-\n \twhile ((ret = d_scan_positives(prev, ret, 0)) == NULL &&\n \t       prev != root) {\n \t\tret = prev;\n@@ -148,7 +145,7 @@ static int autofs_tree_busy(struct vfsmount *mnt,\n \t\treturn 1;\n \n \tp = NULL;\n-\twhile ((p = get_next_positive_dentry(p, top))) {\n+\tfor (p = dget(top); p; p = get_next_positive_dentry(p, top)) {\n \t\tpr_debug(\"dentry %p %pd\\n\", p, p);\n \n \t\t/*\n@@ -201,8 +198,7 @@ static struct dentry *autofs_check_leaves(struct vfsmount *mnt,\n \n \tpr_debug(\"parent %p %pd\\n\", parent, parent);\n \n-\tp = NULL;\n-\twhile ((p = get_next_positive_dentry(p, parent))) {\n+\tfor (p = dget(parent); p; p = get_next_positive_dentry(p, parent)) {\n \t\tpr_debug(\"dentry %p %pd\\n\", p, p);\n \n \t\tif (d_mountpoint(p)) {"
+    }
+  ]
+}

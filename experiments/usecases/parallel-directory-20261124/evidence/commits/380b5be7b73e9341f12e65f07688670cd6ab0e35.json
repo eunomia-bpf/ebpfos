@@ -1,0 +1,113 @@
+{
+  "sha": "380b5be7b73e9341f12e65f07688670cd6ab0e35",
+  "node_id": "C_kwDOADyTstoAKDM4MGI1YmU3YjczZTkzNDFmMTJlNjVmMDc2ODg2NzBjZDZhYjBlMzU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-02T03:07:19Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:17Z"
+    },
+    "message": "nfs: don't d_drop() before d_splice_alias()\n\nnfs_add_or_obtain() is used, often via nfs_instantiate(), to attach a\nnewly created inode to the appropriate dentry - or to provide an\nalternate dentry.\nIt has to drop the dentry first, which is problematic for proposed\nlocking changes.\n\nAs d_splice_alias() now works with hashed dentries, the d_drop() is no\nlonger needed.\n\nHowever we still d_drop() on error as the status of the name is\nuncertain.\n\n_nfs4_open_and_get_state() is only used for files so we should be able to\nuse d_instantiate().  However as that depends on the server for\ncorrectness, it is safer to stay with the current code pattern and use\nd_splice_alias() there too.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "8540faf91a81abecd027af0508e4cc9b19cddaff",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/8540faf91a81abecd027af0508e4cc9b19cddaff"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/380b5be7b73e9341f12e65f07688670cd6ab0e35",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/380b5be7b73e9341f12e65f07688670cd6ab0e35",
+  "html_url": "https://github.com/neilbrown/linux/commit/380b5be7b73e9341f12e65f07688670cd6ab0e35",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/380b5be7b73e9341f12e65f07688670cd6ab0e35/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "cf6c35ebf3effcb98c5ee8440ad484f341caac90",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/cf6c35ebf3effcb98c5ee8440ad484f341caac90",
+      "html_url": "https://github.com/neilbrown/linux/commit/cf6c35ebf3effcb98c5ee8440ad484f341caac90"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 1,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "ee8a718b9695411f4f87cd61921828f823ac441d",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/380b5be7b73e9341f12e65f07688670cd6ab0e35/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/380b5be7b73e9341f12e65f07688670cd6ab0e35/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=380b5be7b73e9341f12e65f07688670cd6ab0e35",
+      "patch": "@@ -2346,8 +2346,6 @@ nfs_add_or_obtain(struct dentry *dentry, struct nfs_fh *fhandle,\n \tstruct dentry *d;\n \tint error;\n \n-\td_drop(dentry);\n-\n \tif (fhandle->size == 0) {\n \t\terror = NFS_PROTO(dir)->lookup(dir, dentry, &dentry->d_name,\n \t\t\t\t\t       fhandle, fattr);\n@@ -2368,6 +2366,7 @@ nfs_add_or_obtain(struct dentry *dentry, struct nfs_fh *fhandle,\n \tdput(parent);\n \treturn d;\n out_error:\n+\td_drop(dentry);\n \td = ERR_PTR(error);\n \tgoto out;\n }"
+    },
+    {
+      "sha": "8f07f34f899e3eb5e3982e2be091295f2019da10",
+      "filename": "fs/nfs/nfs4proc.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/380b5be7b73e9341f12e65f07688670cd6ab0e35/fs%2Fnfs%2Fnfs4proc.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/380b5be7b73e9341f12e65f07688670cd6ab0e35/fs%2Fnfs%2Fnfs4proc.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fnfs4proc.c?ref=380b5be7b73e9341f12e65f07688670cd6ab0e35",
+      "patch": "@@ -3113,7 +3113,6 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,\n \tnfs_set_verifier(dentry, dir_verifier);\n \tif (d_really_is_negative(dentry)) {\n \t\tstruct dentry *alias;\n-\t\td_drop(dentry);\n \t\talias = d_splice_alias(igrab(state->inode), dentry);\n \t\t/* d_splice_alias() can't fail here - it's a non-directory */\n \t\tif (alias) {"
+    }
+  ]
+}

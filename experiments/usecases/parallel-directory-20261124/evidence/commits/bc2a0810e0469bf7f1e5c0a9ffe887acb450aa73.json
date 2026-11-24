@@ -1,0 +1,173 @@
+{
+  "sha": "bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+  "node_id": "C_kwDOADyTstoAKGJjMmEwODEwZTA0NjliZjdmMWU1YzBhOWZmZTg4N2FjYjQ1MGFhNzM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-24T02:33:37Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:29Z"
+    },
+    "message": "VFS: replace non-VFS d_lookup() calls with try_lookup_noperm()\n\nSeveral d_lookup() calls are immediately preceded by a full_name_hash()\ncall, so are better served by try_lookup_noperm().\n\nThe call in fs/xfs/scrub/dirtree_repair.c doesn't *need* the hash to be\ncalculated again, but is still well served by try_lookup_noperm().\n\nThis removes all non-core uses of d_lookup(), so unexport it.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "fe41cc43b8d6694b8b5edf8e3f56fa307a795bbc",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/fe41cc43b8d6694b8b5edf8e3f56fa307a795bbc"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+  "html_url": "https://github.com/neilbrown/linux/commit/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+      "html_url": "https://github.com/neilbrown/linux/commit/1d8a11ba136a457986a1bd8eb9ee020a078308a6"
+    }
+  ],
+  "stats": {
+    "total": 16,
+    "additions": 7,
+    "deletions": 9
+  },
+  "files": [
+    {
+      "sha": "e6ee7f6c3f4bc357a0ddd7c6c9744fc9fcd101b7",
+      "filename": "fs/ceph/mds_client.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fceph%2Fmds_client.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fceph%2Fmds_client.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Fmds_client.c?ref=bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "patch": "@@ -15,6 +15,7 @@\n #include <linux/ktime.h>\n #include <linux/bitmap.h>\n #include <linux/mnt_idmapping.h>\n+#include <linux/namei.h>\n \n #include \"super.h\"\n #include \"mds_client.h\"\n@@ -6076,8 +6077,7 @@ static void handle_lease(struct ceph_mds_client *mdsc,\n \t\tWARN_ON(1);\n \t\tgoto release;  /* hrm... */\n \t}\n-\tdname.hash = full_name_hash(parent, dname.name, dname.len);\n-\tdentry = d_lookup(parent, &dname);\n+\tdentry = try_lookup_noperm(&dname, parent);\n \tdput(parent);\n \tif (!dentry)\n \t\tgoto release;"
+    },
+    {
+      "sha": "9312ca4b418f80b2d7defa42c2d899bb258e8ddb",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "patch": "@@ -2530,7 +2530,6 @@ struct dentry *d_lookup(const struct dentry *parent, const struct qstr *name)\n \t} while (read_seqretry(&rename_lock, seq));\n \treturn dentry;\n }\n-EXPORT_SYMBOL(d_lookup);\n \n /**\n  * __d_lookup - search for a dentry (racy)"
+    },
+    {
+      "sha": "d138be8745212e709e6c37b668377c0dffe08ef6",
+      "filename": "fs/fuse/dir.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Ffuse%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Ffuse%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Ffuse%2Fdir.c?ref=bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "patch": "@@ -1617,8 +1617,7 @@ int fuse_reverse_inval_entry(struct fuse_conn *fc, u64 parent_nodeid,\n \tif (!dir)\n \t\tgoto unlock;\n \n-\tname->hash = full_name_hash(dir, name->name, name->len);\n-\tentry = d_lookup(dir, name);\n+\tentry = try_lookup_noperm(name, dir);\n \tdput(dir);\n \tif (!entry)\n \t\tgoto unlock;"
+    },
+    {
+      "sha": "e35279304c5c3ca63b54cfc6d34405ae254f43da",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "patch": "@@ -232,6 +232,7 @@ extern void dput_to_list(struct dentry *, struct list_head *);\n extern void shrink_dentry_list(struct list_head *);\n extern void shrink_dcache_for_umount(struct super_block *);\n extern struct dentry *__d_lookup(const struct dentry *, const struct qstr *);\n+extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name, unsigned *seq);\n "
+    },
+    {
+      "sha": "f05d0e6bf81ea223c217c312c849b91bb5032ed0",
+      "filename": "fs/xfs/scrub/dirtree_repair.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fxfs%2Fscrub%2Fdirtree_repair.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fxfs%2Fscrub%2Fdirtree_repair.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fxfs%2Fscrub%2Fdirtree_repair.c?ref=bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "patch": "@@ -3,6 +3,7 @@\n  * Copyright (c) 2023-2024 Oracle.  All Rights Reserved.\n  * Author: Darrick J. Wong <djwong@kernel.org>\n  */\n+#include <linux/namei.h>\n #include \"xfs_platform.h\"\n #include \"xfs_fs.h\"\n #include \"xfs_shared.h\"\n@@ -309,8 +310,7 @@ xrep_dirtree_purge_dentry(\n \t * Try to find the dirent pointing to the child.  If there isn't one,\n \t * we're done.\n \t */\n-\tqname.hash = full_name_hash(parent_dentry, name->name, name->len);\n-\tchild_dentry = d_lookup(parent_dentry, &qname);\n+\tchild_dentry = try_lookup_noperm(&qname, parent_dentry);\n \tif (!child_dentry) {\n \t\terror = 0;\n \t\tgoto out_dput_parent;"
+    },
+    {
+      "sha": "6d8443eec5463b3afb45edcf69fce698d29c6c4b",
+      "filename": "fs/xfs/scrub/orphanage.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fxfs%2Fscrub%2Forphanage.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/fs%2Fxfs%2Fscrub%2Forphanage.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fxfs%2Fscrub%2Forphanage.c?ref=bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "patch": "@@ -490,7 +490,7 @@ xrep_adoption_zap_dcache(\n \t\tASSERT(d_is_negative(d_child));\n \t\td_invalidate(d_child);\n \t\tdput(d_child);\n-\t\td_child = d_lookup(d_orphanage, &qname);\n+\t\td_child = try_lookup_noperm(&qname, d_orphanage);\n \t}\n \n \tdput(d_orphanage);"
+    },
+    {
+      "sha": "5d131f9bd27a52ee90c43e44f67b8796eabc564d",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "patch": "@@ -298,7 +298,6 @@ extern void d_move(struct dentry *, struct dentry *);\n extern void d_exchange(struct dentry *, struct dentry *);\n extern struct dentry *d_ancestor(struct dentry *, struct dentry *);\n \n-extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *d_relookup(const struct dentry *);\n \n static inline unsigned d_count(const struct dentry *dentry)"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "sha": "70420a9e8bf62be1856acfefcf576cc5446f495e",
+  "node_id": "C_kwDOADyTstoAKDcwNDIwYTllOGJmNjJiZTE4NTZhY2ZlZmNmNTc2Y2M1NDQ2ZjQ5NWU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-10-23T21:49:26Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "afs: lookup_atsys to drop and reclaim lock.\n\nIf afs is asked to lookup a name ending with @sys, it needs to look up\na different name for which it make need to allocate a dentry with\nd_alloc_parallel().\nThis is done while the parent lock is held which will be a problem in\na future patch where the ordering of the parent lock and\nd_alloc_parallel() locking is reversed.\n\nThere is no actual need to hold the lock during this nested lookup, so\nwith this patch we drop the lock and reclaim it, and use\nlookup_noperm_unlocked().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "f58f7845301264e7fe296832aa99f9c2903f402e",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/f58f7845301264e7fe296832aa99f9c2903f402e"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/70420a9e8bf62be1856acfefcf576cc5446f495e",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/70420a9e8bf62be1856acfefcf576cc5446f495e",
+  "html_url": "https://github.com/neilbrown/linux/commit/70420a9e8bf62be1856acfefcf576cc5446f495e",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/70420a9e8bf62be1856acfefcf576cc5446f495e/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+      "html_url": "https://github.com/neilbrown/linux/commit/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6"
+    }
+  ],
+  "stats": {
+    "total": 22,
+    "additions": 19,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "fe03791a788d9390b5429b27fb6af7d9260c31dd",
+      "filename": "fs/afs/dir.c",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 3,
+      "changes": 22,
+      "blob_url": "https://github.com/neilbrown/linux/blob/70420a9e8bf62be1856acfefcf576cc5446f495e/fs%2Fafs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/70420a9e8bf62be1856acfefcf576cc5446f495e/fs%2Fafs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir.c?ref=70420a9e8bf62be1856acfefcf576cc5446f495e",
+      "patch": "@@ -910,7 +910,8 @@ static struct inode *afs_do_lookup(struct inode *dir, struct dentry *dentry)\n /*\n  * Look up an entry in a directory with @sys substitution.\n  */\n-static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)\n+static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry,\n+\t\t\t\t       unsigned int flags)\n {\n \tstruct afs_sysnames *subs;\n \tstruct afs_net *net = afs_i2net(dir);\n@@ -935,6 +936,15 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)\n \trefcount_inc(&subs->usage);\n \tread_unlock(&net->sysnames_lock);\n \n+\t/*\n+\t * We need the directory to be unlocked so we can perform other lookups.\n+\t * We don't really need the lock any more. The in-lookup status of\n+\t * dentry gives us sufficient exclusion.\n+\t */\n+\tif (flags & LOOKUP_SHARED)\n+\t\tinode_unlock_shared(dir);\n+\telse\n+\t\tinode_unlock(dir);\n \tfor (i = 0; i < subs->nr; i++) {\n \t\tname = subs->subs[i];\n \t\tlen = dentry->d_name.len - 4 + strlen(name);\n@@ -944,7 +954,7 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)\n \t\t}\n \n \t\tstrcpy(p, name);\n-\t\tret = lookup_noperm(&QSTR(buf), dentry->d_parent);\n+\t\tret = lookup_noperm_unlocked(&QSTR(buf), dentry->d_parent);\n \t\tif (IS_ERR(ret) || d_is_positive(ret))\n \t\t\tgoto out_s;\n \t\tdput(ret);\n@@ -955,6 +965,12 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)\n \t */\n \tret = NULL;\n out_s:\n+\t/* Cannot take parent lock while we hold an in-lookup dentry */\n+\td_lookup_done(dentry);\n+\tif (flags & LOOKUP_SHARED)\n+\t\tinode_lock_shared(dir);\n+\telse\n+\t\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \tafs_put_sysnames(subs);\n \tkfree(buf);\n out_p:\n@@ -1000,7 +1016,7 @@ struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,\n \t    dentry->d_name.name[dentry->d_name.len - 3] == 's' &&\n \t    dentry->d_name.name[dentry->d_name.len - 2] == 'y' &&\n \t    dentry->d_name.name[dentry->d_name.len - 1] == 's')\n-\t\treturn afs_lookup_atsys(dir, dentry);\n+\t\treturn afs_lookup_atsys(dir, dentry, flags);\n \n \tafs_stat_v(dvnode, n_lookup);\n \tinode = afs_do_lookup(dir, dentry);"
+    }
+  ]
+}

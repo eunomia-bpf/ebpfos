@@ -1,0 +1,161 @@
+{
+  "sha": "1d9b163fe81b7df36c339bbc434345c07344d591",
+  "node_id": "C_kwDOADyTstoAKDFkOWIxNjNmZTgxYjdkZjM2YzMzOWJiYzQzNDM0NWMwNzM0NGQ1OTE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-06-16T05:09:53Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:25Z"
+    },
+    "message": "Teach d_splice_alias to lock the alias.\n\nIf d_splice_alias() finds and existing alias for a given dir inode, and\nif the dentry it was given is locked, then it now transfers the lock\nfrom the original dentry to the alias that is returned.\n\nThis means that after ->lookup or ->mkdir the resulting alias is still\nlocked.  This means all ops will maintain a lock on the dentry until the\nlock actually completes.\n\nThis is mostly transparent to filesystems except for where they prime\nthe dcache from readdir results.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "b0ee9d0b895d6e4c1c28c377f800ebee19d9fe90",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/b0ee9d0b895d6e4c1c28c377f800ebee19d9fe90"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/1d9b163fe81b7df36c339bbc434345c07344d591",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/1d9b163fe81b7df36c339bbc434345c07344d591",
+  "html_url": "https://github.com/neilbrown/linux/commit/1d9b163fe81b7df36c339bbc434345c07344d591",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/1d9b163fe81b7df36c339bbc434345c07344d591/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "571df50928b44eb2876ad5cc7e872b3dd2349036",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/571df50928b44eb2876ad5cc7e872b3dd2349036",
+      "html_url": "https://github.com/neilbrown/linux/commit/571df50928b44eb2876ad5cc7e872b3dd2349036"
+    }
+  ],
+  "stats": {
+    "total": 81,
+    "additions": 60,
+    "deletions": 21
+  },
+  "files": [
+    {
+      "sha": "eb86f0705e9673b3977015e73744c68ca3052fb5",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 2,
+      "changes": 31,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=1d9b163fe81b7df36c339bbc434345c07344d591",
+      "patch": "@@ -2330,7 +2330,8 @@ struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,\n \t}\n \tres = d_splice_alias(inode, found);\n \tif (res) {\n-\t\tdentry_unlock(found);\n+\t\tif (IS_ERR(res))\n+\t\t\tdentry_unlock(found);\n \t\tdput(found);\n \t\tfound = res;\n \t}\n@@ -3493,6 +3494,10 @@ static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n \tstruct rw_semaphore *m2 = NULL;\n \tint ret = -ESTALE;\n \n+\tif (dentry->d_flags & DCACHE_LOCKED) {\n+\t\tif (!dentry_trylock(alias))\n+\t\t\treturn ret;\n+\t}\n \t/* If alias and dentry share a parent, then no extra locks required */\n \tif (alias->d_parent == dentry->d_parent)\n \t\tgoto out_unalias;\n@@ -3503,7 +3508,7 @@ static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n \t * need to set DCACHE_RENAME_LOCK\n \t */\n \tif (alias->d_flags & DCACHE_RENAME_LOCK)\n-\t\tgoto out_err;\n+\t\tgoto out_unlock;\n \n \tif (!inode_trylock_shared(alias->d_parent->d_inode))\n \t\tgoto out_err;\n@@ -3519,6 +3524,17 @@ static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n out_err:\n \tif (m2)\n \t\tup_read(m2);\n+out_unlock:\n+\tif (dentry->d_flags & DCACHE_LOCKED) {\n+\t\tif (ret)\n+\t\t\t/* On error: Unlock the dentry we locked */\n+\t\t\tdentry_unlock(alias);\n+\t\telse\n+\t\t\t/* On Success: The lock was transferred so unlock\n+\t\t\t * original.\n+\t\t\t */\n+\t\t\tdentry_unlock(dentry);\n+\t}\n \treturn ret;\n }\n \n@@ -3569,7 +3585,15 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,\n \t\t\t\t\tunlink_secondary_root(new);\n \t\t\t\t\tspin_unlock(&new->d_lock);\n \t\t\t\t}\n+\t\t\t\tif (dentry->d_flags & DCACHE_LOCKED)\n+\t\t\t\t\t/* This must succeed because IS_ROOT() dentries\n+\t\t\t\t\t * are never locked - except temporarily\n+\t\t\t\t\t * here while rename_lock is held.\n+\t\t\t\t\t */\n+\t\t\t\t\tdentry_trylock(new);\n \t\t\t\t__d_move(new, dentry, false);\n+\t\t\t\tif (dentry->d_flags & DCACHE_LOCKED)\n+\t\t\t\t\tdentry_unlock(dentry);\n \t\t\t\twrite_sequnlock(&sb->s_rename_lock);\n \t\t\t}\n \t\t\tiput(inode);\n@@ -3603,6 +3627,9 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,\n  * is returned.  This matches the expected return value of ->lookup and\n  * ->mkdir.\n  *\n+ * If a different dentry is returned, any DCACHE_LOCKED on the original\n+ * dentry will have been transferred to the new.\n+ *\n  */\n struct dentry *d_splice_alias(struct inode *inode, struct dentry *dentry)\n {"
+    },
+    {
+      "sha": "740ab21544441ca04361828c970a262fae00d6e2",
+      "filename": "fs/fuse/readdir.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Ffuse%2Freaddir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Ffuse%2Freaddir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Ffuse%2Freaddir.c?ref=1d9b163fe81b7df36c339bbc434345c07344d591",
+      "patch": "@@ -244,8 +244,9 @@ static int fuse_direntplus_link(struct file *file,\n \t\t\tinode = ERR_PTR(-ENOMEM);\n \n \t\talias = d_splice_alias(inode, dentry);\n-\t\tdentry_unlock(dentry);\n \t\tif (alias) {\n+\t\t\tif (IS_ERR(alias))\n+\t\t\t\tdentry_unlock(dentry);\n \t\t\tdput(dentry);\n \t\t\tdentry = alias;\n \t\t}\n@@ -259,6 +260,7 @@ static int fuse_direntplus_link(struct file *file,\n \t\t\t}\n \t\t\treturn PTR_ERR(dentry);\n \t\t}\n+\t\tdentry_unlock(dentry);\n \t}\n \tif (fc->readdirplus_auto)\n \t\tset_bit(FUSE_I_INIT_RDPLUS, &get_fuse_inode(inode)->state);"
+    },
+    {
+      "sha": "a026fb73ba8fae74f67992c4373eb6e275c0b6de",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 3,
+      "changes": 11,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=1d9b163fe81b7df36c339bbc434345c07344d591",
+      "patch": "@@ -1820,7 +1820,8 @@ static struct dentry *lookup_one_qstr(const struct qstr *name,\n \t\told = dir->i_op->lookup(dir, dentry, flags);\n \n \tif (unlikely(old)) {\n-\t\tdentry_unlock(dentry);\n+\t\tif (IS_ERR(old))\n+\t\t\tdentry_unlock(dentry);\n \t\tdput(dentry);\n \t\tdentry = old;\n \t}\n@@ -2015,11 +2016,14 @@ static struct dentry *lookup_slow(const struct qstr *name,\n \t} else {\n \t\told = inode->i_op->lookup(inode, dentry,\n \t\t\t\t\t\t  flags);\n-\t\tdentry_unlock(dentry);\n \t\tif (unlikely(old)) {\n+\t\t\tif (IS_ERR(old))\n+\t\t\t\tdentry_unlock(dentry);\n \t\t\tdput(dentry);\n \t\t\tdentry = old;\n \t\t}\n+\t\tif (!IS_ERR(dentry))\n+\t\t\tdentry_unlock(dentry);\n \t}\n \treturn dentry;\n }\n@@ -4597,15 +4601,16 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t\telse\n \t\t\tres = dir_inode->i_op->lookup(dir_inode, dentry,\n \t\t\t\t\t\t      nd->flags);\n-\t\tdentry_unlock(dentry);\n \t\tif (unlikely(res)) {\n \t\t\tif (IS_ERR(res)) {\n+\t\t\t\tdentry_unlock(dentry);\n \t\t\t\terror = PTR_ERR(res);\n \t\t\t\tgoto out_dput;\n \t\t\t}\n \t\t\tdput(dentry);\n \t\t\tdentry = res;\n \t\t}\n+\t\tdentry_unlock(dentry);\n \t}\n \tif (dentry->d_inode || !(op->open_flag & O_CREAT)) {\n \t\t/*"
+    },
+    {
+      "sha": "84a9e4faf20f59c9cbcf71156c8f650f6801dc0a",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 8,
+      "changes": 18,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=1d9b163fe81b7df36c339bbc434345c07344d591",
+      "patch": "@@ -779,23 +779,22 @@ void nfs_prime_dcache(struct dentry *parent, struct nfs_entry *entry,\n \t\t\tgoto again;\n \t\t}\n \t}\n-\tif (!entry->fh->size) {\n-\t\tdentry_unlock(dentry);\n-\t\tgoto out;\n-\t}\n+\tif (!entry->fh->size)\n+\t\tgoto out_unlock;\n \n \tnfs_set_verifier(dentry, dir_verifier);\n \tinode = nfs_fhget(dentry->d_sb, entry->fh, entry->fattr);\n \talias = d_splice_alias(inode, dentry);\n-\tdentry_unlock(dentry);\n \tif (alias) {\n \t\tif (IS_ERR(alias))\n-\t\t\tgoto out;\n+\t\t\tgoto out_unlock;\n \t\tnfs_set_verifier(alias, dir_verifier);\n \t\tdput(dentry);\n \t\tdentry = alias;\n \t}\n \ttrace_nfs_readdir_lookup(d_inode(parent), dentry, 0);\n+out_unlock:\n+\tdentry_unlock(dentry);\n out:\n \tdput(dentry);\n }\n@@ -2379,8 +2378,11 @@ int nfs_instantiate(struct dentry *dentry, struct nfs_fh *fhandle,\n \tif (IS_ERR(d))\n \t\treturn PTR_ERR(d);\n \n-\t/* Callers don't care */\n-\tdput(d);\n+\t/* Callers don't care about d, as it never exists */\n+\tif (WARN_ON(d!= NULL)) { /* This is never called on directories */\n+\t\tdentry_unlock(d);\n+\t\tdput(d);\n+\t}\n \treturn 0;\n }\n EXPORT_SYMBOL_GPL(nfs_instantiate);"
+    },
+    {
+      "sha": "cb85948a9cdff73cb5eb0bd5f520ba744d26d8ea",
+      "filename": "fs/proc/proc_sysctl.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 5,
+      "changes": 11,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fproc%2Fproc_sysctl.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fproc%2Fproc_sysctl.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fproc%2Fproc_sysctl.c?ref=1d9b163fe81b7df36c339bbc434345c07344d591",
+      "patch": "@@ -695,15 +695,16 @@ static bool proc_sys_fill_cache(struct file *file,\n \t\tinode = proc_sys_make_inode(dir->d_sb, head, table);\n \t\tres = d_splice_alias_ops(inode, child,\n \t\t\t\t\t &proc_sys_dentry_operations);\n-\t\tdentry_unlock(child);\n \t\tif (unlikely(res)) {\n-\t\t\tdput(child);\n-\n-\t\t\tif (IS_ERR(res))\n+\t\t\tif (IS_ERR(res)) {\n+\t\t\t\tdentry_unlock(child);\n+\t\t\t\tdput(child);\n \t\t\t\treturn false;\n-\n+\t\t\t}\n+\t\t\tdput(child);\n \t\t\tchild = res;\n \t\t}\n+\t\tdentry_unlock(child);\n \t}\n \tinode = d_inode(child);\n \tino  = inode->i_ino;"
+    },
+    {
+      "sha": "a994b3ea5dc8caa57c92092cc583a978b97bed5f",
+      "filename": "fs/smb/client/readdir.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fsmb%2Fclient%2Freaddir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d9b163fe81b7df36c339bbc434345c07344d591/fs%2Fsmb%2Fclient%2Freaddir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Freaddir.c?ref=1d9b163fe81b7df36c339bbc434345c07344d591",
+      "patch": "@@ -163,9 +163,11 @@ cifs_prime_dcache(struct dentry *parent, struct qstr *name,\n \t\tif (!inode)\n \t\t\tinode = ERR_PTR(-ENOMEM);\n \t\talias = d_splice_alias(inode, dentry);\n-\t\tdentry_unlock(dentry);\n-\t\tif (alias && !IS_ERR(alias))\n+\t\tif (alias && !IS_ERR(alias)) {\n+\t\t\tdentry_unlock(alias);\n \t\t\tdput(alias);\n+\t\t} else\n+\t\t\tdentry_unlock(dentry);\n \t}\n \tdput(dentry);\n }"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "sha": "5d0fd7c5f6a00415d8e777bb9854f58c529b4869",
+  "node_id": "C_kwDOADyTstoAKDVkMGZkN2M1ZjZhMDA0MTVkOGU3NzdiYjk4NTRmNThjNTI5YjQ4Njk",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-05-04T06:07:05Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:21Z"
+    },
+    "message": "VFS: always allow interrupting shared lock for lookup.\n\nWhile waiting on i_rwsem for calling ->lookup, always abort on fatal\nsignals.\n\nThere is never an value in blocking for name lookup when a fatal signal\nhas been received, so always use inode_lock_shared_killable().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "6ae0be567398a62232ce24067e56676de4120410",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/6ae0be567398a62232ce24067e56676de4120410"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5d0fd7c5f6a00415d8e777bb9854f58c529b4869",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/5d0fd7c5f6a00415d8e777bb9854f58c529b4869",
+  "html_url": "https://github.com/neilbrown/linux/commit/5d0fd7c5f6a00415d8e777bb9854f58c529b4869",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5d0fd7c5f6a00415d8e777bb9854f58c529b4869/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "501fda79591dbb351b427af2128ce5d7c92b4862",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/501fda79591dbb351b427af2128ce5d7c92b4862",
+      "html_url": "https://github.com/neilbrown/linux/commit/501fda79591dbb351b427af2128ce5d7c92b4862"
+    }
+  ],
+  "stats": {
+    "total": 126,
+    "additions": 29,
+    "deletions": 97
+  },
+  "files": [
+    {
+      "sha": "48aef0cb104b724f5f1e17ae642eb122c849e020",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 93,
+      "changes": 121,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5d0fd7c5f6a00415d8e777bb9854f58c529b4869/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5d0fd7c5f6a00415d8e777bb9854f58c529b4869/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=5d0fd7c5f6a00415d8e777bb9854f58c529b4869",
+      "patch": "@@ -1778,18 +1778,6 @@ static struct dentry *lookup_dcache(const struct qstr *name,\n \treturn dentry;\n }\n \n-static inline bool inode_lock_shared_state(struct inode *inode, unsigned int state)\n-{\n-\tif (state == TASK_KILLABLE) {\n-\t\tif (down_read_killable(&inode->i_rwsem) != 0) {\n-\t\t\treturn false;\n-\t\t}\n-\t} else {\n-\t\tinode_lock_shared(inode);\n-\t}\n-\treturn true;\n-}\n-\n /*\n  * If Lookup_EXCL or LOOKUP_RENAME_TARGET is set\n  * d_lookup_done() must be called before the dentry is dput()\n@@ -1800,8 +1788,7 @@ static inline bool inode_lock_shared_state(struct inode *inode, unsigned int sta\n  * file system when carrying out the intent (create or rename).\n  */\n static struct dentry *lookup_one_qstr(const struct qstr *name,\n-\t\t\t\t      struct dentry *base, unsigned int flags,\n-\t\t\t\t      unsigned int state)\n+\t\t\t\t      struct dentry *base, unsigned int flags)\n {\n \tstruct dentry *dentry;\n \tstruct dentry *old;\n@@ -1823,7 +1810,7 @@ static struct dentry *lookup_one_qstr(const struct qstr *name,\n \t\t/* Raced with another thread which did the lookup */\n \t\tgoto found;\n \n-\tif (!inode_lock_shared_state(dir, state)) {\n+\tif (inode_lock_shared_killable(dir)) {\n \t\td_lookup_done(dentry);\n \t\tdput(dentry);\n \t\treturn ERR_PTR(-EINTR);\n@@ -1921,10 +1908,9 @@ static struct dentry *lookup_fast(struct nameidata *nd)\n }\n \n /* Fast lookup failed, do it the slow way */\n-static struct dentry *__lookup_slow(const struct qstr *name,\n-\t\t\t\t    struct dentry *dir,\n-\t\t\t\t    unsigned int flags,\n-\t\t\t\t    unsigned int state)\n+static struct dentry *lookup_slow(const struct qstr *name,\n+\t\t\t\t  struct dentry *dir,\n+\t\t\t\t  unsigned int flags)\n {\n \tstruct dentry *dentry, *old;\n \tstruct inode *inode = dir->d_inode;\n@@ -1947,7 +1933,7 @@ static struct dentry *__lookup_slow(const struct qstr *name,\n \t\t\tdput(dentry);\n \t\t\tdentry = ERR_PTR(error);\n \t\t}\n-\t} else if (!inode_lock_shared_state(inode, state)) {\n+\t} else if (inode_lock_shared_killable(inode)) {\n \t\td_lookup_done(dentry);\n \t\tdput(dentry);\n \t\treturn ERR_PTR(-EINTR);\n@@ -1967,20 +1953,6 @@ static struct dentry *__lookup_slow(const struct qstr *name,\n \treturn dentry;\n }\n \n-static noinline struct dentry *lookup_slow(const struct qstr *name,\n-\t\t\t\t  struct dentry *dir,\n-\t\t\t\t  unsigned int flags)\n-{\n-\treturn __lookup_slow(name, dir, flags, TASK_NORMAL);\n-}\n-\n-static struct dentry *lookup_slow_killable(const struct qstr *name,\n-\t\t\t\t\t   struct dentry *dir,\n-\t\t\t\t\t   unsigned int flags)\n-{\n-\treturn __lookup_slow(name, dir, flags, TASK_KILLABLE);\n-}\n-\n static inline int may_lookup(struct mnt_idmap *idmap,\n \t\t\t     struct nameidata *restrict nd)\n {\n@@ -2941,7 +2913,7 @@ static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,\n \twhile(1) {\n \t\tunsigned int seq = raw_seqcount_begin(&rename_lock.seqcount);\n \n-\t\tdentry = lookup_one_qstr(name, parent, lookup_flags, state);\n+\t\tdentry = lookup_one_qstr(name, parent, lookup_flags);\n \t\tif (IS_ERR(dentry))\n \t\t\treturn dentry;\n \t\tif (state == TASK_KILLABLE) {\n@@ -3214,6 +3186,7 @@ EXPORT_SYMBOL(try_lookup_noperm);\n  *\t    - same errors as try_lookup_noperm() or\n  *\t    - ERR_PTR(-ENOENT) if parent has been removed, or\n  *\t    - ERR_PTR(-EACCES) if parent directory is not searchable.\n+ *\t    - ERR_PTR(-EINTR) if a fatal signal is pending.\n  */\n struct dentry *lookup_one_unlocked(struct mnt_idmap *idmap, struct qstr *name,\n \t\t\t\t   struct dentry *base)\n@@ -3233,7 +3206,7 @@ struct dentry *lookup_one_unlocked(struct mnt_idmap *idmap, struct qstr *name,\n EXPORT_SYMBOL(lookup_one_unlocked);\n \n /**\n- * lookup_one_positive_killable - lookup single pathname component\n+ * lookup_one_positive_unlocked - lookup single pathname component\n  * @idmap:\tidmap of the mount the lookup is performed from\n  * @name:\tqstr holding pathname component to lookup\n  * @base:\tbase directory to lookup from\n@@ -3252,49 +3225,6 @@ EXPORT_SYMBOL(lookup_one_unlocked);\n  * delivered, it will return %-EINTR if the lock is needed.\n  *\n  * Returns: A positive dentry, or\n- *\t   - same errors as lookup_one_unlocked() or\n- *\t   - ERR_PTR(-EINTR) if a fatal signal is pending.\n- */\n-struct dentry *lookup_one_positive_killable(struct mnt_idmap *idmap,\n-\t\t\t\t\t    struct qstr *name,\n-\t\t\t\t\t    struct dentry *base)\n-{\n-\tint err;\n-\tstruct dentry *ret;\n-\n-\terr = lookup_one_common(idmap, name, base);\n-\tif (err)\n-\t\treturn ERR_PTR(err);\n-\n-\tret = lookup_dcache(name, base, 0);\n-\tif (!ret)\n-\t\tret = lookup_slow_killable(name, base, 0);\n-\tif (!IS_ERR(ret) && d_flags_negative(smp_load_acquire(&ret->d_flags))) {\n-\t\tdput(ret);\n-\t\tret = ERR_PTR(-ENOENT);\n-\t}\n-\treturn ret;\n-}\n-EXPORT_SYMBOL(lookup_one_positive_killable);\n-\n-/**\n- * lookup_one_positive_unlocked - lookup single pathname component\n- * @idmap:\tidmap of the mount the lookup is performed from\n- * @name:\tqstr holding pathname component to lookup\n- * @base:\tbase directory to lookup from\n- *\n- * This helper will yield ERR_PTR(-ENOENT) on negatives. The helper returns\n- * known positive or ERR_PTR(). This is what most of the users want.\n- *\n- * Note that pinned negative with unlocked parent _can_ become positive at any\n- * time, so callers of lookup_one_unlocked() need to be very careful; pinned\n- * positives have >d_inode stable, so this one avoids such problems.\n- *\n- * This can be used for in-kernel filesystem clients such as file servers.\n- *\n- * The helper should be called without i_rwsem held.\n- *\n- * Returns: A positive dentry, or\n  *\t   - ERR_PTR(-ENOENT) if the name could not be found, or\n  *\t   - same errors as lookup_one_unlocked().\n  */\n@@ -3871,13 +3801,13 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n retry:\n \tseq = raw_seqcount_begin(&rename_lock.seqcount);\n \td1 = lookup_one_qstr(old_last, rd->old_parent,\n-\t\t\t     lookup_flags, TASK_NORMAL);\n+\t\t\t     lookup_flags);\n \terr = PTR_ERR(d1);\n \tif (IS_ERR(d1))\n \t\tgoto out_err;\n \n \td2 = lookup_one_qstr(new_last, rd->new_parent,\n-\t\t\t     lookup_flags | target_flags, TASK_NORMAL);\n+\t\t\t     lookup_flags | target_flags);\n \terr = PTR_ERR(d2);\n \tif (IS_ERR(d2))\n \t\tgoto out_dput_d1;\n@@ -3982,7 +3912,7 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n retry:\n \tseq = raw_seqcount_begin(&rename_lock.seqcount);\n \td2 = lookup_one_qstr(new_last, rd->new_parent,\n-\t\t\t     lookup_flags | target_flags, TASK_NORMAL);\n+\t\t\t     lookup_flags | target_flags);\n \terr = PTR_ERR(d2);\n \tif (IS_ERR(d2))\n \t\tgoto out_unlock;\n@@ -4387,15 +4317,17 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n {\n \tstruct dentry *const DENTRY_NOT_SET = (void *) -1UL;\n \tstruct inode *dir_inode = path->dentry->d_inode;\n-\tint error;\n+\tint error = 0;\n \n \tfile->__f_path.dentry = DENTRY_NOT_SET;\n \tfile->__f_path.mnt = path->mnt;\n \n \tif (open_flag & O_CREAT)\n \t\tinode_lock(dir_inode);\n-\telse\n-\t\tinode_lock_shared(dir_inode);\n+\telse if (inode_lock_shared_killable(dir_inode) != 0) {\n+\t\terror = -EINTR;\n+\t\tgoto out;\n+\t}\n \tif (dentry->d_inode)\n \t\terror = finish_no_open(file, NULL);\n \telse if (unlikely(IS_DEADDIR(dir_inode)))\n@@ -4439,7 +4371,7 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n \t\tinode_unlock(dir_inode);\n \telse\n \t\tinode_unlock_shared(dir_inode);\n-\n+out:\n \tif (error) {\n \t\tif (unlikely(create_error) && error == -ENOENT) {\n \t\t\t/*\n@@ -4562,13 +4494,16 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \tif (d_in_lookup(dentry)) {\n \t\tstruct dentry *res;\n \n-\t\tinode_lock_shared(dir_inode);\n-\t\tif (IS_DEADDIR(dir_inode))\n-\t\t\tres = ERR_PTR(-ENOENT);\n-\t\telse\n-\t\t\tres = dir_inode->i_op->lookup(dir_inode, dentry,\n-\t\t\t\t\t\t      nd->flags);\n-\t\tinode_unlock_shared(dir_inode);\n+\t\tif (inode_lock_shared_killable(dir_inode) == 0) {\n+\t\t\tif (IS_DEADDIR(dir_inode))\n+\t\t\t\tres = ERR_PTR(-ENOENT);\n+\t\t\telse\n+\t\t\t\tres = dir_inode->i_op->lookup(dir_inode, dentry,\n+\t\t\t\t\t\t\t      nd->flags);\n+\t\t\tinode_unlock_shared(dir_inode);\n+\t\t} else {\n+\t\t\tres = ERR_PTR(-EINTR);\n+\t\t}\n \t\td_lookup_done(dentry);\n \t\tif (unlikely(res)) {\n \t\t\tif (IS_ERR(res)) {"
+    },
+    {
+      "sha": "93b767436388d8aa27daa881d56ca302296c6476",
+      "filename": "fs/overlayfs/readdir.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5d0fd7c5f6a00415d8e777bb9854f58c529b4869/fs%2Foverlayfs%2Freaddir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5d0fd7c5f6a00415d8e777bb9854f58c529b4869/fs%2Foverlayfs%2Freaddir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Foverlayfs%2Freaddir.c?ref=5d0fd7c5f6a00415d8e777bb9854f58c529b4869",
+      "patch": "@@ -356,7 +356,7 @@ static int ovl_check_whiteouts(const struct path *path, struct ovl_readdir_data\n \t\tstruct ovl_cache_entry *p =\n \t\t\trdd->first_maybe_whiteout;\n \t\trdd->first_maybe_whiteout = p->next_maybe_whiteout;\n-\t\tdentry = lookup_one_positive_killable(mnt_idmap(path->mnt),\n+\t\tdentry = lookup_one_positive_unlocked(mnt_idmap(path->mnt),\n \t\t\t\t\t\t      &QSTR_LEN(p->name, p->len),\n \t\t\t\t\t\t      dir);\n \t\tif (!IS_ERR(dentry)) {"
+    },
+    {
+      "sha": "3a967602f7315fcdbc1f865dd02d5d1086c45776",
+      "filename": "include/linux/namei.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5d0fd7c5f6a00415d8e777bb9854f58c529b4869/include%2Flinux%2Fnamei.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5d0fd7c5f6a00415d8e777bb9854f58c529b4869/include%2Flinux%2Fnamei.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnamei.h?ref=5d0fd7c5f6a00415d8e777bb9854f58c529b4869",
+      "patch": "@@ -74,9 +74,6 @@ struct dentry *lookup_one_unlocked(struct mnt_idmap *idmap,\n struct dentry *lookup_one_positive_unlocked(struct mnt_idmap *idmap,\n \t\t\t\t\t    struct qstr *name,\n \t\t\t\t\t    struct dentry *base);\n-struct dentry *lookup_one_positive_killable(struct mnt_idmap *idmap,\n-\t\t\t\t\t    struct qstr *name,\n-\t\t\t\t\t    struct dentry *base);\n \n struct dentry *start_creating(struct mnt_idmap *idmap, struct dentry *parent,\n \t\t\t      struct qstr *name);"
+    }
+  ]
+}

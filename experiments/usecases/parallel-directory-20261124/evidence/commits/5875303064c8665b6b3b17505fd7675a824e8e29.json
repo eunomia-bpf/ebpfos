@@ -1,0 +1,149 @@
+{
+  "sha": "5875303064c8665b6b3b17505fd7675a824e8e29",
+  "node_id": "C_kwDOADyTstoAKDU4NzUzMDMwNjRjODY2NWI2YjNiMTc1MDVmZDc2NzVhODI0ZThlMjk",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-27T03:09:08Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:32Z"
+    },
+    "message": "Convert dentry_hash to hlist_bl_nulls lists\n\nThe global rename_lock is currently uses to detect if any rename\nhappened during a hash-chain search in dentry_hashtable.\nA concurrent rename can have 3 different effects which affect\nthe lookup.\n\n1/ a dentry being inspected might be moved to a different hash\n   chain so then the d_hash.next link is followed the walk leave\n   the target hash chain any any later in the chain is missed.\n2/ a dentry that hasn't yet been seen might be removed with a\n   dentry of the same name inserted at the head of the list.\n   Even if these happen so that the name always appears somewhere\n   in the chain, a walk can fail to find the name.\n   This can be handled with a per-filesystem rename_lock.\n3/ if a dentry is being renamed while it is being inspected\n   the name comparison can be incoherent.\n   This is handled by checking ->d_seq and retrying.\n\nThe needs of #1 can be achieved with more precision using the\n\"list_nulls\" technique of marking the end of each hash chain with the\nhash number of the chain.  If the chain-walk completes without finding a\nmatch, and if the end of the chain has the correct marker, then the\ntarget hash chain must have been walked in its entirety.  Even if a\nrename diverted the walk way and then back, it is always diverted to the\nhead of a chain, so the walk must have ended with a complete walk of the\ndesired target.\n\nAs the head of each hash chain uses the lsb of ->first as a lock bit,\nand as the entries in the chain use the lsb of ->next as an end-of-chain\nmarker, this requires a combination of the \"bl\" hlist and the \"nulls\"\nhlist.  In this combination we don't store the hash in the hashtable\nwhen a chain is empty, but only store it at the end of a non-empty\nchain.\n\nSo add rculist_bl_nulls.h which provides definitions for a new head\nstruct and various functions for acting on it, and change\n __do_d_lookup\n ___d_drop\nand\n __d_rehash\n\nto work with bl_nulls lists.  As the list head bit-lock is only taken\nfor the simple tasks for add and remove, and as each of these can write\nto the head, we combine that write with the unlock.  So the bl_nulls\nfunctions for adding and removing entries take and release the bit lock\nthemselves, thus saving a write it some cases.\n\nWhere we check the rename_lock sequence number we now also need to check\nthe end-of-chain marker.  To achieve this __do_d_lookup() can now return\na special value D_LOOKUP_NEEDS_RETRY which indicates that nothing was\nfound but that result is not definitive.  This value is numerically\nadjacent to NULL so that testing for either D_LOOKUP_NEEDS_RETRY or NULL\ncan easily be optimised by the compiler.\n\nThe net result is that lookup no longer depends on rename_lock being\nglobal and it can be made per-super_block in a subsequent patch.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "d0d2b0aacd9d7e31f1b88ca118cdfbc8b0894df3",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/d0d2b0aacd9d7e31f1b88ca118cdfbc8b0894df3"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5875303064c8665b6b3b17505fd7675a824e8e29",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/5875303064c8665b6b3b17505fd7675a824e8e29",
+  "html_url": "https://github.com/neilbrown/linux/commit/5875303064c8665b6b3b17505fd7675a824e8e29",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5875303064c8665b6b3b17505fd7675a824e8e29/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "1c4187e2ef11b33df2fe939b4a651a0dfdd32af7",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7",
+      "html_url": "https://github.com/neilbrown/linux/commit/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7"
+    }
+  ],
+  "stats": {
+    "total": 211,
+    "additions": 170,
+    "deletions": 41
+  },
+  "files": [
+    {
+      "sha": "802052ade5b8c644ccd92dd2b3015886c3a1f7f3",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 70,
+      "deletions": 38,
+      "changes": 108,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5875303064c8665b6b3b17505fd7675a824e8e29/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5875303064c8665b6b3b17505fd7675a824e8e29/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=5875303064c8665b6b3b17505fd7675a824e8e29",
+      "patch": "@@ -42,7 +42,7 @@\n  * Usage:\n  * dcache->d_inode->i_lock protects:\n  *   - i_dentry, d_alias, d_inode of aliases\n- * dcache_hash_bucket lock protects:\n+ * dcache_hash bucket bit-lock protects:\n  *   - the dcache hash table\n  * s_roots_lock protects:\n  *   - the s_roots list (see __d_move()/dentry_unlist()/d_obtain_root())\n@@ -102,8 +102,14 @@ EXPORT_SYMBOL(dotdot_name);\n  * to the dcache: the hashtable for lookups. Somebody should try\n  * to make this good - I've just made it work.\n  *\n- * This hash-function tries to avoid losing too many bits of hash\n- * information, yet avoid using a prime hash-size or similar.\n+ * Hash table is both \"bl\" with bit spin-locks in the head, and \"nulls\"\n+ * with the ->next pointer of the final element in a chain (if there is\n+ * one) being a NULLS_MARKER() of the hash value.  If d_move() races\n+ * with an rcu-walk and causes the walker to go down a different chain,\n+ * it will notice when it gets to the end and the NULLS marker is wrong.\n+ *\n+ * This hash-function hash_name() tries to avoid losing too many bits of\n+ * hash information, yet avoid using a prime hash-size or similar.\n  *\n  * Marking the variables \"used\" ensures that the compiler doesn't\n  * optimize them away completely on architectures with runtime\n@@ -113,14 +119,21 @@ EXPORT_SYMBOL(dotdot_name);\n \n static unsigned int d_hash_shift __ro_after_init __used;\n \n-static struct hlist_bl_head *dentry_hashtable __ro_after_init __used;\n+static struct hlist_bl_nulls_head *dentry_hashtable __ro_after_init __used;\n \n-static inline struct hlist_bl_head *d_hash(unsigned long hashlen)\n+static inline struct hlist_bl_nulls_head *d_hash(unsigned long hashlen)\n {\n \treturn runtime_const_ptr(dentry_hashtable) +\n \t\truntime_const_shift_right_32(hashlen, d_hash_shift);\n }\n \n+static inline struct hlist_nulls_node *d_nulls(unsigned long hashlen)\n+{\n+\treturn (struct hlist_nulls_node*)\n+\t\tNULLS_MARKER(runtime_const_shift_right_32(hashlen,\n+\t\t\t\t\t\t\t  d_hash_shift));\n+}\n+\n #define IN_LOOKUP_SHIFT 10\n static struct hlist_bl_head in_lookup_hashtable[1 << IN_LOOKUP_SHIFT];\n \n@@ -565,11 +578,9 @@ static void d_lru_shrink_move(struct list_lru_one *lru, struct dentry *dentry,\n \n static void ___d_drop(struct dentry *dentry)\n {\n-\tstruct hlist_bl_head *b = d_hash(dentry->d_name.hash);\n+\tstruct hlist_bl_nulls_head *b = d_hash(dentry->d_name.hash);\n \n-\thlist_bl_lock(b);\n-\t__hlist_bl_del(&dentry->d_hash);\n-\thlist_bl_unlock(b);\n+\thlist_bl_nulls_lock_del(&dentry->d_hash, b);\n }\n \n void __d_drop(struct dentry *dentry)\n@@ -1706,7 +1717,7 @@ static void __d_init(struct dentry *dentry, struct super_block *sb)\n \tdentry->d_op = sb->__s_d_op;\n \tdentry->d_flags = sb->s_d_flags;\n \tdentry->d_fsdata = NULL;\n-\tINIT_HLIST_BL_NODE(&dentry->d_hash);\n+\tINIT_HLIST_NULLS_NODE(&dentry->d_hash);\n \tINIT_LIST_HEAD(&dentry->d_lru);\n \tINIT_HLIST_HEAD(&dentry->d_children);\n \tdentry->waiters = NULL;\n@@ -2370,8 +2381,8 @@ static __always_inline struct dentry *__do_d_lookup(\n \tconst int flags)\n {\n \tu64 hashlen = name->hash_len;\n-\tstruct hlist_bl_head *b = d_hash(hashlen);\n-\tstruct hlist_bl_node *node;\n+\tstruct hlist_bl_nulls_head *b = d_hash(hashlen);\n+\tstruct hlist_nulls_node *node;\n \tstruct dentry *dentry;\n \tconst unsigned char *str = name->name;\n \n@@ -2384,12 +2395,14 @@ static __always_inline struct dentry *__do_d_lookup(\n \t *\n \t * It is possible that concurrent renames can mess up our list\n \t * walk here and result in missing our dentry, resulting in the\n-\t * false-negative result. d_lookup() protects against concurrent\n-\t * renames using rename_lock seqlock.\n+\t * false-negative result.  d_lookup() protects against\n+\t * concurrent renames using rename_Lock_seqlock and the NULLS\n+\t * pointer at the end of the chain.\n \t *\n \t * See Documentation/filesystems/path-lookup.txt for more details.\n \t */\n-\thlist_bl_for_each_entry_rcu(dentry, node, b, d_hash) {\n+\tnode = hlist_bl_nulls_first(b, d_nulls(hashlen));\n+\thlist_nulls_for_each_entry_from_rcu(dentry, node, d_hash) {\n \t\tunsigned int seq = 0;\n \n \t\tif (dentry->d_name.hash_len != hashlen)\n@@ -2460,9 +2473,21 @@ static __always_inline struct dentry *__do_d_lookup(\n \t\t\t}\n \t\t}\n \t}\n+\tif (node != d_nulls(hashlen))\n+\t\treturn D_LOOKUP_NEEDS_RETRY;\n \treturn NULL;\n }\n \n+static struct dentry *__d_lookup_rcu_retry(const struct dentry *parent,\n+\t\t\t\t\t   const struct qstr *name,\n+\t\t\t\t\t   unsigned *seqp)\n+{\n+\tif (unlikely(parent->d_flags & DCACHE_OP_COMPARE))\n+\t\treturn __do_d_lookup(parent, name, seqp, D_LOOKUP_OP_COMPARE);\n+\telse\n+\t\treturn __do_d_lookup(parent, name, seqp, 0);\n+}\n+\n /**\n  * __d_lookup_rcu - search for a dentry (racy, store-free)\n  * @parent: parent dentry\n@@ -2493,10 +2518,10 @@ struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name,\n \t\t\t\tunsigned *seqp)\n {\n-\tif (unlikely(parent->d_flags & DCACHE_OP_COMPARE))\n-\t\treturn __do_d_lookup(parent, name, seqp, D_LOOKUP_OP_COMPARE);\n-\telse\n-\t\treturn __do_d_lookup(parent, name, seqp, 0);\n+\tstruct dentry *dentry = __d_lookup_rcu_retry(parent, name, seqp);\n+\tif (dentry == D_LOOKUP_NEEDS_RETRY)\n+\t\tdentry = NULL;\n+\treturn dentry;\n }\n \n /**\n@@ -2512,16 +2537,22 @@ struct dentry *__d_lookup_rcu(const struct dentry *parent,\n  */\n struct dentry *d_lookup(const struct dentry *parent, const struct qstr *name)\n {\n-\tstruct dentry *dentry;\n-\tunsigned seq;\n+\twhile (1) {\n+\t\tstruct dentry *dentry;\n+\t\tunsigned int seq;\n \n-\tdo {\n-\t\tseq = read_seqbegin(&rename_lock);\n-\t\tdentry = __d_lookup(parent, name);\n-\t\tif (dentry)\n-\t\t\tbreak;\n-\t} while (read_seqretry(&rename_lock, seq));\n-\treturn dentry;\n+\t\tdentry = __d_lookup_rcu(parent, name, &seq);\n+\t\tif (!dentry)\n+\t\t\treturn dentry;\n+\n+\t\tif (dentry == D_LOOKUP_NEEDS_RETRY)\n+\t\t\tcontinue;\n+\t\tif (!lockref_get_not_dead(&dentry->d_lockref))\n+\t\t\tcontinue;\n+\t\tif (!read_seqcount_retry(&dentry->d_seq, seq))\n+\t\t\treturn dentry;\n+\t\tdput(dentry);\n+\t}\n }\n \n /**\n@@ -2533,9 +2564,8 @@ struct dentry *d_lookup(const struct dentry *parent, const struct qstr *name)\n  * __d_lookup is like d_lookup, however it may (rarely) return a\n  * false-negative result due to unrelated rename activity.\n  *\n- * __d_lookup is slightly faster by avoiding rename_lock read seqlock,\n- * however it must be used carefully, eg. with a following d_lookup in\n- * the case of failure.\n+ * __d_lookup is appropriate when a failure will result in a repeated\n+ * lookup which will be retry if needed.\n  *\n  * __d_lookup callers must be commented.\n  */\n@@ -2547,7 +2577,7 @@ struct dentry *__d_lookup(const struct dentry *parent, const struct qstr *name)\n \t\tunsigned int seq;\n \n \t\tdentry = __d_lookup_rcu(parent, name, &seq);\n-\t\tif (!dentry)\n+\t\tif (!dentry || dentry == D_LOOKUP_NEEDS_RETRY)\n \t\t\treturn dentry;\n \t\tif (!lockref_get_not_dead(&dentry->d_lockref))\n \t\t\tcontinue;\n@@ -2619,11 +2649,10 @@ EXPORT_SYMBOL(d_delete);\n \n static void __d_rehash(struct dentry *entry)\n {\n-\tstruct hlist_bl_head *b = d_hash(entry->d_name.hash);\n+\tu32 hash = entry->d_name.hash;\n+\tstruct hlist_bl_nulls_head *b = d_hash(hash);\n \n-\thlist_bl_lock(b);\n-\thlist_bl_add_head_rcu(&entry->d_hash, b);\n-\thlist_bl_unlock(b);\n+\thlist_bl_nulls_lock_add_head(&entry->d_hash, b, d_nulls(hash));\n }\n \n static inline unsigned start_dir_add(struct inode *dir)\n@@ -2727,8 +2756,8 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \tseq = smp_load_acquire(&parent->d_inode->i_dir_seq);\n \tr_seq = read_seqbegin(&rename_lock);\n \trcu_read_lock();\n-\tdentry = __d_lookup_rcu(parent, name, &d_seq);\n-\tif (unlikely(dentry)) {\n+\tdentry = __d_lookup_rcu_retry(parent, name, &d_seq);\n+\tif (unlikely(dentry != NULL && dentry != D_LOOKUP_NEEDS_RETRY)) {\n \t\tif (!lockref_get_not_dead(&dentry->d_lockref)) {\n \t\t\trcu_read_unlock();\n \t\t\tgoto retry;\n@@ -2745,6 +2774,9 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \tif (unlikely(read_seqretry(&rename_lock, r_seq)))\n \t\tgoto retry;\n \n+\tif (unlikely(dentry == D_LOOKUP_NEEDS_RETRY))\n+\t\tgoto retry;\n+\n \tif (unlikely(seq & 1))\n \t\tgoto retry;\n "
+    },
+    {
+      "sha": "4899602df12b7982cf42072c70f32e04e6d40487",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5875303064c8665b6b3b17505fd7675a824e8e29/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5875303064c8665b6b3b17505fd7675a824e8e29/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=5875303064c8665b6b3b17505fd7675a824e8e29",
+      "patch": "@@ -235,6 +235,7 @@ extern struct dentry *__d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name, unsigned *seq);\n+#define D_LOOKUP_NEEDS_RETRY ((void*)1)\n \n bool dentry_matches(struct dentry *dentry,\n \t\t    struct dentry *base, const struct qstr *last,"
+    },
+    {
+      "sha": "091ce31cd631cf3b396743854286b70859300df5",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5875303064c8665b6b3b17505fd7675a824e8e29/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5875303064c8665b6b3b17505fd7675a824e8e29/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=5875303064c8665b6b3b17505fd7675a824e8e29",
+      "patch": "@@ -1,3 +1,4 @@\n+\n /* SPDX-License-Identifier: GPL-2.0 */\n #ifndef __LINUX_DCACHE_H\n #define __LINUX_DCACHE_H\n@@ -6,7 +7,7 @@\n #include <linux/list.h>\n #include <linux/math.h>\n #include <linux/rculist.h>\n-#include <linux/rculist_bl.h>\n+#include <linux/rculist_bl_nulls.h>\n #include <linux/spinlock.h>\n #include <linux/seqlock.h>\n #include <linux/cache.h>\n@@ -94,7 +95,7 @@ struct dentry {\n \t/* RCU lookup touched fields */\n \tunsigned int d_flags;\t\t/* protected by d_lock */\n \tseqcount_spinlock_t d_seq;\t/* per dentry seqlock */\n-\tstruct hlist_bl_node d_hash;\t/* lookup hash list */\n+\tstruct hlist_nulls_node d_hash;\t/* lookup hash list */\n \tstruct dentry *d_parent;\t/* parent directory */\n \tunion {\n \tstruct qstr __d_name;\t\t/* for use ONLY in fs/dcache.c */\n@@ -406,7 +407,7 @@ extern struct dentry *dget_parent(struct dentry *dentry);\n  */\n static inline int d_unhashed(const struct dentry *dentry)\n {\n-\treturn hlist_bl_unhashed(&dentry->d_hash);\n+\treturn hlist_nulls_unhashed(&dentry->d_hash);\n }\n \n static inline int d_unlinked(const struct dentry *dentry)"
+    },
+    {
+      "sha": "298e167a7f2c89d4e22ea7cf90f466871a9c5f5f",
+      "filename": "include/linux/list_nulls.h",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5875303064c8665b6b3b17505fd7675a824e8e29/include%2Flinux%2Flist_nulls.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5875303064c8665b6b3b17505fd7675a824e8e29/include%2Flinux%2Flist_nulls.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Flist_nulls.h?ref=5875303064c8665b6b3b17505fd7675a824e8e29",
+      "patch": "@@ -30,6 +30,12 @@ struct hlist_nulls_node {\n \t((ptr)->first = (struct hlist_nulls_node *) NULLS_MARKER(nulls))\n #define HLIST_NULLS_HEAD_INIT(nulls) {.first = (struct hlist_nulls_node *)NULLS_MARKER(nulls)}\n \n+static inline void INIT_HLIST_NULLS_NODE(struct hlist_nulls_node *h)\n+{\n+\th->next = NULL;\n+\th->pprev = NULL;\n+}\n+\n #define hlist_nulls_entry(ptr, type, member) container_of(ptr,type,member)\n \n #define hlist_nulls_entry_safe(ptr, type, member) \\"
+    },
+    {
+      "sha": "3b5ddcad8a640b18dacb70a9426a81327149d5d1",
+      "filename": "include/linux/rculist_bl_nulls.h",
+      "status": "added",
+      "additions": 89,
+      "deletions": 0,
+      "changes": 89,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5875303064c8665b6b3b17505fd7675a824e8e29/include%2Flinux%2Frculist_bl_nulls.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5875303064c8665b6b3b17505fd7675a824e8e29/include%2Flinux%2Frculist_bl_nulls.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Frculist_bl_nulls.h?ref=5875303064c8665b6b3b17505fd7675a824e8e29",
+      "patch": "@@ -0,0 +1,89 @@\n+/* SPDX-License-Identifier: GPL-2.0 */\n+#ifndef _LINUX_RCULIST_BL_NULLS_H\n+#define _LINUX_RCULIST_BL_NULLS_H\n+\n+#include <linux/list_bl.h>\n+#include <linux/rculist_bl.h>\n+#include <linux/list_nulls.h>\n+#include <linux/rcupdate.h>\n+\n+struct hlist_bl_nulls_head {\n+\tstruct hlist_nulls_node *first;\n+};\n+\n+static inline struct hlist_nulls_node *hlist_bl_nulls_first(\n+\tstruct hlist_bl_nulls_head *h, struct hlist_nulls_node *nulls)\n+{\n+\tstruct hlist_nulls_node *ret =\n+\t\t(struct hlist_nulls_node *)\n+\t\t((unsigned long)h->first & ~LIST_BL_LOCKMASK);\n+\n+\tif (ret)\n+\t\treturn ret;\n+\telse\n+\t\treturn nulls;\n+}\n+\n+static inline void hlist_bl_nulls_lock(struct hlist_bl_nulls_head *b)\n+\t__acquires(__bitlock(0, b))\n+{\n+\tbit_spin_lock(0, (unsigned long *)b);\n+}\n+\n+static inline void hlist_bl_nulls_unlock(struct hlist_bl_nulls_head *b)\n+\t__releases(__bitlock(0, b))\n+{\n+\t__bit_spin_unlock(0, (unsigned long *)b);\n+}\n+\n+static inline void hlist_bl_nulls_lock_add_head(\n+\tstruct hlist_nulls_node *n,\n+\tstruct hlist_bl_nulls_head *h,\n+\tstruct hlist_nulls_node *nulls)\n+{\n+\tstruct hlist_nulls_node *first;\n+\n+\thlist_bl_nulls_lock(h);\n+\t/* don't need hlist_bl_first_rcu* because we're under lock */\n+\tfirst = hlist_bl_nulls_first(h, nulls);\n+\tn->next = first;\n+\tif (!is_a_nulls(first))\n+\t\tfirst->pprev = &n->next;\n+\tn->pprev = &h->first;\n+\n+\t/*\n+\t * need _rcu because we can have concurrent lock free readers.\n+\t * This assignment unlocks the chain.\n+\t */\n+\trcu_assign_pointer(hlist_bl_first_rcu(h), n);\n+\tpreempt_enable();\n+\t__release(__bitlock(0, &h->first));\n+}\n+\n+static inline void hlist_bl_nulls_lock_del(struct hlist_nulls_node *n,\n+\t\t\t\t\t   struct hlist_bl_nulls_head *h)\n+{\n+\thlist_bl_nulls_lock(h);\n+\tif (hlist_bl_nulls_first(h, NULL) != n) {\n+\t\t__hlist_nulls_del(n);\n+\t\thlist_bl_nulls_unlock(h);\n+\t} else {\n+\t\t/*\n+\t\t * n in first thing on list, update head\n+\t\t * and unlock in one operation.\n+\t\t */\n+\t\tif (is_a_nulls(n->next))\n+\t\t\tsmp_store_release(&h->first, NULL);\n+\t\telse\n+\t\t\tsmp_store_release(&h->first, n->next);\n+\t\tpreempt_enable();\n+\t\t__release(__bitlock(0, &h->first));\n+\t}\n+}\n+\n+#define hlist_nulls_for_each_entry_from_rcu(tpos, pos, member)\t\\\n+\tfor (; !is_a_nulls(pos) &&\t\t\t\t\\\n+\t\t({ tpos = hlist_nulls_entry(pos, typeof(*tpos), member); 1;}); \\\n+\t     pos = rcu_dereference_raw(pos->next))\n+\n+#endif /* _LINUX_RCULIST_BL_NULLS_H */"
+    }
+  ]
+}

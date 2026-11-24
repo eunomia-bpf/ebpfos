@@ -1,0 +1,101 @@
+{
+  "sha": "cdb661b4671fd08b9bfe51a956a94886c6eb6021",
+  "node_id": "C_kwDOADyTstoAKGNkYjY2MWI0NjcxZmQwOGI5YmZlNTFhOTU2YTk0ODg2YzZlYjYwMjE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-04-17T23:05:46Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:17Z"
+    },
+    "message": "nfs: use d_alloc_trylock() in silly-rename\n\nRather than performing a normal lookup (which will be awkward with\nfuture locking changes) use d_alloc_trylock() to find a dentry for an\nunused name, and then open-code the rest of lookup_slow() to see if it\nis free on the server.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "526f51ca0dd3eb74561b696bf8cff4729c3058f7",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/526f51ca0dd3eb74561b696bf8cff4729c3058f7"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/cdb661b4671fd08b9bfe51a956a94886c6eb6021",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/cdb661b4671fd08b9bfe51a956a94886c6eb6021",
+  "html_url": "https://github.com/neilbrown/linux/commit/cdb661b4671fd08b9bfe51a956a94886c6eb6021",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/cdb661b4671fd08b9bfe51a956a94886c6eb6021/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "30c6d62d389299d34a5490a3ca0a6e5c3e4266fd",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd",
+      "html_url": "https://github.com/neilbrown/linux/commit/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd"
+    }
+  ],
+  "stats": {
+    "total": 56,
+    "additions": 36,
+    "deletions": 20
+  },
+  "files": [
+    {
+      "sha": "c6b700e8e8e1b37e2bb58c81eb386c01a657fdc0",
+      "filename": "fs/nfs/unlink.c",
+      "status": "modified",
+      "additions": 36,
+      "deletions": 20,
+      "changes": 56,
+      "blob_url": "https://github.com/neilbrown/linux/blob/cdb661b4671fd08b9bfe51a956a94886c6eb6021/fs%2Fnfs%2Funlink.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/cdb661b4671fd08b9bfe51a956a94886c6eb6021/fs%2Fnfs%2Funlink.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Funlink.c?ref=cdb661b4671fd08b9bfe51a956a94886c6eb6021",
+      "patch": "@@ -451,7 +451,7 @@ nfs_sillyrename(struct inode *dir, struct dentry *dentry)\n \tstatic unsigned int sillycounter;\n \tunsigned char silly[SILLYNAME_LEN + 1];\n \tunsigned long long fileid;\n-\tstruct dentry *sdentry;\n+\tstruct dentry *sdentry, *old;\n \tstruct inode *inode = d_inode(dentry);\n \tstruct rpc_task *task;\n \tint            error = -EBUSY;\n@@ -468,26 +468,42 @@ nfs_sillyrename(struct inode *dir, struct dentry *dentry)\n \n \tfileid = d_inode(dentry)->i_ino;\n \n-\tsdentry = NULL;\n-\tdo {\n+newname:\n+\tsillycounter++;\n+\tscnprintf(silly, sizeof(silly),\n+\t\t  SILLYNAME_PREFIX \"%0*llx%0*x\",\n+\t\t  SILLYNAME_FILEID_LEN, fileid,\n+\t\t  SILLYNAME_COUNTER_LEN, sillycounter);\n+\n+\tdfprintk(VFS, \"NFS: trying to rename %pd to %s\\n\", dentry, silly);\n+\tsdentry = d_alloc_trylock(dentry->d_parent, &QSTR(silly));\n+\tif (sdentry == ERR_PTR(-EWOULDBLOCK))\n+\t\t/* Name currently being looked up */\n+\t\tgoto newname;\n+\t/*\n+\t * N.B. Better to return EBUSY here ... it could be\n+\t * dangerous to delete the file while it's in use.\n+\t */\n+\tif (IS_ERR(sdentry))\n+\t\tgoto out;\n+\tif (!d_in_lookup(sdentry)) {\n+\t\tif (d_really_is_negative(sdentry)) {\n+\t\t\t/* try to get an in-lookup dentry */\n+\t\t\td_drop(sdentry);\n+\t\t\tsillycounter--;\n+\t\t}\n \t\tdput(sdentry);\n-\t\tsillycounter++;\n-\t\tscnprintf(silly, sizeof(silly),\n-\t\t\t  SILLYNAME_PREFIX \"%0*llx%0*x\",\n-\t\t\t  SILLYNAME_FILEID_LEN, fileid,\n-\t\t\t  SILLYNAME_COUNTER_LEN, sillycounter);\n-\n-\t\tdfprintk(VFS, \"NFS: trying to rename %pd to %s\\n\",\n-\t\t\t\tdentry, silly);\n-\n-\t\tsdentry = lookup_noperm(&QSTR(silly), dentry->d_parent);\n-\t\t/*\n-\t\t * N.B. Better to return EBUSY here ... it could be\n-\t\t * dangerous to delete the file while it's in use.\n-\t\t */\n-\t\tif (IS_ERR(sdentry))\n-\t\t\tgoto out;\n-\t} while (d_inode(sdentry) != NULL); /* need negative lookup */\n+\t\tgoto newname;\n+\t}\n+\t/* This name isn't known locally - check on server */\n+\told = nfs_lookup(dir, sdentry, 0);\n+\td_lookup_done(sdentry);\n+\tif (old || d_is_positive(sdentry)) {\n+\t\tif (!IS_ERR(old))\n+\t\t\tdput(old);\n+\t\tdput(sdentry);\n+\t\tgoto newname;\n+\t}\n \n \tihold(inode);\n "
+    }
+  ]
+}

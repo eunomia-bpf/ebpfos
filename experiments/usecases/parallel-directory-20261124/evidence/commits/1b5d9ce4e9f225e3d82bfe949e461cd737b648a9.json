@@ -1,0 +1,149 @@
+{
+  "sha": "1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+  "node_id": "C_kwDOADyTstoAKDFiNWQ5Y2U0ZTlmMjI1ZTNkODJiZmU5NDllNDYxY2Q3MzdiNjQ4YTk",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-09-29T05:03:54Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:25Z"
+    },
+    "message": "VFS/btrfs: use vfs_mkobj() for snapshots and subvols in btrfs\n\nBy using vfs_mkobj() we remove the need for btrfs to have a copy of\nmay_create().\n\nThis requires adding a mnt_idmap arg to vfs_mkobj() which makes it\nconsistent with other similar functions.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "15ef5edc40349ad2775248c7ae96eeff26b2f345",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/15ef5edc40349ad2775248c7ae96eeff26b2f345"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+  "html_url": "https://github.com/neilbrown/linux/commit/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a",
+      "html_url": "https://github.com/neilbrown/linux/commit/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a"
+    }
+  ],
+  "stats": {
+    "total": 72,
+    "additions": 46,
+    "deletions": 26
+  },
+  "files": [
+    {
+      "sha": "6e58d9f950a599f33ddf4858b6a4312aacc535a4",
+      "filename": "fs/btrfs/ioctl.c",
+      "status": "modified",
+      "additions": 33,
+      "deletions": 14,
+      "changes": 47,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/fs%2Fbtrfs%2Fioctl.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/fs%2Fbtrfs%2Fioctl.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fbtrfs%2Fioctl.c?ref=1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+      "patch": "@@ -534,10 +534,19 @@ static unsigned int create_subvol_num_items(const struct btrfs_qgroup_inherit *i\n \treturn num_items;\n }\n \n-static noinline int create_subvol(struct mnt_idmap *idmap,\n-\t\t\t\t  struct inode *dir, struct dentry *dentry,\n-\t\t\t\t  struct btrfs_qgroup_inherit *inherit)\n+struct svargs {\n+\tstruct mnt_idmap *idmap;\n+\tstruct btrfs_qgroup_inherit *inherit;\n+};\n+\n+static int create_subvol(struct dentry *dentry,\n+\t\t\t umode_t mode,\n+\t\t\t void *svargsv)\n {\n+\tstruct svargs *svargs = svargsv;\n+\tstruct mnt_idmap *idmap = svargs->idmap;\n+\tstruct inode *dir = dentry->d_parent->d_inode;\n+\tstruct btrfs_qgroup_inherit *inherit = svargs->inherit;\n \tstruct btrfs_fs_info *fs_info = inode_to_fs_info(dir);\n \tstruct btrfs_trans_handle *trans;\n \tstruct btrfs_key key;\n@@ -739,10 +748,21 @@ static noinline int create_subvol(struct mnt_idmap *idmap,\n \treturn ret;\n }\n \n-static int create_snapshot(struct btrfs_root *root, struct inode *dir,\n-\t\t\t   struct dentry *dentry, bool readonly,\n-\t\t\t   struct btrfs_qgroup_inherit *inherit)\n+struct ssargs {\n+\tstruct btrfs_root *snap_src;\n+\tstruct btrfs_qgroup_inherit *inherit;\n+\tbool readonly;\n+};\n+\n+static int create_snapshot(struct dentry *dentry,\n+\t\t\t   umode_t mode,\n+\t\t\t   void *ssargsv)\n {\n+\tstruct ssargs *ssargs = ssargsv;\n+\tstruct btrfs_root *root = ssargs->snap_src;\n+\tstruct inode *dir = dentry->d_parent->d_inode;\n+\tbool readonly = ssargs->readonly;\n+\tstruct btrfs_qgroup_inherit *inherit = ssargs->inherit;\n \tstruct btrfs_fs_info *fs_info = inode_to_fs_info(dir);\n \tstruct inode *inode;\n \tstruct btrfs_pending_snapshot AUTO_KFREE(pending_snapshot);\n@@ -879,10 +899,6 @@ static noinline int btrfs_mksubvol(struct dentry *parent,\n \tif (IS_ERR(dentry))\n \t\treturn PTR_ERR(dentry);\n \n-\tret = may_create_dentry(idmap, dir, dentry);\n-\tif (ret)\n-\t\tgoto out_dput;\n-\n \t/*\n \t * even if this name doesn't exist, we may get hash collisions.\n \t * check for them now when we can safely fail\n@@ -896,10 +912,13 @@ static noinline int btrfs_mksubvol(struct dentry *parent,\n \tif (btrfs_root_refs(&BTRFS_I(dir)->root->root_item) == 0)\n \t\tgoto out_up_read;\n \n-\tif (snap_src)\n-\t\tret = create_snapshot(snap_src, dir, dentry, readonly, inherit);\n-\telse\n-\t\tret = create_subvol(idmap, dir, dentry, inherit);\n+\tif (snap_src) {\n+\t\tstruct ssargs ssargs = { snap_src, inherit, readonly };\n+\t\tret = vfs_mkobj(idmap, dentry, 0755, create_snapshot, &ssargs);\n+\t} else {\n+\t\tstruct svargs svargs = { idmap, inherit };\n+\t\tret = vfs_mkobj(idmap, dentry, 0755, create_subvol, &svargs);\n+\t}\n \n \tif (!ret)\n \t\tfsnotify_mkdir(dir, dentry);"
+    },
+    {
+      "sha": "5c1d8b09d380ddb1ea2727180e648df4958a11a2",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+      "patch": "@@ -3691,7 +3691,6 @@ int may_create_dentry(struct mnt_idmap *idmap,\n \n \treturn inode_permission(idmap, dir, MAY_WRITE | MAY_EXEC);\n }\n-EXPORT_SYMBOL(may_create_dentry);\n \n /*\n  * p1 and p2 should be directories on the same fs.\n@@ -4252,12 +4251,13 @@ int vfs_create(struct mnt_idmap *idmap, struct dentry *dentry, umode_t mode,\n }\n EXPORT_SYMBOL(vfs_create);\n \n-int vfs_mkobj(struct dentry *dentry, umode_t mode,\n-\t\tint (*f)(struct dentry *, umode_t, void *),\n-\t\tvoid *arg)\n+int vfs_mkobj(struct mnt_idmap *idmap,\n+\t      struct dentry *dentry, umode_t mode,\n+\t      int (*f)(struct dentry *, umode_t, void *),\n+\t      void *arg)\n {\n \tstruct inode *dir = dentry->d_parent->d_inode;\n-\tint error = may_create_dentry(&nop_mnt_idmap, dir, dentry);\n+\tint error = may_create_dentry(idmap, dir, dentry);\n \tif (error)\n \t\treturn error;\n "
+    },
+    {
+      "sha": "ba43cc8db98f73cb391571e1187c3e7b1a75a0f3",
+      "filename": "include/linux/fs.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/include%2Flinux%2Ffs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/include%2Flinux%2Ffs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffs.h?ref=1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+      "patch": "@@ -1811,9 +1811,10 @@ struct file *kernel_tmpfile_open(struct mnt_idmap *idmap,\n struct file *kernel_file_open(const struct path *path, int flags,\n \t\t\t      const struct cred *cred);\n \n-int vfs_mkobj(struct dentry *, umode_t,\n-\t\tint (*f)(struct dentry *, umode_t, void *),\n-\t\tvoid *);\n+int vfs_mkobj(struct mnt_idmap *idmap,\n+\t      struct dentry *, umode_t,\n+\t      int (*f)(struct dentry *, umode_t, void *),\n+\t      void *);\n \n int vfs_fchown(struct file *file, uid_t user, gid_t group);\n int vfs_fchmod(struct file *file, umode_t mode);"
+    },
+    {
+      "sha": "a7f53aaf8b2dfa4679227f1c217ebeed508bd917",
+      "filename": "ipc/mqueue.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/ipc%2Fmqueue.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/ipc%2Fmqueue.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/ipc%2Fmqueue.c?ref=1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+      "patch": "@@ -871,7 +871,7 @@ static int prepare_open(struct dentry *dentry, int oflag, int ro,\n \t\tif (ro)\n \t\t\treturn ro;\n \t\taudit_inode_parent_hidden(name, dentry->d_parent);\n-\t\treturn vfs_mkobj(dentry, mode & ~current_umask(),\n+\t\treturn vfs_mkobj(&nop_mnt_idmap, dentry, mode & ~current_umask(),\n \t\t\t\t  mqueue_create_attr, attr);\n \t}\n \t/* it already existed */"
+    },
+    {
+      "sha": "4f4f74ce32d43b183e2472690caf714bf4131cbb",
+      "filename": "kernel/bpf/inode.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/kernel%2Fbpf%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1b5d9ce4e9f225e3d82bfe949e461cd737b648a9/kernel%2Fbpf%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/kernel%2Fbpf%2Finode.c?ref=1b5d9ce4e9f225e3d82bfe949e461cd737b648a9",
+      "patch": "@@ -514,13 +514,13 @@ static int bpf_obj_do_pin(int path_fd, const char __user *pathname, void *raw,\n \n \tswitch (type) {\n \tcase BPF_TYPE_PROG:\n-\t\tret = vfs_mkobj(dentry, mode, bpf_mkprog, raw);\n+\t\tret = vfs_mkobj(&nop_mnt_idmap, dentry, mode, bpf_mkprog, raw);\n \t\tbreak;\n \tcase BPF_TYPE_MAP:\n-\t\tret = vfs_mkobj(dentry, mode, bpf_mkmap, raw);\n+\t\tret = vfs_mkobj(&nop_mnt_idmap, dentry, mode, bpf_mkmap, raw);\n \t\tbreak;\n \tcase BPF_TYPE_LINK:\n-\t\tret = vfs_mkobj(dentry, mode, bpf_mklink, raw);\n+\t\tret = vfs_mkobj(&nop_mnt_idmap, dentry, mode, bpf_mklink, raw);\n \t\tbreak;\n \tdefault:\n \t\tret = -EPERM;"
+    }
+  ]
+}

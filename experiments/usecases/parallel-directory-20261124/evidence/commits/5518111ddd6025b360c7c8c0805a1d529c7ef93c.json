@@ -1,0 +1,101 @@
+{
+  "sha": "5518111ddd6025b360c7c8c0805a1d529c7ef93c",
+  "node_id": "C_kwDOADyTstoAKDU1MTgxMTFkZGQ2MDI1YjM2MGM3YzhjMDgwNWExZDUyOWM3ZWY5M2M",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-02T23:59:58Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:22Z"
+    },
+    "message": "autofs: don't hold ->lookup_lock in get_next_positive_*\n\nget_next_positive_subdir() and get_next_positive_dentry() currently hold\n->lookup_lock while walking the d_children list, which a subsequent\npatch will add schedule points to.  So this spinlock will be a problem.\n\nThe only data structures that a protected by ->lookup_lock are the\n  sbi->expiring and sbi->active_list\nlists of inodes.  Neither of these are accessed in these functions,\nso the lock cannot be needed.\n\nI think the presence of these locks is a hold-over from a previous\nlocking scheme.\n\nSigned-Off-By: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "f4a59ad6fe7c0c517a3190532e569f1031361e3c",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/f4a59ad6fe7c0c517a3190532e569f1031361e3c"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5518111ddd6025b360c7c8c0805a1d529c7ef93c",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/5518111ddd6025b360c7c8c0805a1d529c7ef93c",
+  "html_url": "https://github.com/neilbrown/linux/commit/5518111ddd6025b360c7c8c0805a1d529c7ef93c",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5518111ddd6025b360c7c8c0805a1d529c7ef93c/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0b4c6bba40840138638b2a6c594b8c91fc8cae90",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/0b4c6bba40840138638b2a6c594b8c91fc8cae90",
+      "html_url": "https://github.com/neilbrown/linux/commit/0b4c6bba40840138638b2a6c594b8c91fc8cae90"
+    }
+  ],
+  "stats": {
+    "total": 6,
+    "additions": 0,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "330c40a17a74277410d5b63c9e566b36ce6d90fd",
+      "filename": "fs/autofs/expire.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5518111ddd6025b360c7c8c0805a1d529c7ef93c/fs%2Fautofs%2Fexpire.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5518111ddd6025b360c7c8c0805a1d529c7ef93c/fs%2Fautofs%2Fexpire.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fautofs%2Fexpire.c?ref=5518111ddd6025b360c7c8c0805a1d529c7ef93c",
+      "patch": "@@ -91,12 +91,9 @@ static struct dentry *positive_after(struct dentry *p, struct dentry *child)\n static struct dentry *get_next_positive_subdir(struct dentry *prev,\n \t\t\t\t\t       struct dentry *root)\n {\n-\tstruct autofs_sb_info *sbi = autofs_sbi(root->d_sb);\n \tstruct dentry *q;\n \n-\tspin_lock(&sbi->lookup_lock);\n \tq = positive_after(root, prev);\n-\tspin_unlock(&sbi->lookup_lock);\n \tdput(prev);\n \treturn q;\n }\n@@ -107,13 +104,11 @@ static struct dentry *get_next_positive_subdir(struct dentry *prev,\n static struct dentry *get_next_positive_dentry(struct dentry *prev,\n \t\t\t\t\t       struct dentry *root)\n {\n-\tstruct autofs_sb_info *sbi = autofs_sbi(root->d_sb);\n \tstruct dentry *p = prev, *ret = NULL, *d = NULL;\n \n \tif (prev == NULL)\n \t\treturn dget(root);\n \n-\tspin_lock(&sbi->lookup_lock);\n \twhile (1) {\n \t\tstruct dentry *parent;\n \n@@ -124,7 +119,6 @@ static struct dentry *get_next_positive_dentry(struct dentry *prev,\n \t\td = p;\n \t\tp = parent;\n \t}\n-\tspin_unlock(&sbi->lookup_lock);\n \tdput(prev);\n \treturn ret;\n }"
+    }
+  ]
+}

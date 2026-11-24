@@ -1,0 +1,113 @@
+{
+  "sha": "00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+  "node_id": "C_kwDOADyTstoAKDAwZWIxMWMzYWQ3NTQyNWNlOWUyZmI3ZDRmYjAwMTUxNDNiMzZkNmM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-02T02:40:50Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-02T22:40:07Z"
+    },
+    "message": "VFS: enhance d_splice_alias() to handle hashed dentries\n\nWe currently have three interfaces for attaching existing inodes to\nnormal filesystems(*).\n- d_add() requires an unhashed or in-lookup dentry and doesn't handle\n  splicing in case a directory already has dentry\n- d_instantiate() requires a hashed dentry, and also doesn't handle\n  splicing.\n- d_splice_alias() requires unhashed or in-lookup and does handle\n  splicing, and can return an alternate dentry.\n\nSo there is no interface that supports both hashed and in-lookup, which\nis what ->atomic_open needs to deal with.\n\nSome filesystems check for in-lookup in their atomic_open and if found,\nperform a ->lookup and can subsequently use d_instantiate() if the\ndentry is still negative.  Others d_drop() the dentry so they can use\nd_splice_alias().\n\nThis last will cause a problem for proposed changes to locking which\nrequire the dentry to remain hashed while an operation proceeds on it.\n\nThere is also no interface which splices a directory (which might\nalready have a dentry) to a hashed dentry.  Filesystems which need to do\nthis d_drop() first.\n\nSome filesystems (NFS) skip ->lookup processing for\n  LOOKUP_CREATE|LOOKUP_EXCL\nwhich includes mknod, link, symlink etc.  So these inode operations\nmight get an unhashed or a hashed-negative dentry.  There is no\ninterface for instantiating these so again they need to unhash\nfirst (nfs_link)\n\nSo with this patch d_splice_alias() can handle hashed, unhashed, or\nin-lookup dentries.  This makes it suitable for ->lookup, ->atomic_open,\nand ->mkdir as well as others.\n\nAs a side effect d_add() will also now handle hashed dentries, but\nI have plans to remove d_add() as there is no benefit having it as\nwell as the others.\n\nOnce updated to handle nr_dentry_negative as is required for hashed\ndentrties, __d_add() contains code that is identical to\n__d_instantiate(), so the former is changed to call the later so now:\n\n- d_add() calls __d_add() which hashes and might call __d_instantiate.\n- d_instantiate() calls __d_instantiate() with appropriate locks.\n\nIt was suggested by Al Viro\n   https://lore.kernel.org/all/20250813050717.GD222315@ZenIV/\nthat rather than allow d_splice_alias() to handle both hashed and\nunhashed, we should have a new d_splice_alias_hashed().\nI chose not to follow this path because, as noted above, there\nare several cases where the filesystem has no a priori knowledge\nof the state of the dentry, and so would need\n  if (d_unhashed(dentry))\n      alias = d_splice_alias(inode, dentry);\n  else\n      alias = d_splice_alias_hashed(inode, dentry);\nwhich is clumsy.\nAlso I hope to minimise the distinction between hashed and in-lookup\n(they will both be hashed, just with different DCACHE_ENTRY_TYPE)\nand reduce the use of unhashed dentries.\nUnhashed dentries would only be created by d_alloc_name() and all\nof those are passed to d_make_persistent() (though configfs passes\nsome to d_add(dentry, NULL) first!).  So the use-case for\nd_splice_alias() on unhashed dentries would disappear.\nNote that d_make_persistent() already handles both hashed and\nunhashed dentries - just not in-lookup.\n\n* There is also d_make_persistent() for filesystems which are\n  dcache-based and don't support mkdir, create etc, and\n  d_instantiate_new() for newly created inodes that are still locked.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "e888d6286d173026196e96f32e4e6c4344a2ac97",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/e888d6286d173026196e96f32e4e6c4344a2ac97"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+  "html_url": "https://github.com/neilbrown/linux/commit/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+      "html_url": "https://github.com/neilbrown/linux/commit/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed"
+    }
+  ],
+  "stats": {
+    "total": 34,
+    "additions": 14,
+    "deletions": 20
+  },
+  "files": [
+    {
+      "sha": "de8f8502056e84cd5272dea40aa378cab2c5b656",
+      "filename": "Documentation/filesystems/vfs.rst",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c/Documentation%2Ffilesystems%2Fvfs.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c/Documentation%2Ffilesystems%2Fvfs.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fvfs.rst?ref=00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+      "patch": "@@ -507,8 +507,8 @@ otherwise noted.\n \tdentry before the first mkdir returns.\n \n \tIf there is any chance this could happen, then the new inode\n-\tshould be d_drop()ed and attached with d_splice_alias().  The\n-\treturned dentry (if any) should be returned by ->mkdir().\n+\tshould be attached with d_splice_alias().  The returned\n+\tdentry (if any) should be returned by ->mkdir().\n \n ``rmdir``\n \tcalled by the rmdir(2) system call.  Only required if you want"
+    },
+    {
+      "sha": "fd74753e7715802bf8e00d70086b47fc8c83b0b7",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 18,
+      "changes": 30,
+      "blob_url": "https://github.com/neilbrown/linux/blob/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+      "patch": "@@ -2168,7 +2168,6 @@ static void __d_instantiate(struct dentry *dentry, struct inode *inode)\n  * (or otherwise set) by the caller to indicate that it is now\n  * in use by the dcache.\n  */\n- \n void d_instantiate(struct dentry *entry, struct inode * inode)\n {\n \tBUG_ON(d_really_is_positive(entry));\n@@ -2931,15 +2930,10 @@ static inline void __d_add(struct dentry *dentry, struct inode *inode,\n \t}\n \tif (unlikely(ops))\n \t\td_set_d_op(dentry, ops);\n-\tif (inode) {\n-\t\tunsigned add_flags = d_flags_for_inode(inode);\n-\t\thlist_add_head(&dentry->d_alias, &inode->i_dentry);\n-\t\traw_write_seqcount_begin(&dentry->d_seq);\n-\t\t__d_set_inode_and_type(dentry, inode, add_flags);\n-\t\traw_write_seqcount_end(&dentry->d_seq);\n-\t\tfsnotify_update_flags(dentry);\n-\t}\n-\t__d_rehash(dentry);\n+\tif (inode)\n+\t\t__d_instantiate(dentry, inode);\n+\tif (d_unhashed(dentry))\n+\t\t__d_rehash(dentry);\n \tif (dir) {\n \t\tend_dir_add(dir, n);\n \t\t__d_wake_in_lookup_waiters(dentry);\n@@ -3241,7 +3235,7 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,\n \tif (IS_ERR(inode))\n \t\treturn ERR_CAST(inode);\n \n-\tBUG_ON(!d_unhashed(dentry));\n+\tBUG_ON(d_really_is_positive(dentry));\n \n \tif (!inode)\n \t\tgoto out;\n@@ -3297,23 +3291,23 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,\n  * @inode:  the inode which may have a disconnected dentry\n  * @dentry: a negative dentry which we want to point to the inode.\n  *\n+ * @dentry must be negative and may be in-lookup or unhashed or hashed.\n+ *\n  * If inode is a directory and has an IS_ROOT alias, then d_move that in\n  * place of the given dentry and return it, else simply d_add the inode\n  * to the dentry and return NULL.\n  *\n  * If a non-IS_ROOT directory is found, the filesystem is corrupt, and\n  * we should error out: directories can't have multiple aliases.\n  *\n- * This is needed in the lookup routine of any filesystem that is exportable\n- * (via knfsd) so that we can build dcache paths to directories effectively.\n+ * This should be used to return the result of ->lookup() and to\n+ * instantiate the result of ->mkdir(), is often useful for\n+ * ->atomic_open, and may be used to instantiate other objects.\n  *\n  * If a dentry was found and moved, then it is returned.  Otherwise NULL\n- * is returned.  This matches the expected return value of ->lookup.\n+ * is returned.  This matches the expected return value of ->lookup and\n+ * ->mkdir.\n  *\n- * Cluster filesystems may call this function with a negative, hashed dentry.\n- * In that case, we know that the inode will be a regular file, and also this\n- * will only occur during atomic_open. So we need to check for the dentry\n- * being already hashed only in the final case.\n  */\n struct dentry *d_splice_alias(struct inode *inode, struct dentry *dentry)\n {"
+    }
+  ]
+}

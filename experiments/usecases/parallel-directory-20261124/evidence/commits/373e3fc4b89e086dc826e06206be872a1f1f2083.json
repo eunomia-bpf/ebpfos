@@ -1,0 +1,125 @@
+{
+  "sha": "373e3fc4b89e086dc826e06206be872a1f1f2083",
+  "node_id": "C_kwDOADyTstoAKDM3M2UzZmM0Yjg5ZTA4NmRjODI2ZTA2MjA2YmU4NzJhMWYxZjIwODM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-05-07T07:12:05Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:36:44Z"
+    },
+    "message": "VFS: add lockdep monitoring of DCACHE_PAR_LOOKUP lock.\n\nDCACHE_PAR_LOOKUP acts like a lock in that threads can block waiting for\nit to clear.  As we plan to make changes to lock order for this lock,\nteach lockdep to monitor it so as to help detect bugs early.\n\nAs NFS allocates an in-lookup dentry to unlink a silly-renamed file, and\ncompletes the lookup in a different thread, we need interfaces to\nrelease and the acquire ownership of the lock.  This avoids lockdep\ncomplaining that a lock is still held on return to user-space.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "11c4ca6dc68248e4e5029e0b3212a59951747764",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/11c4ca6dc68248e4e5029e0b3212a59951747764"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/373e3fc4b89e086dc826e06206be872a1f1f2083",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/373e3fc4b89e086dc826e06206be872a1f1f2083",
+  "html_url": "https://github.com/neilbrown/linux/commit/373e3fc4b89e086dc826e06206be872a1f1f2083",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/373e3fc4b89e086dc826e06206be872a1f1f2083/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd",
+      "html_url": "https://github.com/neilbrown/linux/commit/0a42cbe9951674d2909d5c7d0ad5601c1d4de0fd"
+    }
+  ],
+  "stats": {
+    "total": 50,
+    "additions": 50,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "83790c7a4dee279607c5dee09867c8fbab5ee00e",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 0,
+      "changes": 15,
+      "blob_url": "https://github.com/neilbrown/linux/blob/373e3fc4b89e086dc826e06206be872a1f1f2083/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/373e3fc4b89e086dc826e06206be872a1f1f2083/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=373e3fc4b89e086dc826e06206be872a1f1f2083",
+      "patch": "@@ -1901,6 +1901,7 @@ EXPORT_SYMBOL(d_invalidate);\n  \n static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n {\n+\tstatic struct lock_class_key __lookup_key;\n \tstruct dentry *dentry;\n \tchar *dname;\n \tint err;\n@@ -1958,6 +1959,8 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n \tdentry->waiters = NULL;\n \tINIT_HLIST_NODE(&dentry->d_sib);\n \n+\tlockdep_init_map(&dentry->lookup_map, \"DCACHE_PAR_LOOKUP\", &__lookup_key, 0);\n+\n \tif (dentry->d_op && dentry->d_op->d_init) {\n \t\terr = dentry->d_op->d_init(dentry);\n \t\tif (err) {\n@@ -2037,6 +2040,7 @@ struct dentry *d_duplicate(struct dentry *dentry)\n \t\treturn ERR_PTR(-ENOMEM);\n \n \tnew->d_flags |= DCACHE_PAR_LOOKUP;\n+\tlock_map_acquire_try(&new->lookup_map);\n \tspin_lock(&parent->d_lock);\n \tnew->d_parent = dget_dlock(parent);\n \thlist_add_head(&new->d_sib, &parent->d_children);\n@@ -2801,6 +2805,15 @@ static inline void end_dir_add(struct inode *dir, unsigned int n)\n static void d_wait_lookup(struct dentry *dentry)\n {\n \tif (likely(d_in_lookup(dentry))) {\n+\t\t/*\n+\t\t * Tell lockdep we will wait for the lookup lock, after\n+\t\t * dropping ->d_lock, but won't actually take it.\n+\t\t */\n+\t\tspin_release(&dentry->d_lock.dep_map, _THIS_IP_);\n+\t\tlock_map_acquire(&dentry->lookup_map);\n+\t\tlock_map_release(&dentry->lookup_map);\n+\t\tspin_acquire(&dentry->d_lock.dep_map, 0, 1, _THIS_IP_);\n+\n \t\tdentry->d_flags |= DCACHE_LOOKUP_WAITERS;\n \t\twait_var_event_spinlock(&dentry->d_flags,\n \t\t\t\t\t!d_in_lookup(dentry),\n@@ -2923,6 +2936,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t}\n \thlist_bl_add_head(&new->d_in_lookup_hash, b);\n \thlist_bl_unlock(b);\n+\tlock_map_acquire_try(&new->lookup_map);\n \treturn new;\n mismatch:\n \tspin_unlock(&dentry->d_lock);\n@@ -3021,6 +3035,7 @@ static void __d_lookup_unhash(struct dentry *dentry)\n \tb = in_lookup_hash(dentry->d_parent, dentry->d_name.hash);\n \thlist_bl_lock(b);\n \tdentry->d_flags &= ~DCACHE_PAR_LOOKUP;\n+\tlock_map_release(&dentry->lookup_map);\n \t__hlist_bl_del(&dentry->d_in_lookup_hash);\n \thlist_bl_unlock(b);\n \tdentry->waiters = NULL;"
+    },
+    {
+      "sha": "c8d712204e6493e101446146f057114d231d4c79",
+      "filename": "fs/nfs/unlink.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/373e3fc4b89e086dc826e06206be872a1f1f2083/fs%2Fnfs%2Funlink.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/373e3fc4b89e086dc826e06206be872a1f1f2083/fs%2Fnfs%2Funlink.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Funlink.c?ref=373e3fc4b89e086dc826e06206be872a1f1f2083",
+      "patch": "@@ -67,6 +67,7 @@ static void nfs_async_unlink_release(void *calldata)\n \tstruct super_block *sb = dentry->d_sb;\n \n \tup_read_non_owner(&NFS_I(d_inode(dentry->d_parent))->rmdir_sem);\n+\td_lookup_acquire(dentry);\n \td_lookup_done(dentry);\n \tnfs_free_unlinkdata(data);\n \tdput(dentry);\n@@ -159,6 +160,8 @@ static int nfs_call_unlink(struct dentry *dentry, struct inode *inode, struct nf\n \t\treturn ret;\n \t}\n \tdata->dentry = alias;\n+\td_lookup_release(alias);\n+\n \tnfs_do_call_unlink(inode, data);\n \treturn 1;\n }"
+    },
+    {
+      "sha": "e7e3ef05313b80760e1f650d6aa841e6058771d5",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 32,
+      "deletions": 0,
+      "changes": 32,
+      "blob_url": "https://github.com/neilbrown/linux/blob/373e3fc4b89e086dc826e06206be872a1f1f2083/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/373e3fc4b89e086dc826e06206be872a1f1f2083/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=373e3fc4b89e086dc826e06206be872a1f1f2083",
+      "patch": "@@ -116,6 +116,8 @@ struct dentry {\n \t\t\t\t\t * possible!\n \t\t\t\t\t */\n \n+\t/* lockdep tracking of DCACHE_PAR_LOOKUP locks */\n+\tstruct lockdep_map\t\tlookup_map;\n \tstruct list_head d_lru;\t\t/* LRU list */\n \tstruct hlist_node d_sib;\t/* child of parent list */\n \tstruct hlist_head d_children;\t/* our children */\n@@ -554,6 +556,36 @@ static inline int simple_positive(const struct dentry *dentry)\n \n unsigned long vfs_pressure_ratio(unsigned long val);\n \n+/**\n+ * d_lookup_release - release ownership of DCACHE_PAR_LOOKUP lock\n+ * @dentry: dentry that is locked\n+ *\n+ * If an in-lookup dentry is to be passed to another thread which\n+ * will drop the in-lookup lock, then d_lookup_release() must be called\n+ * to tell lockdep that this thread no lock holds the lock.  The\n+ * thread that receives the lock must call d_lookup_acquire() to\n+ * acquire the lock.\n+ */\n+static inline void d_lookup_release(struct dentry *dentry)\n+{\n+\tif (d_in_lookup(dentry))\n+\t\tlock_map_release(&dentry->lookup_map);\n+}\n+\n+/**\n+ * d_lookup_acquire - acquire ownership of DCACHE_PAR_LOOKUP lock\n+ * @dentry: dentry that is locked\n+ *\n+ * If an in-lookup dentry was passed to this thread, the\n+ * d_lookup_acquire() must be called to tell lockdep that this\n+ * thread now owns the DCACHE_PAR_LOOKUP lock.\n+ */\n+static inline void d_lookup_acquire(struct dentry *dentry)\n+{\n+\tif (d_in_lookup(dentry))\n+\t\tlock_map_acquire_try(&dentry->lookup_map);\n+}\n+\n /**\n  * d_inode - Get the actual inode of this dentry\n  * @dentry: The dentry to query"
+    }
+  ]
+}

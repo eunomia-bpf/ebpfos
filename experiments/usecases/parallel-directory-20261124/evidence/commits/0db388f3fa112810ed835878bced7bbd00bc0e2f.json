@@ -1,0 +1,125 @@
+{
+  "sha": "0db388f3fa112810ed835878bced7bbd00bc0e2f",
+  "node_id": "C_kwDOADyTstoAKDBkYjM4OGYzZmExMTI4MTBlZDgzNTg3OGJjZWQ3YmJkMDBiYzBlMmY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-06-18T00:43:03Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:21Z"
+    },
+    "message": "VFS: allow start_creating and start_removing to be killable\n\nHaving killable and non-killable versions of start_creating and\nstart_removing is unnecessary complexity.  There is no cost in always\nallowing these to be killable - the error cannot get to userspace (it\nhas been killed) and kernel code must already be able to handle errors.\nSo make all versions killable and remove the _killable interface.\n\nRename will still block on locks when a fatal signal is pending.  As it\ndoesn't have killable versions, there is no complexity to remove.  This\nis a mild inconsistency but it can be resolved more cleanly later.\n\nNote that locking a target that is being removed is NOT killable.  There\nis less likely to be contention on an object being removed.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "9cc69de51f90b3052e5e793ea3137e159f955a80",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/9cc69de51f90b3052e5e793ea3137e159f955a80"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/0db388f3fa112810ed835878bced7bbd00bc0e2f",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/0db388f3fa112810ed835878bced7bbd00bc0e2f",
+  "html_url": "https://github.com/neilbrown/linux/commit/0db388f3fa112810ed835878bced7bbd00bc0e2f",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/0db388f3fa112810ed835878bced7bbd00bc0e2f/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "44dbdd5504dc137fecd78feeb21c199742214d6a",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/44dbdd5504dc137fecd78feeb21c199742214d6a",
+      "html_url": "https://github.com/neilbrown/linux/commit/44dbdd5504dc137fecd78feeb21c199742214d6a"
+    }
+  ],
+  "stats": {
+    "total": 145,
+    "additions": 41,
+    "deletions": 104
+  },
+  "files": [
+    {
+      "sha": "ad230d725eb12be7f8629a079e2d2608f459aaf4",
+      "filename": "fs/btrfs/ioctl.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/0db388f3fa112810ed835878bced7bbd00bc0e2f/fs%2Fbtrfs%2Fioctl.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/0db388f3fa112810ed835878bced7bbd00bc0e2f/fs%2Fbtrfs%2Fioctl.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fbtrfs%2Fioctl.c?ref=0db388f3fa112810ed835878bced7bbd00bc0e2f",
+      "patch": "@@ -875,7 +875,7 @@ static noinline int btrfs_mksubvol(struct dentry *parent,\n \tstruct fscrypt_str name_str = FSTR_INIT((char *)qname->name, qname->len);\n \tint ret;\n \n-\tdentry = start_creating_killable(idmap, parent, qname);\n+\tdentry = start_creating(idmap, parent, qname);\n \tif (IS_ERR(dentry))\n \t\treturn PTR_ERR(dentry);\n \n@@ -2357,7 +2357,7 @@ static noinline int btrfs_ioctl_snap_destroy(struct file *file,\n \t\tgoto free_subvol_name;\n \t}\n \n-\tdentry = start_removing_killable(idmap, parent, &QSTR(subvol_name));\n+\tdentry = start_removing(idmap, parent, &QSTR(subvol_name));\n \tif (IS_ERR(dentry)) {\n \t\tret = PTR_ERR(dentry);\n \t\tgoto out_end_removing;"
+    },
+    {
+      "sha": "42350f1bae8200b818ace7f2aaba085927397bb7",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 39,
+      "deletions": 96,
+      "changes": 135,
+      "blob_url": "https://github.com/neilbrown/linux/blob/0db388f3fa112810ed835878bced7bbd00bc0e2f/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/0db388f3fa112810ed835878bced7bbd00bc0e2f/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=0db388f3fa112810ed835878bced7bbd00bc0e2f",
+      "patch": "@@ -2893,9 +2893,23 @@ static int filename_parentat(int dfd, struct filename *name,\n \treturn __filename_parentat(dfd, name, flags, parent, last, type, NULL);\n }\n \n-static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,\n-\t\t\t\t    unsigned int lookup_flags,\n-\t\t\t\t    unsigned int state)\n+/**\n+ * start_dirop - begin a create or remove dirop, performing locking and lookup\n+ * @parent:       the dentry of the parent in which the operation will occur\n+ * @name:         a qstr holding the name within that parent\n+ * @lookup_flags: intent and other lookup flags.\n+ *\n+ * The lookup is performed and necessary locks are taken so that, on success,\n+ * the returned dentry can be operated on safely.\n+ * The qstr must already have the hash value calculated.\n+ * The dentry may be d_in_lookup() if %LOOKUP_EXCL or %LOOKUP_RENAME_TARGET\n+ * is given, depending on the filesystem.\n+ *\n+ * Returns: a locked dentry, or an error.\n+ *\n+ */\n+struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n+\t\t\t   unsigned int lookup_flags)\n {\n \tstruct dentry *dentry;\n \tstruct inode *dir = d_inode(parent);\n@@ -2906,14 +2920,10 @@ static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,\n \t\tdentry = lookup_one_qstr(name, parent, lookup_flags);\n \t\tif (IS_ERR(dentry))\n \t\t\treturn dentry;\n-\t\tif (state == TASK_KILLABLE) {\n-\t\t\tif (down_write_killable_nested(&dir->i_rwsem, I_MUTEX_PARENT) != 0) {\n+\t\tif (down_write_killable_nested(&dir->i_rwsem, I_MUTEX_PARENT) != 0) {\n \t\t\t\td_lookup_done(dentry);\n \t\t\t\tdput(dentry);\n \t\t\t\treturn ERR_PTR(-EINTR);\n-\t\t\t}\n-\t\t} else {\n-\t\t\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \t\t}\n \t\tif ((lookup_flags & LOOKUP_EXCL) && dentry->d_inode)\n \t\t\t/* became positive while we waited, try again */\n@@ -2927,27 +2937,6 @@ static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,\n \t}\n }\n \n-/**\n- * start_dirop - begin a create or remove dirop, performing locking and lookup\n- * @parent:       the dentry of the parent in which the operation will occur\n- * @name:         a qstr holding the name within that parent\n- * @lookup_flags: intent and other lookup flags.\n- *\n- * The lookup is performed and necessary locks are taken so that, on success,\n- * the returned dentry can be operated on safely.\n- * The qstr must already have the hash value calculated.\n- * The dentry may be d_in_lookup() if %LOOKUP_EXCL or %LOOKUP_RENAME_TARGET\n- * is given, depending on the filesystem.\n- *\n- * Returns: a locked dentry, or an error.\n- *\n- */\n-struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n-\t\t\t   unsigned int lookup_flags)\n-{\n-\treturn __start_dirop(parent, name, lookup_flags, TASK_NORMAL);\n-}\n-\n /**\n  * end_dirop - signal completion of a dirop\n  * @de: the dentry which was returned by start_dirop or similar.\n@@ -3306,6 +3295,9 @@ EXPORT_SYMBOL(lookup_noperm_positive_unlocked);\n  * behaviour is similar to O_CREAT without O_EXCL, which doesn't fail\n  * with -EEXIST.\n  *\n+ * If a signal is received or was already pending, the function aborts\n+ * with -EINTR;\n+ *=\n  * Returns: a negative or positive dentry, or an error.\n  */\n struct dentry *start_creating(struct mnt_idmap *idmap, struct dentry *parent,\n@@ -3333,6 +3325,9 @@ EXPORT_SYMBOL(start_creating);\n  *\n  * end_removing() should be called when removal is complete, or aborted.\n  *\n+ * If a signal is received or was already pending, the function aborts\n+ * with -EINTR;\n+ *\n  * Returns: a positive dentry, or an error.\n  */\n struct dentry *start_removing(struct mnt_idmap *idmap, struct dentry *parent,\n@@ -3346,66 +3341,6 @@ struct dentry *start_removing(struct mnt_idmap *idmap, struct dentry *parent,\n }\n EXPORT_SYMBOL(start_removing);\n \n-/**\n- * start_creating_killable - prepare to create a given name with permission checking\n- * @idmap:  idmap of the mount\n- * @parent: directory in which to prepare to create the name\n- * @name:   the name to be created\n- *\n- * Locks are taken and a lookup is performed prior to creating\n- * an object in a directory.  Permission checking (MAY_EXEC) is performed\n- * against @idmap.\n- *\n- * If the name already exists, a positive dentry is returned.\n- *\n- * If a signal is received or was already pending, the function aborts\n- * with -EINTR;\n- *\n- * Returns: a negative or positive dentry, or an error.\n- */\n-struct dentry *start_creating_killable(struct mnt_idmap *idmap,\n-\t\t\t\t       struct dentry *parent,\n-\t\t\t\t       struct qstr *name)\n-{\n-\tint err = lookup_one_common(idmap, name, parent);\n-\n-\tif (err)\n-\t\treturn ERR_PTR(err);\n-\treturn __start_dirop(parent, name, LOOKUP_CREATE, TASK_KILLABLE);\n-}\n-EXPORT_SYMBOL(start_creating_killable);\n-\n-/**\n- * start_removing_killable - prepare to remove a given name with permission checking\n- * @idmap:  idmap of the mount\n- * @parent: directory in which to find the name\n- * @name:   the name to be removed\n- *\n- * Locks are taken and a lookup is performed prior to removing\n- * an object from a directory.  Permission checking (MAY_EXEC) is performed\n- * against @idmap.\n- *\n- * If the name doesn't exist, an error is returned.\n- *\n- * end_removing() should be called when removal is complete, or aborted.\n- *\n- * If a signal is received or was already pending, the function aborts\n- * with -EINTR;\n- *\n- * Returns: a positive dentry, or an error.\n- */\n-struct dentry *start_removing_killable(struct mnt_idmap *idmap,\n-\t\t\t\t       struct dentry *parent,\n-\t\t\t\t       struct qstr *name)\n-{\n-\tint err = lookup_one_common(idmap, name, parent);\n-\n-\tif (err)\n-\t\treturn ERR_PTR(err);\n-\treturn __start_dirop(parent, name, 0, TASK_KILLABLE);\n-}\n-EXPORT_SYMBOL(start_removing_killable);\n-\n /**\n  * start_creating_noperm - prepare to create a given name without permission checking\n  * @parent: directory in which to prepare to create the name\n@@ -3472,7 +3407,9 @@ EXPORT_SYMBOL(start_removing_noperm);\n struct dentry *start_creating_dentry(struct dentry *parent,\n \t\t\t\t     struct dentry *child)\n {\n-\tinode_lock_nested(parent->d_inode, I_MUTEX_PARENT);\n+\tif (down_write_killable_nested(&parent->d_inode->i_rwsem,\n+\t\t\t\t       I_MUTEX_PARENT) < 0)\n+\t\treturn ERR_PTR(-EINTR);\n \tif (unlikely(IS_DEADDIR(parent->d_inode) ||\n \t\t     child->d_parent != parent ||\n \t\t     d_unhashed(child))) {\n@@ -3505,7 +3442,9 @@ EXPORT_SYMBOL(start_creating_dentry);\n struct dentry *start_removing_dentry(struct dentry *parent,\n \t\t\t\t     struct dentry *child)\n {\n-\tinode_lock_nested(parent->d_inode, I_MUTEX_PARENT);\n+\tif (down_write_killable_nested(&parent->d_inode->i_rwsem,\n+\t\t\t\t       I_MUTEX_PARENT) < 0)\n+\t\treturn ERR_PTR(-EINTR);\n \tif (unlikely(IS_DEADDIR(parent->d_inode) ||\n \t\t     child->d_parent != parent ||\n \t\t     d_unhashed(child))) {\n@@ -4313,11 +4252,12 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n \tfile->__f_path.mnt = path->mnt;\n \n \tif (open_flag & O_CREAT)\n-\t\tinode_lock(dir_inode);\n-\telse if (inode_lock_shared_killable(dir_inode) != 0) {\n-\t\terror = -EINTR;\n+\t\terror = inode_lock_killable(dir_inode);\n+\telse\n+\t\terror = inode_lock_shared_killable(dir_inode);\n+\tif (error)\n \t\tgoto out;\n-\t}\n+\n \tif (dentry->d_inode)\n \t\terror = finish_no_open(file, NULL);\n \telse if (unlikely(IS_DEADDIR(dir_inode)))\n@@ -4520,7 +4460,10 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \tif (error)\n \t\tgoto out_dput;\n \n-\tinode_lock(dir_inode);\n+\terror = inode_lock_killable(dir_inode);\n+\t\tif (error)\n+\t\t\tgoto out_dput;\n+\n \t\tif (!dentry->d_inode && !unlikely(IS_DEADDIR(dir_inode))) {\n \t\t\tfile->f_mode |= FMODE_CREATED;\n \tif (!dir_inode->i_op->create) {"
+    },
+    {
+      "sha": "f36073486e73cdf8d7696d7d575b914287842809",
+      "filename": "include/linux/namei.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/0db388f3fa112810ed835878bced7bbd00bc0e2f/include%2Flinux%2Fnamei.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/0db388f3fa112810ed835878bced7bbd00bc0e2f/include%2Flinux%2Fnamei.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnamei.h?ref=0db388f3fa112810ed835878bced7bbd00bc0e2f",
+      "patch": "@@ -79,12 +79,6 @@ struct dentry *start_creating(struct mnt_idmap *idmap, struct dentry *parent,\n \t\t\t      struct qstr *name);\n struct dentry *start_removing(struct mnt_idmap *idmap, struct dentry *parent,\n \t\t\t      struct qstr *name);\n-struct dentry *start_creating_killable(struct mnt_idmap *idmap,\n-\t\t\t\t       struct dentry *parent,\n-\t\t\t\t       struct qstr *name);\n-struct dentry *start_removing_killable(struct mnt_idmap *idmap,\n-\t\t\t\t       struct dentry *parent,\n-\t\t\t\t       struct qstr *name);\n struct dentry *start_creating_noperm(struct dentry *parent, struct qstr *name);\n struct dentry *start_removing_noperm(struct dentry *parent, struct qstr *name);\n struct dentry *start_creating_dentry(struct dentry *parent,"
+    }
+  ]
+}

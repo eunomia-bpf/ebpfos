@@ -1,0 +1,173 @@
+{
+  "sha": "343b147eae26c1d033d5c96aa0609bd2e70cd407",
+  "node_id": "C_kwDOADyTstoAKDM0M2IxNDdlYWUyNmMxZDAzM2Q1Yzk2YWEwNjA5YmQyZTcwY2Q0MDc",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-21T03:26:05Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:22Z"
+    },
+    "message": "Add and use d_for_each_positive_child family of iterators\n\nProvide iterators for the d_children/d_sib lists.  These iterators only\nreport dentries that are positive (though they could be negative by the\ntime they are used).  As DCACHE_DENTRY_CURSOR dentries are never\npositive they are never reported.\n\nd_for_each_positive_child() takes the parent lock and sets the iterator\nto each positive child in turn.\n\nd_for_each_positive_child_continue() can continue after an existing\ndentry, or (when initialised to NULL) behave like\nd_for_each_positive_child().  This requires that something prevent the\nstart dentry from being moved before\nd_for_each_positive_child_continue() can take the parent lock -\ntypically ->i_rwsem.\n\nThe use of scoped_guard() in these macros makes it safe to \"break\" or\n\"goto\" out of the loop - the lock will be dropped in that case.\n\nThese are then used everywhere outside of dcache.c and libfs.c where\nd_children/d_sib iteration is needed.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "4383ae02d52679166b5d9eedf492a8a4b6f1cc3a",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/4383ae02d52679166b5d9eedf492a8a4b6f1cc3a"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/343b147eae26c1d033d5c96aa0609bd2e70cd407",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/343b147eae26c1d033d5c96aa0609bd2e70cd407",
+  "html_url": "https://github.com/neilbrown/linux/commit/343b147eae26c1d033d5c96aa0609bd2e70cd407",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/343b147eae26c1d033d5c96aa0609bd2e70cd407/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "857ceae361e55273582a9dfc9f51a4db5df12c09",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/857ceae361e55273582a9dfc9f51a4db5df12c09",
+      "html_url": "https://github.com/neilbrown/linux/commit/857ceae361e55273582a9dfc9f51a4db5df12c09"
+    }
+  ],
+  "stats": {
+    "total": 97,
+    "additions": 66,
+    "deletions": 31
+  },
+  "files": [
+    {
+      "sha": "3a70f861ad32a7cb990ed1bf4034dbfa1069c5bf",
+      "filename": "fs/autofs/expire.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 6,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fautofs%2Fexpire.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fautofs%2Fexpire.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fautofs%2Fexpire.c?ref=343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "patch": "@@ -72,10 +72,7 @@ static int autofs_mount_busy(struct vfsmount *mnt,\n \n static struct dentry *positive_after(struct dentry *p, struct dentry *child)\n {\n-\tspin_lock(&p->d_lock);\n-\tchild = child ? d_next_sibling(child) : d_first_child(p);\n-\n-\thlist_for_each_entry_from(child, d_sib) {\n+\td_for_each_positive_child_continue(child, p) {\n \t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n \t\tif (simple_positive(child)) {\n \t\t\tdget_dlock(child);\n@@ -85,8 +82,6 @@ static struct dentry *positive_after(struct dentry *p, struct dentry *child)\n \t\t}\n \t\tspin_unlock(&child->d_lock);\n \t}\n-\tspin_unlock(&p->d_lock);\n-\n \treturn NULL;\n }\n "
+    },
+    {
+      "sha": "e2bf5a34f885facb061bae908a3aa972012130b9",
+      "filename": "fs/ceph/mds_client.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 7,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fceph%2Fmds_client.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fceph%2Fmds_client.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Fmds_client.c?ref=343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "patch": "@@ -2235,14 +2235,10 @@ static bool drop_negative_children(struct dentry *dentry)\n \tif (!d_is_dir(dentry))\n \t\tgoto out;\n \n-\tspin_lock(&dentry->d_lock);\n-\thlist_for_each_entry(child, &dentry->d_children, d_sib) {\n-\t\tif (d_really_is_positive(child)) {\n-\t\t\tall_negative = false;\n-\t\t\tbreak;\n-\t\t}\n+\td_for_each_positive_child(child, dentry) {\n+\t\tall_negative = false;\n+\t\tbreak;\n \t}\n-\tspin_unlock(&dentry->d_lock);\n \n \tif (all_negative)\n \t\tshrink_dcache_parent(dentry);"
+    },
+    {
+      "sha": "dca88d749b8649951926b30957ac8d7a671dfb85",
+      "filename": "fs/coda/cache.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fcoda%2Fcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fcoda%2Fcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fcoda%2Fcache.c?ref=343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "patch": "@@ -92,14 +92,12 @@ static void coda_flag_children(struct dentry *parent, int flag)\n {\n \tstruct dentry *de;\n \n-\tspin_lock(&parent->d_lock);\n-\thlist_for_each_entry(de, &parent->d_children, d_sib) {\n+\td_for_each_positive_child(de, parent) {\n \t\tstruct inode *inode = d_inode_rcu(de);\n \t\t/* don't know what to do with negative dentries */\n \t\tif (inode)\n \t\t\tcoda_flag_inode(inode, flag);\n \t}\n-\tspin_unlock(&parent->d_lock);\n }\n \n void coda_flag_inode_children(struct inode *inode, int flag)"
+    },
+    {
+      "sha": "f50686e0fb13cbc01b0c3dc7fe294b3ab858845c",
+      "filename": "fs/libfs.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Flibfs.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Flibfs.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Flibfs.c?ref=343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "patch": "@@ -769,8 +769,7 @@ int simple_empty(struct dentry *dentry)\n \tstruct dentry *child;\n \tint ret = 0;\n \n-\tspin_lock(&dentry->d_lock);\n-\thlist_for_each_entry(child, &dentry->d_children, d_sib) {\n+\td_for_each_positive_child(child, dentry) {\n \t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n \t\tif (simple_positive(child)) {\n \t\t\tspin_unlock(&child->d_lock);\n@@ -780,7 +779,6 @@ int simple_empty(struct dentry *dentry)\n \t}\n \tret = 1;\n out:\n-\tspin_unlock(&dentry->d_lock);\n \treturn ret;\n }\n EXPORT_SYMBOL(simple_empty);"
+    },
+    {
+      "sha": "f947bb3b62cb3cb024076548036c02dd864f1111",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 6,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "patch": "@@ -1491,11 +1491,7 @@ static void nfs_clear_verifier_directory(struct inode *dir)\n \tnfs_unset_verifier_delegated(&this_parent->d_time);\n \tspin_unlock(&this_parent->d_lock);\n \n-\tspin_lock(&this_parent->d_lock);\n-\tdentry = d_first_child(this_parent);\n-\thlist_for_each_entry_from(dentry, d_sib) {\n-\t\tif (unlikely(dentry->d_flags & DCACHE_DENTRY_CURSOR))\n-\t\t\tcontinue;\n+\td_for_each_positive_child(dentry, this_parent) {\n \t\tinode = d_inode_rcu(dentry);\n \t\tif (inode &&\n \t\t    NFS_PROTO(inode)->have_delegation(inode, FMODE_READ, 0))\n@@ -1504,7 +1500,6 @@ static void nfs_clear_verifier_directory(struct inode *dir)\n \t\tnfs_unset_verifier_delegated(&dentry->d_time);\n \t\tspin_unlock(&dentry->d_lock);\n \t}\n-\tspin_unlock(&this_parent->d_lock);\n }\n \n /**"
+    },
+    {
+      "sha": "90a2121fc54a6ad835b2f0b8729f18ba07f45dca",
+      "filename": "fs/notify/fsnotify.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 6,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fnotify%2Ffsnotify.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/343b147eae26c1d033d5c96aa0609bd2e70cd407/fs%2Fnotify%2Ffsnotify.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnotify%2Ffsnotify.c?ref=343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "patch": "@@ -85,16 +85,11 @@ void fsnotify_set_children_dentry_flags(struct inode *inode)\n \t\t/* run all of the children of the original inode and fix their\n \t\t * d_flags to indicate parental interest (their parent is the\n \t\t * original inode) */\n-\t\tspin_lock(&alias->d_lock);\n-\t\thlist_for_each_entry(child, &alias->d_children, d_sib) {\n-\t\t\tif (!child->d_inode)\n-\t\t\t\tcontinue;\n-\n+\t\td_for_each_positive_child(child, alias) {\n \t\t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n \t\t\tchild->d_flags |= DCACHE_FSNOTIFY_PARENT_WATCHED;\n \t\t\tspin_unlock(&child->d_lock);\n \t\t}\n-\t\tspin_unlock(&alias->d_lock);\n \t}\n \tspin_unlock(&inode->i_lock);\n }"
+    },
+    {
+      "sha": "3f5e05a8bc93ae115e408a0d19e80c8fc04e2d67",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 58,
+      "deletions": 0,
+      "changes": 58,
+      "blob_url": "https://github.com/neilbrown/linux/blob/343b147eae26c1d033d5c96aa0609bd2e70cd407/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/343b147eae26c1d033d5c96aa0609bd2e70cd407/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "patch": "@@ -684,6 +684,64 @@ static inline struct dentry *d_next_sibling(const struct dentry *dentry)\n \treturn hlist_entry_safe(dentry->d_sib.next, struct dentry, d_sib);\n }\n \n+static inline struct dentry *d_next_positive(struct dentry *child)\n+{\n+\tdo {\n+\t\tchild = d_next_sibling(child);\n+\t} while (child && !d_really_is_positive(child));\n+\treturn child;\n+}\n+\n+static inline struct dentry *d_first_positive(const struct dentry *parent,\n+\t\t\t\t\t      struct dentry *child)\n+{\n+\tif (!child)\n+\t\tchild = d_first_child(parent);\n+\telse\n+\t\tchild = d_next_sibling(child);\n+\tif (child && !d_really_is_positive(child))\n+\t\tchild = d_next_positive(child);\n+\treturn child;\n+}\n+\n+/**\n+ * d_for_each_positive_child - iterate over positive children in the dcache\n+ * @child: iterator dentry\n+ * @parent: dentry of parent\n+ *\n+ * Iteratively set @child to each positive child of @parent.\n+ * @parent->d_lock should NOT be held.\n+ * @child may no longer be positive when the caller examines it\n+ * so care is still needed which could involve locking the child\n+ * or using d_inode_rcu() to access the inode.\n+ *\n+ * DCACHE_DENTRY_CURSOR dentries will never be returned, only true children\n+ * which have at some point in the past been positive.\n+ */\n+#define d_for_each_positive_child(child, parent)\t\t\t\\\n+\tscoped_guard(spinlock, &parent->d_lock)\t\t\t\t\\\n+\t\tfor (child = d_first_positive(parent, NULL); child;\t\\\n+\t\t     child = d_next_positive(child))\n+\n+/**\n+ * d_for_each_positive_child_continue - iterate over remaining positive children\n+ * @child: iterator dentry and starting point.\n+ * @parent: dentry of parent\n+ *\n+ * If @child is %NULL this behaves identically to d_for_each_positive_child().\n+ * Otherwise @child must be an existing child of %parent and subsequent children\n+ * in the d_children list of @parent are returned.\n+ *\n+ * Safely using this requires that something prevents @child from being\n+ * renamed to a different directory before we get the lock.  Holding\n+ * i_rwsem on the @parent is sufficient.\n+ *\n+ */\n+#define d_for_each_positive_child_continue(child, parent)\t\t\\\n+\tscoped_guard(spinlock, &parent->d_lock)\t\t\t\t\\\n+\t\tfor (child = d_first_positive(parent, child); child;\t\\\n+\t\t     child = d_next_positive(child))\n+\n void set_default_d_op(struct super_block *, const struct dentry_operations *);\n struct dentry *d_make_persistent(struct dentry *, struct inode *);\n void d_make_discardable(struct dentry *dentry);"
+    }
+  ]
+}

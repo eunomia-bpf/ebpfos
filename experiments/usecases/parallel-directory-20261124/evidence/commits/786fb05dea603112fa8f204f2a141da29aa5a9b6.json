@@ -1,0 +1,101 @@
+{
+  "sha": "786fb05dea603112fa8f204f2a141da29aa5a9b6",
+  "node_id": "C_kwDOADyTstoAKDc4NmZiMDVkZWE2MDMxMTJmYThmMjA0ZjJhMTQxZGEyOWFhNWE5YjY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-08T21:36:32Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "configfs: remove d_add() calls before configfs_attach_group()\n\nThese d_add() calls cannot be necessary.  The inode given is NULL so all\nthey do is attach the dentry to the hash table.\n\nIf configfs_attach_group() fails, then d_drop() is called so the dentry\nwill be detached.\nIf configfs_attach_group() succeeds, then\n configfs_attach_group -> configfs_attach_item ->configfs_create_dir\nmust have succeeded, so d_instantiate() will have been called and the\ndentry hashed there.\n\nSo the only effect is that the dentry will be hashed-negative for a\nshort period which will allow a lookup to find nothing without waiting\nfor the directory i_rwsem.  I can find no indication that this might be\nimportant.\n\nAdding a dentry as negative, and then later making it positive is an\nunusual pattern and appears to be unnecessary, so it is best avoided.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "f8d5630d17043862844aa4d156609a3ebcc82a31",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/f8d5630d17043862844aa4d156609a3ebcc82a31"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/786fb05dea603112fa8f204f2a141da29aa5a9b6",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/786fb05dea603112fa8f204f2a141da29aa5a9b6",
+  "html_url": "https://github.com/neilbrown/linux/commit/786fb05dea603112fa8f204f2a141da29aa5a9b6",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/786fb05dea603112fa8f204f2a141da29aa5a9b6/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "b9c346fc8223a738c1a941fd4ac4f037b76e9e86",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/b9c346fc8223a738c1a941fd4ac4f037b76e9e86",
+      "html_url": "https://github.com/neilbrown/linux/commit/b9c346fc8223a738c1a941fd4ac4f037b76e9e86"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 0,
+    "deletions": 4
+  },
+  "files": [
+    {
+      "sha": "145a092171fe82c5c80b745e1d11d8f492a27a70",
+      "filename": "fs/configfs/dir.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/786fb05dea603112fa8f204f2a141da29aa5a9b6/fs%2Fconfigfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/786fb05dea603112fa8f204f2a141da29aa5a9b6/fs%2Fconfigfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fconfigfs%2Fdir.c?ref=786fb05dea603112fa8f204f2a141da29aa5a9b6",
+      "patch": "@@ -715,8 +715,6 @@ static int create_default_group(struct dentry *parent,\n \tret = -ENOMEM;\n \tchild = d_alloc_name(parent, group->cg_item.ci_name);\n \tif (child) {\n-\t\td_add(child, NULL);\n-\n \t\tret = configfs_attach_group(&group->cg_item, child, frag);\n \t\tif (!ret) {\n \t\t\tsd = child->d_fsdata;\n@@ -1901,8 +1899,6 @@ int configfs_register_subsystem(struct configfs_subsystem *subsys)\n \terr = -ENOMEM;\n \tdentry = d_alloc_name(root, group->cg_item.ci_name);\n \tif (dentry) {\n-\t\td_add(dentry, NULL);\n-\n \t\terr = configfs_dirent_exists(dentry);\n \t\tif (!err)\n \t\t\terr = configfs_attach_group(&group->cg_item,"
+    }
+  ]
+}

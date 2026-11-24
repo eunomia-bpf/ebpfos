@@ -1,0 +1,113 @@
+{
+  "sha": "6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+  "node_id": "C_kwDOADyTstoAKDZmYjhhMjVjYjRlMDA1YTVmY2Q4OTZkNWZmZWIzMjUxOWQyZGNhZWQ",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-02-24T23:29:20Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-02T22:40:06Z"
+    },
+    "message": "VFS: fix various typos in documentation for start_creating start_removing etc\n\nVarious typos fixes.\nstart_creating_dentry() now documented as *creating*, not *removing* the\nentry.\nUnwanted spaces in Documentation/filesystems/porting.rst removed.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "4f6008bee44683603e1808b452ae355fe5d7a69a",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/4f6008bee44683603e1808b452ae355fe5d7a69a"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+  "html_url": "https://github.com/neilbrown/linux/commit/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "89a312991dc6e638a36adc43ccb91dbc25504c04",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/89a312991dc6e638a36adc43ccb91dbc25504c04",
+      "html_url": "https://github.com/neilbrown/linux/commit/89a312991dc6e638a36adc43ccb91dbc25504c04"
+    }
+  ],
+  "stats": {
+    "total": 44,
+    "additions": 22,
+    "deletions": 22
+  },
+  "files": [
+    {
+      "sha": "4e015f1bf1f840cde31d9c8862607e50403be74d",
+      "filename": "Documentation/filesystems/porting.rst",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed/Documentation%2Ffilesystems%2Fporting.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed/Documentation%2Ffilesystems%2Fporting.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fporting.rst?ref=6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+      "patch": "@@ -1203,16 +1203,16 @@ will fail-safe.\n \n ---\n \n-** mandatory**\n+**mandatory**\n \n lookup_one(), lookup_one_unlocked(), lookup_one_positive_unlocked() now\n take a qstr instead of a name and len.  These, not the \"one_len\"\n versions, should be used whenever accessing a filesystem from outside\n-that filesysmtem, through a mount point - which will have a mnt_idmap.\n+that filesystem, through a mount point - which will have a mnt_idmap.\n \n ---\n \n-** mandatory**\n+**mandatory**\n \n Functions try_lookup_one_len(), lookup_one_len(),\n lookup_one_len_unlocked() and lookup_positive_unlocked() have been\n@@ -1229,7 +1229,7 @@ already been performed such as after vfs_path_parent_lookup()\n \n ---\n \n-** mandatory**\n+**mandatory**\n \n d_hash_and_lookup() is no longer exported or available outside the VFS.\n Use try_lookup_noperm() instead.  This adds name validation and takes\n@@ -1370,7 +1370,7 @@ similar.\n \n ---\n \n-** mandatory**\n+**mandatory**\n \n lock_rename(), lock_rename_child(), unlock_rename() are no\n longer available.  Use start_renaming() or similar."
+    },
+    {
+      "sha": "8d8d2af185f16fca5bade7ee7045bc7c7b002fc1",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 17,
+      "changes": 34,
+      "blob_url": "https://github.com/neilbrown/linux/blob/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=6fb8a25cb4e005a5fcd896d5ffeb32519d2dcaed",
+      "patch": "@@ -2946,8 +2946,8 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n  * end_dirop - signal completion of a dirop\n  * @de: the dentry which was returned by start_dirop or similar.\n  *\n- * If the de is an error, nothing happens. Otherwise any lock taken to\n- * protect the dentry is dropped and the dentry itself is release (dput()).\n+ * If the @de is an error, nothing happens. Otherwise any lock taken to\n+ * protect the dentry is dropped and the dentry itself is released (dput()).\n  */\n void end_dirop(struct dentry *de)\n {\n@@ -3210,7 +3210,7 @@ EXPORT_SYMBOL(lookup_one);\n /**\n  * lookup_one_unlocked - lookup single pathname component\n  * @idmap:\tidmap of the mount the lookup is performed from\n- * @name:\tqstr olding pathname component to lookup\n+ * @name:\tqstr holding pathname component to lookup\n  * @base:\tbase directory to lookup from\n  *\n  * This can be used for in-kernel filesystem clients such as file servers.\n@@ -3243,7 +3243,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);\n /**\n  * lookup_one_positive_killable - lookup single pathname component\n  * @idmap:\tidmap of the mount the lookup is performed from\n- * @name:\tqstr olding pathname component to lookup\n+ * @name:\tqstr holding pathname component to lookup\n  * @base:\tbase directory to lookup from\n  *\n  * This helper will yield ERR_PTR(-ENOENT) on negatives. The helper returns\n@@ -3259,7 +3259,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);\n  * the i_rwsem itself if necessary.  If a fatal signal is pending or\n  * delivered, it will return %-EINTR if the lock is needed.\n  *\n- * Returns: A dentry, possibly negative, or\n+ * Returns: A positive dentry, or\n  *\t   - same errors as lookup_one_unlocked() or\n  *\t   - ERR_PTR(-EINTR) if a fatal signal is pending.\n  */\n@@ -3381,7 +3381,7 @@ struct dentry *lookup_noperm_positive_unlocked(struct qstr *name,\n EXPORT_SYMBOL(lookup_noperm_positive_unlocked);\n \n /**\n- * start_creating - prepare to create a given name with permission checking\n+ * start_creating - prepare to access or create a given name with permission checking\n  * @idmap:  idmap of the mount\n  * @parent: directory in which to prepare to create the name\n  * @name:   the name to be created\n@@ -3413,8 +3413,8 @@ EXPORT_SYMBOL(start_creating);\n  * @parent: directory in which to find the name\n  * @name:   the name to be removed\n  *\n- * Locks are taken and a lookup in performed prior to removing\n- * an object from a directory.  Permission checking (MAY_EXEC) is performed\n+ * Locks are taken and a lookup is performed prior to removing an object\n+ * from a directory.  Permission checking (MAY_EXEC) is performed\n  * against @idmap.\n  *\n  * If the name doesn't exist, an error is returned.\n@@ -3440,7 +3440,7 @@ EXPORT_SYMBOL(start_removing);\n  * @parent: directory in which to prepare to create the name\n  * @name:   the name to be created\n  *\n- * Locks are taken and a lookup in performed prior to creating\n+ * Locks are taken and a lookup is performed prior to creating\n  * an object in a directory.  Permission checking (MAY_EXEC) is performed\n  * against @idmap.\n  *\n@@ -3469,7 +3469,7 @@ EXPORT_SYMBOL(start_creating_killable);\n  * @parent: directory in which to find the name\n  * @name:   the name to be removed\n  *\n- * Locks are taken and a lookup in performed prior to removing\n+ * Locks are taken and a lookup is performed prior to removing\n  * an object from a directory.  Permission checking (MAY_EXEC) is performed\n  * against @idmap.\n  *\n@@ -3499,7 +3499,7 @@ EXPORT_SYMBOL(start_removing_killable);\n  * @parent: directory in which to prepare to create the name\n  * @name:   the name to be created\n  *\n- * Locks are taken and a lookup in performed prior to creating\n+ * Locks are taken and a lookup is performed prior to creating\n  * an object in a directory.\n  *\n  * If the name already exists, a positive dentry is returned.\n@@ -3522,7 +3522,7 @@ EXPORT_SYMBOL(start_creating_noperm);\n  * @parent: directory in which to find the name\n  * @name:   the name to be removed\n  *\n- * Locks are taken and a lookup in performed prior to removing\n+ * Locks are taken and a lookup is performed prior to removing\n  * an object from a directory.\n  *\n  * If the name doesn't exist, an error is returned.\n@@ -3543,11 +3543,11 @@ struct dentry *start_removing_noperm(struct dentry *parent,\n EXPORT_SYMBOL(start_removing_noperm);\n \n /**\n- * start_creating_dentry - prepare to create a given dentry\n- * @parent: directory from which dentry should be removed\n- * @child:  the dentry to be removed\n+ * start_creating_dentry - prepare to access or create a given dentry\n+ * @parent: directory of dentry\n+ * @child:  the dentry to be prepared\n  *\n- * A lock is taken to protect the dentry again other dirops and\n+ * A lock is taken to protect the dentry against other dirops and\n  * the validity of the dentry is checked: correct parent and still hashed.\n  *\n  * If the dentry is valid and negative a reference is taken and\n@@ -3580,7 +3580,7 @@ EXPORT_SYMBOL(start_creating_dentry);\n  * @parent: directory from which dentry should be removed\n  * @child:  the dentry to be removed\n  *\n- * A lock is taken to protect the dentry again other dirops and\n+ * A lock is taken to protect the dentry against other dirops and\n  * the validity of the dentry is checked: correct parent and still hashed.\n  *\n  * If the dentry is valid and positive, a reference is taken and"
+    }
+  ]
+}

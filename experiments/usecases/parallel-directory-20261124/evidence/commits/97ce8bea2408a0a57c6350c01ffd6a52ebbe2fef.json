@@ -1,0 +1,113 @@
+{
+  "sha": "97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+  "node_id": "C_kwDOADyTstoAKDk3Y2U4YmVhMjQwOGEwYTU3YzYzNTBjMDFmZmQ2YTUyZWJiZTJmZWY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-11T02:58:13Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:23Z"
+    },
+    "message": "libfs: rename and export scan_positives()\n\nautofs has code nearly identical to scan_positives().  To avoid code\nduplication, export scan_positives().\n\nRename it to \"d_scan_positives()\" to make it more obviously dcache\nrelated.\n\nChange the \"count\" argument to \"skip\" which starts from 0 rather than 1.\nThis makes it a little easier to document the purpose, and makes it less\nlikely that \"0\" will be passed when \"1\" was intended.\n\nFor aesthetic consistency, all calls of d_scan_positives() now pass as\nthe \"prev\" arg the variable that the result is being assigned to.\nThis was already the case except when NULL was passed, but in the two\ncases where NULL was passed, the target variable already had been\ninitialised to NULL.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "370e71b47ba5119c805bb9d479b0ac2ab4630107",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/370e71b47ba5119c805bb9d479b0ac2ab4630107"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+  "html_url": "https://github.com/neilbrown/linux/commit/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "95004276a2aecb6903570020a5fd86f31ab1227f",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/95004276a2aecb6903570020a5fd86f31ab1227f",
+      "html_url": "https://github.com/neilbrown/linux/commit/95004276a2aecb6903570020a5fd86f31ab1227f"
+    }
+  ],
+  "stats": {
+    "total": 47,
+    "additions": 31,
+    "deletions": 16
+  },
+  "files": [
+    {
+      "sha": "93404f03cb94a9f104606e1eea96855d1fd56be6",
+      "filename": "fs/libfs.c",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 16,
+      "changes": 43,
+      "blob_url": "https://github.com/neilbrown/linux/blob/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef/fs%2Flibfs.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef/fs%2Flibfs.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Flibfs.c?ref=97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+      "patch": "@@ -97,37 +97,48 @@ int dcache_dir_close(struct inode *inode, struct file *file)\n }\n EXPORT_SYMBOL(dcache_dir_close);\n \n-/* parent is locked at least shared */\n-/*\n- * Returns an element of siblings' list.\n- * We are looking for <count>th positive after <p>; if\n- * found, dentry is grabbed and returned to caller.\n- * If no such element exists, NULL is returned.\n- * If last has been removed from the d_children list\n- * (i.e. last->d_sib is unhashed) then it is treated like\n+/**\n+ * d_scan_positives - return next positive dentry after skipping some.\n+ * @dentry: the parent dentry to scan\n+ * @last: the place to start search, or %NULL to begin at start.\n+ * @skip: number of positive dentries to skip over\n+ *\n+ * Returns the next, or first, positive element of siblings list after\n+ * skipping over @skip positive elements.\n+ * The child dentry is grabbed and returned to caller.\n+ * If no such element exists, %NULL is returned.\n+ *\n+ * Caller must ensure returned dentry cannot be moved from\n+ * the parent, possibly by holding i_rwsem.\n+ *\n+ * If @last has been removed from the d_children list\n+ * (i.e. @last->d_sib is unhashed) then it is treated like\n  * the last element of the list and %NULL is returned.\n+ *\n+ * Returns: a counted ref to a dentry, or %NULL\n  */\n-static struct dentry *scan_positives(struct dentry *dentry,\n-\t\t\t\t     struct dentry *last,\n-\t\t\t\t     loff_t count)\n+struct dentry *d_scan_positives(struct dentry *dentry,\n+\t\t\t\tstruct dentry *last,\n+\t\t\t\tloff_t skip)\n {\n \tstruct dentry *found = NULL;\n \tstruct dentry *d = last;\n \n \td_for_each_positive_child_continue(d, dentry) {\n-\t\tif (simple_positive(d) && !--count) {\n+\t\tif (simple_positive(d) && !skip--) {\n \t\t\tspin_lock_nested(&d->d_lock, DENTRY_D_LOCK_NESTED);\n \t\t\tif (simple_positive(d))\n \t\t\t\tfound = dget_dlock(d);\n \t\t\tspin_unlock(&d->d_lock);\n \t\t\tif (likely(found))\n \t\t\t\tbreak;\n-\t\t\tcount = 1;\n+\t\t\tskip = 0;\n \t\t}\n \t}\n \tdput(last);\n \treturn found;\n }\n+EXPORT_SYMBOL(d_scan_positives);\n \n loff_t dcache_dir_lseek(struct file *file, loff_t offset, int whence)\n {\n@@ -149,8 +160,8 @@ loff_t dcache_dir_lseek(struct file *file, loff_t offset, int whence)\n \n \t\tinode_lock_shared(dentry->d_inode);\n \n-\t\tif (offset > 2)\n-\t\t\tto = scan_positives(dentry, NULL, offset - 2);\n+\t\tif (offset >= 3)\n+\t\t\tto = d_scan_positives(dentry, to, offset - 3);\n \t\tspin_lock(&dentry->d_lock);\n \t\tif (to)\n \t\t\thlist_move_behind(&cursor->d_sib, &to->d_sib);\n@@ -185,7 +196,7 @@ int dcache_readdir(struct file *file, struct dir_context *ctx)\n \tif (ctx->pos > 2)\n \t\tnext = dget(cursor);\n \n-\twhile ((next = scan_positives(dentry, next, 1)) != NULL) {\n+\twhile ((next = d_scan_positives(dentry, next, 0)) != NULL) {\n \t\tif (!dir_emit(ctx, next->d_name.name, next->d_name.len,\n \t\t\t      d_inode(next)->i_ino,\n \t\t\t      fs_umode_to_dtype(d_inode(next)->i_mode)))"
+    },
+    {
+      "sha": "3e9f09706688360fda374e78ad8a75ff6b466a64",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+      "patch": "@@ -751,6 +751,10 @@ static inline struct dentry *d_first_positive(const struct dentry *parent,\n \t\t\t     child;\t\t\t\t\t\\\n \t\t\t     child = d_next_positive(child))\n \n+struct dentry *d_scan_positives(struct dentry *dentry,\n+\t\t\t\tstruct dentry *last,\n+\t\t\t\tloff_t skip);\n+\n void set_default_d_op(struct super_block *, const struct dentry_operations *);\n struct dentry *d_make_persistent(struct dentry *, struct inode *);\n void d_make_discardable(struct dentry *dentry);"
+    }
+  ]
+}

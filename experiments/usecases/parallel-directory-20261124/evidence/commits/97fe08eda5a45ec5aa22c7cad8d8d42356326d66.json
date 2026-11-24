@@ -1,0 +1,113 @@
+{
+  "sha": "97fe08eda5a45ec5aa22c7cad8d8d42356326d66",
+  "node_id": "C_kwDOADyTstoAKDk3ZmUwOGVkYTVhNDVlYzVhYTIyYzdjYWQ4ZDhkNDIzNTYzMjZkNjY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-16T04:00:50Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:23Z"
+    },
+    "message": "libfs: change offset_iterate_dir() back to iterating through maple tree.\n\noffset_iterate_dir() currently uses the ->d_parent list to walk\nthrough positive children in a stable order, and only uses the maple\ntree to find the starting point.\n\nThis is problematic when the starting point no longer exists.  i.e.\nwhen the name which would be returned first by the next getdents() call\non a file is removed before the getdents call is made.  In this case\noffset_iterate_dir() searches for the next lower offset (mas_find_rev())\non the assumption that offsets are decreasing in the d_children list.\n\nGenerally offsets are decreasing (as new dentries are added at the start\nof the list) however if/when the offset (which is allocated cyclically)\nwraps, there will be a discontinuity in the decreasing sequence.  As the\noffset is \"unsigned long\" which cannot happen on 64bit but can on 32bit.\n\nAlso, when a file is renamed onto an existing file in the same\ndirectory, the offset is preserved but the dentry is moved to the start\nof the ->d_children list, thus breaking the sequence.\n\nThe latter is easy to fix but demonstrates that the approach is fragile.\nThe former shows that the approach is broken, though this will rarely\ncause a problem in practice (and maybe that is the worst kind of\nproblem).\n\nThese issues are removed if the maple tree is used to provide entries in\norder.  This approach was used in earlier version of the code but it\nexhibited a different problem.  The generic/736 test in xfstests creates\na directory with 5000 entries then reads it and every time it find a\nname, that name is renamed to a temporary name and back again.  As\nsimple_offset_add() always allocated a new offset (until it loops back\nto the start), this will move all the names repeatedly to the end of the\ndirectory to be read again thus looping through all names repeatedly.\n\nThis issue is easily fixed by NOT doing cyclic allocations.\nmtree_alloc_range() when used with MT_FLAGS_ALLOC_RANGE can efficiently\n(O(ln(n))) find the first available space from any offset.  It may be\nslight faster if given a start which is already available, but not\nsignificantly faster.\n\nAlso there is no cost in quickly reusing directory offsets as long as\nthe same offset doesn't appear twice in the one readdir pass.  So there\nis nothing to be gained but using cyclic allocations.\n\nThis means there is no significant cost is discarding \"next_offset\"\nwhich tracks were to look next, and using mtree_alloc_range() to search\nfrom the lowest valid offset.  With this change offset numbers remain\ndense and readdir() reliably gets to the end of the directory in\npredictable time (providing new entries aren't added so fast that the\ntotal number of entries increases faster than readdir() can return them\nall).\n\nAs we hold i_rwsem when offset_iterate_dir() is called, and as dentries\nare added and removed in the maple tree with an exclusive lock on that\nsemaphore, anything that mas_find() returns must be a stable positive\n\"persistent\" dentry so there is no need for locking or dget/dput.  Thus\nfind_positive_dentry() can be removed an offset_iterate_dir() can be\na simple lookup/emit loop.  Unfortunately dir_emit() can sleep (while\nwriting results to user-space) so we cannot reuse the one state and must\nre-initialise each time through the loop.\n\nAs offset_iterate_dir() dir is so simple it can be merged into\noffset_readdir().  The test for DIR_OFFSET_EOD can be discarded as the\nsubsequent code will handle that case correctly and the case doesn't\nneed to be optimised.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "0e612bf29f376b9eea92718591000a04d12efa73",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/0e612bf29f376b9eea92718591000a04d12efa73"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/97fe08eda5a45ec5aa22c7cad8d8d42356326d66",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/97fe08eda5a45ec5aa22c7cad8d8d42356326d66",
+  "html_url": "https://github.com/neilbrown/linux/commit/97fe08eda5a45ec5aa22c7cad8d8d42356326d66",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/97fe08eda5a45ec5aa22c7cad8d8d42356326d66/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "f1c9fa20e870986b556c163d1a6889ebf41c0473",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/f1c9fa20e870986b556c163d1a6889ebf41c0473",
+      "html_url": "https://github.com/neilbrown/linux/commit/f1c9fa20e870986b556c163d1a6889ebf41c0473"
+    }
+  ],
+  "stats": {
+    "total": 98,
+    "additions": 15,
+    "deletions": 83
+  },
+  "files": [
+    {
+      "sha": "0149b95b0f4709ee19818fa5f024d2afdb08cb1a",
+      "filename": "fs/libfs.c",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 82,
+      "changes": 97,
+      "blob_url": "https://github.com/neilbrown/linux/blob/97fe08eda5a45ec5aa22c7cad8d8d42356326d66/fs%2Flibfs.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/97fe08eda5a45ec5aa22c7cad8d8d42356326d66/fs%2Flibfs.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Flibfs.c?ref=97fe08eda5a45ec5aa22c7cad8d8d42356326d66",
+      "patch": "@@ -275,7 +275,6 @@ void simple_offset_init(struct offset_ctx *octx)\n {\n \tmt_init_flags(&octx->mt, MT_FLAGS_ALLOC_RANGE);\n \tlockdep_set_class(&octx->mt.ma_lock, &simple_offset_lock_class);\n-\toctx->next_offset = DIR_OFFSET_MIN;\n }\n \n /**\n@@ -294,9 +293,9 @@ int simple_offset_add(struct offset_ctx *octx, struct dentry *dentry)\n \tif (dentry2offset(dentry) != 0)\n \t\treturn -EBUSY;\n \n-\tret = mtree_alloc_cyclic(&octx->mt, &offset, dentry, DIR_OFFSET_MIN,\n-\t\t\t\t DIR_OFFSET_MAX, &octx->next_offset,\n-\t\t\t\t GFP_KERNEL);\n+\tret = mtree_alloc_range(&octx->mt, &offset, dentry, 1,\n+\t\t\t\tDIR_OFFSET_MIN, DIR_OFFSET_MAX,\n+\t\t\t\tGFP_KERNEL);\n \tif (unlikely(ret < 0))\n \t\treturn ret == -EBUSY ? -ENOSPC : ret;\n \n@@ -447,88 +446,15 @@ static loff_t offset_dir_llseek(struct file *file, loff_t offset, int whence)\n \treturn vfs_setpos(file, offset, LONG_MAX);\n }\n \n-static struct dentry *find_positive_dentry(struct dentry *parent,\n-\t\t\t\t\t   struct dentry *dentry,\n-\t\t\t\t\t   bool next)\n-{\n-\tstruct dentry *found = NULL;\n-\n-\tspin_lock(&parent->d_lock);\n-\tif (next)\n-\t\tdentry = d_next_sibling(dentry);\n-\telse if (!dentry)\n-\t\tdentry = d_first_child(parent);\n-\thlist_for_each_entry_from(dentry, d_sib) {\n-\t\tif (!simple_positive(dentry))\n-\t\t\tcontinue;\n-\t\tspin_lock_nested(&dentry->d_lock, DENTRY_D_LOCK_NESTED);\n-\t\tif (simple_positive(dentry))\n-\t\t\tfound = dget_dlock(dentry);\n-\t\tspin_unlock(&dentry->d_lock);\n-\t\tif (likely(found))\n-\t\t\tbreak;\n-\t}\n-\tspin_unlock(&parent->d_lock);\n-\treturn found;\n-}\n-\n-static noinline_for_stack struct dentry *\n-offset_dir_lookup(struct dentry *parent, loff_t offset)\n-{\n-\tstruct inode *inode = d_inode(parent);\n-\tstruct offset_ctx *octx = inode->i_op->get_offset_ctx(inode);\n-\tstruct dentry *child, *found = NULL;\n-\n-\tMA_STATE(mas, &octx->mt, offset, offset);\n-\n-\tif (offset == DIR_OFFSET_FIRST)\n-\t\tfound = find_positive_dentry(parent, NULL, false);\n-\telse {\n-\t\trcu_read_lock();\n-\t\tchild = mas_find_rev(&mas, DIR_OFFSET_MIN);\n-\t\tfound = find_positive_dentry(parent, child, false);\n-\t\trcu_read_unlock();\n-\t}\n-\treturn found;\n-}\n-\n static bool offset_dir_emit(struct dir_context *ctx, struct dentry *dentry)\n {\n \tstruct inode *inode = d_inode(dentry);\n \n+\tctx->pos = dentry2offset(dentry);\n \treturn dir_emit(ctx, dentry->d_name.name, dentry->d_name.len,\n \t\t\tinode->i_ino, fs_umode_to_dtype(inode->i_mode));\n }\n \n-static void offset_iterate_dir(struct file *file, struct dir_context *ctx)\n-{\n-\tstruct dentry *dir = file->f_path.dentry;\n-\tstruct dentry *dentry;\n-\n-\tdentry = offset_dir_lookup(dir, ctx->pos);\n-\tif (!dentry)\n-\t\tgoto out_eod;\n-\twhile (true) {\n-\t\tstruct dentry *next;\n-\n-\t\tctx->pos = dentry2offset(dentry);\n-\t\tif (!offset_dir_emit(ctx, dentry))\n-\t\t\tbreak;\n-\n-\t\tnext = find_positive_dentry(dir, dentry, true);\n-\t\tdput(dentry);\n-\n-\t\tif (!next)\n-\t\t\tgoto out_eod;\n-\t\tdentry = next;\n-\t}\n-\tdput(dentry);\n-\treturn;\n-\n-out_eod:\n-\tctx->pos = DIR_OFFSET_EOD;\n-}\n-\n /**\n  * offset_readdir - Emit entries starting at offset @ctx->pos\n  * @file: an open directory to iterate over\n@@ -554,14 +480,21 @@ static void offset_iterate_dir(struct file *file, struct dir_context *ctx)\n  */\n static int offset_readdir(struct file *file, struct dir_context *ctx)\n {\n-\tstruct dentry *dir = file->f_path.dentry;\n+\tstruct inode *dir = file_inode(file);\n+\tstruct offset_ctx *octx = dir->i_op->get_offset_ctx(dir);\n+\tstruct dentry *dentry;\n+\tunsigned long pos;\n \n-\tlockdep_assert_held(&d_inode(dir)->i_rwsem);\n+\tlockdep_assert_held(&dir->i_rwsem);\n \n \tif (!dir_emit_dots(file, ctx))\n \t\treturn 0;\n-\tif (ctx->pos != DIR_OFFSET_EOD)\n-\t\toffset_iterate_dir(file, ctx);\n+\n+\tpos = ctx->pos;\n+\tmt_for_each(&octx->mt, dentry, pos, DIR_OFFSET_MAX)\n+\t\tif (!offset_dir_emit(ctx, dentry))\n+\t\t\treturn 0;\n+\tctx->pos = DIR_OFFSET_EOD;\n \treturn 0;\n }\n "
+    },
+    {
+      "sha": "35dc2adbfa36bd7d3b6f01e8a13c5dadb76ddb58",
+      "filename": "include/linux/fs.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/97fe08eda5a45ec5aa22c7cad8d8d42356326d66/include%2Flinux%2Ffs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/97fe08eda5a45ec5aa22c7cad8d8d42356326d66/include%2Flinux%2Ffs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffs.h?ref=97fe08eda5a45ec5aa22c7cad8d8d42356326d66",
+      "patch": "@@ -3337,7 +3337,6 @@ extern ssize_t simple_write_to_buffer(void *to, size_t available, loff_t *ppos,\n \n struct offset_ctx {\n \tstruct maple_tree\tmt;\n-\tunsigned long\t\tnext_offset;\n };\n \n void simple_offset_init(struct offset_ctx *octx);"
+    }
+  ]
+}

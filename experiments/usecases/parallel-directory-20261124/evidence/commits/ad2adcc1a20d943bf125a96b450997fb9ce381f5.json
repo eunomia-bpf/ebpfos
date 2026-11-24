@@ -1,0 +1,125 @@
+{
+  "sha": "ad2adcc1a20d943bf125a96b450997fb9ce381f5",
+  "node_id": "C_kwDOADyTstoAKGFkMmFkY2MxYTIwZDk0M2JmMTI1YTk2YjQ1MDk5N2ZiOWNlMzgxZjU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-28T06:12:27Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:33Z"
+    },
+    "message": "d_path(): don't depend on rename_lock.\n\nrename_lock is currently taken to serialise all renames including\nrenaming a file in the same directory - where ->d_parent doesn't change.\nThere is very little need for this.\n\nThere are, I believe, two beneficiaries.\n\nA rename can cause a dentry to be replaced in the hash table by a\ndifferent dentry with the same name.  This can result in the name not\nbeing found in a single scan, and rename_lock is used to trigger a\nrepeat scan in that case.  As holding i_rwsem on the parent will prevent\nthis rename, and as any failure of d_lookup will eventually be retried\nunder that lock, this is of no consequence.\n\nThe only other beneficiary of this serialisation is d_path which uses it\nto check if a stable pathname was found.  Very often the renames\nreported by rename_lock will have nothing to do with the path being\nconstructed, so it is an imprecise mechanism.\n\nA similar effect can be achieved by simply generating the path twice and\nchecking they are the same.  This has a cost of always walking the path\nat least twice and the benefit of not requiring rename_lock for\nintra-directory rename.\n\nAs d_path construction is not expected to be a hot-path (reading\n/proc/mounts appears to be one of the main users in practice) it seems\nreasonable to put the extra cost of consistency on that code.\n\nThis patch changes dentry_path() and d_path() to make at most 8\nattempts.  On the final attempt, rename_lock and mount_lock are held\nexclusively to ensure that at least the ->d_parent linkages are stable.\ntake_dentry_name_snapshot() is also used on the final attempt to\nensure the name is internally consistent.\n\nAs various functions in d_path.c have a const struct dentry*,\ntake_dentry_name_snapshot() is changed to also allow a const pointer.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "09b864c5de4370ac7e8dcb0db4494574ab8fa764",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/09b864c5de4370ac7e8dcb0db4494574ab8fa764"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/ad2adcc1a20d943bf125a96b450997fb9ce381f5",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/ad2adcc1a20d943bf125a96b450997fb9ce381f5",
+  "html_url": "https://github.com/neilbrown/linux/commit/ad2adcc1a20d943bf125a96b450997fb9ce381f5",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/ad2adcc1a20d943bf125a96b450997fb9ce381f5/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5875303064c8665b6b3b17505fd7675a824e8e29",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/5875303064c8665b6b3b17505fd7675a824e8e29",
+      "html_url": "https://github.com/neilbrown/linux/commit/5875303064c8665b6b3b17505fd7675a824e8e29"
+    }
+  ],
+  "stats": {
+    "total": 206,
+    "additions": 133,
+    "deletions": 73
+  },
+  "files": [
+    {
+      "sha": "fc8c03ba0c1b3378acaaa3b8bf56861e71d22f48",
+      "filename": "fs/d_path.c",
+      "status": "modified",
+      "additions": 131,
+      "deletions": 71,
+      "changes": 202,
+      "blob_url": "https://github.com/neilbrown/linux/blob/ad2adcc1a20d943bf125a96b450997fb9ce381f5/fs%2Fd_path.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/ad2adcc1a20d943bf125a96b450997fb9ce381f5/fs%2Fd_path.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fd_path.c?ref=ad2adcc1a20d943bf125a96b450997fb9ce381f5",
+      "patch": "@@ -12,9 +12,40 @@\n struct prepend_buffer {\n \tchar *buf;\n \tint len;\n+\tbool matched;\n+\tint retries; /* remaining retries.  On zero, take locks */\n+\tint lastlen; /* The previous length that we hope to match */\n };\n-#define DECLARE_BUFFER(__name, __buf, __len) \\\n-\tstruct prepend_buffer __name = {.buf = __buf + __len, .len = __len}\n+#define DECLARE_BUFFER(__name, __buf, __len)\t\t\t\t\\\n+\tstruct prepend_buffer __name = {.buf = __buf + __len,\t\t\\\n+\t\t\t\t\t.len = __len, .retries = 8 }\n+\n+static void prepend_restart(struct prepend_buffer *b, char *buf, int len)\n+{\n+\t/* Ensure we get the newest data */\n+\tsmp_rmb();\n+\n+\tb->lastlen = b->len;\n+\tb->buf = buf;\n+\tb->len = len;\n+\tb->matched = true; /* Assume a match until proven otherwise */\n+\tb->retries--;\n+\tif (b->retries == 0)\n+\t\tread_seqlock_excl(&rename_lock);\n+\telse\n+\t\trcu_read_lock();\n+}\n+\n+static bool prepend_done(struct prepend_buffer *b)\n+{\n+\tif (b->retries == 0)\n+\t\tread_sequnlock_excl(&rename_lock);\n+\telse\n+\t\trcu_read_unlock();\n+\tif (b->len != b->lastlen)\n+\t\tb->matched = false;\n+\treturn b->matched || b->retries == 0;\n+}\n \n static char *extract_string(struct prepend_buffer *p)\n {\n@@ -26,6 +57,8 @@ static char *extract_string(struct prepend_buffer *p)\n static bool prepend_char(struct prepend_buffer *p, unsigned char c)\n {\n \tif (likely(p->len > 0)) {\n+\t\tif (p->matched && p->buf[-1] != c)\n+\t\t\tp->matched = false;\n \t\tp->len--;\n \t\t*--p->buf = c;\n \t\treturn true;\n@@ -54,6 +87,38 @@ static bool prepend_copy(void *dst, const void *src, int len)\n \treturn true;\n }\n \n+static bool prepend_str(struct prepend_buffer *p, const char *str, int len)\n+{\n+\t/*\n+\t * We know this string fits.  We might need to check if it matches\n+\t * the existing content.  If so we use prepend_copy() to a temp\n+\t * buffer and compare that to the prepend_buffer.\n+\t */\n+\tchar b[32];\n+\tint start = 0;\n+\n+\twhile (p->matched && start < len) {\n+\t\tint clen = len - start;\n+\n+\t\tif (clen > sizeof(b))\n+\t\t\tclen = sizeof(b);\n+\t\tif (!prepend_copy(b, str+start, clen)) {\n+\t\t\tp->matched = false;\n+\t\t\tmemset(p->buf, len, 'x');\n+\t\t\treturn false;\n+\t\t}\n+\t\tif (memcmp(p->buf + start, b, clen) != 0) {\n+\t\t\tp->matched = false;\n+\t\t\tmemcpy(p->buf + start, b, clen);\n+\t\t}\n+\t\tstart += clen;\n+\t}\n+\tif (start == len)\n+\t\treturn true;\n+\t/* No check needed for the rest */\n+\treturn prepend_copy(p->buf + start, str + start, len - start);\n+}\n+\n static bool prepend(struct prepend_buffer *p, const char *str, int namelen)\n {\n \t// Already overflowed?\n@@ -65,40 +130,54 @@ static bool prepend(struct prepend_buffer *p, const char *str, int namelen)\n \t\t// Fill as much as possible from the end of the name\n \t\tstr += namelen - p->len;\n \t\tp->buf -= p->len;\n-\t\tprepend_copy(p->buf, str, p->len);\n+\t\tprepend_str(p, str, p->len);\n \t\tp->len = -1;\n \t\treturn false;\n \t}\n \n \t// Fits fully\n \tp->len -= namelen;\n \tp->buf -= namelen;\n-\treturn prepend_copy(p->buf, str, namelen);\n+\treturn prepend_str(p, str, namelen);\n }\n \n /**\n  * prepend_name - prepend a pathname in front of current buffer pointer\n  * @p: prepend buffer which contains buffer pointer and allocated length\n- * @name: name string and length qstr structure\n+ * @dentry: dentry which has the name.\n  *\n  * With RCU path tracing, it may race with d_move(). Use READ_ONCE() to\n  * make sure that either the old or the new name pointer and length are\n  * fetched. However, there may be mismatch between length and pointer.\n  * But since the length cannot be trusted, we need to copy the name very\n  * carefully when doing the prepend_copy(). It also prepends \"/\" at\n- * the beginning of the name. The sequence number check at the caller will\n- * retry it again when a d_move() does happen. So any garbage in the buffer\n- * due to mismatched pointer and length will be discarded.\n+ * the beginning of the name. Caller will retry until two consecutive runs\n+ * produce the same result. So any garbage in the buffer due to\n+ * mismatched pointer and length will be discarded.\n+ *\n+ * On the final attempt we use take_dentry_name_snapshot() to ensure\n+ * we don't get garbage.\n  *\n  * Load acquire is needed to make sure that we see the new name data even\n  * if we might get the length wrong.\n  */\n-static bool prepend_name(struct prepend_buffer *p, const struct qstr *name)\n+static bool prepend_name(struct prepend_buffer *p, const struct dentry *d)\n {\n-\tconst char *dname = smp_load_acquire(&name->name); /* ^^^ */\n-\tu32 dlen = READ_ONCE(name->len);\n+\tif (p->retries > 0) {\n+\t\tconst char *dname = smp_load_acquire(&d->d_name.name); /* ^^^ */\n+\t\tu32 dlen = READ_ONCE(d->d_name.len);\n \n-\treturn prepend(p, dname, dlen) && prepend_char(p, '/');\n+\t\treturn prepend(p, dname, dlen) && prepend_char(p, '/');\n+\t} else {\n+\t\tstruct name_snapshot ss;\n+\t\tbool ret;\n+\n+\t\ttake_dentry_name_snapshot(&ss, d);\n+\t\tret = prepend(p, ss.name.name, ss.name.len) &&\n+\t\t\tprepend_char(p, '/');\n+\t\trelease_dentry_name_snapshot(&ss);\n+\t\treturn ret;\n+\t}\n }\n \n static int __prepend_path(const struct dentry *dentry, const struct mount *mnt,\n@@ -130,7 +209,7 @@ static int __prepend_path(const struct dentry *dentry, const struct mount *mnt,\n \t\t\treturn 3;\n \n \t\tprefetch(parent);\n-\t\tif (!prepend_name(p, &dentry->d_name))\n+\t\tif (!prepend_name(p, dentry))\n \t\t\tbreak;\n \t\tdentry = parent;\n \t}\n@@ -143,48 +222,36 @@ static int __prepend_path(const struct dentry *dentry, const struct mount *mnt,\n  * @root: root vfsmnt/dentry\n  * @p: prepend buffer which contains buffer pointer and allocated length\n  *\n- * The function will first try to write out the pathname without taking any\n- * lock other than the RCU read lock to make sure that dentries won't go away.\n- * It only checks the sequence number of the global rename_lock as any change\n- * in the dentry's d_seq will be preceded by changes in the rename_lock\n- * sequence number. If the sequence number had been changed, it will restart\n- * the whole pathname back-tracing sequence again by taking the rename_lock.\n- * In this case, there is no need to take the RCU read lock as the recursive\n- * parent pointer references will keep the dentry chain alive as long as no\n- * rename operation is performed.\n+ * The function will first try to write out the pathname without taking\n+ * any lock other than the RCU read lock to make sure that dentries\n+ * won't go away.  The path is generated twice and checked to be sure it\n+ * hasn't changed.  This will ensure we don't race with a rename of an\n+ * ancestor.  At most 8 attempts are made: if we cannot get a match in\n+ * that time anything we return won't be reliable anyway.  On the last\n+ * attempt we get exclusive read locks on mount_lock and rename_lock,\n+ * and use take_dentry_name_snapshot() to make the final path as sane as\n+ * possible.\n  */\n static int prepend_path(const struct path *path,\n \t\t\tconst struct path *root,\n \t\t\tstruct prepend_buffer *p)\n {\n-\tunsigned seq, m_seq = 0;\n-\tstruct prepend_buffer b;\n+\tstruct prepend_buffer b = *p;\n \tint error;\n \n-\trcu_read_lock();\n-restart_mnt:\n-\tread_seqbegin_or_lock(&mount_lock, &m_seq);\n-\tseq = 0;\n-\trcu_read_lock();\n-restart:\n-\tb = *p;\n-\tread_seqbegin_or_lock(&rename_lock, &seq);\n-\terror = __prepend_path(path->dentry, real_mount(path->mnt), root, &b);\n-\tif (!(seq & 1))\n-\t\trcu_read_unlock();\n-\tif (need_seqretry(&rename_lock, seq)) {\n-\t\tseq = 1;\n-\t\tgoto restart;\n-\t}\n-\tdone_seqretry(&rename_lock, seq);\n-\n-\tif (!(m_seq & 1))\n-\t\trcu_read_unlock();\n-\tif (need_seqretry(&mount_lock, m_seq)) {\n-\t\tm_seq = 1;\n-\t\tgoto restart_mnt;\n-\t}\n-\tdone_seqretry(&mount_lock, m_seq);\n+\tdo {\n+\t\t/*\n+\t\t * restart/done helpers don't use mount_lock,\n+\t\t * and we must take it first - while retries is still 1.\n+\t\t */\n+\t\tif (b.retries == 1)\n+\t\t\tread_seqlock_excl(&mount_lock);\n+\t\tprepend_restart(&b, p->buf, p->len);\n+\t\terror = __prepend_path(path->dentry, real_mount(path->mnt),\n+\t\t\t\t       root, &b);\n+\t\tif (b.retries == 0)\n+\t\t\tread_sequnlock_excl(&mount_lock);\n+\t} while (!prepend_done(&b));\n \n \tif (unlikely(error == 3))\n \t\tb = *p;\n@@ -333,31 +400,24 @@ char *simple_dname(struct dentry *dentry, char *buffer, int buflen)\n static char *__dentry_path(const struct dentry *d, struct prepend_buffer *p)\n {\n \tconst struct dentry *dentry;\n-\tstruct prepend_buffer b;\n-\tint seq = 0;\n+\tstruct prepend_buffer b = *p;\n \n-\trcu_read_lock();\n-restart:\n-\tdentry = d;\n-\tb = *p;\n-\tread_seqbegin_or_lock(&rename_lock, &seq);\n-\twhile (!IS_ROOT(dentry)) {\n-\t\tconst struct dentry *parent = dentry->d_parent;\n+\tdo {\n+\t\tdentry = d;\n+\t\tprepend_restart(&b, p->buf, p->len);\n+\t\twhile (!IS_ROOT(dentry)) {\n+\t\t\tconst struct dentry *parent = dentry->d_parent;\n+\n+\t\t\tprefetch(parent);\n+\t\t\tif (!prepend_name(&b, dentry))\n+\t\t\t\tbreak;\n+\t\t\tdentry = parent;\n+\t\t}\n+\t\tif (b.len == p->len)\n+\t\t\t/* empty path... */\n+\t\t\tprepend_char(&b, '/');\n+\t} while (!prepend_done(&b));\n \n-\t\tprefetch(parent);\n-\t\tif (!prepend_name(&b, &dentry->d_name))\n-\t\t\tbreak;\n-\t\tdentry = parent;\n-\t}\n-\tif (!(seq & 1))\n-\t\trcu_read_unlock();\n-\tif (need_seqretry(&rename_lock, seq)) {\n-\t\tseq = 1;\n-\t\tgoto restart;\n-\t}\n-\tdone_seqretry(&rename_lock, seq);\n-\tif (b.len == p->len)\n-\t\tprepend_char(&b, '/');\n \treturn extract_string(&b);\n }\n "
+    },
+    {
+      "sha": "fd7ac0ac78ef48f950ee04d94ec0bc4eb6086e4e",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/ad2adcc1a20d943bf125a96b450997fb9ce381f5/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/ad2adcc1a20d943bf125a96b450997fb9ce381f5/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=ad2adcc1a20d943bf125a96b450997fb9ce381f5",
+      "patch": "@@ -372,7 +372,7 @@ static inline int dname_external(const struct dentry *dentry)\n \treturn dentry->d_name.name != dentry->d_shortname.string;\n }\n \n-void take_dentry_name_snapshot(struct name_snapshot *name, struct dentry *dentry)\n+void take_dentry_name_snapshot(struct name_snapshot *name, const struct dentry *dentry)\n {\n \tunsigned seq;\n \tconst unsigned char *s;"
+    },
+    {
+      "sha": "069e4bde623974f56b1d6fc49b7dff59d91fe964",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/ad2adcc1a20d943bf125a96b450997fb9ce381f5/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/ad2adcc1a20d943bf125a96b450997fb9ce381f5/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=ad2adcc1a20d943bf125a96b450997fb9ce381f5",
+      "patch": "@@ -672,7 +672,7 @@ struct name_snapshot {\n \tstruct qstr name;\n \tunion shortname_store inline_name;\n };\n-void take_dentry_name_snapshot(struct name_snapshot *, struct dentry *);\n+void take_dentry_name_snapshot(struct name_snapshot *, const struct dentry *);\n void release_dentry_name_snapshot(struct name_snapshot *);\n \n static inline struct dentry *d_first_child(const struct dentry *dentry)"
+    }
+  ]
+}

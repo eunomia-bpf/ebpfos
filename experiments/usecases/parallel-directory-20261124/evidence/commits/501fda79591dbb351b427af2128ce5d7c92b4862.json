@@ -1,0 +1,173 @@
+{
+  "sha": "501fda79591dbb351b427af2128ce5d7c92b4862",
+  "node_id": "C_kwDOADyTstoAKDUwMWZkYTc5NTkxZGJiMzUxYjQyN2FmMjEyOGNlNWQ3YzkyYjQ4NjI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-01-24T05:44:43Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:21Z"
+    },
+    "message": "VFS: remove LOOKUP_SHARED\n\n->lookup is now always called with a shared lock and LOOKUP_SHARED set,\nso we can discard that flag and remove the code for when it wasn't set.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "9a52e11d3231e32c745221e7a744a217a172ced6",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/9a52e11d3231e32c745221e7a744a217a172ced6"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/501fda79591dbb351b427af2128ce5d7c92b4862",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/501fda79591dbb351b427af2128ce5d7c92b4862",
+  "html_url": "https://github.com/neilbrown/linux/commit/501fda79591dbb351b427af2128ce5d7c92b4862",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/501fda79591dbb351b427af2128ce5d7c92b4862/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+      "html_url": "https://github.com/neilbrown/linux/commit/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f"
+    }
+  ],
+  "stats": {
+    "total": 43,
+    "additions": 14,
+    "deletions": 29
+  },
+  "files": [
+    {
+      "sha": "cd2f8303beedd899fb3206aa80d612b3b263dbd9",
+      "filename": "fs/afs/dir.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 8,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fafs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fafs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir.c?ref=501fda79591dbb351b427af2128ce5d7c92b4862",
+      "patch": "@@ -941,10 +941,7 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry,\n \t * We don't really need the lock any more. The in-lookup status of\n \t * dentry gives us sufficient exclusion.\n \t */\n-\tif (flags & LOOKUP_SHARED)\n-\t\tinode_unlock_shared(dir);\n-\telse\n-\t\tinode_unlock(dir);\n+\tinode_unlock_shared(dir);\n \tfor (i = 0; i < subs->nr; i++) {\n \t\tname = subs->subs[i];\n \t\tlen = dentry->d_name.len - 4 + strlen(name);\n@@ -968,10 +965,7 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry,\n out_s:\n \t/* Cannot take parent lock while we hold an in-lookup dentry */\n \td_lookup_done(dentry);\n-\tif (flags & LOOKUP_SHARED)\n-\t\tinode_lock_shared(dir);\n-\telse\n-\t\tinode_lock_nested(dir, I_MUTEX_PARENT);\n+\tinode_lock_shared(dir);\n \tafs_put_sysnames(subs);\n \tkfree(buf);\n out_p:"
+    },
+    {
+      "sha": "a93e59bb6091bc0e0dff2395bcdd48d493509c15",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 10,
+      "changes": 13,
+      "blob_url": "https://github.com/neilbrown/linux/blob/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=501fda79591dbb351b427af2128ce5d7c92b4862",
+      "patch": "@@ -2406,7 +2406,6 @@ EXPORT_SYMBOL(d_obtain_root);\n  * @dentry: the negative dentry that was passed to the parent's lookup func\n  * @inode:  the inode case-insensitive lookup has found\n  * @name:   the case-exact name to be associated with the returned dentry\n- * @lookup_flags: flags passed to ->lookup\n  *\n  * This is to avoid filling the dcache with case-insensitive names to the\n  * same inode, only the actual correct case is stored in the dcache for\n@@ -2419,7 +2418,7 @@ EXPORT_SYMBOL(d_obtain_root);\n  * the exact case, and return the spliced entry.\n  */\n struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,\n-\t\t\tstruct qstr *name, unsigned int lookup_flags)\n+\t\t\tstruct qstr *name)\n {\n \tstruct dentry *found, *res;\n \n@@ -2441,10 +2440,7 @@ struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,\n \t * ->lookup() and will shortly drop the lock anyway.\n \t * We cannot retake the lock while the new dentry is in-lookup\n \t */\n-\tif (lookup_flags & LOOKUP_SHARED)\n-\t\tinode_unlock_shared(d_inode(dentry->d_parent));\n-\telse\n-\t\tinode_unlock(d_inode(dentry->d_parent));\n+\tinode_unlock_shared(d_inode(dentry->d_parent));\n \tfound = d_alloc_parallel(dentry->d_parent, name);\n \tif (IS_ERR(found) || !d_in_lookup(found)) {\n \t\tiput(inode);\n@@ -2458,10 +2454,7 @@ struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,\n \t}\n out_unlock:\n \td_lookup_done(dentry);\n-\tif (lookup_flags & LOOKUP_SHARED)\n-\t\tinode_lock_shared(d_inode(dentry->d_parent));\n-\telse\n-\t\tinode_lock_nested(d_inode(dentry->d_parent), I_MUTEX_PARENT);\n+\tinode_lock_shared(d_inode(dentry->d_parent));\n \treturn found;\n }\n EXPORT_SYMBOL(d_add_ci);"
+    },
+    {
+      "sha": "bc85e6957b0004e17004a1899c19ec749737c85a",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=501fda79591dbb351b427af2128ce5d7c92b4862",
+      "patch": "@@ -1831,7 +1831,7 @@ static struct dentry *lookup_one_qstr(const struct qstr *name,\n \tif (unlikely(IS_DEADDIR(dir)))\n \t\told = ERR_PTR(-ENOENT);\n \telse\n-\t\told = dir->i_op->lookup(dir, dentry, flags | LOOKUP_SHARED);\n+\t\told = dir->i_op->lookup(dir, dentry, flags);\n \tinode_unlock_shared(dir);\n \tif (unlikely(old)) {\n \t\td_lookup_done(dentry);\n@@ -1956,7 +1956,7 @@ static struct dentry *__lookup_slow(const struct qstr *name,\n \t\t\told = ERR_PTR(-ENOENT);\n \t\telse\n \t\t\told = inode->i_op->lookup(inode, dentry,\n-\t\t\t\t\t\t  flags | LOOKUP_SHARED);\n+\t\t\t\t\t\t  flags);\n \t\tinode_unlock_shared(inode);\n \t\td_lookup_done(dentry);\n \t\tif (unlikely(old)) {\n@@ -1971,14 +1971,14 @@ static noinline struct dentry *lookup_slow(const struct qstr *name,\n \t\t\t\t  struct dentry *dir,\n \t\t\t\t  unsigned int flags)\n {\n-\treturn __lookup_slow(name, dir, flags | LOOKUP_SHARED, TASK_NORMAL);\n+\treturn __lookup_slow(name, dir, flags, TASK_NORMAL);\n }\n \n static struct dentry *lookup_slow_killable(const struct qstr *name,\n \t\t\t\t\t   struct dentry *dir,\n \t\t\t\t\t   unsigned int flags)\n {\n-\treturn __lookup_slow(name, dir, flags | LOOKUP_SHARED, TASK_KILLABLE);\n+\treturn __lookup_slow(name, dir, flags, TASK_KILLABLE);\n }\n \n static inline int may_lookup(struct mnt_idmap *idmap,\n@@ -4567,7 +4567,7 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t\t\tres = ERR_PTR(-ENOENT);\n \t\telse\n \t\t\tres = dir_inode->i_op->lookup(dir_inode, dentry,\n-\t\t\t\t\t\t      nd->flags | LOOKUP_SHARED);\n+\t\t\t\t\t\t      nd->flags);\n \t\tinode_unlock_shared(dir_inode);\n \t\td_lookup_done(dentry);\n \t\tif (unlikely(res)) {"
+    },
+    {
+      "sha": "eadffe82b22deb0fef46f5d5174cf3b2e9ab6d44",
+      "filename": "fs/ntfs/namei.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fntfs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fntfs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fntfs%2Fnamei.c?ref=501fda79591dbb351b427af2128ce5d7c92b4862",
+      "patch": "@@ -309,7 +309,7 @@ static struct dentry *ntfs_lookup(struct inode *dir_ino, struct dentry *dent,\n \t\t}\n \t\tnls_name.hash = full_name_hash(dent, nls_name.name, nls_name.len);\n \n-\t\tdent = d_add_ci(dent, dent_inode, &nls_name, flags);\n+\t\tdent = d_add_ci(dent, dent_inode, &nls_name);\n \t\tkfree(nls_name.name);\n \t\treturn dent;\n "
+    },
+    {
+      "sha": "a9a4a72e2084959ee984bcddbdf7c76e09331970",
+      "filename": "fs/xfs/xfs_iops.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fxfs%2Fxfs_iops.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/501fda79591dbb351b427af2128ce5d7c92b4862/fs%2Fxfs%2Fxfs_iops.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fxfs%2Fxfs_iops.c?ref=501fda79591dbb351b427af2128ce5d7c92b4862",
+      "patch": "@@ -368,7 +368,7 @@ xfs_vn_ci_lookup(\n \t/* else case-insensitive match... */\n \tdname.name = ci_name.name;\n \tdname.len = ci_name.len;\n-\tdentry = d_add_ci(dentry, VFS_I(ip), &dname, flags);\n+\tdentry = d_add_ci(dentry, VFS_I(ip), &dname);\n \tkfree(ci_name.name);\n \treturn dentry;\n }"
+    },
+    {
+      "sha": "7252eb8a621357d5d078e335b085393024971cdb",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/501fda79591dbb351b427af2128ce5d7c92b4862/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/501fda79591dbb351b427af2128ce5d7c92b4862/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=501fda79591dbb351b427af2128ce5d7c92b4862",
+      "patch": "@@ -266,8 +266,7 @@ struct dentry *d_duplicate(struct dentry *dentry);\n /* weird procfs mess; *NOT* exported */\n extern struct dentry * d_splice_alias_ops(struct inode *, struct dentry *,\n \t\t\t\t\t  const struct dentry_operations *);\n-extern struct dentry * d_add_ci(struct dentry *, struct inode *, struct qstr *,\n-\t\t\t\tunsigned int);\n+extern struct dentry * d_add_ci(struct dentry *, struct inode *, struct qstr *);\n extern bool d_same_name(const struct dentry *dentry, const struct dentry *parent,\n \t\t\tconst struct qstr *name);\n extern struct dentry *d_find_any_alias(struct inode *inode);"
+    },
+    {
+      "sha": "dedd321265b69b748e6ae8e62849c11ba02f4e29",
+      "filename": "include/linux/namei.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/501fda79591dbb351b427af2128ce5d7c92b4862/include%2Flinux%2Fnamei.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/501fda79591dbb351b427af2128ce5d7c92b4862/include%2Flinux%2Fnamei.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnamei.h?ref=501fda79591dbb351b427af2128ce5d7c92b4862",
+      "patch": "@@ -32,9 +32,8 @@ enum { MAX_NESTED_LINKS = 8 };\n #define LOOKUP_CREATE\t\tBIT(17)\t/* ... in object creation */\n #define LOOKUP_EXCL\t\tBIT(18)\t/* ... in target must not exist */\n #define LOOKUP_RENAME_TARGET\tBIT(19)\t/* ... in destination of rename() */\n-#define LOOKUP_SHARED\t\tBIT(20) /* Parent lock is held shared */\n \n-/* 3 spare bits for intent */\n+/* 4 spare bits for intent */\n \n /* Scoping flags for lookup. */\n #define LOOKUP_NO_SYMLINKS\tBIT(24) /* No symlink crossing. */"
+    }
+  ]
+}

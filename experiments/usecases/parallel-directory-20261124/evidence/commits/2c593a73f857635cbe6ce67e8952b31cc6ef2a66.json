@@ -1,0 +1,113 @@
+{
+  "sha": "2c593a73f857635cbe6ce67e8952b31cc6ef2a66",
+  "node_id": "C_kwDOADyTstoAKDJjNTkzYTczZjg1NzYzNWNiZTZjZTY3ZTg5NTJiMzFjYzZlZjJhNjY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-07-18T23:53:25Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "afs: don't unhash/rehash dentries during unlink/rename\n\nafs needs to block lookup of dentries during unlink and rename.\nThere are two reasons:\n1/ If the target is to be removed, not silly-renamed, the subsequent\n   opens cannot be allowed as the file won't exist on the server.\n2/ If the rename source is being moved between directories a lookup,\n   particularly d_revalidate, might change ->d_time asynchronously\n   with rename changing ->d_time with possible incorrect results.\n\nafs current unhashes the dentry to force a lookup which will wait on the\ndirectory lock, and rehashes afterwards.  This is incompatible with\nproposed changed to directory locking which will require a dentry to\nremain hashed throughout rename/unlink/etc operations.\n\nThis patch copies a mechanism developed for NFS.  ->d_fsdata which is\ncurrently unused is now set to a non-NULL value when lookups must be\nblocked.  d_revalidate checks for this value, and waits for it to become\nNULL.\n\n->d_lock is used to ensure d_revalidate never updates ->d_time while\n->d_fsdata is set.\n\nafs already uses d_fsdata, but only under the dynroot.  As\nafs_dynroot_inode_operations does not support .rename or .unlink,\ndentries in that directory can never need to be silly-renamed,\nso there is no conflict between the two uses of d_fsdata.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "8b49f38c174adac6530c3f21d6112eac5b820343",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/8b49f38c174adac6530c3f21d6112eac5b820343"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/2c593a73f857635cbe6ce67e8952b31cc6ef2a66",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/2c593a73f857635cbe6ce67e8952b31cc6ef2a66",
+  "html_url": "https://github.com/neilbrown/linux/commit/2c593a73f857635cbe6ce67e8952b31cc6ef2a66",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/2c593a73f857635cbe6ce67e8952b31cc6ef2a66/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a143cd163b54eb8b605f60105737b9cf2f2e919a",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/a143cd163b54eb8b605f60105737b9cf2f2e919a",
+      "html_url": "https://github.com/neilbrown/linux/commit/a143cd163b54eb8b605f60105737b9cf2f2e919a"
+    }
+  ],
+  "stats": {
+    "total": 84,
+    "additions": 55,
+    "deletions": 29
+  },
+  "files": [
+    {
+      "sha": "12944649657cecce1ed26aa1b141799e2002f986",
+      "filename": "fs/afs/dir.c",
+      "status": "modified",
+      "additions": 54,
+      "deletions": 25,
+      "changes": 79,
+      "blob_url": "https://github.com/neilbrown/linux/blob/2c593a73f857635cbe6ce67e8952b31cc6ef2a66/fs%2Fafs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/2c593a73f857635cbe6ce67e8952b31cc6ef2a66/fs%2Fafs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir.c?ref=2c593a73f857635cbe6ce67e8952b31cc6ef2a66",
+      "patch": "@@ -49,6 +49,13 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n static int afs_dir_writepages(struct address_space *mapping,\n \t\t\t      struct writeback_control *wbc);\n \n+/* This is stored in ->d_fsdata to stop d_revalidate looking at,\n+ * and possibly changing, ->d_time on a dentry which is being moved\n+ * between directories, and to block lookup for dentry that is\n+ * being removed without silly-rename.\n+ */\n+#define AFS_FSDATA_BLOCKED ((void*)1)\n+\n const struct file_operations afs_dir_file_operations = {\n \t.open\t\t= afs_dir_open,\n \t.release\t= afs_release,\n@@ -1031,6 +1038,10 @@ static int afs_d_revalidate_rcu(struct afs_vnode *dvnode, struct dentry *dentry)\n \tif (!afs_check_validity(dvnode))\n \t\treturn -ECHILD;\n \n+\t/* A rename/unlink is pending */\n+\tif (dentry->d_fsdata)\n+\t\treturn -ECHILD;\n+\n \t/* We only need to invalidate a dentry if the server's copy changed\n \t * behind our back.  If we made the change, it's no problem.  Note that\n \t * on a 32-bit system, we only have 32 bits in the dentry to store the\n@@ -1066,6 +1077,10 @@ static int afs_d_revalidate(struct inode *parent_dir, const struct qstr *name,\n \tif (flags & LOOKUP_RCU)\n \t\treturn afs_d_revalidate_rcu(dir, dentry);\n \n+\t/* Wait for rename/unlink to complete */\n+wait_for_rename:\n+\twait_var_event(&dentry->d_fsdata, dentry->d_fsdata == NULL);\n+\n \tif (d_really_is_positive(dentry)) {\n \t\tvnode = AFS_FS_I(d_inode(dentry));\n \t\t_enter(\"{v={%llx:%llu} n=%pd fl=%lx},\",\n@@ -1158,7 +1173,13 @@ static int afs_d_revalidate(struct inode *parent_dir, const struct qstr *name,\n \t}\n \n out_valid:\n+\tspin_lock(&dentry->d_lock);\n+\tif (dentry->d_fsdata) {\n+\t\tspin_unlock(&dentry->d_lock);\n+\t\tgoto wait_for_rename;\n+\t}\n \tdentry->d_time = (unsigned long)dir_version;\n+\tspin_unlock(&dentry->d_lock);\n out_valid_noupdate:\n \tkey_put(key);\n \t_leave(\" = 1 [valid]\");\n@@ -1533,8 +1554,7 @@ static void afs_unlink_edit_dir(struct afs_operation *op)\n static void afs_unlink_put(struct afs_operation *op)\n {\n \t_enter(\"op=%08x\", op->debug_id);\n-\tif (op->unlink.need_rehash && afs_op_error(op) < 0 && afs_op_error(op) != -ENOENT)\n-\t\td_rehash(op->dentry);\n+\tstore_release_wake_up(&op->dentry->d_fsdata, NULL);\n }\n \n static const struct afs_operation_ops afs_unlink_operation = {\n@@ -1588,11 +1608,13 @@ static int afs_unlink(struct inode *dir, struct dentry *dentry)\n \t\tafs_op_set_error(op, afs_sillyrename(dvnode, vnode, dentry, op->key));\n \t\tgoto error;\n \t}\n-\tif (!d_unhashed(dentry)) {\n-\t\t/* Prevent a race with RCU lookup. */\n-\t\t__d_drop(dentry);\n-\t\top->unlink.need_rehash = true;\n-\t}\n+\t/*\n+\t * As RCU-walk calls d_revalidate() before incrementing d_count\n+\t * it may have already run.  We need to invalidate d_seq so\n+\t * legitimize_path() will trigger a retry.\n+\t */\n+\twrite_seqcount_invalidate(&dentry->d_seq);\n+\tdentry->d_fsdata = AFS_FSDATA_BLOCKED;\n \tspin_unlock(&dentry->d_lock);\n \n \top->file[1].vnode = vnode;\n@@ -1899,9 +1921,10 @@ static void afs_rename_edit_dir(struct afs_operation *op)\n \n \t_enter(\"op=%08x\", op->debug_id);\n \n-\tif (op->rename.rehash) {\n-\t\td_rehash(op->rename.rehash);\n-\t\top->rename.rehash = NULL;\n+\tif (op->rename.unblock) {\n+\t\t/* Rename has finished, so unlock lookups to target */\n+\t\tstore_release_wake_up(&op->rename.unblock->d_fsdata, NULL);\n+\t\top->rename.unblock = NULL;\n \t}\n \n \tfscache_begin_write_operation(&orig_cres, afs_vnode_cache(orig_dvnode));\n@@ -2018,16 +2041,18 @@ static void afs_rename_exchange_edit_dir(struct afs_operation *op)\n \t\td_exchange(old_dentry, new_dentry);\n \t\tup_write(&new_dvnode->validate_lock);\n \t}\n+\n+\t/* dentry has been moved, so d_validate can safely proceed */\n+\tstore_release_wake_up(&old_dentry->d_fsdata, NULL);\n }\n \n static void afs_rename_put(struct afs_operation *op)\n {\n \t_enter(\"op=%08x\", op->debug_id);\n-\tif (op->rename.rehash)\n-\t\td_rehash(op->rename.rehash);\n+\tif (op->rename.unblock)\n+\t\tstore_release_wake_up(&op->rename.unblock->d_fsdata, NULL);\n+\tstore_release_wake_up(&op->dentry->d_fsdata, NULL);\n \tdput(op->rename.tmp);\n-\tif (afs_op_error(op))\n-\t\td_rehash(op->dentry);\n }\n \n static const struct afs_operation_ops afs_rename_operation = {\n@@ -2135,7 +2160,6 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t\top->ops\t\t= &afs_rename_noreplace_operation;\n \t} else if (flags & RENAME_EXCHANGE) {\n \t\top->ops\t\t= &afs_rename_exchange_operation;\n-\t\td_drop(new_dentry);\n \t} else {\n \t\t/* If we might displace the target, we might need to do silly\n \t\t * rename.\n@@ -2149,14 +2173,12 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t\t */\n \t\tif (d_is_positive(new_dentry) && !d_is_dir(new_dentry)) {\n \t\t\t/* To prevent any new references to the target during\n-\t\t\t * the rename, we unhash the dentry in advance.\n+\t\t\t * the rename, we set d_fsdata which afs_d_revalidate will wait for.\n+\t\t\t * d_lock ensures d_count() and ->d_fsdata are consistent.\n \t\t\t */\n-\t\t\tif (!d_unhashed(new_dentry)) {\n-\t\t\t\td_drop(new_dentry);\n-\t\t\t\top->rename.rehash = new_dentry;\n-\t\t\t}\n-\n+\t\t\tspin_lock(&new_dentry->d_lock);\n \t\t\tif (d_count(new_dentry) > 2) {\n+\t\t\t\tspin_unlock(&new_dentry->d_lock);\n \t\t\t\t/* copy the target dentry's name */\n \t\t\t\top->rename.tmp = d_alloc(new_dentry->d_parent,\n \t\t\t\t\t\t\t &new_dentry->d_name);\n@@ -2176,8 +2198,13 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t\t\t\t}\n \n \t\t\t\top->dentry_2 = op->rename.tmp;\n-\t\t\t\top->rename.rehash = NULL;\n \t\t\t\top->rename.new_negative = true;\n+\t\t\t} else {\n+\t\t\t\t/* Block any lookups to target until the rename completes */\n+\t\t\t\twrite_seqcount_invalidate(&new_dentry->d_seq);\n+\t\t\t\tnew_dentry->d_fsdata = AFS_FSDATA_BLOCKED;\n+\t\t\t\top->rename.unblock = new_dentry;\n+\t\t\t\tspin_unlock(&new_dentry->d_lock);\n \t\t\t}\n \t\t}\n \t}\n@@ -2188,10 +2215,12 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t * d_revalidate may see old_dentry between the op having taken place\n \t * and the version being updated.\n \t *\n-\t * So drop the old_dentry for now to make other threads go through\n-\t * lookup instead - which we hold a lock against.\n+\t * So block revalidate on the old_dentry until the rename completes.\n \t */\n-\td_drop(old_dentry);\n+\tspin_lock(&old_dentry->d_lock);\n+\twrite_seqcount_invalidate(&old_dentry->d_seq);\n+\told_dentry->d_fsdata = AFS_FSDATA_BLOCKED;\n+\tspin_unlock(&old_dentry->d_lock);\n \n \tret = afs_do_sync_operation(op);\n \tif (ret == -ENOTSUPP)"
+    },
+    {
+      "sha": "4bdce6035a3f8091dbdfef0c6a725658004dd92b",
+      "filename": "fs/afs/internal.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4,
+      "changes": 5,
+      "blob_url": "https://github.com/neilbrown/linux/blob/2c593a73f857635cbe6ce67e8952b31cc6ef2a66/fs%2Fafs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/2c593a73f857635cbe6ce67e8952b31cc6ef2a66/fs%2Fafs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Finternal.h?ref=2c593a73f857635cbe6ce67e8952b31cc6ef2a66",
+      "patch": "@@ -899,10 +899,7 @@ struct afs_operation {\n \t\t\tstruct afs_symlink *symlink;\n \t\t} create;\n \t\tstruct {\n-\t\t\tbool\tneed_rehash;\n-\t\t} unlink;\n-\t\tstruct {\n-\t\t\tstruct dentry\t*rehash;\n+\t\t\tstruct dentry\t*unblock;\n \t\t\tstruct dentry\t*tmp;\n \t\t\tunsigned int\trename_flags;\n \t\t\tbool\t\tnew_negative;"
+    }
+  ]
+}

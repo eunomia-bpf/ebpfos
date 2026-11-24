@@ -1,0 +1,101 @@
+{
+  "sha": "b2b7ee29443180ded1c1cc06382c19de11e289aa",
+  "node_id": "C_kwDOADyTstoAKGIyYjdlZTI5NDQzMTgwZGVkMWMxY2MwNjM4MmMxOWRlMTFlMjg5YWE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-05-04T05:50:04Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:26Z"
+    },
+    "message": "Move locking from start_dirop to vfs_FOO()\n\nFIXME I need to audit all start_foo and check they use vfs_foo\nfor the work,  Those that don't need i_rwsem\n\nThe VFS is now fully protected from unwanted concurrency with directory\noperations without depending on holding ->i_rwsem on the parent.\nIndividual filesystems may still depend on locking the parent.\n\nThis patch moves the locking of the parent out of\nstart_dirop()/end_dirop() (and consequently out of start_creating etc)\nand instead take the lock in the relevant vfs_FOO() functions\nimmediately before calling the relevent inode_operation, and drops the\nlock immediately after this call.\n\nFor code which uses the vfs_FOO() interfaces, the code moved out of the\nlocked region is VFS code which is fully protected.\n\nThere are other callers of start_dirop(), particularly various in-dcache\nfilesystems which use simple_start_creating() etc which do not use\nvfs_FOO() and so never take the parent lock.  Now that none of these\nmodify ->i_nlink on the parent without taking a lock, these are all safe\nwithout locking the parent.  They mostly only act on the new inode or\noccasionally access other data structures which have their own locking.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "ed949f2d9033a4b1f38f0ff7f8645b54320595d7",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/ed949f2d9033a4b1f38f0ff7f8645b54320595d7"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/b2b7ee29443180ded1c1cc06382c19de11e289aa",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/b2b7ee29443180ded1c1cc06382c19de11e289aa",
+  "html_url": "https://github.com/neilbrown/linux/commit/b2b7ee29443180ded1c1cc06382c19de11e289aa",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/b2b7ee29443180ded1c1cc06382c19de11e289aa/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "b0dd3a29a3fbf5d6ad886304fec157b4b506a1ce",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/b0dd3a29a3fbf5d6ad886304fec157b4b506a1ce",
+      "html_url": "https://github.com/neilbrown/linux/commit/b0dd3a29a3fbf5d6ad886304fec157b4b506a1ce"
+    }
+  ],
+  "stats": {
+    "total": 46,
+    "additions": 21,
+    "deletions": 25
+  },
+  "files": [
+    {
+      "sha": "31d85a59886fa114ab62613d2422912c93a07f32",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 25,
+      "changes": 46,
+      "blob_url": "https://github.com/neilbrown/linux/blob/b2b7ee29443180ded1c1cc06382c19de11e289aa/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/b2b7ee29443180ded1c1cc06382c19de11e289aa/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=b2b7ee29443180ded1c1cc06382c19de11e289aa",
+      "patch": "@@ -3012,7 +3012,6 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n \t\t\t   unsigned int lookup_flags)\n {\n \tstruct dentry *dentry;\n-\tstruct inode *dir = d_inode(parent);\n \tstruct super_block *sb= parent->d_sb;\n \n \twhile(1) {\n@@ -3027,12 +3026,6 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n \t\tif (fatal_signal_pending(current))\n \t\t\treturn ERR_PTR(-EINTR);\n \t}\n-\t/* We only need to lock the parent because the fs might expect it. */\n-\tif (down_write_killable_nested(&dir->i_rwsem, I_MUTEX_PARENT) != 0) {\n-\t\tdentry_unlock(dentry);\n-\t\tdput(dentry);\n-\t\treturn ERR_PTR(-EINTR);\n-\t}\n \treturn dentry;\n }\n \n@@ -3046,7 +3039,6 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n void end_dirop(struct dentry *de)\n {\n \tif (!IS_ERR(de)) {\n-\t\tinode_unlock(de->d_parent->d_inode);\n \t\tdentry_unlock(de);\n \t\tdput(de);\n \t}\n@@ -3936,12 +3928,6 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \tif (!dentry_lock_two(d1, old_last, d2, new_last, seq, target_flags))\n \t\tgoto out_unlock;\n \n-\t/*\n-\t * Directories are neither the ancestor of the other, and neither\n-\t * is involved in a concurrent rename, so locking is safe\n-\t */\n-\tlock_rename(rd->old_parent, rd->new_parent);\n-\n \trd->old_dentry = d1;\n \trd->new_dentry = d2;\n \tdget(rd->old_parent);\n@@ -4043,8 +4029,6 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \tif (dentry_lock_two(old_dentry, NULL, d2, new_last, seq, target_flags))\n \t\tgoto out_unlock;\n \n-\tlock_rename(old_dentry->d_parent, rd->new_parent);\n-\n \trd->old_dentry = dget(old_dentry);\n \trd->new_dentry = d2;\n \trd->old_parent = dget(old_dentry->d_parent);\n@@ -4140,12 +4124,6 @@ start_renaming_two_dentries(struct renamedata *rd,\n \t\tgoto out_unlock;\n \t}\n \n-\t/*\n-\t * Directories are neither the ancestor of the other, and neither\n-\t * is involved in a concurrent rename, so locking is safe\n-\t */\n-\tlock_rename(old_dentry->d_parent, new_dentry->d_parent);\n-\n \trd->old_dentry = dget(old_dentry);\n \trd->new_dentry = dget(new_dentry);\n \trd->old_parent = dget(old_dentry->d_parent);\n@@ -4167,7 +4145,6 @@ void end_renaming(struct renamedata *rd)\n \tancestor_unlock(rd->old_parent, rd->new_parent, rd->ancestor,\n \t\t\trd->old_dentry, rd->new_dentry);\n \n-\tunlock_rename(rd->old_parent, rd->new_parent);\n \tdput(rd->old_dentry);\n \tdput(rd->new_dentry);\n \tdput(rd->old_parent);\n@@ -4244,7 +4221,9 @@ int vfs_create(struct mnt_idmap *idmap, struct dentry *dentry, umode_t mode,\n \terror = try_break_deleg(dir, LEASE_BREAK_DIR_CREATE, di);\n \tif (error)\n \t\treturn error;\n+\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \terror = dir->i_op->create(idmap, dir, dentry, mode);\n+\tinode_unlock(dir);\n \tif (!error)\n \t\tfsnotify_create(dir, dentry);\n \treturn error;\n@@ -4266,7 +4245,9 @@ int vfs_mkobj(struct mnt_idmap *idmap,\n \terror = security_inode_create(dir, dentry, mode);\n \tif (error)\n \t\treturn error;\n+\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \terror = f(dentry, mode, arg);\n+\tinode_unlock(dir);\n \tif (!error)\n \t\tfsnotify_create(dir, dentry);\n \treturn error;\n@@ -5366,7 +5347,9 @@ int vfs_mknod(struct mnt_idmap *idmap, struct inode *dir,\n \tif (error)\n \t\treturn error;\n \n+\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \terror = dir->i_op->mknod(idmap, dir, dentry, mode, dev);\n+\tinode_unlock(dir);\n \tif (!error)\n \t\tfsnotify_create(dir, dentry);\n \treturn error;\n@@ -5507,7 +5490,9 @@ struct dentry *vfs_mkdir(struct mnt_idmap *idmap, struct inode *dir,\n \tif (error)\n \t\tgoto err;\n \n+\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \tde = dir->i_op->mkdir(idmap, dir, dentry, mode);\n+\tinode_unlock(dir);\n \terror = PTR_ERR(de);\n \tif (IS_ERR(de))\n \t\tgoto err;\n@@ -5612,7 +5597,9 @@ int vfs_rmdir(struct mnt_idmap *idmap, struct inode *dir,\n \tif (error)\n \t\tgoto out;\n \n+\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \terror = dir->i_op->rmdir(dir, dentry);\n+\tinode_unlock(dir);\n \tif (error)\n \t\tgoto out;\n \n@@ -5746,7 +5733,9 @@ int vfs_unlink(struct mnt_idmap *idmap, struct inode *dir,\n \t\t\terror = try_break_deleg(target, 0, delegated_inode);\n \t\t\tif (error)\n \t\t\t\tgoto out;\n+\t\t\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \t\t\terror = dir->i_op->unlink(dir, dentry);\n+\t\t\tinode_unlock(dir);\n \t\t\tif (!error) {\n \t\t\t\tdont_mount(dentry);\n \t\t\t\tdetach_mounts(dentry);\n@@ -5891,7 +5880,9 @@ int vfs_symlink(struct mnt_idmap *idmap, struct inode *dir,\n \tif (error)\n \t\treturn error;\n \n+\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \terror = dir->i_op->symlink(idmap, dir, dentry, oldname);\n+\tinode_unlock(dir);\n \tif (!error)\n \t\tfsnotify_create(dir, dentry);\n \treturn error;\n@@ -6021,8 +6012,11 @@ int vfs_link(struct dentry *old_dentry, struct mnt_idmap *idmap,\n \t\terror = try_break_deleg(dir, LEASE_BREAK_DIR_CREATE, delegated_inode);\n \t\tif (!error)\n \t\t\terror = try_break_deleg(inode, 0, delegated_inode);\n-\t\tif (!error)\n+\t\tif (!error) {\n+\t\t\tinode_lock_nested(dir, I_MUTEX_PARENT);\n \t\t\terror = dir->i_op->link(old_dentry, dir, new_dentry);\n+\t\t\tinode_unlock(dir);\n+\t\t}\n \t}\n \n \tif (!error && (inode_state_read_once(inode) & I_LINKABLE)) {\n@@ -6130,7 +6124,7 @@ SYSCALL_DEFINE2(link, const char __user *, oldname, const char __user *, newname\n  * vfs_rename - rename a filesystem object\n  * @rd:\t\tpointer to &struct renamedata info\n  *\n- * The caller must hold multiple mutexes--see lock_rename()).\n+ * The caller must have locked ancentors and two dentries.\n  *\n  * If vfs_rename discovers a delegation in need of breaking at either\n  * the source or destination, it will return -EWOULDBLOCK and return a\n@@ -6310,8 +6304,10 @@ int vfs_rename(struct renamedata *rd)\n \t\tif (error)\n \t\t\tgoto out;\n \t}\n+\tlock_rename(rd->old_parent, rd->new_parent);\n \terror = old_dir->i_op->rename(rd->mnt_idmap, old_dir, old_dentry,\n \t\t\t\t      new_dir, new_dentry, flags);\n+\tunlock_rename(rd->old_parent, rd->new_parent);\n \tif (error)\n \t\tgoto out;\n "
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "sha": "4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+  "node_id": "C_kwDOADyTstoAKDRjNjk1OWYxYzYyMmQ3NWNhZWZhMmVhMWU5YmQ2NGJhYzQ3YmQ5ODE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-04-27T03:16:07Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "cephfs: stop using d_add()\n\nd_add() is being deprecated in favour of d_splice_alias()\nSo replace all uses in cephfs.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "e8909da8b6900e56f2cac80d3c74dea2bb3d5188",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/e8909da8b6900e56f2cac80d3c74dea2bb3d5188"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+  "html_url": "https://github.com/neilbrown/linux/commit/4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/4c6959f1c622d75caefa2ea1e9bd64bac47bd981/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+      "html_url": "https://github.com/neilbrown/linux/commit/c908fd323f3e79ccd7802f57ba913fb4895c03a2"
+    }
+  ],
+  "stats": {
+    "total": 6,
+    "additions": 3,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "35c18020d0f46a6f7e9f5b36f900b64bb8e701c4",
+      "filename": "fs/ceph/dir.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/4c6959f1c622d75caefa2ea1e9bd64bac47bd981/fs%2Fceph%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/4c6959f1c622d75caefa2ea1e9bd64bac47bd981/fs%2Fceph%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Fdir.c?ref=4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+      "patch": "@@ -779,7 +779,7 @@ struct dentry *ceph_finish_lookup(struct ceph_mds_request *req,\n \t\t\t\t\t\td_inode(dentry->d_parent);\n \t\t\t\t\tif (!parent ||\n \t\t\t\t\t    ceph_snap(parent) == CEPH_NOSNAP)\n-\t\t\t\t\t\td_add(dentry, NULL);\n+\t\t\t\t\t\td_splice_alias(NULL, dentry);\n \t\t\t\t}\n \t\t\t}\n \t\t}\n@@ -853,7 +853,7 @@ static struct dentry *ceph_lookup(struct inode *dir, struct dentry *dentry,\n \t\t\tdoutc(cl, \" dir %llx.%llx complete, -ENOENT\\n\",\n \t\t\t      ceph_vinop(dir));\n \t\t\tif (d_unhashed(dentry))\n-\t\t\t\td_add(dentry, NULL);\n+\t\t\t\td_splice_alias(NULL, dentry);\n \t\t\tdi->lease_shared_gen = atomic_read(&ci->i_shared_gen);\n \t\t\treturn NULL;\n \t\t}"
+    },
+    {
+      "sha": "85e27ce31e4f26e0ee88da2cdeb22b528299f944",
+      "filename": "fs/ceph/inode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/4c6959f1c622d75caefa2ea1e9bd64bac47bd981/fs%2Fceph%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/4c6959f1c622d75caefa2ea1e9bd64bac47bd981/fs%2Fceph%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Finode.c?ref=4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+      "patch": "@@ -1798,7 +1798,7 @@ int ceph_fill_trace(struct super_block *sb, struct ceph_mds_request *req)\n \t\t\t} else if (have_lease) {\n \t\t\t\tif (d_unhashed(dn) &&\n \t\t\t\t    ceph_snap(dir) == CEPH_NOSNAP)\n-\t\t\t\t\td_add(dn, NULL);\n+\t\t\t\t\td_splice_alias(NULL, dn);\n \t\t\t}\n \n \t\t\tif (!d_unhashed(dn) && have_lease)"
+    }
+  ]
+}

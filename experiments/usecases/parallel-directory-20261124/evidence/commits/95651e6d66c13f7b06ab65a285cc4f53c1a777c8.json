@@ -1,0 +1,221 @@
+{
+  "sha": "95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+  "node_id": "C_kwDOADyTstoAKDk1NjUxZTZkNjZjMTNmN2IwNmFiNjVhMjg1Y2M0ZjUzYzFhNzc3Yzg",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-28T00:35:43Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:37Z"
+    },
+    "message": "Switch rename_lock to per-super-block s_rename_lock\n\nMost places that use rename_lock are only interested in a single\nfilesystem so a per-super-block s_rename_lock is trivial to use.\n\nThe two exceptions are prepend_path() in d_path.c, and handle_dots()\nwhich wants the seq-number from rename_lock at the time we started.\n\nBoth of these also use mount_lock so there is no need for rename_lock to\nprovide any guarantees about mount points, and as rename is only\npermitted with a filesystem, switching from the s_rename_lock of one sb\nto the next when crossing a mount point will provide all the required\nguarantees.\n\nTo allow d_path.h access to the super_block, d_prepend_restart() gets a\nnew arg \"dentry\" from which the sb is extracted and store.\nprepend_path() uses d_prepend_restart() but also needs to lock\nmount_lock on the last iteration *before* s_rename_lock is taken.\n\nThis needs work, particularly \"..\" handling and d_path()\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "0e022e2370cd21ab4a3d9c7f30bf30f4ef7f6a5f",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/0e022e2370cd21ab4a3d9c7f30bf30f4ef7f6a5f"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+  "html_url": "https://github.com/neilbrown/linux/commit/95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "438da09fbdac598882797feaa76b39e5a5244068",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/438da09fbdac598882797feaa76b39e5a5244068",
+      "html_url": "https://github.com/neilbrown/linux/commit/438da09fbdac598882797feaa76b39e5a5244068"
+    }
+  ],
+  "stats": {
+    "total": 133,
+    "additions": 90,
+    "deletions": 43
+  },
+  "files": [
+    {
+      "sha": "15843185ea43592c99a824ae3be6a653f9ca8e35",
+      "filename": "fs/ceph/mds_client.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fceph%2Fmds_client.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fceph%2Fmds_client.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Fmds_client.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -2913,7 +2913,7 @@ char *ceph_mdsc_build_path(struct ceph_mds_client *mdsc, struct dentry *dentry,\n \t\treturn ERR_PTR(-ENOMEM);\n \n retry:\n-\td_prepend_restart(&b, path+PATH_MAX, PATH_MAX);\n+\td_prepend_restart(&b, path+PATH_MAX, PATH_MAX, dentry);\n \td_prepend(&b, \"\", 1);\n \n \tcur = dentry;"
+    },
+    {
+      "sha": "e7599c4510c2b2f4617adee52ee0de33f6287571",
+      "filename": "fs/d_path.c",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 3,
+      "changes": 12,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fd_path.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fd_path.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fd_path.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -151,6 +151,12 @@ static int __prepend_path(const struct dentry *dentry, const struct mount *mnt,\n \t\t\tif (likely(mnt != m)) {\n \t\t\t\tdentry = READ_ONCE(mnt->mnt_mountpoint);\n \t\t\t\tmnt = m;\n+\n+\t\t\t\tif (p->retries == 0)\n+\t\t\t\t\tread_sequnlock_excl(&p->sb->s_rename_lock);\n+\t\t\t\tp->sb = mnt->mnt.mnt_sb;\n+\t\t\t\tif (p->retries == 0)\n+\t\t\t\t\tread_seqlock_excl(&p->sb->s_rename_lock);\n \t\t\t\tcontinue;\n \t\t\t}\n \t\t\t/* Global root */\n@@ -186,7 +192,7 @@ static int __prepend_path(const struct dentry *dentry, const struct mount *mnt,\n  * hasn't changed.  This will ensure we don't race with a rename of an\n  * ancestor.  At most 8 attempts are made: if we cannot get a match in\n  * that time anything we return won't be reliable anyway.  On the last\n- * attempt we get exclusive read locks on mount_lock and rename_lock,\n+ * attempt we get exclusive read locks on mount_lock and s_rename_lock,\n  * and use take_dentry_name_snapshot() to make the final path as sane as\n  * possible.\n  */\n@@ -204,7 +210,7 @@ static int prepend_path(const struct path *path,\n \t\t */\n \t\tif (b.retries == 1)\n \t\t\tread_seqlock_excl(&mount_lock);\n-\t\td_prepend_restart(&b, p->buf, p->len);\n+\t\td_prepend_restart(&b, p->buf, p->len, path->dentry);\n \t\terror = __prepend_path(path->dentry, real_mount(path->mnt),\n \t\t\t\t       root, &b);\n \t\tif (b.retries == 0)\n@@ -362,7 +368,7 @@ static char *__dentry_path(const struct dentry *d, struct prepend_buffer *p)\n \n \tdo {\n \t\tdentry = d;\n-\t\td_prepend_restart(&b, p->buf, p->len);\n+\t\td_prepend_restart(&b, p->buf, p->len, d);\n \t\twhile (!IS_ROOT(dentry)) {\n \t\t\tconst struct dentry *parent = dentry->d_parent;\n "
+    },
+    {
+      "sha": "326f69cd54b089876b91dd77cd119442a62d8bce",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 32,
+      "deletions": 25,
+      "changes": 57,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -72,7 +72,7 @@\n  *       dentry->d_lock\n  *\n  * If no ancestor relationship:\n- * arbitrary, since it's serialized on rename_lock\n+ * arbitrary, since it's serialized on sb->s_rename_lock\n  */\n static int sysctl_vfs_cache_pressure __read_mostly = 100;\n static int sysctl_vfs_cache_pressure_denom __read_mostly = 100;\n@@ -83,10 +83,6 @@ unsigned long vfs_pressure_ratio(unsigned long val)\n }\n EXPORT_SYMBOL_GPL(vfs_pressure_ratio);\n \n-__cacheline_aligned_in_smp DEFINE_SEQLOCK(rename_lock);\n-\n-EXPORT_SYMBOL(rename_lock);\n-\n static struct kmem_cache *__dentry_cache __ro_after_init;\n #define dentry_cache runtime_const_ptr(__dentry_cache)\n \n@@ -1430,13 +1426,15 @@ EXPORT_SYMBOL(path_has_submounts);\n  * subtree can become unreachable).\n  *\n  * Only one of d_invalidate() and d_set_mounted() must succeed.  For\n- * this reason take rename_lock and d_lock on dentry and ancestors.\n+ * this reason take s_rename_lock and d_lock on dentry and ancestors.\n  */\n int d_set_mounted(struct dentry *dentry)\n {\n+\tstruct super_block *sb = dentry->d_sb;\n \tstruct dentry *p;\n \tint ret = -ENOENT;\n-\tread_seqlock_excl(&rename_lock);\n+\n+\tread_seqlock_excl(&sb->s_rename_lock);\n \tfor (p = dentry->d_parent; !IS_ROOT(p); p = p->d_parent) {\n \t\t/* Need exclusion wrt. d_invalidate() */\n \t\tspin_lock(&p->d_lock);\n@@ -1456,7 +1454,7 @@ int d_set_mounted(struct dentry *dentry)\n \t}\n  \tspin_unlock(&dentry->d_lock);\n out:\n-\tread_sequnlock_excl(&rename_lock);\n+\tread_sequnlock_excl(&sb->s_rename_lock);\n \treturn ret;\n }\n \n@@ -2695,6 +2693,8 @@ bool dentry_matches(struct dentry *dentry,\n \t\t    struct dentry *base, const struct qstr *last,\n \t\t    unsigned int seq)\n {\n+\tstruct super_block *sb = dentry->d_sb;\n+\n \tif (d_in_lookup(dentry))\n \t\t/* in-lookup dentries must always match */\n \t\treturn true;\n@@ -2709,7 +2709,7 @@ bool dentry_matches(struct dentry *dentry,\n \tif (!base)\n \t\t/* No matching required */\n \t\treturn true;\n-\tif (!read_seqretry(&rename_lock,seq))\n+\tif (!read_seqretry(&sb->s_rename_lock,seq))\n \t\t/* Nothing has been renamed, not need to check */\n \t\treturn true;\n \tif (dentry->d_parent != base)\n@@ -2754,7 +2754,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \n retry:\n \tseq = smp_load_acquire(&parent->d_inode->i_dir_seq);\n-\tr_seq = read_seqbegin(&rename_lock);\n+\tr_seq = read_seqbegin(&parent->d_sb->s_rename_lock);\n \trcu_read_lock();\n \tdentry = __d_lookup_rcu_retry(parent, name, &d_seq);\n \tif (unlikely(dentry != NULL && dentry != D_LOOKUP_NEEDS_RETRY)) {\n@@ -2771,7 +2771,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t\treturn dentry;\n \t}\n \trcu_read_unlock();\n-\tif (unlikely(read_seqretry(&rename_lock, r_seq)))\n+\tif (unlikely(read_seqretry(&parent->d_sb->s_rename_lock, r_seq)))\n \t\tgoto retry;\n \n \tif (unlikely(dentry == D_LOOKUP_NEEDS_RETRY))\n@@ -3071,7 +3071,7 @@ static void copy_name(struct dentry *dentry, struct dentry *target)\n  * @exchange: exchange the two dentries\n  *\n  * Update the dcache to reflect the move of a file name. Negative dcache\n- * entries should not be moved in this way. Caller must hold rename_lock, the\n+ * entries should not be moved in this way. Caller must hold s_rename_lock, the\n  * i_rwsem of the source and target directories (exclusively), and the sb->\n  * s_vfs_rename_mutex if they differ. See lock_rename().\n  *\n@@ -3270,9 +3270,11 @@ void d_move(struct dentry *dentry, struct dentry *target)\n \tif (dentry->d_parent == target->d_parent)\n \t\t__d_move_sibs(dentry, target, false);\n \telse {\n-\t\twrite_seqlock(&rename_lock);\n+\t\tstruct super_block *sb = dentry->d_sb;\n+\n+\t\twrite_seqlock(&sb->s_rename_lock);\n \t\t__d_move(dentry, target, false);\n-\t\twrite_sequnlock(&rename_lock);\n+\t\twrite_sequnlock(&sb->s_rename_lock);\n \t}\n }\n EXPORT_SYMBOL(d_move);\n@@ -3292,9 +3294,11 @@ void d_exchange(struct dentry *dentry1, struct dentry *dentry2)\n \tif (dentry1->d_parent == dentry2->d_parent)\n \t\t__d_move_sibs(dentry1, dentry2, true);\n \telse {\n-\t\twrite_seqlock(&rename_lock);\n+\t\tstruct super_block *sb = dentry1->d_sb;\n+\n+\t\twrite_seqlock(&sb->s_rename_lock);\n \t\t__d_move(dentry1, dentry2, true);\n-\t\twrite_sequnlock(&rename_lock);\n+\t\twrite_sequnlock(&sb->s_rename_lock);\n \t}\n }\n EXPORT_SYMBOL(d_exchange);\n@@ -3322,7 +3326,7 @@ struct dentry *d_ancestor(struct dentry *p1, struct dentry *p2)\n  * This helper attempts to cope with remotely renamed directories\n  *\n  * It assumes that the caller is already holding\n- * dentry->d_parent->d_inode->i_rwsem, and rename_lock\n+ * dentry->d_parent->d_inode->i_rwsem, and s_rename_lock\n  *\n  * Note: If ever the locking in lock_rename() changes, then please\n  * remember to update this too...\n@@ -3376,11 +3380,13 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,\n \tif (S_ISDIR(inode->i_mode)) {\n \t\tstruct dentry *new = __d_find_dir_alias(inode);\n \t\tif (unlikely(new)) {\n+\t\t\tstruct super_block *sb;\n \t\t\t/* The reference to new ensures it remains an alias */\n \t\t\tspin_unlock(&inode->i_lock);\n-\t\t\twrite_seqlock(&rename_lock);\n+\t\t\tsb = dentry->d_sb;\n+\t\t\twrite_seqlock(&sb->s_rename_lock);\n \t\t\tif (unlikely(d_ancestor(new, dentry))) {\n-\t\t\t\twrite_sequnlock(&rename_lock);\n+\t\t\t\twrite_sequnlock(&sb->s_rename_lock);\n \t\t\t\tdput(new);\n \t\t\t\tnew = ERR_PTR(-ELOOP);\n \t\t\t\tpr_warn_ratelimited(\n@@ -3392,7 +3398,7 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,\n \t\t\t} else if (!IS_ROOT(new)) {\n \t\t\t\tstruct dentry *old_parent = dget(new->d_parent);\n \t\t\t\tint err = __d_unalias(dentry, new);\n-\t\t\t\twrite_sequnlock(&rename_lock);\n+\t\t\t\twrite_sequnlock(&sb->s_rename_lock);\n \t\t\t\tif (err) {\n \t\t\t\t\tdput(new);\n \t\t\t\t\tnew = ERR_PTR(err);\n@@ -3406,7 +3412,7 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,\n \t\t\t\t\tspin_unlock(&new->d_lock);\n \t\t\t\t}\n \t\t\t\t__d_move(new, dentry, false);\n-\t\t\t\twrite_sequnlock(&rename_lock);\n+\t\t\t\twrite_sequnlock(&sb->s_rename_lock);\n \t\t\t}\n \t\t\tiput(inode);\n \t\t\treturn new;\n@@ -3464,6 +3470,7 @@ EXPORT_SYMBOL(d_splice_alias);\n   \n bool is_subdir(struct dentry *new_dentry, struct dentry *old_dentry)\n {\n+\tstruct super_block *sb = new_dentry->d_sb;\n \tbool subdir;\n \tunsigned seq;\n \n@@ -3472,14 +3479,14 @@ bool is_subdir(struct dentry *new_dentry, struct dentry *old_dentry)\n \n \t/* Access d_parent under rcu as d_move() may change it. */\n \trcu_read_lock();\n-\tseq = read_seqbegin(&rename_lock);\n+\tseq = read_seqbegin(&sb->s_rename_lock);\n \tsubdir = d_ancestor(old_dentry, new_dentry);\n \t /* Try lockless once... */\n-\tif (read_seqretry(&rename_lock, seq)) {\n+\tif (read_seqretry(&sb->s_rename_lock, seq)) {\n \t\t/* ...else acquire lock for progress even on deep chains. */\n-\t\tread_seqlock_excl(&rename_lock);\n+\t\tread_seqlock_excl(&sb->s_rename_lock);\n \t\tsubdir = d_ancestor(old_dentry, new_dentry);\n-\t\tread_sequnlock_excl(&rename_lock);\n+\t\tread_sequnlock_excl(&sb->s_rename_lock);\n \t}\n \trcu_read_unlock();\n \treturn subdir;"
+    },
+    {
+      "sha": "80265ab8a41c4534676d7102380539f7a8944926",
+      "filename": "fs/fhandle.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Ffhandle.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Ffhandle.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Ffhandle.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -220,7 +220,7 @@ static int vfs_dentry_acceptable(void *context, struct dentry *dentry)\n \t\treturn 0;\n \n \t/*\n-\t * It's racy as we're not taking rename_lock but we're able to ignore\n+\t * It's racy as we're not taking s_rename_lock but we're able to ignore\n \t * permissions and we just need an approximation whether we were able\n \t * to follow a path to the file.\n \t *"
+    },
+    {
+      "sha": "033b2d8639eae19fe99380a67f55bf3582f37a4d",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 5,
+      "changes": 34,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -1147,6 +1147,8 @@ static int nd_jump_root(struct nameidata *nd)\n \t\tstruct dentry *d;\n \t\tnd->path = nd->root;\n \t\td = nd->path.dentry;\n+\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\tnd->inode = d->d_inode;\n \t\tnd->seq = nd->root_seq;\n \t\tif (read_seqcount_retry(&d->d_seq, nd->seq))\n@@ -1155,6 +1157,8 @@ static int nd_jump_root(struct nameidata *nd)\n \t\tpath_put(&nd->path);\n \t\tnd->path = nd->root;\n \t\tpath_get(&nd->path);\n+\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\tnd->inode = nd->path.dentry->d_inode;\n \t}\n \tnd->state |= ND_JUMPED;\n@@ -1185,6 +1189,8 @@ int nd_jump_link(const struct path *path)\n \tpath_put(&nd->path);\n \tnd->path = *path;\n \tnd->inode = nd->path.dentry->d_inode;\n+\tnd->r_seq = __read_seqcount_begin(\n+\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \tnd->state |= ND_JUMPED;\n \treturn 0;\n \n@@ -2111,6 +2117,8 @@ static noinline const char *step_into_slowpath(struct nameidata *nd, int flags,\n \t\t\t\tmntput(nd->path.mnt);\n \t\t}\n \t\tnd->path = path;\n+\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\tnd->inode = inode;\n \t\tnd->seq = nd->next_seq;\n \t\treturn NULL;\n@@ -2158,6 +2166,8 @@ static struct dentry *follow_dotdot_rcu(struct nameidata *nd)\n \t\tif (unlikely(nd->flags & LOOKUP_NO_XDEV))\n \t\t\treturn ERR_PTR(-ECHILD);\n \t\tnd->path = path;\n+\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\tnd->inode = path.dentry->d_inode;\n \t\tnd->seq = seq;\n \t\t// makes sure that non-RCU pathwalk could reach this state\n@@ -2197,6 +2207,8 @@ static struct dentry *follow_dotdot(struct nameidata *nd)\n \t\t\tgoto in_root;\n \t\tpath_put(&nd->path);\n \t\tnd->path = path;\n+\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\tnd->inode = path.dentry->d_inode;\n \t\tif (unlikely(nd->flags & LOOKUP_NO_XDEV))\n \t\t\treturn ERR_PTR(-EXDEV);\n@@ -2246,7 +2258,9 @@ static const char *handle_dots(struct nameidata *nd, enum last_type type)\n \t\t\tsmp_rmb();\n \t\t\tif (__read_seqcount_retry(&mount_lock.seqcount, nd->m_seq))\n \t\t\t\treturn ERR_PTR(-EAGAIN);\n-\t\t\tif (__read_seqcount_retry(&rename_lock.seqcount, nd->r_seq))\n+\t\t\tif (__read_seqcount_retry(&nd->path.mnt->mnt_sb->\n+\t\t\t\t\t\t  s_rename_lock.seqcount,\n+\t\t\t\t\t\t  nd->r_seq))\n \t\t\t\treturn ERR_PTR(-EAGAIN);\n \t\t}\n \t}\n@@ -2685,7 +2699,6 @@ static const char *path_init(struct nameidata *nd, unsigned flags)\n \tnd->state |= ND_JUMPED;\n \n \tnd->m_seq = __read_seqcount_begin(&mount_lock.seqcount);\n-\tnd->r_seq = __read_seqcount_begin(&rename_lock.seqcount);\n \tsmp_rmb();\n \n \tif (unlikely(nd->state & ND_ROOT_PRESET)) {\n@@ -2694,6 +2707,8 @@ static const char *path_init(struct nameidata *nd, unsigned flags)\n \t\tif (*s && unlikely(!d_can_lookup(root)))\n \t\t\treturn ERR_PTR(-ENOTDIR);\n \t\tnd->path = nd->root;\n+\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\tnd->inode = inode;\n \t\tif (flags & LOOKUP_RCU) {\n \t\t\tnd->seq = read_seqcount_begin(&nd->path.dentry->d_seq);\n@@ -2724,10 +2739,14 @@ static const char *path_init(struct nameidata *nd, unsigned flags)\n \t\t\t\tseq = read_seqbegin(&fs->seq);\n \t\t\t\tnd->path = fs->pwd;\n \t\t\t\tnd->inode = nd->path.dentry->d_inode;\n+\t\t\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\t\t\tnd->seq = __read_seqcount_begin(&nd->path.dentry->d_seq);\n \t\t\t} while (read_seqretry(&fs->seq, seq));\n \t\t} else {\n \t\t\tget_fs_pwd(current->fs, &nd->path);\n+\t\t\tnd->r_seq = __read_seqcount_begin(\n+\t\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t\t\tnd->inode = nd->path.dentry->d_inode;\n \t\t}\n \t} else {\n@@ -2757,6 +2776,8 @@ static const char *path_init(struct nameidata *nd, unsigned flags)\n \t\t\tpath_get(&nd->path);\n \t\t\tnd->inode = nd->path.dentry->d_inode;\n \t\t}\n+\t\tnd->m_seq = __read_seqcount_begin(\n+\t\t\t&nd->path.mnt->mnt_sb->s_rename_lock.seqcount);\n \t}\n \n \t/* For scoped-lookups we need to set the root to the dirfd as well. */\n@@ -2913,9 +2934,10 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n {\n \tstruct dentry *dentry;\n \tstruct inode *dir = d_inode(parent);\n+\tstruct super_block *sb= parent->d_sb;\n \n \twhile(1) {\n-\t\tunsigned int seq = raw_seqcount_begin(&rename_lock.seqcount);\n+\t\tunsigned int seq = raw_seqcount_begin(&sb->s_rename_lock.seqcount);\n \n \t\tdentry = lookup_one_qstr(name, parent, lookup_flags);\n \t\tif (IS_ERR(dentry))\n@@ -3719,6 +3741,7 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \tstruct dentry *trap;\n \tstruct dentry *d1, *d2;\n \tint target_flags = LOOKUP_RENAME_TARGET | LOOKUP_CREATE;\n+\tstruct super_block *sb = rd->new_parent->d_sb;\n \tunsigned int seq;\n \tint err;\n \n@@ -3728,7 +3751,7 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \t\ttarget_flags |= LOOKUP_EXCL;\n \n retry:\n-\tseq = raw_seqcount_begin(&rename_lock.seqcount);\n+\tseq = raw_seqcount_begin(&sb->s_rename_lock.seqcount);\n \td1 = lookup_one_qstr(old_last, rd->old_parent,\n \t\t\t     lookup_flags);\n \terr = PTR_ERR(d1);\n@@ -3831,6 +3854,7 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \tstruct dentry *d2;\n \tint target_flags = LOOKUP_RENAME_TARGET | LOOKUP_CREATE;\n \tunsigned int seq;\n+\tstruct super_block *sb = rd->new_parent->d_sb;\n \tint err;\n \n \tif (rd->flags & RENAME_EXCHANGE)\n@@ -3839,7 +3863,7 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \t\ttarget_flags |= LOOKUP_EXCL;\n \n retry:\n-\tseq = raw_seqcount_begin(&rename_lock.seqcount);\n+\tseq = raw_seqcount_begin(&sb->s_rename_lock.seqcount);\n \td2 = lookup_one_qstr(new_last, rd->new_parent,\n \t\t\t     lookup_flags | target_flags);\n \terr = PTR_ERR(d2);"
+    },
+    {
+      "sha": "e5f35f3933d4d1a3b282865390d8a62e0b8ac4ae",
+      "filename": "fs/nfs/namespace.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fnfs%2Fnamespace.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fnfs%2Fnamespace.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fnamespace.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -63,7 +63,7 @@ char *nfs_path(char **p, struct dentry *dentry_in, char *buffer,\n \tguard(rcu)();\n \n \tdo {\n-\t\td_prepend_restart(&b, buffer + buflen_in, buflen_in);\n+\t\td_prepend_restart(&b, buffer + buflen_in, buflen_in, dentry_in);\n \t\tdentry = dentry_in;\n \t\td_prepend(&b, \"\", 1);\n "
+    },
+    {
+      "sha": "eb3aba30a8ab9bd5cc49a0c74326f65f2d578954",
+      "filename": "fs/super.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fsuper.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/fs%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsuper.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -391,6 +391,7 @@ static struct super_block *alloc_super(struct file_system_type *type, int flags,\n \tatomic_set(&s->s_active, 1);\n \tmutex_init(&s->s_vfs_rename_mutex);\n \tlockdep_set_class(&s->s_vfs_rename_mutex, &type->s_vfs_rename_key);\n+\tseqlock_init(&s->s_rename_lock);\n \tinit_rwsem(&s->s_dquot.dqio_sem);\n \ts->s_maxbytes = MAX_NON_LFS;\n \ts->s_op = &default_op;"
+    },
+    {
+      "sha": "6550910e2dbe6d68b37df300f419bdecabd9f762",
+      "filename": "include/linux/d_path.h",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/include%2Flinux%2Fd_path.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/include%2Flinux%2Fd_path.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fd_path.h?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -8,13 +8,14 @@ struct prepend_buffer {\n \tbool matched;\n \tint retries; /* remaining retries.  On zero, take locks */\n \tint lastlen; /* The previous length that we hope to match */\n+\tstruct super_block *sb;\n };\n #define DECLARE_PREPEND_BUFFER(__name, __buf, __len)\t\t\t\\\n \tstruct prepend_buffer __name = {.buf = __buf + __len,\t\t\\\n \t\t\t\t\t.len = __len, .retries = 8 }\n \n static inline void d_prepend_restart(struct prepend_buffer *b,\n-\t\t\t\t     char *buf, int len)\n+\t\t\t\t     char *buf, int len, const struct dentry *de)\n {\n \t/* Ensure we get the newest data */\n \tsmp_rmb();\n@@ -24,16 +25,17 @@ static inline void d_prepend_restart(struct prepend_buffer *b,\n \tb->len = len;\n \tb->matched = true; /* Assume a match until proven otherwise */\n \tb->retries--;\n+\tb->sb = de->d_sb;\n \tif (b->retries == 0)\n-\t\tread_seqlock_excl(&rename_lock);\n+\t\tread_seqlock_excl(&b->sb->s_rename_lock);\n \telse\n \t\trcu_read_lock();\n }\n \n static inline bool d_prepend_done(struct prepend_buffer *b)\n {\n \tif (b->retries == 0)\n-\t\tread_sequnlock_excl(&rename_lock);\n+\t\tread_sequnlock_excl(&b->sb->s_rename_lock);\n \telse\n \t\trcu_read_unlock();\n \tif (b->len != b->lastlen)"
+    },
+    {
+      "sha": "251b821c13f0c34d4fd6b6d76d33506c981f96b3",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -247,8 +247,6 @@ enum dentry_flags {\n #define DCACHE_MANAGED_DENTRY \\\n \t(DCACHE_MOUNTED|DCACHE_NEED_AUTOMOUNT|DCACHE_MANAGE_TRANSIT)\n \n-extern seqlock_t rename_lock;\n-\n /*\n  * These are the low-level FS interfaces to the dcache..\n  */"
+    },
+    {
+      "sha": "b787a59af032acbf2faff94b3f9300070b415b77",
+      "filename": "include/linux/fs/super_types.h",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/include%2Flinux%2Ffs%2Fsuper_types.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/include%2Flinux%2Ffs%2Fsuper_types.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffs%2Fsuper_types.h?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -222,6 +222,14 @@ struct super_block {\n \t */\n \tstruct mutex\t\t\t\ts_vfs_rename_mutex;\t/* Kludge */\n \n+\t/*\n+\t * When any ->d_parent in the filesystem changes, ->s_rename_lock\n+\t * will be held for write, so the accompanying seq number can be\n+\t * used to detect if a walk through multiple parents produced\n+\t * a reliable result.\n+\t */\n+\tseqlock_t\t\t\t\ts_rename_lock;\n+\n \t/*\n \t * Filesystem subtype.  If non-empty the filesystem type field\n \t * in /proc/mounts will be \"type.subtype\""
+    },
+    {
+      "sha": "a6f877d5d1efe039e602e1e2c40b44602aa5714a",
+      "filename": "kernel/auditsc.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "blob_url": "https://github.com/neilbrown/linux/blob/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/kernel%2Fauditsc.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/95651e6d66c13f7b06ab65a285cc4f53c1a777c8/kernel%2Fauditsc.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/kernel%2Fauditsc.c?ref=95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "patch": "@@ -2088,6 +2088,7 @@ static inline void handle_one(const struct inode *inode)\n \n static void handle_path(const struct dentry *dentry)\n {\n+\tstruct super_block *sb = dentry->d_sb;\n \tstruct audit_context *context;\n \tstruct audit_tree_refs *p;\n \tconst struct dentry *d, *parent;\n@@ -2102,7 +2103,7 @@ static void handle_path(const struct dentry *dentry)\n \tdrop = NULL;\n \td = dentry;\n \trcu_read_lock();\n-\tseq = read_seqbegin(&rename_lock);\n+\tseq = read_seqbegin(&sb->s_rename_lock);\n \tfor (;;) {\n \t\tstruct inode *inode = d_backing_inode(d);\n \n@@ -2122,7 +2123,7 @@ static void handle_path(const struct dentry *dentry)\n \t\t\tbreak;\n \t\td = parent;\n \t}\n-\tif (unlikely(read_seqretry(&rename_lock, seq) || drop)) {  /* in this order */\n+\tif (unlikely(read_seqretry(&sb->s_rename_lock, seq) || drop)) {  /* in this order */\n \t\trcu_read_unlock();\n \t\tif (!drop) {\n \t\t\t/* just a race with rename */"
+    }
+  ]
+}

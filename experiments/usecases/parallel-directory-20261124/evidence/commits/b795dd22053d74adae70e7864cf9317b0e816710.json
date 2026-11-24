@@ -1,0 +1,113 @@
+{
+  "sha": "b795dd22053d74adae70e7864cf9317b0e816710",
+  "node_id": "C_kwDOADyTstoAKGI3OTVkZDIyMDUzZDc0YWRhZTcwZTc4NjRjZjkzMTdiMGU4MTY3MTA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-03T22:42:56Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:26Z"
+    },
+    "message": "nfs: stop using d_fsdata for blocking opens during silly-rename\n\nUse DCACHE_PRIVATE bit instead.  This is a step towards reducing the\namount of fs-private data in the dentry, which few filesystems use.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "81a05d65dd0085dd95b46e70d0a48a36e2c054be",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/81a05d65dd0085dd95b46e70d0a48a36e2c054be"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/b795dd22053d74adae70e7864cf9317b0e816710",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/b795dd22053d74adae70e7864cf9317b0e816710",
+  "html_url": "https://github.com/neilbrown/linux/commit/b795dd22053d74adae70e7864cf9317b0e816710",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/b795dd22053d74adae70e7864cf9317b0e816710/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "b2b7ee29443180ded1c1cc06382c19de11e289aa",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/b2b7ee29443180ded1c1cc06382c19de11e289aa",
+      "html_url": "https://github.com/neilbrown/linux/commit/b2b7ee29443180ded1c1cc06382c19de11e289aa"
+    }
+  ],
+  "stats": {
+    "total": 40,
+    "additions": 18,
+    "deletions": 22
+  },
+  "files": [
+    {
+      "sha": "1312e401cd6e04a5de90f0173adfb02e5d3c341f",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 12,
+      "changes": 30,
+      "blob_url": "https://github.com/neilbrown/linux/blob/b795dd22053d74adae70e7864cf9317b0e816710/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/b795dd22053d74adae70e7864cf9317b0e816710/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=b795dd22053d74adae70e7864cf9317b0e816710",
+      "patch": "@@ -47,6 +47,12 @@\n \n #include \"nfstrace.h\"\n \n+/*\n+ * use private dcache flag to indicate that opens\n+ * are blocked.\n+ */\n+#define DCACHE_BLOCKED DCACHE_PRIVATE\n+\n /* #define NFS_DEBUG_VERBOSE 1 */\n \n static int nfs_opendir(struct inode *, struct file *);\n@@ -1836,12 +1842,12 @@ static int\n __nfs_lookup_revalidate(struct dentry *dentry, unsigned int flags)\n {\n \tif (flags & LOOKUP_RCU) {\n-\t\tif (dentry->d_fsdata == NFS_FSDATA_BLOCKED)\n+\t\tif (dentry->d_flags & DCACHE_BLOCKED)\n \t\t\treturn -ECHILD;\n \t} else {\n \t\t/* Wait for unlink to complete - see unblock_revalidate() */\n-\t\twait_var_event(&dentry->d_fsdata,\n-\t\t\t       dentry->d_fsdata != NFS_FSDATA_BLOCKED);\n+\t\twait_var_event(&dentry->d_flags,\n+\t\t\t       !(dentry->d_flags & DCACHE_BLOCKED));\n \t}\n \treturn 0;\n }\n@@ -1856,9 +1862,6 @@ static int nfs_lookup_revalidate(struct inode *dir, const struct qstr *name,\n \n static void block_revalidate(struct dentry *dentry)\n {\n-\t/* old devname - just in case */\n-\tkfree(dentry->d_fsdata);\n-\n \t/* Any new reference that could lead to an open\n \t * will either:\n \t *  - take ->d_lock in lookup_open() -> d_lookup() or\n@@ -1870,12 +1873,15 @@ static void block_revalidate(struct dentry *dentry)\n \tlockdep_assert_held(&dentry->d_lock);\n \twrite_seqcount_invalidate(&dentry->d_seq);\n \n-\tdentry->d_fsdata = NFS_FSDATA_BLOCKED;\n+\tdentry->d_flags |= DCACHE_BLOCKED;\n }\n \n static void unblock_revalidate(struct dentry *dentry)\n {\n-\tstore_release_wake_up(&dentry->d_fsdata, NULL);\n+\tspin_lock(&dentry->d_lock);\n+\tstore_release_wake_up(&dentry->d_flags,\n+\t\t\t      dentry->d_flags & ~DCACHE_BLOCKED);\n+\tspin_unlock(&dentry->d_lock);\n }\n \n /*\n@@ -2587,13 +2593,13 @@ int nfs_unlink(struct inode *dir, struct dentry *dentry)\n \t\tgoto out;\n \t}\n \t/* We must prevent any concurrent open until the unlink\n-\t * completes.  ->d_revalidate will wait for ->d_fsdata\n+\t * completes.  ->d_revalidate will wait for DCACHE_BLOCKED\n \t * to clear.  We set it here to ensure no lookup succeeds until\n \t * the unlink is complete on the server.\n \t */\n \terror = -ETXTBSY;\n \tif (WARN_ON(dentry->d_flags & DCACHE_NFSFS_RENAMED) ||\n-\t    WARN_ON(dentry->d_fsdata == NFS_FSDATA_BLOCKED)) {\n+\t    WARN_ON(dentry->d_flags & DCACHE_BLOCKED)) {\n \t\tspin_unlock(&dentry->d_lock);\n \t\tgoto out;\n \t}\n@@ -2783,13 +2789,13 @@ int nfs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t */\n \tif (new_inode && !S_ISDIR(new_inode->i_mode)) {\n \t\t/* We must prevent any concurrent open until the unlink\n-\t\t * completes.  ->d_revalidate will wait for ->d_fsdata\n+\t\t * completes.  ->d_revalidate will wait for DCACHE_BLOCKED\n \t\t * to clear.  We set it here to ensure no lookup succeeds until\n \t\t * the unlink is complete on the server.\n \t\t */\n \t\terror = -ETXTBSY;\n \t\tif (WARN_ON(new_dentry->d_flags & DCACHE_NFSFS_RENAMED) ||\n-\t\t    WARN_ON(new_dentry->d_fsdata == NFS_FSDATA_BLOCKED))\n+\t\t    WARN_ON(new_dentry->d_flags & DCACHE_BLOCKED))\n \t\t\tgoto out;\n \n \t\tspin_lock(&new_dentry->d_lock);"
+    },
+    {
+      "sha": "271b93ca6ba5d2b6a55712afdc7a7a7ad2b25e3a",
+      "filename": "include/linux/nfs_fs.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 10,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/b795dd22053d74adae70e7864cf9317b0e816710/include%2Flinux%2Fnfs_fs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/b795dd22053d74adae70e7864cf9317b0e816710/include%2Flinux%2Fnfs_fs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnfs_fs.h?ref=b795dd22053d74adae70e7864cf9317b0e816710",
+      "patch": "@@ -668,16 +668,6 @@ static inline bool nfs_ooo_test(struct nfs_inode *nfsi)\n \n #define NFS_JUKEBOX_RETRY_TIME (5 * HZ)\n \n-/* We need to block new opens while a file is being unlinked.\n- * If it is opened *before* we decide to unlink, we will silly-rename\n- * instead. If it is opened *after*, then we need to create or will fail.\n- * If we allow the two to race, we could end up with a file that is open\n- * but deleted on the server resulting in ESTALE.\n- * So use ->d_fsdata to record when the unlink is happening\n- * and block dentry revalidation while it is set.\n- */\n-#define NFS_FSDATA_BLOCKED ((void*)1)\n-\n # undef ifdebug\n # ifdef NFS_DEBUG\n #  define ifdebug(fac)\t\tif (unlikely(nfs_debug & NFSDBG_##fac))"
+    }
+  ]
+}

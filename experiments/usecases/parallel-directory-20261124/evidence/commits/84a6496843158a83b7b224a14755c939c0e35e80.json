@@ -1,0 +1,101 @@
+{
+  "sha": "84a6496843158a83b7b224a14755c939c0e35e80",
+  "node_id": "C_kwDOADyTstoAKDg0YTY0OTY4NDMxNThhODNiN2IyMjRhMTQ3NTVjOTM5YzBlMzVlODA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-05T23:18:29Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "fuse: don't d_drop() before d_splice_alias()\n\ncreate_new_entry() is used to finalise the creation of various\nobjects (mknod, mkdir, symlink etc).\n\nIt currently uses d_drop() which will be a problem for a proposed\nnew locking scheme.\n\nd_splice_alias() now works on hashed dentries so the d_drop() isn't\nneeded.  Drop it.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "6413bef6bbb60fc2eeb22832751e47d10289957e",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/6413bef6bbb60fc2eeb22832751e47d10289957e"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/84a6496843158a83b7b224a14755c939c0e35e80",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/84a6496843158a83b7b224a14755c939c0e35e80",
+  "html_url": "https://github.com/neilbrown/linux/commit/84a6496843158a83b7b224a14755c939c0e35e80",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/84a6496843158a83b7b224a14755c939c0e35e80/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/4c6959f1c622d75caefa2ea1e9bd64bac47bd981",
+      "html_url": "https://github.com/neilbrown/linux/commit/4c6959f1c622d75caefa2ea1e9bd64bac47bd981"
+    }
+  ],
+  "stats": {
+    "total": 1,
+    "additions": 0,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "519b4f85618c61bc00c48d02fee774659abb2465",
+      "filename": "fs/fuse/dir.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/84a6496843158a83b7b224a14755c939c0e35e80/fs%2Ffuse%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/84a6496843158a83b7b224a14755c939c0e35e80/fs%2Ffuse%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Ffuse%2Fdir.c?ref=84a6496843158a83b7b224a14755c939c0e35e80",
+      "patch": "@@ -1031,7 +1031,6 @@ static struct dentry *create_new_entry(struct mnt_idmap *idmap, struct fuse_moun\n \t}\n \tkfree(forget);\n \n-\td_drop(entry);\n \td = d_splice_alias(inode, entry);\n \tif (IS_ERR(d))\n \t\treturn d;"
+    }
+  ]
+}

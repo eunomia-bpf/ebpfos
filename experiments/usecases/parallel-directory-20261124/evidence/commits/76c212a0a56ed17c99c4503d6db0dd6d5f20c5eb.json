@@ -1,0 +1,113 @@
+{
+  "sha": "76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+  "node_id": "C_kwDOADyTstoAKDc2YzIxMmEwYTU2ZWQxN2M5OWM0NTAzZDZkYjBkZDZkNWYyMGM1ZWI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-06-25T00:54:25Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-02T22:40:07Z"
+    },
+    "message": "VFS: introduce d_alloc_trylock()\n\nSeveral filesystems use the results of readdir to prime the dcache.\nThese filesystems use d_alloc_parallel() which can block if there is a\nconcurrent lookup.  Blocking in that case is pointless as the lookup\nwill add info to the dcache and there is no value in the readdir waiting\nto see if it should add the info too.\n\nAlso these calls to d_alloc_parallel() are made while the parent\ndirectory is locked.  A proposed change to locking will lock the parent\nlater, after d_alloc_parallel().  This means it won't be safe to wait in\nd_alloc_parallel() while holding the directory lock.\n\nSo this patch introduces d_alloc_trylock() which doesn't block but\ninstead returns ERR_PTR(-EWOULDBLOCK).  Filesystems that prime the\ndcache (smb/client, nfs, fuse, cephfs) can now use that and ignore\n-EWOULDBLOCK errors as harmless.\n\nUnlike d_alloc_parallel(), d_alloc_trylock() calculates the hash and\nperforms a lookup before an allocation, as that is what all callers\nwant.  This is done using try_lookup_noperm(), necessitating the\ninclusion of namei.h in dcache.c.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "20a483dba621628face1a8cdaa34b46c328ade48",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/20a483dba621628face1a8cdaa34b46c328ade48"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+  "html_url": "https://github.com/neilbrown/linux/commit/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c",
+      "html_url": "https://github.com/neilbrown/linux/commit/00eb11c3ad75425ce9e2fb7d4fb0015143b36d6c"
+    }
+  ],
+  "stats": {
+    "total": 82,
+    "additions": 80,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "43149c7849d9215beddab5334ee5da8ad066a513",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 79,
+      "deletions": 2,
+      "changes": 81,
+      "blob_url": "https://github.com/neilbrown/linux/blob/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+      "patch": "@@ -32,6 +32,7 @@\n #include <linux/bit_spinlock.h>\n #include <linux/rculist_bl.h>\n #include <linux/list_lru.h>\n+#include <linux/namei.h>\n #include \"internal.h\"\n #include \"mount.h\"\n \n@@ -2756,8 +2757,16 @@ static void d_wait_lookup(struct dentry *dentry)\n \t}\n }\n \n-struct dentry *d_alloc_parallel(struct dentry *parent,\n-\t\t\t\tconst struct qstr *name)\n+/* What to do when __d_alloc_parallel finds a d_in_lookup dentry */\n+enum alloc_para {\n+\tALLOC_PARA_WAIT,\n+\tALLOC_PARA_FAIL,\n+};\n+\n+static inline\n+struct dentry *__d_alloc_parallel(struct dentry *parent,\n+\t\t\t\t  const struct qstr *name,\n+\t\t\t\t  enum alloc_para how)\n {\n \tunsigned int hash = name->hash;\n \tstruct hlist_bl_head *b = in_lookup_hash(parent, hash);\n@@ -2830,6 +2839,12 @@ struct dentry *d_alloc_parallel(struct dentry *parent,\n \t\t\tspin_unlock(&dentry->d_lock);\n \t\t\tgoto retry;\n \t\t}\n+\t\tif (unlikely(how == ALLOC_PARA_FAIL)) {\n+\t\t\t/* mustn't wait for concurrent lookup to complete */\n+\t\t\tspin_unlock(&dentry->d_lock);\n+\t\t\tdput(new);\n+\t\t\treturn ERR_PTR(-EWOULDBLOCK);\n+\t\t}\n \t\t/*\n \t\t * somebody is likely to be still doing lookup for it;\n \t\t * pin it and wait for them to finish\n@@ -2863,8 +2878,70 @@ struct dentry *d_alloc_parallel(struct dentry *parent,\n \tdput(dentry);\n \tgoto retry;\n }\n+\n+/**\n+ * d_alloc_parallel() - allocate a new dentry and ensure uniqueness\n+ * @parent: dentry of the parent\n+ * @name:   name of the dentry within that parent.\n+ *\n+ * A new dentry is allocated and, providing it is unique, added to the\n+ * relevant index.\n+ * If an existing dentry is found with the same parent/name that is\n+ * not d_in_lookup(), then that is returned instead.\n+ * If the existing dentry is d_in_lookup(), d_alloc_parallel() waits for\n+ * that lookup to complete before returning the dentry and then ensures the\n+ * match is still valid.\n+ * Thus if the returned dentry is d_in_lookup() then the caller has\n+ * exclusive access until it completes the lookup.\n+ * If the returned dentry is not d_in_lookup() then a lookup has\n+ * already completed.\n+ *\n+ * The @name must already have ->hash set, as can be achieved\n+ * by e.g. try_lookup_noperm().\n+ *\n+ * Returns: the dentry, whether found or allocated, or an error %-ENOMEM.\n+ */\n+struct dentry *d_alloc_parallel(struct dentry *parent,\n+\t\t\t\tconst struct qstr *name)\n+{\n+\treturn __d_alloc_parallel(parent, name, ALLOC_PARA_WAIT);\n+}\n EXPORT_SYMBOL(d_alloc_parallel);\n \n+/**\n+ * d_alloc_trylock() - find or allocate a new dentry\n+ * @parent: dentry of the parent\n+ * @name:   name of the dentry within that parent.\n+ *\n+ * A new dentry is allocated and, providing it is unique, added to the\n+ * relevant index.\n+ * If an existing dentry is found with the same parent/name that is\n+ * not d_in_lookup() then that is returned instead.\n+ * If the existing dentry is d_in_lookup(), d_alloc_trylock()\n+ * returns with error %-EWOULDBLOCK.\n+ * Thus if the returned dentry is d_in_lookup() then the caller has\n+ * exclusive access until it completes the lookup.\n+ * If the returned dentry is not d_in_lookup() then a lookup has\n+ * already completed.\n+ *\n+ * The @name need not already have ->hash set.\n+ *\n+ * Returns: the dentry, whether found or allocated, or an error\n+ *    %-ENOMEM, %-EWOULDBLOCK, %-EACCES (for a bad name) or\n+ *    anything returned by ->d_hash().\n+ */\n+struct dentry *d_alloc_trylock(struct dentry *parent,\n+\t\t\t       struct qstr *name)\n+{\n+\tstruct dentry *de;\n+\n+\tde = try_lookup_noperm(name, parent);\n+\tif (!de)\n+\t\tde = __d_alloc_parallel(parent, name, ALLOC_PARA_FAIL);\n+\treturn de;\n+}\n+EXPORT_SYMBOL(d_alloc_trylock);\n+\n /*\n  * Move dentry from in-lookup state to busy-negative one.\n  *"
+    },
+    {
+      "sha": "7afe16d4664d39cd9c5b93ebfac48c60259ec823",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+      "patch": "@@ -257,6 +257,7 @@ extern void d_delete(struct dentry *);\n extern struct dentry * d_alloc(struct dentry *, const struct qstr *);\n extern struct dentry * d_alloc_anon(struct super_block *);\n extern struct dentry * d_alloc_parallel(struct dentry *, const struct qstr *);\n+extern struct dentry * d_alloc_trylock(struct dentry *, struct qstr *);\n extern struct dentry * d_splice_alias(struct inode *, struct dentry *);\n /* weird procfs mess; *NOT* exported */\n extern struct dentry * d_splice_alias_ops(struct inode *, struct dentry *,"
+    }
+  ]
+}

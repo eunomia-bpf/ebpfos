@@ -1,0 +1,101 @@
+{
+  "sha": "645a294514c4ab3ae03f114f8eaec5af126924eb",
+  "node_id": "C_kwDOADyTstoAKDY0NWEyOTQ1MTRjNGFiM2FlMDNmMTE0ZjhlYWVjNWFmMTI2OTI0ZWI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-06-30T23:59:04Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "smb/client: use d_alloc_trylock in cifs_silly_fullpath()\n\nRather than performing a normal lookup (which will be awkward with future\nlocking changes) use d_alloc_trylock() to find a dentry for an\nunused name, and use an open-coded lookup_slow() to see if it is free on\nthe server.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "d8be31a439b654a950b841efbd9b41b17a0e7eb8",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/d8be31a439b654a950b841efbd9b41b17a0e7eb8"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/645a294514c4ab3ae03f114f8eaec5af126924eb",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/645a294514c4ab3ae03f114f8eaec5af126924eb",
+  "html_url": "https://github.com/neilbrown/linux/commit/645a294514c4ab3ae03f114f8eaec5af126924eb",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/645a294514c4ab3ae03f114f8eaec5af126924eb/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "6d3acaf69db0a1bc7416b0dcc53049b316ef4466",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/6d3acaf69db0a1bc7416b0dcc53049b316ef4466",
+      "html_url": "https://github.com/neilbrown/linux/commit/6d3acaf69db0a1bc7416b0dcc53049b316ef4466"
+    }
+  ],
+  "stats": {
+    "total": 27,
+    "additions": 19,
+    "deletions": 8
+  },
+  "files": [
+    {
+      "sha": "96bc00773849effd9c6688f8e4ce28e9bd82750a",
+      "filename": "fs/smb/client/dir.c",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 8,
+      "changes": 27,
+      "blob_url": "https://github.com/neilbrown/linux/blob/645a294514c4ab3ae03f114f8eaec5af126924eb/fs%2Fsmb%2Fclient%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/645a294514c4ab3ae03f114f8eaec5af126924eb/fs%2Fsmb%2Fclient%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Fdir.c?ref=645a294514c4ab3ae03f114f8eaec5af126924eb",
+      "patch": "@@ -1184,23 +1184,34 @@ char *cifs_silly_fullpath(struct dentry *dentry)\n \tunsigned char name[CIFS_SILLYNAME_LEN + 1];\n \tint retries = 0, max_retries = 16;\n \tsize_t namesize = sizeof(name);\n-\tstruct dentry *sdentry = NULL;\n+\tstruct dentry *sdentry = NULL, *alias;\n \tchar *path;\n \n \tdo {\n \t\tdput(sdentry);\n \t\tscnprintf(name, namesize, CIFS_SILLYNAME_PREFIX \"%x\",\n \t\t\t  atomic_inc_return(&cifs_sillycounter));\n-\t\tsdentry = lookup_noperm(&QSTR(name), dentry->d_parent);\n+\t\tsdentry = d_alloc_trylock(dentry->d_parent, &QSTR(name));\n+\t\tif (sdentry == ERR_PTR(-EWOULDBLOCK)) {\n+\t\t\tsdentry = NULL;\n+\t\t\tcontinue;\n+\t\t}\n \t\tif (IS_ERR(sdentry))\n \t\t\treturn ERR_CAST(sdentry);\n-\t\tif (d_is_negative(sdentry)) {\n-\t\t\tdput(sdentry);\n-\t\t\tpath = alloc_parent_path(dentry, CIFS_SILLYNAME_LEN);\n-\t\t\tif (!IS_ERR(path))\n-\t\t\t\tstrcat(path, name);\n-\t\t\treturn path;\n+\t\tif (!d_in_lookup(sdentry))\n+\t\t\tcontinue;\n+\t\talias = cifs_lookup(sdentry->d_parent->d_inode, sdentry, 0);\n+\t\td_lookup_done(sdentry);\n+\t\tif (alias || d_is_positive(dentry)) {\n+\t\t\tif (!IS_ERR(alias))\n+\t\t\t\tdput(alias);\n+\t\t\tcontinue;\n \t\t}\n+\t\tdput(sdentry);\n+\t\tpath = alloc_parent_path(dentry, CIFS_SILLYNAME_LEN);\n+\t\tif (!IS_ERR(path))\n+\t\t\tstrcat(path, name);\n+\t\treturn path;\n \t} while (++retries < max_retries);\n \tdput(sdentry);\n \treturn ERR_PTR(-EBUSY);"
+    }
+  ]
+}

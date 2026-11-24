@@ -1,0 +1,101 @@
+{
+  "sha": "30c6d62d389299d34a5490a3ca0a6e5c3e4266fd",
+  "node_id": "C_kwDOADyTstoAKDMwYzZkNjJkMzg5Mjk5ZDM0YTU0OTBhM2NhMGE2ZTVjM2U0MjY2ZmQ",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-06-25T00:54:25Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:17Z"
+    },
+    "message": "nfs: Use d_alloc_trylock() in nfs_prime_dcache()\n\nNFS uses the results of readdir to prime the dcache.  Using\nd_alloc_parallel() can block if there is a concurrent lookup.  Blocking\nin that case is pointless as the lookup will add info to the dcache and\nthere is no value in the readdir waiting to see if it should add the\ninfo too.\n\nAlso this call to d_alloc_parallel() is made while the parent\ndirectory is locked.  A proposed change to locking will lock the parent\nlater, after d_alloc_parallel().  This means it won't be safe to wait in\nd_alloc_parallel() while holding the directory lock.\n\nSo change to use d_alloc_trylock(), which removes the need for\ncalculating the hash or doing a preliminary lookup.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "bdf7d51e621fdc78e4f35070d096fc2c20bc8c2f",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/bdf7d51e621fdc78e4f35070d096fc2c20bc8c2f"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd",
+  "html_url": "https://github.com/neilbrown/linux/commit/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c",
+      "html_url": "https://github.com/neilbrown/linux/commit/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c"
+    }
+  ],
+  "stats": {
+    "total": 11,
+    "additions": 4,
+    "deletions": 7
+  },
+  "files": [
+    {
+      "sha": "b54ae3baed46f054e9eab98585327ff127a6073a",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 7,
+      "changes": 11,
+      "blob_url": "https://github.com/neilbrown/linux/blob/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/30c6d62d389299d34a5490a3ca0a6e5c3e4266fd/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=30c6d62d389299d34a5490a3ca0a6e5c3e4266fd",
+      "patch": "@@ -749,15 +749,12 @@ void nfs_prime_dcache(struct dentry *parent, struct nfs_entry *entry,\n \t\tif (filename.len == 2 && filename.name[1] == '.')\n \t\t\treturn;\n \t}\n-\tfilename.hash = full_name_hash(parent, filename.name, filename.len);\n \n-\tdentry = d_lookup(parent, &filename);\n again:\n-\tif (!dentry) {\n-\t\tdentry = d_alloc_parallel(parent, &filename);\n-\t\tif (IS_ERR(dentry))\n-\t\t\treturn;\n-\t}\n+\tdentry = d_alloc_trylock(parent, &filename);\n+\tif (IS_ERR(dentry))\n+\t\treturn;\n+\n \tif (!d_in_lookup(dentry)) {\n \t\t/* Is there a mountpoint here? If so, just exit */\n \t\tif (!nfs_fsid_equal(&NFS_SB(dentry->d_sb)->fsid,"
+    }
+  ]
+}

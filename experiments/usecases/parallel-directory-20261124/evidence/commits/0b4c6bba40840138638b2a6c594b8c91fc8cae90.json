@@ -1,0 +1,101 @@
+{
+  "sha": "0b4c6bba40840138638b2a6c594b8c91fc8cae90",
+  "node_id": "C_kwDOADyTstoAKDBiNGM2YmJhNDA4NDAxMzg2MzhiMmE2YzU5NGI4YzkxZmM4Y2FlOTA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-15T11:55:16Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:22Z"
+    },
+    "message": "nfs: Don't hold i_lock while walking ->d_children list\n\nInstead of taking i_lock in nfs_clear_verifier_delegated(), take it only\nwhen it is actually needed.\nThis means i_lock isn't held while testing the type S_IFMT of the inode,\nbut that cannot change so it doesn't matter.\n\nIn nfs_clear_verifier_file(), simply take i_lock for the whole function\nwhile enumerating the aliases.\n\nIn nfs_clear_verifier_directory(), use d_find_alias() (which takes\ni_lock) to find and get the one alias, then dput() it when we are done.\n\nThe import result here is that we don't hold any other spinlock when\nwalking the d_children list.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "1ace43308866940139238e66fc72b876f5ab5a13",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/1ace43308866940139238e66fc72b876f5ab5a13"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/0b4c6bba40840138638b2a6c594b8c91fc8cae90",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/0b4c6bba40840138638b2a6c594b8c91fc8cae90",
+  "html_url": "https://github.com/neilbrown/linux/commit/0b4c6bba40840138638b2a6c594b8c91fc8cae90",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/0b4c6bba40840138638b2a6c594b8c91fc8cae90/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "293df0c422c084211f99b1429882dfbe8ca81460",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/293df0c422c084211f99b1429882dfbe8ca81460",
+      "html_url": "https://github.com/neilbrown/linux/commit/293df0c422c084211f99b1429882dfbe8ca81460"
+    }
+  ],
+  "stats": {
+    "total": 10,
+    "additions": 5,
+    "deletions": 5
+  },
+  "files": [
+    {
+      "sha": "2e3443239f54c10dd41b1330891277e6af26c3a3",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/0b4c6bba40840138638b2a6c594b8c91fc8cae90/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/0b4c6bba40840138638b2a6c594b8c91fc8cae90/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=0b4c6bba40840138638b2a6c594b8c91fc8cae90",
+      "patch": "@@ -1466,6 +1466,7 @@ static void nfs_clear_verifier_file(struct inode *inode)\n \tstruct dentry *alias;\n \tstruct inode *dir;\n \n+\tspin_lock(&inode->i_lock);\n \tfor_each_alias(alias, inode) {\n \t\tspin_lock(&alias->d_lock);\n \t\tdir = d_inode_rcu(alias->d_parent);\n@@ -1474,6 +1475,7 @@ static void nfs_clear_verifier_file(struct inode *inode)\n \t\t\tnfs_unset_verifier_delegated(&alias->d_time);\n \t\tspin_unlock(&alias->d_lock);\n \t}\n+\tspin_unlock(&inode->i_lock);\n }\n \n static void nfs_clear_verifier_directory(struct inode *dir)\n@@ -1482,10 +1484,9 @@ static void nfs_clear_verifier_directory(struct inode *dir)\n \tstruct dentry *dentry;\n \tstruct inode *inode;\n \n-\tif (hlist_empty(&dir->i_dentry))\n+\tthis_parent = d_find_alias(dir);\n+\tif (!this_parent)\n \t\treturn;\n-\tthis_parent =\n-\t\thlist_entry(dir->i_dentry.first, struct dentry, d_alias);\n \n \tspin_lock(&this_parent->d_lock);\n \tnfs_unset_verifier_delegated(&this_parent->d_time);\n@@ -1500,6 +1501,7 @@ static void nfs_clear_verifier_directory(struct inode *dir)\n \t\tnfs_unset_verifier_delegated(&dentry->d_time);\n \t\tspin_unlock(&dentry->d_lock);\n \t}\n+\tdput(this_parent);\n }\n \n /**\n@@ -1516,12 +1518,10 @@ void nfs_clear_verifier_delegated(struct inode *inode)\n {\n \tif (!inode)\n \t\treturn;\n-\tspin_lock(&inode->i_lock);\n \tif (S_ISREG(inode->i_mode))\n \t\tnfs_clear_verifier_file(inode);\n \telse if (S_ISDIR(inode->i_mode))\n \t\tnfs_clear_verifier_directory(inode);\n-\tspin_unlock(&inode->i_lock);\n }\n EXPORT_SYMBOL_GPL(nfs_clear_verifier_delegated);\n #endif /* IS_ENABLED(CONFIG_NFS_V4) */"
+    }
+  ]
+}

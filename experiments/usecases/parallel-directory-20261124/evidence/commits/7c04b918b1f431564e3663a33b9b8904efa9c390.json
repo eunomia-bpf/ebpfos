@@ -1,0 +1,101 @@
+{
+  "sha": "7c04b918b1f431564e3663a33b9b8904efa9c390",
+  "node_id": "C_kwDOADyTstoAKDdjMDRiOTE4YjFmNDMxNTY0ZTM2NjNhMzNiOWI4OTA0ZWZhOWMzOTA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-29T04:52:15Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:35Z"
+    },
+    "message": "NFS: use d_path.h utilities for constructing path string.\n\nnfs_path() could use dentry_path_raw(), but would then need to find the\nIS_ROOT() dentry to access d_fsdata.\n\nInstead, we can use the utilities from d_path.h to construct a path in\nthe exact manner of dentry_path_raw(), but with the few modifications\nneeded by nfs_path().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "ad83b427bde15a015279c915925b51f73168569b",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/ad83b427bde15a015279c915925b51f73168569b"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/7c04b918b1f431564e3663a33b9b8904efa9c390",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/7c04b918b1f431564e3663a33b9b8904efa9c390",
+  "html_url": "https://github.com/neilbrown/linux/commit/7c04b918b1f431564e3663a33b9b8904efa9c390",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/7c04b918b1f431564e3663a33b9b8904efa9c390/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "2e2c924cc180a2ef0c37c64f4159d6b994637123",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/2e2c924cc180a2ef0c37c64f4159d6b994637123",
+      "html_url": "https://github.com/neilbrown/linux/commit/2e2c924cc180a2ef0c37c64f4159d6b994637123"
+    }
+  ],
+  "stats": {
+    "total": 86,
+    "additions": 28,
+    "deletions": 58
+  },
+  "files": [
+    {
+      "sha": "e267325c84248db6eafbdba10b3ecaf3223b5d27",
+      "filename": "fs/nfs/namespace.c",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 58,
+      "changes": 86,
+      "blob_url": "https://github.com/neilbrown/linux/blob/7c04b918b1f431564e3663a33b9b8904efa9c390/fs%2Fnfs%2Fnamespace.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/7c04b918b1f431564e3663a33b9b8904efa9c390/fs%2Fnfs%2Fnamespace.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fnamespace.c?ref=7c04b918b1f431564e3663a33b9b8904efa9c390",
+      "patch": "@@ -18,6 +18,7 @@\n #include <linux/sunrpc/clnt.h>\n #include <linux/vfs.h>\n #include <linux/sunrpc/gss_api.h>\n+#include <linux/d_path.h>\n #include \"internal.h\"\n #include \"nfs.h\"\n \n@@ -52,54 +53,39 @@ int nfs_mountpoint_expiry_timeout = 500 * HZ;\n char *nfs_path(char **p, struct dentry *dentry_in, char *buffer,\n \t       ssize_t buflen_in, unsigned flags)\n {\n+\tDECLARE_PREPEND_BUFFER(b, buffer, buflen_in);\n \tchar *end;\n \tint namelen;\n-\tunsigned seq;\n \tconst char *base;\n \tstruct dentry *dentry;\n-\tssize_t buflen;\n-\n-rename_retry:\n-\tbuflen = buflen_in;\n-\tdentry = dentry_in;\n-\tend = buffer+buflen;\n-\t*--end = '\\0';\n-\tbuflen--;\n-\n-\tseq = read_seqbegin(&rename_lock);\n-\trcu_read_lock();\n-\twhile (1) {\n-\t\tspin_lock(&dentry->d_lock);\n-\t\tif (IS_ROOT(dentry))\n-\t\t\tbreak;\n-\t\tnamelen = dentry->d_name.len;\n-\t\tbuflen -= namelen + 1;\n-\t\tif (buflen < 0)\n-\t\t\tgoto Elong_unlock;\n-\t\tend -= namelen;\n-\t\tmemcpy(end, dentry->d_name.name, namelen);\n-\t\t*--end = '/';\n-\t\tspin_unlock(&dentry->d_lock);\n-\t\tdentry = dentry->d_parent;\n-\t}\n-\tif (read_seqretry(&rename_lock, seq)) {\n-\t\tspin_unlock(&dentry->d_lock);\n-\t\trcu_read_unlock();\n-\t\tgoto rename_retry;\n-\t}\n-\tif ((flags & NFS_PATH_CANONICAL) && *end != '/') {\n-\t\tif (--buflen < 0) {\n-\t\t\tspin_unlock(&dentry->d_lock);\n-\t\t\trcu_read_unlock();\n-\t\t\tgoto Elong;\n+\n+\t/* RCU needed to ensure the root dentry is safe */\n+\tguard(rcu)();\n+\n+\tdo {\n+\t\td_prepend_restart(&b, buffer + buflen_in, buflen_in);\n+\t\tdentry = dentry_in;\n+\t\td_prepend(&b, \"\", 1);\n+\n+\t\twhile (!IS_ROOT(dentry)) {\n+\t\t\tif (!d_prepend_name(&b, dentry))\n+\t\t\t\tbreak;\n+\t\t\tdentry = dentry->d_parent;\n \t\t}\n-\t\t*--end = '/';\n+\t} while (!d_prepend_done(&b));\n+\tend = d_extract_string(&b);\n+\tif (!IS_ERR(end))\n+\t\treturn end;\n+\tif ((flags & NFS_PATH_CANONICAL) && *end != '/') {\n+\t\td_prepend(&b, \"/\", 1);\n+\t\tend = d_extract_string(&b);\n \t}\n-\t*p = end;\n+\n+\t/* stablise ->d_fsdata */\n+\tguard(spinlock)(&dentry->d_lock);\n+\n \tbase = dentry->d_fsdata;\n \tif (!base) {\n-\t\tspin_unlock(&dentry->d_lock);\n-\t\trcu_read_unlock();\n \t\tWARN_ON(1);\n \t\treturn end;\n \t}\n@@ -109,24 +95,8 @@ char *nfs_path(char **p, struct dentry *dentry_in, char *buffer,\n \t\twhile (namelen > 0 && base[namelen - 1] == '/')\n \t\t\tnamelen--;\n \t}\n-\tbuflen -= namelen;\n-\tif (buflen < 0) {\n-\t\tspin_unlock(&dentry->d_lock);\n-\t\trcu_read_unlock();\n-\t\tgoto Elong;\n-\t}\n-\tend -= namelen;\n-\tmemcpy(end, base, namelen);\n-\tspin_unlock(&dentry->d_lock);\n-\trcu_read_unlock();\n-\treturn end;\n-Elong_unlock:\n-\tspin_unlock(&dentry->d_lock);\n-\trcu_read_unlock();\n-\tif (read_seqretry(&rename_lock, seq))\n-\t\tgoto rename_retry;\n-Elong:\n-\treturn ERR_PTR(-ENAMETOOLONG);\n+\td_prepend(&b, base, namelen);\n+\treturn d_extract_string(&b);\n }\n EXPORT_SYMBOL_GPL(nfs_path);\n "
+    }
+  ]
+}

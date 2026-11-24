@@ -1,0 +1,137 @@
+{
+  "sha": "436d76831ed35124457fda0fd77f55e363512791",
+  "node_id": "C_kwDOADyTstoAKDQzNmQ3NjgzMWVkMzUxMjQ0NTdmZGEwZmQ3N2Y1NWUzNjM1MTI3OTE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-01-24T05:40:33Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:20Z"
+    },
+    "message": "VFS: remove lookup_one() and lookup_noperm()\n\nThese are no longer used, so remove them.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "4a67d365a7dda115cca9679e3dd342b3eb23b870",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/4a67d365a7dda115cca9679e3dd342b3eb23b870"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/436d76831ed35124457fda0fd77f55e363512791",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/436d76831ed35124457fda0fd77f55e363512791",
+  "html_url": "https://github.com/neilbrown/linux/commit/436d76831ed35124457fda0fd77f55e363512791",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/436d76831ed35124457fda0fd77f55e363512791/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5379f73342a1659fdd5456de5b21f451d7fce995",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/5379f73342a1659fdd5456de5b21f451d7fce995",
+      "html_url": "https://github.com/neilbrown/linux/commit/5379f73342a1659fdd5456de5b21f451d7fce995"
+    }
+  ],
+  "stats": {
+    "total": 72,
+    "additions": 12,
+    "deletions": 60
+  },
+  "files": [
+    {
+      "sha": "2c0f1c32fd37cbc14e214105466072adacef2aa6",
+      "filename": "Documentation/filesystems/porting.rst",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/436d76831ed35124457fda0fd77f55e363512791/Documentation%2Ffilesystems%2Fporting.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/436d76831ed35124457fda0fd77f55e363512791/Documentation%2Ffilesystems%2Fporting.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fporting.rst?ref=436d76831ed35124457fda0fd77f55e363512791",
+      "patch": "@@ -1424,3 +1424,10 @@ d_add_ci() must now be passed the flags arguemnt that was given to ->lookup\n d_rehash() is gone. It should never be needed.  Only unhash a dentry if\n you really don't want it.\n \n+---\n+\n+**mandatory**\n+\n+lookup_one() and lookup_noperm() are no longer available.  Use\n+start_creating() or similar instead.\n+"
+    },
+    {
+      "sha": "04f4097312bd4279d5d5f52dfbfc12ee2760c860",
+      "filename": "fs/ecryptfs/inode.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/436d76831ed35124457fda0fd77f55e363512791/fs%2Fecryptfs%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/436d76831ed35124457fda0fd77f55e363512791/fs%2Fecryptfs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fecryptfs%2Finode.c?ref=436d76831ed35124457fda0fd77f55e363512791",
+      "patch": "@@ -413,7 +413,7 @@ static struct dentry *ecryptfs_lookup(struct inode *ecryptfs_dir_inode,\n \n \tlower_dentry = lookup_noperm_unlocked(&qname, lower_dir_dentry);\n \tif (IS_ERR(lower_dentry)) {\n-\t\tecryptfs_printk(KERN_DEBUG, \"%s: lookup_noperm() returned \"\n+\t\tecryptfs_printk(KERN_DEBUG, \"%s: lookup_noperm_unlocked() returned \"\n \t\t\t\t\"[%ld] on lower_dentry = [%s]\\n\", __func__,\n \t\t\t\tPTR_ERR(lower_dentry),\n \t\t\t\tqname.name);"
+    },
+    {
+      "sha": "ad64a705b9e224485b1c1c4a4010899745be4d00",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 57,
+      "changes": 61,
+      "blob_url": "https://github.com/neilbrown/linux/blob/436d76831ed35124457fda0fd77f55e363512791/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/436d76831ed35124457fda0fd77f55e363512791/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=436d76831ed35124457fda0fd77f55e363512791",
+      "patch": "@@ -3154,59 +3154,6 @@ struct dentry *try_lookup_noperm(struct qstr *name, struct dentry *base)\n }\n EXPORT_SYMBOL(try_lookup_noperm);\n \n-/**\n- * lookup_noperm - filesystem helper to lookup single pathname component\n- * @name:\tqstr storing pathname component to lookup\n- * @base:\tbase directory to lookup from\n- *\n- * Note that this routine is purely a helper for filesystem usage and should\n- * not be called by generic code.  It does no permission checking.\n- *\n- * The caller must hold base->i_rwsem.\n- */\n-struct dentry *lookup_noperm(struct qstr *name, struct dentry *base)\n-{\n-\tstruct dentry *dentry;\n-\tint err;\n-\n-\tWARN_ON_ONCE(!inode_is_locked(base->d_inode));\n-\n-\terr = lookup_noperm_common(name, base);\n-\tif (err)\n-\t\treturn ERR_PTR(err);\n-\n-\tdentry = lookup_dcache(name, base, 0);\n-\treturn dentry ? dentry : __lookup_slow(name, base, 0);\n-}\n-EXPORT_SYMBOL(lookup_noperm);\n-\n-/**\n- * lookup_one - lookup single pathname component\n- * @idmap:\tidmap of the mount the lookup is performed from\n- * @name:\tqstr holding pathname component to lookup\n- * @base:\tbase directory to lookup from\n- *\n- * This can be used for in-kernel filesystem clients such as file servers.\n- *\n- * The caller must hold base->i_rwsem.\n- */\n-struct dentry *lookup_one(struct mnt_idmap *idmap, struct qstr *name,\n-\t\t\t  struct dentry *base)\n-{\n-\tstruct dentry *dentry;\n-\tint err;\n-\n-\tWARN_ON_ONCE(!inode_is_locked(base->d_inode));\n-\n-\terr = lookup_one_common(idmap, name, base);\n-\tif (err)\n-\t\treturn ERR_PTR(err);\n-\n-\tdentry = lookup_dcache(name, base, 0);\n-\treturn dentry ? dentry : __lookup_slow(name, base, 0);\n-}\n-EXPORT_SYMBOL(lookup_one);\n-\n /**\n  * lookup_one_unlocked - lookup single pathname component\n  * @idmap:\tidmap of the mount the lookup is performed from\n@@ -3215,8 +3162,8 @@ EXPORT_SYMBOL(lookup_one);\n  *\n  * This can be used for in-kernel filesystem clients such as file servers.\n  *\n- * Unlike lookup_one, it should be called without the parent\n- * i_rwsem held, and will take the i_rwsem itself if necessary.\n+ * It should be called without the parent i_rwsem held, and will take\n+ * the i_rwsem itself if necessary.\n  *\n  * Returns: - A dentry, possibly negative, or\n  *\t    - same errors as try_lookup_noperm() or\n@@ -3328,8 +3275,8 @@ EXPORT_SYMBOL(lookup_one_positive_unlocked);\n  * Note that this routine is purely a helper for filesystem usage and should\n  * not be called by generic code. It does no permission checking.\n  *\n- * Unlike lookup_noperm(), it should be called without the parent\n- * i_rwsem held, and will take the i_rwsem itself if necessary.\n+ * This should be called without the parent i_rwsem held, and will take\n+ * the i_rwsem itself if necessary.\n  *\n  * Unlike try_lookup_noperm() it *does* revalidate the dentry if it already\n  * existed."
+    },
+    {
+      "sha": "6c5eef3a1979f8a0861846f0063a913474e6691e",
+      "filename": "include/linux/namei.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/436d76831ed35124457fda0fd77f55e363512791/include%2Flinux%2Fnamei.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/436d76831ed35124457fda0fd77f55e363512791/include%2Flinux%2Fnamei.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnamei.h?ref=436d76831ed35124457fda0fd77f55e363512791",
+      "patch": "@@ -68,10 +68,8 @@ int vfs_path_lookup(struct dentry *, struct vfsmount *, const char *,\n \t\t    unsigned int, struct path *);\n \n extern struct dentry *try_lookup_noperm(struct qstr *, struct dentry *);\n-extern struct dentry *lookup_noperm(struct qstr *, struct dentry *);\n extern struct dentry *lookup_noperm_unlocked(struct qstr *, struct dentry *);\n extern struct dentry *lookup_noperm_positive_unlocked(struct qstr *, struct dentry *);\n-struct dentry *lookup_one(struct mnt_idmap *, struct qstr *, struct dentry *);\n struct dentry *lookup_one_unlocked(struct mnt_idmap *idmap,\n \t\t\t\t   struct qstr *name, struct dentry *base);\n struct dentry *lookup_one_positive_unlocked(struct mnt_idmap *idmap,"
+    }
+  ]
+}

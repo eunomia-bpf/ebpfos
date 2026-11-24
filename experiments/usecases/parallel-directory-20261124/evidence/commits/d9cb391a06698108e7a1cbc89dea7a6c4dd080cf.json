@@ -1,0 +1,125 @@
+{
+  "sha": "d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+  "node_id": "C_kwDOADyTstoAKGQ5Y2IzOTFhMDY2OTgxMDhlN2ExY2JjODlkZWE3YTZjNGRkMDgwY2Y",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-08-09T00:43:15Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:25Z"
+    },
+    "message": "VFS: use new dentry locking for open/create/remove/rename\n\nThis patch updates start_dirop (used for create via start_creating and\nremove via start_removing), start_renaming (used for rename) and\nlookup_open/atomic_open (used for open), and related function.\n\nIn each case we now use dentry_lock in place of locking the parent, and\nthen check the dentry is still as expected.  The locking of the parent\nis preserved but happens later - it is no longer needed to ensure the\ndentry does not get moved, unhashed, or instantiated.  It is only needed\nbecause some filesystems might depend on it.\n\nAs we no longer depend on the parent inode lock to block renames, we\ndon't need to take that lock in __d_unalias().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "702c54ccb9ec240ebf13624b6307b01ff4b06a39",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/702c54ccb9ec240ebf13624b6307b01ff4b06a39"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+  "html_url": "https://github.com/neilbrown/linux/commit/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "1d9b163fe81b7df36c339bbc434345c07344d591",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/1d9b163fe81b7df36c339bbc434345c07344d591",
+      "html_url": "https://github.com/neilbrown/linux/commit/1d9b163fe81b7df36c339bbc434345c07344d591"
+    }
+  ],
+  "stats": {
+    "total": 231,
+    "additions": 133,
+    "deletions": 98
+  },
+  "files": [
+    {
+      "sha": "1c95f260ead18adf13939f7bfcb4cbd72eccbcd8",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 11,
+      "changes": 24,
+      "blob_url": "https://github.com/neilbrown/linux/blob/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+      "patch": "@@ -2882,6 +2882,10 @@ bool dentry_lock_two(struct dentry *d1, struct qstr *n1,\n \t * d2 could already be locked if in-lookup, so we lock it\n \t * first as it is never safe to call dentry_lock() while holding\n \t * a lock on another dentry in the same dir, due to S_DYING.\n+\t *\n+\t * On failure, neither dentries are locked, even if d2 was to\n+\t * start with.\n+\t * On success, both dentries are locked.\n \t */\n \tstruct dentry *p1 = d1->d_parent, *p2 = d2->d_parent;\n \n@@ -3247,11 +3251,13 @@ static void copy_name(struct dentry *dentry, struct dentry *target)\n  * @target: new dentry\n  * @exchange: exchange the two dentries\n  *\n- * Update the dcache to reflect the move of a file name. Negative dcache\n- * entries should not be moved in this way. Caller must hold s_rename_lock, the\n- * i_rwsem of the source and target directories (exclusively), and either\n- * DCACHE_RENAME_LOCK must be set on any dentry which will change ->d_parent,\n- * or it was confirmed NOT to be set since rename_lock was taken.\n+ * Update the dcache to reflect the move of a file name.  Negative\n+ * dcache entries must not be moved in this way.  Caller must hold\n+ * s_rename_lock, DCACHE_LOCK on the source and target directories, and either\n+ * - DCACHE_RENAME_LOCK must be set on any dentry which will change\n+ *   ->d_parent or\n+ * - it was confirmed NOT to be set since rename_lock was taken\n+ *   (as done in d_unalias).\n  *\n  * If @dentry and @target have the same parent, then neither is\n  * moved in the d_sib list.\n@@ -3483,15 +3489,14 @@ struct dentry *d_ancestor(struct dentry *p1, struct dentry *p2)\n /*\n  * This helper attempts to cope with remotely renamed directories\n  *\n- * It assumes that the caller is already holding\n- * dentry->d_parent->d_inode->i_rwsem, and s_rename_lock\n+ * It assumes that the caller is already holding DCACHE_LOCK on\n+ * dentry, and s_rename_lock\n  *\n  * Note: If ever the locking in rename_lookup() changes, then please\n  * remember to update this too...\n  */\n static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n {\n-\tstruct rw_semaphore *m2 = NULL;\n \tint ret = -ESTALE;\n \n \tif (dentry->d_flags & DCACHE_LOCKED) {\n@@ -3512,7 +3517,6 @@ static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n \n \tif (!inode_trylock_shared(alias->d_parent->d_inode))\n \t\tgoto out_err;\n-\tm2 = &alias->d_parent->d_inode->i_rwsem;\n out_unalias:\n \tif (alias->d_op && alias->d_op->d_unalias_trylock &&\n \t    !alias->d_op->d_unalias_trylock(alias))\n@@ -3522,8 +3526,6 @@ static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n \t\talias->d_op->d_unalias_unlock(alias);\n \tret = 0;\n out_err:\n-\tif (m2)\n-\t\tup_read(m2);\n out_unlock:\n \tif (dentry->d_flags & DCACHE_LOCKED) {\n \t\tif (ret)"
+    },
+    {
+      "sha": "da8d6182c0dff15e27330afeb9ddb0d04be49109",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 109,
+      "deletions": 87,
+      "changes": 196,
+      "blob_url": "https://github.com/neilbrown/linux/blob/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+      "patch": "@@ -3021,21 +3021,19 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n \t\tdentry = lookup_one_qstr(name, parent, lookup_flags);\n \t\tif (IS_ERR(dentry))\n \t\t\treturn dentry;\n-\t\tif (down_write_killable_nested(&dir->i_rwsem, I_MUTEX_PARENT) != 0) {\n-\t\t\t\tdentry_unlock(dentry);\n-\t\t\t\tdput(dentry);\n-\t\t\t\treturn ERR_PTR(-EINTR);\n-\t\t}\n-\t\tif ((lookup_flags & LOOKUP_EXCL) && dentry->d_inode)\n-\t\t\t/* became positive while we waited, try again */\n-\t\t\t;\n-\t\telse if (dentry_matches(dentry, parent, name, seq))\n-\t\t\treturn dentry;\n-\t\t/* Something happened while waiting for the lock, try again */\n-\t\tinode_unlock(dir);\n+\t\tif (dentry_lock(dentry, parent, name, seq, lookup_flags))\n+\t\t\tbreak;\n+\t\tdput(dentry);\n+\t\tif (fatal_signal_pending(current))\n+\t\t\treturn ERR_PTR(-EINTR);\n+\t}\n+\t/* We only need to lock the parent because the fs might expect it. */\n+\tif (down_write_killable_nested(&dir->i_rwsem, I_MUTEX_PARENT) != 0) {\n \t\tdentry_unlock(dentry);\n \t\tdput(dentry);\n+\t\treturn ERR_PTR(-EINTR);\n \t}\n+\treturn dentry;\n }\n \n /**\n@@ -3909,6 +3907,15 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \terr = PTR_ERR(d1);\n \tif (IS_ERR(d1))\n \t\tgoto out_err;\n+\tif (d_in_lookup(d1)) {\n+\t\t/* ->lookup is not allowed to punt on the source as\n+\t\t * that can result in deadlock if \"new\" identifies\n+\t\t * the same dentry\n+\t\t */\n+\t\tdentry_unlock(d1);\n+\t\terr = -EINVAL;\n+\t\tgoto out_dput_d1;\n+\t}\n \n \td2 = lookup_one_qstr(new_last, rd->new_parent,\n \t\t\t     lookup_flags | target_flags);\n@@ -3919,32 +3926,22 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \tancestor = ancestors_lock(d1, d2, rd->old_parent, rd->new_parent);\n \terr = PTR_ERR(ancestor);\n \tif (IS_ERR(ancestor)) {\n-\t\tif (err == -EAGAIN) {\n-\t\t\t/* parent changed */\n-\t\t\tdentry_unlock(d1); dput(d1);\n-\t\t\tdentry_unlock(d2); dput(d2);\n-\t\t\tgoto retry;\n-\t\t}\n \t\tif (err == -ENOTEMPTY && (rd->flags & RENAME_EXCHANGE))\n \t\t\terr = -EINVAL;\n+\t\tif (d_in_lookup(d2))\n+\t\t\tdentry_unlock(d2);\n \t\tgoto out_dput_d2;\n \t}\n \n+\terr = -EAGAIN;\n+\tif (!dentry_lock_two(d1, old_last, d2, new_last, seq, target_flags))\n+\t\tgoto out_unlock;\n+\n \t/*\n \t * Directories are neither the ancestor of the other, and neither\n \t * is involved in a concurrent rename, so locking is safe\n \t */\n \tlock_rename(rd->old_parent, rd->new_parent);\n-\tif (((target_flags & LOOKUP_EXCL) && d2->d_inode) ||\n-\t    (unlikely(!dentry_matches(d1, rd->old_parent, old_last, seq) ||\n-\t\t      !dentry_matches(d2, rd->new_parent, new_last, seq)))) {\n-\t\tunlock_rename(rd->old_parent, rd->new_parent);\n-\t\tancestor_unlock(rd->old_parent, rd->new_parent, ancestor,\n-\t\t\td1, d2);\n-\t\tdentry_unlock(d1); dput(d1);\n-\t\tdentry_unlock(d2); dput(d2);\n-\t\tgoto retry;\n-\t}\n \n \trd->old_dentry = d1;\n \trd->new_dentry = d2;\n@@ -3953,13 +3950,17 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \n \treturn 0;\n \n+out_unlock:\n+\tif (fatal_signal_pending(current))\n+\t\terr = -EINTR;\n+\tancestor_unlock(rd->old_parent, rd->new_parent, ancestor, d1, d2);\n out_dput_d2:\n-\tdentry_unlock(d2);\n \tdput(d2);\n out_dput_d1:\n-\tdentry_unlock(d1);\n \tdput(d1);\n out_err:\n+\tif (err == -EAGAIN)\n+\t\tgoto retry;\n \treturn err;\n }\n \n@@ -4032,48 +4033,32 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \t\tif (rd->old_parent && old_dentry->d_parent != rd->old_parent)\n \t\t\t/* retrying cannot help in this case */\n \t\t\terr = -EINVAL;\n-\t\tif (err == -EAGAIN) {\n-\t\t\t/* parent changed */\n-\t\t\tdentry_unlock(d2); dput(d2);\n-\t\t\tgoto retry;\n-\t\t}\n \t\tif (err == -ENOTEMPTY && (rd->flags & RENAME_EXCHANGE))\n \t\t\terr = -EINVAL;\n+\t\tif (d_in_lookup(d2))\n+\t\t\tdentry_unlock(d2);\n \t\tgoto out_dput_d2;\n \t}\n \n-\tlock_rename(old_dentry->d_parent, rd->new_parent);\n-\n-\tif (!dentry_matches(old_dentry, rd->old_parent, NULL, seq)) {\n-\t\terr = -EINVAL;\n+\terr = -EAGAIN;\n+\tif (dentry_lock_two(old_dentry, NULL, d2, new_last, seq, target_flags))\n \t\tgoto out_unlock;\n-\t}\n-\tif (((target_flags & LOOKUP_EXCL) && d2->d_inode) ||\n-\t    !dentry_matches(d2, rd->new_parent, new_last, seq)) {\n-\t\t/* d2 was moved/removed/instantiated before lock - repeat lookup */\n-\t\tunlock_rename(old_dentry->d_parent, rd->new_parent);\n-\t\t/*\n-\t\t * If d1 is still d_in_lookup() and rmdir_lock() sets\n-\t\t * S_DYING about now we can deadlock.  That should be\n-\t\t * impossible as none of the lookup flags might cause\n-\t\t * an fs to delay the lookup, but let's warn just in\n-\t\t * case.\n-\t\t */\n-\t\tWARN_ON_ONCE(d_in_lookup(d2));\n-\t\tdentry_unlock(d2); dput(d2);\n-\t\tgoto retry;\n-\t}\n+\n+\tlock_rename(old_dentry->d_parent, rd->new_parent);\n \n \trd->old_dentry = dget(old_dentry);\n \trd->new_dentry = d2;\n \trd->old_parent = dget(old_dentry->d_parent);\n \treturn 0;\n \n out_unlock:\n-\tunlock_rename(old_dentry->d_parent, rd->new_parent);\n+\tif (fatal_signal_pending(current))\n+\t\terr = -EINTR;\n+\tancestor_unlock(rd->old_parent, rd->new_parent, ancestor, old_dentry, d2);\n out_dput_d2:\n-\tdentry_unlock(d2);\n \tdput(d2);\n+\tif (err == -EAGAIN)\n+\t\tgoto retry;\n \treturn err;\n }\n \n@@ -4134,32 +4119,40 @@ start_renaming_two_dentries(struct renamedata *rd,\n \t\t\t    struct dentry *old_dentry, struct dentry *new_dentry)\n {\n \tstruct dentry *ancestor;\n+\tunsigned int seq;\n+\tstruct super_block *sb = old_dentry->d_sb;\n+\tunsigned int target_flags = 0;\n \tint err;\n \n+\tseq = raw_seqcount_begin(&sb->s_rename_lock.seqcount);\n \tancestor = ancestors_lock(old_dentry, new_dentry,\n \t\t\t\t  rd->old_parent, rd->new_parent);\n \tif (IS_ERR(ancestor))\n \t\treturn PTR_ERR(ancestor);\n-\tlock_rename(old_dentry->d_parent, new_dentry->d_parent);\n-\terr = -EINVAL;\n-\tif (d_unhashed(old_dentry))\n-\t\t/* old_dentry was removed */\n-\t\tgoto out_unlock;\n-\tif (d_unhashed(new_dentry))\n-\t\t/* new_dentry was removed */\n-\t\tgoto out_unlock;\n \n-\terr = -EEXIST;\n-\tif (d_is_positive(new_dentry) && (rd->flags & RENAME_NOREPLACE))\n+\tif (rd->flags & RENAME_NOREPLACE)\n+\t\ttarget_flags |= LOOKUP_EXCL;\n+\tif (!dentry_lock_two(old_dentry, NULL, new_dentry, NULL, seq,\n+\t\t\t     target_flags)) {\n+\t\tif (fatal_signal_pending(current))\n+\t\t\terr = -EINTR;\n+\t\telse\n+\t\t\terr = -EAGAIN;\n \t\tgoto out_unlock;\n+\t}\n+\n+\t/*\n+\t * Directories are neither the ancestor of the other, and neither\n+\t * is involved in a concurrent rename, so locking is safe\n+\t */\n+\tlock_rename(old_dentry->d_parent, new_dentry->d_parent);\n \n \trd->old_dentry = dget(old_dentry);\n \trd->new_dentry = dget(new_dentry);\n \trd->old_parent = dget(old_dentry->d_parent);\n \treturn 0;\n \n out_unlock:\n-\tunlock_rename(old_dentry->d_parent, new_dentry->d_parent);\n \tancestor_unlock(rd->old_parent, rd->new_parent, ancestor,\n \t\t\told_dentry, new_dentry);\n \treturn err;\n@@ -4411,6 +4404,8 @@ static int may_o_create(struct mnt_idmap *idmap,\n  *\n  * Returns: the opened or looked-up dentry, or ERR_PTR() on failure.  The\n  * reference to @dentry is consumed in either case.\n+ *\n+ * The dentry must be locked (DCACHE_LOCK) and it will be unlocked on return.\n  */\n static struct dentry *atomic_open(const struct path *path, struct dentry *dentry,\n \t\t\t\t  struct file *file,\n@@ -4423,22 +4418,37 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n \tfile->__f_path.dentry = DENTRY_NOT_SET;\n \tfile->__f_path.mnt = path->mnt;\n \n+\tif (!dentry_lock(dentry, NULL, NULL, 0, 0)) {\n+\t\t/*\n+\t\t * Interrupted, dentry become unhashed, maybe\n+\t\t * something was renamed over it.  Best to redo the lookup.\n+\t\t */\n+\t\tdput(dentry);\n+\t\treturn ERR_PTR(-EAGAIN);\n+\t}\n+\tif (dentry->d_inode) {\n+\t\terror = finish_no_open(file, NULL);\n+\t\tgoto out;\n+\t}\n+\tif (unlikely(IS_DEADDIR(dir_inode))) {\n+\t\terror = -ENOENT;\n+\t\tgoto out;\n+\t}\n+\n \tif (open_flag & O_CREAT)\n \t\terror = inode_lock_killable(dir_inode);\n \telse\n \t\terror = inode_lock_shared_killable(dir_inode);\n \tif (error)\n \t\tgoto out;\n \n-\tif (dentry->d_inode)\n-\t\terror = finish_no_open(file, NULL);\n-\telse if (unlikely(IS_DEADDIR(dir_inode)))\n-\t\terror = -ENOENT;\n-\telse\n-\t\terror = dir_inode->i_op->atomic_open(dir_inode, dentry, file,\n+\terror = dir_inode->i_op->atomic_open(dir_inode, dentry, file,\n \t\t\t\t\t\t     open_to_namei_flags(open_flag),\n \t\t\t\t\t\t     mode);\n-\tdentry_unlock(dentry);\n+\tif (open_flag & O_CREAT)\n+\t\tinode_unlock(dir_inode);\n+\telse\n+\t\tinode_unlock_shared(dir_inode);\n \n \tif (!error) {\n \t\tif (file->f_mode & FMODE_OPENED) {\n@@ -4454,6 +4464,9 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n \t\t\tstruct dentry *replaced = file->f_path.dentry;\n \n \t\t\tif (replaced) {\n+\t\t\t\t/* lock was transfered from original dentry\n+\t\t\t\t * to new.\n+\t\t\t\t */\n \t\t\t\tdput(dentry);\n \t\t\t\tdentry = replaced;\n \t\t\t}\n@@ -4467,13 +4480,10 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n \t\t\terror = -EIO;\n \t\t}\n \t}\n+out:\n+\tdentry_unlock(dentry);\n \tif (!error && (file->f_mode & FMODE_CREATED))\n \t\tfsnotify_create(dir_inode, dentry);\n-\tif (open_flag & O_CREAT)\n-\t\tinode_unlock(dir_inode);\n-\telse\n-\t\tinode_unlock_shared(dir_inode);\n-out:\n \tif (error) {\n \t\tif (unlikely(create_error) && error == -ENOENT) {\n \t\t\t/*\n@@ -4534,6 +4544,7 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t}\n \n \tfile->f_mode &= ~FMODE_CREATED;\n+again:\n \tdentry = d_lookup(dir, &nd->last);\n \tfor (;;) {\n \t\tif (!dentry) {\n@@ -4557,6 +4568,11 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t\t/* Cached positive dentry: will open in do_open(). */\n \t\tgoto out;\n \t}\n+\tif (fatal_signal_pending(current)){\n+\t\tdput(dentry);\n+\t\tdentry = ERR_PTR(-EINTR);\n+\t\tgoto out;\n+\t}\n \n \tif (open_flag & O_CREAT)\n \t\taudit_inode(nd->name, dir, AUDIT_INODE_PARENT);\n@@ -4590,6 +4606,8 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t\t\topen_flag |= O_DIRECTORY;\n \t\tdentry = atomic_open(&nd->path, dentry, file, open_flag, mode,\n \t\t\t\t     create_error);\n+\t\tif (dentry == ERR_PTR(-EAGAIN))\n+\t\t\tgoto again;\n \t\tgoto out;\n \t}\n \n@@ -4633,21 +4651,22 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \tif (error)\n \t\tgoto out_dput;\n \n-\terror = inode_lock_killable(dir_inode);\n-\t\tif (error)\n-\t\t\tgoto out_dput;\n+\tif (!dentry_lock(dentry, NULL, NULL, 0, LOOKUP_EXCL)) {\n+\t\t\t/* interrupted, or became unhashed or positive: try again */\n+\t\t\tdput(dentry);\n+\t\t\tgoto again;\n+\t\t}\n \n-\t\tif (!dentry->d_inode && !unlikely(IS_DEADDIR(dir_inode))) {\n+\t\tinode_lock(dir_inode);\n \t\t\tfile->f_mode |= FMODE_CREATED;\n \tif (!dir_inode->i_op->create) {\n \t\terror = -EACCES;\n-\t\tgoto out_dput;\n+\t\tgoto out_unlock;\n \t}\n \n \terror = dir_inode->i_op->create(idmap, dir_inode, dentry, mode);\n-\t} else if (!dentry->d_inode)\n-\t\t\terror = -ENOENT;\n \t\tinode_unlock(dir_inode);\n+\t\tdentry_unlock(dentry);\n \t\tif (error)\n \t\tgoto out_dput;\n out:\n@@ -4671,6 +4690,9 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \n \treturn dentry;\n \n+out_unlock:\n+\tinode_unlock(dir_inode);\n+\tdentry_unlock(dentry);\n out_dput:\n \tdput(dentry);\n \tdentry = ERR_PTR(error);"
+    },
+    {
+      "sha": "b09e47d79f7e5b3dfebcae1ffdb82b936805736f",
+      "filename": "fs/open.c",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "blob_url": "https://github.com/neilbrown/linux/blob/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf/fs%2Fopen.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf/fs%2Fopen.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fopen.c?ref=d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+      "patch": "@@ -1047,6 +1047,12 @@ static int do_dentry_open(struct file *f,\n  * the return value of d_splice_alias(), then the caller needs to perform dput()\n  * on it after finish_open().\n  *\n+ * If called from atomic_open and a dentry is passed which is different to\n+ * the orignal dentry, and if that original was locked (DCACHE_LOCKED), then\n+ * it must have been unlocked and this new dentry locked instead.\n+ * Using d_splice_alias() provides this guarantee.\n+ * (When called from tmpfile, the original dentry is not locked).\n+ *\n  * Returns zero on success or -errno if the open failed.\n  */\n int finish_open(struct file *file, struct dentry *dentry,\n@@ -1072,6 +1078,11 @@ EXPORT_SYMBOL(finish_open);\n  *\n  * Returns 0 or -E..., which must be the return value of ->atomic_open() after\n  * having called this function.\n+ *\n+ * If called from atomic_open and a dentry is passed which is different to\n+ * the orignal dentry, and if that original was locked (DCACHE_LOCKED), then\n+ * it must have been unlocked and this new dentry locked instead.\n+ * Using d_splice_alias() provides this guarantee.\n  */\n int finish_no_open(struct file *file, struct dentry *dentry)\n {"
+    }
+  ]
+}

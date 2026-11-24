@@ -1,0 +1,101 @@
+{
+  "sha": "1f88e64e47b58cad3b679ea200849094373dfba2",
+  "node_id": "C_kwDOADyTstoAKDFmODhlNjRlNDdiNThjYWQzYjY3OWVhMjAwODQ5MDk0MzczZGZiYTI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-01T07:37:55Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:26Z"
+    },
+    "message": "VFS: reimplement path_has_submounts()\n\nRather than scanning all descendant to see if any have mounts, scan all\nmounts to see if any are descendants.\n\nThis avoids the (unlikely) risk of extreme numbers of negative dentries\ncausing a soft lockup.\n\nAs this is only used on autofs which can realistically have thousands of\nmountpoints, the actually time taken will sometimes be longer.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "3d3eb04578e69df35c1cab2046862ef41edd4d01",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/3d3eb04578e69df35c1cab2046862ef41edd4d01"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/1f88e64e47b58cad3b679ea200849094373dfba2",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/1f88e64e47b58cad3b679ea200849094373dfba2",
+  "html_url": "https://github.com/neilbrown/linux/commit/1f88e64e47b58cad3b679ea200849094373dfba2",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/1f88e64e47b58cad3b679ea200849094373dfba2/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687",
+      "html_url": "https://github.com/neilbrown/linux/commit/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687"
+    }
+  ],
+  "stats": {
+    "total": 29,
+    "additions": 6,
+    "deletions": 23
+  },
+  "files": [
+    {
+      "sha": "a9fb7ffdaa9ac836348a90e870ee13ccd7355984",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 23,
+      "changes": 29,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1f88e64e47b58cad3b679ea200849094373dfba2/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1f88e64e47b58cad3b679ea200849094373dfba2/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=1f88e64e47b58cad3b679ea200849094373dfba2",
+      "patch": "@@ -1440,6 +1440,7 @@ enum d_walk_ret {\n  *\n  * The @enter() callbacks are called with d_lock held.\n  */\n+__maybe_unused\n static void d_walk(struct dentry *parent, void *data,\n \t\t   enum d_walk_ret (*enter)(void *, struct dentry *))\n {\n@@ -1540,26 +1541,6 @@ static void d_walk(struct dentry *parent, void *data,\n \tgoto again;\n }\n \n-struct check_mount {\n-\tstruct vfsmount *mnt;\n-\tunsigned int mounted;\n-};\n-\n-/* locks: mount_locked_reader && dentry->d_lock */\n-static enum d_walk_ret path_check_mount(void *data, struct dentry *dentry)\n-{\n-\tstruct check_mount *info = data;\n-\tstruct path path = { .mnt = info->mnt, .dentry = dentry };\n-\n-\tif (likely(!d_mountpoint(dentry)))\n-\t\treturn D_WALK_CONTINUE;\n-\tif (__path_is_mountpoint(&path)) {\n-\t\tinfo->mounted = 1;\n-\t\treturn D_WALK_QUIT;\n-\t}\n-\treturn D_WALK_CONTINUE;\n-}\n-\n /**\n  * path_has_submounts - check for mounts over a dentry in the\n  *                      current namespace.\n@@ -1570,12 +1551,14 @@ static enum d_walk_ret path_check_mount(void *data, struct dentry *dentry)\n  */\n int path_has_submounts(const struct path *parent)\n {\n-\tstruct check_mount data = { .mnt = parent->mnt, .mounted = 0 };\n+\tstruct mount *m;\n \n \tguard(mount_locked_reader)();\n-\td_walk(parent->dentry, &data, path_check_mount);\n+\tlist_for_each_entry(m, &real_mount(parent->mnt)->mnt_mounts, mnt_child)\n+\t\tif (is_subdir(m->mnt_mountpoint, parent->dentry))\n+\t\t\treturn 1;\n \n-\treturn data.mounted;\n+\treturn 0;\n }\n EXPORT_SYMBOL(path_has_submounts);\n "
+    }
+  ]
+}

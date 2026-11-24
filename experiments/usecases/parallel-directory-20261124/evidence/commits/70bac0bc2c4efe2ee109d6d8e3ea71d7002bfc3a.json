@@ -1,0 +1,125 @@
+{
+  "sha": "70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a",
+  "node_id": "C_kwDOADyTstoAKDcwYmFjMGJjMmM0ZWZlMmVlMTA5ZDZkOGUzZWE3MWQ3MDAyYmZjM2E",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-02T21:12:41Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "smb/client: use d_time to store a timestamp in dentry, not d_fsdata\n\nsmb/client uses d_fsdata is exactly the way that d_time is intended to\nbe used.  It previous used d_time but this was changed in\n  Commit: a00be0e31f8d (\"cifs: don't use ->d_time\")\nThe goal was to eventually discard d_time but as this never happened,\nit seems safe to switch back\n\nThis patch effectively reverts that patch (though it doesn't remove the\nhelpers) so that d_fsdata can be used for something more generic.\n\nAs ->d_time is NOT initialised by d_alloc() (unlike ->d_fsdata), it is\nimportant to initialise it in atomic_open (all dentries go through\neither ->lookup or ->atomic_open before being hashed, and both of these\nnow initialise ->d_time). Also cifs_prime_dcache() must initilise\nd_time when it allocates a new dentry.\n\nCc: Miklos Szeredi <miklos@szeredi.hu>\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "493a16b577164329f8b5d4643719d7803edad5a0",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/493a16b577164329f8b5d4643719d7803edad5a0"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a",
+  "html_url": "https://github.com/neilbrown/linux/commit/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "76378c6c49774b38cc7d072e06f8c04df411dda1",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/76378c6c49774b38cc7d072e06f8c04df411dda1",
+      "html_url": "https://github.com/neilbrown/linux/commit/76378c6c49774b38cc7d072e06f8c04df411dda1"
+    }
+  ],
+  "stats": {
+    "total": 6,
+    "additions": 4,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "eb513e80adbb31014cef69cc472c43a2076b0bf5",
+      "filename": "fs/smb/client/cifsfs.h",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a/fs%2Fsmb%2Fclient%2Fcifsfs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a/fs%2Fsmb%2Fclient%2Fcifsfs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Fcifsfs.h?ref=70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a",
+      "patch": "@@ -34,12 +34,12 @@ cifs_uniqueid_to_ino_t(u64 fileid)\n \n static inline void cifs_set_time(struct dentry *dentry, unsigned long time)\n {\n-\tdentry->d_fsdata = (void *) time;\n+\tdentry->d_time = time;\n }\n \n static inline unsigned long cifs_get_time(struct dentry *dentry)\n {\n-\treturn (unsigned long) dentry->d_fsdata;\n+\treturn dentry->d_time;\n }\n \n extern struct file_system_type cifs_fs_type, smb3_fs_type;"
+    },
+    {
+      "sha": "4f3ff587946b92e63c72256c8052078011336c57",
+      "filename": "fs/smb/client/dir.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a/fs%2Fsmb%2Fclient%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a/fs%2Fsmb%2Fclient%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Fdir.c?ref=70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a",
+      "patch": "@@ -594,6 +594,7 @@ int cifs_atomic_open(struct inode *dir, struct dentry *direntry,\n \t} else {\n \t\td_instantiate(direntry, inode);\n \t}\n+\tcifs_set_time(direntry, jiffies);\n \n \tif ((oflags & (O_CREAT | O_EXCL)) == (O_CREAT | O_EXCL))\n \t\tfile->f_mode |= FMODE_CREATED;"
+    },
+    {
+      "sha": "9f6a925b5192230e45ead301a01d57ba8d29664c",
+      "filename": "fs/smb/client/readdir.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a/fs%2Fsmb%2Fclient%2Freaddir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a/fs%2Fsmb%2Fclient%2Freaddir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Freaddir.c?ref=70bac0bc2c4efe2ee109d6d8e3ea71d7002bfc3a",
+      "patch": "@@ -160,6 +160,7 @@ cifs_prime_dcache(struct dentry *parent, struct qstr *name,\n \t\tdput(dentry);\n \t\tgoto retry;\n \t} else {\n+\t\tcifs_set_time(dentry, jiffies);\n \t\tinode = cifs_iget(sb, fattr);\n \t\tif (!inode)\n \t\t\tinode = ERR_PTR(-ENOMEM);"
+    }
+  ]
+}

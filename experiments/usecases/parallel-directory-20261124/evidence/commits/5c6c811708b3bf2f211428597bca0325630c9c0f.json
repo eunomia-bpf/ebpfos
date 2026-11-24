@@ -1,0 +1,305 @@
+{
+  "sha": "5c6c811708b3bf2f211428597bca0325630c9c0f",
+  "node_id": "C_kwDOADyTstoAKDVjNmM4MTE3MDhiM2JmMmYyMTE0Mjg1OTdiY2EwMzI1NjMwYzljMGY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-04-09T00:56:32Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:22Z"
+    },
+    "message": "VFS: Introduce S_DYING which warns that S_DEAD might follow.\n\nOnce we support directory operations (e.g. create) without requiring the\nparent to be locked, the current practice locking a directory while\nprocessing rmdir() or similar will not be sufficient to wait for\noperations to complete and to block further operations.\n\nThis patch introduced a new inode flag S_DYING.  It indicates that\na rmdir or similar is being processed and new directory operations must\nnot commence in the directory.  They should not abort either as the\nrmdir might fail - instead they should block.  They can do this by\nwaiting for S_DYING to be cleared (wait_var_event()).\n\nA new interface rmdir_lock() locks the inode and sets this flag.  It\nwaits for any d_in_lookup() children to complete and will be extended to\nalso wait for any locked dentries in the directory, once dentry locking\nis supported.\n\nIt should be called before attempting to delete the directory or set\nS_DEAD.  Matching rmdir_unlock() clears the flag and unlocks the inode.\nd_wait_lookup() is no longer static (though it isn't EXPORTed) so that\nit is available for use in rmdir_lock().\n\nd_alloc_parallel() is changed to block while this flag is set and to\nfail if the parent IS_DEADDIR().  So callers of d_alloc_parallel() no\nlonger need to test IS_DEADDIR().\n\nrmdir_lock() walks the child/sibling list from the target directory and\nso can find dentries that are currently in d_alloc_parallel() and are\nin-lookup but not yet hashed in in_lookup_hashtable.  It does not need\nto wait for these as d_alloc_parallel() will not complete while S_DYING\nis set.  To allow rmdir_lock() to detect dentries in that state we\ninitialise ->d_in_lookup_hash early.  A memory barrier between the\nsetting of ->d_in_lookup_hash and testing S_DYING in d_alloc_parallel()\nensures that if it runs before S_DYING is set, then rmdir_lock() will\ncertainly see that this dentry is hashed, and will wait for it.\n\nNote that while we lock the directory inode to set S_DYING we don't keep\nit locked while waiting for d_in_lookup() dentries to be unlocked, as\nthe owner of the dentry might itself need to lock the directory.  We\nlock it again once all children are unlocked.\n\nThis new interlock between in-lookup dentries and rmdir means that nfs\nand afs no longer need ->rmdir_sem.\n\n__d_wake_in_lookup_waiters() is moved earlier so that it can called by\n__d_alloc_parralel() to wake up rmdir_lock() if it is already waiting\nwhen S_DYING is seen to be set.\n\nd_wait_lookup() now needs a subclass as there are two locking contexts\nfor waiting on an in-lookup dentry\n1/ while d_alloc_parallel() waits for an existing dentry to be unlocked.\n   After this, an i_rwsem can be taken\n2/ while rmdir_lock() waits for a child dentry to no longer be\n   in-lookup.  This is done while the parent directory is locked\n   with i_rwsem.  In both cases the i_rwsem is I_MUTEX_PARENT.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "ddbc7e8d7c4e29231f22d9ebeca76a2e543c1bc6",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/ddbc7e8d7c4e29231f22d9ebeca76a2e543c1bc6"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5c6c811708b3bf2f211428597bca0325630c9c0f",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/5c6c811708b3bf2f211428597bca0325630c9c0f",
+  "html_url": "https://github.com/neilbrown/linux/commit/5c6c811708b3bf2f211428597bca0325630c9c0f",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5c6c811708b3bf2f211428597bca0325630c9c0f/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/95651e6d66c13f7b06ab65a285cc4f53c1a777c8",
+      "html_url": "https://github.com/neilbrown/linux/commit/95651e6d66c13f7b06ab65a285cc4f53c1a777c8"
+    }
+  ],
+  "stats": {
+    "total": 264,
+    "additions": 188,
+    "deletions": 76
+  },
+  "files": [
+    {
+      "sha": "f05c030bb300b8be0deef76e4a269c838692cf8c",
+      "filename": "Documentation/filesystems/porting.rst",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/Documentation%2Ffilesystems%2Fporting.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/Documentation%2Ffilesystems%2Fporting.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fporting.rst?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -1452,3 +1452,13 @@ positive or negative as the lookup may not have been performed yet.\n \n inode_operations.lookup() is now only ever called with a d_in_lookup()\n dentry.\n+\n+---\n+\n+**mandatory**\n+\n+Code that might set %S_DEAD must use rmdir_lock() on the dentry rather\n+than inode_lock() on the inode.  This both locks the inode and waits for\n+any child dentrys which are locked, to be unlocked.  rmdir_unlock() is\n+then called after %S_DEAD has been set, or after it has been decided not\n+to set it."
+    },
+    {
+      "sha": "fd02da0cbcb0acc4576741c19fdaf6b9b1e5ecda",
+      "filename": "fs/afs/dir.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 11,
+      "changes": 11,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -1418,20 +1418,12 @@ static void afs_rmdir_edit_dir(struct afs_operation *op)\n \tfscache_end_operation(&cres);\n }\n \n-static void afs_rmdir_put(struct afs_operation *op)\n-{\n-\t_enter(\"op=%08x\", op->debug_id);\n-\tif (op->file[1].vnode)\n-\t\tup_write(&op->file[1].vnode->rmdir_lock);\n-}\n-\n static const struct afs_operation_ops afs_rmdir_operation = {\n \t.issue_afs_rpc\t= afs_fs_remove_dir,\n \t.issue_yfs_rpc\t= yfs_fs_remove_dir,\n \t.success\t= afs_rmdir_success,\n \t.aborted\t= afs_check_for_remote_deletion,\n \t.edit_dir\t= afs_rmdir_edit_dir,\n-\t.put\t\t= afs_rmdir_put,\n };\n \n /*\n@@ -1469,9 +1461,6 @@ static int afs_rmdir(struct inode *dir, struct dentry *dentry)\n \t}\n \n \tif (vnode) {\n-\t\tret = down_write_killable(&vnode->rmdir_lock);\n-\t\tif (ret < 0)\n-\t\t\tgoto error;\n \t\top->file[1].vnode = vnode;\n \t}\n "
+    },
+    {
+      "sha": "247d7a31c70d519a8fcda42bc8e2b24bde63c7d0",
+      "filename": "fs/afs/dir_silly.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 7,
+      "changes": 13,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Fdir_silly.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Fdir_silly.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir_silly.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -269,13 +269,14 @@ int afs_silly_iput(struct dentry *dentry, struct inode *inode)\n \n \t_enter(\"%p{%pd},%llx\", dentry, dentry, vnode->fid.vnode);\n \n-\tdown_read(&dvnode->rmdir_lock);\n-\n+\t/*\n+\t * This will fail if directory has already been removed,\n+\t * and if it succeeds, then rmdir will be blocked until\n+\t * d_lookup_done() is called on this alias.\n+\t */\n \talias = d_alloc_parallel(dentry->d_parent, &dentry->d_name);\n-\tif (IS_ERR(alias)) {\n-\t\tup_read(&dvnode->rmdir_lock);\n+\tif (IS_ERR(alias))\n \t\treturn 0;\n-\t}\n \n \tif (!d_in_lookup(alias)) {\n \t\t/* We raced with lookup...  See if we need to transfer the\n@@ -289,7 +290,6 @@ int afs_silly_iput(struct dentry *dentry, struct inode *inode)\n \t\t\tret = 1;\n \t\t}\n \t\tspin_unlock(&alias->d_lock);\n-\t\tup_read(&dvnode->rmdir_lock);\n \t\tdput(alias);\n \t\treturn ret;\n \t}\n@@ -306,7 +306,6 @@ int afs_silly_iput(struct dentry *dentry, struct inode *inode)\n \tspin_unlock(&vnode->lock);\n \n \tafs_do_silly_unlink(dvnode, vnode, dentry, dvnode->silly_key);\n-\tup_read(&dvnode->rmdir_lock);\n \td_lookup_done(alias);\n \tdput(alias);\n \treturn 1;"
+    },
+    {
+      "sha": "b5b465f4904ce16f26e02a58de3a45e6129c7259",
+      "filename": "fs/afs/internal.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Finternal.h?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -693,7 +693,6 @@ struct afs_vnode {\n \tstruct afs_permits __rcu *permit_cache;\t/* cache of permits so far obtained */\n \tstruct list_head\tio_lock_waiters; /* Threads waiting for the I/O lock */\n \tstruct rw_semaphore\tvalidate_lock;\t/* lock for validating this vnode */\n-\tstruct rw_semaphore\trmdir_lock;\t/* Lock for rmdir vs sillyrename */\n \tstruct key\t\t*silly_key;\t/* Silly rename key */\n \tspinlock_t\t\twb_lock;\t/* lock for wb_keys */\n \tspinlock_t\t\tlock;\t\t/* waitqueue/flags lock */"
+    },
+    {
+      "sha": "1e0eb6cdd5124ab960c435524da0ca612f3b6644",
+      "filename": "fs/afs/super.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Fsuper.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fafs%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fsuper.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -691,7 +691,6 @@ static struct inode *afs_alloc_inode(struct super_block *sb)\n \tvnode->flags\t\t= 1 << AFS_VNODE_UNSET;\n \tvnode->lock_state\t= AFS_VNODE_LOCK_NONE;\n \n-\tinit_rwsem(&vnode->rmdir_lock);\n \tINIT_WORK(&vnode->cb_work, afs_invalidate_mmap_work);\n \tINIT_DELAYED_WORK(&vnode->lock_work, afs_lock_work);\n "
+    },
+    {
+      "sha": "4ba1032b4fb3e9be1ffeb406f7f63e4cc90ec105",
+      "filename": "fs/btrfs/ioctl.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fbtrfs%2Fioctl.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fbtrfs%2Fioctl.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fbtrfs%2Fioctl.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -2409,9 +2409,9 @@ static noinline int btrfs_ioctl_snap_destroy(struct file *file,\n \t\tgoto out_end_removing;\n \t}\n \n-\tbtrfs_inode_lock(BTRFS_I(inode), 0);\n+\trmdir_lock(parent, I_MUTEX_NORMAL);\n \tret = btrfs_delete_subvolume(BTRFS_I(dir), dentry);\n-\tbtrfs_inode_unlock(BTRFS_I(inode), 0);\n+\trmdir_unlock(parent);\n \tif (!ret)\n \t\td_delete_notify(dir, dentry);\n "
+    },
+    {
+      "sha": "e634cb292bd8b4a862b31dee5767304210e009e9",
+      "filename": "fs/configfs/dir.c",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 12,
+      "changes": 24,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fconfigfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fconfigfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fconfigfs%2Fdir.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -11,6 +11,7 @@\n #undef DEBUG\n \n #include <linux/fs.h>\n+#include <linux/namei.h>\n #include <linux/fsnotify.h>\n #include <linux/mount.h>\n #include <linux/module.h>\n@@ -677,13 +678,11 @@ static void detach_groups(struct dentry *dentry)\n \t\tchild = dget(sd->s_dentry);\n \t\tspin_unlock(&configfs_dirent_lock);\n \n-\t\tinode_lock(d_inode(child));\n-\n+\t\trmdir_lock(child, I_MUTEX_NORMAL);\n \t\tconfigfs_detach_group(child);\n \t\td_inode(child)->i_flags |= S_DEAD;\n \t\tdont_mount(child);\n-\n-\t\tinode_unlock(d_inode(child));\n+\t\trmdir_unlock(child);\n \n \t\td_delete(child);\n \t\tdput(child);\n@@ -867,11 +866,11 @@ static int configfs_attach_item(struct config_item *item,\n \t\t\t * the VFS may already have hit and used them. Thus,\n \t\t\t * we must lock them as rmdir() would.\n \t\t\t */\n-\t\t\tinode_lock(d_inode(dentry));\n+\t\t\trmdir_lock(dentry, I_MUTEX_NORMAL);\n \t\t\tconfigfs_detach_item(dentry);\n \t\t\td_inode(dentry)->i_flags |= S_DEAD;\n \t\t\tdont_mount(dentry);\n-\t\t\tinode_unlock(d_inode(dentry));\n+\t\t\trmdir_unlock(dentry);\n \t\t\td_delete(dentry);\n \t\t}\n \t}\n@@ -907,7 +906,7 @@ static int configfs_attach_group(struct config_item *item,\n \t\t * We must also lock the inode to remove it safely in case of\n \t\t * error, as rmdir() would.\n \t\t */\n-\t\tinode_lock_nested(d_inode(dentry), I_MUTEX_CHILD);\n+\t\trmdir_lock(dentry, I_MUTEX_CHILD);\n \t\tconfigfs_adjust_dir_dirent_depth_before_populate(sd);\n \t\tret = populate_groups(to_config_group(item), frag);\n \t\tif (ret) {\n@@ -916,7 +915,7 @@ static int configfs_attach_group(struct config_item *item,\n \t\t\tdont_mount(dentry);\n \t\t}\n \t\tconfigfs_adjust_dir_dirent_depth_after_populate(sd);\n-\t\tinode_unlock(d_inode(dentry));\n+\t\trmdir_unlock(dentry);\n \t\tif (ret)\n \t\t\td_delete(dentry);\n \t}\n@@ -1804,7 +1803,8 @@ void configfs_unregister_group(struct config_group *group)\n \tfrag->frag_dead = true;\n \tup_write(&frag->frag_sem);\n \n-\tinode_lock_nested(d_inode(parent), I_MUTEX_PARENT);\n+\trmdir_lock(dentry, I_MUTEX_PARENT);\n+\n \tspin_lock(&configfs_dirent_lock);\n \tconfigfs_detach_prep(sd, NULL);\n \tspin_unlock(&configfs_dirent_lock);\n@@ -1814,7 +1814,7 @@ void configfs_unregister_group(struct config_group *group)\n \tdont_mount(dentry);\n \td_drop(dentry);\n \tfsnotify_rmdir(d_inode(parent), dentry);\n-\tinode_unlock(d_inode(parent));\n+\trmdir_unlock(dentry);\n \n \tdput(dentry);\n \n@@ -1947,7 +1947,7 @@ void configfs_unregister_subsystem(struct configfs_subsystem *subsys)\n \n \tinode_lock_nested(d_inode(root),\n \t\t\t  I_MUTEX_PARENT);\n-\tinode_lock_nested(d_inode(dentry), I_MUTEX_CHILD);\n+\trmdir_lock(dentry, I_MUTEX_CHILD);\n \tmutex_lock(&configfs_symlink_mutex);\n \tspin_lock(&configfs_dirent_lock);\n \tif (configfs_detach_prep(sd, NULL)) {\n@@ -1958,7 +1958,7 @@ void configfs_unregister_subsystem(struct configfs_subsystem *subsys)\n \tconfigfs_detach_group(dentry);\n \td_inode(dentry)->i_flags |= S_DEAD;\n \tdont_mount(dentry);\n-\tinode_unlock(d_inode(dentry));\n+\trmdir_unlock(dentry);\n \n \td_drop(dentry);\n \tfsnotify_rmdir(d_inode(root), dentry);"
+    },
+    {
+      "sha": "76b6e974bda3b85cd341994cb792e8e1f59a984e",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 37,
+      "deletions": 11,
+      "changes": 48,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -2670,15 +2670,16 @@ static inline void end_dir_add(struct inode *dir, unsigned int n)\n \tpreempt_enable_nested();\n }\n \n-static void d_wait_lookup(struct dentry *dentry)\n+void d_wait_lookup(struct dentry *dentry, unsigned int subclass)\n {\n \tif (likely(d_in_lookup(dentry))) {\n \t\t/*\n \t\t * Tell lockdep we will wait for the lookup lock, after\n \t\t * dropping ->d_lock, but won't actually take it.\n \t\t */\n \t\tspin_release(&dentry->d_lock.dep_map, _THIS_IP_);\n-\t\tlock_map_acquire(&dentry->lookup_map);\n+\t\tlock_acquire_exclusive(&dentry->lookup_map, subclass,\n+\t\t\t\t       0, NULL, _THIS_IP_);\n \t\tlock_map_release(&dentry->lookup_map);\n \t\tspin_acquire(&dentry->d_lock.dep_map, 0, 1, _THIS_IP_);\n \n@@ -2689,6 +2690,14 @@ static void d_wait_lookup(struct dentry *dentry)\n \t}\n }\n \n+static inline void __d_wake_in_lookup_waiters(struct dentry *dentry)\n+{\n+\tif (dentry->d_flags & DCACHE_LOOKUP_WAITERS) {\n+\t\twake_up_var_locked(&dentry->d_flags, &dentry->d_lock);\n+\t\tdentry->d_flags &= ~DCACHE_LOOKUP_WAITERS;\n+\t}\n+}\n+\n bool dentry_matches(struct dentry *dentry,\n \t\t    struct dentry *base, const struct qstr *last,\n \t\t    unsigned int seq)\n@@ -2743,6 +2752,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t\treturn ERR_PTR(-ENOMEM);\n \n \tnew->d_flags |= DCACHE_PAR_LOOKUP;\n+\tINIT_HLIST_BL_NODE(&new->d_in_lookup_hash);\n \tspin_lock(&parent->d_lock);\n \tnew->d_parent = parent;\n \tif (hlist_empty(&parent->d_children))\n@@ -2753,6 +2763,10 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \tspin_unlock(&parent->d_lock);\n \n retry:\n+\tif (parent->d_inode->i_flags & S_DEAD) {\n+\t\tdput(new);\n+\t\treturn ERR_PTR(-ENOENT);\n+\t}\n \tseq = smp_load_acquire(&parent->d_inode->i_dir_seq);\n \tr_seq = read_seqbegin(&parent->d_sb->s_rename_lock);\n \trcu_read_lock();\n@@ -2819,7 +2833,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t\t * pin it and wait for them to finish\n \t\t */\n \t\tdget_dlock(dentry);\n-\t\td_wait_lookup(dentry);\n+\t\td_wait_lookup(dentry, 0);\n \t\t/*\n \t\t * it's not in-lookup anymore; in principle we should repeat\n \t\t * everything from dcache lookup, but it's likely to be what\n@@ -2840,6 +2854,26 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t\treturn dentry;\n \t}\n \thlist_bl_add_head(&new->d_in_lookup_hash, b);\n+\t/*\n+\t * memory barrier ensures rmdir_lock() will see that we\n+\t * are hashed if we see S_DYING\n+\t */\n+\tsmp_mb();\n+\tif (parent->d_inode->i_flags & (S_DYING | S_DEAD)) {\n+\t\tstruct inode *dir = parent->d_inode;\n+\n+\t\t__hlist_bl_del(&new->d_in_lookup_hash);\n+\t\tINIT_HLIST_BL_NODE(&new->d_in_lookup_hash);\n+\t\thlist_bl_unlock(b);\n+\t\t/* rmdir_lock() might be waiting already ! */\n+\t\tif (new->d_flags & DCACHE_LOOKUP_WAITERS) {\n+\t\t\tspin_lock(&new->d_lock);\n+\t\t\t__d_wake_in_lookup_waiters(new);\n+\t\t\tspin_unlock(&new->d_lock);\n+\t\t}\n+\t\twait_var_event(&dir->i_flags, !(dir->i_flags & S_DYING));\n+\t\tgoto retry;\n+\t}\n \thlist_bl_unlock(b);\n \tlock_map_acquire_try(&new->lookup_map);\n \treturn new;\n@@ -2946,14 +2980,6 @@ static void __d_lookup_unhash(struct dentry *dentry)\n \tdentry->waiters = NULL;\n }\n \n-static inline void __d_wake_in_lookup_waiters(struct dentry *dentry)\n-{\n-\tif (dentry->d_flags & DCACHE_LOOKUP_WAITERS) {\n-\t\twake_up_var_locked(&dentry->d_flags, &dentry->d_lock);\n-\t\tdentry->d_flags &= ~DCACHE_LOOKUP_WAITERS;\n-\t}\n-}\n-\n void __d_lookup_unhash_wake(struct dentry *dentry)\n {\n \tspin_lock(&dentry->d_lock);"
+    },
+    {
+      "sha": "628ba113cead6b602f80efa2551a53d3a8d1a370",
+      "filename": "fs/fuse/dir.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Ffuse%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Ffuse%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Ffuse%2Fdir.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -1628,7 +1628,7 @@ int fuse_reverse_inval_entry(struct fuse_conn *fc, u64 parent_nodeid,\n \tfuse_invalidate_entry_cache(entry);\n \n \tif (child_nodeid != 0 && d_really_is_positive(entry)) {\n-\t\tinode_lock(d_inode(entry));\n+\t\trmdir_lock(entry, I_MUTEX_NORMAL);\n \t\tif (get_node_id(d_inode(entry)) != child_nodeid) {\n \t\t\terr = -ENOENT;\n \t\t\tgoto badentry;\n@@ -1649,7 +1649,7 @@ int fuse_reverse_inval_entry(struct fuse_conn *fc, u64 parent_nodeid,\n \t\tclear_nlink(d_inode(entry));\n \t\terr = 0;\n  badentry:\n-\t\tinode_unlock(d_inode(entry));\n+\t\trmdir_unlock(entry);\n \t\tif (!err)\n \t\t\td_delete(entry);\n \t} else {"
+    },
+    {
+      "sha": "b710beb560011290c233b1fadffb48804ec5301b",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -235,6 +235,7 @@ extern struct dentry *__d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name, unsigned *seq);\n+void d_wait_lookup(struct dentry *dentry, unsigned int subclass);\n #define D_LOOKUP_NEEDS_RETRY ((void*)1)\n \n bool dentry_matches(struct dentry *dentry,"
+    },
+    {
+      "sha": "7b4558e216877fb6d8024131e2c8c091ea6695b0",
+      "filename": "fs/libfs.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Flibfs.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Flibfs.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Flibfs.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -532,9 +532,13 @@ static void __simple_recursive_removal(struct dentry *dentry,\n \t\tstruct dentry *victim = NULL, *child;\n \t\tstruct inode *inode = this->d_inode;\n \n-\t\tinode_lock_nested(inode, I_MUTEX_CHILD);\n-\t\tif (d_is_dir(this))\n+\t\tif (d_is_dir(this)) {\n+\t\t\trmdir_lock(this, I_MUTEX_CHILD);\n \t\t\tinode->i_flags |= S_DEAD;\n+\t\t\trmdir_unlock(this);\n+\t\t}\n+\n+\t\tinode_lock_nested(inode, I_MUTEX_CHILD);\n \t\twhile ((child = find_next_child(this, victim)) == NULL) {\n \t\t\t// kill and ascend\n \t\t\t// update metadata while it's still locked"
+    },
+    {
+      "sha": "f32a17cc3d531ed571f3da3e7e14baa57c8414ce",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 103,
+      "deletions": 16,
+      "changes": 119,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -1806,8 +1806,6 @@ static struct dentry *lookup_one_qstr(const struct qstr *name,\n \n \t/* Don't create child dentry for a dead directory. */\n \tdir = base->d_inode;\n-\tif (unlikely(IS_DEADDIR(dir)))\n-\t\treturn ERR_PTR(-ENOENT);\n \n \tdentry = d_alloc_parallel(base, name);\n \tif (unlikely(IS_ERR(dentry)))\n@@ -1845,6 +1843,86 @@ static struct dentry *lookup_one_qstr(const struct qstr *name,\n \treturn dentry;\n }\n \n+/**\n+ * rmdir_lock - wait for all operations in directory to complete, then lock it.\n+ * @dentry: dentry for the directory\n+ * @class: inode locking subclass\n+ *\n+ * When removing a directory it is necessary to wait for pending operations\n+ * (e.g. create) in the directory to complete and to block further operations.\n+ * rmdir_lock() achieves this by marking the inode as dying and waiting\n+ * for any locked children to unlock.\n+ *\n+ * If removal of the directory is successeful, S_DEAD should be set. In any case\n+ * rmdir_unlock() must be called after either success or failure.\n+ *\n+ * The callers must have exclusive access to the dentry such that another\n+ * thread cannot call rmdir_lock().\n+ */\n+void rmdir_lock(struct dentry *dentry, int class)\n+{\n+\tstruct dentry *child;\n+\tstruct inode *dir = dentry->d_inode;\n+\n+\tinode_lock_nested(dir, class);\n+\t/* memory barrier matches that in __d_alloc_parallel() */\n+\tsmp_store_mb(dir->i_flags, dir->i_flags | S_DYING);\n+\tinode_unlock(dir);\n+\n+\t/*\n+\t * Any attempt to add d_in_lookup() child will now block on parent\n+\t * having S_DYING.  Must wait for any d_in_lookup() children to be\n+\t * unlocked.\n+\t */\n+again:\n+\tspin_lock(&dentry->d_lock);\n+\tfor (child = d_first_child(dentry); child;\n+\t     child = d_next_sibling(child)) {\n+\t\tif (unlikely(child->d_flags & DCACHE_DENTRY_CURSOR) ||\n+\t\t    d_count(child) <= 0)\n+\t\t\t/* untouchable */\n+\t\t\tcontinue;\n+\t\tif (!d_in_lookup(child) ||\n+\t\t    hlist_bl_unhashed(&child->d_in_lookup_hash))\n+\t\t\t/* Not interesting */\n+\t\t\tcontinue;\n+\n+\t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n+\t\t/* Recheck under lock */\n+\t\tif (d_count(child) <= 0 ||\n+\t\t    !d_in_lookup(child) ||\n+\t\t    hlist_bl_unhashed(&child->d_in_lookup_hash)) {\n+\t\t\tspin_unlock(&child->d_lock);\n+\t\t\tcontinue;\n+\t\t}\n+\t\tdget_dlock(child);\n+\t\tspin_unlock(&dentry->d_lock);\n+\n+\t\td_wait_lookup(child, 1);\n+\t\tspin_unlock(&child->d_lock);\n+\t\tdput(child);\n+\t\tgoto again;\n+\t}\n+\tspin_unlock(&dentry->d_lock);\n+\tinode_lock_nested(dir, class);\n+}\n+EXPORT_SYMBOL(rmdir_lock);\n+\n+/**\n+ * rmdir_unlock - remove the block imposed by rmdir_lock()\n+ * @dentry: dentry for directory\n+ *\n+ * Every call to rmdir_lock() must be paired with a call to rmdir_unlock().\n+ */\n+void rmdir_unlock(struct dentry *dentry)\n+{\n+\tstruct inode *dir = dentry->d_inode;\n+\n+\tstore_release_wake_up(&dir->i_flags, dir->i_flags & ~S_DYING);\n+\tinode_unlock(dentry->d_inode);\n+}\n+EXPORT_SYMBOL(rmdir_unlock);\n+\n /**\n  * lookup_fast - do fast lockless (but racy) lookup of a dentry\n  * @nd: current nameidata\n@@ -1916,9 +1994,6 @@ static struct dentry *lookup_slow(const struct qstr *name,\n \tstruct dentry *dentry, *old;\n \tstruct inode *inode = dir->d_inode;\n \n-\t/* Don't go there if it's already dead */\n-\tif (unlikely(IS_DEADDIR(inode)))\n-\t\treturn ERR_PTR(-ENOENT);\n again:\n \tdentry = d_alloc_parallel(dir, name);\n \tif (IS_ERR(dentry))\n@@ -1935,10 +2010,7 @@ static struct dentry *lookup_slow(const struct qstr *name,\n \t\t\tdentry = ERR_PTR(error);\n \t\t}\n \t} else {\n-\t\tif (unlikely(IS_DEADDIR(inode)))\n-\t\t\told = ERR_PTR(-ENOENT);\n-\t\telse\n-\t\t\told = inode->i_op->lookup(inode, dentry,\n+\t\told = inode->i_op->lookup(inode, dentry,\n \t\t\t\t\t\t  flags);\n \t\td_lookup_done(dentry);\n \t\tif (unlikely(old)) {\n@@ -3889,6 +3961,14 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \t    !dentry_matches(d2, rd->new_parent, new_last, seq)) {\n \t\t/* d2 was moved/removed/instantiated before lock - repeat lookup */\n \t\tunlock_rename(old_dentry->d_parent, rd->new_parent);\n+\t\t/*\n+\t\t * If d1 is still d_in_lookup() and rmdir_lock() sets\n+\t\t * S_DYING about now we can deadlock.  That should be\n+\t\t * impossible as none of the lookup flags might cause\n+\t\t * an fs to delay the lookup, but let's warn just in\n+\t\t * case.\n+\t\t */\n+\t\tWARN_ON_ONCE(d_in_lookup(d2));\n \t\td_lookup_done(d2); dput(d2);\n \t\tdput(trap);\n \t\tgoto retry;\n@@ -5426,7 +5506,7 @@ int vfs_rmdir(struct mnt_idmap *idmap, struct inode *dir,\n \t\treturn -EPERM;\n \n \tdget(dentry);\n-\tinode_lock(dentry->d_inode);\n+\trmdir_lock(dentry, I_MUTEX_NORMAL);\n \n \terror = -EBUSY;\n \tif (is_local_mountpoint(dentry) ||\n@@ -5451,7 +5531,7 @@ int vfs_rmdir(struct mnt_idmap *idmap, struct inode *dir,\n \tdetach_mounts(dentry);\n \n out:\n-\tinode_unlock(dentry->d_inode);\n+\trmdir_unlock(dentry);\n \tdput(dentry);\n \tif (!error)\n \t\td_delete_notify(dir, dentry);\n@@ -6016,7 +6096,7 @@ int vfs_rename(struct renamedata *rd)\n \tbool new_is_dir = false;\n \tunsigned max_links = new_dir->i_sb->s_max_links;\n \tstruct name_snapshot old_name;\n-\tbool lock_old_subdir, lock_new_subdir;\n+\tbool lock_old_subdir, lock_new_subdir, rmdir_lock_new_subdir;\n \n \tif (source == target)\n \t\treturn 0;\n@@ -6075,7 +6155,7 @@ int vfs_rename(struct renamedata *rd)\n \t * rename or cross-directory exchange since its parent changes.\n \t * The target subdirectory needs to be locked on cross-directory\n \t * exchange due to parent change and on any rename due to becoming\n-\t * a victim.\n+\t * a victim.  When a dir is a victim it must be locked with rmdir_lock().\n \t * Non-directories need locking in all cases (for NFS reasons);\n \t * they get locked after any subdirectories (in inode address order).\n \t *\n@@ -6084,13 +6164,18 @@ int vfs_rename(struct renamedata *rd)\n \t */\n \tlock_old_subdir = new_dir != old_dir;\n \tlock_new_subdir = new_dir != old_dir || !(flags & RENAME_EXCHANGE);\n+\trmdir_lock_new_subdir = !(flags & RENAME_EXCHANGE) && new_is_dir;\n \tif (is_dir) {\n \t\tif (lock_old_subdir)\n \t\t\tinode_lock_nested(source, I_MUTEX_CHILD);\n-\t\tif (target && (!new_is_dir || lock_new_subdir))\n+\t\tif (rmdir_lock_new_subdir)\n+\t\t\trmdir_lock(new_dentry, I_MUTEX_NORMAL);\n+\t\telse if (target && (!new_is_dir || lock_new_subdir))\n \t\t\tinode_lock(target);\n \t} else if (new_is_dir) {\n-\t\tif (lock_new_subdir)\n+\t\tif (rmdir_lock_new_subdir)\n+\t\t\trmdir_lock(new_dentry, I_MUTEX_CHILD);\n+\t\telse if (lock_new_subdir)\n \t\t\tinode_lock_nested(target, I_MUTEX_CHILD);\n \t\tinode_lock(source);\n \t} else {\n@@ -6156,7 +6241,9 @@ int vfs_rename(struct renamedata *rd)\n out:\n \tif (!is_dir || lock_old_subdir)\n \t\tinode_unlock(source);\n-\tif (target && (!new_is_dir || lock_new_subdir))\n+\tif (rmdir_lock_new_subdir)\n+\t\trmdir_unlock(new_dentry);\n+\telse if (target && (!new_is_dir || lock_new_subdir))\n \t\tinode_unlock(target);\n \tdput(new_dentry);\n \tif (!error) {"
+    },
+    {
+      "sha": "703db2039afc8ae746e07671da2eb700f59bcbda",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -2507,7 +2507,6 @@ int nfs_rmdir(struct inode *dir, struct dentry *dentry)\n \n \ttrace_nfs_rmdir_enter(dir, dentry);\n \tif (d_really_is_positive(dentry)) {\n-\t\tdown_write(&NFS_I(d_inode(dentry))->rmdir_sem);\n \t\terror = NFS_PROTO(dir)->rmdir(dir, &dentry->d_name);\n \t\t/* Ensure the VFS deletes this inode */\n \t\tswitch (error) {\n@@ -2517,7 +2516,6 @@ int nfs_rmdir(struct inode *dir, struct dentry *dentry)\n \t\tcase -ENOENT:\n \t\t\tnfs_dentry_handle_enoent(dentry);\n \t\t}\n-\t\tup_write(&NFS_I(d_inode(dentry))->rmdir_sem);\n \t} else\n \t\terror = NFS_PROTO(dir)->rmdir(dir, &dentry->d_name);\n \tnfs_dentry_remove_handle_error(dir, dentry, error);"
+    },
+    {
+      "sha": "c2bd2fac47d7aa1b85a35600b4b72208174194d6",
+      "filename": "fs/nfs/inode.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnfs%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnfs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Finode.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -419,7 +419,6 @@ static void nfs_inode_init_dir(struct nfs_inode *nfsi)\n {\n \tnfsi->cache_change_attribute = 0;\n \tmemset(nfsi->cookieverf, 0, sizeof(nfsi->cookieverf));\n-\tinit_rwsem(&nfsi->rmdir_sem);\n }\n \n /*"
+    },
+    {
+      "sha": "903c8a6ef4119911b1a4e0641e102ce684c1e378",
+      "filename": "fs/nfs/unlink.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnfs%2Funlink.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/fs%2Fnfs%2Funlink.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Funlink.c?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -66,7 +66,6 @@ static void nfs_async_unlink_release(void *calldata)\n \tstruct dentry *dentry = data->dentry;\n \tstruct super_block *sb = dentry->d_sb;\n \n-\tup_read_non_owner(&NFS_I(d_inode(dentry->d_parent))->rmdir_sem);\n \td_lookup_acquire(dentry);\n \td_lookup_done(dentry);\n \tnfs_free_unlinkdata(data);\n@@ -121,16 +120,18 @@ static void nfs_do_call_unlink(struct inode *inode, struct nfs_unlinkdata *data)\n \n static int nfs_call_unlink(struct dentry *dentry, struct inode *inode, struct nfs_unlinkdata *data)\n {\n-\tstruct inode *dir = d_inode(dentry->d_parent);\n \tstruct dentry *alias;\n \n-\tdown_read_non_owner(&NFS_I(dir)->rmdir_sem);\n+\t/*\n+\t * This will fail if directory has already been removed,\n+\t * and if it succeeds, then rmdir will be blocked until\n+\t * d_lookup_done() is called on this alias.\n+\t */\n \tdata->args.name.hash = full_name_hash(dentry->d_parent,\n \t\t\t\t\t      data->args.name.name,\n \t\t\t\t\t      data->args.name.len);\n \talias = d_alloc_parallel(dentry->d_parent, &data->args.name);\n \tif (IS_ERR(alias)) {\n-\t\tup_read_non_owner(&NFS_I(dir)->rmdir_sem);\n \t\treturn 0;\n \t}\n \tif (!d_in_lookup(alias)) {\n@@ -153,7 +154,6 @@ static int nfs_call_unlink(struct dentry *dentry, struct inode *inode, struct nf\n \t\t\tret = 0;\n \t\tspin_unlock(&alias->d_lock);\n \t\tdput(alias);\n-\t\tup_read_non_owner(&NFS_I(dir)->rmdir_sem);\n \t\t/*\n \t\t * If we'd displaced old cached devname, free it.  At that\n \t\t * point dentry is definitely not a root, so we won't need"
+    },
+    {
+      "sha": "30598f9d55af7a7fb843bb088597e381cb155e06",
+      "filename": "include/linux/fs.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/include%2Flinux%2Ffs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/include%2Flinux%2Ffs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffs.h?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -2132,6 +2132,7 @@ extern loff_t vfs_dedupe_file_range_one(struct file *src_file, loff_t src_pos,\n #define S_CASEFOLD\t(1 << 15) /* Casefolded file */\n #define S_VERITY\t(1 << 16) /* Verity file (using fs/verity/) */\n #define S_KERNEL_FILE\t(1 << 17) /* File is in use by the kernel (eg. fs/cachefiles) */\n+#define S_DYING\t\t(1 << 18) /* dir is locked ready to set S_DEAD */\n #define S_ANON_INODE\t(1 << 19) /* Inode is an anonymous inode */\n \n /*"
+    },
+    {
+      "sha": "c9ecdee88ab41fcf87f3706e54b89a4b06c48538",
+      "filename": "include/linux/namei.h",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/include%2Flinux%2Fnamei.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/include%2Flinux%2Fnamei.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnamei.h?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -147,6 +147,9 @@ static inline void end_removing(struct dentry *child)\n \tend_dirop(child);\n }\n \n+void rmdir_lock(struct dentry *dentry, int class);\n+void rmdir_unlock(struct dentry *dentry);\n+\n extern int follow_down_one(struct path *);\n extern int follow_down(struct path *path, unsigned int flags);\n extern int follow_up(struct path *);"
+    },
+    {
+      "sha": "cc3f14314e51402c05ab934f8712b75287994b9a",
+      "filename": "include/linux/nfs_fs.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5c6c811708b3bf2f211428597bca0325630c9c0f/include%2Flinux%2Fnfs_fs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5c6c811708b3bf2f211428597bca0325630c9c0f/include%2Flinux%2Fnfs_fs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnfs_fs.h?ref=5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "patch": "@@ -202,9 +202,6 @@ struct nfs_inode {\n \t\t\t * operations\n \t\t\t */\n \t\t\t__be32\t\tcookieverf[NFS_DIR_VERIFIER_SIZE];\n-\t\t\t/* Readers: in-flight sillydelete RPC calls */\n-\t\t\t/* Writers: rmdir */\n-\t\t\tstruct rw_semaphore\trmdir_sem;\n \t\t};\n \t\t/* Regular file */\n \t\tstruct {"
+    }
+  ]
+}

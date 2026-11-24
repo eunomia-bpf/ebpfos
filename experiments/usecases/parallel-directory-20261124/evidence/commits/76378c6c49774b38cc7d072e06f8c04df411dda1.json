@@ -1,0 +1,101 @@
+{
+  "sha": "76378c6c49774b38cc7d072e06f8c04df411dda1",
+  "node_id": "C_kwDOADyTstoAKDc2Mzc4YzZjNDk3NzRiMzhjYzdkMDcyZTA2ZjhjMDRkZjQxMWRkYTE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-06T03:06:46Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "afs: use d_duplicate()\n\nTo prepare for d_alloc_parallel() being permitted without a directory\nlock, use d_duplicate() when duplicating a dentry in order to perform a\nsilly-rename.\n\nThe resulting dentry is in-lookup so we need to call d_lookup_done().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "72ef39e6d2753d87077758bc866a40d2807b2ed9",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/72ef39e6d2753d87077758bc866a40d2807b2ed9"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/76378c6c49774b38cc7d072e06f8c04df411dda1",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/76378c6c49774b38cc7d072e06f8c04df411dda1",
+  "html_url": "https://github.com/neilbrown/linux/commit/76378c6c49774b38cc7d072e06f8c04df411dda1",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/76378c6c49774b38cc7d072e06f8c04df411dda1/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "70420a9e8bf62be1856acfefcf576cc5446f495e",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/70420a9e8bf62be1856acfefcf576cc5446f495e",
+      "html_url": "https://github.com/neilbrown/linux/commit/70420a9e8bf62be1856acfefcf576cc5446f495e"
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "additions": 5,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "12ca14e541f32022255b52663db188951a0ec6a2",
+      "filename": "fs/afs/dir.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/76378c6c49774b38cc7d072e06f8c04df411dda1/fs%2Fafs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/76378c6c49774b38cc7d072e06f8c04df411dda1/fs%2Fafs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir.c?ref=76378c6c49774b38cc7d072e06f8c04df411dda1",
+      "patch": "@@ -2069,7 +2069,10 @@ static void afs_rename_put(struct afs_operation *op)\n \tif (op->rename.unblock)\n \t\tstore_release_wake_up(&op->rename.unblock->d_fsdata, NULL);\n \tstore_release_wake_up(&op->dentry->d_fsdata, NULL);\n-\tdput(op->rename.tmp);\n+\tif (op->rename.tmp) {\n+\t\td_lookup_done(op->rename.tmp);\n+\t\tdput(op->rename.tmp);\n+\t}\n }\n \n static const struct afs_operation_ops afs_rename_operation = {\n@@ -2197,8 +2200,7 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t\t\tif (d_count(new_dentry) > 2) {\n \t\t\t\tspin_unlock(&new_dentry->d_lock);\n \t\t\t\t/* copy the target dentry's name */\n-\t\t\t\top->rename.tmp = d_alloc(new_dentry->d_parent,\n-\t\t\t\t\t\t\t &new_dentry->d_name);\n+\t\t\t\top->rename.tmp = d_duplicate(new_dentry);\n \t\t\t\tif (!op->rename.tmp) {\n \t\t\t\t\tafs_op_nomem(op);\n \t\t\t\t\tgoto error;"
+    }
+  ]
+}

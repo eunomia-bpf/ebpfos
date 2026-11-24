@@ -1,0 +1,101 @@
+{
+  "sha": "e2b106f9e15bf8c8bed563598a58555589217ca3",
+  "node_id": "C_kwDOADyTstoAKGUyYjEwNmY5ZTE1YmY4YzhiZWQ1NjM1OThhNTg1NTU1ODkyMTdjYTM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T01:37:55Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:38:53Z"
+    },
+    "message": "VFS: reserve a d_flags bit for fs-specific usage\n\nDCACHE_PRIVATE may be used by any filesystem for its own purposes, much\nlike d_fsdata and d_time.\nI plan to use this in a similar manner the way nfs stores\nNFS_FSDATA_BLOCKED in d_fsdata.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "a676fc6ba4ddffb32a3a8f118ab7dc929efa8f41",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/a676fc6ba4ddffb32a3a8f118ab7dc929efa8f41"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/e2b106f9e15bf8c8bed563598a58555589217ca3",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/e2b106f9e15bf8c8bed563598a58555589217ca3",
+  "html_url": "https://github.com/neilbrown/linux/commit/e2b106f9e15bf8c8bed563598a58555589217ca3",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/e2b106f9e15bf8c8bed563598a58555589217ca3/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "373e3fc4b89e086dc826e06206be872a1f1f2083",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/373e3fc4b89e086dc826e06206be872a1f1f2083",
+      "html_url": "https://github.com/neilbrown/linux/commit/373e3fc4b89e086dc826e06206be872a1f1f2083"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 3,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "adf239f8205f5c548416049e2e81110ba3e08cfc",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/e2b106f9e15bf8c8bed563598a58555589217ca3/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/e2b106f9e15bf8c8bed563598a58555589217ca3/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=e2b106f9e15bf8c8bed563598a58555589217ca3",
+      "patch": "@@ -238,7 +238,9 @@ enum dentry_flags {\n \tDCACHE_PAR_LOOKUP\t\t= BIT(24),\t/* being looked up (with parent locked shared) */\n \tDCACHE_DENTRY_CURSOR\t\t= BIT(25),\n \tDCACHE_NORCU\t\t\t= BIT(26),\t/* No RCU delay for freeing */\n-\tDCACHE_PERSISTENT\t\t= BIT(27)\n+\tDCACHE_PERSISTENT\t\t= BIT(27),\n+/* 28, 29, 30 free */\n+\tDCACHE_PRIVATE\t\t\t= BIT(31)\t/* fs-specific flag */\n };\n \n #define DCACHE_MANAGED_DENTRY \\"
+    }
+  ]
+}

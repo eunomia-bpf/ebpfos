@@ -1,0 +1,101 @@
+{
+  "sha": "4d7d263ea8edae449aeca7e64b528eca521fd53c",
+  "node_id": "C_kwDOADyTstoAKDRkN2QyNjNlYThlZGFlNDQ5YWVjYTdlNjRiNTI4ZWNhNTIxZmQ1M2M",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-21T03:41:31Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:23Z"
+    },
+    "message": "libfs: change scan_positives() to use d_for_each_positive_child_continue()\n\nUsing d_for_each_positive_child_continue() simplifies this code slightly\nand make is easier to read.  It also removes the need to call\ncond_resched() as d_for_each_positive_child_continue() does that.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "cd5e5982976ff6065e7f672b137c9cba9806929b",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/cd5e5982976ff6065e7f672b137c9cba9806929b"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/4d7d263ea8edae449aeca7e64b528eca521fd53c",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/4d7d263ea8edae449aeca7e64b528eca521fd53c",
+  "html_url": "https://github.com/neilbrown/linux/commit/4d7d263ea8edae449aeca7e64b528eca521fd53c",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/4d7d263ea8edae449aeca7e64b528eca521fd53c/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0cf70043452065dcb63cbad05e4e367dfd31ff0e",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/0cf70043452065dcb63cbad05e4e367dfd31ff0e",
+      "html_url": "https://github.com/neilbrown/linux/commit/0cf70043452065dcb63cbad05e4e367dfd31ff0e"
+    }
+  ],
+  "stats": {
+    "total": 20,
+    "additions": 2,
+    "deletions": 18
+  },
+  "files": [
+    {
+      "sha": "dd69405b2bc3e660ffe2fdaa4d2402e87f98b4b3",
+      "filename": "fs/libfs.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 18,
+      "changes": 20,
+      "blob_url": "https://github.com/neilbrown/linux/blob/4d7d263ea8edae449aeca7e64b528eca521fd53c/fs%2Flibfs.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/4d7d263ea8edae449aeca7e64b528eca521fd53c/fs%2Flibfs.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Flibfs.c?ref=4d7d263ea8edae449aeca7e64b528eca521fd53c",
+      "patch": "@@ -112,17 +112,9 @@ static struct dentry *scan_positives(struct dentry *cursor,\n \t\t\t\t     loff_t count)\n {\n \tstruct dentry *dentry = cursor->d_parent, *found = NULL;\n-\tstruct dentry *next;\n+\tstruct dentry *d = last;\n \n-\tspin_lock(&dentry->d_lock);\n-\tnext = last ? d_next_sibling(last) : d_first_child(dentry);\n-\twhile (next) {\n-\t\tstruct dentry *d = next;\n-\n-\t\tnext = d_next_sibling(next);\n-\t\t// we must at least skip cursors, to avoid livelocks\n-\t\tif (d->d_flags & DCACHE_DENTRY_CURSOR)\n-\t\t\tcontinue;\n+\td_for_each_positive_child_continue(d, dentry) {\n \t\tif (simple_positive(d) && !--count) {\n \t\t\tspin_lock_nested(&d->d_lock, DENTRY_D_LOCK_NESTED);\n \t\t\tif (simple_positive(d))\n@@ -132,15 +124,7 @@ static struct dentry *scan_positives(struct dentry *cursor,\n \t\t\t\tbreak;\n \t\t\tcount = 1;\n \t\t}\n-\t\tif (need_resched()) {\n-\t\t\thlist_move_behind(&cursor->d_sib, &d->d_sib);\n-\t\t\tspin_unlock(&dentry->d_lock);\n-\t\t\tcond_resched();\n-\t\t\tspin_lock(&dentry->d_lock);\n-\t\t\tnext = d_next_sibling(cursor);\n-\t\t}\n \t}\n-\tspin_unlock(&dentry->d_lock);\n \tdput(last);\n \treturn found;\n }"
+    }
+  ]
+}

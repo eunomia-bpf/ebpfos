@@ -1,0 +1,101 @@
+{
+  "sha": "b9c346fc8223a738c1a941fd4ac4f037b76e9e86",
+  "node_id": "C_kwDOADyTstoAKGI5YzM0NmZjODIyM2E3MzhjMWE5NDFmZDRhYzRmMDM3Yjc2ZTllODY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-07-19T03:19:46Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "coda: don't d_drop() early.\n\nProposed locking changes will mean that calling d_drop() could\neffectively unlock the name allowing a parallel lookup to proceed.\nFor this reason it could only be called *after* the attempt to create a\nsymlink (in this case) has completed (whether successfully or not).\n\nSo move the d_drop() to after the venus_symlink() call.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "0496ce3735908e59f0852f3bcabc0af24d0af365",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/0496ce3735908e59f0852f3bcabc0af24d0af365"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/b9c346fc8223a738c1a941fd4ac4f037b76e9e86",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/b9c346fc8223a738c1a941fd4ac4f037b76e9e86",
+  "html_url": "https://github.com/neilbrown/linux/commit/b9c346fc8223a738c1a941fd4ac4f037b76e9e86",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/b9c346fc8223a738c1a941fd4ac4f037b76e9e86/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "6763ef7d1867eca546a7f8b3f4cc6f8fed133521",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/6763ef7d1867eca546a7f8b3f4cc6f8fed133521",
+      "html_url": "https://github.com/neilbrown/linux/commit/6763ef7d1867eca546a7f8b3f4cc6f8fed133521"
+    }
+  ],
+  "stats": {
+    "total": 6,
+    "additions": 3,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "bcbc9d058303cd17bd133b2fc34e4704bb69d1ba",
+      "filename": "fs/coda/dir.c",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/b9c346fc8223a738c1a941fd4ac4f037b76e9e86/fs%2Fcoda%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/b9c346fc8223a738c1a941fd4ac4f037b76e9e86/fs%2Fcoda%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fcoda%2Fdir.c?ref=b9c346fc8223a738c1a941fd4ac4f037b76e9e86",
+      "patch": "@@ -249,13 +249,13 @@ static int coda_symlink(struct mnt_idmap *idmap,\n \tif (symlen > CODA_MAXPATHLEN)\n \t\treturn -ENAMETOOLONG;\n \n+\terror = venus_symlink(dir_inode->i_sb, coda_i2f(dir_inode), name, len,\n+\t\t\t      symname, symlen);\n \t/*\n-\t * This entry is now negative. Since we do not create\n+\t * This entry is still negative. Since we did not create\n \t * an inode for the entry we have to drop it.\n \t */\n \td_drop(de);\n-\terror = venus_symlink(dir_inode->i_sb, coda_i2f(dir_inode), name, len,\n-\t\t\t      symname, symlen);\n \n \t/* mtime is no good anymore */\n \tif (!error)"
+    }
+  ]
+}

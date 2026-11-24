@@ -1,0 +1,137 @@
+{
+  "sha": "408be606c503f460d480eefb5d4f0887e8401fdf",
+  "node_id": "C_kwDOADyTstoAKDQwOGJlNjA2YzUwM2Y0NjBkNDgwZWVmYjVkNGYwODg3ZTg0MDFmZGY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-06-13T02:38:46Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:26Z"
+    },
+    "message": "Don't use inc_nlink() when i_rwsem is not held.\n\nMost callers of inc_nlink() hold i_rwsem exclusively and this is widely\nused to avoid races with updates to i_nlink.  However there are a few\nplaces that inc_nlink() is called when i_rwsem is not held.  These\nare in filesystem initialisation which is always single-threaded so no\nrace is possible.\n\nProposed changes to locking will mean that i_rwsem is not held for some\ndirectory operation so to ensure inc_nlink() is still used correctly it\nwill be helpful to assert that the inode is locked when inc_nlink() is\ncalled.  To allow for those few places where isn't held and isn't needed\nwe introduce __inc_nlink() which can be used when the inode isn't\nlocked, and add the assertion to inc_nlink().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "05f1190591429d34b0538f99052a17ec94d9ee84",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/05f1190591429d34b0538f99052a17ec94d9ee84"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/408be606c503f460d480eefb5d4f0887e8401fdf",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/408be606c503f460d480eefb5d4f0887e8401fdf",
+  "html_url": "https://github.com/neilbrown/linux/commit/408be606c503f460d480eefb5d4f0887e8401fdf",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/408be606c503f460d480eefb5d4f0887e8401fdf/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a0fc5e2631f8b003d0b08f21ffd83d0933d73a7e",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/a0fc5e2631f8b003d0b08f21ffd83d0933d73a7e",
+      "html_url": "https://github.com/neilbrown/linux/commit/a0fc5e2631f8b003d0b08f21ffd83d0933d73a7e"
+    }
+  ],
+  "stats": {
+    "total": 35,
+    "additions": 29,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "9978aef6dcc160acd4b90dadf5d9297b7dd36744",
+      "filename": "fs/fuse/control.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 1,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/408be606c503f460d480eefb5d4f0887e8401fdf/fs%2Ffuse%2Fcontrol.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/408be606c503f460d480eefb5d4f0887e8401fdf/fs%2Ffuse%2Fcontrol.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Ffuse%2Fcontrol.c?ref=408be606c503f460d480eefb5d4f0887e8401fdf",
+      "patch": "@@ -224,7 +224,11 @@ static struct dentry *fuse_ctl_add_dentry(struct dentry *parent,\n \t\tinode->i_op = iop;\n \tinode->i_fop = fop;\n \tif (S_ISDIR(mode)) {\n-\t\tinc_nlink(d_inode(parent));\n+\t\t/*\n+\t\t * parent isn't locked so cannot use inc_nlink(),\n+\t\t * but fuse_mutex ensures no races.\n+\t\t */\n+\t\t__inc_nlink(d_inode(parent));\n \t\tset_nlink(inode, 2);\n \t}\n \tinode->i_private = fc;"
+    },
+    {
+      "sha": "118c2a61322371445c4fb85fd554942f51320e27",
+      "filename": "fs/inode.c",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 4,
+      "changes": 25,
+      "blob_url": "https://github.com/neilbrown/linux/blob/408be606c503f460d480eefb5d4f0887e8401fdf/fs%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/408be606c503f460d480eefb5d4f0887e8401fdf/fs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finode.c?ref=408be606c503f460d480eefb5d4f0887e8401fdf",
+      "patch": "@@ -451,14 +451,15 @@ void set_nlink(struct inode *inode, unsigned int nlink)\n EXPORT_SYMBOL(set_nlink);\n \n /**\n- * inc_nlink - directly increment an inode's link count\n+ * __inc_nlink - directly increment an inode's link count\n  * @inode: inode\n  *\n  * This is a low-level filesystem helper to replace any\n- * direct filesystem manipulation of i_nlink.  Currently,\n- * it is only here for parity with dec_nlink().\n+ * direct filesystem manipulation of i_nlink.  It should\n+ * be used only when the inode is not locked but something\n+ * else provides serialisation.\n  */\n-void inc_nlink(struct inode *inode)\n+void __inc_nlink(struct inode *inode)\n {\n \tif (unlikely(inode->i_nlink == 0)) {\n \t\tWARN_ON(!(inode_state_read_once(inode) & I_LINKABLE));\n@@ -467,6 +468,22 @@ void inc_nlink(struct inode *inode)\n \n \tinode->__i_nlink++;\n }\n+EXPORT_SYMBOL(__inc_nlink);\n+\n+/**\n+ * inc_nlink - directly increment an inode's link count\n+ * @inode: inode\n+ *\n+ * This is a low-level filesystem helper to replace any\n+ * direct filesystem manipulation of i_nlink.  It assumes\n+ * the inode is locked as is normal when creating a link\n+ * to a non-directory.\n+ */\n+void inc_nlink(struct inode *inode)\n+{\n+\tlockdep_assert_held_write(&inode->i_rwsem);\n+\t__inc_nlink(inode);\n+}\n EXPORT_SYMBOL(inc_nlink);\n \n static void __address_space_init_once(struct address_space *mapping)"
+    },
+    {
+      "sha": "090dc9fb738edf4c24e0ffae5aadf40d2fe684b1",
+      "filename": "fs/zonefs/super.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/408be606c503f460d480eefb5d4f0887e8401fdf/fs%2Fzonefs%2Fsuper.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/408be606c503f460d480eefb5d4f0887e8401fdf/fs%2Fzonefs%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fzonefs%2Fsuper.c?ref=408be606c503f460d480eefb5d4f0887e8401fdf",
+      "patch": "@@ -1307,7 +1307,8 @@ static int zonefs_fill_super(struct super_block *sb, struct fs_context *fc)\n \tset_nlink(inode, 2);\n \tfor (ztype = 0; ztype < ZONEFS_ZTYPE_MAX; ztype++) {\n \t\tif (sbi->s_zgroup[ztype].g_nr_zones) {\n-\t\t\tinc_nlink(inode);\n+\t\t\t/* Only called at mount-time so no races are possible */\n+\t\t\t__inc_nlink(inode);\n \t\t\tinode->i_size++;\n \t\t}\n \t}"
+    },
+    {
+      "sha": "00ad6298e095d76f0698c0e7a8d92ef571866eff",
+      "filename": "include/linux/fs.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/408be606c503f460d480eefb5d4f0887e8401fdf/include%2Flinux%2Ffs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/408be606c503f460d480eefb5d4f0887e8401fdf/include%2Flinux%2Ffs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffs.h?ref=408be606c503f460d480eefb5d4f0887e8401fdf",
+      "patch": "@@ -2272,6 +2272,7 @@ static inline bool inode_is_dirtytime_only(struct inode *inode)\n }\n \n extern void inc_nlink(struct inode *inode);\n+extern void __inc_nlink(struct inode *inode);\n extern void drop_nlink(struct inode *inode);\n extern void clear_nlink(struct inode *inode);\n extern void set_nlink(struct inode *inode, unsigned int nlink);"
+    }
+  ]
+}

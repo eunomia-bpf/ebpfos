@@ -1,0 +1,101 @@
+{
+  "sha": "1c4187e2ef11b33df2fe939b4a651a0dfdd32af7",
+  "node_id": "C_kwDOADyTstoAKDFjNDE4N2UyZWYxMWIzM2RmMmZlOTM5YjRhNjUxYTBkZmRkMzJhZjc",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-26T22:02:26Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:31Z"
+    },
+    "message": "VFS: unify the source code for 2 d_lookup functions.\n\ndcache.c has two lookup functions:\n __d_lookup_rcu_op_compare() when the filesystem provide a comparison op\n __d_lookup_rcu() when dentry_cmp() can be used.\n\nThese have similar structure and comments warning that it is important\nto keep them consistent.\n\nWe can make use of inline functions and compiler optimisations to use a\nsingle function with boolean flags which is inlined into each of the\nplaces with different flags, which get optimised for the different\ncases.\n\nThis will make future changes simpler.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "64fb8a56253b22679435b60e6804be1cf386647b",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/64fb8a56253b22679435b60e6804be1cf386647b"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7",
+  "html_url": "https://github.com/neilbrown/linux/commit/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "baaf3ee3be607e69a9edbc4b34cd9a9348968365",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/baaf3ee3be607e69a9edbc4b34cd9a9348968365",
+      "html_url": "https://github.com/neilbrown/linux/commit/baaf3ee3be607e69a9edbc4b34cd9a9348968365"
+    }
+  ],
+  "stats": {
+    "total": 175,
+    "additions": 84,
+    "deletions": 91
+  },
+  "files": [
+    {
+      "sha": "9e835395288d7ebae4e9c1c4ebbd78d6e8ba1b5b",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 84,
+      "deletions": 91,
+      "changes": 175,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1c4187e2ef11b33df2fe939b4a651a0dfdd32af7/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=1c4187e2ef11b33df2fe939b4a651a0dfdd32af7",
+      "patch": "@@ -2361,44 +2361,104 @@ bool d_same_name(const struct dentry *dentry, const struct dentry *parent,\n }\n EXPORT_SYMBOL_GPL(d_same_name);\n \n-/*\n- * This is __d_lookup_rcu() when the parent dentry has\n- * DCACHE_OP_COMPARE, which makes things much nastier.\n- */\n-static noinline struct dentry *__d_lookup_rcu_op_compare(\n+#define D_LOOKUP_OP_COMPARE\tBIT(0) /* Only relevant with RCU_WALK */\n+\n+static __always_inline struct dentry *__do_d_lookup(\n \tconst struct dentry *parent,\n \tconst struct qstr *name,\n-\tunsigned *seqp)\n+\tunsigned *seqp,\n+\tconst int flags)\n {\n \tu64 hashlen = name->hash_len;\n \tstruct hlist_bl_head *b = d_hash(hashlen);\n \tstruct hlist_bl_node *node;\n \tstruct dentry *dentry;\n+\tconst unsigned char *str = name->name;\n \n+\t/*\n+\t * The hash list is protected using RCU.\n+\t *\n+\t * Carefully use d_seq in RCU mode, or d_lock in refcount mode\n+\t * when comparing a candidate dentry, to avoid races with\n+\t * d_move().\n+\t *\n+\t * It is possible that concurrent renames can mess up our list\n+\t * walk here and result in missing our dentry, resulting in the\n+\t * false-negative result. d_lookup() protects against concurrent\n+\t * renames using rename_lock seqlock.\n+\t *\n+\t * See Documentation/filesystems/path-lookup.txt for more details.\n+\t */\n \thlist_bl_for_each_entry_rcu(dentry, node, b, d_hash) {\n-\t\tint tlen;\n-\t\tconst char *tname;\n-\t\tunsigned seq;\n+\t\tunsigned int seq = 0;\n \n+\t\tif (dentry->d_name.hash_len != hashlen)\n+\t\t\tcontinue;\n seqretry:\n+\t\t/*\n+\t\t * The dentry sequence count protects us from\n+\t\t * concurrent renames, and thus protects parent\n+\t\t * and name fields.\n+\t\t *\n+\t\t * The caller must perform a seqcount check in\n+\t\t * order to do anything useful with the returned\n+\t\t * dentry.\n+\t\t *\n+\t\t * NOTE!  We do a \"raw\" seqcount_begin here.\n+\t\t * That means that we don't wait for the\n+\t\t * sequence count to stabilize if it is in the\n+\t\t * middle of a sequence change.  If we do the\n+\t\t * slow dentry compare, we will do seqretries\n+\t\t * until it is stable, and if we end up with a\n+\t\t * successful lookup, we actually want to exit\n+\t\t * RCU lookup anyway.\n+\t\t *\n+\t\t * Note that raw_seqcount_begin still *does*\n+\t\t * smp_rmb(), so we are still guaranteed\n+\t\t * NUL-termination of ->d_name.name.\n+\t\t */\n \t\tseq = raw_seqcount_begin(&dentry->d_seq);\n+\n \t\tif (dentry->d_parent != parent)\n \t\t\tcontinue;\n+\t\t/*\n+\t\t * Check for the dentry being unhashed.\n+\t\t *\n+\t\t * As tempting as it is, we *can't* skip it because of a\n+\t\t * race window between us finding the dentry before it\n+\t\t * gets unhashed and loading the sequence counter or\n+\t\t * taking spin_lock after unhashing is finished.\n+\t\t *\n+\t\t * We can at least predict on it.\n+\t\t */\n \t\tif (d_unhashed(dentry))\n \t\t\tcontinue;\n-\t\tif (dentry->d_name.hash != hashlen_hash(hashlen))\n-\t\t\tcontinue;\n-\t\ttlen = dentry->d_name.len;\n-\t\ttname = dentry->d_name.name;\n-\t\t/* we want a consistent (name,len) pair */\n-\t\tif (read_seqcount_retry(&dentry->d_seq, seq)) {\n-\t\t\tcpu_relax();\n-\t\t\tgoto seqretry;\n+\n+\t\tif (flags & D_LOOKUP_OP_COMPARE) {\n+\t\t\tint tlen;\n+\t\t\tconst char *tname;\n+\n+\t\t\ttlen = dentry->d_name.len;\n+\t\t\ttname = dentry->d_name.name;\n+\t\t\t/* we want a consistent (name,len) pair */\n+\t\t\tif (read_seqcount_retry(&dentry->d_seq, seq)) {\n+\t\t\t\tcpu_relax();\n+\t\t\t\tgoto seqretry;\n+\t\t\t}\n+\t\t\tif (parent->d_op->d_compare(dentry, tlen, tname, name) == 0) {\n+\t\t\t\t*seqp = seq;\n+\t\t\t\treturn dentry;\n+\t\t\t}\n+\t\t} else {\n+\t\t\t/*\n+\t\t\t * dentry_cmp() doesn't depend on stability so\n+\t\t\t * we don't need seqretry as we do with op_compare.\n+\t\t\t */\n+\t\t\tif (unlikely(dentry_cmp(dentry, str, hashlen_len(hashlen)) == 0)) {\n+\t\t\t\t*seqp = seq;\n+\t\t\t\treturn dentry;\n+\t\t\t}\n \t\t}\n-\t\tif (parent->d_op->d_compare(dentry, tlen, tname, name) != 0)\n-\t\t\tcontinue;\n-\t\t*seqp = seq;\n-\t\treturn dentry;\n \t}\n \treturn NULL;\n }\n@@ -2433,77 +2493,10 @@ struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name,\n \t\t\t\tunsigned *seqp)\n {\n-\tu64 hashlen = name->hash_len;\n-\tconst unsigned char *str = name->name;\n-\tstruct hlist_bl_head *b = d_hash(hashlen);\n-\tstruct hlist_bl_node *node;\n-\tstruct dentry *dentry;\n-\n-\t/*\n-\t * Note: There is significant duplication with __d_lookup_rcu which is\n-\t * required to prevent single threaded performance regressions\n-\t * especially on architectures where smp_rmb (in seqcounts) are costly.\n-\t * Keep the two functions in sync.\n-\t */\n-\n \tif (unlikely(parent->d_flags & DCACHE_OP_COMPARE))\n-\t\treturn __d_lookup_rcu_op_compare(parent, name, seqp);\n-\n-\t/*\n-\t * The hash list is protected using RCU.\n-\t *\n-\t * Carefully use d_seq when comparing a candidate dentry, to avoid\n-\t * races with d_move().\n-\t *\n-\t * It is possible that concurrent renames can mess up our list\n-\t * walk here and result in missing our dentry, resulting in the\n-\t * false-negative result. d_lookup() protects against concurrent\n-\t * renames using rename_lock seqlock.\n-\t *\n-\t * See Documentation/filesystems/path-lookup.txt for more details.\n-\t */\n-\thlist_bl_for_each_entry_rcu(dentry, node, b, d_hash) {\n-\t\tunsigned seq;\n-\n-\t\t/*\n-\t\t * The dentry sequence count protects us from concurrent\n-\t\t * renames, and thus protects parent and name fields.\n-\t\t *\n-\t\t * The caller must perform a seqcount check in order\n-\t\t * to do anything useful with the returned dentry.\n-\t\t *\n-\t\t * NOTE! We do a \"raw\" seqcount_begin here. That means that\n-\t\t * we don't wait for the sequence count to stabilize if it\n-\t\t * is in the middle of a sequence change. If we do the slow\n-\t\t * dentry compare, we will do seqretries until it is stable,\n-\t\t * and if we end up with a successful lookup, we actually\n-\t\t * want to exit RCU lookup anyway.\n-\t\t *\n-\t\t * Note that raw_seqcount_begin still *does* smp_rmb(), so\n-\t\t * we are still guaranteed NUL-termination of ->d_name.name.\n-\t\t */\n-\t\tseq = raw_seqcount_begin(&dentry->d_seq);\n-\t\tif (dentry->d_parent != parent)\n-\t\t\tcontinue;\n-\t\tif (dentry->d_name.hash_len != hashlen)\n-\t\t\tcontinue;\n-\t\tif (unlikely(dentry_cmp(dentry, str, hashlen_len(hashlen)) != 0))\n-\t\t\tcontinue;\n-\t\t/*\n-\t\t * Check for the dentry being unhashed.\n-\t\t *\n-\t\t * As tempting as it is, we *can't* skip it because of a race window\n-\t\t * between us finding the dentry before it gets unhashed and loading\n-\t\t * the sequence counter after unhashing is finished.\n-\t\t *\n-\t\t * We can at least predict on it.\n-\t\t */\n-\t\tif (unlikely(d_unhashed(dentry)))\n-\t\t\tcontinue;\n-\t\t*seqp = seq;\n-\t\treturn dentry;\n-\t}\n-\treturn NULL;\n+\t\treturn __do_d_lookup(parent, name, seqp, D_LOOKUP_OP_COMPARE);\n+\telse\n+\t\treturn __do_d_lookup(parent, name, seqp, 0);\n }\n \n /**"
+    }
+  ]
+}

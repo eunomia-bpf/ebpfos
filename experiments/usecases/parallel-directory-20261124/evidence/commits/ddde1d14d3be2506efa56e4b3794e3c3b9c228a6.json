@@ -1,0 +1,125 @@
+{
+  "sha": "ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+  "node_id": "C_kwDOADyTstoAKGRkZGUxZDE0ZDNiZTI1MDZlZmE1NmU0YjM3OTRlM2MzYjljMjI4YTY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-04-19T10:19:58Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "afs: use d_alloc_trylock in afs_sillyrename()\n\nRather than performing a normal lookup (which will be awkward with future\nlocking changes) use d_alloc_trylock() to find a dentry for an\nunused name, and use an open-coded lookup_slow() to see if it is free on\nthe server.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "3c5e3ecb6d53dacc419cd7c1714e5d2a07727a07",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/3c5e3ecb6d53dacc419cd7c1714e5d2a07727a07"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+  "html_url": "https://github.com/neilbrown/linux/commit/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0f14a4badabf189660a3ff16dfcc111aedb386cf",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/0f14a4badabf189660a3ff16dfcc111aedb386cf",
+      "html_url": "https://github.com/neilbrown/linux/commit/0f14a4badabf189660a3ff16dfcc111aedb386cf"
+    }
+  ],
+  "stats": {
+    "total": 61,
+    "additions": 40,
+    "deletions": 21
+  },
+  "files": [
+    {
+      "sha": "052b2739013b46543a4f0b6be7659b5d22765651",
+      "filename": "fs/afs/dir.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 4,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6/fs%2Fafs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6/fs%2Fafs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir.c?ref=ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+      "patch": "@@ -19,8 +19,6 @@\n #include \"afs_fs.h\"\n #include \"xdr_fs.h\"\n \n-static struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,\n-\t\t\t\t unsigned int flags);\n static int afs_dir_open(struct inode *inode, struct file *file);\n static int afs_readdir(struct file *file, struct dir_context *ctx);\n static int afs_d_revalidate(struct inode *dir, const struct qstr *name,\n@@ -966,8 +964,8 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)\n /*\n  * look up an entry in a directory\n  */\n-static struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,\n-\t\t\t\t unsigned int flags)\n+struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,\n+\t\t\t  unsigned int flags)\n {\n \tstruct afs_vnode *dvnode = AFS_FS_I(dir);\n \tstruct afs_fid fid = {};"
+    },
+    {
+      "sha": "9bd02d8e931d1db1d8f3e234f28f973f460e4cd7",
+      "filename": "fs/afs/dir_silly.c",
+      "status": "modified",
+      "additions": 36,
+      "deletions": 17,
+      "changes": 53,
+      "blob_url": "https://github.com/neilbrown/linux/blob/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6/fs%2Fafs%2Fdir_silly.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6/fs%2Fafs%2Fdir_silly.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir_silly.c?ref=ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+      "patch": "@@ -112,7 +112,8 @@ int afs_sillyrename(struct afs_vnode *dvnode, struct afs_vnode *vnode,\n \t\t    struct dentry *dentry, struct key *key)\n {\n \tstatic unsigned int sillycounter;\n-\tstruct dentry *sdentry = NULL;\n+\tstruct dentry *sdentry = NULL, *old;\n+\tstruct inode *dir = dentry->d_parent->d_inode;\n \tunsigned char silly[16];\n \tint ret = -EBUSY;\n \n@@ -122,23 +123,41 @@ int afs_sillyrename(struct afs_vnode *dvnode, struct afs_vnode *vnode,\n \tif (dentry->d_flags & DCACHE_NFSFS_RENAMED)\n \t\treturn -EBUSY;\n \n-\tsdentry = NULL;\n-\tdo {\n-\t\tdput(sdentry);\n-\t\tsillycounter++;\n-\n-\t\t/* Create a silly name.  Note that the \".__afs\" prefix is\n-\t\t * understood by the salvager and must not be changed.\n-\t\t */\n-\t\tscnprintf(silly, sizeof(silly), \".__afs%04X\", sillycounter);\n-\t\tsdentry = lookup_noperm(&QSTR(silly), dentry->d_parent);\n+newname:\n+\tsillycounter++;\n \n-\t\t/* N.B. Better to return EBUSY here ... it could be dangerous\n-\t\t * to delete the file while it's in use.\n-\t\t */\n-\t\tif (IS_ERR(sdentry))\n-\t\t\tgoto out;\n-\t} while (!d_is_negative(sdentry));\n+\t/*\n+\t * Create a silly name.  Note that the \".__afs\" prefix is\n+\t * understood by the salvager and must not be changed.\n+\t */\n+\tscnprintf(silly, sizeof(silly), \".__afs%04X\", sillycounter);\n+\tsdentry = d_alloc_trylock(dentry->d_parent, &QSTR(silly));\n+\tif (sdentry == ERR_PTR(-EWOULDBLOCK))\n+\t\t/* try another name */\n+\t\tgoto newname;\n+\t/* N.B. Better to return EBUSY here ... it could be dangerous\n+\t * to delete the file while it's in use.\n+\t */\n+\tif (IS_ERR(sdentry))\n+\t\tgoto out;\n+\tif (!d_in_lookup(sdentry)) {\n+\t\tif (d_really_is_negative(sdentry)) {\n+\t\t\t/* try to get an in-lookup dentry */\n+\t\t\td_drop(sdentry);\n+\t\t\tsillycounter--;\n+\t\t}\n+\t\tdput(sdentry);\n+\t\tgoto newname;\n+\t}\n+\t/* This name isn't known locally - check on server */\n+\told = afs_lookup(dir, sdentry, 0);\n+\td_lookup_done(sdentry);\n+\tif (old || d_is_positive(sdentry)) {\n+\t\tif (!IS_ERR(old))\n+\t\t\tdput(old);\n+\t\tdput(sdentry);\n+\t\tgoto newname;\n+\t}\n \n \tihold(&vnode->netfs.inode);\n "
+    },
+    {
+      "sha": "55b1a5d8bfe5efe93961ecd998369acccc69bd03",
+      "filename": "fs/afs/internal.h",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6/fs%2Fafs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/ddde1d14d3be2506efa56e4b3794e3c3b9c228a6/fs%2Fafs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Finternal.h?ref=ddde1d14d3be2506efa56e4b3794e3c3b9c228a6",
+      "patch": "@@ -1109,6 +1109,8 @@ ssize_t afs_read_dir(struct afs_vnode *dvnode, struct file *file)\n \t__acquires(&dvnode->validate_lock);\n extern void afs_d_release(struct dentry *);\n extern void afs_check_for_remote_deletion(struct afs_operation *);\n+extern struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,\n+\t\t\t\t unsigned int flags);\n \n /*\n  * dir_edit.c"
+    }
+  ]
+}

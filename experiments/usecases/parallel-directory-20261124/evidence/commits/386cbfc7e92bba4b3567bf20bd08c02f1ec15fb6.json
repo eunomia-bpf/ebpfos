@@ -1,0 +1,149 @@
+{
+  "sha": "386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+  "node_id": "C_kwDOADyTstoAKDM4NmNiZmM3ZTkyYmJhNGIzNTY3YmYyMGJkMDhjMDJmMWVjMTVmYjY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-20T00:12:29Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:25Z"
+    },
+    "message": "VFS: Separate two meaning of DCACHE_PAR_LOOKUP\n\nThe flags DCACHE_PAR_LOOKUP implies two distinct but related facts.\nFuture work will want to treat these separately so here we break them\napart.\n\n1/ a dentry with DCACHE_PAR_LOOKUP set is exclusively locked.  Only\n  one thread can be working on it.\n2/ a dentry with DCACHE_PAR_LOOKUP is neither positive nor negative,\n  the distinction has not yet been made as no lookup has completed.\n\nSo rename DCACHE_PAR_LOOKUP to DCACHE_LOCKED and uses it purely\nto indicate exclusive access.  It will later be used on other dentries.\n\nAlso add a new d_entry_type: DCACHE_INLOOKUP_TYPE - which is used when\nan in-lookup dentry is created, and changed when instantiated or when\nd_lookup_done() is called.\n\nWhere ever DCACHE_PAR_LOOKUP was set, we now set DCACHE_LOCKED and\nDCACHE_INLOOKUP_TYPE.\n\nWhere DCACHE_PAR_LOOKUP was cleared we now clear DCACE_LOCKED and if\ntype is DCACHE_INLOOKUP_TYPE that is reset to DCACHE_MISS_TYPE.\n\nWhere DCACHE_PAR_LOOKUP was tested there are two options:\n- We can test DCACHE_LOCKED.  This is done in d_wake_waiter()\n  where we are unlocking the dentry, in d_wait_lookup(), which is\n  renamed to d_wait_locked() and in d_lookup_acquire/d_lookup_release\n  which are also renamed.\n  rmdir_lock() also need to check DCACHE_LOCKED\n- We can test for DCACHE_INLOOKUP_TYPE.  We do this in\n  d_in_lookup() as that is what the remaining callers are actually\n  interested in.\n\nd_is_negative() now checks for DCACHE_INLOOKUP_TYPE, though there may\nnot be any places this is called on an in-lookup dentry.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "ec8e2dabe41c60ce120ed14b102015130ae7a7d7",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/ec8e2dabe41c60ce120ed14b102015130ae7a7d7"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+  "html_url": "https://github.com/neilbrown/linux/commit/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "208d83bd3ea910e27ffe805534236d25742a4322",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/208d83bd3ea910e27ffe805534236d25742a4322",
+      "html_url": "https://github.com/neilbrown/linux/commit/208d83bd3ea910e27ffe805534236d25742a4322"
+    }
+  ],
+  "stats": {
+    "total": 113,
+    "additions": 61,
+    "deletions": 52
+  },
+  "files": [
+    {
+      "sha": "9ce8a969df3c3155dc7be25406997a0c9e1ee798",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 19,
+      "changes": 44,
+      "blob_url": "https://github.com/neilbrown/linux/blob/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+      "patch": "@@ -1724,7 +1724,7 @@ static void __d_init(struct dentry *dentry, struct super_block *sb)\n  */\n static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n {\n-\tstatic struct lock_class_key __lookup_key;\n+\tstatic struct lock_class_key __lock_key;\n \tstruct dentry *dentry;\n \tchar *dname;\n \tint err;\n@@ -1769,7 +1769,7 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n \n \t__d_init(dentry, sb);\n \n-\tlockdep_init_map(&dentry->lookup_map, \"DCACHE_PAR_LOOKUP\", &__lookup_key, 0);\n+\tlockdep_init_map(&dentry->lock_map, \"DCACHE_LOCKED\", &__lock_key, 0);\n \tif (dentry->d_op && dentry->d_op->d_init) {\n \t\terr = dentry->d_op->d_init(dentry);\n \t\tif (err) {\n@@ -1918,8 +1918,8 @@ struct dentry *d_duplicate(struct dentry *dentry)\n \tif (unlikely(!new))\n \t\treturn ERR_PTR(-ENOMEM);\n \n-\tnew->d_flags |= DCACHE_PAR_LOOKUP;\n-\tlock_map_acquire_try(&new->lookup_map);\n+\tnew->d_flags |= DCACHE_LOCKED | DCACHE_INLOOKUP_TYPE;\n+\tlock_map_acquire_try(&new->lock_map);\n \tspin_lock(&parent->d_lock);\n \tnew->d_parent = dget_dlock(parent);\n \thlist_add_head(&new->d_sib, &parent->d_children);\n@@ -2695,22 +2695,22 @@ static void __d_rehash(struct dentry *entry)\n \thlist_bl_nulls_lock_add_head(&entry->d_hash, b, d_nulls(hash));\n }\n \n-void d_wait_lookup(struct dentry *dentry, unsigned int subclass)\n+void d_wait_locked(struct dentry *dentry, unsigned int subclass)\n {\n-\tif (likely(d_in_lookup(dentry))) {\n+\tif (likely(dentry->d_flags & DCACHE_LOCKED)) {\n \t\t/*\n \t\t * Tell lockdep we will wait for the lookup lock, after\n \t\t * dropping ->d_lock, but won't actually take it.\n \t\t */\n \t\tspin_release(&dentry->d_lock.dep_map, _THIS_IP_);\n-\t\tlock_acquire_exclusive(&dentry->lookup_map, subclass,\n+\t\tlock_acquire_exclusive(&dentry->lock_map, subclass,\n \t\t\t\t       0, NULL, _THIS_IP_);\n \t\tlock_map_release(&dentry->lookup_map);\n \t\tspin_acquire(&dentry->d_lock.dep_map, 0, 1, _THIS_IP_);\n \n-\t\tdentry->d_flags |= DCACHE_LOOKUP_WAITERS;\n+\t\tdentry->d_flags |= DCACHE_LOCK_WAITERS;\n \t\twait_var_event_spinlock(&dentry->d_flags,\n-\t\t\t\t\t!d_in_lookup(dentry) ||\n+\t\t\t\t\t!(dentry->d_flags & DCACHE_LOCKED) ||\n \t\t\t\t\td_unhashed(dentry),\n \t\t\t\t\t&dentry->d_lock);\n \t}\n@@ -2720,22 +2720,22 @@ static void __d_lookup_unhash_wake(struct dentry *dentry)\n {\n \tspin_lock(&dentry->d_lock);\n \t__d_drop(dentry);\n-\tif (dentry->d_flags & DCACHE_LOOKUP_WAITERS) {\n+\tif (dentry->d_flags & DCACHE_LOCK_WAITERS) {\n \t\twake_up_var_locked(&dentry->d_flags, &dentry->d_lock);\n-\t\tdentry->d_flags &= ~DCACHE_LOOKUP_WAITERS;\n+\t\tdentry->d_flags &= ~DCACHE_LOCK_WAITERS;\n \t}\n \tspin_unlock(&dentry->d_lock);\n }\n \n static inline void __d_wake_in_lookup_waiters_unlock(struct dentry *dentry)\n {\n-\tif (dentry->d_flags & DCACHE_PAR_LOOKUP) {\n-\t\tdentry->d_flags &= ~DCACHE_PAR_LOOKUP;\n-\t\tlock_map_release(&dentry->lookup_map);\n+\tif (dentry->d_flags & DCACHE_LOCKED) {\n+\t\tdentry->d_flags &= ~DCACHE_LOCKED;\n+\t\tlock_map_release(&dentry->lock_map);\n \t}\n-\tif (dentry->d_flags & DCACHE_LOOKUP_WAITERS) {\n+\tif (dentry->d_flags & DCACHE_LOCK_WAITERS) {\n \t\twake_up_var_locked(&dentry->d_flags, &dentry->d_lock);\n-\t\tdentry->d_flags &= ~DCACHE_LOOKUP_WAITERS;\n+\t\tdentry->d_flags &= ~DCACHE_LOCK_WAITERS;\n \t}\n }\n \n@@ -2791,7 +2791,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \tif (unlikely(!new))\n \t\treturn ERR_PTR(-ENOMEM);\n \n-\tnew->d_flags |= DCACHE_PAR_LOOKUP;\n+\tnew->d_flags |= DCACHE_LOCKED | DCACHE_INLOOKUP_TYPE;\n \tnew->d_parent = parent;\n \tif (parent->d_flags & DCACHE_DISCONNECTED)\n \t\tnew->d_flags |= DCACHE_DISCONNECTED;\n@@ -2834,7 +2834,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t\t\tif (hlist_empty(&parent->d_children))\n \t\t\t\tdget_dlock(parent);\n \t\t\thlist_add_head(&new->d_sib, &parent->d_children);\n-\t\t\tlock_map_acquire_try(&new->lookup_map);\n+\t\t\tlock_map_acquire_try(&new->lock_map);\n \t\t\treturn new;\n \t\t}\n \t}\n@@ -2869,7 +2869,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,\n \t * somebody is likely to be still doing lookup for it;\n \t * wait for them to finish\n \t */\n-\td_wait_lookup(dentry, 0);\n+\td_wait_locked(dentry, 0);\n \t/*\n \t * it's not in-lookup anymore.  We dropped the lock and d_seq\n \t * isn't much use as it is likely that an inode was attached.\n@@ -2961,6 +2961,10 @@ EXPORT_SYMBOL(d_alloc_trylock);\n void __d_lookup_unhash_wake_unlock(struct dentry *dentry)\n {\n \tspin_lock(&dentry->d_lock);\n+\n+\tif (d_in_lookup(dentry))\n+\t\tWRITE_ONCE(dentry->d_flags,\n+\t\t\t   dentry->d_flags & ~DCACHE_ENTRY_TYPE);\n \t__d_drop(dentry);\n \t__d_wake_in_lookup_waiters_unlock(dentry);\n \tspin_unlock(&dentry->d_lock);\n@@ -2979,6 +2983,8 @@ static inline void __d_add(struct dentry *dentry, struct inode *inode,\n \t\t__d_instantiate(dentry, inode);\n \tif (d_unhashed(dentry))\n \t\t__d_rehash(dentry);\n+\telse\n+\t\t__d_set_inode_and_type(dentry, inode, DCACHE_MISS_TYPE);\n \t__d_wake_in_lookup_waiters_unlock(dentry);\n \tspin_unlock(&dentry->d_lock);\n \tif (inode)"
+    },
+    {
+      "sha": "d6b321778611177232b3375febe150e8510a0dd1",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+      "patch": "@@ -243,7 +243,7 @@ extern struct dentry *__d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name, unsigned *seq);\n-void d_wait_lookup(struct dentry *dentry, unsigned int subclass);\n+void d_wait_locked(struct dentry *dentry, unsigned int subclass);\n #define D_LOOKUP_NEEDS_RETRY ((void*)1)\n \n bool dentry_matches(struct dentry *dentry,"
+    },
+    {
+      "sha": "121e0b7c54db1b4f9e80f37711b887682159c230",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+      "patch": "@@ -1882,22 +1882,23 @@ void rmdir_lock(struct dentry *dentry, int class)\n \t\t    d_count(child) <= 0)\n \t\t\t/* untouchable */\n \t\t\tcontinue;\n-\t\tif (!d_in_lookup(child) || d_unhashed(child))\n+\t\tif (!(child->d_flags & DCACHE_LOCKED) ||\n+\t\t    d_unhashed(child))\n \t\t\t/* Not interesting */\n \t\t\tcontinue;\n \n \t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n \t\t/* Recheck under lock */\n \t\tif (d_count(child) <= 0 ||\n-\t\t    !d_in_lookup(child) ||\n+\t\t    !(child->d_flags & DCACHE_LOCKED) ||\n \t\t    d_unhashed(child)) {\n \t\t\tspin_unlock(&child->d_lock);\n \t\t\tcontinue;\n \t\t}\n \t\tdget_dlock(child);\n \t\tspin_unlock(&dentry->d_lock);\n \n-\t\td_wait_lookup(child, 1);\n+\t\td_wait_locked(child, 1);\n \t\tspin_unlock(&child->d_lock);\n \t\tdput(child);\n \t\tgoto again;"
+    },
+    {
+      "sha": "1899334863138afdce6cf99cde12a5ef63c71add",
+      "filename": "fs/nfs/unlink.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Fnfs%2Funlink.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/fs%2Fnfs%2Funlink.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Funlink.c?ref=386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+      "patch": "@@ -66,7 +66,7 @@ static void nfs_async_unlink_release(void *calldata)\n \tstruct dentry *dentry = data->dentry;\n \tstruct super_block *sb = dentry->d_sb;\n \n-\td_lookup_acquire(dentry);\n+\td_lock_acquire(dentry);\n \td_lookup_done(dentry);\n \tnfs_free_unlinkdata(data);\n \tdput(dentry);\n@@ -163,7 +163,7 @@ static int nfs_call_unlink(struct dentry *dentry, struct inode *inode, struct nf\n \t\treturn ret;\n \t}\n \tdata->dentry = alias;\n-\td_lookup_release(alias);\n+\td_lock_release(alias);\n \n \tnfs_do_call_unlink(inode, data);\n \treturn 1;"
+    },
+    {
+      "sha": "66a77c91eb1162711b623a7c35d7ace3e28195f6",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 29,
+      "deletions": 27,
+      "changes": 56,
+      "blob_url": "https://github.com/neilbrown/linux/blob/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=386cbfc7e92bba4b3567bf20bd08c02f1ec15fb6",
+      "patch": "@@ -117,8 +117,8 @@ struct dentry {\n \t\t\t\t\t * possible!\n \t\t\t\t\t */\n \n-\t/* lockdep tracking of DCACHE_PAR_LOOKUP locks */\n-\tstruct lockdep_map\t\tlookup_map;\n+\t/* lockdep tracking of DCACHE_LOOKED locks */\n+\tstruct lockdep_map\t\tlock_map;\n \tstruct list_head d_lru;\t\t/* LRU list */\n \tstruct hlist_node d_sib;\t/* child of parent list */\n \tstruct hlist_head d_children;\t/* our children */\n@@ -208,8 +208,8 @@ enum dentry_flags {\n \tDCACHE_REFERENCED\t\t= BIT(6),\t/* Recently used, don't discard. */\n \tDCACHE_DONTCACHE\t\t= BIT(7),\t/* Purge from memory on final dput() */\n \tDCACHE_CANT_MOUNT\t\t= BIT(8),\n-\tDCACHE_LOOKUP_WAITERS\t\t= BIT(9),\t/* A thread is waiting for\n-\t\t\t\t\t\t\t * PAR_LOOKUP to clear\n+\tDCACHE_LOCK_WAITERS\t\t= BIT(9),\t/* A thread is waiting for\n+\t\t\t\t\t\t\t * LOCKED to clear\n \t\t\t\t\t\t\t */\n \tDCACHE_SHRINK_LIST\t\t= BIT(10),\n \tDCACHE_OP_WEAK_REVALIDATE\t= BIT(11),\n@@ -232,9 +232,10 @@ enum dentry_flags {\n \tDCACHE_REGULAR_TYPE\t\t= (4 << 19),\t/* Regular file type */\n \tDCACHE_SPECIAL_TYPE\t\t= (5 << 19),\t/* Other file type */\n \tDCACHE_SYMLINK_TYPE\t\t= (6 << 19),\t/* Symlink */\n+\tDCACHE_INLOOKUP_TYPE\t\t= (7 << 19),\t/* lookup not yet complete */\n \tDCACHE_NOKEY_NAME\t\t= BIT(22),\t/* Encrypted name encoded without key */\n \tDCACHE_OP_REAL\t\t\t= BIT(23),\n-\tDCACHE_PAR_LOOKUP\t\t= BIT(24),\t/* being looked up (with parent locked shared) */\n+\tDCACHE_LOCKED\t\t\t= BIT(24),\t/* Locked against access */\n \tDCACHE_DENTRY_CURSOR\t\t= BIT(25),\n \tDCACHE_NORCU\t\t\t= BIT(26),\t/* No RCU delay for freeing */\n \tDCACHE_PERSISTENT\t\t= BIT(27),\n@@ -397,6 +398,7 @@ static inline bool dget_alias_ilocked(struct dentry *dentry)\n }\n \n extern struct dentry *dget_parent(struct dentry *dentry);\n+static inline int d_in_lookup(const struct dentry *dentry);\n \n /**\n  * d_unhashed - is dentry hashed\n@@ -428,11 +430,6 @@ static inline void dont_mount(struct dentry *dentry)\n \n extern void __d_lookup_unhash_wake_unlock(struct dentry *dentry);\n \n-static inline int d_in_lookup(const struct dentry *dentry)\n-{\n-\treturn dentry->d_flags & DCACHE_PAR_LOOKUP;\n-}\n-\n static inline void d_lookup_done(struct dentry *dentry)\n {\n \tif (unlikely(d_in_lookup(dentry)))\n@@ -504,15 +501,20 @@ static inline bool d_is_file(const struct dentry *dentry)\n \treturn d_is_reg(dentry) || d_is_special(dentry);\n }\n \n-static inline bool d_is_negative(const struct dentry *dentry)\n+static inline bool d_flags_negative(unsigned flags)\n {\n-\t// TODO: check d_is_whiteout(dentry) also.\n-\treturn d_is_miss(dentry);\n+\treturn (flags & DCACHE_ENTRY_TYPE) == DCACHE_MISS_TYPE;\n }\n \n-static inline bool d_flags_negative(unsigned flags)\n+static inline int d_in_lookup(const struct dentry *dentry)\n {\n-\treturn (flags & DCACHE_ENTRY_TYPE) == DCACHE_MISS_TYPE;\n+\treturn __d_entry_type(dentry) == DCACHE_INLOOKUP_TYPE;\n+}\n+\n+static inline bool d_is_negative(const struct dentry *dentry)\n+{\n+\t// TODO: check d_is_whiteout(dentry) also.\n+\treturn d_is_miss(dentry) || d_in_lookup(dentry);\n }\n \n static inline bool d_is_positive(const struct dentry *dentry)\n@@ -566,33 +568,33 @@ static inline int simple_positive(const struct dentry *dentry)\n unsigned long vfs_pressure_ratio(unsigned long val);\n \n /**\n- * d_lookup_release - release ownership of DCACHE_PAR_LOOKUP lock\n+ * d_lock_release - release ownership of DCACHE_LOCKED lock\n  * @dentry: dentry that is locked\n  *\n  * If an in-lookup dentry is to be passed to another thread which\n- * will drop the in-lookup lock, then d_lookup_release() must be called\n+ * will drop the in-lookup lock, then d_lock_release() must be called\n  * to tell lockdep that this thread no lock holds the lock.  The\n- * thread that receives the lock must call d_lookup_acquire() to\n+ * thread that receives the lock must call d_lock_acquire() to\n  * acquire the lock.\n  */\n-static inline void d_lookup_release(struct dentry *dentry)\n+static inline void d_lock_release(struct dentry *dentry)\n {\n-\tif (d_in_lookup(dentry))\n-\t\tlock_map_release(&dentry->lookup_map);\n+\tif (dentry->d_flags & DCACHE_LOCKED)\n+\t\tlock_map_release(&dentry->lock_map);\n }\n \n /**\n- * d_lookup_acquire - acquire ownership of DCACHE_PAR_LOOKUP lock\n+ * d_lock_acquire - acquire ownership of DCACHE_LOCKED lock\n  * @dentry: dentry that is locked\n  *\n  * If an in-lookup dentry was passed to this thread, the\n- * d_lookup_acquire() must be called to tell lockdep that this\n- * thread now owns the DCACHE_PAR_LOOKUP lock.\n+ * d_lock_acquire() must be called to tell lockdep that this\n+ * thread now owns the DCACHE_LOCKED lock.\n  */\n-static inline void d_lookup_acquire(struct dentry *dentry)\n+static inline void d_lock_acquire(struct dentry *dentry)\n {\n-\tif (d_in_lookup(dentry))\n-\t\tlock_map_acquire_try(&dentry->lookup_map);\n+\tif (dentry->d_flags & DCACHE_LOCKED)\n+\t\tlock_map_acquire_try(&dentry->lock_map);\n }\n \n /**"
+    }
+  ]
+}

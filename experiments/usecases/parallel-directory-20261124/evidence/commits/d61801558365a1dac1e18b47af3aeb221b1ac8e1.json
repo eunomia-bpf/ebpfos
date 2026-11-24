@@ -1,0 +1,125 @@
+{
+  "sha": "d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+  "node_id": "C_kwDOADyTstoAKGQ2MTgwMTU1ODM2NWExZGFjMWUxOGI0N2FmM2FlYjIyMWIxYWM4ZTE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-03T23:59:19Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:26Z"
+    },
+    "message": "smb/client: switch d_fsdata to DCACHE_PRIVATE\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "08337ab8de5389e2d671ce06fc62589137747730",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/08337ab8de5389e2d671ce06fc62589137747730"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+  "html_url": "https://github.com/neilbrown/linux/commit/d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/d61801558365a1dac1e18b47af3aeb221b1ac8e1/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "abc44c7568645784e9651a9a1399d4b7dd2f5054",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/abc44c7568645784e9651a9a1399d4b7dd2f5054",
+      "html_url": "https://github.com/neilbrown/linux/commit/abc44c7568645784e9651a9a1399d4b7dd2f5054"
+    }
+  ],
+  "stats": {
+    "total": 41,
+    "additions": 26,
+    "deletions": 15
+  },
+  "files": [
+    {
+      "sha": "a68ded5c77a762423bf92d5ee37895e9461db901",
+      "filename": "fs/smb/client/cifsfs.h",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/d61801558365a1dac1e18b47af3aeb221b1ac8e1/fs%2Fsmb%2Fclient%2Fcifsfs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/d61801558365a1dac1e18b47af3aeb221b1ac8e1/fs%2Fsmb%2Fclient%2Fcifsfs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Fcifsfs.h?ref=d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+      "patch": "@@ -42,6 +42,13 @@ static inline unsigned long cifs_get_time(struct dentry *dentry)\n \treturn dentry->d_time;\n }\n \n+/* This is set to block d_revalidate on a file dentry that is being\n+ * removed - the target of unlink or rename.  This causes any open\n+ * attempt to block.  There may be existing opens but they can be\n+ * detected by checking d_count() under ->d_lock.\n+ */\n+#define DCACHE_BLOCKED DCACHE_PRIVATE\n+\n extern struct file_system_type cifs_fs_type, smb3_fs_type;\n extern const struct address_space_operations cifs_addr_ops;\n extern const struct address_space_operations cifs_addr_ops_smallbuf;"
+    },
+    {
+      "sha": "0bcdc0ecf9a285520537e5f7e72eeb7655f5d183",
+      "filename": "fs/smb/client/dir.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/d61801558365a1dac1e18b47af3aeb221b1ac8e1/fs%2Fsmb%2Fclient%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/d61801558365a1dac1e18b47af3aeb221b1ac8e1/fs%2Fsmb%2Fclient%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Fdir.c?ref=d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+      "patch": "@@ -874,7 +874,7 @@ cifs_d_revalidate(struct inode *dir, const struct qstr *name,\n \t\treturn -ECHILD;\n \n \t/* Wait for pending rename/unlink */\n-\twait_var_event(&direntry->d_fsdata, direntry->d_fsdata == NULL);\n+\twait_var_event(&direntry->d_flags, !(direntry->d_flags & DCACHE_BLOCKED));\n \n \tif (d_really_is_positive(direntry)) {\n \t\tint rc;"
+    },
+    {
+      "sha": "af5f6a8c5ae855a6f09323a00ea89ec8d3985bbe",
+      "filename": "fs/smb/client/inode.c",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 14,
+      "changes": 32,
+      "blob_url": "https://github.com/neilbrown/linux/blob/d61801558365a1dac1e18b47af3aeb221b1ac8e1/fs%2Fsmb%2Fclient%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/d61801558365a1dac1e18b47af3aeb221b1ac8e1/fs%2Fsmb%2Fclient%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Finode.c?ref=d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+      "patch": "@@ -28,13 +28,6 @@\n #include \"cached_dir.h\"\n #include \"reparse.h\"\n \n-/* This is stored in ->d_fsdata to block d_revalidate on a\n- * file dentry that is being removed - the target of unlink or rename.\n- * This causes any open attempt to block.  There may be existing opens\n- * but they can be detected by checking d_count() under ->d_lock.\n- */\n-#define CIFS_FSDATA_BLOCKED ((void *)1)\n-\n static void cifs_invalidate_cached_dir(struct cifs_tcon *tcon,\n \t\t\t\t       struct dentry *parent)\n {\n@@ -1986,10 +1979,10 @@ static int __cifs_unlink(struct inode *dir, struct dentry *dentry, bool sillyren\n \t\treturn PTR_ERR(tlink);\n \n \t/* opens might already be blocked by rename */\n-\tif (dentry->d_fsdata == NULL) {\n+\tif (!(dentry->d_flags & DCACHE_BLOCKED)) {\n \t\t/*\n \t\t * Block opens.\n-\t\t * No locking here as all that this guarantees\n+\t\t * No locking here as all that this guarantees FIXME\n \t\t * is that if another thread tries to open(), it\n \t\t * will either block, or will incremnt d_count()\n \t\t * before we test it below.\n@@ -1998,7 +1991,9 @@ static int __cifs_unlink(struct inode *dir, struct dentry *dentry, bool sillyren\n \t\t * old name after the silly-rename has completed.\n \t\t * This is not a strong guarantee though.\n \t\t */\n-\t\tdentry->d_fsdata = CIFS_FSDATA_BLOCKED;\n+\t\tspin_lock(&dentry->d_lock);\n+\t\tdentry->d_flags |= DCACHE_BLOCKED;\n+\t\tspin_unlock(&dentry->d_lock);\n \t\tunblock = true;\n \t}\n \n@@ -2123,8 +2118,12 @@ static int __cifs_unlink(struct inode *dir, struct dentry *dentry, bool sillyren\n \tfree_xid(xid);\n \tcifs_put_tlink(tlink);\n \t/* Allow lookups/opens */\n-\tif (unblock)\n-\t\tstore_release_wake_up(&dentry->d_fsdata, NULL);\n+\tif (unblock) {\n+\t\tspin_lock(&dentry->d_lock);\n+\t\tstore_release_wake_up(&dentry->d_flags,\n+\t\t\t\t      dentry->d_flags &~ DCACHE_BLOCKED);\n+\t\tspin_unlock(&dentry->d_lock);\n+\t}\n \treturn rc;\n }\n \n@@ -2582,7 +2581,9 @@ cifs_rename2(struct mnt_idmap *idmap, struct inode *source_dir,\n \t * old name after the rename has completed.\n \t * This is not a strong guarantee though.\n \t */\n-\ttarget_dentry->d_fsdata = CIFS_FSDATA_BLOCKED;\n+\tspin_lock(&target_dentry->d_lock);\n+\ttarget_dentry->d_flags |= DCACHE_BLOCKED;\n+\tspin_unlock(&target_dentry->d_lock);\n \n \ttcon = tlink_tcon(tlink);\n \tserver = tcon->ses->server;\n@@ -2728,7 +2729,10 @@ cifs_rename2(struct mnt_idmap *idmap, struct inode *source_dir,\n \n cifs_rename_exit:\n \t/* Allow lookups/opens */\n-\tstore_release_wake_up(&target_dentry->d_fsdata, NULL);\n+\tspin_lock(&target_dentry->d_lock);\n+\tstore_release_wake_up(&target_dentry->d_flags,\n+\t\t\t      target_dentry->d_flags &~ DCACHE_BLOCKED);\n+\tspin_unlock(&target_dentry->d_lock);\n \tkfree(info_buf_source);\n \tfree_dentry_path(page2);\n \tfree_dentry_path(page1);"
+    }
+  ]
+}

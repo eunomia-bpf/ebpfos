@@ -1,0 +1,161 @@
+{
+  "sha": "c7891400452d57c82faabe99d660d2b383a9294d",
+  "node_id": "C_kwDOADyTstoAKGM3ODkxNDAwNDUyZDU3YzgyZmFhYmU5OWQ2NjBkMmIzODNhOTI5NGQ",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-03T23:04:52Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:26Z"
+    },
+    "message": "nfs: move root_name out of d_fsdata into the inode\n\nPart of reducing size of dentry\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "bc1648cda64e3f584884d2fcc07dc2421c705b6d",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/bc1648cda64e3f584884d2fcc07dc2421c705b6d"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/c7891400452d57c82faabe99d660d2b383a9294d",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/c7891400452d57c82faabe99d660d2b383a9294d",
+  "html_url": "https://github.com/neilbrown/linux/commit/c7891400452d57c82faabe99d660d2b383a9294d",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/c7891400452d57c82faabe99d660d2b383a9294d/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/d61801558365a1dac1e18b47af3aeb221b1ac8e1",
+      "html_url": "https://github.com/neilbrown/linux/commit/d61801558365a1dac1e18b47af3aeb221b1ac8e1"
+    }
+  ],
+  "stats": {
+    "total": 44,
+    "additions": 10,
+    "deletions": 34
+  },
+  "files": [
+    {
+      "sha": "fe4e566377fbd0f1737b644390f5d3164709f066",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 13,
+      "changes": 13,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=c7891400452d57c82faabe99d660d2b383a9294d",
+      "patch": "@@ -1976,24 +1976,12 @@ static void nfs_dentry_iput(struct dentry *dentry, struct inode *inode)\n \tiput(inode);\n }\n \n-static void nfs_d_release(struct dentry *dentry)\n-{\n-\t/* free cached devname value, if it survived that far */\n-\tif (unlikely(dentry->d_fsdata)) {\n-\t\tif (dentry->d_flags & DCACHE_NFSFS_RENAMED)\n-\t\t\tWARN_ON(1);\n-\t\telse\n-\t\t\tkfree(dentry->d_fsdata);\n-\t}\n-}\n-\n const struct dentry_operations nfs_dentry_operations = {\n \t.d_revalidate\t= nfs_lookup_revalidate,\n \t.d_weak_revalidate\t= nfs_weak_revalidate,\n \t.d_delete\t= nfs_dentry_delete,\n \t.d_iput\t\t= nfs_dentry_iput,\n \t.d_automount\t= nfs_d_automount,\n-\t.d_release\t= nfs_d_release,\n };\n EXPORT_SYMBOL_GPL(nfs_dentry_operations);\n \n@@ -2081,7 +2069,6 @@ const struct dentry_operations nfs4_dentry_operations = {\n \t.d_delete\t= nfs_dentry_delete,\n \t.d_iput\t\t= nfs_dentry_iput,\n \t.d_automount\t= nfs_d_automount,\n-\t.d_release\t= nfs_d_release,\n };\n EXPORT_SYMBOL_GPL(nfs4_dentry_operations);\n "
+    },
+    {
+      "sha": "7a7cc1f7b12a294ac3705de19e68e61be6c76da9",
+      "filename": "fs/nfs/getroot.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "changes": 5,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Fgetroot.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Fgetroot.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fgetroot.c?ref=c7891400452d57c82faabe99d660d2b383a9294d",
+      "patch": "@@ -84,9 +84,8 @@ int nfs_get_root(struct super_block *s, struct fs_context *fc)\n \n \tsecurity_d_instantiate(root, inode);\n \tspin_lock(&root->d_lock);\n-\tif (IS_ROOT(root) && !root->d_fsdata &&\n-\t    !(root->d_flags & DCACHE_NFSFS_RENAMED)) {\n-\t\troot->d_fsdata = name;\n+\tif (IS_ROOT(root) && NFS_I(inode)->root_name) {\n+\t\tNFS_I(inode)->root_name = name;\n \t\tname = NULL;\n \t}\n \tspin_unlock(&root->d_lock);"
+    },
+    {
+      "sha": "5ebacd3c074c28e2eb0d272fdbf55936dc0d39b5",
+      "filename": "fs/nfs/inode.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Finode.c?ref=c7891400452d57c82faabe99d660d2b383a9294d",
+      "patch": "@@ -2524,6 +2524,7 @@ struct inode *nfs_alloc_inode(struct super_block *sb)\n \tnfsi->flags = 0UL;\n \tnfsi->cache_validity = 0UL;\n \tnfsi->ooo = NULL;\n+\tnfsi->root_name = NULL;\n #if IS_ENABLED(CONFIG_NFS_V4)\n \tnfsi->nfs4_acl = NULL;\n #endif /* CONFIG_NFS_V4 */\n@@ -2538,6 +2539,7 @@ EXPORT_SYMBOL_GPL(nfs_alloc_inode);\n \n void nfs_free_inode(struct inode *inode)\n {\n+\tkfree(NFS_I(inode)->root_name);\n \tkfree(NFS_I(inode)->ooo);\n \tkmem_cache_free(nfs_inode_cachep, NFS_I(inode));\n }"
+    },
+    {
+      "sha": "4e1dfeec83d42336bca3a45ff06aeea1d6a1d08f",
+      "filename": "fs/nfs/namespace.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Fnamespace.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Fnamespace.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fnamespace.c?ref=c7891400452d57c82faabe99d660d2b383a9294d",
+      "patch": "@@ -81,10 +81,10 @@ char *nfs_path(char **p, struct dentry *dentry_in, char *buffer,\n \t\tend = d_extract_string(&b);\n \t}\n \n-\t/* stablise ->d_fsdata */\n+\t/* stablise root_name */\n \tguard(spinlock)(&dentry->d_lock);\n \n-\tbase = dentry->d_fsdata;\n+\tbase = NFS_I(dentry->d_inode)->root_name;\n \tif (!base) {\n \t\tWARN_ON(1);\n \t\treturn end;"
+    },
+    {
+      "sha": "5972fdfd0a725bce2c498de3b49bd2fcc9625830",
+      "filename": "fs/nfs/unlink.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 16,
+      "changes": 16,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Funlink.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c7891400452d57c82faabe99d660d2b383a9294d/fs%2Fnfs%2Funlink.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Funlink.c?ref=c7891400452d57c82faabe99d660d2b383a9294d",
+      "patch": "@@ -136,7 +136,6 @@ static int nfs_call_unlink(struct dentry *dentry, struct inode *inode, struct nf\n \t}\n \tif (!d_in_lookup(alias)) {\n \t\tint ret;\n-\t\tvoid *devname_garbage = NULL;\n \n \t\t/*\n \t\t * Hey, we raced with lookup... See if we need to transfer\n@@ -146,20 +145,13 @@ static int nfs_call_unlink(struct dentry *dentry, struct inode *inode, struct nf\n \t\tif (d_really_is_positive(alias) &&\n \t\t    !nfs_compare_fh(NFS_FH(inode), NFS_FH(d_inode(alias))) &&\n \t\t    !(alias->d_flags & DCACHE_NFSFS_RENAMED)) {\n-\t\t\tdevname_garbage = alias->d_fsdata;\n \t\t\talias->d_fsdata = data;\n \t\t\talias->d_flags |= DCACHE_NFSFS_RENAMED;\n \t\t\tret = 1;\n \t\t} else\n \t\t\tret = 0;\n \t\tspin_unlock(&alias->d_lock);\n \t\tdput(alias);\n-\t\t/*\n-\t\t * If we'd displaced old cached devname, free it.  At that\n-\t\t * point dentry is definitely not a root, so we won't need\n-\t\t * that anymore.\n-\t\t */\n-\t\tkfree(devname_garbage);\n \t\treturn ret;\n \t}\n \tdata->dentry = alias;\n@@ -179,7 +171,6 @@ nfs_async_unlink(struct dentry *dentry, const struct qstr *name)\n {\n \tstruct nfs_unlinkdata *data;\n \tint status = -ENOMEM;\n-\tvoid *devname_garbage = NULL;\n \n \tdata = kzalloc_obj(*data);\n \tif (data == NULL)\n@@ -197,15 +188,8 @@ nfs_async_unlink(struct dentry *dentry, const struct qstr *name)\n \tif (dentry->d_flags & DCACHE_NFSFS_RENAMED)\n \t\tgoto out_unlock;\n \tdentry->d_flags |= DCACHE_NFSFS_RENAMED;\n-\tdevname_garbage = dentry->d_fsdata;\n \tdentry->d_fsdata = data;\n \tspin_unlock(&dentry->d_lock);\n-\t/*\n-\t * If we'd displaced old cached devname, free it.  At that\n-\t * point dentry is definitely not a root, so we won't need\n-\t * that anymore.\n-\t */\n-\tkfree(devname_garbage);\n \treturn 0;\n out_unlock:\n \tspin_unlock(&dentry->d_lock);"
+    },
+    {
+      "sha": "10123f94be8ad9be5e88ff47c2d975283bf9bdd1",
+      "filename": "include/linux/nfs_fs.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c7891400452d57c82faabe99d660d2b383a9294d/include%2Flinux%2Fnfs_fs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c7891400452d57c82faabe99d660d2b383a9294d/include%2Flinux%2Fnfs_fs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fnfs_fs.h?ref=c7891400452d57c82faabe99d660d2b383a9294d",
+      "patch": "@@ -202,6 +202,10 @@ struct nfs_inode {\n \t\t\t * operations\n \t\t\t */\n \t\t\t__be32\t\tcookieverf[NFS_DIR_VERIFIER_SIZE];\n+\t\t\t/*\n+\t\t\t * For a mountpoint, remember the path from server root\n+\t\t\t */\n+\t\t\tchar\t\t*root_name;\n \t\t};\n \t\t/* Regular file */\n \t\tstruct {"
+    }
+  ]
+}

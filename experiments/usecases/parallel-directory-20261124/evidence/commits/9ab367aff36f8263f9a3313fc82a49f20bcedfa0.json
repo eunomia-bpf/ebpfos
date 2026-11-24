@@ -1,0 +1,137 @@
+{
+  "sha": "9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+  "node_id": "C_kwDOADyTstoAKDlhYjM2N2FmZjM2ZjgyNjNmOWEzMzEzZmM4MmE0OWYyMGJjZWRmYTA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-09T01:02:17Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:21Z"
+    },
+    "message": "VFS: make d_alloc() local to VFS.\n\nd_alloc() is not useful.  d_alloc_name() is a better interface for\nthose cases where it is safe to allocate a dentry without\nsynchronisation with the VFS, and d_alloc_parallel() or\nd_alloc_trylock() should be used when synchronisation is needed.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "2246503b81d8a3d8a8c694750e244123dcc0523d",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/2246503b81d8a3d8a8c694750e244123dcc0523d"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+  "html_url": "https://github.com/neilbrown/linux/commit/9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "348051e084b99d8177efb132a4104e708c0df818",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/348051e084b99d8177efb132a4104e708c0df818",
+      "html_url": "https://github.com/neilbrown/linux/commit/348051e084b99d8177efb132a4104e708c0df818"
+    }
+  ],
+  "stats": {
+    "total": 10,
+    "additions": 8,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "7cebe79bea1545b19af2e6024b127e2a14d3b14a",
+      "filename": "Documentation/filesystems/porting.rst",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/Documentation%2Ffilesystems%2Fporting.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/Documentation%2Ffilesystems%2Fporting.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fporting.rst?ref=9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+      "patch": "@@ -1431,3 +1431,10 @@ you really don't want it.\n lookup_one() and lookup_noperm() are no longer available.  Use\n start_creating() or similar instead.\n \n+---\n+\n+**mandatory**\n+\n+d_alloc() is no longer exported as its use can be racy.  Use d_alloc_name()\n+when object creation is controlled separately from standard filesystem interface,\n+and d_alloc_parallel() or d_alloc_trylock() when standard interfaces can be used."
+    },
+    {
+      "sha": "eda19a07287edebf1d6c8cebe21312816e3407ea",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+      "patch": "@@ -2001,7 +2001,6 @@ struct dentry *d_alloc(struct dentry * parent, const struct qstr *name)\n \n \treturn dentry;\n }\n-EXPORT_SYMBOL(d_alloc);\n \n /**\n  * d_duplicate - duplicate a dentry for combined atomic operation"
+    },
+    {
+      "sha": "4420449dc78649261b41afe3bf3c103df7d52a4a",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+      "patch": "@@ -223,6 +223,7 @@ bool sync_lazytime(struct inode *inode);\n /*\n  * dcache.c\n  */\n+struct dentry *d_alloc(struct dentry * parent, const struct qstr *name);\n extern int d_set_mounted(struct dentry *dentry);\n extern long prune_dcache_sb(struct super_block *sb, struct shrink_control *sc);\n extern struct dentry *d_alloc_cursor(struct dentry *);"
+    },
+    {
+      "sha": "7f7491656c80c8411690ee2c5648cfc250bbaab4",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/9ab367aff36f8263f9a3313fc82a49f20bcedfa0/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=9ab367aff36f8263f9a3313fc82a49f20bcedfa0",
+      "patch": "@@ -258,7 +258,6 @@ extern void d_drop(struct dentry *dentry);\n extern void d_delete(struct dentry *);\n \n /* allocate/de-allocate */\n-extern struct dentry * d_alloc(struct dentry *, const struct qstr *);\n extern struct dentry * d_alloc_anon(struct super_block *);\n extern struct dentry * d_alloc_parallel(struct dentry *, const struct qstr *);\n extern struct dentry * d_alloc_trylock(struct dentry *, struct qstr *);"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "sha": "b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+  "node_id": "C_kwDOADyTstoAKGIxNjJhNWU3ZjJhYTZmMjQwNTYzMzg5MDRlNWRkMjE0ZWIwNjAxYWU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-06T03:06:46Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-02T22:40:07Z"
+    },
+    "message": "VFS: add d_duplicate()\n\nOccasionally a single operation can require two sub-operations on the\nsame name, and it is important that a d_alloc_parallel() (once that can\nbe run unlocked) does not create another dentry with the same name\nbetween the operations.\n\nTwo examples:\n1/ rename where the target name (a positive dentry) needs to be\n  \"silly-renamed\" to a temporary name so it will remain available on the\n  server (NFS and AFS).  Here the same name needs to be the subject\n  of one rename, and the target of another.\n2/ rename where the subject needs to be replaced with a white-out\n  (shmemfs).  Here the same name need to be the subject of a rename\n  and the target of a mknod()\n\nIn both cases the original dentry is renamed to something else, and a\nreplacement is instantiated, possibly as the target of d_move(), possibly\nby d_instantiate().\n\nCurrently d_alloc() is used to create the dentry and the exclusive lock\non the parent ensures no other dentry is created.  When\nd_alloc_parallel() is moved out of the parent lock, this will no longer\nbe sufficient.  In particular if the original is renamed away before the\nnew is instantiated, there is a window where d_alloc_parallel() could\ncreate another name.  \"silly-rename\" does work in this order.  shmemfs\nwhiteout doesn't open this hole but is essentially the same pattern and\nshould use the same approach.\n\nThe new d_duplicate() creates an in-lookup dentry with the same name as\nthe original dentry, which must be hashed.  There is no need to check if\nan in-lookup dentry exists with the same name as d_alloc_parallel() will\nnever try add one while the hashed dentry exists.  Once the new\nin-lookup is created, d_alloc_parallel() will find it and wait for it to\ncomplete, then use it.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "a735743d54c9e4b7f4790f64c531a025408c52ab",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/a735743d54c9e4b7f4790f64c531a025408c52ab"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+  "html_url": "https://github.com/neilbrown/linux/commit/b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/b162a5e7f2aa6f24056338904e5dd214eb0601ae/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb",
+      "html_url": "https://github.com/neilbrown/linux/commit/76c212a0a56ed17c99c4503d6db0dd6d5f20c5eb"
+    }
+  ],
+  "stats": {
+    "total": 52,
+    "additions": 52,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "cbd5738de168b05907324842aac6c36691d93f35",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 0,
+      "changes": 51,
+      "blob_url": "https://github.com/neilbrown/linux/blob/b162a5e7f2aa6f24056338904e5dd214eb0601ae/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/b162a5e7f2aa6f24056338904e5dd214eb0601ae/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+      "patch": "@@ -2000,6 +2000,57 @@ struct dentry *d_alloc(struct dentry * parent, const struct qstr *name)\n }\n EXPORT_SYMBOL(d_alloc);\n \n+/**\n+ * d_duplicate - duplicate a dentry for combined atomic operation\n+ * @dentry: the dentry to duplicate\n+ *\n+ * Some rename operations need to be combined with another operation\n+ * inside the filesystem.\n+ * 1/ A cluster filesystem when renaming to an in-use file might need to\n+ *   first \"silly-rename\" that target out of the way before the main rename\n+ * 2/ A filesystem that supports white-out might want to create a whiteout\n+ *   in place of the file being moved.\n+ *\n+ * For this they need two dentries which temporarily have the same name,\n+ * before one is renamed.  d_duplicate() provides for this.  Given a\n+ * positive hashed dentry, it creates a second in-lookup dentry.\n+ * Because the original dentry exists, no other thread will try to\n+ * create an in-lookup dentry, so there can be no race in this create.\n+ *\n+ * The caller should d_move() the original to a new name, often via a\n+ * rename request, and should call d_lookup_done() on the newly created\n+ * dentry.  If the new is instantiated then the old MUST either be moved\n+ * or dropped.\n+ *\n+ * Parent must be locked.\n+ *\n+ * Returns: an in-lookup dentry, or -ENOMEM.\n+ */\n+struct dentry *d_duplicate(struct dentry *dentry)\n+{\n+\tunsigned int hash = dentry->d_name.hash;\n+\tstruct dentry *parent = dentry->d_parent;\n+\tstruct hlist_bl_head *b = in_lookup_hash(parent, hash);\n+\tstruct dentry *new = __d_alloc(parent->d_sb, &dentry->d_name);\n+\n+\tif (unlikely(!new))\n+\t\treturn ERR_PTR(-ENOMEM);\n+\n+\tnew->d_flags |= DCACHE_PAR_LOOKUP;\n+\tspin_lock(&parent->d_lock);\n+\tnew->d_parent = dget_dlock(parent);\n+\thlist_add_head(&new->d_sib, &parent->d_children);\n+\tif (parent->d_flags & DCACHE_DISCONNECTED)\n+\t\tnew->d_flags |= DCACHE_DISCONNECTED;\n+\tspin_unlock(&parent->d_lock);\n+\n+\thlist_bl_lock(b);\n+\thlist_bl_add_head(&new->d_in_lookup_hash, b);\n+\thlist_bl_unlock(b);\n+\treturn new;\n+}\n+EXPORT_SYMBOL(d_duplicate);\n+\n struct dentry *d_alloc_anon(struct super_block *sb)\n {\n \treturn __d_alloc(sb, NULL);"
+    },
+    {
+      "sha": "2b7d99ec93068660221529d619c921c39e9569d0",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/b162a5e7f2aa6f24056338904e5dd214eb0601ae/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/b162a5e7f2aa6f24056338904e5dd214eb0601ae/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=b162a5e7f2aa6f24056338904e5dd214eb0601ae",
+      "patch": "@@ -259,6 +259,7 @@ extern struct dentry * d_alloc_anon(struct super_block *);\n extern struct dentry * d_alloc_parallel(struct dentry *, const struct qstr *);\n extern struct dentry * d_alloc_trylock(struct dentry *, struct qstr *);\n extern struct dentry * d_splice_alias(struct inode *, struct dentry *);\n+struct dentry *d_duplicate(struct dentry *dentry);\n /* weird procfs mess; *NOT* exported */\n extern struct dentry * d_splice_alias_ops(struct inode *, struct dentry *,\n \t\t\t\t\t  const struct dentry_operations *);"
+    }
+  ]
+}

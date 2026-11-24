@@ -1,0 +1,101 @@
+{
+  "sha": "abd698ecb60ce449e8dd5387158b5874cfc389a3",
+  "node_id": "C_kwDOADyTstoAKGFiZDY5OGVjYjYwY2U0NDllOGRkNTM4NzE1OGI1ODc0Y2ZjMzg5YTM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-11T03:46:13Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:23Z"
+    },
+    "message": "autofs: replace positive_after() with d_scan_positives()\n\nNow that d_scan_positives() is exported, autofs can use it.\n\nAn important difference from positive_after() is that d_scan_positives()\ndrop the ref to the \"prev\" dentry.  This means that\nget_next_positive_dentry() must take a reference to the new parent\nwhen stepping up, using dget_parent(), but otherwise\nallows that function to be significantly simplified.\n\nThe while() loop looks a little unbalanced as there is a dget_parent\nwithout a dput.  However when d_scan_positives() returns NULL, it will\nhave done a dput without a dget, which provides the required balance.\n\nThe dput(prev) at the end now doesn't (necessary) dput() the original\n\"prev\", but instead dput()s the parent of the returned dentry.\n\nNote that d_scan_positives() requires the caller to protect against\nrenames.  autofs doesn't need to take any action because it doesn't\nsupport rename at all.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "4de45f114b09a91e6daff0abdf2da4d8b6d34ab9",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/4de45f114b09a91e6daff0abdf2da4d8b6d34ab9"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/abd698ecb60ce449e8dd5387158b5874cfc389a3",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/abd698ecb60ce449e8dd5387158b5874cfc389a3",
+  "html_url": "https://github.com/neilbrown/linux/commit/abd698ecb60ce449e8dd5387158b5874cfc389a3",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/abd698ecb60ce449e8dd5387158b5874cfc389a3/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef",
+      "html_url": "https://github.com/neilbrown/linux/commit/97ce8bea2408a0a57c6350c01ffd6a52ebbe2fef"
+    }
+  ],
+  "stats": {
+    "total": 52,
+    "additions": 12,
+    "deletions": 40
+  },
+  "files": [
+    {
+      "sha": "277d9129754e17899f90cadee2a987987e81694a",
+      "filename": "fs/autofs/expire.c",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 40,
+      "changes": 52,
+      "blob_url": "https://github.com/neilbrown/linux/blob/abd698ecb60ce449e8dd5387158b5874cfc389a3/fs%2Fautofs%2Fexpire.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/abd698ecb60ce449e8dd5387158b5874cfc389a3/fs%2Fautofs%2Fexpire.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fautofs%2Fexpire.c?ref=abd698ecb60ce449e8dd5387158b5874cfc389a3",
+      "patch": "@@ -70,54 +70,26 @@ static int autofs_mount_busy(struct vfsmount *mnt,\n \treturn status;\n }\n \n-static struct dentry *positive_after(struct dentry *p, struct dentry *child)\n-{\n-\td_for_each_positive_child_continue(child, p) {\n-\t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n-\t\tif (simple_positive(child)) {\n-\t\t\tdget_dlock(child);\n-\t\t\tspin_unlock(&child->d_lock);\n-\t\t\tspin_unlock(&p->d_lock);\n-\t\t\treturn child;\n-\t\t}\n-\t\tspin_unlock(&child->d_lock);\n-\t}\n-\treturn NULL;\n-}\n-\n /*\n- * Calculate and dget next entry in the subdirs list under root.\n- */\n-static struct dentry *get_next_positive_subdir(struct dentry *prev,\n-\t\t\t\t\t       struct dentry *root)\n-{\n-\tstruct dentry *q;\n-\n-\tq = positive_after(root, prev);\n-\tdput(prev);\n-\treturn q;\n-}\n-\n-/*\n- * Calculate and dget next entry in top down tree traversal.\n+ * Calculate and dget() next entry in top down tree traversal,\n+ * and dput() the previous dentry.  If there are no positive\n+ * children, we stop up to the parent and look for next\n+ * sibling.\n+ * As autofs does not support rename, there is no risk\n+ * for the parent changing before we step up.\n  */\n static struct dentry *get_next_positive_dentry(struct dentry *prev,\n \t\t\t\t\t       struct dentry *root)\n {\n-\tstruct dentry *p = prev, *ret = NULL, *d = NULL;\n+\tstruct dentry *ret = NULL;\n \n \tif (prev == NULL)\n \t\treturn dget(root);\n \n-\twhile (1) {\n-\t\tstruct dentry *parent;\n-\n-\t\tret = positive_after(p, d);\n-\t\tif (ret || p == root)\n-\t\t\tbreak;\n-\t\tparent = p->d_parent;\n-\t\td = p;\n-\t\tp = parent;\n+\twhile ((ret = d_scan_positives(prev, ret, 0)) == NULL &&\n+\t       prev != root) {\n+\t\tret = prev;\n+\t\tprev = dget_parent(prev);\n \t}\n \tdput(prev);\n \treturn ret;\n@@ -415,7 +387,7 @@ static struct dentry *autofs_expire_indirect(struct super_block *sb,\n \t\treturn NULL;\n \n \tdentry = NULL;\n-\twhile ((dentry = get_next_positive_subdir(dentry, root))) {\n+\twhile ((dentry = d_scan_positives(root, dentry, 0))) {\n \t\tspin_lock(&sbi->fs_lock);\n \t\tino = autofs_dentry_ino(dentry);\n \t\tif (ino->flags & AUTOFS_INF_WANT_EXPIRE) {"
+    }
+  ]
+}

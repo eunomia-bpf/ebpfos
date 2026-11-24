@@ -1,0 +1,101 @@
+{
+  "sha": "83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a",
+  "node_id": "C_kwDOADyTstoAKDgzZGQwMmQ4MjIxOWIxZTNkYzhjNmQ3MTk3YTk2MWY5ZDBlODFjMGE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-06-16T01:16:27Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:25Z"
+    },
+    "message": "VFS: dentry_unlock is now unconditional\n\nNow that all dentries are locked, dentry_unlock() should always expect\nthe dentry to be locked.  So remove the condition and add a warning if it\never isn't locked.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "9677eca1d02365694b2737159c5d1d0370e9bca3",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/9677eca1d02365694b2737159c5d1d0370e9bca3"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a",
+  "html_url": "https://github.com/neilbrown/linux/commit/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf",
+      "html_url": "https://github.com/neilbrown/linux/commit/d9cb391a06698108e7a1cbc89dea7a6c4dd080cf"
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "additions": 4,
+    "deletions": 4
+  },
+  "files": [
+    {
+      "sha": "a195eba62875c96223e333b4717fa80f32578157",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=83dd02d82219b1e3dc8c6d7197a961f9d0e81c0a",
+      "patch": "@@ -3138,13 +3138,13 @@ EXPORT_SYMBOL(d_alloc_trylock);\n \n void dentry_unlock(struct dentry *dentry)\n {\n+\tif (WARN_ON(!(dentry->d_flags & DCACHE_LOCKED)))\n+\t\treturn;\n \tspin_lock(&dentry->d_lock);\n \tif (unlikely(d_in_lookup(dentry)))\n \t\t__d_drop(dentry);\n-\tif (dentry->d_flags & DCACHE_LOCKED) {\n-\t\tdentry->d_flags &= ~DCACHE_LOCKED;\n-\t\tlock_map_release(&dentry->lock_map);\n-\t}\n+\tdentry->d_flags &= ~DCACHE_LOCKED;\n+\tlock_map_release(&dentry->lock_map);\n \tif (dentry->d_flags & DCACHE_LOCK_WAITERS) {\n \t\twake_up_var_locked(&dentry->d_flags, &dentry->d_lock);\n \t\tdentry->d_flags &= ~DCACHE_LOCK_WAITERS;"
+    }
+  ]
+}

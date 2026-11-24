@@ -1,0 +1,101 @@
+{
+  "sha": "7f3d7bb730fd93ef41893b16c2a319c5238224d8",
+  "node_id": "C_kwDOADyTstoAKDdmM2Q3YmI3MzBmZDkzZWY0MTg5M2IxNmMyYTMxOWM1MjM4MjI0ZDg",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-06T00:59:53Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "cephfs: Use d_alloc_trylock() in ceph_readdir_prepopulate()\n\ncephfs uses the results of readdir to prime the dcache.  Using d_alloc()\nis no longer safe, even with an exclusive lock on the parent, as\nd_alloc_parallel() will be allowed to run unlocked.  The safe interface\nis d_alloc_trylock().  In the rare case that this blocks because there\nis a concurrent lookup for the same name there is little cost in not\ncompleting the allocating in the directory code.\n\nIt it still possible to create an inode at this point so we do that even\nwhen there is no dentry.\n\nSo change to use d_alloc_trylock() and handle -EWOULDBLOCK.  Also use\nQSTR_LEN() to initialise dname, and try_lookup_noperm instead of\nfull_name_hash() and d_lookup().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "f6810854a070fd03432b9d4cc7195c305cd98855",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/f6810854a070fd03432b9d4cc7195c305cd98855"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/7f3d7bb730fd93ef41893b16c2a319c5238224d8",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/7f3d7bb730fd93ef41893b16c2a319c5238224d8",
+  "html_url": "https://github.com/neilbrown/linux/commit/7f3d7bb730fd93ef41893b16c2a319c5238224d8",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/7f3d7bb730fd93ef41893b16c2a319c5238224d8/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "cf12cf85864dd88b90716a06300f5d6c3ab119e2",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/cf12cf85864dd88b90716a06300f5d6c3ab119e2",
+      "html_url": "https://github.com/neilbrown/linux/commit/cf12cf85864dd88b90716a06300f5d6c3ab119e2"
+    }
+  ],
+  "stats": {
+    "total": 53,
+    "additions": 26,
+    "deletions": 27
+  },
+  "files": [
+    {
+      "sha": "b3a22c57a742989ec78f8d7dcb93428970b509ee",
+      "filename": "fs/ceph/inode.c",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 27,
+      "changes": 53,
+      "blob_url": "https://github.com/neilbrown/linux/blob/7f3d7bb730fd93ef41893b16c2a319c5238224d8/fs%2Fceph%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/7f3d7bb730fd93ef41893b16c2a319c5238224d8/fs%2Fceph%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Finode.c?ref=7f3d7bb730fd93ef41893b16c2a319c5238224d8",
+      "patch": "@@ -2054,9 +2054,7 @@ int ceph_readdir_prepopulate(struct ceph_mds_request *req,\n \t\tstruct ceph_mds_reply_dir_entry *rde = rinfo->dir_entries + i;\n \t\tstruct ceph_vino tvino;\n \n-\t\tdname.name = rde->name;\n-\t\tdname.len = rde->name_len;\n-\t\tdname.hash = full_name_hash(parent, dname.name, dname.len);\n+\t\tdname = QSTR_LEN(rde->name, rde->name_len);\n \n \t\ttvino.ino = le64_to_cpu(rde->inode.in->ino);\n \t\ttvino.snap = le64_to_cpu(rde->inode.in->snapid);\n@@ -2072,27 +2070,24 @@ int ceph_readdir_prepopulate(struct ceph_mds_request *req,\n \t\t}\n \n retry_lookup:\n-\t\tdn = d_lookup(parent, &dname);\n-\t\tdoutc(cl, \"d_lookup on parent=%p name=%.*s got %p\\n\",\n+\t\tdn = d_alloc_trylock(parent, &dname);\n+\t\tdoutc(cl, \"d_alloc_trylock on parent=%p name=%.*s got %p\\n\",\n \t\t      parent, dname.len, dname.name, dn);\n-\n-\t\tif (!dn) {\n-\t\t\tdn = d_alloc(parent, &dname);\n-\t\t\tdoutc(cl, \"d_alloc %p '%.*s' = %p\\n\", parent,\n-\t\t\t      dname.len, dname.name, dn);\n-\t\t\tif (!dn) {\n-\t\t\t\tdoutc(cl, \"d_alloc badness\\n\");\n-\t\t\t\terr = -ENOMEM;\n-\t\t\t\tgoto out;\n-\t\t\t}\n-\t\t\tif (rde->is_nokey) {\n-\t\t\t\tspin_lock(&dn->d_lock);\n-\t\t\t\tdn->d_flags |= DCACHE_NOKEY_NAME;\n-\t\t\t\tspin_unlock(&dn->d_lock);\n-\t\t\t}\n-\t\t} else if (d_really_is_positive(dn) &&\n-\t\t\t   (ceph_ino(d_inode(dn)) != tvino.ino ||\n-\t\t\t    ceph_snap(d_inode(dn)) != tvino.snap)) {\n+\t\tif (dn == ERR_PTR(-EWOULDBLOCK)) {\n+\t\t\t/* Just handle the inode info */\n+\t\t\tdn = NULL;\n+\t\t} else if (IS_ERR(dn)) {\n+\t\t\tdoutc(cl, \"d_alloc_trylock badness\\n\");\n+\t\t\terr = PTR_ERR(dn);\n+\t\t\tgoto out;\n+\t\t} else if (d_in_lookup(dn) && rde->is_nokey) {\n+\t\t\tspin_lock(&dn->d_lock);\n+\t\t\tdn->d_flags |= DCACHE_NOKEY_NAME;\n+\t\t\tspin_unlock(&dn->d_lock);\n+\t\t}\n+\t\tif (dn && d_really_is_positive(dn) &&\n+\t\t    (ceph_ino(d_inode(dn)) != tvino.ino ||\n+\t\t     ceph_snap(d_inode(dn)) != tvino.snap)) {\n \t\t\tstruct ceph_dentry_info *di = ceph_dentry(dn);\n \t\t\tdoutc(cl, \" dn %p points to wrong inode %p\\n\",\n \t\t\t      dn, d_inode(dn));\n@@ -2112,7 +2107,7 @@ int ceph_readdir_prepopulate(struct ceph_mds_request *req,\n \t\t}\n \n \t\t/* inode */\n-\t\tif (d_really_is_positive(dn)) {\n+\t\tif (dn && d_really_is_positive(dn)) {\n \t\t\tin = d_inode(dn);\n \t\t} else {\n \t\t\tin = ceph_get_inode(parent->d_sb, tvino, NULL);\n@@ -2130,21 +2125,25 @@ int ceph_readdir_prepopulate(struct ceph_mds_request *req,\n \t\tif (ret < 0) {\n \t\t\tpr_err_client(cl, \"badness on %p %llx.%llx\\n\", in,\n \t\t\t\t      ceph_vinop(in));\n-\t\t\tif (d_really_is_negative(dn)) {\n+\t\t\tif (!dn || d_really_is_negative(dn)) {\n \t\t\t\tif (inode_state_read_once(in) & I_NEW) {\n \t\t\t\t\tihold(in);\n \t\t\t\t\tdiscard_new_inode(in);\n \t\t\t\t}\n \t\t\t\tiput(in);\n \t\t\t}\n-\t\t\td_drop(dn);\n+\t\t\tif (dn)\n+\t\t\t\td_drop(dn);\n \t\t\terr = ret;\n \t\t\tgoto next_item;\n \t\t}\n \t\tif (inode_state_read_once(in) & I_NEW)\n \t\t\tunlock_new_inode(in);\n \n-\t\tif (d_really_is_negative(dn)) {\n+\t\tif (!dn)\n+\t\t\tgoto next_item;\n+\n+\t\tif (d_in_lookup(dn) || d_really_is_negative(dn)) {\n \t\t\tif (ceph_security_xattr_deadlock(in)) {\n \t\t\t\tdoutc(cl, \" skip splicing dn %p to inode %p\"\n \t\t\t\t      \" (security xattr deadlock)\\n\", dn, in);"
+    }
+  ]
+}

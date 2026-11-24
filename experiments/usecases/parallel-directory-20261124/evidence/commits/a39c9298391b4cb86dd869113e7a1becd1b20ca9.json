@@ -1,0 +1,101 @@
+{
+  "sha": "a39c9298391b4cb86dd869113e7a1becd1b20ca9",
+  "node_id": "C_kwDOADyTstoAKGEzOWM5Mjk4MzkxYjRjYjg2ZGQ4NjkxMTNlN2ExYmVjZDFiMjBjYTk",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-06-25T00:54:25Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "smb/client: Use d_alloc_trylock() in cifs_prime_dcache()\n\ncifs uses the results of readdir to prime the dcache.  Using\nd_alloc_parallel() can block if there is a concurrent lookup.  Blocking\nin that case is pointless as the lookup will add info to the dcache and\nthere is no value in the readdir waiting to see if it should add the\ninfo too.\n\nAlso this call to d_alloc_parallel() is made while the parent\ndirectory is locked.  A proposed change to locking will lock the parent\nlater, after d_alloc_parallel().  This means it won't be safe to wait in\nd_alloc_parallel() while holding the directory lock.\n\nSo change to use d_alloc_trylock().  As d_alloc_trylock() includes a\ntry_lookup we don't need both.   Rearrange the code so we can choose\neither a try_lookup or d_alloc_trylock.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "135b2517d506cd10e985aac48f9b7dfa4595390a",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/135b2517d506cd10e985aac48f9b7dfa4595390a"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/a39c9298391b4cb86dd869113e7a1becd1b20ca9",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/a39c9298391b4cb86dd869113e7a1becd1b20ca9",
+  "html_url": "https://github.com/neilbrown/linux/commit/a39c9298391b4cb86dd869113e7a1becd1b20ca9",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/a39c9298391b4cb86dd869113e7a1becd1b20ca9/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "645a294514c4ab3ae03f114f8eaec5af126924eb",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/645a294514c4ab3ae03f114f8eaec5af126924eb",
+      "html_url": "https://github.com/neilbrown/linux/commit/645a294514c4ab3ae03f114f8eaec5af126924eb"
+    }
+  ],
+  "stats": {
+    "total": 50,
+    "additions": 24,
+    "deletions": 26
+  },
+  "files": [
+    {
+      "sha": "96ded5fe4a895b8202c6dd6e9ee3ac0545bb392c",
+      "filename": "fs/smb/client/readdir.c",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 26,
+      "changes": 50,
+      "blob_url": "https://github.com/neilbrown/linux/blob/a39c9298391b4cb86dd869113e7a1becd1b20ca9/fs%2Fsmb%2Fclient%2Freaddir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/a39c9298391b4cb86dd869113e7a1becd1b20ca9/fs%2Fsmb%2Fclient%2Freaddir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Freaddir.c?ref=a39c9298391b4cb86dd869113e7a1becd1b20ca9",
+      "patch": "@@ -77,36 +77,34 @@ cifs_prime_dcache(struct dentry *parent, struct qstr *name,\n \n \tcifs_dbg(FYI, \"%s: for %s\\n\", __func__, name->name);\n \n-\tdentry = try_lookup_noperm(name, parent);\n-\tif (!dentry) {\n-\t\t/*\n-\t\t * If we know that the inode will need to be revalidated\n-\t\t * immediately, then don't create a new dentry for it.\n-\t\t * We'll end up doing an on the wire call either way and\n-\t\t * this spares us an invalidation.\n-\t\t */\n-retry:\n-\t\tif (posix) {\n-\t\t\tswitch (fattr->cf_mode & S_IFMT) {\n-\t\t\tcase S_IFLNK:\n-\t\t\tcase S_IFBLK:\n-\t\t\tcase S_IFCHR:\n-\t\t\t\treparse_need_reval = true;\n-\t\t\t\tbreak;\n-\t\t\tdefault:\n-\t\t\t\tbreak;\n-\t\t\t}\n-\t\t} else if (fattr->cf_cifsattrs & ATTR_REPARSE_POINT) {\n+\t/*\n+\t * If we know that the inode will need to be revalidated\n+\t * immediately, then don't create a new dentry for it.\n+\t * We'll end up doing an on the wire call either way and\n+\t * this spares us an invalidation.\n+\t */\n+\tif (posix) {\n+\t\tswitch (fattr->cf_mode & S_IFMT) {\n+\t\tcase S_IFLNK:\n+\t\tcase S_IFBLK:\n+\t\tcase S_IFCHR:\n \t\t\treparse_need_reval = true;\n+\t\t\tbreak;\n+\t\tdefault:\n+\t\t\tbreak;\n \t\t}\n+\t} else if (fattr->cf_cifsattrs & ATTR_REPARSE_POINT) {\n+\t\treparse_need_reval = true;\n+\t}\n \n-\t\tif (reparse_need_reval ||\n-\t\t    (fattr->cf_flags & CIFS_FATTR_NEED_REVAL))\n-\t\t\treturn;\n+retry:\n+\tif (reparse_need_reval ||\n+\t    (fattr->cf_flags & CIFS_FATTR_NEED_REVAL))\n+\t\tdentry = try_lookup_noperm(name, parent);\n+\telse\n+\t\tdentry = d_alloc_trylock(parent, name);\n \n-\t\tdentry = d_alloc_parallel(parent, name);\n-\t}\n-\tif (IS_ERR(dentry))\n+\tif (!dentry || IS_ERR(dentry))\n \t\treturn;\n \tif (!d_in_lookup(dentry)) {\n \t\tinode = d_inode(dentry);"
+    }
+  ]
+}

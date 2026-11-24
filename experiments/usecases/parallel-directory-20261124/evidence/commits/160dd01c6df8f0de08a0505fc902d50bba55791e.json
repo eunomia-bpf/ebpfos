@@ -1,0 +1,113 @@
+{
+  "sha": "160dd01c6df8f0de08a0505fc902d50bba55791e",
+  "node_id": "C_kwDOADyTstoAKDE2MGRkMDFjNmRmOGYwZGUwOGEwNTA1ZmM5MDJkNTBiYmE1NTc5MWU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-02T00:43:58Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:20Z"
+    },
+    "message": "VFS: remove d_add()\n\nd_add() has been supplanted by d_splice_alias(), d_make_persistent() and\nothers.  It is no longer used and can be discarded\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "31bf22fab47ed74cf9965cd0873e9ab8cd1fa41d",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/31bf22fab47ed74cf9965cd0873e9ab8cd1fa41d"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/160dd01c6df8f0de08a0505fc902d50bba55791e",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/160dd01c6df8f0de08a0505fc902d50bba55791e",
+  "html_url": "https://github.com/neilbrown/linux/commit/160dd01c6df8f0de08a0505fc902d50bba55791e",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/160dd01c6df8f0de08a0505fc902d50bba55791e/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0ff968bf83652bc6621311512ca586d25fa7ef50",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/0ff968bf83652bc6621311512ca586d25fa7ef50",
+      "html_url": "https://github.com/neilbrown/linux/commit/0ff968bf83652bc6621311512ca586d25fa7ef50"
+    }
+  ],
+  "stats": {
+    "total": 21,
+    "additions": 0,
+    "deletions": 21
+  },
+  "files": [
+    {
+      "sha": "5b81b7c11c72b29abe256a1237b734192d70a40b",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 19,
+      "changes": 19,
+      "blob_url": "https://github.com/neilbrown/linux/blob/160dd01c6df8f0de08a0505fc902d50bba55791e/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/160dd01c6df8f0de08a0505fc902d50bba55791e/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=160dd01c6df8f0de08a0505fc902d50bba55791e",
+      "patch": "@@ -3110,25 +3110,6 @@ static inline void __d_add(struct dentry *dentry, struct inode *inode,\n \t\tspin_unlock(&inode->i_lock);\n }\n \n-/**\n- * d_add - add dentry to hash queues\n- * @entry: dentry to add\n- * @inode: The inode to attach to this dentry\n- *\n- * This adds the entry to the hash queues and initializes @inode.\n- * The entry was actually filled in earlier during d_alloc().\n- */\n-\n-void d_add(struct dentry *entry, struct inode *inode)\n-{\n-\tif (inode) {\n-\t\tsecurity_d_instantiate(entry, inode);\n-\t\tspin_lock(&inode->i_lock);\n-\t}\n-\t__d_add(entry, inode, NULL);\n-}\n-EXPORT_SYMBOL(d_add);\n-\n struct dentry *d_make_persistent(struct dentry *dentry, struct inode *inode)\n {\n \tWARN_ON(d_really_is_positive(dentry));"
+    },
+    {
+      "sha": "b457b1e4adfd1f79cda2ea453c55da401c1805d3",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/160dd01c6df8f0de08a0505fc902d50bba55791e/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/160dd01c6df8f0de08a0505fc902d50bba55791e/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=160dd01c6df8f0de08a0505fc902d50bba55791e",
+      "patch": "@@ -300,8 +300,6 @@ extern int path_has_submounts(const struct path *);\n  */\n extern void d_rehash(struct dentry *);\n  \n-extern void d_add(struct dentry *, struct inode *);\n-\n /* used for rename() and baskets */\n extern void d_move(struct dentry *, struct dentry *);\n extern void d_exchange(struct dentry *, struct dentry *);"
+    }
+  ]
+}

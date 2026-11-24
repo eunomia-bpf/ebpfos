@@ -1,0 +1,149 @@
+{
+  "sha": "38591d8f5f3a0030334fba7bcb21163dec0b4316",
+  "node_id": "C_kwDOADyTstoAKDM4NTkxZDhmNWYzYTAwMzAzMzRmYmE3YmNiMjExNjNkZWMwYjQzMTY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-10-23T02:28:04Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "VFS/xfs/ntfs: drop parent lock across d_alloc_parallel() in d_add_ci()\n\nA proposed change will invert the lock ordering between\nd_alloc_parallel() and inode_lock() on the parent.\nWhen that happens it will not be safe to call d_alloc_parallel() while\nholding the parent lock - even shared.\n\nWe don't need to keep the parent lock held when d_add_ci() is run - the\nVFS doesn't need it as dentry is exclusively held due to\nDCACHE_PAR_LOOKUP and the filesystem has finished its work.\n\nSo drop and reclaim the lock (shared or exclusive as determined by\nLOOKUP_SHARED) to avoid future deadlock.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "83c2cb74b9a191de8a3b0d3befd010123eb64ea8",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/83c2cb74b9a191de8a3b0d3befd010123eb64ea8"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/38591d8f5f3a0030334fba7bcb21163dec0b4316",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/38591d8f5f3a0030334fba7bcb21163dec0b4316",
+  "html_url": "https://github.com/neilbrown/linux/commit/38591d8f5f3a0030334fba7bcb21163dec0b4316",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/38591d8f5f3a0030334fba7bcb21163dec0b4316/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd",
+      "html_url": "https://github.com/neilbrown/linux/commit/0a86e7d5e096661a3618cf6cdfb3a51b3a130bfd"
+    }
+  ],
+  "stats": {
+    "total": 46,
+    "additions": 39,
+    "deletions": 7
+  },
+  "files": [
+    {
+      "sha": "f6a38bd9c68ee2793623d6752b95f676359ea91c",
+      "filename": "Documentation/filesystems/porting.rst",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/neilbrown/linux/blob/38591d8f5f3a0030334fba7bcb21163dec0b4316/Documentation%2Ffilesystems%2Fporting.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/38591d8f5f3a0030334fba7bcb21163dec0b4316/Documentation%2Ffilesystems%2Fporting.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fporting.rst?ref=38591d8f5f3a0030334fba7bcb21163dec0b4316",
+      "patch": "@@ -1409,3 +1409,10 @@ use only if you have no alternative.\n The .create inode_operation no longer receives the 'excl' arg.  It must\n always assume the file does not already exist.  If the filesystem needs\n to be involved in non-exclusive create, it should provide atomic_open.\n+\n+---\n+\n+**mandatory**\n+\n+d_add_ci() must now be passed the flags arguemnt that was given to ->lookup\n+"
+    },
+    {
+      "sha": "61e0896dc077c8cffd2f9c29744f72436ab50deb",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 4,
+      "changes": 32,
+      "blob_url": "https://github.com/neilbrown/linux/blob/38591d8f5f3a0030334fba7bcb21163dec0b4316/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/38591d8f5f3a0030334fba7bcb21163dec0b4316/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=38591d8f5f3a0030334fba7bcb21163dec0b4316",
+      "patch": "@@ -2383,6 +2383,7 @@ EXPORT_SYMBOL(d_obtain_root);\n  * @dentry: the negative dentry that was passed to the parent's lookup func\n  * @inode:  the inode case-insensitive lookup has found\n  * @name:   the case-exact name to be associated with the returned dentry\n+ * @lookup_flags: flags passed to ->lookup\n  *\n  * This is to avoid filling the dcache with case-insensitive names to the\n  * same inode, only the actual correct case is stored in the dcache for\n@@ -2395,9 +2396,10 @@ EXPORT_SYMBOL(d_obtain_root);\n  * the exact case, and return the spliced entry.\n  */\n struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,\n-\t\t\tstruct qstr *name)\n+\t\t\tstruct qstr *name, unsigned int lookup_flags)\n {\n \tstruct dentry *found, *res;\n+\tbool must_unlock = false;\n \n \t/*\n \t * First check if a dentry matching the name already exists,\n@@ -2409,24 +2411,46 @@ struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,\n \t\treturn found;\n \t}\n \tif (d_in_lookup(dentry)) {\n+\t\t/*\n+\t\t * We are holding parent lock and so don't want to wait\n+\t\t * for a d_in_lookup() dentry.  We can safely drop the\n+\t\t * parent lock and reclaim it as we have exclusive\n+\t\t * access to dentry as it is d_in_lookup() (so\n+\t\t * ->d_parent is stable) and we are near the end\n+\t\t * ->lookup() and will shortly drop the lock anyway.\n+\t\t * We cannot retake the lock while the new dentry is in-lookup\n+\t\t */\n+\t\tif (lookup_flags & LOOKUP_SHARED)\n+\t\t\tinode_unlock_shared(d_inode(dentry->d_parent));\n+\t\telse\n+\t\t\tinode_unlock(d_inode(dentry->d_parent));\n+\t\tmust_unlock = true;\n \t\tfound = d_alloc_parallel(dentry->d_parent, name);\n \t\tif (IS_ERR(found) || !d_in_lookup(found)) {\n \t\t\tiput(inode);\n-\t\t\treturn found;\n+\t\t\tgoto out_unlock;\n \t\t}\n \t} else {\n \t\tfound = d_alloc(dentry->d_parent, name);\n \t\tif (!found) {\n \t\t\tiput(inode);\n \t\t\treturn ERR_PTR(-ENOMEM);\n-\t\t} \n+\t\t}\n \t}\n \tres = d_splice_alias(inode, found);\n \tif (res) {\n \t\td_lookup_done(found);\n \t\tdput(found);\n-\t\treturn res;\n+\t\tfound = res;\n \t}\n+\tif (!must_unlock)\n+\t\treturn found;\n+out_unlock:\n+\td_lookup_done(dentry);\n+\tif (lookup_flags & LOOKUP_SHARED)\n+\t\tinode_lock_shared(d_inode(dentry->d_parent));\n+\telse\n+\t\tinode_lock_nested(d_inode(dentry->d_parent), I_MUTEX_PARENT);\n \treturn found;\n }\n EXPORT_SYMBOL(d_add_ci);"
+    },
+    {
+      "sha": "61cfa4e165863b7136906ab9833238361a7a7287",
+      "filename": "fs/ntfs/namei.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/38591d8f5f3a0030334fba7bcb21163dec0b4316/fs%2Fntfs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/38591d8f5f3a0030334fba7bcb21163dec0b4316/fs%2Fntfs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fntfs%2Fnamei.c?ref=38591d8f5f3a0030334fba7bcb21163dec0b4316",
+      "patch": "@@ -309,7 +309,7 @@ static struct dentry *ntfs_lookup(struct inode *dir_ino, struct dentry *dent,\n \t\t}\n \t\tnls_name.hash = full_name_hash(dent, nls_name.name, nls_name.len);\n \n-\t\tdent = d_add_ci(dent, dent_inode, &nls_name);\n+\t\tdent = d_add_ci(dent, dent_inode, &nls_name, flags);\n \t\tkfree(nls_name.name);\n \t\treturn dent;\n "
+    },
+    {
+      "sha": "e218e265127123be9c09a7d6b7eed0f287fda632",
+      "filename": "fs/xfs/xfs_iops.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/38591d8f5f3a0030334fba7bcb21163dec0b4316/fs%2Fxfs%2Fxfs_iops.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/38591d8f5f3a0030334fba7bcb21163dec0b4316/fs%2Fxfs%2Fxfs_iops.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fxfs%2Fxfs_iops.c?ref=38591d8f5f3a0030334fba7bcb21163dec0b4316",
+      "patch": "@@ -368,7 +368,7 @@ xfs_vn_ci_lookup(\n \t/* else case-insensitive match... */\n \tdname.name = ci_name.name;\n \tdname.len = ci_name.len;\n-\tdentry = d_add_ci(dentry, VFS_I(ip), &dname);\n+\tdentry = d_add_ci(dentry, VFS_I(ip), &dname, flags);\n \tkfree(ci_name.name);\n \treturn dentry;\n }"
+    },
+    {
+      "sha": "97d11f5e6a7b936175a8f3d5b069391bab50ac98",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/38591d8f5f3a0030334fba7bcb21163dec0b4316/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/38591d8f5f3a0030334fba7bcb21163dec0b4316/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=38591d8f5f3a0030334fba7bcb21163dec0b4316",
+      "patch": "@@ -267,7 +267,8 @@ struct dentry *d_duplicate(struct dentry *dentry);\n /* weird procfs mess; *NOT* exported */\n extern struct dentry * d_splice_alias_ops(struct inode *, struct dentry *,\n \t\t\t\t\t  const struct dentry_operations *);\n-extern struct dentry * d_add_ci(struct dentry *, struct inode *, struct qstr *);\n+extern struct dentry * d_add_ci(struct dentry *, struct inode *, struct qstr *,\n+\t\t\t\tunsigned int);\n extern bool d_same_name(const struct dentry *dentry, const struct dentry *parent,\n \t\t\tconst struct qstr *name);\n extern struct dentry *d_find_any_alias(struct inode *inode);"
+    }
+  ]
+}

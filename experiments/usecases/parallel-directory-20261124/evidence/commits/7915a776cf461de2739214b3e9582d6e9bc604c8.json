@@ -1,0 +1,101 @@
+{
+  "sha": "7915a776cf461de2739214b3e9582d6e9bc604c8",
+  "node_id": "C_kwDOADyTstoAKDc5MTVhNzc2Y2Y0NjFkZTI3MzkyMTRiM2U5NTgyZDZlOWJjNjA0Yzg",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-03T12:05:06Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:17Z"
+    },
+    "message": "nfs: fix open-blocking with d_fsdata\n\nThe logic described in block_revalidate() that ->d_lock must be taken in\nlookup_open() missed the fact that sometimes lookup_open() isn't called.\n\nIf open_last_lookups() is called while still in RCU-walk and\nlookup_fast() finds a dentry, it does not take ->d_lock or increment\nd_count() before calling d_revalidate() - only afterwards.\n\nSo on that path d_count() can be incremented and the file opened *after*\nnfs_unlink() has checked d_count() and set NFS_FSDATA_BLOCKED.  So an\napplication could have the file open when it is unlinked on the server.\n\nTo fix this we need block block_revalidate() to ensure the RCU-walk path\nis blocked as well. This is easily done with\n  write_seqcount_invalidate(&dentry->d_seq);\n\nlegitimize_path() will increment d_count() and then check d_seq.\nThe write_seqcount_invalidate() call with cause that check to fail if\nnfs_unlink() has already seen d_count() being 1.  So the RCU-walk will\nfail with -ECHILD and it will be retried as a ref-walk.\n\nAlso the smp_load_acquire() in __nfs_lookup_revalidate() is pointless.\nwait_var_event() contains the required barriers (a spinlock in\nprepare_to_wait_event()) to ensure the correct value is read after any\nwakeup.\n\nThat barrier does apply for the very first test of the condition in\nwait_var_event) but the locking of ->d_lock described above provides\nsufficient barriers.\n\nFixes: 99bc9f2eb3f7 (\"NFS: add barriers when testing for NFS_FSDATA_BLOCKED\")\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "5bd6e29a061d6ae25dd0b7ba9c7d75eead6db03d",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/5bd6e29a061d6ae25dd0b7ba9c7d75eead6db03d"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/7915a776cf461de2739214b3e9582d6e9bc604c8",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/7915a776cf461de2739214b3e9582d6e9bc604c8",
+  "html_url": "https://github.com/neilbrown/linux/commit/7915a776cf461de2739214b3e9582d6e9bc604c8",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/7915a776cf461de2739214b3e9582d6e9bc604c8/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "e2b106f9e15bf8c8bed563598a58555589217ca3",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/e2b106f9e15bf8c8bed563598a58555589217ca3",
+      "html_url": "https://github.com/neilbrown/linux/commit/e2b106f9e15bf8c8bed563598a58555589217ca3"
+    }
+  ],
+  "stats": {
+    "total": 14,
+    "additions": 8,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "4f1bf45b0c707935db67dd3b5c1dffd9f30435cc",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 6,
+      "changes": 14,
+      "blob_url": "https://github.com/neilbrown/linux/blob/7915a776cf461de2739214b3e9582d6e9bc604c8/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/7915a776cf461de2739214b3e9582d6e9bc604c8/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=7915a776cf461de2739214b3e9582d6e9bc604c8",
+      "patch": "@@ -1837,8 +1837,7 @@ __nfs_lookup_revalidate(struct dentry *dentry, unsigned int flags)\n \t} else {\n \t\t/* Wait for unlink to complete - see unblock_revalidate() */\n \t\twait_var_event(&dentry->d_fsdata,\n-\t\t\t       smp_load_acquire(&dentry->d_fsdata)\n-\t\t\t       != NFS_FSDATA_BLOCKED);\n+\t\t\t       dentry->d_fsdata != NFS_FSDATA_BLOCKED);\n \t}\n \treturn 0;\n }\n@@ -1857,12 +1856,15 @@ static void block_revalidate(struct dentry *dentry)\n \tkfree(dentry->d_fsdata);\n \n \t/* Any new reference that could lead to an open\n-\t * will take ->d_lock in lookup_open() -> d_lookup().\n-\t * Holding this lock ensures we cannot race with\n-\t * __nfs_lookup_revalidate() and removes and need\n-\t * for further barriers.\n+\t * will either:\n+\t *  - take ->d_lock in lookup_open() -> d_lookup() or\n+\t *  - will check d_seq in legitimize_mnt()\n+\t *\n+\t * Holding this lock and invalidating ->d_seq ensures we cannot\n+\t * race with __nfs_lookup_revalidate().\n \t */\n \tlockdep_assert_held(&dentry->d_lock);\n+\twrite_seqcount_invalidate(&dentry->d_seq);\n \n \tdentry->d_fsdata = NFS_FSDATA_BLOCKED;\n }"
+    }
+  ]
+}

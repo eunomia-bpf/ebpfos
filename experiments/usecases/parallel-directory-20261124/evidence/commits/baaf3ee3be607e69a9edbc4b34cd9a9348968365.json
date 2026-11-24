@@ -1,0 +1,101 @@
+{
+  "sha": "baaf3ee3be607e69a9edbc4b34cd9a9348968365",
+  "node_id": "C_kwDOADyTstoAKGJhYWYzZWUzYmU2MDdlNjlhOWVkYmM0YjM0Y2Q5YTkzNDg5NjgzNjU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-24T09:09:00Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:30Z"
+    },
+    "message": "VFS: use __d_lookup_rcu() to implement __d_lookup()\n\nRather than having a separate lookup loop for __d_lookup(), reuse\n__d_lookup_rcu(), and repeat if the found dentry isn't sufficient\nstable.\n\nAs well as sharing code, this effectively replaces taking a spinlock for\neach dentry in the chain with sampling d_seq for each dentry, which\nshould be faster in the common case.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "1bc8bb0546fccb989f649d10dc81577d880aecd0",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/1bc8bb0546fccb989f649d10dc81577d880aecd0"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/baaf3ee3be607e69a9edbc4b34cd9a9348968365",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/baaf3ee3be607e69a9edbc4b34cd9a9348968365",
+  "html_url": "https://github.com/neilbrown/linux/commit/baaf3ee3be607e69a9edbc4b34cd9a9348968365",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/baaf3ee3be607e69a9edbc4b34cd9a9348968365/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73",
+      "html_url": "https://github.com/neilbrown/linux/commit/bc2a0810e0469bf7f1e5c0a9ffe887acb450aa73"
+    }
+  ],
+  "stats": {
+    "total": 62,
+    "additions": 12,
+    "deletions": 50
+  },
+  "files": [
+    {
+      "sha": "1539ea63d8b89a962591a891588cb1a3908fbc3b",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 50,
+      "changes": 62,
+      "blob_url": "https://github.com/neilbrown/linux/blob/baaf3ee3be607e69a9edbc4b34cd9a9348968365/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/baaf3ee3be607e69a9edbc4b34cd9a9348968365/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=baaf3ee3be607e69a9edbc4b34cd9a9348968365",
+      "patch": "@@ -2548,58 +2548,20 @@ struct dentry *d_lookup(const struct dentry *parent, const struct qstr *name)\n  */\n struct dentry *__d_lookup(const struct dentry *parent, const struct qstr *name)\n {\n-\tunsigned int hash = name->hash;\n-\tstruct hlist_bl_head *b = d_hash(hash);\n-\tstruct hlist_bl_node *node;\n-\tstruct dentry *found = NULL;\n-\tstruct dentry *dentry;\n-\n-\t/*\n-\t * Note: There is significant duplication with __d_lookup_rcu which is\n-\t * required to prevent single threaded performance regressions\n-\t * especially on architectures where smp_rmb (in seqcounts) are costly.\n-\t * Keep the two functions in sync.\n-\t */\n-\n-\t/*\n-\t * The hash list is protected using RCU.\n-\t *\n-\t * Take d_lock when comparing a candidate dentry, to avoid races\n-\t * with d_move().\n-\t *\n-\t * It is possible that concurrent renames can mess up our list\n-\t * walk here and result in missing our dentry, resulting in the\n-\t * false-negative result. d_lookup() protects against concurrent\n-\t * renames using rename_lock seqlock.\n-\t *\n-\t * See Documentation/filesystems/path-lookup.txt for more details.\n-\t */\n-\trcu_read_lock();\n-\t\n-\thlist_bl_for_each_entry_rcu(dentry, node, b, d_hash) {\n+\tguard(rcu)();\n+\twhile (1) {\n+\t\tstruct dentry *dentry;\n+\t\tunsigned int seq;\n \n-\t\tif (dentry->d_name.hash != hash)\n+\t\tdentry = __d_lookup_rcu(parent, name, &seq);\n+\t\tif (!dentry)\n+\t\t\treturn dentry;\n+\t\tif (!lockref_get_not_dead(&dentry->d_lockref))\n \t\t\tcontinue;\n-\n-\t\tspin_lock(&dentry->d_lock);\n-\t\tif (dentry->d_parent != parent)\n-\t\t\tgoto next;\n-\t\tif (d_unhashed(dentry))\n-\t\t\tgoto next;\n-\n-\t\tif (!d_same_name(dentry, parent, name))\n-\t\t\tgoto next;\n-\n-\t\tdentry->d_lockref.count++;\n-\t\tfound = dentry;\n-\t\tspin_unlock(&dentry->d_lock);\n-\t\tbreak;\n-next:\n-\t\tspin_unlock(&dentry->d_lock);\n- \t}\n- \trcu_read_unlock();\n-\n- \treturn found;\n+\t\tif (!read_seqcount_retry(&dentry->d_seq, seq))\n+\t\t\treturn dentry;\n+\t\tdput(dentry);\n+\t}\n }\n \n /**"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "sha": "272da7231ab508ddf0433711a155ccbcbe3e3a60",
+  "node_id": "C_kwDOADyTstoAKDI3MmRhNzIzMWFiNTA4ZGRmMDQzMzcxMWExNTVjY2JjYmUzZTNhNjA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-31T03:35:54Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:22Z"
+    },
+    "message": "fsnotify: don't hold a spin_lock across fsnotify_recalc_mask() calls.\n\nfsnotify_recalc_mask() is normally called without any spin_lock held.\nfsnotify_group_lock() (a mutex) is often held, or else\n   srcu_read_lock(&fsnotify_mark_srcu)\nis held.  Either of these are sufficient to keep the mark and the\nconnector stable.\n\nHowever dnotify_recalc_inode_mask() does hold a spin_lock\nwhen calling fsnotify_recalc_mask().  This is problematic as\nfsnotify_recalc_mask() can walk the d_children list which can be long.\nHolding a spin_lock prevents us from using cond_resched() in that walk.\n\nSo change dnotify_recalc_inode_mask() to NOT call fsnotify_recalc_mask()\nbut instead return a flag indicating if it needs to be called.  Callers\ncheck this flag and call fsnotify_recalc_mask() after dropping the\nspin_lock.\n\nAs part of this, dnotify_handle_event() now only calls\ndnotify_recalc_inode_mask() once rather than possibly several times\nduring the loop.\n\nAfter this change, the only spin_lock held across the d_children walk\nother than the parent's d_lock is the inode's i_lock.  This will be\naddressed in a later patch.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "a120a899ef4892e0d0af30da9939821862426e14",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/a120a899ef4892e0d0af30da9939821862426e14"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/272da7231ab508ddf0433711a155ccbcbe3e3a60",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/272da7231ab508ddf0433711a155ccbcbe3e3a60",
+  "html_url": "https://github.com/neilbrown/linux/commit/272da7231ab508ddf0433711a155ccbcbe3e3a60",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/272da7231ab508ddf0433711a155ccbcbe3e3a60/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/343b147eae26c1d033d5c96aa0609bd2e70cd407",
+      "html_url": "https://github.com/neilbrown/linux/commit/343b147eae26c1d033d5c96aa0609bd2e70cd407"
+    }
+  ],
+  "stats": {
+    "total": 50,
+    "additions": 35,
+    "deletions": 15
+  },
+  "files": [
+    {
+      "sha": "156f6f821c2979587adec8b9c4dd56a912a40c27",
+      "filename": "fs/notify/dnotify/dnotify.c",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 10,
+      "changes": 32,
+      "blob_url": "https://github.com/neilbrown/linux/blob/272da7231ab508ddf0433711a155ccbcbe3e3a60/fs%2Fnotify%2Fdnotify%2Fdnotify.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/272da7231ab508ddf0433711a155ccbcbe3e3a60/fs%2Fnotify%2Fdnotify%2Fdnotify.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnotify%2Fdnotify%2Fdnotify.c?ref=272da7231ab508ddf0433711a155ccbcbe3e3a60",
+      "patch": "@@ -54,12 +54,13 @@ struct dnotify_mark {\n /*\n  * When a process starts or stops watching an inode the set of events which\n  * dnotify cares about for that inode may change.  This function runs the\n- * list of everything receiving dnotify events about this directory and calculates\n- * the set of all those events.  After it updates what dnotify is interested in\n- * it calls the fsnotify function so it can update the set of all events relevant\n+ * list of everything receiving dnotify events about this directory and\n+ * calculates the set of all those events.  After it updates what dnotify is\n+ * interested in it returns true if the fsnotify function should be called\n+ * (after dropping the lock) so it can update the set of all events relevant\n  * to this inode.\n  */\n-static void dnotify_recalc_inode_mask(struct fsnotify_mark *fsn_mark)\n+static bool dnotify_recalc_inode_mask(struct fsnotify_mark *fsn_mark)\n {\n \t__u32 new_mask = 0;\n \tstruct dnotify_struct *dn;\n@@ -72,10 +73,9 @@ static void dnotify_recalc_inode_mask(struct fsnotify_mark *fsn_mark)\n \tfor (dn = dn_mark->dn; dn != NULL; dn = dn->dn_next)\n \t\tnew_mask |= (dn->dn_mask & ~FS_DN_MULTISHOT);\n \tif (fsn_mark->mask == new_mask)\n-\t\treturn;\n+\t\treturn false;\n \tfsn_mark->mask = new_mask;\n-\n-\tfsnotify_recalc_mask(fsn_mark->connector);\n+\treturn fsnotify_recalc_mask_noupdate(fsn_mark->connector);\n }\n \n /*\n@@ -116,10 +116,15 @@ static int dnotify_handle_event(struct fsnotify_mark *inode_mark, u32 mask,\n \t\telse {\n \t\t\t*prev = dn->dn_next;\n \t\t\tkmem_cache_free(dnotify_struct_cache, dn);\n+\t\t\t/*\n+\t\t\t * We ignore return value and never call\n+\t\t\t * fsnotify_conn_set_children_dentry_flags()\n+\t\t\t * because it shouldn't be needed and we don't\n+\t\t\t * hold the needed lock.\n+\t\t\t */\n \t\t\tdnotify_recalc_inode_mask(inode_mark);\n \t\t}\n \t}\n-\n \tspin_unlock(&inode_mark->lock);\n \n \treturn 0;\n@@ -156,6 +161,7 @@ void dnotify_flush(struct file *filp, fl_owner_t id)\n \tstruct dnotify_struct **prev;\n \tstruct inode *inode;\n \tbool free = false;\n+\tbool need_recalc = false;\n \n \tinode = file_inode(filp);\n \tif (!S_ISDIR(inode->i_mode))\n@@ -174,13 +180,16 @@ void dnotify_flush(struct file *filp, fl_owner_t id)\n \t\tif ((dn->dn_owner == id) && (dn->dn_filp == filp)) {\n \t\t\t*prev = dn->dn_next;\n \t\t\tkmem_cache_free(dnotify_struct_cache, dn);\n-\t\t\tdnotify_recalc_inode_mask(fsn_mark);\n+\t\t\tif (dnotify_recalc_inode_mask(fsn_mark))\n+\t\t\t\tneed_recalc = true;\n \t\t\tbreak;\n \t\t}\n \t\tprev = &dn->dn_next;\n \t}\n \n \tspin_unlock(&fsn_mark->lock);\n+\tif (need_recalc)\n+\t\tfsnotify_conn_set_children_dentry_flags(fsn_mark->connector);\n \n \t/* nothing else could have found us thanks to the dnotify_groups\n \t   mark_mutex */\n@@ -265,6 +274,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)\n \tfl_owner_t id = current->files;\n \tstruct file *f = NULL;\n \tint destroy = 0, error = 0;\n+\tbool need_recalc = false;\n \t__u32 mask;\n \n \t/* we use these to tell if we need to kfree */\n@@ -377,9 +387,11 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)\n \telse if (error == -EEXIST)\n \t\terror = 0;\n \n-\tdnotify_recalc_inode_mask(fsn_mark);\n+\tneed_recalc = dnotify_recalc_inode_mask(fsn_mark);\n out:\n \tspin_unlock(&fsn_mark->lock);\n+\tif (need_recalc)\n+\t\tfsnotify_conn_set_children_dentry_flags(fsn_mark->connector);\n \n \tif (destroy)\n \t\tfsnotify_detach_mark(fsn_mark);"
+    },
+    {
+      "sha": "fadaec74dbde3917639f115d31b4f32313d09162",
+      "filename": "fs/notify/mark.c",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 5,
+      "changes": 15,
+      "blob_url": "https://github.com/neilbrown/linux/blob/272da7231ab508ddf0433711a155ccbcbe3e3a60/fs%2Fnotify%2Fmark.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/272da7231ab508ddf0433711a155ccbcbe3e3a60/fs%2Fnotify%2Fmark.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnotify%2Fmark.c?ref=272da7231ab508ddf0433711a155ccbcbe3e3a60",
+      "patch": "@@ -307,8 +307,8 @@ static bool fsnotify_conn_watches_children(\n \treturn fsnotify_inode_watches_children(fsnotify_conn_inode(conn));\n }\n \n-static void fsnotify_conn_set_children_dentry_flags(\n-\t\t\t\t\tstruct fsnotify_mark_connector *conn)\n+void fsnotify_conn_set_children_dentry_flags(\n+\tstruct fsnotify_mark_connector *conn)\n {\n \tif (conn->type != FSNOTIFY_OBJ_TYPE_INODE)\n \t\treturn;\n@@ -322,12 +322,12 @@ static void fsnotify_conn_set_children_dentry_flags(\n  * this by holding a mark->lock or mark->group->mark_mutex for a mark on this\n  * list.\n  */\n-void fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)\n+bool fsnotify_recalc_mask_noupdate(struct fsnotify_mark_connector *conn)\n {\n \tbool update_children;\n \n \tif (!conn)\n-\t\treturn;\n+\t\treturn false;\n \n \tspin_lock(&conn->lock);\n \tupdate_children = !fsnotify_conn_watches_children(conn);\n@@ -339,7 +339,12 @@ void fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)\n \t * When parent stops watching, we clear false positive PARENT_WATCHED\n \t * flags lazily in __fsnotify_parent().\n \t */\n-\tif (update_children)\n+\treturn update_children;\n+}\n+\n+void fsnotify_recalc_mask(struct fsnotify_mark_connector *conn)\n+{\n+\tif (fsnotify_recalc_mask_noupdate(conn))\n \t\tfsnotify_conn_set_children_dentry_flags(conn);\n }\n "
+    },
+    {
+      "sha": "4e2708e39a2f8c2438e9ffedcabdf6657ad23e08",
+      "filename": "include/linux/fsnotify_backend.h",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/272da7231ab508ddf0433711a155ccbcbe3e3a60/include%2Flinux%2Ffsnotify_backend.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/272da7231ab508ddf0433711a155ccbcbe3e3a60/include%2Flinux%2Ffsnotify_backend.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffsnotify_backend.h?ref=272da7231ab508ddf0433711a155ccbcbe3e3a60",
+      "patch": "@@ -887,8 +887,11 @@ static inline __u32 fsnotify_calc_mask(struct fsnotify_mark *mark)\n extern __u32 fsnotify_conn_mask(struct fsnotify_mark_connector *conn);\n /* Calculate mask of events for a list of marks */\n extern void fsnotify_recalc_mask(struct fsnotify_mark_connector *conn);\n+extern bool fsnotify_recalc_mask_noupdate(struct fsnotify_mark_connector *conn);\n extern void fsnotify_init_mark(struct fsnotify_mark *mark,\n \t\t\t       struct fsnotify_group *group);\n+extern void fsnotify_conn_set_children_dentry_flags(\n+\tstruct fsnotify_mark_connector *conn);\n /* Find mark belonging to given group in the list of marks */\n struct fsnotify_mark *fsnotify_find_mark(void *obj, unsigned int obj_type,\n \t\t\t\t\t struct fsnotify_group *group);"
+    }
+  ]
+}

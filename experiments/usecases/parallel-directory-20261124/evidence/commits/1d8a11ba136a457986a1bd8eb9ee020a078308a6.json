@@ -1,0 +1,137 @@
+{
+  "sha": "1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+  "node_id": "C_kwDOADyTstoAKDFkOGExMWJhMTM2YTQ1Nzk4NmExYmQ4ZWI5ZWUwMjBhMDc4MzA4YTY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-24T02:48:31Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:29Z"
+    },
+    "message": "VFS: provide d_relookup() for autofs.\n\nautofs has a particular and unusual need to lookup a new dentry with the\nsame name and parent as and existing unhashed dentry.\n\nThis is the only place outside the VFS where a lookup is performs by\nrecalculating the hash would be inappropriate.\n\nTo aid clarity, add d_relookup() which provides this service.  This is a\nstep towards removing d_lookup() and standardising on try_lookup_noperm().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "329b1f9ed853107f6e8159f27c3b342883d935f3",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/329b1f9ed853107f6e8159f27c3b342883d935f3"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+  "html_url": "https://github.com/neilbrown/linux/commit/1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/1d8a11ba136a457986a1bd8eb9ee020a078308a6/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "532cd3dca7e4960098e03095059e2668b8a5254b",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/532cd3dca7e4960098e03095059e2668b8a5254b",
+      "html_url": "https://github.com/neilbrown/linux/commit/532cd3dca7e4960098e03095059e2668b8a5254b"
+    }
+  ],
+  "stats": {
+    "total": 27,
+    "additions": 21,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "8a639563b9e4d267ba4a42ab87c8dfe94586517a",
+      "filename": "fs/autofs/root.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d8a11ba136a457986a1bd8eb9ee020a078308a6/fs%2Fautofs%2Froot.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d8a11ba136a457986a1bd8eb9ee020a078308a6/fs%2Fautofs%2Froot.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fautofs%2Froot.c?ref=1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+      "patch": "@@ -315,11 +315,10 @@ static struct dentry *autofs_mountpoint_changed(struct path *path)\n \t * dentry created.\n \t */\n \tif (autofs_type_indirect(sbi->type) && d_unhashed(dentry)) {\n-\t\tstruct dentry *parent = dentry->d_parent;\n \t\tstruct autofs_info *ino;\n \t\tstruct dentry *new;\n \n-\t\tnew = d_lookup(parent, &dentry->d_name);\n+\t\tnew = d_relookup(dentry);\n \t\tif (!new)\n \t\t\treturn NULL;\n \t\tino = autofs_dentry_ino(new);"
+    },
+    {
+      "sha": "66e98c8b70204c0e1884c7a424b74a6135df453c",
+      "filename": "fs/autofs/waitq.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 4,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d8a11ba136a457986a1bd8eb9ee020a078308a6/fs%2Fautofs%2Fwaitq.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d8a11ba136a457986a1bd8eb9ee020a078308a6/fs%2Fautofs%2Fwaitq.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fautofs%2Fwaitq.c?ref=1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+      "patch": "@@ -280,9 +280,7 @@ static int validate_request(struct autofs_wait_queue **wait,\n \t\tif (!IS_ROOT(dentry)) {\n \t\t\tif (d_unhashed(dentry) &&\n \t\t\t    d_really_is_positive(dentry)) {\n-\t\t\t\tstruct dentry *parent = dentry->d_parent;\n-\n-\t\t\t\tnew = d_lookup(parent, &dentry->d_name);\n+\t\t\t\tnew = d_relookup(dentry);\n \t\t\t\tif (new)\n \t\t\t\t\tdentry = new;\n \t\t\t}\n@@ -457,7 +455,7 @@ int autofs_wait(struct autofs_sb_info *sbi,\n \t\tino = autofs_dentry_ino(dentry);\n \t\tif (!ino) {\n \t\t\t/* If not lookup actual dentry used */\n-\t\t\tde = d_lookup(dentry->d_parent, &dentry->d_name);\n+\t\t\tde = d_relookup(dentry);\n \t\t\tif (de)\n \t\t\t\tino = autofs_dentry_ino(de);\n \t\t}"
+    },
+    {
+      "sha": "1d70702195fb9899c64e5ef15b93e3939e2ef20c",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0,
+      "changes": 17,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d8a11ba136a457986a1bd8eb9ee020a078308a6/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d8a11ba136a457986a1bd8eb9ee020a078308a6/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+      "patch": "@@ -2603,6 +2603,23 @@ struct dentry *__d_lookup(const struct dentry *parent, const struct qstr *name)\n  \treturn found;\n }\n \n+/**\n+ * d_relookup - look for a new instance of a dentry\n+ * @dentry: old unhashed dentry to seek replacement for\n+ *\n+ * Lookup a dentry with the same parent and name as the\n+ * given dentry, which is assumed to be unhashed.\n+ * autofs needs this in cases where the original dentry was\n+ * unlinked while waiting for a user-space callback to complete.\n+ *\n+ * Returns: the hashed dentry, or %NULL\n+ */\n+struct dentry *d_relookup(const struct dentry *dentry)\n+{\n+\treturn d_lookup(dentry->d_parent, &dentry->d_name);\n+}\n+EXPORT_SYMBOL(d_relookup);\n+\n /*\n  * When a file is deleted, we have two options:\n  * - turn this dentry into a negative dentry"
+    },
+    {
+      "sha": "4cc44c629f9326406083c6e79bc7801e4c46ae97",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1d8a11ba136a457986a1bd8eb9ee020a078308a6/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1d8a11ba136a457986a1bd8eb9ee020a078308a6/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=1d8a11ba136a457986a1bd8eb9ee020a078308a6",
+      "patch": "@@ -299,6 +299,7 @@ extern void d_exchange(struct dentry *, struct dentry *);\n extern struct dentry *d_ancestor(struct dentry *, struct dentry *);\n \n extern struct dentry *d_lookup(const struct dentry *, const struct qstr *);\n+extern struct dentry *d_relookup(const struct dentry *);\n \n static inline unsigned d_count(const struct dentry *dentry)\n {"
+    }
+  ]
+}

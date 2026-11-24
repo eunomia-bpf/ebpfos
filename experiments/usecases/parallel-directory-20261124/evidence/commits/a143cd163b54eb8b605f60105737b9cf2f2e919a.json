@@ -1,0 +1,125 @@
+{
+  "sha": "a143cd163b54eb8b605f60105737b9cf2f2e919a",
+  "node_id": "C_kwDOADyTstoAKGExNDNjZDE2M2I1NGViOGI2MDVmNjAxMDU3MzdiOWNmMmYyZTkxOWE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-07-18T23:23:38Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "afs: use d_time instead of d_fsdata\n\nafs uses ->d_fsdata to store version information for the parent\ndirectory.  ->d_time is arguably a better field to store this\ninformation as the version is like a time stamp, and ->d_time is an\nunsigned long, while ->d_fsdata is a void *.\n\nThis will leave ->d_fsdata free for a different use ...  which\nadmittedly is also not a void*, but is certainly not at all a time.\n\nInterestingly the value stored in ->d_time or d_fsdata is u64 which does\nnot fit in \"unsigned long\" or \"void *\" on 32 bit hosts.  Maybe that\ndoesn't matter.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "0e33a2072fdeffe26c614118694b939996fdcd16",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/0e33a2072fdeffe26c614118694b939996fdcd16"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/a143cd163b54eb8b605f60105737b9cf2f2e919a",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/a143cd163b54eb8b605f60105737b9cf2f2e919a",
+  "html_url": "https://github.com/neilbrown/linux/commit/a143cd163b54eb8b605f60105737b9cf2f2e919a",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/a143cd163b54eb8b605f60105737b9cf2f2e919a/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "4ff9fd27ac70e0e7498312ab31a04540c1221261",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/4ff9fd27ac70e0e7498312ab31a04540c1221261",
+      "html_url": "https://github.com/neilbrown/linux/commit/4ff9fd27ac70e0e7498312ab31a04540c1221261"
+    }
+  ],
+  "stats": {
+    "total": 35,
+    "additions": 21,
+    "deletions": 14
+  },
+  "files": [
+    {
+      "sha": "8bac664bdc2480c289215a07af04a7b7970ef1dc",
+      "filename": "fs/afs/dir.c",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 10,
+      "changes": 22,
+      "blob_url": "https://github.com/neilbrown/linux/blob/a143cd163b54eb8b605f60105737b9cf2f2e919a/fs%2Fafs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/a143cd163b54eb8b605f60105737b9cf2f2e919a/fs%2Fafs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir.c?ref=a143cd163b54eb8b605f60105737b9cf2f2e919a",
+      "patch": "@@ -805,7 +805,7 @@ static struct inode *afs_do_lookup(struct inode *dir, struct dentry *dentry)\n \t\tafs_dir_iterate(dir, &cookie->ctx, NULL, &data_version);\n \t}\n \n-\tdentry->d_fsdata = (void *)(unsigned long)data_version;\n+\tdentry->d_time = (unsigned long)data_version;\n \n \t/* Check to see if we already have an inode for the primary fid. */\n \tinode = ilookup5(dir->i_sb, cookie->fids[1].vnode,\n@@ -892,9 +892,9 @@ static struct inode *afs_do_lookup(struct inode *dir, struct dentry *dentry)\n \t}\n \n \tif (op->file[0].scb.have_status)\n-\t\tdentry->d_fsdata = (void *)(unsigned long)op->file[0].scb.status.data_version;\n+\t\tdentry->d_time = (unsigned long)op->file[0].scb.status.data_version;\n \telse\n-\t\tdentry->d_fsdata = (void *)(unsigned long)op->file[0].dv_before;\n+\t\tdentry->d_time = (unsigned long)op->file[0].dv_before;\n \tret = afs_put_operation(op);\n out:\n \tkfree(cookie);\n@@ -1007,7 +1007,7 @@ static struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,\n \t_debug(\"splice %p\", dentry->d_inode);\n \td = d_splice_alias(inode, dentry);\n \tif (!IS_ERR_OR_NULL(d)) {\n-\t\td->d_fsdata = dentry->d_fsdata;\n+\t\td->d_time = dentry->d_time;\n \t\ttrace_afs_lookup(dvnode, &d->d_name, &fid);\n \t} else {\n \t\ttrace_afs_lookup(dvnode, &dentry->d_name, &fid);\n@@ -1037,7 +1037,7 @@ static int afs_d_revalidate_rcu(struct afs_vnode *dvnode, struct dentry *dentry)\n \t * version.\n \t */\n \tdir_version = (long)READ_ONCE(dvnode->status.data_version);\n-\tde_version = (long)READ_ONCE(dentry->d_fsdata);\n+\tde_version = (long)READ_ONCE(dentry->d_time);\n \tif (de_version != dir_version) {\n \t\tdir_version = (long)READ_ONCE(dvnode->invalid_before);\n \t\tif (de_version - dir_version < 0)\n@@ -1097,7 +1097,7 @@ static int afs_d_revalidate(struct inode *parent_dir, const struct qstr *name,\n \t * version.\n \t */\n \tdir_version = dir->status.data_version;\n-\tde_version = (long)dentry->d_fsdata;\n+\tde_version = (long)dentry->d_time;\n \tif (de_version == (long)dir_version)\n \t\tgoto out_valid_noupdate;\n \n@@ -1158,7 +1158,7 @@ static int afs_d_revalidate(struct inode *parent_dir, const struct qstr *name,\n \t}\n \n out_valid:\n-\tdentry->d_fsdata = (void *)(unsigned long)dir_version;\n+\tdentry->d_time = (unsigned long)dir_version;\n out_valid_noupdate:\n \tkey_put(key);\n \t_leave(\" = 1 [valid]\");\n@@ -1945,7 +1945,7 @@ static void afs_rename_edit_dir(struct afs_operation *op)\n \t\tspin_unlock(&new_inode->i_lock);\n \t}\n \n-\t/* Now we can update d_fsdata on the dentries to reflect their\n+\t/* Now we can update d_time on the dentries to reflect their\n \t * new parent's data_version.\n \t */\n \tafs_update_dentry_version(op, new_dvp, op->dentry);\n@@ -2009,7 +2009,7 @@ static void afs_rename_exchange_edit_dir(struct afs_operation *op)\n \t\t\tafs_edit_dir_update(new_vnode, &dotdot_name, orig_dvnode,\n \t\t\t\t\t    afs_edit_dir_for_rename_sub);\n \n-\t\t/* Now we can update d_fsdata on the dentries to reflect their\n+\t\t/* Now we can update d_time on the dentries to reflect their\n \t\t * new parents' data_version.\n \t\t */\n \t\tafs_update_dentry_version(op, new_dvp, old_dentry);\n@@ -2164,6 +2164,8 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t\t\t\t\tafs_op_nomem(op);\n \t\t\t\t\tgoto error;\n \t\t\t\t}\n+\t\t\t\t/* d_alloc doesn't initialise d_time */\n+\t\t\t\top->rename.tmp->d_time = 0;\n \n \t\t\t\tret = afs_sillyrename(new_dvnode,\n \t\t\t\t\t\t      AFS_FS_I(d_inode(new_dentry)),\n@@ -2181,7 +2183,7 @@ static int afs_rename(struct mnt_idmap *idmap, struct inode *old_dir,\n \t}\n \n \t/* This bit is potentially nasty as there's a potential race with\n-\t * afs_d_revalidate{,_rcu}().  We have to change d_fsdata on the dentry\n+\t * afs_d_revalidate{,_rcu}().  We have to change d_time_ on the dentry\n \t * to reflect it's new parent's new data_version after the op, but\n \t * d_revalidate may see old_dentry between the op having taken place\n \t * and the version being updated."
+    },
+    {
+      "sha": "3d6e340034dc39251cdc3c07cbff000e7a111432",
+      "filename": "fs/afs/dir_silly.c",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "blob_url": "https://github.com/neilbrown/linux/blob/a143cd163b54eb8b605f60105737b9cf2f2e919a/fs%2Fafs%2Fdir_silly.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/a143cd163b54eb8b605f60105737b9cf2f2e919a/fs%2Fafs%2Fdir_silly.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Fdir_silly.c?ref=a143cd163b54eb8b605f60105737b9cf2f2e919a",
+      "patch": "@@ -275,6 +275,11 @@ int afs_silly_iput(struct dentry *dentry, struct inode *inode)\n \t\treturn ret;\n \t}\n \n+\t/* \"alias\" is never hashed so d_time doesn't really matter,\n+\t * but safest to initialise it anyway\n+\t */\n+\talias->d_time = 0;\n+\n \t/* Stop lock-release from complaining. */\n \tspin_lock(&vnode->lock);\n \tvnode->lock_state = AFS_VNODE_LOCK_DELETED;"
+    },
+    {
+      "sha": "5a69de578b288cc8317363feba64e67f48b199bd",
+      "filename": "fs/afs/internal.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/a143cd163b54eb8b605f60105737b9cf2f2e919a/fs%2Fafs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/a143cd163b54eb8b605f60105737b9cf2f2e919a/fs%2Fafs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fafs%2Finternal.h?ref=a143cd163b54eb8b605f60105737b9cf2f2e919a",
+      "patch": "@@ -1764,17 +1764,17 @@ static inline struct inode *AFS_VNODE_TO_I(struct afs_vnode *vnode)\n }\n \n /*\n- * Note that a dentry got changed.  We need to set d_fsdata to the data version\n+ * Note that a dentry got changed.  We need to set d_time to the data version\n  * number derived from the result of the operation.  It doesn't matter if\n- * d_fsdata goes backwards as we'll just revalidate.\n+ * d_time goes backwards as we'll just revalidate.\n  */\n static inline void afs_update_dentry_version(struct afs_operation *op,\n \t\t\t\t\t     struct afs_vnode_param *dir_vp,\n \t\t\t\t\t     struct dentry *dentry)\n {\n \tif (!op->cumul_error.error)\n-\t\tdentry->d_fsdata =\n-\t\t\t(void *)(unsigned long)dir_vp->scb.status.data_version;\n+\t\tdentry->d_time =\n+\t\t\t(unsigned long)dir_vp->scb.status.data_version;\n }\n \n /*"
+    }
+  ]
+}

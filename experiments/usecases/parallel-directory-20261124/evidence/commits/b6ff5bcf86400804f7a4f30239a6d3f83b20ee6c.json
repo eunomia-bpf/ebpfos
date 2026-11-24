@@ -1,0 +1,101 @@
+{
+  "sha": "b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c",
+  "node_id": "C_kwDOADyTstoAKGI2ZmY1YmNmODY0MDA4MDRmN2E0ZjMwMjM5YTZkM2Y4M2IyMGVlNmM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-02-21T03:26:29Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:17Z"
+    },
+    "message": "nfs: don't d_drop() before d_splice_alias() in atomic_create.\n\nWhen atomic_create fails with -ENOENT we currently d_drop() the dentry\nand then re-add it (d_splice_alias()) with a NULL inode.\nThis drop-and-re-add will not work with proposed locking changes.\n\nAs d_splice_alias() now supports hashed dentries, we don't need the\nd_drop() until it is determined that some other error has occurred.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "018b88c399cb4dca657e7d2ab6c7b9e3b0c77f48",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/018b88c399cb4dca657e7d2ab6c7b9e3b0c77f48"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c",
+  "html_url": "https://github.com/neilbrown/linux/commit/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "380b5be7b73e9341f12e65f07688670cd6ab0e35",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/380b5be7b73e9341f12e65f07688670cd6ab0e35",
+      "html_url": "https://github.com/neilbrown/linux/commit/380b5be7b73e9341f12e65f07688670cd6ab0e35"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 2,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "8650ca2b6fc019fa0e5af1745ebaf55ea754fc4f",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=b6ff5bcf86400804f7a4f30239a6d3f83b20ee6c",
+      "patch": "@@ -2180,7 +2180,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,\n \t\terr = PTR_ERR(inode);\n \t\ttrace_nfs_atomic_open_exit(dir, ctx, open_flags, err);\n \t\tput_nfs_open_context(ctx);\n-\t\td_drop(dentry);\n \t\tswitch (err) {\n \t\tcase -ENOENT:\n \t\t\tif (nfs_server_capable(dir, NFS_CAP_CASE_INSENSITIVE))\n@@ -2189,7 +2188,7 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,\n \t\t\t\tdir_verifier = nfs_save_change_attribute(dir);\n \t\t\tnfs_set_verifier(dentry, dir_verifier);\n \t\t\td_splice_alias(NULL, dentry);\n-\t\t\tbreak;\n+\t\t\tgoto out;\n \t\tcase -EISDIR:\n \t\tcase -ENOTDIR:\n \t\t\tif (open_flags & __O_REGULAR) {\n@@ -2205,6 +2204,7 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,\n \t\tdefault:\n \t\t\tbreak;\n \t\t}\n+\t\td_drop(dentry);\n \t\tgoto out;\n \t}\n \tfile->f_mode |= FMODE_CAN_ODIRECT;"
+    }
+  ]
+}

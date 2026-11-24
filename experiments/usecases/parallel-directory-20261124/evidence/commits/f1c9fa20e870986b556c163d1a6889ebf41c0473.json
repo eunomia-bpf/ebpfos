@@ -1,0 +1,113 @@
+{
+  "sha": "f1c9fa20e870986b556c163d1a6889ebf41c0473",
+  "node_id": "C_kwDOADyTstoAKGYxYzlmYTIwZTg3MDk4NmI1NTZjMTYzZDFhNjg4OWViZjQxYzA0NzM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-22T01:17:26Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:23Z"
+    },
+    "message": "Call cond_reshed() as needed in d_for_each_positive_child().\n\nThere are reports that large numbers of negative dentries can lead to\nsoft lockups when walking the d_children/d_sib list, particularly in\nfsnotify_set_children_dentry_flags(). (See link below)\n\nThis can be addressed by allowing a schedule during the walk in the same\nway that scan_positives() (in libfs.c) already does.\n\nAs we now walk the list in common code, we can add that schedule call to\nall places that walk the list using d_for_each_positive_child iterators.\n\nDoing this involves using an on-stack dentry (about 330 bytes) which is\nnot standard practice but should be safe since\n\nCommit 3df5153c5f12 (\"make cursors NORCU\")\n\nmade cursors NORCU, confirming that they can safely be released without\nwaiting.  Also importantly nothing ever takes a reference on a cursor\nthat it doesn't own.\n\nTo facilitate this, a new __d_init() is split out of __d_alloc() and\nused in d_init_cursor() which can be called on an on-stack dentry as is\ndone in the new d_next_sibling_sched().\n\nd_for_each_positive_child*() now use d_next_sibling_sched() if appropriate\nand they now assert they might_sleep().\n\nNote that d_walk() also walks this list and does not use the new helper.\nSome instances of d_walk() do abort when a resched is needed, others do\nnot.  This patch does not help with those.\n\nLink https://lwn.net/Articles/1079407/\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "96258a95ffba552bce919805f5419316444265dd",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/96258a95ffba552bce919805f5419316444265dd"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/f1c9fa20e870986b556c163d1a6889ebf41c0473",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/f1c9fa20e870986b556c163d1a6889ebf41c0473",
+  "html_url": "https://github.com/neilbrown/linux/commit/f1c9fa20e870986b556c163d1a6889ebf41c0473",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/f1c9fa20e870986b556c163d1a6889ebf41c0473/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "8ee1c345b1f658424692808a4beeaca6fc39f697",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/8ee1c345b1f658424692808a4beeaca6fc39f697",
+      "html_url": "https://github.com/neilbrown/linux/commit/8ee1c345b1f658424692808a4beeaca6fc39f697"
+    }
+  ],
+  "stats": {
+    "total": 131,
+    "additions": 106,
+    "deletions": 25
+  },
+  "files": [
+    {
+      "sha": "81fdbbe349d54b6bef1cb098bb5eaaedc14bc4ef",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 90,
+      "deletions": 18,
+      "changes": 108,
+      "blob_url": "https://github.com/neilbrown/linux/blob/f1c9fa20e870986b556c163d1a6889ebf41c0473/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/f1c9fa20e870986b556c163d1a6889ebf41c0473/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=f1c9fa20e870986b556c163d1a6889ebf41c0473",
+      "patch": "@@ -1891,6 +1891,24 @@ void d_invalidate(struct dentry *dentry)\n }\n EXPORT_SYMBOL(d_invalidate);\n \n+static void __d_init(struct dentry *dentry, struct super_block *sb)\n+{\n+\tdentry->d_flags = 0;\n+\tlockref_init(&dentry->d_lockref);\n+\tseqcount_spinlock_init(&dentry->d_seq, &dentry->d_lock);\n+\tdentry->d_inode = NULL;\n+\tdentry->d_parent = dentry;\n+\tdentry->d_sb = sb;\n+\tdentry->d_op = sb->__s_d_op;\n+\tdentry->d_flags = sb->s_d_flags;\n+\tdentry->d_fsdata = NULL;\n+\tINIT_HLIST_BL_NODE(&dentry->d_hash);\n+\tINIT_LIST_HEAD(&dentry->d_lru);\n+\tINIT_HLIST_HEAD(&dentry->d_children);\n+\tdentry->waiters = NULL;\n+\tINIT_HLIST_NODE(&dentry->d_sib);\n+}\n+\n /**\n  * __d_alloc - allocate a dcache entry\n  * @sb: filesystem it will belong to\n@@ -1900,7 +1918,6 @@ EXPORT_SYMBOL(d_invalidate);\n  * available. On a success the dentry is returned. The name passed in is\n  * copied and the copy passed in may be reused after this call.\n  */\n- \n static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n {\n \tstatic struct lock_class_key __lookup_key;\n@@ -1929,14 +1946,14 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n \t\tp = kmalloc_flex(*p, name, name->len + 1,\n \t\t\t\t GFP_KERNEL_ACCOUNT | __GFP_RECLAIMABLE);\n \t\tif (!p) {\n-\t\t\tkmem_cache_free(dentry_cache, dentry); \n+\t\t\tkmem_cache_free(dentry_cache, dentry);\n \t\t\treturn NULL;\n \t\t}\n \t\tatomic_set(&p->count, 1);\n \t\tdname = p->name;\n \t} else  {\n \t\tdname = dentry->d_shortname.string;\n-\t}\t\n+\t}\n \n \tdentry->__d_name.len = name->len;\n \tdentry->__d_name.hash = name->hash;\n@@ -1946,23 +1963,9 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n \t/* Make sure we always see the terminating NUL character */\n \tsmp_store_release(&dentry->__d_name.name, dname); /* ^^^ */\n \n-\tdentry->d_flags = 0;\n-\tlockref_init(&dentry->d_lockref);\n-\tseqcount_spinlock_init(&dentry->d_seq, &dentry->d_lock);\n-\tdentry->d_inode = NULL;\n-\tdentry->d_parent = dentry;\n-\tdentry->d_sb = sb;\n-\tdentry->d_op = sb->__s_d_op;\n-\tdentry->d_flags = sb->s_d_flags;\n-\tdentry->d_fsdata = NULL;\n-\tINIT_HLIST_BL_NODE(&dentry->d_hash);\n-\tINIT_LIST_HEAD(&dentry->d_lru);\n-\tINIT_HLIST_HEAD(&dentry->d_children);\n-\tdentry->waiters = NULL;\n-\tINIT_HLIST_NODE(&dentry->d_sib);\n+\t__d_init(dentry, sb);\n \n \tlockdep_init_map(&dentry->lookup_map, \"DCACHE_PAR_LOOKUP\", &__lookup_key, 0);\n-\n \tif (dentry->d_op && dentry->d_op->d_init) {\n \t\terr = dentry->d_op->d_init(dentry);\n \t\tif (err) {\n@@ -1978,6 +1981,75 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)\n \treturn dentry;\n }\n \n+/**\n+ * d_init_cursor - initialise an on-stack dentry cursor\n+ * @dentry: the dentry to be initialised\n+ * @parent: dentry of parent where cursor will be used.\n+ *\n+ * A DCACHE_DENTRY_CURSOR is initalised for use in marking\n+ * a place in the d_children/d_sib list.  While sb-related\n+ * fields are filled in, they should never be used.\n+ * The filesystems d_init is not called and a final d_put()\n+ * should not be called, else d_release would be called.\n+ */\n+static void d_init_cursor(struct dentry *dentry, struct dentry *parent)\n+{\n+\tconst struct qstr *name = &slash_name;\n+\tchar *dname;\n+\n+\t/*\n+\t * We guarantee that the inline name is always NUL-terminated.\n+\t * This way the memcpy() done by the name switching in rename\n+\t * will still always have a NUL at the end, even if we might\n+\t * be overwriting an internal NUL character\n+\t */\n+\tdentry->d_shortname.string[DNAME_INLINE_LEN-1] = 0;\n+\tname = &slash_name;\n+\tdname = dentry->d_shortname.string;\n+\n+\tdentry->__d_name.len = name->len;\n+\tdentry->__d_name.hash = name->hash;\n+\tmemcpy(dname, name->name, name->len);\n+\tdname[name->len] = 0;\n+\n+\t/* Make sure we always see the terminating NUL character */\n+\tsmp_store_release(&dentry->__d_name.name, dname); /* ^^^ */\n+\n+\t__d_init(dentry, parent->d_sb);\n+\tdentry->d_parent = parent;\n+\tdentry->d_flags |= DCACHE_DENTRY_CURSOR | DCACHE_NORCU;\n+}\n+\n+/**\n+ * d_next_sibling_sched - return next sibling, but schedule() first\n+ * @child:  current child\n+ *\n+ * This behaves like d_next_sibling(), but drops the parent d_lock\n+ * and calls cond_resched() to avoid any soft-lockup.  A cursor\n+ * is inserted as place holder.\n+ *\n+ * Caller must hold the parents d_lock, and must hold a counted\n+ * reference on the parent.\n+ *\n+ * Returns: the next sibling, or NULL if there is none.\n+ */\n+struct dentry *d_next_sibling_sched(struct dentry *child)\n+__must_hold(&child->d_parent->d_lock)\n+{\n+\tstruct dentry cursor;\n+\n+\td_init_cursor(&cursor, child->d_parent);\n+\thlist_add_behind(&cursor.d_sib, &child->d_sib);\n+\tspin_unlock(&cursor.d_parent->d_lock);\n+\tcond_resched();\n+\tspin_lock(&cursor.d_parent->d_lock);\n+\tchild = d_next_sibling(&cursor);\n+\td_detach_cursor(&cursor);\n+\tWARN_ON(d_count(&cursor) != 1);\n+\treturn child;\n+}\n+EXPORT_SYMBOL(d_next_sibling_sched);\n+\n /**\n  * d_alloc - allocate a dcache entry\n  * @parent: parent of entry to allocate"
+    },
+    {
+      "sha": "67518631ccebfc9e13626d29b239d2df305f7b59",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 7,
+      "changes": 23,
+      "blob_url": "https://github.com/neilbrown/linux/blob/f1c9fa20e870986b556c163d1a6889ebf41c0473/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/f1c9fa20e870986b556c163d1a6889ebf41c0473/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=f1c9fa20e870986b556c163d1a6889ebf41c0473",
+      "patch": "@@ -684,10 +684,15 @@ static inline struct dentry *d_next_sibling(const struct dentry *dentry)\n \treturn hlist_entry_safe(dentry->d_sib.next, struct dentry, d_sib);\n }\n \n+struct dentry *d_next_sibling_sched(struct dentry *child);\n+\n static inline struct dentry *d_next_positive(struct dentry *child)\n {\n \tdo {\n-\t\tchild = d_next_sibling(child);\n+\t\tif (need_resched())\n+\t\t\tchild = d_next_sibling_sched(child);\n+\t\telse\n+\t\t\tchild = d_next_sibling(child);\n \t} while (child && !d_really_is_positive(child));\n \treturn child;\n }\n@@ -719,9 +724,11 @@ static inline struct dentry *d_first_positive(const struct dentry *parent,\n  * which have at some point in the past been positive.\n  */\n #define d_for_each_positive_child(child, parent)\t\t\t\\\n-\tscoped_guard(spinlock, &parent->d_lock)\t\t\t\t\\\n-\t\tfor (child = d_first_positive(parent, NULL); child;\t\\\n-\t\t     child = d_next_positive(child))\n+\tif (({might_sleep();0;})) ; else\t\t\t\t\\\n+\t\tscoped_guard(spinlock, &parent->d_lock)\t\t\t\\\n+\t\t\tfor (child = d_first_positive(parent, NULL);\t\\\n+\t\t\t     child;\t\t\t\t\t\\\n+\t\t\t     child = d_next_positive(child))\n \n /**\n  * d_for_each_positive_child_continue - iterate over remaining positive children\n@@ -738,9 +745,11 @@ static inline struct dentry *d_first_positive(const struct dentry *parent,\n  *\n  */\n #define d_for_each_positive_child_continue(child, parent)\t\t\\\n-\tscoped_guard(spinlock, &parent->d_lock)\t\t\t\t\\\n-\t\tfor (child = d_first_positive(parent, child); child;\t\\\n-\t\t     child = d_next_positive(child))\n+\tif (({might_sleep();0;})) ; else\t\t\t\t\\\n+\t\tscoped_guard(spinlock, &parent->d_lock)\t\t\t\\\n+\t\t\tfor (child = d_first_positive(parent, child);\t\\\n+\t\t\t     child;\t\t\t\t\t\\\n+\t\t\t     child = d_next_positive(child))\n \n void set_default_d_op(struct super_block *, const struct dentry_operations *);\n struct dentry *d_make_persistent(struct dentry *, struct inode *);"
+    }
+  ]
+}

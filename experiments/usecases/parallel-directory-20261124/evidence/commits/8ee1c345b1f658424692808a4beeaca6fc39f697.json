@@ -1,0 +1,101 @@
+{
+  "sha": "8ee1c345b1f658424692808a4beeaca6fc39f697",
+  "node_id": "C_kwDOADyTstoAKDhlZTFjMzQ1YjFmNjU4NDI0NjkyODA4YTRiZWVhY2E2ZmMzOWY2OTc",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-01T11:43:06Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:23Z"
+    },
+    "message": "VFS: don't move dentries in d_sib list when they have the same parent\n\nWhen __d_move() moves or exchanges dentries it currently always moves\nboth dentries to the head of the ->d_children list of the respective\nparents.\n\nWhen they have the same parent, this simply moves them from where they\nare to the start in the same list.  So it achieves nothing useful.\n\nA future patch will allow d_for_each_positive_child() to drop and retake\nthe parent's d_lock during the iteration.  With the current __d_move\nbehaviour this would allow a dentry to be moved to the front and so\nmissed, even though it is still in the same directory.  This might be\nunexpected.\n\nWith this change the only dentries that d_for_each_positive_child()\nmight miss are those moved out of the directory, or those moved in after\nthe iteration started.  These are unavoidable and should not be\nunexpected.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "697419be1ab341195778f5faaed090a2cd5e3365",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/697419be1ab341195778f5faaed090a2cd5e3365"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/8ee1c345b1f658424692808a4beeaca6fc39f697",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/8ee1c345b1f658424692808a4beeaca6fc39f697",
+  "html_url": "https://github.com/neilbrown/linux/commit/8ee1c345b1f658424692808a4beeaca6fc39f697",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/8ee1c345b1f658424692808a4beeaca6fc39f697/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5518111ddd6025b360c7c8c0805a1d529c7ef93c",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/5518111ddd6025b360c7c8c0805a1d529c7ef93c",
+      "html_url": "https://github.com/neilbrown/linux/commit/5518111ddd6025b360c7c8c0805a1d529c7ef93c"
+    }
+  ],
+  "stats": {
+    "total": 20,
+    "additions": 14,
+    "deletions": 6
+  },
+  "files": [
+    {
+      "sha": "50ace521d974b3c0a0dbf3bafa81079c1db49703",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 6,
+      "changes": 20,
+      "blob_url": "https://github.com/neilbrown/linux/blob/8ee1c345b1f658424692808a4beeaca6fc39f697/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/8ee1c345b1f658424692808a4beeaca6fc39f697/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=8ee1c345b1f658424692808a4beeaca6fc39f697",
+      "patch": "@@ -3218,6 +3218,9 @@ static void copy_name(struct dentry *dentry, struct dentry *target)\n  * entries should not be moved in this way. Caller must hold rename_lock, the\n  * i_rwsem of the source and target directories (exclusively), and the sb->\n  * s_vfs_rename_mutex if they differ. See lock_rename().\n+ *\n+ * If @dentry and @target have the same parent, then neither is\n+ * moved in the d_sib list.\n  */\n static void __d_move(struct dentry *dentry, struct dentry *target,\n \t\t     bool exchange)\n@@ -3285,15 +3288,20 @@ static void __d_move(struct dentry *dentry, struct dentry *target,\n \t} else {\n \t\ttarget->d_parent = old_parent;\n \t\tswap_names(dentry, target);\n-\t\tif (!hlist_unhashed(&target->d_sib))\n-\t\t\t__hlist_del(&target->d_sib);\n-\t\thlist_add_head(&target->d_sib, &target->d_parent->d_children);\n+\t\tif (target->d_parent != dentry->d_parent) {\n+\t\t\tif (!hlist_unhashed(&target->d_sib))\n+\t\t\t\t__hlist_del(&target->d_sib);\n+\t\t\thlist_add_head(&target->d_sib,\n+\t\t\t\t       &target->d_parent->d_children);\n+\t\t}\n \t\t__d_rehash(target);\n \t\tfsnotify_update_flags(target);\n \t}\n-\tif (!hlist_unhashed(&dentry->d_sib))\n-\t\t__hlist_del(&dentry->d_sib);\n-\thlist_add_head(&dentry->d_sib, &dentry->d_parent->d_children);\n+\tif (dentry->d_parent != old_parent) {\n+\t\tif (!hlist_unhashed(&dentry->d_sib))\n+\t\t\t__hlist_del(&dentry->d_sib);\n+\t\thlist_add_head(&dentry->d_sib, &dentry->d_parent->d_children);\n+\t}\n \n \t/*\n \t * Adjust parent refcounts if either d_children ended up empty."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "sha": "1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+  "node_id": "C_kwDOADyTstoAKDFmOWE0NWZjOGMyYzFkNDNkZjZlZmFlMzk3MmY4MTdiMWNiMjY2YWE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-16T05:37:52Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:20Z"
+    },
+    "message": "procfs: drop parent lock for d_alloc_parallel() in iterate_shared()\n\nWhen procfs finds a name in iterate_shared() that isn't in the dcache it\n*must* add it so that it can have a stable inode number to report\n(inodes are only accessible from the dcache in procfs).\n\nIt uses d_alloc_parallel().  A planned change to locking will make it\nunsafe to call d_alloc_parallel() while holding the directory lock.\n\nOther filesystems which prime the dcache in iterate_shared() use\nd_alloc_trylock() which is safe but can fail if it races with ->lookup.\nAs procfs cannot handle failure we need something better.\n\nprocfs doesn't *need* the parent to be locked.  There are no shared data\nstructures accessed that don't have their own locking.  So it is safe to\ndrop and re-take the parent lock.  We could do this around the whole\niteration, but as failure of d_alloc_trylock() is rare it is more\nefficient to drop and retake it just around a call of d_alloc_parallel()\nwhen d_alloc_trylock does fail.\n\nOther code that drops and retakes the lock in iterate_shared needs to\nbe careful to check S_DEAD which could be set while the lock is\ndropped.  This is not needed in procfs as the flag is never set.\n\nAs d_alloc_trylock() calls try_lookup_noperm(), we can skip that call\nand simplify the code.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "f05b25031cf53fa3bd973e928e172029bda8727e",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/f05b25031cf53fa3bd973e928e172029bda8727e"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+  "html_url": "https://github.com/neilbrown/linux/commit/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "fd49a2cb678e0223c8595281c079f9b3655d133e",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/fd49a2cb678e0223c8595281c079f9b3655d133e",
+      "html_url": "https://github.com/neilbrown/linux/commit/fd49a2cb678e0223c8595281c079f9b3655d133e"
+    }
+  ],
+  "stats": {
+    "total": 85,
+    "additions": 49,
+    "deletions": 36
+  },
+  "files": [
+    {
+      "sha": "49939527763dddd63dd23da9783e02045f40e12d",
+      "filename": "fs/proc/base.c",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 14,
+      "changes": 36,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa/fs%2Fproc%2Fbase.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa/fs%2Fproc%2Fbase.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fproc%2Fbase.c?ref=1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+      "patch": "@@ -2106,24 +2106,32 @@ bool proc_fill_cache(struct file *file, struct dir_context *ctx,\n \tunsigned type = DT_UNKNOWN;\n \tino_t ino = 1;\n \n-\tchild = try_lookup_noperm(&qname, dir);\n+\tchild = d_alloc_trylock(dir, &qname);\n \tif (IS_ERR(child))\n \t\tgoto end_instantiate;\n \n-\tif (!child) {\n+\tif (child == ERR_PTR(-EWOULDBLOCK)) {\n+\t\t/*\n+\t\t * Need to drop directory lock, which isn't really\n+\t\t * needed here anyway.  As rmdir never happens in procfs\n+\t\t * we don't need to be concerned about S_DEAD being set\n+\t\t * while unlocked.\n+\t\t */\n+\t\tinode_unlock_shared(dir->d_inode);\n \t\tchild = d_alloc_parallel(dir, &qname);\n-\t\tif (IS_ERR(child))\n-\t\t\tgoto end_instantiate;\n-\t\tif (d_in_lookup(child)) {\n-\t\t\tstruct dentry *res;\n-\t\t\tres = instantiate(child, task, ptr);\n-\t\t\td_lookup_done(child);\n-\t\t\tif (unlikely(res)) {\n-\t\t\t\tdput(child);\n-\t\t\t\tchild = res;\n-\t\t\t\tif (IS_ERR(child))\n-\t\t\t\t\tgoto end_instantiate;\n-\t\t\t}\n+\t\tinode_lock_shared(dir->d_inode);\n+\t}\n+\tif (IS_ERR(child))\n+\t\tgoto end_instantiate;\n+\tif (d_in_lookup(child)) {\n+\t\tstruct dentry *res;\n+\t\tres = instantiate(child, task, ptr);\n+\t\td_lookup_done(child);\n+\t\tif (unlikely(res)) {\n+\t\t\tdput(child);\n+\t\t\tchild = res;\n+\t\t\tif (IS_ERR(child))\n+\t\t\t\tgoto end_instantiate;\n \t\t}\n \t}\n \tinode = d_inode(child);"
+    },
+    {
+      "sha": "de96a08a1e64b54e965c575217f9d47b490dd429",
+      "filename": "fs/proc/proc_sysctl.c",
+      "status": "modified",
+      "additions": 27,
+      "deletions": 22,
+      "changes": 49,
+      "blob_url": "https://github.com/neilbrown/linux/blob/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa/fs%2Fproc%2Fproc_sysctl.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa/fs%2Fproc%2Fproc_sysctl.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fproc%2Fproc_sysctl.c?ref=1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+      "patch": "@@ -686,29 +686,34 @@ static bool proc_sys_fill_cache(struct file *file,\n \tino_t ino = 0;\n \tunsigned type = DT_UNKNOWN;\n \n-\tqname.name = table->procname;\n-\tqname.len  = strlen(table->procname);\n-\tqname.hash = full_name_hash(dir, qname.name, qname.len);\n-\n-\tchild = d_lookup(dir, &qname);\n-\tif (!child) {\n+\tqname = QSTR(table->procname);\n+\tchild = d_alloc_trylock(dir, &qname);\n+\tif (child == ERR_PTR(-EWOULDBLOCK)) {\n+\t\t/*\n+\t\t * Need to drop directory lock, which isn't really\n+\t\t * needed here anyway.  As rmdir never happens in procfs\n+\t\t * we don't need to be concerned about S_DEAD being set\n+\t\t * while unlocked.\n+\t\t */\n+\t\tinode_unlock_shared(dir->d_inode);\n \t\tchild = d_alloc_parallel(dir, &qname);\n-\t\tif (IS_ERR(child))\n-\t\t\treturn false;\n-\t\tif (d_in_lookup(child)) {\n-\t\t\tstruct dentry *res;\n-\t\t\tinode = proc_sys_make_inode(dir->d_sb, head, table);\n-\t\t\tres = d_splice_alias_ops(inode, child,\n-\t\t\t\t\t\t &proc_sys_dentry_operations);\n-\t\t\td_lookup_done(child);\n-\t\t\tif (unlikely(res)) {\n-\t\t\t\tdput(child);\n-\n-\t\t\t\tif (IS_ERR(res))\n-\t\t\t\t\treturn false;\n-\n-\t\t\t\tchild = res;\n-\t\t\t}\n+\t\tinode_lock_shared(dir->d_inode);\n+\t}\n+\tif (IS_ERR(child))\n+\t\treturn false;\n+\tif (d_in_lookup(child)) {\n+\t\tstruct dentry *res;\n+\t\tinode = proc_sys_make_inode(dir->d_sb, head, table);\n+\t\tres = d_splice_alias_ops(inode, child,\n+\t\t\t\t\t &proc_sys_dentry_operations);\n+\t\td_lookup_done(child);\n+\t\tif (unlikely(res)) {\n+\t\t\tdput(child);\n+\n+\t\t\tif (IS_ERR(res))\n+\t\t\t\treturn false;\n+\n+\t\t\tchild = res;\n \t\t}\n \t}\n \tinode = d_inode(child);"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "sha": "293df0c422c084211f99b1429882dfbe8ca81460",
+  "node_id": "C_kwDOADyTstoAKDI5M2RmMGM0MjJjMDg0MjExZjk5YjE0Mjk4ODJkZmJlOGNhODE0NjA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-31T03:28:59Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:22Z"
+    },
+    "message": "fsnotify: reduce i_lock hold time in fsnotify_set_children_dentry_flags()\n\nRather than hold i_lock across a d_children walk, dget() a reference to\nthe dentry and drop the i_lock before the walk.  This is easily done\nwith d_find_alias().\n\nThis requires that we dput() which can sleep.  Now that no locks are\nheld across calls to fsnotify_set_children_dentry_flags(), this is safe.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "85286fa278d18946f28bf775cd59ed2abecefe21",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/85286fa278d18946f28bf775cd59ed2abecefe21"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/293df0c422c084211f99b1429882dfbe8ca81460",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/293df0c422c084211f99b1429882dfbe8ca81460",
+  "html_url": "https://github.com/neilbrown/linux/commit/293df0c422c084211f99b1429882dfbe8ca81460",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/293df0c422c084211f99b1429882dfbe8ca81460/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "272da7231ab508ddf0433711a155ccbcbe3e3a60",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/272da7231ab508ddf0433711a155ccbcbe3e3a60",
+      "html_url": "https://github.com/neilbrown/linux/commit/272da7231ab508ddf0433711a155ccbcbe3e3a60"
+    }
+  ],
+  "stats": {
+    "total": 33,
+    "additions": 17,
+    "deletions": 16
+  },
+  "files": [
+    {
+      "sha": "4a383d4d8a7b20766a8ea1e059c1fab6f96bd090",
+      "filename": "fs/notify/fsnotify.c",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 16,
+      "changes": 33,
+      "blob_url": "https://github.com/neilbrown/linux/blob/293df0c422c084211f99b1429882dfbe8ca81460/fs%2Fnotify%2Ffsnotify.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/293df0c422c084211f99b1429882dfbe8ca81460/fs%2Fnotify%2Ffsnotify.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnotify%2Ffsnotify.c?ref=293df0c422c084211f99b1429882dfbe8ca81460",
+      "patch": "@@ -71,27 +71,28 @@ void fsnotify_sb_free(struct super_block *sb)\n  */\n void fsnotify_set_children_dentry_flags(struct inode *inode)\n {\n-\tstruct dentry *alias;\n+\tstruct dentry *alias, *child;\n \n \tif (!S_ISDIR(inode->i_mode))\n \t\treturn;\n \n-\tspin_lock(&inode->i_lock);\n-\t/* run all of the dentries associated with this inode.  Since this is a\n-\t * directory, there damn well better only be one item on this list */\n-\tfor_each_alias(alias, inode) {\n-\t\tstruct dentry *child;\n-\n-\t\t/* run all of the children of the original inode and fix their\n-\t\t * d_flags to indicate parental interest (their parent is the\n-\t\t * original inode) */\n-\t\td_for_each_positive_child(child, alias) {\n-\t\t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n-\t\t\tchild->d_flags |= DCACHE_FSNOTIFY_PARENT_WATCHED;\n-\t\t\tspin_unlock(&child->d_lock);\n-\t\t}\n+\t/* Find the dentry for inode - there can only be one */\n+\talias = d_find_alias(inode);\n+\n+\tif (!alias)\n+\t\treturn;\n+\n+\t/*\n+\t * run all of the children of the original inode and fix their\n+\t * d_flags to indicate parental interest (their parent is the\n+\t * original inode)\n+\t */\n+\td_for_each_positive_child(child, alias) {\n+\t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n+\t\tchild->d_flags |= DCACHE_FSNOTIFY_PARENT_WATCHED;\n+\t\tspin_unlock(&child->d_lock);\n \t}\n-\tspin_unlock(&inode->i_lock);\n+\tdput(alias);\n }\n \n /*"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "sha": "c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33",
+  "node_id": "C_kwDOADyTstoAKGM0YzdiMWRjNTk0ZTQ2ZmNlOWM4YzY4YTM4NGJmNmNjNTcwY2RjMzM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-04-27T01:36:16Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:20Z"
+    },
+    "message": "ovl: stop using lookup_one() in ovl_iterate().\n\nlookup_one() is expected to be removed as it does not fit well with\nproposed changes to directory locking.\nSpecifically d_alloc_parallel() will be ordered outside of i_rwsem\nand as iterate_shared() is called with i_rwsem held it is not safe\nto call d_alloc_parallel().\n\nWe can instead call d_alloc_trylock() and then call the ->lookup, but\nthat can fail if there is a lookup attempt concurrent with the\nreaddir().\n\novl cannot afford for the lookup to fail as that could produce incorrect\nresults, and it cannot safely drop i_rwsem temporarily as that could\nintroduce races with handling of the directory cache.\n\nInstead we rely on the fact that ovl_iterate() has an exclusive lock on\nthe directory, so any concurrent lookup will wait for the ovl_iterate()\ncall to complete.  We allocate a separate dentry and if the lookup is\nsuccessful, it is hashed with the result.\n\nWhen the concurrent lookup gets i_rwsem it mustn't do its own lookup -\nit must use the existing dentry.  This is found, if it exists, using\ntry_lookup_noperm().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "1f6c7ad0eeebc86e6f1272fbf41198b7e08856fd",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/1f6c7ad0eeebc86e6f1272fbf41198b7e08856fd"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33",
+  "html_url": "https://github.com/neilbrown/linux/commit/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa",
+      "html_url": "https://github.com/neilbrown/linux/commit/1f9a45fc8c2c1d43df6efae3972f817b1cb266aa"
+    }
+  ],
+  "stats": {
+    "total": 38,
+    "additions": 36,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "f56e33fd4d6b418e2fd57b616147a397c5773b20",
+      "filename": "fs/overlayfs/namei.c",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33/fs%2Foverlayfs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33/fs%2Foverlayfs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Foverlayfs%2Fnamei.c?ref=c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33",
+      "patch": "@@ -1385,6 +1385,7 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,\n \tstruct ovl_fs *ofs = OVL_FS(dentry->d_sb);\n \tstruct ovl_entry *poe = OVL_E(dentry->d_parent);\n \tbool check_redirect = (ovl_redirect_follow(ofs) || ofs->numdatalayer);\n+\tstruct dentry *alias;\n \tint err;\n \tstruct ovl_lookup_ctx ctx = {\n \t\t.dentry = dentry,\n@@ -1399,6 +1400,17 @@ struct dentry *ovl_lookup(struct inode *dir, struct dentry *dentry,\n \tif (dentry->d_name.len > ofs->namelen)\n \t\treturn ERR_PTR(-ENAMETOOLONG);\n \n+\t/*\n+\t * The existence of this in-lookup dentry might have forced\n+\t * readdir to do the lookup with a new dentry.  If so we must\n+\t * return that one.\n+\t */\n+\talias = try_lookup_noperm(&QSTR_LEN(dentry->d_name.name,\n+\t\t\t\t\t    dentry->d_name.len),\n+\t\t\t\t  dentry->d_parent);\n+\tif (alias && !IS_ERR(alias))\n+\t\treturn alias;\n+\n \twith_ovl_creds(dentry->d_sb)\n \t\terr = ovl_lookup_layers(&ctx, &d);\n "
+    },
+    {
+      "sha": "3f020f1176911d66398f8e56ba9d2e242367668e",
+      "filename": "fs/overlayfs/readdir.c",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 2,
+      "changes": 26,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33/fs%2Foverlayfs%2Freaddir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33/fs%2Foverlayfs%2Freaddir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Foverlayfs%2Freaddir.c?ref=c4c7b1dc594e46fce9c8c68a384bf6cc570cdc33",
+      "patch": "@@ -574,8 +574,30 @@ static int ovl_cache_update(const struct path *path, struct ovl_cache_entry *p,\n \t\t}\n \t}\n \t/* This checks also for xwhiteouts */\n-\tthis = lookup_one(mnt_idmap(path->mnt), &QSTR_LEN(p->name, p->len), dir);\n-\tif (IS_ERR_OR_NULL(this) || !this->d_inode) {\n+\tthis = d_alloc_trylock(dir, &QSTR_LEN(p->name, p->len));\n+\tif (this == ERR_PTR(-EWOULDBLOCK)) {\n+\t\t/*\n+\t\t * Some other thread is looking up this name and will\n+\t\t * block on i_rwsem before it can complete the lookup.\n+\t\t * We will do the lookup in a new dentry and when that\n+\t\t * lookup gets a turn it will find and return this\n+\t\t * dentry.\n+\t\t */\n+\t\tthis = d_alloc_name(dir, p->name);\n+\t\tif (!this)\n+\t\t\tthis = ERR_PTR(-ENOMEM);\n+\t}\n+\tif (!IS_ERR(this) && d_unhashed(this)) {\n+\t\t/* Either we got an in-lookup or we made our own unhashed */\n+\t\tstruct dentry *alias = ovl_lookup(dir->d_inode, this, 0);\n+\n+\t\tif (alias) {\n+\t\t\td_lookup_done(this);\n+\t\t\tdput(this);\n+\t\t\tthis = alias;\n+\t\t}\n+\t}\n+\tif (IS_ERR(this) || !this->d_inode) {\n \t\t/* Mark a stale entry */\n \t\tp->is_whiteout = true;\n \t\tif (IS_ERR(this)) {"
+    }
+  ]
+}

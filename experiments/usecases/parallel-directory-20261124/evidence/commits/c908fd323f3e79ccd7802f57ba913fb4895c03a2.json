@@ -1,0 +1,113 @@
+{
+  "sha": "c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+  "node_id": "C_kwDOADyTstoAKGM5MDhmZDMyM2YzZTc5Y2NkNzgwMmY1N2JhOTEzZmI0ODk1YzAzYTI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-02T03:03:59Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "cephfs: Don't d_drop() before d_splice_alias()\n\nIn two places ceph drops a dentry and then calls d_splice_alias().\nThe d_drop() is no longer needed before d_splice_alias() and will\ncause problems for proposed changes to locking.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "38222093bcdcad023f8c60cd0d05dc7f1da3b811",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/38222093bcdcad023f8c60cd0d05dc7f1da3b811"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+  "html_url": "https://github.com/neilbrown/linux/commit/c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/c908fd323f3e79ccd7802f57ba913fb4895c03a2/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "7f3d7bb730fd93ef41893b16c2a319c5238224d8",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/7f3d7bb730fd93ef41893b16c2a319c5238224d8",
+      "html_url": "https://github.com/neilbrown/linux/commit/7f3d7bb730fd93ef41893b16c2a319c5238224d8"
+    }
+  ],
+  "stats": {
+    "total": 5,
+    "additions": 0,
+    "deletions": 5
+  },
+  "files": [
+    {
+      "sha": "62c1b77fcd909bcc2593594ed3d866fa63e3d722",
+      "filename": "fs/ceph/file.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c908fd323f3e79ccd7802f57ba913fb4895c03a2/fs%2Fceph%2Ffile.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c908fd323f3e79ccd7802f57ba913fb4895c03a2/fs%2Fceph%2Ffile.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Ffile.c?ref=c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+      "patch": "@@ -772,8 +772,6 @@ static int ceph_finish_async_create(struct inode *dir, struct inode *inode,\n \t\t\tunlock_new_inode(inode);\n \t\t}\n \t\tif (d_in_lookup(dentry) || d_really_is_negative(dentry)) {\n-\t\t\tif (!d_unhashed(dentry))\n-\t\t\t\td_drop(dentry);\n \t\t\tdn = d_splice_alias(inode, dentry);\n \t\t\tWARN_ON_ONCE(dn && dn != dentry);\n \t\t}"
+    },
+    {
+      "sha": "f3464fe7ee2634355232772334c3fad6b8fbb416",
+      "filename": "fs/ceph/inode.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/c908fd323f3e79ccd7802f57ba913fb4895c03a2/fs%2Fceph%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/c908fd323f3e79ccd7802f57ba913fb4895c03a2/fs%2Fceph%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Finode.c?ref=c908fd323f3e79ccd7802f57ba913fb4895c03a2",
+      "patch": "@@ -1556,9 +1556,6 @@ static int splice_dentry(struct dentry **pdn, struct inode *in)\n \t\t}\n \t}\n \n-\t/* dn must be unhashed */\n-\tif (!d_unhashed(dn))\n-\t\td_drop(dn);\n \trealdn = d_splice_alias(in, dn);\n \tif (IS_ERR(realdn)) {\n \t\tpr_err_client(cl, \"error %ld %p inode %p ino %llx.%llx\\n\","
+    }
+  ]
+}

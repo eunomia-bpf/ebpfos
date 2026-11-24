@@ -1,0 +1,125 @@
+{
+  "sha": "532cd3dca7e4960098e03095059e2668b8a5254b",
+  "node_id": "C_kwDOADyTstoAKDUzMmNkM2RjYTdlNDk2MDA5OGUwMzA5NTA1OWUyNjY4YjhhNTI1NGI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-24T02:26:16Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:28Z"
+    },
+    "message": "VFS: remove d_hash_and_lookup(), using try_lookup_noperm() instead\n\nfunctionality of try_lookup_noperm() subsumes d_hash_and_lookup() and we\ndon't need both.  So standardise of try_lookup_noperm().\nThis adds some validation of the name which is not always needed, but\nthat cost is not significant.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "1e7d99587f0dd93f771b29e99cbb06583a892352",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/1e7d99587f0dd93f771b29e99cbb06583a892352"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/532cd3dca7e4960098e03095059e2668b8a5254b",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/532cd3dca7e4960098e03095059e2668b8a5254b",
+  "html_url": "https://github.com/neilbrown/linux/commit/532cd3dca7e4960098e03095059e2668b8a5254b",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/532cd3dca7e4960098e03095059e2668b8a5254b/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "3801115a3f4c1ccbfbcb3181abd2869a0ac663a2",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2",
+      "html_url": "https://github.com/neilbrown/linux/commit/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2"
+    }
+  ],
+  "stats": {
+    "total": 28,
+    "additions": 2,
+    "deletions": 26
+  },
+  "files": [
+    {
+      "sha": "fd9b969bf980a9484bf513aeebafd9629813d582",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 24,
+      "changes": 25,
+      "blob_url": "https://github.com/neilbrown/linux/blob/532cd3dca7e4960098e03095059e2668b8a5254b/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/532cd3dca7e4960098e03095059e2668b8a5254b/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=532cd3dca7e4960098e03095059e2668b8a5254b",
+      "patch": "@@ -2306,7 +2306,7 @@ struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,\n \t * First check if a dentry matching the name already exists,\n \t * if not go ahead and create it now.\n \t */\n-\tfound = d_hash_and_lookup(dentry->d_parent, name);\n+\tfound = try_lookup_noperm(name, dentry->d_parent);\n \tif (found) {\n \t\tiput(inode);\n \t\treturn found;\n@@ -2603,29 +2603,6 @@ struct dentry *__d_lookup(const struct dentry *parent, const struct qstr *name)\n  \treturn found;\n }\n \n-/**\n- * d_hash_and_lookup - hash the qstr then search for a dentry\n- * @dir: Directory to search in\n- * @name: qstr of name we wish to find\n- *\n- * On lookup failure NULL is returned; on bad name - ERR_PTR(-error)\n- */\n-struct dentry *d_hash_and_lookup(struct dentry *dir, struct qstr *name)\n-{\n-\t/*\n-\t * Check for a fs-specific hash function. Note that we must\n-\t * calculate the standard hash first, as the d_op->d_hash()\n-\t * routine may choose to leave the hash value unchanged.\n-\t */\n-\tname->hash = full_name_hash(dir, name->name, name->len);\n-\tif (dir->d_flags & DCACHE_OP_HASH) {\n-\t\tint err = dir->d_op->d_hash(dir, name);\n-\t\tif (unlikely(err < 0))\n-\t\t\treturn ERR_PTR(err);\n-\t}\n-\treturn d_lookup(dir, name);\n-}\n-\n /*\n  * When a file is deleted, we have two options:\n  * - turn this dentry into a negative dentry"
+    },
+    {
+      "sha": "46d5e524fc700af625ec5e4040a6e2023781b5a4",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/532cd3dca7e4960098e03095059e2668b8a5254b/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/532cd3dca7e4960098e03095059e2668b8a5254b/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=532cd3dca7e4960098e03095059e2668b8a5254b",
+      "patch": "@@ -66,7 +66,6 @@ int filename_linkat(int olddfd, struct filename *old, int newdfd,\n int vfs_tmpfile(struct mnt_idmap *idmap,\n \t\tconst struct path *parentpath,\n \t\tstruct file *file, umode_t mode);\n-struct dentry *d_hash_and_lookup(struct dentry *, struct qstr *);\n struct dentry *start_dirop(struct dentry *parent, struct qstr *name,\n \t\t\t   unsigned int lookup_flags);\n int lookup_noperm_common(struct qstr *qname, struct dentry *base);"
+    },
+    {
+      "sha": "7912d173301ea63466c163537cb6c323609f82ed",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/532cd3dca7e4960098e03095059e2668b8a5254b/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/532cd3dca7e4960098e03095059e2668b8a5254b/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=532cd3dca7e4960098e03095059e2668b8a5254b",
+      "patch": "@@ -3474,7 +3474,7 @@ int path_pts(struct path *path)\n \t}\n \tdput(path->dentry);\n \tpath->dentry = parent;\n-\tchild = d_hash_and_lookup(parent, &QSTR(\"pts\"));\n+\tchild = try_lookup_noperm(&QSTR(\"ptr\"), parent);\n \tif (IS_ERR_OR_NULL(child))\n \t\treturn -ENOENT;\n "
+    }
+  ]
+}

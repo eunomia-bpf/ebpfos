@@ -1,0 +1,101 @@
+{
+  "sha": "6763ef7d1867eca546a7f8b3f4cc6f8fed133521",
+  "node_id": "C_kwDOADyTstoAKDY3NjNlZjdkMTg2N2VjYTU0NmE3ZjhiM2Y0Y2M2ZjhmZWQxMzM1MjE",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-06T03:06:46Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "shmem: use d_duplicate()\n\nTo prepare for d_alloc_parallel() being permitted without a directory\nlock, use d_duplicate() when duplicating a dentry in order to create a\nwhiteout.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "fecb12b45ebfa12952feb8ac2d38891ea98efb45",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/fecb12b45ebfa12952feb8ac2d38891ea98efb45"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/6763ef7d1867eca546a7f8b3f4cc6f8fed133521",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/6763ef7d1867eca546a7f8b3f4cc6f8fed133521",
+  "html_url": "https://github.com/neilbrown/linux/commit/6763ef7d1867eca546a7f8b3f4cc6f8fed133521",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/6763ef7d1867eca546a7f8b3f4cc6f8fed133521/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "38591d8f5f3a0030334fba7bcb21163dec0b4316",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/38591d8f5f3a0030334fba7bcb21163dec0b4316",
+      "html_url": "https://github.com/neilbrown/linux/commit/38591d8f5f3a0030334fba7bcb21163dec0b4316"
+    }
+  ],
+  "stats": {
+    "total": 3,
+    "additions": 2,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "8fbab956466c9a4e482393087561c78fca8f46dd",
+      "filename": "mm/shmem.c",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/6763ef7d1867eca546a7f8b3f4cc6f8fed133521/mm%2Fshmem.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/6763ef7d1867eca546a7f8b3f4cc6f8fed133521/mm%2Fshmem.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/mm%2Fshmem.c?ref=6763ef7d1867eca546a7f8b3f4cc6f8fed133521",
+      "patch": "@@ -3976,11 +3976,12 @@ static int shmem_whiteout(struct mnt_idmap *idmap,\n \tstruct dentry *whiteout;\n \tint error;\n \n-\twhiteout = d_alloc(old_dentry->d_parent, &old_dentry->d_name);\n+\twhiteout = d_duplicate(old_dentry);\n \tif (!whiteout)\n \t\treturn -ENOMEM;\n \terror = shmem_mknod(idmap, old_dir, whiteout,\n \t\t\t    S_IFCHR | WHITEOUT_MODE, WHITEOUT_DEV);\n+\td_lookup_done(whiteout);\n \tdput(whiteout);\n \treturn error;\n }"
+    }
+  ]
+}

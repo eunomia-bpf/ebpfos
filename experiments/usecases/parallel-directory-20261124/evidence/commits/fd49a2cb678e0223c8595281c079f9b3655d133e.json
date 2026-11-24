@@ -1,0 +1,101 @@
+{
+  "sha": "fd49a2cb678e0223c8595281c079f9b3655d133e",
+  "node_id": "C_kwDOADyTstoAKGZkNDlhMmNiNjc4ZTAyMjNjODU5NTI4MWMwNzlmOWIzNjU1ZDEzM2U",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-05T23:20:59Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:19Z"
+    },
+    "message": "hostfs: don't d_drop() before d_splice_alias() in hostfs_mkdir()\n\nhostfs_mkdir() uses d_drop() and d_splice_alias() to ensure it has the\nright dentry after a mkdir.\nd_drop() is no longer needed here and will cause problem for future\nchanges to directory locking.  So remove the d_drop().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "821ce6fff21531d364e44630ba650c944ef45e45",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/821ce6fff21531d364e44630ba650c944ef45e45"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/fd49a2cb678e0223c8595281c079f9b3655d133e",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/fd49a2cb678e0223c8595281c079f9b3655d133e",
+  "html_url": "https://github.com/neilbrown/linux/commit/fd49a2cb678e0223c8595281c079f9b3655d133e",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/fd49a2cb678e0223c8595281c079f9b3655d133e/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "786fb05dea603112fa8f204f2a141da29aa5a9b6",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/786fb05dea603112fa8f204f2a141da29aa5a9b6",
+      "html_url": "https://github.com/neilbrown/linux/commit/786fb05dea603112fa8f204f2a141da29aa5a9b6"
+    }
+  ],
+  "stats": {
+    "total": 1,
+    "additions": 0,
+    "deletions": 1
+  },
+  "files": [
+    {
+      "sha": "f68e75981436b4d445b225cc0eb89b7f9f797b5c",
+      "filename": "fs/hostfs/hostfs_kern.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/neilbrown/linux/blob/fd49a2cb678e0223c8595281c079f9b3655d133e/fs%2Fhostfs%2Fhostfs_kern.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/fd49a2cb678e0223c8595281c079f9b3655d133e/fs%2Fhostfs%2Fhostfs_kern.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fhostfs%2Fhostfs_kern.c?ref=fd49a2cb678e0223c8595281c079f9b3655d133e",
+      "patch": "@@ -700,7 +700,6 @@ static struct dentry *hostfs_mkdir(struct mnt_idmap *idmap, struct inode *ino,\n \t\tdentry = ERR_PTR(err);\n \t} else {\n \t\tinode = hostfs_iget(dentry->d_sb, file);\n-\t\td_drop(dentry);\n \t\tdentry = d_splice_alias(inode, dentry);\n \t}\n \t__putname(file);"
+    }
+  ]
+}

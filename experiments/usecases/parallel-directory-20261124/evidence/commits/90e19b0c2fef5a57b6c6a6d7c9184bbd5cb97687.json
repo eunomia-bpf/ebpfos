@@ -1,0 +1,101 @@
+{
+  "sha": "90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687",
+  "node_id": "C_kwDOADyTstoAKDkwZTE5YjBjMmZlZjVhNTdiNmM2YTZkN2M5MTg0YmJkNWNiOTc2ODc",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-01T06:50:43Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:25Z"
+    },
+    "message": "VFS: integrate find_submount functionality in shrink_dcache_tree()\n\nRather than walk the tree a second time to find a submount, look for it\nwhen scanning the unfreed dentries at the end of shrink_dcache_tree();\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "30f4539e846d69871f35c271732880a9ebaa454f",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/30f4539e846d69871f35c271732880a9ebaa454f"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687",
+  "html_url": "https://github.com/neilbrown/linux/commit/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "65a7148febcfe851dfcd90df5179544c7760d939",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/65a7148febcfe851dfcd90df5179544c7760d939",
+      "html_url": "https://github.com/neilbrown/linux/commit/65a7148febcfe851dfcd90df5179544c7760d939"
+    }
+  ],
+  "stats": {
+    "total": 37,
+    "additions": 13,
+    "deletions": 24
+  },
+  "files": [
+    {
+      "sha": "1c5680e485866167a56da3eeb46612c23a039676",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 24,
+      "changes": 37,
+      "blob_url": "https://github.com/neilbrown/linux/blob/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=90e19b0c2fef5a57b6c6a6d7c9184bbd5cb97687",
+      "patch": "@@ -1633,7 +1633,8 @@ static void move_to_shrink_list(struct dentry *d, struct list_head *l)\n  * Prune the dcache to remove unused children of the parent dentry.\n  * DOCUMENT\n  */\n-static void shrink_dcache_tree(struct dentry *parent, bool for_umount)\n+static void shrink_dcache_tree(struct dentry *parent, bool for_umount,\n+\t\t\t       struct dentry **victim)\n {\n \t/*\n \t * \"todo\" is a stack of dentries still to consider, mostly children\n@@ -1743,6 +1744,9 @@ static void shrink_dcache_tree(struct dentry *parent, bool for_umount)\n \t\telse {\n \t\t\td_shrink_del(d);\n \n+\t\t\tif (!*victim && d_mountpoint(d))\n+\t\t\t\t*victim = dget_dlock(d);\n+\n \t\t\t/*\n \t\t\t * On unmount, complain about the leaves, except\n \t\t\t * for the parent if its refcount is 1\n@@ -1771,13 +1775,13 @@ static void shrink_dcache_tree(struct dentry *parent, bool for_umount)\n \n void shrink_dcache_parent(struct dentry *parent)\n {\n-\tshrink_dcache_tree(parent, false);\n+\tshrink_dcache_tree(parent, false, NULL);\n }\n EXPORT_SYMBOL(shrink_dcache_parent);\n \n static void do_one_tree(struct dentry *dentry)\n {\n-\tshrink_dcache_tree(dentry, true);\n+\tshrink_dcache_tree(dentry, true, NULL);\n \tspin_lock(&dentry->d_lock);\n \t__d_drop(dentry);\n \t/* A busy root survives the dput() below so don't leave it on ->s_roots. */\n@@ -1827,23 +1831,12 @@ void shrink_dcache_for_umount(struct super_block *sb)\n \t}\n }\n \n-static enum d_walk_ret find_submount(void *_data, struct dentry *dentry)\n-{\n-\tstruct dentry **victim = _data;\n-\tif (d_mountpoint(dentry)) {\n-\t\t*victim = dget_dlock(dentry);\n-\t\treturn D_WALK_QUIT;\n-\t}\n-\treturn D_WALK_CONTINUE;\n-}\n-\n /**\n  * d_invalidate - detach submounts, prune dcache, and drop\n  * @dentry: dentry to invalidate (aka detach, prune and drop)\n  */\n void d_invalidate(struct dentry *dentry)\n {\n-\tbool had_submounts = false;\n \tspin_lock(&dentry->d_lock);\n \tif (d_unhashed(dentry)) {\n \t\tspin_unlock(&dentry->d_lock);\n@@ -1856,18 +1849,14 @@ void d_invalidate(struct dentry *dentry)\n \tif (!dentry->d_inode)\n \t\treturn;\n \n-\tshrink_dcache_parent(dentry);\n \tfor (;;) {\n \t\tstruct dentry *victim = NULL;\n-\t\td_walk(dentry, &victim, find_submount);\n-\t\tif (!victim) {\n-\t\t\tif (had_submounts)\n-\t\t\t\tshrink_dcache_parent(dentry);\n-\t\t\treturn;\n-\t\t}\n-\t\thad_submounts = true;\n-\t\tdetach_mounts(victim);\n-\t\tdput(victim);\n+\t\tshrink_dcache_tree(dentry, false, &victim);\n+\t\tif (victim) {\n+\t\t\tdetach_mounts(victim);\n+\t\t\tdput(victim);\n+\t\t} else\n+\t\t\tbreak;\n \t}\n }\n EXPORT_SYMBOL(d_invalidate);"
+    }
+  ]
+}

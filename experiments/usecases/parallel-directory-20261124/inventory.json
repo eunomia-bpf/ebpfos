@@ -1,0 +1,141 @@
+{
+  "repository": "neilbrown/linux",
+  "commits": "evidence/commits/*.json",
+  "versions": [
+    {
+      "name": "v7.1.8",
+      "repo": "local",
+      "ref": "v7.1.8"
+    },
+    {
+      "name": "v7.2-rc1",
+      "repo": "torvalds/linux",
+      "ref": "dc59e4fea9d83f03bad6bddf3fa2e52491777482"
+    },
+    {
+      "name": "v7.3",
+      "repo": "torvalds/linux",
+      "ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222"
+    },
+    {
+      "name": "mainline-20261123",
+      "repo": "torvalds/linux",
+      "ref": "8d7fe9885c62fc9a95bf55d9db244d9672a8aadc"
+    },
+    {
+      "name": "pdirops-next",
+      "repo": "neilbrown/linux",
+      "ref": "d92c3d7e9857cdb53fd59d527bd345d50e77335b"
+    }
+  ],
+  "paths": [
+    "fs/namei.c",
+    "fs/dcache.c",
+    "fs/ext4/namei.c",
+    "fs/inode.c",
+    "include/linux/dcache.h",
+    "include/linux/fs/super_types.h"
+  ],
+  "components": {
+    "fs/namei.c": "VFS name operations",
+    "fs/dcache.c": "dcache",
+    "fs/d_path.c": "VFS path rendering",
+    "fs/inode.c": "inode link-count protocol",
+    "fs/ext4/namei.c": "ext4 name operations",
+    "fs/super.c": "superblock lifetime",
+    "include/linux/dcache.h": "shared dentry layout/protocol",
+    "include/linux/fs/super_types.h": "shared superblock layout/protocol"
+  },
+  "queries": [
+    {
+      "path": "fs/namei.c",
+      "name": "start_creating",
+      "needle": "start_creating"
+    },
+    {
+      "path": "fs/namei.c",
+      "name": "start_removing",
+      "needle": "start_removing"
+    },
+    {
+      "path": "fs/namei.c",
+      "name": "start_dirop",
+      "needle": "start_dirop"
+    },
+    {
+      "path": "fs/namei.c",
+      "name": "vfs_lookup_open",
+      "needle": "vfs_lookup_open"
+    },
+    {
+      "path": "fs/namei.c",
+      "name": "dentry_lock_two",
+      "needle": "dentry_lock_two"
+    },
+    {
+      "path": "fs/namei.c",
+      "name": "LOOKUP_SHARED",
+      "needle": "LOOKUP_SHARED"
+    },
+    {
+      "path": "fs/dcache.c",
+      "name": "d_alloc_trylock",
+      "needle": "d_alloc_trylock"
+    },
+    {
+      "path": "fs/dcache.c",
+      "name": "d_duplicate",
+      "needle": "d_duplicate"
+    },
+    {
+      "path": "fs/dcache.c",
+      "name": "dentry_lock_two",
+      "needle": "dentry_lock_two"
+    },
+    {
+      "path": "fs/dcache.c",
+      "name": "dentry_matches",
+      "needle": "dentry_matches"
+    },
+    {
+      "path": "fs/ext4/namei.c",
+      "name": "inc_nlink_dir",
+      "needle": "inc_nlink_dir"
+    },
+    {
+      "path": "fs/ext4/namei.c",
+      "name": "set_nlink",
+      "needle": "set_nlink"
+    },
+    {
+      "path": "fs/inode.c",
+      "name": "inc_nlink_dir",
+      "needle": "inc_nlink_dir"
+    },
+    {
+      "path": "include/linux/dcache.h",
+      "name": "DCACHE_LOCKED",
+      "needle": "DCACHE_LOCKED"
+    },
+    {
+      "path": "include/linux/dcache.h",
+      "name": "DCACHE_PRIVATE",
+      "needle": "DCACHE_PRIVATE"
+    },
+    {
+      "path": "include/linux/dcache.h",
+      "name": "d_version",
+      "needle": "d_version"
+    },
+    {
+      "path": "include/linux/fs/super_types.h",
+      "name": "s_rename_lock",
+      "needle": "s_rename_lock"
+    },
+    {
+      "path": "include/linux/fs/super_types.h",
+      "name": "s_vfs_rename_mutex",
+      "needle": "s_vfs_rename_mutex"
+    }
+  ]
+}

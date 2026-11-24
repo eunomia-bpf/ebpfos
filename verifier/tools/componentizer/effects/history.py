@@ -11,13 +11,135 @@ from pathlib import Path
 import subprocess
 import sys
 import urllib.request
+import os
+import re
+from concurrent.futures import ProcessPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from verifier.tools.componentizer.effects.contract import compare as compare_contract
 
 
+def inventory_source(request):
+    """Read pinned source in memory through the producer's existing scanner."""
+    from importlib import import_module
+    scan = import_module('experiments.usecases.component-composition.alternate').scan
+    repo, revision, path, kernel, queries = request
+    result = dict(repo=repo, revision=revision, path=path, functions=[], features=[], error='')
+    try:
+        if repo == 'local':
+            environment = dict(os.environ, GIT_NO_LAZY_FETCH='1')
+            text = subprocess.check_output(['git','-C',kernel,'show',revision+':'+path],
+                env=environment,stderr=subprocess.PIPE,text=True)
+        else:
+            url='https://raw.githubusercontent.com/'+repo+'/'+revision+'/'+path
+            with urllib.request.urlopen(url,timeout=30) as response:
+                text=response.read().decode()
+        result['bytes']=len(text.encode())
+        result['functions']=[dict(name=name,first=text.count('\n',0,begin)+1,
+            last=text.count('\n',0,end)+1) for name,begin,end in scan(text)]
+        lines=text.splitlines()
+        for name,needle in queries:
+            matches=[dict(line=index+1,text=line.strip()) for index,line in enumerate(lines) if needle in line]
+            result['features'].append(dict(name=name,present=bool(matches),matches=matches[:8]))
+    except (OSError,ValueError,subprocess.SubprocessError) as error:
+        result['error']=str(error)
+        result['features']=[dict(name=name,present=None,matches=[])for name,_ in queries]
+    return result
+
+
+def changed_lines(patch):
+    """Exact added/deleted coordinates of a retained unified diff."""
+    result={'old':set(),'new':set()};old=new=0
+    for line in patch.splitlines():
+        header=re.match(r'^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@',line)
+        if header:old,new=map(int,header.groups());continue
+        if line.startswith('\\'):continue
+        if line.startswith('-'):result['old'].add(old);old+=1
+        elif line.startswith('+'):result['new'].add(new);new+=1
+        elif line.startswith(' '):old+=1;new+=1
+    return result
+
+
+def inventory_main(argv):
+    """Host-only series/function inventory; no compiler or effect verdict."""
+    parser=argparse.ArgumentParser(description=inventory_main.__doc__)
+    parser.add_argument('--inventory',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--kernel',type=Path,default=ROOT/'kernel')
+    parser.add_argument('--dry-run',action='store_true')
+    args=parser.parse_args(argv);config=json.loads(args.inventory.read_text())
+    records=[json.loads(path.read_text()) for path in sorted(args.inventory.parent.glob(config['commits']))]
+    requests={};files={}
+    for commit in records:
+        for item in commit.get('files',[]):
+            path=item['filename']
+            if not path.endswith(('.c','.h')):continue
+            for version,revision in [('old',commit['parents'][0]['sha']),('new',commit['sha'])]:
+                source=item.get('previous_filename',path) if version=='old' else path
+                if (version=='old' and item['status']=='added') or (version=='new' and item['status']=='removed'):continue
+                key=(config['repository'],revision,source)
+                requests[key]=(*key,str(args.kernel.resolve()),[])
+                files[commit['sha'],path,version]=key
+    for version in config.get('versions',[]):
+        for path in config['paths']:
+            key=(version['repo'],version['ref'],path)
+            requests[key]=(*key,str(args.kernel.resolve()),[(q['name'],q['needle'])for q in config['queries'] if q['path']==path])
+    if args.dry_run:
+        print(json.dumps(dict(commits=len(records),source_reads=len(requests),compile=False,guest=False,
+            source_storage='memory only; no second source tree')));return
+    args.out.mkdir(parents=True,exist_ok=True)
+    with ProcessPoolExecutor(max_workers=os.cpu_count() or 1)as pool:
+        results=list(pool.map(inventory_source,requests.values()))
+    indexed={(r['repo'],r['revision'],r['path']):r for r in results}
+    rows=[]
+    for commit in records:
+        for item in commit.get('files',[]):
+            path=item['filename'];patch=item.get('patch');changed=changed_lines(patch or '')
+            found={};unmapped=0;errors=[]
+            for version in ('old','new'):
+                record=indexed.get(files.get((commit['sha'],path,version)))
+                if record is None:
+                    if changed[version]:errors.append(version+': no C/header source observation')
+                    continue
+                if record['error']:errors.append(version+': '+record['error'])
+                mapped=set()
+                for function in record['functions']:
+                    inside={line for line in changed[version] if function['first']<=line<=function['last']}
+                    if inside:
+                        found.setdefault(function['name'],set()).add(version);mapped.update(inside)
+                unmapped+=len(changed[version]-mapped)
+            component=config.get('components',{}).get(path,'/'.join(path.split('/')[:2]))
+            for function,versions in sorted(found.items()):
+                rows.append(dict(commit=commit['sha'],subject=commit['commit']['message'].splitlines()[0],
+                    path=path,component=component,function=function,coordinates=';'.join(sorted(versions)),
+                    kind='function',unmapped_lines=unmapped,error='; '.join(errors)))
+            if not found or unmapped or not patch:
+                rows.append(dict(commit=commit['sha'],subject=commit['commit']['message'].splitlines()[0],
+                    path=path,component=component,function='',coordinates='',kind='file_scope_or_unresolved',
+                    unmapped_lines=unmapped,error='; '.join(errors) if patch else 'patch absent from upstream API capture'))
+    fields=['commit','subject','path','component','function','coordinates','kind','unmapped_lines','error']
+    with (args.out/'functions.csv').open('w',newline='')as stream:
+        writer=csv.DictWriter(stream,fields,lineterminator='\n');writer.writeheader();writer.writerows(rows)
+    features=[]
+    for version in config.get('versions',[]):
+        for path in config['paths']:
+            record=indexed[version['repo'],version['ref'],path]
+            for query in record['features']:
+                features.append(dict(version=version['name'],path=path,feature=query['name'],
+                    present=query['present'],matches=query['matches'],error=record['error']))
+    (args.out/'features.json').write_text(json.dumps(features,indent=2)+'\n')
+    (args.out/'source-observations.json').write_text(json.dumps(results,indent=2)+'\n')
+    summary=dict(commits=len(records),source_reads=len(requests),source_errors=sum(bool(r['error'])for r in results),
+        function_rows=sum(r['kind']=='function'for r in rows),unresolved_or_file_rows=sum(r['kind']!='function'for r in rows),
+        compile=False,guest=False,source_storage='Only spans/selected evidence lines retained; source bytes parsed in memory',
+        limits='Existing producer lexical function scanner, not a complete C AST; file-scope/header changes and unreadable sources stay explicit')
+    (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
+
+
 def main(argv=None):
+    argv=sys.argv[1:] if argv is None else argv
+    if '--inventory' in argv:return inventory_main(argv)
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ['config', 'reader', 'host', 'source-command', 'kernel-build', 'out']:
         parser.add_argument('--' + name, type=Path, required=True)

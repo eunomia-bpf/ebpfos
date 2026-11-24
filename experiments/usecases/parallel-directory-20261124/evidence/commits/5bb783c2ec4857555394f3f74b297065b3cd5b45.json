@@ -1,0 +1,101 @@
+{
+  "sha": "5bb783c2ec4857555394f3f74b297065b3cd5b45",
+  "node_id": "C_kwDOADyTstoAKDViYjc4M2MyZWM0ODU3NTU1Mzk0ZjNmNzRiMjk3MDY1YjNjZDViNDU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-09T00:44:47Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:20Z"
+    },
+    "message": "VFS: allow d_alloc_name() to be used with ->d_hash\n\nefivarfs() is similar to other filesystems which use d_alloc_name(), but\nit cannot use d_alloc_name() as it has a ->d_hash function.\n\nThe only problem with using ->d_hash if available is that it can return\nan error, but d_alloc_name() cannot.  If we document that d_alloc_name()\ncannot be used when ->d_hash returns an error, then any filesystem which\nhas a safe ->d_hash can safely use d_alloc_name().\n\nSo enhance d_alloc_name() to check for a ->d_hash function\nand document that this is not permitted if the ->d_hash function can\nfail( which efivarfs_d_hash() cannot).\n\nAlso document locking requirements for use.\n\nThis is a step towards eventually deprecating d_alloc().\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "6e6e7034b68386d16bb09092165f3c765f49bb87",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/6e6e7034b68386d16bb09092165f3c765f49bb87"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5bb783c2ec4857555394f3f74b297065b3cd5b45",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/5bb783c2ec4857555394f3f74b297065b3cd5b45",
+  "html_url": "https://github.com/neilbrown/linux/commit/5bb783c2ec4857555394f3f74b297065b3cd5b45",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5bb783c2ec4857555394f3f74b297065b3cd5b45/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "436d76831ed35124457fda0fd77f55e363512791",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/436d76831ed35124457fda0fd77f55e363512791",
+      "html_url": "https://github.com/neilbrown/linux/commit/436d76831ed35124457fda0fd77f55e363512791"
+    }
+  ],
+  "stats": {
+    "total": 24,
+    "additions": 24,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "93a8caf19aafaacb65697fd3530d8c84cbd3f93b",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 0,
+      "changes": 24,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5bb783c2ec4857555394f3f74b297065b3cd5b45/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5bb783c2ec4857555394f3f74b297065b3cd5b45/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=5bb783c2ec4857555394f3f74b297065b3cd5b45",
+      "patch": "@@ -2101,12 +2101,36 @@ struct dentry *d_alloc_pseudo(struct super_block *sb, const struct qstr *name)\n \treturn dentry;\n }\n \n+/**\n+ * d_alloc_name: allocate a dentry for use in a dcache-based filesystem.\n+ * @parent: dentry of the parent for the dentry\n+ * @name: name of the dentry\n+ *\n+ * d_alloc_name() allocates a dentry without any protection against\n+ * races.  It should only be used in directories that use simple_lookup\n+ * and when create/rename/link inode operations cannot be called, either\n+ * because they don't exist or because some locking prevents it.\n+ * d_alloc_name() is particularly suited for use with\n+ * simple_dir_inode_operations but can also be used freely in\n+ * fill_super/get_tree context and with some care when the filesystem\n+ * is frozen.\n+ *\n+ * The result of d_alloc_name() is typically passed to d_make_persistent().\n+ *\n+ * This must NOT be used by filesystems which provide a d_hash() function\n+ * that can return an error.\n+ */\n struct dentry *d_alloc_name(struct dentry *parent, const char *name)\n {\n \tstruct qstr q;\n \n \tq.name = name;\n \tq.hash_len = hashlen_string(parent, name);\n+\tif (parent->d_flags & DCACHE_OP_HASH) {\n+\t\tint err = parent->d_op->d_hash(parent, &q);\n+\t\tif (WARN_ON_ONCE(err))\n+\t\t\treturn NULL;\n+\t}\n \treturn d_alloc(parent, &q);\n }\n EXPORT_SYMBOL(d_alloc_name);"
+    }
+  ]
+}

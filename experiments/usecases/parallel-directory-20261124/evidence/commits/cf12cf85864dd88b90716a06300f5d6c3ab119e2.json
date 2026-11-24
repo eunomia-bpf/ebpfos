@@ -1,0 +1,101 @@
+{
+  "sha": "cf12cf85864dd88b90716a06300f5d6c3ab119e2",
+  "node_id": "C_kwDOADyTstoAKGNmMTJjZjg1ODY0ZGQ4OGI5MDcxNmEwNjMwMGY1ZDZjM2FiMTE5ZTI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-03-10T05:13:34Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:18Z"
+    },
+    "message": "cephfs: remove d_alloc from CEPH_MDS_OP_LOOKUPNAME handling in ceph_fill_trace()\n\nWhen performing a get_name export_operation, ceph sends a LOOKUPNAME op\nto the server.  When it gets a reply it tries to look up the name\nlocally and if the name exists in the dcache with the wrong inode, it\ndiscards the result and tries again.\n\nIf it doesn't find the name in the dcache it will allocate a new dentry\nand never makes any use of it.  The dentry is never instantiated and is\nassigned to ->r_dentry which is then freed by post-op cleanup.\n\nAs this is a waste, and as there is a plan to remove d_alloc(), this\ncode is discarded.\n\nAlso try_lookup_noperm() is used in place of full_name_hash() and\nd_lookup(), and QSTR_LEN() is used to initialise dname.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "611c1243a5231ec54b31aee94dfd8f37aff0dbe4",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/611c1243a5231ec54b31aee94dfd8f37aff0dbe4"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/cf12cf85864dd88b90716a06300f5d6c3ab119e2",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/cf12cf85864dd88b90716a06300f5d6c3ab119e2",
+  "html_url": "https://github.com/neilbrown/linux/commit/cf12cf85864dd88b90716a06300f5d6c3ab119e2",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/cf12cf85864dd88b90716a06300f5d6c3ab119e2/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a39c9298391b4cb86dd869113e7a1becd1b20ca9",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/a39c9298391b4cb86dd869113e7a1becd1b20ca9",
+      "html_url": "https://github.com/neilbrown/linux/commit/a39c9298391b4cb86dd869113e7a1becd1b20ca9"
+    }
+  ],
+  "stats": {
+    "total": 29,
+    "additions": 7,
+    "deletions": 22
+  },
+  "files": [
+    {
+      "sha": "43b9b5779bc38fe1f985a067a4f50d72ef4cc84d",
+      "filename": "fs/ceph/inode.c",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 22,
+      "changes": 29,
+      "blob_url": "https://github.com/neilbrown/linux/blob/cf12cf85864dd88b90716a06300f5d6c3ab119e2/fs%2Fceph%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/cf12cf85864dd88b90716a06300f5d6c3ab119e2/fs%2Fceph%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Finode.c?ref=cf12cf85864dd88b90716a06300f5d6c3ab119e2",
+      "patch": "@@ -15,6 +15,7 @@\n #include <linux/sort.h>\n #include <linux/iversion.h>\n #include <linux/fscrypt.h>\n+#include <linux/namei.h>\n \n #include \"super.h\"\n #include \"mds_client.h\"\n@@ -1664,33 +1665,17 @@ int ceph_fill_trace(struct super_block *sb, struct ceph_mds_request *req)\n \t\t\t\tceph_fname_free_buffer(parent_dir, &oname);\n \t\t\t\tgoto done;\n \t\t\t}\n-\t\t\tdname.name = oname.name;\n-\t\t\tdname.len = oname.len;\n-\t\t\tdname.hash = full_name_hash(parent, dname.name, dname.len);\n+\t\t\tdname = QSTR_LEN(oname.name, oname.len);\n \t\t\ttvino.ino = le64_to_cpu(rinfo->targeti.in->ino);\n \t\t\ttvino.snap = le64_to_cpu(rinfo->targeti.in->snapid);\n retry_lookup:\n-\t\t\tdn = d_lookup(parent, &dname);\n+\t\t\tdn = try_lookup_noperm(&dname, parent);\n \t\t\tdoutc(cl, \"d_lookup on parent=%p name=%.*s got %p\\n\",\n \t\t\t      parent, dname.len, dname.name, dn);\n-\n-\t\t\tif (!dn) {\n-\t\t\t\tdn = d_alloc(parent, &dname);\n-\t\t\t\tdoutc(cl, \"d_alloc %p '%.*s' = %p\\n\", parent,\n-\t\t\t\t      dname.len, dname.name, dn);\n-\t\t\t\tif (!dn) {\n-\t\t\t\t\tdput(parent);\n-\t\t\t\t\tceph_fname_free_buffer(parent_dir, &oname);\n-\t\t\t\t\terr = -ENOMEM;\n-\t\t\t\t\tgoto done;\n-\t\t\t\t}\n-\t\t\t\tif (is_nokey) {\n-\t\t\t\t\tspin_lock(&dn->d_lock);\n-\t\t\t\t\tdn->d_flags |= DCACHE_NOKEY_NAME;\n-\t\t\t\t\tspin_unlock(&dn->d_lock);\n-\t\t\t\t}\n-\t\t\t\terr = 0;\n-\t\t\t} else if (d_really_is_positive(dn) &&\n+\t\t\tif (IS_ERR(dn))\n+\t\t\t\t/* should be impossible */\n+\t\t\t\tdn = NULL;\n+\t\t\tif (dn && d_really_is_positive(dn) &&\n \t\t\t\t   (ceph_ino(d_inode(dn)) != tvino.ino ||\n \t\t\t\t    ceph_snap(d_inode(dn)) != tvino.snap)) {\n \t\t\t\tdoutc(cl, \" dn %p points to wrong inode %p\\n\","
+    }
+  ]
+}

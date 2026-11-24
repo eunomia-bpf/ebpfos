@@ -1,0 +1,101 @@
+{
+  "sha": "a2caeab260b250e4726cbc04686f30215066430b",
+  "node_id": "C_kwDOADyTstoAKGEyY2FlYWIyNjBiMjUwZTQ3MjZjYmMwNDY4NmYzMDIxNTA2NjQzMGI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T00:04:43Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:27Z"
+    },
+    "message": "nfs: don't use d_fsdata and d_time at the same time.\n\nI don't think we do - but force it.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "e6811360f76907e75a99968cfbc785eb195a004a",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/e6811360f76907e75a99968cfbc785eb195a004a"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/a2caeab260b250e4726cbc04686f30215066430b",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/a2caeab260b250e4726cbc04686f30215066430b",
+  "html_url": "https://github.com/neilbrown/linux/commit/a2caeab260b250e4726cbc04686f30215066430b",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/a2caeab260b250e4726cbc04686f30215066430b/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "c7891400452d57c82faabe99d660d2b383a9294d",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/c7891400452d57c82faabe99d660d2b383a9294d",
+      "html_url": "https://github.com/neilbrown/linux/commit/c7891400452d57c82faabe99d660d2b383a9294d"
+    }
+  ],
+  "stats": {
+    "total": 15,
+    "additions": 12,
+    "deletions": 3
+  },
+  "files": [
+    {
+      "sha": "b6e148c84f629c706a282b1b6eb811d8755cae90",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 3,
+      "changes": 15,
+      "blob_url": "https://github.com/neilbrown/linux/blob/a2caeab260b250e4726cbc04686f30215066430b/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/a2caeab260b250e4726cbc04686f30215066430b/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=a2caeab260b250e4726cbc04686f30215066430b",
+      "patch": "@@ -1430,14 +1430,18 @@ static bool nfs_test_verifier_delegated(unsigned long verf)\n \n static bool nfs_verifier_is_delegated(struct dentry *dentry)\n {\n-\treturn nfs_test_verifier_delegated(dentry->d_time);\n+\treturn !(dentry->d_flags & DCACHE_NFSFS_RENAMED) &&\n+\t\tnfs_test_verifier_delegated(dentry->d_time);\n }\n \n static void nfs_set_verifier_locked(struct dentry *dentry, unsigned long verf)\n {\n \tstruct inode *inode = d_inode(dentry);\n \tstruct inode *dir = d_inode_rcu(dentry->d_parent);\n \n+\tif (dentry->d_flags & DCACHE_NFSFS_RENAMED)\n+\t\t/* d_time not available */\n+\t\treturn;\n \tif (!dir || !nfs_verify_change_attribute(dir, verf))\n \t\treturn;\n \tif (NFS_PROTO(dir)->have_delegation(dir, FMODE_READ, 0) ||\n@@ -1475,7 +1479,7 @@ static void nfs_clear_verifier_file(struct inode *inode)\n \tfor_each_alias(alias, inode) {\n \t\tspin_lock(&alias->d_lock);\n \t\tdir = d_inode_rcu(alias->d_parent);\n-\t\tif (!dir ||\n+\t\tif (!dir || (alias->d_flags & DCACHE_NFSFS_RENAMED) ||\n \t\t    !NFS_PROTO(dir)->have_delegation(dir, FMODE_READ, 0))\n \t\t\tnfs_unset_verifier_delegated(&alias->d_time);\n \t\tspin_unlock(&alias->d_lock);\n@@ -1494,11 +1498,14 @@ static void nfs_clear_verifier_directory(struct inode *dir)\n \t\treturn;\n \n \tspin_lock(&this_parent->d_lock);\n-\tnfs_unset_verifier_delegated(&this_parent->d_time);\n+\tif (!(this_parent->d_flags & DCACHE_NFSFS_RENAMED))\n+\t\tnfs_unset_verifier_delegated(&this_parent->d_time);\n \tspin_unlock(&this_parent->d_lock);\n \n \td_for_each_positive_child(dentry, this_parent) {\n \t\tinode = d_inode_rcu(dentry);\n+\t\tif (dentry->d_flags & DCACHE_NFSFS_RENAMED)\n+\t\t\tcontinue;\n \t\tif (inode &&\n \t\t    NFS_PROTO(inode)->have_delegation(inode, FMODE_READ, 0))\n \t\t\tcontinue;\n@@ -1533,6 +1540,8 @@ EXPORT_SYMBOL_GPL(nfs_clear_verifier_delegated);\n \n static int nfs_dentry_verify_change(struct inode *dir, struct dentry *dentry)\n {\n+\tif (dentry->d_flags & DCACHE_NFSFS_RENAMED)\n+\t\treturn 0;\n \tif (nfs_server_capable(dir, NFS_CAP_CASE_INSENSITIVE) &&\n \t    d_really_is_negative(dentry))\n \t\treturn dentry->d_time == inode_peek_iversion_raw(dir);"
+    }
+  ]
+}

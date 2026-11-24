@@ -1,0 +1,209 @@
+{
+  "sha": "083efdc62e0ec0933407c82440b1678dcbf26d86",
+  "node_id": "C_kwDOADyTstoAKDA4M2VmZGM2MmUwZWMwOTMzNDA3YzgyNDQwYjE2NzhkY2JmMjZkODY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-06-01T22:48:19Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:46:24Z"
+    },
+    "message": "VFS: provide alternative to s_vfs_rename_mutex\n\ns_vfs_rename_mutex plays a few different roles in managing renames.\n\n1/ It stablises all ->d_parent pointers in the filesystem so that\n   ancestral relationships between the source and target directories\n   can be determined and preserved.\n2/ It prevents any other cross-directory rename so that if the\n   source and target directories do not have an ancestral relationship\n   then they can be locked in any order without risk if AB-BA deadlock\n   with another rename - as all two-inode locking that don't involve\n   cross-directory renames are parent-then-child. i.e. ancestral.\n3/ It prevents any other cross-directory rename so that the validation\n   of ancestral relationship between the source and target which ensures\n   no loop is created remains in effect until the rename has completed\n   in the filesystem.\n\nA future patch will introduce a new locking mechanism that will allow\nfilesystems to support concurrent directory operations where they do not\ndirectly conflict.  The use of s_vfs_rename_mutex reduces the\nopportunity for concurrency so this patch introduces a new mechanism.\n\nThe new mechanism depends on rename_lock and locks against rename only\nthose ancestors of the two targets that are different.\n\nA/ rename_lock is used to stablise all ->d_parent pointers.  While it is\n   held the nearest common ancestor to both targets is found.  If this\n   is either the source or destination dentry an error is reported.\nB/ While still holding rename_lock, DCACHE_RENAME_LOCK is set on all\n   dentries from the two targets up to, but not including, the common\n   ancestor.  If any already have DCACHE_RENAME_LOCK set, we abort\n   before setting the flag anywhere, wait for that dentry to lose\n   DCACHE_RENAME_LOCK, then try again.\n\n   DCACHE_RENAME_LOCK ensures that the parent of the dentry is not\n   changed.  DCACHE_RENAME_LOCK of the whole path up to the common\n   ancestor ensures that these paths don't change, so the ancestral\n   relationship between the two targets doesn't change.  This allows the\n   parents to be locked (in any order) and ensures that no other rename\n   can cause this rename to create a path loop.\n\nWaiting for DCACHE_RENAME_LOCK to be cleared uses a single\nper-filesystem wait_queue_head.  This is signalled once all\nDCACHE_RENAME_LOCK flags have been cleared.  This makes it unlikely that\nwaiters are woken prematurely and may find another DCACHE_RENAME_LOCK\nset and so have to go back to sleep.\n\nAn important consideration when clearing the DCACHE_RENAME_LOCK flag is\nthat we do this from child to parent.  As we walk up we need to be sure\nwe have a valid reference to each dentry.  We will do so because we have\na counted reference to old_parent and both old_dentry and new_dentry,\none of which must be a child of new_parent.  As none of these\ndirectories are empty they cannot be removed and they cannot be moved\naway as long as we continue to hold rename_lock.  So as long as we hold\nrename_lock while clearing all the DCACHE_RENAME_LOCK flags we will have\na usable reference through the chain of ->d_parent links.  As soon as\nrename_lock is dropped the ancestor and everything below that we do not\nhave an explicit counted reference on will become inaccessible.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "2efa9f4aecfa45296ca1fbfa01e6bb2157061f4f",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/2efa9f4aecfa45296ca1fbfa01e6bb2157061f4f"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/083efdc62e0ec0933407c82440b1678dcbf26d86",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/083efdc62e0ec0933407c82440b1678dcbf26d86",
+  "html_url": "https://github.com/neilbrown/linux/commit/083efdc62e0ec0933407c82440b1678dcbf26d86",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/083efdc62e0ec0933407c82440b1678dcbf26d86/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/5c6c811708b3bf2f211428597bca0325630c9c0f",
+      "html_url": "https://github.com/neilbrown/linux/commit/5c6c811708b3bf2f211428597bca0325630c9c0f"
+    }
+  ],
+  "stats": {
+    "total": 427,
+    "additions": 248,
+    "deletions": 179
+  },
+  "files": [
+    {
+      "sha": "cf5139dd4d5e917254db85ca3172f6672a942fdb",
+      "filename": "Documentation/filesystems/vfs.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/Documentation%2Ffilesystems%2Fvfs.rst",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/Documentation%2Ffilesystems%2Fvfs.rst",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/Documentation%2Ffilesystems%2Fvfs.rst?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -122,7 +122,6 @@ members are defined:\n \n \t\tstruct lock_class_key s_lock_key;\n \t\tstruct lock_class_key s_umount_key;\n-\t\tstruct lock_class_key s_vfs_rename_key;\n \t\tstruct lock_class_key s_writers_key[SB_FREEZE_LEVELS];\n \n \t\tstruct lock_class_key i_lock_key;\n@@ -162,7 +161,7 @@ members are defined:\n ``fs_supers``\n \tfor internal VFS use: hlist of filesystem instances (superblocks)\n \n-  s_lock_key, s_umount_key, s_vfs_rename_key, s_writers_key,\n+  s_lock_key, s_umount_key, s_writers_key,\n   i_lock_key, i_mutex_key, invalidate_lock_key, i_mutex_dir_key: lockdep-specific\n \n The Superblock Object"
+    },
+    {
+      "sha": "eea7db67bb7e87a1d5e9dcbb55c44007d7cfed7e",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 9,
+      "changes": 20,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -3098,8 +3098,9 @@ static void copy_name(struct dentry *dentry, struct dentry *target)\n  *\n  * Update the dcache to reflect the move of a file name. Negative dcache\n  * entries should not be moved in this way. Caller must hold s_rename_lock, the\n- * i_rwsem of the source and target directories (exclusively), and the sb->\n- * s_vfs_rename_mutex if they differ. See lock_rename().\n+ * i_rwsem of the source and target directories (exclusively), and either\n+ * DCACHE_RENAME_LOCK must be set on any dentry which will change ->d_parent,\n+ * or it was confirmed NOT to be set since rename_lock was taken.\n  *\n  * If @dentry and @target have the same parent, then neither is\n  * moved in the d_sib list.\n@@ -3354,23 +3355,26 @@ struct dentry *d_ancestor(struct dentry *p1, struct dentry *p2)\n  * It assumes that the caller is already holding\n  * dentry->d_parent->d_inode->i_rwsem, and s_rename_lock\n  *\n- * Note: If ever the locking in lock_rename() changes, then please\n+ * Note: If ever the locking in rename_lookup() changes, then please\n  * remember to update this too...\n  */\n static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n {\n-\tstruct mutex *m1 = NULL;\n \tstruct rw_semaphore *m2 = NULL;\n \tint ret = -ESTALE;\n \n \t/* If alias and dentry share a parent, then no extra locks required */\n \tif (alias->d_parent == dentry->d_parent)\n \t\tgoto out_unalias;\n \n-\t/* See lock_rename() */\n-\tif (!mutex_trylock(&dentry->d_sb->s_vfs_rename_mutex))\n+\t/*\n+\t * See ancestors_lock()\n+\t * As we hold rename_lock throughout we don't actually\n+\t * need to set DCACHE_RENAME_LOCK\n+\t */\n+\tif (alias->d_flags & DCACHE_RENAME_LOCK)\n \t\tgoto out_err;\n-\tm1 = &dentry->d_sb->s_vfs_rename_mutex;\n+\n \tif (!inode_trylock_shared(alias->d_parent->d_inode))\n \t\tgoto out_err;\n \tm2 = &alias->d_parent->d_inode->i_rwsem;\n@@ -3385,8 +3389,6 @@ static int __d_unalias(struct dentry *dentry, struct dentry *alias)\n out_err:\n \tif (m2)\n \t\tup_read(m2);\n-\tif (m1)\n-\t\tmutex_unlock(m1);\n \treturn ret;\n }\n "
+    },
+    {
+      "sha": "5697882a5c036ad82ff8712ba31073273439809c",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -72,6 +72,14 @@ int lookup_noperm_common(struct qstr *qname, struct dentry *base);\n \n void __init filename_init(void);\n \n+static inline void ancestor_unlock_one(struct dentry *d)\n+{\n+\tspin_lock(&d->d_lock);\n+\tWARN_ON_ONCE(!(d->d_flags & DCACHE_RENAME_LOCK));\n+\td->d_flags &= ~DCACHE_RENAME_LOCK;\n+\tspin_unlock(&d->d_lock);\n+}\n+\n /*\n  * namespace.c\n  */"
+    },
+    {
+      "sha": "96484be36bff9a63b3994bcdbf1a363181f7a9e9",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 217,
+      "deletions": 157,
+      "changes": 374,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -3688,101 +3688,175 @@ int may_create_dentry(struct mnt_idmap *idmap,\n }\n EXPORT_SYMBOL(may_create_dentry);\n \n-// p1 != p2, both are on the same filesystem, ->s_vfs_rename_mutex is held\n-static struct dentry *lock_two_directories(struct dentry *p1, struct dentry *p2)\n-{\n-\tstruct dentry *p = p1, *q = p2, *r;\n-\n-\twhile ((r = p->d_parent) != p2 && r != p)\n-\t\tp = r;\n-\tif (r == p2) {\n-\t\t// p is a child of p2 and an ancestor of p1 or p1 itself\n-\t\tinode_lock_nested(p2->d_inode, I_MUTEX_PARENT);\n-\t\tinode_lock_nested(p1->d_inode, I_MUTEX_PARENT2);\n-\t\treturn p;\n-\t}\n-\t// p is the root of connected component that contains p1\n-\t// p2 does not occur on the path from p to p1\n-\twhile ((r = q->d_parent) != p1 && r != p && r != q)\n-\t\tq = r;\n-\tif (r == p1) {\n-\t\t// q is a child of p1 and an ancestor of p2 or p2 itself\n-\t\tinode_lock_nested(p1->d_inode, I_MUTEX_PARENT);\n-\t\tinode_lock_nested(p2->d_inode, I_MUTEX_PARENT2);\n-\t\treturn q;\n-\t} else if (likely(r == p)) {\n-\t\t// both p2 and p1 are descendents of p\n-\t\tinode_lock_nested(p1->d_inode, I_MUTEX_PARENT);\n-\t\tinode_lock_nested(p2->d_inode, I_MUTEX_PARENT2);\n-\t\treturn NULL;\n-\t} else { // no common ancestor at the time we'd been called\n-\t\tmutex_unlock(&p1->d_sb->s_vfs_rename_mutex);\n-\t\treturn ERR_PTR(-EXDEV);\n-\t}\n-}\n-\n /*\n  * p1 and p2 should be directories on the same fs.\n+ * If they are different then they and any ancestors below\n+ * the first common ancestor must have DCACHE_RENAME_LOCK set.\n  */\n-static struct dentry *lock_rename(struct dentry *p1, struct dentry *p2)\n+static void lock_rename(struct dentry *p1, struct dentry *p2)\n {\n-\tif (p1 == p2) {\n-\t\tinode_lock_nested(p1->d_inode, I_MUTEX_PARENT);\n-\t\treturn NULL;\n-\t}\n+\tinode_lock_nested(p1->d_inode, I_MUTEX_PARENT);\n+\tif (p1 != p2)\n+\t\tinode_lock_nested(p2->d_inode, I_MUTEX_PARENT2);\n+}\n+\n+static void unlock_rename(struct dentry *p1, struct dentry *p2)\n+{\n+\tinode_unlock(p1->d_inode);\n+\tif (p1 != p2)\n+\t\tinode_unlock(p2->d_inode);\n+}\n+\n+static void wait_not_renaming(struct dentry *d)\n+{\n+\tspin_lock(&d->d_lock);\n+\twait_event_cmd(d->d_sb->s_vfs_rename_wq,\n+\t\t       !(d->d_flags & DCACHE_RENAME_LOCK),\n+\t\t       spin_unlock(&d->d_lock), spin_lock(&d->d_lock));\n+\tspin_unlock(&d->d_lock);\n+}\n+\n+static void ancestor_unlock(struct dentry *dir1, struct dentry *dir2,\n+\t\t\t    struct dentry *ancestor,\n+\t\t\t    struct dentry *d1, struct dentry *d2)\n+{\n+\tstruct super_block *sb = dir1->d_sb;\n+\tstruct dentry *d;\n+\n+\tif (!ancestor)\n+\t\treturn;\n \n-\tmutex_lock(&p1->d_sb->s_vfs_rename_mutex);\n-\treturn lock_two_directories(p1, p2);\n+\tread_seqlock_excl(&sb->s_rename_lock);\n+\tfor (d = dir1; d != ancestor; d = d->d_parent)\n+\t\tancestor_unlock_one(d);\n+\tfor (d = dir2; d != ancestor; d = d->d_parent)\n+\t\tancestor_unlock_one(d);\n+\tancestor_unlock_one(d1);\n+\tancestor_unlock_one(d2);\n+\tread_sequnlock_excl(&sb->s_rename_lock);\n+\t/* We don't send any wakeup until all dentries have been unlocked */\n+\twake_up(&dir1->d_sb->s_vfs_rename_wq);\n }\n \n /*\n- * c1 and p2 should be on the same fs.\n+ * Find the nearest common ancestor of d1 and d2, and report\n+ * if any of the children of the ancestor which are in the line\n+ * to d1 or d2 are locked for rename - i.e. have DCACHE_RENAME_LOCK set.\n  */\n-static struct dentry *lock_rename_child(struct dentry *c1, struct dentry *p2)\n-{\n-\tif (READ_ONCE(c1->d_parent) == p2) {\n-\t\t/*\n-\t\t * hopefully won't need to touch ->s_vfs_rename_mutex at all.\n-\t\t */\n-\t\tinode_lock_nested(p2->d_inode, I_MUTEX_PARENT);\n-\t\t/*\n-\t\t * now that p2 is locked, nobody can move in or out of it,\n-\t\t * so the test below is safe.\n-\t\t */\n-\t\tif (likely(c1->d_parent == p2))\n+static struct dentry *common_ancestor(struct dentry *d1, struct dentry *d2,\n+\t\t\t\t      struct dentry **locked)\n+\t\t__must_hold(&rename_lock->lock)\n+{\n+\t*locked = NULL;\n+\t/* optimise common case of a common parent or avoid calculating depth */\n+\tif (d1->d_parent != d2->d_parent) {\n+\t\tstruct dentry *p, *q;\n+\t\tint depth1 = 0, depth2 = 0;\n+\n+\t\t/* Find depth of each and compare ancestors of equal depth */\n+\t\tfor (p = d1; !IS_ROOT(p); p = p->d_parent)\n+\t\t\tdepth1 += 1;\n+\t\tfor (q = d2; !IS_ROOT(q); q = q->d_parent)\n+\t\t\tdepth2 += 1;\n+\t\tif (p != q)\n+\t\t\t/* Different root! */\n \t\t\treturn NULL;\n-\n-\t\t/*\n-\t\t * c1 got moved out of p2 while we'd been taking locks;\n-\t\t * unlock and fall back to slow case.\n-\t\t */\n-\t\tinode_unlock(p2->d_inode);\n+\t\twhile (depth1 > depth2) {\n+\t\t\tif (d1->d_flags & DCACHE_RENAME_LOCK)\n+\t\t\t\t*locked = d1;\n+\t\t\td1 = d1->d_parent;\n+\t\t\tdepth1 -= 1;\n+\t\t}\n+\t\twhile (depth2 > depth1) {\n+\t\t\tif (d2->d_flags & DCACHE_RENAME_LOCK)\n+\t\t\t\t*locked = d2;\n+\t\t\td2 = d2->d_parent;\n+\t\t\tdepth2 -= 1;\n+\t\t}\n+\t}\n+\t/* d1 and d2 are now same depth from root (p,q) */\n+\twhile (d1 != d2) {\n+\t\tif (d1->d_flags & DCACHE_RENAME_LOCK)\n+\t\t\t*locked = d1;\n+\t\tif (d2->d_flags & DCACHE_RENAME_LOCK)\n+\t\t\t*locked = d2;\n+\t\td1 = d1->d_parent;\n+\t\td2 = d2->d_parent;\n \t}\n+\treturn d1;\n+}\n \n-\tmutex_lock(&c1->d_sb->s_vfs_rename_mutex);\n-\t/*\n-\t * nobody can move out of any directories on this fs.\n-\t */\n-\tif (likely(c1->d_parent != p2))\n-\t\treturn lock_two_directories(c1->d_parent, p2);\n+/**\n+ * ancestors_lock: Lock all ancestors below nearest common ancestor for rename\n+ * @d1:   the dentry to be moved\n+ * @d2:   the dentry where it should be move to (or exchanged with)\n+ * @p1:   the parent of @d1 at time of lookup - or %NULL.\n+ * @p2:   the parent of @d2 at time of lookup - or %NULL.\n+ *\n+ * The ancestors of @d1 and @d1, below the first common ancestor, will\n+ * be locked against rename, and no directory between either target and\n+ * the ancestor will be the ancestor of an active rename.  This ensures\n+ * that the common ancestor will continue to be the common ancestor, and\n+ * that there will be no concurrent rename with the same ancestor.\n+ *\n+ * Returns:\n+ *    The ancestor - not refcounted, or:\n+ *    -EXDEV if there is no common ancestor\n+ *    -EINVAL if the first dentry is the common ancestor -\n+ *\t\tyou cannot move a directory into a descendent\n+ *    -ENOTEMPTY if the second dentry is the common ancestor -\n+ *\t\tthe target directory must usually be empty.\n+ *    -EAGAIN if either dir was renamed out of its parent before\n+ *\t\tlocks could be taken.\n+ * Note that these errors might later be adjusted for RENAME_EXCHANGE\n+ */\n+static struct dentry *ancestors_lock(struct dentry *d1, struct dentry *d2,\n+\t\t\t\t     struct dentry *p1, struct dentry *p2)\n+{\n+\tstruct dentry *locked = NULL, *ancestor;\n+\tstruct super_block *sb = d1->d_sb;\n \n+again:\n+\tif (locked) {\n+\t\twait_not_renaming(locked);\n+\t\tdput(locked);\n+\t\tlocked = NULL;\n+\t}\n+\n+\t/* guard(read_seqlock_excl)(&rename_lock); */\n+\tguard(spinlock)(&sb->s_rename_lock.lock);\n+\tif (p1 && d1->d_parent != p1)\n+\t\treturn ERR_PTR(-EAGAIN);\n+\tif (p2 && d2->d_parent != p2)\n+\t\treturn ERR_PTR(-EAGAIN);\n+\tancestor = common_ancestor(d1, d2, &locked);\n+\tif (!ancestor)\n+\t\treturn ERR_PTR(-EXDEV);\n+\tif (ancestor == d1)\n+\t\treturn ERR_PTR(-EINVAL);\n+\tif (ancestor == d2)\n+\t\treturn ERR_PTR(-ENOTEMPTY);\n+\tif (locked) {\n+\t\tdget(locked);\n+\t\tgoto again;\n+\t}\n \t/*\n-\t * c1 got moved into p2 while we were taking locks;\n-\t * we need p2 locked and ->s_vfs_rename_mutex unlocked,\n-\t * for consistency with lock_rename().\n+\t * Nothing from d1,d2 up to ancestor can have DCACHE_RENAME_LOCK\n+\t * as we hold rename_lock and nothing was reported in \"locked\".\n \t */\n-\tinode_lock_nested(p2->d_inode, I_MUTEX_PARENT);\n-\tmutex_unlock(&c1->d_sb->s_vfs_rename_mutex);\n-\treturn NULL;\n-}\n-\n-static void unlock_rename(struct dentry *p1, struct dentry *p2)\n-{\n-\tinode_unlock(p1->d_inode);\n-\tif (p1 != p2) {\n-\t\tinode_unlock(p2->d_inode);\n-\t\tmutex_unlock(&p1->d_sb->s_vfs_rename_mutex);\n+\twhile (d1 != ancestor) {\n+\t\tspin_lock(&d1->d_lock);\n+\t\td1->d_flags |= DCACHE_RENAME_LOCK;\n+\t\tspin_unlock(&d1->d_lock);\n+\t\td1 = d1->d_parent;\n+\t}\n+\twhile (d2 != ancestor) {\n+\t\tspin_lock(&d2->d_lock);\n+\t\td2->d_flags |= DCACHE_RENAME_LOCK;\n+\t\tspin_unlock(&d2->d_lock);\n+\t\td2 = d2->d_parent;\n \t}\n+\treturn ancestor;\n }\n \n /**\n@@ -3810,8 +3884,7 @@ static int\n __start_renaming(struct renamedata *rd, int lookup_flags,\n \t\t struct qstr *old_last, struct qstr *new_last)\n {\n-\tstruct dentry *trap;\n-\tstruct dentry *d1, *d2;\n+\tstruct dentry *d1, *d2, *ancestor;\n \tint target_flags = LOOKUP_RENAME_TARGET | LOOKUP_CREATE;\n \tstruct super_block *sb = rd->new_parent->d_sb;\n \tunsigned int seq;\n@@ -3836,43 +3909,44 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \tif (IS_ERR(d2))\n \t\tgoto out_dput_d1;\n \n-\ttrap = lock_rename(rd->old_parent, rd->new_parent);\n-\terr = PTR_ERR(trap);\n-\tif (IS_ERR(trap))\n-\t\tgoto out_unlock;\n+\tancestor = ancestors_lock(d1, d2, rd->old_parent, rd->new_parent);\n+\terr = PTR_ERR(ancestor);\n+\tif (IS_ERR(ancestor)) {\n+\t\tif (err == -EAGAIN) {\n+\t\t\t/* parent changed */\n+\t\t\td_lookup_done(d1); dput(d1);\n+\t\t\td_lookup_done(d2); dput(d2);\n+\t\t\tgoto retry;\n+\t\t}\n+\t\tif (err == -ENOTEMPTY && (rd->flags & RENAME_EXCHANGE))\n+\t\t\terr = -EINVAL;\n+\t\tgoto out_dput_d2;\n+\t}\n \n+\t/*\n+\t * Directories are neither the ancestor of the other, and neither\n+\t * is involved in a concurrent rename, so locking is safe\n+\t */\n+\tlock_rename(rd->old_parent, rd->new_parent);\n \tif (((target_flags & LOOKUP_EXCL) && d2->d_inode) ||\n \t    (unlikely(!dentry_matches(d1, rd->old_parent, old_last, seq) ||\n \t\t      !dentry_matches(d2, rd->new_parent, new_last, seq)))) {\n \t\tunlock_rename(rd->old_parent, rd->new_parent);\n+\t\tancestor_unlock(rd->old_parent, rd->new_parent, ancestor,\n+\t\t\td1, d2);\n \t\td_lookup_done(d1); dput(d1);\n \t\td_lookup_done(d2); dput(d2);\n-\t\tdput(trap);\n \t\tgoto retry;\n \t}\n \n-\tif (d1 == trap) {\n-\t\t/* source is an ancestor of target */\n-\t\terr = -EINVAL;\n-\t\tgoto out_unlock;\n-\t}\n-\n-\tif (d2 == trap) {\n-\t\t/* target is an ancestor of source */\n-\t\tif (rd->flags & RENAME_EXCHANGE)\n-\t\t\terr = -EINVAL;\n-\t\telse\n-\t\t\terr = -ENOTEMPTY;\n-\t\tgoto out_unlock;\n-\t}\n-\n \trd->old_dentry = d1;\n \trd->new_dentry = d2;\n \tdget(rd->old_parent);\n+\trd->ancestor = ancestor;\n+\n \treturn 0;\n \n-out_unlock:\n-\tunlock_rename(rd->old_parent, rd->new_parent);\n+out_dput_d2:\n \td_lookup_done(d2);\n \tdput(d2);\n out_dput_d1:\n@@ -3922,8 +3996,7 @@ static int\n __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \t\t\tstruct dentry *old_dentry, struct qstr *new_last)\n {\n-\tstruct dentry *trap;\n-\tstruct dentry *d2;\n+\tstruct dentry *d2, *ancestor;\n \tint target_flags = LOOKUP_RENAME_TARGET | LOOKUP_CREATE;\n \tunsigned int seq;\n \tstruct super_block *sb = rd->new_parent->d_sb;\n@@ -3946,17 +4019,28 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \t * Already have the old_dentry - need to be sure to lock\n \t * the correct parent\n \t */\n-\ttrap = lock_rename_child(old_dentry, rd->new_parent);\n-\terr = PTR_ERR(trap);\n-\tif (IS_ERR(trap))\n+\tancestor = ancestors_lock(old_dentry, d2, rd->old_parent, rd->new_parent);\n+\terr = PTR_ERR(ancestor);\n+\tif (IS_ERR(ancestor)) {\n+\t\tif (rd->old_parent && old_dentry->d_parent != rd->old_parent)\n+\t\t\t/* retrying cannot help in this case */\n+\t\t\terr = -EINVAL;\n+\t\tif (err == -EAGAIN) {\n+\t\t\t/* parent changed */\n+\t\t\td_lookup_done(d2); dput(d2);\n+\t\t\tgoto retry;\n+\t\t}\n+\t\tif (err == -ENOTEMPTY && (rd->flags & RENAME_EXCHANGE))\n+\t\t\terr = -EINVAL;\n \t\tgoto out_dput_d2;\n+\t}\n+\n+\tlock_rename(old_dentry->d_parent, rd->new_parent);\n \n \tif (!dentry_matches(old_dentry, rd->old_parent, NULL, seq)) {\n-\t\t/* dentry was removed, or moved and explicit parent requested */\n \t\terr = -EINVAL;\n \t\tgoto out_unlock;\n \t}\n-\n \tif (((target_flags & LOOKUP_EXCL) && d2->d_inode) ||\n \t    !dentry_matches(d2, rd->new_parent, new_last, seq)) {\n \t\t/* d2 was moved/removed/instantiated before lock - repeat lookup */\n@@ -3970,25 +4054,9 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \t\t */\n \t\tWARN_ON_ONCE(d_in_lookup(d2));\n \t\td_lookup_done(d2); dput(d2);\n-\t\tdput(trap);\n \t\tgoto retry;\n \t}\n \n-\tif (old_dentry == trap) {\n-\t\t/* source is an ancestor of target */\n-\t\terr = -EINVAL;\n-\t\tgoto out_unlock;\n-\t}\n-\n-\tif (d2 == trap) {\n-\t\t/* target is an ancestor of source */\n-\t\tif (rd->flags & RENAME_EXCHANGE)\n-\t\t\terr = -EINVAL;\n-\t\telse\n-\t\t\terr = -ENOTEMPTY;\n-\t\tgoto out_unlock;\n-\t}\n-\n \trd->old_dentry = dget(old_dentry);\n \trd->new_dentry = d2;\n \trd->old_parent = dget(old_dentry->d_parent);\n@@ -4058,36 +4126,22 @@ int\n start_renaming_two_dentries(struct renamedata *rd,\n \t\t\t    struct dentry *old_dentry, struct dentry *new_dentry)\n {\n-\tstruct dentry *trap;\n+\tstruct dentry *ancestor;\n \tint err;\n \n-\t/* Already have the dentry - need to be sure to lock the correct parent */\n-\ttrap = lock_rename_child(old_dentry, rd->new_parent);\n-\tif (IS_ERR(trap))\n-\t\treturn PTR_ERR(trap);\n+\tancestor = ancestors_lock(old_dentry, new_dentry,\n+\t\t\t\t  rd->old_parent, rd->new_parent);\n+\tif (IS_ERR(ancestor))\n+\t\treturn PTR_ERR(ancestor);\n+\tlock_rename(old_dentry->d_parent, new_dentry->d_parent);\n \terr = -EINVAL;\n-\tif (d_unhashed(old_dentry) ||\n-\t    (rd->old_parent && rd->old_parent != old_dentry->d_parent))\n-\t\t/* old_dentry was removed, or moved and explicit parent requested */\n+\tif (d_unhashed(old_dentry))\n+\t\t/* old_dentry was removed */\n \t\tgoto out_unlock;\n-\tif (d_unhashed(new_dentry) ||\n-\t    rd->new_parent != new_dentry->d_parent)\n-\t\t/* new_dentry was removed or moved */\n+\tif (d_unhashed(new_dentry))\n+\t\t/* new_dentry was removed */\n \t\tgoto out_unlock;\n \n-\tif (old_dentry == trap)\n-\t\t/* source is an ancestor of target */\n-\t\tgoto out_unlock;\n-\n-\tif (new_dentry == trap) {\n-\t\t/* target is an ancestor of source */\n-\t\tif (rd->flags & RENAME_EXCHANGE)\n-\t\t\terr = -EINVAL;\n-\t\telse\n-\t\t\terr = -ENOTEMPTY;\n-\t\tgoto out_unlock;\n-\t}\n-\n \terr = -EEXIST;\n \tif (d_is_positive(new_dentry) && (rd->flags & RENAME_NOREPLACE))\n \t\tgoto out_unlock;\n@@ -4098,7 +4152,9 @@ start_renaming_two_dentries(struct renamedata *rd,\n \treturn 0;\n \n out_unlock:\n-\tunlock_rename(old_dentry->d_parent, rd->new_parent);\n+\tunlock_rename(old_dentry->d_parent, new_dentry->d_parent);\n+\tancestor_unlock(rd->old_parent, rd->new_parent, ancestor,\n+\t\t\told_dentry, new_dentry);\n \treturn err;\n }\n EXPORT_SYMBOL(start_renaming_two_dentries);\n@@ -4107,6 +4163,10 @@ void end_renaming(struct renamedata *rd)\n {\n \td_lookup_done(rd->old_dentry);\n \td_lookup_done(rd->new_dentry);\n+\n+\tancestor_unlock(rd->old_parent, rd->new_parent, rd->ancestor,\n+\t\t\trd->old_dentry, rd->new_dentry);\n+\n \tunlock_rename(rd->old_parent, rd->new_parent);\n \tdput(rd->old_dentry);\n \tdput(rd->new_dentry);\n@@ -6058,20 +6118,19 @@ SYSCALL_DEFINE2(link, const char __user *, oldname, const char __user *, newname\n  *\n  *\ta) we can get into loop creation.\n  *\tb) race potential - two innocent renames can create a loop together.\n- *\t   That's where 4.4BSD screws up. Current fix: serialization on\n- *\t   sb->s_vfs_rename_mutex. We might be more accurate, but that's another\n- *\t   story.\n+ *\t   That's where 4.4BSD screws up. Current fix: set DCACHE_RENAME_LOCK\n+ *\t   on all non-common ancestors so they cannot be renamed.\n  *\tc) we may have to lock up to _four_ objects - parents and victim (if it exists),\n  *\t   and source (if it's a non-directory or a subdirectory that moves to\n  *\t   different parent).\n  *\t   And that - after we got ->i_rwsem on parents (until then we don't know\n  *\t   whether the target exists).  Solution: try to be smart with locking\n  *\t   order for inodes.  We rely on the fact that tree topology may change\n- *\t   only under ->s_vfs_rename_mutex _and_ that parent of the object we\n+ *\t   only by under DCACHE_RENAME_LOCK _and_ that parent of the object we\n  *\t   move will be locked.  Thus we can rank directories by the tree\n  *\t   (ancestors first) and rank all non-directories after them.\n  *\t   That works since everybody except rename does \"lock parent, lookup,\n- *\t   lock child\" and rename is under ->s_vfs_rename_mutex.\n+ *\t   lock child\" and rename sets DCACHE_RENAME_LOCK.\n  *\t   HOWEVER, it relies on the assumption that any object with ->lookup()\n  *\t   has no more than 1 dentry.  If \"hybrid\" objects will ever appear,\n  *\t   we'd better make sure that there's no link(2) for them.\n@@ -6160,7 +6219,8 @@ int vfs_rename(struct renamedata *rd)\n \t * they get locked after any subdirectories (in inode address order).\n \t *\n \t * NOTE: WE ONLY LOCK UNRELATED DIRECTORIES IN CROSS-DIRECTORY CASE.\n-\t * NEVER, EVER DO THAT WITHOUT ->s_vfs_rename_mutex.\n+\t * NEVER, EVER DO THAT WITHOUT first setting DCACHE_RENAME_LOCK\n+\t * ON BOTH DENTRIES AND THEIR NON-COMMON ANCESTORS.\n \t */\n \tlock_old_subdir = new_dir != old_dir;\n \tlock_new_subdir = new_dir != old_dir || !(flags & RENAME_EXCHANGE);"
+    },
+    {
+      "sha": "40372ce33167e289662ee89c108f7d365485a5e5",
+      "filename": "fs/overlayfs/export.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Foverlayfs%2Fexport.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Foverlayfs%2Fexport.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Foverlayfs%2Fexport.c?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -566,9 +566,7 @@ static struct dentry *ovl_lookup_real(struct super_block *sb,\n \t\t\t * If real has been moved out of 'real_connected',\n \t\t\t * we will not find 'real_connected' and hit the layer\n \t\t\t * root. In that case, we need to restart connecting.\n-\t\t\t * This game can go on forever in the worst case. We\n-\t\t\t * may want to consider taking s_vfs_rename_mutex if\n-\t\t\t * this happens more than once.\n+\t\t\t * This game can go on forever in the worst case.\n \t\t\t */\n \t\t\tif (parent == layer->mnt->mnt_root) {\n \t\t\t\tdput(connected);"
+    },
+    {
+      "sha": "d53062e1f9f1f3aa9a65ab09d9dc54230eebb6c7",
+      "filename": "fs/smb/client/inode.c",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fsmb%2Fclient%2Finode.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fsmb%2Fclient%2Finode.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsmb%2Fclient%2Finode.c?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -2013,8 +2013,6 @@ static int __cifs_unlink(struct inode *dir, struct dentry *dentry, bool sillyren\n \t\tgoto unlink_out;\n \t}\n \n-\t/* Unlink can be called from rename so we can not take the\n-\t * sb->s_vfs_rename_mutex here */\n \tfull_path = build_path_from_dentry(dentry, page);\n \tif (IS_ERR(full_path)) {\n \t\trc = PTR_ERR(full_path);"
+    },
+    {
+      "sha": "0e52c7fe2ee99a812d45a45d2498c4b177937deb",
+      "filename": "fs/super.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fsuper.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/fs%2Fsuper.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fsuper.c?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -389,8 +389,7 @@ static struct super_block *alloc_super(struct file_system_type *type, int flags,\n \n \trefcount_set(&s->s_passive, 1);\n \tatomic_set(&s->s_active, 1);\n-\tmutex_init(&s->s_vfs_rename_mutex);\n-\tlockdep_set_class(&s->s_vfs_rename_mutex, &type->s_vfs_rename_key);\n+\tinit_waitqueue_head(&s->s_vfs_rename_wq);\n \tseqlock_init(&s->s_rename_lock);\n \tinit_rwsem(&s->s_dquot.dqio_sem);\n \ts->s_maxbytes = MAX_NON_LFS;"
+    },
+    {
+      "sha": "3526d3432bd61cc282f0ae486d5cf8aeab3e95e1",
+      "filename": "include/linux/dcache.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "changes": 5,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/include%2Flinux%2Fdcache.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/include%2Flinux%2Fdcache.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fdcache.h?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -240,7 +240,10 @@ enum dentry_flags {\n \tDCACHE_DENTRY_CURSOR\t\t= BIT(25),\n \tDCACHE_NORCU\t\t\t= BIT(26),\t/* No RCU delay for freeing */\n \tDCACHE_PERSISTENT\t\t= BIT(27),\n-/* 28, 29, 30 free */\n+\tDCACHE_RENAME_LOCK\t\t= BIT(28),\t/* A directory is being renamed\n+\t\t\t\t\t\t\t * into or out-of this tree\n+\t\t\t\t\t\t\t */\n+/* 29, 30 free */\n \tDCACHE_PRIVATE\t\t\t= BIT(31)\t/* fs-specific flag */\n };\n "
+    },
+    {
+      "sha": "af4e25ab41217b6ec270f49fdce1f8a992a700bd",
+      "filename": "include/linux/fs.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/include%2Flinux%2Ffs.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/include%2Flinux%2Ffs.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffs.h?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -1793,6 +1793,7 @@ struct renamedata {\n \tstruct dentry *new_parent;\n \tstruct dentry *new_dentry;\n \tstruct delegated_inode *delegated_inode;\n+\tstruct dentry *ancestor;\n \tunsigned int flags;\n } __randomize_layout;\n \n@@ -2146,7 +2147,9 @@ extern loff_t vfs_dedupe_file_range_one(struct file *src_file, loff_t src_pos,\n  * Unfortunately, it is possible to change a filesystems flags with it mounted\n  * with files in use.  This means that all of the inodes will not have their\n  * i_flags updated.  Hence, i_flags no longer inherit the superblock mount\n- * flags, so these have to be checked separately. -- rmk@arm.uk.linux.org\n+ * flags, so these have to be checked * @ancestor:          Closest common ancestor of @old_dir and @new_dir if those\n+ *                     two are differernt.\n+ separately. -- rmk@arm.uk.linux.org\n  */\n #define __IS_FLG(inode, flg)\t((inode)->i_sb->s_flags & (flg))\n \n@@ -2324,7 +2327,6 @@ struct file_system_type {\n \n \tstruct lock_class_key s_lock_key;\n \tstruct lock_class_key s_umount_key;\n-\tstruct lock_class_key s_vfs_rename_key;\n \tstruct lock_class_key s_writers_key[SB_FREEZE_LEVELS];\n \n \tstruct lock_class_key i_lock_key;"
+    },
+    {
+      "sha": "f51877e82e60f139ce545dc5037edea1d094bf34",
+      "filename": "include/linux/fs/super_types.h",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/neilbrown/linux/blob/083efdc62e0ec0933407c82440b1678dcbf26d86/include%2Flinux%2Ffs%2Fsuper_types.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/083efdc62e0ec0933407c82440b1678dcbf26d86/include%2Flinux%2Ffs%2Fsuper_types.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Ffs%2Fsuper_types.h?ref=083efdc62e0ec0933407c82440b1678dcbf26d86",
+      "patch": "@@ -220,7 +220,7 @@ struct super_block {\n \t * The next field is for VFS *only*. No filesystems have any business\n \t * even looking at it. You had been warned.\n \t */\n-\tstruct mutex\t\t\t\ts_vfs_rename_mutex;\t/* Kludge */\n+\tstruct wait_queue_head s_vfs_rename_wq;\t/* waiting for DCACHE_RENAME_LOCK to clear */\n \n \t/*\n \t * When any ->d_parent in the filesystem changes, ->s_rename_lock"
+    }
+  ]
+}

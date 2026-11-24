@@ -1,0 +1,101 @@
+{
+  "sha": "cf6c35ebf3effcb98c5ee8440ad484f341caac90",
+  "node_id": "C_kwDOADyTstoAKGNmNmMzNWViZjNlZmZjYjk4YzVlZTg0NDBhZDQ4NGYzNDFjYWFjOTA",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-02-25T23:47:38Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:17Z"
+    },
+    "message": "nfs: use d_splice_alias() in nfs_link()\n\nWhen filename_linkat() calls filename_create() which ultimately\ncalls ->lookup, the flags LOOKUP_CREATE|LOOKUP_EXCL are passed.\nnfs_lookup() treats this as an exclusive create (which it is) and\nskips the ->lookup, leaving the dentry unchanged.\n\nCurrently that means nfs_link() can get a hashed dentry (if the name was\nalready in the cache) or an unhashed dentry (if it wasn't). As none of\nd_add(), d_instantiate(), d_splice_alias() could handle both of these,\nnfs_link() calls d_drop() and then d_add().\n\nRecent changes to d_splice_alias() mean that it *can* work with either\nhashed or unhashed dentries.  Future changes to locking mean that it\nwill be unsafe to d_drop() a dentry while an operation (in this case\n\"link()\") is still ongoing.\n\nSo change to use d_splice_alias(), and not to d_drop() until an error is\ndetected (as in that case was can't be sure what is actually on the server).\n\nAlso update the comment for nfs_is_exclusive_create() to note that\nlink(), mkdir(), mknod(), symlink() all appear as exclusive creates.\nThose other than link() already used d_splice_alias() via\nnfs_add_or_obtain().\n\nPossibly nfs_is_exclusive_create() should return true even with NFSv2\nwhen the request isn't an open (not LOOKUP_OPEN).\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "30bb9b11c4033ba5fa1c539f2cbfdd97757439fa",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/30bb9b11c4033ba5fa1c539f2cbfdd97757439fa"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/cf6c35ebf3effcb98c5ee8440ad484f341caac90",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/cf6c35ebf3effcb98c5ee8440ad484f341caac90",
+  "html_url": "https://github.com/neilbrown/linux/commit/cf6c35ebf3effcb98c5ee8440ad484f341caac90",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/cf6c35ebf3effcb98c5ee8440ad484f341caac90/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5fb48f107cb124219ff9d40dbefbdac836a047dc",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/5fb48f107cb124219ff9d40dbefbdac836a047dc",
+      "html_url": "https://github.com/neilbrown/linux/commit/5fb48f107cb124219ff9d40dbefbdac836a047dc"
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "additions": 6,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "1a238c66fd34a8be11a101644c8e3aa8d43d6785",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "blob_url": "https://github.com/neilbrown/linux/blob/cf6c35ebf3effcb98c5ee8440ad484f341caac90/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/cf6c35ebf3effcb98c5ee8440ad484f341caac90/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=cf6c35ebf3effcb98c5ee8440ad484f341caac90",
+      "patch": "@@ -1570,6 +1570,9 @@ static int nfs_check_verifier(struct inode *dir, struct dentry *dentry,\n /*\n  * Use intent information to check whether or not we're going to do\n  * an O_EXCL create using this path component.\n+ * Note that link(), mkdir(), mknod(), symlink() all appear as\n+ * exclusive creation.  Regular file creation could be distinguished\n+ * with LOOKUP_OPEN.\n  */\n static int nfs_is_exclusive_create(struct inode *dir, unsigned int flags)\n {\n@@ -2699,14 +2702,15 @@ nfs_link(struct dentry *old_dentry, struct inode *dir, struct dentry *dentry)\n \t\told_dentry, dentry);\n \n \ttrace_nfs_link_enter(inode, dir, dentry);\n-\td_drop(dentry);\n \tif (S_ISREG(inode->i_mode))\n \t\tnfs_sync_inode(inode);\n \terror = NFS_PROTO(dir)->link(inode, dir, &dentry->d_name);\n \tif (error == 0) {\n \t\tnfs_set_verifier(dentry, nfs_save_change_attribute(dir));\n \t\tihold(inode);\n-\t\td_add(dentry, inode);\n+\t\td_splice_alias(inode, dentry);\n+\t} else {\n+\t\td_drop(dentry);\n \t}\n \ttrace_nfs_link_exit(inode, dir, dentry, error);\n \treturn error;"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "sha": "41bf0d816426a81d0b54ebd7b739d65996f1365e",
+  "node_id": "C_kwDOADyTstoAKDQxYmYwZDgxNjQyNmE4MWQwYjU0ZWJkN2I3MzlkNjU5OTZmMTM2NWU",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-07-28T02:38:02Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:36Z"
+    },
+    "message": "ceph: use d_path.h for ceph_mdsc_build_path()\n\nceph_mdsc_build_path() build a path much like how dentry_path_raw()\ndoes, but it has some special rules around snap-dirs.\nSo lets change it to use the new d_path.h interfaces.\n\nThere are quite a few changes here:\n- we don't need dget() or dget_parent() - holding RCU or\n  rename_lock is sufficent to be sure we can access all the dentries and\n  inodes.\n- similarly we don't need to take d_lock if we use d_prepend_name, or\n  take_dentry_name_snapshot() for the dentry name.\n- As d_prepend_name() always add a '/', we don't always add one at the\n  end of each iteration, but add one when d_prepend_name() isn't used -\n  unless we don't want one.\n- in one case we need to remove the last '/' added, so add\n  d_path_trim() for that need.\n- Don't return from inside the loop as rename_lock might be held.\n  break out and return after d_prepend_done() is called.\n- use __free(kfree) marking to remove need to free 'path' on error\n  returns.\n- change for(;;) to do { } while (!IS_ROOT(cur));\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "e0570c9768d3aca4def63ab742ef6a4b8b082ce8",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/e0570c9768d3aca4def63ab742ef6a4b8b082ce8"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/41bf0d816426a81d0b54ebd7b739d65996f1365e",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/41bf0d816426a81d0b54ebd7b739d65996f1365e",
+  "html_url": "https://github.com/neilbrown/linux/commit/41bf0d816426a81d0b54ebd7b739d65996f1365e",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/41bf0d816426a81d0b54ebd7b739d65996f1365e/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "7c04b918b1f431564e3663a33b9b8904efa9c390",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/7c04b918b1f431564e3663a33b9b8904efa9c390",
+      "html_url": "https://github.com/neilbrown/linux/commit/7c04b918b1f431564e3663a33b9b8904efa9c390"
+    }
+  ],
+  "stats": {
+    "total": 125,
+    "additions": 52,
+    "deletions": 73
+  },
+  "files": [
+    {
+      "sha": "b50fc4692d861bb20c3f4aa03a293908ddd2cd48",
+      "filename": "fs/ceph/mds_client.c",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 73,
+      "changes": 119,
+      "blob_url": "https://github.com/neilbrown/linux/blob/41bf0d816426a81d0b54ebd7b739d65996f1365e/fs%2Fceph%2Fmds_client.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/41bf0d816426a81d0b54ebd7b739d65996f1365e/fs%2Fceph%2Fmds_client.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fceph%2Fmds_client.c?ref=41bf0d816426a81d0b54ebd7b739d65996f1365e",
+      "patch": "@@ -16,6 +16,7 @@\n #include <linux/bitmap.h>\n #include <linux/mnt_idmapping.h>\n #include <linux/namei.h>\n+#include <linux/d_path.h>\n \n #include \"super.h\"\n #include \"mds_client.h\"\n@@ -2899,120 +2900,92 @@ char *ceph_mdsc_build_path(struct ceph_mds_client *mdsc, struct dentry *dentry,\n \tstruct ceph_client *cl = mdsc->fsc->client;\n \tstruct dentry *cur;\n \tstruct inode *inode;\n-\tchar *path;\n-\tint pos;\n-\tunsigned seq;\n+\tchar *path __free(kfree) = __getname();\n+\tchar *result;\n+\tDECLARE_PREPEND_BUFFER(b, path, PATH_MAX);\n+\tint ret = 0;\n \tu64 base;\n \n \tif (!dentry)\n \t\treturn ERR_PTR(-EINVAL);\n \n-\tpath = __getname();\n \tif (!path)\n \t\treturn ERR_PTR(-ENOMEM);\n+\n retry:\n-\tpos = PATH_MAX - 1;\n-\tpath[pos] = '\\0';\n+\td_prepend_restart(&b, path+PATH_MAX, PATH_MAX);\n+\td_prepend(&b, \"\", 1);\n \n-\tseq = read_seqbegin(&rename_lock);\n-\tcur = dget(dentry);\n-\tfor (;;) {\n-\t\tstruct dentry *parent;\n+\tcur = dentry;\n+\tdo {\n \n-\t\tspin_lock(&cur->d_lock);\n-\t\tinode = d_inode(cur);\n+\t\tinode = d_inode_rcu(cur);\n \t\tif (inode && ceph_snap(inode) == CEPH_SNAPDIR) {\n-\t\t\tdoutc(cl, \"path+%d: %p SNAPDIR\\n\", pos, cur);\n-\t\t\tspin_unlock(&cur->d_lock);\n-\t\t\tparent = dget_parent(cur);\n+\t\t\tdoutc(cl, \"path+%d: %p SNAPDIR\\n\", b.len, cur);\n+\t\t\td_prepend(&b, \"/\", 1);\n \t\t} else if (for_wire && inode && dentry != cur &&\n \t\t\t   ceph_snap(inode) == CEPH_NOSNAP) {\n-\t\t\tspin_unlock(&cur->d_lock);\n-\t\t\tpos++; /* get rid of any prepended '/' */\n+\t\t\td_path_trim(&b, 1); /* get rid of any prepended '/' */\n \t\t\tbreak;\n-\t\t} else if (!for_wire || !IS_ENCRYPTED(d_inode(cur->d_parent))) {\n-\t\t\tpos -= cur->d_name.len;\n-\t\t\tif (pos < 0) {\n-\t\t\t\tspin_unlock(&cur->d_lock);\n+\t\t} else if (!for_wire || !IS_ENCRYPTED(d_inode_rcu(cur->d_parent))) {\n+\t\t\tif (!d_prepend_name(&b, cur))\n \t\t\t\tbreak;\n-\t\t\t}\n-\t\t\tmemcpy(path + pos, cur->d_name.name, cur->d_name.len);\n-\t\t\tspin_unlock(&cur->d_lock);\n-\t\t\tparent = dget_parent(cur);\n \t\t} else {\n-\t\t\tint len, ret;\n+\t\t\tint len;\n \t\t\tchar buf[NAME_MAX];\n+\t\t\tstruct name_snapshot ss;\n+\t\t\tstruct dentry *parent = cur->d_parent;\n \n \t\t\t/*\n \t\t\t * Proactively copy name into buf, in case we need to\n \t\t\t * present it as-is.\n \t\t\t */\n-\t\t\tmemcpy(buf, cur->d_name.name, cur->d_name.len);\n-\t\t\tlen = cur->d_name.len;\n-\t\t\tspin_unlock(&cur->d_lock);\n-\t\t\tparent = dget_parent(cur);\n-\n-\t\t\tret = ceph_fscrypt_prepare_readdir(d_inode(parent));\n-\t\t\tif (ret < 0) {\n-\t\t\t\tdput(parent);\n-\t\t\t\tdput(cur);\n-\t\t\t\t__putname(path);\n-\t\t\t\treturn ERR_PTR(ret);\n-\t\t\t}\n+\t\t\ttake_dentry_name_snapshot(&ss, cur);\n+\t\t\tmemcpy(buf, ss.name.name, ss.name.len);\n+\t\t\trelease_dentry_name_snapshot(&ss);\n+\n+\t\t\tret = ceph_fscrypt_prepare_readdir(d_inode_rcu(parent));\n+\t\t\tif (ret < 0)\n+\t\t\t\tbreak;\n \n \t\t\tif (fscrypt_has_encryption_key(d_inode(parent))) {\n \t\t\t\tlen = ceph_encode_encrypted_dname(d_inode(parent),\n \t\t\t\t\t\t\t\t  buf, len);\n \t\t\t\tif (len < 0) {\n-\t\t\t\t\tdput(parent);\n-\t\t\t\t\tdput(cur);\n-\t\t\t\t\t__putname(path);\n-\t\t\t\t\treturn ERR_PTR(len);\n+\t\t\t\t\tret = len;\n+\t\t\t\t\tbreak;\n \t\t\t\t}\n \t\t\t}\n-\t\t\tpos -= len;\n-\t\t\tif (pos < 0) {\n-\t\t\t\tdput(parent);\n+\t\t\tif (d_prepend(&b, buf, len))\n \t\t\t\tbreak;\n-\t\t\t}\n-\t\t\tmemcpy(path + pos, buf, len);\n \t\t}\n-\t\tdput(cur);\n-\t\tcur = parent;\n+\t\tcur = cur->d_parent;\n \n \t\t/* Are we at the root? */\n-\t\tif (IS_ROOT(cur))\n-\t\t\tbreak;\n+\t} while (!IS_ROOT(cur));\n \n-\t\t/* Are we out of buffer? */\n-\t\tif (--pos < 0)\n-\t\t\tbreak;\n-\n-\t\tpath[pos] = '/';\n-\t}\n-\tinode = d_inode(cur);\n+\tinode = d_inode_rcu(cur);\n \tbase = inode ? ceph_ino(inode) : 0;\n-\tdput(cur);\n \n-\tif (read_seqretry(&rename_lock, seq))\n+\tif (!d_prepend_done(&b) && !ret)\n \t\tgoto retry;\n \n-\tif (pos < 0) {\n-\t\t/*\n-\t\t * The path is longer than PATH_MAX and this function\n-\t\t * cannot ever succeed.  Creating paths that long is\n-\t\t * possible with Ceph, but Linux cannot use them.\n-\t\t */\n-\t\t__putname(path);\n-\t\treturn ERR_PTR(-ENAMETOOLONG);\n-\t}\n+\tif (ret < 0)\n+\t\treturn ERR_PTR(ret);\n+\n+\tresult = d_extract_string(&b);\n+\tif (IS_ERR(result))\n+\t\treturn result;\n+\n+\t/* Ensure path isn't freed */\n+\tpath = NULL;\n \n \t/* Initialize the output structure */\n \tmemset(path_info, 0, sizeof(*path_info));\n \n \tpath_info->vino.ino = base;\n-\tpath_info->pathlen = PATH_MAX - 1 - pos;\n-\tpath_info->path = path + pos;\n+\tpath_info->pathlen = PATH_MAX - 1 - b.len;\n+\tpath_info->path = result;\n \tpath_info->freepath = true;\n \n \t/* Set snap from dentry if available */\n@@ -3022,8 +2995,8 @@ char *ceph_mdsc_build_path(struct ceph_mds_client *mdsc, struct dentry *dentry,\n \t\tpath_info->vino.snap = CEPH_NOSNAP;\n \n \tdoutc(cl, \"on %p %d built %llx '%.*s'\\n\", dentry, d_count(dentry),\n-\t      base, PATH_MAX - 1 - pos, path + pos);\n-\treturn path + pos;\n+\t      base, path_info->pathlen, result);\n+\treturn result;\n }\n \n static int build_dentry_path(struct ceph_mds_client *mdsc, struct dentry *dentry,"
+    },
+    {
+      "sha": "eb7166c57133af96373d346bb878d8b28e5caaf7",
+      "filename": "include/linux/d_path.h",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/neilbrown/linux/blob/41bf0d816426a81d0b54ebd7b739d65996f1365e/include%2Flinux%2Fd_path.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/41bf0d816426a81d0b54ebd7b739d65996f1365e/include%2Flinux%2Fd_path.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/include%2Flinux%2Fd_path.h?ref=41bf0d816426a81d0b54ebd7b739d65996f1365e",
+      "patch": "@@ -48,6 +48,12 @@ static inline char *d_extract_string(struct prepend_buffer *p)\n \treturn ERR_PTR(-ENAMETOOLONG);\n }\n \n+static inline void d_path_trim(struct prepend_buffer *p, int len)\n+{\n+\tp->len += len;\n+\tp->buf += len;\n+}\n+\n bool d_prepend(struct prepend_buffer *p, const char *str, int namelen);\n bool d_prepend_name(struct prepend_buffer *p, const struct dentry *d);\n "
+    }
+  ]
+}

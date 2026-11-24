@@ -1,0 +1,125 @@
+{
+  "sha": "9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+  "node_id": "C_kwDOADyTstoAKDk2MDhlMGYyMmNiYjA3OTgyMDdiMjVmYzQ0MDkyZjFhNWE1ZjBmNWY",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-07-21T04:39:53Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:21Z"
+    },
+    "message": "VFS: lift d_alloc_parallel above inode_lock\n\nd_alloc_parallel() can block waiting on a d_in_lookup() dentry\nso it is important to order it consistently with other blocking locks\nsuch as inode_lock().\n\nCurrenty d_alloc_parallel() is ordered after inode_lock(): it can be\ncalled while the inode is locked, and so the inode cannot be locked\nwhile a d_in_lookup() dentry is held.\n\nThis patch reverses that order.  d_alloc_parallel() must now be called\n*before* locking the directory, and must not be called afterwards.  This\nallows directory locking to be moved closer to the filesystem\noperations, and ultimately into those operations.\n\nlookup_one_qstr_excl() is now called without an lock held, exclusive or\notherwise, so the \"_excl\" is dropped - it is now lookup_one_qstr().\n\nAs a lock is taken *after* lookup, start_dirop() and start_renaming()\nmust ensure that if the dentry isn't in-lookup then after the lock has\nbeen taken the parent is still correct, the name is still correct, and\nthe dentry is still hashed.  New function dentry_matches() implements\nthis.  It takes a seq number from rename_lock so that the name\ncomparison can often be skipped.\n\nThe start_ function also need to recheck a dentry is negative if\nLOOKUP_EXCL was in force.\n\nlookup_slow() doesn't need to re-check the parent as the dentry is\nalways in-lookup so parent cannot change.\n\nlookup_open() only needs to recheck ->d_inode before calling ->create().\nIf ->d_inode is still NULL, then the dentry is negative and cannot have\nbeen renamed or unlinked.\n\nThe locking in lookup_slow() is moved into __lookup_slow() immediately\nbefore/after ->lookup, and lookup_slow() just sets the task state for\nwaiting.\n\nParent locking is removed from open_last_lookups() and performed in\nlookup_open().  A shared lock is taken if ->lookup() needs to be called.\nAn exclusive lock is taken separately if ->create() needs to be called -\nwith checks that the dentry hasn't become positive.\n\nIf ->atomic_open is needed we take exclusive or shared parent lock as\nappropriate and check for a positive dentry or DEAD parent.\n\nThe fsnotify_create() call is kept inside the locked region in\nlookup_open().  I don't know if this is important.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "45e291e47855aac6894b002a2dcb11e7e7d9beb8",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/45e291e47855aac6894b002a2dcb11e7e7d9beb8"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+  "html_url": "https://github.com/neilbrown/linux/commit/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "0d13506e24af65cff2017b22592a31c6ddcb43e8",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/0d13506e24af65cff2017b22592a31c6ddcb43e8",
+      "html_url": "https://github.com/neilbrown/linux/commit/0d13506e24af65cff2017b22592a31c6ddcb43e8"
+    }
+  ],
+  "stats": {
+    "total": 269,
+    "additions": 189,
+    "deletions": 80
+  },
+  "files": [
+    {
+      "sha": "cabed1c162d1dea6cd84276654672a7d9be73dda",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 30,
+      "deletions": 0,
+      "changes": 30,
+      "blob_url": "https://github.com/neilbrown/linux/blob/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+      "patch": "@@ -2841,6 +2841,36 @@ static void d_wait_lookup(struct dentry *dentry)\n \t}\n }\n \n+bool dentry_matches(struct dentry *dentry,\n+\t\t    struct dentry *base, const struct qstr *last,\n+\t\t    unsigned int seq)\n+{\n+\tif (d_in_lookup(dentry))\n+\t\t/* in-lookup dentries must always match */\n+\t\treturn true;\n+\tif (d_unhashed(dentry))\n+\t\t/* An unhashed dentry can never be locked */\n+\t\treturn false;\n+\tif (d_really_is_negative(dentry))\n+\t\t/* Negative/in-lookup dentries are never unlinked or renamed,\n+\t\t * there is no race we could have lost and no need to check.\n+\t\t */\n+\t\treturn true;\n+\tif (!base)\n+\t\t/* No matching required */\n+\t\treturn true;\n+\tif (!read_seqretry(&rename_lock,seq))\n+\t\t/* Nothing has been renamed, not need to check */\n+\t\treturn true;\n+\tif (dentry->d_parent != base)\n+\t\treturn false;\n+\tif (last &&\n+\t    (dentry->d_name.hash != last->hash ||\n+\t     !d_same_name(dentry, base, last)))\n+\t\treturn false;\n+\treturn true;\n+}\n+\n /* What to do when __d_alloc_parallel finds a d_in_lookup dentry */\n enum alloc_para {\n \tALLOC_PARA_WAIT,"
+    },
+    {
+      "sha": "4db8297c8d888edd150334249c694ae1b7304007",
+      "filename": "fs/internal.h",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/neilbrown/linux/blob/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f/fs%2Finternal.h",
+      "raw_url": "https://github.com/neilbrown/linux/raw/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f/fs%2Finternal.h",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Finternal.h?ref=9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+      "patch": "@@ -236,6 +236,10 @@ extern struct dentry *__d_lookup(const struct dentry *, const struct qstr *);\n extern struct dentry *__d_lookup_rcu(const struct dentry *parent,\n \t\t\t\tconst struct qstr *name, unsigned *seq);\n \n+bool dentry_matches(struct dentry *dentry,\n+\t\t    struct dentry *base, const struct qstr *last,\n+\t\t    unsigned int seq);\n+\n /*\n  * pipe.c\n  */"
+    },
+    {
+      "sha": "d5243c2f3cfc3749af81987f8f92dcf34264fb23",
+      "filename": "fs/namei.c",
+      "status": "modified",
+      "additions": 155,
+      "deletions": 80,
+      "changes": 235,
+      "blob_url": "https://github.com/neilbrown/linux/blob/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f/fs%2Fnamei.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/9608e0f22cbb0798207b25fc44092f1a5a5f0f5f/fs%2Fnamei.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnamei.c?ref=9608e0f22cbb0798207b25fc44092f1a5a5f0f5f",
+      "patch": "@@ -1778,8 +1778,19 @@ static struct dentry *lookup_dcache(const struct qstr *name,\n \treturn dentry;\n }\n \n+static inline bool inode_lock_shared_state(struct inode *inode, unsigned int state)\n+{\n+\tif (state == TASK_KILLABLE) {\n+\t\tif (down_read_killable(&inode->i_rwsem) != 0) {\n+\t\t\treturn false;\n+\t\t}\n+\t} else {\n+\t\tinode_lock_shared(inode);\n+\t}\n+\treturn true;\n+}\n+\n /*\n- * Parent directory has inode locked.\n  * If Lookup_EXCL or LOOKUP_RENAME_TARGET is set\n  * d_lookup_done() must be called before the dentry is dput()\n  * If the dentry is not d_in_lookup():\n@@ -1788,8 +1799,9 @@ static struct dentry *lookup_dcache(const struct qstr *name,\n  * If it is d_in_lookup() then these conditions can only be checked by the\n  * file system when carrying out the intent (create or rename).\n  */\n-static struct dentry *lookup_one_qstr_excl(const struct qstr *name,\n-\t\t\t\t\t   struct dentry *base, unsigned int flags)\n+static struct dentry *lookup_one_qstr(const struct qstr *name,\n+\t\t\t\t      struct dentry *base, unsigned int flags,\n+\t\t\t\t      unsigned int state)\n {\n \tstruct dentry *dentry;\n \tstruct dentry *old;\n@@ -1811,7 +1823,16 @@ static struct dentry *lookup_one_qstr_excl(const struct qstr *name,\n \t\t/* Raced with another thread which did the lookup */\n \t\tgoto found;\n \n-\told = dir->i_op->lookup(dir, dentry, flags);\n+\tif (!inode_lock_shared_state(dir, state)) {\n+\t\td_lookup_done(dentry);\n+\t\tdput(dentry);\n+\t\treturn ERR_PTR(-EINTR);\n+\t}\n+\tif (unlikely(IS_DEADDIR(dir)))\n+\t\told = ERR_PTR(-ENOENT);\n+\telse\n+\t\told = dir->i_op->lookup(dir, dentry, flags | LOOKUP_SHARED);\n+\tinode_unlock_shared(dir);\n \tif (unlikely(old)) {\n \t\td_lookup_done(dentry);\n \t\tdput(dentry);\n@@ -1902,7 +1923,8 @@ static struct dentry *lookup_fast(struct nameidata *nd)\n /* Fast lookup failed, do it the slow way */\n static struct dentry *__lookup_slow(const struct qstr *name,\n \t\t\t\t    struct dentry *dir,\n-\t\t\t\t    unsigned int flags)\n+\t\t\t\t    unsigned int flags,\n+\t\t\t\t    unsigned int state)\n {\n \tstruct dentry *dentry, *old;\n \tstruct inode *inode = dir->d_inode;\n@@ -1925,8 +1947,17 @@ static struct dentry *__lookup_slow(const struct qstr *name,\n \t\t\tdput(dentry);\n \t\t\tdentry = ERR_PTR(error);\n \t\t}\n+\t} else if (!inode_lock_shared_state(inode, state)) {\n+\t\td_lookup_done(dentry);\n+\t\tdput(dentry);\n+\t\treturn ERR_PTR(-EINTR);\n \t} else {\n-\t\told = inode->i_op->lookup(inode, dentry, flags);\n+\t\tif (unlikely(IS_DEADDIR(inode)))\n+\t\t\told = ERR_PTR(-ENOENT);\n+\t\telse\n+\t\t\told = inode->i_op->lookup(inode, dentry,\n+\t\t\t\t\t\t  flags | LOOKUP_SHARED);\n+\t\tinode_unlock_shared(inode);\n \t\td_lookup_done(dentry);\n \t\tif (unlikely(old)) {\n \t\t\tdput(dentry);\n@@ -1940,26 +1971,14 @@ static noinline struct dentry *lookup_slow(const struct qstr *name,\n \t\t\t\t  struct dentry *dir,\n \t\t\t\t  unsigned int flags)\n {\n-\tstruct inode *inode = dir->d_inode;\n-\tstruct dentry *res;\n-\tinode_lock_shared(inode);\n-\tres = __lookup_slow(name, dir, flags | LOOKUP_SHARED);\n-\tinode_unlock_shared(inode);\n-\treturn res;\n+\treturn __lookup_slow(name, dir, flags | LOOKUP_SHARED, TASK_NORMAL);\n }\n \n static struct dentry *lookup_slow_killable(const struct qstr *name,\n \t\t\t\t\t   struct dentry *dir,\n \t\t\t\t\t   unsigned int flags)\n {\n-\tstruct inode *inode = dir->d_inode;\n-\tstruct dentry *res;\n-\n-\tif (inode_lock_shared_killable(inode))\n-\t\treturn ERR_PTR(-EINTR);\n-\tres = __lookup_slow(name, dir, flags | LOOKUP_SHARED);\n-\tinode_unlock_shared(inode);\n-\treturn res;\n+\treturn __lookup_slow(name, dir, flags | LOOKUP_SHARED, TASK_KILLABLE);\n }\n \n static inline int may_lookup(struct mnt_idmap *idmap,\n@@ -2919,18 +2938,31 @@ static struct dentry *__start_dirop(struct dentry *parent, struct qstr *name,\n \tstruct dentry *dentry;\n \tstruct inode *dir = d_inode(parent);\n \n-\tif (state == TASK_KILLABLE) {\n-\t\tint ret = down_write_killable_nested(&dir->i_rwsem,\n-\t\t\t\t\t\t     I_MUTEX_PARENT);\n-\t\tif (ret)\n-\t\t\treturn ERR_PTR(ret);\n-\t} else {\n-\t\tinode_lock_nested(dir, I_MUTEX_PARENT);\n-\t}\n-\tdentry = lookup_one_qstr_excl(name, parent, lookup_flags);\n-\tif (IS_ERR(dentry))\n+\twhile(1) {\n+\t\tunsigned int seq = raw_seqcount_begin(&rename_lock.seqcount);\n+\n+\t\tdentry = lookup_one_qstr(name, parent, lookup_flags, state);\n+\t\tif (IS_ERR(dentry))\n+\t\t\treturn dentry;\n+\t\tif (state == TASK_KILLABLE) {\n+\t\t\tif (down_write_killable_nested(&dir->i_rwsem, I_MUTEX_PARENT) != 0) {\n+\t\t\t\td_lookup_done(dentry);\n+\t\t\t\tdput(dentry);\n+\t\t\t\treturn ERR_PTR(-EINTR);\n+\t\t\t}\n+\t\t} else {\n+\t\t\tinode_lock_nested(dir, I_MUTEX_PARENT);\n+\t\t}\n+\t\tif ((lookup_flags & LOOKUP_EXCL) && dentry->d_inode)\n+\t\t\t/* became positive while we waited, try again */\n+\t\t\t;\n+\t\telse if (dentry_matches(dentry, parent, name, seq))\n+\t\t\treturn dentry;\n+\t\t/* Something happened while waiting for the lock, try again */\n \t\tinode_unlock(dir);\n-\treturn dentry;\n+\t\td_lookup_done(dentry);\n+\t\tdput(dentry);\n+\t}\n }\n \n /**\n@@ -3828,33 +3860,47 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \tstruct dentry *trap;\n \tstruct dentry *d1, *d2;\n \tint target_flags = LOOKUP_RENAME_TARGET | LOOKUP_CREATE;\n+\tunsigned int seq;\n \tint err;\n \n \tif (rd->flags & RENAME_EXCHANGE)\n \t\ttarget_flags = 0;\n \tif (rd->flags & RENAME_NOREPLACE)\n \t\ttarget_flags |= LOOKUP_EXCL;\n \n-\ttrap = lock_rename(rd->old_parent, rd->new_parent);\n-\tif (IS_ERR(trap))\n-\t\treturn PTR_ERR(trap);\n-\n-\td1 = lookup_one_qstr_excl(old_last, rd->old_parent,\n-\t\t\t\t  lookup_flags);\n+retry:\n+\tseq = raw_seqcount_begin(&rename_lock.seqcount);\n+\td1 = lookup_one_qstr(old_last, rd->old_parent,\n+\t\t\t     lookup_flags, TASK_NORMAL);\n \terr = PTR_ERR(d1);\n \tif (IS_ERR(d1))\n-\t\tgoto out_unlock;\n+\t\tgoto out_err;\n \n-\td2 = lookup_one_qstr_excl(new_last, rd->new_parent,\n-\t\t\t\t  lookup_flags | target_flags);\n+\td2 = lookup_one_qstr(new_last, rd->new_parent,\n+\t\t\t     lookup_flags | target_flags, TASK_NORMAL);\n \terr = PTR_ERR(d2);\n \tif (IS_ERR(d2))\n \t\tgoto out_dput_d1;\n \n+\ttrap = lock_rename(rd->old_parent, rd->new_parent);\n+\terr = PTR_ERR(trap);\n+\tif (IS_ERR(trap))\n+\t\tgoto out_unlock;\n+\n+\tif (((target_flags & LOOKUP_EXCL) && d2->d_inode) ||\n+\t    (unlikely(!dentry_matches(d1, rd->old_parent, old_last, seq) ||\n+\t\t      !dentry_matches(d2, rd->new_parent, new_last, seq)))) {\n+\t\tunlock_rename(rd->old_parent, rd->new_parent);\n+\t\td_lookup_done(d1); dput(d1);\n+\t\td_lookup_done(d2); dput(d2);\n+\t\tdput(trap);\n+\t\tgoto retry;\n+\t}\n+\n \tif (d1 == trap) {\n \t\t/* source is an ancestor of target */\n \t\terr = -EINVAL;\n-\t\tgoto out_dput_d2;\n+\t\tgoto out_unlock;\n \t}\n \n \tif (d2 == trap) {\n@@ -3863,22 +3909,22 @@ __start_renaming(struct renamedata *rd, int lookup_flags,\n \t\t\terr = -EINVAL;\n \t\telse\n \t\t\terr = -ENOTEMPTY;\n-\t\tgoto out_dput_d2;\n+\t\tgoto out_unlock;\n \t}\n \n \trd->old_dentry = d1;\n \trd->new_dentry = d2;\n \tdget(rd->old_parent);\n \treturn 0;\n \n-out_dput_d2:\n+out_unlock:\n+\tunlock_rename(rd->old_parent, rd->new_parent);\n \td_lookup_done(d2);\n \tdput(d2);\n out_dput_d1:\n \td_lookup_done(d1);\n \tdput(d1);\n-out_unlock:\n-\tunlock_rename(rd->old_parent, rd->new_parent);\n+out_err:\n \treturn err;\n }\n \n@@ -3925,34 +3971,50 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \tstruct dentry *trap;\n \tstruct dentry *d2;\n \tint target_flags = LOOKUP_RENAME_TARGET | LOOKUP_CREATE;\n+\tunsigned int seq;\n \tint err;\n \n \tif (rd->flags & RENAME_EXCHANGE)\n \t\ttarget_flags = 0;\n \tif (rd->flags & RENAME_NOREPLACE)\n \t\ttarget_flags |= LOOKUP_EXCL;\n \n-\t/* Already have the dentry - need to be sure to lock the correct parent */\n+retry:\n+\tseq = raw_seqcount_begin(&rename_lock.seqcount);\n+\td2 = lookup_one_qstr(new_last, rd->new_parent,\n+\t\t\t     lookup_flags | target_flags, TASK_NORMAL);\n+\terr = PTR_ERR(d2);\n+\tif (IS_ERR(d2))\n+\t\tgoto out_unlock;\n+\n+\t/*\n+\t * Already have the old_dentry - need to be sure to lock\n+\t * the correct parent\n+\t */\n \ttrap = lock_rename_child(old_dentry, rd->new_parent);\n+\terr = PTR_ERR(trap);\n \tif (IS_ERR(trap))\n-\t\treturn PTR_ERR(trap);\n-\tif (d_unhashed(old_dentry) ||\n-\t    (rd->old_parent && rd->old_parent != old_dentry->d_parent)) {\n+\t\tgoto out_dput_d2;\n+\n+\tif (!dentry_matches(old_dentry, rd->old_parent, NULL, seq)) {\n \t\t/* dentry was removed, or moved and explicit parent requested */\n \t\terr = -EINVAL;\n \t\tgoto out_unlock;\n \t}\n \n-\td2 = lookup_one_qstr_excl(new_last, rd->new_parent,\n-\t\t\t\t  lookup_flags | target_flags);\n-\terr = PTR_ERR(d2);\n-\tif (IS_ERR(d2))\n-\t\tgoto out_unlock;\n+\tif (((target_flags & LOOKUP_EXCL) && d2->d_inode) ||\n+\t    !dentry_matches(d2, rd->new_parent, new_last, seq)) {\n+\t\t/* d2 was moved/removed/instantiated before lock - repeat lookup */\n+\t\tunlock_rename(old_dentry->d_parent, rd->new_parent);\n+\t\td_lookup_done(d2); dput(d2);\n+\t\tdput(trap);\n+\t\tgoto retry;\n+\t}\n \n \tif (old_dentry == trap) {\n \t\t/* source is an ancestor of target */\n \t\terr = -EINVAL;\n-\t\tgoto out_dput_d2;\n+\t\tgoto out_unlock;\n \t}\n \n \tif (d2 == trap) {\n@@ -3961,19 +4023,19 @@ __start_renaming_dentry(struct renamedata *rd, int lookup_flags,\n \t\t\terr = -EINVAL;\n \t\telse\n \t\t\terr = -ENOTEMPTY;\n-\t\tgoto out_dput_d2;\n+\t\tgoto out_unlock;\n \t}\n \n \trd->old_dentry = dget(old_dentry);\n \trd->new_dentry = d2;\n \trd->old_parent = dget(old_dentry->d_parent);\n \treturn 0;\n \n+out_unlock:\n+\tunlock_rename(old_dentry->d_parent, rd->new_parent);\n out_dput_d2:\n \td_lookup_done(d2);\n \tdput(d2);\n-out_unlock:\n-\tunlock_rename(old_dentry->d_parent, rd->new_parent);\n \treturn err;\n }\n \n@@ -4329,8 +4391,19 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n \n \tfile->__f_path.dentry = DENTRY_NOT_SET;\n \tfile->__f_path.mnt = path->mnt;\n-\terror = dir_inode->i_op->atomic_open(dir_inode, dentry, file,\n-\t\t\t\t       open_to_namei_flags(open_flag), mode);\n+\n+\tif (open_flag & O_CREAT)\n+\t\tinode_lock(dir_inode);\n+\telse\n+\t\tinode_lock_shared(dir_inode);\n+\tif (dentry->d_inode)\n+\t\terror = finish_no_open(file, NULL);\n+\telse if (unlikely(IS_DEADDIR(dir_inode)))\n+\t\terror = -ENOENT;\n+\telse\n+\t\terror = dir_inode->i_op->atomic_open(dir_inode, dentry, file,\n+\t\t\t\t\t\t     open_to_namei_flags(open_flag),\n+\t\t\t\t\t\t     mode);\n \td_lookup_done(dentry);\n \n \tif (!error) {\n@@ -4360,6 +4433,12 @@ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry\n \t\t\terror = -EIO;\n \t\t}\n \t}\n+\tif (!error && (file->f_mode & FMODE_CREATED))\n+\t\tfsnotify_create(dir_inode, dentry);\n+\tif (open_flag & O_CREAT)\n+\t\tinode_unlock(dir_inode);\n+\telse\n+\t\tinode_unlock_shared(dir_inode);\n \n \tif (error) {\n \t\tif (unlikely(create_error) && error == -ENOENT) {\n@@ -4405,14 +4484,12 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \tint error, create_error;\n \tumode_t mode;\n \tbool got_write;\n-\tunsigned int shared_flag;\n \n retry:\n \topen_flag = op->open_flag;\n \tgot_write = false;\n \tmode = op->mode;\n \tcreate_error = 0;\n-\tshared_flag = (open_flag & O_CREAT) ? 0 : LOOKUP_SHARED;\n \n \tif (open_flag & (O_CREAT | O_TRUNC | O_WRONLY | O_RDWR)) {\n \t\tgot_write = !mnt_want_write(nd->path.mnt);\n@@ -4421,15 +4498,6 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t\t * a different error; we'll be dropping this one anyway.\n \t\t */\n \t}\n-\tif (shared_flag)\n-\t\tinode_lock_shared(dir_inode);\n-\telse\n-\t\tinode_lock(dir_inode);\n-\n-\tif (unlikely(IS_DEADDIR(dir_inode))) {\n-\t\tdentry = ERR_PTR(-ENOENT);\n-\t\tgoto out;\n-\t}\n \n \tfile->f_mode &= ~FMODE_CREATED;\n \tdentry = d_lookup(dir, &nd->last);\n@@ -4492,8 +4560,15 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t}\n \n \tif (d_in_lookup(dentry)) {\n-\t\tstruct dentry *res = dir_inode->i_op->lookup(dir_inode, dentry,\n-\t\t\t\t\t\t\t     nd->flags | shared_flag);\n+\t\tstruct dentry *res;\n+\n+\t\tinode_lock_shared(dir_inode);\n+\t\tif (IS_DEADDIR(dir_inode))\n+\t\t\tres = ERR_PTR(-ENOENT);\n+\t\telse\n+\t\t\tres = dir_inode->i_op->lookup(dir_inode, dentry,\n+\t\t\t\t\t\t      nd->flags | LOOKUP_SHARED);\n+\t\tinode_unlock_shared(dir_inode);\n \t\td_lookup_done(dentry);\n \t\tif (unlikely(res)) {\n \t\t\tif (IS_ERR(res)) {\n@@ -4525,14 +4600,19 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \tif (error)\n \t\tgoto out_dput;\n \n-\tfile->f_mode |= FMODE_CREATED;\n+\tinode_lock(dir_inode);\n+\t\tif (!dentry->d_inode && !unlikely(IS_DEADDIR(dir_inode))) {\n+\t\t\tfile->f_mode |= FMODE_CREATED;\n \tif (!dir_inode->i_op->create) {\n \t\terror = -EACCES;\n \t\tgoto out_dput;\n \t}\n \n \terror = dir_inode->i_op->create(idmap, dir_inode, dentry, mode);\n-\tif (error)\n+\t} else if (!dentry->d_inode)\n+\t\t\terror = -ENOENT;\n+\t\tinode_unlock(dir_inode);\n+\t\tif (error)\n \t\tgoto out_dput;\n out:\n \tif (!IS_ERR(dentry)) {\n@@ -4541,11 +4621,6 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,\n \t\tif (file->f_mode & FMODE_OPENED)\n \t\t\tfsnotify_open(file);\n \t}\n-\tif (shared_flag)\n-\t\tinode_unlock_shared(dir_inode);\n-\telse\n-\t\tinode_unlock(dir_inode);\n-\n \tif (got_write)\n \t\tmnt_drop_write(nd->path.mnt);\n "
+    }
+  ]
+}

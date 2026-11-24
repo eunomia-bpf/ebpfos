@@ -1,0 +1,101 @@
+{
+  "sha": "3801115a3f4c1ccbfbcb3181abd2869a0ac663a2",
+  "node_id": "C_kwDOADyTstoAKDM4MDExMTVhM2Y0YzFjY2JmYmNiMzE4MWFiZDI4NjlhMGFjNjYzYTI",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-01T07:49:21Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:27Z"
+    },
+    "message": "VFS: remove d_walk()\n\nd_walk is no longer used and can be removed.\n\nThe support code in dentry_unlist() can also be removed.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "80b3b33568c528931df6be7f88434842b0920394",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/80b3b33568c528931df6be7f88434842b0920394"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2",
+  "html_url": "https://github.com/neilbrown/linux/commit/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "1f88e64e47b58cad3b679ea200849094373dfba2",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/1f88e64e47b58cad3b679ea200849094373dfba2",
+      "html_url": "https://github.com/neilbrown/linux/commit/1f88e64e47b58cad3b679ea200849094373dfba2"
+    }
+  ],
+  "stats": {
+    "total": 151,
+    "additions": 1,
+    "deletions": 150
+  },
+  "files": [
+    {
+      "sha": "7a4ec10adeece2dc5b9437b6aed617c62191b455",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 150,
+      "changes": 151,
+      "blob_url": "https://github.com/neilbrown/linux/blob/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/3801115a3f4c1ccbfbcb3181abd2869a0ac663a2/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=3801115a3f4c1ccbfbcb3181abd2869a0ac663a2",
+      "patch": "@@ -657,9 +657,8 @@ static void unlink_secondary_root(struct dentry *dentry)\n \n static inline void dentry_unlist(struct dentry *dentry)\n {\n-\tstruct dentry *next;\n \t/*\n-\t * Inform d_walk() and shrink_dentry_list() that we are no longer\n+\t * Inform shrink_dentry_list() that we are no longer\n \t * attached to the dentry tree\n \t */\n \tdentry->d_flags |= DCACHE_DENTRY_KILLED;\n@@ -673,31 +672,6 @@ static inline void dentry_unlist(struct dentry *dentry)\n \t__hlist_del(&dentry->d_sib);\n \tif (hlist_empty(&dentry->d_parent->d_children))\n \t\tdentry->d_parent->d_lockref.count--;\n-\t/*\n-\t * Cursors can move around the list of children.  While we'd been\n-\t * a normal list member, it didn't matter - ->d_sib.next would've\n-\t * been updated.  However, from now on it won't be and for the\n-\t * things like d_walk() it might end up with a nasty surprise.\n-\t * Normally d_walk() doesn't care about cursors moving around -\n-\t * ->d_lock on parent prevents that and since a cursor has no children\n-\t * of its own, we get through it without ever unlocking the parent.\n-\t * There is one exception, though - if we ascend from a child that\n-\t * gets killed as soon as we unlock it, the next sibling is found\n-\t * using the value left in its ->d_sib.next.  And if _that_\n-\t * pointed to a cursor, and cursor got moved (e.g. by lseek())\n-\t * before d_walk() regains parent->d_lock, we'll end up skipping\n-\t * everything the cursor had been moved past.\n-\t *\n-\t * Solution: make sure that the pointer left behind in ->d_sib.next\n-\t * points to something that won't be moving around.  I.e. skip the\n-\t * cursors.\n-\t */\n-\twhile (dentry->d_sib.next) {\n-\t\tnext = hlist_entry(dentry->d_sib.next, struct dentry, d_sib);\n-\t\tif (likely(!(next->d_flags & DCACHE_DENTRY_CURSOR)))\n-\t\t\tbreak;\n-\t\tdentry->d_sib.next = next->d_sib.next;\n-\t}\n }\n \n /*\n@@ -1418,129 +1392,6 @@ void shrink_dcache_sb(struct super_block *sb)\n }\n EXPORT_SYMBOL(shrink_dcache_sb);\n \n-/**\n- * enum d_walk_ret - action to take during tree walk\n- * @D_WALK_CONTINUE:\tcontinue walk\n- * @D_WALK_QUIT:\tquit walk\n- * @D_WALK_NORETRY:\tquit when retry is needed\n- * @D_WALK_SKIP:\tskip this dentry and its children\n- */\n-enum d_walk_ret {\n-\tD_WALK_CONTINUE,\n-\tD_WALK_QUIT,\n-\tD_WALK_NORETRY,\n-\tD_WALK_SKIP,\n-};\n-\n-/**\n- * d_walk - walk the dentry tree\n- * @parent:\tstart of walk\n- * @data:\tdata passed to @enter() and @finish()\n- * @enter:\tcallback when first entering the dentry\n- *\n- * The @enter() callbacks are called with d_lock held.\n- */\n-__maybe_unused\n-static void d_walk(struct dentry *parent, void *data,\n-\t\t   enum d_walk_ret (*enter)(void *, struct dentry *))\n-{\n-\tstruct dentry *this_parent, *dentry;\n-\tunsigned seq = 0;\n-\tenum d_walk_ret ret;\n-\tbool retry = true;\n-\n-again:\n-\tread_seqbegin_or_lock(&rename_lock, &seq);\n-\tthis_parent = parent;\n-\tspin_lock(&this_parent->d_lock);\n-\tif (unlikely(this_parent->d_flags & DCACHE_DENTRY_CURSOR))\n-\t\tgoto out_unlock;\n-\n-\tret = enter(data, this_parent);\n-\tswitch (ret) {\n-\tcase D_WALK_CONTINUE:\n-\t\tbreak;\n-\tcase D_WALK_QUIT:\n-\tcase D_WALK_SKIP:\n-\t\tgoto out_unlock;\n-\tcase D_WALK_NORETRY:\n-\t\tretry = false;\n-\t\tbreak;\n-\t}\n-repeat:\n-\tdentry = d_first_child(this_parent);\n-resume:\n-\thlist_for_each_entry_from(dentry, d_sib) {\n-\t\tif (unlikely(dentry->d_flags & DCACHE_DENTRY_CURSOR))\n-\t\t\tcontinue;\n-\n-\t\tspin_lock_nested(&dentry->d_lock, DENTRY_D_LOCK_NESTED);\n-\n-\t\tret = enter(data, dentry);\n-\t\tswitch (ret) {\n-\t\tcase D_WALK_CONTINUE:\n-\t\t\tbreak;\n-\t\tcase D_WALK_QUIT:\n-\t\t\tspin_unlock(&dentry->d_lock);\n-\t\t\tgoto out_unlock;\n-\t\tcase D_WALK_NORETRY:\n-\t\t\tretry = false;\n-\t\t\tbreak;\n-\t\tcase D_WALK_SKIP:\n-\t\t\tspin_unlock(&dentry->d_lock);\n-\t\t\tcontinue;\n-\t\t}\n-\n-\t\tif (!hlist_empty(&dentry->d_children)) {\n-\t\t\tspin_unlock(&this_parent->d_lock);\n-\t\t\tspin_release(&dentry->d_lock.dep_map, _RET_IP_);\n-\t\t\tthis_parent = dentry;\n-\t\t\tspin_acquire(&this_parent->d_lock.dep_map, 0, 1, _RET_IP_);\n-\t\t\tgoto repeat;\n-\t\t}\n-\t\tspin_unlock(&dentry->d_lock);\n-\t}\n-\t/*\n-\t * All done at this level ... ascend and resume the search.\n-\t */\n-ascend:\n-\tif (this_parent != parent) {\n-\t\tdentry = this_parent;\n-\t\tthis_parent = dentry->d_parent;\n-\n-\t\trcu_read_lock();\n-\t\tspin_unlock(&dentry->d_lock);\n-\t\tspin_lock(&this_parent->d_lock);\n-\t\trcu_read_unlock();\n-\n-\t\t/* might go back up the wrong parent if we have had a rename. */\n-\t\tif (need_seqretry(&rename_lock, seq))\n-\t\t\tgoto rename_retry;\n-\t\t/* go into the first sibling still alive */\n-\t\thlist_for_each_entry_continue(dentry, d_sib) {\n-\t\t\tif (likely(!(dentry->d_flags & DCACHE_DENTRY_KILLED))) {\n-\t\t\t\tgoto resume;\n-\t\t\t}\n-\t\t}\n-\t\tgoto ascend;\n-\t}\n-\tif (need_seqretry(&rename_lock, seq))\n-\t\tgoto rename_retry;\n-\n-out_unlock:\n-\tspin_unlock(&this_parent->d_lock);\n-\tdone_seqretry(&rename_lock, seq);\n-\treturn;\n-\n-rename_retry:\n-\tspin_unlock(&this_parent->d_lock);\n-\tBUG_ON(seq & 1);\n-\tif (!retry)\n-\t\treturn;\n-\tseq = 1;\n-\tgoto again;\n-}\n-\n /**\n  * path_has_submounts - check for mounts over a dentry in the\n  *                      current namespace."
+    }
+  ]
+}

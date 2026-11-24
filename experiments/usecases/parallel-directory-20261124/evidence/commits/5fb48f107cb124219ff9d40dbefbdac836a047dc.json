@@ -1,0 +1,101 @@
+{
+  "sha": "5fb48f107cb124219ff9d40dbefbdac836a047dc",
+  "node_id": "C_kwDOADyTstoAKDVmYjQ4ZjEwN2NiMTI0MjE5ZmY5ZDQwZGJlZmJkYWM4MzZhMDQ3ZGM",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2025-02-26T00:55:32Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:17Z"
+    },
+    "message": "nfs: remove d_drop()/d_alloc_parallel() from nfs_atomic_open()\n\nIt is important that two non-create NFS \"open\"s of a negative dentry\ndon't race.  They both have only a shared lock on i_rwsem and so could\nrun concurrently, but they might both try to call d_splice_alias() at\nthe same time which is confusing at best.\n\nnfs_atomic_open() currently avoids this by discarding the negative\ndentry and creating a new one using d_alloc_parallel().  Only one thread\ncan successfully get the d_in_lookup() dentry, the other will wait for\nthe first to finish, and can use the result of that first lookup.\n\nA proposed locking change inverts the order between i_rwsem and\nd_alloc_parallel() so it will not be safe to call d_alloc_parallel()\nwhile holding i_rwsem - even shared.\n\nWe can achieve the same effect by causing ->d_revalidate to invalidate a\nnegative dentry when LOOKUP_OPEN is set.  Doing this is consistent with\nthe \"close to open\" caching semantics of NFS which requires the server\nto be queried whenever opening a file - cached information must not be\ntrusted.\n\nWith this change to ->d_revaliate (implemented in nfs_neg_need_reval) we\ncan be sure that we have exclusive access to any dentry that reaches\nnfs_atomic_open().  Either O_CREAT was requested and so the parent is\nlocked exclusively, or the dentry will have DCACHE_PAR_LOOKUP set.\n\nThis means that the d_drop() and d_alloc_parallel() calls in\nnfs_atomic_lookup() are no longer needed to provide exclusion\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "43930dac4ce693dd54827eb795a298fc65fcf7ac",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/43930dac4ce693dd54827eb795a298fc65fcf7ac"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/5fb48f107cb124219ff9d40dbefbdac836a047dc",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/5fb48f107cb124219ff9d40dbefbdac836a047dc",
+  "html_url": "https://github.com/neilbrown/linux/commit/5fb48f107cb124219ff9d40dbefbdac836a047dc",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/5fb48f107cb124219ff9d40dbefbdac836a047dc/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9",
+      "html_url": "https://github.com/neilbrown/linux/commit/d23f7aa60af1dfa57c9a90bd4e41bd9f40413dd9"
+    }
+  ],
+  "stats": {
+    "total": 30,
+    "additions": 7,
+    "deletions": 23
+  },
+  "files": [
+    {
+      "sha": "46e7fb610c7b6ef80dd4b267c6719762a0f92d93",
+      "filename": "fs/nfs/dir.c",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 23,
+      "changes": 30,
+      "blob_url": "https://github.com/neilbrown/linux/blob/5fb48f107cb124219ff9d40dbefbdac836a047dc/fs%2Fnfs%2Fdir.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/5fb48f107cb124219ff9d40dbefbdac836a047dc/fs%2Fnfs%2Fdir.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fnfs%2Fdir.c?ref=5fb48f107cb124219ff9d40dbefbdac836a047dc",
+      "patch": "@@ -1656,6 +1656,13 @@ int nfs_neg_need_reval(struct inode *dir, struct dentry *dentry,\n {\n \tif (flags & (LOOKUP_CREATE | LOOKUP_RENAME_TARGET))\n \t\treturn 0;\n+\tif (flags & LOOKUP_OPEN)\n+\t\t/* close-to-open semantics require we go to server\n+\t\t * on each open.  By invalidating the dentry we\n+\t\t * also ensure nfs_atomic_open() always has exclusive\n+\t\t * access to the dentry.\n+\t\t */\n+\t\treturn 0;\n \tif (NFS_SERVER(dir)->flags & NFS_MOUNT_LOOKUP_CACHE_NONEG)\n \t\treturn 1;\n \t/* Case insensitive server? Revalidate negative dentries */\n@@ -2113,7 +2120,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,\n \tstruct inode *inode;\n \tunsigned int lookup_flags = 0;\n \tunsigned long dir_verifier;\n-\tbool switched = false;\n \tint created = 0;\n \tint err;\n \n@@ -2158,17 +2164,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,\n \t\tattr.ia_size = 0;\n \t}\n \n-\tif (!(open_flags & O_CREAT) && !d_in_lookup(dentry)) {\n-\t\td_drop(dentry);\n-\t\tswitched = true;\n-\t\tdentry = d_alloc_parallel(dentry->d_parent,\n-\t\t\t\t\t  &dentry->d_name);\n-\t\tif (IS_ERR(dentry))\n-\t\t\treturn PTR_ERR(dentry);\n-\t\tif (unlikely(!d_in_lookup(dentry)))\n-\t\t\treturn finish_no_open(file, dentry);\n-\t}\n-\n \tctx = create_nfs_open_context(dentry, open_flags, file);\n \terr = PTR_ERR(ctx);\n \tif (IS_ERR(ctx))\n@@ -2219,10 +2214,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,\n \ttrace_nfs_atomic_open_exit(dir, ctx, open_flags, err);\n \tput_nfs_open_context(ctx);\n out:\n-\tif (unlikely(switched)) {\n-\t\td_lookup_done(dentry);\n-\t\tdput(dentry);\n-\t}\n \treturn err;\n \n no_open:\n@@ -2245,13 +2236,6 @@ int nfs_atomic_open(struct inode *dir, struct dentry *dentry,\n \t\t\tres = ERR_PTR(-EOPENSTALE);\n \t\t}\n \t}\n-\tif (switched) {\n-\t\td_lookup_done(dentry);\n-\t\tif (!res)\n-\t\t\tres = dentry;\n-\t\telse\n-\t\t\tdput(dentry);\n-\t}\n \treturn finish_no_open(file, res);\n }\n EXPORT_SYMBOL_GPL(nfs_atomic_open);"
+    }
+  ]
+}

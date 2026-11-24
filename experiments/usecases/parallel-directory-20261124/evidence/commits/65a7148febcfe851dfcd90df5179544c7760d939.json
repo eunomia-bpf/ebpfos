@@ -1,0 +1,101 @@
+{
+  "sha": "65a7148febcfe851dfcd90df5179544c7760d939",
+  "node_id": "C_kwDOADyTstoAKDY1YTcxNDhmZWJjZmU4NTFkZmNkOTBkZjUxNzk1NDRjNzc2MGQ5Mzk",
+  "commit": {
+    "author": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-08-01T04:58:13Z"
+    },
+    "committer": {
+      "name": "NeilBrown",
+      "email": "neil@brown.name",
+      "date": "2026-09-04T21:42:24Z"
+    },
+    "message": "VFS: rewrite shrink_dcache_tree()\n\nd_walk() is an awkward interface to use and understand.  The use for\ncallbacks to \"enter\" functions results in some \"interesting\" code such\nas taking rcu_read_lock() in the enter() function and dropping later in\nthe caller of d_walk().\n\nAlso the process of stepping up to a parent is a little messy due to the\nneed to drop the lock on the child before taking the lock on the parent.\nHelp is needed from dentry_unlink() to skip over cursors.\n\nThis patch rewrites it using a different approach.\n\nThe key is that placing a dentry on a \"shrink list\" prevents it from\nbeing freed, so we can hold a list of parents that we need to revisit\nwithout needing to keep them locked, take a reference, or use RCU.\n\nWe use a shrink list \"todo\" as a stack and push the primary parent onto\nthe stack and repeatedly:\n  - move the top dentry to a separate \"pending\" list\n  - walk the ->d_children of this dentry, adding each of them\n    to one of:\n     + \"todo\" if it has non-empty ->d_children\n     + \"dispose\" if refcount is zero\n     + \"pending\" otherwise\n    though the first \"dead\" dentry found is added to \"dispose\" and\n    d_add_waiter() is used to get a notification when it is KILLED.\n  - wait for an waiter notification\n  - dispose of anything in \"dispose\"\n  - if anything interesting happened, move \"pending\" to \"todo\" and\n    repeat.\n  - dispose of anything on \"pending\"\n\nIf when walking the todo list a KILLED entry is found, it is freed.\nIf a dead entry is found, it is waited for.\n\nWe also check if a parent is still a subdir of the target before\nexamining its children.\n\nThe functionality of umount_check() is merged into shrink_dcache_tree()\nso that the final walk of \"pending\" will warn about all leaves when the\nfor_umount arg was given.\n\nSigned-off-by: NeilBrown <neil@brown.name>",
+    "tree": {
+      "sha": "ed7500b7cc3c045dc57fe95c285804dab490cbf0",
+      "url": "https://api.github.com/repos/neilbrown/linux/git/trees/ed7500b7cc3c045dc57fe95c285804dab490cbf0"
+    },
+    "url": "https://api.github.com/repos/neilbrown/linux/git/commits/65a7148febcfe851dfcd90df5179544c7760d939",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/neilbrown/linux/commits/65a7148febcfe851dfcd90df5179544c7760d939",
+  "html_url": "https://github.com/neilbrown/linux/commit/65a7148febcfe851dfcd90df5179544c7760d939",
+  "comments_url": "https://api.github.com/repos/neilbrown/linux/commits/65a7148febcfe851dfcd90df5179544c7760d939/comments",
+  "author": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "neilbrown",
+    "id": 57437,
+    "node_id": "MDQ6VXNlcjU3NDM3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/57437?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/neilbrown",
+    "html_url": "https://github.com/neilbrown",
+    "followers_url": "https://api.github.com/users/neilbrown/followers",
+    "following_url": "https://api.github.com/users/neilbrown/following{/other_user}",
+    "gists_url": "https://api.github.com/users/neilbrown/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/neilbrown/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/neilbrown/subscriptions",
+    "organizations_url": "https://api.github.com/users/neilbrown/orgs",
+    "repos_url": "https://api.github.com/users/neilbrown/repos",
+    "events_url": "https://api.github.com/users/neilbrown/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/neilbrown/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "5ef1b644ae56f3deec4a0dcf734d183d582702f3",
+      "url": "https://api.github.com/repos/neilbrown/linux/commits/5ef1b644ae56f3deec4a0dcf734d183d582702f3",
+      "html_url": "https://github.com/neilbrown/linux/commit/5ef1b644ae56f3deec4a0dcf734d183d582702f3"
+    }
+  ],
+  "stats": {
+    "total": 277,
+    "additions": 129,
+    "deletions": 148
+  },
+  "files": [
+    {
+      "sha": "ab77d1626dc08015d5caddc66d04a57356da535b",
+      "filename": "fs/dcache.c",
+      "status": "modified",
+      "additions": 129,
+      "deletions": 148,
+      "changes": 277,
+      "blob_url": "https://github.com/neilbrown/linux/blob/65a7148febcfe851dfcd90df5179544c7760d939/fs%2Fdcache.c",
+      "raw_url": "https://github.com/neilbrown/linux/raw/65a7148febcfe851dfcd90df5179544c7760d939/fs%2Fdcache.c",
+      "contents_url": "https://api.github.com/repos/neilbrown/linux/contents/fs%2Fdcache.c?ref=65a7148febcfe851dfcd90df5179544c7760d939",
+      "patch": "@@ -1615,95 +1615,14 @@ int d_set_mounted(struct dentry *dentry)\n \treturn ret;\n }\n \n-/*\n- * Search the dentry child list of the specified parent,\n- * and move any unused dentries to the end of the unused\n- * list for prune_dcache(). We descend to the next level\n- * whenever the d_children list is non-empty and continue\n- * searching.\n- *\n- * It returns zero iff there are no unused children,\n- * otherwise  it returns the number of children moved to\n- * the end of the unused list. This may not be the total\n- * number of unused children, because select_parent can\n- * drop the lock and return early due to latency\n- * constraints.\n- */\n-\n-struct select_data {\n-\tstruct dentry *start;\n-\tunion {\n-\t\tlong found;\n-\t\tstruct dentry *victim;\n-\t};\n-\tstruct list_head dispose;\n-};\n-\n-static enum d_walk_ret select_collect(void *_data, struct dentry *dentry)\n-{\n-\tstruct select_data *data = _data;\n-\tenum d_walk_ret ret = D_WALK_CONTINUE;\n-\n-\tif (data->start == dentry)\n-\t\tgoto out;\n-\n-\tif (lockref_is_dead_or_zero(&dentry->d_lockref)) {\n-\t\t__move_to_shrink_list(dentry, &data->dispose);\n-\t\tdata->found++;\n-\t}\n-\t/*\n-\t * We can return to the caller if we have found some (this\n-\t * ensures forward progress). We'll be coming back to find\n-\t * the rest.\n-\t */\n-\tif (!list_empty(&data->dispose))\n-\t\tret = need_resched() ? D_WALK_QUIT : D_WALK_NORETRY;\n-out:\n-\treturn ret;\n-}\n-\n-static enum d_walk_ret select_collect_umount(void *_data, struct dentry *dentry)\n+static void move_to_shrink_list(struct dentry *d, struct list_head *l)\n {\n-\tif (dentry->d_flags & DCACHE_PERSISTENT) {\n-\t\tdentry->d_flags &= ~DCACHE_PERSISTENT;\n-\t\tdentry->d_lockref.count--;\n-\t}\n-\treturn select_collect(_data, dentry);\n-}\n-\n-static enum d_walk_ret select_collect2(void *_data, struct dentry *dentry)\n-{\n-\tstruct select_data *data = _data;\n-\tenum d_walk_ret ret = D_WALK_CONTINUE;\n-\n-\tif (data->start == dentry)\n-\t\tgoto out;\n-\n-\tif (lockref_is_dead_or_zero(&dentry->d_lockref)) {\n-\t\tif (!__move_to_shrink_list(dentry, &data->dispose)) {\n-\t\t\t/*\n-\t\t\t * We need an enter RCU read-side critical area that\n-\t\t\t * would extend past the return from d_walk() and\n-\t\t\t * we are in the scope of ->d_lock that will terminate\n-\t\t\t * before that, so we use rcu_read_lock() to bridge\n-\t\t\t * over to the scope of ->d_lock in d_walk() caller.\n-\t\t\t * The scope of rcu_read_lock() spans from here to\n-\t\t\t * paired rcu_read_unlock() in shrink_dcache_tree().\n-\t\t\t */\n-\t\t\trcu_read_lock();\n-\t\t\tdata->victim = dentry;\n-\t\t\treturn D_WALK_QUIT;\n-\t\t}\n-\t}\n-\t/*\n-\t * We can return to the caller if we have found some (this\n-\t * ensures forward progress). We'll be coming back to find\n-\t * the rest.\n-\t */\n-\tif (!list_empty(&data->dispose))\n-\t\tret = need_resched() ? D_WALK_QUIT : D_WALK_NORETRY;\n-out:\n-\treturn ret;\n+\tif (d->d_flags & DCACHE_SHRINK_LIST)\n+\t\t/* Somebody else's problem */\n+\t\treturn;\n+\tif (d->d_flags & DCACHE_LRU_LIST)\n+\t\td_lru_del(d);\n+\td_shrink_add(d, l);\n }\n \n /**\n@@ -1712,57 +1631,142 @@ static enum d_walk_ret select_collect2(void *_data, struct dentry *dentry)\n  * @for_umount: true if we want to unpin the persistent ones\n  *\n  * Prune the dcache to remove unused children of the parent dentry.\n+ * DOCUMENT\n  */\n static void shrink_dcache_tree(struct dentry *parent, bool for_umount)\n {\n-\tfor (;;) {\n-\t\tstruct completion_list wait;\n-\t\tbool need_wait = false;\n-\t\tstruct select_data data = { .start = parent };\n+\t/*\n+\t * \"todo\" is a stack of dentries still to consider, mostly children\n+\t * of previous dentries.\n+\t * \"pending\" is a list fs dentries that need to be visited again\n+\t * after \"todo\" is fully processed\n+\t * \"dispose\" is anything that can be disposed of once we have\n+\t * dropped spinlocks.\n+\t */\n+\tLIST_HEAD(dispose);\n+\tLIST_HEAD(todo);\n+\tLIST_HEAD(pending);\n+\tstruct dentry *d;\n+\tbool progress;\n+\tstruct completion_list wait;\n+\tbool need_wait = false;\n \n-\t\tINIT_LIST_HEAD(&data.dispose);\n-\t\td_walk(parent, &data,\n-\t\t\tfor_umount ? select_collect_umount : select_collect);\n+\tspin_lock(&parent->d_lock);\n+\tmove_to_shrink_list(parent, &todo);\n+\tspin_unlock(&parent->d_lock);\n \n-\t\tif (!list_empty(&data.dispose)) {\n-\t\t\tshrink_dentry_list(&data.dispose);\n+//\tFIXME rcu ??;\n+again:\n+\tprogress = false;\n+\twhile ((d = list_first_entry(&todo, struct dentry, d_lru)) != NULL) {\n+\t\tstruct dentry *child;\n+\t\tbool still_subdir;\n+\n+\t\tstill_subdir = is_subdir(d, parent);\n+\t\tspin_lock(&d->d_lock);\n+\t\tif (lockref_is_dead(&d->d_lockref)) {\n+\t\t\tneed_wait = d_add_waiter(d, &wait);\n+\t\t\td_shrink_del(d);\n+\t\t\tspin_unlock(&d->d_lock);\n+\t\t\tif (need_wait)\n+\t\t\t\twait_for_completion(&wait.completion);\n+\t\t\telse\n+\t\t\t\tdentry_free(d);\n \t\t\tcontinue;\n \t\t}\n \n-\t\tcond_resched();\n-\t\tif (!data.found)\n-\t\t\tbreak;\n-\t\tdata.victim = NULL;\n-\t\td_walk(parent, &data, select_collect2);\n-\t\tif (data.victim) {\n-\t\t\tstruct dentry *v = data.victim;\n-\t\t\t/*\n-\t\t\t * select_collect2() has picked a dentry that was\n-\t\t\t * either dying or on a shrink list and arranged\n-\t\t\t * for it to be returned to us.  We are still in\n-\t\t\t * the RCU read-side critical area started there\n-\t\t\t * (rcu_read_lock() scope opened in select_collect2()),\n-\t\t\t * so dentry couldn't have been freed yet, but its\n-\t\t\t * state might've changed since we dropped ->d_lock\n-\t\t\t * on the way out.  Switch over to ->d_lock scope\n-\t\t\t * and recheck the dentry state.\n+\t\tif (d_count(d) == 0) {\n+\t\t\tlist_move(&d->d_lru, &dispose);\n+\t\t\tspin_unlock(&d->d_lock);\n+\t\t\tcontinue;\n+\t\t}\n+\t\tif (!still_subdir) {\n+\t\t\t/* someone else holds a reference, so it is safe\n+\t\t\t * to simply remove from the list\n \t\t\t */\n-\t\t\tspin_lock(&v->d_lock);\n-\t\t\trcu_read_unlock();\n+\t\t\td_shrink_del(d);\n+\t\t\tspin_unlock(&d->d_lock);\n+\t\t\tcontinue;\n+\t\t}\n \n-\t\t\tif (unlikely(lockref_is_dead(&v->d_lockref))) {\n-\t\t\t\t// It's doomed; if it isn't dead yet, notify us\n-\t\t\t\t// once it becomes invisible to d_walk().\n-\t\t\t\tneed_wait = d_add_waiter(v, &wait);\n-\t\t\t\tspin_unlock(&v->d_lock);\n-\t\t\t} else {\n-\t\t\t\tshrink_kill(v);\n+\t\tlist_move(&d->d_lru, &pending);\n+\n+\t\tneed_wait = false;\n+\t\t/* Need to hold a reference for d_next_sibling_sched() */\n+\t\tdget_dlock(d);\n+\t\tfor (child = d_first_child(d);\n+\t\t     child;\n+\t\t     child = (need_resched()\n+\t\t\t      ? d_next_sibling_sched(child)\n+\t\t\t      : d_next_sibling(child))) {\n+\t\t\tif (child->d_flags & DCACHE_DENTRY_CURSOR)\n+\t\t\t\tcontinue;\n+\t\t\tspin_lock_nested(&child->d_lock, DENTRY_D_LOCK_NESTED);\n+\t\t\tif (for_umount && child->d_flags & DCACHE_PERSISTENT) {\n+\t\t\t\tchild->d_flags &= ~DCACHE_PERSISTENT;\n+\t\t\t\tchild->d_lockref.count--;\n \t\t\t}\n+\t\t\tif (d_first_child(child))\n+\t\t\t\tmove_to_shrink_list(child, &todo);\n+\t\t\telse if (lockref_is_dead(&child->d_lockref)) {\n+\t\t\t\tif (!need_wait)\n+\t\t\t\t\tneed_wait = d_add_waiter(child, &wait);\n+\t\t\t} else if (!__move_to_shrink_list(child, &dispose))\n+\t\t\t\tmove_to_shrink_list(child, &pending);\n+\t\t\tspin_unlock(&child->d_lock);\n \t\t}\n-\t\tshrink_dentry_list(&data.dispose);\n-\t\tif (unlikely(need_wait))\n+\t\t/*\n+\t\t * It is safe for this to go to zero.\n+\t\t * d is on the pending list and we will eventually\n+\t\t * pass it to shrink_dentry_list().\n+\t\t */\n+\t\td->d_lockref.count -= 1;\n+\t\tspin_unlock(&d->d_lock);\n+\t\tif (!list_empty(&dispose) || need_wait)\n+\t\t\tprogress = true;\n+\t\tshrink_dentry_list(&dispose);\n+\t\tif (need_wait)\n \t\t\twait_for_completion(&wait.completion);\n \t}\n+\tif (progress) {\n+\t\tlist_splice_init(&pending, &todo);\n+\t\tgoto again;\n+\t}\n+\twhile ((d = list_first_entry(&pending, struct dentry, d_lru)) != NULL) {\n+\t\tneed_wait = false;\n+\t\tspin_lock(&d->d_lock);\n+\t\tif (lockref_is_dead(&d->d_lockref)) {\n+\t\t\tneed_wait = d_add_waiter(d, &wait);\n+\t\t\td_shrink_del(d);\n+\t\t} else if (d_count(d) == 0)\n+\t\t\tlist_move(&d->d_lru, &dispose);\n+\t\telse {\n+\t\t\td_shrink_del(d);\n+\n+\t\t\t/*\n+\t\t\t * On unmount, complain about the leaves, except\n+\t\t\t * for the parent if its refcount is 1\n+\t\t\t */\n+\t\t\tif (for_umount && hlist_empty(&d->d_children) &&\n+\t\t\t    (d != parent || d_count(d) != 1)) {\n+\t\t\t\tWARN(1, \"BUG: Dentry %p{i=%llx,n=%pd} \"\n+\t\t\t\t     \" still in use (%d) [unmount of %s %s]\\n\",\n+\t\t\t\t     d,\n+\t\t\t\t     d->d_inode ?\n+\t\t\t\t     d->d_inode->i_ino : (u64)0,\n+\t\t\t\t     d,\n+\t\t\t\t     d->d_lockref.count,\n+\t\t\t\t     d->d_sb->s_type->name,\n+\t\t\t\t     d->d_sb->s_id);\n+\t\t\t}\n+\t\t}\n+\t\tspin_unlock(&d->d_lock);\n+\t\tif (need_wait)\n+\t\t\twait_for_completion(&wait.completion);\n+\t\telse\n+\t\t\tdentry_free(d);\n+\t}\n+\tshrink_dentry_list(&dispose);\n }\n \n void shrink_dcache_parent(struct dentry *parent)\n@@ -1771,32 +1775,9 @@ void shrink_dcache_parent(struct dentry *parent)\n }\n EXPORT_SYMBOL(shrink_dcache_parent);\n \n-static enum d_walk_ret umount_check(void *_data, struct dentry *dentry)\n-{\n-\t/* it has busy descendents; complain about those instead */\n-\tif (!hlist_empty(&dentry->d_children))\n-\t\treturn D_WALK_CONTINUE;\n-\n-\t/* root with refcount 1 is fine */\n-\tif (dentry == _data && dentry->d_lockref.count == 1)\n-\t\treturn D_WALK_CONTINUE;\n-\n-\tWARN(1, \"BUG: Dentry %p{i=%llx,n=%pd} \"\n-\t\t\t\" still in use (%d) [unmount of %s %s]\\n\",\n-\t\t       dentry,\n-\t\t       dentry->d_inode ?\n-\t\t       dentry->d_inode->i_ino : (u64)0,\n-\t\t       dentry,\n-\t\t       dentry->d_lockref.count,\n-\t\t       dentry->d_sb->s_type->name,\n-\t\t       dentry->d_sb->s_id);\n-\treturn D_WALK_CONTINUE;\n-}\n-\n static void do_one_tree(struct dentry *dentry)\n {\n \tshrink_dcache_tree(dentry, true);\n-\td_walk(dentry, dentry, umount_check);\n \tspin_lock(&dentry->d_lock);\n \t__d_drop(dentry);\n \t/* A busy root survives the dput() below so don't leave it on ->s_roots. */"
+    }
+  ]
+}
