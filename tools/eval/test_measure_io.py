@@ -564,10 +564,11 @@ class MeasurementIOAssertions:
             self.assertEqual(paired[0]['cost_ratio_median'],1.25)
             triple=applications.checkpoint(root,[dict(pair=0,mode='nginx.requests',
                 unit='requests/s',stock=100,native=80,aot=40,cost_ratio=2,
-                aot_over_stock=.4,native_over_stock=.8,aot_over_native=.5)])
+                aot_over_stock=.4,native_over_stock=.8,aot_over_native=.5,stock_http_errors=1)])
             self.assertEqual(triple[0]['aot_over_stock_median'],.4)
             self.assertEqual(triple[0]['native_over_stock_median'],.8)
             self.assertEqual(triple[0]['aot_over_native_median'],.5)
+            self.assertEqual(triple[0]['request_error_pairs'],1)
             stock_launch=applications.observed_launch('echo workload',describe_system=True)
             subprocess.run(['bash','-n'],input=stock_launch,text=True,check=True)
             self.assertLess(stock_launch.index('/output/system'),stock_launch.index('CASE_APPLICATIONS_START'))
