@@ -285,3 +285,20 @@ runtime check was inserted. retry-site-config.json names four original/r2
 pairs. Its exact replay CLI passed the existing dry-run, with the same
 6 GiB, four CPUs/load workers and 60 CPU-second budget. No new normal or
 site result is inferred from compilation.
+
+1503/trial1795556678252003654 completed the eight-input replay. Filemap is
+normal verified but item 19 rejects it for source_protocol_order (annotated
+confirmation reachable before a reference-acquisition attempt), with 39
+pending items. The other three remain normal rejected; unchanged item 19
+also rejects them. All four originals remain normal verified and accepted.
+site-review-1503/ retains the complete evidence and versions.csv records
+each refusal. No candidate was published or timed.
+
+The existing binding implementation re-emits the backend and accepts
+original_entries to preserve the same original field facts. The experiment
+adapter had passed them only to the first producer, so its final binding
+emission omitted those options. This is the already documented source-scope
+loss class in component-package-keeps-its-compile-time-types.md, not evidence
+that the original field facts cannot work. The next adapter step carries
+the unchanged original entries through that existing binding API; it does
+not mark the candidate as unmodified source or widen the fact set.
