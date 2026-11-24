@@ -89,6 +89,76 @@
       "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-native-tuned-pair2-stock16/staging",
       "--out",
       "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/8"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-leveldb-full-image-unpublished/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/9"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-leveldb-full-policy-candidate/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/10"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-leveldb-full-policy-original/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/11"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-native-policy-repeat3-candidate/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/12"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-q2-kernel-profile-q2-native/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/13"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-real-q2-native-16k-control/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/14"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-closed-tree",
+      "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261114-real-q2-native-smoke-v2/staging",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-staging-retention-20261124/15"
     ]
   ],
   "scope": "closed November14 launch inputs only; lossless retention, no raw deleted"
