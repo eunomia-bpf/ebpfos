@@ -1,0 +1,35 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/update_stream.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--plan",
+    "experiments/usecases/update-stream-20261124/stream.csv",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+    "--produce-stage",
+    "1",
+    "--catalog-entries",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+    "--jobs",
+    "2",
+    "--native-formals",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+    "--native-pointer-fields",
+    "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json",
+    "--reuse-source-units",
+    "--native-unit-library",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-unit-input-control/native-unit-inputs/units.tsv"
+  ],
+  "dry_run_returncode": 0,
+  "baseline_component": "function:__ext4_error",
+  "native_provider_members": 134,
+  "C_frontends": 0,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0
+}
