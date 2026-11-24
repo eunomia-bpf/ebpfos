@@ -24,10 +24,10 @@ def main():
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     spec=json.loads((HERE/'sources.json').read_text())[args.policy]
-    files=[*spec['headers'],*spec['units']]
+    files=[*spec['headers'],*spec.get('projection_only',{}),*spec['units']]
     record=dict(policy=args.policy,patch=str(HERE/spec['patch']),files=files,
         units=spec['units'],lower_only=True,layout_install=False,publication=False,
-        image_build=False,guest=False)
+        image_build=False,guest=False,projection_only=spec.get('projection_only',{}))
     if args.dry_run:
         print(json.dumps(record));return
     from runtime.link.source_projection import project_files

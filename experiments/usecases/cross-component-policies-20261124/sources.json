@@ -37,6 +37,12 @@
   "W3": {
     "patch": "tenant-placement.patch",
     "headers": [],
+    "projection_only": {
+      "mm/migrate.c": {
+        "functions": ["alloc_migration_target"],
+        "reason": "CONFIG_MIGRATION absent and restored build/mm/.migrate.o.cmd unavailable; source projection only"
+      }
+    },
     "units": {
       "mm/page_alloc.c": [
         "__alloc_frozen_pages_noprof",

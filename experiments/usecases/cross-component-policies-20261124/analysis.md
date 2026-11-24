@@ -104,6 +104,21 @@ filled or shared sheaves still need an ownership and transition protocol.
 The source manifest includes the no-lock and sheaf/refill containing roots
 so their emission status is explicit in the next producer run.
 
+The migration target source now also passes node 1 through the existing
+alloc_migration_target callback, including its hugetlb and ordinary-folio
+allocation paths. It keeps the original nodemask, GFP adjustments, order,
+fallback and folio transfer protocols. An existing nodemask can still
+exclude node 1; this remains a preference input rather than a placement
+guarantee. Other private get_new_folio callbacks are not replaced by changing
+this common callback, and worker execution scope is not object ownership.
+
+CONFIG_MIGRATION is absent and the restored build has no mm/.migrate.o.cmd.
+The manifest therefore lists this file explicitly under projection_only,
+with its uncompiled function and missing input reason. The existing adapter
+projects that source alongside the others and records it separately from
+the units it lowers. No migration recipe, configuration or image is created,
+and successful allocator lowering does not count this callback as compiled.
+
 Those hunks express a preferred node, not strict placement of every kernel
 object: existing fallback, emergency reserves, cached/bulk slab paths,
 asynchronous allocation, reclamation, migration, shared objects and pinned

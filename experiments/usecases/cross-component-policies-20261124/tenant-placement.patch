@@ -86,3 +86,17 @@ diff --git a/mm/slub.c b/mm/slub.c
  
  	if (i < size) {
  		/*
+diff --git a/mm/migrate.c b/mm/migrate.c
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2195,9 +2195,7 @@
+ 
+ 	mtc = (struct migration_target_control *)private;
+ 	gfp_mask = mtc->gfp_mask;
+-	nid = mtc->nid;
+-	if (nid == NUMA_NO_NODE)
+-		nid = folio_nid(src);
++	nid = 1;
+ 
+ 	if (folio_test_hugetlb(src)) {
+ 		struct hstate *h = folio_hstate(src);

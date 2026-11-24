@@ -37,3 +37,4 @@ W3,slab-cache,mm/slub.c,alloc_from_pcs,slub_percpu_sheaves,carry node preference
 W3,reclaim,mm/vmscan.c,shrink_node,scan_control and mem_cgroup,select by owner when reclaim runs in another task,not_prepared
 W3,background-reclaim,mm/vmscan.c,balance_pgdat,pglist_data and mem_cgroup,preserve tenant attribution outside the allocating cgroup,not_prepared
 W3,migration,mm/migrate.c,migrate_pages,folio and migration callbacks,account for pinned and shared objects and retain owner through callbacks,not_prepared
+W3,migration-target,mm/migrate.c,alloc_migration_target,source folio and migration_target_control,prefer node 1 while preserving nodemask/GFP and existing callback transfer protocol,projection_only_no_recipe
