@@ -57,5 +57,6 @@
   "CC": 0,
   "LD": 0,
   "AR": 0,
-  "result": "queued; no new verdict"
+  "result": "completed return0; two selected proof attempts remain load_infrastructure with SIGKILL and no syscall verdict",
+  "returncode": 0
 }

@@ -63,6 +63,12 @@ Incomplete loads remain a separate population from stock verifier refusals.
 | Normal-verifier counts and classes | ext4 Native45/130/661/6; AOT46/131/660/5; virtio Native21/78/0/2 and AOT21/78/0/2 verified/rejected/incomplete/infrastructure |
 | Verified-tier replacement and rollback | Native virtio1338 passed:21 verified/80 trusted confirmed in kernel,96 entries/6 tables published and restored, errors0/0; ext4 pending |
 
+Native unknown-only virtio1333 completes with two load-infrastructure
+results again: child SIGKILL, no normal syscall verdict, exact kill source
+absent and no retained kernel OOM. Virtio-native-retry-1333/ preserves the
+two-entry replay separately. The full Native101-entry population remains
+21 verified/78 rejected/2 open; no further identical replay is scheduled.
+
 Virtio-aot-first/ retains1315's actual101-entry result and both stopped
 attempts: virtnet_destroy_page_pools and virtnet_get_strings. As in Native,
 their child status is SIGKILL with no syscall outcome or exact kill-source
