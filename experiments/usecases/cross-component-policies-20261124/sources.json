@@ -17,7 +17,9 @@
         "blk_mq_rq_ctx_init",
         "blk_mq_submit_bio",
         "blk_mq_bio_to_request",
-        "blk_rq_prep_clone"
+        "blk_rq_prep_clone",
+        "blk_update_request",
+        "blk_steal_bios"
       ],
       "block/blk-merge.c": [
         "attempt_merge",

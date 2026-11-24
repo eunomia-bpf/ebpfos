@@ -1,27 +1,32 @@
 diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
 --- a/include/linux/blk_types.h
 +++ b/include/linux/blk_types.h
-@@ -216,4 +216,6 @@ struct bio {
+@@ -215,6 +215,8 @@
+ 						 */
  	unsigned short		bi_flags;	/* BIO_* below */
  	unsigned short		bi_ioprio;
 +	u64			bi_request_deadline_ns;
 +	u64			bi_request_id;
  	enum rw_hint		bi_write_hint;
  	u8			bi_write_stream;
+ 	blk_status_t		bi_status;
 diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
 --- a/include/linux/blk-mq.h
 +++ b/include/linux/blk-mq.h
-@@ -126,4 +126,6 @@ struct request {
+@@ -121,6 +121,8 @@
+ 
  	struct bio *bio;
  	struct bio *biotail;
 +	u64 request_deadline_ns;
 +	u64 request_id;
  
  	union {
-@@ -218,4 +220,14 @@ struct request {
+ 		struct list_head queuelist;
+@@ -217,6 +219,27 @@
+ 	rq_end_io_fn *end_io;
  	void *end_io_data;
  };
- 
++
 +static inline void blk_rq_inherit_request_deadline(struct request *rq,
 +		u64 deadline_ns, u64 request_id)
 +{
@@ -32,90 +37,159 @@ diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
 +	}
 +}
 +
++static inline void blk_rq_recompute_request_deadline(struct request *rq)
++{
++	struct bio *bio;
++
++	rq->request_deadline_ns = 0;
++	rq->request_id = 0;
++	for (bio = rq->bio; bio; bio = bio->bi_next)
++		blk_rq_inherit_request_deadline(rq, bio->bi_request_deadline_ns,
++				bio->bi_request_id);
++}
+ 
  /*
+  * Returns a mask with all bits starting at req->phys_gap_bit set to 1.
 diff --git a/block/bio.c b/block/bio.c
 --- a/block/bio.c
 +++ b/block/bio.c
-@@ -223,4 +223,6 @@ void bio_init(struct bio *bio, struct block_device *bdev, struct bio_vec *table,
+@@ -222,6 +222,8 @@
+ 	bio->bi_opf = opf;
  	bio->bi_flags = 0;
  	bio->bi_ioprio = 0;
 +	bio->bi_request_deadline_ns = 0;
 +	bio->bi_request_id = 0;
  	bio->bi_write_hint = 0;
  	bio->bi_write_stream = 0;
-@@ -280,3 +282,5 @@ void bio_reset(struct bio *bio, struct block_device *bdev, blk_opf_t opf)
+ 	bio->bi_status = 0;
+@@ -277,6 +279,8 @@
+ 
+ 	bio_uninit(bio);
  	memset(bio, 0, BIO_RESET_BYTES);
 +	bio->bi_request_deadline_ns = 0;
 +	bio->bi_request_id = 0;
  	atomic_set(&bio->__bi_remaining, 1);
  	bio->bi_io_vec = bv;
-@@ -305,3 +309,5 @@ void bio_reuse(struct bio *bio, blk_opf_t opf)
+ 	bio->bi_bdev = bdev;
+@@ -306,12 +310,16 @@
+ 	unsigned short vcnt = bio->bi_vcnt, i;
+ 	bio_end_io_t *end_io = bio->bi_end_io;
  	void *private = bio->bi_private;
 +	u64 deadline_ns = bio->bi_request_deadline_ns;
 +	u64 request_id = bio->bi_request_id;
  
  	WARN_ON_ONCE(bio_flagged(bio, BIO_CLONED));
-@@ -311,3 +317,5 @@ void bio_reuse(struct bio *bio, blk_opf_t opf)
+ 	WARN_ON_ONCE(bio_integrity(bio));
+ 	WARN_ON_ONCE(bio_has_crypt_ctx(bio));
+ 
  	bio_reset(bio, bio->bi_bdev, opf);
 +	bio->bi_request_deadline_ns = deadline_ns;
 +	bio->bi_request_id = request_id;
  	for (i = 0; i < vcnt; i++)
  		bio->bi_iter.bi_size += bio->bi_io_vec[i].bv_len;
-@@ -849,4 +857,6 @@ static int __bio_clone(struct bio *bio, struct bio *bio_src, gfp_t gfp)
+ 	bio->bi_vcnt = vcnt;
+@@ -849,6 +857,8 @@
  {
  	bio_set_flag(bio, BIO_CLONED);
  	bio->bi_ioprio = bio_src->bi_ioprio;
 +	bio->bi_request_deadline_ns = bio_src->bi_request_deadline_ns;
 +	bio->bi_request_id = bio_src->bi_request_id;
  	bio->bi_write_hint = bio_src->bi_write_hint;
+ 	bio->bi_write_stream = bio_src->bi_write_stream;
+ 	bio->bi_iter = bio_src->bi_iter;
 diff --git a/block/blk-mq.c b/block/blk-mq.c
 --- a/block/blk-mq.c
 +++ b/block/blk-mq.c
-@@ -375,3 +375,5 @@ void blk_rq_init(struct request_queue *q, struct request *rq)
+@@ -373,6 +373,8 @@
+ void blk_rq_init(struct request_queue *q, struct request *rq)
+ {
  	memset(rq, 0, sizeof(*rq));
 +	rq->request_deadline_ns = 0;
 +	rq->request_id = 0;
  
  	INIT_LIST_HEAD(&rq->queuelist);
-@@ -433,4 +435,6 @@ static struct request *blk_mq_rq_ctx_init(struct blk_mq_alloc_data *data,
+ 	rq->q = q;
+@@ -432,6 +434,8 @@
+ 		rq->internal_tag = BLK_MQ_NO_TAG;
  	}
  	rq->timeout = 0;
 +	rq->request_deadline_ns = 0;
 +	rq->request_id = 0;
  
  	rq->part = NULL;
-@@ -2693,4 +2695,6 @@ static void blk_mq_bio_to_request(struct request *rq, struct bio *bio,
+ 	rq->io_start_time_ns = 0;
+@@ -960,8 +964,10 @@
+ 
+ 	trace_block_rq_complete(req, error, nr_bytes);
+ 
+-	if (!req->bio)
++	if (!req->bio) {
++		blk_rq_recompute_request_deadline(req);
+ 		return false;
++	}
+ 
+ 	if (blk_integrity_rq(req) && req_op(req) == REQ_OP_READ &&
+ 	    error == BLK_STS_OK)
+@@ -1022,6 +1028,9 @@
+ 		if (!nr_bytes)
+ 			break;
+ 	}
++
++	/* Completed bios may already be freed by bio_endio(). */
++	blk_rq_recompute_request_deadline(req);
+ 
+ 	/*
+ 	 * completely done
+@@ -2691,6 +2700,8 @@
+ 		rq->cmd_flags |= REQ_FAILFAST_MASK;
+ 
  	rq->bio = rq->biotail = bio;
 +	rq->request_deadline_ns = bio->bi_request_deadline_ns;
 +	rq->request_id = bio->bi_request_id;
  	rq->__sector = bio->bi_iter.bi_sector;
  	rq->__data_len = bio->bi_iter.bi_size;
  	rq->phys_gap_bit = bio->bi_bvec_gap_bit;
-@@ -3401,4 +3405,6 @@ int blk_rq_prep_clone(struct request *rq, struct request *rq_src,
+@@ -3400,6 +3411,8 @@
  	/* Copy attributes of the original request to the clone request. */
  	rq->__sector = blk_rq_pos(rq_src);
  	rq->__data_len = blk_rq_bytes(rq_src);
 +	rq->request_deadline_ns = rq_src->request_deadline_ns;
 +	rq->request_id = rq_src->request_id;
  	if (rq_src->rq_flags & RQF_SPECIAL_PAYLOAD) {
+ 		rq->rq_flags |= RQF_SPECIAL_PAYLOAD;
+ 		rq->special_vec = rq_src->special_vec;
+@@ -3458,6 +3471,7 @@
+ 	}
+ 
+ 	rq->__data_len = 0;
++	blk_rq_recompute_request_deadline(rq);
+ }
+ EXPORT_SYMBOL_GPL(blk_steal_bios);
+ 
 diff --git a/block/blk-merge.c b/block/blk-merge.c
 --- a/block/blk-merge.c
 +++ b/block/blk-merge.c
-@@ -834,4 +834,6 @@ static struct request *attempt_merge(struct request_queue *q,
+@@ -833,6 +833,8 @@
+ 	 */
  	if (next->start_time_ns < req->start_time_ns)
  		req->start_time_ns = next->start_time_ns;
 +	blk_rq_inherit_request_deadline(req, next->request_deadline_ns,
 +			next->request_id);
  
  	req->phys_gap_bit = bio_seg_gap(req->q, req->biotail, next->bio,
-@@ -967,4 +969,6 @@ enum bio_merge_status bio_attempt_back_merge(struct request *req,
+ 					min_not_zero(next->phys_gap_bit,
+@@ -965,6 +967,8 @@
+ 	req->biotail->bi_next = bio;
+ 	req->biotail = bio;
  	req->__data_len += bio->bi_iter.bi_size;
 +	blk_rq_inherit_request_deadline(req, bio->bi_request_deadline_ns,
 +			bio->bi_request_id);
  
  	bio_crypt_free_ctx(bio);
  
-@@ -1005,4 +1009,6 @@ static enum bio_merge_status bio_attempt_front_merge(struct request *req,
+@@ -1003,6 +1007,8 @@
+ 
+ 	req->__sector = bio->bi_iter.bi_sector;
  	req->__data_len += bio->bi_iter.bi_size;
 +	blk_rq_inherit_request_deadline(req, bio->bi_request_deadline_ns,
 +			bio->bi_request_id);

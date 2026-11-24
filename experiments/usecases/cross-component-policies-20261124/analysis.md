@@ -49,13 +49,28 @@ linked bios; the aggregate names the most urgent constituent, not every
 constituent. Existing merge decisions, IO priorities, accounting and ownership
 transfers are unchanged.
 
+Completion and transfer now use one common aggregate recomputation helper.
+After blk_update_request advances the request's bio chain and performs its
+existing endio calls, only the remaining req->bio chain is walked. The helper
+never follows a pointer retained to a completed bio, which endio may have
+freed. A partially completed bio keeps its original marker; an empty chain
+clears both aggregate fields. Existing flush-sequence withholding of bio
+completion is retained. This source step does not establish the separate
+flush request's marker propagation or the full callback lifetime protocol.
+
+blk_steal_bios keeps each transferred bio's marker unchanged and clears the
+now-empty request aggregate through the same helper. It does not substitute
+the current resubmitting worker's identity. Recomputing scans the remaining
+chain once per completion call; its cost has not been measured. No new lock,
+callback, refcount, runtime safety check or admission exception is installed.
+
 The block source patch adds no independent registry, callback or reference
 count. Its new fields are component source input for the existing added-field
 layout mechanism, not an in-place expansion of frozen runtime objects. Side
 storage first-use/free ownership and all source users still need preparation
 before compilation/publication. The explicit lease-to-bio origin adapter,
-socket/scheduler/cache/writeback propagation, dispatch policy and completion
-boundary are outstanding. The marker alone changes no IO ordering and does
+socket/scheduler/cache/writeback propagation, dispatch policy and complete
+completion/flush ownership are outstanding. The marker alone changes no IO ordering and does
 not implement the full end-to-end deadline policy. No deadline is inferred
 from a TCP packet, PID or an unrelated scheduler timestamp.
 
