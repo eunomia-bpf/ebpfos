@@ -1,0 +1,12 @@
+{
+  "code_commits":["d084f42276","f416ef32bd"],
+  "input_commit":"da6b68c51e",
+  "controls":{"job":1253,"trial":"1795493963254779084","passed":142,"returncode":0,"CC":0,"LD":0,"AR":0,"raw":"results/loader-obligations/escaped-holder-controls-02"},
+  "plan":{"job":1252,"trial":"1795493962527407226","returncode":0,"programs":842,"sites":284,"unmapped_sites":0,"bytes_jited":24425202,"bytes_memlock":14872576,"CC":0,"LD":0,"AR":0,"raw":"results/loader-obligations/retention-plan-2494-committed.json"},
+  "earlier_controls":{"job":1250,"trial":"1795493816967743861","passed":142,"returncode":0,"CC":0,"LD":0,"AR":0},
+  "earlier_plan":{"job":1251,"trial":"1795493927758306620","returncode":0,"note":"Same derived inventory before its data commit;1252 is the published repeat on committed inputs. Raw1251 retained.","CC":0,"LD":0,"AR":0},
+  "native_command_dry_run":{"returncode":0,"generated_shell_syntax":0,"retention_flag_forwarded":true,"CC":0,"LD":0,"AR":0,"record":"native-dry-run.json"},
+  "controller_dry_run":{"returncode":0,"entry_segments":11,"policy_updates":10,"retention_enabled":true,"guest_syscalls":false,"CC":0,"LD":0,"AR":0},
+  "guest_runs":0,"producer_runs":0,"image_builds":0,
+  "boundary":"Host preparation and historical memory fields only. Child holder BPF acquisition, retained-memory increment and post-rollback callback regression require phobos guest execution. All692 final IR inputs remain absent."
+}

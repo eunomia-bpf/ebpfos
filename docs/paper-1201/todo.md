@@ -6,6 +6,7 @@
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。
     VERIFY11-24 03:40任务结果：callback-release-20261124/analysis.md已解释2472具体链：object792/ext4_alloc_inode把私有ext4_end_io_rsv_work写入inode.work.func；冻结release仅显式graph引用+RCU/Tasks RCU，原始回调指针不加引用，inode可在释放后再次queue。不能以2494/2498不复现视为修复。1249宿主机扫描842/842运行时ELF无解析错误，CSV保留284条已审地址存储/交付记录、187个函数名（含两个非执行identity用途），其中186表字段/36表；逐类列出保留现有code owner至停止生产、排空/取消、销毁槽位的条件。本地Git归档2442成员中IR为0；README明确IR留在离线phobos，692个最终IR的逐路径缺口已列missing-ir.csv，未冒称完成全量IR逃逸清单。CC/LD/AR0/0/0，未跑guest/producer，未改释放机制/镜像/论文；只待这些实际输入或新任务。
+    VERIFY04:05决定已实现为实验侧opt-in holder并交接USECASE（callback-release-20261124/holder/handoff.md）：首个detach前fork独立program-FD owner，控制器/loader回滚退出后仍保留该版本；无真实对象销毁证明则不提前释放。IR census不全时保留整个842-program候选，已按2494实际object/program_id把284已知站点全部对应到graphs；历史bytes_jited24,425,202B、program memlock14,872,576B分别列出，不冒充完整物理开销。独立item14新增逐站点held-FD覆盖与escaped-addresses.csv，未知census/错误或死holder/晚取得引用/物理退休仍open。1253主机控制142/142，1252计划生成rc0，完整Native CLI dry-run/生成shell语法通过；CC/LD/AR0/0/0，内核/加载器/镜像/论文未改。测试交接为保持原11段/10切换，在原owners结束后保留inode并真实queue/执行私有rsv work，计划≥10 Native boots合计≥100次符合条件事件、released-text dispatch0及逐版本内存；phobos离线，未声称新guest成功，全量692 IR仍待实际输入。
 2. 第 15 项：VERIFY 在真实的上游 ext4、virtio-net 包上跑加载器的组合与加载卸载检查，包已经存在。第 19 项按现有数字和写明的未定原因收尾，读取工具不再打磨。
 3. 之后才是各 case study 的决定性数字。
 
@@ -55,6 +56,8 @@
 14. 加载器里的组合与加载卸载检查，做成独立的检查步骤，只报告：
     - 组合五条：依赖闭包、共享效果、共享不变量、布局、层级；
     - 加载卸载五条：只在操作边界切换、卸载前排空、提供者在依赖者之后卸载、逆操作和回滚状态、入口始终可运行。
+
+    04:05决定续：standalone retirement已新增stored_address_sites及逐图held_program_refs覆盖，直接读已审CSV/实际object→provider对应，输出escaped-addresses.csv；验证版本、program_id、fdinfo、holder存活与取得时序。持有引用仅延后物理释放，未知完整census及仍可达却拟物理退休的provider继续open。1253主机142/142；实验侧holder与Native复现/内存计划已交接callback-release-20261124/holder/handoff.md，未接pipeline，无guest执行声明。
 
     退休/排空义务11-24补充：2472已有释放后work回调跳入int3的执行反例；entry_release_work→entry_all_quiescent→entry_free及operations/view→bpf_entry_code_put的引用与宽限期已逐项核对，原始对象字段地址不持有program引用。具体链、stored-callback-sites.csv和13类退休条件见experiments/obligations/loader-side/callback-release-20261124/analysis.md；全量IR及2472同boot最后释放journal仍缺，不把284条静态ELF/producer记录当动态引用全枚举。1249 rc0/CCLDAR0，report-only，无pipeline或内核更改。
 

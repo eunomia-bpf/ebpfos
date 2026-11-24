@@ -1,0 +1,143 @@
+case,result,detail
+complete-small-package,pass,10 conditional discharged rows
+escaped-site-held-graph,pass,actual program FD identity covers constructor graph
+escaped-dead-holder,pass,missing premise remains open
+escaped-wrong-program,pass,missing premise remains open
+escaped-late-reference,pass,missing premise remains open
+escaped-wrong-version,pass,missing premise remains open
+escaped-incomplete-census,pass,missing premise remains open
+escaped-unmapped-copy,pass,missing premise remains open
+escaped-physical-retirement,pass,missing premise remains open
+holder-version-id-and-memory,pass,distinct program IDs counted once; other loader excluded
+stale-commit,pass,binding snapshot is absent or differs from commit snapshot
+stale-package,pass,package link snapshot differs from current binding snapshot
+missing-callee,pass,entry: unresolved entry helper in target scope
+wrong-type-version,pass,entry: unresolved type state:v1 in target scope
+wrong-scope,pass,entry: unresolved entry helper in target scope; entry: unresolved type state:v1 in target scope; base: transitive provider absent or outside target scope
+unknown-unit-closure,pass,entry: dependency list unavailable
+missing-transitive-provider,pass,absent: transitive provider absent or outside target scope; absent: transitive dependency edges unavailable
+unknown-transitive-edges,pass,base: transitive dependency edges unavailable
+ambiguous-provider,pass,ambiguous duplicate provider ID
+missing-peer,pass,source comparisons do not cover every co-running predecessor; entry: source pairs do not identify every co-running predecessor
+unlabelled-source-pair,pass,entry: source pairs do not identify every co-running predecessor
+changed-effects,pass,changed graph
+missing-authority,pass,count: no image field-write authority; count: old invariant preservation unresolved
+unknown-alias,pass,unclassified or unsupported field write
+unknown-layout,pass,state: layout changed or unknown; forward/inverse migration correctness unproved
+missing-policy,pass,target scope verified policy unavailable
+quiescence-only,pass,quiescent operation-boundary publication state unavailable
+queued-reresolve,pass,work: captured decision not retained; work: decision provider not runnable; work: work provider references differ from captured decision
+queued-no-lease,pass,op: captured decision not retained; work: captured decision not retained
+suspended-old-frame,pass,threads/thread: old provider still referenced; active/op: old provider still referenced; queued/work: old provider still referenced; bindings/None: old provider still referenced; bindings/None: old provider still referenced; rules/rule: old provider still referenced; journals/inverse: old provider still referenced; decisions/d1: old provider still referenced
+incomplete-callbacks,pass,complete callbacks inventory unavailable
+provider-before-dependent,pass,base: provider would precede dependent new
+live-dependent,pass,base: provider would precede dependent new
+inverse-too-late,pass,inverse journal saved before publication unavailable
+wrong-inverse,pass,saved inverse is not exact forward-patch inverse
+old-provider-gone,pass,entry: forward/inverse provider not resident and runnable
+inverse-request-not-ready,pass,prepared pending inverse request unavailable
+inverse-provider-retiring,pass,entry: inverse provider scheduled for retirement
+foreign-journal-unknown,pass,foreign journal patch inventory unavailable
+foreign-journal-overlap,pass,foreign inverse journal overlaps this patch
+entry-hole,pass,"('left', 'helper'): no runnable provider current; ('left', 'helper'): no runnable provider after operation"
+duplicate-binding,pass,ambiguous duplicate current binding
+wrong-entry-provider,pass,"('left', 'entry'): binding provider does not supply this entry after operation"
+new-component-image-contract,pass,"declared image contract supplies the reference, independently of predecessors"
+new-component-missing-image-contract,pass,missing or foreign-scope image declaration stays open
+new-component-incomplete-contract-inventory,pass,known reference does not complete an unknown image contract inventory
+new-component-missing-peer-comparison,pass,image declaration does not replace an actual co-running source comparison
+new-component-image-invariant-values,pass,image contract must accept every shared write even with zero predecessors
+finite-contract-and-old-acceptance,pass,"every proposed value, not just authorized field"
+layout-and-named-migration,pass,full layout equality; inverse name leaves changed layout open
+dependent-first-order,pass,order discharges independently of live-reference retirement
+per-entry-verdict-without-trusted-skip,pass,all entries required; trusted skipped record stays open
+producer-map-report-only-cli,pass,"10 open rows, exit 0, no source reader required"
+producer-map-with-unit-description,pass,existing map and unit metadata consumed in place
+description-cannot-drop-producer-entry,pass,mismatched entry inventory stays open
+unavailable-state-report-only,pass,unreadable input reports ten open rows and exits zero
+binding-cli-existing-differential-source-path,pass,"real reader/comparator diagnostics retained, no compilation"
+new-component-differential-image-contract-cli,pass,"real source reference comes from image state, with an empty replaced-version list"
+retained-verdict-independent-of-snapshot,pass,retained receipt correspondence and independent premises
+retained-producer-map-capture,pass,consumed producer map reused without remote files
+retained-baseline-cannot-prove-candidate,pass,retained receipt correspondence and independent premises
+retained-empty-selection,pass,retained receipt correspondence and independent premises
+retained-missing-receipt,pass,retained receipt correspondence and independent premises
+retained-failed-restoration,pass,retained receipt correspondence and independent premises
+retained-entry-count-mismatch,pass,retained receipt correspondence and independent premises
+retained-rejection-unknown-scope,pass,retained receipt correspondence and independent premises
+retained-rejection-verified-scope,pass,retained receipt correspondence and independent premises
+retained-batch-report-only-cli,pass,negative verdict exits zero; ten rows and parts retained
+site-note-printed-instruction,pass,startup has no PC; event keeps actual printed PC and source comment
+site-note-deduplicated-coverage,pass,missing repeated A note supplies no negative site evidence
+site-replay-absent-package,pass,exact missing input reported; no build or guest
+site-distinct-loader-basenames,pass,data names distinguish variants; retained object paths stay unchanged
+operation-retained-version-and-work,pass,one actually paired operation/work crosses a complete transition; control time is separate from pause and callback decisions
+operation-mixed-version,pass,inner version change within the same task/object operation is counted
+operation-other-scope-execution,pass,both observed entry sites count outside the selected scope
+operation-empty-loss-and-unfinished,pass,missing samples and partial/lost captures remain open instead of zero-mixture success
+operation-work-address-generations,pass,reused work address retains separate queue/execution generations
+operation-scoped-timer-completion,pass,actual scoped expiry crosses the transition; cancelled generation and absence of an outer-pair owner remain distinct
+operation-task-identity-mismatch,pass,a reused pid with a different task identity cannot close an operation
+operation-window-excludes-staging,pass,staging traffic remains raw but is excluded from the declared measured operation window
+operation-trace-task-clock-parser,pass,integer trace clock and explicit task record preserve identity without floating clock conversion
+view-publication-definition-selection,pass,only unique exact census acceptance enters the request; trusted/unknown/absent and duplicate names stay separate
+stack-unwritten-read,pass,byte initialization at CFG joins and aliases: uninitialized
+stack-whole-write,pass,byte initialization at CFG joins and aliases: initialized
+stack-partial-write,pass,byte initialization at CFG joins and aliases: uninitialized
+stack-branch-missing-write,pass,byte initialization at CFG joins and aliases: uninitialized
+stack-both-branches-write,pass,byte initialization at CFG joins and aliases: initialized
+stack-alias-write,pass,byte initialization at CFG joins and aliases: initialized
+stack-loop-fixed-point,pass,byte initialization at CFG joins and aliases: initialized
+stack-atomic-read-before-write,pass,byte initialization at CFG joins and aliases: uninitialized
+stack-opaque-output,pass,byte initialization at CFG joins and aliases: open
+stack-explicit-output-contract,pass,only declared unconditional output initializes escaped bytes
+btf-recursive-pointer-field,pass,pointer field is a leaf; crossing bounds is unresolved
+site-cfg-null-guard,pass,fallthrough-only access retains its actual branch predicate
+site-capture-observes-copied-buffers,pass,exact numeric stream retained; input unchanged
+site-original-artifact-reflexivity,pass,same retained body/BTF and normal acceptance; missing artifacts and contradictory refusal stay open
+site-retained-map-arm-selection,pass,image-specific existing maps are selected as data
+site-incomplete-replay-join,pass,"same retained variant joins across guest-local basenames, preserving history; completed or unrelated records remain distinct"
+site-fix-projected-source-alignment,pass,unique complete source statement joins projected coordinates; duplicate statements stay open
+site-retained-reverse-projection-context,pass,exact complete hunks recover both compiled coordinates with earlier reverse shifts; ambiguous/absent context stays unresolved
+site-projected-prefix-note-delta,pass,reached refusal prefix retains changed-line notes and original coordinates; source-zero notes retain an open delta
+site-source-path-namespace,pass,producer source prefix is normalized only to an existing Git path
+site-fix-pair-versus-variant-count,pass,TU variants share one requested pair; unresolved variants remain explicit beside observed witnesses
+site-shifted-empty-debug-correspondence,pass,identical operation/path/guards with shifted or source-zero locations requires source correspondence; it grants no inheritance and invents no changed premise
+site-eliminated-sensitive-operations,pass,effect-free replacement inherits no old alias gaps; retained operations still need correspondence
+site-original-write-inventory-required,pass,missing original inventory cannot establish a new field write
+site-missing-original-evidence,pass,"unresolved possible original correspondence is open, not evidence of a new site"
+site-original-guard-preserved,pass,original-site policy: accepted
+site-deleted-guard,pass,original-site policy: rejected
+site-explicit-boundary-grant,pass,original-site policy: accepted
+site-new-field-access,pass,original-site policy: rejected
+site-changed-value,pass,original-site policy: rejected
+site-unknown-is-open,pass,original-site policy: open
+site-original-event-used-once,pass,original-site policy: rejected
+site-new-uninitialized-read,pass,original-site policy: rejected
+site-new-shared-write,pass,original-site policy: rejected
+site-explicit-write-grant,pass,original-site policy: accepted
+site-original-self-control,pass,original-site policy: accepted
+site-stock-rejection-retained,pass,original-site policy: rejected
+site-control-error-string,pass,original-site policy: rejected
+site-boundary-order-counterexample,pass,original-site policy: rejected
+site-order-alone-leaves-pairing-open,pass,original-site policy: open
+site-truncated-original-is-open,pass,original-site policy: open
+site-deduplicated-original-is-open,pass,original-site policy: open
+site-source-text-is-not-an-emitter,pass,source comments do not create verifier notes
+site-fix-lines-note-delta,pass,actual diff lines select emitted-note removal
+site-partial-fix-log-is-open,pass,partial log cannot establish absence of a note
+site-fixed-line-prefix-observation,pass,reached fixed lines allow a bounded emitted-note observation; unfinished remainder stays separate
+boundary-unique-visited-field-assignment,pass,"BTF parameter/field/literal anchors survive shifted source lines; duplicates, wrong scope and unvisited writes stay unresolved"
+boundary-guarded-return-view,pass,NULL and value-tag guards justify the attempted object view conditionally
+boundary-missing-tag-guard,pass,new view cannot inherit the original tag premise
+boundary-reload-before-attempt,pass,abstract path reaches confirmation before even attempting acquisition
+boundary-inline-expression-witness,pass,source annotation requires observed normalized linfo plus the comparison opcode
+boundary-atomic-result-registers,pass,atomic result registers replace their pre-operation values before guard analysis
+boundary-normalized-native-registers,pass,explicit r12 copy is tracked; extended entry registers remain unknown
+boundary-distinct-return-instances,pass,a guard on one call does not certify another return
+boundary-union-is-not-a-wide-grant,pass,unresolved nested union keeps field authority unresolved
+site-normalized-stream-is-separate,pass,"expanded ABI markers use kernel listing PCs, not submitted PCs"
+site-explicit-loop-index,pass,E state coverage identifies the actual next instruction
+site-normalized-atomic-operands,pass,numeric opcode and printed CAS operands retained
+site-three-digit-listing-and-extended-operands,pass,"PC100 onward, atomic64, signed move and call encodings retain numeric operands"
+site-empty-source-uses-coordinates,pass,empty BTF source text cannot erase line identity

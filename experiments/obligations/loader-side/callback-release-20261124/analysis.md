@@ -208,10 +208,11 @@ later invoke the old slot. If the workload keeps those inodes/mounts alive
 and provides no complete slot-retirement boundary, the correct freeze-time
 condition is to retain those code references for that object lifetime,
 potentially until guest shutdown. A guessed delay or successful pair is
-not a replacement for this condition. No extra reference/pin, unload delay,
-callback substitution, heap scan or runtime instrumentation is implemented
-by this report, and existing measurements are not reinterpreted as if one
-were present.
+not a replacement for this condition. At the03:40 report stage no extra
+reference/pin, unload delay, callback substitution, heap scan or runtime
+instrumentation was implemented, and existing measurements are not
+reinterpreted as if one were present. The04:05 approved holder preparation
+is recorded below.
 
 For RCU, stop further enqueueing and use the corresponding callback barrier;
 synchronize_rcu alone does not promise all call_rcu callbacks have executed.
@@ -228,3 +229,47 @@ the escaped-callback references which these grace periods do not supply.
 This is a missing model premise at the loader boundary, not a refutation
 of a theorem assuming that premise. The full retained-IR site census and
 the same-boot last-release trace remain named missing evidence.
+
+## 04:05 decision: experiment-side version references
+
+The coordinator selected existing program references as the fix under the
+freeze. The segment controller now has an explicit optional
+--retain-stored-addresses mode: acquire all programs owned by this version's
+loader, fork an independent FD holder before bootstrap detach, verify FD
+identity and preserve that child through controller/image-link exit and
+rollback. It retains no attached link or policy. The parent's cleanup still
+runs. There is no time-based release; surviving inode/socket slots keep the
+version alive until their real teardown or the VM stops. This changes
+experiment orchestration only, not the frozen release code.
+
+With full IR unavailable the preparation retains the whole loaded version,
+not a guessed minimal callback set. Historical2494 maps842 actual program
+IDs to all284 known stored-address records with no unmapped containing
+object. holder/retained-programs.csv lists every program and its reported
+memory. JIT bytes sum24,425,202B and program memlock bytes14,872,576B; these
+are separate observed fields, not an exact physical retained-memory
+increment. The new holder also records RSS; map/BTF and allocator/shared
+overhead need actual new guest observations.
+
+The standalone retirement row now lists each stored-address site's graphs
+and whether live version-matching program FDs cover them. It requires FD
+identity and acquisition-before-retirement evidence, and writes
+escaped-addresses.csv. Missing IR keeps the complete census open. Holding
+a reachable provider postpones physical retirement; it does not discharge
+a request to free that provider. No pipeline imports this report.
+
+Host1253/trial1795493963254779084 on da6b68c51e passes142 controls, including
+live/wrong/dead/late/version-mismatched FD evidence, incomplete census,
+unmapped copies, physical-retirement distinction and program-ID memory
+deduplication. Host1252/trial1795493962527407226 prepares the842-program
+historical plan with committed inputs. Full Native command dry-run and
+generated shell syntax pass with no guest/build. CC/LD/AR0/0/0. Preliminary
+1251 used the same derived inventory before its data commit;1252 repeats it
+from the committed input and supplies the published plan. Raw attempts stay.
+
+The full-IR census and actual held-reference regression runs await phobos.
+holder/handoff.md gives the unchanged Native command plus the holder flag,
+the surviving-inode post-final-rollback witness, planned100 qualifying
+executions over at least10 boots, zero dispatches into invalidated text,
+trace-loss/liveness evidence and per-version memory reporting. These are
+test targets; no repaired guest execution or safe drain is claimed yet.

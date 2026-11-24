@@ -1,0 +1,843 @@
+version,program_id,program,bytes_jited,bytes_memlock,map_ids
+ext4/upstream-native-2470,59,shmem_fault,27350,16384,[24]
+ext4/upstream-native-2470,62,filemap_map_pages,20176,16384,[26]
+ext4/upstream-native-2470,64,shmem_fault,27350,16384,[28]
+ext4/upstream-native-2470,66,filemap_map_pages,20176,16384,[29]
+ext4/upstream-native-2470,68,ramfs_mmu_get_unmapped_area,22,4096,[31]
+ext4/upstream-native-2470,70,noop_fsync,16,4096,[32]
+ext4/upstream-native-2470,72,iter_file_splice_write,34813,20480,[33]
+ext4/upstream-native-2470,74,generic_file_write_iter,35048,24576,[34]
+ext4/upstream-native-2470,76,generic_file_read_iter,54747,36864,[35]
+ext4/upstream-native-2470,78,generic_file_mmap_prepare,23264,12288,[36]
+ext4/upstream-native-2470,80,generic_file_llseek,5084,4096,[37]
+ext4/upstream-native-2470,82,filemap_splice_read,38442,24576,[38]
+ext4/upstream-native-2470,84,generic_setlease,30477,20480,[40]
+ext4/upstream-native-2470,86,generic_file_readonly_mmap_prepare,23343,12288,[41]
+ext4/upstream-native-2470,88,generic_file_read_iter,54747,36864,[42]
+ext4/upstream-native-2470,90,generic_file_llseek,5084,4096,[43]
+ext4/upstream-native-2470,92,filemap_splice_read,38442,24576,[44]
+ext4/upstream-native-2470,94,filemap_page_mkwrite,14917,8192,"[46, 47]"
+ext4/upstream-native-2470,96,filemap_map_pages,17665,12288,"[48, 49]"
+ext4/upstream-native-2470,98,filemap_fault,51270,28672,"[50, 51]"
+ext4/upstream-native-2470,100,ext4_xattr_user_set,90,4096,[53]
+ext4/upstream-native-2470,102,ext4_xattr_user_list,43,4096,[54]
+ext4/upstream-native-2470,104,ext4_xattr_user_get,65,4096,[55]
+ext4/upstream-native-2470,106,ext4_xattr_trusted_set,44,4096,[57]
+ext4/upstream-native-2470,108,ext4_xattr_trusted_list,25789,8192,[58]
+ext4/upstream-native-2470,110,ext4_xattr_trusted_get,36,4096,[59]
+ext4/upstream-native-2470,112,ext4_xattr_hurd_set,90,4096,[61]
+ext4/upstream-native-2470,114,ext4_xattr_hurd_list,43,4096,[62]
+ext4/upstream-native-2470,116,ext4_xattr_hurd_get,65,4096,[63]
+ext4/upstream-native-2470,118,ext4_setattr,89389,40960,"[65, 66]"
+ext4/upstream-native-2470,120,ext4_listxattr,23810,8192,"[67, 68]"
+ext4/upstream-native-2470,122,ext4_getattr,1536,4096,"[69, 70]"
+ext4/upstream-native-2470,124,ext4_get_link,18662,8192,"[71, 72]"
+ext4/upstream-native-2470,126,ext4_setattr,89389,40960,"[74, 75]"
+ext4/upstream-native-2470,128,ext4_listxattr,23810,8192,"[76, 77]"
+ext4/upstream-native-2470,130,ext4_getattr,1536,4096,"[78, 79]"
+ext4/upstream-native-2470,132,ext4_write_inode,108073,36864,"[81, 82]"
+ext4/upstream-native-2470,134,ext4_unfreeze,95233,40960,"[83, 84]"
+ext4/upstream-native-2470,136,ext4_sync_fs,87994,24576,"[86, 85]"
+ext4/upstream-native-2470,138,ext4_statfs,13296,4096,"[87, 88]"
+ext4/upstream-native-2470,140,ext4_shutdown,24,4096,"[89, 90]"
+ext4/upstream-native-2470,142,ext4_show_options,5917,8192,"[91, 92]"
+ext4/upstream-native-2470,144,ext4_put_super,222424,94208,"[93, 94]"
+ext4/upstream-native-2470,146,ext4_freeze,164951,73728,"[95, 96]"
+ext4/upstream-native-2470,148,ext4_free_in_core_inode,23210,12288,"[97, 98]"
+ext4/upstream-native-2470,150,ext4_evict_inode,139330,57344,"[99, 100]"
+ext4/upstream-native-2470,152,ext4_drop_inode,263,4096,"[101, 102]"
+ext4/upstream-native-2470,154,ext4_dirty_inode,149,4096,"[103, 104]"
+ext4/upstream-native-2470,156,ext4_destroy_inode,40855,16384,"[105, 106]"
+ext4/upstream-native-2470,158,ext4_alloc_inode,70071,28672,"[107, 108]"
+ext4/upstream-native-2470,160,ext4_sb_release,44,4096,[110]
+ext4/upstream-native-2470,162,ext4_mb_seq_structs_summary_stop,14,4096,[112]
+ext4/upstream-native-2470,164,ext4_mb_seq_structs_summary_start,64,4096,[113]
+ext4/upstream-native-2470,166,ext4_mb_seq_structs_summary_show,7903,12288,[114]
+ext4/upstream-native-2470,168,ext4_mb_seq_structs_summary_next,75,4096,[115]
+ext4/upstream-native-2470,170,ext4_mb_seq_groups_stop,14,4096,"[117, 118]"
+ext4/upstream-native-2470,172,ext4_mb_seq_groups_start,62,4096,"[119, 120]"
+ext4/upstream-native-2470,174,ext4_mb_seq_groups_show,35749,40960,"[121, 122]"
+ext4/upstream-native-2470,176,ext4_mb_seq_groups_next,70,4096,"[123, 124]"
+ext4/upstream-native-2470,178,generic_error_remove_folio,97,4096,"[126, 127]"
+ext4/upstream-native-2470,180,ext4_writepages,137790,73728,"[128, 129]"
+ext4/upstream-native-2470,182,ext4_write_begin,66964,40960,"[130, 131]"
+ext4/upstream-native-2470,184,ext4_release_folio,44328,16384,"[132, 133]"
+ext4/upstream-native-2470,186,ext4_readahead,111389,40960,"[134, 135]"
+ext4/upstream-native-2470,188,ext4_read_folio,110857,40960,"[136, 137]"
+ext4/upstream-native-2470,190,ext4_journalled_write_end,51058,24576,"[138, 139]"
+ext4/upstream-native-2470,192,ext4_journalled_invalidate_folio,4096,4096,"[140, 141]"
+ext4/upstream-native-2470,194,ext4_journalled_dirty_folio,12980,8192,"[142, 143]"
+ext4/upstream-native-2470,196,ext4_iomap_swap_activate,19,4096,"[144, 145]"
+ext4/upstream-native-2470,198,ext4_bmap,19628,8192,"[146, 147]"
+ext4/upstream-native-2470,200,block_is_partially_uptodate,253,4096,"[148, 149]"
+ext4/upstream-native-2470,202,ext4_iomap_xattr_begin,4389,4096,[151]
+ext4/upstream-native-2470,204,ext4_iomap_begin_report,740,4096,[153]
+ext4/upstream-native-2470,206,ext4_iomap_begin,8232,4096,"[155, 156]"
+ext4/upstream-native-2470,208,ext4_kill_sb,179423,65536,[158]
+ext4/upstream-native-2470,210,ext4_init_fs_context,25105,16384,[159]
+ext4/upstream-native-2470,212,filemap_map_pages,17665,12288,"[161, 162]"
+ext4/upstream-native-2470,214,filemap_fault,51270,28672,"[163, 164]"
+ext4/upstream-native-2470,216,ext4_page_mkwrite,35738,24576,"[165, 166]"
+ext4/upstream-native-2470,218,iter_file_splice_write,34813,20480,"[168, 169]"
+ext4/upstream-native-2470,220,iocb_bio_iopoll,4250,4096,"[170, 171]"
+ext4/upstream-native-2470,222,generic_setlease,30477,20480,"[172, 173]"
+ext4/upstream-native-2470,224,ext4_sync_file,150934,53248,"[174, 175]"
+ext4/upstream-native-2470,226,ext4_release_file,14993,8192,"[176, 177]"
+ext4/upstream-native-2470,228,ext4_llseek,26177,8192,"[178, 179]"
+ext4/upstream-native-2470,230,ext4_ioctl,232893,102400,"[180, 181]"
+ext4/upstream-native-2470,232,ext4_file_write_iter,218317,110592,"[182, 183]"
+ext4/upstream-native-2470,234,ext4_file_splice_read,68627,32768,"[184, 185]"
+ext4/upstream-native-2470,236,ext4_file_read_iter,227564,110592,"[186, 187]"
+ext4/upstream-native-2470,238,ext4_file_open,24879,12288,"[188, 189]"
+ext4/upstream-native-2470,240,ext4_file_mmap_prepare,23343,12288,"[190, 191]"
+ext4/upstream-native-2470,242,ext4_fallocate,45159,32768,"[192, 193]"
+ext4/upstream-native-2470,244,ext4_setattr,89389,40960,"[195, 196]"
+ext4/upstream-native-2470,246,ext4_listxattr,23810,8192,"[197, 198]"
+ext4/upstream-native-2470,248,ext4_fileattr_set,43376,16384,"[199, 200]"
+ext4/upstream-native-2470,250,ext4_fileattr_get,349,4096,"[201, 202]"
+ext4/upstream-native-2470,252,ext4_file_getattr,1716,4096,"[203, 204]"
+ext4/upstream-native-2470,254,ext4_fiemap,20190,8192,"[205, 206]"
+ext4/upstream-native-2470,256,ext4_feat_release,14127,8192,[208]
+ext4/upstream-native-2470,258,simple_get_link,21,4096,"[210, 211]"
+ext4/upstream-native-2470,260,ext4_setattr,89389,40960,"[212, 213]"
+ext4/upstream-native-2470,262,ext4_listxattr,23810,8192,"[214, 215]"
+ext4/upstream-native-2470,264,ext4_getattr,1536,4096,"[216, 217]"
+ext4/upstream-native-2470,266,generic_encode_ino32_fh,103,4096,"[219, 220]"
+ext4/upstream-native-2470,268,ext4_nfs_commit_metadata,108519,36864,"[221, 222]"
+ext4/upstream-native-2470,270,ext4_get_parent,34203,20480,"[223, 224]"
+ext4/upstream-native-2470,272,ext4_fh_to_parent,86,4096,"[225, 226]"
+ext4/upstream-native-2470,274,ext4_fh_to_dentry,77,4096,"[227, 228]"
+ext4/upstream-native-2470,276,ext4_setattr,89389,40960,"[230, 231]"
+ext4/upstream-native-2470,278,ext4_listxattr,23810,8192,"[232, 233]"
+ext4/upstream-native-2470,280,ext4_encrypted_symlink_getattr,1563,4096,"[234, 235]"
+ext4/upstream-native-2470,282,ext4_encrypted_get_link,4251,4096,"[236, 237]"
+ext4/upstream-native-2470,284,generic_setlease,30477,20480,"[239, 240]"
+ext4/upstream-native-2470,286,generic_read_dir,21,4096,"[241, 242]"
+ext4/upstream-native-2470,288,ext4_sync_file,150934,53248,"[243, 244]"
+ext4/upstream-native-2470,290,ext4_release_dir,14324,8192,"[245, 246]"
+ext4/upstream-native-2470,292,ext4_readdir,28886,20480,"[247, 248]"
+ext4/upstream-native-2470,294,ext4_ioctl,218316,94208,"[249, 250]"
+ext4/upstream-native-2470,296,ext4_dir_open,25077,16384,"[251, 252]"
+ext4/upstream-native-2470,298,ext4_dir_llseek,26383,8192,"[253, 254]"
+ext4/upstream-native-2470,300,ext4_unlink,474,4096,"[256, 257]"
+ext4/upstream-native-2470,302,ext4_tmpfile,33997,12288,"[258, 259]"
+ext4/upstream-native-2470,304,ext4_symlink,80995,53248,"[260, 261]"
+ext4/upstream-native-2470,306,ext4_setattr,89389,40960,"[262, 263]"
+ext4/upstream-native-2470,308,ext4_rmdir,25509,16384,"[264, 265]"
+ext4/upstream-native-2470,310,ext4_rename2,113023,106496,"[266, 267]"
+ext4/upstream-native-2470,312,ext4_mknod,81026,53248,"[268, 269]"
+ext4/upstream-native-2470,314,ext4_mkdir,76899,53248,"[270, 271]"
+ext4/upstream-native-2470,316,ext4_lookup,21664,20480,"[272, 273]"
+ext4/upstream-native-2470,318,ext4_listxattr,23810,8192,"[274, 275]"
+ext4/upstream-native-2470,320,ext4_link,13101,4096,"[276, 277]"
+ext4/upstream-native-2470,322,ext4_getattr,1536,4096,"[278, 279]"
+ext4/upstream-native-2470,324,ext4_fileattr_set,43376,16384,"[280, 281]"
+ext4/upstream-native-2470,326,ext4_fileattr_get,349,4096,"[282, 283]"
+ext4/upstream-native-2470,328,ext4_fiemap,20190,8192,"[284, 285]"
+ext4/upstream-native-2470,330,ext4_create,76844,53248,"[286, 287]"
+ext4/upstream-native-2470,332,ext4_dio_write_end_io,17198,8192,"[289, 290]"
+ext4/upstream-native-2470,334,generic_error_remove_folio,97,4096,"[292, 293]"
+ext4/upstream-native-2470,336,ext4_writepages,159435,77824,"[294, 295]"
+ext4/upstream-native-2470,338,ext4_release_folio,44328,16384,"[296, 297]"
+ext4/upstream-native-2470,340,ext4_readahead,111389,40960,"[298, 299]"
+ext4/upstream-native-2470,342,ext4_read_folio,110857,40960,"[300, 301]"
+ext4/upstream-native-2470,344,ext4_iomap_swap_activate,19,4096,"[302, 303]"
+ext4/upstream-native-2470,346,ext4_invalidate_folio,44492,12288,"[304, 305]"
+ext4/upstream-native-2470,348,ext4_dirty_folio,13062,8192,"[306, 307]"
+ext4/upstream-native-2470,350,ext4_da_write_end,67852,28672,"[308, 309]"
+ext4/upstream-native-2470,352,ext4_da_write_begin,77322,45056,"[310, 311]"
+ext4/upstream-native-2470,354,ext4_bmap,19628,8192,"[312, 313]"
+ext4/upstream-native-2470,356,block_is_partially_uptodate,253,4096,"[314, 315]"
+ext4/upstream-native-2470,358,ext4_reconfigure,202158,135168,"[317, 318]"
+ext4/upstream-native-2470,360,ext4_parse_param,60598,36864,"[319, 320]"
+ext4/upstream-native-2470,362,ext4_get_tree,448923,307200,"[321, 322]"
+ext4/upstream-native-2470,364,ext4_fc_free,14181,8192,"[323, 324]"
+ext4/upstream-native-2470,366,ext4_attr_store,26848,8192,"[326, 327]"
+ext4/upstream-native-2470,368,ext4_attr_show,22397,12288,"[328, 329]"
+ext4/upstream-native-2470,370,generic_error_remove_folio,97,4096,"[331, 332]"
+ext4/upstream-native-2470,372,ext4_writepages,159435,77824,"[333, 334]"
+ext4/upstream-native-2470,374,ext4_write_end,63756,28672,"[335, 336]"
+ext4/upstream-native-2470,376,ext4_write_begin,66964,40960,"[337, 338]"
+ext4/upstream-native-2470,378,ext4_release_folio,44328,16384,"[339, 340]"
+ext4/upstream-native-2470,380,ext4_readahead,111389,40960,"[341, 342]"
+ext4/upstream-native-2470,382,ext4_read_folio,110857,40960,"[343, 344]"
+ext4/upstream-native-2470,384,ext4_iomap_swap_activate,19,4096,"[345, 346]"
+ext4/upstream-native-2470,386,ext4_invalidate_folio,44492,12288,"[347, 348]"
+ext4/upstream-native-2470,388,ext4_dirty_folio,13062,8192,"[349, 350]"
+ext4/upstream-native-2470,390,ext4_bmap,19628,8192,"[351, 352]"
+ext4/upstream-native-2470,392,block_is_partially_uptodate,253,4096,"[353, 354]"
+ext4/upstream-native-2470,394,ext4_kill_sb,179423,65536,[356]
+ext4/upstream-native-2470,396,ext4_init_fs_context,25105,16384,[357]
+ext4/upstream-native-2470,398,iter_file_splice_write,34813,20480,"[359, 360]"
+ext4/upstream-native-2470,400,iocb_bio_iopoll,4250,4096,"[361, 362]"
+ext4/upstream-native-2470,402,filemap_splice_read,64160,32768,"[363, 364]"
+ext4/upstream-native-2470,404,blkdev_write_iter,74255,36864,"[365, 366]"
+ext4/upstream-native-2470,406,blkdev_uring_cmd,52003,12288,"[368, 367]"
+ext4/upstream-native-2470,408,blkdev_release,24,4096,"[369, 370]"
+ext4/upstream-native-2470,410,blkdev_read_iter,80710,45056,"[371, 372]"
+ext4/upstream-native-2470,412,blkdev_open,22300,8192,"[373, 374]"
+ext4/upstream-native-2470,414,blkdev_mmap_prepare,23433,12288,"[375, 376]"
+ext4/upstream-native-2470,416,blkdev_llseek,13821,8192,"[377, 378]"
+ext4/upstream-native-2470,418,blkdev_ioctl,211545,81920,"[380, 379]"
+ext4/upstream-native-2470,420,blkdev_fsync,70787,20480,"[382, 381]"
+ext4/upstream-native-2470,422,blkdev_fallocate,80426,32768,"[383, 384]"
+ext4/upstream-native-2470,424,filemap_page_mkwrite,14917,8192,"[386, 387]"
+ext4/upstream-native-2470,426,filemap_map_pages,17665,12288,"[388, 389]"
+ext4/upstream-native-2470,428,filemap_fault,51270,28672,"[390, 391]"
+ext4/upstream-native-2470,430,aio_ring_mremap,4922,4096,"[392, 393]"
+ext4/upstream-native-2470,432,xattr_find_entry,384,4096,"[395, 394]"
+ext4/upstream-native-2470,434,write_mmp_block_thawed,91656,32768,[396]
+ext4/upstream-native-2470,436,write_mmp_block,1172,4096,[397]
+ext4/upstream-native-2470,438,write_end_fn,463,4096,"[399, 398]"
+ext4/upstream-native-2470,440,verify_reserved_gdb,244,4096,"[401, 400]"
+ext4/upstream-native-2470,442,update_tind_extent_range,1138,4096,[402]
+ext4/upstream-native-2470,444,update_ind_extent_range,724,4096,[403]
+ext4/upstream-native-2470,446,update_extent_range,342,4096,[404]
+ext4/upstream-native-2470,448,update_dind_extent_range,916,4096,[405]
+ext4/upstream-native-2470,450,update_backups,97513,40960,"[406, 407]"
+ext4/upstream-native-2470,452,swap_inode_data,331,4096,[408]
+ext4/upstream-native-2470,454,swap_inode_boot_loader,87517,40960,"[409, 410]"
+ext4/upstream-native-2470,456,splice_folio_into_pipe,368,4096,[]
+ext4/upstream-native-2470,458,skip_hole,135,4096,[411]
+ext4/upstream-native-2470,460,set_flexbg_block_bitmap,82436,36864,"[412, 413]"
+ext4/upstream-native-2470,462,save_error_info,4917,4096,[414]
+ext4/upstream-native-2470,464,replace_page_cache_folio,31686,16384,[415]
+ext4/upstream-native-2470,466,release_system_zone,14333,8192,[416]
+ext4/upstream-native-2470,468,register_as_ext3,26459,8192,"[418, 417]"
+ext4/upstream-native-2470,470,read_mmp_block,86664,36864,"[419, 420]"
+ext4/upstream-native-2470,472,read_cache_page_gfp,14433,8192,[421]
+ext4/upstream-native-2470,474,read_cache_page,14490,8192,[422]
+ext4/upstream-native-2470,476,read_cache_folio,14442,8192,[423]
+ext4/upstream-native-2470,478,pagecache_init,125,4096,[424]
+ext4/upstream-native-2470,480,num_clusters_in_group,86,4096,[]
+ext4/upstream-native-2470,482,next_uptodate_folio,14454,8192,[425]
+ext4/upstream-native-2470,484,mpage_release_unused_pages,58396,24576,"[426, 427]"
+ext4/upstream-native-2470,486,mpage_process_page_bufs,93506,45056,"[429, 428]"
+ext4/upstream-native-2470,488,mpage_prepare_extent_to_map,97835,57344,"[431, 430]"
+ext4/upstream-native-2470,490,mpage_folio_done,318,4096,[]
+ext4/upstream-native-2470,492,mext_folio_mkwrite,47332,20480,[432]
+ext4/upstream-native-2470,494,mext_folio_double_unlock,13200,4096,[433]
+ext4/upstream-native-2470,496,mb_update_avg_fragment_size,30646,20480,"[434, 435]"
+ext4/upstream-native-2470,498,mb_set_largest_free_order,26982,20480,[436]
+ext4/upstream-native-2470,500,mb_set_bits,193,4096,[]
+ext4/upstream-native-2470,502,mb_regenerate_buddy,9104,8192,"[437, 438]"
+ext4/upstream-native-2470,504,mb_mark_used,9104,12288,"[439, 440]"
+ext4/upstream-native-2470,506,mb_free_blocks,13352,16384,"[441, 442]"
+ext4/upstream-native-2470,508,mb_find_order_for_block,4096,4096,[443]
+ext4/upstream-native-2470,510,mb_find_extent,4096,4096,"[444, 445]"
+ext4/upstream-native-2470,512,mb_find_buddy,4096,4096,[446]
+ext4/upstream-native-2470,514,mb_clear_bits,193,4096,[]
+ext4/upstream-native-2470,516,mb_avg_fragment_size_order,4299,4096,[447]
+ext4/upstream-native-2470,518,mapping_seek_hole_data,15636,8192,[448]
+ext4/upstream-native-2470,520,mapping_read_folio_gfp,14397,8192,[449]
+ext4/upstream-native-2470,522,kiocb_invalidate_post_direct_write,39269,16384,"[450, 451]"
+ext4/upstream-native-2470,524,kiocb_invalidate_pages,53,4096,[452]
+ext4/upstream-native-2470,526,is_dx_dir,113,4096,[]
+ext4/upstream-native-2470,528,init_once.20843,1169,4096,[]
+ext4/upstream-native-2470,530,init_inodecache,128,4096,[453]
+ext4/upstream-native-2470,532,htree_dirblock_to_tree,5291,4096,"[454, 455]"
+ext4/upstream-native-2470,534,get_orlov_stats,433,4096,[456]
+ext4/upstream-native-2470,536,get_max_inline_xattr_value_size,362,4096,"[457, 458]"
+ext4/upstream-native-2470,538,get_implied_cluster_alloc,466,4096,[]
+ext4/upstream-native-2470,540,get_dx_countlimit,156,4096,[]
+ext4/upstream-native-2470,542,get_dirent_tail,96,4096,[]
+ext4/upstream-native-2470,544,generic_file_readonly_mmap,23313,12288,[459]
+ext4/upstream-native-2470,546,generic_file_mmap,23260,12288,[460]
+ext4/upstream-native-2470,548,free_rb_tree_fname,14423,8192,[461]
+ext4/upstream-native-2470,550,free_flex_gd,14166,8192,[462]
+ext4/upstream-native-2470,552,free_ext_idx,6451,8192,[463]
+ext4/upstream-native-2470,554,free_dind_blocks,6550,8192,[464]
+ext4/upstream-native-2470,556,folio_wake_bit,12868,4096,[465]
+ext4/upstream-native-2470,558,folio_wait_private_2_killable,523,4096,[466]
+ext4/upstream-native-2470,560,folio_wait_private_2,470,4096,[467]
+ext4/upstream-native-2470,562,folio_wait_bit_killable,526,4096,[468]
+ext4/upstream-native-2470,564,folio_wait_bit_common,26640,8192,[469]
+ext4/upstream-native-2470,566,folio_wait_bit,466,4096,[470]
+ext4/upstream-native-2470,568,folio_unlock,213,4096,[]
+ext4/upstream-native-2470,570,folio_end_read,230,4096,[]
+ext4/upstream-native-2470,572,folio_end_private_2,13101,4096,[471]
+ext4/upstream-native-2470,574,finish_range,13460,4096,[472]
+ext4/upstream-native-2470,576,find_lock_entries,14375,8192,[473]
+ext4/upstream-native-2470,578,find_inode_bit,5047,4096,[474]
+ext4/upstream-native-2470,580,find_group_orlov,6830,8192,[475]
+ext4/upstream-native-2470,582,find_get_entries,5441,4096,[476]
+ext4/upstream-native-2470,584,filemap_writeback,619,4096,[477]
+ext4/upstream-native-2470,586,filemap_unaccount_folio,44493,24576,"[478, 479]"
+ext4/upstream-native-2470,588,filemap_remove_folio,16943,4096,"[480, 481]"
+ext4/upstream-native-2470,590,filemap_read_folio,587,4096,[482]
+ext4/upstream-native-2470,592,filemap_invalidate_unlock_two,13025,4096,[483]
+ext4/upstream-native-2470,594,filemap_invalidate_pages,23190,12288,[484]
+ext4/upstream-native-2470,596,filemap_invalidate_lock_two,257,4096,[485]
+ext4/upstream-native-2470,598,filemap_invalidate_inode,22157,12288,[486]
+ext4/upstream-native-2470,600,filemap_get_read_batch,5426,4096,[487]
+ext4/upstream-native-2470,602,filemap_get_pages,49158,28672,"[488, 489]"
+ext4/upstream-native-2470,604,filemap_get_folios_dirty,14337,8192,[490]
+ext4/upstream-native-2470,606,filemap_get_folios,6096,4096,[491]
+ext4/upstream-native-2470,608,filemap_get_entry,4780,4096,[492]
+ext4/upstream-native-2470,610,filemap_free_folio,4391,4096,[493]
+ext4/upstream-native-2470,612,filemap_flush_range,494,4096,[494]
+ext4/upstream-native-2470,614,filemap_flush_nr,543,4096,[495]
+ext4/upstream-native-2470,616,filemap_flush,487,4096,[496]
+ext4/upstream-native-2470,618,filemap_fdatawrite_range,504,4096,[497]
+ext4/upstream-native-2470,620,filemap_fdatawrite,497,4096,[498]
+ext4/upstream-native-2470,622,filemap_fdatawait_range_keep_errors,559,4096,[499]
+ext4/upstream-native-2470,624,filemap_fdatawait_range,667,4096,[500]
+ext4/upstream-native-2470,626,filemap_fault_recheck_pte_none,4873,4096,[501]
+ext4/upstream-native-2470,628,filemap_end_dropbehind,105,4096,[502]
+ext4/upstream-native-2470,630,file_fdatawait_range,5620,4096,[503]
+ext4/upstream-native-2470,632,ext4fs_dirhash,2249,8192,"[504, 505]"
+ext4/upstream-native-2470,634,ext4_zeroout_es,70,4096,[506]
+ext4/upstream-native-2470,636,ext4_zero_range,18539,12288,"[507, 508]"
+ext4/upstream-native-2470,638,ext4_zero_partial_blocks,12493,16384,"[509, 510]"
+ext4/upstream-native-2470,640,ext4_xattr_value_same,133,4096,[]
+ext4/upstream-native-2470,642,ext4_xattr_update_super_block,22331,8192,"[511, 512]"
+ext4/upstream-native-2470,644,ext4_xattr_set_handle,104249,131072,"[513, 514]"
+ext4/upstream-native-2470,646,ext4_xattr_set_entry,13608,12288,"[515, 516]"
+ext4/upstream-native-2470,648,ext4_xattr_set_credits,22525,8192,"[517, 518]"
+ext4/upstream-native-2470,650,ext4_xattr_set,322,4096,"[519, 520]"
+ext4/upstream-native-2470,652,ext4_xattr_release_block,38338,24576,"[521, 522]"
+ext4/upstream-native-2470,654,ext4_xattr_list_entries,485,4096,[]
+ext4/upstream-native-2470,656,ext4_xattr_inode_update_ref,21773,8192,"[523, 524]"
+ext4/upstream-native-2470,658,ext4_xattr_inode_read,31160,16384,[525]
+ext4/upstream-native-2470,660,ext4_xattr_inode_lookup_create,66921,36864,"[527, 526]"
+ext4/upstream-native-2470,662,ext4_xattr_inode_inc_ref_all,13608,8192,"[528, 529]"
+ext4/upstream-native-2470,664,ext4_xattr_inode_iget,13791,8192,"[530, 531]"
+ext4/upstream-native-2470,666,ext4_xattr_inode_get,46074,24576,"[533, 532]"
+ext4/upstream-native-2470,668,ext4_xattr_inode_free_quota,4861,4096,[534]
+ext4/upstream-native-2470,670,ext4_xattr_inode_dec_ref_all,41259,24576,"[535, 536]"
+ext4/upstream-native-2470,672,ext4_xattr_inode_array_free,19254,8192,[537]
+ext4/upstream-native-2470,674,ext4_xattr_ibody_set,21824,20480,"[538, 539]"
+ext4/upstream-native-2470,676,ext4_xattr_ibody_get,27905,12288,"[540, 541]"
+ext4/upstream-native-2470,678,ext4_xattr_ibody_find,540,4096,"[542, 543]"
+ext4/upstream-native-2470,680,ext4_xattr_get_block,5501,4096,"[544, 545]"
+ext4/upstream-native-2470,682,ext4_xattr_get,33725,16384,"[546, 547]"
+ext4/upstream-native-2470,684,ext4_xattr_free_space,141,4096,[]
+ext4/upstream-native-2470,686,ext4_xattr_destroy_cache,32327,12288,[548]
+ext4/upstream-native-2470,688,ext4_xattr_delete_inode,23419,20480,"[549, 550]"
+ext4/upstream-native-2470,690,ext4_xattr_create_cache,40458,20480,[551]
+ext4/upstream-native-2470,692,ext4_xattr_block_set,124810,86016,"[552, 553]"
+ext4/upstream-native-2470,694,ext4_xattr_block_find,1788,4096,"[554, 555]"
+ext4/upstream-native-2470,696,ext4_xattr_block_csum_set,179,4096,[]
+ext4/upstream-native-2470,698,ext4_xattr_block_csum,220,4096,[556]
+ext4/upstream-native-2470,700,ext4_xattr_block_cache_insert,30971,20480,[557]
+ext4/upstream-native-2470,702,ext4_write_inline_data_end,46239,24576,"[558, 559]"
+ext4/upstream-native-2470,704,ext4_write_inline_data,4096,4096,[560]
+ext4/upstream-native-2470,706,ext4_walk_page_buffers,192,4096,[]
+ext4/upstream-native-2470,708,ext4_wait_for_tail_page_commit,41499,20480,"[561, 562]"
+ext4/upstream-native-2470,710,ext4_wait_block_bitmap,23858,12288,"[563, 564]"
+ext4/upstream-native-2470,712,ext4_validate_block_bitmap,6348,8192,"[565, 566]"
+ext4/upstream-native-2470,714,ext4_used_dirs_set,42,4096,[]
+ext4/upstream-native-2470,716,ext4_used_dirs_count,48,4096,[]
+ext4/upstream-native-2470,718,ext4_update_superblocks_fn,110077,40960,"[568, 567]"
+ext4/upstream-native-2470,720,ext4_update_super.20087,25039,12288,[569]
+ext4/upstream-native-2470,722,ext4_update_overhead,1996,4096,"[570, 571]"
+ext4/upstream-native-2470,724,ext4_update_inline_data,31204,16384,"[572, 573]"
+ext4/upstream-native-2470,726,ext4_update_final_de,4096,4096,[574]
+ext4/upstream-native-2470,728,ext4_update_dynamic_rev,21930,8192,"[575, 576]"
+ext4/upstream-native-2470,730,ext4_update_dx_flag,4096,4096,[]
+ext4/upstream-native-2470,732,ext4_update_disksize_before_punch,17198,4096,"[577, 578]"
+ext4/upstream-native-2470,734,ext4_update_dir_count,4314,4096,"[579, 580]"
+ext4/upstream-native-2470,736,ext4_update_bh_state,144,4096,[]
+ext4/upstream-native-2470,738,ext4_unregister_sysfs,24063,12288,[581]
+ext4/upstream-native-2470,740,ext4_unregister_li_request,17064,4096,[582]
+ext4/upstream-native-2470,742,ext4_try_to_write_inline_data,4096,8192,"[583, 584]"
+ext4/upstream-native-2470,744,ext4_try_to_trim_range,85914,36864,"[586, 585]"
+ext4/upstream-native-2470,746,ext4_try_create_inline_dir,5876,4096,"[587, 588]"
+ext4/upstream-native-2470,748,ext4_try_add_inline_entry,29486,16384,"[589, 590]"
+ext4/upstream-native-2470,750,ext4_truncate_page_cache_block_range,44266,24576,"[591, 592]"
+ext4/upstream-native-2470,752,ext4_truncate,22004,8192,"[593, 594]"
+ext4/upstream-native-2470,754,ext4_trim_fs,80275,73728,"[595, 596]"
+ext4/upstream-native-2470,756,ext4_swap_extents,12288,20480,"[597, 598]"
+ext4/upstream-native-2470,758,ext4_superblock_csum_set,158,4096,[599]
+ext4/upstream-native-2470,760,ext4_superblock_csum,113,4096,[600]
+ext4/upstream-native-2470,762,ext4_stop_mmpd,69494,20480,[601]
+ext4/upstream-native-2470,764,ext4_split_extent_at,4096,4096,"[602, 603]"
+ext4/upstream-native-2470,766,ext4_should_use_dio,320,4096,[]
+ext4/upstream-native-2470,768,ext4_should_retry_alloc,13813,8192,[604]
+ext4/upstream-native-2470,770,ext4_should_dioread_nolock,142,4096,[]
+ext4/upstream-native-2470,772,ext4_setup_system_zone,43341,28672,"[605, 606]"
+ext4/upstream-native-2470,774,ext4_setup_super,26265,16384,"[607, 608]"
+ext4/upstream-native-2470,776,ext4_setent,5277,4096,"[609, 610]"
+ext4/upstream-native-2470,778,ext4_set_resv_clusters,109,4096,[]
+ext4/upstream-native-2470,780,ext4_set_iomap,540,4096,[]
+ext4/upstream-native-2470,782,ext4_set_inode_mapping_order,75,4096,[]
+ext4/upstream-native-2470,784,ext4_set_inode_flags,4417,4096,[]
+ext4/upstream-native-2470,786,ext4_set_aops,4096,4096,[611]
+ext4/upstream-native-2470,788,ext4_search_dir,421,4096,"[612, 613]"
+ext4/upstream-native-2470,790,ext4_sb_breadahead_unmovable,76955,32768,"[614, 615]"
+ext4/upstream-native-2470,792,ext4_sb_bread_unmovable,192,4096,[616]
+ext4/upstream-native-2470,794,ext4_sb_bread_nofail,198,4096,[617]
+ext4/upstream-native-2470,796,ext4_sb_bread,208,4096,[618]
+ext4/upstream-native-2470,798,ext4_sb_block_valid,334,4096,[]
+ext4/upstream-native-2470,800,ext4_resize_fs,75374,61440,"[619, 620]"
+ext4/upstream-native-2470,802,ext4_resize_end,89,4096,[621]
+ext4/upstream-native-2470,804,ext4_resize_begin,26161,8192,"[622, 623]"
+ext4/upstream-native-2470,806,ext4_resetent,9707,12288,"[624, 625]"
+ext4/upstream-native-2470,808,ext4_reset_inode_seed,202,4096,[626]
+ext4/upstream-native-2470,810,ext4_reserve_inode_write,4364,4096,"[627, 628]"
+ext4/upstream-native-2470,812,ext4_rereserve_cluster,19428,12288,[629]
+ext4/upstream-native-2470,814,ext4_rename_dir_prepare,5207,4096,"[630, 631]"
+ext4/upstream-native-2470,816,ext4_rename_dir_finish,634,4096,"[632, 633]"
+ext4/upstream-native-2470,818,ext4_rename_delete,12590,16384,"[634, 635]"
+ext4/upstream-native-2470,820,ext4_remove_pending,6277,8192,[636]
+ext4/upstream-native-2470,822,ext4_remove_li_request,14198,8192,[637]
+ext4/upstream-native-2470,824,ext4_release_system_zone,19158,8192,[638]
+ext4/upstream-native-2470,826,ext4_release_orphan_info,27270,8192,[639]
+ext4/upstream-native-2470,828,ext4_release_io_end,31299,12288,"[640, 641]"
+ext4/upstream-native-2470,830,ext4_register_sysfs,43509,24576,"[642, 643]"
+ext4/upstream-native-2470,832,ext4_register_li_request,70745,32768,"[644, 645]"
+ext4/upstream-native-2470,834,ext4_readpage_inline,21376,8192,"[646, 647]"
+ext4/upstream-native-2470,836,ext4_read_inode_bitmap,84470,36864,"[648, 649]"
+ext4/upstream-native-2470,838,ext4_read_inline_link,34669,16384,"[650, 651]"
+ext4/upstream-native-2470,840,ext4_read_inline_folio,8192,4096,"[652, 653]"
+ext4/upstream-native-2470,842,ext4_read_inline_dir,39192,20480,"[654, 655]"
+ext4/upstream-native-2470,844,ext4_read_inline_data,4096,4096,[656]
+ext4/upstream-native-2470,846,ext4_read_block_bitmap_nowait,86699,40960,"[657, 658]"
+ext4/upstream-native-2470,848,ext4_read_block_bitmap,121,4096,[659]
+ext4/upstream-native-2470,850,ext4_read_bh_nowait,80553,28672,"[660, 661]"
+ext4/upstream-native-2470,852,ext4_read_bh_lock,22042,8192,[662]
+ext4/upstream-native-2470,854,ext4_read_bh,90150,32768,"[663, 664]"
+ext4/upstream-native-2470,856,ext4_put_io_end_defer,33932,12288,"[665, 666]"
+ext4/upstream-native-2470,858,ext4_put_io_end,38751,12288,"[667, 668]"
+ext4/upstream-native-2470,860,ext4_punch_hole,37200,24576,"[669, 670]"
+ext4/upstream-native-2470,862,ext4_process_orphan,38915,20480,"[671, 672]"
+ext4/upstream-native-2470,864,ext4_process_freed_data,49188,53248,"[673, 674]"
+ext4/upstream-native-2470,866,ext4_prepare_inline_data,14595,8192,"[675, 676]"
+ext4/upstream-native-2470,868,ext4_percpu_param_init,39720,20480,"[677, 678]"
+ext4/upstream-native-2470,870,ext4_percpu_param_destroy,29249,8192,[679]
+ext4/upstream-native-2470,872,ext4_orphan_get,33500,16384,"[680, 681]"
+ext4/upstream-native-2470,874,ext4_orphan_file_empty,111,4096,[]
+ext4/upstream-native-2470,876,ext4_orphan_del,34495,12288,"[682, 683]"
+ext4/upstream-native-2470,878,ext4_orphan_cleanup,1451,4096,"[684, 685]"
+ext4/upstream-native-2470,880,ext4_orphan_add,43528,16384,"[686, 687]"
+ext4/upstream-native-2470,882,ext4_num_base_meta_blocks,203,4096,[]
+ext4/upstream-native-2470,884,ext4_notify_error_sysfs,84169,24576,"[688, 689]"
+ext4/upstream-native-2470,886,ext4_normal_submit_inode_data_buffers,113525,57344,"[691, 690]"
+ext4/upstream-native-2470,888,ext4_nonda_switch,13503,4096,[692]
+ext4/upstream-native-2470,890,ext4_nfs_get_inode,9604,8192,"[693, 694]"
+ext4/upstream-native-2470,892,ext4_new_meta_blocks,9133,8192,[695]
+ext4/upstream-native-2470,894,ext4_multi_mount_protect,56272,24576,"[696, 697]"
+ext4/upstream-native-2470,896,ext4_move_extents,98371,49152,"[698, 699]"
+ext4/upstream-native-2470,898,ext4_meta_trans_blocks,204,4096,[]
+ext4/upstream-native-2470,900,ext4_mballoc_query_range,30398,36864,"[700, 701]"
+ext4/upstream-native-2470,902,ext4_mb_use_preallocated,9717,8192,"[702, 703]"
+ext4/upstream-native-2470,904,ext4_mb_use_inode_pa,4206,4096,[704]
+ext4/upstream-native-2470,906,ext4_mb_use_best_found,13588,16384,"[705, 706]"
+ext4/upstream-native-2470,908,ext4_mb_unload_buddy,4420,4096,[707]
+ext4/upstream-native-2470,910,ext4_mb_try_best_found,34590,49152,"[708, 709]"
+ext4/upstream-native-2470,912,ext4_mb_simple_scan_group,34982,20480,"[710, 711]"
+ext4/upstream-native-2470,914,ext4_mb_scan_groups_xa_range,78429,126976,"[712, 713]"
+ext4/upstream-native-2470,916,ext4_mb_scan_groups_linear,75400,122880,"[714, 715]"
+ext4/upstream-native-2470,918,ext4_mb_scan_group,75550,122880,"[716, 717]"
+ext4/upstream-native-2470,920,ext4_mb_scan_aligned,13588,20480,"[718, 719]"
+ext4/upstream-native-2470,922,ext4_mb_release_inode_pa,13602,16384,"[720, 721]"
+ext4/upstream-native-2470,924,ext4_mb_release_group_pa,13310,16384,"[722, 723]"
+ext4/upstream-native-2470,926,ext4_mb_release,45622,20480,"[724, 725]"
+ext4/upstream-native-2470,928,ext4_mb_regular_allocator,396253,667648,"[726, 727]"
+ext4/upstream-native-2470,930,ext4_mb_prefetch_fini,17716,20480,"[728, 729]"
+ext4/upstream-native-2470,932,ext4_mb_prefetch,4708,4096,[730]
+ext4/upstream-native-2470,934,ext4_mb_pa_put_free,18214,8192,"[731, 732]"
+ext4/upstream-native-2470,936,ext4_mb_normalize_request,9889,8192,"[733, 734]"
+ext4/upstream-native-2470,938,ext4_mb_new_inode_pa,9546,8192,"[735, 736]"
+ext4/upstream-native-2470,940,ext4_mb_new_group_pa,4206,4096,[737]
+ext4/upstream-native-2470,942,ext4_mb_new_blocks,294990,368640,"[738, 739]"
+ext4/upstream-native-2470,944,ext4_mb_mark_pa_deleted,123,4096,"[740, 741]"
+ext4/upstream-native-2470,946,ext4_mb_mark_free_simple,4283,4096,[742]
+ext4/upstream-native-2470,948,ext4_mb_mark_diskspace_used,17118,4096,"[743, 744]"
+ext4/upstream-native-2470,950,ext4_mb_mark_context,101302,36864,"[745, 746]"
+ext4/upstream-native-2470,952,ext4_mb_mark_bb,4206,4096,"[747, 748]"
+ext4/upstream-native-2470,954,ext4_mb_load_buddy_gfp,68878,53248,"[749, 750]"
+ext4/upstream-native-2470,956,ext4_mb_initialize_context,4258,4096,"[751, 752]"
+ext4/upstream-native-2470,958,ext4_mb_init_group,43540,32768,"[753, 754]"
+ext4/upstream-native-2470,960,ext4_mb_init_cache,35214,24576,"[755, 756]"
+ext4/upstream-native-2470,962,ext4_mb_init,132426,98304,"[757, 758]"
+ext4/upstream-native-2470,964,ext4_mb_good_group,4096,4096,[759]
+ext4/upstream-native-2470,966,ext4_mb_generate_from_pa,8840,4096,"[760, 761]"
+ext4/upstream-native-2470,968,ext4_mb_generate_buddy,9396,8192,"[762, 763]"
+ext4/upstream-native-2470,970,ext4_mb_free_metadata,19952,12288,"[764, 765]"
+ext4/upstream-native-2470,972,ext4_mb_find_by_goal,34590,49152,"[766, 767]"
+ext4/upstream-native-2470,974,ext4_mb_discard_preallocations_should_retry,43271,57344,"[768, 769]"
+ext4/upstream-native-2470,976,ext4_mb_discard_lg_preallocations,56798,53248,"[770, 771]"
+ext4/upstream-native-2470,978,ext4_mb_discard_group_preallocations,62318,65536,"[772, 773]"
+ext4/upstream-native-2470,980,ext4_mb_complex_scan_group,30264,49152,"[774, 775]"
+ext4/upstream-native-2470,982,ext4_mb_check_limits,13588,16384,"[776, 777]"
+ext4/upstream-native-2470,984,ext4_mb_alloc_groupinfo,30452,20480,"[778, 779]"
+ext4/upstream-native-2470,986,ext4_mb_add_groupinfo,30784,20480,"[780, 781]"
+ext4/upstream-native-2470,988,ext4_mark_inode_used,103975,40960,"[782, 783]"
+ext4/upstream-native-2470,990,ext4_mark_iloc_dirty,29776,12288,"[784, 785]"
+ext4/upstream-native-2470,992,ext4_mark_group_bitmap_corrupted,13295,4096,[786]
+ext4/upstream-native-2470,994,ext4_mark_bitmap_end,237,4096,[]
+ext4/upstream-native-2470,996,ext4_map_query_blocks,4096,4096,"[787, 788]"
+ext4/upstream-native-2470,998,ext4_map_create_blocks,4096,4096,"[789, 790]"
+ext4/upstream-native-2470,1000,ext4_map_blocks,21598,8192,"[791, 792]"
+ext4/upstream-native-2470,1002,ext4_lock_group.19238,4911,4096,[793]
+ext4/upstream-native-2470,1004,ext4_load_tail_bh,56727,28672,"[794, 795]"
+ext4/upstream-native-2470,1006,ext4_load_and_init_journal,301325,163840,"[796, 797]"
+ext4/upstream-native-2470,1008,ext4_list_backups,204,4096,[]
+ext4/upstream-native-2470,1010,ext4_last_io_end_vec,4096,4096,[798]
+ext4/upstream-native-2470,1012,ext4_kvfree_array_rcu,60223,24576,[799]
+ext4/upstream-native-2470,1014,ext4_journal_folio_buffers,381,4096,[800]
+ext4/upstream-native-2470,1016,ext4_journal_check_start,4096,4096,"[801, 802]"
+ext4/upstream-native-2470,1018,ext4_itable_unused_set,42,4096,[]
+ext4/upstream-native-2470,1020,ext4_itable_unused_count,48,4096,[]
+ext4/upstream-native-2470,1022,ext4_issue_zeroout,5101,4096,[803]
+ext4/upstream-native-2470,1024,ext4_is_pending,5253,4096,[804]
+ext4/upstream-native-2470,1026,ext4_ioctl_group_add,115656,45056,"[805, 806]"
+ext4/upstream-native-2470,1028,ext4_io_submit_init,34,4096,[]
+ext4/upstream-native-2470,1030,ext4_io_submit,42972,12288,[807]
+ext4/upstream-native-2470,1032,ext4_io_end_defer_completion,132,4096,[]
+ext4/upstream-native-2470,1034,ext4_insert_range,43673,28672,"[808, 809]"
+ext4/upstream-native-2470,1036,ext4_insert_dentry,4096,4096,"[811, 810]"
+ext4/upstream-native-2470,1038,ext4_inode_to_goal_block,231,4096,[]
+ext4/upstream-native-2470,1040,ext4_inode_table_set,41,4096,[]
+ext4/upstream-native-2470,1042,ext4_inode_table,46,4096,[]
+ext4/upstream-native-2470,1044,ext4_inode_journal_mode,4096,4096,[812]
+ext4/upstream-native-2470,1046,ext4_inode_is_fast_symlink,200,4096,[]
+ext4/upstream-native-2470,1048,ext4_inode_csum_set,334,4096,[]
+ext4/upstream-native-2470,1050,ext4_inode_csum,317,4096,[813]
+ext4/upstream-native-2470,1052,ext4_inode_blocks,94,4096,[]
+ext4/upstream-native-2470,1054,ext4_inode_block_valid,31,4096,[]
+ext4/upstream-native-2470,1056,ext4_inode_bitmap_set,41,4096,[]
+ext4/upstream-native-2470,1058,ext4_inode_bitmap_csum_verify,239,4096,[814]
+ext4/upstream-native-2470,1060,ext4_inode_bitmap_csum_set,198,4096,[815]
+ext4/upstream-native-2470,1062,ext4_inode_bitmap,46,4096,[]
+ext4/upstream-native-2470,1064,ext4_inode_attach_jinode,25703,16384,[816]
+ext4/upstream-native-2470,1066,ext4_inlinedir_to_tree,39081,20480,"[817, 818]"
+ext4/upstream-native-2470,1068,ext4_inline_data_truncate,37156,20480,"[819, 820]"
+ext4/upstream-native-2470,1070,ext4_inline_data_iomap,21453,4096,[821]
+ext4/upstream-native-2470,1072,ext4_initialize_dirent_tail,4096,4096,[822]
+ext4/upstream-native-2470,1074,ext4_init_system_zone,123,4096,[823]
+ext4/upstream-native-2470,1076,ext4_init_sysfs,251,4096,[824]
+ext4/upstream-native-2470,1078,ext4_init_post_read_processing,198,4096,[825]
+ext4/upstream-native-2470,1080,ext4_init_pending_tree,22,4096,[]
+ext4/upstream-native-2470,1082,ext4_init_pending,123,4096,[826]
+ext4/upstream-native-2470,1084,ext4_init_pageio,239,4096,[827]
+ext4/upstream-native-2470,1086,ext4_init_orphan_info,48513,24576,"[829, 828]"
+ext4/upstream-native-2470,1088,ext4_init_new_dir,4761,4096,"[830, 831]"
+ext4/upstream-native-2470,1090,ext4_init_mballoc,355,4096,[832]
+ext4/upstream-native-2470,1092,ext4_init_journal_params,174455,65536,"[834, 833]"
+ext4/upstream-native-2470,1094,ext4_init_io_end,25074,16384,[835]
+ext4/upstream-native-2470,1096,ext4_init_inode_table,71337,20480,"[837, 836]"
+ext4/upstream-native-2470,1098,ext4_init_fs,522,4096,[838]
+ext4/upstream-native-2470,1100,ext4_init_es,123,4096,[839]
+ext4/upstream-native-2470,1102,ext4_init_dirblock,4096,4096,"[840, 841]"
+ext4/upstream-native-2470,1104,ext4_init_block_bitmap,26270,12288,"[842, 843]"
+ext4/upstream-native-2470,1106,ext4_ind_truncate_ensure_credits,18609,8192,"[844, 845]"
+ext4/upstream-native-2470,1108,ext4_ind_truncate,18064,12288,"[846, 847]"
+ext4/upstream-native-2470,1110,ext4_ind_trans_blocks,57,4096,[]
+ext4/upstream-native-2470,1112,ext4_ind_remove_space,18768,20480,"[848, 849]"
+ext4/upstream-native-2470,1114,ext4_ind_migrate,19512,8192,"[850, 851]"
+ext4/upstream-native-2470,1116,ext4_ind_map_blocks,94720,45056,"[852, 853]"
+ext4/upstream-native-2470,1118,ext4_inc_count,4324,4096,[]
+ext4/upstream-native-2470,1120,ext4_iget_extra_inode,952,4096,"[854, 855]"
+ext4/upstream-native-2470,1122,ext4_htree_store_dirent,27189,16384,[856]
+ext4/upstream-native-2470,1124,ext4_htree_next_block,5288,4096,"[857, 858]"
+ext4/upstream-native-2470,1126,ext4_htree_free_dir_info,14309,8192,[859]
+ext4/upstream-native-2470,1128,ext4_htree_fill_tree,8951,16384,"[860, 861]"
+ext4/upstream-native-2470,1130,ext4_hash_info_init,22473,8192,"[862, 863]"
+ext4/upstream-native-2470,1132,ext4_has_uninit_itable,134,4096,[864]
+ext4/upstream-native-2470,1134,ext4_has_journal_option,130,4096,[865]
+ext4/upstream-native-2470,1136,ext4_has_free_clusters,26520,8192,[866]
+ext4/upstream-native-2470,1138,ext4_handle_error,61829,28672,"[867, 868]"
+ext4/upstream-native-2470,1140,ext4_handle_dirty_dx_node,445,4096,"[869, 870]"
+ext4/upstream-native-2470,1142,ext4_handle_dirty_dirblock,368,4096,"[872, 871]"
+ext4/upstream-native-2470,1144,ext4_handle_clustersize,23294,8192,"[873, 874]"
+ext4/upstream-native-2470,1146,ext4_group_overhead_blocks,100,4096,[]
+ext4/upstream-native-2470,1148,ext4_group_extend_no_check,32852,12288,"[875, 876]"
+ext4/upstream-native-2470,1150,ext4_group_extend,28368,12288,"[877, 878]"
+ext4/upstream-native-2470,1152,ext4_group_desc_init,46073,32768,"[879, 880]"
+ext4/upstream-native-2470,1154,ext4_group_desc_free,27256,8192,[881]
+ext4/upstream-native-2470,1156,ext4_group_desc_csum_verify,392,4096,[]
+ext4/upstream-native-2470,1158,ext4_group_desc_csum_set,356,4096,[]
+ext4/upstream-native-2470,1160,ext4_group_desc_csum,466,4096,[882]
+ext4/upstream-native-2470,1162,ext4_group_add_blocks,47052,49152,"[883, 884]"
+ext4/upstream-native-2470,1164,ext4_group_add,47446,36864,"[885, 886]"
+ext4/upstream-native-2470,1166,ext4_getfsmap_is_valid_device,203,4096,[]
+ext4/upstream-native-2470,1168,ext4_getfsmap_helper,1196,4096,[]
+ext4/upstream-native-2470,1170,ext4_getfsmap_free_fixed_metadata,14230,8192,[887]
+ext4/upstream-native-2470,1172,ext4_getfsmap,39999,40960,[888]
+ext4/upstream-native-2470,1174,ext4_getblk,90648,36864,"[889, 890]"
+ext4/upstream-native-2470,1176,ext4_get_stripe_size,94,4096,[]
+ext4/upstream-native-2470,1178,ext4_get_projid,58,4096,[]
+ext4/upstream-native-2470,1180,ext4_get_max_inline_size,21717,8192,"[891, 892]"
+ext4/upstream-native-2470,1182,ext4_get_journal_inode,32776,12288,"[893, 894]"
+ext4/upstream-native-2470,1184,ext4_get_io_end,4188,4096,[]
+ext4/upstream-native-2470,1186,ext4_get_inode_usage,5785,4096,"[895, 896]"
+ext4/upstream-native-2470,1188,ext4_get_inode_loc,3097,8192,"[897, 898]"
+ext4/upstream-native-2470,1190,ext4_get_group_number,92,4096,[]
+ext4/upstream-native-2470,1192,ext4_get_group_no_and_offset,110,4096,[]
+ext4/upstream-native-2470,1194,ext4_get_group_info,214,4096,[]
+ext4/upstream-native-2470,1196,ext4_get_group_desc,397,4096,"[899, 900]"
+ext4/upstream-native-2470,1198,ext4_get_first_inline_block,114,4096,[901]
+ext4/upstream-native-2470,1200,ext4_get_fc_inode_loc,1298,4096,"[902, 903]"
+ext4/upstream-native-2470,1202,ext4_get_es_cache,23410,8192,[904]
+ext4/upstream-native-2470,1204,ext4_get_branch,82834,36864,"[905, 906]"
+ext4/upstream-native-2470,1206,ext4_get_bitmap,86595,36864,"[907, 908]"
+ext4/upstream-native-2470,1208,ext4_generic_write_inline_data,55366,36864,"[909, 910]"
+ext4/upstream-native-2470,1210,ext4_generic_write_checks,524,4096,[911]
+ext4/upstream-native-2470,1212,ext4_generic_delete_entry,4264,4096,"[912, 913]"
+ext4/upstream-native-2470,1214,ext4_fsmap_to_internal,68,4096,[]
+ext4/upstream-native-2470,1216,ext4_fsmap_from_internal,100,4096,[]
+ext4/upstream-native-2470,1218,ext4_free_inodes_set,42,4096,[]
+ext4/upstream-native-2470,1220,ext4_free_inodes_count,48,4096,[]
+ext4/upstream-native-2470,1222,ext4_free_inode,30340,16384,"[914, 915]"
+ext4/upstream-native-2470,1224,ext4_free_group_clusters_set,42,4096,[]
+ext4/upstream-native-2470,1226,ext4_free_group_clusters,48,4096,[]
+ext4/upstream-native-2470,1228,ext4_free_ext_path,14234,8192,[916]
+ext4/upstream-native-2470,1230,ext4_free_data,4096,8192,"[917, 918]"
+ext4/upstream-native-2470,1232,ext4_free_clusters_after_init,868,4096,[]
+ext4/upstream-native-2470,1234,ext4_free_branches,8223,8192,"[919, 920]"
+ext4/upstream-native-2470,1236,ext4_free_blocks,124906,77824,"[922, 921]"
+ext4/upstream-native-2470,1238,ext4_force_shutdown,73095,28672,"[923, 924]"
+ext4/upstream-native-2470,1240,ext4_force_commit,4136,4096,[925]
+ext4/upstream-native-2470,1242,ext4_flex_groups_free,23158,8192,[926]
+ext4/upstream-native-2470,1244,ext4_flex_group_add,125299,69632,"[927, 928]"
+ext4/upstream-native-2470,1246,ext4_finish_bio,39523,12288,"[930, 929]"
+ext4/upstream-native-2470,1248,ext4_find_shared,4800,4096,"[931, 932]"
+ext4/upstream-native-2470,1250,ext4_find_inline_entry,25259,8192,"[933, 934]"
+ext4/upstream-native-2470,1252,ext4_find_inline_data_nolock,4443,4096,"[935, 936]"
+ext4/upstream-native-2470,1254,ext4_find_extent,29069,20480,"[937, 938]"
+ext4/upstream-native-2470,1256,ext4_find_dest_de,520,4096,"[939, 940]"
+ext4/upstream-native-2470,1258,ext4_fill_raw_inode,1469,4096,[]
+ext4/upstream-native-2470,1260,ext4_fill_flex_info,498,4096,[941]
+ext4/upstream-native-2470,1262,ext4_feature_set_ok,23865,12288,"[942, 943]"
+ext4/upstream-native-2470,1264,ext4_fc_write_inode_data,8730,8192,"[944, 945]"
+ext4/upstream-native-2470,1266,ext4_fc_write_inode,4927,4096,[946]
+ext4/upstream-native-2470,1268,ext4_fc_update_stats,383,4096,[]
+ext4/upstream-native-2470,1270,ext4_fc_track_unlink,83,4096,[947]
+ext4/upstream-native-2470,1272,ext4_fc_track_template,17400,8192,[948]
+ext4/upstream-native-2470,1274,ext4_fc_track_range,5389,4096,[949]
+ext4/upstream-native-2470,1276,ext4_fc_track_link,76,4096,[950]
+ext4/upstream-native-2470,1278,ext4_fc_track_inode,22805,8192,[951]
+ext4/upstream-native-2470,1280,ext4_fc_track_create,83,4096,[952]
+ext4/upstream-native-2470,1282,ext4_fc_submit_bh,85859,28672,[953]
+ext4/upstream-native-2470,1284,ext4_fc_set_bitmaps_and_counters,9988,8192,"[954, 955]"
+ext4/upstream-native-2470,1286,ext4_fc_reserve_space,73630,32768,"[957, 956]"
+ext4/upstream-native-2470,1288,ext4_fc_replay_link_internal,9671,8192,"[958, 959]"
+ext4/upstream-native-2470,1290,ext4_fc_replay_cleanup,14189,8192,[960]
+ext4/upstream-native-2470,1292,ext4_fc_replay_check_excluded,132,4096,[]
+ext4/upstream-native-2470,1294,ext4_fc_record_regions,30840,20480,[961]
+ext4/upstream-native-2470,1296,ext4_fc_record_modified_inode,30781,20480,[962]
+ext4/upstream-native-2470,1298,ext4_fc_mark_ineligible,21583,8192,"[963, 964]"
+ext4/upstream-native-2470,1300,ext4_fc_init_inode,81,4096,[]
+ext4/upstream-native-2470,1302,ext4_fc_init_dentry_cache,123,4096,[965]
+ext4/upstream-native-2470,1304,ext4_fc_init,173685,65536,"[967, 966]"
+ext4/upstream-native-2470,1306,ext4_fc_destroy_dentry_cache,55896,16384,[968]
+ext4/upstream-native-2470,1308,ext4_fc_del,63189,24576,"[969, 970]"
+ext4/upstream-native-2470,1310,ext4_fc_commit,120616,57344,"[971, 972]"
+ext4/upstream-native-2470,1312,ext4_fc_add_dentry_tlv,708,4096,[973]
+ext4/upstream-native-2470,1314,ext4_fast_commit_init,451,4096,[]
+ext4/upstream-native-2470,1316,ext4_extent_block_csum_set,185,4096,[974]
+ext4/upstream-native-2470,1318,ext4_ext_zeroout,56,4096,[975]
+ext4/upstream-native-2470,1320,ext4_ext_try_to_merge_right,4096,4096,"[976, 977]"
+ext4/upstream-native-2470,1322,ext4_ext_try_to_merge,13714,8192,"[978, 979]"
+ext4/upstream-native-2470,1324,ext4_ext_truncate,34688,8192,"[980, 981]"
+ext4/upstream-native-2470,1326,ext4_ext_tree_init,55,4096,"[982, 983]"
+ext4/upstream-native-2470,1328,ext4_ext_swap_inode_data,16668,12288,"[984, 985]"
+ext4/upstream-native-2470,1330,ext4_ext_shift_extents,4410,8192,"[986, 987]"
+ext4/upstream-native-2470,1332,ext4_ext_search_right,3844,8192,"[988, 989]"
+ext4/upstream-native-2470,1334,ext4_ext_rm_idx,1012,4096,"[990, 991]"
+ext4/upstream-native-2470,1336,ext4_ext_replay_update_ex,17198,8192,"[992, 993]"
+ext4/upstream-native-2470,1338,ext4_ext_replay_shrink_inode,17198,8192,"[994, 995]"
+ext4/upstream-native-2470,1340,ext4_ext_replay_set_iblocks,941,4096,"[996, 997]"
+ext4/upstream-native-2470,1342,ext4_ext_remove_space,47128,45056,"[998, 999]"
+ext4/upstream-native-2470,1344,ext4_ext_release,14,4096,[]
+ext4/upstream-native-2470,1346,ext4_ext_precache,37907,24576,"[1000, 1001]"
+ext4/upstream-native-2470,1348,ext4_ext_next_allocated_block,4096,4096,[1002]
+ext4/upstream-native-2470,1350,ext4_ext_migrate,38850,24576,"[1003, 1004]"
+ext4/upstream-native-2470,1352,ext4_ext_map_blocks,32793,53248,"[1005, 1006]"
+ext4/upstream-native-2470,1354,ext4_ext_insert_index,4096,4096,"[1007, 1008]"
+ext4/upstream-native-2470,1356,ext4_ext_insert_extent,100519,53248,"[1009, 1010]"
+ext4/upstream-native-2470,1358,ext4_ext_init,14,4096,[]
+ext4/upstream-native-2470,1360,ext4_ext_index_trans_blocks,159,4096,[]
+ext4/upstream-native-2470,1362,ext4_ext_get_access,109,4096,"[1011, 1012]"
+ext4/upstream-native-2470,1364,ext4_ext_find_goal,99,4096,[]
+ext4/upstream-native-2470,1366,ext4_ext_drop_refs,4198,4096,[]
+ext4/upstream-native-2470,1368,ext4_ext_correct_indexes,838,4096,"[1013, 1014]"
+ext4/upstream-native-2470,1370,ext4_ext_clear_bb,470,4096,[1015]
+ext4/upstream-native-2470,1372,ext4_ext_check_inode,837,4096,"[1016, 1017]"
+ext4/upstream-native-2470,1374,ext4_ext_calc_credits_for_single_extent,86,4096,[]
+ext4/upstream-native-2470,1376,ext4_expand_extra_isize_ea,86470,73728,"[1018, 1019]"
+ext4/upstream-native-2470,1378,ext4_expand_extra_isize,18036,8192,"[1020, 1021]"
+ext4/upstream-native-2470,1380,ext4_exit_system_zone,55901,16384,[1022]
+ext4/upstream-native-2470,1382,ext4_exit_sysfs,24032,12288,[1023]
+ext4/upstream-native-2470,1384,ext4_exit_post_read_processing,61514,20480,[1024]
+ext4/upstream-native-2470,1386,ext4_exit_pending,55896,16384,[1025]
+ext4/upstream-native-2470,1388,ext4_exit_pageio,55912,16384,[1026]
+ext4/upstream-native-2470,1390,ext4_exit_mballoc,56091,16384,[1027]
+ext4/upstream-native-2470,1392,ext4_exit_es,55896,16384,[1028]
+ext4/upstream-native-2470,1394,ext4_evict_ea_inode,25159,12288,[1029]
+ext4/upstream-native-2470,1396,ext4_es_unregister_shrinker,43947,16384,[1030]
+ext4/upstream-native-2470,1398,ext4_es_scan_range,9173,4096,"[1031, 1032]"
+ext4/upstream-native-2470,1400,ext4_es_scan_clu,9173,8192,"[1033, 1034]"
+ext4/upstream-native-2470,1402,ext4_es_remove_extent,44420,32768,"[1035, 1036]"
+ext4/upstream-native-2470,1404,ext4_es_register_shrinker,106347,53248,"[1037, 1038]"
+ext4/upstream-native-2470,1406,ext4_es_lookup_extent,17777,8192,"[1039, 1040]"
+ext4/upstream-native-2470,1408,ext4_es_insert_extent,56733,40960,"[1041, 1042]"
+ext4/upstream-native-2470,1410,ext4_es_insert_delayed_extent,44420,32768,"[1043, 1044]"
+ext4/upstream-native-2470,1412,ext4_es_init_tree,30,4096,[]
+ext4/upstream-native-2470,1414,ext4_es_free_extent,18721,8192,"[1045, 1046]"
+ext4/upstream-native-2470,1416,ext4_es_find_extent_range,9173,8192,"[1047, 1048]"
+ext4/upstream-native-2470,1418,ext4_es_can_be_merged,25740,8192,"[1049, 1050]"
+ext4/upstream-native-2470,1420,ext4_es_cache_extent,35946,24576,"[1051, 1052]"
+ext4/upstream-native-2470,1422,ext4_end_io_end,50643,20480,"[1053, 1054]"
+ext4/upstream-native-2470,1424,ext4_empty_dir,6002,4096,"[1055, 1056]"
+ext4/upstream-native-2470,1426,ext4_dx_csum_verify,394,4096,"[1057, 1058]"
+ext4/upstream-native-2470,1428,ext4_dx_csum,167,4096,[1059]
+ext4/upstream-native-2470,1430,ext4_double_up_write_data_sem,12996,4096,[1060]
+ext4/upstream-native-2470,1432,ext4_double_down_write_data_sem,239,4096,[1061]
+ext4/upstream-native-2470,1434,ext4_do_writepages,145098,86016,"[1062, 1063]"
+ext4/upstream-native-2470,1436,ext4_do_fallocate,4203,4096,"[1064, 1065]"
+ext4/upstream-native-2470,1438,ext4_discard_preallocations,71559,61440,"[1066, 1067]"
+ext4/upstream-native-2470,1440,ext4_discard_allocated_blocks,55294,49152,"[1068, 1069]"
+ext4/upstream-native-2470,1442,ext4_dirty_journalled_data,312,4096,"[1070, 1071]"
+ext4/upstream-native-2470,1444,ext4_dirblock_csum_verify,323,4096,"[1073, 1072]"
+ext4/upstream-native-2470,1446,ext4_dio_alignment,108,4096,[]
+ext4/upstream-native-2470,1448,ext4_destroy_inline_data_nolock,18007,8192,"[1074, 1075]"
+ext4/upstream-native-2470,1450,ext4_destroy_inline_data,13993,8192,"[1076, 1077]"
+ext4/upstream-native-2470,1452,ext4_delete_inline_entry,17786,8192,"[1078, 1079]"
+ext4/upstream-native-2470,1454,ext4_delete_entry,318,4096,"[1080, 1081]"
+ext4/upstream-native-2470,1456,ext4_decode_error,4430,4096,[1082]
+ext4/upstream-native-2470,1458,ext4_dax_dontcache,4951,4096,[1083]
+ext4/upstream-native-2470,1460,ext4_datasem_ensure_credits,18609,8192,"[1084, 1085]"
+ext4/upstream-native-2470,1462,ext4_da_update_reserve_space,21499,8192,"[1086, 1087]"
+ext4/upstream-native-2470,1464,ext4_da_reserve_space,4946,4096,[1088]
+ext4/upstream-native-2470,1466,ext4_da_release_space,17258,8192,"[1089, 1090]"
+ext4/upstream-native-2470,1468,ext4_create_inline_data,4842,4096,"[1091, 1092]"
+ext4/upstream-native-2470,1470,ext4_count_free_inodes,172,4096,[1093]
+ext4/upstream-native-2470,1472,ext4_count_free_clusters,227,4096,[1094]
+ext4/upstream-native-2470,1474,ext4_count_free,8237,4096,[]
+ext4/upstream-native-2470,1476,ext4_count_dirs,172,4096,[1095]
+ext4/upstream-native-2470,1478,ext4_convert_unwritten_io_end_vec,201,4096,"[1096, 1097]"
+ext4/upstream-native-2470,1480,ext4_convert_unwritten_extents_atomic,510,4096,"[1098, 1099]"
+ext4/upstream-native-2470,1482,ext4_convert_unwritten_extents,493,4096,"[1100, 1101]"
+ext4/upstream-native-2470,1484,ext4_convert_inline_data_to_extent,51813,28672,"[1102, 1103]"
+ext4/upstream-native-2470,1486,ext4_convert_inline_data_nolock,92094,40960,"[1104, 1105]"
+ext4/upstream-native-2470,1488,ext4_convert_inline_data,21862,12288,"[1106, 1107]"
+ext4/upstream-native-2470,1490,ext4_commit_super,95092,40960,"[1108, 1109]"
+ext4/upstream-native-2470,1492,ext4_collapse_range,43673,28672,"[1110, 1111]"
+ext4/upstream-native-2470,1494,ext4_clu_mapped,396,4096,"[1112, 1113]"
+ext4/upstream-native-2470,1496,ext4_clu_alloc_state,222,4096,[1114]
+ext4/upstream-native-2470,1498,ext4_clear_request_list,17080,4096,[1115]
+ext4/upstream-native-2470,1500,ext4_clear_journal_err,44782,28672,"[1116, 1117]"
+ext4/upstream-native-2470,1502,ext4_clear_inode_es,10432,8192,"[1118, 1119]"
+ext4/upstream-native-2470,1504,ext4_clear_inode,40464,12288,[1120]
+ext4/upstream-native-2470,1506,ext4_clear_blocks,4127,4096,"[1121, 1122]"
+ext4/upstream-native-2470,1508,ext4_claim_free_clusters,13662,8192,[1123]
+ext4/upstream-native-2470,1510,ext4_chunk_trans_extent,81,4096,[]
+ext4/upstream-native-2470,1512,ext4_chunk_trans_blocks,24,4096,[]
+ext4/upstream-native-2470,1514,ext4_check_opt_consistency,22374,8192,"[1124, 1125]"
+ext4/upstream-native-2470,1516,ext4_check_map_extents_env,14,4096,[]
+ext4/upstream-native-2470,1518,ext4_check_journal_data_mode,22563,8192,"[1126, 1127]"
+ext4/upstream-native-2470,1520,ext4_check_geometry,24341,12288,"[1128, 1129]"
+ext4/upstream-native-2470,1522,ext4_check_feature_compatibility,24177,12288,"[1130, 1131]"
+ext4/upstream-native-2470,1524,ext4_check_blockref,215,4096,"[1132, 1133]"
+ext4/upstream-native-2470,1526,ext4_check_all_de,226,4096,"[1134, 1135]"
+ext4/upstream-native-2470,1528,ext4_change_inode_journal_flag,125843,45056,"[1136, 1137]"
+ext4/upstream-native-2470,1530,ext4_can_truncate,66,4096,[]
+ext4/upstream-native-2470,1532,ext4_calculate_overhead,68820,36864,"[1138, 1139]"
+ext4/upstream-native-2470,1534,ext4_cache_extents,229,4096,[1140]
+ext4/upstream-native-2470,1536,ext4_buffered_write_iter,28269,16384,[1141]
+ext4/upstream-native-2470,1538,ext4_buffer_uptodate,76,4096,[]
+ext4/upstream-native-2470,1540,ext4_break_layouts,4096,4096,[1142]
+ext4/upstream-native-2470,1542,ext4_bread_batch,26774,8192,[1143]
+ext4/upstream-native-2470,1544,ext4_bread,167,4096,[1144]
+ext4/upstream-native-2470,1546,ext4_block_zero_range,25740,12288,"[1145, 1146]"
+ext4/upstream-native-2470,1548,ext4_block_zero_eof,5169,8192,"[1147, 1148]"
+ext4/upstream-native-2470,1550,ext4_block_write_begin,64165,28672,"[1149, 1150]"
+ext4/upstream-native-2470,1552,ext4_block_to_path,331,4096,"[1151, 1152]"
+ext4/upstream-native-2470,1554,ext4_block_group_meta_init,23883,12288,"[1153, 1154]"
+ext4/upstream-native-2470,1556,ext4_block_bitmap_set,41,4096,[]
+ext4/upstream-native-2470,1558,ext4_block_bitmap_csum_verify,239,4096,[1155]
+ext4/upstream-native-2470,1560,ext4_block_bitmap_csum_set,198,4096,[1156]
+ext4/upstream-native-2470,1562,ext4_block_bitmap,46,4096,[]
+ext4/upstream-native-2470,1564,ext4_bio_write_folio,84011,40960,"[1158, 1157]"
+ext4/upstream-native-2470,1566,ext4_bg_num_gdb_nometa,78,4096,[]
+ext4/upstream-native-2470,1568,ext4_bg_num_gdb,184,4096,[]
+ext4/upstream-native-2470,1570,ext4_bg_has_super,307,4096,[]
+ext4/upstream-native-2470,1572,ext4_begin_ordered_truncate,36851,16384,[1159]
+ext4/upstream-native-2470,1574,ext4_atomic_write_init,22378,8192,"[1160, 1161]"
+ext4/upstream-native-2470,1576,ext4_apply_options,341,4096,[1162]
+ext4/upstream-native-2470,1578,ext4_append,4533,4096,"[1163, 1164]"
+ext4/upstream-native-2470,1580,ext4_alloc_io_end_vec,25084,16384,[1165]
+ext4/upstream-native-2470,1582,ext4_alloc_flex_bg_array,48847,24576,"[1166, 1167]"
+ext4/upstream-native-2470,1584,ext4_alloc_file_blocks,43654,20480,"[1168, 1169]"
+ext4/upstream-native-2470,1586,ext4_alloc_da_blocks,716,4096,[1170]
+ext4/upstream-native-2470,1588,ext4_add_nondir,62896,49152,"[1171, 1172]"
+ext4/upstream-native-2470,1590,ext4_add_dirent_to_inline,9070,4096,"[1173, 1174]"
+ext4/upstream-native-2470,1592,es_do_reclaim_extents,9833,8192,"[1175, 1176]"
+ext4/upstream-native-2470,1594,empty_inline_dir,25259,8192,"[1177, 1178]"
+ext4/upstream-native-2470,1596,dx_release,4193,4096,[]
+ext4/upstream-native-2470,1598,dx_probe,6764,8192,"[1179, 1180]"
+ext4/upstream-native-2470,1600,dx_node_limit,91,4096,[]
+ext4/upstream-native-2470,1602,dx_insert_block,25740,8192,"[1181, 1182]"
+ext4/upstream-native-2470,1604,do_sync_mmap_readahead,10516,8192,[1183]
+ext4/upstream-native-2470,1606,do_split,29836,16384,"[1184, 1185]"
+ext4/upstream-native-2470,1608,do_read_cache_page,14487,8192,[1186]
+ext4/upstream-native-2470,1610,do_read_cache_folio,32279,16384,"[1187, 1188]"
+ext4/upstream-native-2470,1612,do_journal_get_write_access,78,4096,"[1189, 1190]"
+ext4/upstream-native-2470,1614,descriptor_loc,216,4096,[]
+ext4/upstream-native-2470,1616,delete_from_page_cache_batch,43752,28672,"[1191, 1192]"
+ext4/upstream-native-2470,1618,count_rsvd,4096,4096,[1193]
+ext4/upstream-native-2470,1620,check_xattrs,23258,8192,"[1194, 1195]"
+ext4/upstream-native-2470,1622,check_igot_inode,298,4096,"[1196, 1197]"
+ext4/upstream-native-2470,1624,call_filldir,585,4096,"[1198, 1199]"
+ext4/upstream-native-2470,1626,bio_post_read_processing,8192,4096,"[1200, 1201]"
+ext4/upstream-native-2470,1628,bclean,77129,32768,"[1202, 1203]"
+ext4/upstream-native-2470,1630,add_system_zone,27526,20480,[1204]
+ext4/upstream-native-2470,1632,add_dirent_to_buf,9070,4096,"[1205, 1206]"
+ext4/upstream-native-2470,1634,_ext4_get_block,416,4096,[1207]
+ext4/upstream-native-2470,1636,__xattr_check_inode,655,4096,"[1208, 1209]"
+ext4/upstream-native-2470,1638,__remove_pending,15277,8192,[1210]
+ext4/upstream-native-2470,1640,__read_extent_tree_block,83965,36864,"[1211, 1212]"
+ext4/upstream-native-2470,1642,__read_end_io,25262,8192,"[1213, 1214]"
+ext4/upstream-native-2470,1644,__insert_pending,25708,16384,[1215]
+ext4/upstream-native-2470,1646,__initstub__kmod_ext4__1843_7605_ext4_init_fs6,541,4096,[1216]
+ext4/upstream-native-2470,1648,__folio_lock_or_retry,19677,12288,[1217]
+ext4/upstream-native-2470,1650,__folio_lock_killable,607,4096,[1218]
+ext4/upstream-native-2470,1652,__folio_lock,529,4096,[1219]
+ext4/upstream-native-2470,1654,__filemap_remove_folio,35539,24576,"[1220, 1221]"
+ext4/upstream-native-2470,1656,__filemap_fdatawait_range,7174,8192,[1222]
+ext4/upstream-native-2470,1658,__filemap_add_folio,46103,32768,[1223]
+ext4/upstream-native-2470,1660,__ext4_xattr_set_credits,357,4096,[]
+ext4/upstream-native-2470,1662,__ext4_warning_inode,26297,8192,"[1224, 1225]"
+ext4/upstream-native-2470,1664,__ext4_warning,26265,8192,"[1226, 1227]"
+ext4/upstream-native-2470,1666,__ext4_unlink,25286,16384,"[1228, 1229]"
+ext4/upstream-native-2470,1668,__ext4_std_error,60491,28672,"[1230, 1231]"
+ext4/upstream-native-2470,1670,__ext4_sb_bread_gfp,72936,32768,"[1232, 1233]"
+ext4/upstream-native-2470,1672,__ext4_read_dirblock,5303,4096,"[1234, 1235]"
+ext4/upstream-native-2470,1674,__ext4_new_inode,72869,40960,"[1236, 1237]"
+ext4/upstream-native-2470,1676,__ext4_msg,26399,8192,"[1238, 1239]"
+ext4/upstream-native-2470,1678,__ext4_mark_inode_dirty,15123,8192,"[1240, 1241]"
+ext4/upstream-native-2470,1680,__ext4_link,59315,49152,"[1242, 1243]"
+ext4/upstream-native-2470,1682,__ext4_journalled_invalidate_folio,54356,20480,[1244]
+ext4/upstream-native-2470,1684,__ext4_journal_stop,46092,24576,"[1245, 1246]"
+ext4/upstream-native-2470,1686,__ext4_journal_start_sb,33417,16384,"[1247, 1248]"
+ext4/upstream-native-2470,1688,__ext4_journal_start_reserved,50483,24576,"[1249, 1250]"
+ext4/upstream-native-2470,1690,__ext4_journal_get_write_access,54607,20480,"[1251, 1252]"
+ext4/upstream-native-2470,1692,__ext4_journal_get_create_access,58395,20480,"[1253, 1254]"
+ext4/upstream-native-2470,1694,__ext4_journal_ensure_credits,5776,8192,[1255]
+ext4/upstream-native-2470,1696,__ext4_iget,53094,24576,"[1256, 1257]"
+ext4/upstream-native-2470,1698,__ext4_handle_dirty_metadata,112703,40960,"[1258, 1259]"
+ext4/upstream-native-2470,1700,__ext4_grp_locked_error,35226,16384,"[1260, 1261]"
+ext4/upstream-native-2470,1702,__ext4_get_inode_loc_noinmem,1393,4096,"[1262, 1263]"
+ext4/upstream-native-2470,1704,__ext4_get_inode_loc,90917,40960,"[1264, 1265]"
+ext4/upstream-native-2470,1706,__ext4_forget,77026,36864,"[1266, 1267]"
+ext4/upstream-native-2470,1708,__ext4_find_entry,34260,20480,"[1268, 1269]"
+ext4/upstream-native-2470,1710,__ext4_fc_track_unlink,69185,28672,"[1270, 1271]"
+ext4/upstream-native-2470,1712,__ext4_fc_track_link,69185,28672,"[1272, 1273]"
+ext4/upstream-native-2470,1714,__ext4_fc_track_create,69185,28672,"[1274, 1275]"
+ext4/upstream-native-2470,1716,__ext4_ext_dirty,4096,4096,"[1276, 1277]"
+ext4/upstream-native-2470,1718,__ext4_ext_check,1060,4096,"[1278, 1279]"
+ext4/upstream-native-2470,1720,__ext4_expand_extra_isize,404,4096,"[1280, 1281]"
+ext4/upstream-native-2470,1722,__ext4_error_inode,56954,28672,"[1282, 1283]"
+ext4/upstream-native-2470,1724,__ext4_error_file,57403,28672,"[1284, 1285]"
+ext4/upstream-native-2470,1726,__ext4_error,56954,28672,"[1286, 1287]"
+ext4/upstream-native-2470,1728,__ext4_check_dir_entry,755,4096,"[1288, 1289]"
+ext4/upstream-native-2470,1730,__ext4_add_entry,54509,49152,"[1290, 1291]"
+ext4/upstream-native-2470,1732,__es_tree_search,4172,4096,[1292]
+ext4/upstream-native-2470,1734,__es_scan_range,4096,4096,[1293]
+ext4/upstream-native-2470,1736,__es_remove_extent,32866,24576,"[1294, 1295]"
+ext4/upstream-native-2470,1738,__es_insert_extent,39969,24576,"[1296, 1297]"
+ext4/upstream-native-2470,1740,__es_find_extent_range,4172,4096,[1298]
+ext4/upstream-native-2470,1742,__dump_mmp_msg,146,4096,"[1299, 1300]"
