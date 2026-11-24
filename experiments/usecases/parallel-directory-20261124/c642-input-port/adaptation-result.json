@@ -1,0 +1,11 @@
+{
+  "source_projection": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/projection.json",
+  "input_port": "/workspaces/repository/experiments/usecases/parallel-directory-20261124/c642-input-port/manifest.json",
+  "changed_paths": [
+    "include/linux/fs.h"
+  ],
+  "image_build": false,
+  "guest": false,
+  "status": "projected",
+  "projection": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-port-20261124/stage-110/projection.json"
+}
