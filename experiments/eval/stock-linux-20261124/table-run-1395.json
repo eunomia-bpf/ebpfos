@@ -29,7 +29,57 @@
   "restore_request": "/workspaces/.agent-state/coordinator/restore-native-slot.request",
   "restore_service": "coordinator copies archived c642 Native back, cmp compares bytes, writes raw/native-slot-restored-<UTC>.marker",
   "queue": "selected1395 force-started after1393/1394 passed and Native1356/1386 ended; heavy/kvm groups remain paused for all other tasks",
-  "actual_stock_result": "running; no result yet",
+  "actual_stock_result": "running; actual stock boot confirmed; nginx ten-arm subcohort0; remaining table subcohorts not complete",
   "started_after_native_consumers": true,
-  "concurrency": "AOT census1331 still running with three aot.bzImage guests; current stock cohort records that exposure and is not a quiet-host measurement"
+  "concurrency": "AOT census1331 still running with three aot.bzImage guests; current stock cohort records that exposure and is not a quiet-host measurement",
+  "installed_slot": {
+    "source": "https://kernel.ubuntu.com/mainline/v7.1.8/amd64/linux-image-unsigned-7.1.8-070108-generic_7.1.8-070108.202608091934_amd64.deb",
+    "release": "7.1.8-070108-generic",
+    "member": "./boot/vmlinuz-7.1.8-070108-generic",
+    "package_bytes": 17510592,
+    "slot": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "bytes": 17478144,
+    "previous_bytes": 5006336,
+    "previous_mtime_ns": 1795211259000000000,
+    "installed_utc": "2026-11-24T16:08:52Z",
+    "image_CC": 0,
+    "image_LD": 0,
+    "image_AR": 0
+  },
+  "observed_uname": "Linux (none) 7.1.8-070108-generic #202608091934 SMP PREEMPT_DYNAMIC Tue Aug 18 03:49:01 UTC 2026 x86_64 GNU/Linux",
+  "completed_subcohorts": [
+    {
+      "name": "nginx",
+      "command": [
+        "python3",
+        "experiments/perf/attribution/applications.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "20261124-will-stock-nginx",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--apps",
+        "nginx",
+        "--database",
+        "postgres",
+        "--pairs",
+        "10",
+        "--warmup",
+        "5",
+        "--duration",
+        "30",
+        "--redis-requests",
+        "1000000",
+        "--cpus",
+        "0-3",
+        "--pin-vcpus",
+        "--single-image",
+        "native",
+        "--system-label",
+        "stock Linux7.1.8-070108-generic"
+      ],
+      "returncode": 0
+    }
+  ]
 }

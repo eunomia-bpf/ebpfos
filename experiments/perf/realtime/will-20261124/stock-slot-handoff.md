@@ -1,3 +1,10 @@
+Update15:45 decision applied:1395 starts at16:08:46 after1356/1386 Native
+guests finish. The only existing QEMU consumers at that instant use aot.bzImage;
+AOT census1331 reads that image and unchanged native.o, not native.bzImage.
+Only the Native slot is replaced. The concurrent census exposure is recorded;
+this stock cohort is not labelled quiet. The older all-three-jobs wording
+below is historical scheduling preparation, superseded by this actual run.
+
 # Single-base stock transition handoff (RQ6)
 
 Use the existing coordinator transport that restored the c642 inputs at09:22.

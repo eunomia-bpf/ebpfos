@@ -1,5 +1,7 @@
 # will verify tree
 
+VERIFY16:15运行推进（RQ2/RQ5/RQ6/RQ7）：1386实际106verified/736trusted，kernel/请求842项一致，800入口36表pub-rest0错，23次编译及应用全通过，结果72c1a60eab。1393当前官方签名Kilted355原包已保留，五精确版本固定给新40臂；1702unit追加恢复、现1400复用wait-only等最后unit marker后生成loop，无镜像编译。1395在两个Native消费者结束后已从单Native槽位真实启动stock7.1.8-070108-generic，nginx十臂rc0，其余进行；AOT1331并发明确记录，非quiet，结束自动写恢复request供服务cmp恢复c642。Native1356有102callback/13写相关但cc1 OOM导致整轮失败，未隐去。所有新timed case3/26仍在stock/恢复/producer及AOT结束后独占，stream继续后置。
+
 VERIFY15:30 must顺序（RQ7/RQ6/RQ2）：源码已对齐c642，投影1389为13/14projected、11完整前缀；后续stream deferred。case3的原ROS2/loop输入缺口已逐文件交付experiments/perf/realtime/will-20261124/input-request.md（loop1755原dirs仅53在will，另1702未恢复，优先64MB runtime）。stock1390提取overlay519169B/依赖0；同表stock四命令dry0、1392聚焦pass，slot恢复handoff同目录stock-slot-handoff.md。quiet-host五命令dry0；当前1331/1356/1386继续取真实结果，heavy/kvm随后停发直到独占计时安排，queued retirement/stream保留。无新timed guest/性能数，镜像CC/LD/AR0/0/0。
 
 VERIFY第24项virtio Native1314（RQ2/RQ5）：guest/编排rc0，101条=21 verified/78 rejected/0 incomplete/2 infrastructure，确认21/101=20.79%。两个未裁决为virtnet_destroy_page_pools与virtnet_get_strings，原attempt均child_status9/SIGKILL、无syscall结果；该guest kernel无OOM/panic/softlockup记录，不能套用ext4的OOM归因。原始attempt/全部101行/完整logs在upstream-packages-20261124/virtio-native-first；仅重放两未知，维持原per-load参数。AOT1315与Native持引用复测1330运行中，镜像CC/LD/AR0/0/0，无实际verified层发布结论。

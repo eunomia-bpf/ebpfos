@@ -1,0 +1,14 @@
+{
+  "source": "https://kernel.ubuntu.com/mainline/v7.1.8/amd64/linux-image-unsigned-7.1.8-070108-generic_7.1.8-070108.202608091934_amd64.deb",
+  "release": "7.1.8-070108-generic",
+  "member": "./boot/vmlinuz-7.1.8-070108-generic",
+  "package_bytes": 17510592,
+  "slot": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+  "bytes": 17478144,
+  "previous_bytes": 5006336,
+  "previous_mtime_ns": 1795211259000000000,
+  "installed_utc": "2026-11-24T16:08:52Z",
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0
+}

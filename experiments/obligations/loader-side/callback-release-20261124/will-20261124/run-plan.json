@@ -212,5 +212,15 @@
     "W1-item23",
     "item21"
   ],
-  "current_queue": "heavy/kvm paused after running tasks; exact case3 and stock restoration handoffs in realtime/will-20261124"
+  "current_queue": "heavy/kvm paused after running tasks; exact case3 and stock restoration handoffs in realtime/will-20261124",
+  "current_order_20261124_1545": [
+    "stock1395-running-AOT-census1331-concurrent-exposure-recorded",
+    "request-Native-slot-restore-service-and-fresh-cmp-marker",
+    "loop1400-component-producer-after-final-unit-marker-current-signed-Kilted1393-ready",
+    "case3-qualifications-then40timed-arms-alone-after-census",
+    "quiet26",
+    "remaining-retirement",
+    "W1",
+    "stream21"
+  ]
 }
