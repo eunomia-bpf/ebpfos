@@ -1,0 +1,1 @@
+{"files": 487, "bytes": 250596012, "scope": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/producer", "codec": "xz", "level": 1, "minimum_bytes": 65536, "workers": 16}
