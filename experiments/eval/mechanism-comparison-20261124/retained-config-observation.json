@@ -1,0 +1,21 @@
+{
+  "source": "/workspaces/store/trees/edit-loop-native/kernel.config",
+  "boundary": "retained pre-restore config; confirm against restored set before runtime availability claims",
+  "flags": {
+    "CONFIG_HAVE_LIVEPATCH": "CONFIG_HAVE_LIVEPATCH=y",
+    "CONFIG_LIVEPATCH": "not present",
+    "CONFIG_FUNCTION_TRACER": "# CONFIG_FUNCTION_TRACER is not set",
+    "CONFIG_DYNAMIC_FTRACE_WITH_REGS": "not present",
+    "CONFIG_DYNAMIC_FTRACE_WITH_ARGS": "not present",
+    "CONFIG_MODULES": "CONFIG_MODULES=y",
+    "CONFIG_SCHED_CLASS_EXT": "# CONFIG_SCHED_CLASS_EXT is not set",
+    "CONFIG_BPF_SYSCALL": "CONFIG_BPF_SYSCALL=y",
+    "CONFIG_NET_SCH_BPF": "not present",
+    "CONFIG_NAMESPACES": "CONFIG_NAMESPACES=y",
+    "CONFIG_USER_NS": "CONFIG_USER_NS=y",
+    "CONFIG_UTS_NS": "CONFIG_UTS_NS=y",
+    "CONFIG_IPC_NS": "CONFIG_IPC_NS=y",
+    "CONFIG_PID_NS": "CONFIG_PID_NS=y",
+    "CONFIG_NET_NS": "CONFIG_NET_NS=y"
+  }
+}

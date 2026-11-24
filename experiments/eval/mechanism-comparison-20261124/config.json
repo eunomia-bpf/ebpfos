@@ -1,0 +1,24 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ7"
+  ],
+  "todo": 25,
+  "method": "Retained measurements and primary-source comparison; no new timing cohort",
+  "kernel_revision": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "historical_namei_parent": "623fcce634",
+  "historical_namei_kernel_object": "621aff8d1bb52fad718f11fd882c956d6a5686ae unavailable locally/remotely; parent policies/header/benchmark available",
+  "frozen_settings": "unchanged",
+  "new_guest_runs": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "timing_sources": [
+    "experiments/eval/sched-ext-switch-20261026/summary.csv",
+    "experiments/final-real-applications/component-within-boot-20261123/analysis.md"
+  ],
+  "comparison_rule": "State timing endpoints and historical cohort separately; do not rank cold attachment against prepared-policy update or treat either as all-CPU pause",
+  "runtime_followup": "Initial Native/AOT retirement and item24 remain ahead of any new comparison guest; case5 supplies its own container/VM application/isolation results"
+}

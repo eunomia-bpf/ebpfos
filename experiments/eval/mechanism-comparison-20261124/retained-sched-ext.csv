@@ -1,0 +1,9 @@
+copy,metric,samples,median_ms,minimum_ms,maximum_ms,source
+1,attach_observed,6,75.9354655,55.94928,141.476033,experiments/eval/sched-ext-switch-20261026/summary.csv
+1,signal_syscall,6,0.060011,0.053161,0.063582,experiments/eval/sched-ext-switch-20261026/summary.csv
+1,detach_observed,6,50.0091865,31.899899,56.068993,experiments/eval/sched-ext-switch-20261026/summary.csv
+1,loader_exit,6,50.026877,31.914979,56.085004,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,attach_observed,6,73.6069185,55.969026,118.553358,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,signal_syscall,6,0.058562,0.042851,0.064441,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,detach_observed,6,38.032566,32.010613,52.005677,experiments/eval/sched-ext-switch-20261026/summary.csv
+2,loader_exit,6,38.0502665,32.027553,52.020558,experiments/eval/sched-ext-switch-20261026/summary.csv
