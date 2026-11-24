@@ -1,0 +1,26 @@
+[
+  {
+    "input": "stock.vmlinuz",
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
+    "bytes": 17478144,
+    "mtime_ns": 1795539940521199402
+  },
+  {
+    "input": "native.bzImage",
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "bytes": 5006336,
+    "mtime_ns": 1795538530625405583
+  },
+  {
+    "input": "aot.bzImage",
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+    "bytes": 6685696,
+    "mtime_ns": 1795245295000000000
+  },
+  {
+    "input": "stock-modules/overlay.ko",
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko",
+    "bytes": 519169,
+    "mtime_ns": 1795533834822823207
+  }
+]

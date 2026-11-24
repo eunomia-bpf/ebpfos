@@ -1,23 +1,71 @@
-# Quiet-host repeat preparation (RQ6/RQ2)
+# Quiet stock/Native/AOT timing preparation (RQ6/RQ2)
 
-Five existing commands pass CLI dry-run (including application shell syntax):
-nginx,PostgreSQL,Redis,libbpf compilation and Native ext4 within-boot.
-The three service commands retain the1950--1952 ten-pair,5s warmup,30s
-window,one-million Redis requests,2GiB/four vCPUs,CPU0--3 pinning settings.
-Only output run names change and the obsolete full-restore wait marker is
-removed: the final inputs and source pin are already restored. Compilation
-retains2094's ten alternating pairs and the existing data disk and worker
-count. Ext4 retains eleven30s segments/ten updates, original disks and the
-held-reference/callback observation protocol. No image or component is built.
+Coordinator2026-11-24 17:02 requests matching quiet windows after case3.
+The earlier1395 stock cohort is a first look: it overlaps AOT census1331
+and retains its load1 peak14.8. Its measurements stay in stock-linux-20261124/
+results-1395 and are not renamed quiet. Earlier pair-only preparation stays
+in pair-preparation.json and its original dry-run captures.
 
-Existing host_contention records per-arm host load and vCPU schedstat deltas,
-including runqueue_wait_ns. Those observations determine actual exposure;
-no new host-load acceptance threshold is introduced and the currently active
-census is not labelled quiet. Shared-host published results stay separate.
+## Cohort and shared runner
 
-No timed arm is submitted during current guests1331,1356 and1386. Heavy/KVM
-queues stop after those jobs; discovery1387 and retirement1357--1362 remain
-queued. Case3 and stock payloads are handled first, with their exact external
-input gaps recorded. After these are resolved or remain externally blocked,
-the available quiet commands run serially. At this preparation step guest0,
-CC/LD/AR0/0/0; no performance ratio or completed measurement is claimed.
+Config.json contains four actual commands for nginx,PostgreSQL,Redis and
+libbpf. Each runs ten stock→Native→AOT cycles,30 arms per command,120 arms
+over the table. No unrelated will job runs during these windows. The groups
+holding stream discovery and retirement work stay paused, and only the
+selected table job is started after the actual case3 qualifications and40
+clean timed arms. No automatic queue gate or host-load threshold is added.
+
+The existing applications.py and compilation.py implement the triple order;
+the same execute/guest/pinning/observer paths stage and run every arm. The
+old default Native/AOT pair mode and single-image mode remain available.
+Workloads,2GiB/four vCPUs,CPU0–3 pinning,5s service warmup,30s wrk/pgbench
+windows,one million Redis SET/GET requests,ten cycles and compiler-j4 remain
+as before. The separate ext4 Native within-boot command remains eleven30s
+segments/ten updates with held references; it is not included in the120-arm
+three-kernel application table.
+
+Every arm retains actual kernel path/size/mtime,command/export/serial/output,
+pinning,host load stream,vCPU schedstat wait deltas,guest CPU counters,
+metrics and system release/cmdline/modules/mitigations/read errors. System
+description runs outside the workload window for all three kernels. A
+failed read,failed arm or partial cycle stays in the raw record; a completed
+triple's ratios never replace any arm's absolute values. Requested c642
+config metadata is distinguished from actual stock release/boot path.
+
+Applications record the direct value ratios AOT/stock,Native/stock,AOT/Native
+for every metric and cycle,with their medians/minima/maxima. Thus a throughput
+ratio above1 means greater throughput,a latency/wall-time ratio above1 means
+longer time. The historical cost_ratio column retains its original meaning
+for the Native/AOT pair; the three explicitly named value ratios carry the
+requested comparison. The compiler reader similarly joins the three wall
+times by cycle. All arms remain in raw/cycle directories and output CSVs.
+
+## Separate stock input, unchanged c642 outputs
+
+Job1407 returns0,reading the same pinned official Ubuntu mainline package
+as1395 and retaining only its17,478,144B boot member as inputs/stock.vmlinuz.
+The matching519,169B overlay.ko already exists under inputs/stock-modules;
+only stock compilation arms load it, before their unchanged data-disk setup.
+No stock source/build tree is created,no kernel/module is compiled,and the
+Native/AOT c642 slots are not swapped. Stock-input-1407 records the actual
+four input paths and the official package member. This follows the17:02
+clarification: the stock binary is a baseline input,beside the one c642
+Native/AOT built set. It supersedes the historical single-slot run plan for
+future measurements. Earlier slot restoration receipts remain unchanged.
+
+## Focused preparation evidence and limits
+
+All four triple command previews return0,including application Bash syntax.
+Host control1406 passes the existing measurement test node in3.807s,including
+stock input staging without modifying the Native slot,stock-only module/
+boot selection,the six-arm/two-cycle order fixture,and the three ratio
+fields. No new test node is added. Misnamed invocation1405 fails before any
+test runs; its error and corrected1406 result are both retained in controls/.
+These host fixtures and previews establish no KVM timing result.
+
+Current new triple guests0,image CC/LD/AR0/0/0,producer0. The old config
+comparison and actual per-arm runtime state remain part of the stock
+comparison's interpretation. No quietness or isolated compiler cost is
+inferred from this preparation. Next: read actual case3 results,then execute
+the120-arm table alone and publish all three requested ratios per metric.
+Frozen settings,paper and design files stay unchanged.

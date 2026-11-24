@@ -622,7 +622,8 @@ class MeasurementIOAssertions:
             self.assertEqual([r[-2]for r in calls],[stock_path,None,None]*2)
             self.assertEqual([r[-3]for r in calls],[[module],[],[]]*2)
             self.assertTrue(all(r[-1]for r in calls))
-            self.assertEqual(len(list(csv.DictReader((root/'run/results.csv').open()))),6)
+            with (root/'run/results.csv').open() as stream:
+                self.assertEqual(len(list(csv.DictReader(stream))),6)
 
     def _partitioned_csv_contracts(self):
         from tools.common import write_csv_stream

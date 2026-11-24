@@ -34,14 +34,14 @@
         "--stock-kernel",
         "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
         "native",
         "aot"
       ],
-      "status": "prepared; dry-run and case3 completion precede submission"
+      "status": "CLI/shell preview only; not submitted until case3 completes"
     },
     {
       "name": "postgres",
@@ -73,14 +73,14 @@
         "--stock-kernel",
         "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
         "native",
         "aot"
       ],
-      "status": "prepared; dry-run and case3 completion precede submission"
+      "status": "CLI/shell preview only; not submitted until case3 completes"
     },
     {
       "name": "redis",
@@ -112,14 +112,14 @@
         "--stock-kernel",
         "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
         "native",
         "aot"
       ],
-      "status": "prepared; dry-run and case3 completion precede submission"
+      "status": "CLI/shell preview only; not submitted until case3 completes"
     },
     {
       "name": "compilation",
@@ -142,14 +142,14 @@
         "--stock-module",
         "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko"
       ],
-      "dry_run_returncode": null,
+      "dry_run_returncode": 0,
       "planned_arms": 30,
       "order": [
         "stock",
         "native",
         "aot"
       ],
-      "status": "prepared; dry-run and case3 completion precede submission"
+      "status": "CLI/shell preview only; not submitted until case3 completes"
     },
     {
       "name": "ext4-within-boot",
@@ -200,7 +200,7 @@
   "queue": "Run each thirty-arm stock/Native/AOT cohort alone; no other will experiment job runs in these windows. Keep other heavy/KVM groups paused and retain every arm.",
   "host_observations": "existing per-arm host load, CPU counters, vCPU schedstat runqueue_wait_ns and raw traces; no new quiet threshold or benchmark tuning",
   "priority": "After case study3 clean qualifications and40 timed arms; before remaining retirement repetitions,W1,stream21",
-  "result": "preparation only; no triple arm executed",
+  "result": "four triple CLI/shell previews0, one focused host control0; stock baseline staged, no triple timing arm executed",
   "stock_input": "/workspaces/store/trees/edit-loop-native/inputs/stock.vmlinuz",
   "stock_overlay": "/workspaces/store/trees/edit-loop-native/inputs/stock-modules/overlay.ko",
   "triple_cycles": 10,
@@ -210,5 +210,17 @@
     "native_over_stock",
     "aot_over_native"
   ],
-  "authorization": "Coordinator2026-11-24 17:02: prebuilt stock baseline is its own input; c642 Native/AOT build slots remain unchanged"
+  "authorization": "Coordinator2026-11-24 17:02: prebuilt stock baseline is its own input; c642 Native/AOT build slots remain unchanged",
+  "stock_input_stage": {
+    "job": 1407,
+    "returncode": 0,
+    "record": "experiments/eval/quiet-host-20261124/stock-input-1407/stock-kernel.json"
+  },
+  "host_controls": {
+    "job": 1406,
+    "returncode": 0,
+    "node": "tools.eval.test_measure.Measurement.test_measurement_reads_built_images_and_calls_only_kvm_tools",
+    "seconds": 3.807,
+    "guest": 0
+  }
 }

@@ -501,7 +501,7 @@ def checkpoint(raw, rows):
             continue
         ratios=[r['cost_ratio'] for r in samples]
         summary.append(dict(mode=mode,pairs=len(samples),unit=samples[0]['unit'],
-                            request_error_pairs=sum(any(r.get(side+'_'+kind,0) for side in ('native','aot') for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')) for r in samples),
+                            request_error_pairs=sum(any(r.get(side+'_'+kind,0) for side in ('stock','native','aot') for kind in ('connect_errors','read_errors','write_errors','timeouts','http_errors')) for r in samples),
                             cost_ratio_median=statistics.median(ratios),cost_ratio_min=min(ratios),cost_ratio_max=max(ratios)))
         if 'stock' in samples[0]:
             for field in ('aot_over_stock','native_over_stock','aot_over_native'):
