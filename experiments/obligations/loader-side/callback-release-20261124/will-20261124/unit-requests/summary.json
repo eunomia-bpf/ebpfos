@@ -1,0 +1,22 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ4"
+  ],
+  "units": 435,
+  "rows": 1309,
+  "missing": 363,
+  "by_producer": {
+    "item8-A-B": 5,
+    "item23-W1": 187,
+    "item21-stream": 285
+  },
+  "request": "/workspaces/.agent-state/coordinator/units-request.txt",
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "producer": false,
+  "guest": false,
+  "scope": "Exact directory names from retained original read dependencies plus explicit pair instrumentation. Changed-site private imports can extend this list; no complete new-version read trace is claimed.",
+  "readiness": "inputs/build/src restored; each requested unit uses raw/units-<dir>-restored.marker; full restoration marker will not appear"
+}

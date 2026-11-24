@@ -9,6 +9,12 @@ settings. The host preparation itself establishes no guest execution result.
 
 ## Native runtime qualification after the inputs marker
 
+Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
+final set, and04-isolation-restored.marker will not appear. The selective
+unit request in unit-requests/analysis.md is now written for item8 (RQ4),
+W1 and the update stream (RQ2). Job1305 returns0, image CC/LD/AR0/0/0;
+the existing Native1303 continues independently of unit restoration.
+
 10:30 authorization supersedes the earlier full-marker prerequisite for
 map_create. Jobs1298/1299 regenerate stage recipes and the approved one-line
 component using restored build/src. Exactly one component C frontend runs;

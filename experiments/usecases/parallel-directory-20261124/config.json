@@ -21,7 +21,8 @@
     "AR": 0
   },
   "runtime_switch_markers": [
-    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
-    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-inputs-restored.marker"
-  ]
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-inputs-restored.marker",
+    "/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker"
+  ],
+  "unit_readiness": "Coordinator10:58: full marker will not appear. Exact original provider directories in callback-release-20261124/will-20261124/unit-requests/units.csv; request units individually and read raw/units-<dir>-restored.marker. New candidate imports can extend that original dependency set."
 }
