@@ -190,7 +190,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1473",
+      "receipt": "/workspaces/store/queue/job-1473/trials/1795554003632766589/receipt.json"
     },
     {
       "stage": 13,
@@ -215,7 +218,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1474",
+      "receipt": "/workspaces/store/queue/job-1474/trials/1795554004396090654/receipt.json"
     },
     {
       "stage": 14,
@@ -240,7 +246,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1475",
+      "receipt": "/workspaces/store/queue/job-1475/trials/1795554009205431586/receipt.json"
     },
     {
       "stage": 16,
@@ -265,7 +274,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1476",
+      "receipt": "/workspaces/store/queue/job-1476/trials/1795554011520282655/receipt.json"
     },
     {
       "stage": 17,
@@ -290,7 +302,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1477",
+      "receipt": "/workspaces/store/queue/job-1477/trials/1795554013165268861/receipt.json"
     },
     {
       "stage": 18,
@@ -315,7 +330,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1478",
+      "receipt": "/workspaces/store/queue/job-1478/trials/1795554014669429731/receipt.json"
     },
     {
       "stage": 19,
@@ -340,7 +358,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-19/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1479",
+      "receipt": "/workspaces/store/queue/job-1479/trials/1795554016570879588/receipt.json"
     },
     {
       "stage": 20,
@@ -365,7 +386,10 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-20/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; final packages/source overlays unchanged.",
+      "results_pushed": "b448d997d9",
+      "job": "1480",
+      "receipt": "/workspaces/store/queue/job-1480/trials/1795554019822434730/receipt.json"
     }
   ],
   "image_CC": 0,

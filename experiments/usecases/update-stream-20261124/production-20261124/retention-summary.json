@@ -1,0 +1,14 @@
+{
+  "stages": 14,
+  "jobs_returncode": 0,
+  "selected_files": 5740,
+  "input_bytes": 2959943864,
+  "packed_bytes": 1198328048,
+  "logical_bytes_saved": 1761615816,
+  "workspace_free_bytes": 44357746688,
+  "maximum_resumed_producers": 2,
+  "minimum_start_free_bytes": 25000000000,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0
+}
