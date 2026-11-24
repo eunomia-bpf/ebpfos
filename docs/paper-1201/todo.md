@@ -293,3 +293,5 @@ VERIFY W1修正后1429真实结果（RQ2）：26TU/1293根变为655compiled、61
 VERIFY 收到1357完成状态后读实数（RQ2/RQ4）：Native05实际rc2，5次有效build后cc1 PID28760被guest OOM杀死，第6次rc2；export/reader1447为0不覆盖失败。842fresh held FD、284已知地址引用、800入口/36表pub-rest0错；100 post-loader callback/1写相关，观察该群派发至释放文本0，full-free覆盖仍open。Native现5boot=2全负载通过/3OOM失败，累计544 callback/25相关；完整archive/serial/收据在native-held-1357。镜像CC/LD/AR0/0/0，不报并发性能比。
 
 VERIFY20:17退役重复（RQ2/RQ4）：AOT1412全负载Success，24次有效libbpf/ELF，100配对callback/0写相关、已观察该population释放文本派发0；842freshFD/284已知地址引用覆盖，800入口36表pub-rest0错。三AOT boot累计312callback/6相关，完整物理释放与系统全量dispatch仍open。完整guest/serial/reader和收据在callback-release-20261124/will-20261124/aot-held-1412，1413原命令已启动；CC/LD/AR0/0/0。
+
+VERIFY20:21 W1输入port（RQ2）：1454读系列merge-base的129文件，2个404确为新增header；1460三方移植系列自身delta到c642，115文件clean、2新增header、14冲突完整保留（含dcache30区/namei13区/dcache.h3区）。避免把全head无关后续基线API当成W1改动；c642-series-port逐文件CSV/输入ZIP/收据、1453现有host节点13.256s通过。冲突未隐去，未称完整可运行版本、无image/source改动、CC/LD/AR0/0/0；14流候选继续实际producer。

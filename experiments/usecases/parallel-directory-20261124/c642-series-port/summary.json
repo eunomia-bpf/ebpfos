@@ -1,0 +1,116 @@
+{
+  "source_projection": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/projection.json",
+  "base_projection": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-base-20261124/stage-110/projection.json",
+  "source_files": 131,
+  "image_build": false,
+  "guest": false,
+  "research_questions": [
+    "RQ2"
+  ],
+  "merged": 115,
+  "added": 2,
+  "unresolved": [
+    {
+      "path": "fs/afs/dir_silly.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0010-dir_silly.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0010-dir_silly.c.log"
+    },
+    {
+      "path": "fs/ceph/dir.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0022-dir.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0022-dir.c.log"
+    },
+    {
+      "path": "fs/ceph/inode.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0024-inode.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0024-inode.c.log"
+    },
+    {
+      "path": "fs/configfs/dir.c",
+      "status": "merge_conflict",
+      "returncode": 4,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0028-dir.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0028-dir.c.log"
+    },
+    {
+      "path": "fs/dcache.c",
+      "status": "merge_conflict",
+      "returncode": 30,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0032-dcache.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0032-dcache.c.log"
+    },
+    {
+      "path": "fs/fuse/readdir.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0048-readdir.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0048-readdir.c.log"
+    },
+    {
+      "path": "fs/isofs/dir.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0059-dir.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0059-dir.c.log"
+    },
+    {
+      "path": "fs/namei.c",
+      "status": "merge_conflict",
+      "returncode": 13,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0066-namei.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0066-namei.c.log"
+    },
+    {
+      "path": "fs/nfs/dir.c",
+      "status": "merge_conflict",
+      "returncode": 2,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0067-dir.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0067-dir.c.log"
+    },
+    {
+      "path": "fs/nfs/unlink.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0074-unlink.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0074-unlink.c.log"
+    },
+    {
+      "path": "fs/proc/base.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0093-base.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0093-base.c.log"
+    },
+    {
+      "path": "fs/proc/proc_sysctl.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0095-proc_sysctl.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0095-proc_sysctl.c.log"
+    },
+    {
+      "path": "fs/smb/client/readdir.c",
+      "status": "merge_conflict",
+      "returncode": 1,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0101-readdir.c",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0101-readdir.c.log"
+    },
+    {
+      "path": "include/linux/dcache.h",
+      "status": "merge_conflict",
+      "returncode": 3,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0114-dcache.h",
+      "diagnostic": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0114-dcache.h.log"
+    }
+  ],
+  "projection": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-rebased-added-20261124/stage-110/projection.json",
+  "CC": 0,
+  "LD": 0,
+  "AR": 0
+}
