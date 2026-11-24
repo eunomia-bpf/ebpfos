@@ -1,0 +1,31 @@
+{
+  "research_questions": ["RQ2", "RQ4", "RQ5"],
+  "authorization": "Coordinator 2026-11-24 09:42 and 10:30: regenerate only the approved map_create component using restored build/src, without waiting for the full units marker",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "kernel_checkout": "a8b5e8dcc9 (unchanged)",
+  "image_inputs": "c6426300d8 final isolation Native/AOT",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0},
+  "component_source_compilations": 1,
+  "steps": [
+    {"job": 1298, "trial": "1795516308125363391", "returncode": 0, "action": "existing tools.aot.lower_unit --make-rules: stage recipe metadata only"},
+    {"job": 1299, "trial": "1795516316606889846", "returncode": 0, "action": "existing map-create-prepare: one approved C frontend capture and Native/AOT base bindings"},
+    {"job": 1300, "trial": "1795516381373810462", "returncode": 1, "action": "Native ABI projection: old shared host adapter lacked --source-register-abi; no additional C frontend"},
+    {"job": 1301, "trial": "1795516423242803648", "returncode": 0, "action": "existing --build-source-reader: update existing native-source-names target only", "host_build": {"CXX_objects": 1, "executable_links": 1}, "libbpf": "existing incremental make, no compile/link output"},
+    {"job": 1302, "trial": "1795516530064978373", "returncode": 0, "action": "Native ABI projection and bindings from the same component IR; component C frontend 0"}
+  ],
+  "recorded_recipe_comparison": {
+    "reference_command": "experiments/final-real-applications/component-within-boot-20261123/native-callback-mounted-config.json",
+    "reference_publication": "experiments/final-real-applications/ext4-runtime-20261123/native-2381/guest/map-create-publication.json.gz",
+    "source_change": "Only add case BPF_MAP_TYPE_OPERATIONS beside BPF_MAP_TYPE_STRUCT_OPS in map_create's capability switch",
+    "program": "map_create",
+    "target": "map_create",
+    "text_target": true,
+    "request_tier": "auto; actual execution tier must be read from the new guest receipt",
+    "source_definition": "kernel/bpf/syscall.c:1375",
+    "abi_projection": {"function": "map_create", "before_parameters": 3, "after_parameters": 2, "pass": "LLVM deadargelim"},
+    "scope": "Matches the recorded one-line recipe, component entry, Source definition and Native projection method; no claim of byte-identical regeneration or successful guest publication"
+  },
+  "native_package": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+  "native_retirement": {"job": 1303, "trial": "1795516587020528408", "run": "20261124-will-ext4-native-held-01", "state": "submitted after CLI/generated-shell dry-run returned 0", "image_compilation": {"CC": 0, "LD": 0, "AR": 0}},
+  "raw_retained": true
+}

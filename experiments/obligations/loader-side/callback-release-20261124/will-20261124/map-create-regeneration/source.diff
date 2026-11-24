@@ -1,0 +1,10 @@
+--- c6426300d8/kernel/bpf/syscall.c
++++ map-create-version/kernel/bpf/syscall.c
+@@ -1493,6 +1493,7 @@
+ 	case BPF_MAP_TYPE_LRU_HASH:
+ 	case BPF_MAP_TYPE_LRU_PERCPU_HASH:
+ 	case BPF_MAP_TYPE_STRUCT_OPS:
++	case BPF_MAP_TYPE_OPERATIONS:
+ 	case BPF_MAP_TYPE_CPUMAP:
+ 	case BPF_MAP_TYPE_ARENA:
+ 	case BPF_MAP_TYPE_INSN_ARRAY:
