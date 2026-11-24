@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/fs/inode.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/inode.c",
+      "use-external-name": false
+    }
+  ]
+}

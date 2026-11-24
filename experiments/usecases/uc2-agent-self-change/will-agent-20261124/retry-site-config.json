@@ -1,0 +1,77 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "atime-original",
+      "baseline": "atime-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "atime_needs_update"
+      ]
+    },
+    {
+      "id": "atime-filter-order-r2",
+      "baseline": "atime-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-atime_needs_update-20261124/package/files.json",
+      "functions": [
+        "atime_needs_update"
+      ]
+    },
+    {
+      "id": "stat-original",
+      "baseline": "stat-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "vfs_getattr_nosec"
+      ]
+    },
+    {
+      "id": "stat-output-merge-r2",
+      "baseline": "stat-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-vfs_getattr_nosec-20261124/package/files.json",
+      "functions": [
+        "vfs_getattr_nosec"
+      ]
+    },
+    {
+      "id": "clockevents-original",
+      "baseline": "clockevents-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "clockevents_program_event"
+      ]
+    },
+    {
+      "id": "clockevents-compact-fallback-r2",
+      "baseline": "clockevents-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-clockevents_program_event-20261124/package/files.json",
+      "functions": [
+        "clockevents_program_event"
+      ]
+    },
+    {
+      "id": "filemap-original",
+      "baseline": "filemap-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    },
+    {
+      "id": "filemap-retry-reset-r2",
+      "baseline": "filemap-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-filemap-get-entry-20261124/package/files.json",
+      "functions": [
+        "filemap_get_entry"
+      ]
+    }
+  ]
+}

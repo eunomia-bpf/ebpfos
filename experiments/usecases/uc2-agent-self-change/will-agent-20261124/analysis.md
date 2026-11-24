@@ -275,3 +275,13 @@ existing original=True intake, which limits a replacement to the unchanged
 Source's unchecked field paths. This supplies the already implemented option
 B facts, not new verifier rules or newly granted sites. Every recompiled
 candidate still needs a fresh normal load and unchanged item 19 review.
+
+The source-intake retries compiled successfully: atime 1499, stat 1500,
+clockevents 1501 and filemap 1502. Their C bodies are unchanged from the
+previous proposals. retry-producers/ retains each actual recipe, overlay,
+queue return code and original field facts. These are limited path sets
+(for example clockevents has only arg0:dev); no pointer-null branch or other
+runtime check was inserted. retry-site-config.json names four original/r2
+pairs. Its exact replay CLI passed the existing dry-run, with the same
+6 GiB, four CPUs/load workers and 60 CPU-second budget. No new normal or
+site result is inferred from compilation.
