@@ -10,6 +10,21 @@
   "source_fix": "2e9746f4f0",
   "reason": "Restore existing host extractor correctness for function typedef declarations; no producer semantics or budgets tuned",
   "dry_run": "ninja -n units: existing libbpf make check, one CXX object, one host link; no image/kernel/Native targets",
-  "status": "prepared",
-  "limits": "Only existing host units target in the canonical persistent CMake build; no new compiler source edits, BPF codegen/JIT/verifier changes or measurement setting changes"
+  "status": "completed rc0; existing units target installed",
+  "limits": "Only existing host units target in the canonical persistent CMake build; no new compiler source edits, BPF codegen/JIT/verifier changes or measurement setting changes",
+  "job": 1553,
+  "trial": "1795564193672253292",
+  "returncode": 0,
+  "installed": {
+    "path": "/workspaces/store/trees/edit-loop-native/compiler/units",
+    "size": 2199704,
+    "mtime_ns": 1795564269613095481
+  },
+  "build_observations": {
+    "host_cxx_objects": 1,
+    "host_links": 1,
+    "native_image_CC": 0,
+    "native_image_LD": 0,
+    "native_image_AR": 0
+  }
 }

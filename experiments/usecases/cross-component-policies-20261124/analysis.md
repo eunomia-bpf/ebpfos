@@ -356,3 +356,13 @@ with no new compiler-source edit or performance tuning. The prior lane note
 calling every producer tool frozen was too broad. Existing Ninja dry-run
 shows one host CXX object/link and the existing libbpf make check, with no
 image/kernel/Native target. Exact command: units-refresh.json.
+
+Host extractor refresh1553/trial1795564193672253292 returned0. The existing
+canonical CMake/Ninja target compiled one host units CXX object, linked one
+host executable and atomically installed the same named tree/compiler/units
+output. The log also records the existing libbpf make check. Native/image
+CC/LD/AR were0/0/0; this was a host-tool correctness update, not a component
+or kernel/image build. No source, budget or BPF codegen/JIT/verifier setting
+was changed for performance. Source-results/units-refresh-1553 retains the
+actual command/log/receipt, and units-refresh.json records the installed file
+size/mtime. The network component must still pass its own focused retry.
