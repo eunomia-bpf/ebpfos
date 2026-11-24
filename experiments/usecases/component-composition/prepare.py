@@ -838,6 +838,9 @@ def main():
     parser.add_argument('--compress-records',type=Path,
         help='closed experiment records and data disks; retain their bytes as zstd')
     parser.add_argument('--record-suffix',action='append',help='selected closed record formats to retain, such as .log; default all record formats')
+    parser.add_argument('--retention-codec',choices=('zstd','xz'),default='zstd',help='codec for explicit closed-input retention')
+    parser.add_argument('--retention-level',type=int,help='explicit retention compression level')
+    parser.add_argument('--retention-min-bytes',type=int,default=0,help='minimum size of each explicitly selected closed intermediate')
     parser.add_argument('--compress-closed-tree',type=Path,
         help='retain every regular file of an unused completed launch payload as zstd')
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
@@ -936,10 +939,11 @@ def main():
         from tools.aot.outputs import compress_retained
         root=args.compress_closed_tree or args.compress_records or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units'
         suffixes=tuple(args.record_suffix or ('.img','.json','.yaml','.txt','.csv','.log','.d'))if args.compress_records else('.bc',)
-        paths=sorted(path for path in root.rglob('*') if (args.compress_closed_tree or path.suffix in suffixes) and path.is_file() and not path.is_symlink())
+        paths=sorted(path for path in root.rglob('*') if (args.compress_closed_tree or path.suffix in suffixes) and path.is_file() and not path.is_symlink() and path.stat().st_size>=args.retention_min_bytes)
+        level=args.retention_level if args.retention_level is not None else 3
         if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(path.stat().st_size for path in paths),
-            scope=str(root),codec='zstd',workers=os.cpu_count() or 1)))
-        else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1)))
+            scope=str(root),codec=args.retention_codec,level=level,minimum_bytes=args.retention_min_bytes,workers=os.cpu_count() or 1)))
+        else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1,codec=args.retention_codec,level=level)))
         return
     if args.repackage_component:
         if args.dry_run:

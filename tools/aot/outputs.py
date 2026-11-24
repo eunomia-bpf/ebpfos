@@ -79,7 +79,7 @@ def publish(source, target):
 
 
 def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='zstd',keep_name=False):
-    """Change unused intermediates to zstd representations; retain every byte."""
+    """Compress unused intermediates, retaining their bytes and shared aliases."""
     from concurrent.futures import ThreadPoolExecutor
     result=Path(result);result.mkdir(parents=True,exist_ok=True)
     def volume():
@@ -104,13 +104,18 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
         path=group[0]
         size=path.stat().st_size
         temporary=path.with_name(path.name+'.compressing')
-        data=path.read_bytes()
+        data=path.read_bytes() if codec!='xz' or recompress else None
         if recompress:
             decoded=C.create_string_buffer(library.ZSTD_getFrameContentSize(data,len(data)))
             written=library.ZSTD_decompress(decoded,len(decoded),data,len(data))
             if library.ZSTD_isError(written):raise RuntimeError('libzstd decompression error: '+str(path))
             data=decoded.raw[:written]
-        if codec=='gzip':
+        if codec=='xz':
+            with temporary.open('wb') as stream:
+                subprocess.run(['xz','-'+str(level),'--stdout','--',str(path)],
+                               stdout=stream,check=True)
+            compressed=temporary.stat().st_size
+        elif codec=='gzip':
             import gzip
             packed=gzip.compress(data,compresslevel=level,mtime=0)
             temporary.write_bytes(packed);compressed=len(packed)
@@ -120,20 +125,21 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
             if library.ZSTD_isError(compressed):raise RuntimeError('libzstd compression error: '+str(path))
             with temporary.open('wb') as stream:stream.write(buffer.raw[:compressed])
         in_place=recompress or keep_name
-        destination=path if in_place else path.with_name(path.name+'.zst')
+        suffix='.xz' if codec=='xz' else '.zst'
+        destination=path if in_place else path.with_name(path.name+suffix)
         if not in_place and destination.exists() and not filecmp.cmp(temporary,destination,shallow=False):
             # A logical IR path must restore its current bytes. Archive the
             # previous compressed product, keeping the canonical name current.
-            destination.rename(path.with_name(path.name+'.'+str(time.time_ns())+'.zst'))
+            destination.rename(path.with_name(path.name+'.'+str(time.time_ns())+suffix))
         # Replacement retains the full raw data in its compressed format;
         # no source/output deletion command is used.
         os.replace(temporary,path)
         if not in_place:path.rename(destination)
         records=[dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed)]
         for alias in group[1:]:
-            retained=alias if in_place else alias.with_name(alias.name+'.zst')
+            retained=alias if in_place else alias.with_name(alias.name+suffix)
             if not in_place and retained.exists() and not filecmp.cmp(destination,retained,shallow=False):
-                retained.rename(alias.with_name(alias.name+'.'+str(time.time_ns())+'.zst'))
+                retained.rename(alias.with_name(alias.name+'.'+str(time.time_ns())+suffix))
             share(destination,alias)
             if not in_place:alias.rename(retained)
             records.append(dict(source=str(alias),retained=str(retained),before_bytes=size,
@@ -145,14 +151,14 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
             for group in pool.map(one,groups.values()):
                 for row in group:
                     records.append(row);stream.write(json.dumps(row)+'\n');stream.flush()
-    summary=dict(files=len(records),before_bytes=sum(r['before_bytes'] for r in records),
+    summary=dict(files=len(records),codec=codec,level=level,before_bytes=sum(r['before_bytes'] for r in records),
         after_bytes=sum(r['after_bytes'] for r in records),volume_before=before,volume_after=volume())
     (result/'result.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
 
-def restore_retained(paths,result,*,jobs):
-    """Restore referenced IR from its retained zstd representation in place."""
+def restore_retained(paths,result,*,jobs,codec=None):
+    """Restore referenced IR from its retained zstd or xz representation."""
     from concurrent.futures import ThreadPoolExecutor
     result=Path(result);result.mkdir(parents=True,exist_ok=True)
     library=C.CDLL('libzstd.so.1')
@@ -161,6 +167,14 @@ def restore_retained(paths,result,*,jobs):
     library.ZSTD_isError.argtypes=[C.c_size_t];library.ZSTD_isError.restype=C.c_uint
     before=os.statvfs(result)
     def one(path):
+        packed_xz=path.with_name(path.name+'.xz')
+        if codec=='xz' or (not path.with_name(path.name+'.zst').exists() and packed_xz.exists()):
+            pending=path.with_name(path.name+'.restoring')
+            with pending.open('wb') as stream:
+                subprocess.run(['xz','--decompress','--stdout','--',str(packed_xz)],stdout=stream,check=True)
+            size=packed_xz.stat().st_size;written=pending.stat().st_size
+            os.replace(pending,packed_xz);packed_xz.rename(path)
+            return dict(source=str(packed_xz),restored=str(path),before_bytes=size,after_bytes=written)
         source=path.with_name(path.name+'.zst');data=source.read_bytes()
         size=library.ZSTD_getFrameContentSize(data,len(data));buffer=C.create_string_buffer(size)
         written=library.ZSTD_decompress(buffer,size,data,len(data))

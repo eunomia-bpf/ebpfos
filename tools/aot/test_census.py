@@ -33,6 +33,17 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     old=tmp_path/'old.bc';previous[0].rename(old.with_name(old.name+'.zst'))
     restore_retained([old],tmp_path/'restore-previous',jobs=2)
     assert old.read_bytes()==first
+    # The explicit low-cost xz retention preserves every byte and alias.
+    from tools.aot.outputs import share
+    import lzma
+    alias=tmp_path/'xz-alias.bc';share(retained_ir,alias)
+    compressed=compress_retained([retained_ir,alias],tmp_path/'retain-xz',jobs=2,codec='xz',level=1)
+    current=retained_ir.with_name(retained_ir.name+'.xz')
+    assert compressed['codec']=='xz'and compressed['level']==1
+    assert lzma.decompress(current.read_bytes())==second
+    assert current.stat().st_ino==alias.with_name(alias.name+'.xz').stat().st_ino
+    restore_retained([retained_ir],tmp_path/'restore-xz',jobs=2,codec='xz')
+    assert retained_ir.read_bytes()==second
     from tools.aot.census_export import guest_capacity
     gib = 1 << 30
     cores = max(1, (os.cpu_count() or 4)//4)
