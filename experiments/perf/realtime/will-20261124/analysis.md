@@ -117,3 +117,22 @@ workload load pilots using the single current Kilted installation. Actual
 candidate files are needed for their full command dry-runs; none are queued
 against placeholders. The four extra coordinator workers announced23:25
 own their directories/jobs and also respect the shared quiet marker.
+
+## Actual baseline package and additional input readset (RQ7)
+
+1530 completed the baseline with740 emitted component objects,1,026 entry
+records and0 native exceptions. Its741st discovered component,
+operations:sys_call_table (component-733),failed composition before codegen:
+units/0_27098/lowered.bc is absent. This is an unavailable input,not a
+compiler/verifier rejection or a completed whole741-component version.
+Candidate production continues; no final candidate count is inferred.
+
+All1,484 members of that holder map exactly through the actual baseline
+units.tsv.804 mapped lowered inputs are absent (none has an xz sibling);
+680 exist. reader-1530/syscall-holder-inputs.csv retains every member and
+path. additional-units-request.txt gives exactly804 units/<dir> names,now
+appended to the coordinator restoration request. Existing image/source/
+Native and the740 emitted siblings stay unchanged. The complete failure
+record and baseline entries/native inventories are gzip-retained here.
+The historical740-object/1,026-entry ROS2 package has the same emitted
+counts,but equality of those counts alone is not a byte/function comparison.
