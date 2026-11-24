@@ -18,6 +18,9 @@ without rewriting the file; distinct add/add drafts keep Git's conflict
 result and leave HEAD, the shared index and local files untouched. Unrelated
 untracked paths remain outside the snapshot. The existing real-Git control
 covers these additions alongside preserved staged and unstaged tracked edits.
+Host queued control1543/trial1795563559832032094 returned0 (one existing
+real-Git test, 0.469s); the actual shared checkout then integrated successfully
+through the same helper. Evidence: [control receipt](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/shared-checkout-1543/receipt.json).
 TEST subsequently found an older negative publication test still expecting
 non-conflicting dirty divergence to refuse. The existing case now checks
 successful integration, both retained histories, uncommitted draft layers and
