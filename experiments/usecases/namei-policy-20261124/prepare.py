@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--providers',default='',help='comma-separated callees compiled as providers, never published')
     parser.add_argument('--function',default='lookup_fast')
     parser.add_argument('--source',default='fs/namei.c')
     parser.add_argument('--recipe',type=Path,default=Path('fs/.namei.o.cmd'))
@@ -28,7 +29,7 @@ def main():
     recipe=args.recipe
     record=dict(target=target,source=str(source),definition=str(definition),recipe=str(recipe),
         image_build=False,guest=False,publication=False,site_review='pending',
-        original_field_facts=True)
+        original_field_facts=True,providers=args.providers)
     if args.dry_run:
         print(json.dumps(record));return
     from runtime.link.source_proposal import prepare
@@ -50,7 +51,8 @@ def main():
     write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
         name=str(source.resolve()),**{'external-contents':str(changed.resolve()),
         'use-external-name':False})]),indent=2)+'\n')
-    entries=prepare(args.tree,recipe,[target],args.out/'component',source=source,
+    providers=[name for name in args.providers.split(',') if name]
+    entries=prepare(args.tree,recipe,[target]+providers,args.out/'component',source=source,
         overlay=overlay,targets=[target],original=True)
     compiler=args.tree/'compiler'
     image=args.tree/'inputs/native.vmlinux'
