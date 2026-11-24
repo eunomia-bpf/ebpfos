@@ -2501,6 +2501,8 @@ The item22 experiment's experiments/eval/stock-linux-20261124/prepare.py reads t
 
 The callback-release will-20261124/preflight.py experiment prepares a Native boot inventory/trace qualification through the existing Python runtime mapper, loader-capture reader, BTF member reader and generic KVM runner; it publishes no component and builds no image.
 
+Its --fd-holder-plan maps the frozen table-only map_create object through existing image.prepare metadata handling. fd_holder_control.py calls the existing segment controller's retain_version, then observes actual program/FD liveness after the original loader and child exit; no new retention implementation, component code or replacement is introduced.
+
 The existing component-composition/prepare.py --restore-runtime-parts accepts the earlier transport.csv/files.json.gz directory as well as ordered tar parts. It preserves source compression bytes, restores data-only maps and joins legacy producer-object metadata to the retained image.tsv load objects; absent Source IR/constant-pool intermediates remain explicit in the report.
 
 The standalone callback_release.py also reads an existing runtime package via --package, using its actual image.tsv load objects and operations.tsv fields through the same ELF/BTF address survey as retained tar parts. It loads no program, runs no producer and asserts no complete IR escape coverage.
