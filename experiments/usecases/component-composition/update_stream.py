@@ -159,7 +159,7 @@ def project_stream(tree,plan,out,*,dry_run=False):
 
 
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
-                  native_formals=None,native_pointer_fields=None):
+                  native_formals=None,native_pointer_fields=None,reuse_source_units=False):
     """Use the existing Source, composition, emission and target-binding paths."""
     from importlib import import_module
     from runtime.link.components import Components
@@ -185,14 +185,17 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         changed_functions_without_retained_holder=sorted(changed-represented),
         native_formals=str(native_formals)if native_formals else None,
         native_pointer_fields=str(native_pointer_fields)if native_pointer_fields else None,
+        source_units_reused=reuse_source_units,
         image_CC=0,image_LD=0,image_AR=0,guest=0)
     if dry_run:return result
     destination=projection.parent/'producer'
     destination.mkdir(exist_ok=True)
-    previous=producer.preserve_producer_records(destination)
-    units=producer.release_units(tree,None,[record['commit']],destination,jobs=jobs,
-        retain_intermediates=True,native_entry_abi=True,source_projection=projection,
-        native_formals=native_formals,native_pointer_fields=native_pointer_fields)
+    previous=producer.preserve_producer_records(projection.parent,names=('producer','component-version'))
+    if reuse_source_units:units=destination/'candidate-units.tsv'
+    else:
+        units=producer.release_units(tree,None,[record['commit']],destination,jobs=jobs,
+            retain_intermediates=True,native_entry_abi=True,source_projection=projection,
+            native_formals=native_formals,native_pointer_fields=native_pointer_fields)
     compiler=tree/'compiler';emitted=projection.parent/'component-version'
     entries,native=compile_components(catalog,None,emitted,units=units,
         linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
@@ -231,11 +234,13 @@ def main():
     parser.add_argument('--catalog-entries',type=Path,help='retained entries supplying actual holder membership and binding records')
     parser.add_argument('--native-formals',type=Path,help='existing frozen Native unused-formal facts for component Source adaptation')
     parser.add_argument('--native-pointer-fields',type=Path,help='existing frozen Native pointer-field call facts for component Source adaptation')
+    parser.add_argument('--reuse-source-units',action='store_true',help='compose retained candidate units again without a Source frontend')
     args=parser.parse_args()
     if args.produce_stage is not None:
         print(json.dumps(produce_stage(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),
             args.produce_stage,args.catalog_entries.resolve(),jobs=args.jobs,dry_run=args.dry_run,
-            native_formals=args.native_formals,native_pointer_fields=args.native_pointer_fields)))
+            native_formals=args.native_formals,native_pointer_fields=args.native_pointer_fields,
+            reuse_source_units=args.reuse_source_units)))
         return
     if args.adapt_projection:
         print(json.dumps(adapt_source_projection(args.tree.resolve(),args.adapt_projection.resolve(),

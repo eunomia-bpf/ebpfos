@@ -71,7 +71,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1433",
+      "receipt": "/workspaces/store/queue/job-1433/trials/1795550220970540261/receipt.json"
     },
     {
       "order": 4,
@@ -140,7 +142,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1434",
+      "receipt": "/workspaces/store/queue/job-1434/trials/1795550221746980441/receipt.json"
     },
     {
       "order": 8,
@@ -219,7 +223,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1435",
+      "receipt": "/workspaces/store/queue/job-1435/trials/1795550222523494282/receipt.json"
     },
     {
       "order": 9,
@@ -298,7 +304,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1436",
+      "receipt": "/workspaces/store/queue/job-1436/trials/1795550223283141661/receipt.json"
     },
     {
       "order": 10,
@@ -377,7 +385,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1437",
+      "receipt": "/workspaces/store/queue/job-1437/trials/1795550224061277967/receipt.json"
     },
     {
       "order": 11,
@@ -458,7 +468,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1438",
+      "receipt": "/workspaces/store/queue/job-1438/trials/1795550224826032191/receipt.json"
     },
     {
       "order": 12,
@@ -541,7 +553,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1439",
+      "receipt": "/workspaces/store/queue/job-1439/trials/1795550225623400549/receipt.json"
     },
     {
       "order": 13,
@@ -625,7 +639,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1440",
+      "receipt": "/workspaces/store/queue/job-1440/trials/1795550226415490140/receipt.json"
     },
     {
       "order": 14,
@@ -710,7 +726,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1441",
+      "receipt": "/workspaces/store/queue/job-1441/trials/1795550227210819217/receipt.json"
     },
     {
       "order": 16,
@@ -796,7 +814,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1442",
+      "receipt": "/workspaces/store/queue/job-1442/trials/1795550228018499346/receipt.json"
     },
     {
       "order": 17,
@@ -883,7 +903,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1443",
+      "receipt": "/workspaces/store/queue/job-1443/trials/1795550228847242294/receipt.json"
     },
     {
       "order": 18,
@@ -970,7 +992,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1444",
+      "receipt": "/workspaces/store/queue/job-1444/trials/1795550229660776634/receipt.json"
     },
     {
       "order": 19,
@@ -1057,7 +1081,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1445",
+      "receipt": "/workspaces/store/queue/job-1445/trials/1795550230438850243/receipt.json"
     },
     {
       "order": 20,
@@ -1144,7 +1170,9 @@
         ],
         "state": "queued independent untimed producer; no success dependency on another version"
       },
-      "state": "corrected Native ABI facts prepared; initial two attempts kept as diagnostics, not runnable versions"
+      "state": "queued with exact frozen Native ABI facts",
+      "job": "1446",
+      "receipt": "/workspaces/store/queue/job-1446/trials/1795550231250761781/receipt.json"
     }
   ],
   "image_CC": 0,
@@ -1160,5 +1188,18 @@
     "formals": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
     "pointer_fields": "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json",
     "scope": "Reuse the exact Native2470 source ABI adaptation, including prior poison unused-formal and field-pointer projection fixes; no compiler/kernel rebuild or new guard."
+  },
+  "required_unit_restoration": {
+    "directories": 615,
+    "new_requests": 615,
+    "request_file": "/workspaces/.agent-state/coordinator/units-request.txt",
+    "readset": "missing-unit-reads-*.csv",
+    "sample": [
+      "units/0_10388",
+      "units/0_10419",
+      "units/0_10461",
+      "units/0_10482",
+      "units/0_10485"
+    ]
   }
 }

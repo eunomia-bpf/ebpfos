@@ -521,12 +521,12 @@ def release_units(tree, prefixes, releases, out, *, jobs, source_identities=None
     return path
 
 
-def preserve_producer_records(out):
+def preserve_producer_records(out, *, names=None):
     """Keep closed diagnostics before make updates this producer's products."""
     import time,gzip
     from tools.common import thread_map
     out=Path(out)
-    names=('baseline','candidate','compiler-baseline','compiler-candidate','candidate-units','release-probe','original-facts')
+    names=names or ('baseline','candidate','compiler-baseline','compiler-candidate','candidate-units','release-probe','original-facts')
     records=[p for name in names for p in (out/name).rglob('*')if p.is_file()and not p.is_symlink()
              and(p.suffix in('.json','.log','.csv','.tsv')or p.name=='source.diff')]
     records.extend(p for p in out.glob('*.json')if p.is_file())
