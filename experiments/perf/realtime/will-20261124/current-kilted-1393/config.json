@@ -1,0 +1,48 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "authorization": "Coordinator2026-11-24 15:45: same five current signed Kilted package names; one installation for all new timed arms; historical cohort separate",
+  "resolved_current": [
+    {
+      "Package": "ros-kilted-controller-manager",
+      "Version": "5.20.0-1noble.20261118.235256"
+    },
+    {
+      "Package": "ros-kilted-forward-command-controller",
+      "Version": "5.18.1-1noble.20261118.235647"
+    },
+    {
+      "Package": "ros-kilted-robot-state-publisher",
+      "Version": "3.4.4-1noble.20261114.093042"
+    },
+    {
+      "Package": "ros-kilted-ros2-control",
+      "Version": "5.20.0-1noble.20261119.015800"
+    },
+    {
+      "Package": "ros-kilted-ros2-controllers",
+      "Version": "5.18.1-1noble.20261119.014030"
+    }
+  ],
+  "archives": 355,
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "component_frontends": 0,
+  "guest": 0,
+  "dry_command": [
+    "python3",
+    "experiments/perf/realtime/run.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261124-will-kilted-current-payload",
+    "--ros2-statistics",
+    "ros2-pilot",
+    "--dry-run"
+  ],
+  "payload_dry_run_returncode": 0
+}

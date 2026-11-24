@@ -1,0 +1,6 @@
+ros-kilted-forward-command-controller:
+  Installed: (none)
+  Candidate: 5.18.1-1noble.20261118.235647
+  Version table:
+     5.18.1-1noble.20261118.235647 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main amd64 Packages

@@ -1,0 +1,6 @@
+Package,Version
+ros-kilted-controller-manager,5.20.0-1noble.20261118.235256
+ros-kilted-forward-command-controller,5.18.1-1noble.20261118.235647
+ros-kilted-robot-state-publisher,3.4.4-1noble.20261114.093042
+ros-kilted-ros2-control,5.20.0-1noble.20261119.015800
+ros-kilted-ros2-controllers,5.18.1-1noble.20261119.014030

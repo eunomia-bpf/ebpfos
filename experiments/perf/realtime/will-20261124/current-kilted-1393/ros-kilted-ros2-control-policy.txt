@@ -1,0 +1,6 @@
+ros-kilted-ros2-control:
+  Installed: (none)
+  Candidate: 5.20.0-1noble.20261119.015800
+  Version table:
+     5.20.0-1noble.20261119.015800 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main amd64 Packages

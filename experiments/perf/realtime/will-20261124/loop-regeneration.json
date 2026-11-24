@@ -1,0 +1,35 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "authorization": "Coordinator2026-11-24 15:45: regenerate the loop component on will using the recorded producer",
+  "job": 1396,
+  "receipt": "/workspaces/store/queue/job-1396/trials/1795535622473542373/receipt.json",
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--config",
+    "experiments/final-real-applications/component-variant.json",
+    "--source-prefix",
+    "/kernel/sched/",
+    "--source-prefix",
+    "/kernel/time/",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop",
+    "--retain-intermediates",
+    "--estimated-additional-gib",
+    "6"
+  ],
+  "dry_run_returncode": 0,
+  "missing_original_units_requested": 1702,
+  "requested_union": 2137,
+  "units_request": "/workspaces/.agent-state/coordinator/units-request.txt",
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "scope": "existing same-source unroll4 component producer; no kernel/image or new whole-image Source build",
+  "queue": "held behind stock; start when requested units restored and Native slot restoration confirmed; do not start deferred stream1387 ahead of must items",
+  "actual_producer_result": "pending"
+}

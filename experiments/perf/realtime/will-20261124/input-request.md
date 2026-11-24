@@ -1,3 +1,8 @@
+Update15:45: the historical restore request below is superseded. Current signed
+Kilted is installed by1393 and frozen for the new cohort; loop is regenerated
+locally by1396 after1702 requested unit directories restore. Nothing depends
+on phobos returning. See current-kilted-1393 and loop-regeneration.json.
+
 # case3 exact runtime input handoff (RQ7)
 
 First must item in the15:13 queue order. Keep the2405--2411 launch and

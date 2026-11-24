@@ -1,0 +1,6 @@
+ros-kilted-robot-state-publisher:
+  Installed: (none)
+  Candidate: 3.4.4-1noble.20261114.093042
+  Version table:
+     3.4.4-1noble.20261114.093042 500
+        500 http://packages.ros.org/ros2/ubuntu noble/main amd64 Packages

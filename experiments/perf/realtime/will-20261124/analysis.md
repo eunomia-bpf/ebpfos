@@ -18,3 +18,17 @@ or different realtime workload is substituted. The original qualified
 2406/2407 receipts and final timed results remain required after the runtime
 payloads are restored. This is a named external-input gap; available stock
 and quiet-host preparation proceeds in priority order.
+
+## Coordinator15:45 decisions applied
+
+The phobos payload gap is replaced by a local route. Current signed Kilted
+installation1393 succeeds (355 archives, five exact versions in
+current-kilted-1393), and its mapped runtime dry-run returns0. The same
+installation supplies every new timing arm; older phobos arms stay separate.
+The1702 loop directories are appended to units-request.txt (union2137),
+and the recorded component producer1396 is submitted with no image build.
+Stock controller1395 installs only the single Native slot, invokes the
+existing table commands and creates restore-native-slot.request on completion
+or cohort error. The coordinator restores/cmp-checks c642 and writes a fresh
+native-slot-restored-UTC marker. Active old-base consumers must finish first.
+No new timed arm, stock boot or completed loop producer is claimed here.
