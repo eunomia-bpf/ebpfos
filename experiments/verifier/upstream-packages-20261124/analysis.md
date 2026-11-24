@@ -38,10 +38,11 @@ The runtime map points at merged load objects, not those unavailable producer
 intermediates. Config/commands now point at the restored runtime transport.
 
 The inputs-restored marker and both frozen boot executables have arrived.
-Normal census execution remains after Native/AOT retirement; their historical
-map_create version and capture bpftool are still missing. Producer work waits
-for the full restored marker. No normal-verifier share or mixed-tier guest
-success is claimed yet. Config.json records the
+Normal census execution follows the first Native/AOT held-version boots.
+Native1303 is complete and AOT1306 is running; approved map_create versions
+and capture bpftool are now available. The actual runtime census requires
+no original-unit restoration and no full marker. No normal-verifier share
+or mixed-tier guest success is claimed yet. Config.json records the
 existing log15/6144MiB/4vCPU/4worker/60CPU-second/512-entry census settings.
 Incomplete loads remain a separate population from stock verifier refusals.
 
