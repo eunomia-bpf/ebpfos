@@ -1,0 +1,15 @@
+{
+  "files": 487,
+  "codec": "xz",
+  "level": 1,
+  "before_bytes": 250596012,
+  "after_bytes": 101411544,
+  "volume_before": {
+    "total_bytes": 518843850752,
+    "available_bytes": 25487130624
+  },
+  "volume_after": {
+    "total_bytes": 518843850752,
+    "available_bytes": 25824137216
+  }
+}

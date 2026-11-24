@@ -301,3 +301,5 @@ VERIFY20:21 W1输入port（RQ2）：1454读系列merge-base的129文件，2个40
 VERIFY20:24第21项14候选全部已实际启动（RQ2）：1433–1446各2worker，Native ABI事实与c642源码一致；已结束stage1/4/9分别emit0/0/1入口、compose失败45/47/52，缺原provider unit精确原因逐组件CSV，不能称完整更新就绪。余11实际运行中不赋结果；615目录/7316读取已写恢复清单，当前0目录到位，原始Source可复用组合重试；producer/metadata/收据在update-stream-20261124/production-20261124，CC/LD/AR0/0/0。stage18及后续prefix缺口、未映射holder继续显式保留。
 
 VERIFY20:55磁盘调度（RQ2，第21项）：已完成stage1/4/8/9/10/11的emit/compose失败依次0/45、0/47、1/52、1/52、1/54、1/54，真实结果和逐组件缺provider原因已归档；stage09分配890,355,712B（849.1MiB），其中未压缩bitcode242,213,752B、已有zstd588,968,485B。footprint-before.csv列六stage。1439–1446保持暂停未杀死；先推结果后对完成stage的>=64KiB中间IR用xz -1保留压缩，恢复producer最多2个且/workspaces空闲>=25GB；现有retirement/USECASE guest不动，镜像CC/LD/AR0/0/0。
+
+VERIFY20:56磁盘执行（RQ2）：六个已发布stage的xz -1任务1467–1472全部rc0，footprint-after.csv逐stage给实际占用和输入/压缩字节，完整路径映射及收据保留；20:55:54恢复1439/1440时分别空闲29,883,506,688/29,906,190,336B，仅这两个producer恢复，1441–1446继续paused；retirement与USECASE guest未动。

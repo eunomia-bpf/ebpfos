@@ -48,3 +48,7 @@ verdict follows from these emissions. Guest publications0 so far. Each
 completed stage retains its original Source selection and full failure
 metadata in gzip, per-component cause CSV, and exact job receipts/logs.
 All raw generated artifacts remain at the recorded tree path.
+
+All six xz retention jobs1467–1472 return0. footprint-after.csv and each stage's xz-retention/files.jsonl preserve the exact raw-to-compressed path, byte counts and execution receipts. The six inputs total1213225712B, retained as491109588B of xz data. These are selected-file logical byte counts; the measured stage allocation is a separate column. Existing zstd data remains unchanged.
+
+At20:55:54, starts1439/1440 observe29,883,506,688B and29,906,190,336B free, respectively. They are the only two resumed item21 producers;1441–1446 remain paused. disk-resume-20261124.json retains the start observations. No retirement or USECASE guest is paused or modified.
