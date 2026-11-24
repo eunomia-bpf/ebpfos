@@ -11,6 +11,8 @@
     VERIFY Native资格1288（RQ2/RQ4/RQ5）：真实KVM1、rc0、tsc/tsc；713记录701读成功/12缺bpftool，10 release+2 callback probe注册EINVAL，全部raw已保留will-20261124/native-preflight。未发布组件/触发2472，不写0 dispatch；完整回归仍缺runtime-input-handoff.md所列原map_create包及capture binary，producer依完整marker。CC/LD/AR0/0/0。
     VERIFY Native FD实控1297（RQ2/RQ4/RQ5）通过：原frozen table-only map_create对象只加载1 trusted程序，空entry link替换0文本/0表；原loader及其direct child退出后独立holder仅有program FD3，fdinfo/驻留ID6一致。真实验证retain_version保活API；JIT9,042B、memlock8,192B、holder RSS15,998,976B分开报告，raw在will-20261124/native-fd-control。CC/LD/AR0/0/0，组件/镜像未生成；不是2472条件/842规模。bpftool及build-src marker已到，仍缺固定map_create运行包；遵守完整marker前不producer、kernel checkout不动。
     VERIFY10:36（RQ2/RQ4/RQ5）：按09:42/10:30新授权，1298仅恢复recipe元数据，1299完成唯一批准map_create的1次组件C前端；1300遇旧宿主adapter缺--source-register-abi，1301仅更新现有target的1个CXX对象/1次host link，1302复用同一IR投影成功、未再C前端。已对照Git原recipe/发布元数据核对一行case、map_create目标、Source定义及3→2参数投影，未声称字节一致。Native完整退役1303/trial1795516587020528408已dry-run0并实际启动842-program包、11x30s/10切换/2GiB4CPU；完成/回调计数待真实结果。镜像CC/LD/AR0/0/0，foreign kernel checkout不动；旧完整marker限制对此组件已被新指令替代。
+    VERIFY 18:42功能并行恢复（RQ2/RQ4）：1400仍在组件link-units，不再把功能回归也串行在它之后。沿原2GiB/4CPU/11段10更新/whole-holder/callback协议，继续Native05–10和AOT02–10；15条CLI/shell预演均0，四次Native旧启动中2次OOM失败保留，不补成通过。确切命令与内存/独立选择计划在callback-release-20261124/will-20261124/functional-repeat-20261124；case3 timed40及item26 triple120仍等功能/producer清空后独占，镜像CC/LD/AR0/0/0。
+
 2. 第 15 项：VERIFY 在真实的上游 ext4、virtio-net 包上跑加载器的组合与加载卸载检查，包已经存在。第 19 项按现有数字和写明的未定原因收尾，读取工具不再打磨。
 3. 之后才是各 case study 的决定性数字。
 4. 评估按 RQ1–RQ7 组织（operator 11-24："你要确保把这个 RQ 写进 plan"），见 docs/evaluation.md 的"研究问题"一节；每个实验、每条 lane 任务写明它回答哪个 RQ。
