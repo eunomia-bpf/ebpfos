@@ -2380,6 +2380,12 @@ surveys function-address relocations and supported same-block stores/call
 arguments in retained component ELF archives, reusing the ELF, BTF line and
 BPF readers. It preserves unresolved materializations and missing IR; it
 neither establishes complete escape coverage nor changes code retirement.
+The standalone loader report joins stored-address sites to actual containing
+program bindings and observed holder FDs, writing per-site coverage separately
+from full physical-retirement premises. The experiment controller's optional
+version holder forks before its first detach and preserves the loaded
+program references until guest shutdown; it does not retain an attached
+rule/link and does not change image-link or the kernel release path.
 [high_frequency.py](../experiments/usecases/component-composition/high_frequency.py) uses the frozen fixed-prototype `bpf_trace_vprintk` formatter for the same task/PID/TGID/pipe records, enabling its existing trace event;
 prepares the two filemap source versions through the existing source producer;
 its `run` action reuses the shared service runner with selected/peer nginx,

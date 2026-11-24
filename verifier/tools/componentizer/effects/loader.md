@@ -184,6 +184,33 @@ references, leaving retirement open. Availability evaluates every required
 entry both currently and after the supplied publication/unlink plan. This is
 not a separate native fallback or an executable call-path check.
 
+### Escaped code addresses
+
+The package also declares `stored_address_sites_complete` and
+`stored_address_sites` (an array, JSON path, or the retained
+stored-callback-sites.csv). Each site has `id`, `version`, `callback`,
+`storing_function`, `object_field`, and all containing `providers`. For a CSV,
+`program_bindings` maps every named object to its actual provider ID; missing
+copies stay open. The CSV's source survey is partial until its missing IR,
+aliases and indirect stores have evidence; listing known sites is not a
+complete-inventory assertion.
+
+`state.held_program_refs` records `version`, `provider`, `kind:"program_fd"`,
+`program_id`, `fdinfo_program_id`, `holder_pid`, `fd`, `holder_alive:true`,
+`fd_open:true`, `acquired_before_retirement:true`. These are observed holder
+and `/proc/PID/fdinfo/FD` facts, not a planned PID or program-name match.
+The referenced state provider has the same program_id and is resident.
+The experiment's holder JSON supplies acquisition observations; USECASE must
+refresh its process/FD liveness after rollback rather than treating an old
+ready file as proof the holder is still alive.
+
+Each report writes escaped-addresses.csv and includes per-site coverage in
+the retirement row. A live matching FD covers that containing graph, while
+unknown census leaves the full obligation open. Requesting physical retirement
+of a provider still named by a reachable site also stays open even when its
+reference is held: holding the program postpones reclamation. This manual
+report neither releases a version nor changes the loader or kernel.
+
 ## Evidence boundary and supported sufficient cases
 
 All conclusions are conditional on faithful, complete package metadata,

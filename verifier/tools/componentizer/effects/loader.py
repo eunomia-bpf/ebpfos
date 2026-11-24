@@ -73,6 +73,22 @@ def load_package(path):
     for key in ("units", "entries"):
         if isinstance(package.get(key), str):
             package[key] = read(base / package[key])
+    if isinstance(package.get("stored_address_sites"), str):
+        sites_path = base / package["stored_address_sites"]
+        if sites_path.suffix == ".csv":
+            bindings = {}
+            for row in package.get("program_bindings", []):
+                bindings.setdefault(Path(row["object"]).name, []).append(row["provider"])
+            with sites_path.open(newline="") as stream:
+                package["stored_address_sites"] = [dict(row,
+                    id=f"stored-address-{index}", version=package["id"],
+                    providers=sorted({p for name in row.get("objects", "").split(";")
+                                      for p in bindings.get(Path(name).name, [])}),
+                    unmapped_objects=[name for name in row.get("objects", "").split(";")
+                                      if not bindings.get(Path(name).name)])
+                    for index, row in enumerate(csv.DictReader(stream), 1)]
+        else:
+            package["stored_address_sites"] = read(sites_path)
     rows = list(package.get("producer_entries", []))
     diagnostics = list(package.get("package_diagnostics", []))
     for logical, source in files.items():
@@ -323,6 +339,54 @@ def boundaries(package, state):
     return result("operation_boundary", gaps, "quiescent publication and outermost captured decisions retained for inventoried active/deferred work")
 
 
+def escaped_addresses(package, state):
+    """Per-site code leases; coverage never means a reachable site is retired."""
+    sites = package.get("stored_address_sites")
+    gaps, rows = [], []
+    if package.get("stored_address_sites_complete") is not True or not isinstance(sites, list):
+        gaps.append("complete stored-address site inventory unavailable")
+    references = state.get("held_program_refs", [])
+    providers = {p.get("id"): p for p in state.get("providers", [])}
+    retiring = state.get("operation", {}).get("unlink_order", [])
+    seen = set()
+    for site in sites if isinstance(sites, list) else []:
+        identity = site.get("id")
+        missing, held = [], []
+        if not identity or identity in seen:
+            missing.append("missing or duplicate stored-address site ID")
+        seen.add(identity)
+        version = site.get("version", package.get("id"))
+        required = site.get("providers")
+        if site.get("unmapped_objects"):
+            missing.append("containing objects lack program bindings: " + ";".join(site["unmapped_objects"]))
+        if not isinstance(required, list) or not required:
+            missing.append("containing program/provider correspondence unavailable")
+            required = []
+        for provider in required:
+            record = providers.get(provider, {})
+            matches = [r for r in references if r.get("provider") == provider and r.get("version") == version
+                       and r.get("kind") == "program_fd" and r.get("holder_alive") is True
+                       and r.get("acquired_before_retirement") is True
+                       and r.get("fd_open") is True and isinstance(r.get("holder_pid"), int)
+                       and r["holder_pid"] > 0 and isinstance(r.get("fd"), int) and r["fd"] >= 0
+                       and record.get("program_id") is not None
+                       and r.get("program_id") == record.get("program_id")
+                       and r.get("fdinfo_program_id") == record.get("program_id")]
+            if not matches or record.get("resident") is not True:
+                missing.append(f"{provider}: live matching holder program FD unavailable")
+            else:
+                held.append(dict(provider=provider, holder_pid=matches[0]["holder_pid"], fd=matches[0]["fd"]))
+            if provider in retiring:
+                gaps.append(f"{identity}: reachable stored address still names a provider planned for retirement: {provider}")
+        rows.append(dict(id=identity, version=version, storing_function=site.get("storing_function"),
+                         callback=site.get("callback"), object_field=site.get("object_field"),
+                         providers=required, status="open" if missing else "discharged",
+                         reason="; ".join(missing) if missing else "live holder program references cover every containing graph",
+                         held_references=held))
+        gaps.extend(f"{identity}: {m}" for m in missing)
+    return rows, gaps
+
+
 def retirement(package, state):
     gaps = fresh(package, state) + complete(state, "threads", "active", "queued", "callbacks", "bindings", "rules", "journals", "decisions")
     operation = state.get("operation", {})
@@ -336,7 +400,11 @@ def retirement(package, state):
                 gaps.append(f"{category}/{row.get('id')}: provider references unavailable")
             elif any(p in targets for p in refs):
                 gaps.append(f"{category}/{row.get('id')}: old provider still referenced")
-    return result("retirement", gaps, "no inventoried frame, operation, deferred callback, binding or inverse references retiring providers")
+    escaped, missing = escaped_addresses(package, state)
+    gaps += missing
+    return result("retirement", gaps, "inventoried escaped addresses have held graph references; no reachable provider is being physically retired",
+                  escaped_address_sites=escaped,
+                  stored_address_sites_complete=package.get("stored_address_sites_complete") is True)
 
 
 def unlink_order(package, state):
@@ -499,6 +567,12 @@ def run(package_path, state_path, *, out, reader=None, checker=None, workers=Non
             "Protocol consequences assume a well-formed original image and faithful execution of that kernel.",
             "Declared package entries bound availability coverage; complete shared-state and lifecycle premises remain separate."]
     (out / "report.json").write_text(json.dumps(answer, indent=2) + "\n")
+    with (out / "escaped-addresses.csv").open("w", newline="") as stream:
+        fields = ["id", "version", "storing_function", "callback", "object_field", "providers", "status", "reason", "held_references"]
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        for row in report["obligations"]["retirement"].get("escaped_address_sites", []):
+            writer.writerow({k: json.dumps(v) if isinstance(v, list) else v for k, v in row.items()})
     with (out / "obligations.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["version", "obligation", "status", "reason", "premises", "external_contracts"])
         writer.writeheader()

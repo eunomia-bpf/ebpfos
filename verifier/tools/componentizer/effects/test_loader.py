@@ -19,7 +19,8 @@ def fixture():
                    units=[dict(function="entry", requires=[dict(kind="entry", name="helper", provider="base"),
                                                          dict(kind="type", name="state:v1", provider="base")])],
                    entries=[dict(program="entry", entry="entry")], compared_versions=["old"],
-                   writes_complete=True, writes=[], shared_types_complete=True, shared_types=[])
+                   writes_complete=True, writes=[], shared_types_complete=True, shared_types=[],
+                   stored_address_sites_complete=True, stored_address_sites=[])
     providers = [dict(id=name, resident=True, runnable=True, scopes=["left"],
                       entries=["entry", "helper"], types=["state:v1"], depends_on=[])
                  for name in ("base", "new")]
@@ -55,6 +56,43 @@ def controls(out, *, reader=None, checker=None):
     assert len(baseline["obligations"]) == 10
     assert all(v["status"] == "discharged" for v in baseline["obligations"].values()), baseline
     rows.append(dict(case="complete-small-package", result="pass", detail="10 conditional discharged rows"))
+
+    from verifier.tools.componentizer.effects.loader import escaped_addresses
+    site = dict(id='inode-work', version='candidate', callback='private_worker',
+                storing_function='constructor', object_field='inode.work.func', providers=['new'])
+    lease = dict(version='candidate', provider='new', kind='program_fd',
+                 program_id=158, fdinfo_program_id=158, holder_pid=400, fd=7,
+                 fd_open=True, holder_alive=True, acquired_before_retirement=True)
+    p, s = deepcopy(package), deepcopy(state)
+    p['stored_address_sites'] = [site]
+    s['providers'][1]['program_id'] = 158
+    s['held_program_refs'] = [lease]
+    covered, gaps = escaped_addresses(p, s)
+    assert covered[0]['status'] == 'discharged' and not gaps
+    rows.append(dict(case='escaped-site-held-graph', result='pass', detail='actual program FD identity covers constructor graph'))
+    for name, mutate in [
+        ('dead-holder', lambda p,s: s['held_program_refs'][0].update(holder_alive=False)),
+        ('wrong-program', lambda p,s: s['held_program_refs'][0].update(fdinfo_program_id=159)),
+        ('late-reference', lambda p,s: s['held_program_refs'][0].update(acquired_before_retirement=False)),
+        ('wrong-version', lambda p,s: s['held_program_refs'][0].update(version='different')),
+        ('incomplete-census', lambda p,s: p.update(stored_address_sites_complete=False)),
+        ('unmapped-copy', lambda p,s: p['stored_address_sites'][0].update(unmapped_objects=['other.o'])),
+        ('physical-retirement', lambda p,s: s['operation'].update(unlink_order=['new']))]:
+        pp, ss = deepcopy(p), deepcopy(s)
+        mutate(pp, ss)
+        evidence, missing = escaped_addresses(pp, ss)
+        assert missing, name
+        if name == 'physical-retirement':
+            assert evidence[0]['status'] == 'discharged', 'held references postpone rather than prove physical retirement'
+        rows.append(dict(case='escaped-'+name, result='pass', detail='missing premise remains open'))
+    from importlib import import_module
+    holder = import_module('experiments.usecases.component-composition.high-frequency-20261123.controller')
+    plan = holder.retained_version_plan([
+        dict(id=1,name='constructor',pids=[dict(pid=10)],bytes_jited=100,bytes_memlock=4096),
+        dict(id=1,name='constructor',pids=[dict(pid=10)],bytes_jited=100,bytes_memlock=4096),
+        dict(id=2,name='other-version',pids=[dict(pid=11)],bytes_jited=500,bytes_memlock=4096)],10,'candidate')
+    assert len(plan['programs']) == 1 and plan['bytes_jited'] == 100 and plan['bytes_memlock'] == 4096
+    rows.append(dict(case='holder-version-id-and-memory', result='pass', detail='distinct program IDs counted once; other loader excluded'))
 
     # Each mutation represents a distinct unsatisfied premise, not a linter.
     cases = [

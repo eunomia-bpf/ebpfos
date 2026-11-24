@@ -565,6 +565,8 @@ def segmented_publication_script(a,captures=None):
     control=('/usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console '
         '--segment-seconds '+str(a.segment_seconds)+' --switches '+str(a.within_boot_switches)+
         (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk else''))
+    if getattr(a,'retain_stored_addresses',False):
+        control+=' --retain-stored-addresses --retained-version '+shlex.quote(a.retained_version)
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
@@ -838,6 +840,8 @@ def main():
     parser.add_argument('--retire-completed',action='store_true',help='retire successful arm launch caches; preserve all captured outputs')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--within-boot-switches',type=int,default=0,help='one prepared global graph, alternating image/upstream segments')
+    parser.add_argument('--retain-stored-addresses',action='store_true',help='experiment-side program FD holder survives rollback until guest shutdown')
+    parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')
     a=parser.parse_args()

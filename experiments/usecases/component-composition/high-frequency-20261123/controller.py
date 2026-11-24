@@ -8,6 +8,7 @@ import argparse
 import ctypes as C
 import json
 import os
+import signal
 import subprocess
 from pathlib import Path
 import time
@@ -36,6 +37,85 @@ def checked(value,what):
     return value
 
 
+def retained_version_plan(programs, loader_pid, version):
+    """Keep this loaded version in full while its source escape census is open.
+
+    ID, rather than root spelling, distinguishes code graphs. Report the kernel's
+    charged/JIT fields separately; their sum is not total resident memory.
+    """
+    selected = {p['id']: p for p in programs
+                if any(owner['pid'] == loader_pid for owner in p.get('pids', []))}
+    return dict(version=version, policy='whole loaded version; stored-address census incomplete',
+        programs=[dict(program_id=identity, program=p.get('name'),
+            bytes_jited=p.get('bytes_jited'), bytes_memlock=p.get('bytes_memlock'),
+            map_ids=p.get('map_ids', [])) for identity, p in sorted(selected.items())],
+        bytes_jited=sum(p.get('bytes_jited', 0) for p in selected.values()),
+        bytes_memlock=sum(p.get('bytes_memlock', 0) for p in selected.values()),
+        memory_complete=all('bytes_jited' in p and 'bytes_memlock' in p for p in selected.values()),
+        memory_boundary='reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate')
+
+
+def retain_version(lib, inventory, loader_pid, version, path):
+    """Fork the experiment's FD holder before any bootstrap detach.
+
+    The child keeps program FDs only, never an attached link/policy. Long-lived
+    slots have no observed teardown here, so this holder lives until guest
+    shutdown. No time-based or controller-exit release is implemented.
+    """
+    plan = retained_version_plan(inventory, loader_pid, version)
+    opened = {}
+    try:
+        if path.exists():
+            raise ValueError('retention output already exists; use this run\'s new output path')
+        if not plan['programs']:
+            raise ValueError('no version programs observed for loader PID')
+        for row in plan['programs']:
+            identity = row['program_id']
+            opened[identity] = checked(lib.bpf_prog_get_fd_by_id(identity), 'retained version program')
+        child = os.fork()
+        if child == 0:
+            try:
+                os.setsid()
+                keep = set(opened.values()) | {0, 1, 2}
+                for name in os.listdir('/proc/self/fd'):
+                    fd = int(name)
+                    if fd not in keep:
+                        try: os.close(fd)
+                        except OSError: pass
+                refs = []
+                for identity, fd in opened.items():
+                    info = Path('/proc/self/fdinfo/'+str(fd)).read_text()
+                    observed = next((int(line.split(':', 1)[1]) for line in info.splitlines()
+                                     if line.startswith('prog_id:')), None)
+                    if observed != identity:
+                        raise ValueError('held fdinfo differs from acquired program ID')
+                    refs.append(dict(provider='bpf_prog:'+str(identity), version=version,
+                        kind='program_fd', program_id=identity, fdinfo_program_id=observed,
+                        holder_pid=os.getpid(), fd=fd, fd_open=True, holder_alive=True,
+                        acquired_before_retirement=True))
+                plan.update(holder_pid=os.getpid(), held_program_refs=refs,
+                            acquired_ns=time.monotonic_ns(), release='guest shutdown; no object teardown claimed')
+                pending=path.with_name(path.name+'.pending-'+str(os.getpid()))
+                pending.write_text(json.dumps(plan, indent=2)+'\n')
+                pending.rename(path)
+                while True: signal.pause()
+            except BaseException:
+                os._exit(1)
+        # The ready file is written only after the child checks every inherited FD.
+        while not path.exists():
+            ended, status = os.waitpid(child, os.WNOHANG)
+            if ended:
+                raise RuntimeError('version holder exited before acquiring its references: '+str(status))
+            time.sleep(.01)
+        report = json.loads(path.read_text())
+        if report.get('holder_pid') != child:
+            raise ValueError('retention output belongs to a different holder')
+        return opened, report
+    except BaseException:
+        for fd in opened.values(): os.close(fd)
+        raise
+
+
 def entry_segments(args):
     """Reuse a complete loaded graph; alternate global default/upstream policies."""
     lib=C.CDLL(str(args.library),use_errno=True)
@@ -50,14 +130,20 @@ def entry_segments(args):
     original=next(row for row in inventory if row.get('type')=='entry' and
         any(p['pid']==os.getppid() for p in row.get('pids',[])))
     args.result.with_name('segment-bootstrap-link.json').write_text(json.dumps(original,indent=2)+'\n')
-    opened=[];link=-1;result={}
+    opened=[];link=-1;result={};retained={}
     marker=args.marker.open('w',buffering=1)
     def emit(event,index,variant):
         marker.write(f'CS2_SEGMENT {event} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
     try:
+        if args.retain_stored_addresses:
+            programs=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
+            retained,record=retain_version(lib,programs,os.getppid(),args.retained_version,args.retention_result)
+            opened.extend(retained.values());result['retained_version']=record
         functions=[]
         for row in original['members']:
-            fd=checked(lib.bpf_prog_get_fd_by_id(row['prog_id']),'retained program');opened.append(fd)
+            fd=retained.get(row['prog_id'])
+            if fd is None:
+                fd=checked(lib.bpf_prog_get_fd_by_id(row['prog_id']),'retained program');opened.append(fd)
             functions.append(Function(0,row['target_btf_id'],fd))
         maps=[]
         for identity in original['operations_ids']:
@@ -189,6 +275,9 @@ def main():
     parser.add_argument('--switches',type=int,default=10)
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--result',type=Path,default=Path('/output/segment-controller.json'))
+    parser.add_argument('--retain-stored-addresses',action='store_true')
+    parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
+    parser.add_argument('--retention-result',type=Path,default=Path('/output/retained-version.json'))
     parser.add_argument('--ready-file',type=Path)
     parser.add_argument('--go-file',type=Path)
     parser.add_argument('--marker',type=Path,default=Path('/sys/kernel/tracing/trace_marker'))
@@ -201,7 +290,8 @@ def main():
     if args.dry_run:
         print(json.dumps(dict(cycles=args.cycles,transitions=args.switches if args.entry_segments else 2*args.cycles,
             segments=args.switches+1 if args.entry_segments else None,version_record_bytes=C.sizeof(Version),
-            function_record_bytes=C.sizeof(Function),build=False,guest_syscalls=False)))
+            function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
+            retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
     elif args.build_loop:raise SystemExit(build_loop(args))
     else:
         result=entry_segments(args)if args.entry_segments else run(args)
