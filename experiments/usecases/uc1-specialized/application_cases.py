@@ -251,8 +251,16 @@ def profile_application(out, duration, boot, image_elf, *, roles=('DATABASE', 'P
                             symbolization='guest text symbol within image ELF function extent; other addresses unresolved')
             (out/'kernel-profile-rips.txt').write_text(''.join(f'{rip:x}\n' for rip in rips))
             (out/'kernel-profile.json').write_text(json.dumps(observer, indent=2)+'\n')
+    summarize_profile(out,image_elf)
+
+
+def summarize_profile(out,image_elf):
+    """Symbolize retained guest samples without another boot."""
+    observer=json.loads((out/'kernel-profile.json').read_text())
+    rips=[int(line,16) for line in (out/'kernel-profile-rips.txt').read_text().splitlines()]
     try:
-        symbols = out/'guest/profile-kallsyms.gz'
+        symbols = out/'run/profile-kallsyms.gz'
+        if not symbols.is_file():symbols=out/'guest/profile-kallsyms.gz'
         if rips and symbols.is_file():
             kallsyms = out/'kernel-profile-kallsyms.txt'
             kallsyms.write_bytes(gzip.decompress(symbols.read_bytes()))
@@ -2049,7 +2057,7 @@ def argument_parser():
     p.add_argument('--switch-length',type=int,
                    help='specialize the operation entry length argument for the selected request class')
     p.add_argument('--dry-run', action='store_true')
-    p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'request-prepare', 'request-run', 'switch-prepare', 'switch-run', 'switch-summarize', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
+    p.add_argument('action', nargs='?', choices=('map-create-evidence', 'map-create-prepare', 'prepare', 'prepare-switches', 'switch-discover', 'switch-component', 'switch-operations', 'request-prepare', 'request-run', 'switch-prepare', 'switch-run', 'switch-summarize', 'profile-summarize', 'switch-observer', 'file-switch-observer', 'file-switch-prepare', 'file-switch-run', 'measure', 'witness', 'summarize'), default='measure')
     return p
 
 
@@ -2091,6 +2099,9 @@ def main():
         return
     if a.action == 'switch-component':
         prepare_switch_component(a)
+        return
+    if a.action == 'profile-summarize':
+        summarize_profile(a.tree/'raw/usecase-applications'/a.run,a.tree/'inputs'/(a.image+'.vmlinux'))
         return
     if a.action == 'switch-summarize':
         summarize_switch_workload(a)

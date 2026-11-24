@@ -31,3 +31,47 @@ the existing functional jobs and without a quiet marker. The compiler log,
 make command, ELF descriptions and queue receipt accompany this report.
 No reproducer was executed on the host. The shared code is committed before
 the job, and the two binaries remain in the single canonical output set.
+
+## Upstream memory and pipe selftests, 2026-11-24
+
+Following the current assignment to use upstream kernel selftests, job
+1450/trial1795550857761660301 compiled the three tracked userspace programs
+below concurrently from committed 59c744841d. Each build and ELF check
+returned 0. Canonical binaries are under
+`inputs/correctness/case5/memory-splice/`; complete commands, compiler logs,
+ELF descriptions and queue receipt are in `memory-splice-1450/`.
+
+| Program | Bytes | Purpose | Guest result |
+|---|---:|---|---|
+| splice_read | 16,360 | Upstream file-to-pipe transfer | Pending |
+| cow | 66,000 | Upstream copy-on-write regressions | Pending |
+| gup_longterm | 52,016 | Upstream long-term page-pin regressions | Pending |
+
+The mm builds use the upstream source/support files and flags. Optional
+liburing is absent on this host, recorded in the external local_config.h;
+affected upstream subtests may skip. The compiler emitted header macro
+redefinition warnings, retained in full. Kernel source and its generated
+headers were untouched. There were three explicit userspace compiler commands;
+kernel/image CC, LD and AR commands were zero. These are regression tests,
+not substitutes for the three historical public reproducer results above.
+
+The original kselftest archive is absent on will. The availability record
+now preserves that absence while staging the five newly compiled programs.
+Historical mremap SKIP is unchanged; it is not a new execution on will.
+
+The existing retained-map adapter prepared the 1368 requested definition
+entries from the restored export map, without compilation. `--prepare-view`
+sets their manifest request to verified using the existing census-selected
+name set. The inside arm invokes the installed loader's existing
+`--load-verified-tiers` mode; actual normal admission and publication remain
+unmeasured. A normal refusal is retained as a failure rather than requesting
+automatic trusted fallback for that selected entry. Unreplaced image callees
+still have the baseline's tiers, so this is not complete verified isolation.
+
+Native outside, AOT outside and AOT census-view commands each passed their
+shell preparation with the restored service disk at
+`raw/will-run-preparation-20261124/service-data/e4/disk.raw`. Fresh run names
+are `20261124-will-case5-{native-out,aot-out,aot-census-view}-selftests` beneath
+`raw/usecase-applications/`. They preserve existing workload parameters and
+the separate nginx/PostgreSQL peers. Their job ids and observed verdicts
+will be recorded after submission/execution. No paper or frozen input changed.
