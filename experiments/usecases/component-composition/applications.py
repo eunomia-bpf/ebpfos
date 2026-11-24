@@ -245,17 +245,74 @@ def build_one(name, sources, output, jobs):
     return name, dict(ok=True, bytes=size, raw=str(raw), log=log[-2000:])
 
 
+def stage_ros2(record, sources, output, *, jobs, dry_run=False):
+    """Extract the recorded public ROS packages into the existing app base.
+
+    Apt resolves/downloads userspace payload only; no host installation,
+    component producer, kernel or boot-image build occurs here.
+    """
+    manifest=json.loads(record.read_text())
+    requested=[row['Package']+'='+row['Version'] for row in manifest['packages']]
+    work=sources.parent/'ros2-apt'
+    if dry_run:
+        print(json.dumps(dict(requested=requested,work=str(work),output=str(output),
+            compile=False,image_build=False,host_install=False)))
+        return
+    import urllib.request
+    work.mkdir(parents=True,exist_ok=True)
+    for name in ('archives/partial','lists/partial','sources.list.d'):(work/name).mkdir(parents=True,exist_ok=True)
+    key=work/'ros.key'
+    if not key.exists():
+        with urllib.request.urlopen('https://raw.githubusercontent.com/ros/rosdistro/master/ros.key')as response:
+            key.write_bytes(response.read())
+    keyring=work/'ros-archive-keyring.gpg'
+    if key.read_bytes().startswith(b'-----BEGIN'):
+        subprocess.run(['gpg','--batch','--yes','--dearmor','--output',str(keyring),str(key)],check=True)
+    else:shutil.copy2(key,keyring)
+    for path in Path('/etc/apt/sources.list.d').glob('ubuntu.sources'):
+        shutil.copy2(path,work/'sources.list.d'/path.name)
+    (work/'sources.list.d/ros2.sources').write_text(
+        'Types: deb\nURIs: https://packages.ros.org/ros2/ubuntu\nSuites: noble\n'
+        'Components: main\nArchitectures: amd64\nSigned-By: '+str(keyring)+'\n')
+    command=['apt-get','-o','Dir::Etc::sourcelist=/dev/null','-o',
+        'Dir::Etc::sourceparts='+str(work/'sources.list.d'),'-o','Dir::State::lists='+str(work/'lists'),
+        '-o','Dir::Cache::archives='+str(work/'archives')]
+    with (work/'download.log').open('a')as log:
+        subprocess.run(command+['update'],stdout=log,stderr=subprocess.STDOUT,check=True)
+        subprocess.run(command+['--download-only','--yes','--no-install-recommends','install',*requested],
+                       stdout=log,stderr=subprocess.STDOUT,check=True)
+    output.mkdir(parents=True,exist_ok=True)
+    archives=sorted((work/'archives').glob('*.deb'))
+    def extract_one(path):
+        subprocess.run(['dpkg-deb','-x',str(path),str(output)],check=True)
+        return dict(archive=str(path),bytes=path.stat().st_size)
+    with ThreadPool(min(jobs,len(archives)) or 1)as pool:rows=pool.map(extract_one,archives)
+    result=dict(requested=requested,archives=rows,output=str(output),host_install=False,
+                image_build=False,compilation=dict(CC=0,LD=0,AR=0))
+    (work/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(archives=len(rows),output=str(output),image_build=False)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=multiprocessing.cpu_count())
     parser.add_argument('--only', default='')
+    parser.add_argument('--ros2-record',type=Path,help='data-only extraction of recorded versioned ROS2 packages')
+    parser.add_argument('--dry-run',action='store_true')
     args = parser.parse_args()
+    if args.ros2_record:
+        stage_ros2(args.ros2_record,args.sources,args.output,jobs=args.jobs,dry_run=args.dry_run)
+        return
     names = [n for n in args.only.split(',') if n] or list(PROGRAMS)
     unknown = [n for n in names if n not in PROGRAMS]
     if unknown:
         raise SystemExit('unknown program(s): ' + ', '.join(unknown))
+    if args.dry_run:
+        print(json.dumps(dict(programs=names,sources=str(args.sources),output=str(args.output),
+            image_build=False,workload_compilation=True)))
+        return
     args.output.mkdir(parents=True, exist_ok=True)
     # Built once, before any build thread: a program that configures while the farm
     # is still filling sees "C compiler cannot create executables" (2026-11-14).
