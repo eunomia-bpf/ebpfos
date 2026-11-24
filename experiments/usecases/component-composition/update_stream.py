@@ -103,6 +103,8 @@ def rebase_source_projection(tree,projection,base_projection,out,*,jobs=8,dry_ru
     """
     from tools.common import thread_map
     proposed=json.loads(projection.read_text());base=json.loads(base_projection.read_text())
+    absent_at_base={r['path']for r in base.get('source_records',[])
+        if r.get('status')=='source_read_error'and r.get('reason')=='HTTP Error 404: Not Found'}
     stage=out/projection.parent.name
     result=dict(source_projection=str(projection),base_projection=str(base_projection),
         source_files=len(proposed['source_inputs']),image_build=False,guest=False,
@@ -115,6 +117,9 @@ def rebase_source_projection(tree,projection,base_projection,out,*,jobs=8,dry_ru
         target.parent.mkdir(exist_ok=True)
         original=tree/'kernel'/path
         ancestor=base['source_inputs'].get(path)
+        if not ancestor and not original.exists()and path in absent_at_base:
+            target.write_bytes(Path(source).read_bytes())
+            return dict(path=path,status='series_added_file',source=str(target.resolve()))
         if not ancestor:
             return dict(path=path,status='base_source_missing',source=source)
         if not original.exists():
@@ -137,7 +142,8 @@ def rebase_source_projection(tree,projection,base_projection,out,*,jobs=8,dry_ru
         reason='Series delta merged into frozen source; conflicts and missing baseline files remain explicit, with no runnable-version claim')
     write_if_changed(stage/'projection.json',json.dumps(record,indent=2)+'\n')
     result.update(merged=sum(r['status']=='merged'for r in records),
-        unresolved=[r for r in records if r['status']!='merged'],
+        added=sum(r['status']=='series_added_file'for r in records),
+        unresolved=[r for r in records if r['status']not in('merged','series_added_file')],
         projection=str(stage/'projection.json'),CC=0,LD=0,AR=0)
     write_if_changed(out/'summary.json',json.dumps(result,indent=2)+'\n')
     return result
