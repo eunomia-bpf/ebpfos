@@ -222,5 +222,25 @@
     "LD": 0,
     "AR": 0,
     "guest": 0
+  },
+  {
+    "job": 1339,
+    "trial": "1795524402962976246",
+    "returncode": 2,
+    "scope": "Native third held boot: build21 guest OOM; retention/publication observed independently,142paired/1write-correlated callbacks",
+    "CC": 0,
+    "LD": 0,
+    "AR": 0,
+    "guest": 1
+  },
+  {
+    "job": 1351,
+    "trial": "1795526955044436423",
+    "returncode": 0,
+    "scope": "existing standalone retirement reader of actual Native1339 KVM capture",
+    "CC": 0,
+    "LD": 0,
+    "AR": 0,
+    "guest": 0
   }
 ]

@@ -9,6 +9,15 @@ settings. The host preparation itself establishes no guest execution result.
 
 ## Native runtime qualification after the inputs marker
 
+Third Native boot1339 returns2: the final libbpf build encounters an actual
+guest OOM kill of cc1, after21 successful builds. It is not a full workload
+pass. Independent reader1351 still observes842 matching fresh program FDs,
+284 reviewed held-reference sites,142 post-loader callback triples and1
+write-correlated triple, with zero trace loss and successful publication/
+restoration. Native-held-1339/ retains the failure and supported observations
+separately. Three Native boots have callback evidence, two have full workload
+passes. The subsequent dependency-failed jobs have no guest observations.
+
 The first full Native held-version boot1303 completes with return0:842
 trusted programs,800 entries/36 tables published and restored,11 complete
 segments/10 successful updates. Its independent holder still owns all842

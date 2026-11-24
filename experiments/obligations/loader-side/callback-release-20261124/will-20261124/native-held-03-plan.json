@@ -45,7 +45,8 @@
   "LD": 0,
   "AR": 0,
   "scope": "Third Native held-version boot, after virtio verified-tier guest; unchanged callback and held-reference diagnostics. Concurrent census; no isolated performance claim.",
-  "result": "submitted; third Native boot result pending",
+  "result": "completed return2: guest OOM killed cc1 in build21; publication/restoration0errors and842fresh refs with142paired callbacks/1write-correlated; not a full workload pass",
   "after": "1338",
-  "dry_run_returncode": 0
+  "dry_run_returncode": 0,
+  "returncode": 2
 }
