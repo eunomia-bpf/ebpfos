@@ -315,3 +315,5 @@ VERIFY21:45第21项组合重试（RQ2）：615目录和marker全到位后1491/14
 VERIFY21:48退役结果（RQ2/RQ4/RQ5）：AOT1414/1415整体均rc1，分别8个HTTP连续性失败；guest各10有效build/ELF、pgbench/build-loop/pg-check/loader全0、Redis8000/0、OOM0。callback150/100、写相关28/23、已观察群释放文本派发0；842freshFD和800入口36表pub-rest均正常。AOT六boot总665callback/69相关、3整体pass/3fail，不隐藏HTTP失败。原始archive/serial/worker/reader在aot-held-1414/1415，下一Native1358和AOT1416按原参数已预演0启动；新host前缀保留修复只留原始数据不改设置，CC/LD/AR0/0/0。
 
 VERIFY22:57退役结果（RQ2/RQ4/RQ5）：AOT1416实际rc2，host HTTP/Redis通过（连续性错误0，8000键0错）；6有效build后第7次guest OOM cc1PID17835失败，不计整体pass。100配对callback/3写相关、观察群释放文本派发0，842freshFD/284已知地址、800入口36表pub-rest0错。AOT七boot总765callback72相关，整体3pass4fail；全archive/serial/失败证据在aot-held-1416，CC/LD/AR0/0/0。
+
+VERIFY23:10第21项输入对照（RQ2）：补igrab后1520原134成员组合通过；1523把全部134成员的保留source.bc走既有Native ABI流程（C前端0）也组合通过；1526新stage1配该provider池仍emit0/fail45，未强行放松frozen linker。元数据记录raw_spinlock同为32bit/abi-align4，但Clang unsigned-char与Native重建unsigned编码、显式alignment表现不同；不能据此称版本改变锁协议，也未替换frozen工具。两个positive控制和negative输入试验、精确字段记录在recomposition-20261124；其余12重试仍prepared，CC/LD/AR0/0/0。

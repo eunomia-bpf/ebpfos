@@ -31,5 +31,8 @@
   "C_frontends": 0,
   "image_CC": 0,
   "image_LD": 0,
-  "image_AR": 0
+  "image_AR": 0,
+  "job": "1526",
+  "receipt": "/workspaces/store/queue/job-1526/trials/1795561276669381447/receipt.json",
+  "start_free_bytes": 40035987456
 }

@@ -1,0 +1,80 @@
+[
+  {
+    "input": "image-provider",
+    "path": "/workspaces/store/trees/edit-loop-native/units/0_14609/lowered.bc",
+    "record": "!334",
+    "definition": "distinct !DICompositeType(tag: DW_TAG_structure_type, name: \"raw_spinlock\", file: !333, size: 32, elements: !335, annotations: !351)",
+    "basic_types": [
+      "!DIBasicType(name: \"int\", size: 32, encoding: DW_ATE_signed)",
+      "!DIBasicType(name: \"unsigned char\", size: 8, encoding: DW_ATE_unsigned_char)",
+      "!DIBasicType(name: \"unsigned short\", size: 16, encoding: DW_ATE_unsigned)"
+    ],
+    "member_records": [
+      "!DIDerivedType(tag: DW_TAG_member, name: \"raw_lock\", scope: !334, file: !333, baseType: !337, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !339, file: !338, baseType: !342, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !342, file: !338, baseType: !366, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"tail\", scope: !366, file: !338, baseType: !369, size: 16, offset: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"locked_pending\", scope: !366, file: !338, baseType: !369, size: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !342, file: !338, baseType: !354, size: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"pending\", scope: !354, file: !338, baseType: !357, size: 8, offset: 8)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"locked\", scope: !354, file: !338, baseType: !357, size: 8)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"val\", scope: !342, file: !338, baseType: !345, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"counter\", scope: !347, file: !346, baseType: !350, size: 32, align: 32)"
+    ],
+    "annotations": [
+      "!{!\"btf_decl_tag\", !\"bpf:abi-align:4\"}"
+    ]
+  },
+  {
+    "input": "candidate-iput",
+    "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/producer/candidate-units/fs/inode.c/compiled/50/lowered.bc",
+    "record": "!593",
+    "definition": "distinct !DICompositeType(tag: DW_TAG_structure_type, name: \"raw_spinlock\", file: !594, size: 32, elements: !595, annotations: !367)",
+    "basic_types": [
+      "!DIBasicType(name: \"int\", size: 32, encoding: DW_ATE_signed)",
+      "!DIBasicType(name: \"unsigned char\", size: 8, encoding: DW_ATE_unsigned_char)",
+      "!DIBasicType(name: \"unsigned short\", size: 16, encoding: DW_ATE_unsigned)"
+    ],
+    "member_records": [
+      "!DIDerivedType(tag: DW_TAG_member, name: \"raw_lock\", scope: !593, file: !594, baseType: !597, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !599, file: !598, baseType: !602, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !602, file: !598, baseType: !619, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"tail\", scope: !619, file: !598, baseType: !622, size: 16, offset: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"locked_pending\", scope: !619, file: !598, baseType: !622, size: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !602, file: !598, baseType: !610, size: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"pending\", scope: !610, file: !598, baseType: !613, size: 8, offset: 8)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"locked\", scope: !610, file: !598, baseType: !613, size: 8)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"val\", scope: !602, file: !598, baseType: !605, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"counter\", scope: !606, file: !353, baseType: !461, size: 32, align: 32)"
+    ],
+    "annotations": [
+      "!{!\"btf_decl_tag\", !\"bpf:abi-align:4\"}"
+    ]
+  },
+  {
+    "input": "candidate-iput",
+    "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/producer/candidate-units/fs/inode.c/compiled/50/lowered.bc",
+    "record": "!5940",
+    "definition": "distinct !DICompositeType(tag: DW_TAG_structure_type, name: \"raw_spinlock\", scope: !5601, file: !5601, size: 32, align: 32, elements: !5941, annotations: !367)",
+    "basic_types": [
+      "!DIBasicType(name: \"int\", size: 32, encoding: DW_ATE_signed)",
+      "!DIBasicType(name: \"unsigned char\", size: 8, encoding: DW_ATE_unsigned)",
+      "!DIBasicType(name: \"unsigned short\", size: 16, encoding: DW_ATE_unsigned)"
+    ],
+    "member_records": [
+      "!DIDerivedType(tag: DW_TAG_member, name: \"raw_lock\", scope: !5940, file: !5601, baseType: !5943, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !5944, file: !5601, baseType: !5947, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !5947, file: !5601, baseType: !5958, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"tail\", scope: !5958, file: !5601, baseType: !5961, size: 16, offset: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"locked_pending\", scope: !5958, file: !5601, baseType: !5961, size: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, scope: !5947, file: !5601, baseType: !5951, size: 16)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"pending\", scope: !5951, file: !5601, baseType: !5954, size: 8, offset: 8)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"locked\", scope: !5951, file: !5601, baseType: !5954, size: 8)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"val\", scope: !5947, file: !5601, baseType: !5863, size: 32)",
+      "!DIDerivedType(tag: DW_TAG_member, name: \"counter\", scope: !5864, file: !5601, baseType: !461, size: 32)"
+    ],
+    "annotations": [
+      "!{!\"btf_decl_tag\", !\"bpf:abi-align:4\"}"
+    ]
+  }
+]

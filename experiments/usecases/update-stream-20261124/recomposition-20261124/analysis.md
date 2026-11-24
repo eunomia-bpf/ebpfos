@@ -35,3 +35,36 @@ these results are published,the restored intermediates are retained again
 with xz -1 using the recorded existing-CLI previews.
 
 The two post-publication retention jobs1511/1512 return0. They restore the xz representation after the actual composition retry; retention-results.csv and per-file mappings retain every byte. Failure causes are the terminal diagnostic in each latest command block; progress notes such as compiled_argument_extensions are not classified as failures.
+
+## Completed original controls and input comparison
+
+Restoring original igrab allows1520 to compose the original134-member
+__ext4_error holder successfully. Control1523 sends retained pre-lowering
+source.bc for all134 members through the existing Native register/formal/
+pointer-field ABI producer,then also composes the holder successfully.
+All134 products are emitted,no C frontend runs. Kernel/image/frozen linker
+are unchanged. This validates the retained-source route; it does not establish
+compatibility of a changed version.
+
+Control1526 composes the proposed stage1 Source with that explicitly selected
+unchanged-provider pool. Every proposed body,including a missing-output
+placeholder,keeps its own unit; none falls back to original code. It still
+emits0 of45 intended entries. Homogeneous Native ABI lowering of the old
+providers alone therefore does not resolve this class. No additional twelve
+retries are claimed and no check or debug record is stripped to force them.
+
+The metadata evidence records the unchanged raw_spinlock shape as32bits
+with abi-align:4. The proposed module has both Clang and reconstructed Native
+records: the Native record has explicit32-bit alignment,and its8-bit unsigned
+char uses DW_ATE_unsigned while Clang uses DW_ATE_unsigned_char. These are
+observed representation differences; the frozen diagnostic does not expose
+the exact internal comparison that failed. They do not establish a kernel
+locking-protocol change. The remaining limitation is Source/Native type
+representation matching in the retained producer; a compatible logical
+prototype is still required before these versions can become complete.
+The current source comparator has integer-encoding handling,but this work
+does not replace or rebuild the frozen producer binary. raw-spinlock-source-
+metadata.json retains the exact records and member/basic-type graphs.
+
+All controls are host-only,report-only and outside the image pipeline.
+No normal-verifier verdict or live update follows; image CC/LD/AR0/0/0.

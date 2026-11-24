@@ -1,0 +1,25 @@
+[
+  {
+    "control": "original-complete",
+    "job": 1520,
+    "members": 134,
+    "composed": true,
+    "C_frontends": 0
+  },
+  {
+    "control": "native-abi-original",
+    "job": 1523,
+    "members": 134,
+    "composed": true,
+    "C_frontends": 0
+  },
+  {
+    "control": "native-library-stage01",
+    "job": "1526",
+    "members": 45,
+    "composed": false,
+    "C_frontends": 0,
+    "emitted": 0,
+    "failures": 45
+  }
+]
