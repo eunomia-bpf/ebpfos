@@ -1,0 +1,63 @@
+image-link invoked oom-killer: gfp_mask=0x40cc0(GFP_KERNEL|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 0 UID: 0 PID: 81 Comm: image-link Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ dump_header+0xbc/0x270
+ ? preempt_schedule_common+0x41/0x80
+ ? .__bpf_native____ratelimit_0_1+0x169/0x1f5
+ .__bpf_native_oom_kill_process_0_1+0x39/0x26e
+ out_of_memory+0x2ac/0x360
+ .__bpf_native___alloc_pages_slowpath_1_1+0x8c2/0x900
+ ? copy_array__batch_004_entry_1415+0xed/0x150
+ .__bpf_native___alloc_frozen_pages_noprof_0_1+0x185/0x206
+ .__bpf_native_new_slab_0_1+0x125/0x489
+ ___slab_alloc__batch_002_entry_957+0x209/0x3b0
+ slab_alloc_node__batch_002_entry_957+0x60/0x110
+ __kmalloc_cache_noprof+0x39/0x80
+ bpf_is_state_visited+0x1726/0x198d
+ ? kfree+0xd8/0xe0
+ ? pop_stack+0xc8/0xf0
+ do_check_common+0x22bf/0x2921
+ ? mark_fastcall_patterns__batch_004_entry_2547+0x118/0x3e0
+ do_check_main+0x28/0xa0
+ .__bpf_native_bpf_check_2_1+0x6e0/0x78b
+ ? __kvmalloc_node_noprof+0x35b/0x3b1
+ .__bpf_native_bpf_prog_load__batch_007_entry_1331_1_1+0x829/0x93a
+ __sys_bpf__batch_007_entry_1331+0x39c/0x790
+ __x64_sys_bpf+0x1f/0x30
+ do_syscall_64+0x120/0x2f6
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+ </TASK>
+
+image-link invoked oom-killer: gfp_mask=0x40cc0(GFP_KERNEL|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 0 UID: 0 PID: 81 Comm: image-link Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ dump_header+0xbc/0x270
+ ? .__bpf_native____ratelimit_0_1+0x169/0x1f5
+ .__bpf_native_oom_kill_process_0_1+0x39/0x26e
+ out_of_memory+0x2ac/0x360
+ .__bpf_native___alloc_pages_slowpath_1_1+0x8c2/0x900
+ .__bpf_native___alloc_frozen_pages_noprof_0_1+0x185/0x206
+ .__bpf_native_new_slab_0_1+0x125/0x489
+ ___slab_alloc__batch_003_entry_708+0x209/0x3b0
+ slab_alloc_node__batch_003_entry_708+0x60/0x110
+ __kmalloc_node_track_caller_noprof+0x321/0x360
+ ? copy_array__batch_004_entry_1415+0xed/0x150
+ .__bpf_native_krealloc_node_align_noprof_1_1+0x55/0x22c
+ copy_array__batch_004_entry_1415+0xed/0x150
+ bpf_copy_verifier_state+0x226/0x270
+ bpf_is_state_visited+0x1668/0x198d
+ ? kfree+0xd8/0xe0
+ ? pop_stack+0xc8/0xf0
+ do_check_common+0x22bf/0x2921
+ ? mark_fastcall_patterns__batch_004_entry_2547+0x118/0x3e0
+ do_check_main+0x28/0xa0
+ .__bpf_native_bpf_check_2_1+0x6e0/0x78b
+ ? __kvmalloc_node_noprof+0x35b/0x3b1
+ .__bpf_native_bpf_prog_load__batch_007_entry_1331_1_1+0x829/0x93a
+ __sys_bpf__batch_007_entry_1331+0x39c/0x790
+ __x64_sys_bpf+0x1f/0x30
+ do_syscall_64+0x120/0x2f6
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+ </TASK>

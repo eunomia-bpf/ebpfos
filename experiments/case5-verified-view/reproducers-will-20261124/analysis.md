@@ -197,3 +197,21 @@ container, selftest, latency or integrity result. The two AOT attempts use
 their original prepared commands; runtime verified-tier admission is still
 pending. These are functional/diagnostic runs, not an isolated performance
 comparison.
+
+The retained1459 OOM allocation stack supplies a narrower observation:
+__kmalloc_cache_noprof -> bpf_is_state_visited -> do_check_common ->
+do_check_main -> bpf_check -> bpf_prog_load. The current pinned source
+places bpf_is_state_visited in kernel/bpf/states.c, with SCC-backedge and
+visited-state-list allocations followed by verifier-state copies. This
+establishes that the failed allocation request came from verification state
+visitation; it does not assign all unreclaimable slab pages to those objects
+or distinguish peak state growth from an earlier leak. No machine-PC-to-C
+allocation-site mapping or per-slab owner census was collected.
+
+The partial publication receipt's final verified function record is not a
+timestamped current-load marker and cannot identify the inflight program.
+The301 unfinished placeholders remain non-verdicts. Filtered allocation
+stacks and source-location limits are retained in aot-view-1459/oom-allocation*.
+No budget, load-order, memory setting, image or source mechanism was changed,
+and no repeat of the OOM arm is submitted. A userspace log-buffer cleanup
+therefore remains unproved as a remedy for the observed kernel pressure.

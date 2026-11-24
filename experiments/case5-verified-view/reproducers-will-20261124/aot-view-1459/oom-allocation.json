@@ -1,0 +1,27 @@
+{
+  "job": 1459,
+  "trial": "1795551457811225549",
+  "status": "historical failed guest; no rerun",
+  "observed_stack": [
+    "__kmalloc_cache_noprof",
+    "bpf_is_state_visited",
+    "do_check_common",
+    "do_check_main",
+    "bpf_check",
+    "bpf_prog_load"
+  ],
+  "source": "kernel/kernel/bpf/states.c at pinned c6426300d",
+  "possible_allocations": [
+    {
+      "line": 1498,
+      "object": "bpf_scc_backedge",
+      "operation": "kzalloc_obj then bpf_copy_verifier_state"
+    },
+    {
+      "line": 1563,
+      "object": "bpf_verifier_state_list",
+      "operation": "kzalloc_obj then bpf_copy_verifier_state"
+    }
+  ],
+  "limits": "OOM was invoked from an allocation in verifier state visitation. No exact C allocation site, inflight function, per-slab ownership, leak, or peak-per-program attribution is established. Receipt functions are not temporal load order; unfinished placeholders are not refusals. No budgets, loading order, settings or image changed."
+}
