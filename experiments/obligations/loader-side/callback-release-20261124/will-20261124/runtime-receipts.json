@@ -10,10 +10,13 @@
   {"job":1302,"trial":"1795516530064978373","returncode":0,"scope":"Native register ABI projection and bindings using the same captured IR","CC":0,"LD":0,"AR":0,"component_C_frontends":0,"guest":0},
   {"job":1303,"trial":"1795516587020528408","returncode":0,"scope":"Native full held-version first boot; 11 segments/10 updates; repeated-boot experiment remains open","CC":0,"LD":0,"AR":0,"guest":1},
   {"job":1304,"trial":"1795516712525746021","returncode":0,"scope":"AOT syscall projection preparation; same captured IR and component C frontend 0","CC":0,"LD":0,"AR":0,"guest":0},
-  {"job":1306,"trial":"1795519077530387774","returncode":null,"scope":"AOT first full held-version retirement boot running","CC":0,"LD":0,"AR":0,"guest":1},
+  {"job":1306,"trial":"1795519077530387774","returncode":0,"scope":"AOT first full held-version retirement boot;11 segments/10 updates; repeated-boot task open","CC":0,"LD":0,"AR":0,"guest":1},
   {"job":1307,"trial":"1795519399377976443","returncode":0,"scope":"144 standalone host controls including current program owner witness","CC":0,"LD":0,"AR":0,"guest":0},
   {"job":1308,"trial":"1795519400202755210","returncode":0,"scope":"read actual Native1303 retention and callback receipts","CC":0,"LD":0,"AR":0,"guest":0},
   {"job":1309,"trial":"1795519465204421251","returncode":1,"scope":"nonexistent unittest class invocation; no assertions ran","CC":0,"LD":0,"AR":0,"guest":0},
   {"job":1310,"trial":"1795519479154850783","returncode":0,"scope":"existing application-image contract; global owner fdinfo capture fixture passed","CC":0,"LD":0,"AR":0,"guest":0},
-  {"job":1311,"trial":"1795519549498622586","returncode":0,"scope":"read same Native records with unique referenced map charges and trace loss counters","CC":0,"LD":0,"AR":0,"guest":0}
+  {"job":1311,"trial":"1795519549498622586","returncode":0,"scope":"read same Native records with unique referenced map charges and trace loss counters","CC":0,"LD":0,"AR":0,"guest":0},
+  {"job":1316,"trial":"1795520653898013921","returncode":0,"scope":"first AOT reading misses an interleaved console barrier; zero count unqualified","CC":0,"LD":0,"AR":0,"guest":0},
+  {"job":1319,"trial":"1795520717673093360","returncode":0,"scope":"read surviving interleaved AOT barrier;112 paired post-loader callbacks,1 write-correlated","CC":0,"LD":0,"AR":0,"guest":0},
+  {"job":1320,"trial":"1795520718482034866","returncode":0,"scope":"same-reader actual Native regression control retains100/8 callback counts","CC":0,"LD":0,"AR":0,"guest":0}
 ]

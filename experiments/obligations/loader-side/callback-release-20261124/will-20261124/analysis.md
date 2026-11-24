@@ -17,7 +17,12 @@ coverage. Native-held-1303/analysis.md reports100 paired post-loader private
 callback executions,8 correlated with a kept-file write, and the exact
 constructor/free-event gaps. It preserves memory fields separately and
 does not declare the repeated-boot experiment or physical reclamation done.
-AOT1306/trial1795519077530387774 is now running, after CLI/shell dry-run0.
+AOT1306/trial1795519077530387774 now completes with return0. It also
+retains842 programs/284 reviewed sites and completes11 segments/10 updates;
+112 post-loader private callback triples pair,1 correlates to a kept-file
+write. Aot-held-1306/analysis.md preserves the serial-frame parsing limit,
+Native100/8 regression control, memory fields and remaining retirement gaps.
+The repeated-boot experiment remains open. Normal census1312 has started.
 
 Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
 final set, and04-isolation-restored.marker will not appear. The selective

@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY AOT1306首boot完成（item1/item14，RQ2/RQ4/RQ5）：rc0、842trusted/0verified，800entry/36tables发布恢复0错误、11段/10updates；回滚后独立holder25367仍持有842程序，284已审stored-site引用子义务discharged。post-loader回调112组完整queue/start/end，其中1组关联保留文件写入；并发JSON前缀barrier漏读已统一修复，Native控制仍100/8。全CPU trace loss0，JIT24,413,052/program memlock14,872,576/map memlock6,415,880/启动RSS15,110,144B分别记录。完整IR、直接inode/work指针join、last-free及更多boots仍open，未标整项完成；raw在will-20261124/aot-held-1306，镜像CC/LD/AR0/0/0。第24项普通verifier1312已运行；A/B五units到齐后原producer1317/1318均成功，运行留在第24项/可用case3之后。
+
     VERIFY第24项1312–1315已预演并排队（RQ2/RQ5）：四条实际runtime包verify-only命令dry-run均0，依次after AOT1306/ext4 Native/ext4 AOT/virtio Native；log15/6144MiB/4vCPU/4loads/60CPU秒/512batch原设置，现有capacity决定guest并行度。条目只报告准备/提交，不提前算verified份额或替换成功；不需要原units/full marker，CC/LD/AR0/0/0，精确trial见upstream-packages-20261124/queued-runs.json。
 
     VERIFY Native1303首boot结果（item1/item14，RQ2/RQ4/RQ5）：真实rc0、842trusted/0verified，800entry/36tables发布恢复全0错误，11段/10updates；独立holder在回滚库存仍持有842程序，284已审stored sites的held-reference子义务全部discharged，完整692IR/实际物理退休/更多boots仍open。post-loader实际私有rsv callback配对100 queue/start/end，8与保留inode写入PID/时间对应，不能把100 trigger writes视作100指定inode回调；ctor及release probes EINVAL仍无直接指针/last-free join，trace loss0/0/0。独立checker支持现有内核program/PID持有证据（非startup FD号新鲜声明），host144控制及global无cgroupfs采集fixture通过。JIT24,425,202、program memlock14,872,576、1241 maps memlock6,415,880、holder启动RSS15,126,528B分列。raw/逐事件CSV在callback-release-20261124/will-20261124/native-held-1303；AOT1306实际运行中，镜像CC/LD/AR0/0/0，无论文改动。
