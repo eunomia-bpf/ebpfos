@@ -1,0 +1,37 @@
+{
+  "report_only": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124",
+  "archive_members": 0,
+  "objects": 101,
+  "ir_members": [],
+  "sites": 59,
+  "errors": [],
+  "sinks": {
+    "call_argument": 33,
+    "memory_store": 20,
+    "stack_store": 3,
+    "unresolved_materialization": 3
+  },
+  "stored_sites": 80,
+  "stored_callbacks": 75,
+  "operations_table_bindings": 48,
+  "classes": {
+    "devres": 3,
+    "global_registration": 3,
+    "irq_notifier": 2,
+    "irq_work": 1,
+    "napi_poll": 2,
+    "operations_table": 48,
+    "rcu": 7,
+    "timer": 3,
+    "virtqueue_callback": 2,
+    "wait_queue": 1,
+    "work": 8
+  },
+  "scope": "ELF/BTF cross-check only; no all-IR or complete escape-analysis claim",
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
