@@ -140,6 +140,17 @@ def retain_version(lib, inventory, loader_pid, version, path):
         raise
 
 
+def retained_command(args):
+    """Acquire the existing holder before execing an image-link child workload."""
+    lib=C.CDLL(str(args.library),use_errno=True)
+    lib.bpf_prog_get_fd_by_id.argtypes=[C.c_uint32]
+    lib.bpf_prog_get_fd_by_id.restype=C.c_int
+    inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
+    opened,_=retain_version(lib,inventory,os.getppid(),args.retained_version,args.retention_result)
+    for fd in opened.values():os.close(fd)
+    os.execvp(args.retained_command[0],args.retained_command)
+
+
 def entry_segments(args):
     """Reuse a complete loaded graph; alternate global default/upstream policies."""
     lib=C.CDLL(str(args.library),use_errno=True)
@@ -356,6 +367,8 @@ def main():
     parser.add_argument('--retain-stored-addresses',action='store_true')
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--retention-result',type=Path,default=Path('/output/retained-version.json'))
+    parser.add_argument('--retained-command',nargs=argparse.REMAINDER,
+        help='hold the parent loader programs until guest shutdown, then exec this workload')
     parser.add_argument('--retention-plan',action='store_true',help='host data only, from retained observations')
     parser.add_argument('--program-inventory',type=Path)
     parser.add_argument('--loader-pid',type=int)
@@ -375,6 +388,7 @@ def main():
             segments=args.switches+1 if args.entry_segments else None,version_record_bytes=C.sizeof(Version),
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
             retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
+    elif args.retained_command:retained_command(args)
     elif args.retention_plan:
         def read_json(path):
             return json.loads(gzip.decompress(path.read_bytes()) if path.suffix=='.gz' else path.read_bytes())

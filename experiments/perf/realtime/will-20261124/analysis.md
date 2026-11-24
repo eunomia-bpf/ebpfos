@@ -81,3 +81,21 @@ its actual discovery/compilation/package outputs. Timed arms remain0;
 metadata packing,clean Native/AOT qualifications and quiet.lock ownership
 precede the unchanged40-arm cohort. Existing functional guests finish before
 quiet timing; no additional retirement run is started across that boundary.
+
+## Discovery and retirement preparation
+
+The1530 reader completed discovery in290.0752s,with741 components and
+1,085 sched/time source functions. Peak reader RSS8,868,696KiB; producer
+baseline/candidate emission is still running. No package success is inferred.
+
+The November24 04:05 retirement decision applies to this version too.
+`--retain-loop-version` reuses the already implemented experiment controller
+and its program-FD holder,before the loader child execs the original workload.
+Both process and common-workload scopes keep the loaded version until guest
+shutdown,including after rollback. The source escape census remains open,so
+the existing whole-version policy applies. No loader/kernel or kernel-call
+path change,no new admission rule,and no timing setting change is introduced.
+The existing Native FD-liveness control now exercises this exec wrapper;
+its new queued result and actual Native/AOT ROS2 qualification are required.
+The holder JSON records program IDs,JIT/memlock bytes and its separate RSS;
+these are partial charged fields,not total physical memory.

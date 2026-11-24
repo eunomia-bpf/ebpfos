@@ -9,6 +9,7 @@
     "/workspaces/store/trees/edit-loop-native",
     "--applications",
     "/workspaces/store/apps/static",
+    "--retain-loop-version",
     "--loop-package",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
     "--run",
@@ -41,5 +42,5 @@
   "image_LD": 0,
   "image_AR": 0,
   "dry_run_returncode": 1,
-  "preview_scope": "Full command preview records the actual missing loop package until1400 produces it; no placeholder package substituted"
+  "preview_scope": "Actual1530 candidate required; reuse existing whole-version program-FD holder before workload exec in both scopes"
 }

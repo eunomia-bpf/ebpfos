@@ -1,10 +1,10 @@
 """Native guest control for the existing program-FD holder, without replacement."""
-import ctypes as C
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import segment_control
 
@@ -19,16 +19,11 @@ def programs():
 
 def main():
     if '--child' in sys.argv:
-        library = C.CDLL('/libcomponent.so', use_errno=True)
-        library.bpf_prog_get_fd_by_id.argtypes = [C.c_uint32]
-        library.bpf_prog_get_fd_by_id.restype = C.c_int
         owner = os.getppid()
         (ROOT/'original-owner.json').write_text(json.dumps(dict(loader_pid=owner, child_pid=os.getpid())))
-        opened, _ = segment_control.retain_version(library, programs(), owner,
-                                                   'frozen-map-create/load-only-control', RECORD)
-        for fd in opened.values():
-            os.close(fd)
-        return 0
+        segment_control.retained_command(SimpleNamespace(library=Path('/libcomponent.so'),
+            bpftool=Path(BPFT),retained_version='frozen-map-create/load-only-control',
+            retention_result=RECORD,retained_command=['/bin/busybox','true']))
     with (ROOT/'loader.stdout').open('w') as stdout, (ROOT/'loader.stderr').open('w') as stderr:
         loaded = subprocess.run(['/usr/local/bin/image-link', '--result', '/output/loader.json',
             '/program/image.tsv', '--', '/usr/bin/python3.12', '/fd_holder_control.py', '--child'],

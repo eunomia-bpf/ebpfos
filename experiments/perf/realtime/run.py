@@ -46,7 +46,17 @@ def loop_binding(config):
     files = {'rt-version/'+name:Path(source) for name,source in
              json.loads((package/'files.json').read_text()).items()}
     files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
-    return dict(loader='/usr/local/bin/image-link', plan='/rt-version/image.tsv',
+    retained_prefix=''
+    if config.get('retain_loop_version'):
+        from experiments.perf.attribution.applications import runtime_dependencies
+        files['segment-control.py']=ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py'
+        files['libcomponent.so']=HOME/'llvm-bpf/bin/libcomponent.so'
+        files['usr/local/bin/bpftool']=Path(config['tree'])/'build/tools/bpf/bpftool/bpftool'
+        files.update(runtime_dependencies({'libcomponent.so':files['libcomponent.so']},()))
+        retained_prefix=('/usr/bin/python3.12 /segment-control.py --library /libcomponent.so '
+            '--retained-version '+shlex.quote(str(package))+
+            ' --retention-result /output/retained-loop-version.json --retained-command ')
+    return dict(loader='/usr/local/bin/image-link', plan='/rt-version/image.tsv', retained_prefix=retained_prefix,
                 files=files, mode=config.get('loop_mode', 'process'))
 
 
@@ -54,7 +64,7 @@ def bound_loop_command(command, bind):
     scope = '--process-tree $$ ' if bind.get('mode', 'process') == 'process' else ''
     return '/bin/busybox sh -c '+shlex.quote('exec '+bind['loader']+
         ' --result /output/publication.json --jit-metadata '+scope+
-        bind['plan']+' -- '+command)
+        bind['plan']+' -- '+bind.get('retained_prefix','')+command)
 
 
 def launch(config, seconds, tools_only=False, postgres_integrity=False, traced=False):
@@ -480,7 +490,7 @@ echo $? > /output/stress.rc
         script=SETUP+'''/bin/busybox mkdir -p /sys/fs/cgroup
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir -p /sys/fs/cgroup/realtime-shared
-'''+bind['loader']+' --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/realtime-shared '+bind['plan']+' -- /bin/busybox sh /shared-workload.sh\n'
+'''+bind['loader']+' --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/realtime-shared '+bind['plan']+' -- '+bind.get('retained_prefix','')+'/bin/busybox sh /shared-workload.sh\n'
     if bind:
         from runtime.measure.host_contention import loader_progress_script
         script=script.replace(SETUP,SETUP+loader_progress_script(
@@ -734,6 +744,8 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--quiet-lock',type=Path,help='hold the shared lane quiet marker for this timed cohort')
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
+    parser.add_argument('--retain-loop-version',action='store_true',
+        help='reuse the experiment program-FD holder until guest shutdown, including after rollback')
     parser.add_argument('--loop-mode', choices=('shared', 'process','workloads'), default='process',
         help='global text publication, ROS2 process scope, or one cgroup shared by all measured workloads')
     parser.add_argument('--witness-function',help='separate untimed retained-version entry observation')
@@ -762,6 +774,7 @@ def main():
     config = json.loads(config_path.read_text())
     if args.loop_package:
         config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
+    if args.retain_loop_version:config.update(retain_loop_version=True,tree=str(args.tree))
     if args.witness_function:config['witness_function']=args.witness_function
     if args.map_create_package:config['map_create_package']=str(args.map_create_package)
     if args.map_create_native_package or args.map_create_aot_package:
