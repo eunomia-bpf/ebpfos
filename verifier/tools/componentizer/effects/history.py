@@ -238,3 +238,7 @@ def main(argv=None):
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(dict(history_pairs=len(rows), accepted=sum(row['tool'] for row in rows), kvm_runs=0)))
+
+
+if __name__ == '__main__':
+    main()
