@@ -7,19 +7,33 @@ image are c6426300d8. Each command uses two workers; independent versions
 run concurrently in this functional window. CLI previews all returned0.
 No image/kernel/Native/loader compilation is performed: image CC/LD/AR0/0/0.
 
-This intermediate snapshot has three completed requests: stages1/4/9.
-Stage1 emits0 entries with45 composition failures; stage4 emits0 with47;
-stage9 emits1 entry(ext4_fc_init_inode) with52 failures. The first observed
-composition failures name missing original units, such as
-units/0_6957/lowered.bc; composition-failures.csv gives each component's
-exact diagnostic. These are producer inputs, not verifier rejections.
-A partial entry package does not establish the whole intended update.
-The other11 actual requests remain active; no outcome is assigned to them.
+This snapshot has six completed requests: stages1/4/8/9/10/11.
+Their emitted-entry/composition-failure counts are0/45,0/47,1/52,1/52,
+1/54 and1/54. The four partial packages expose ext4_fc_init_inode only;
+their other intended components remain unavailable. Per-component cause
+CSVs retain missing-original-unit diagnostics, not verifier rejections.
+The remaining eight requests1439–1446 are paused, not killed, and keep
+all partial outputs. Retirement/USECASE guests are unchanged.
+
+Completed stage09 occupies890,355,712 allocated bytes(849.1MiB); its
+producer includes242,213,752 bytes of uncompressed bitcode and588,968,485
+bytes of already-zstd data. footprint-before.csv gives allocated and
+apparent sizes plus eligible bitcode sizes for every completed stage.
+Publish these results first, then use the existing explicit retention CLI
+with xz -1 on unused producer bitcode of at least65,536 bytes. Flat source
+overlays and final runnable package/load inputs remain available to other
+stages. Existing zstd files are already compressed. Xz inputs must be
+restored before a future composition retry; no data is discarded.
+
+On20:50 the coordinator paused eight producers after disk growth. Further
+resumption uses at most two item21 producers and at least25GB free in
+/workspaces at each start. This experiment scheduling decision is recorded
+here; no pipeline gate, verifier admission rule or image setting changes.
 
 The new input read set has615 original unit directories and7316
 stage/member reads, all recorded in requested-units.txt and partitioned
 missing-unit-reads CSVs. The exact directories have been appended to the
-coordinator units-request.txt. None is present at this snapshot. A direct
+coordinator units-request.txt. The last actual input check had none present. A direct
 read-only archive SSH connection to um760 times out; no alternate source
 or mismatched census unit is substituted. After restoration, the existing
 --reuse-source-units route composes the already-produced candidate units

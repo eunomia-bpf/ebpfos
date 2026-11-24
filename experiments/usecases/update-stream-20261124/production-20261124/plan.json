@@ -1257,5 +1257,12 @@
       "units/0_10482",
       "units/0_10485"
     ]
+  },
+  "producer_disk_schedule": {
+    "authority": "Coordinator2026-11-24 20:50 UTC",
+    "maximum_active_producers": 2,
+    "minimum_free_bytes": 25000000000,
+    "compress_after_published_result": "unused lowered intermediates >=65536B, xz -1; preserve raw bytes",
+    "guests": "unchanged"
   }
 }
