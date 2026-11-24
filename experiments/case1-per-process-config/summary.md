@@ -21,7 +21,8 @@ checks, and an error is caught in that process without a restart.
 All 16 Wine64 workers on the final image finish with return code 0 (16,384
 values). Each scoped receipt records one publication and one restoration.
 In those 2026-11-17 boots the bound body `cap_mmap_addr` loads in the verified tier in
-all 14 bound boots.
+all 14 bound boots. On the final c6426300d8 images the Wine arms' bound bodies load in
+the trusted tier (one trusted, zero verified program per receipt).
 
 ## 2. Peer throughput stays inside the machine arms' spread
 
