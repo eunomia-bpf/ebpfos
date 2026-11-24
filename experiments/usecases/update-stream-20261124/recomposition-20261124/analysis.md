@@ -33,3 +33,5 @@ repeating the same known Source-type class before the original-only control
 can distinguish compatibility data from a version premise change. After
 these results are published,the restored intermediates are retained again
 with xz -1 using the recorded existing-CLI previews.
+
+The two post-publication retention jobs1511/1512 return0. They restore the xz representation after the actual composition retry; retention-results.csv and per-file mappings retain every byte. Failure causes are the terminal diagnostic in each latest command block; progress notes such as compiled_argument_extensions are not classified as failures.

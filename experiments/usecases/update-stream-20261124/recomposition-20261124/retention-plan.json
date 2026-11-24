@@ -22,7 +22,9 @@
         "--out",
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/xz-after-recomposition"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1511",
+      "receipt": "/workspaces/store/queue/job-1511/trials/1795556986398100976/receipt.json"
     },
     {
       "stage": 4,
@@ -46,7 +48,9 @@
         "--out",
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/xz-after-recomposition"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1512",
+      "receipt": "/workspaces/store/queue/job-1512/trials/1795556987180403039/receipt.json"
     }
   ],
   "image_CC": 0,
