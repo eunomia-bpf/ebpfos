@@ -24,6 +24,14 @@ write. Aot-held-1306/analysis.md preserves the serial-frame parsing limit,
 Native100/8 regression control, memory fields and remaining retirement gaps.
 The repeated-boot experiment remains open. Normal census1312 has started.
 
+Native second boot1330/trial1795522090158379455 is submitted through the
+existing KVM queue after another actual CLI/shell dry-run0. It uses the
+same2GiB/4vCPU/11x30s/10-update inputs and the owner-PID capture correction,
+with no additional component or image compilation. Its purpose is actual
+post-rollback fdinfo coverage and repeated callback evidence. It runs beside
+the ordinary verifier census, so no isolated performance ratio is claimed.
+Native-held-02-plan.json records the exact command; no result is asserted.
+
 Coordinator10:58 supersedes the full-unit marker: inputs/build/src are the
 final set, and04-isolation-restored.marker will not appear. The selective
 unit request in unit-requests/analysis.md is now written for item8 (RQ4),

@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY Native复测1330已提交（item1/item14，RQ2/RQ4/RQ5）：保持原Native2470包/2GiB4CPU/11x30s/10updates；验证program-owner枚举补充后实际holder逐FD采集并继续重复回调条件。与普通verifier并行，不作隔离性能结论，命令在will-20261124/native-held-02-plan.json；所有镜像CC/LD/AR0/0/0，未声称新结果。
+
     VERIFY第24项首轮ext4 Native（RQ2/RQ5）：1312返回45 verified/130 rejected/661 incomplete/6 infrastructure，共842；45/842=5.34%当前确认下界，不能把667未知计拒绝。两个guest分别600s console inactivity丢失最终export、实际guest OOM杀python/image_export；batch/逐行cause及所有日志在upstream-packages-20261124/ext4-native-first。复用既有20-entry隔离方法只重放667未知，6GiB/4vCPU/4loads/60CPU/log15/16MiB/程序字节不变，原512分区记录保留；census_export的--retry-census复用accepted选择逻辑，原focused test通过，六项定义不变。镜像CC/LD/AR0/0/0，尚无verified层替换结果。
 
     VERIFY item8 will生产完成（RQ4）：1317/1318原producer成功，五units已逐目录恢复，A/B各2实际入口、text736/8384B，原+候选共4次组件C前端，镜像CC/LD/AR0/0/0。初包是AOT绑定；1321通过同一high_frequency.py薄bind动作复用IR+现有binder生成Native绑定，未再C前端，stager按image明确选择map。四个固定/切换Native/AOT命令dry-run及shell语法全0，1322–25只读留存四包；runtime及实际tier尚未观测。结果在high-frequency-20261123/will-producer-20261124；第24项1312等仍优先，case3计时独占，无论文改动。
