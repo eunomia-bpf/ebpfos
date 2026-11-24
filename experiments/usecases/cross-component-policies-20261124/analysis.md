@@ -222,3 +222,17 @@ Conclusion: the cross-component inventory, W2 block marker source and expanded
 W3 allocation source hunks are prepared. Executable W2, the remainder of W3, normal
 admission, scoped publication and application measurements are open. Runs
 remain after the timed cohorts and higher-priority agent/container work.
+
+Focused source results: W3 job1521/trial1795560789777976029 returned0
+with mm/slub.c lowered, including kmem_cache_prefill_sheaf and
+kmem_cache_refill_sheaf; refill_objects was not independently emitted.
+The unchanged mm/page_alloc.c unit was not recompiled. W2
+job1522/trial1795560873600382817 returned0 with block/blk-mq-sched.c
+lowered: sched_rq_cmp and blk_mq_sched_dispatch_requests were emitted;
+__blk_mq_do_dispatch_sched was not independently emitted. This is frontend
+and BPF lowering only: no binding, ordinary/site admission, layout install,
+publication, guest execution or timing. All three built-in elevator configs
+(mq-deadline, kyber and BFQ) are unset, so the new scheduler-batch source
+does not supply an executable frozen-image policy. Source projections,
+per-unit diagnostics and queue receipts are retained in source-results/W3-1521
+and source-results/W2-1522, with raw paths in source-results.csv.

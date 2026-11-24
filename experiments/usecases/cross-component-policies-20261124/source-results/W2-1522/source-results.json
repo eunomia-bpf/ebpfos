@@ -1,0 +1,88 @@
+{
+  "policy": "W2",
+  "patch": "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+  "files": [
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c",
+    "block/blk-flush.c",
+    "block/blk-mq-sched.c"
+  ],
+  "units": {
+    "block/blk-mq-sched.c": [
+      "sched_rq_cmp",
+      "__blk_mq_do_dispatch_sched",
+      "blk_mq_sched_dispatch_requests"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {},
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "block/bio.c",
+      "block/blk-mq.c",
+      "block/blk-merge.c",
+      "block/blk-flush.c",
+      "block/blk-mq-sched.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "block/blk-mq-sched.c",
+      "functions": [
+        "sched_rq_cmp",
+        "__blk_mq_do_dispatch_sched",
+        "blk_mq_sched_dispatch_requests"
+      ],
+      "recipe": "block/.blk-mq-sched.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "2",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq-sched.c/compiled/2/program.o",
+          "error": "",
+          "function": "blk_mq_sched_dispatch_requests",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq-sched.c/compiled/2/lowered.bc"
+        },
+        {
+          "id": "20",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq-sched.c/compiled/20/program.o",
+          "error": "",
+          "function": "sched_rq_cmp",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/block/blk-mq-sched.c/compiled/20/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": [
+        "__blk_mq_do_dispatch_sched"
+      ]
+    }
+  ]
+}

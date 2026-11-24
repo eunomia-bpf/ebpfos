@@ -1,0 +1,148 @@
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 8a64291ab..2fe3b6ca1 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2195,9 +2195,7 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
+ 
+ 	mtc = (struct migration_target_control *)private;
+ 	gfp_mask = mtc->gfp_mask;
+-	nid = mtc->nid;
+-	if (nid == NUMA_NO_NODE)
+-		nid = folio_nid(src);
++	nid = 1;
+ 
+ 	if (folio_test_hugetlb(src)) {
+ 		struct hstate *h = folio_hstate(src);
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index d49c25417..936b6caed 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5047,6 +5047,8 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	gfp_t alloc_gfp;
+ 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
+ 	int nr_populated = 0, nr_account = 0;
++	preferred_nid = 1;
++
+ 
+ 	/*
+ 	 * Skip populated array elements to determine if any pages need
+@@ -5190,6 +5192,8 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
+ 	gfp_t alloc_gfp; /* The gfp_t that was actually used for allocation */
+ 	struct alloc_context ac = { };
+ 
++	preferred_nid = 1;
++
+ 	/*
+ 	 * There are several places where we assume that the order value is sane
+ 	 * so bail out early if the request is out of bound.
+@@ -7718,6 +7722,8 @@ struct page *alloc_frozen_pages_nolock_noprof(gfp_t gfp_flags, int nid, unsigned
+ 	struct alloc_context ac = { };
+ 	struct page *page;
+ 
++	nid = 1;
++
+ 	VM_WARN_ON_ONCE(gfp_flags & ~__GFP_ACCOUNT);
+ 	/*
+ 	 * In PREEMPT_RT spin_trylock() will call raw_spin_lock() which is
+diff --git a/mm/slub.c b/mm/slub.c
+index b2fdb10b6..6fd2a07bc 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -4460,6 +4460,8 @@ static __always_inline void *__slab_alloc_node(struct kmem_cache *s,
+ {
+ 	void *object;
+ 
++	node = 1;
++
+ #ifdef CONFIG_NUMA
+ 	if (static_branch_unlikely(&strict_numa) &&
+ 			node == NUMA_NO_NODE) {
+@@ -4682,6 +4684,8 @@ void *alloc_from_pcs(struct kmem_cache *s, gfp_t gfp, int node)
+ 	struct slub_percpu_sheaves *pcs;
+ 	bool node_requested;
+ 	void *object;
++	node = 1;
++
+ 
+ #ifdef CONFIG_NUMA
+ 	if (static_branch_unlikely(&strict_numa) &&
+@@ -4848,6 +4852,8 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s, struct list
+ 	void *object;
+ 	bool init = false;
+ 
++	node = 1;
++
+ 	s = slab_pre_alloc_hook(s, gfpflags);
+ 	if (unlikely(!s))
+ 		return NULL;
+@@ -4968,9 +4974,7 @@ static int __kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags,
+ struct slab_sheaf *
+ kmem_cache_prefill_sheaf(struct kmem_cache *s, gfp_t gfp, unsigned int size)
+ {
+-	struct slub_percpu_sheaves *pcs;
+ 	struct slab_sheaf *sheaf = NULL;
+-	struct node_barn *barn;
+ 
+ 	if (unlikely(!size))
+ 		return NULL;
+@@ -5000,30 +5004,8 @@ kmem_cache_prefill_sheaf(struct kmem_cache *s, gfp_t gfp, unsigned int size)
+ 		return sheaf;
+ 	}
+ 
+-	local_lock(&s->cpu_sheaves->lock);
+-	pcs = this_cpu_ptr(s->cpu_sheaves);
+-
+-	if (pcs->spare) {
+-		sheaf = pcs->spare;
+-		pcs->spare = NULL;
+-		stat(s, SHEAF_PREFILL_FAST);
+-	} else {
+-		barn = get_barn(s);
+-
+-		stat(s, SHEAF_PREFILL_SLOW);
+-		if (barn)
+-			sheaf = barn_get_full_or_empty_sheaf(barn);
+-		if (sheaf && sheaf->size)
+-			stat(s, BARN_GET);
+-		else
+-			stat(s, BARN_GET_FAIL);
+-	}
+-
+-	local_unlock(&s->cpu_sheaves->lock);
+-
+-
+-	if (!sheaf)
+-		sheaf = alloc_empty_sheaf(s, gfp);
++	/* Fill a fresh sheaf through the node-directed allocation path. */
++	sheaf = alloc_empty_sheaf(s, gfp);
+ 
+ 	if (sheaf) {
+ 		sheaf->capacity = s->sheaf_capacity;
+@@ -7223,7 +7205,7 @@ static unsigned int
+ refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
+ 	       unsigned int max)
+ {
+-	int local_node = numa_mem_id();
++	int local_node = 1;
+ 	unsigned int refilled;
+ 	struct slab *slab;
+ 
+@@ -7272,7 +7254,7 @@ int __kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags, size_t size,
+ 	if (IS_ENABLED(CONFIG_SLUB_TINY) || kmem_cache_debug(s)) {
+ 		for (i = 0; i < size; i++) {
+ 
+-			p[i] = ___slab_alloc(s, flags, NUMA_NO_NODE, _RET_IP_,
++			p[i] = ___slab_alloc(s, flags, 1, _RET_IP_,
+ 					     s->object_size);
+ 			if (unlikely(!p[i]))
+ 				goto error;
+@@ -7325,7 +7307,8 @@ int kmem_cache_alloc_bulk_noprof(struct kmem_cache *s, gfp_t flags, size_t size,
+ 		size--;
+ 	}
+ 
+-	i = alloc_from_pcs_bulk(s, flags, size, p);
++	/* Refill through the node-directed path instead of local cached objects. */
++	i = 0;
+ 
+ 	if (i < size) {
+ 		/*

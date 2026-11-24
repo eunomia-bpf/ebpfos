@@ -99,3 +99,19 @@ W2,1517,1795558630836427726,block/blk-flush.c,blk_kick_flush,not_emitted,,/works
 W2,1517,1795558630836427726,block/blk-flush.c,blk_flush_complete_seq,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1517,1795558630836427726,block/blk-flush.c,flush_end_io,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1517,1795558630836427726,block/blk-flush.c,blk_insert_flush,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,kmem_cache_alloc_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,kmem_cache_alloc_lru_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,kmem_cache_alloc_node_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,kmem_cache_alloc_bulk_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,__kmalloc_node_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,__kmalloc_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,__kmalloc_cache_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,__kmalloc_cache_node_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,kmalloc_nolock_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,refill_objects,not_emitted,not emitted as independent function; requested holder compilation retained,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,__kmem_cache_alloc_bulk,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,kmem_cache_prefill_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W3,1521,1795560789777976029,mm/slub.c,kmem_cache_refill_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-placement-source-20261124
+W2,1522,1795560873600382817,block/blk-mq-sched.c,sched_rq_cmp,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1522,1795560873600382817,block/blk-mq-sched.c,__blk_mq_do_dispatch_sched,not_emitted,not emitted as independent function; requested holder compilation retained,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1522,1795560873600382817,block/blk-mq-sched.c,blk_mq_sched_dispatch_requests,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
