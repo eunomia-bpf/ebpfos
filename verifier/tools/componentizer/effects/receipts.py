@@ -59,12 +59,15 @@ def retirement_run(run, out, sites):
     resident={p['id']for p in programs if any(o.get('pid')==ledger['holder_pid']for o in p.get('pids',[]))}
     enabled={row['event']for row in filters['observations']if row.get('event')and row.get('error')is None}
     registration={'workqueue_queue_work','workqueue_execute_start','workqueue_execute_end'}<=enabled
-    barrier=None;events=[];panic=False
+    barrier=None;events=[];panic=False;unparsed_trace_lines=0
     with gzip.open(run/'guest-serial.log.gz','rt',errors='replace')as stream:
         for number,line in enumerate(stream,1):
-            if line.startswith('CS2_CALLBACK_POST_LOADER '):
+            _,marker,barrier_text=line.partition('CS2_CALLBACK_POST_LOADER ')
+            if marker:
                 # /proc/uptime prints centiseconds. Use the end of that bin.
-                seconds,fraction=line.split()[1].split('.')
+                # Independent console writers can prefix this protocol frame
+                # with part of their JSON record; the literal frame survives.
+                seconds,fraction=barrier_text.split()[0].split('.')
                 barrier=int(seconds)*10**9+int(fraction.ljust(9,'0'))+10**7
             panic=panic or 'Kernel panic' in line or 'invalid opcode:' in line
             if line.startswith('CS2_UPGRADE_DONE'):break
@@ -74,6 +77,7 @@ def retirement_run(run, out, sites):
                 row=found.groupdict()
                 events.append(dict(row,monotonic_ns=int(row['seconds'])*10**9+
                     int(row['fraction'].ljust(9,'0')[:9]),pid=int(row['pid']),line=number))
+            else:unparsed_trace_lines+=1
     events.sort(key=lambda row:(row['monotonic_ns'],row['line']))
     pending=defaultdict(deque);running=defaultdict(deque);completed=[];unmatched=Counter()
     for row in events:
@@ -113,6 +117,7 @@ def retirement_run(run, out, sites):
         paired_post_loader_callbacks=len(completed),
         witness_write_correlated_callbacks=sum(r['witness_write_matches']==1 for r in completed),
         source_writes=len(writes),witness_done_writes=done['writes'],unmatched_trace_events=dict(unmatched),
+        unparsed_workqueue_lines=unparsed_trace_lines,
         unpaired_trace_queues=sum(map(len,pending.values())),unfinished_trace_executions=sum(map(len,running.values())),
         trace_cpu_statistics=trace_stats,
         trace_loss_counters={key:sum(int(row.get(key,'0'))for row in trace_stats.values())
