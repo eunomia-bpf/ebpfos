@@ -50,8 +50,25 @@ Incomplete loads remain a separate population from stock verifier refusals.
 |---|---|
 | Data and run ordering | prepared |
 | Explicit host loader mode | host build1273 rc0;144 controls1274 pass; guest validation pending |
-| Normal-verifier counts and classes | ext4 Native45/130/661/6; AOT46/131/660/5; virtio Native21/78/0/2 verified/rejected/incomplete/infrastructure; virtio AOT pending |
+| Normal-verifier counts and classes | ext4 Native45/130/661/6; AOT46/131/660/5; virtio Native21/78/0/2 and AOT21/78/0/2 verified/rejected/incomplete/infrastructure |
 | Verified-tier replacement and rollback | no guest result yet |
+
+Virtio-aot-first/ retains1315's actual101-entry result and both stopped
+attempts: virtnet_destroy_page_pools and virtnet_get_strings. As in Native,
+their child status is SIGKILL with no syscall outcome or exact kill-source
+record; no guest OOM appears in this kernel log. They remain open separately
+from the78 stock refusals. Virtio-aot-retry20.json records the actual dry-run0
+for these two entries, using the same per-load settings and original bytes.
+
+The existing census-tier preparation now accepts supplemental census files
+for absent/unknown exact object/program/function keys. It preserves every
+prior fully known verdict and keeps ambiguous groups trusted. This lets a
+small unknown-only replay supplement the original population without
+overwriting its raw counts. Existing144 host controls1334 pass, including
+preservation of a known refusal against a supplemental accepted row. Data
+preparation1335 returns0 for the first Native virtio census, requesting21
+verified and80 trusted entries. These are requests; the actual loader and
+kernel receipts are still required for execution-tier claims.
 
 ext4-native-first/analysis.md retains the first normal Native result and its
 two failed guest causes:600s inactivity without final export for batch000,

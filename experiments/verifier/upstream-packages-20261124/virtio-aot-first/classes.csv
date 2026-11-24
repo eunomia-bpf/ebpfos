@@ -1,0 +1,13 @@
+status,first_error_class,native_sequence,entry_programs,bodies
+rejected,pointer_provenance,True,47,730
+verified,verified,True,16,23
+rejected,call_structure,True,7,709
+rejected,offset_bounds,True,6,65
+rejected,memory_bounds,True,6,12
+verified,verified,False,5,6
+rejected,other,True,5,145
+rejected,register_initialization,True,3,10
+rejected,pointer_provenance,False,2,2
+load_infrastructure,load_infrastructure,True,2,22
+rejected,memory_bounds,False,1,1
+rejected,offset_bounds,False,1,1
