@@ -1,0 +1,1 @@
+Existing focused packaging/retention node1466 passes1 in2.86s. The xz -1 representation preserves decoded bytes and hard-link aliases, and explicit xz restoration returns the current bytes. Host fixture only; no image/kernel/Native compilation or guest. Image CC/LD/AR0/0/0.

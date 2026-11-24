@@ -28,7 +28,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible.",
+      "job": "1467",
+      "receipt": "/workspaces/store/queue/job-1467/trials/1795553690696570824/receipt.json"
     },
     {
       "stage": 4,
@@ -53,7 +55,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible.",
+      "job": "1468",
+      "receipt": "/workspaces/store/queue/job-1468/trials/1795553691732294065/receipt.json"
     },
     {
       "stage": 8,
@@ -78,7 +82,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible.",
+      "job": "1469",
+      "receipt": "/workspaces/store/queue/job-1469/trials/1795553692936228535/receipt.json"
     },
     {
       "stage": 9,
@@ -103,7 +109,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible.",
+      "job": "1470",
+      "receipt": "/workspaces/store/queue/job-1470/trials/1795553694740468829/receipt.json"
     },
     {
       "stage": 10,
@@ -128,7 +136,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible.",
+      "job": "1471",
+      "receipt": "/workspaces/store/queue/job-1471/trials/1795553698028434929/receipt.json"
     },
     {
       "stage": 11,
@@ -153,7 +163,9 @@
         "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/xz-retention"
       ],
       "dry_run_returncode": 0,
-      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible."
+      "scope": "Completed producer bitcode and unused objects >=64KiB; source overlays, final runtime packages and already compressed data stay accessible.",
+      "job": "1472",
+      "receipt": "/workspaces/store/queue/job-1472/trials/1795553700749743921/receipt.json"
     }
   ],
   "image_CC": 0,
