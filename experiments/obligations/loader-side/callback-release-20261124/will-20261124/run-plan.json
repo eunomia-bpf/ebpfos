@@ -1,6 +1,7 @@
 {
   "tree": "/workspaces/store/trees/edit-loop-native",
-  "restored_marker": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+  "restored_marker": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-inputs-restored.marker",
+  "unit_readiness": "No full restored.marker will appear. Inputs/build/src are final; only producers that read named units require raw/units-<dir>-restored.marker for those directories.",
   "image_compile": {
     "CC": 0,
     "LD": 0,

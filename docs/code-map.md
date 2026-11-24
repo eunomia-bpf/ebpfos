@@ -2499,7 +2499,7 @@ The standalone upstream effects history module, verifier/tools/componentizer/eff
 
 The item22 experiment's experiments/eval/stock-linux-20261124/prepare.py reads the Ubuntu mainline archive and the headers package in memory, saving only configuration text and differences. It locates the prebuilt image/modules without retaining another kernel build; guest workloads continue to use the existing application and KVM runners.
 
-The callback-release will-20261124/preflight.py experiment prepares a Native boot inventory/trace qualification through the existing Python runtime mapper, loader-capture reader, BTF member reader and generic KVM runner; it publishes no component and builds no image.
+The callback-release will-20261124/preflight.py experiment prepares a Native boot inventory/trace qualification through the existing Python runtime mapper, loader-capture reader, BTF member reader and generic KVM runner; its --unit-requests action lists retained provider read dependencies and explicit pair instrumentation for selective archived-unit restoration in parallel. It publishes no component and builds no image.
 
 Its --fd-holder-plan maps the frozen table-only map_create object through existing image.prepare metadata handling. fd_holder_control.py calls the existing segment controller's retain_version, then observes actual program/FD liveness after the original loader and child exit; no new retention implementation, component code or replacement is introduced.
 

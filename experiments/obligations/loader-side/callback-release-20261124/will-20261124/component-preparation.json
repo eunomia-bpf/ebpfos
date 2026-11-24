@@ -1,5 +1,6 @@
 {
-  "ready_after": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-restored.marker",
+  "ready_after": "/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
+  "unit_readiness": "Coordinator10:58: no full restoration marker. Restore named provider units on request; raw/units-<dir>-restored.marker per directory. Exact original dependencies and additional changed-site imports are recorded by the experiment preparation.",
   "scope": "Existing component producers only; no image/kernel/Native compilation. Reuse any matching actual restored component runtime input before producing a missing one.",
   "steps": [
     {
