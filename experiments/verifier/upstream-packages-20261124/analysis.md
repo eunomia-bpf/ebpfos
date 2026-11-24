@@ -206,3 +206,15 @@ Focused host1277 passes145/145, including census object/program/target correspon
 The explicit verified request also clears any pre-existing trusted bit in program flags before the stock load; all other flags stay unchanged. Tiered file maps retain references to the original optional entries/catalog metadata for later capture, alongside all original runtime inputs. Source metadata and runtime object bytes are reused, not recompiled or copied into another build.
 
 After the final flag/metadata change,1278 builds the host loader successfully and1279 passes the same145 controls. Four exact census commands pass argument dry-run; virtio maps are explicitly absent in those previews. No image target runs and no new verified share or guest execution is claimed.
+
+## Virtio normal-load comparison closed with named open rows
+
+AOT unknown-only1337 ends with the same two stopped proofs as Native1333.
+Virtio-final-counts.csv records each original101-entry package as21 verified,
+78 rejected and2 open (confirmed20.79%). Both virtnet_destroy_page_pools and
+virtnet_get_strings lack a normal syscall verdict and the exact per-child
+SIGKILL-source record. There is no guest OOM/panic/soft-lockup observation
+for either replay. No further identical replay is scheduled. Native actual
+publication1338 supplies the required one mixed-tier replacement/rollback;
+this does not claim an AOT publication. The ext4 unknown-only results and
+corresponding ext4 verified-tier execution remain outstanding.

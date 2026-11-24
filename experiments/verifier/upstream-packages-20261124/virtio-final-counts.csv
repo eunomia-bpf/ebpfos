@@ -1,0 +1,3 @@
+image,entries,verified,rejected,open,verified_fraction,first_job,unknown_replay_job,actual_publication_job,actual_verified,actual_trusted,remaining_record,CC,LD,AR
+native,101,21,78,2,0.2079207920792079,1314,1333,1338,21,80,object18/virtnet_destroy_page_pools and object73/virtnet_get_strings: normal syscall verdict and exact SIGKILL source absent,0,0,0
+aot,101,21,78,2,0.2079207920792079,1315,1337,,,,object18/virtnet_destroy_page_pools and object73/virtnet_get_strings: normal syscall verdict and exact SIGKILL source absent,0,0,0

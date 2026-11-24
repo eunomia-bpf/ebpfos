@@ -57,5 +57,6 @@
   "CC": 0,
   "LD": 0,
   "AR": 0,
-  "result": "queued; no new verdict"
+  "result": "completed return0; two selected attempts remain SIGKILL without syscall verdict; no further identical replay",
+  "returncode": 0
 }

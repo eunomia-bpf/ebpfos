@@ -96,6 +96,8 @@
 
 ## VERIFY（will，11-22 10:35 起）
 
+    VERIFY第24项virtio普通验证部分收束（RQ2/RQ5）：AOT未知重放1337返回0，两条仍SIGKILL、无syscall verdict，kernel无OOM/panic/softlockup；与Native1333一致，最终每模式101=21 verified/78 rejected/2 open，确认份额20.79%。逐条缺口为普通syscall裁决及确切SIGKILL来源，停止相同重放；virtio-final-counts.csv连接首轮及未知重放，原始records在virtio-aot-retry-1337。所需一次实际分层替换已由Native1338的21/80及96entry/6table发布恢复0错误给出；ext4正常验证/分层替换仍open。镜像CC/LD/AR0/0/0，producer0。
+
     VERIFY item8运行1340–1343排队（RQ4）：virtio分层1338已实际通过；case3原ROS2/loop运行输入仍缺且计时需独占，现推进可用A/B功能组。after1339依次Native fixed/switch、AOT fixed/switch，2000cycles/4000updates/20ms hold/2s drain/6144MiB4CPU及原nginx双侧+PG不变，原CLI预演0、四组shell语法再查0。重复preparation撞保留inputs.json的1已单列，不删原始记录；actual root输入尚不存在。精确job/trial在high-frequency-20261123/will-producer-20261124/queued-runs.json，尚无运行结论；并发census的pause只作诊断，镜像CC/LD/AR0/0/0、新组件前端0。
 
     VERIFY第24项virtio Native分层1338完成（RQ2/RQ5）：实际21 verified/80 trusted，回滚内核tier与逐程序收据完全一致，flags1024/3072；96entry/6table发布恢复0错误、11段/10更新成功，Redis8000键差异0。独立holder2216在回滚逐FD匹配101程序，内存JIT2,968,980/program memlock1,486,848/maps655,672/启动RSS13,684,736B分列。原始guest/serial及101行程序/10行更新表在upstream-packages-20261124/virtio-native-tiered-1338；并发census不作隔离性能结论。Native两未知1333单独重放仍SIGKILL且无syscall verdict，来源缺失保持open；AOT1337/ext4两臂仍进行，整项未完成。镜像CC/LD/AR0/0/0、producer0，下一步可用case3计时及item8，case3 exact ROS2/loop输入仍缺。
