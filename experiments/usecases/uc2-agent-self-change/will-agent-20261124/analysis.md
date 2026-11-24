@@ -25,7 +25,7 @@ the candidate is not published.
 | libbpf co-run script | Shell syntax preview passed |
 | Guest profile | Linux 1448 and libbpf 1449 complete, with retained samples and controls |
 | Proposed C versions | Five versions compiled; all producer failures retained separately |
-| Item 19 / scoped publication / retention | First version rejected by 1457; filemap normal accepts both but site review rejects candidate; three more host reports open, replay 1489 queued; none published |
+| Item 19 / scoped publication / retention | 1510 four candidates normal verified; three site reports open, filemap rejected; 1516 atime verified loading and linked1 observed, full task/withdrawal result pending |
 | First kept gain / task delta / service p99 / integrity | Unmeasured |
 
 At intake the old workload data volume is absent on will. Its producer and

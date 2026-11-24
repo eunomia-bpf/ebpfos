@@ -2,7 +2,7 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
-USECASE 11-24 will（RQ7/RQ5/RQ2，22:09）：Linux1448/libbpf1449真实build+三服务profile已保留。五C提案及历次拒绝完整保留；绑定字段事实修复后1510四候选全部normal verified，item19 atime/stat/clockevents三open（47/86/46pending）、filemap协议顺序拒绝。核对条目19“只报告、不接入pipeline”，移除本lane额外施加的open即停条件；atime经源码复核、保持报告open，按explicit verified+build专属scope启动原版/候选libbpf服务比较1516，两个shell预演0，尚无完成结果/首次保留收益。filemap仍不发布。case5 Native1463/AOT1464外侧字节/pg_amcheck0；dev/splice0、cow缺pagemap、gup24skip、overlayfs5pass/2fail，失败点已定位为mount创建及mountinfo断言；HTTP超时40/61、27/20保留。内侧1459 verified1067后OOM未发布，整项open。W2扩展1513/1514现有producer编译0，补partial completion/bio转移、flush批次和postflush保留；W3迁移目标源码1515零模糊投影0，但CONFIG_MIGRATION/recipe缺失明确未编译；原allocator/no-lock等1495编译0。完整deadline、布局生命周期、回收迁移仍open，NUMA未启用。数据见will-agent-20261124、reproducers-will-20261124、cross-component-policies-20261124；冻结项未改。
+USECASE 11-24 will（RQ7/RQ5/RQ2，22:26）：真实build profiles与五C提案、历次拒绝完整保留；1510四候选normal verified，item19三open、filemap协议顺序拒绝，保持独立报告不接pipeline。1516 atime原版臂CASE_REALTIME_START后静默600s、不完整/无基线；候选实时前缀已verified1/trusted0、linked1并进入负载，未有最终任务/撤回/完整性或收益结果，raw立即保留。stat/libbpf与clockevents/Linux四臂shell预演完成，未提交guest；控制器早退可能不写build.done的外层退出记录已修，未把它归因为1516停滞，四预演workload定义不变。W2逻辑bio结束/tag归还前清值源码82725dcf54已提交，现有producer验证1517排在1516后，尚未编译；先前completion/flush1513/1514编译0。W3迁移目标1515仅投影0、缺CONFIG_MIGRATION/recipe不称编译，allocator1495编译0。case5外臂及失败点/内侧OOM证据不变；完整inside/outside、W2/W3策略/生命周期、首个保留收益仍open，冻结项未改。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 

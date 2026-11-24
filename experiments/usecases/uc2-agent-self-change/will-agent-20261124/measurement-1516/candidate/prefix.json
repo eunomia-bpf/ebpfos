@@ -6,11 +6,13 @@
   "loaded_trusted": 0,
   "linked_entries_observed": 1,
   "publish_control_ns": 332335871,
-  "publication_complete": false,
   "restoration_observed": false,
   "target_function_hit_observed": false,
   "task_time_available": false,
   "integrity_available": false,
   "original_arm": "incomplete after600s console silence",
-  "source": "/var/tmp/realtime-r86z6d4w/run-guest/serial.log"
+  "source": "/var/tmp/realtime-r86z6d4w/run-guest/serial.log",
+  "publication_observed": true,
+  "lifecycle_complete": false,
+  "final_receipt_available": false
 }
