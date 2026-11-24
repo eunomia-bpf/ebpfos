@@ -464,3 +464,13 @@ controller edit while its cached Python code and generated guest script
 remain the old version. The retained generated-input/command records and
 serial markers, rather than those shifted source excerpts, identify this
 attempt. The harness exit-record repair has not yet been validated in KVM.
+
+controller-diagnostic.json prepares one original Native arm with that repair
+and the existing BUILD profile mode. It keeps the data disk, four build
+workers, CPUs/memory, service workloads and600-second idle limit unchanged.
+BUILD_START is emitted after the build child enters its existing cgroup and
+before Python runs; BUILD_END follows the shell-owned controller exit record.
+Those existing markers can distinguish an earlier handoff stall from a
+controller/task stall. Its shell preparation passed. This is a diagnostic
+attempt with changed controller bookkeeping and existing observation, not
+a repeat of the incomplete performance baseline or a new speedup result.
