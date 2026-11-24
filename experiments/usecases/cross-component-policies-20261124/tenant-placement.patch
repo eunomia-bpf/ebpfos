@@ -1,45 +1,88 @@
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -5047,4 +5047,6 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+@@ -5047,6 +5047,8 @@
  	gfp_t alloc_gfp;
  	unsigned int alloc_flags = ALLOC_WMARK_LOW;
  	int nr_populated = 0, nr_account = 0;
 +	preferred_nid = 1;
 +
  
-@@ -5189,6 +5189,8 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
+ 	/*
+ 	 * Skip populated array elements to determine if any pages need
+@@ -5189,6 +5191,8 @@
  	unsigned int alloc_flags = ALLOC_WMARK_LOW;
  	gfp_t alloc_gfp; /* The gfp_t that was actually used for allocation */
  	struct alloc_context ac = { };
- 
-+	preferred_nid = 1;
 +
++	preferred_nid = 1;
+ 
  	/*
  	 * There are several places where we assume that the order value is sane
+@@ -7718,6 +7722,8 @@
+ 	struct alloc_context ac = { };
+ 	struct page *page;
+ 
++	nid = 1;
++
+ 	VM_WARN_ON_ONCE(gfp_flags & ~__GFP_ACCOUNT);
+ 	/*
+ 	 * In PREEMPT_RT spin_trylock() will call raw_spin_lock() which is
 diff --git a/mm/slub.c b/mm/slub.c
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -4460,4 +4460,6 @@ static __always_inline void *__slab_alloc_node(struct kmem_cache *s,
+@@ -4460,6 +4460,8 @@
  {
  	void *object;
  
 +	node = 1;
 +
  #ifdef CONFIG_NUMA
-@@ -4682,4 +4684,6 @@ void *alloc_from_pcs(struct kmem_cache *s, gfp_t gfp, int node)
+ 	if (static_branch_unlikely(&strict_numa) &&
+ 			node == NUMA_NO_NODE) {
+@@ -4682,6 +4684,8 @@
  	struct slub_percpu_sheaves *pcs;
  	bool node_requested;
  	void *object;
 +	node = 1;
 +
  
-@@ -4847,6 +4847,8 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s, struct list_lru *lru,
+ #ifdef CONFIG_NUMA
+ 	if (static_branch_unlikely(&strict_numa) &&
+@@ -4847,6 +4851,8 @@
  {
  	void *object;
  	bool init = false;
- 
-+	node = 1;
 +
++	node = 1;
+ 
  	s = slab_pre_alloc_hook(s, gfpflags);
  	if (unlikely(!s))
+@@ -7223,7 +7229,7 @@
+ refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
+ 	       unsigned int max)
+ {
+-	int local_node = numa_mem_id();
++	int local_node = 1;
+ 	unsigned int refilled;
+ 	struct slab *slab;
+ 
+@@ -7272,7 +7278,7 @@
+ 	if (IS_ENABLED(CONFIG_SLUB_TINY) || kmem_cache_debug(s)) {
+ 		for (i = 0; i < size; i++) {
+ 
+-			p[i] = ___slab_alloc(s, flags, NUMA_NO_NODE, _RET_IP_,
++			p[i] = ___slab_alloc(s, flags, 1, _RET_IP_,
+ 					     s->object_size);
+ 			if (unlikely(!p[i]))
+ 				goto error;
+@@ -7325,7 +7331,8 @@
+ 		size--;
+ 	}
+ 
+-	i = alloc_from_pcs_bulk(s, flags, size, p);
++	/* Refill through the node-directed path instead of local cached objects. */
++	i = 0;
+ 
+ 	if (i < size) {
+ 		/*

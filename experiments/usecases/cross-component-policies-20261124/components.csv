@@ -23,6 +23,10 @@ W2,bio-back-merge,block/blk-merge.c,bio_attempt_back_merge,bio and request,retai
 W2,bio-front-merge,block/blk-merge.c,bio_attempt_front_merge,bio and request,retain earliest marker after successful merge,source_patch
 W3,page-allocation,mm/page_alloc.c,__alloc_frozen_pages_noprof,page and alloc_context,node-preference source hunk only; strict placement and fallback remain open,source_patch
 W3,page-bulk,mm/page_alloc.c,alloc_pages_bulk_noprof,page array and alloc_context,set node preference before bulk per-CPU page selection,source_patch
+W3,page-no-lock,mm/page_alloc.c,alloc_frozen_pages_nolock_noprof,page and alloc_context,set preferred node without changing atomic-context GFP restrictions,source_patch
+W3,slab-bulk,mm/slub.c,kmem_cache_alloc_bulk_noprof,slub_percpu_sheaves,bypass local cached bulk objects and use existing node-directed refill path,source_patch
+W3,slab-bulk-refill,mm/slub.c,refill_objects,kmem_cache_node,prefer node 1 for partial slabs and new slab pages; original fallback remains,source_patch
+W3,slab-debug-bulk,mm/slub.c,__kmem_cache_alloc_bulk,kmem_cache and slab,pass node 1 through existing debug or tiny allocation loop,source_patch
 W3,slab-allocation,mm/slub.c,slab_alloc_node,kmem_cache and slab,inlined entry needs all containing holders; node-preference source hunk only,source_patch
 W3,slab-slow-entry,mm/slub.c,__slab_alloc_node,kmem_cache and slab,carry preferred node through existing slow allocation,source_patch
 W3,slab-cache,mm/slub.c,alloc_from_pcs,slub_percpu_sheaves,carry node preference to cached and bulk slab callers,source_patch

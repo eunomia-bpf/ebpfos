@@ -59,8 +59,8 @@ boundary are outstanding. The marker alone changes no IO ordering and does
 not implement the full end-to-end deadline policy. No deadline is inferred
 from a TCP packet, PID or an unrelated scheduler timestamp.
 
-For W3, `tenant-placement.patch` contains five source hunks for the allocation
-preference portion: route the existing buddy/bulk-allocator node arguments
+For W3, `tenant-placement.patch` supplies the allocation
+preference portion: route the existing buddy/bulk/no-lock allocator node arguments
 and the slab entry/cache/slow-entry node arguments to node 1. It preserves the existing allocation
 calls, GFP flags, nodemask, initialization, accounting and lifetime code.
 It adds no check or helper. It is an experimental component input only and
@@ -69,12 +69,22 @@ is inline, so its containing holders must be discovered and versioned through
 the existing component machinery; replacing one out-of-line allocator alone
 does not replace its inlined users.
 
+The ordinary slab bulk entry bypasses its local sheaf extraction and falls
+through to the existing refill/error path. Refill prefers node 1 for partial
+slabs and newly allocated slab pages; the existing debug/tiny bulk loop also
+passes node 1. The no-lock page entry retains its original GFP restrictions
+and trylock behavior. No new node or owner checks are inserted. This closes
+the directly observed bulk-cache bypass in the proposed source, but previously
+filled or shared sheaves still need an ownership and transition protocol.
+The source manifest includes the no-lock and sheaf/refill containing roots
+so their emission status is explicit in the next producer run.
+
 Those hunks express a preferred node, not strict placement of every kernel
 object: existing fallback, emergency reserves, cached/bulk slab paths,
 asynchronous allocation, reclamation, migration, shared objects and pinned
-objects remain in the inventory. Ordinary bulk/cache entry paths now have
-source changes, while no-lock allocation, shared pools and emergency paths
-still need closure. No strict placement or performance result
+objects remain in the inventory. Ordinary bulk/cache and no-lock entry paths now have
+source changes, while shared pools, emergency paths and all containing
+holders still need closure. No strict placement or performance result
 is claimed. The current frozen image has no node 1 allocator; this input is
 not submitted to that image and the image is not rebuilt to add NUMA.
 
