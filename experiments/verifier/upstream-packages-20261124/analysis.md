@@ -17,6 +17,16 @@ This is a host loader mode for the coordinator08:02 experiment, not a new
 admission gate. The actual kernel-returned execution_tier, context flags,
 program IDs, publication and restoration receipts determine the result.
 
+Native virtio mixed-tier guest1338/trial1795524351975732544 is submitted
+after actual CLI/generated-shell dry-run0. Its first-census request set is
+21 verified and80 trusted (78 refused,2 stopped proof attempts still open).
+The unchanged whole-virtio11x30s/10-update HTTP/Redis arm holds program
+references through guest shutdown and captures loader inventories. It
+produces no components or image. This submission supplies no actual tier,
+publication or restoration result; concurrent census work also precludes
+an isolated performance comparison. The two unknown-only proof replays
+remain separate and cannot overwrite a prior known verdict.
+
 ## Current inputs and limits
 
 Native2470 and AOT2395 ext4 runtime bytes are restored from Git on will, each

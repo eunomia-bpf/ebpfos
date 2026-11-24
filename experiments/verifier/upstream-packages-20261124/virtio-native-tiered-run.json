@@ -42,5 +42,7 @@
   "LD": 0,
   "AR": 0,
   "producer": 0,
-  "result": "prepared; actual execution tiers and restoration pending"
+  "result": "submitted; actual execution tiers and restoration pending",
+  "job": "1338",
+  "receipt": "/workspaces/store/queue/job-1338/trials/1795524351975732544/receipt.json"
 }
