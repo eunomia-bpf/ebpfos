@@ -1,0 +1,25 @@
+{
+  "sampler_exit_reason": "budget",
+  "sampler_thread_cpu_seconds": 0.473919279,
+  "sampler_wall_seconds": 70.26225361041725,
+  "instrumented": true,
+  "aggregate_cpus": 4,
+  "requested_snapshots": 600,
+  "interval_seconds": 0.1,
+  "rip_count": 2400,
+  "phase_events": {
+    "BUILD_START": 10035137.992819685,
+    "BUILD_END": 10035222.695817549
+  },
+  "overlap_end_observed": true,
+  "sampling_valid": false,
+  "collection_valid": false,
+  "symbolization_status": "pending",
+  "window": "bounded prefix of host-observed BUILD execution",
+  "attribution": "all guest vCPUs, including concurrent services; not task-filtered",
+  "event_timing": "host serial polling; not exact guest task timestamps",
+  "observer_cost_scope": "sampler thread CPU only; excludes QEMU-side work and workload perturbation",
+  "hit_requested_budget": true,
+  "sampler_still_running": false,
+  "symbolization": "guest text symbol within image ELF function extent; other addresses unresolved"
+}

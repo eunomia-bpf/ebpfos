@@ -2,7 +2,7 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
-USECASE 11-24 will（RQ7/RQ5/RQ2，22:35）：1516 atime比较已结束：两个子臂均CASE_REALTIME_START后静默600s、rc1，外层0不当成功；候选确已verified1/trusted0、linked1，但无任务时间/服务p99/完整性/正常撤回结果，不保留为收益版，首个保留收益未观测。一次既有QMP诊断见vCPU0/1在qspin慢路径、2/3在clockevents返回段，不推定死锁/归因；完整raw已保留。带外层控制器退出记录及既有BUILD profile的原版诊断1518已启动，参数/负载/600s预算不变，不当性能基线。stat/libbpf、clockevents/Linux四臂已预演但未提交guest；1510四版normal verified、item19三open一拒绝的边界不变。W2逻辑bio结束/request归还tag前清值1517四TU编译0（bio_uninit和两free_request根均输出），无新增锁/引用/回调，side-field物理生命周期未解决。W3迁移1515仅投影，缺recipe/NUMA不称运行。case5外臂失败点/内侧OOM证据保留，完整策略与inside/outside仍open，冻结项未改。
+USECASE 11-24 will（RQ7/RQ5/RQ2，22:53）：1516 atime比较已结束：两个子臂均CASE_REALTIME_START后静默600s、rc1，外层0不当成功；候选确已verified1/trusted0、linked1，但无任务时间/服务p99/完整性/正常撤回结果，不保留为收益版，首个保留收益未观测。一次既有QMP诊断见vCPU0/1在qspin慢路径、2/3在clockevents返回段，不推定死锁/归因；完整raw已保留。原版诊断1518也静默600s后rc1；BUILD_START/END已见但rc值/归档未导出，2400个混合vCPU RIP的sampling/collection均false，不当完整profile/性能基线。两次post-build快照只作诊断，Redis字节对应不冒充PID/因果栈。未重跑同输入。stat/libbpf、clockevents/Linux四臂已预演但未提交guest；1510四版normal verified、item19三open一拒绝的边界不变。W2逻辑bio结束/request归还tag前清值1517四TU编译0（bio_uninit和两free_request根均输出），无新增锁/引用/回调，side-field物理生命周期未解决。W3迁移1515仅投影，缺recipe/NUMA不称运行。case5外臂失败点/内侧OOM证据保留，完整策略与inside/outside仍open，冻结项未改。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 

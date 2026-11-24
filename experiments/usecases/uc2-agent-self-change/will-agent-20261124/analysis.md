@@ -507,3 +507,20 @@ reader for that comparison. Raw registers, instruction bytes and all attempted
 frame observations stay in controller-1518/. The observations briefly stop
 and continue the diagnostic guest, so none is performance evidence. No
 kernel, profiler, checker, load, service or timeout setting was changed.
+
+Native controller diagnostic 1518/trial1795559630366696531 ended with
+returncode 1 at 22:48:24 UTC: the console remained inactive for 600 seconds
+after BUILD_END and the guest never exported its output archive. The shell
+reached both BUILD_START and BUILD_END; the latter follows capture of the
+Python controller status, but its value was not exported, so successful build
+completion is unknown. The next controller/service waits remain unresolved.
+The unchanged existing sampler retained 600 snapshots/2400 all-vCPU RIPs,
+with a 70.262-second host sampling window. Both sampling_valid and
+collection_valid are false because the guest did not return successfully;
+symbolization remains pending. These partial observations are diagnostic
+evidence only, not a new profile baseline. The post-build snapshots above
+likewise establish no PID, lock owner, deadlock or cause. No task-time, service
+p99, integrity, candidate gain or normal restoration claim follows. Full
+raw output remains at tree/raw/usecase-applications/20261124-will-agent-controller-diagnostic;
+controller-1518 retains the queue failure, serial, sampler and generated
+scripts. No identical guest replay is queued.

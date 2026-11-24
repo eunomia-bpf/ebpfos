@@ -30,5 +30,8 @@
   "job": 1518,
   "trial": "1795559630366696531",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-controller-diagnostic",
-  "result": "running; no completed diagnostic result"
+  "result": "failed: guest incomplete after 600s console inactivity; BUILD_START/END observed; controller rc value and task/service/integrity output not exported",
+  "returncode": 1,
+  "sampling_valid": false,
+  "collection_valid": false
 }
