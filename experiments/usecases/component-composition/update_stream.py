@@ -17,6 +17,55 @@ from runtime.link.source_projection import project_files
 from tools.aot.outputs import write_if_changed
 
 
+def source_snapshot(tree,plan,out,repository,reference,*,jobs=8,dry_run=False):
+    """Read only the series' changed C/header files as flat proposal inputs.
+
+    This avoids mixing successfully applied hunks with missing predecessor
+    patches. The branch's other baseline dependencies still need the actual
+    compiler and composition results; no compatibility claim follows here.
+    """
+    from urllib.request import urlopen
+    from urllib.error import URLError
+    from tools.common import thread_map
+    rows=list(csv.DictReader(plan.open()))
+    evidence=plan.parent/'evidence/commits'
+    paths=sorted({f['filename'] for row in rows for f in json.loads(
+        (evidence/(row['commit']+'.json')).read_text())['files']
+        if f['filename'].endswith(('.c','.h'))})
+    stage=out/('stage-'+str(max(int(r['order'])for r in rows)).zfill(2))
+    result=dict(repository=repository,commit=reference,changed_source_paths=len(paths),
+        source_tree=str(tree/'kernel'),image_kernel='c6426300d8',image_build=False,guest=False)
+    if dry_run:return result
+    stage.mkdir(parents=True,exist_ok=True)
+    def one(item):
+        index,path=item
+        url='https://raw.githubusercontent.com/'+repository+'/'+reference+'/'+path
+        target=stage/'inputs'/f'{index:04d}-{Path(path).name}'
+        target.parent.mkdir(exist_ok=True)
+        try:
+            with urlopen(url,timeout=60)as response:body=response.read()
+        except URLError as error:
+            return dict(path=path,url=url,status='source_read_error',reason=str(error))
+        write_if_changed(target,body)
+        return dict(path=path,url=url,status='read',source=str(target.resolve()),bytes=len(body))
+    with thread_map(one,list(enumerate(paths)),jobs=jobs)as mapped:records=list(mapped)
+    sources={r['path']:r['source']for r in records if r['status']=='read'}
+    overlay=stage/'source-overlay.json'
+    write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
+        name=str(tree/'kernel'/path),**{'external-contents':source,'use-external-name':False})
+        for path,source in sources.items()]),indent=2)+'\n')
+    record=dict(commit=reference,source_inputs=sources,overlay=str(overlay.resolve()),
+        source_head=subprocess.check_output(['git','-C',str(ROOT/'kernel'),'rev-parse','HEAD'],text=True).strip(),
+        candidate_is_complete_prefix=False,unresolved_runtime_stages=[],
+        source_snapshot=True,source_records=records,
+        reason='Exact changed-file branch text, not a complete kernel or a demonstrated port to c642; compiler, provider and shared-layout results remain required')
+    write_if_changed(stage/'projection.json',json.dumps(record,indent=2)+'\n')
+    result.update(source_files_read=len(sources),source_read_errors=len(records)-len(sources),
+                  projection=str(stage/'projection.json'),CC=0,LD=0,AR=0,component_frontends=0)
+    write_if_changed(out/'summary.json',json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def project_stream(tree,plan,out,*,dry_run=False):
     rows=sorted(csv.DictReader(plan.open()),key=lambda row:int(row['order']))
     evidence=plan.parent/'evidence/commits'
@@ -92,7 +141,13 @@ def main():
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--lower-stage',type=int,help='lower one retained proposal through the existing shared Source producer')
     parser.add_argument('--jobs',type=int,default=2)
+    parser.add_argument('--snapshot-ref',help='retain exact changed-file branch text instead of applying a partial patch prefix')
+    parser.add_argument('--snapshot-repository',help='public GitHub repository for the pinned source snapshot')
     args=parser.parse_args()
+    if args.snapshot_ref:
+        print(json.dumps(source_snapshot(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),
+            args.snapshot_repository,args.snapshot_ref,jobs=args.jobs,dry_run=args.dry_run)))
+        return
     if args.lower_stage is not None:
         from importlib import import_module
         producer=import_module('experiments.usecases.component-composition.prepare')

@@ -347,7 +347,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1412",
+      "receipt": "/workspaces/store/queue/job-1412/trials/1795546140850353469/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     },
     {
       "image": "aot",
@@ -387,7 +390,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1413",
+      "receipt": "/workspaces/store/queue/job-1413/trials/1795546141574942092/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     },
     {
       "image": "aot",
@@ -427,7 +433,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1414",
+      "receipt": "/workspaces/store/queue/job-1414/trials/1795546142341010154/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     },
     {
       "image": "aot",
@@ -467,7 +476,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1415",
+      "receipt": "/workspaces/store/queue/job-1415/trials/1795546143106528795/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     },
     {
       "image": "aot",
@@ -507,7 +519,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1416",
+      "receipt": "/workspaces/store/queue/job-1416/trials/1795546143894370603/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     },
     {
       "image": "aot",
@@ -547,7 +562,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1417",
+      "receipt": "/workspaces/store/queue/job-1417/trials/1795546144658802814/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     },
     {
       "image": "aot",
@@ -587,7 +605,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1418",
+      "receipt": "/workspaces/store/queue/job-1418/trials/1795546145422973070/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     },
     {
       "image": "aot",
@@ -627,7 +648,10 @@
         "--retained-version",
         "ext4/upstream-aot-2395"
       ],
-      "dry_run_returncode": 0
+      "dry_run_returncode": 0,
+      "job": "1419",
+      "receipt": "/workspaces/store/queue/job-1419/trials/1795546146162758490/receipt.json",
+      "state": "queued independently; selected only as memory permits, no successful-workload dependency"
     }
   ],
   "image_CC": 0,
