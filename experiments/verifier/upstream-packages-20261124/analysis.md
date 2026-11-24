@@ -50,8 +50,16 @@ Incomplete loads remain a separate population from stock verifier refusals.
 |---|---|
 | Data and run ordering | prepared |
 | Explicit host loader mode | host build1273 rc0;144 controls1274 pass; guest validation pending |
-| Normal-verifier counts and classes | no guest result yet |
+| Normal-verifier counts and classes | ext4 Native first pass45 verified/130 rejected/661 incomplete/6 infrastructure; other arms pending |
 | Verified-tier replacement and rollback | no guest result yet |
+
+ext4-native-first/analysis.md retains the first normal Native result and its
+two failed guest causes:600s inactivity without final export for batch000,
+and actual guest OOM kills in batch001. The667 open entries will be replayed
+in smaller guest partitions through the same existing census, keeping all
+per-load settings and the original records. This first45/842 confirmed share
+is a lower bound; incomplete/infrastructure entries remain separate from
+ordinary verifier refusals.
 
 After actual four-command dry-runs returned0,1312–1315 are queued in the
 recorded order behind AOT1306. queued-runs.json gives exact trial/dependency
