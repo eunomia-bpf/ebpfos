@@ -285,28 +285,6 @@ The six missing-extern objects (`CONFIG_LOCK_STAT` off) are a named limit of
 both arms: 6 of the 1026 loop-package objects did not load, publication still
 reported `linked 514`, and both arms' measured loop uses the loaded set.
 
-## (superseded) A clean control, and the pair being formed (job 1725, then 1726)
-
-Job 1725 is the first control boot with no wrapper failure: `controllers` rc 0,
-`controller-manager` 0, `spawner` 0, both controllers registered, the joint at
-1.0, start/end marks closed, and 18849 samples in a 25.3 s window. Host load 1
-min over the run 7.05-7.60.
-
-| quantity | 1725 (control, clean) |
-|---|---|
-| execution samples | 18849 |
-| median | 66.472 us |
-| p99 | 873.789 us |
-| max | 6538.949 us |
-| executions over the 1000 us period | 143 |
-| pgbench TPS / p99 | 265.19 / 976.402 ms |
-
-1725 alone is still not a pair with 1704 (load 6.21-6.96 vs 7.05-7.60, and a
-different boot). Job 1726 is the candidate command again on
-`20261125-usecase-case3-pair2-native`, launched into the same slot; the pair is
-1726 against a control boot taken in the same window, which is submitted once
-1726's host samples show which load it saw.
-
 ## Result: AoT (job 1706)
 
 The AoT arm booted, published (`linked 1`, `linked 514`, the same six
