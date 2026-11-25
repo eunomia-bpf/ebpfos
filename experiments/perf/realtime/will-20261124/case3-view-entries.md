@@ -117,3 +117,12 @@ The 40-arm cohort (`--compare-loop-scopes`) alternates `workloads` and
 `process`, i.e. two rule scopes, so it needs a view in both arms and cannot
 run on this image. The timed form available is the 20-arm alternating
 Native/AOT cohort of `ros2-pairs` in shared mode.
+
+## Cross-reference
+
+USECASE owns case 3's runs from 17:50 (`case3-global-arm.md`, jobs 1704
+Native / 1705 AoT, `--loop-mode shared`). This file adds the entry-level
+fact those runs rest on: the loop package has no view-free *scoped* subset,
+because 857 of its 1,026 entries are `text` or `operations` and each creates
+a view page, so any rule resolves a view; and zero entries bind a
+`sys_call_table` slot, so "drop the system-call entries" removes no view.
