@@ -563,3 +563,34 @@ mark to the bytes it consumes, the block and writeback paths carry it, and the
 scheduler and wakeup handoffs pass it on. What is still open is the installed
 dynamic layout for task/skb/bio/request and the measurement itself.
 
+
+## What the existing layout path says about the W2 task fields
+
+The two task fields are the one place W2 must add storage: the receive layer
+writes them, the block and writeback layers read them. Running the existing
+classifier on the real pinned source pair for `kernel/sched/core.c`
+(`layout-types` with an explicit `task_struct=task_struct`, then
+`side-fields` and `core-fields`) gives one answer, independent of where the
+fields sit:
+
+| Placement | old bytes | new bytes | Strategy | Reason |
+|---|---:|---:|---|---|
+| after `ptrace`, as the patch does | 2560 | 2624 | `epoch` | changed representation or removed field |
+| at `randomized_struct_fields_end` | 2560 | 2624 | `epoch` | same |
+
+`side-fields` returns 0 with zero accesses and zero storage rows, and
+`core-fields` returns `unsupported: opaque field representation requires
+migration`. The struct is 64-byte aligned, so adding two `u64` fields grows
+`sizeof(task_struct)` wherever they are placed. CO-RE offsets and static side
+storage therefore cannot carry them; the epoch strategy is the classifier's
+choice, and an epoch needs the complete original population/ownership adapters
+for every task — the gap the 2026-11-24 review already recorded.
+
+This is the concrete reason W2 is not yet runnable, stated from the tool's own
+output rather than from expectation. It does not disprove other strategies: a
+different storage choice (for example a per-task side object allocated at
+`dup_task_struct`) could avoid the size change, but that is a design decision
+outside the frozen layout path and was not built here. No layout was installed,
+nothing was published and no guest ran. Full record:
+`layout-verdict-task-1624.json`.
+

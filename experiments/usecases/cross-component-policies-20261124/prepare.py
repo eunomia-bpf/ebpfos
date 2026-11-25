@@ -19,13 +19,15 @@ HERE=Path(__file__).resolve().parent
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
-    parser.add_argument('--policy',choices=('W2','W3','W2receive','W3b','W2setter'),required=True)
+    parser.add_argument('--policy',choices=('W2','W3','W2receive','W3b','W2setter','W2end'),required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--project-only',action='store_true',
         help='retain changed source inputs without repeating unchanged component compilation')
     parser.add_argument('--unit',action='append',
         help='lower only this translation unit; repeat for multiple changed units')
+    parser.add_argument('--original',action='store_true',
+        help='lower the same units from the untouched tree, for a layout pair')
     args=parser.parse_args()
     spec=json.loads((HERE/'sources.json').read_text())[args.policy]
     units={name:spec['units'][name] for name in args.unit} if args.unit else spec['units']
@@ -74,12 +76,13 @@ def main():
         'use-external-name':False})for name,path in sources.items()]),indent=2)+'\n')
     def lower(item):
         name,functions=item
-        folder=args.out/'units'/name
+        folder=args.out/('original' if args.original else 'units')/name
         recipe=Path(name).parent/('.'+Path(name).stem+'.o.cmd')
         detail=dict(source=name,functions=functions,recipe=str(recipe))
         try:
-            units=prepare(args.tree,recipe,functions,folder,source=sources[name],
-                overlay=overlay,lower_only=True)
+            units=prepare(args.tree,recipe,functions,folder,
+                source=None if args.original else sources[name],
+                overlay=None if args.original else overlay,lower_only=True)
             detail.update(status='lowered' if units and all(u.get('stage')=='compiled' for u in units)
                 else 'lowering_incomplete',units=units,
                 requested_not_emitted=sorted(set(functions)-{u['function'] for u in units}))

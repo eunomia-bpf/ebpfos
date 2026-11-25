@@ -1,0 +1,13 @@
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1659,6 +1659,9 @@
+ 	struct ebpfos_task_rule *ebpfos_task_rule;
+ 	bool ebpfos_task_rule_pending;
+ #endif
++	/* Explicit application request lease; zero deadline means no lease. */
++	u64				application_request_deadline_ns;
++	u64				application_request_id;
+ 	randomized_struct_fields_end
+ } __attribute__ ((aligned (64)));
+ 

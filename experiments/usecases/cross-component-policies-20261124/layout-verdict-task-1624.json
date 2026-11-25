@@ -1,0 +1,32 @@
+{
+  "question": "Does the existing layout path install the two task fields the W2 layers read?",
+  "method": "layout-types (explicit task_struct=task_struct) and side-fields, over the pinned original/candidate source IR of kernel/sched/core.c; no build, binding, publication or guest",
+  "original_ir": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/original/kernel/sched/core.c/source.bc",
+  "candidate_ir": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2end-1624/units/kernel/sched/core.c/source.bc",
+  "mid_struct_placement": {
+    "old_bytes": 2560,
+    "new_bytes": 2624,
+    "strategy": "epoch",
+    "reason": "changed representation or removed field"
+  },
+  "end_placement": {
+    "old_bytes": 2560,
+    "new_bytes": 2624,
+    "strategy": "epoch",
+    "reason": "changed representation or removed field",
+    "note": "sizeof(task_struct) still grows because the struct is aligned to 64 bytes, so appending the fields is also a representation change"
+  },
+  "side_fields": {
+    "returncode": 0,
+    "accesses": [],
+    "storage": [],
+    "scope": "added static scalar fields with retained scalar accesses and pointer loads; retained fields stay native; allocation/free and map sharing belong to the loader"
+  },
+  "core_fields": {
+    "status": "unsupported",
+    "reason": "opaque field representation requires migration"
+  },
+  "conclusion": "The two added task fields are not installable by CO-RE offsets or by static side storage: both placements change the struct size and the classifier selects the epoch strategy. The epoch path needs complete original population/ownership adapters for every task, which the review of 2026-11-24 already found absent. So W2 needs either that epoch plan or a different storage choice; source lowering alone does not give installed storage.",
+  "tools": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/{layout-types,side-fields,core-fields}",
+  "limits": "One translation unit, one pair of source IRs, classifier output only. No runtime layout was installed and no epoch was published; other strategies are not disproved."
+}
