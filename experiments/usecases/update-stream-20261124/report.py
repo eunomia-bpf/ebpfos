@@ -72,20 +72,13 @@ def one(tree, stage):
     return row
 
 
-def pause(tree, stage):
-    """Switch pause: publish control to the hold's release, from the console."""
-    out = tree/'raw/usecase-applications'/f'20261125-will-update-{stage}'
-    log = read(out, 'run-serial.log')
-    if not log:
-        return ''
-    marks = {}
-    for line in log.splitlines():
-        if line.startswith('control_ns'):
-            parts = line.split('\t')
-            marks.setdefault(parts[1], parts[2] if len(parts) > 2 else '')
-        if 'COMPONENT_PHASE published' in line:
-            marks.setdefault('published_marker', '')
-    return marks.get('publish', '')
+def control(log, operation):
+    """The loader's own measurement of a switch: `control_ns<TAB>op<TAB>ns`."""
+    for line in (log or '').splitlines():
+        parts = line.split('\t')
+        if len(parts) >= 3 and parts[0] == 'control_ns' and parts[1] == operation:
+            return parts[2]
+    return ''
 
 
 def main():
@@ -97,7 +90,14 @@ def main():
     rows = []
     for s in stages:
         r = one(args.tree, s)
-        r['publish_ns'] = pause(args.tree, s)
+        log = read(args.tree/'raw/usecase-applications'/f'20261125-will-update-{s}', 'run-serial.log')
+        # The loader stamps `control_ns publish` for the apply window; the
+        # withdrawal is recorded by the receipt's restored counts and the
+        # before-withdraw / after-withdraw integrity probes, not by a second
+        # control window (image_link.c observes 'detach' only on one path).
+        pause = control(log, 'publish')
+        r['publish_pause_ns'] = pause
+        r['publish_pause_ms'] = f'{int(pause)/1e6:.3f}' if pause.isdigit() else ''
         rows.append(r)
     fields = list(dict.fromkeys(k for r in rows for k in r))
     w = csv.DictWriter(sys.stdout, fieldnames=fields)
