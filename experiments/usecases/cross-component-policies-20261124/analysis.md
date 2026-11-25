@@ -1299,3 +1299,20 @@ So the flush request inherits the earliest pending request's lease, in the
 packaged code, even though `blk_kick_flush` has no entry of its own. A
 `requested_not_emitted` row is therefore worth checking per case rather than
 read as a missing behaviour — here it is inlining, not absence.
+
+## Job 1653: a correct run that will read as over budget (USECASE, 2026-11-25)
+
+The W2 item 19 replay (62 requests = 31 functions x original/w2) was submitted
+with `--memory-gib 4` while its guest requests `-m 6144`. The queue budget is
+observation-only (`tools/jobs memory_budget`: no rlimit, no cgroup), so the boot
+is not blocked, but the job's own record will report
+`aggregate_budget_exceeded` on a healthy run. 1658/1659 were submitted at 8 GiB
+for the same 6144 MiB guest, and 1660 at 12 GiB for two arms.
+
+Separately, the job spends its first minutes in `tools/kvm_guest`'s admission
+loop, which waits for `available - 12 GiB >= guest + 1 GiB` (19.4 GiB for a
+6144 MiB guest) in 10 s steps. That loop is why a job can show 0% CPU with no
+QEMU child and still be healthy; other lanes' guests are what hold it back.
+
+Neither point changes what the vendicts mean; both change how the job's resource
+record must be read.
