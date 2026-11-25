@@ -786,10 +786,17 @@ withdrawn for lack of a confirmed gain. The rule was fixed in
 `confirmation-1624-plan.json` before reading: the version is kept only if the
 second cohort lands on the same side.
 
-Consequence for case study 2's agent loop: of thirteen proposed versions, ten
-were refused by the ordinary verifier or the item 19 site review, one
-(filemap) passed the verifier but was refused by the site check, and two ran —
-atime-filter-order-r3 (withdrawn) and stat-output-merge-r3 (withdrawn). No
+Consequence for case study 2's agent loop: of the twenty proposed versions in
+`versions.csv` and `pending-versions.json`, twelve were refused before any
+guest (ten in versions.csv by the ordinary verifier or item 19 `refused`, plus
+slab-free-fastpath-order and handle-mm-fault-single-vmflags, whose originals
+were rejected too), two allocator candidates compiled to the same code as the
+original (alloc-from-pcs-node-first, kmem-cache-free-single-load), and six ran:
+atime-filter-order-r3 and stat-output-merge-r3 (both withdrawn),
+clockevents-compact-fallback-r3 (one pair, comparison incomplete),
+free-to-pcs-cached-capacity (five pairs, withdrawn on task time), and the W2
+set (1683 withdrawn on a TCP `recvmsg` WARN; 1701 five pairs, task time
+measured once, not kept because the keep rule needs a second cohort). No
 version is kept, so the time to the first kept gain remains unobserved. Every
 run's services and integrity checks passed, so the loop's mechanism is shown
 end to end; only the gain is absent.
