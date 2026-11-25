@@ -26,7 +26,7 @@ execution. A version executes only after both are recorded.
 - ordinary verifier: rejected 7, verified 6
 - item 19 site: open 3, rejected 10
 - decisions: not_kept_incomplete_comparison 1, refused 10, withdrawn_no_observed_task_gain 2
-- published to the agent scope and run: 1 (atime-filter-order-r3, jobs )
+- published to the agent scope and run: 1 (atime-filter-order-r3, jobs 1612 and 1614)
 - kept: 0
 
 ## Time to the first kept gain
