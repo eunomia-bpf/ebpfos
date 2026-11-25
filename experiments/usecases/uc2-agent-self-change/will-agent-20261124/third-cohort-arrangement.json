@@ -26,5 +26,10 @@
     "a refusal or an open site verdict is reported as such and never counted as a gain"
   ],
   "why_one_at_a_time": "two candidates change the same function family (slab free and slab allocation), so running both in one window would confound their task times",
-  "not_claimed": "no guest has run for either candidate yet"
+  "not_claimed": "no guest has run for either candidate yet",
+  "requeued_after_item26": {
+    "reason": "the first attempt (1638) was force-started while quiet.lock was held and co-ran with item 26; excluded",
+    "chain": "1628 -> 1629 -> 1636 -> 1637 -> 1639 -> 1640 -> 1646 -> 1647 (cohort) -> 1648 (next cohort item19) ; 1649/1650 are W2",
+    "rule": "while quiet.lock exists no guest starts, by queue scheduling or by force-start; every guest goes through the queue"
+  }
 }
