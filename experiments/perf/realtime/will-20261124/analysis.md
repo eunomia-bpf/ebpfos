@@ -207,3 +207,10 @@ Duplicate KOperation records8,122,259 ->155,750,metadata284,239,254 ->
 5,450,160B. Compiler invocations0,image CC/LD/AR0/0/0.
 The emitted740-graph package is ready for candidate payload previews and
 real Native/AOT qualifications; the missing741st holder remains explicit.
+
+After producer results were committed/pushed,1572 retains1006 closed
+IR files of at least64KiB using xz-1: 3699460884 ->
+1213983096B. Raw IR bytes remain in the compressed files; runtime
+ELF/BTF/plans are unchanged. No active producer input or frozen unit tree
+is compressed. The shared restore_retained helper handles the xz paths
+before any later IR consumer. All retention records remain in closed-ir-1572.

@@ -46,5 +46,9 @@
   "image_LD": 0,
   "image_AR": 0,
   "dry_run_returncode": 1,
-  "preview_scope": "Actual1530 candidate required; reuse existing whole-version program-FD holder before workload exec in both scopes"
+  "preview_scope": "Actual1530 candidate required; reuse existing whole-version program-FD holder before workload exec in both scopes",
+  "candidate_preview_submission": {
+    "job": "1580",
+    "receipt": "/workspaces/store/queue/job-1580/trials/1795565437366831805/receipt.json"
+  }
 }
