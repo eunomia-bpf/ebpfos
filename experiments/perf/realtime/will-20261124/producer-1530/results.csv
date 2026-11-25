@@ -1,0 +1,3 @@
+phase,discovered_components,emitted_component_objects,entries,producer_failures,native_exceptions,image_CC,image_LD,image_AR
+baseline,741,740,1026,1,0,0,0,0
+candidate,741,740,1026,1,0,0,0,0

@@ -179,3 +179,17 @@ pass the existing shell syntax checks,return0. It uses the unchanged1393
 Kilted installation and emitted1530 baseline,not a placeholder candidate.
 No guest is launched and no admission or timing result is inferred. Exact
 request,receipt and generated script bytes are retained in baseline-payload-1552.
+
+## Completed1530 producer
+
+The identical replacement producer completes with executable-code change
+observed. Both baseline and candidate contain740 component objects and
+1,026 entries,0 native exceptions and1 recorded producer failure out of741
+discovered components. Both failures are operations:sys_call_table with
+missing retained unit input; its804-directory restore request remains
+explicit. The requested sched/time catalog contains2,704 distinct members.
+Producer-1530 retains the full preparation/counts,entry maps and diagnostics.
+This supplies the emitted code-generation-control package for qualification;
+it does not establish publication or a complete741-component closure.
+Image CC/LD/AR0/0/0. Next step is the existing metadata-only pack and actual
+Native/AOT shared-workload qualifications with the current Kilted payload.

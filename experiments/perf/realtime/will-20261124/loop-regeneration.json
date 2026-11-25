@@ -33,7 +33,7 @@
   "image_AR": 0,
   "scope": "existing same-source unroll4 component producer; no kernel/image or new whole-image Source build",
   "queue": "1530 is the identical replacement command; started by id while heavy group remains paused",
-  "actual_producer_result": "running; no package or timed result inferred",
+  "actual_producer_result": "complete: baseline/candidate each740objects1026entries,1missing-input holder,0nativeexceptions; code changed; not complete741component closure",
   "previous_submissions": [
     {
       "job": 1396,
