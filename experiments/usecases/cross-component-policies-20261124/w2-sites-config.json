@@ -144,6 +144,42 @@
       "functions": [
         "folio_wait_bit_common"
       ]
+    },
+    {
+      "id": "sk_alloc-original",
+      "baseline": "sk_alloc-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "sk_alloc"
+      ]
+    },
+    {
+      "id": "sk_alloc-w2",
+      "baseline": "sk_alloc-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "sk_alloc"
+      ]
+    },
+    {
+      "id": "__x64_sys_prctl-original",
+      "baseline": "__x64_sys_prctl-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__x64_sys_prctl"
+      ]
+    },
+    {
+      "id": "__x64_sys_prctl-w2",
+      "baseline": "__x64_sys_prctl-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "__x64_sys_prctl"
+      ]
     }
   ]
 }
