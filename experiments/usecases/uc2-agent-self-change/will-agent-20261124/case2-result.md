@@ -107,3 +107,21 @@ the data disk, which is a change to `inputs/workloads/compilation` and not a
 change to any source version. Until then the case study reports a userland
 C build, not a kernel tree build, and `case2-result.md` says so in its first
 paragraph instead of borrowing the item's wording.
+
+## Integrity coverage in the switch arms (checked, not assumed)
+
+Item 1 asks for "the services' p99 and data integrity". For the switch path
+that 1654 uses, each of the three services has a check, and each check is on
+the real object rather than a request count:
+
+| Service | Check | Where |
+|---|---|---|
+| nginx | fetch the served file at each phase and `cmp` it against the source bytes | `/case4-integrity.sh`, `http-integrity-rc` |
+| nginx (peer file) | same for the second static file | `http-peer-integrity` |
+| Redis | a value written before publication must read back **identically** after | `redis-integrity`, `cmp` of expected vs read |
+| PostgreSQL | `pg_amcheck --heapallindexed --parent-check --jobs=4` with `--install-missing`, after clients finish and before shutdown | `application_launch(..., postgres_integrity=True)` for the database arm |
+
+`pg_amcheck` is enabled only when the database arm is launched with
+`postgres_integrity=True`, which the switch path sets
+(`postgres_integrity=app == 'database'`); the earlier single-function cohorts
+also recorded it, and every one of them reported 0.
