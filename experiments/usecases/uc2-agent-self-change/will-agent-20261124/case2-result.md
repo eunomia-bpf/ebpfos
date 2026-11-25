@@ -449,12 +449,14 @@ count 0, `linked 28`, no `RT_COMPONENT_COMPLETE`. Three independent guests, the
 same split - so the stall and the WARN are two facts about two different
 entries, and the stall is what a published arm has to survive.
 
-## The package without `tcp_recvmsg_locked`: four guests, one result (USECASE, 2026-11-25)
+## The package without `tcp_recvmsg_locked`: five guests, one result (USECASE, 2026-11-25)
 
 A 30-of-31-entry package (the same as the running image minus
-`tcp_recvmsg_locked`) was applied in five independent guests. Four have
-finished; every one is the same: **WARN count 0**, `linked 28`, and no
-`RT_COMPONENT_COMPLETE`.
+`tcp_recvmsg_locked`) was applied in five independent guests. **All five are
+the same**: WARN count 0, `functions verified 11 trusted 18 pipeline_bugs 1`
+(28 loaded), and no `RT_COMPONENT_COMPLETE` - each console stops at
+`CASE_REALTIME_START` / `COMPONENT_PHASE before-publication`, never returning
+from the publication call.
 
 So the two facts separate cleanly and are not the same defect:
 
@@ -584,4 +586,5 @@ Two readings are honest and no more:
   candidate is faster or slower".
 
 This closes the "case 2 has no measured task time" gap: `task_delta_seconds`
-now has four paired measurements behind it.
+now has five paired measurements behind it, with the services' tails and the
+data-integrity result beside them.
