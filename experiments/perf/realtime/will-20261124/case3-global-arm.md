@@ -236,7 +236,7 @@ So the defect is "a 12 s wrapper around a single untried service call", and it
 has two parts, both fixed:
 
 1. **The runner treated a diagnostic probe as control flow.** `ros2_metrics`
-   raises when any recorded status is nonzero (`run.py:536`), so one slow
+   raises when any recorded status is nonzero (`run.py:551`), so one slow
    `list_controllers` failed the whole arm. It is now retried: three attempts
    at `timeout 20` each, `controllers.rc` written once from the last attempt
    (`run.py:424-442`). Verified by generating the guest script through
