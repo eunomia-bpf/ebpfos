@@ -70,9 +70,13 @@ already-unlinked page.
    `reader-1530/syscall-holder-inputs.csv` lists all 1484 member inputs and
    records 804 of them absent and 680 present, with an explicit
    `additional-units-request.txt` restore request outstanding. The shipped
-   `object-733.o.gz` that the image links is correspondingly thin: 207 defined
-   functions but **zero** `__x64_sys_*` symbols, while the catalog declares
-   369 syscall entry points. Only two `__x64_sys_` names are loaded at
+   `object-733.o.gz` that the image links is correspondingly partial: 207
+   defined functions (the two `timekeeping_syscore_*` entries, `printk`
+   helpers, a 24-byte `__free_pages`) but **zero** `__x64_sys_*` symbols,
+   while the catalog declares 369 syscall entry points; it also does not
+   define `__alloc_frozen_pages_noprof`, even though the catalog lists that as
+   a member. So the catalog's member list is a source-level declaration, and
+   the object is a partial build of it. Only two `__x64_sys_` names are loaded at
    runtime (`__x64_sys_stime`, `__x64_sys_nice`), and both come from other
    function components.
    So the package ships an operations object whose declared task-entry set is
