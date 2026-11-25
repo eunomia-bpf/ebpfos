@@ -1,0 +1,38 @@
+{
+  "question": "What can go wrong in each lease adapter transaction, stated from the code?",
+  "task_adapter": [
+    {
+      "risk": "a task forked inside the stopped window",
+      "mitigated_by": "tasklist_lock read lock excludes fork from inserting into the task list; a task created after the walk has no payload and reads zero",
+      "residual": "its payload is created on first use afterwards, never migrated"
+    },
+    {
+      "risk": "a task freed inside the window",
+      "mitigated_by": "the same lock excludes release from removing it",
+      "residual": "none beyond the lock"
+    },
+    {
+      "risk": "the lease changes while the window runs",
+      "mitigated_by": "nothing in the adapter",
+      "residual": "needs the caller to hold the stopped transaction; the read lock does not stop a running task from writing its own lease"
+    }
+  ],
+  "bio_adapter": [
+    {
+      "risk": "a bio freed inside the window",
+      "mitigated_by": "bio_lease_put() runs at bio_uninit, which the caller must have reached before the stop",
+      "residual": "if a bio is uninitialised during the window, its table entry disappears and its record is orphaned"
+    },
+    {
+      "risk": "a bio allocated inside the window",
+      "mitigated_by": "nothing: it has no entry until first use",
+      "residual": "reads as zero, which is the correct \"no lease\" value"
+    },
+    {
+      "risk": "pointer reuse",
+      "mitigated_by": "removal at bio_uninit before storage returns",
+      "residual": "none, provided every free path passes bio_uninit (it does: bio_free, the percpu cache and explicit users)"
+    }
+  ],
+  "limits": "Reading of the two adapters and the kernel bodies they hook; no run, no fault injection."
+}
