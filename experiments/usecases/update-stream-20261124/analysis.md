@@ -247,3 +247,40 @@ Both facts are the item's first answers: for this candidate, *applies live* =
 yes (1 of 2 entries, 150.88 ms), *rollback* = unobserved because the guest never
 finishes, *service integrity* = the three clients ran (the arm publishes inside
 a live window). The remaining stages are queued behind it.
+
+## stage-08 completes the whole cycle: apply 77.36 ms, detach 0.79 ms, services intact (job 1688)
+
+`stage-08` (e9c6e0b8e0, one entry, `ext4_fc_init_inode`) is the first candidate
+to run the full cycle. Its `run-serial.log`:
+
+```
+COMPONENT_PHASE before-publication
+verified rejection   ext4_fc_init_inode  -13        <- the entry's own body is refused
+control_ns  publish  77363781                       <- 77.36 ms live apply
+linked  1
+COMPONENT_PHASE publication-return 0
+restored   1                                        <- withdrawn, same count
+control_ns  detach   789357                         <- 0.789 ms withdrawal
+functions   verified 0 trusted 1 native 0 pipeline_bugs 0 refused 0
+CASE_REALTIME_END
+RT_COMPONENT_COMPLETE
+```
+
+Read from that: **applies live** (77.36 ms, one entry), **rollback complete**
+(`restored 1` == `linked 1`, detach window 0.789 ms), **services intact**
+(pgbench `10950` transactions, `failed 0`; Redis `GET 3228.57/s`, `SET
+3010.47/s`; the three workers exit 0), and the guest finishes.
+
+Two corrections this forces on the record:
+
+- **A detach window does exist.** `image_link.c` calls `observe_control` with
+  `"detach"` on the withdrawal path, and this run prints `control_ns detach
+  789357` with its `control_at_ns` pair. The withdrawal pause is measurable and
+  is reported; my earlier note that "no detach window exists" came from the
+  W2/`stage-04` consoles, which never reach a withdrawal at all. `report.py`
+  now reads both windows.
+- **The entry is refused by the verifier yet counted as published.** The log
+  says `verified rejection ext4_fc_init_inode -13`, then `linked 1` and
+  `trusted 1`. The published unit is the trusted-tier body of that entry, not a
+  verified one - which is exactly the tiering the design allows, and the reason
+  a site check passing never implied correctness.
