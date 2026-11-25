@@ -82,6 +82,30 @@ for u in 0_14835 0_13935 0_434; do
 done
 ```
 
+## Job 1636: the re-production, and what it leaves
+
+Job 1636 (`component-composition/prepare.py` with
+`final-real-applications/component-variant.json`, same-source
+unroll-count-4 control) ran 07:07:55-07:53:46 UTC and returned 0. It produced
+both versions in full:
+
+| version | components | members | private members | entry points | compose failures |
+|---|---:|---:|---:|---:|---:|
+| baseline | 741 | 2,704 | 2,171 | 1,278 | 1 |
+| candidate | 741 | 2,704 | 2,171 | 1,278 | 1 |
+
+The single failure in each version is the same one:
+`component-733`, `stage: compose`, `component unit ABI mismatch:
+entry_program_address` (baseline at 07:27:28, candidate at 07:52:13). Both
+versions resolve the symbol to the same unit, `units/0_14835/lowered.bc`, so
+the cause is byte-for-byte the one above, not a version-specific regression.
+
+So the re-production is complete and consistent: 740 of 741 components
+compose in each version, the unroll-count-4 control changed executable code,
+and one component — the whole system-call table, 1,484 members — waits on one
+missing `zeroext` on one parameter. No component was skipped and no other
+failure was hidden.
+
 ## Limits
 
 - One component and one symbol; other components may hit the same class via a
