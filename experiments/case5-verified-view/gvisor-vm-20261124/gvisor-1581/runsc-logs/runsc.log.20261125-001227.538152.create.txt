@@ -1,0 +1,24 @@
+I1125 00:12:28.030138     166 cli.go:282] **************** gVisor ****************
+I1125 00:12:28.030997     166 cli.go:283] Version release-20261123.0, go1.27.3, amd64, 4 CPUs, linux, PID 166, PPID 109, UID 0, GID 0
+I1125 00:12:28.031155     166 cli.go:285] Args: [/gvisor/runsc --root=/tmp/runsc-state --network=host --ignore-cgroups --overlay2=none --debug-log=/output/runsc/ create --bundle /gvisor/bundle case5-nginx]
+I1125 00:12:28.031608     166 config.go:697] Platform: systrap
+I1125 00:12:28.031905     166 config.go:698] RootDir: /tmp/runsc-state
+I1125 00:12:28.031910     166 config.go:699] FileAccess: exclusive / Directfs: true / Overlay: none
+I1125 00:12:28.031921     166 config.go:700] Network: host
+I1125 00:12:28.031927     166 config.go:701] UseCPUNums: false
+W1125 00:12:28.031932     166 config.go:706] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+I1125 00:12:28.031967     166 cli.go:294] **************** gVisor ****************
+W1125 00:12:28.178450     166 container.go:2137] gVisor startup is slower if `--root` (or `--shared-root`) is not reused across multiple sandboxes. You can speed up sandbox startup by setting `--shared-root` to a shared system-wide directory so that the null gofer network namespace is reused across sandboxes.
+I1125 00:12:28.195274     166 container.go:2064] Starting gofer with command: [runsc-gofer --root=/tmp/runsc-state --debug-log=/output/runsc/ --overlay2=none --network=host --ignore-cgroups=true --debug-log-fd=3 gofer --bundle /gvisor/bundle --gofer-mount-confs=lisafs:none --spec-fd=4 --mounts-fd=5 --io-fds=6 --sync-chroot-fd=7 case5-nginx]
+I1125 00:12:28.228682     166 container.go:2073] Gofer started, PID: 181
+I1125 00:12:28.228848     166 container.go:2087] Pinned null network namespace at "/tmp/runsc-state/null-netns"
+I1125 00:12:28.402226     166 sandbox.go:1227] Sidecar "gvisor_sentry" found: booting sandbox with /gvisor/gvisor-bin/gvisor_sentry
+I1125 00:12:28.506773     166 sandbox.go:1239] Sidecar "gvisor-sentry-prewarmer" found: prepending Sentry boot command with /gvisor/gvisor-bin/gvisor-sentry-prewarmer
+W1125 00:12:28.533877     166 sandbox.go:1281] Cannot create disabled io_uring ring: io_uring_setup: function not implemented. This slows down gVisor sandbox teardown.
+I1125 00:12:28.539856     166 sandbox.go:1315] Control socket path: "/tmp/runsc-state/runsc-case5-nginx.sock"
+I1125 00:12:28.539987     166 sandbox.go:1368] Sandbox will be started in new mount, IPC and UTS namespaces
+I1125 00:12:28.540056     166 sandbox.go:1387] Sandbox will be started in the host network namespace
+I1125 00:12:28.540191     166 sandbox.go:1436] Sandbox will be started in the current user namespace
+I1125 00:12:28.596134     166 sandbox.go:1448] Sandbox will be started in minimal chroot
+I1125 00:12:29.149491     166 sandbox.go:1685] Sandbox started, PID: 189
+I1125 00:12:29.158341     166 cli.go:323] Exiting with status: 0
