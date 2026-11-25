@@ -1,0 +1,110 @@
+# Case 3 diagnosis: the rebind path skips the lazy-borrower drain
+
+Jobs 1637 (Native), 1639 (AoT) and 1640 (the 40 timed arms) all failed in the
+page allocator inside `copy_table`, on two images and two candidate products
+(5 reproductions: 1619, 1620, 1637, 1639, 1640-00). This record names the
+defect and carries the patch, so the qualification can be re-queued from a
+known cause rather than retried blind.
+
+## The failure, restated
+
+```
+BUG: kernel NULL pointer dereference, address: 0x8
+RIP: __rmqueue_pcplist
+  get_page_from_freelist <- copy_table <- ebpfos_ptview_bind <- ebpfos_rule_bind_view
+RSI/RCX = dead000000000122 (list poison), CR2 = 0x8
+```
+
+`copy_table` is a plain `__get_free_page(GFP_KERNEL)` caller, so the fault is
+not in the copy itself: the allocator walks a free-list node that is already
+poisoned. Something freed a page that a per-mm page-table copy still
+referenced.
+
+## Why it is the *rebind*, not the first bind
+
+The guest serial for 1637 shows two binds before the crash:
+
+```
+loading object-0.o.gz ... functions verified 1 ... linked 1
+... object-739 ... etc ...
+control_at_ns publish ... linked 514
+BUG: ...
+```
+
+Bound 1, then bound 514, then the fault. The qualification exercises the rule
+resolution path, so `ebpfos_ptview_bind` runs again for each selection change
+(`kernel_rule.c:230` → `ebpfos_ptview_bind`).
+
+## The defect
+
+`ebpfos_ptview_bind` (`kernel/ebpfos/ptview.c:312`) drains lazy borrowers from
+other CPUs only on the first bind:
+
+```c
+if (next && !old) {
+    WRITE_ONCE(mm->context.ptview, next);
+    on_each_cpu_mask(mm_cpumask(mm), evict_lazy_borrower, mm, true);
+}
+```
+
+A **rebind** (`old != NULL`) takes a different path with no drain at all: it
+restores `old`'s root slots, installs `next`'s, flushes, and calls
+`free_mapping(old)`, which frees every page-table copy `old` owned. A CPU that
+is still lazily borrowing this mm — `cpu_tlbstate_shared.is_lazy` set, walking
+`mm->pgd` — can therefore read the copies at the same moment they are freed and
+reused, which is exactly a poisoned freelist node reached from
+`copy_table`'s own page allocation.
+
+The first bind is protected because it marks a formerly-global mm private
+before draining; the rebind replaces the very slots a borrower would walk, so it
+needs the same drain, and does not have it.
+
+## The patch
+
+```diff
+- /* A kernel thread may already have borrowed this formerly-global mm.
+-  * Mark it private before draining lazy CPUs so no new borrower can enter.
+-  * This is cold publication work, never an ordinary call-path test. */
+- if (next && !old) {
+-  WRITE_ONCE(mm->context.ptview, next);
++ /* ... A rebind also rewrites the root slots a previous binding installed, so a
++  * CPU still walking this mm lazily would reach the tables this call is about
++  * to replace and free; drain it in both cases. */
++ if (next) {
++  if (!old) WRITE_ONCE(mm->context.ptview, next);
+    on_each_cpu_mask(mm_cpumask(mm), evict_lazy_borrower, mm, true);
+  }
+```
+
+The write of `mm->context.ptview` stays first-bind-only: a rebind must not
+advertise `next` before its root slots are installed.
+
+## Evidence that the frozen image really lacks the drain
+
+The running image is built from the pinned submodule commit `c6426300d832`. In
+that build, `ebpfos_ptview_bind` at `ffffffff813eb550` contains exactly **one**
+`on_each_cpu_cond_mask` call (`0xffffffff813ebaac`), which is the
+`next && !old` one. So the defect is in the image under test, not only in
+today's source.
+
+## What this means for re-queuing
+
+The patch is a kernel change, and the kernel is pinned, so re-queuing the
+qualification from a fixed kernel needs a submodule commit plus an image build —
+not a job parameter. Two options, in order of cost:
+
+1. **Rebuild once** with this patch, then re-run 1637/1639 and 1640. This is
+   the only path that can produce case 3's numbers.
+2. If a rebuild is not authorised now, re-run the qualification on a *single*
+   bind (no selection change after the first) to confirm the first-bind path is
+   clean, which separates "rebind-only" from "any bind" without a rebuild.
+
+## Limits
+
+- The patch is a hypothesis backed by the code path, the two-bind serial and
+  the disassembly; it has not been run, because running it needs a build.
+- `pipeline_bugs 150` in the same boots is the loader's own counter and does
+  not block loading (1,605 definitions got that far); it is not this fault.
+- No other `free_mapping` caller looks unguarded: `ebpfos_ptview_mm_free`
+  restores the root before freeing, and the error path frees a binding that was
+  never published.
