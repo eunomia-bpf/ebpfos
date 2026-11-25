@@ -1378,3 +1378,37 @@ Reading this result plainly: as packaged, W2 is not a candidate set that can be
 published as a whole. 11 verified entries would publish; 6 of them would be
 strictly worse than the original on the site check, which is exactly the
 question item 19 exists to answer.
+
+## The W2 lease arm carries a setter that does not verify (USECASE, 2026-11-25)
+
+`__x64_sys_prctl` is packaged as entry 31 of the W2 package
+(`package/image.tsv:31`), because the package is a table: it publishes 31
+entries regardless of what the item 19 replay says about their bodies. The item
+19 replay says this one's w2 body is **rejected**:
+
+- `__x64_sys_prctl-original`: `program must be sleepable to call sleepable
+  kfunc strncpy_from_user`
+- `__x64_sys_prctl-w2`: `R1 invalid mem access 'ptr_or_null_'`
+
+So the lease arm's setter is the one function in the package that handles
+`PR_SET_APPLICATION_REQUEST (82)`, and it cannot be admitted. Two consequences
+the arm's numbers must be read with:
+
+1. **The control arm's `-EINVAL` is the documented correct answer.**
+   `experiments/perf/attribution/compilation.py:52-55` says so: "before the
+   version that handles command 82 is published the kernel answers -EINVAL,
+   which is the control arm's correct answer". Pair-00 image indeed recorded
+   `returncode -1, errno 22, accepted: false`, and its build still ran to
+   rc 0 with integrity intact.
+2. **A candidate arm that also reports `accepted: false` measured no lease.**
+   The runner records the verdict in `lease-verdict.json` but does not raise on
+   `accepted: false` (`application_cases.py:1602-1607`). So `accepted: true` in
+   a candidate arm is the only evidence the published setter was in force; a
+   candidate whose verdict is also `-EINVAL` is a same-as-control build run, not
+   a lease measurement.
+
+Separately, the earlier five-pair cohort quoted as the lease arm (job 1647,
+`20261125-will-agent-freetopcs-five`) has **no `--build-lease-ms` at all** and
+wrote no `build-metrics.json`/`lease-verdict.json`. Its +0.465 s pair delta is
+a build-time comparison under a published package; it is not a lease result and
+is not evidence about lease behaviour either way.
