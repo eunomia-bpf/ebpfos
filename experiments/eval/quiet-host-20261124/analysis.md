@@ -43,25 +43,39 @@ times by cycle. All arms remain in raw/cycle directories and output CSVs.
 ## A neighbour guest inside the item 26 window
 
 The item 26 plan assumes no unrelated will job runs during the window
-("No unrelated will job runs during these windows", above). One did: USECASE
-job 1638, its own kvm guest (`application_cases.py --build-workload libbpf
---scope-from-start`, 4 GiB), started 2026-11-25 05:06 and was still running
-while 1627 PostgreSQL finished and 1628 Redis ran. Both jobs share the kvm
-group's two slots.
+("No unrelated will job runs during these windows", above), and
+`shared_lane_protocol` says USECASE starts no guest while `quiet.lock` exists.
+One did: USECASE job 1638, its own kvm guest (`application_cases.py
+--build-workload libbpf --scope-from-start`, 4 GiB), started 2026-11-25 05:06
+and was still running through 1627's tail and 1628 Redis. Both jobs share the
+kvm group's two slots.
 
-What this changes, per cohort:
+The damage is measurable, not a caution:
 
-- nginx (1626, 04:21-04:42) finished before 1638 started; its own per-arm
-  load and wait record that window.
-- PostgreSQL (1627, 04:43-05:05) overlapped 1638 only in its last minutes,
-  and its six-clean-cycle restriction (all three arms under 4 s of vCPU wait)
-  removes those cycles from the restricted read.
-- Redis (1628, from 05:06) overlaps 1638 throughout, so its host covariates
-  are the primary evidence of whether a cycle is usable, and its ratios must
-  be read beside them rather than as an isolated-window measurement.
+| cohort | host window per arm | per-vCPU runqueue wait |
+|---|---|---|
+| nginx, clean cycle 5 | 36.1 s | 2,574 ms total |
+| PostgreSQL, clean cycle 6 | 38.6 s | 2,408 ms total |
+| Redis, cycle 0 stock | **542.5 s** | **1,053,355 ms total** (263 s per vCPU) |
 
-The neighbour is recorded rather than removed, and no ratio here is called a
-quiet-window result without its per-arm host columns.
+So Redis's window stretched fifteenfold and each vCPU spent about 263 s of it
+in runqueue wait, against roughly 2.5 s in the clean cohorts. Its cycle-0
+numbers are therefore starving, not slow: `redis.set` 4,062.56 and
+`redis.get` 3,479.11 requests/s on stock, against the published 1952 cohort's
+34,658–111,000 on our own kernels, with the same command.
+
+Consequences recorded:
+
+- nginx (1626, 04:21-04:42) finished before 1638 started; unaffected.
+- PostgreSQL (1627, 04:43-05:05) overlapped 1638 only near its end; its
+  six-clean-cycle restriction (all three arms under 4 s of vCPU wait, windows
+  ~36-39 s) removes those cycles from the restricted read.
+- Redis (1628, from 05:06) overlaps 1638 throughout and must be re-run once
+  1638 has ended, with the same command and the same 2 GiB/four-vCPU
+  settings. Its current numbers are retained raw, not reported as a ratio.
+
+Nothing here changes a frozen setting; the neighbour is a scheduling fact, not
+a configuration choice.
 
 ## Configuration difference behind the item 26 table
 
