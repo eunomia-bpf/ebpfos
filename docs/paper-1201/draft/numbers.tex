@@ -192,6 +192,24 @@
 
 % Installed-toolchain userland compilation, job 2094, ten alternating pairs.
 \newcommand{\RealBuildCost}{1.030}
+% Quiet-host three-kernel retest (item 26): experiments/eval/quiet-host-20261124.
+% Stock, Native and AoT boot in one cycle; ratios are per-cycle medians.
+\newcommand{\QuietCycles}{10}
+\newcommand{\QuietArms}{120}
+\newcommand{\QuietNginxNativeVsStock}{0.780}
+\newcommand{\QuietNginxAotVsStock}{0.628}
+\newcommand{\QuietPgNativeVsStock}{0.533}
+\newcommand{\QuietPgAotVsStock}{0.505}
+\newcommand{\QuietRedisSetNativeVsStock}{1.031}
+\newcommand{\QuietRedisGetNativeVsStock}{0.937}
+\newcommand{\QuietRedisGetAotVsNative}{0.915}
+\newcommand{\QuietRedisSetAotVsNative}{0.925}
+\newcommand{\QuietLibBytes}{1,975,704}
+\newcommand{\QuietCompileStockSeconds}{7.55}
+\newcommand{\QuietCompileNativeSeconds}{6.62}
+\newcommand{\QuietCompileAotSeconds}{6.97}
+\newcommand{\QuietCompileWaitMinMs}{23}
+\newcommand{\QuietCompileWaitMaxMs}{235}
 \newcommand{\RealBuildCostMin}{0.918}
 \newcommand{\RealBuildCostMax}{1.147}
 \newcommand{\RealBuildNativeSeconds}{4.264}
