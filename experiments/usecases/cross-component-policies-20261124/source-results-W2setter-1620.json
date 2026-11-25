@@ -1,0 +1,134 @@
+{
+  "policy": "W2setter",
+  "patch": [
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-lease-setter.patch"
+  ],
+  "files": [
+    "block/bio.c",
+    "block/blk-core.c",
+    "block/blk-flush.c",
+    "block/blk-merge.c",
+    "block/blk-mq-sched.c",
+    "block/blk-mq.c",
+    "fs/fs-writeback.c",
+    "include/linux/blk-mq.h",
+    "include/linux/blk_types.h",
+    "include/linux/sched.h",
+    "include/linux/skbuff.h",
+    "include/uapi/linux/prctl.h",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "net/ipv4/tcp.c",
+    "block/bio.c",
+    "block/blk-core.c",
+    "block/blk-flush.c",
+    "block/blk-merge.c",
+    "block/blk-mq-sched.c",
+    "block/blk-mq.c",
+    "fs/fs-writeback.c",
+    "include/linux/blk-mq.h",
+    "include/linux/blk_types.h",
+    "include/linux/sched.h",
+    "include/linux/skbuff.h",
+    "include/uapi/linux/prctl.h",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "net/ipv4/tcp.c",
+    "kernel/sys.c"
+  ],
+  "units": {
+    "kernel/sys.c": [
+      "__x64_sys_prctl"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "block/bio.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-core.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-flush.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-merge.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-mq-sched.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-mq.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "fs/fs-writeback.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/blk-mq.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/blk_types.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/sched.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/skbuff.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/uapi/linux/prctl.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "kernel/fork.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "net/core/skbuff.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "net/ipv4/tcp.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    }
+  },
+  "project_only": false,
+  "records": [
+    {
+      "source": "kernel/sys.c",
+      "functions": [
+        "__x64_sys_prctl"
+      ],
+      "recipe": "kernel/.sys.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "58",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2setter-1620/units/kernel/sys.c/compiled/58/program.o",
+          "error": "",
+          "function": "__x64_sys_prctl",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2setter-1620/units/kernel/sys.c/compiled/58/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    }
+  ]
+}

@@ -544,3 +544,22 @@ topology and a kernel that has the NUMA paths enabled, which is an image
 change and therefore outside the frozen set. The three translation units are
 ready for that image; nothing was published and no guest ran here.
 
+
+## The explicit lease setter (W2)
+
+The receive and block layers move a value pair but nothing wrote it from a
+program, so the earlier note "an explicit application lease setter remains
+open" is now answered in source: `request-lease-setter.patch` adds
+`PR_SET_APPLICATION_REQUEST` (arg2 = monotonic deadline in nanoseconds, arg3 =
+the application's own identity, zero clears; args 4 and 5 must be zero). It
+writes exactly the two task fields the other layers read, and nothing else:
+no scheduling key, no socket option, no policy. It lowers through the existing
+producer as one entry, `__x64_sys_prctl`, with headers and units taken from
+the layer it builds on.
+
+This is the piece that makes the W2 story runnable without guessing: an
+application marks the request it is serving, the receive path attaches that
+mark to the bytes it consumes, the block and writeback paths carry it, and the
+scheduler and wakeup handoffs pass it on. What is still open is the installed
+dynamic layout for task/skb/bio/request and the measurement itself.
+

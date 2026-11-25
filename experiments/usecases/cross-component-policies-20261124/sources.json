@@ -244,5 +244,96 @@
       }
     },
     "note": "the whole tenant placement boundary set: one declared node per cgroup, honoured by page allocation, slab allocation, reclaim allocation and the migration target"
+  },
+  "W2setter": {
+    "patches": [
+      "request-deadline-block.patch",
+      "request-lease-setter.patch"
+    ],
+    "headers": [
+      "block/bio.c",
+      "block/blk-core.c",
+      "block/blk-flush.c",
+      "block/blk-merge.c",
+      "block/blk-mq-sched.c",
+      "block/blk-mq.c",
+      "fs/fs-writeback.c",
+      "include/linux/blk-mq.h",
+      "include/linux/blk_types.h",
+      "include/linux/sched.h",
+      "include/linux/skbuff.h",
+      "include/uapi/linux/prctl.h",
+      "kernel/fork.c",
+      "net/core/skbuff.c",
+      "net/ipv4/tcp.c"
+    ],
+    "units": {
+      "kernel/sys.c": [
+        "__x64_sys_prctl"
+      ]
+    },
+    "note": "the explicit setter for the request lease: a process declares its own deadline and identity, so no value is ever guessed from packet or wakeup identity",
+    "projection_only": {
+      "block/bio.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "block/blk-core.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "block/blk-flush.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "block/blk-merge.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "block/blk-mq-sched.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "block/blk-mq.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "fs/fs-writeback.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "include/linux/blk-mq.h": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "include/linux/blk_types.h": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "include/linux/sched.h": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "include/linux/skbuff.h": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "include/uapi/linux/prctl.h": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "kernel/fork.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "net/core/skbuff.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      },
+      "net/ipv4/tcp.c": {
+        "functions": [],
+        "reason": "declared by another layer of the same policy; not lowered in this layer"
+      }
+    }
   }
 }
