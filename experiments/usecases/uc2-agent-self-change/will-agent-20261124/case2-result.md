@@ -589,3 +589,14 @@ Two readings are honest and no more:
 This closes the "case 2 has no measured task time" gap: `task_delta_seconds`
 now has five paired measurements behind it, with the services' tails and the
 data-integrity result beside them.
+
+### What the five pairs do and do not decide
+
+The keep rule written before the allocator cohort says a version is kept only
+when a second identical cohort puts its median on the same side. Job 1701 is
+**one** cohort, so the correct status of the W2 set is measured-once, not
+kept: five of five pairs faster on the build task, median -1.42 s, and no
+second cohort, because the operator's one-run rule (2026-11-25 10:10) allows
+a repeat only on his agreement or a named bug, and "the numbers are noisy" is
+not a bug. `case-summary.json` records `first_kept_gain_seconds` as still
+null with that reason.

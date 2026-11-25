@@ -38,13 +38,82 @@
         1.0096
       ],
       "decision": "withdrawn (signs disagree)"
+    },
+    {
+      "version": "w2-no-recvmsg set (30 entries; W2 end-to-end request set minus tcp_recvmsg_locked)",
+      "jobs": [
+        1701
+      ],
+      "pairs": 5,
+      "loader_cgroup": "/sys/fs/cgroup/case4-database",
+      "task_seconds": {
+        "candidate": [
+          30.12,
+          35.43,
+          31.36,
+          30.6,
+          32.23
+        ],
+        "image": [
+          37.67,
+          35.82,
+          33.12,
+          30.81,
+          33.65
+        ],
+        "median_candidate": 32.23,
+        "median_image": 33.65,
+        "median_delta": -1.42,
+        "range_delta": [
+          -7.55,
+          -0.21
+        ],
+        "pairs_candidate_faster": "5 of 5"
+      },
+      "publication": "rc 1 in all five arms: 28 of 29 entries linked and 28 restored (11 verified, 18 trusted); the one failure is __tcp_transmit_skb ldimm64 on a staging-path literal (-ENOENT), the same defect as item 19's 1-of-31",
+      "services_median": {
+        "nginx_requests": [
+          12225.35,
+          12634.27
+        ],
+        "nginx_p99_ms": [
+          648.02,
+          374.22
+        ],
+        "redis_get": [
+          32719.3,
+          32464.37
+        ],
+        "redis_get_p99_ms": [
+          2.927,
+          2.847
+        ],
+        "redis_set": [
+          15363.34,
+          15917.48
+        ],
+        "redis_set_p99_ms": [
+          17.599,
+          17.951
+        ],
+        "pgbench_tps": [
+          631.868,
+          638.753
+        ],
+        "pgbench_p99_ms": [
+          105.552,
+          133.591
+        ]
+      },
+      "decision": "one cohort of five pairs; by the pre-fixed rule (a version is kept only when a second identical cohort lands on the same side) this is not yet kept, and the second cohort cannot be run under the operator's one-run rule (2026-11-25 10:10) without his agreement or a named bug"
     }
   ],
   "integrity": "every arm: build/ELF/pg_amcheck 0, four byte phases 0; candidate loads VERIFIED 1 / trusted 0 and publishes+restores 1/1 with errors 0",
   "honesty": [
     "item 19 is report-only (OPEN47): a pass admits a version without proving equivalence",
     "task deltas come from alternating sequential pairs on a shared host whose arm-level sd (1.1-1.8 s) exceeds the paired medians",
-    "the candidate structures the same build and services workload; no isolated-host or all-CPU-pause claim"
+    "the candidate structures the same build and services workload; no isolated-host or all-CPU-pause claim",
+    "the -1.42 s task median of job 1701 rests on one cohort of five pairs; it is reported with its range and the 5-of-5 sign, not as a kept gain"
   ],
   "files": [
     "proposals-report.md",
@@ -54,5 +123,6 @@
     "measurement-1623/",
     "measurement-1624/",
     "confirmation-1624-plan.json"
-  ]
+  ],
+  "first_kept_gain_seconds_note": "still null: no version has satisfied the two-cohort keep rule; the W2 set is one cohort with 5-of-5 faster build windows"
 }
