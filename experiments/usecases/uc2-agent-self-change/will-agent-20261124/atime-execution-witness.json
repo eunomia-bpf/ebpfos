@@ -35,7 +35,7 @@
   "measurement": "untimed diagnostic only; do not use debugger task-time or service p99 for gain decisions",
   "scope": "unchanged case4-build publication; controller/services remain outside",
   "limits": "One finite observed hit is a lower bound, not all calls, full scope isolation, memory safety or equivalent behavior. Item19 OPEN47 is report-only. Original1578 incomplete comparison remains not kept.",
-  "status": "submitted; shell preparation and Python syntax passed; actual witness pending",
+  "status": "completed0; atime JIT entry observed in make and build subprocesses; publication/restoration and integrity0",
   "job": "1603",
   "trial": "1795567745596206522",
   "queue_request": "/workspaces/store/queue/job-1603/trials/1795567745596206522/request.json",
@@ -52,5 +52,6 @@
       0
     ],
     "component_compiles": 0
-  }
+  },
+  "result": "witness-1603/result.json"
 }

@@ -1,0 +1,72 @@
+{
+  "job": 1603,
+  "trial": "1795567745596206522",
+  "guest_returncode": 0,
+  "normal_verdict": "verified",
+  "site_verdict": "open",
+  "site_pending": 47,
+  "observation": "finite external hardware breakpoints; untimed",
+  "target": "atime_needs_update",
+  "program_id": 5,
+  "jit_address": "0xffffffffa0000038",
+  "jit_bytes": 376,
+  "observed_jit_entry_hits": 216,
+  "hit_task_comm": {
+    "gcc": 28,
+    "as": 131,
+    "sh": 13,
+    "fixdep": 12,
+    "rm": 10,
+    "mv": 21,
+    "make": 1
+  },
+  "matched_make": {
+    "pid": 2064,
+    "tgid": 2064,
+    "comm": "make",
+    "rip": "0xffffffffa0000038"
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "statuses": {
+    "launch.rc": "0",
+    "database.worker-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "nginx.worker-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "redis.client-rc": "0",
+    "build-controller.rc": "0",
+    "nginx.client-rc": "0",
+    "database.client-rc": "0",
+    "published.integrity-rc": "0",
+    "witness-controller.cgroup": "0::/case4-controller",
+    "midrun.integrity-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "bpf-stats-enable.rc": "0"
+  },
+  "decision": "execution_witness_observed; retention_gain_still_unobserved",
+  "first_kept_gain_seconds": null,
+  "limits": "One finite breakpoint interval, removed after the expected make hit. Task names and BTF pid/tgid are observed; controller cgroup and build placement are retained separately. Not a complete census of calls or scope-isolation proof. No performance comparison from debugger timings; site OPEN47 is report-only."
+}

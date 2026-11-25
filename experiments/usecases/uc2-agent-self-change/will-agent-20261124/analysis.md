@@ -673,3 +673,17 @@ arms. Prepared shells and Python syntax pass; Native/image CC/LD/AR0/0/0,
 component compiles0. This run can supply a finite target-hit observation,
 not a performance comparison, complete isolation or a new item19 grant.
 Actual guest execution remains pending.
+
+Untimed1603 completed0 at00:53:19. RSP armed the actual program5 JIT
+entry0xffffffffa0000038 (376B) and observed216 finite entry hits: as131,
+gcc28, mv21, sh13, fixdep12, rm10, make1. The final matched make task
+has PID/TGID2064 and RIP exactly at that entry; no task-observer errors
+were recorded. All raw215 preceding
+hits plus the final make hit are retained in witness-1603/witness.json.
+The witness controller records /case4-controller; generated build placement
+remains /case4-build. This supports actual execution in observed compilation
+processes, not exhaustive scope isolation or a complete call count.
+VERIFIED1/trusted0 was published/restored1/1, all service client/worker
+statuses, sampled byte phases and pg_amcheck passed. Debugger timings and
+service p99 are diagnostic, not a gain comparison. First kept gain remains
+unobserved; item19 OPEN47 is unchanged and report-only.
