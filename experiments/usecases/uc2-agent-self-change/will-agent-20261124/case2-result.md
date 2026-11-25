@@ -10,17 +10,16 @@ kept or withdrew each by the measurement.
 
 | Outcome | Count | Versions |
 |---|---:|---|
-| proposed | 13 | kernel-init-unroll4, filemap-retry-reset, atime-filter-order (r1/r2/r3), stat-output-merge (r1/r2/r3), clockevents-compact-fallback (r1/r2/r3), filemap-retry-reset-r2/r3 |
-| refused by the ordinary verifier | 9 | every r1/r2 of the three function families plus kernel-init-unroll4 |
-| passed the ordinary verifier, refused by the item 19 site report | 1 | filemap-retry-reset / -r2 |
-| passed both and executed | 2 | atime-filter-order-r3, stat-output-merge-r3 |
+| proposed | 13 | kernel-init-unroll4; atime-filter-order r1/r2/r3; stat-output-merge r1/r2/r3; clockevents-compact-fallback r1/r2/r3; filemap-retry-reset r1/r2/r3 |
+| refused | 10 | 7 by the ordinary verifier with the site check agreeing, 3 that passed the verifier but were refused by the item 19 site report |
+| executed | 3 | atime-filter-order-r3, stat-output-merge-r3, clockevents-compact-fallback-r3 |
 | kept | 0 | — |
 
 `proposals-report.md` lists every version with both verdicts and its jobs.
 
 ## The executed arms
 
-Both executed versions ran the same workload: the libbpf build
+All three executed versions ran the same workload: the libbpf build
 (`make -j4` in the restored `tools/lib/bpf`, 30 s service windows) beside
 nginx, Redis and PostgreSQL in a 4 vCPU / 2 GiB Native guest, the candidate
 published into the build cgroup before the build started.
@@ -28,6 +27,7 @@ published into the build cgroup before the build started.
 | Version | Jobs | Pairs | Median paired task time | nginx p99 (original / candidate) | PostgreSQL p99 (original / candidate) | Integrity |
 |---|---|---:|---|---|---|---|
 | atime-filter-order-r3 | 1612, 1614 | 1 + 5 | 1.0022 (+0.075 s), 2/5 pairs faster | 26.34 / 800.65 ms (1612); 320.78–1200.0 / 94.96–605.34 ms (1614) | 103.517 / 103.415 ms (1612); 109.1–198.0 / 108.5–149.8 ms (1614) | every arm: build 0, ELF 0, pg_amcheck 0, four byte phases 0 |
+| clockevents-compact-fallback-r3 | 1533 | 1 (both arms timed out, 600 s) | no complete pair: queue rc 0, both arm rc 1, guests silent after task/controller/nginx/database reached 0 | 416.21 / 855.35 ms (diagnostic) | not available | final integrity unmeasured (Redis completion absent); candidate verified 1/trusted 0, linked 1, restoration unobserved |
 | stat-output-merge-r3 | 1527, 1623, 1624 | 1 + 5 + 5 | 0.9903 (−0.311 s) then 1.0096 (+0.303 s), 3/5 then 2/5 faster | 8.23 / 8.64 ms (1527); 47.8–891.9 / 102.7–491.1 ms (1623); 26.4–876.1 / 172.9–946.7 ms (1624) | 79.647 / 84.921 ms (1527); 90.6–137.2 / 83.2–170.4 (1623); 98.1–109.6 / 120.9–129.6 (1624) | same: all arms zero on build/ELF/pg_amcheck and on every byte phase |
 
 In every candidate arm the version loaded in the **verified** tier
@@ -51,13 +51,17 @@ rule for the stat version was fixed before reading its confirmation cohort
 
 ## What the loop does and does not show
 
-- It shows the mechanism end to end, twice: a version written from a profile,
+- It shows the mechanism end to end for the two versions that completed a
+service and integrity cohort, and partially for the third: a version written from a profile,
   compiled by the existing producer, admitted (or refused) by the existing
   checkers, published into one cgroup scope while the build ran, executed, and
   withdrawn on its own numbers — with every arm's services error-free and its
   four byte phases and pg_amcheck zero.
 - It does not show a gain. The time to the first kept gain is unobserved; its
-  start is the first producer, job 1452 (2026-11-24 20:16 UTC).
+  start is the first producer, job 1452 (2026-11-24 20:16 UTC). The clockevents
+  version's single pair produced no complete cohort (both arms timed out at
+  600 s), so its local 8.636 -> 10.792 s task times are retained as
+  observations, not as a comparison.
 - The task-time figures are alternating sequential pairs on a shared host, not
   an isolated-host measurement, and the candidate always served the same build
   and services workload as the original.
