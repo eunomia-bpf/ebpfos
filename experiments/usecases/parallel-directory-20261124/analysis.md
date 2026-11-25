@@ -496,3 +496,23 @@ plan and source commit; only the projection (raw vs resolved) differs.
 The 254 functions that still fail are those of the two units whose branch
 headers are absent (`fs/dcache.c`, `fs/namei.c`); the 18 `source_missing`
 are one function each, the same class of gap in the input set.
+
+
+## What P2 and P3 of item 23 need, and why they are not on this image
+
+Item 23's remaining two bullets are the TCP loss-recovery policy (P2) and a
+lock-algorithm policy (P3). The frozen loop package
+(`raw/final-real-components/loop/candidate/image.tsv`, 1026 objects) contains
+no TCP function and no lock function:
+
+```
+grep -E '	tcp_(input|recvmsg|rack|ack_)|rack_|rwsem_|__mutex_|i_rwsem' image.tsv
+-> 0 lines
+```
+
+The image's component set is the loop, the map-create set and the case-study
+entries; `tcp_input.c`, `tcp_recovery.c` and `locking/rwsem.c` are not in it.
+A P2 or P3 policy is therefore a new component version that has to be produced
+(producer), checked (item 19) and put into an image before it can be published
+- a rebuild of the component set, which this frozen image does not have. They
+are recorded as un-started for that reason, not as tried and failed.
