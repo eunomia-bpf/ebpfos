@@ -397,3 +397,34 @@ claim "only the dropped entry differs" is checkable and was checked:
 
 That makes job 1686 a clean A/B on the publication set: if the no-recvmsg arm
 finishes where 1683's candidates did not, the difference is that one entry.
+
+### Removing `tcp_recvmsg_locked` removes the WARN but not the stall (job 1686)
+
+Job 1686 publishes the same set minus that one entry (30 entries, 30/30 kept
+objects byte-identical - verified by sha256). Its first candidate arm
+(`pair-00-upstream`, console `results/kvm-fast-export-20261125/154842-2113179`):
+
+- **No TCP WARN at all** (`grep -c "TCP recvmsg\|WARNING: at bpf_prog"` = 0), so
+  that entry was indeed the WARN's cause.
+- Publication succeeded: `linked 28`, `functions verified 11 trusted 18
+  pipeline_bugs 1`.
+- The three clients ran to completion (`redis GET 33277.87/s`, `SET 16981.68/s`,
+  `redis.client-rc 0`).
+- The guest still never printed `RT_COMPONENT_COMPLETE`; it ends with
+  `guest console inactive for 600s`, and the arm is rc 1.
+
+The matching control in the same run
+(`pair-00-image`) walks the full phase sequence `before-publication →
+publication-return → CASE_REALTIME_END → RT_COMPONENT_COMPLETE`. So the
+candidate differs by reaching `before-publication` and never `publication-return`
+- i.e. it never records its own withdrawal completing.
+
+Two consequences:
+
+1. `tcp_recvmsg_locked` was the cause of the *WARN*, not of the *stall*. The
+   stall is a second, separate defect of this set.
+2. Nothing about task time is available from 1686 either until that is fixed; the
+   WARN finding stands on its own and does not depend on it.
+
+This is recorded as the next thing to chase for W2, and 1686 is left to finish
+its pairs rather than chased batch by batch.
