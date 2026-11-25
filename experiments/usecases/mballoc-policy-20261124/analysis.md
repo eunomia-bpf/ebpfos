@@ -59,7 +59,11 @@ inputs (original + candidate).
 | Item 19 replay, original + r1 (native guest, verify-only, 6144 MiB, 4 vCPU) | 1538 | returncode 0 |
 | Item 19 site review r1 | 1539 | original rejected, r1 rejected |
 | Producer r2 | 1542 | returncode 0, one component entry; package raw/mballoc-policy-r2-20261124/package |
-| Item 19 replay, original + r2 | 1544 | see below |
+| Item 19 replay, original + r2 | 1544 | returncode 0 (waited about 20 min for the host memory reserve) |
+| Item 19 site review r2 | 1567 | original rejected, r2 rejected |
+| Producer r3 | 1564 | returncode 0, one component entry; package raw/mballoc-policy-r3-20261124/package |
+| Item 19 replay, original + r3 | 1566 | returncode 0 |
+| Item 19 site review r3 | 1571 | original rejected; r3 normal verified, site verdict open |
 
 Both the original function and r1 are refused by the normal verifier at
 instruction 6 with the same message, `R5 invalid mem access 'ptr_or_null_'`
@@ -69,9 +73,30 @@ instruction 6 with the same message, `R5 invalid mem access 'ptr_or_null_'`
 the policy did not touch. It says nothing about the policy, and it means the
 original has no normal acceptance to compare against. r1 can therefore load
 only in the trusted tier. r2 exists to move past this refusal without
-changing the verifier, compiler or image. Evidence: producer-1536/,
-site-review-1538/ (review, both verifier logs, replay record, receipts),
-producer-1542/.
+changing the verifier, compiler or image.
+
+r2 passes the first refusal and is refused at instruction 176 (110
+instructions processed): `R6 invalid mem access 'ptr_or_null_'`. The inlined
+ext4_mb_pa_adjust_overlap reloads `ac->ac_inode`, which is again
+`ptr_or_null_inode`, and dereferences it after `_raw_read_lock`.
+
+`ext4_mb_normalize_request-r3.c` adds two private always-inline copies,
+ext4_mb_policy_assert_overlap and ext4_mb_policy_adjust_overlap, whose
+bodies are the original helpers with the checked inode and sb info passed
+in instead of reloaded. The null checks now precede the locality-group
+branch, which applies ext4_mb_normalize_group_request's two statements to
+the checked sb info. Policy, clamps and rb-tree walks are unchanged.
+
+r3 is accepted by the normal verifier: load error 0, 2,931 instructions
+processed, 281 states, 95.5 ms, stack 88 bytes. The original is still
+refused at instruction 6. The item 19 site review reports r3 open, with no
+failure and 358 pending obligations: 308 coverage, 43 site, 6 write_set
+and 1 original_verifier. The last one is the original's missing normal
+acceptance, so no original-site inheritance verdict can be given. That is
+the same state as USECASE's verified/open versions. versions.csv lists all
+three versions. Evidence: producer-1536/, producer-1542/, producer-1564/,
+site-review-1538/, site-review-1544/, site-review-1566/ (each has the review,
+both verifier logs, the replay record and the queue receipts).
 
 ## What the policy changes (source reading, 4 KiB blocks)
 
@@ -131,4 +156,21 @@ Prepared request, in order:
   tablespaces and WAL directories plus e2freefrag, or the disk attached
   without snapshot so the host runs filefrag/e2freefrag afterwards. Each
   needs a runner change outside this directory.
-- Tier: r1 loads only as trusted; r2 is verified only if 1544 accepts it.
+- Tier: r3 is the version to publish (normal verified, site open); r1 and
+  r2 can load only as trusted.
+
+## Remaining
+
+- Guest arm: the controller described above. It needs one runner change
+  outside this directory: the data disk without snapshot, or an extent
+  counter in the guest. After that: pgbench TPS for both clusters, relation
+  and WAL extent counts, e2freefrag, pg_amcheck, and publish/withdraw of r3
+  in case4-database while both clusters run. No TPS, extent count or
+  fragmentation number exists yet.
+- Writeback context: delayed allocation also runs in flusher kworkers,
+  which are outside the published cgroup and keep the original window. The
+  scope covers allocations made in PostgreSQL's own fsync and
+  sync_file_range calls. A global publication with the project ID as the
+  only key would cover both.
+- Item 19: 358 open obligations; original-site comparison is unavailable
+  while the original function has no normal acceptance.
