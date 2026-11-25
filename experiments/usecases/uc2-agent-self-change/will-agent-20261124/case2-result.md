@@ -454,14 +454,15 @@ entries, and the stall is what a published arm has to survive.
 A 30-of-31-entry package (the same as the running image minus
 `tcp_recvmsg_locked`) was applied in five independent guests. **All five are
 the same**: WARN count 0, `functions verified 11 trusted 18 pipeline_bugs 1`
-(28 loaded), and no `RT_COMPONENT_COMPLETE` - each console stops at
+(29 programs loaded - 11 verified, 18 trusted - out of the 30-entry set,
+the last being the one `pipeline_bugs 1` entry), and no `RT_COMPONENT_COMPLETE` - each console stops at
 `CASE_REALTIME_START` / `COMPONENT_PHASE before-publication`, never returning
 from the publication call.
 
 So the two facts separate cleanly and are not the same defect:
 
 - **`tcp_recvmsg_locked` causes the WARN** (`TCP recvmsg seq # bug`, inside
-  unmodified `net/ipv4/tcp.c`). Removing it removes the WARN in 4/4 guests.
+  unmodified `net/ipv4/tcp.c`). Removing it removes the WARN in 5/5 guests.
 - **The stall survives its removal**, so the stall is not caused by that
   function. It is the second defect, and it is what a published arm has to
   survive before this candidate is releasable.
