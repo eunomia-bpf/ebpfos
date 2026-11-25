@@ -151,6 +151,72 @@ def retained_command(args):
     os.execvp(args.retained_command[0],args.retained_command)
 
 
+def segment_windows(args,result,marker,*,lib=None,link=-1,policies=(),functions=(),maps=(),retained=None):
+    """Share the exact workload windows between policy updates and image controls."""
+    retained=retained or {}
+    def emit(event,index,variant):
+        marker.write(f'CS2_SEGMENT {event} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
+    def memory(event,index,variant):
+        if not getattr(args,'record_update_memory',False):return
+        values={}
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            key,value=line.split(':',1);fields=value.split()
+            if len(fields)==2 and fields[1]=='kB':values[key]=int(fields[0])
+        row=dict(event=event,index=index,variant=variant,monotonic_ns=time.monotonic_ns(),
+            meminfo_kib=values,held_programs=len(retained),entry_members=len(functions))
+        with args.result.with_name('update-memory.jsonl').open('a')as stream:
+            stream.write(json.dumps(row)+'\n')
+        marker.write(f"CS2_UPDATE_MEMORY {event} {index} {variant} {row['monotonic_ns']} MemAvailable_kib {values.get('MemAvailable')}\n")
+    if args.ready_file:args.ready_file.write_text('ready\n')
+    if args.go_file:
+        while not args.go_file.exists():time.sleep(.01)
+    transitions=[];selections=[];current=0
+    callback_child=None
+    for index in range(args.switches+1):
+        selected=index%2 if lib is not None else 0;variant='upstream'if selected else'image'
+        memory(('before-update'if lib is not None else'before-control-boundary')if index else'initial',index,variant)
+        if index:
+            if lib is not None:
+                begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[selected],policies[current])
+                transitions.append(dict(index=index,selection=selected,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
+            args.result.write_text(json.dumps(dict(functions=len(functions),operations=len(maps),transitions=transitions),indent=2)+'\n')
+            if lib is not None:checked(rc,'global policy update');current=selected
+            memory('after-update'if lib is not None else'after-control-boundary',index,variant)
+        if lib is not None:
+            epoch=C.c_uint64();count=C.c_uint32();detached=C.c_uint32();policy=C.c_uint32()
+            rc=lib.rt_component_rule_info(link,C.byref(epoch),C.byref(count),C.byref(detached),C.byref(policy))
+            selections.append(dict(segment=index,variant=variant,returncode=rc,epoch=epoch.value,versions=count.value,detached=detached.value,policy_program_id=policy.value))
+        else:selections.append(dict(segment=index,variant=variant,image_only_control=True))
+        if args.callback_witness and (selected or(lib is None and index==1)) and callback_child is None:
+            # Keep the same files and post-controller write workload in the
+            # image control; its constructor is the unchanged image's.
+            callback_child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),
+                '--callback-workload','--callback-root',str(args.callback_root),
+                '--callback-output',str(args.callback_output)],close_fds=True)
+            ready=args.callback_output/'ready.json'
+            while not ready.exists():
+                if callback_child.poll() is not None:
+                    raise RuntimeError('callback workload exited before keeping its inodes')
+                time.sleep(.01)
+            result['callback_workload']=json.loads(ready.read_text())
+        emit('begin',index,variant)
+        time.sleep(args.segment_seconds)
+        emit('end',index,variant)
+        memory('segment-end',index,variant)
+    result.update(functions=len(functions),operations=len(maps),transitions=transitions,selections=selections,
+                component_loads=int(lib is not None),policy_loads=2 if lib is not None else 0,
+                image_only_control=lib is None,segments=args.switches+1)
+    return result
+
+
+def image_segments(args):
+    """Run the same windows without loading or publishing an ext4 graph."""
+    result={}
+    with args.marker.open('w',buffering=1)as marker:
+        try:return segment_windows(args,result,marker)
+        finally:args.result.write_text(json.dumps(result,indent=2)+'\n')
+
+
 def entry_segments(args):
     """Reuse a complete loaded graph; alternate global default/upstream policies."""
     lib=C.CDLL(str(args.library),use_errno=True)
@@ -167,19 +233,6 @@ def entry_segments(args):
     args.result.with_name('segment-bootstrap-link.json').write_text(json.dumps(original,indent=2)+'\n')
     opened=[];link=-1;result={};retained={}
     marker=args.marker.open('w',buffering=1)
-    def emit(event,index,variant):
-        marker.write(f'CS2_SEGMENT {event} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
-    def memory(event,index,variant):
-        if not getattr(args,'record_update_memory',False):return
-        values={}
-        for line in Path('/proc/meminfo').read_text().splitlines():
-            key,value=line.split(':',1);fields=value.split()
-            if len(fields)==2 and fields[1]=='kB':values[key]=int(fields[0])
-        row=dict(event=event,index=index,variant=variant,monotonic_ns=time.monotonic_ns(),
-            meminfo_kib=values,held_programs=len(retained),entry_members=len(original['members']))
-        with args.result.with_name('update-memory.jsonl').open('a')as stream:
-            stream.write(json.dumps(row)+'\n')
-        marker.write(f"CS2_UPDATE_MEMORY {event} {index} {variant} {row['monotonic_ns']} MemAvailable_kib {values.get('MemAvailable')}\n")
     try:
         if args.retain_stored_addresses:
             programs=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
@@ -203,42 +256,8 @@ def entry_segments(args):
             fd=checked(lib.rt_kernel_rule_query_program(None,0,selection,None,0),'global selection policy')
             opened.append(fd);policies.append(fd)
         link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,0),'prepared global graph')
-        if args.ready_file:args.ready_file.write_text('ready\n')
-        if args.go_file:
-            while not args.go_file.exists():time.sleep(.01)
-        transitions=[];selections=[];current=0
-        callback_child=None
-        for index in range(args.switches+1):
-            selected=index%2;variant='upstream'if selected else'image'
-            memory('before-update'if index else'initial',index,variant)
-            if index:
-                begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[selected],policies[current])
-                transitions.append(dict(index=index,selection=selected,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
-                args.result.write_text(json.dumps(dict(functions=len(functions),operations=len(maps),transitions=transitions),indent=2)+'\n')
-                checked(rc,'global policy update');current=selected
-                memory('after-update',index,variant)
-            epoch=C.c_uint64();count=C.c_uint32();detached=C.c_uint32();policy=C.c_uint32()
-            rc=lib.rt_component_rule_info(link,C.byref(epoch),C.byref(count),C.byref(detached),C.byref(policy))
-            selections.append(dict(segment=index,variant=variant,returncode=rc,epoch=epoch.value,versions=count.value,detached=detached.value,policy_program_id=policy.value))
-            if args.callback_witness and selected and callback_child is None:
-                # Create and keep the inode while the upstream constructor is
-                # selected. Setup is outside the unchanged timed segment.
-                callback_child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),
-                    '--callback-workload','--callback-root',str(args.callback_root),
-                    '--callback-output',str(args.callback_output)],close_fds=True)
-                ready=args.callback_output/'ready.json'
-                while not ready.exists():
-                    if callback_child.poll() is not None:
-                        raise RuntimeError('callback workload exited before keeping its inodes')
-                    time.sleep(.01)
-                result['callback_workload']=json.loads(ready.read_text())
-            emit('begin',index,variant)
-            time.sleep(args.segment_seconds)
-            emit('end',index,variant)
-            memory('segment-end',index,variant)
-        result.update(functions=len(functions),operations=len(maps),transitions=transitions,selections=selections,
-                    component_loads=1,policy_loads=2,segments=args.switches+1)
-        return result
+        return segment_windows(args,result,marker,lib=lib,link=link,policies=policies,
+                               functions=functions,maps=maps,retained=retained)
     finally:
         if link>=0:
             result['detach_returncode']=lib.rt_component_link_detach(link)
@@ -368,6 +387,8 @@ def main():
     for name in ('library','a-plan','a-log','b-plan','b-log','cgroup'):
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--entry-segments',action='store_true')
+    parser.add_argument('--image-only-segments',action='store_true',
+        help='same workload windows and callback writes without loading or publishing an experimental graph')
     parser.add_argument('--build-loop',action='store_true')
     parser.add_argument('--callback-witness',action='store_true')
     parser.add_argument('--callback-workload',action='store_true')
@@ -400,8 +421,8 @@ def main():
     args=parser.parse_args()
     if args.cycles<0 or args.hold_ms<0 or args.fixed_seconds<0:parser.error('nonnegative cycles/hold/control duration required')
     if args.dry_run:
-        print(json.dumps(dict(cycles=args.cycles,transitions=args.switches if args.entry_segments else 2*args.cycles,
-            segments=args.switches+1 if args.entry_segments else None,version_record_bytes=C.sizeof(Version),
+        print(json.dumps(dict(cycles=args.cycles,transitions=0 if args.image_only_segments else args.switches if args.entry_segments else 2*args.cycles,
+            segments=args.switches+1 if args.entry_segments or args.image_only_segments else None,version_record_bytes=C.sizeof(Version),
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
             retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
     elif args.retained_command:retained_command(args)
@@ -422,6 +443,7 @@ def main():
             bytes_jited=result['bytes_jited'],bytes_memlock=result['bytes_memlock'],planning_only=True)))
     elif args.callback_workload:callback_workload(args)
     elif args.build_loop:raise SystemExit(build_loop(args))
+    elif args.image_only_segments:print(json.dumps(image_segments(args)))
     else:
         result=entry_segments(args)if args.entry_segments else run(args)
         if args.entry_segments:args.result.write_text(json.dumps(result,indent=2)+'\n')

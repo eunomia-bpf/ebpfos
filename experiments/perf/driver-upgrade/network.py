@@ -81,11 +81,11 @@ def within_boot_results(out,clients,events,switches,requested_seconds=30):
     for index in range(switches):
         for kind,side in series:
             adjacent=[r for r in rows if r['segment']in (index,index+1)and r['application']==kind and r['side']==side]
-            arms={r['variant']:r for r in adjacent};image,upstream=arms['image'],arms['upstream']
+            arms={r['variant']:r for r in adjacent};image,upstream=arms.get('image'),arms.get('upstream')
             pairs.append(dict(pair=index,left_segment=index,right_segment=index+1,
                 order='-'.join(r['variant']for r in adjacent),application=kind,side=side,
-                throughput_upstream_over_image=upstream['throughput']/image['throughput']if image['throughput']and upstream['throughput']is not None else None,
-                p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image['p99_ms']and upstream['p99_ms']is not None else None))
+                throughput_upstream_over_image=upstream['throughput']/image['throughput']if image and upstream and image['throughput']and upstream['throughput']is not None else None,
+                p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image and upstream and image['p99_ms']and upstream['p99_ms']is not None else None))
     for name,data in [('segments',rows),('adjacent-pairs',pairs)]:
         with(out/(name+'.csv')).open('w')as stream:
             writer=csv.DictWriter(stream,fieldnames=list(data[0]));writer.writeheader();writer.writerows(data)
@@ -140,11 +140,11 @@ def within_boot_guest_results(out,events):
     for index in range(max((int(r['segment'])for r in rows),default=0)):
         for application in ('postgres','build'):
             adjacent=[r for r in rows if int(r['segment'])in(index,index+1)and r['application']==application]
-            arms={r['variant']:r for r in adjacent};image,upstream=arms['image'],arms['upstream']
+            arms={r['variant']:r for r in adjacent};image,upstream=arms.get('image'),arms.get('upstream')
             pairs.append(dict(pair=index,left_segment=index,right_segment=index+1,order='-'.join(r['variant']for r in adjacent),
-                application=application,side='selected',throughput_upstream_over_image=upstream['throughput']/image['throughput']if image['throughput']else None,
-                p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image['p99_ms']and upstream['p99_ms']is not None else None,
-                median_upstream_over_image=upstream['median_ms']/image['median_ms']if image['median_ms']and upstream['median_ms']is not None else None))
+                application=application,side='selected',throughput_upstream_over_image=upstream['throughput']/image['throughput']if image and upstream and image['throughput']else None,
+                p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image and upstream and image['p99_ms']and upstream['p99_ms']is not None else None,
+                median_upstream_over_image=upstream['median_ms']/image['median_ms']if image and upstream and image['median_ms']and upstream['median_ms']is not None else None))
     with(out/'guest-adjacent-pairs.csv').open('w')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(pairs[0]));writer.writeheader();writer.writerows(pairs)
     (out/'guest-segment-observations.json').write_text(json.dumps(dict(parse_errors=parse_errors,
@@ -575,14 +575,17 @@ def segmented_publication_script(a,captures=None):
     if getattr(a,'retain_stored_addresses',False):
         control+=' --retain-stored-addresses --retained-version '+shlex.quote(a.retained_version)
     if getattr(a,'callback_witness',False):control+=' --callback-witness'
+    if getattr(a,'image_only_segments',False):control+=' --image-only-segments'
     if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False)):control+=' --record-update-memory'
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
+    command=child if getattr(a,'image_only_segments',False)else('/image-link --result /output/tx-1-1.json --jit-metadata '+
+        ('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+'/switch/image.tsv -- '+child)
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
 '''+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
-/image-link --result /output/tx-1-1.json --jit-metadata '''+('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+'''/switch/image.tsv -- '''+child+''' > /output/link-1-1.log 2>&1 &
+'''+command+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
 monitor_pid=$!
@@ -870,6 +873,7 @@ def main():
     parser.add_argument('--retire-completed',action='store_true',help='retire successful arm launch caches; preserve all captured outputs')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--within-boot-switches',type=int,default=0,help='one prepared global graph, alternating image/upstream segments')
+    parser.add_argument('--image-only-segments',action='store_true',help='same segmented workload with package bytes staged but no experimental component load/publication')
     parser.add_argument('--retain-stored-addresses',action='store_true',help='experiment-side program FD holder survives rollback until guest shutdown')
     parser.add_argument('--record-update-memory',action='store_true',help='retain guest meminfo before load and before/after every segmented policy update')
     parser.add_argument('--callback-witness',action='store_true',help='keep upstream-created inodes and write after the original loader exits; separate untimed diagnostic')
@@ -1090,10 +1094,12 @@ def main():
     executed=any(r['receipt'].get('publication_attempted') and
                  (r['receipt'].get('linked_entries',0) or r['receipt'].get('linked_operations',0))
                  for r in transactions)
-    result=dict(baseline_only=not bool(a.package),upgrade_requested=bool(a.package),
+    experimental=bool(a.package)and not a.image_only_segments
+    result=dict(baseline_only=not experimental,upgrade_requested=experimental,
+                input_package_staged=bool(a.package),image_only_control=a.image_only_segments,
                 upgrade_executed=bool(executed),transactions=transactions,phase_events=phase_events,
                 phase_scope='host-received serial notifications; transition bins retained; not exact guest switch instants',
-                rule_count_requested=a.rules if a.package else 0,
+                rule_count_requested=a.rules if experimental else 0,
                 untimed_body_observer=a.witness,
                 passed=True,raw=str(out),devices=devices,
                 host_affinity=sorted(os.sched_getaffinity(0)),affinity_contract='shared pool inherited by QEMU, replica and host workers')
