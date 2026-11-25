@@ -362,3 +362,36 @@ have to be resolved; the `head` set's projection of the same commit
 (`d92c3d7e9857`, 131 roots) has no markers, so resolving to the `series-head`
 side - which is what the branch's own C files expect - is the correct
 resolution.
+
+### Resolving the recorded conflicts: 15 of 16 units pass
+
+`resolve_conflicts.py` resolves each `merge_conflict` file to its `series-head`
+side (the branch's own text), then the same two inline-helper additions and the
+three branch headers go into the overlay. Nothing else changes.
+
+| state of the stage-110 inputs | units passing the frontend |
+|---|---|
+| as recorded (14 `merge_conflict`, 14 `merged`, 2 `series_added_file`) | 6 of 16 |
+| + 14 conflicts resolved to `series-head` + `fop_flags_t` + `lockref_is_dead*` in `dcache.h` + branch `filelock.h`/`fcntl.h`/`errno.h` | **15 of 16** |
+
+The one that does not is `fs/tracefs/event_inode.c`, with 2 errors
+(`call to undeclared function 'd_add'`). `d_add` is not declared in either the
+branch's `dcache.h` or the base's, and `event_inode.c` is a
+`series_added_file`, so it is a separate, single-unit gap - the same class
+again, one header away, and not a failure of the resolution.
+
+Two operational facts cost most of the debugging time and are worth recording:
+
+- **Overlay roots match by literal path string.** clang compares a VFS overlay
+  root against the path it is about to open. A root spelled
+  `/workspaces/store/trees/edit-loop-native/kernel/...` does not match a header
+  reached through `-I/workspaces/repository/kernel/include`, even though the two
+  are the same directory through a symlink. A wrong spelling silently overrides
+  nothing and every error returns unchanged.
+- **A conflict marker in a `.c` file breaks every header it includes.** After
+  resolving, the errors that remain are real missing declarations; before, most
+  were consequences of the `<<<<<<<` lines.
+
+The 16 units with a `proposal.json` are the ones the producer reached this
+iteration; the other 10 of the 26 are units whose proposal was not written,
+and are not counted as passing.
