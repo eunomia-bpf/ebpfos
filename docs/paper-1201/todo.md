@@ -30,7 +30,7 @@ USECASE 11-24 will（RQ7/RQ5/RQ2，23:15）：case2 stat配对1527完整结束�
 - A4. 第 26 项：在安静的主机上重测性能。真实应用表（nginx、PostgreSQL、Redis、编译）和 ext4 Native 的同一次启动内比较，放到 will 上跑（负载约 0.1），每组记录主机负载和运行队列等待；共享主机上的旧结果保留，单列。RQ6、RQ2。
 - A5. 第 23 项：跨多个组件、现在没有钩子的策略（W1 未合入的并行目录操作、W2 请求从头到尾的截止时间、W3 租户全部内核内存的放置），再是主线做不了的单组件策略（ext4 块分配、TCP 丢包恢复、锁算法）和路径查找系统调用，让摘要的"策略和系统调用"有证据。RQ2。
 - A6. 第 8 项：高频切换，数千次，数混用两个版本的操作。RQ4。
-- A7. case study 的决定性数字：case 3 在 will 上单独跑计时组（安静主机正好满足它的前提）；case 2 真实 agent；case 5 的 gVisor/VM 对照和缺陷复现结论；case 1 的 AOT 调试组和开销已完成，只差汇总。RQ7。
+- A7. case study 的决定性数字：case 3 在 will 上单独跑计时组（安静主机正好满足它的前提）；case 2 真实 agent；case 5 的 gVisor/VM 对照和缺陷复现结论；case 1 的 AOT 调试组和开销已完成，只差汇总。RQ7。 VERIFY11-25: 1637/1639/1640 的失败已定位为镜像自身 view 代码的缺陷(ebpfos_ptview_bind 只在首次绑定时排空懒借用 CPU, 重绑后 free_mapping 释放其页表页, 仍在懒借用的 CPU 会走过已释放的页; 五次复现, 均 copy_table <- ebpfos_ptview_bind <- ebpfos_rule_bind_view)。这三个函数在镜像的 units.tsv 里, 故按可替换函数修: 修好的定义编成一个组件版本(component/prepare.py), 与 loop 包同一次 image-link 先发布(component/publish.py, 1026+3 入口), 然后 case 3 资格与 40 计时臂各跑一次 (operator 2026-11-25 "除非我同意或者有 bug", 本条即该 bug)。记录 jia: experiments/perf/realtime/will-20261124/case3-rebind-diagnosis.md。operator 2026-11-25 10:10: 不再要求安静主机计时, 跑过一遍的不再跑第二遍; 故本组不再等 quiet.lock, 计时随主机负载进行, 每臂记录 host runqueue wait。
 
 应做（明显加分）：
 - B1. 第 21 项：真实更新流。RQ2。
