@@ -68,21 +68,37 @@ per-CPU list holds a page that was freed once before.
    `image.tsv` rows. Its 1,484 members, allocator included, are therefore
    reached through the operations object, not through the task-entry table.
 
-4. **The scope flag selects the only path that binds per-call.** Clean runs
-   publish with `--cgroup` (`driver-upgrade/network.py:513`,
-   the clean 1334 run's `launch.sh:33` uses
-   `--cgroup /sys/fs/cgroup/case4-nginx`). Case3's command uses
-   `--loop-mode workloads`, and `bound_loop_command` (`run.py:64`) adds
-   neither `--process-tree` nor `--cgroup` for that mode, so publication goes
-   through `image_link.c:1033 rt_entry_objects_link` →
-   `BPF_LINK_CREATE(BPF_TRACE_ENTRY)` and every subsequent syscall passes
-   `task_rule_resolve` (`rule_tasks.c:48`), which under
-   `CONFIG_EBPFOS_AUTOBIND=y` calls `ebpfos_rule_bind_view` →
-   `ebpfos_ptview_bind` → `copy_table` → the allocator.
+4. **The loader scope is not the discriminator.** I first read the clean 614
+   and 1334 publishes as `--cgroup`-only and case3's as entry-only, and
+   predicted that a `--loop-mode process` run of the same package would be
+   clean. Job 1625 tested that and **refuted it**: `process` scope faults at
+   the same `CR2=0x8` in a third call site,
+   `do_exit → __mmput → exit_mmap → unmap_vmas → __zap_vma_range →
+   __tlb_remove_folio_pages_size → get_free_pages_noprof`, i.e. during
+   teardown of a published mm rather than during publication. So entry,
+   cgroup and process scope all reach it; what differs is the caller, not the
+   scope flag. (See 'Refuted' below.)
 
-So the combination unique to this configuration is: the plain entry scope, on
-the package whose `operations:sys_call_table` component carries the page
-allocator, with the fork path published as well.
+So the combination unique to this configuration is: this package, whose
+`operations:sys_call_table` component carries the page allocator, published
+into a scope whose threads fork, exit and tear down mappings while that view is
+active. The scope flag selects which bind path installs it; all three paths
+reached the same fault.
+
+## Refuted by experiment
+
+Job 1625 (`--loop-mode process`, Native, same package and settings,
+`bootstrap-controls/qualification-r2-plan.json`) was run to test the
+scope hypothesis and refuted it:
+
+| run | scope | user entry to the kernel | fault stack top |
+|---|---|---|---|
+| 1619 | entry (workloads) | loader `do_syscall_64` | `task_rule_resolve → ebpfos_ptview_bind → copy_table` |
+| 1625 | process | child `exit`/`do_exit` | `do_exit → __mmput → exit_mmap → unmap_vmas → __zap_vma_range → __tlb_remove_folio_pages_size` |
+| 1620 | entry (workloads, AOT) | child `clone` | `copy_process → copy_mm → .__bpf_native_dup_mmap_4_1 → .__bpf_native_copy_page_range_4_4 → __pmd_alloc` |
+
+Three different callers, one allocator symptom, `CR2=0x8` each time. The
+common element is the published page allocator, not the publication path.
 
 ## Limits
 
