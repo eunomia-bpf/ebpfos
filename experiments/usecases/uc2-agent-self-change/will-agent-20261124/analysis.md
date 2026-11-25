@@ -734,3 +734,21 @@ comm is `make`), which is separate from admissibility and from a gain.
 
 Both results are retained under `measurement-1612/` and `measurement-1614/`
 with the raw tree paths in `result.json`; `versions.csv` carries the decision.
+
+## The stat version's five-pair cohort and its confirmation
+
+1623/trial1795575999273886476 repeated the stat-output-merge-r3 command as
+five alternating pairs. All ten arms returned 0 with build/ELF/pg_amcheck 0
+and four byte phases 0; every candidate arm loaded VERIFIED 1/trusted 0 and
+published and restored 1/1 with errors 0. Paired build ratios were 0.9358,
+0.9028, 0.9903, 1.0821 and 1.0328: median 0.9903, i.e. 0.311 s (1.0 %)
+faster than the original, with three of five pairs faster. The two pairs that
+gain most (2.30 s and 3.45 s) sit beside nginx p99 values of 109.91/102.72 ms
+and 891.89/318.82 ms in the same pair, so the task-time differences are not
+separable from host and workload spread within one cohort. Host load1 maxima
+were 3.89-8.41.
+
+The direction is therefore recorded as measured but unconfirmed: the version
+is not yet kept. 1624 runs a second, identical five-pair cohort; only a median
+that stays on the same side in both cohorts will be reported as a kept gain,
+and that is what would define the first-kept-gain time.
