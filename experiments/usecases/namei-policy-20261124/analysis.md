@@ -208,9 +208,14 @@ No task-time comparison exists yet (section 4).
 - A valid task-time comparison: rerun `measurement-plan.json`'s verified
   arm (or job 1561's remaining pair) when will is not oversubscribed; the
   1527 run shows the same runner completes in about 4 minutes per pair.
-- A hidden-file observation in the guest: the build runner never names
-  deleted.txt, so stat/open of a whiteout in the build cgroup against a
-  service cgroup still needs a probe step in the scoped workload.
+- A hidden-file observation in the guest: the build runner never named
+  deleted.txt. The probe is now in the runner (`application_cases.py`, the
+  snapshot template): nginx's start writes `/tmp/nginx/html/deleted.txt`, and
+  at `midrun` a child moves itself into `case4-build` and then into
+  `case4-database` and runs `stat -c '%s %n'` on that path, writing
+  `whiteout-<cgroup>.stdout`/`.stderr` and `whiteout.rc`. The in-scope probe
+  needs a run whose guest was built from this commit (job 1719); until one
+  lands, the observation is instrumented, not measured.
 - Rollback while running: the runner withdraws the package mid-run
   (before/after-withdraw byte checks); no arm reached that phase here.
 - readdir hiding (`iterate_dir`/filldir) and the `lookup_one_qstr_excl`
