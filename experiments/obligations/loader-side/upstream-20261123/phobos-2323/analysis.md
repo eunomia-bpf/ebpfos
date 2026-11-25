@@ -40,7 +40,10 @@ These bounded transactions support recorded publication/restoration facts
 for their actual resident targets. They supply neither a coherent current
 snapshot for these reports nor an inventory of logical operations, callbacks,
 all old code references, shared layouts or old-state acceptance. Ext4's
-842-entry package has no matching runtime transaction in this delivery.
+842-entry package has no matching runtime transaction in this delivery;
+later ext4-runtime-20261123 runs (Native2381/2384, AOT2394/2400) do publish
+800 entries plus36 operation maps with zero transaction errors, and those
+receipts postdate these states.
 
 The host preparation of items8/20 proceeds next. Kernel/image/producer and
 paper remain unchanged; item19 readers remain closed under11:51 priority.

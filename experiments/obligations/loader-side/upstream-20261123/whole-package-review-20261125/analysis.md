@@ -63,9 +63,14 @@ These are bounded transaction facts for the resident targets. They are not a
 coherent prepare/commit snapshot, an inventory of logical operations and
 queued decisions, a census of old-code references, or a shared-layout and
 old-state-acceptance record, so no full obligation is discharged by them.
-Ext4's 842-entry package has no matching runtime transaction in this
-delivery, which is why its `availability` row names the missing current
-provider map rather than a failed publication.
+Ext4's 842-entry package does have runtime transactions in a later
+delivery, not in the one read here: `experiments/final-real-applications/
+ext4-runtime-20261123` records Native2381/2384 and AOT2394/2400 loading all
+842 entry programs trusted and publishing/restoring 800 entries plus 36
+operation maps with every transaction error zero. Those receipts postdate the
+`phobos-2323` states this review read, so they do not change these counts;
+they are the transactions a future report should read, and the `availability`
+row names the missing current-provider map rather than a failed publication.
 
 ## Limits
 
