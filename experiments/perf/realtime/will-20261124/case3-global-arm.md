@@ -129,8 +129,52 @@ that base symbol does not exist). 6 of the 1026 objects of the loop package
 therefore did not load; the publication still reported `linked 514`, and the
 controllers of the measured loop are active.
 
-The AoT arm (1705) runs next with the same arguments; its numbers go below
-when it lands.
+## Result: AoT (job 1706)
+
+The AoT arm booted, published (`linked 1`, `linked 514`, the same six
+missing-extern objects) and printed `CASE_REALTIME_END`; no oops. It is not
+the same run quality, and the difference is in the image, not in the loop:
+
+| quantity | Native (1704) | AoT (1706) |
+|---|---|---|
+| execution samples | 15394 | 12806 |
+| median | 101.052 us | 61.011 us |
+| p99 | 258.286 us | 357.307 us |
+| p999 | 3125.599 us | 4058.624 us |
+| max | 4351.906 us | 21283.116 us |
+| executions over 1000 us | 20 | 45 |
+| controller's logged max overrun | 4.878 ms | 2367.886 ms |
+| inter-completion median | 999.842 us | 1000.381 us |
+| inter-completion p99 / p999 / max | 1311.4 / 4168.0 / 6195.5 us | 7695.7 / 62014.9 / 1009787.8 us |
+| missing / skipped attempts | 88 / 69 | 1840 / 123 |
+| statistics publish buffer-full errors | 0 | 927 |
+| reported state rate | 664.688 Hz | 399.826 and 427.951 Hz |
+| max state delivery gap | 6.0 ms | 156.0 ms |
+| returned joint position | 1.0 | 0.0 |
+| pgbench TPS / p99 | 748.83 / 89.117 ms | 140.45 / 1231.152 ms |
+| controllers rc / active set | 0 / both active | 1 / none |
+
+The AoT run's controller set is empty because `controllers` (the spawner of
+the two controllers) exited 1 with
+
+```
+Failed to create publisher: rcl node's context is invalid, at ./src/rcl/node.c:401
+```
+
+so `forward_position_controller` and `joint_state_broadcaster` were never
+registered, the joint never moved (position 0.0), and the statistics that do
+exist come from a controller manager whose node context had already been
+invalidated - hence the 927 buffer-full publish failures, the 1840 missed
+attempts and the 1.01 s worst completion interval. The pgbench cost in the
+same window (140.45 TPS, 1231 ms p99, against Native's 748.83 / 89.1 ms) is
+consistent with the guest spending its time in that failure, so it is not
+evidence about the loop.
+
+**Reading.** The AoT arm is a working publication with a failed controller
+stack: it proves the loop package publishes and the guest reaches the end
+marker under the AoT image, and it does not produce a control-loop number
+comparable with Native's. The Native row is the case-3 number on the frozen
+image; the AoT row is recorded with its defect named.
 
 ## Limit
 
