@@ -14,7 +14,7 @@ kept or withdrew each by the measurement.
 | refused | 10 | 7 by the ordinary verifier with the site check agreeing, 3 that passed the verifier but were refused by the item 19 site report |
 | executed | 3 | atime-filter-order-r3, stat-output-merge-r3, clockevents-compact-fallback-r3 |
 | kept | 0 | — |
-| awaiting its arm | 1 | w2-request-lease: item 19 ran as job 1653 (31 functions x original and w2, one guest); timed arm as job 1654 |
+| awaiting its arm | 1 | w2-request-lease: item 19 ran as job 1653 (31 functions x original and w2, one guest); its lease arm (1654) died as a named bug, and job 1683 measures **publication** of the 11 admitted entries on the build workload without the lease |
 
 The 13 single-function versions above are the earlier loop. The 14th,
 `w2-request-lease`, is the multi-component one this item asks for: 31 packaged
