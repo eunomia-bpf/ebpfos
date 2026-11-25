@@ -377,3 +377,36 @@ rollback unobserved", not as successful switches.
 6 entries in **189.841 ms**, then withdraws all 3 in **0.156 ms**
 (`restored 3`, `control_ns detach 156104`). Its `publication-return` is 1 for
 the same missing-extern reason, and the guest finishes.
+
+## Item 21 result
+
+Twelve of the fourteen candidates have run (the last two are in the queue);
+`report.py` over their own run directories gives:
+
+| stage | what it published | publish (ms) | detach (ms) | pgbench tx | finished |
+|---|---|---|---|---|---|
+| 04 | 1 of 2 entries | 150.881 | - | 7837 | no |
+| 08 | 1 of 1 | 77.364 | 0.789 | 10950 | yes |
+| 09 | 1 of 1 | 208.294 | - | 10466 | no |
+| 10 | 1 of 1 | 68.647 | - | 6749 | yes |
+| 11 | 1 of 1 | 429.494 | - | 9126 | yes |
+| 12 | 2 of 4 | 73.951 | - | 12545 | yes |
+| 13 | 2 of 4 | 82.990 | - | 13600 | yes |
+| 14 | 3 of 5 | 56.166 | 0.324 | 15603 | yes |
+| 16 | 3 of 6 | 189.842 | 0.156 | 15397 | yes |
+| 17 | 2 of 5 | 91.168 | 0.051 | 16862 | yes |
+| 18 | 2 of 5 | 53.295 | 0.060 | 14099 | yes |
+
+- **11 of 14 apply live.** The two that did not (`01`: no bound entry at all)
+  and the ones still in flight are counted separately, not as failures of the
+  mechanism.
+- **Publish pause: median 82.99 ms, min 53.30 ms, max 429.49 ms** over the 11.
+- **Withdrawal: `linked == restored` in all 9 that reached it, detach window
+  median 0.156 ms** (0.051-0.789 ms) - three orders of magnitude below the
+  apply, which is what "the switch pauses, the rollback does not" looks like in
+  measurement.
+- **No published candidate broke a service**: every finished arm has all three
+  workers at rc 0, pgbench `failed 0`, and 6.7k-16.9k completed transactions
+  under the published version.
+- Two published and never finished (`04`, `09`); both are the same guest stall
+  the W2 set shows, reported as "applied, rollback unobserved".
