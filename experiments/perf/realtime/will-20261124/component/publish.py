@@ -48,7 +48,7 @@ def main():
 
     print(json.dumps(dict(added=[name for name, _ in added],
                           loop_entries=len(rows), total=len(rows) + len(new_rows),
-                          out=str(out)), indent=1))
+                          out=str(out), image_tsv=str(out / 'image.tsv')), indent=1))
     if args.dry_run:
         return
 
@@ -58,6 +58,7 @@ def main():
         (out / (mark + '.gz')).write_bytes(gzip.compress((package / mark).read_bytes(), 1))
         (out / (mark + '.frames.tsv')).write_bytes((package / ('frames-%d.tsv' % index)).read_bytes())
     (out / 'image.tsv').write_text('\n'.join(new_rows + rows) + '\n')
+    new_files['image.tsv'] = str(out / 'image.tsv')
     (out / 'files.json').write_text(json.dumps(new_files, indent=1) + '\n')
     print('wrote %s' % out)
 
