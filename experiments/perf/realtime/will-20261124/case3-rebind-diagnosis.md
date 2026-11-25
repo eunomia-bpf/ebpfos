@@ -105,6 +105,24 @@ first in the same run.
 Raw: `raw/ptview-drain-20261125/` (component, bound, package,
 `loop-with-fix`: 1,029 entries, 1,486 files, no missing file).
 
+## The pinned checkout was briefly off the pin
+
+A source change of the pinned kernel sat in the shared checkout from
+2026-11-25 10:02:56 to 10:59:58 UTC (kernel reflog: commit
+`d06df76c9`, then `checkout --detach c6426300d8`). It is kept as the kernel
+branch `ptview-lazy-drain-20261125`.
+
+What read it: nothing that produces a product. During that window this lane
+**built no image, ran no producer and queued no job**; the only commands were
+source reads, the disassembly of `inputs/native.vmlinux` (a file built
+2026-11-20) and host `nm`/`objdump`/`gcc -fsyntax-only`. So no image and no
+package was compiled from the moved tree. The component version in this
+directory was compiled at 11:17 UTC, after the checkout was restored to
+c6426300d8, and its `ptview.c` copy is the pin's source with only the three
+fixed definitions spliced in.
+
+The superproject `git status` shows the kernel clean at c6426300d8.
+
 ## What this means for re-queuing
 
 The patch is a kernel change, and the kernel is pinned, so re-queuing the
