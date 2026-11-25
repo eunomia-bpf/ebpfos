@@ -668,3 +668,28 @@ byte-aligned members". Hence:
 
 Nothing was installed, published or run here; this is tool output over the
 pinned source IRs.
+
+## The task epoch's population half, and one more placement result
+
+The field the adapter uses is a single `struct ebpfos_task_lease *` placed
+right after `randomized_struct_fields_end`, i.e. inside the struct's existing
+tail padding. That keeps `sizeof(task_struct)` at 2560, and the classifier
+still returns `epoch` — because it compares the complete source record and a
+pointer is not "an added integer field". So the epoch is required regardless of
+placement or size, and the adapter below is the missing half.
+
+`task-lease-epoch/task_lease_epoch.c` is a per-task population and ownership
+adapter written on the existing `rt_epoch_snapshot` API: `prepare()` walks
+`for_each_process_thread` into one stopped transaction, `commit()`/`restore()`
+write and roll back the converted records, `task_lease_allocate()`/
+`task_lease_release()` own the payload's lifetime, and three `__bpf_kfunc`
+wrappers expose the entry points through one `btf_kfunc_id_set`. It compiles
+against the pinned headers in all four combinations of {frozen header,
+field-patched header} x {config off, config on} — 0 errors except the expected
+"no member named 'task_lease'" when the config is on and the field is absent.
+
+What it does not do is recorded in its README: nothing calls the birth/free
+hooks yet, the build switch `CONFIG_LINK_MIGRATION` is not in the frozen
+configuration, and no epoch was built, published or run. So W2's remaining gap
+is no longer "no plan"; it is "one config-enabled build, the two hook call
+sites, and the run".

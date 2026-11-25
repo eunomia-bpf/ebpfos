@@ -40,5 +40,14 @@
   ],
   "conclusion": "W2 needs an epoch for task_struct (and bio); sk_buff can use side storage. The epoch input that is still absent is the per-task population/ownership adapter (w2-epoch-plan.json).",
   "limits": "Classifier output and one static pass over two source IRs per class; nothing installed, published or run. A refusal is a tool limitation on this input, not a proof that no strategy exists.",
-  "tools": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/{layout-types,side-fields}"
+  "tools": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/{layout-types,side-fields}",
+  "single_pointer_field": {
+    "placement": "one struct ebpfos_task_lease * right after randomized_struct_fields_end",
+    "old_bytes": 2560,
+    "new_bytes": 2560,
+    "strategy": "epoch",
+    "reason": "changed representation or removed field",
+    "note": "same size, still epoch: the classifier compares the complete source record, so a pointer field is not \"an added integer field\" even when sizeof is unchanged"
+  },
+  "adapter": "task-lease-epoch/task_lease_epoch.c implements the population and ownership half of this epoch; the field patch is task-lease-pointer.patch"
 }
