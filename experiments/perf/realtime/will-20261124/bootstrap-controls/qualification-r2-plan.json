@@ -1,8 +1,13 @@
 {
-  "research_questions": ["RQ7"],
+  "research_questions": [
+    "RQ7"
+  ],
   "question": "Do the failed 1575/1576 qualifications complete when only the console-silence allowance is raised, with every measured setting unchanged?",
   "cause": {
-    "failed_jobs": [1575, 1576],
+    "failed_jobs": [
+      1575,
+      1576
+    ],
     "symptom": "SeaBIOS/iPXE/Booting from ROM, then no further serial output; runner reported 'guest console inactive for 90s'",
     "cause": "experiments/perf/realtime/run.py:520 timeout_seconds=config.get('timeout_seconds', 90); config.json records no timeout_seconds, so a guest must print within 90s of silence. The images boot with loglevel=3, which prints nothing between BIOS and the first userspace write, and full-payload boot-only 1604/1605 reached userspace only after 91.3955s and 95.7351s.",
     "evidence": "experiments/perf/realtime/will-20261124/bootstrap-controls/full-payload-result.json"
@@ -16,25 +21,57 @@
   "commands": [
     {
       "image": "native",
-      "argv": ["python3", "experiments/perf/realtime/run.py", "--tree", "/workspaces/store/trees/edit-loop-native",
-        "--applications", "/workspaces/store/apps/static",
-        "--loop-package", "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
-        "--loop-mode", "workloads", "--retain-loop-version", "--ros2-statistics",
-        "--run", "20261125-will-ros2-qualify-native-r2", "--pilot-image", "native",
-        "--map-create-package", "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
-        "--guest-console-seconds", "600", "ros2-load-pilot"],
+      "argv": [
+        "python3",
+        "experiments/perf/realtime/run.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--loop-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+        "--loop-mode",
+        "workloads",
+        "--retain-loop-version",
+        "--ros2-statistics",
+        "--run",
+        "20261125-will-ros2-qualify-native-r2",
+        "--pilot-image",
+        "native",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--guest-console-seconds",
+        "600",
+        "ros2-load-pilot"
+      ],
       "dry_run_returncode": 0,
       "dry_run_files": 14991
     },
     {
       "image": "aot",
-      "argv": ["python3", "experiments/perf/realtime/run.py", "--tree", "/workspaces/store/trees/edit-loop-native",
-        "--applications", "/workspaces/store/apps/static",
-        "--loop-package", "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
-        "--loop-mode", "workloads", "--retain-loop-version", "--ros2-statistics",
-        "--run", "20261125-will-ros2-qualify-aot-r2", "--pilot-image", "aot",
-        "--map-create-package", "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
-        "--guest-console-seconds", "600", "ros2-load-pilot"],
+      "argv": [
+        "python3",
+        "experiments/perf/realtime/run.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--loop-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+        "--loop-mode",
+        "workloads",
+        "--retain-loop-version",
+        "--ros2-statistics",
+        "--run",
+        "20261125-will-ros2-qualify-aot-r2",
+        "--pilot-image",
+        "aot",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--guest-console-seconds",
+        "600",
+        "ros2-load-pilot"
+      ],
       "dry_run_returncode": 0,
       "dry_run_files": 14991
     }
@@ -47,5 +84,28 @@
     "images": "frozen Native and AOT"
   },
   "old_jobs_retained": "1575/1576 keep their requests, receipts and raw; this rerun writes new run ids and does not overwrite them.",
-  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "submissions": [
+    {
+      "image": "native",
+      "job": 1619,
+      "trial": "1795574705745135223",
+      "memory_gib": 8,
+      "group": "kvm",
+      "lane": "VERIFY"
+    },
+    {
+      "image": "aot",
+      "job": 1620,
+      "trial": "1795574714443003814",
+      "memory_gib": 8,
+      "group": "kvm",
+      "lane": "VERIFY"
+    }
+  ],
+  "state": "submitted 2026-11-25 after both dry runs returned 0; actual guest outcome pending, not claimed"
 }
