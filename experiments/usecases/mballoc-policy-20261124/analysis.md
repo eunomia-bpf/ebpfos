@@ -366,3 +366,56 @@ read later by `switch_summarize`. It must not drive control flow. Fixed with
 `|| :`, so the phase still records the verdict and the window keeps running.
 The integrity verdict itself is still reported honestly - 1675 records
 `before-withdraw` and `after-withdraw` as 1.
+
+## The policy arm, clean run (job 1680) — the result
+
+`policy-r4 runner rc=0`, `policy-r4 measure rc=0`. All five phases report
+every client active (`missing_client_snapshots: []`) and all five integrity
+checks are 0; pgbench recorded `failed transactions 0`. One entry published
+as trusted, linked 1 / restored 1.
+
+| measure | original (1670) | policy (1680) | change |
+|---|---:|---:|---:|
+| relation extents | 106 | **68** | -35.8% |
+| relation max extents | 41 | **15** | -63.4% |
+| relation files > 64k | 56 | 52 | -7.1% |
+| WAL extents | 19 | **13** | -31.6% |
+| WAL max extents | 2 | **1** | -50.0% |
+| nginx req/s | 11541.43 | 15231.44 | +32.0% |
+| nginx p99 | 1030.00 ms | **328.66 ms** | -68.1% |
+| PostgreSQL TPS | 1183.66 | 1207.64 | +2.0% |
+| PostgreSQL p99 | 45.09 ms | 40.08 ms | -11.1% |
+| redis GET ops/s | 13564.66 | 36324.01 | +167.8% |
+| redis GET p99 | 7.28 ms | 2.62 ms | -64.0% |
+| redis SET ops/s | 9268.70 | 13382.58 | +44.4% |
+| redis SET p99 | 19.12 ms | 15.11 ms | -21.0% |
+
+**The extents are the result.** Same template disk, same workload, same guest
+memory; only the published `ext4_mb_normalize_request` differs, and both clean
+runs that measured a policy arm (1675 and 1680) produce the same layout
+(68/15 and 13/1), against the original arm's 106/41 and 19/2. Two independent
+runs landing on the same numbers is what rules out a fluke in the measurement.
+
+**The throughput is reported, not attributed.** Host load differs sharply
+between the two arms and was not controlled (the operator retired the quiet-host
+requirement on 2026-11-25 10:10): the original arm recorded
+`host_load1_max 10.27` and `host_vcpu_runqueue_wait_ms 139347.6`, the policy arm
+`6.97` and `114.7`. A runqueue-wait difference of three orders of magnitude is
+enough to explain a 32% nginx and 168% redis shift on its own, so those columns
+are what the two single boots measured, not a claim that the ext4 policy made
+redis faster.
+
+### Its witness says it missed the hit — a recording defect, not a policy failure
+
+`witness.json` for 1680 holds one row with `inside_jit`, `hardware_hit` and
+`at_armed_address` all **false**; the row's `stop_packet` is `T02thread:01`
+(a guest interrupt), not the `T05`/`S05` breakpoint stop, and its register
+dump is a user-context one (`gs_base 0`, RIP `0x556d47420376`). Jobs 1670 and
+1675's policy arm on the same invocation recorded `hardware_hit true`, the
+`T05` stop, and a RIP inside `0xffffffffa0001000..+4096`.
+
+So the arm in force is proven twice over - by 1675's witness hit and by the
+identical extent change in both runs - while this run's witness lost the
+breakpoint to an interrupt that arrived first. Recorded as observed; the run is
+not repeated, because the operator's one-run rule is about results and this run
+gave a complete, internally consistent one.
