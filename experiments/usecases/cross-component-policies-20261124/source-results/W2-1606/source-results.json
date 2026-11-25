@@ -1,0 +1,212 @@
+{
+  "policy": "W2",
+  "patch": "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+  "files": [
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "include/linux/sched.h",
+    "include/linux/skbuff.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c",
+    "block/blk-flush.c",
+    "block/blk-mq-sched.c",
+    "kernel/fork.c",
+    "block/blk-core.c",
+    "net/core/skbuff.c",
+    "net/ipv4/tcp.c",
+    "fs/fs-writeback.c"
+  ],
+  "units": {
+    "net/core/skbuff.c": [
+      "__alloc_skb",
+      "__build_skb",
+      "build_skb_around",
+      "slab_build_skb",
+      "napi_skb_cache_get_bulk",
+      "skb_clone",
+      "skb_copy",
+      "pskb_copy",
+      "skb_morph",
+      "__copy_skb_header",
+      "skb_split",
+      "skb_shift",
+      "skb_segment",
+      "skb_segment_list"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {},
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h",
+      "include/linux/skbuff.h",
+      "block/bio.c",
+      "block/blk-mq.c",
+      "block/blk-merge.c",
+      "block/blk-flush.c",
+      "block/blk-mq-sched.c",
+      "kernel/fork.c",
+      "block/blk-core.c",
+      "net/core/skbuff.c",
+      "net/ipv4/tcp.c",
+      "fs/fs-writeback.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-core.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file fs/fs-writeback.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\nchecking file include/linux/sched.h\nchecking file include/linux/skbuff.h\nchecking file kernel/fork.c\nchecking file net/core/skbuff.c\nchecking file net/ipv4/tcp.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-core.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file fs/fs-writeback.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\npatching file include/linux/sched.h\npatching file include/linux/skbuff.h\npatching file kernel/fork.c\npatching file net/core/skbuff.c\npatching file net/ipv4/tcp.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "net/core/skbuff.c",
+      "functions": [
+        "__alloc_skb",
+        "__build_skb",
+        "build_skb_around",
+        "slab_build_skb",
+        "napi_skb_cache_get_bulk",
+        "skb_clone",
+        "skb_copy",
+        "pskb_copy",
+        "skb_morph",
+        "__copy_skb_header",
+        "skb_split",
+        "skb_shift",
+        "skb_segment",
+        "skb_segment_list"
+      ],
+      "recipe": "net/core/.skbuff.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "4",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/4/program.o",
+          "error": "",
+          "function": "napi_skb_cache_get_bulk",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/4/lowered.bc"
+        },
+        {
+          "id": "5",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/5/program.o",
+          "error": "",
+          "function": "slab_build_skb",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/5/lowered.bc"
+        },
+        {
+          "id": "7",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/7/program.o",
+          "error": "",
+          "function": "__build_skb",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/7/lowered.bc"
+        },
+        {
+          "id": "11",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/11/program.o",
+          "error": "",
+          "function": "build_skb_around",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/11/lowered.bc"
+        },
+        {
+          "id": "14",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/14/program.o",
+          "error": "",
+          "function": "__alloc_skb",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/14/lowered.bc"
+        },
+        {
+          "id": "44",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/44/program.o",
+          "error": "",
+          "function": "__copy_skb_header",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/44/lowered.bc"
+        },
+        {
+          "id": "45",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/45/program.o",
+          "error": "",
+          "function": "skb_morph",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/45/lowered.bc"
+        },
+        {
+          "id": "58",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/58/program.o",
+          "error": "",
+          "function": "skb_clone",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/58/lowered.bc"
+        },
+        {
+          "id": "59",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/59/program.o",
+          "error": "",
+          "function": "skb_copy",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/59/lowered.bc"
+        },
+        {
+          "id": "105",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/105/program.o",
+          "error": "",
+          "function": "skb_split",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/105/lowered.bc"
+        },
+        {
+          "id": "106",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/106/program.o",
+          "error": "",
+          "function": "skb_shift",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/106/lowered.bc"
+        },
+        {
+          "id": "117",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/117/program.o",
+          "error": "",
+          "function": "skb_segment_list",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/117/lowered.bc"
+        },
+        {
+          "id": "118",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/118/program.o",
+          "error": "",
+          "function": "skb_segment",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/net/core/skbuff.c/compiled/118/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": [
+        "pskb_copy"
+      ]
+    }
+  ]
+}

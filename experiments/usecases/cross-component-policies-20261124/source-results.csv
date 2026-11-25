@@ -169,3 +169,17 @@ W2,1569,1795565091928092130,fs/fs-writeback.c,wb_do_writeback,not_emitted,not em
 W2,1569,1795565091928092130,fs/fs-writeback.c,wb_workfn,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1569,1795565091928092130,fs/fs-writeback.c,finish_writeback_work,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1569,1795565091928092130,fs/fs-writeback.c,wb_writeback,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,__alloc_skb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,__build_skb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,build_skb_around,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,slab_build_skb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,napi_skb_cache_get_bulk,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,skb_clone,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,skb_copy,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,pskb_copy,not_emitted,not emitted independently,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,skb_morph,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,__copy_skb_header,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,skb_split,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,skb_shift,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,skb_segment,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1606,1795567876215355328,net/core/skbuff.c,skb_segment_list,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124

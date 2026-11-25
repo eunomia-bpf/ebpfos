@@ -476,3 +476,11 @@ trimming may retain an earlier lease after its originating bytes left. It
 is not per-byte ownership, request completion accounting or receive-side
 attribution. No scrub/xnet policy is invented. Dynamic layout installation
 and an explicit application lease setter remain open. Compilation pending.
+
+Source1606 completed0: skb_split, skb_shift, skb_segment and
+skb_segment_list were emitted with the prior allocation/copy roots;
+pskb_copy remains not independently emitted. The existing C frontend and
+BPF lowering accepted these requested roots. source-results/W2-1606 retains
+normalized inputs, projection, per-unit diagnostics and the actual queue
+receipt. Native/image CC/LD/AR0/0/0; one component frontend is separate.
+This run installed no layout and executed no live deadline policy.
