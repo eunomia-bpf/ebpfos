@@ -574,6 +574,10 @@ uses.
 
 Two readings are honest and no more:
 
+- **All ten arms measured a full window**: the client window
+  (`phase-clients-started` -> `phase-clients-finished`) is 90.4-100.0 s in
+  every arm, and `nginx.client-rc`, `redis.client-rc` and `database.client-rc`
+  are all 0, so no rate above is a truncated window.
 - **Every arm's data was intact**: `database-integrity.rc` is 0 in all ten
   arms (pg_amcheck clean), each app's `worker-rc` is 0 in all ten, and no
   nginx/redis client error counter is nonzero. The self-change build therefore
