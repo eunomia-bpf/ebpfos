@@ -1,0 +1,19 @@
+{
+  "job": 1578,
+  "trial": "1795565262528161329",
+  "queue_returncode": 0,
+  "arm_returncodes": [
+    1,
+    0
+  ],
+  "original_task_seconds": 89.557897493,
+  "candidate_task_seconds": 71.089894299,
+  "diagnostic_task_delta_seconds": -18.468003194000005,
+  "diagnostic_task_delta_percent": -20.62130053404112,
+  "decision": "not_kept_incomplete_comparison",
+  "candidate_publication": "VERIFIED1/trusted0/program5/JIT376B/linked1/restored1/errors0",
+  "candidate_normal_restoration": true,
+  "integrity": "candidate_four_phase_sampled_bytes_and_pg_amcheck_0; original_final_unmeasured",
+  "first_kept_gain_seconds": null,
+  "limits": "Original console inactive600s; no complete original service/integrity cohort. Candidate host load1 max16.49 and vCPU runqueue wait851081.612592ms. Diagnostic task decrease is not a causal gain; no target-hit witness or full equivalence proof. Item19 OPEN47 remains report-only."
+}

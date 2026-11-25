@@ -649,3 +649,18 @@ verified publication. windows-prefix.csv is a historical prefix, not the
 final pair table. No gain, final integrity or normal-restoration conclusion
 is drawn while the candidate is pending; the original failure occurred
 without this candidate. No additional guest or setting change was made.
+
+Atime1578 is now complete: outer0, original1/candidate0. The original
+completed libbpf/ELF/controller but lost Redis completion and the final
+archive after600 seconds of silence. Its task89.557897493s and candidate
+71.089894299s give a diagnostic decrease18.468003194s (20.621%). The
+candidate loaded VERIFIED1/trusted0 (program5, JIT376B), published and
+normally restored one entry with errors0; all three client/worker statuses,
+four sampled byte phases and pg_amcheck passed. Candidate nginx/PG p99
+559.19/1204.479ms; Redis SET/GET p99 63.967/7.559ms. No complete original
+service/integrity cohort exists, so the version is not kept as an observed
+gain and first-kept-gain time remains unobserved. Candidate host load1
+max16.49 and vCPU runqueue wait851081.612592ms further limit causal timing
+attribution. OPEN47 is the existing report-only site verdict; normal
+publication does not establish target execution or complete equivalence.
+Full candidate output and both arm receipts are in measurement-1578.

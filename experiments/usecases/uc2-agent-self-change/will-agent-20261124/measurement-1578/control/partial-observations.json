@@ -11,6 +11,6 @@
     "database.client-rc": "0",
     "redis.client-rc": null
   },
-  "candidate": "running; no complete pair verdict",
+  "candidate": "completed0; final evidence in ../candidate",
   "limits": "Completed-task markers are partial observations, not a completed services/integrity cohort or retention baseline. Do not attribute original failure to a candidate not yet used in this arm."
 }
