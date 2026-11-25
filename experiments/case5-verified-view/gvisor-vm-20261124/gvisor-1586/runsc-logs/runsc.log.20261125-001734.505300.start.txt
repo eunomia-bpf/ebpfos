@@ -1,0 +1,18 @@
+I1125 00:17:34.544120     180 cli.go:282] **************** gVisor ****************
+I1125 00:17:34.544170     180 cli.go:283] Version release-20261123.0, go1.27.3, amd64, 4 CPUs, linux, PID 180, PPID 111, UID 0, GID 0
+I1125 00:17:34.544187     180 cli.go:285] Args: [/gvisor/runsc --root=/tmp/runsc-state --network=host --ignore-cgroups --overlay2=none --debug-log=/output/runsc/ start case5-nginx]
+I1125 00:17:34.544261     180 config.go:697] Platform: systrap
+I1125 00:17:34.544272     180 config.go:698] RootDir: /tmp/runsc-state
+I1125 00:17:34.544276     180 config.go:699] FileAccess: exclusive / Directfs: true / Overlay: none
+I1125 00:17:34.544284     180 config.go:700] Network: host
+I1125 00:17:34.544290     180 config.go:701] UseCPUNums: false
+W1125 00:17:34.544294     180 config.go:706] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+I1125 00:17:34.544301     180 cli.go:294] **************** gVisor ****************
+I1125 00:17:34.544566     180 hostsettings.go:326] Host setting "/proc/sys/user/max_user_namespaces" is optimal
+I1125 00:17:34.544712     180 hostsettings.go:326] Host setting "/proc/sys/kernel/unprivileged_userns_clone" is optimal
+I1125 00:17:34.544996     180 hostsettings.go:326] Host setting "/proc/sys/kernel/unprivileged_userns_apparmor_policy" is optimal
+W1125 00:17:34.545054     180 hostsettings.go:39] Checking host settings: error: failed to check /sys/kernel/mm/transparent_hugepage/shmem_enabled: cannot read "/sys/kernel/mm/transparent_hugepage/shmem_enabled": open /sys/kernel/mm/transparent_hugepage/shmem_enabled: no such file or directory
+W1125 00:17:34.545066     180 hostsettings.go:39] Checking host settings: error: failed to check /sys/kernel/mm/transparent_hugepage/defrag: cannot read "/sys/kernel/mm/transparent_hugepage/defrag": open /sys/kernel/mm/transparent_hugepage/defrag: no such file or directory
+W1125 00:17:34.545070     180 hostsettings.go:46] Host setting "/proc/sys/vm/max_map_count" (currently: "65530") is not optimal (increasing max_map_count decreases the likelihood of host VMA exhaustion); it is recommended to change it to "4194304"
+I1125 00:17:34.545156     180 network.go:64] Setting up network
+I1125 00:17:36.978268     180 cli.go:323] Exiting with status: 0

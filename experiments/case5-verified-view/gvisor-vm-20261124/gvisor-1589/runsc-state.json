@@ -1,0 +1,7 @@
+{
+  "ociVersion": "1.2.1",
+  "id": "case5-nginx",
+  "status": "running",
+  "pid": 269,
+  "bundle": "/gvisor/bundle"
+}

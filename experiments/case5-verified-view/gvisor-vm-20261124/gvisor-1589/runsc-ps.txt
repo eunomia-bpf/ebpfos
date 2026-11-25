@@ -1,0 +1,5 @@
+UID       PID       PPID      PGID      C         TTY       STIME     TIME      CMD
+0         1         0         1         78        ?         00:21     200ms     nginx
+0         2         1         1         23        ?         00:21     20ms      nginx
+0         3         1         1         83        ?         00:21     0s        nginx
+0         4         1         1         0         ?         00:21     0s        nginx

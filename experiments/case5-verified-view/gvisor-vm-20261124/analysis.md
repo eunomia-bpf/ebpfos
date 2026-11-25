@@ -41,7 +41,10 @@ Container throughput/p99, the trusted service relative to Native, memory.
   archive CHECKSUMS; vmlinuz 17,478,144 B as in item 22's slot record.
   Passed as `boot_image`; the Native slot is untouched. Item 22's extracted
   `overlay.ko` (`modules-1390`) is insmodded (rc 0) before the hook. Same
-  rootfs, hook, clients and disk.
+  rootfs, hook, clients and disk. After the runs the package and vmlinuz
+  were removed again (one kernel per Workspace); `stock-sha256.txt` and
+  `stock-CHECKSUMS.txt` hold the hashes, and `gvisor_vm.py --arm vm-stock`
+  needs them re-fetched to the default path before another run.
 - Host: will, 16 CPUs, concurrent with other lanes' guests and the AOT
   census. These guests' vCPUs are pinned to host CPUs 0-3 (`pinning.json`).
   Host load and the summed vCPU run-queue wait in each window are in
@@ -65,24 +68,33 @@ Container throughput/p99, the trusted service relative to Native, memory.
 | gvisor | 1581 | 109.98 | 1,570.00 | 55 | 2,484.21 | 1,040.00 | 52.43 | 2,001.3 | 0.044 |
 | native-control | 1584 | 866.86 | 1,360.00 | 18 | 1,199.48 | 1,410.00 | 52.89 | 2,047.1 | 0.723 |
 | vm-stock | 1585 | 1,742.95 | 137.26 | 0 | 1,768.87 | 141.87 | 318.93 | 347.9 | 0.985 |
-| gvisor | 1586 | no-metrics | | | | | | | |
+| gvisor | 1586 | 74.65 | 1,840.00 | 56 | 1,434.43 | 1,100.00 | 50.03 | 2,127.3 | 0.052 |
+| native-control | 1587 | 591.73 | 1,640.00 | 80 | 460.24 | 1,660.00 | 25.60 | 6,403.0 | 1.286 |
+| vm-stock | 1588 | 3,056.74 | 88.68 | 0 | 3,332.91 | 87.75 | 715.83 | 159.6 | 0.917 |
+| gvisor | 1589 | 76.19 | 1,870.00 | 51 | 1,299.59 | 1,440.00 | 43.59 | 2,959.7 | 0.059 |
+| native-control | 1590 | 376.95 | 1,570.00 | 75 | 365.31 | 1,670.00 | 38.09 | 4,595.4 | 1.032 |
 
-Relative to the mean of this runner's Native control runs 1548, 1562, 1577, 1584 (same runner, same hours; each arm a single contended window):
+Relative to the mean of this runner's Native control runs 1548, 1562, 1577, 1584, 1587, 1590 (same runner, same hours; each arm a single contended window):
 
 | Arm | Job | Container req/s | Container p99 | Trusted peer req/s | Trusted peer p99 | PostgreSQL tps | PostgreSQL p99 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| gvisor | 1540 | 0.145 | 1.289 | 3.294 | 0.730 | 1.467 | 0.345 |
-| vm-stock | 1545 | 4.266 | 0.072 | 4.130 | 0.067 | 18.905 | 0.034 |
-| native-control | 1548 | 1.281 | 0.800 | 1.036 | 0.941 | 1.314 | 0.416 |
-| gvisor | 1560 | 0.134 | 1.328 | 2.214 | 0.853 | 1.587 | 0.400 |
-| native-control | 1562 | 0.582 | 1.250 | 0.653 | 1.228 | 0.606 | 1.153 |
-| vm-stock | 1565 | 3.311 | 0.100 | 2.495 | 0.090 | 10.179 | 0.063 |
-| gvisor | 1570 | 0.102 | 1.336 | 1.754 | 0.794 | 1.014 | 0.532 |
-| native-control | 1577 | 0.844 | 0.893 | 0.762 | 0.794 | 0.489 | 2.041 |
-| vm-stock | 1579 | 3.342 | 0.096 | 3.152 | 0.096 | 12.728 | 0.054 |
-| gvisor | 1581 | 0.164 | 1.219 | 3.208 | 0.765 | 1.578 | 0.381 |
-| native-control | 1584 | 1.292 | 1.056 | 1.549 | 1.037 | 1.592 | 0.390 |
-| vm-stock | 1585 | 2.598 | 0.107 | 2.284 | 0.104 | 9.597 | 0.066 |
+| gvisor | 1540 | 0.160 | 1.191 | 3.902 | 0.679 | 1.488 | 0.340 |
+| vm-stock | 1545 | 4.701 | 0.067 | 4.891 | 0.062 | 19.172 | 0.033 |
+| native-control | 1548 | 1.412 | 0.739 | 1.227 | 0.876 | 1.333 | 0.409 |
+| gvisor | 1560 | 0.147 | 1.227 | 2.622 | 0.794 | 1.609 | 0.394 |
+| native-control | 1562 | 0.642 | 1.156 | 0.774 | 1.143 | 0.614 | 1.136 |
+| vm-stock | 1565 | 3.649 | 0.092 | 2.955 | 0.084 | 10.323 | 0.062 |
+| gvisor | 1570 | 0.113 | 1.234 | 2.077 | 0.739 | 1.028 | 0.524 |
+| native-control | 1577 | 0.930 | 0.825 | 0.902 | 0.739 | 0.496 | 2.010 |
+| vm-stock | 1579 | 3.683 | 0.089 | 3.733 | 0.090 | 12.908 | 0.053 |
+| gvisor | 1581 | 0.181 | 1.127 | 3.799 | 0.712 | 1.600 | 0.375 |
+| native-control | 1584 | 1.424 | 0.976 | 1.835 | 0.965 | 1.614 | 0.384 |
+| vm-stock | 1585 | 2.864 | 0.099 | 2.705 | 0.097 | 9.732 | 0.065 |
+| gvisor | 1586 | 0.123 | 1.321 | 2.194 | 0.753 | 1.527 | 0.399 |
+| native-control | 1587 | 0.972 | 1.177 | 0.704 | 1.136 | 0.781 | 1.200 |
+| vm-stock | 1588 | 5.022 | 0.064 | 5.097 | 0.060 | 21.845 | 0.030 |
+| gvisor | 1589 | 0.125 | 1.342 | 1.988 | 0.985 | 1.330 | 0.555 |
+| native-control | 1590 | 0.619 | 1.127 | 0.559 | 1.143 | 1.162 | 0.861 |
 
 ## Correctness in every completed arm
 
@@ -112,22 +124,22 @@ gVisor `runsc ps` shows nginx as sandbox pid 1 plus 4 workers, and
 
 - The stable comparison is inside one window: the container nginx and the
   trusted peer nginx use the same binary, configuration and client.
-  Container/peer request-rate ratio per run: gVisor 0.038 (1540), 0.052 (1560), 0.051 (1570), 0.044 (1581); stock
-  VM 0.895 (1545), 1.150 (1565), 0.918 (1579), 0.985 (1585); Native control 1.071 (1548), 0.772 (1562), 0.960 (1577), 0.723 (1584) (USECASE's
+  Container/peer request-rate ratio per run: gVisor 0.038 (1540), 0.052 (1560), 0.051 (1570), 0.044 (1581), 0.052 (1586), 0.059 (1589); stock
+  VM 0.895 (1545), 1.150 (1565), 0.918 (1579), 0.985 (1585), 0.917 (1588); Native control 1.071 (1548), 0.772 (1562), 0.960 (1577), 0.723 (1584), 1.286 (1587), 1.032 (1590) (USECASE's
   1463: 0.916). gVisor runs also show nginx timeouts in every window.
 - Normalised by the Native control's mean ratio, the gVisor container keeps
   5 % of Native's container throughput; its p99 is
-  1,570-1,720 ms with 19-55 timeouts per
-  window (Native control 1,030-1,610 ms,
-  0-78).
+  1,570-1,870 ms with 19-56 timeouts per
+  window (Native control 1,030-1,640 ms,
+  0-80).
 - Trusted service beside the gVisor container, against the Native control
-  mean over interleaved rounds: peer nginx 1.75-3.29x requests/s
-  and 0.73-0.85x p99, PostgreSQL 1.01-1.59x tps and
-  0.35-0.53x p99. The trusted service is not slowed; the
+  mean over interleaved rounds: peer nginx 1.99-3.90x requests/s
+  and 0.68-0.99x p99, PostgreSQL 1.03-1.61x tps and
+  0.34-0.55x p99. The trusted service is not slowed; the
   sandboxed container serves far fewer requests, consistent with the peer
   getting more of the shared guest CPUs.
-- Stock VM: container 2.60-4.27x, trusted peer
-  2.28-4.13x, PostgreSQL 9.60-18.91x of the Native
+- Stock VM: container 2.86-5.02x, trusted peer
+  2.71-5.10x, PostgreSQL 9.73-21.84x of the Native
   control, in every interleaved round. That is the kernel, not an isolation
   cost: the stock config has HYPERVISOR_GUEST, PARAVIRT, KVM_GUEST,
   PARAVIRT_SPINLOCKS and PARAVIRT_CLOCK, the Native config none of them;
@@ -149,8 +161,8 @@ gVisor `runsc ps` shows nginx as sandbox pid 1 plus 4 workers, and
 
 ## Remaining
 
-- Repeats started one at a time by driver.sh/driver2.sh (gVisor, Native control, stock VM in turn, last start 00:36 UTC); driver.log lists every job; a job listed there without a row in results.csv had not finished at this commit.
-- Every window ran beside other lanes' guests and the AOT census on will; a quiet-lock cohort would give absolute ratios without that contention.
+- All 17 jobs listed in driver.log ended Success. driver2.sh was stopped at 00:23 UTC because /workspaces fell to 23 GB free (others' data; this lane holds about 300 MB), so round 06 has gVisor and Native control only.
+- Every window ran beside other lanes' guests and the AOT census on will (stock guests report 69-80 % steal); a quiet-lock cohort would give absolute numbers without that contention.
 - gVisor netstack (`--network=sandbox`, needs `ip`/`iptables` in the guest) and the KVM platform were not run.
 - Two-guest VM deployment (container VM beside a trusted-service VM).
 - Same-host comparison with the verified-view inside arm: USECASE's will

@@ -1,0 +1,15 @@
+{
+  "arm": "native-control",
+  "run": "20261125-will-case5-native-control-05",
+  "image": "native",
+  "boot_image": null,
+  "memory_mib": 2048,
+  "extra_qemu_args": [
+    "-drive",
+    "if=virtio,format=raw,snapshot=on,file=/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw"
+  ],
+  "hook": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-case5-native-control-05/container.sh",
+  "files": {
+    "case5-view.py": "/workspaces/repository/experiments/case5-verified-view/view.py"
+  }
+}

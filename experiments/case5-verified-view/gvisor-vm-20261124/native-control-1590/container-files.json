@@ -1,0 +1,1 @@
+{"before": "case5-lower-original\n", "expected": "VIEW! retained lower bytes\n", "actual": "VIEW! retained lower bytes\n", "bytes_equal": true, "mode": 384, "access": true, "namespaces": {"mnt": "mnt:[4026532130]", "uts": "uts:[4026532131]", "ipc": "ipc:[4026532132]"}}

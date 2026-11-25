@@ -1,3 +1,3 @@
-Repeats started one at a time by driver.sh/driver2.sh (gVisor, Native control, stock VM in turn, last start 00:36 UTC); driver.log lists every job; a job listed there without a row in results.csv had not finished at this commit.
-- Every window ran beside other lanes' guests and the AOT census on will; a quiet-lock cohort would give absolute ratios without that contention.
+All 17 jobs listed in driver.log ended Success. driver2.sh was stopped at 00:23 UTC because /workspaces fell to 23 GB free (others' data; this lane holds about 300 MB), so round 06 has gVisor and Native control only.
+- Every window ran beside other lanes' guests and the AOT census on will (stock guests report 69-80 % steal); a quiet-lock cohort would give absolute numbers without that contention.
 - gVisor netstack (`--network=sandbox`, needs `ip`/`iptables` in the guest) and the KVM platform were not run.
