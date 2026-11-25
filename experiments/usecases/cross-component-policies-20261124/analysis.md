@@ -1196,3 +1196,18 @@ So the process that sets the lease (and its `preexec_fn` children) is inside
 `case4-build`, which is the scope the loaded version applies to. Neither arm
 needed a change for this; it was already right, and it is now recorded rather
 than assumed.
+
+### Pre-flight state of the W2 arm (what is checked before it runs)
+
+| Item | State |
+|---|---|
+| package | `raw/w2-package-20261125/package`, 31 entries over 31 single-function objects, 73 frame lines total |
+| tier field | all 31 `auto`; the arm passes `--load-verified-tiers`, so the loader keeps each entry's real verdict and the manifest records the verified/trusted split |
+| scope | build controller and its children inside `case4-build`, the cgroup the loader publishes into |
+| lease | set on the build controller, one minute earlier in each child; verdict recorded, not enforced |
+| site check | `w2-sites-config.json` covers all 31 functions (62 requests) |
+| layout | `task_struct` 163 shared / 0 moved; `sk_buff` 12 / 0; `bio` 16 / 0; `request` fields appended |
+
+Nothing in this list is assumed from source text: each row was read out of an
+artifact (the package's own `image.tsv`, the lowered IR, the packaged
+objects, or the harness's own script text).
