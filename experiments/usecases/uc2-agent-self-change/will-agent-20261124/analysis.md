@@ -687,3 +687,15 @@ VERIFIED1/trusted0 was published/restored1/1, all service client/worker
 statuses, sampled byte phases and pg_amcheck passed. Debugger timings and
 service p99 are diagnostic, not a gain comparison. First kept gain remains
 unobserved; item19 OPEN47 is unchanged and report-only.
+
+Shared publication encountered another real incoming-untracked collision:
+identical contents with an executable-bit difference. The existing Git
+integrator now keeps the incoming index mode and local working mode as
+separate layers. Control1609 retained a first failed repair: reconstructing
+the private index lost cached stat state and Git refused the foreign draft.
+The correction preserves the exact private index while resolving the mode
+tree. Existing real-Git control1610 passed0, including both mode directions,
+distinct-content refusal and foreign staged/working layers. The actual
+shared integration9eeed1b957 preserved the other worker's content, mode,
+inode and mtime exactly; all USECASE commits then pushed successfully.
+No compiler/kernel/image inputs or foreign drafts were changed.

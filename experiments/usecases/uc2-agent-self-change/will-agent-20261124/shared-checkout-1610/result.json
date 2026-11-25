@@ -1,0 +1,16 @@
+{
+  "question": "Preserve identical incoming file content and distinct local executable bit during dirty shared-checkout integration.",
+  "failure_job": 1609,
+  "failure": "First mode-conflict repair lost private-index cached stat data; Git then refused the separately dirty foreign layer.",
+  "correction": "Preserve exact private working-index bytes while constructing the resolved mode tree.",
+  "control_job": 1610,
+  "control_returncode": 0,
+  "existing_test": "test_gitlink_updates_the_index_and_preserves_foreign_stage",
+  "cases": "identical additions both mode directions, distinct-content add/add refusal, staged/working layers and unrelated untracked inputs",
+  "actual_integration": {
+    "commit": "9eeed1b95766c0359ac9891ba632af1589f14927",
+    "foreign_file": "experiments/usecases/mballoc-policy-20261124/ext4_mb_normalize_request-r4.c",
+    "content_mode_inode_mtime_preserved": true
+  },
+  "scope": "host real-Git control; no compiler, kernel/image build, KVM or new test method"
+}
