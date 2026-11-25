@@ -168,6 +168,13 @@
       }
     ],
     "retained_old_jobs": "1582/1583 stay Queued on their failed 1575/1576 dependencies and are not reused; this chain replaces them. 1619/1620/1625 keep their raw.",
-    "state": "queued behind the item 26 quiet window (1629); all four wait, none started"
+    "state": "queued behind the item 26 quiet window (1629); all four wait, none started",
+    "starter": {
+      "why": "1636 is in the paused heavy group and 1637/1639/1640 in the paused kvm group, so a dependency alone never starts them; the item 26 chain starts each job explicitly the same way (coordinator item26-chain.sh).",
+      "script": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.sh",
+      "log": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.log",
+      "sequence": "1629 done -> start 1636 -> its done -> start 1637 -> 1639 -> 1640",
+      "state": "waiting on 1629"
+    }
   }
 }
