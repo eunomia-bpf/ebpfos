@@ -484,3 +484,32 @@ BPF lowering accepted these requested roots. source-results/W2-1606 retains
 normalized inputs, projection, per-unit diagnostics and the actual queue
 receipt. Native/image CC/LD/AR0/0/0; one component frontend is separate.
 This run installed no layout and executed no live deadline policy.
+
+## Receive, wakeup and dispatch boundaries (W2), source layer
+
+`request-receive-wakeup.patch` adds the boundaries the block layer alone
+cannot reach. A socket gains an explicit request lease the application sets;
+`tcp_data_queue` attaches it to bytes entering the receive queue and
+`tcp_try_coalesce` carries the absorbed segment's lease onto the segment that
+now owns those bytes, so queue ownership follows the bytes. `tcp_recvmsg_locked`
+reads the lease of the segment it copies from and makes it the reading task's
+lease, so block and page-cache work started from that read inherits the request
+identity. `try_to_wake_up` gives the woken task the waker's lease when the
+woken task has none; `pick_next_task_fair` does the same on a runqueue
+handoff. `__tcp_transmit_skb` attaches the socket's current lease to the
+transmitted segment, so a clone, retransmission or TSO split keeps it. All of
+these move one value pair; no scheduler key, ordering decision, socket
+option, merge decision or byte length changes, and an absent lease leaves
+every path as it was.
+
+The layer is a delta on `request-deadline-block.patch`, which declares the
+task, skb and request fields; `prepare.py` applies both patches in order.
+Lowering through the existing producer gave 5 lowered translation units and
+one partially emitted: `net/core/sock.c` produced no entry for
+`sk_init_common`, a `static` helper the frontend does not emit on its own. The
+observable change in that unit is the two-field clear, which
+`sock_init_data_uid` performs through its call; the omission is recorded, not
+worked around. Net/image CC, LD and AR were 0. No layout was installed, no
+policy was published and no guest ran, so nothing here is a W2 deadline
+measurement.
+

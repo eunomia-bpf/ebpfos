@@ -19,7 +19,7 @@ HERE=Path(__file__).resolve().parent
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
-    parser.add_argument('--policy',choices=('W2','W3'),required=True)
+    parser.add_argument('--policy',choices=('W2','W3','W2receive'),required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--project-only',action='store_true',
@@ -30,7 +30,8 @@ def main():
     spec=json.loads((HERE/'sources.json').read_text())[args.policy]
     units={name:spec['units'][name] for name in args.unit} if args.unit else spec['units']
     files=[*spec['headers'],*spec.get('projection_only',{}),*spec['units']]
-    record=dict(policy=args.policy,patch=str(HERE/spec['patch']),files=files,
+    patches=[HERE/name for name in spec.get('patches')or[spec['patch']]]
+    record=dict(policy=args.policy,patch=[str(path)for path in patches],files=files,
         units=units,lower_only=True,layout_install=False,publication=False,
         image_build=False,guest=False,projection_only=spec.get('projection_only',{}),
         project_only=args.project_only)
@@ -47,8 +48,11 @@ def main():
     git_environment=dict(os.environ,GIT_INDEX_FILE=str((normalization/'index').resolve()))
     command=['git','-C',str(ROOT/'kernel')]
     subprocess.run([*command,'read-tree','HEAD'],env=git_environment,check=True)
-    subprocess.run([*command,'apply','--cached','--whitespace=nowarn',str(HERE/spec['patch'])],
-        env=git_environment,check=True)
+    # Later policy layers build on earlier ones, e.g. the receive/wakeup
+    # boundaries use the value fields the block layer declares.
+    for patch in patches:
+        subprocess.run([*command,'apply','--cached','--whitespace=nowarn',str(patch)],
+            env=git_environment,check=True)
     normalized=args.out/'normalized.patch'
     normalized.write_bytes(subprocess.check_output([*command,'diff','--cached','--binary','--no-ext-diff'],
         env=git_environment))

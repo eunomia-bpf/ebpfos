@@ -118,5 +118,80 @@
         "kmem_cache_return_sheaf"
       ]
     }
+  },
+  "W2receive": {
+    "headers": [
+      "include/net/sock.h",
+      "include/linux/skbuff.h",
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h"
+    ],
+    "units": {
+      "net/ipv4/tcp_input.c": [
+        "tcp_try_coalesce",
+        "tcp_data_queue"
+      ],
+      "net/ipv4/tcp.c": [
+        "tcp_recvmsg_locked"
+      ],
+      "net/ipv4/tcp_output.c": [
+        "__tcp_transmit_skb"
+      ],
+      "net/core/sock.c": [
+        "sk_init_common"
+      ],
+      "kernel/sched/core.c": [
+        "try_to_wake_up"
+      ],
+      "kernel/sched/fair.c": [
+        "pick_next_task_fair"
+      ]
+    },
+    "requires": {
+      "note": "applies on top of request-deadline-block.patch: it uses the task, skb and request value fields that patch adds"
+    },
+    "patches": [
+      "request-deadline-block.patch",
+      "request-receive-wakeup.patch"
+    ],
+    "projection_only": {
+      "block/bio.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-mq.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-merge.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-flush.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-mq-sched.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-core.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "kernel/fork.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "net/core/skbuff.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "fs/fs-writeback.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      }
+    }
   }
 }
