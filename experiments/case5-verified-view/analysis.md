@@ -265,3 +265,38 @@ The inside arm also ran the mm test programs and the overlay/copy-up/mmap work
 inside the same window, which the control did not. A matched 4,096 MiB outside
 arm (1659) and a matched inside arm with all 13 programs (1658) are queued; the
 deciding numbers come from those, not from this table.
+
+## The three matched 4,096 MiB arms died at QEMU startup (USECASE, 2026-11-25)
+
+Jobs 1664 (`native-out`), 1665 (`aot-out`), 1666 (`aot-census-view`), all queued
+at `--guest-memory-mib 4096`, all returned rc 1 with
+`ConnectionRefusedError: [Errno 111] Connection refused` and wrote no
+`run-output.tar.gz`. The console names the cause:
+
+```
+qemu-system-x86_64: -drive if=virtio,format=raw,snapshot=on,
+file=/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw:
+Could not open '.../inputs/workloads/e4/disk.raw': No such file or directory
+```
+
+`inputs/workloads/e4/` no longer exists; the only surviving e4 service-data
+disk is
+`raw/will-run-preparation-20261124/service-data/e4/disk.raw`, which is what the
+completed `aot-view-02` arm booted from:
+
+| arm | disk passed to QEMU | result |
+|---|---|---|
+| `20261125-will-case5-mm-aot-view-02` (4096) | `raw/will-run-preparation-20261124/service-data/e4/disk.raw` | completed |
+| `20261125-will-case5-mm-native-out-r2` (2048) | `inputs/workloads/e4/disk.raw` | completed, **file since removed** |
+| `case5-1626-native-out` (4096, job 1664) | `inputs/workloads/e4/disk.raw` | **no run output** |
+| `case5-1626-aot-out` (4096, job 1665) | same | **no run output** |
+| `case5-1626-aot-census-view` (4096, job 1666) | same | **no run output** |
+
+`experiments/case5-verified-view/view.py` defaulted to that removed path, so
+every arm queued through it after the file was removed was dead on arrival. The
+default now resolves the prepared disk and raises if none is found, so a missing
+disk names itself instead of costing three boots.
+
+Named bug, so the operator's rule allows the re-run. The matched three-arm set
+has to be re-queued; all previous inside/outside numbers stand only as the
+8-program, unmatched-memory observations already recorded above.
