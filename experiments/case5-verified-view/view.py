@@ -304,6 +304,7 @@ echo $? > /output/container-files.rc
     path=output/'container.sh';path.write_text(hook);subprocess.run(['sh','-n',path],check=True)
     mapping=output/'container-files.json';mapping.write_text(json.dumps({k:str(v) for k,v in files.items()},indent=2)+'\n')
     argv=['--tree',str(args.tree),'--image',image,'--run',run,'--peer-services',
+        '--guest-memory-mib',str(args.guest_memory_mib),
         '--service-data-disk',str(args.service_data_disk or args.tree/'inputs/workloads/e4/disk.raw'),
         '--container-hook',str(path),'--workload-files',str(mapping)]
     if args.arm=='aot-census-view':argv+=['--switch-package',str(args.view_package or args.tree/'raw/case5-view-20261123/prepared/plan-000'),
@@ -330,6 +331,9 @@ def main():
     parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')
     parser.add_argument('--arm',choices=('native-out','aot-out','aot-census-view'))
+    parser.add_argument('--guest-memory-mib',type=int,default=2048,
+        help='guest memory for this arm; the 2 GiB plan value is the default')
+
     parser.add_argument('--run')
     args=parser.parse_args()
     if args.guest_file_operations:raise SystemExit(file_operations())
