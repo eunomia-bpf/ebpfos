@@ -15,8 +15,8 @@
     "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124"
   ],
   "dry_run": "passed",
-  "status": "1554 running queue task; observed waiting in existing memory_workers reserve before fresh frontend",
-  "limits": "Existing producer reserve unchanged. Frontend logs/results still belong to1546 until this retry actually runs. No lowering/normal admission/layout install/guest result from1554 yet.",
+  "status": "completed rc0 after memory recovery; both selected TUs lowered",
+  "limits": "pskb_copy not emitted independently; selected allocation/build/clone/copy/header-copy and TCP send roots compiled. Source lowering only: no normal admission, side-layout install, origin setter, per-byte ownership or runtime policy. Earlier1546 failure remains retained.",
   "job": 1554,
   "trial": "1795564314817513585",
   "diagnostic": {
@@ -42,5 +42,6 @@
     "available_gib": 10,
     "reserve_mib": 12288,
     "observed_utc": "2026-11-24 23:53 UTC"
-  }
+  },
+  "returncode": 0
 }

@@ -146,3 +146,14 @@ W2,1546,1795563773383554788,net/core/skbuff.c,pskb_copy,extraction_error,C front
 W2,1546,1795563773383554788,net/core/skbuff.c,skb_morph,extraction_error,C frontend succeeded; units: invalid source function declaration type,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1546,1795563773383554788,net/core/skbuff.c,__copy_skb_header,extraction_error,C frontend succeeded; units: invalid source function declaration type,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1546,1795563773383554788,net/ipv4/tcp.c,tcp_sendmsg_locked,extraction_error,C frontend succeeded; units: invalid source function declaration type,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,__alloc_skb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,__build_skb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,build_skb_around,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,slab_build_skb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,napi_skb_cache_get_bulk,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,skb_clone,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,skb_copy,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,pskb_copy,not_emitted,not emitted independently; containing copy roots compiled,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,skb_morph,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/core/skbuff.c,__copy_skb_header,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1554,1795564314817513585,net/ipv4/tcp.c,tcp_sendmsg_locked,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124

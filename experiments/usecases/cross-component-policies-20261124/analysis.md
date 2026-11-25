@@ -403,3 +403,15 @@ prove an existing worker executes this component scope. Source only, no
 publication. This tracked input is prepared without changing1554's already
 projected network inputs; do not run another projection in its shared output
 while that job remains pending.
+
+Network retry1554/trial1795564314817513585 completed0 at23:58:46 after
+memory recovered. Both TUs lowered with the corrected existing host units:
+net/core/skbuff.c emitted allocation/build/NAPI-clear/clone/copy/morph and
+__copy_skb_header roots; pskb_copy did not emit independently. net/ipv4/tcp.c
+emitted tcp_sendmsg_locked. This resolves the observed1546 extraction error
+for the same requested network source input; the old failure is retained.
+No checker or verifier grant, installed skb/task side layout, application
+lease setter, byte-range ownership or live deadline policy follows from
+Source lowering. Exact normalized inputs, per-unit logs and queue receipts
+are retained in source-results/W2-1554. Native/image CC/LD/AR remain0/0/0;
+the two component C frontends are separate work, not a kernel/image build.
