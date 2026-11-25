@@ -210,6 +210,14 @@
 \newcommand{\QuietCompileAotSeconds}{6.97}
 \newcommand{\QuietCompileWaitMinMs}{23}
 \newcommand{\QuietCompileWaitMaxMs}{235}
+% Second Redis cohort (job 1646): the same command with no contaminated cycle.
+% Native and AoT reproduce across the two cohorts; the stock arm does not.
+\newcommand{\QuietRedisRerunCycles}{10}
+\newcommand{\QuietStockShiftSet}{5.2}
+\newcommand{\QuietStockShiftGet}{3.7}
+\newcommand{\QuietNativeSpreadMax}{0.8}
+\newcommand{\QuietAotVsNativeAgreementSet}{1.6}
+\newcommand{\QuietAotVsNativeAgreementGet}{0.8}
 \newcommand{\RealBuildCostMin}{0.918}
 \newcommand{\RealBuildCostMax}{1.147}
 \newcommand{\RealBuildNativeSeconds}{4.264}
