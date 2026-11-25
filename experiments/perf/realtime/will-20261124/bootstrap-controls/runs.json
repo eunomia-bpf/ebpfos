@@ -1,0 +1,52 @@
+[
+  {
+    "image": "native",
+    "command": [
+      "taskset",
+      "-c",
+      "0-3",
+      "python3",
+      "-m",
+      "tools.kvm_guest",
+      "--config",
+      "experiments/perf/realtime/will-20261124/bootstrap-controls/minimal-boot.json",
+      "--image",
+      "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "--work",
+      "/var/tmp/verify-minimal-boot-native-20261125",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/realtime/20261125-minimal-boot-native",
+      "--memory-mib",
+      "4096"
+    ],
+    "submission": {
+      "job": "1594",
+      "receipt": "/workspaces/store/queue/job-1594/trials/1795566734181159558/receipt.json"
+    }
+  },
+  {
+    "image": "aot",
+    "command": [
+      "taskset",
+      "-c",
+      "0-3",
+      "python3",
+      "-m",
+      "tools.kvm_guest",
+      "--config",
+      "experiments/perf/realtime/will-20261124/bootstrap-controls/minimal-boot.json",
+      "--image",
+      "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "--work",
+      "/var/tmp/verify-minimal-boot-aot-20261125",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/realtime/20261125-minimal-boot-aot",
+      "--memory-mib",
+      "4096"
+    ],
+    "submission": {
+      "job": "1595",
+      "receipt": "/workspaces/store/queue/job-1595/trials/1795566735045700384/receipt.json"
+    }
+  }
+]
