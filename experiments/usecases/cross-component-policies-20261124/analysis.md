@@ -444,3 +444,23 @@ cgroup-writeback entry not emitted in1569 is kept separate from helper
 inlining/non-emission; no configuration is added to supply it. The queued
 and direct writeback roots actually emitted remain the scope of the Source
 result.
+
+Read-only layout readiness review distinguishes the existing strategies.
+The generic side-fields pass iterates matching initialized mutable static
+globals; it does not supply dynamic task/bio/request/skb/work storage merely
+because those C structs have new scalar members. A possible init_task static
+case would not establish storage for other tasks. The cached object-fields
+route expects the original owner's slot, initializer, lifetime, exclusion
+and complete users. Its supplied object_side adapter needs the unavailable
+klp_shadow API. The owned-epoch route also expects actual complete original
+populations and alias/ownership adapters. No layout pass was run here, so
+this is source-scope analysis, not a compiler refusal or runtime verdict.
+
+layout-readiness.csv records the five object classes and their distinct
+logical/physical lifetime inputs. In particular, an executing writeback work
+item has already left work_list: enumerating that list under work_lock alone
+would miss the worker-local pointer. Stack fallback work and embedded/stack
+bios also have caller storage lifetimes. These observations keep the new
+Source successes separate from installed dynamic layouts. They neither add
+a publication gate nor prove every alternative unavailable. No extra registry,
+runtime check, layout-tool build or guest was introduced by this review.

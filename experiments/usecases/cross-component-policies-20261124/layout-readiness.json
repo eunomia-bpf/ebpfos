@@ -1,0 +1,31 @@
+{
+  "question": "Can existing layout code alone turn the prepared W2 dynamic-object fields into installed storage?",
+  "method": "Read existing source only; no pass/build/guest or compatibility verdict was run",
+  "routes": [
+    {
+      "name": "side-fields",
+      "source": "tools/componentizer/migrate/side_fields.cpp:32-39",
+      "observed_scope": "matching mutable static struct globals with initializers; added constant scalar fields",
+      "limit": "task/bio/request/skb/work dynamic instances are not supplied by those static globals"
+    },
+    {
+      "name": "object-fields",
+      "source": "runtime/link/component_version.py:prepare_object_fields",
+      "observed_scope": "owner-provided cached slot plus initializer/defaults and original lifetime/exclusion/users",
+      "limit": "Native owner protocol is caller input, not inferred by the field rewrite"
+    },
+    {
+      "name": "object_side adapter",
+      "source": "runtime/link/object_side.h",
+      "observed_scope": "existing klp_shadow first-use/free API, complete owner exclusion and alias drain",
+      "limit": "CONFIG_LIVEPATCH and klp_shadow functions unavailable in this restored image"
+    },
+    {
+      "name": "owned epoch",
+      "source": "runtime/link/layout_update.py:prepare",
+      "observed_scope": "supplied source users and complete disjoint original population/ownership adapters",
+      "limit": "current Source inputs do not yet provide those dynamic populations/aliases"
+    }
+  ],
+  "conclusion": "Source lowering is complete for selected roots, but the dynamic storage/lifetime plan is still absent. Building layout tools alone does not supply that plan. Other strategies are not disproved; no new state implementation or runtime check was added."
+}
