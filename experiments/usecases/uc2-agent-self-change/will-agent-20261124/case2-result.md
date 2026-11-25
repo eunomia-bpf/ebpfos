@@ -14,16 +14,41 @@ kept or withdrew each by the measurement.
 | refused | 10 | 7 by the ordinary verifier with the site check agreeing, 3 that passed the verifier but were refused by the item 19 site report |
 | executed | 3 | atime-filter-order-r3, stat-output-merge-r3, clockevents-compact-fallback-r3 |
 | kept | 0 | — |
-| awaiting its arm | 1 | w2-request-lease: published package built, item 19 queued as job 1655, timed arm as job 1654 |
+| awaiting its arm | 1 | w2-request-lease: item 19 ran as job 1653 (31 functions x original and w2, one guest); timed arm as job 1654 |
 
 The 13 single-function versions above are the earlier loop. The 14th,
 `w2-request-lease`, is the multi-component one this item asks for: 31 packaged
 entries carrying one request's identity from the socket receive path through
 wake, scheduling, page cache, block submission and back out through transmit,
-with `sched_rq_cmp` ordering the block queue by it. Its arm had not run when
-this table was written, so its row in `versions.csv` says
-`queued_arm_1654` and its `first_kept_gain_seconds` is empty — an empty cell
-here means "not measured", never "no gain".
+with `sched_rq_cmp` ordering the block queue by it.
+
+Its site check has now run (job 1653, all 62 requests returned, paired through
+`inputs/plan-000/origins.json` rather than by order): **11 of the 31 candidates
+verify, 19 are rejected, and 1 does not load at all.** Six of the 19 lose a
+verdict their original function had, so as packaged this is not a set that can
+be published whole:
+
+| Function | original | w2 |
+|---|---|---|
+| try_to_wake_up | verified | rejected |
+| pick_next_task_fair | verified | rejected |
+| sk_alloc | verified | rejected |
+| blk_mq_sched_dispatch_requests | verified | rejected |
+| attempt_merge | verified | rejected |
+| bio_attempt_back_merge | verified | rejected |
+
+Ten functions verify on both sides and five reject on both. `bio_reuse` looks
+like a gain but is not one: its original arm failed to load (`load_error -28`,
+ENOSPC) and the record's `incomplete` label is only the default when no status
+field is written. `__tcp_transmit_skb`'s w2 object cannot load because
+`batch_units.cpp:239` names a cloned literal after `getSourceFileName()`, which
+for a projection unit is the transient staging path
+`.../raw/cross-policy-W2receive-1626k/projection/new/net/ipv4/tcp_output.c`.
+
+The timed arm (job 1654) is measuring the 11 admitted entries; its row in
+`versions.csv` still reads `pending` and its `first_kept_gain_seconds` is
+empty, which means "not measured", never "no gain". The full per-function table
+is in `experiments/usecases/cross-component-policies-20261124/analysis.md`.
 
 `proposals-report.md` lists every version with both verdicts and its jobs.
 
