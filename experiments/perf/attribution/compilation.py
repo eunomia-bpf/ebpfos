@@ -45,15 +45,22 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
                    '--no-coverage','--jobs=4']]
     if force:
         commands=[command[:1]+['--always-make']+command[1:]if command[0]=='/usr/bin/make'else command for command in commands]
+    lease_result=None
     if lease:
         # The request lease is set on this process, the task whose calls carry
         # the policy: PR_SET_APPLICATION_REQUEST (82), arg2 deadline in ns,
         # arg3 the application's own identity, arg4/arg5 zero.
+        #
+        # The verdict is recorded, not enforced: before the version that
+        # handles command 82 is published the kernel answers -EINVAL, which is
+        # the control arm's correct answer, not a failure of the build.
         import ctypes
         libc=ctypes.CDLL('libc.so.6',use_errno=True)
         deadline=time.monotonic_ns()+int(lease)*1_000_000
-        if libc.prctl(82,ctypes.c_ulong(deadline),ctypes.c_ulong(lease_id),0,0)!=0:
-            raise OSError(ctypes.get_errno(),'PR_SET_APPLICATION_REQUEST failed')
+        ctypes.set_errno(0)
+        status=libc.prctl(82,ctypes.c_ulong(deadline),ctypes.c_ulong(lease_id),0,0)
+        lease_result=dict(returncode=status,errno=ctypes.get_errno() if status else 0,
+            accepted=status==0,deadline_ns=deadline,lease_id=lease_id)
     commands=[prefix+command for command in commands]
     started=time.monotonic_ns()
     with Path('/output/build.log').open('a') as log:
@@ -70,7 +77,7 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
         Path('/output/build-elf.txt').write_text(check.stdout+check.stderr)
     usage=resource.getrusage(resource.RUSAGE_CHILDREN)
     metrics=dict(command=commands[0] if len(commands)==1 else commands,workload=workload,
-        lease_ms=lease,lease_id=lease_id if lease else None,
+        lease_ms=lease,lease_result=lease_result,
         returncode=result.returncode,wall_ns=elapsed,
         child_user_seconds=usage.ru_utime,child_system_seconds=usage.ru_stime,
         maximum_child_rss_kib=usage.ru_maxrss,library_bytes=library.stat().st_size if library and library.exists() else None,
