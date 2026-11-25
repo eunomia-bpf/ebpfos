@@ -20,14 +20,14 @@ HERE = Path(__file__).resolve().parent
 # The two lowering runs that carry W2: the block/task/sock layers and the
 # page-cache layer. Each entry names the unit and the run that produced it.
 RUNS = {
-    'raw/cross-policy-W2receive-1618': [
+    'raw/cross-policy-W2receive-1626i': [
         'net/ipv4/tcp.c', 'net/ipv4/tcp_input.c', 'net/ipv4/tcp_output.c',
-        'kernel/sched/core.c', 'kernel/sched/fair.c',
+        'net/core/sock.c', 'kernel/sched/core.c', 'kernel/sched/fair.c',
     ],
-    'raw/cross-policy-W2cache-1625': ['mm/filemap.c'],
+    'raw/cross-policy-W2cache-1626i': ['mm/filemap.c'],
     # The explicit setter: without it nothing writes a lease, so the carriers
     # would carry zeros and the arm would measure a no-op.
-    'raw/cross-policy-W2setter-1620': ['kernel/sys.c'],
+    'raw/cross-policy-W2setter-1626i': ['kernel/sys.c'],
 }
 
 
