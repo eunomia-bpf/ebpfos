@@ -20,7 +20,7 @@ RUNNER = ROOT/'experiments/usecases/uc1-specialized/application_cases.py'
 MOUNT = '/bin/busybox mount -t ext4 /dev/vda /service-data\n'
 
 
-def patch(disk, arm, record):
+def patch(disk, arm, record, scale=None, seconds=None):
     import experiments.perf.realtime.run as guest_run
     original = guest_run.execute
 
@@ -34,13 +34,34 @@ def patch(disk, arm, record):
                                             for x in qemu)
         args = list(args)
         files, script = dict(args[1]), args[2]
+        # coordinator 2026-11-25: with --scope-from-start and a package the services script moves into a
+        # guest file (scoped-services.sh); the mount is patched there.
+        mount_file = None
         if MOUNT not in script:
-            raise SystemExit('service data mount not found in the guest script')
+            for name, value in files.items():
+                path = Path(value) if isinstance(value, (str, Path)) else None
+                if path is not None and path.is_file():
+                    try:
+                        if MOUNT in path.read_text():
+                            mount_file = name
+                            break
+                    except (UnicodeDecodeError, OSError):
+                        continue
+            if mount_file is None:
+                raise SystemExit('service data mount not found in the guest script or files')
         rel, wal = f'/service-data/{arm}-rel/data', f'/service-data/{arm}-wal/pg_wal'
         # uid/gid 1000 is the postgres account the database script creates later.
-        script = script.replace(MOUNT, MOUNT+f'/bin/busybox mkdir -p /tmp/pg {rel} {wal}\n'
-                                f'/bin/busybox ln -s {rel} /tmp/pg/data\n'
-                                f'/bin/busybox chown -R 1000:1000 /service-data/{arm}-rel /service-data/{arm}-wal\n', 1)
+        extra = (f'/bin/busybox mkdir -p /tmp/pg {rel} {wal}\n'
+                 f'/bin/busybox ln -s {rel} /tmp/pg/data\n'
+                 f'/bin/busybox chown -R 1000:1000 /service-data/{arm}-rel /service-data/{arm}-wal\n')
+        if mount_file is None:
+            script = script.replace(MOUNT, MOUNT+extra, 1)
+        else:
+            copy = Path(out)/('mballoc-'+Path(mount_file).name)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.write_text(Path(files[mount_file]).read_text().replace(MOUNT, MOUNT+extra, 1))
+            files[mount_file] = copy
+            record['mount_file'] = mount_file
         patched = []
         for name, value in files.items():
             path = Path(value) if isinstance(value, (str, Path)) else None
@@ -53,12 +74,23 @@ def patch(disk, arm, record):
             if "initdb -" in text:
                 copy = Path(out)/('mballoc-'+Path(name).name)
                 copy.parent.mkdir(parents=True, exist_ok=True)
-                copy.write_text(text.replace("initdb -", f"initdb -X {wal} -"))
+                text = text.replace("initdb -", f"initdb -X {wal} -")
+                # coordinator 2026-11-25: optional larger pgbench load so relation files grow past the 16 MiB unit
+                if scale:
+                    if "pgbench -i -s1 " not in text:
+                        raise SystemExit('pgbench -i -s1 not found in the database script')
+                    text = text.replace("pgbench -i -s1 ", f"pgbench -i -s{scale} ")
+                if seconds:
+                    if " -c16 -j4 -T30 " not in text:
+                        raise SystemExit('timed pgbench -T30 not found in the database script')
+                    text = text.replace(" -c16 -j4 -T30 ", f" -c16 -j4 -T{seconds} ")
+                copy.write_text(text)
                 files[name] = copy
                 patched.append(name)
         if not patched:
             raise SystemExit('no guest file runs initdb')
         record['initdb_files'] = patched
+        record.update(pgbench_scale=scale or 1, pgbench_seconds=seconds or 30)
         args[1], args[2] = files, script
         record.update(data=rel, wal=wal, qemu_drive='if=virtio,format=raw,file='+str(disk))
         Path(out).mkdir(parents=True, exist_ok=True)
@@ -73,6 +105,8 @@ def main():
     p.add_argument('--arm', choices=('policy', 'original'), required=True)
     p.add_argument('--template', type=Path, required=True, help='prepared image from prepare-disk.sh')
     p.add_argument('--disk', type=Path, required=True, help='fresh copy for this boot')
+    p.add_argument('--pgbench-scale', type=int, help='pgbench -i scale (runner default 1)')
+    p.add_argument('--pgbench-seconds', type=int, help='timed pgbench window (runner default 30)')
     p.add_argument('runner', nargs=argparse.REMAINDER, help='-- then the runner arguments')
     a = p.parse_args()
     argv = a.runner[1:] if a.runner[:1] == ['--'] else a.runner
@@ -82,7 +116,7 @@ def main():
     subprocess.run(['cp', '--sparse=always', str(a.template), str(a.disk)], check=True)
     argv = [*argv, '--service-data-disk', str(a.disk)]
     record = dict(arm=a.arm, template=str(a.template), disk=str(a.disk), runner=str(RUNNER), argv=argv)
-    patch(a.disk, a.arm, record)
+    patch(a.disk, a.arm, record, a.pgbench_scale, a.pgbench_seconds)
     spec = importlib.util.spec_from_file_location('application_cases', RUNNER)
     module = importlib.util.module_from_spec(spec)
     sys.modules['application_cases'] = module

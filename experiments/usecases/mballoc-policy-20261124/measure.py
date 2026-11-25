@@ -11,7 +11,9 @@ LEAF = re.compile(r'^\s*\d+/\s*\d+\s+\d+/\s*\d+\s')
 
 def debugfs(image, commands):
     """Run commands read-only; return each command's output."""
-    text = subprocess.run(['debugfs', '-f', '-', str(image)], input='\n'.join(commands)+'\n',
+    # coordinator 2026-11-25: -c (catastrophic, read-only) reads an image whose guest stopped before the
+    # journal checkpoint; the block-bitmap checksum then mismatches and plain debugfs refuses to open it.
+    text = subprocess.run(['debugfs', '-c', '-f', '-', str(image)], input='\n'.join(commands)+'\n',
                           capture_output=True, text=True, check=True).stdout
     parts, current = {}, None
     for line in text.splitlines():
@@ -32,13 +34,14 @@ def walk(image, roots):
             directory = command[len('ls -p '):]
             for line in lines:
                 field = line.strip().strip('/').split('/')
-                if len(field) < 6 or field[4] in ('.', '..'):
+                if len(field) < 5 or field[4] in ('.', '..'):  # directories print no size field
                     continue
                 path = directory.rstrip('/')+'/'+field[4]
-                if field[1].startswith('40'):
+                mode = int(field[1], 8) & 0o170000  # debugfs prints 040700 and 100600
+                if mode == 0o040000:
                     pending.append(path)
-                elif field[1].startswith('100'):
-                    files.append(dict(path=path, size=int(field[5])))
+                elif mode == 0o100000:
+                    files.append(dict(path=path, size=int(field[5]) if len(field) > 5 and field[5] else 0))
     return files
 
 
