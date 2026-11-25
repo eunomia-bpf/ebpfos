@@ -210,7 +210,19 @@ kernel patch takes effect only through a rebuild, which this delivery does not
 have.
 
 No binding path on this image publishes to a task or a cgroup without creating
-a view: `image-link`'s scope branches are global (`rt_entry_objects_link`),
-cgroup (`rt_cgroup_rule_create`) and task (`rt_task_rule_create`), and the
-last two both compose views. So the scoped number is blocked on the frozen
-image, and the global arm above is what it supports.
+a view. `runtime/link/image_link.c:1008-1035` is the whole choice:
+
+```
+if (cgroup || process_scope || object_scope) {
+  link = object_scope ? rt_object_rule_create(...)
+       : process_scope ? rt_process_rule_create(...)
+       :                 rt_cgroup_rule_create(...);
+} else {
+  link = rt_entry_objects_link(&objects);
+}
+```
+
+The first three all go through the kernel-rule path (and therefore through
+`ebpfos_rule_bind_view`); only `rt_entry_objects_link` is global. So the
+scoped number is blocked on the frozen image, and the global arm above is what
+it supports.
