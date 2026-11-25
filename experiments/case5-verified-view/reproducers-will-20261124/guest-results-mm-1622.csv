@@ -1,0 +1,14 @@
+job,arm,case,returncode,last_line
+1622,aot-census-view-4GiB,filesystems__overlayfs__dev_in_maps,0,# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,filesystems__overlayfs__set_layers_via_fds,1,# Totals: pass:5 fail:2 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,test_mremap_vdso,0,"ok 1 # SKIP Could not open /proc/self/smaps, errno=2"
+1622,aot-census-view-4GiB,mremap_dontunmap,0,# Totals: pass:5 fail:0 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,map_populate,0,# Totals: pass:2 fail:0 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,mseal_test,0,# Totals: pass:86 fail:0 xfail:0 xpass:0 skip:2 error:0
+1622,aot-census-view-4GiB,mrelease_test,0,# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,madv_populate,1,# Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,mlock-random-test,1,# Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,file_stressor,143,Terminated
+1622,aot-census-view-4GiB,splice_read,0,VIEW! retained lower bytes
+1622,aot-census-view-4GiB,cow,1,# Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
+1622,aot-census-view-4GiB,gup_longterm,0,# Totals: pass:0 fail:0 xfail:0 xpass:0 skip:24 error:0

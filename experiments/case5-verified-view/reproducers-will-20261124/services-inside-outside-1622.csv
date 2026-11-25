@@ -1,0 +1,8 @@
+metric,outside_native_1618,inside_view_1622,inside_over_outside
+nginx.requests,8778.7,5932.42,0.6757743173818447
+nginx.p99,12.53,54.11,4.318435754189944
+peer.requests,9525.65,7164.05,0.7520799105572848
+peer.p99,12.0,50.89,4.240833333333334
+postgres.transactions,657.03235,507.283463,0.7720829316851751
+postgres.p99,92.243,132.277,1.4340058324208882
+publication,none (control),"{'verified': 1368, 'trusted': 0} entries 1334/1334 err 0/0",

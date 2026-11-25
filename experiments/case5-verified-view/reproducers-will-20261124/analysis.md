@@ -275,3 +275,52 @@ exhausts it is verifier state, as the 1459 allocation stacks already showed.
 For the retry only, the arm takes a 4096 MiB guest so the same package can
 finish loading. That is a guest size, not a benchmark setting, and the retry
 is named separately (1622) so the 2 GiB attempt stays comparable.
+
+## Inside arm completed, job 1622
+
+1622/trial1795575504233537498 ran the same `aot-census-view` arm at 4096 MiB
+guest memory and returned 0 (`20261125-will-case5-mm-aot-view-02`). The
+retained 1368-definition package loaded **1368 verified, 0 trusted, 0
+refused**; publication linked and restored 1334 entries with publication and
+restoration errors 0 and pipeline bugs 0. All four byte phases and pg_amcheck
+were 0, and the container hook's own checks returned 0 (overlay mount 0,
+bind 0, `container-files.json` bytes equal, mode 0600, namespaces distinct,
+server 0); the container's cgroup was `0::/case4-nginx`.
+
+The thirteen programs inside the view produced exactly the same outcomes as
+the Native outside arm (`inside-outside-1622.csv`, 13/13 identical):
+
+| Program | Outside 1618 | Inside 1622 |
+|---|---:|---:|
+| dev_in_maps | 0 | 0 |
+| set_layers_via_fds | 1 (5 pass, 2 fail) | 1 (5 pass, 2 fail) |
+| test_mremap_vdso | 0 (skip) | 0 (skip) |
+| mremap_dontunmap | 0 | 0 |
+| map_populate | 0 | 0 |
+| mseal_test | 0 | 0 (86 passes) |
+| mrelease_test | 0 | 0 |
+| madv_populate | 1 (no smaps) | 1 (no smaps) |
+| mlock-random-test | 1 (no smaps) | 1 (no smaps) |
+| file_stressor | 143 (40 s timeout) | 143 (40 s timeout) |
+| splice_read | 0 | 0 |
+| cow | 1 (no pagemap) | 1 (no pagemap) |
+| gup_longterm | 0 (all skip) | 0 (all skip) |
+
+Service values for the two arms (`services-inside-outside-1622.csv`): nginx
+8778.7 -> 5932.42 req/s and p99 12.53 -> 54.11 ms; the trusted peer nginx
+9525.65 -> 7164.05 and 12.00 -> 50.89 ms; PostgreSQL 657.03 -> 507.28 TPS and
+p99 92.24 -> 132.28 ms. Host load1 was 3.37 outside and 5.19 inside
+(runqueue wait 21.3 vs 59.5 ms), so these two runs differ in host conditions
+as well as in the arm. They are absolute observations of one run each, not a
+paired inside/outside ratio; the four GiB guest is also larger than the
+outside arm's 2 GiB.
+
+What this establishes for case study 5: the verified tier really carried the
+whole retained view (1368/1368 verified, no trusted fallback, no refusal) in a
+guest that also ran the container and all thirteen programs; and on this
+rootfs every one of those programs behaves identically inside the view and
+outside it. What it does not establish: a per-function proof that each
+program entered a replaced body, an isolated performance comparison, or a
+defect-reproduction difference. Item 19-style provenance for these functions
+is unchanged, and the three environment-limited programs are unchanged
+environment limits.

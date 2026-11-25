@@ -1,0 +1,14 @@
+case,outside_native,inside_verified_view,same
+filesystems__overlayfs__dev_in_maps,0,0,True
+filesystems__overlayfs__set_layers_via_fds,1,1,True
+test_mremap_vdso,0,0,True
+mremap_dontunmap,0,0,True
+map_populate,0,0,True
+mseal_test,0,0,True
+mrelease_test,0,0,True
+madv_populate,1,1,True
+mlock-random-test,1,1,True
+file_stressor,143,143,True
+splice_read,0,0,True
+cow,1,1,True
+gup_longterm,0,0,True
