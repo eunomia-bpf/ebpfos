@@ -45,8 +45,8 @@
   "image_CC": 0,
   "image_LD": 0,
   "image_AR": 0,
-  "dry_run_returncode": 1,
-  "preview_scope": "Actual1530 candidate required; reuse existing whole-version program-FD holder before workload exec in both scopes",
+  "dry_run_returncode": 0,
+  "preview_scope": "Actual740-graph candidate,all four Native/AOT x workloads/process payloads and shell scripts;40planned arms; no guest",
   "candidate_preview_submission": {
     "job": "1580",
     "receipt": "/workspaces/store/queue/job-1580/trials/1795565437366831805/receipt.json"

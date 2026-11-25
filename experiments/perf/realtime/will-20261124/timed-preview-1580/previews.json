@@ -1,0 +1,26 @@
+[
+  {
+    "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/preview-native-workloads",
+    "files": 14991,
+    "guest": false,
+    "compile": false
+  },
+  {
+    "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/preview-native-process",
+    "files": 14990,
+    "guest": false,
+    "compile": false
+  },
+  {
+    "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/preview-aot-workloads",
+    "files": 14991,
+    "guest": false,
+    "compile": false
+  },
+  {
+    "prepared": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/preview-aot-process",
+    "files": 14990,
+    "guest": false,
+    "compile": false
+  }
+]

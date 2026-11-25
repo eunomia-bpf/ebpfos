@@ -1,0 +1,242 @@
+[
+  {
+    "cycle": 0,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/00-native-workloads"
+  },
+  {
+    "cycle": 0,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/00-native-process"
+  },
+  {
+    "cycle": 0,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/00-aot-workloads"
+  },
+  {
+    "cycle": 0,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/00-aot-process"
+  },
+  {
+    "cycle": 1,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/01-aot-process"
+  },
+  {
+    "cycle": 1,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/01-aot-workloads"
+  },
+  {
+    "cycle": 1,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/01-native-process"
+  },
+  {
+    "cycle": 1,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/01-native-workloads"
+  },
+  {
+    "cycle": 2,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/02-native-workloads"
+  },
+  {
+    "cycle": 2,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/02-native-process"
+  },
+  {
+    "cycle": 2,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/02-aot-workloads"
+  },
+  {
+    "cycle": 2,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/02-aot-process"
+  },
+  {
+    "cycle": 3,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/03-aot-process"
+  },
+  {
+    "cycle": 3,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/03-aot-workloads"
+  },
+  {
+    "cycle": 3,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/03-native-process"
+  },
+  {
+    "cycle": 3,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/03-native-workloads"
+  },
+  {
+    "cycle": 4,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/04-native-workloads"
+  },
+  {
+    "cycle": 4,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/04-native-process"
+  },
+  {
+    "cycle": 4,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/04-aot-workloads"
+  },
+  {
+    "cycle": 4,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/04-aot-process"
+  },
+  {
+    "cycle": 5,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/05-aot-process"
+  },
+  {
+    "cycle": 5,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/05-aot-workloads"
+  },
+  {
+    "cycle": 5,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/05-native-process"
+  },
+  {
+    "cycle": 5,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/05-native-workloads"
+  },
+  {
+    "cycle": 6,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/06-native-workloads"
+  },
+  {
+    "cycle": 6,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/06-native-process"
+  },
+  {
+    "cycle": 6,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/06-aot-workloads"
+  },
+  {
+    "cycle": 6,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/06-aot-process"
+  },
+  {
+    "cycle": 7,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/07-aot-process"
+  },
+  {
+    "cycle": 7,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/07-aot-workloads"
+  },
+  {
+    "cycle": 7,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/07-native-process"
+  },
+  {
+    "cycle": 7,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/07-native-workloads"
+  },
+  {
+    "cycle": 8,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/08-native-workloads"
+  },
+  {
+    "cycle": 8,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/08-native-process"
+  },
+  {
+    "cycle": 8,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/08-aot-workloads"
+  },
+  {
+    "cycle": 8,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/08-aot-process"
+  },
+  {
+    "cycle": 9,
+    "image": "aot",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/09-aot-process"
+  },
+  {
+    "cycle": 9,
+    "image": "aot",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/09-aot-workloads"
+  },
+  {
+    "cycle": 9,
+    "image": "native",
+    "mode": "process",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/09-native-process"
+  },
+  {
+    "cycle": 9,
+    "image": "native",
+    "mode": "workloads",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261124-will-ros2-scopes/09-native-workloads"
+  }
+]
