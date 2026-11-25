@@ -270,3 +270,12 @@ after its own receive path had corrupted TCP sequence accounting twice.
 The other four pairs of this cohort would repeat the same defective candidate,
 so the cohort cannot yield a task-time comparison; the finding above does not
 depend on them.
+
+### Job 1683 was stopped after its first pair
+
+Pair 0 completed: the control arm finished and the candidate arm published all
+31 entries and served the workload before its WARN tainted the guest. Pairs 1-4
+run the same candidate object, so they can only reproduce the same TCP WARN and
+the same 600 s stall; the lane was released rather than held for four
+confirmation runs of a defect already captured in the console log. Nothing is
+reported from the unrun pairs, and pair 0 is reported exactly as measured.
