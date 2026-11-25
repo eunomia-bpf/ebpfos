@@ -344,3 +344,19 @@ So the answer to "what happens inside vs outside the verified view" for the
 upstream mm userland set is: **nothing observable differs** — the same 10 pass,
 the same 5 fail for the same environmental reasons, and no program changes exit
 because the image's kernel functions are compiled and published.
+
+### Matched service numbers (4,096 MiB, same disk, same 13 programs)
+
+| Arm | guest | nginx req/s | nginx p99 | PG TPS | PG p99 |
+|---|---:|---:|---:|---:|---:|
+| `native-out` (native kernel) | 4096 | 7274.26 | 16.01 ms | 486.05 | 122.01 ms |
+| `aot-out` (AOT image, no package) | 4096 | 5704.78 | 19.21 ms | 436.79 | 145.78 ms |
+
+The AOT image runs the same workload at **78.4%** of the native kernel's nginx
+throughput (5704.78 / 7274.26) with p99 20% higher (19.21 vs 16.01 ms), and at
+**89.9%** of its PostgreSQL throughput with p99 19% higher. Measured
+unpaired, one boot each, with host load recorded per arm
+(`host-contention.jsonl`); these are first-run numbers, not medians of a cohort.
+
+The inside-view arm (job 1674) was still running, so the trusted-service
+throughput/p99 against native comes from that arm, not from this table.
