@@ -97,7 +97,7 @@ One design difference is visible in both pair files and should be read with
 the numbers: 1951 alternates its order (`native-aot` on even pairs,
 `aot-native` on odd), while this cohort always runs `stock-native-aot` in that
 order, because a stock arm was added in front. Within each arm order, 1951's
-own spread is wide enough (per-pair throughput cost 0.86-1.05 in the same
+own spread is wide enough (per-pair throughput cost 0.885-1.233 in the same
 file) that the 0.3 % agreement of the medians is a consistency check, not a
 precision claim.
 
