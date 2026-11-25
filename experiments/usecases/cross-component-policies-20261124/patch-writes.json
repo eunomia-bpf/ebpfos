@@ -1,0 +1,53 @@
+{
+  "request-deadline-block.patch": {
+    "added": 150,
+    "removed": 3,
+    "writes": [
+      "bio->bi_request_deadline_ns",
+      "bio->bi_request_id",
+      "current->application_request_deadline_ns",
+      "current->application_request_id",
+      "new->application_request_deadline_ns",
+      "new->application_request_id",
+      "rq->request_deadline_ns",
+      "rq->request_id",
+      "skb->application_request_deadline_ns",
+      "skb->application_request_id",
+      "skb1->application_request_deadline_ns",
+      "skb1->application_request_id",
+      "tsk->application_request_deadline_ns",
+      "tsk->application_request_id",
+      "work->application_request_deadline_ns",
+      "work->application_request_id"
+    ]
+  },
+  "request-lease-setter.patch": {
+    "added": 16,
+    "removed": 0,
+    "writes": [
+      "me->application_request_deadline_ns",
+      "me->application_request_id"
+    ]
+  },
+  "request-pagecache.patch": {
+    "added": 26,
+    "removed": 0,
+    "writes": [
+      "wait_page.request_deadline_ns",
+      "wait_page.request_id",
+      "waiter->application_request_deadline_ns",
+      "waiter->application_request_id"
+    ]
+  },
+  "request-receive-wakeup.patch": {
+    "added": 79,
+    "removed": 0,
+    "writes": [
+      "current->application_request_id",
+      "p->application_request_deadline_ns",
+      "p->application_request_id",
+      "sk->sk_request_deadline_ns",
+      "sk->sk_request_id"
+    ]
+  }
+}

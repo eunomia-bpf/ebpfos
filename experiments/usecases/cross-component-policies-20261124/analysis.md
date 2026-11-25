@@ -618,3 +618,23 @@ no request marker. So the W2 boundary set is now complete in source. What W2
 still lacks to run is installed storage: `layout-verdict-task-1624.json`
 shows the classifier calling the task fields an epoch change.
 
+
+## What the layers actually write
+
+A mechanical read of the four patch layers (`patch-writes.json`) lists every
+assignment the added lines make. Each one targets a lease field and nothing
+else:
+
+| Layer | Added/removed lines | Assignments |
+|---|---|---|
+| request-deadline-block | +150 / -3 | `tsk`, `current`, `skb`, `skb1`, `new`, `bio`, `rq`, `work` lease fields |
+| request-lease-setter | +16 / -0 | `me->application_request_deadline_ns`, `me->application_request_id` |
+| request-pagecache | +26 / -0 | `wait_page` lease fields, `waiter` task lease fields |
+| request-receive-wakeup | +79 / -0 | `current` and `p` task lease fields, `sk` socket lease fields |
+
+The three removed lines in the block layer are the original single-expression
+`sched_rq_cmp` return and the two `!req->bio` / merge-comparison lines those
+hunks restructure; the comparison result is preserved in each case. This says
+what the patches touch, not that the policy is correct or measured — that is
+the epoch plan and the missing run.
+
