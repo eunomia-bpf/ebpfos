@@ -1,0 +1,30 @@
+{
+  "cohort": "third agent-loop cohort, confirmation arrangement",
+  "stated_utc": "2026-11-25T04:50Z",
+  "versions": [
+    {
+      "id": "free-to-pcs-cached-capacity",
+      "target": "free_to_pcs",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next3-free_to_pcs-20261125/package",
+      "pairs_run": "20261125-will-agent-freetopcs-five",
+      "queued_job": 1638,
+      "status": "queued; quiet.lock held by item 26, so not force-started"
+    },
+    {
+      "id": "alloc-from-pcs-node-first",
+      "target": "alloc_from_pcs",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next3-alloc_from_pcs-20261125/package",
+      "pairs_run": "20261125-will-agent-allocfrompcs-five",
+      "queued_job": null,
+      "status": "admitted by item 19; its cohort runs after the first version is decided"
+    }
+  ],
+  "rule": [
+    "each version gets its own five alternating pairs on the same frozen Native image and settings",
+    "a version is kept only if a second identical cohort puts its median on the same side with comparable magnitude",
+    "integrity: every arm build/ELF/pg_amcheck 0 and four byte phases 0, candidate verified and published/restored without error",
+    "a refusal or an open site verdict is reported as such and never counted as a gain"
+  ],
+  "why_one_at_a_time": "two candidates change the same function family (slab free and slab allocation), so running both in one window would confound their task times",
+  "not_claimed": "no guest has run for either candidate yet"
+}

@@ -10,7 +10,8 @@
     "normal_verdict": "rejected (both arms, -EACCES)",
     "site_verdict": "rejected",
     "published": false,
-    "decision": "refused_original_also_rejected"
+    "decision": "refused_original_also_rejected",
+    "queued_pairs_job": null
   },
   {
     "id": "free-to-pcs-cached-capacity",
@@ -23,7 +24,8 @@
     "normal_verdict": "candidate verified; original rejected (-EINVAL)",
     "site_verdict": "open (write_set pending)",
     "published": false,
-    "decision": "admitted_to_run_with_original_refusal_recorded"
+    "decision": "admitted_to_run_with_original_refusal_recorded",
+    "queued_pairs_job": 1638
   },
   {
     "id": "alloc-from-pcs-node-first",
@@ -36,6 +38,7 @@
     "normal_verdict": "candidate verified; original rejected (-EINVAL)",
     "site_verdict": "open (write_set pending)",
     "published": false,
-    "decision": "admitted_to_run_with_original_refusal_recorded"
+    "decision": "admitted_to_run_with_original_refusal_recorded",
+    "queued_pairs_job": null
   }
 ]
