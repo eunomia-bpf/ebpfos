@@ -33,7 +33,13 @@ Replaying `retained_version_plan` over `will-20261124/native-held-1358`
 as providers of the 284 sites, so the selection reproduces the historical
 holder's coverage without its 461 extra graphs.
 
-Run: `20261125-will-ext4-native-held-stored-01`, job 1707. The guest writes
+First attempt `20261125-will-ext4-native-held-stored-01` (job 1707) never
+reached the holder: `entry_segments` has its own `for selection in (0,1)`
+policy loop, which made the module helper of that name an unbound local
+there, and the controller died at `segment-control.py:286`
+(`UnboundLocalError`) after publication. The helper is now
+`holder_selection`; the boot is `20261125-will-ext4-native-held-stored-02`,
+job 1721. The guest writes
 `/output/retained-version.json` (`policy`,
 `stored_address_selection`, `released_programs`, holder PID/FDs/RSS, unique
 IDs and map IDs) and `update-memory.jsonl` (`MemAvailable` at each of the 11
