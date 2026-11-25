@@ -215,7 +215,77 @@ What the control therefore establishes, and nothing more:
 - deciding that difference needs the two arms on the same host, which is one
   more boot of each and is queued, not inferred from this pair.
 
-## A clean control, and the pair being formed (job 1725, then 1726)
+## The control arm's named defect (job 1722), and the pair
+
+Job 1722 is the control that failed, and the defect is in the runner, not in
+the arm:
+
+- `run.py:426` runs `/bin/busybox timeout 12 ros2 control list_controllers`.
+  Under the host load of that window (loadavg 1 min 9.86-10.43) the service
+  call did not answer inside 12 s, the wrapper killed it (`rc 143`), and
+  `controllers.txt` was left empty. `ros2_metrics` reads the `active` list
+  from that file (`run.py:334`), so the arm recorded no active controllers.
+- It did **not** lose the dataflow: `spawner`, `controller-manager`,
+  `command`, `position` were all 0, the joint reached 1.0, and
+  `controller-statistics.jsonl` held 20431 `/controller_manager/statistics/values`
+  messages with closed start/end marks. The 224 serial lines and the early
+  `CASE_REALTIME_END` are the same host: the whole interval compressed into
+  that window's throughput, not a crash.
+
+So the defect is "a 12 s wrapper around a service call that this host can
+exceed", and the fix is to call it once more from a window where it answers -
+which is what job 1725 is. Per the operator's rule (one run, a second only
+for a named bug), 1704 is not re-run and 1725 is the single permitted control
+rerun. Job 1726, a second candidate boot, was stopped by the coordinator for
+the same rule and is not used.
+
+### The pair: 1704 (candidate) against 1725 (control)
+
+| quantity | 1704, version published | 1725, nothing published |
+|---|---|---|
+| host loadavg (1 min) over the run | 6.21-6.96 | 7.05-7.60 |
+| controller statuses | `controller-manager` 1, rest 0 | all 0 |
+| execution samples | 15394 | 18849 |
+| median | 101.052 us | 66.472 us |
+| p99 | 258.286 us | 873.789 us |
+| p999 | 3125.599 us | 2991.608 us |
+| max | 4351.906 us | 6538.949 us |
+| executions over the 1000 us period | 20 (0.13 %) | 143 (0.76 %) |
+| inter-completion median | 999.842 us | 1000.223 us |
+| inter-completion p99 / p999 / max | 1311.4 / 4168.0 / 6195.5 us | 3781.7 / 6594.7 / 896456.4 us |
+| missing / skipped attempts | 88 / 69 | 2981 / 381 |
+| controller's logged max overrun | 4.878 ms | 4.037 ms |
+| reported joint-state rate | 664.688 Hz | 818.582 / 892.487 / 902.868 Hz |
+| max state delivery gap | 6.0 ms | 8.0 ms |
+| returned joint position | 1.0 | 1.0 |
+| pgbench TPS / p99 | 748.83 / 89.117 ms | 265.19 / 976.402 ms |
+
+Reading, in the terms the numbers support:
+
+- **Period compliance is the deciding axis, and it favors the published
+  version**: 20 of 15394 executions exceed the 1000 us period on the
+  candidate (0.13 %), 143 of 18849 on the control (0.76 %) - seven times the
+  relative rate - and the candidate's completion interval stays inside
+  1.31 ms at p99 and 6.20 ms at its worst, against 3.78 ms and 896 ms on the
+  control. Both arms deliver the joint command (position 1.0) and both log a
+  comparable worst overrun (~4-5 ms), so the difference is in the tail shape,
+  not in a controller stall on one side.
+- **The control is oddly faster at the median** (66 us vs 101 us) and its
+  job-state topic reports higher rates (819-903 Hz vs 665 Hz). Its window
+  ran under more load (7.05-7.60 vs 6.21-6.96), so this is not a clean
+  "publishing costs 35 us" statement either.
+- **The pair is not load-matched.** The candidate had the lighter host. Every
+  reading that favors the candidate is therefore consistent with both "the
+  published version schedules better" and "the candidate had an easier host",
+  and this pair cannot separate them. What it does rule out is the opposite
+  claim: nothing in the pair shows the published version missing its deadline
+  more often than the image's own code.
+
+The six missing-extern objects (`CONFIG_LOCK_STAT` off) are a named limit of
+both arms: 6 of the 1026 loop-package objects did not load, publication still
+reported `linked 514`, and both arms' measured loop uses the loaded set.
+
+## (superseded) A clean control, and the pair being formed (job 1725, then 1726)
 
 Job 1725 is the first control boot with no wrapper failure: `controllers` rc 0,
 `controller-manager` 0, `spawner` 0, both controllers registered, the joint at
