@@ -1,17 +1,21 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* The per-task population adapter the W2 layout verdict asks for.
+/* Per-task population adapter for the request-lease layout.
  *
- * Task lease storage is one value per live task, held where a task already
- * has an owned object: the payload can outlive any component version, so it is
- * not component-owned storage, and it must survive migration both ways.
+ * The two fields the request-lease policy adds sit in existing holes of the
+ * frozen image's task_struct: the 8-byte hole between uclamp[] and
+ * sched_statistics, and the tail padding after ebpfos_task_rule_pending. Both
+ * are exact fits, so no retained field moves and the struct keeps its 2560
+ * bytes -- no epoch is needed for task_struct at all.
  *
- * Ownership: a task's lease payload is created at first use of that task and
- * freed in the existing task-release path. The birth/free hooks below are the
- * only writers of the lifetime; the epoch transaction below only reads and
- * writes the payload of tasks that are already live and stopped.
+ * This adapter exists for the case where a component version wants the lease
+ * to survive a layout transition: it snapshots the two added fields per live
+ * task and moves their values, without touching any retained field.
  *
- * Enablement: CONFIG_LINK_MIGRATION lays out this file's structs against the
- * running BTF; without it every function is a stub and nothing allocates.
+ * Ownership: the fields live in the task itself; there is no allocation, no
+ * birth/free hook and no failure mode on the call path.
+ *
+ * Enablement: CONFIG_LINK_MIGRATION lays out this file against the running
+ * BTF and registers the kfuncs; without it every function is a stub.
  */
 #include <linux/sched.h>
 #include <linux/sched/task.h>
@@ -32,81 +36,42 @@
 
 #ifdef CONFIG_LINK_MIGRATION
 
-#define TASK_LEASE_BYTES (sizeof(struct task_lease))
-
-/* One record per stopped task, by identity: the task pointer is the record
- * owner and the payload pointer is looked up from it at commit time, so a
- * saved payload address is never treated as a lifetime reference.
+/* The added ranges, in field order. 16 bytes per task: the deadline in the
+ * hole before sched_statistics, the identity in the tail padding.
  */
-static void *task_lease_targets[RT_EPOCH_TASK_CAPACITY];
-static unsigned char task_lease_backup[RT_EPOCH_TASK_CAPACITY * TASK_LEASE_BYTES];
-static struct rt_epoch_snapshot task_lease_snapshot = {
-	.targets = task_lease_targets,
-	.backup = task_lease_backup,
-	.capacity = RT_EPOCH_TASK_CAPACITY,
-	.record_bytes = TASK_LEASE_BYTES,
+static const struct rt_epoch_range task_lease_added[] = {
+	{ ____task_lease_offsets(deadline_ns), sizeof(u64) },
+	{ ____task_lease_offsets(request_id), sizeof(u64) },
 };
 
-void *task_lease_payload(struct task_struct *task)
-{
-	return task->task_lease;
-}
-
-int task_lease_allocate(struct task_struct *task)
-{
-	void *payload;
-
-	if (task->task_lease)
-		return 0;
-	payload = kzalloc(TASK_LEASE_BYTES, GFP_KERNEL);
-	if (!payload)
-		return -ENOMEM;
-	task->task_lease = payload;
-	return 0;
-}
-
-void task_lease_release(struct task_struct *task)
-{
-	void *payload = task->task_lease;
-
-	task->task_lease = NULL;
-	kfree(payload);
-}
-
-/* The only accessors of a task's lease. Reading a task without a lease gives
- * (0, 0), which every carrier treats as "no request"; writing one allocates it
- * if the task has none, so a caller that writes before fork's hook ran still
- * gets a payload rather than dropping the value.
+/* One record per stopped task, by identity: the task pointer is the record
+ * owner, so a saved payload address is never treated as a lifetime reference.
+ * The state cells hold the two added values across the commit, which is what
+ * lets a reverse save and a forward restore them around the retained copy.
  */
-void task_lease_read(struct task_struct *task, u64 *deadline_ns, u64 *request_id)
-{
-	struct task_lease *lease = task->task_lease;
+static void *task_lease_targets[RT_EPOCH_TASK_CAPACITY];
+static unsigned char task_lease_states[RT_EPOCH_TASK_CAPACITY][16];
+static unsigned char task_lease_backup[RT_EPOCH_TASK_CAPACITY][16];
+static void *task_lease_state_pointers[RT_EPOCH_TASK_CAPACITY];
 
-	if (!lease) {
-		*deadline_ns = 0;
-		*request_id = 0;
-		return;
-	}
-	*deadline_ns = lease->deadline_ns;
-	*request_id = lease->request_id;
-}
-
-void task_lease_write(struct task_struct *task, u64 deadline_ns, u64 request_id)
-{
-	struct task_lease *lease = task->task_lease;
-
-	if (!lease) {
-		if (task_lease_allocate(task))
-			return;
-		lease = task->task_lease;
-	}
-	lease->deadline_ns = deadline_ns;
-	lease->request_id = request_id;
-}
+static struct rt_epoch_snapshot task_lease_snapshot = {
+	.targets = task_lease_targets,
+	.backup = (unsigned char *)task_lease_backup,
+	.capacity = RT_EPOCH_TASK_CAPACITY,
+	.record_bytes = sizeof(struct task_struct),
+	.target_bytes = sizeof(struct task_struct),
+	.storage_bytes = sizeof(struct task_struct),
+	.generation_fields = task_lease_added,
+	.generation_field_count = ARRAY_SIZE(task_lease_added),
+	.generation_bytes = 16,
+	.generation_states = task_lease_state_pointers,
+	.generation_backup = (unsigned char *)task_lease_backup,
+};
 
 static int prepare(void *buffer, unsigned int bytes)
 {
 	struct task_struct *process, *thread;
+	unsigned int index = 0;
 	int error;
 
 	error = rt_epoch_snapshot_begin(&task_lease_snapshot, buffer, bytes);
@@ -118,16 +83,17 @@ static int prepare(void *buffer, unsigned int bytes)
 	 */
 	read_lock(&tasklist_lock);
 	for_each_process_thread(process, thread) {
-		/* A task that has not used a lease yet has no payload. Give it
-		 * one now rather than skipping it: the population must cover
-		 * every live task, and a failure aborts the transaction.
-		 */
-		error = task_lease_allocate(thread);
-		if (!error)
-			error = rt_epoch_snapshot_add(&task_lease_snapshot, buffer,
-						      task_lease_payload(thread));
+		if (index == RT_EPOCH_TASK_CAPACITY) {
+			error = -ENOSPC;
+			break;
+		}
+		task_lease_state_pointers[index] = task_lease_states[index];
+		error = rt_epoch_snapshot_add_state(&task_lease_snapshot, buffer,
+						   thread,
+						   task_lease_states[index]);
 		if (error)
 			break;
+		++index;
 	}
 	read_unlock(&tasklist_lock);
 	if (error)
@@ -140,17 +106,15 @@ static int commit(const void *buffer, unsigned int bytes, unsigned int reverse)
 {
 	const struct rt_epoch_population_header *frame = buffer;
 	unsigned int i;
+	int error;
 
 	if (reverse > 1)
 		return -EINVAL;
 	if (!task_lease_snapshot.ready || frame->count != task_lease_snapshot.count)
 		return -EINVAL;
-	for (i = 0; i < task_lease_snapshot.count; ++i) {
-		rt_epoch_snapshot_write(&task_lease_snapshot,
-					 task_lease_snapshot.targets[i],
-					 rt_epoch_const_records(buffer) + i * TASK_LEASE_BYTES);
-	}
-	return rt_epoch_snapshot_commit(&task_lease_snapshot, buffer, bytes);
+	error = rt_epoch_snapshot_commit_version(&task_lease_snapshot, buffer,
+						 bytes, reverse);
+	return error;
 }
 
 static int restore(void)
@@ -195,14 +159,18 @@ late_initcall(task_lease_epoch_init);
 
 #else /* CONFIG_LINK_MIGRATION */
 
-void *task_lease_payload(struct task_struct *task)
-{
-	return NULL;
-}
-int task_lease_allocate(struct task_struct *task)
+__bpf_kfunc int bpf_task_lease_prepare(void *buffer, unsigned int bytes)
 {
 	return 0;
 }
-void task_lease_release(struct task_struct *task) {}
+__bpf_kfunc int bpf_task_lease_commit(const void *buffer, unsigned int bytes,
+				      unsigned int reverse)
+{
+	return 0;
+}
+__bpf_kfunc int bpf_task_lease_restore(void)
+{
+	return 0;
+}
 
 #endif /* CONFIG_LINK_MIGRATION */

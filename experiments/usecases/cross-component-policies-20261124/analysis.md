@@ -764,3 +764,38 @@ The lowered units must be rebuilt against this placement before the W2 arm is
 run: the current package's 8 carriers still use the shifted layout. That
 rebuild is the next step, and the run queued behind 1646 must read the rebuilt
 package, not this one.
+
+### The layout, measured rather than assumed
+
+The first placement (a field after `ptrace`) shifted every later member by 16
+bytes and, at offset 2424, landed inside `thread_struct` — `thread.gsbase`.
+Rather than guess a replacement, the frozen image's own `task_struct` was
+dumped with pahole and the patched layout's DWARF read from the lowered unit,
+member by member:
+
+| | |
+|---|---|
+| members in the image | 168 |
+| members in the patched layout | 179 |
+| members shared by both | 168 |
+| **shared members whose offset moved** | **0** |
+| added fields | `task_lease_deadline_ns` at 720, `task_lease_request_id` at 2552 |
+| struct size | 2560 in both |
+
+The image has a 48-byte hole between `sched_class` (712) and
+`sched_statistics` (768) — `CONFIG_SCHED_CORE`, `CONFIG_CGROUP_SCHED` and
+`CONFIG_UCLAMP_TASK` are off, so `core_*`, `sched_task_group` and `uclamp[]`
+are absent — and 8 bytes of tail padding after `ebpfos_task_rule_pending`
+(2544). The two added fields take the first 8 bytes of that hole and the tail
+padding: exact fits, so no member moves, the struct keeps its 2560 bytes, and
+no epoch is needed for `task_struct`.
+
+Consequence for the carriers: they read and write two plain `u64` members with
+no accessor call, no null test, no allocation and no failure path — the call
+path is a load and a store, like the original field accesses. Every caller in
+the four layers uses the fields directly; the adapter keeps only the optional
+population snapshot for a version that wants the lease to survive a transition.
+
+Evidence: `raw/w2-layout-diff.json` (member-by-member comparison),
+`raw/cross-policy-W2receive-1626i`, `-W2setter-1626i`, `-W2cache-1626i`
+(all 8 units `lowered`).
