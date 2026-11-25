@@ -233,16 +233,10 @@
           "migrate_pages",
           "alloc_migration_target"
         ],
-        "reason": "replaces the earlier single-function projection with the reclaim, allocation and migration-target boundaries; lowered separately below"
-      },
-      "mm/memcontrol.c": {
-        "functions": [
-          "mem_cgroup_alloc"
-        ],
-        "reason": "the static initializer is inlined into memcg allocation helpers; the two-field init is emitted through them, and the frontend does not emit the static definition itself"
+        "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
       }
     },
-    "note": "the whole tenant placement boundary set: one declared node per cgroup, honoured by page allocation, slab allocation, reclaim allocation and the migration target",
+    "note": "one declared node per cgroup, stored as nid+1 (zero = undeclared), honoured by page allocation, slab allocation, reclaim preference and the migration target; mm/migrate.c is projection-only because the restored build has no migrate.o.cmd",
     "patches": [
       "tenant-reclaim-migration.patch"
     ]
