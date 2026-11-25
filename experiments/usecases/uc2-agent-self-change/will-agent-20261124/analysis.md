@@ -847,3 +847,34 @@ above is what confirmed the correction.
 Being a syntax check of the spliced file, this says the candidate is valid C in
 its real headers — not that the producer lowers it, not that item 19 admits it
 and not that it helps. Those remain for after quiet.lock clears.
+
+## Item 19 reports for the third cohort (job 1635)
+
+Compiled by the existing producer (jobs 1631, 1632, 1633 — one component entry
+each, no image, kernel or Native build), then replayed through the existing
+verbose normal-load path and reviewed (`sites-next3-1635.json`). Six loads,
+two per function (original and candidate), on the frozen Native image.
+
+| Function | Original arm | Candidate arm | Consequence |
+|---|---|---|---|
+| `slab_free` | rejected, `-EACCES` | rejected, `-EACCES` | both arms refused; no comparison possible, version refused |
+| `free_to_pcs` | rejected, `-EINVAL` | **verified** | candidate admitted to run; the original's refusal is recorded, not worked around |
+| `alloc_from_pcs` | rejected, `-EINVAL` | **verified** | same |
+
+Two facts about `slab_free` are worth separating. Its ordinary load is refused
+in *both* arms with the same error, so the refusal is a property of the
+function's own body (91 and 90 unresolved coverage gaps), not of my change.
+And because the original is not accepted, the site report cannot be the
+"unchanged original accepted, candidate differs" comparison the case wants;
+that is the same OPEN-style limitation the earlier versions had, recorded
+rather than papered over.
+
+The candidates that did verify (`free_to_pcs`, `alloc_from_pcs`) still carry
+`open` status because their write sets are pending in the site report — the
+same report-only boundary as before: item 19 admits a version to run; it does
+not prove equivalence.
+
+The repository copy of the review is trimmed to the per-program verdicts,
+errors, coverage-gap counts and pending kinds; the full 440 KB review with
+every site, write and call record stays in
+`raw/agent-next3-sites-20261125/review.json`.

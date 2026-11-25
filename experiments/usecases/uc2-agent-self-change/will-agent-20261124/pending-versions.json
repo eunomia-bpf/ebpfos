@@ -5,12 +5,12 @@
     "source": "mm/slub.c",
     "recipe": "mm/.slub.o.cmd",
     "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/slab_free.c",
-    "producer_job": null,
-    "site_job": null,
-    "normal_verdict": null,
-    "site_verdict": null,
+    "producer_job": 1631,
+    "site_job": 1635,
+    "normal_verdict": "rejected (both arms, -EACCES)",
+    "site_verdict": "rejected",
     "published": false,
-    "decision": "prepared_not_compiled"
+    "decision": "refused_original_also_rejected"
   },
   {
     "id": "free-to-pcs-cached-capacity",
@@ -18,12 +18,12 @@
     "source": "mm/slub.c",
     "recipe": "mm/.slub.o.cmd",
     "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/free_to_pcs.c",
-    "producer_job": null,
-    "site_job": null,
-    "normal_verdict": null,
-    "site_verdict": null,
+    "producer_job": 1632,
+    "site_job": 1635,
+    "normal_verdict": "candidate verified; original rejected (-EINVAL)",
+    "site_verdict": "open (write_set pending)",
     "published": false,
-    "decision": "prepared_not_compiled"
+    "decision": "admitted_to_run_with_original_refusal_recorded"
   },
   {
     "id": "alloc-from-pcs-node-first",
@@ -31,11 +31,11 @@
     "source": "mm/slub.c",
     "recipe": "mm/.slub.o.cmd",
     "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/alloc_from_pcs.c",
-    "producer_job": null,
-    "site_job": null,
-    "normal_verdict": null,
-    "site_verdict": null,
+    "producer_job": 1633,
+    "site_job": 1635,
+    "normal_verdict": "candidate verified; original rejected (-EINVAL)",
+    "site_verdict": "open (write_set pending)",
     "published": false,
-    "decision": "prepared_not_compiled"
+    "decision": "admitted_to_run_with_original_refusal_recorded"
   }
 ]
