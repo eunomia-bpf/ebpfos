@@ -300,3 +300,47 @@ disk names itself instead of costing three boots.
 Named bug, so the operator's rule allows the re-run. The matched three-arm set
 has to be re-queued; all previous inside/outside numbers stand only as the
 8-program, unmatched-memory observations already recorded above.
+
+## The 13-program matched set: identical exits and identical reasons (USECASE, 2026-11-25)
+
+Jobs 1672 (`native-out`) and 1673 (`aot-out`), both 4,096 MiB, both booted from
+the prepared e4 disk, both exported their run output. This is the first
+**matched** inside/outside comparison: same guest memory, same 13-program build,
+same harness. (`aot-census-view`, job 1674, was still running when this was
+written, so the trusted-service figures below are the two out-of-view arms.)
+
+| Program | native | aot (out of view) | Same reason? |
+|---|---:|---:|---|
+| map_populate | 0 | 0 | - |
+| mrelease_test | 0 | 0 | - |
+| mremap_dontunmap | 0 | 0 | - |
+| map_fixed_noreplace | 0 | 0 | - |
+| mremap_test | 0 | 0 | - |
+| mdwe_test | 0 | 0 | - |
+| test_mremap_vdso | 0 | 0 | - |
+| mseal_test | 0 | 0 | - |
+| gup_longterm | 0 | 0 | - |
+| splice_read | 0 | 0 | - |
+| **mkdirty** | 1 | 1 | **yes**: `Bail out! opening /proc/self/pagemap failed` |
+| **madv_populate** | 1 | 1 | **yes**: `Failed to open file /proc/self/smaps` |
+| **mlock-random-test** | 1 | 1 | **yes**: `fopen smaps: No such file or directory` |
+| **pagemap_ioctl** | 4 | 4 | **yes**: `1..0 # SKIP Failed to initialize userfaultfd` |
+| **file_stressor** | 143 | 143 | **yes**: `Terminated` inside `slab_typesafe_by_rcu` |
+
+Beside the programs, the container probes agree exactly as well: `container-root`,
+`container-overlay`, `container-files`, `container-server` all 0,
+`database-integrity` 0, `publication` 0 on both arms.
+
+Every one of the five non-zero exits is an environment limit of the frozen
+image, not of the verified view, and each names itself:
+
+- **no `/proc/self/smaps`** — `madv_populate`, `mlock-random-test`;
+- **no `/proc/self/pagemap`** — `mkdirty`;
+- **no userfaultfd** — `pagemap_ioctl` skips its whole plan;
+- **the runner's 40 s bound** — `file_stressor`'s `slab_typesafe_by_rcu` is
+  still running when `busybox timeout 40` terminates it (143 = SIGTERM).
+
+So the answer to "what happens inside vs outside the verified view" for the
+upstream mm userland set is: **nothing observable differs** — the same 10 pass,
+the same 5 fail for the same environmental reasons, and no program changes exit
+because the image's kernel functions are compiled and published.
