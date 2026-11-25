@@ -86,8 +86,14 @@ static int prepare(void *buffer, unsigned int bytes)
 	 */
 	read_lock(&tasklist_lock);
 	for_each_process_thread(process, thread) {
-		error = rt_epoch_snapshot_add(&task_lease_snapshot, buffer,
-					      task_lease_payload(thread));
+		/* A task that has not used a lease yet has no payload. Give it
+		 * one now rather than skipping it: the population must cover
+		 * every live task, and a failure aborts the transaction.
+		 */
+		error = task_lease_allocate(thread);
+		if (!error)
+			error = rt_epoch_snapshot_add(&task_lease_snapshot, buffer,
+						      task_lease_payload(thread));
 		if (error)
 			break;
 	}

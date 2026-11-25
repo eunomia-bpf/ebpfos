@@ -15,7 +15,7 @@ ownership adapter — written against the existing snapshot API in
 |---|---|
 | `prepare()` | enumerates every live task with `for_each_process_thread` under `tasklist_lock` (read) into one stopped transaction and records each task's lease payload |
 | `commit()` / `restore()` | writes the converted records and restores the saved payloads; both refuse a frame count that disagrees with the enumeration |
-| `task_lease_allocate()` | creates the payload at first use of a task; `kzalloc(16, GFP_KERNEL)`, zero means "no lease" |
+| `task_lease_allocate()` | creates the payload; `kzalloc(16, GFP_KERNEL)`, zero means "no lease". Called at first use and, in `prepare()`, for every live task that has none yet so the population is complete |
 | `task_lease_release()` | frees it in the existing task-release path |
 | three `__bpf_kfunc` wrappers | the entry points a component callback calls, registered through one `btf_kfunc_id_set` |
 
@@ -26,8 +26,8 @@ directions write the same object.
 ## What it does not do
 
 - It is not wired into `dup_task_struct`/`free_task` yet: the two hooks are
-  written and exported but nothing calls them, so no build in this tree
-  allocates a payload.
+  written but nothing calls them, so no build in this tree allocates a payload
+  outside the epoch transaction itself.
 - It needs a `CONFIG_LINK_MIGRATION` build switch; the frozen configuration
   does not define it, so the file compiles to stubs there. Turning it on is an
   image change, which the freeze excludes.
