@@ -7,3 +7,5 @@ boot,passed,segments,loader_rc,build_rc,pgbench_rc,amcheck_rc,guest_oom_lines,ht
 6,True,11,0,0,0,0,0,578.5,206.6,87.1
 7,True,11,0,0,0,0,0,703.5,283.9,105.2
 8,True,11,0,0,0,0,0,614.7,207.1,88.2
+9,True,11,0,0,0,0,0,707.2,264.7,103.1
+10,True,11,0,0,0,0,0,588.1,211.3,88.9
