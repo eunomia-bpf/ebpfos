@@ -793,3 +793,34 @@ atime-filter-order-r3 (withdrawn) and stat-output-merge-r3 (withdrawn). No
 version is kept, so the time to the first kept gain remains unobserved. Every
 run's services and integrity checks passed, so the loop's mechanism is shown
 end to end; only the gain is absent.
+
+## The third cohort, prepared under the item 26 quiet window
+
+While the coordinator's item 26 table holds the host (quiet.lock, from 04:25
+UTC), no guest job was submitted here. The written work is the next cohort:
+three candidates on the allocator's fast paths, taken from the two retained
+guest profiles (1448 Linux, 1449 libbpf) and stated with their decision rule
+*before* any producer run, item 19 report or guest result
+(`next-cohort-plan.json`, `pending-versions.json`).
+
+The profile evidence is weak and is recorded as such: of 1,244 sampled
+all-CPU records in the libbpf run, 648 stayed unresolved and only 596 carried
+a name; `alloc_from_pcs` and `kmem_cache_free` appear 3 times each. Those
+counts cover every CPU and every service in the guest, so no candidate's
+benefit is predicted from them.
+
+| Version | Function | Change | Why the reordering is safe | Named risk |
+|---|---|---|---|---|
+| slab-free-fastpath-order | `slab_free` | free to the percpu sheaves, then run the two accounting hooks | both hooks only read the object's identity; the debugging hook that may consume the free or poison the object keeps its place on the slow path | the fast path accounts after the object is already in the sheaf |
+| free-to-pcs-cached-capacity | `free_to_pcs` | compare against the cache's cached capacity instead of re-loading the sheaf header | the header cannot change under the local lock | a sheaf installed with a different capacity would compare differently |
+| alloc-from-pcs-node-first | `alloc_from_pcs` | test the node-mismatch condition before taking the lock | the condition reads only values the lock does not change | on a NUMA image a migration between test and lock is not re-checked there |
+
+Decision rule, fixed now: each version is compiled by the existing producer and
+gets its item 19 report before any guest; then one five-pair alternating
+cohort, and a version is kept only if a second identical cohort puts its
+median on the same side with a comparable magnitude. Otherwise it is withdrawn
+and the first kept gain stays unobserved — the rule the last two versions were
+decided by, and the reason their disagreeing cohorts mattered.
+
+Compilation of these three waits for quiet.lock to clear. Nothing here is a
+measurement.

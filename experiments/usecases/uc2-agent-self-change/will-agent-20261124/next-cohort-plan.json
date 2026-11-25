@@ -1,0 +1,47 @@
+{
+  "cohort": "case 2 agent loop, third cohort (allocator fast paths)",
+  "stated_utc": "2026-11-25T04:40Z",
+  "stated_before": "any producer, item 19 report or guest result for these three versions",
+  "profile_source": "the retained libbpf and Linux guest profiles (jobs 1449 and 1448), mixed-service sampling, named symbols only",
+  "profile_evidence": {
+    "named_samples_libbpf1449": 596,
+    "unresolved_samples_libbpf1449": 648,
+    "alloc_from_pcs": 3,
+    "kmem_cache_free": 3,
+    "slab_alloc_path_note": "the profile counts samples over every guest CPU, so a symbol's count is not per-task attribution; no version's benefit is predicted from these counts"
+  },
+  "candidates": [
+    {
+      "id": "slab-free-fastpath-order",
+      "function": "slab_free",
+      "source": "mm/slub.c",
+      "recipe": "mm/.slub.o.cmd",
+      "change": "free to the percpu sheaves before running the two accounting hooks, then account; the slow path keeps the original order",
+      "why_order_is_safe": "memcg_slab_free_hook and alloc_tagging_slab_free_hook only read the object identity; slab_free_hook (which may consume the free via kfence or poison the object) keeps its position in the slow path",
+      "risk": "the fast path accounts after the object is already in the sheaf, so a concurrent consumer of the same cache could see an unaccounted free for the width of two calls"
+    },
+    {
+      "id": "free-to-pcs-cached-capacity",
+      "function": "free_to_pcs",
+      "source": "mm/slub.c",
+      "recipe": "mm/.slub.o.cmd",
+      "change": "compare against the cache's cached sheaf_capacity instead of re-loading the sheaf header through the pointer",
+      "why_order_is_safe": "the sheaf header cannot change under the local lock, so the compared value is the one the original load returns",
+      "risk": "if a sheaf were installed with a capacity different from s->sheaf_capacity, the comparison would differ; the original guards that case on allocation, not here"
+    },
+    {
+      "id": "alloc-from-pcs-node-first",
+      "function": "alloc_from_pcs",
+      "source": "mm/slub.c",
+      "recipe": "mm/.slub.o.cmd",
+      "change": "test the node-mismatch condition before taking the sheaf lock, so the local case skips a re-check it cannot need",
+      "why_order_is_safe": "the condition only reads node_requested, node and numa_mem_id(), all unchanged by the lock",
+      "risk": "on a NUMA image the early test runs before the lock, so a cpu migration between test and lock is not re-checked at that point; the original re-checks under the lock only after taking an object"
+    }
+  ],
+  "admission_rule": "each version is compiled by the existing producer, then the item 19 site report runs on it before any guest; a report-only refusal refuses the version (no publication)",
+  "confirmation_rule": "first a single five-pair alternating cohort; if its median task time is lower for the candidate, a second identical cohort must put its median on the same side with a comparable magnitude before the version is called kept; otherwise it is withdrawn and the first kept gain stays unobserved",
+  "confirmation_rule_reason": "the previous two versions showed arm-level build-time spread (sd 1.1-1.8 s) several times the paired medians (0.08-0.31 s), and their cohorts disagreed in sign",
+  "integrity_rule": "every arm: build/ELF/pg_amcheck 0 and four byte phases 0; candidate must load verified and publish/restore without error",
+  "not_claimed": "no guest has run for these three; no task-time, service or integrity number exists for them yet"
+}

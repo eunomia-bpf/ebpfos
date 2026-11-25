@@ -1,0 +1,41 @@
+[
+  {
+    "id": "slab-free-fastpath-order",
+    "target": "slab_free",
+    "source": "mm/slub.c",
+    "recipe": "mm/.slub.o.cmd",
+    "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/slab_free.c",
+    "producer_job": null,
+    "site_job": null,
+    "normal_verdict": null,
+    "site_verdict": null,
+    "published": false,
+    "decision": "prepared_not_compiled"
+  },
+  {
+    "id": "free-to-pcs-cached-capacity",
+    "target": "free_to_pcs",
+    "source": "mm/slub.c",
+    "recipe": "mm/.slub.o.cmd",
+    "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/free_to_pcs.c",
+    "producer_job": null,
+    "site_job": null,
+    "normal_verdict": null,
+    "site_verdict": null,
+    "published": false,
+    "decision": "prepared_not_compiled"
+  },
+  {
+    "id": "alloc-from-pcs-node-first",
+    "target": "alloc_from_pcs",
+    "source": "mm/slub.c",
+    "recipe": "mm/.slub.o.cmd",
+    "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/alloc_from_pcs.c",
+    "producer_job": null,
+    "site_job": null,
+    "normal_verdict": null,
+    "site_verdict": null,
+    "published": false,
+    "decision": "prepared_not_compiled"
+  }
+]
