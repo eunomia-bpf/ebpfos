@@ -1301,7 +1301,6 @@ echo "$request_status" > /output/request-choices.rc
         files['workload-controller.sh']=a.workload_controller
         publication='/bin/busybox sh /workload-controller.sh '+shlex.quote(a.workload_argument or '')
     if getattr(a,'scope_from_start',False):
-        publication='/bin/busybox sh /case4-snapshot.sh midrun'
         # `--switch-global` moves the client release (CASE_REALTIME_START,
         # clients-go, the clients-started snapshot) and the JIT arming into
         # case4-hold.sh. Running the hold is therefore required whenever that
@@ -1309,8 +1308,28 @@ echo "$request_status" > /output/request-choices.rc
         # never released, no clients-started snapshot exists, and the overlap
         # check rejects the window (mballoc 1608/1613/1657). (USECASE,
         # 2026-11-25, coordinator-named runner defect 1 and 2.)
+        #
+        # The midrun snapshot cannot be taken before the release either: with
+        # the release moved into the hold, a snapshot taken first sees no
+        # client at all (every `client <pid>` line absent, all three clients
+        # inactive) and the overlap check rejects the window even though the
+        # hold works. Job 1670's policy arm measured exactly this - midrun at
+        # uptime 72.87 s, clients-started at 73.11 s, i.e. midrun 0.24 s
+        # BEFORE the release. So it moves into the hold, right after
+        # clients-started (see the `hold =` line below). (USECASE, 2026-11-25,
+        # runner defect 4.)
+        # When a package is published, image-link already runs
+        # `sh /case4-hold.sh` as its published child (the `publication=`
+        # above), so the hold must NOT be appended a second time: doing that
+        # ran the whole live window twice (probe-r4-defect4: the hold line
+        # appears both inside the image-link command and on its own).
+        # (USECASE, 2026-11-25, runner defect 5.)
+        hold_inside_loader = bool(package) and not getattr(a,'workload_controller',None)
         if build_disk or (a.switch_global and package):
-            publication+='\n/bin/busybox sh /case4-hold.sh'
+            if not hold_inside_loader:
+                publication+='\n/bin/busybox sh /case4-hold.sh'
+        else:
+            publication='/bin/busybox sh /case4-snapshot.sh midrun'
     if getattr(a,'workload_files',None):
         files.update({name:Path(path) for name,path in json.loads(a.workload_files.read_text()).items()})
     if a.preload_switch and package:
@@ -1432,7 +1451,11 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
         begin = script.index('echo CASE_REALTIME_START > /dev/console\n')
         end = script.index('$bb sh /case4-snapshot.sh clients-started\n', begin)
         end += len('$bb sh /case4-snapshot.sh clients-started\n')
-        clients = script[begin:end]
+        # `midrun` belongs after the release, not before it: the release moved
+        # into this block, so a snapshot taken first sees no client at all
+        # (job 1670: midrun at uptime 72.87 s, clients-started at 73.11 s).
+        clients = (script[begin:end]
+                   +'$bb sh /case4-snapshot.sh midrun\n')
         script = script[:begin]+script[end:]
         # If loading/publication fails before its child runs, the same
         # workers still need to finish so PID1 can export the failure. Their
