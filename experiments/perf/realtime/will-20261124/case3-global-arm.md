@@ -129,6 +129,32 @@ that base symbol does not exist). 6 of the 1026 objects of the loop package
 therefore did not load; the publication still reported `linked 514`, and the
 controllers of the measured loop are active.
 
+## The control arm
+
+To make the Native row deciding, the same run is repeated on the same image
+with **nothing published** (job 1722, `20261125-usecase-case3-control-native`).
+Its command is job 1704's, character for character, with only the three
+publication arguments removed:
+
+| 1704 (candidate) | 1722 (control) |
+|---|---|
+| `--loop-package .../loop/candidate` | - |
+| `--loop-mode shared` | - |
+| `--retain-loop-version` | - |
+
+Everything else stays: `--applications /workspaces/store/apps/static`, the
+`ros2-statistics` topics, `--pilot-image native`, `--map-create-package
+.../case4-map-create-register-abi-20261123/native`, `--guest-console-seconds
+600`, the same 10 s signalled interval, the same co-running pgbench and
+stress-ng load. `loop_binding` returns None when `loop_package` is unset
+(`run.py:40-43`), so no `image-link`, no `ptview`, no text patch runs; the
+ROS 2 controllers execute the image's own compiled scheduling/timer code.
+
+The difference between the two rows is therefore exactly "this version
+published and running" vs "the image's own code running", which is what the
+case-3 claim needs. 1704 is **not** re-run (operator: a cohort that ran once
+is not repeated).
+
 ## Result: AoT (job 1706)
 
 The AoT arm booted, published (`linked 1`, `linked 514`, the same six
