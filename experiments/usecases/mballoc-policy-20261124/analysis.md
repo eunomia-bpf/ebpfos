@@ -324,3 +324,45 @@ not on anything ext4 did; see the section above.
   package arm only. The original arm publishes no package, so `image-link` is
   never involved, the hold is never inserted, and neither defect can reach it.
   That is why the original arm's single run is valid and was not repeated.
+
+## The policy does move the extent layout (job 1675, measured)
+
+Job 1675's live window was cut short by runner defect 6 (below), so its
+throughput numbers are not usable. Its **extent measurement is valid**
+(`measure rc=0`; `measure.py` reads the disk the guest wrote, independent of
+the guest's own exit status):
+
+| class | arm | files > 64k | extents | max extents |
+|---|---|---:|---:|---:|
+| relation | original | 56 | 106 | 41 |
+| relation | **policy** | **52** | **68** | **15** |
+| wal | original | 15 | 19 | 2 |
+| wal | **policy** | **13** | **13** | **1** |
+
+The policy entry (`ext4_mb_normalize_request`) cuts relation extents by 36%
+(106 → 68) and the worst fragmented file from 41 extents to 15, and WAL extents
+by 32% (19 → 13) with no file above 1 extent. That is the mechanism working:
+the same workload, the same template, only the published function changed.
+
+Its throughput must come from a clean run (job 1680), because 1675's window
+was aborted:
+
+## Runner defect 6: a diagnostic probe aborted the live window (USECASE, 2026-11-25)
+
+`case4-snapshot.sh` ends each phase by running `case4-integrity.sh`, and a
+nonzero exit there returned to a hold that runs under `set -eu`. At
+`before-withdraw` the HTTP probe got `Connection refused` (nginx's listeners
+were still open in the same phase's snapshot, and the nginx benchmark recorded
+`connect 0` errors) and the hold aborted:
+
+- nginx served 155,138 requests instead of ~350,000 (r2 5159 req/s against the
+  original arm's 11541);
+- pgbench wrote only its version line - no `tps`, no `done`;
+- `publication.rc` was 1, so `summarize_switch_workload` raised before writing
+  `switch-metrics.json`.
+
+The probe is a diagnostic: its code is recorded in `<phase>.integrity-rc` and
+read later by `switch_summarize`. It must not drive control flow. Fixed with
+`|| :`, so the phase still records the verdict and the window keeps running.
+The integrity verdict itself is still reported honestly - 1675 records
+`before-withdraw` and `after-withdraw` as 1.
