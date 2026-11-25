@@ -1615,8 +1615,17 @@ def summarize_switch_workload(a):
         if read(raw, app+'.worker-rc').strip() != '0':
             raise ValueError(app+' worker failed; raw retained')
     receipt = json.loads(read(raw, 'publication.json')) if package else None
+    # A publication act is a linked entry, a linked operation table, or a
+    # loaded program with no binding at all: a table-only component (one
+    # function, zero operations) publishes by loading its body and binding
+    # nothing, and its receipt honestly reports linked_entries 0. Requiring
+    # entries > 0 rejected five valid arms of job 1647 (verified 1, trusted 0,
+    # linked 0/restored 0). (USECASE, 2026-11-25.)
+    published_units = ((receipt or {}).get('linked_entries', 0) +
+                       (receipt or {}).get('linked_operations', 0) +
+                       sum(((receipt or {}).get('loaded_programs') or {}).values()))
     if receipt and not (receipt.get('publication_attempted') and receipt.get('returncode') == 0 and
-                        (receipt.get('linked_entries', 0) > 0 or receipt.get('linked_operations', 0) > 0) and
+                        published_units > 0 and
                         receipt.get('linked_entries') == receipt.get('restored_entries') and
                         receipt.get('linked_operations', 0) == receipt.get('restored_operations', 0)):
         raise ValueError('publication or withdrawal incomplete; raw retained')
