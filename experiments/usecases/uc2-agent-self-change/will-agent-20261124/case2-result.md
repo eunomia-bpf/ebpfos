@@ -448,3 +448,18 @@ Third candidate arm (`pair-02-upstream`) gives the same result again: WARN
 count 0, `linked 28`, no `RT_COMPONENT_COMPLETE`. Three independent guests, the
 same split - so the stall and the WARN are two facts about two different
 entries, and the stall is what a published arm has to survive.
+
+## The package without `tcp_recvmsg_locked`: four guests, one result (USECASE, 2026-11-25)
+
+A 30-of-31-entry package (the same as the running image minus
+`tcp_recvmsg_locked`) was applied in five independent guests. Four have
+finished; every one is the same: **WARN count 0**, `linked 28`, and no
+`RT_COMPONENT_COMPLETE`.
+
+So the two facts separate cleanly and are not the same defect:
+
+- **`tcp_recvmsg_locked` causes the WARN** (`TCP recvmsg seq # bug`, inside
+  unmodified `net/ipv4/tcp.c`). Removing it removes the WARN in 4/4 guests.
+- **The stall survives its removal**, so the stall is not caused by that
+  function. It is the second defect, and it is what a published arm has to
+  survive before this candidate is releasable.
