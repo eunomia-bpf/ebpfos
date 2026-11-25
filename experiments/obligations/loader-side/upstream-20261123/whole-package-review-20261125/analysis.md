@@ -89,3 +89,17 @@ obligations, all open for named missing records. With case2 (10 reports,
 8/92), M10 (16 reports, 8/152) and map_create (2 reports, 4/16) this
 completes item15's requested real-version population: 36 reports,
 20 discharged and 340 open obligations, 0 refuted.
+## Reproduction
+
+Re-run 2026-11-25 07:13 UTC from the same config, without rebuilding or
+rerunning any producer:
+
+```
+python3 -m verifier.tools.componentizer.effects.obligations \
+  --config experiments/obligations/loader-side/upstream-20261123/phobos-2323/report/config.json \
+  --out /tmp/verify-2323
+```
+
+It reports `versions: 8` and the same eight rows, each 0 discharged / 10 open /
+0 refuted, so the cohort's counts are reproducible from committed inputs. The
+re-run output is a scratch copy; the committed report remains the record.
