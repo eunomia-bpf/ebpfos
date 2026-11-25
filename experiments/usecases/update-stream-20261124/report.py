@@ -34,7 +34,7 @@ def read(path, name):
 
 def one(tree, stage):
     out = tree/'raw/usecase-applications'/f'20261125-will-update-{stage}'
-    row = dict(stage=stage, applied='', cause='', rollback='', pause_ms='',
+    row = dict(stage=stage, applied='', cause='', rollback='',
                services_ok='', linked='', restored='')
     if not (out/'switch-workload.json').is_file():
         row['applied'] = 'not run'
@@ -63,14 +63,22 @@ def one(tree, stage):
         # the row reports what happened rather than "no receipt".
         linked = [l.split('\t')[1] for l in log.splitlines()
                   if l.startswith('linked\t') and len(l.split('\t')) > 1]
-        rejected = [l.split('\t')[1].strip() for l in log.splitlines()
-                    if l.startswith('verified rejection')]
+        restored = [l.split('\t')[1] for l in log.splitlines()
+                    if l.startswith('restored\t') and len(l.split('\t')) > 1]
         row['linked'] = linked[-1].strip() if linked else ''
-        row['rejected'] = ','.join(sorted(set(rejected)))[:120]
-        rc = read(raw, 'publication.rc')
+        row['restored'] = restored[-1].strip() if restored else ''
         row['applied'] = 'yes (console)' if linked else 'no publication'
+        if restored:
+            row['rollback'] = ('entry count restored' if restored[-1].strip() == row['linked']
+                               else f"restored {restored[-1].strip()} of {row['linked']}")
+        rc = read(raw, 'publication.rc')
         if rc:
             row['cause'] = f'publication.rc={rc.strip()}'
+    # Rejections are a console fact whether or not the run produced a receipt:
+    # a receipt counts what was linked, not what the verifier refused.
+    rejected = [l.split('\t')[1].strip() for l in log.splitlines()
+                if l.startswith('verified rejection')]
+    row['rejected'] = ','.join(sorted(set(rejected)))[:160]
     services = {}
     for app in ('nginx', 'database', 'redis'):
         v = read(raw, app+'.worker-rc')
@@ -104,16 +112,20 @@ def main():
     for s in stages:
         r = one(args.tree, s)
         log = read(args.tree/'raw/usecase-applications'/f'20261125-will-update-{s}', 'run-serial.log')
-        # The loader stamps `control_ns publish` per publication; the last one
-        # is the one made with the workload running (`--scope-from-start`),
-        # the earlier ones being boot-time passes. The withdrawal has no
-        # control window of its own (`image_link.c` observes 'detach' on one
-        # path only), so it is reported by its receipt and integrity probes.
+        # The loader stamps `control_ns publish` per publication and
+        # `control_ns detach` for the withdrawal; the last of each is the one
+        # made with the workload running (`--scope-from-start`), the earlier
+        # ones being boot-time passes.
         pauses = [l.split('\t')[2] for l in (log or '').splitlines()
                   if l.startswith('control_ns\tpublish\t')]
         pause = pauses[-1].strip() if pauses else ''
         r['publish_pause_ns'] = pause
         r['publish_pause_ms'] = f'{int(pause)/1e6:.3f}' if pause.isdigit() else ''
+        detaches = [l.split('\t')[2] for l in (log or '').splitlines()
+                    if l.startswith('control_ns\tdetach\t')]
+        detach = detaches[-1].strip() if detaches else ''
+        r['detach_pause_ns'] = detach
+        r['detach_pause_ms'] = f'{int(detach)/1e6:.6f}' if detach.isdigit() else ''
         rows.append(r)
     fields = list(dict.fromkeys(k for r in rows for k in r))
     w = csv.DictWriter(sys.stdout, fieldnames=fields)
