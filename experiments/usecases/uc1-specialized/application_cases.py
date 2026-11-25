@@ -1082,7 +1082,9 @@ def switch_workload(a, execute=False):
             server = 'in_server_scope '+startup[source_app]
             body = body.replace(server,
                 "$bb printf '%s\\n' 'case4 distinct peer bytes 0123456789' "
-                "> /tmp/nginx/html/peer.txt\n"+server, 1)
+                "> /tmp/nginx/html/peer.txt\n"
+                "$bb printf '%s\\n' 'case4 whiteout candidate' "
+                "> /tmp/nginx/html/deleted.txt\n"+server, 1)
         if app=='peer':
             body=body.replace('/tmp/nginx','/tmp/peer').replace('/output/nginx','/output/peer').replace(':8080',':8081')
             command=command.replace('/output/nginx','/output/peer').replace(':8080',':8081')
@@ -1169,6 +1171,23 @@ case "$phase" in
  before-publication|published|before-withdraw|midrun|after-withdraw)
   $bb sh /case4-integrity.sh "$phase" || : ;;
 esac
+
+# Whiteout observation for the namei version: does a lookup of deleted.txt
+# from inside a scope return ENOENT while the same name outside it is visible?
+# Run from a child that moves itself into the named cgroup and execs busybox,
+# exactly as in_server_scope does for the service starts. This is an
+# observation, never a control-flow input: the status goes to whiteout.rc and
+# nothing downstream reads it.
+if [ "$phase" = midrun ]; then
+ for group in case4-build case4-database; do
+  {
+   $bb sh -c 'echo 0 > "/sys/fs/cgroup/$1/cgroup.procs"; shift; exec "$@"' \
+     sh "$group" $bb stat -c '%s %n' /tmp/nginx/html/deleted.txt
+  } > /output/whiteout-$group.stdout 2> /output/whiteout-$group.stderr
+  # Record the stat's own status; `|| :` would leave $? at 0 every time.
+  echo "$group $?" >> /output/whiteout.rc
+ done
+fi
 '''
     integrity = '''set -eu
 bb=/bin/busybox
