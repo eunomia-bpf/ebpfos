@@ -1,0 +1,47 @@
+{
+  "policy": "W2 end-to-end request deadline",
+  "setters": [
+    "PR_SET_APPLICATION_REQUEST (request-lease-setter.patch, entry __x64_sys_prctl)"
+  ],
+  "carrier": [
+    "task_struct.application_request_{deadline_ns,id} (request-deadline-block.patch)",
+    "skb.application_request_{deadline_ns,id} (request-deadline-block.patch)",
+    "bio.bi_request_{deadline_ns,id} (request-deadline-block.patch)",
+    "request.request_{deadline_ns,id} (request-deadline-block.patch)",
+    "wb_writeback_work.application_request_{deadline_ns,id} (request-deadline-block.patch)",
+    "wait_page_queue.request_{deadline_ns,id} (request-pagecache.patch)",
+    "sock.sk_request_{deadline_ns,id} (request-receive-wakeup.patch)"
+  ],
+  "boundaries": [
+    "tcp_data_queue, tcp_try_coalesce: receive bytes carry the socket lease",
+    "tcp_recvmsg_locked: bytes read become the task lease",
+    "__tcp_transmit_skb: transmitted segment keeps the socket lease",
+    "try_to_wake_up, pick_next_task_fair: lease survives sleep and handoff",
+    "wake_page_function, folio_wait_bit_common: lease survives a folio wait",
+    "submit_bio, blk_mq_bio_to_request, blk_rq_prep_clone, blk_steal_bios: bio and request carry it",
+    "attempt_merge, bio_attempt_back_merge, bio_attempt_front_merge: merge keeps the earliest deadline",
+    "blk_update_request, blk_rq_recompute_request_deadline: completion recomputes from the remaining chain",
+    "sched_rq_cmp: within one hardware queue the soonest deadline dispatches first",
+    "wb_writeback and its work items: lease survives worker handoff, restored afterwards"
+  ],
+  "lowered": {
+    "kernel_sys_c": 1,
+    "net_ipv4_tcp_c": 1,
+    "net_ipv4_tcp_input_c": 1,
+    "net_ipv4_tcp_output_c": 1,
+    "kernel_sched_core_c": 1,
+    "kernel_sched_fair_c": 1,
+    "net_core_sock_c": "lowering_incomplete: static sk_init_common not emitted",
+    "mm_filemap_c": 2,
+    "block": "source layer only in this experiment; block entries were lowered by 1517/1529/1569 with 0 entries each",
+    "original_unmodified": "compiled for the layout pair (kernel/sched/core.c)"
+  },
+  "not_done": [
+    "installed storage for the added fields (layout classifier: epoch)",
+    "a published W2 version and a real key-request tail-latency measurement",
+    "combination checking across the two versions on a shared object"
+  ],
+  "rq": "RQ2",
+  "evidence": "this file and the .patch files beside it",
+  "limits": "Source and lowering only. The W2 policy has never executed; every number attributed to it elsewhere belongs to a different experiment."
+}
