@@ -151,7 +151,7 @@ in their own cgroups with the original, two pairs, `package-verified`
 published from start with `--load-verified-tiers`. Output:
 `raw/usecase-applications/20261124-namei-lookup-fast-hide-verified`.
 
-Observed so far (serial logs, `measurement-1561/`):
+Observed (serial and worker logs, windows.csv: `measurement-1561/`):
 
 | Arm | Loader | Build wall | Build/ELF/validation rc | nginx req/s | pgbench tps |
 |---|---|---|---|---|---|
@@ -165,8 +165,17 @@ the run; USECASE's 1527 image arm on the same workload took 28.54 s with
 nginx 16,224 req/s and pgbench 809.6 tps. The image arm then returned 1:
 "guest console inactive for 600s" after its build, with redis.csv holding
 only its header, the same incomplete-guest failure USECASE recorded for
-1516/1518. That arm carries no package, so the failure is outside the
-version; it leaves no valid pair-00 comparison.
+1516/1518. The package arm ended the same way at 00:30 (returncode 1,
+"run guest incomplete"; console silent after 00:20, past its build and
+before the withdrawal phase). Both arms stalled in the Redis client under
+the same host load, the original arm without any package, so the stall is
+not attributed to the version. pair-01 had just booted; at 00:31 we killed
+1561 (pueue kill, then the exact leftover runner/guest pids 1047934,
+1158252, 1159121, 1159122, 1159138 of this job) to return will's CPUs to
+the other lanes, since a run under this load yields no valid timing.
+Result: the version was published verified to the build cgroup and a real
+build completed under it; no task-time ratio, service-tail ratio or
+withdrawal observation exists.
 
 ## 5. Comparison with namei_ext's own numbers
 
