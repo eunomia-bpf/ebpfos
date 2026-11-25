@@ -1,0 +1,11 @@
+job,trial,arm,raw_path,returncode,note
+1425,1795548295206848252,overlayfs userspace build,"experiments/case5-verified-view/reproducers-will-20261124 (build.json, build.log)",0,build.json/build.log in this directory
+1450,1795550857761660301,memory/splice userspace build,experiments/case5-verified-view/reproducers-will-20261124/memory-splice-1450,0,"splice_read, cow, gup_longterm"
+1459,1795551457811225549,"inside view, 2 GiB (first)",raw/usecase-applications/20261124-will-case5-aot-census-view-selftests,137,OOM at 1067 verified; publication not attempted
+1463,1795552153826704870,"outside, Native",raw/usecase-applications/20261124-will-case5-native-out-selftests-r2,0,13 programs; services ok
+1464,1795552210937629788,"outside, AOT",raw/usecase-applications/20261124-will-case5-aot-out-selftests-r2,0,13 programs; matches Native
+1616,1795571611985785840,8 upstream mm/x86 builds,raw/case5-mm-build-1616,0,all build/ELF 0; CC/LD/AR 0
+1617,1795574164636379895,outside with 8 new programs (first),raw/usecase-applications/20261125-will-case5-mm-native-out,1,e4/disk.raw path missing
+1618,1795574164636379895,"outside, Native, 13 programs",raw/usecase-applications/20261125-will-case5-mm-native-out-r2,0,guest-results-mm-1618.csv
+1621,1795575019919686507,"inside view, 2 GiB",raw/usecase-applications/20261125-will-case5-mm-aot-view-01,137,"OOM at 1067 verified, same as 1459"
+1622,1795575504233537498,"inside view, 4 GiB",raw/usecase-applications/20261125-will-case5-mm-aot-view-02,0,"1368 verified/0 trusted, 1334/1334, 13/13 programs identical"

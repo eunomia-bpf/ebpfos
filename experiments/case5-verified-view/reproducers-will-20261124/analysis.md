@@ -324,3 +324,13 @@ program entered a replaced body, an isolated performance comparison, or a
 defect-reproduction difference. Item 19-style provenance for these functions
 is unchanged, and the three environment-limited programs are unchanged
 environment limits.
+
+## Every case 5 run on will, by job id and path
+
+`runs.csv` names each run: job id, trial, arm, the raw path beneath
+`/workspaces/store/trees/edit-loop-native`, its return code and a one-line
+note. The inside view is 1622 (`20261125-will-case5-mm-aot-view-02`), the
+outside Native arm is 1618 (`20261125-will-case5-mm-native-out-r2`), and the
+two AOT outside arms from the previous day are 1464 with 1463 as its Native
+counterpart; all four are retained, and the two failed inside attempts (1459
+at 2 GiB, 1621 at 2 GiB) are listed rather than dropped.
