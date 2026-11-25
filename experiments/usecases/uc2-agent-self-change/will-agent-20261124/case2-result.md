@@ -509,7 +509,7 @@ build workload and data disk are identical.
 | arm | loader cgroup | guests finishing | WARN |
 |---|---|---|---|
 | `w2-norecvmsg-five` (1686) | `case4-build` | **0 of 5 finish** | 0 |
-| `w2-norecvmsg-dbslot` (1701) | `case4-database` | **4 of 4 so far** | 0 |
+| `w2-norecvmsg-dbslot` (1701) | `case4-database` | **5 of 5 finished** | 0 |
 
 Both publish (`linked 28` in every guest of both arms). The only difference is
 the cgroup, and it decides whether the guest reaches `RT_COMPONENT_COMPLETE`.
