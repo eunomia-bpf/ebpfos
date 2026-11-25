@@ -7,11 +7,15 @@
   "question": "Can a source version chosen from a real guest build profile pass item 19, run only in the build cgroup, and reduce task time while nginx and PostgreSQL stay correct?",
   "workload": "libbpf build from the restored kernel tools tree, -j4, beside nginx, Redis and PostgreSQL with the unchanged 30 s windows; guest 4 vCPU / 2 GiB",
   "mechanism": "the existing producer compiles one component; the existing loader publishes it to the build cgroup (case4-build) before the build starts; the item 19 site report runs before any execution",
-  "proposals": 13,
-  "refused_by_verifier_or_site": 10,
+  "proposals": "18 proposed versions: 13 in the first/retry/next-three rounds (versions.csv), 5 allocator candidates (pending-versions.json)",
+  "refused_by_verifier_or_site": "12: 10 of the first 13 by the ordinary verifier or item 19, plus slab_free, alloc_from_pcs-not-measured, kmem_cache_free and handle_mm_fault of the allocator round (two of those are codegen-identical rather than refused, see pending-versions.json)",
   "executed": [
-    "atime-filter-order-r3",
-    "stat-output-merge-r3"
+    "atime-filter-order-r3 (1612, 1614)",
+    "stat-output-merge-r3 (1527, 1623, 1624)",
+    "clockevents-compact-fallback-r3 (published; comparison incomplete)",
+    "free-to-pcs-cached-capacity (1647, five pairs)",
+    "w2-request-lease (1683, withdrawn on the TCP recvmsg WARN)",
+    "w2-no-recvmsg set (1701, five pairs)"
   ],
   "kept": [],
   "first_kept_gain_seconds": null,
@@ -38,6 +42,34 @@
         1.0096
       ],
       "decision": "withdrawn (signs disagree)"
+    },
+    {
+      "version": "free-to-pcs-cached-capacity",
+      "jobs": [
+        1647
+      ],
+      "pairs": 5,
+      "task_seconds": {
+        "control": [
+          46.963,
+          27.128,
+          30.523,
+          32.419,
+          31.729
+        ],
+        "candidate": [
+          31.996,
+          27.72,
+          32.054,
+          32.883,
+          30.707
+        ],
+        "median_control": 31.729,
+        "median_candidate": 31.996,
+        "median_delta": 0.465,
+        "note": "pair-00 control is a 46.96 s first-boot outlier; without it the four remaining pairs give +0.529 s"
+      },
+      "decision": "withdrawn: the candidate is not faster in either reading; all ten arms returned 0 and pg_amcheck was 0 in every arm"
     },
     {
       "version": "w2-no-recvmsg set (30 entries; W2 end-to-end request set minus tcp_recvmsg_locked)",
