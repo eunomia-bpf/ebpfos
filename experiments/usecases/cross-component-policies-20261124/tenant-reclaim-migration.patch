@@ -1,39 +1,44 @@
 diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
 --- a/include/linux/memcontrol.h
 +++ b/include/linux/memcontrol.h
-@@ -204,6 +204,12 @@
+@@ -204,6 +204,13 @@
  	/* Private memcg ID. Used to ID objects that outlive the cgroup */
  	struct mem_cgroup_private_id id;
  
-+	/* The node this tenant asked its kernel memory to be placed on, or
-+	 * NUMA_NO_NODE for the original behaviour. It steers allocation,
-+	 * reclaim order and migration target; it never changes eligibility.
++	/* The node this tenant asked its kernel memory to be placed on, stored
++	 * as nid + 1 so zero means "not declared" (the original behaviour).
++	 * It steers allocation, reclaim order and migration target; it never
++	 * changes eligibility.
 +	 */
 +	int tenant_preferred_nid;
 +
  	/* Accounted resources */
  	struct page_counter memory;		/* Both v1 & v2 */
  
-@@ -739,6 +745,24 @@
+@@ -739,6 +745,28 @@
  
  struct mem_cgroup *get_mem_cgroup_from_current(void);
  
 +/* The tenant's declared kernel-memory placement node, or NUMA_NO_NODE.
 + * An explicitly requested node always wins. Only the node a caller has not
 + * chosen is redirected, so node-specific allocations keep their target.
++ *
++ * The declaration is stored as nid + 1, so a zero-filled memcg (the common
++ * case, and the one kmem_cache_zalloc produces) means "no declaration"
++ * instead of pinning every cgroup to node 0.
 + */
 +static inline int tenant_placement_nid(int requested)
 +{
 +	struct mem_cgroup *memcg;
-+	int nid;
++	int declared;
 +
 +	if (requested != NUMA_NO_NODE)
 +		return requested;
 +	rcu_read_lock();
 +	memcg = mem_cgroup_from_task(current);
-+	nid = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : NUMA_NO_NODE;
++	declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
 +	rcu_read_unlock();
-+	return nid;
++	return declared ? declared - 1 : NUMA_NO_NODE;
 +}
 +
  struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio);
@@ -51,21 +56,10 @@ diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
  static inline struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio)
  {
  	return NULL;
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -3986,6 +3986,7 @@
- 	memcg = kmem_cache_zalloc(memcg_cachep, GFP_KERNEL);
- 	if (!memcg)
- 		return ERR_PTR(-ENOMEM);
-+	memcg->tenant_preferred_nid = NUMA_NO_NODE;
- 
- 	error = xa_alloc(&mem_cgroup_private_ids, &memcg->id.id, NULL,
- 			 XA_LIMIT(1, MEM_CGROUP_ID_MAX), GFP_KERNEL);
 diff --git a/mm/vmscan.c b/mm/vmscan.c
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -6184,6 +6184,19 @@
+@@ -6184,6 +6184,18 @@
  	} while ((memcg = mem_cgroup_iter(target_memcg, memcg, partial)));
  }
  
@@ -76,10 +70,9 @@ diff --git a/mm/vmscan.c b/mm/vmscan.c
 +static int tenant_reclaim_nid(struct scan_control *sc, int fallback)
 +{
 +	struct mem_cgroup *memcg = sc->target_mem_cgroup;
++	int declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
 +
-+	if (memcg && memcg->tenant_preferred_nid != NUMA_NO_NODE)
-+		return memcg->tenant_preferred_nid;
-+	return fallback;
++	return declared ? declared - 1 : fallback;
 +}
 +
  static void shrink_node(pg_data_t *pgdat, struct scan_control *sc)

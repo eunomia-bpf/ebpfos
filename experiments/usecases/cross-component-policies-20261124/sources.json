@@ -196,7 +196,6 @@
     "result": "source-results-W2receive-1618.json"
   },
   "W3b": {
-    "patch": "tenant-reclaim-migration.patch",
     "headers": [
       "include/linux/memcontrol.h"
     ],
@@ -243,7 +242,10 @@
         "reason": "the static initializer is inlined into memcg allocation helpers; the two-field init is emitted through them, and the frontend does not emit the static definition itself"
       }
     },
-    "note": "the whole tenant placement boundary set: one declared node per cgroup, honoured by page allocation, slab allocation, reclaim allocation and the migration target"
+    "note": "the whole tenant placement boundary set: one declared node per cgroup, honoured by page allocation, slab allocation, reclaim allocation and the migration target",
+    "patches": [
+      "tenant-reclaim-migration.patch"
+    ]
   },
   "W2setter": {
     "patches": [

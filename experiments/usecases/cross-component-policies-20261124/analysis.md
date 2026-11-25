@@ -693,3 +693,21 @@ hooks yet, the build switch `CONFIG_LINK_MIGRATION` is not in the frozen
 configuration, and no epoch was built, published or run. So W2's remaining gap
 is no longer "no plan"; it is "one config-enabled build, the two hook call
 sites, and the run".
+
+## A real defect in the W3 patch, found by reading its own zero-fill
+
+`mem_cgroup` comes from `kmem_cache_zalloc`, so a new cgroup's
+`tenant_preferred_nid` starts at 0. `NUMA_NO_NODE` is -1, so the first
+version's "undecided" test (`!= NUMA_NO_NODE`) read every zero-filled cgroup
+as "the tenant declared node 0" — every cgroup pinned to node 0, i.e. the
+default silently became a policy.
+
+Fix: store the declaration as `nid + 1` and treat 0 as "not declared". The
+accessor, the reclaim preference and the migration target all decode it the
+same way, and the explicit `mem_cgroup_alloc` initializer hunk is no longer
+needed (zero already means undeclared), so it was dropped rather than left as
+a redundant write.
+
+Re-verified after the fix: `mm/vmscan.c` 1 entry, `mm/page_alloc.c` 3,
+`mm/slub.c` 15, all lowered (`source-results-W3b-1627.json`). This is a
+correctness fix to my own experiment source, not a change to any frozen input.
