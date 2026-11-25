@@ -166,14 +166,61 @@ Prepared request, in order:
 - Tier: r3 is the version to publish (normal verified, site open); r1 and
   r2 can load only as trusted.
 
+## PostgreSQL arm on the project-marked disk (wrapper, 2026-11-25)
+
+The shared runner stays unchanged. `pg_ext4_arm.py` imports
+experiments/usecases/uc1-specialized/application_cases.py as it is and wraps
+`experiments.perf.realtime.run.execute` for the one boot it starts:
+
+- it copies prepare-disk.sh's image to a fresh sparse file per boot and
+  passes it as --service-data-disk;
+- it removes `snapshot=on` from that drive only, so the host can read the
+  image after the guest exits;
+- after the runner's `/service-data` mount it creates `<arm>-rel/data` and
+  `<arm>-wal/pg_wal` (owned by uid/gid 1000, the postgres account the
+  database script creates) and links /tmp/pg/data to the data directory;
+- it rewrites the database script's `initdb -` to `initdb -X <arm>-wal/pg_wal -`,
+  so relation files inherit project 1 and WAL segments project 2;
+- it records the arm, drive and patched scripts in the run directory
+  (mballoc-arm.json, mballoc-guest-script.sh, mballoc-database-midrun.sh).
+
+The runner's prepare action with these arguments passed its shell syntax
+preview (raw/usecase-applications/20261125-mballoc-pg-preview-policy). The
+runner itself places PostgreSQL in /sys/fs/cgroup/case4-database, runs
+`pgbench -i -s1`, a 5 s warmup and the timed `pgbench -c16 -j4 -T30`, and
+for the policy arm publishes r3 globally (`image-link --load-verified-tiers
+/switch/image.tsv`, no --cgroup) after warmup and withdraws it after the
+clients. Allocations during that window, including flusher writeback, run
+r3; initdb and the pgbench -i load run before publication.
+
+`measure.py` reads an image read-only with debugfs (`ls -p`, `ex -l` leaf
+extents per file under <arm>-rel/data/base, global and <arm>-wal/pg_wal) and
+e2freefrag. `run-arms.sh` runs both arms in one queue job, one guest at a
+time: the original function first, then r3 published globally. Each arm gets
+its own image copy under raw/mballoc-policy-pg-20261125.
+
+Exact commands:
+
+    cd /workspaces/repository && python3 -m tools.jobs submit --kvm --lane assistant-MBALLOC --cwd /workspaces/repository --memory-gib 4 -- sh experiments/usecases/mballoc-policy-20261124/run-arms.sh
+    pueue -c /workspaces/store/queue/pueue.yml start <job>
+
+Results land in raw/mballoc-policy-pg-20261125/{status.txt, <arm>.runner.log,
+<arm>-extents/{extents.csv,summary.json,e2freefrag.txt}} and pgbench TPS in
+raw/usecase-applications/20261125-mballoc-pg-<arm>/run/database.txt.
+
+Run state, 00:22 UTC: not submitted. /workspaces had 23,523 MiB free and
+falling (24.7 GB, under the 25 GB floor) from other lanes' jobs; quiet.lock
+was absent and memory available was 20-21 GiB. Both boots add their image
+copies and run output (estimated a few hundred MB), so the job waits for
+free space above the floor. No TPS or extent number exists yet.
+
 ## Remaining
 
-- Guest arm: the controller described above. It needs one runner change
-  outside this directory: the data disk without snapshot, or an extent
-  counter in the guest. After that: pgbench TPS for both clusters, relation
-  and WAL extent counts, e2freefrag, pg_amcheck, and publish/withdraw of r3
-  in case4-database while both clusters run. No TPS, extent count or
-  fragmentation number exists yet.
+- Guest arm: run-arms.sh (above) replaces the controller plan: two boots,
+  original and r3 global, on writable copies of the marked image. A
+  cgroup-scoped boot (r3 bound to case4-database) can follow. A longer or
+  larger pgbench, so relations grow while r3 is live, needs a wrapper
+  option; the runner's own workload is used unchanged.
 - Writeback context: delayed allocation also runs in flusher kworkers,
   which are outside the published cgroup and keep the original window. The
   scope covers allocations made in PostgreSQL's own fsync and
