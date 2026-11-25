@@ -320,3 +320,36 @@ The working overlay is `/var/tmp/uc-w1-lockref/overlay-head.json` (134 roots:
 the 131 from the `head` set, the patched `dcache.h`/`fs.h`, and the three
 added headers), with the patched copies beside it. It is scratch, not a build
 product: the producer run that uses it builds into the tree's own `units/`.
+
+## The 1700 producer run: 26/26 frontend failures, and the input is why
+
+`run-rebased-added-lower.sh` (job 1700) ran the producer over the
+`rebased-added` stage-110 inputs and reported **26 translation units, all
+`producer_error`**, covering all 1293 source functions (the `port` run it was
+meant to improve on had 655 compiled / 619 producer_error / 19 source_missing).
+That is a regression caused by the inputs, not by the units:
+
+- Every one of the 26 frontend logs begins with
+  `error: version control conflict marker in file` - 87 occurrences across the
+  logs. The overlay's `fs.h` and `dcache.h` still contain
+  `<<<<<<< image` / `=======` / `>>>>>>> series-head` blocks.
+- The errors after that are consequences of the broken headers
+  (`rename_lock`, `error`, `d_lookup_done`, arity mismatches), because clang
+  compiles a header with literal `<<<<<<<` lines as garbage.
+
+The same TU (`fs/d_path.c`) gives **3 conflict-marker errors** through 1700's
+overlay and **0 errors, rc 0** through the `head`-set overlay with the two
+helper fixes and the three added headers. So 1700's number is a property of the
+`rebased-added` input set, not of the branch:
+
+| inputs | `fs/d_path.c` frontend |
+|---|---|
+| `rebased-added` overlay as generated (1700) | 3 errors (conflict markers) |
+| `head` overlay + `fop_flags_t` + `lockref_is_dead*` + `filelock.h`/`fcntl.h`/`errno.h` | 0, rc 0 |
+
+The fix is in the input generator (`source_projection.py` producing the
+`rebased`/`rebased-added` overlays), which writes a three-way merge result
+without resolving it. The `head` set's projection of the same commit
+(`d92c3d7e9857`, 131 roots) has no markers, so resolving to the `series-head`
+side - which is what the branch's own C files expect - is the correct
+resolution.
