@@ -432,6 +432,132 @@
       "functions": [
         "bio_reset"
       ]
+    },
+    {
+      "id": "__bio_clone-original",
+      "baseline": "__bio_clone-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__bio_clone"
+      ]
+    },
+    {
+      "id": "__bio_clone-w2",
+      "baseline": "__bio_clone-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "__bio_clone"
+      ]
+    },
+    {
+      "id": "__blk_mq_free_request-original",
+      "baseline": "__blk_mq_free_request-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__blk_mq_free_request"
+      ]
+    },
+    {
+      "id": "__blk_mq_free_request-w2",
+      "baseline": "__blk_mq_free_request-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "__blk_mq_free_request"
+      ]
+    },
+    {
+      "id": "bio_reuse-original",
+      "baseline": "bio_reuse-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "bio_reuse"
+      ]
+    },
+    {
+      "id": "bio_reuse-w2",
+      "baseline": "bio_reuse-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "bio_reuse"
+      ]
+    },
+    {
+      "id": "bio_uninit-original",
+      "baseline": "bio_uninit-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "bio_uninit"
+      ]
+    },
+    {
+      "id": "bio_uninit-w2",
+      "baseline": "bio_uninit-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "bio_uninit"
+      ]
+    },
+    {
+      "id": "blk_mq_free_request-original",
+      "baseline": "blk_mq_free_request-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "blk_mq_free_request"
+      ]
+    },
+    {
+      "id": "blk_mq_free_request-w2",
+      "baseline": "blk_mq_free_request-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "blk_mq_free_request"
+      ]
+    },
+    {
+      "id": "blk_mq_submit_bio-original",
+      "baseline": "blk_mq_submit_bio-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "blk_mq_submit_bio"
+      ]
+    },
+    {
+      "id": "blk_mq_submit_bio-w2",
+      "baseline": "blk_mq_submit_bio-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "blk_mq_submit_bio"
+      ]
+    },
+    {
+      "id": "blk_steal_bios-original",
+      "baseline": "blk_steal_bios-original",
+      "family": "w2",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "blk_steal_bios"
+      ]
+    },
+    {
+      "id": "blk_steal_bios-w2",
+      "baseline": "blk_steal_bios-original",
+      "family": "w2",
+      "files": "{tree}/raw/w2-package-20261125/package/files.json",
+      "functions": [
+        "blk_steal_bios"
+      ]
     }
   ]
 }
