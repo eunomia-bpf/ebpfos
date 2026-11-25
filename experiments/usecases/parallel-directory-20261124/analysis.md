@@ -327,7 +327,15 @@ product: the producer run that uses it builds into the tree's own `units/`.
 `rebased-added` stage-110 inputs and reported **26 translation units, all
 `producer_error`**, covering all 1293 source functions (the `port` run it was
 meant to improve on had 655 compiled / 619 producer_error / 19 source_missing).
-That is a regression caused by the inputs, not by the units:
+The input set records exactly why: of its 131 files, `source_rebase.records`
+says **115 `merged`, 14 `merge_conflict`, 2 `series_added_file`**, and the
+conflicted set is `fs/dcache.c`, `fs/namei.c`, `include/linux/dcache.h` and
+eleven other `fs/*` files. The producer was run over inputs that the rebase
+itself reports as unresolved, so all 26 units that include one of them fail.
+This is the designed behaviour of `rebase_source_projection`
+(`update_stream.py:96-105`: "Merge the series delta into the frozen source,
+retaining every conflict ... A conflict is an observed input-port result"), not
+a defect in the units:
 
 - Every one of the 26 frontend logs begins with
   `error: version control conflict marker in file` - 87 occurrences across the
@@ -337,8 +345,9 @@ That is a regression caused by the inputs, not by the units:
   (`rename_lock`, `error`, `d_lookup_done`, arity mismatches), because clang
   compiles a header with literal `<<<<<<<` lines as garbage.
 
-The same TU (`fs/d_path.c`) gives **3 conflict-marker errors** through 1700's
-overlay and **0 errors, rc 0** through the `head`-set overlay with the two
+`fs/d_path.c` is itself `merged` (not conflicted), which is why it shows the 3
+marker errors of the headers it includes rather than a marker in its own body.
+It gives **3 conflict-marker errors** through 1700's overlay and **0 errors, rc 0** through the `head`-set overlay with the two
 helper fixes and the three added headers. So 1700's number is a property of the
 `rebased-added` input set, not of the branch:
 
@@ -347,9 +356,9 @@ helper fixes and the three added headers. So 1700's number is a property of the
 | `rebased-added` overlay as generated (1700) | 3 errors (conflict markers) |
 | `head` overlay + `fop_flags_t` + `lockref_is_dead*` + `filelock.h`/`fcntl.h`/`errno.h` | 0, rc 0 |
 
-The fix is in the input generator (`source_projection.py` producing the
-`rebased`/`rebased-added` overlays), which writes a three-way merge result
-without resolving it. The `head` set's projection of the same commit
+So 1700 is the measurement of the input set *as it stands*, and its number is
+correct for that. To get compiled units out of these inputs, the 14 conflicts
+have to be resolved; the `head` set's projection of the same commit
 (`d92c3d7e9857`, 131 roots) has no markers, so resolving to the `series-head`
 side - which is what the branch's own C files expect - is the correct
 resolution.
