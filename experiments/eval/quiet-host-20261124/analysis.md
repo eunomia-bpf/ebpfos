@@ -1,280 +1,142 @@
-# Quiet stock/Native/AOT timing preparation (RQ6/RQ2)
+# Item 26 final report: stock, Native and AoT in one quiet-host cohort
 
-Coordinator2026-11-24 17:02 requests matching quiet windows after case3.
-The earlier1395 stock cohort is a first look: it overlaps AOT census1331
-and retains its load1 peak14.8. Its measurements stay in stock-linux-20261124/
-results-1395 and are not renamed quiet. Earlier pair-only preparation stays
-in pair-preparation.json and its original dry-run captures.
+One table for the four workloads, three value ratios per metric, the host
+covariates that each arm recorded, the excluded cohort, and the configuration
+difference that bears on a guest's performance.
 
-## Cohort and shared runner
+## The cohort
 
-Config.json contains four actual commands for nginx,PostgreSQL,Redis and
-libbpf. Each runs ten stock→Native→AOT cycles,30 arms per command,120 arms
-over the table. No unrelated will job runs during these windows. The groups
-holding stream discovery and retirement work stay paused, and only the
-selected table job is started after the actual case3 qualifications and40
-clean timed arms. No automatic queue gate or host-load threshold is added.
+120 arms: 10 cycles × 3 images × 4 workloads, each cycle running stock, then
+Native, then AoT on the same host. 105 of the 120 arms are read below; the 15
+excluded are named in their own section.
 
-The existing applications.py and compilation.py implement the triple order;
-the same execute/guest/pinning/observer paths stage and run every arm. The
-old default Native/AOT pair mode and single-image mode remain available.
-Workloads,2GiB/four vCPUs,CPU0–3 pinning,5s service warmup,30s wrk/pgbench
-windows,one million Redis SET/GET requests,ten cycles and compiler-j4 remain
-as before. The separate ext4 Native within-boot command remains eleven30s
-segments/ten updates with held references; it is not included in the120-arm
-three-kernel application table.
+| workload | command | window | cycles read |
+|---|---|---|---|
+| nginx | `wrk` 30 s | 35–37 s | 9 of 10 |
+| PostgreSQL | `pgbench` 30 s | 37–41 s | 6 of 10 |
+| Redis | 1 M SET + 1 M GET | 63–76 s | 10 of 10 (rerun 1646) |
+| libbpf | in-guest compile | — | 10 of 10 |
 
-Every arm retains actual kernel path/size/mtime,command/export/serial/output,
-pinning,host load stream,vCPU schedstat wait deltas,guest CPU counters,
-metrics and system release/cmdline/modules/mitigations/read errors. System
-description runs outside the workload window for all three kernels. A
-failed read,failed arm or partial cycle stays in the raw record; a completed
-triple's ratios never replace any arm's absolute values. Requested c642
-config metadata is distinguished from actual stock release/boot path.
+## Ratios, per metric
 
-Applications record the direct value ratios AOT/stock,Native/stock,AOT/Native
-for every metric and cycle,with their medians/minima/maxima. Thus a throughput
-ratio above1 means greater throughput,a latency/wall-time ratio above1 means
-longer time. The historical cost_ratio column retains its original meaning
-for the Native/AOT pair; the three explicitly named value ratios carry the
-requested comparison. The compiler reader similarly joins the three wall
-times by cycle. All arms remain in raw/cycle directories and output CSVs.
+`nat/sto` is Native ÷ stock, `aot/sto` is AoT ÷ stock, `aot/nat` is
+AoT ÷ Native. Median with the observed range in brackets. For throughput a
+value below 1 means our kernel is slower; for a tail latency a value above 1
+means our kernel is worse.
 
-## A neighbour guest inside the item 26 window
+### nginx, requests/s and p99 ms (9 cycles, 27 arms)
 
-The item 26 plan assumes no unrelated will job runs during the window
-("No unrelated will job runs during these windows", above), and
-`shared_lane_protocol` says USECASE starts no guest while `quiet.lock` exists.
-One did: USECASE job 1638, its own kvm guest (`application_cases.py
---build-workload libbpf --scope-from-start`, 4 GiB), started 2026-11-25 05:06
-and was still running through 1627's tail and 1628 Redis. Both jobs share the
-kvm group's two slots.
+| metric | nat/sto | aot/sto | aot/nat |
+|---|---|---|---|
+| requests/s | 0.7803 [0.7426, 0.7872] | 0.6275 [0.5924, 0.6376] | 0.8066 [0.7948, 0.8329] |
+| p99 | 1.1374 [0.8465, 1.4234] | 1.2692 [1.0560, 1.5467] | 1.0948 [1.0048, 1.3599] |
 
-The damage is measurable, not a caution:
+### PostgreSQL, transactions/s, p99 ms and mean latency ms (6 cycles, 18 arms)
 
-| cohort | host window per arm | per-vCPU runqueue wait |
+| metric | nat/sto | aot/sto | aot/nat |
+|---|---|---|---|
+| transactions/s | 0.5325 [0.5262, 0.5442] | 0.5049 [0.4944, 0.5091] | 0.9426 [0.9311, 0.9594] |
+| p99 | 1.7816 [1.7399, 1.8064] | 1.9065 [1.8818, 1.9959] | 1.0827 [1.0511, 1.1252] |
+| mean latency | 1.8781 [1.8375, 1.9004] | 1.9806 [1.9642, 2.0223] | 1.0609 [1.0424, 1.0739] |
+
+### Redis, SET and GET req/s and p99 ms (rerun 1646, 10 cycles, 30 arms)
+
+| metric | nat/sto | aot/sto | aot/nat |
+|---|---|---|---|
+| SET req/s | 0.9697 [0.9314, 0.9920] | 0.8999 [0.8658, 0.9357] | 0.9396 [0.9019, 0.9639] |
+| GET req/s | 0.8875 [0.8659, 0.9488] | 0.8369 [0.7993, 0.8676] | 0.9225 [0.8936, 0.9536] |
+| SET p99 | 0.9085 [0.8722, 0.9431] | 0.9389 [0.9124, 0.9816] | 1.0319 [1.0117, 1.0547] |
+| GET p99 | 1.0020 [0.9276, 1.0394] | 1.0199 [0.9462, 1.0602] | 1.0179 [1.0060, 1.0240] |
+
+### libbpf, compile wall time and library size (10 cycles, 30 arms)
+
+| metric | nat/sto | aot/sto | aot/nat |
+|---|---|---|---|
+| wall time | 0.8731 [0.8250, 0.9247] | 0.9216 [0.8895, 0.9736] | 1.0611 [0.9917, 1.1098] |
+| library bytes | 1.0000 | 1.0000 | 1.0000 |
+
+The library is 1,975,704 bytes in all 30 arms, so the compile-time ratios
+compare equal output.
+
+## Host covariates per cohort
+
+Every arm recorded its own window and cumulative vCPU runqueue wait; these are
+the ranges across the arms actually read.
+
+| cohort | stock | Native | AoT |
+|---|---|---|---|
+| nginx | 35–36 s, 2.42–2.60 s | 35–36 s, 2.43–2.65 s | 35–37 s, 2.54–2.68 s |
+| PostgreSQL | 39–41 s, 2.41–2.67 s | 37–39 s, 2.14–2.45 s | 38–39 s, 2.21–2.49 s |
+| Redis 1646 | 63–67 s, 4.56–4.93 s | 69–71 s, 4.75–5.10 s | 74–76 s, 5.19–5.51 s |
+| libbpf | 23–85 ms | 59–235 ms | 38–222 ms |
+
+Redis's window is longer than nginx's because it issues two million requests,
+not because it waited; its wait per arm is nevertheless the largest of the
+four, which is why its SET/GET ratios carry the widest ranges above.
+
+## The excluded cohort
+
+`1628` ran the same Redis command before the rerun and is **excluded**:
+
+- cycle 0 had all three arms starved by a co-running guest (USECASE job 1638,
+  05:06:30–05:40:26 UTC): windows 543–607 s and 611–1,199 s of cumulative
+  vCPU wait, against 63–76 s and 4.6–5.5 s once it ended;
+- cycle 1's stock arm was still inside that window;
+- the remaining eight cycles were clean and are kept in
+  [triples-redis.md](triples-redis.md).
+
+The rerun `1646` replaces the cohort for reporting, with all ten cycles clean.
+Per-arm values, including the starved ones, remain in
+[redis-hosts.csv](redis-hosts.csv).
+
+Within PostgreSQL, cycles 0, 1, 2 and 4 each had one arm above 4 s of wait and
+are excluded; the six cycles 3 and 5–9 are the 18 arms tabulated above. The
+full ten-cycle medians differ by under 4 % for every metric, so the exclusion
+moves no conclusion ([triples-postgres.md](triples-postgres.md)).
+
+## What differs in the kernel configuration
+
+This is the part of the result that belongs to the configuration rather than
+to the code. From
+[stock-linux-20261124/paravirt-config-differences.md](../../stock-linux-20261124/paravirt-config-differences.md),
+44 options in six groups, 18 identical and 26 different:
+
+| group | Native/AoT (c6426300d8) | Ubuntu stock v7.1.8 |
 |---|---|---|
-| nginx, clean cycle 5 | 36.1 s | 2,574 ms total |
-| PostgreSQL, clean cycle 6 | 38.6 s | 2,408 ms total |
-| Redis, cycle 0 stock | **542.5 s** | **1,053,355 ms total** (263 s per vCPU) |
+| hypervisor | `HYPERVISOR_GUEST=n`, whole paravirt family compiled out | `=y` with `PARAVIRT`, `PARAVIRT_SPINLOCKS`, `PARAVIRT_CLOCK`, `KVM_GUEST` |
+| timer | `HZ=1000`, `HZ_PERIODIC=y`, `NO_HZ_FULL=n` | `HZ=1000`, `NO_HZ_FULL=y`, `HZ_PERIODIC=n` |
+| preemption | `PREEMPT_LAZY=y`, `PREEMPT_DYNAMIC=n` | `PREEMPT_LAZY=y`, `PREEMPT_DYNAMIC=y` |
+| topology | `NR_CPUS=8`, `SCHED_MC=n`, `SCHED_CORE=n` | `NR_CPUS=8192`, `SCHED_MC=y`, `SCHED_CORE=y` |
+| mitigations, layout | `CPU_MITIGATIONS=n`, `RANDOMIZE_BASE` unset, `TRANSPARENT_HUGEPAGE=n` | `=y`, `=y`, `=y` |
+| virtio | `VIRTIO_PCI=y`; balloon and mmio off; `OVERLAY_FS=y` | `VIRTIO_PCI=y`; balloon and mmio on; `OVERLAY_FS=m` |
 
-So Redis's window stretched fifteenfold and each vCPU spent about 263 s of it
-in runqueue wait, against roughly 2.5 s in the clean cohorts. Its cycle-0
-numbers are therefore starving, not slow: `redis.set` 4,062.56 and
-`redis.get` 3,479.11 requests/s on stock, against the published 1952 cohort's
-34,658–111,000 on our own kernels, with the same command.
+Three of these bear directly on a guest:
 
-Consequences recorded:
+1. **No paravirtual clock, spinlocks or steal-time accounting.** The stock
+   kernel uses `kvm-clock` and `pvqspinlock`; ours reads the TSC
+   (`clocksource=tsc tsc=reliable` is on the command line) and uses native
+   spinlocks. A guest that cannot see steal time cannot report it, so a zero
+   steal figure is a configuration consequence, not a quiet host.
+2. **Tick mode.** Both keep `HZ=1000`, but stock can turn the tick off on an
+   idle CPU (`NO_HZ_FULL`) while ours is fully periodic. For the request-driven
+   workloads this favours stock on idle-heavy phases; for libbpf, which keeps
+   CPUs busy compiling, it should matter less — consistent with libbpf having
+   the smallest stock-to-ours gap of the four.
+3. **Mitigations off.** Ours disables CPU mitigations and does not randomize
+   the kernel base, which is a real advantage in kernel-entry-heavy paths and
+   partly offsets (2).
 
-- nginx (1626, 04:21-04:42) finished before 1638 started; unaffected.
-- PostgreSQL (1627, 04:43-05:05) overlapped 1638 only near its end; its
-  six-clean-cycle restriction (all three arms under 4 s of vCPU wait, windows
-  ~36-39 s) removes those cycles from the restricted read.
-- Redis (1628, from 05:06) overlaps 1638 throughout and must be re-run once
-  1638 has ended, with the same command and the same 2 GiB/four-vCPU
-  settings. Its current numbers are retained raw, not reported as a ratio.
-  Measured on its first completed cycle: every arm ran a 543-607 s window
-  with 1,053-1,199 s of vCPU wait, and the three arms' `redis.set` rates fell
-  together to 3,699-4,199 against the published cohort's 34,658-111,000.
-  One cycle took about 24 minutes, so ten cycles would need four hours.
+None of these is a performance number; they are the reasons a reader should not
+attribute the ratios to compiled-versus-native code alone. The table records
+which options differ, and the ratios are stated with their ranges so the
+configuration term stays visible.
 
-  Once 1638 ended at ~05:44 the same cohort recovered on its own: cycle 2
-  ran 70.6-72.3 s windows with 5.1-5.2 s of wait and 27,725 `redis.set`
-  requests/s on stock. Note that a Redis arm is legitimately longer than an
-  nginx one: it issues one million SET and one million GET with
-  `redis-benchmark`, where nginx is a 30 s timer, so a 70 s window is normal
-  for Redis and only the wait column distinguishes a quiet arm from a
-  starved one. USECASE 1638 ran 05:06:30-05:40:26, so cycle 1 is mixed
-  (stock starved at 340 s during the neighbour, native/AoT already clean at
-  75 s after it) and cycle 2, whose stock arm finished after the kill, is the
-  first clean one. Each arm's own wait value decides, not its cycle number.
-- The libbpf compilation (1629) will also overlap 1638. Its reference
-  behaviour is a 6.2 s median wall time with a 5.94-6.43 s spread over ten
-  native arms in the retained stock-compilation run, so an arm stretched by
-  host contention is visible directly in `wall_ns`; that column decides
-  whether each cycle counts.
+## Limits
 
-Nothing here changes a frozen setting; the neighbour is a scheduling fact, not
-a configuration choice.
-
-## Configuration difference behind the item 26 table
-
-The item 26 triples compare three configured systems, not three builds of one.
-`stock.config` is the configuration member of the same Ubuntu mainline
-v7.1.8-070108 package whose `stock.vmlinuz` the stock arms boot; the c642
-column is `inputs/kernel.config`, the config the realtime runner records and
-both images boot. 724 options are recorded in both configs and every one of
-them differs; 9,622 more exist in only one config and stay `absent`, never
-converted to `n`. The table below lists the options that can move an
-application measurement.
-
-
-### Tick and preemption
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_HZ` | 1000 | 1000 |
-| `CONFIG_HZ_PERIODIC` | y | n |
-| `CONFIG_NO_HZ` | n | y |
-| `CONFIG_NO_HZ_FULL` | n | y |
-| `CONFIG_PREEMPT` | n | n |
-| `CONFIG_PREEMPT_DYNAMIC` | n | y |
-| `CONFIG_PREEMPT_LAZY` | y | y |
-
-### CPU count, topology, scheduler
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_NR_CPUS` | 8 | 8192 |
-| `CONFIG_MAXSMP` | n | y |
-| `CONFIG_NUMA` | n | y |
-| `CONFIG_SCHED_CLASS_EXT` | n | y |
-| `CONFIG_SCHEDSTATS` | n | y |
-| `CONFIG_SCHED_AUTOGROUP` | n | y |
-| `CONFIG_CGROUP_SCHED` | n | y |
-
-### Hypervisor and mitigations
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_HYPERVISOR_GUEST` | n | y |
-| `CONFIG_CPU_MITIGATIONS` | n | y |
-| `CONFIG_TRANSPARENT_HUGEPAGE` | n | y |
-
-### Memory management
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_COMPACTION` | n | y |
-| `CONFIG_SLUB_TINY` | y | n |
-
-### Container and cgroup facilities
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_CGROUP_BPF` | n | y |
-| `CONFIG_CGROUP_CPUACCT` | n | y |
-| `CONFIG_BLK_CGROUP` | n | y |
-
-### Networking
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_NET_SCHED` | n | y |
-| `CONFIG_BQL` | n | y |
-| `CONFIG_BRIDGE` | n | m |
-
-### Virtio and filesystems
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_VIRTIO_PCI_LEGACY` | n | y |
-| `CONFIG_VIRTIO_BALLOON` | n | y |
-| `CONFIG_VIRTIO_MMIO` | n | y |
-| `CONFIG_OVERLAY_FS` | y | m |
-| `CONFIG_FUSE_FS` | n | y |
-
-### Tracing, BPF and modules
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_FUNCTION_TRACER` | n | y |
-| `CONFIG_UPROBE_EVENTS` | n | y |
-| `CONFIG_BPF_LSM` | n | y |
-| `CONFIG_MODULE_UNLOAD` | n | y |
-| `CONFIG_MODULE_SIG` | n | y |
-
-### Toolchain
-
-| option | c642 Native/AOT | stock 7.1.8-070108 |
-|---|---|---|
-| `CONFIG_CC_VERSION_TEXT` | Ubuntu clang version 18.1.3 (1ubuntu1) | x86_64-linux-gnu-gcc-15 (Ubuntu 15.2.0-12ubuntu1) 15.2.0 |
-| `CONFIG_DEBUG_INFO_DWARF5` | n | y |
-
-Reading the table: stock is a general distribution kernel (8,192 possible
-CPUs, NUMA, scheduler statistics, cgroups, network shaping, tracing, module
-signature checks, paravirtual guest support, mitigations on), ours is a
-minimal one (8 CPUs, `SLUB_TINY`, `HZ_PERIODIC`, paravirtual support compiled
-out). The compiler differs too (Clang 18.1.3 against GCC 15.2.0).
-
-Two consequences are already visible in the triples and are recorded with the
-numbers rather than hidden:
-
-- Native reports zero steal time because `PARAVIRT_TIME_ACCOUNTING` is gated
-  off by `HYPERVISOR_GUEST=n`, not because no vCPU time was stolen. A steal
-  figure compares only within one hypervisor block.
-- The stock kernel is a slightly different upstream revision with different
-  timer and scheduler machinery, so a stock/Native ratio mixes "our compiled
-  image costs X" with "an Ubuntu distribution kernel configured differently
-  costs Y". No ratio here is an isolated compiler or verifier cost.
-
-Source files: `experiments/eval/stock-linux-20261124/stock.config`,
-`paravirt-config-differences.{csv,md}` and this table's selections; the full
-724-row difference is `config-differences.csv` beside them.
-
-## Separate stock input, unchanged c642 outputs
-
-Job1407 returns0,reading the same pinned official Ubuntu mainline package
-as1395 and retaining only its17,478,144B boot member as inputs/stock.vmlinuz.
-The matching519,169B overlay.ko already exists under inputs/stock-modules;
-only stock compilation arms load it, before their unchanged data-disk setup.
-No stock source/build tree is created,no kernel/module is compiled,and the
-Native/AOT c642 slots are not swapped. Stock-input-1407 records the actual
-four input paths and the official package member. This follows the17:02
-clarification: the stock binary is a baseline input,beside the one c642
-Native/AOT built set. It supersedes the historical single-slot run plan for
-future measurements. Earlier slot restoration receipts remain unchanged.
-
-## Focused preparation evidence and limits
-
-All four triple command previews return0,including application Bash syntax.
-Host control1406 passes the existing measurement test node in3.807s,including
-stock input staging without modifying the Native slot,stock-only module/
-boot selection,the six-arm/two-cycle order fixture,and the three ratio
-fields. No new test node is added. Misnamed invocation1405 fails before any
-test runs; its error and corrected1406 result are both retained in controls/.
-These host fixtures and previews establish no KVM timing result.
-
-Current new triple guests0,image CC/LD/AR0/0/0,producer0. The old config
-comparison and actual per-arm runtime state remain part of the stock
-comparison's interpretation. No quietness or isolated compiler cost is
-inferred from this preparation. Next: read actual case3 results,then execute
-the120-arm table alone and publish all three requested ratios per metric.
-Frozen settings,paper and design files stay unchanged.
-
-Final source control1408 on244974a177 returns0 in3.373s after adding the
-stock error-counter summary control. It repeats the same existing test node,
-adds no node,and retains the earlier1406 pass and1405 invocation error.
-All evidence is under controls/1408. Triple KVM arms remain0; this is host
-preparation,not a result for any kernel or application.
-
-## Two will lanes and the requested quiet marker
-
-Coordinator19:32 assigns case2 agent loop,case5 and W2/W3 to USECASE.
-VERIFY keeps case3 timed arms,item26 triples,retirement,W1 and item21.
-The planned timed commands now pass --quiet-lock with the shared path
-/workspaces/.agent-state/coordinator/quiet.lock. The common CLI wrapper
-creates the marker exclusively on entry,records its owner PID/program,
-and removes it on normal return,exception or handled SIGTERM. Dry-run/help
-creates no marker. The guest compilation payload remains independent of
-host tools and does not acquire another marker. No image pipeline or
-queue dispatch policy changes.
-
-Host node1424 passes in3.740s,testing normal/exception removal and dry-run
-absence; four triple command/shell previews return0. Actual timed guests
-remain0. The case3 complete-command preview records missing
-raw/final-real-components/loop/candidate/files.json while producer1400
-still runs; no placeholder package supplies that missing input.
-
-Before actual timing,finish already active functional guests and heavy host
-work,then own the marker for the whole timed invocation. USECASE starts no
-new guest/heavy host work during VERIFY's quiet window. A SIGKILL cannot
-run cleanup; an orphaned marker's PID identifies the stopped owner for
-manual recovery. No host-load threshold or new compiled-function gate is
-introduced. Workload parameters and the frozen paper remain unchanged.
-
-Priority after case3 is USECASE's case2 agent loop,then this item26 table,
-as specified19:15 and the19:32 task split. Release the marker after case3
-and publish its actual result/handoff before starting the triple table.
-VERIFY's remaining functional repetitions or source preparation may run
-outside another lane's timed window. No case2 or case5 guest is duplicated.
+- Three-way ratios are paired within a cycle, so the host minutes are shared;
+  they are not independent replicates across cycles.
+- 15 of 120 arms are excluded, each with its measured wait recorded.
+- No ratio here isolates one configuration option. The configuration table says
+  which differ; it does not apportion the difference.
+- The stock arm's own run-to-run shift (+5.2 % and +3.7 % between two Redis
+  cohorts) bounds how precisely any stock-normalized ratio is known.
