@@ -1316,3 +1316,59 @@ QEMU child and still be healthy; other lanes' guests are what hold it back.
 
 Neither point changes what the verdicts mean; both change how the job's resource
 record must be read.
+
+## W2 item 19: 11 of 31 candidates verify, and 6 regress (USECASE, 2026-11-25)
+
+Job 1653, 62 requests (31 functions x original and w2), one guest, all 62
+returned. Verdicts are paired through `inputs/plan-000/origins.json`, which
+maps each object back to its `-original` or `-w2` request id, so a pairing is
+not inferred from order:
+
+| (original, w2) | count |
+|---|---:|
+| rejected, rejected | 13 |
+| verified, verified | 10 |
+| **verified, rejected** | **6** |
+| rejected, load_infrastructure | 1 |
+| incomplete, verified | 1 |
+
+**11 of 31 w2 candidates verify, 19 are rejected, 1 does not load at all.**
+Six candidates lose a verdict the original function had:
+
+| Function | original | w2 | w2 diagnostic |
+|---|---|---|---|
+| try_to_wake_up | verified | rejected | R0 invalid mem access 'ptr_or_null_' |
+| pick_next_task_fair | verified | rejected | R2 invalid mem access 'mem_or_null' |
+| sk_alloc | verified | rejected | R0 invalid mem access 'scalar' |
+| blk_mq_sched_dispatch_requests | verified | rejected | R1 invalid mem access 'untrusted_ptr_or_null_' |
+| attempt_merge | verified | rejected | R6 invalid mem access 'mem_or_null' |
+| bio_attempt_back_merge | verified | rejected | R1 type=scalar expected=percpu_ptr_ |
+
+The one gain is `bio_reuse`: the original is `incomplete`, the w2 candidate
+verifies. The ten functions verifying on both sides (`sched_rq_cmp`,
+`blk_insert_flush`, `blk_rq_init`, `submit_bio`, `bio_init`, `bio_reset`,
+`__bio_clone`, `__blk_mq_free_request`, `bio_uninit`, `blk_mq_free_request`)
+carry no admission difference.
+
+### A named packaging defect in `__tcp_transmit_skb`
+
+Its w2 object fails before the verifier: `ldimm64 failed to find the address
+for kernel symbol
+'__wk_literal_2F776F726B7370616365732F73746F72652F74726565732F656469742D6C6F6F702D6E61746976652F7261772F63726F73732D706F6C6963792D5732726563656976652D313632366B2F70726F6A656374696F6E2F6E65772F6E65742F697076342F7463705F6F75747075742E63'`,
+i.e. `__wk_literal_` + the hex of
+`/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1626k/projection/new/net/ipv4/tcp_output.c`.
+`tools/componentizer/whole_kernel/batch_units.cpp:239` builds that name from
+`getSourceFileName()`, which for a projection unit is the **transient** staging
+path, so the literal's linker name embeds a build directory and cannot resolve
+as a kernel symbol.
+
+The name alone is not fatal: `block__bio.o` carries the same path-named
+literals for `block/bio.c` and `bio_init`/`bio_reset` verify. It is fatal where
+the literal must resolve as a kernel symbol at load. Left as a recorded defect
+rather than repaired here, since it accounts for 1 of 31 and the W2 admission
+result above does not depend on it.
+
+Reading this result plainly: as packaged, W2 is not a candidate set that can be
+published as a whole. 11 verified entries would publish; 6 of them would be
+strictly worse than the original on the site check, which is exactly the
+question item 19 exists to answer.
