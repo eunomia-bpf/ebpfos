@@ -284,3 +284,44 @@ Two corrections this forces on the record:
   `trusted 1`. The published unit is the trusted-tier body of that entry, not a
   verified one - which is exactly the tiering the design allows, and the reason
   a site check passing never implied correctness.
+
+## What fails in the stages that do not fully apply
+
+Reading every failing candidate's own `publication.stderr` (not guessing from the
+counts), the failures are of three named kinds and nothing else:
+
+**1. A table entry the loader cannot find — `-ENOENT`.** `stage-12` (22d887e06a)
+and `stage-13` (d2f6e83bbb) both link 2 of their 4 entries and exit 1:
+
+```
+libbpf: prog 'ext4_fc_init_inode':          failed to load: -EACCES   -> verified rejection -13
+libbpf: prog 'ext4_fc_init_dentry_cache':   failed to load: -ENOENT   -> verified rejection -2
+load diagnostic  object-1.o  -2
+libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624': -2
+pipeline bug: load object-0.o: No such file or directory (-2)
+image-link: No such file or directory (-2)
+```
+
+So `ext4_fc_destroy_dentry_cache` (the `object-0.o` `table` entry, whose whole
+source body is one line, `kmem_cache_destroy(ext4_fc_dentry_cachep)`) carries a
+BTF extern reference to `__do_trace_contention_begin.5624` that the frozen image
+does not provide. `CONFIG_LOCK_STAT` is off in this image
+(`inputs/*.config:2092 # CONFIG_LOCK_STAT is not set`) and the base BTF has no
+`__do_trace_contention_begin` at all, and the `.5624` suffix is a compiler
+local-symbol suffix, so the name the loader looks up cannot exist in the image
+under any spelling. The `-2` is that missing extern propagating to `image-link`'s
+own return code.
+
+**2. The verifier refuses the entry's body — `-EACCES` / `-13`.** Present in
+every candidate that published at all: `ext4_fc_init_inode` (-13, "R12 invalid
+mem access 'trusted_ptr_or_null_'"), `ext4_split_extent_at` (-13, "R9 invalid
+mem access"), `__ext4_read_dirblock` (-13). These are the known ext4_inode_info
+limits already recorded in the 2026-11-21 admission CSV; the loader uses the
+trusted body instead, so they publish as trusted, not verified.
+
+**3. Nothing published at all: `stage-09` and `stage-14`.** Their consoles show
+`before-publication` then no `linked` line and no `publication.json`, i.e. the
+publication child died or was never reached; `stage-04` is the same kind but did
+publish (its `linked 1` appears before the stall). These are the runs whose
+guest never returns, and they are reported as "no publication" / "applied but
+rollback unobserved" rather than as a policy result.
