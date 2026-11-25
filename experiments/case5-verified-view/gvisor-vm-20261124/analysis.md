@@ -57,16 +57,29 @@ Container throughput/p99, the trusted service relative to Native, memory.
 | vm-stock | 1545 | 2,861.47 | 92.92 | 0 | 3,198.13 | 90.72 | 628.26 | 177.4 | 0.895 |
 | native-control | 1548 | 859.34 | 1,030.00 | 0 | 802.46 | 1,280.00 | 43.67 | 2,184.5 | 1.071 |
 | gvisor | 1560 | 89.69 | 1,710.00 | 54 | 1,714.17 | 1,160.00 | 52.74 | 2,103.2 | 0.052 |
-| native-control | 1562 | no-metrics | | | | | | | |
+| native-control | 1562 | 390.65 | 1,610.00 | 78 | 505.84 | 1,670.00 | 20.12 | 6,058.9 | 0.772 |
+| vm-stock | 1565 | 2,220.72 | 128.39 | 0 | 1,931.80 | 123.04 | 338.28 | 329.5 | 1.150 |
+| gvisor | 1570 | 68.69 | 1,720.00 | 42 | 1,358.34 | 1,080.00 | 33.69 | 2,794.5 | 0.051 |
+| native-control | 1577 | 566.26 | 1,150.00 | 32 | 589.73 | 1,080.00 | 16.24 | 10,725.1 | 0.960 |
+| vm-stock | 1579 | 2,241.66 | 124.15 | 0 | 2,440.83 | 131.22 | 422.97 | 282.5 | 0.918 |
+| gvisor | 1581 | 109.98 | 1,570.00 | 55 | 2,484.21 | 1,040.00 | 52.43 | 2,001.3 | 0.044 |
+| native-control | 1584 | 866.86 | 1,360.00 | 18 | 1,199.48 | 1,410.00 | 52.89 | 2,047.1 | 0.723 |
 
-Relative to the mean of this runner's Native control runs 1548 (same runner, same hours; each arm a single contended window):
+Relative to the mean of this runner's Native control runs 1548, 1562, 1577, 1584 (same runner, same hours; each arm a single contended window):
 
 | Arm | Job | Container req/s | Container p99 | Trusted peer req/s | Trusted peer p99 | PostgreSQL tps | PostgreSQL p99 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| gvisor | 1540 | 0.113 | 1.612 | 3.179 | 0.775 | 1.117 | 0.830 |
-| vm-stock | 1545 | 3.330 | 0.090 | 3.985 | 0.071 | 14.386 | 0.081 |
-| native-control | 1548 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
-| gvisor | 1560 | 0.104 | 1.660 | 2.136 | 0.906 | 1.208 | 0.963 |
+| gvisor | 1540 | 0.145 | 1.289 | 3.294 | 0.730 | 1.467 | 0.345 |
+| vm-stock | 1545 | 4.266 | 0.072 | 4.130 | 0.067 | 18.905 | 0.034 |
+| native-control | 1548 | 1.281 | 0.800 | 1.036 | 0.941 | 1.314 | 0.416 |
+| gvisor | 1560 | 0.134 | 1.328 | 2.214 | 0.853 | 1.587 | 0.400 |
+| native-control | 1562 | 0.582 | 1.250 | 0.653 | 1.228 | 0.606 | 1.153 |
+| vm-stock | 1565 | 3.311 | 0.100 | 2.495 | 0.090 | 10.179 | 0.063 |
+| gvisor | 1570 | 0.102 | 1.336 | 1.754 | 0.794 | 1.014 | 0.532 |
+| native-control | 1577 | 0.844 | 0.893 | 0.762 | 0.794 | 0.489 | 2.041 |
+| vm-stock | 1579 | 3.342 | 0.096 | 3.152 | 0.096 | 12.728 | 0.054 |
+| gvisor | 1581 | 0.164 | 1.219 | 3.208 | 0.765 | 1.578 | 0.381 |
+| native-control | 1584 | 1.292 | 1.056 | 1.549 | 1.037 | 1.592 | 0.390 |
 
 ## Correctness in every completed arm
 
@@ -95,19 +108,19 @@ gVisor `runsc ps` shows nginx as sandbox pid 1 plus 4 workers, and
 ## What these numbers are
 
 - The stable comparison is inside one window: the container nginx and the
-  trusted peer nginx use the same binary, configuration and client. Under
-  gVisor the container serves 3.8 % of the peer's request rate with p99
-  1.66 s and 19 timeouts. In the stock VM it serves 89.5 %, near the
-  Native ratio of 91.6 % in USECASE's 1463 and 1.071 in this
-  runner's Native control.
-- Normalised by the Native control's ratio, the gVisor container keeps
-  about 4 % of Native's container throughput and the stock-VM container
-  about 84 %. Cross-run ratios for the trusted service (second table) move
-  with host load (vCPU run-queue wait 89-141 s per window) more than with
-  the arm, so this data does not show a trusted-service slowdown or
-  speedup caused by the isolation choice. The stock VM also differs from
-  Native in kernel configuration (item 22's `config-differences.csv`), so
-  its cross-run values do not isolate the VM boundary either.
+  trusted peer nginx use the same binary, configuration and client.
+  Container/peer request-rate ratio per run: gVisor 0.038 (1540), 0.052 (1560), 0.051 (1570), 0.044 (1581); stock
+  VM 0.895 (1545), 1.150 (1565), 0.918 (1579); Native control 1.071 (1548), 0.772 (1562), 0.960 (1577), 0.723 (1584) (USECASE's
+  1463: 0.916). gVisor runs also show nginx timeouts in every window.
+- Normalised by the Native control's mean ratio, the gVisor container keeps
+  5 % of Native's container throughput and the stock-VM
+  container 112 %. Cross-run ratios for the trusted service
+  (second table) move with host load (vCPU run-queue wait 89-148 s per
+  window) more than with the arm, so this data does not show a
+  trusted-service slowdown or speedup caused by the isolation choice. The
+  stock VM also differs from Native in kernel configuration (item 22's
+  `config-differences.csv`), so its cross-run values do not isolate the VM
+  boundary either.
 - Systrap turns each nginx syscall (accept, epoll, sendfile/writev) into a
   stub/sentry switch; with four pinned host CPUs shared by other guests,
   that cost dominates. These are contended single windows, one per arm,
@@ -121,7 +134,9 @@ gVisor `runsc ps` shows nginx as sandbox pid 1 plus 4 workers, and
 
 ## Remaining
 
-- Repeat arms (gVisor, Native control, stock VM) started one at a time by driver.sh until 00:40 UTC; see driver.log; any repeat without a row in results.csv had not finished at commit time.
+- Repeats started one at a time by driver.sh/driver2.sh (gVisor, Native control, stock VM in turn, last start 00:36 UTC); driver.log lists every job; a job listed there without a row in results.csv had not finished at this commit.
+- Every window ran beside other lanes' guests and the AOT census on will; a quiet-lock cohort would give absolute ratios without that contention.
+- gVisor netstack (`--network=sandbox`, needs `ip`/`iptables` in the guest) and the KVM platform were not run.
 - Two-guest VM deployment (container VM beside a trusted-service VM).
 - Same-host comparison with the verified-view inside arm: USECASE's will
   arms record reproducers; the service windows with metrics are the phobos

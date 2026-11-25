@@ -1,0 +1,143 @@
+I1125 00:05:53.525639       1 cli.go:282] **************** gVisor ****************
+I1125 00:05:53.543288       1 cli.go:283] Version release-20261123.0, go1.27.3, amd64, 4 CPUs, linux, PID 1, PPID 0, UID 0, GID 0
+I1125 00:05:53.543306       1 cli.go:285] Args: [runsc-sandbox --root=/tmp/runsc-state --debug-log=/output/runsc/ --overlay2=none --network=host --ignore-cgroups=true --debug-log-fd=4 boot --bundle=/gvisor/bundle --gofer-mount-confs=lisafs:none --apply-caps=true --setup-root --total-host-memory 2088767488 --total-memory 2088767488 --io-fds=5 --dev-io-fd=-1 --mounts-fd=6 --controller-fd=7 --spec-fd=8 --proc-umounter-fd=9 --stdio-fds=10 --stdio-fds=11 --stdio-fds=12 case5-nginx]
+I1125 00:05:53.543899       1 config.go:697] Platform: systrap
+I1125 00:05:53.544296       1 config.go:698] RootDir: /tmp/runsc-state
+I1125 00:05:53.544302       1 config.go:699] FileAccess: exclusive / Directfs: true / Overlay: none
+I1125 00:05:53.544312       1 config.go:700] Network: host
+I1125 00:05:53.544318       1 config.go:701] UseCPUNums: false
+W1125 00:05:53.544322       1 config.go:706] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+I1125 00:05:53.544398       1 cli.go:294] **************** gVisor ****************
+I1125 00:05:53.544414       1 gvisorbinaries.go:172] [Sidecar release match check] Build label "release-20261123.0" matches the expected release in sidecar "gvisor_sentry".
+I1125 00:05:53.544881       1 timing.go:441] Timer for runsc boot: Starting.
+I1125 00:05:53.581113       1 boot.go:388] Not setting product_name: open /sys/devices/virtual/dmi/id/product_name: no such file or directory
+W1125 00:05:53.581694       1 boot.go:402] Failed to infer --host-thp-shmem-enabled: open /sys/kernel/mm/transparent_hugepage/shmem_enabled: no such file or directory
+W1125 00:05:53.581710       1 boot.go:412] Failed to infer --host-thp-defrag: open /sys/kernel/mm/transparent_hugepage/defrag: no such file or directory
+I1125 00:05:53.736752       1 chroot.go:156] Setting up sandbox chroot in "/tmp"
+W1125 00:05:53.744675       1 chroot.go:173] Failed to copy /etc/localtime: open /etc/localtime: no such file or directory. UTC timezone will be used.
+I1125 00:05:53.745694       1 chroot.go:40] Mounting "proc" at "/tmp/proc/sandbox-proc"
+I1125 00:05:53.761842       1 chroot.go:40] Mounting "/tmp/proc/sandbox-proc/self/fd" at "/tmp/proc/fd"
+I1125 00:05:53.913739       1 caps_unsafe.go:162] Capabilities applied to all threads: bounding=0x8141f effective=0x8141f permitted=0x8141f inheritable=0x0 ambient=0x0
+I1125 00:05:53.915478       1 loader.go:740] CPUs: 4, lifecycle CPUs: 4
+I1125 00:05:53.923636       1 loader.go:794] Remapped stdio FDs to [253, 255] in 10.74µs
+I1125 00:05:53.923902       1 loader.go:1252] Platform: systrap
+I1125 00:05:54.057448       1 loader.go:1297] Disabling application huge pages: host shmem_enabled is unknown
+I1125 00:05:54.083420       1 loader.go:909] Setting total memory to 1.95 GB
+I1125 00:05:54.100890       1 loader.go:983] Packet logging disabled
+I1125 00:05:54.101077       1 watchdog.go:195] Watchdog waiting 30s for startup
+W1125 00:05:54.101786       1 limits.go:104] Host limit is lower than recommended, resource: "RLIMIT_NOFILE", host: 4095, recommended: 1048576
+I1125 00:05:54.101867       1 limits.go:107] Setting limit from host, resource: "RLIMIT_NOFILE" {soft: 4095, hard: 4096}
+W1125 00:05:54.148763       1 stack.go:102] Failed to read TCP receive buffer size, using default values
+W1125 00:05:54.149121       1 stack.go:109] Failed to read TCP send buffer size, using default values
+W1125 00:05:54.149128       1 stack.go:180] Failed to read host ephemeral port range, using default values: open /proc/sys/net/ipv4/ip_local_port_range: no such file or directory
+W1125 00:05:54.149134       1 stack.go:120] Failed to read if TCP SACK if enabled, setting to true
+W1125 00:05:54.149139       1 stack.go:124] Failed to open /proc/net/dev: open /proc/net/dev: no such file or directory
+W1125 00:05:54.149147       1 stack.go:130] Failed to open /proc/net/snmp: open /proc/net/snmp: no such file or directory
+W1125 00:05:54.149155       1 stack.go:144] Failed to read IPv6 keep_addr_on_down, using default values (false)
+W1125 00:05:54.165510       1 filter.go:61] *** SECCOMP WARNING: host networking enabled: syscall filters less restrictive!
+W1125 00:05:54.165737       1 filter.go:61] *** SECCOMP WARNING: host filesystem enabled: syscall filters less restrictive!
+I1125 00:05:54.173708       1 vfs.go:1538] Setting cgroupfs cpu defaults: quota=-1, period=100000 (raw quota=-1, raw period=0)
+I1125 00:05:54.192175       1 vfs.go:1545] Setting cgroupfs memory defaults: limit=2088767488 bytes (1.95 GB)
+I1125 00:05:54.192323       1 vfs.go:1571] created cgroup mounts for controllers [cpu cpuacct cpuset devices job memory pids]
+I1125 00:05:54.192669       1 vfs.go:545] Configuring container's file system
+I1125 00:05:54.193087       1 vfs.go:641] Mounting root with 9p, ioFD: 5
+W1125 00:05:54.328485       1 vfs.go:1198] ignoring unknown mount option "strictatime"
+W1125 00:05:54.328534       1 vfs.go:1198] ignoring unknown mount option "mode=755"
+W1125 00:05:54.328538       1 vfs.go:1198] ignoring unknown mount option "size=65536k"
+I1125 00:05:54.368564       1 vfs.go:1044] Mounted "/gvisor/bundle/tmpfs" to "/dev" type: dev, internal-options: ""
+W1125 00:05:54.368611       1 vfs.go:1198] ignoring unknown mount option "nodev"
+I1125 00:05:54.429371       1 vfs.go:1044] Mounted "/gvisor/bundle/sysfs" to "/sys" type: sysfs, internal-options: ""
+I1125 00:05:54.442827       1 checkpoint.go:42] Setting up checkpoint files under [procfs]/gvisor
+I1125 00:05:54.443950       1 vfs.go:1044] Mounted "/gvisor/bundle/proc" to "/proc" type: proc, internal-options: ""
+W1125 00:05:54.443966       1 vfs.go:1198] ignoring unknown mount option "newinstance"
+W1125 00:05:54.443973       1 vfs.go:1198] ignoring unknown mount option "ptmxmode=0666"
+W1125 00:05:54.443976       1 vfs.go:1198] ignoring unknown mount option "mode=0620"
+I1125 00:05:54.452581       1 vfs.go:1044] Mounted "/gvisor/bundle/devpts" to "/dev/pts" type: devpts, internal-options: "newinstance,ptmxmode=0666"
+W1125 00:05:54.452627       1 vfs.go:1198] ignoring unknown mount option "nodev"
+I1125 00:05:54.452648       1 vfs.go:1044] Mounted "/gvisor/bundle/shm" to "/dev/shm" type: tmpfs, internal-options: "mode=1777,size=65536k"
+I1125 00:05:54.453448       1 vfs.go:1303] Skipping internal tmpfs mount for "/tmp" because it's not empty
+I1125 00:05:54.461747       1 kernel.go:1487] EXEC: []string{"nginx", "-p", "/tmp/nginx/", "-c", "/tmp/nginx/nginx.conf", "-g", "daemon off;"}
+I1125 00:05:54.616538       1 loader.go:1574] Process should have started...
+I1125 00:05:54.616589       1 watchdog.go:220] Starting watchdog, period: 45s, timeout: 3m0s, action: logWarning
+I1125 00:05:54.617248       1 timing.go:551] Timer for runsc boot: Ended.
+I1125 00:05:54.617829       1 timing.go:952] ---- runsc boot timing information ----
+[00:05:45.586399]	                    	╭─ runsc boot                       
+[00:05:53.456859]	+7.870s ▉▉▉▉▉▉▉▉▉▉▉▉	├─ Go code running: 7.870s          
+[00:05:53.545077]	+0.088s ▏           	├─ boot subcommand dispatched: 0.088s
+[00:05:53.580716]	+0.035s             	├─ CPUID initialized: 0.035s        
+[00:05:53.580720]	+0.000s             	├─ ring0 initialized: 0.000s        
+[00:05:53.581717]	+0.000s             	├─ host info read: 0.000s           
+[00:05:53.736685]	+0.154s ▎           	├─ spec read: 0.154s                
+[00:05:53.745375]	+0.008s             	├─ chroot base mounted: 0.008s      
+[00:05:53.745823]	+0.000s             	├─ chroot proc mounted: 0.000s      
+[00:05:53.761908]	+0.016s             	├─ chroot procfs set up: 0.016s     
+[00:05:53.762083]	+0.000s             	├─ chroot sealed read-only: 0.000s  
+[00:05:53.779676]	+0.017s             	├─ chroot set up: 0.017s            
+[00:05:53.803367]	+0.023s             	├─ sandbox capabilities computed: 0.023s
+[00:05:53.803470]	+0.000s             	├─ current capabilities read: 0.000s
+[00:05:53.897199]	+0.093s ▏           	├─ bounding set trimmed on all threads: 0.093s
+[00:05:53.913581]	+0.016s             	├─ capset applied on all threads: 0.016s
+[00:05:53.914494]	+0.000s             	├─ capabilities applied: 0.000s     
+[00:05:53.914572]	+0.000s             	├─ resolved mounts read: 0.000s     
+[00:05:53.914591]	+0.000s             	├─ procfs self/fd opened: 0.000s    
+[00:05:53.914783]	+0.000s             	├─ creating loader: 0.000s          
+[00:05:53.914995]	+0.000s             	├─ RNG initialized: 0.000s          
+[00:05:53.915301]	+0.000s             	├─ memory usage initialized: 0.000s 
+[00:05:53.923430]	+0.008s             	├─ GOMAXPROCS set: 0.008s           
+[00:05:53.923776]	+0.000s             	├─ donated FDs ingested: 0.000s     
+[00:05:53.927759]	+0.003s             	├─ systrap memory file created: 0.003s
+[00:05:53.928845]	+0.001s             	├─ systrap stub initialized: 0.001s 
+[00:05:54.056374]	+0.127s ▏           	├─ systrap source process created: 0.127s
+[00:05:54.057131]	+0.000s             	├─ waiting for membarrier: 0.000s   
+[00:05:54.057135]	+0.000s             	├─ host membarrier probed: 0.000s   
+[00:05:54.057360]	+0.000s             	├─ platform created: 0.000s         
+[00:05:54.057600]	+0.000s             	├─ memory file created: 0.000s      
+[00:05:54.058409]	+0.000s             	├─ VDSO prepared: 0.000s            
+[00:05:54.061099]	+0.002s             	├─ timekeeper configured: 0.002s    
+[00:05:54.069268]	+0.008s             	├─ network stack created: 0.008s    
+[00:05:54.100434]	+0.031s             	├─ kernel initialized: 0.031s       
+[00:05:54.100890]	+0.000s             	├─ filesystems registered: 0.000s   
+[00:05:54.101929]	+0.001s             	├─ process args created: 0.001s     
+[00:05:54.101937]	+0.000s             	├─ compat logs initialized: 0.000s  
+[00:05:54.101938]	+0.000s             	├─ mount hints parsed: 0.000s       
+[00:05:54.102081]	+0.000s             	├─ host FS mount created: 0.000s    
+[00:05:54.131236]	+0.029s             	├─ loader created: 0.029s           
+[00:05:54.131324]	+0.000s             	├─ metrics initialized: 0.000s      
+[00:05:54.131692]	+0.000s             	├─ control server started: 0.000s   
+[00:05:54.148637]	+0.016s             	├─ start signal received: 0.016s    
+[00:05:54.149160]	+0.000s             	├─ host network configured: 0.000s  
+[00:05:54.157688]	+0.008s             	├─ open FDs validated: 0.008s       
+[00:05:54.165390]	+0.007s             	├─ pre-seccomp callback done: 0.007s
+[00:05:54.166188]	+0.000s             	├─ precompiled seccomp program rendered: 0.000s
+[00:05:54.166761]	+0.000s             	├─ seccomp filters installed: 0.000s
+[00:05:54.166761]	+0.000s             	├─ forked: 0.000s                   	╭─ root container
+[00:05:54.172342]	+0.005s             	│ ... 0.005s ...                    	├─ FD table created: 0.005s
+[00:05:54.192386]	+0.020s             	│ ... 0.025s ...                    	├─ cgroups mounted: 0.020s
+[00:05:54.285412]	+0.093s ▏           	│ ... 0.118s ...                    	├─ rootfs mounted: 0.093s
+[00:05:54.328368]	+0.042s             	│ ... 0.161s ...                    	├─ submounts prepared: 0.042s
+[00:05:54.368604]	+0.040s             	│ ... 0.201s ...                    	├─ mounted "/dev": 0.040s
+[00:05:54.429415]	+0.060s             	│ ... 0.262s ...                    	├─ mounted "/sys": 0.060s
+[00:05:54.443961]	+0.014s             	│ ... 0.277s ...                    	├─ mounted "/proc": 0.014s
+[00:05:54.452622]	+0.008s             	│ ... 0.285s ...                    	├─ mounted "/dev/pts": 0.008s
+[00:05:54.452666]	+0.000s             	│ ... 0.285s ...                    	├─ mounted "/dev/shm": 0.000s
+[00:05:54.453529]	+0.000s             	│ ... 0.286s ...                    	├─ submounts mounted: 0.000s
+[00:05:54.453587]	+0.000s             	│ ... 0.286s ...                    	├─ device files created: 0.000s
+[00:05:54.461459]	+0.007s             	│ ... 0.294s ...                    	├─ executable path resolved: 0.007s
+[00:05:54.461744]	+0.000s             	│ ... 0.294s ...                    	├─ exec user home resolved: 0.000s
+[00:05:54.469233]	+0.007s             	│ ... 0.302s ...                    	├─ FS context created: 0.007s
+[00:05:54.505848]	+0.036s             	│ ... 0.339s ...                    	├─ memory manager created: 0.036s
+[00:05:54.547559]	+0.041s             	│ ... 0.380s ...                    	├─ executable loaded: 0.041s
+[00:05:54.560108]	+0.012s             	│ ... 0.393s ...                    	├─ VDSO mapped: 0.012s
+[00:05:54.560186]	+0.000s             	│ ... 0.393s ...                    	├─ stack allocated: 0.000s
+[00:05:54.561318]	+0.001s             	│ ... 0.394s ...                    	├─ stack contents loaded: 0.001s
+[00:05:54.561491]	+0.000s             	│ ... 0.394s ...                    	├─ task image loaded: 0.000s
+[00:05:54.563164]	+0.001s             	│ ... 0.396s ...                    	├─ init task created: 0.001s
+[00:05:54.575523]	+0.012s             	├─ root container created: 0.408s   	│ ... 0.012s ...
+[00:05:54.616537]	+0.041s             	├─ signal forwarding started: 0.041s	│ ... 0.053s ...
+[00:05:54.617076]	+0.000s             	├─ kernel started: 0.000s           	│ ... 0.053s ...
+[00:05:54.617077]	+0.000s             	│ ... 0.000s ...                    	╰─ END 0.053s, total 0.450s
+[00:05:54.617247]	+0.000s             	╰─ END 0.000s, total 9.030s         
+---- End of runsc boot timing information ----
+
+I1125 00:05:55.064964       1 calibrated_clock.go:82] CalibratedClock(Monotonic): ready
+I1125 00:05:55.065788       1 calibrated_clock.go:82] CalibratedClock(Realtime): ready

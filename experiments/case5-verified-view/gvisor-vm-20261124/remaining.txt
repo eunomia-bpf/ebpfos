@@ -1,0 +1,3 @@
+Repeats started one at a time by driver.sh/driver2.sh (gVisor, Native control, stock VM in turn, last start 00:36 UTC); driver.log lists every job; a job listed there without a row in results.csv had not finished at this commit.
+- Every window ran beside other lanes' guests and the AOT census on will; a quiet-lock cohort would give absolute ratios without that contention.
+- gVisor netstack (`--network=sandbox`, needs `ip`/`iptables` in the guest) and the KVM platform were not run.

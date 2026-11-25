@@ -1,0 +1,11 @@
+I1125 00:00:34.524754     298 cli.go:282] **************** gVisor ****************
+I1125 00:00:34.525724     298 cli.go:283] Version release-20261123.0, go1.27.3, amd64, 4 CPUs, linux, PID 298, PPID 101, UID 0, GID 0
+I1125 00:00:34.525759     298 cli.go:285] Args: [/gvisor/runsc --root=/tmp/runsc-state --network=host --ignore-cgroups --overlay2=none --debug-log=/output/runsc/ ps case5-nginx]
+I1125 00:00:34.525811     298 config.go:697] Platform: systrap
+I1125 00:00:34.525830     298 config.go:698] RootDir: /tmp/runsc-state
+I1125 00:00:34.525837     298 config.go:699] FileAccess: exclusive / Directfs: true / Overlay: none
+I1125 00:00:34.525851     298 config.go:700] Network: host
+I1125 00:00:34.525859     298 config.go:701] UseCPUNums: false
+W1125 00:00:34.525863     298 config.go:706] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+I1125 00:00:34.525869     298 cli.go:294] **************** gVisor ****************
+I1125 00:00:34.548820     298 cli.go:323] Exiting with status: 0

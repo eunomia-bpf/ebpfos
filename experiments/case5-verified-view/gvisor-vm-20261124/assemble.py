@@ -25,5 +25,14 @@ if native:
 remaining=sys.argv[1] if len(sys.argv)>1 else ''
 text=open(G+'/analysis-head.md').read()+'\n'.join(out)+'\n'+open(G+'/analysis-body.md').read()
 text=text.replace('@NATIVE_RATIO@',ratio).replace('@REMAINING@',remaining)
+ratios={}
+for r in ok:ratios.setdefault(r['arm'],[]).append((r['job'],float(r['nginx_rps'])/float(r['peer_rps'])))
+for arm in ('gvisor','vm-stock','native-control'):
+    values=ratios.get(arm,[])
+    text=text.replace('@RATIOS_'+arm+'@',', '.join(f'{v:.3f} ({j})' for j,v in values) or 'pending')
+    if arm!='native-control':
+        base=[v for _,v in ratios.get('native-control',[])]
+        share=f"{100*statistics.mean(v for _,v in values)/statistics.mean(base):.0f} %" if values and base else 'pending'
+        text=text.replace('@SHARE_'+arm+'@',share)
 open(G+'/analysis.md','w').write(text)
 print('\n'.join(out))

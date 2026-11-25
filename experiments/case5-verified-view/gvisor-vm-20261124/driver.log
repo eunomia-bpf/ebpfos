@@ -4,3 +4,14 @@ gvisor 02 job=1560 start=00:00:16
 native-control 02 job=1562 start=00:01:50
  1562   Success             0           
 vm-stock 02 job=1565 start=00:03:16
+ 1565   Success             0           
+gvisor 03 job=1570 start=00:04:57
+ 1570   Success             0           
+native-control 03 job=1577 start=00:07:33
+ 1577   Success             0           
+vm-stock 03 job=1579 start=00:09:44
+ 1579   Success             0           
+driver-end 00:12:09
+gvisor 04 job=1581 start=00:12:12
+ 1581   Success             0           
+native-control 04 job=1584 start=00:13:52
