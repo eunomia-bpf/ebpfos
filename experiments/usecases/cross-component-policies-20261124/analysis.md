@@ -1314,5 +1314,5 @@ loop, which waits for `available - 12 GiB >= guest + 1 GiB` (19.4 GiB for a
 6144 MiB guest) in 10 s steps. That loop is why a job can show 0% CPU with no
 QEMU child and still be healthy; other lanes' guests are what hold it back.
 
-Neither point changes what the vendicts mean; both change how the job's resource
+Neither point changes what the verdicts mean; both change how the job's resource
 record must be read.
