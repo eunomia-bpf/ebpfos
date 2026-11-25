@@ -81,8 +81,10 @@ same failure point:
 | fault | `__rmqueue_pcplist+0x7eb`, CR2 `0x8` | `__rmqueue_pcplist+0x9d1`, CR2 `0x8` |
 | `RT_COMPONENT_COMPLETE` | 0 of 3,708 lines | 0 of 3,772 lines |
 
-The AoT trace is the stronger evidence, because the bind runs as compiled
-eBPF there and still reaches the allocator the same way:
+The AoT trace shows the bind running as compiled eBPF and still reaching the
+allocator the same way (the `__rmqueue_pcplist` offset differs from boot to
+boot — an earlier AoT run reported `+0x332` — so the stable signature is the
+`copy_table`→`ptview_bind` frame pair, not the offset):
 
 ```
  copy_table+0x78/0xe0
@@ -116,6 +118,25 @@ describes.
 This is recorded as the next thing to test, not as a proven cause: no source
 change was made, and the exact second pass that re-reads a freed list is not
 yet identified.
+
+## Reproductions so far
+
+Four independent boots reach this fault with the same frame pair, the first two
+against the earlier candidate and these two against the re-produced one
+(jobs 1619/1620 recorded in
+[`bootstrap-controls/qualification-r2-result.json`](bootstrap-controls/qualification-r2-result.json),
+jobs 1637/1639 here). It is therefore a property of the publication path, not
+of one candidate product or one image:
+
+| job | image | `__rmqueue_pcplist` rip | frames under it |
+|---|---|---|---|
+| 1619 | Native | `+0x7eb` | `copy_table` → `ebpfos_ptview_bind` |
+| 1620 | AoT | `+0x332` | `copy_table` → `__bpf_native___alloc_frozen_pages_noprof_0_1` |
+| 1637 | Native | `+0x7eb` | `copy_table` → `ebpfos_ptview_bind` |
+| 1639 | AoT | `+0x9d1` | `copy_table` → `__bpf_native_ebpfos_ptview_bind_1_1` |
+
+All four link 514 entries first and report `CR2 = 0x8` with a list-poison
+value in the register, and none reaches `RT_COMPONENT_COMPLETE`.
 
 ## Limits
 
