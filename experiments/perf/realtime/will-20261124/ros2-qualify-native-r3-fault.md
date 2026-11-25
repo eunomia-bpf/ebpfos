@@ -138,6 +138,13 @@ of one candidate product or one image:
 All four link 514 entries first and report `CR2 = 0x8` with a list-poison
 value in the register, and none reaches `RT_COMPONENT_COMPLETE`.
 
+A fifth boot, the first arm of case 3's timed group (job 1640,
+`raw/realtime/20261124-will-ros2-scopes/00-native-workloads`), fails at the
+same `__rmqueue_pcplist+0x7eb` before any timed arm runs. So case 3's 40 timed
+arms are blocked by this fault rather than by host contention: the run aborts
+on arm 00 and the four `preview-*` directories are empty (0 serial lines),
+which is a consequence of the abort, not separate evidence.
+
 ## Limits
 
 - One run, one arm, one host minute-set; the fault is deterministic in this
