@@ -86,7 +86,10 @@ requests, 743 trusted of 842) is its own package: the directory holds the
 relabelled `image.tsv` and the census's `files.json`, which names the
 runtime package's 1,688 object/frame/entry files. `image-link
 --load-verified-tiers` makes the stock verifier decide each entry, and the
-receipt records the actual `execution_tier`. Run
+receipt records the actual `execution_tier`. The only difference from the
+runtime package's plan is column 4: 842 `auto` become 743 `trusted` and 99
+`verified`, every verified label on a row the census marked verified
+(object/program/function bytes identical in all 842 rows). Run
 `20261125-will-ext4-aot-tiered-01`, job 1720. The census labels requests
 only; the observed split comes from that receipt.
 
