@@ -1074,3 +1074,26 @@ change** — the control-arm result that item 11 of case 2 already produced
 three times. Making the deadline discriminate needs per-child leases (each
 compiler child given a distinct deadline), which is a change to the workload
 harness, and is the next step if a positive task-time result is wanted.
+
+### Giving each child its own deadline (so an ordering policy has something to order)
+
+A single machine-wide lease is not enough: every process in the build would
+carry the same deadline, the comparator would see a tie on every pair, and the
+sort would keep its `mq_hctx` order — a correct mechanism with no possible
+effect.
+
+So the build controller now passes a `preexec_fn` to each build command that
+sets the child's own deadline one minute earlier than its parent's
+(`fork_leaser` in `experiments/perf/attribution/compilation.py`). Descending a
+make tree means the same request with less of it left, which is the natural
+statement of the lease; and with it, requests in flight at the same instant
+carry different deadlines.
+
+The verdict is still recorded, never enforced: a host or a kernel without
+command 82 answers `-EINVAL` (verified here: `-1`/`errno 22`), which is the
+control arm's correct answer.
+
+Honest limit of this step: the mechanism is now *able* to change an ordering,
+but whether it changes a measured task time is exactly what the arm must show.
+The three previous W2 cohorts measured no gain with a coarser mechanism, so
+"the policy ran" and "the task got faster" are still separate claims.

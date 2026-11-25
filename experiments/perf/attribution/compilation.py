@@ -67,7 +67,8 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
         for command in commands:
             log.write(json.dumps(dict(command=command))+'\n');log.flush()
             result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,
-                env=dict(PATH='/usr/bin:/usr/sbin:/bin:/sbin',LC_ALL='C',HOME='/tmp'))
+                env=dict(PATH='/usr/bin:/usr/sbin:/bin:/sbin',LC_ALL='C',HOME='/tmp'),
+                preexec_fn=fork_leaser(lease))
             if result.returncode:break
     elapsed=time.monotonic_ns()-started
     check=None
@@ -87,6 +88,33 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
     Path('/output/build.done').write_text(str(result.returncode)+'\n')
     return result.returncode
 
+
+
+def fork_leaser(lease):
+    """Give each child its own request deadline, one minute earlier than its
+    parent's.
+
+    A machine-wide lease would make every process carry the same deadline, so
+    a policy that orders requests by deadline would see a tie and could not
+    change anything. Moving the deadline earlier as the build descends is the
+    natural statement of a make tree: a sub-make is working on the same
+    request and has less of it left. With it, requests in flight at the same
+    instant carry different deadlines and an ordering policy has something to
+    order.
+    """
+    if not lease:
+        return None
+
+    def apply():
+        import ctypes
+        try:
+            libc=ctypes.CDLL('libc.so.6',use_errno=True)
+            now=time.monotonic_ns()
+            deadline=now+int(lease)*1_000_000-60*1_000_000_000
+            libc.prctl(82,ctypes.c_ulong(max(deadline,0)),ctypes.c_ulong(1),0,0)
+        except Exception:
+            pass
+    return apply
 
 def stage_files():
     root=Path(__file__).resolve().parents[3]
