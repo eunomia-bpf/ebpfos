@@ -1588,6 +1588,15 @@ def summarize_switch_workload(a):
         (out/'build-metrics.json').write_text(json.dumps(build,indent=2)+'\n')
         if build['returncode'] != 0 or build['elf_returncode'] != 0:
             raise ValueError('concurrent application compilation failed; raw retained')
+        # A lease arm that never had its lease accepted measured nothing: the
+        # loaded version's setter is the only thing that can accept command
+        # 82, so its verdict is the witness that the version was in force.
+        if getattr(a, 'build_lease_ms', None) and 'lease_result' in build:
+            accepted = bool((build['lease_result'] or {}).get('accepted'))
+            (out/'lease-verdict.json').write_text(json.dumps(
+                dict(build_lease_ms=a.build_lease_ms,
+                     verdict=build['lease_result'],
+                     version_in_force_for_this_arm=accepted), indent=2)+'\n')
     if probe and read(raw, 'file-choices.rc').strip() != '0':
         raise ValueError('file choice probe failed; raw retained')
     if read(raw, 'database-integrity.rc').strip() != '0':
