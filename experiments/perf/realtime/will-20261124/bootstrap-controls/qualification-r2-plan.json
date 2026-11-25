@@ -173,8 +173,11 @@
       "why": "1636 is in the paused heavy group and 1637/1639/1640 in the paused kvm group, so a dependency alone never starts them; the item 26 chain starts each job explicitly the same way (coordinator item26-chain.sh).",
       "script": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.sh",
       "log": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.log",
-      "sequence": "1629 done -> start 1636 -> its done -> start 1637 -> 1639 -> 1640",
-      "state": "waiting on 1629"
+      "sequence": "order fixed by coordinator 05:42: 1629 ends -> coordinator's item26-chain2.sh starts 1646 (Redis rerun) -> this lane's waiter waits for 1646, then starts 1636 -> 1637 -> 1639 -> 1640",
+      "state": "waiting on 1629",
+      "coordinator_chain": "/workspaces/.agent-state/coordinator/item26-chain2.sh (starts 1646 when 1629 ends)",
+      "no_double_start": "the waiter does not start 1646 itself; it only waits for it, so the coordinator's starter owns that job",
+      "ordering_note": "pueue start ignores dependencies, so the starter list is the real order; 1629 -> 1646 -> 1636 -> 1637 -> 1639 -> 1640"
     }
   }
 }
