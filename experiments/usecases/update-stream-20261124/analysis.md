@@ -145,7 +145,7 @@ compile, no image build. Every stage with entries packaged; `stage-01` has none.
 | 01 | 769e143b11 | 0 | - (45 components all failed to link: `component unit source type mismatch: _raw_spin_lock`) |
 | 04 | 3fb803cdfb | 2 | `__ext4_read_dirblock`, `ext4_split_extent_at` |
 | 08 | e9c6e0b8e0 | 1 | `ext4_fc_init_inode` |
-| 09 | 7f473f9713 | 1 | (same body as 08) |
+| 09 | 7f473f9713 | 1 | **none - identical to 08** |
 | 10 | b3060e9653 | 1 | `ext4_fc_init_inode` (changed) |
 | 11 | 2b9b216628 | 1 | `ext4_fc_init_inode` (changed) |
 | 12 | 22d887e06a | 4 | `ext4_fc_destroy_dentry_cache`, `ext4_fc_init_dentry_cache`, `ext4_fc_update_stats` |
@@ -159,12 +159,16 @@ compile, no image build. Every stage with entries packaged; `stage-01` has none.
 
 ### Three separate commits are one observable version
 
-Comparing each package's objects by sha256, `stage-18`, `stage-19` and
-`stage-20` are byte-identical (18==19 and 19==20 both true, on the
-(target, program) -> object mapping). So of the 14 candidates, three carry no
-observable runtime difference from the one before them: applying stage 19 or 20
-after 18 loads the same bytes. Two causes are already visible in the records:
+Comparing each package's objects by sha256, four candidates are byte-identical
+to the one immediately before them: `stage-09`==`stage-08`, and
+`stage-18`==`stage-19`==`stage-20` (checked on the (target, program) -> object
+mapping). So of the 14 candidates, four carry no observable runtime difference
+from their predecessor: applying 09 after 08, or 19 or 20 after 18, loads the
+same bytes. Two causes are already visible in the records:
 
+- `stage-09` changes only `fs/ext4/ext4.h` + `fs/ext4/super.c`; the one
+  entry (`ext4_fc_init_inode`) has the same bytes as stage-08's, so the header
+  change did not alter the emitted body.
 - `stage-19` changes only `fs/ext4/mmp.c` (`write_mmp_block_thawed`), and its
   `results.csv` row carries `candidate_is_complete_prefix = False` with
   `unresolved = ["cf3c71eed0b7...", ...]` - the stage-18 hunk that does not
