@@ -256,3 +256,17 @@ run time.
   functional check was Linux's own TCP sequence assertion, and it failed.
 - The measurement that would have caught it (task time, service p99) needs the
   workload to finish; the WARN is what stopped it.
+
+### What the WARN did to the arm
+
+The three clients all finished (`nginx.client-rc 0`, `database.client-rc 0`,
+`redis.client-rc 0`) and their servers kept serving - but the guest then never
+reached `CASE_REALTIME_END`: the console stops after the clients' output, the
+kernel is `Tainted: [W]=WARN`, and the job ends `guest incomplete` at the
+600 s console timeout. So the candidate arm's *publication* is complete and its
+*live window* served the workload; what it could not do is shut down cleanly
+after its own receive path had corrupted TCP sequence accounting twice.
+
+The other four pairs of this cohort would repeat the same defective candidate,
+so the cohort cannot yield a task-time comparison; the finding above does not
+depend on them.
