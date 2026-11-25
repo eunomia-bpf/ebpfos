@@ -21,6 +21,7 @@
 #include <linux/btf.h>
 #include <linux/btf_ids.h>
 #include <linux/module.h>
+#include <linux/task-lease.h>
 #include "epoch_snapshot.h"
 
 /* Upper bound of live tasks in one stopped migration transaction. The

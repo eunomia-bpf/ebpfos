@@ -95,3 +95,22 @@ Compile checks with the same `syntax-check.sh`: 0 errors with
 `CONFIG_LINK_MIGRATION` and 0 on the stub path. Like the task adapter, nothing
 calls its hooks yet, the config is not in the frozen image, and no epoch was
 built or run.
+
+## Hook call sites and headers
+
+`lease-hooks.patch` is the wiring the adapters need, and it adds no new call
+site to the frozen image: the task hooks ride the existing
+`ebpfos_task_rule_fork`/`ebpfos_task_rule_free` pair in `kernel/fork.c`
+(release before `bpf_task_storage_free`, allocate after the rule fork), and the
+bio hook sits at `bio_uninit()` plus a clear in `bio_init()` so a
+re-initialised bio cannot inherit the previous entry.
+
+`task-lease.h` and `bio-lease.h` declare the hooks for the two call sites; the
+declarations match the definitions (`task_lease_allocate` returns 0/-ENOMEM so
+a failed birth fails the epoch transaction rather than hiding it).
+
+Compile state of all four sources, via `syntax-check.sh`, with the field patch
+and these headers in place: 0 errors for both adapters on the stub path and
+with `CONFIG_LINK_MIGRATION`. The hook patch itself is not applied to the
+kernel tree — it is a source deliverable, and applying it is part of the build
+decision that `CONFIG_LINK_MIGRATION` already is.

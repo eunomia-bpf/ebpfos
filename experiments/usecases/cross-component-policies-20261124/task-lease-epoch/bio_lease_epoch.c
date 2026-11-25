@@ -23,6 +23,7 @@
 #include <linux/btf.h>
 #include <linux/btf_ids.h>
 #include <linux/module.h>
+#include <linux/bio-lease.h>
 #include "epoch_snapshot.h"
 
 /* Upper bound of live bios in one stopped migration transaction. */

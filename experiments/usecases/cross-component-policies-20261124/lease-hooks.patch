@@ -1,0 +1,42 @@
+diff --git a/kernel/fork.c b/kernel/fork.c
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -556,6 +556,7 @@
+ 	if (tsk->flags & PF_KTHREAD)
+ 		free_kthread_struct(tsk);
+ 	ebpfos_task_rule_free(tsk);
++	task_lease_release(tsk);
+ 	bpf_task_storage_free(tsk);
+ 	free_task_struct(tsk);
+ }
+@@ -1012,6 +1013,7 @@
+ 	tsk->bpf_ctx = NULL;
+ #endif
+ 	ebpfos_task_rule_fork(tsk);
++	task_lease_allocate(tsk);
+ 	return tsk;
+ 
+ free_stack:
+diff --git a/block/bio.c b/block/bio.c
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -188,6 +188,8 @@
+ 	if (bio_integrity(bio))
+ 		bio_integrity_free(bio);
+ 
++	bio_lease_put(bio);
++
+ 	bio_crypt_free_ctx(bio);
+ }
+ EXPORT_SYMBOL(bio_uninit);
+@@ -256,6 +258,10 @@
+ 	bio->bi_max_vecs = max_vecs;
+ 	bio->bi_io_vec = table;
+ 	bio->bi_pool = NULL;
++	/* A fresh bio starts without a lease; the entry is created on first
++	 * use so re-initialisation cannot inherit the previous one.
++	 */
++	bio_lease_put(bio);
+ }
+ EXPORT_SYMBOL(bio_init);
+ 
