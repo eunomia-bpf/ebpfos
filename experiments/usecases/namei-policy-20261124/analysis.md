@@ -285,3 +285,47 @@ What the runs establish, and nothing more:
 
 `1702` was killed after its first pair to free a KVM slot; its pair-00
 directories are kept at `/var/tmp/pair-00-image`.
+
+## The whiteout probe: instrumented, then repaired (job 1719, 2026-11-25)
+
+Question: with `lookup_fast` published, does a lookup of a name that the
+lower layer hides (a whiteout) return ENOENT from inside the same scope, while
+the name is visible to a process outside it? The probe is written for this:
+nginx's start writes `/tmp/nginx/html/deleted.txt`, and the `midrun` snapshot
+stats it from a child that moves itself into `case4-build` and then
+`case4-database`, recording `whiteout.rc`, `whiteout-<cgroup>.stdout` and
+`.stderr`.
+
+Job 1719 (`20261125-namei-whiteout-probe`, 1 pair, `--switch-application
+database`, `--scope-from-start`, package `raw/namei-lookup_fast-hide-r2-20261124/package`):
+
+| arm | last phase | `CASE_REALTIME_END` | `whiteout.*` |
+|---|---|---|---|
+| pair-00-image (no package) | `before-publication` | no (600 s) | none |
+| pair-00-upstream (package) | `publication-return 0` | yes | none |
+
+The candidate guest published and finished, so this is the first run in which
+the probe could have fired - and it produced no `whiteout.*`. Cause, from the
+built guest scripts:
+
+- `case4-snapshot.sh` did contain the probe (`grep -c "Whiteout
+  observation"` = 1), and `nginx-midrun.sh` did create `deleted.txt`, so the
+  probe source reached the guest;
+- but the `midrun` snapshot was never taken. `launch.sh` calls the snapshots
+  `clients-started`, `before-publication`, `after-withdraw` and
+  `clients-finished`; `case4-hold.sh` calls `published` and
+  `before-withdraw`; nothing calls `midrun`.
+
+`midrun` is injected only on the `--switch-global` path. This arm publishes
+with `--cgroup /sys/fs/cgroup/case4-database` (`--scope-from-start`, package,
+no build of its own), which puts the live window inside `case4-hold.sh` run as
+image-link's child (`hold_inside_loader`), and that path had no `midrun`
+snapshot. Job 1670's earlier finding - that a `midrun` taken before the
+release sees no client - does not apply here, because the hold runs after the
+release.
+
+Fixed in `application_cases.py`: when the hold runs inside the loader, take
+the `midrun` snapshot immediately after `published`, i.e. inside the live
+window. Re-run as job 1723 (`20261125-namei-whiteout-probe2`, same arguments).
+Job 1719's own guests are kept as what they show: the package publishes and
+the run completes, and the probe measured nothing.
