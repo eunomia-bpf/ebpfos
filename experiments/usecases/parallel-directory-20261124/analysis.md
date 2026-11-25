@@ -449,6 +449,30 @@ it where `hlist_bl_node` is expected.
 4` twice), plus two `delegated_inode` pointer-depth mismatches and two
 undeclared labels - a branch .c against a header that is one series step away.
 
-So the honest statement is: **13 of the 16 units pass the C frontend**, the
-three that do not are units whose own branch headers are not in the input set,
-and closing them needs that header, not another overlay patch.
+So the honest statement is: **24 of the 26 units the producer reached pass
+the C frontend with 0 errors**, and the two that do not are units whose own
+branch headers are not in the input set - closing them needs that header, not
+another overlay patch.
+
+The full frontend census (`producer-final2`, one run of `release_units` over
+the resolved projection, 8 jobs):
+
+| unit | errors | unit | errors |
+|---|---|---|---|
+| `fs/d_path.c` | 0 | `fs/proc/base.c` | 0 |
+| `fs/tracefs/event_inode.c` | 0 | `fs/proc/fd.c` | 0 |
+| `fs/tracefs/inode.c` | 0 | `fs/proc/proc_sysctl.c` | 0 |
+| `fs/open.c` | 0 | `fs/ramfs/inode.c` | 0 |
+| `fs/ext4/namei.c` | 0 | `fs/super.c` | 0 |
+| `fs/inode.c` | 0 | `kernel/auditsc.c` | 0 |
+| `fs/kernfs/dir.c` | 0 | `kernel/bpf/inode.c` | 0 |
+| `fs/libfs.c` | 0 | `mm/shmem.c` | 0 |
+| `fs/notify/fsnotify.c` | 0 | `security/apparmor/apparmorfs.c` | 0 |
+| `fs/notify/mark.c` | 0 | `security/inode.c` | 0 |
+| `fs/overlayfs/dir.c` | 0 | **`fs/dcache.c`** | **8** |
+| `fs/overlayfs/export.c` | 0 | **`fs/namei.c`** | **19** |
+| `fs/overlayfs/namei.c` | 0 | | |
+| `fs/overlayfs/readdir.c` | 0 | | |
+
+Every unit produced its objects, so the 24 passing units give 1403 candidate
+objects in all.
