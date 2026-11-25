@@ -219,15 +219,15 @@
 \newcommand{\QuietMedianWaitSeconds}{2.59}
 % ext4 Native within-boot switch cohort: job1651, quiet-host-20261124/
 % ext4-within-boot.md. 11 segments x 30 s, 10 adjacent pairs, one boot.
-\newcommand{\Ext4SwitchSegments}{11}
-\newcommand{\Ext4SwitchPairs}{10}
-\newcommand{\Ext4SwitchFirstGapMs}{306}
-\newcommand{\Ext4SwitchSteadyGapMinMs}{13}
-\newcommand{\Ext4SwitchSteadyGapMaxMs}{75}
-\newcommand{\Ext4UpstreamPgThroughput}{0.836}
-\newcommand{\Ext4UpstreamRedisThroughput}{0.830}
-\newcommand{\Ext4UpstreamBuildThroughput}{0.672}
-\newcommand{\Ext4UpstreamHttpThroughput}{0.979}
+\newcommand{\ExtSwitchSegments}{11}
+\newcommand{\ExtSwitchPairs}{10}
+\newcommand{\ExtSwitchFirstGapMs}{306}
+\newcommand{\ExtSwitchSteadyGapMinMs}{13}
+\newcommand{\ExtSwitchSteadyGapMaxMs}{75}
+\newcommand{\ExtUpstreamPgThroughput}{0.836}
+\newcommand{\ExtUpstreamRedisThroughput}{0.830}
+\newcommand{\ExtUpstreamBuildThroughput}{0.672}
+\newcommand{\ExtUpstreamHttpThroughput}{0.979}
 % Second Redis cohort (job 1646): the same command with no contaminated cycle.
 % Native and AoT reproduce across the two cohorts; the stock arm does not.
 \newcommand{\QuietRedisRerunCycles}{10}
