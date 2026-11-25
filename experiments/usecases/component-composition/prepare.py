@@ -192,11 +192,27 @@ def pack_runtime(tree, out, phase):
                     if i != image.shstr and s.name != '.BPF.koperations']
         def symbols(image):
             return [(image.symbol_name(s), *s[1:]) for s in image.symbols]
+        def executable(image):
+            return [(s.name,s.data)for s in image.sections if s.header[2]&4]
+        def btf(image):
+            return [(s.name,s.data)for s in image.sections if s.name in ('.BTF','.BTF.ext')]
+        def runtime_symbols(image):
+            rows=[]
+            for index,symbol in enumerate(image.symbols):
+                if symbol[1]&15 in (3,4):continue
+                owner=image.symbol_sections[index]
+                section=image.sections[owner].name if 0<owner<len(image.sections)else owner
+                if isinstance(section,str)and section.startswith('.debug'):continue
+                rows.append((image.symbol_name(symbol),symbol[1],symbol[2],section,*symbol[4:]))
+            return sorted(rows,key=repr)
         return dict(original=original, runtime=files[name], records_before=len(old),
             records_after=len(new), unique_records_before=len(set(old)),
             mappings_equal=list(dict.fromkeys(old)) == new,
             other_sections_equal=sections(left) == sections(right),
             symbols_equal=symbols(left) == symbols(right),
+            executable_sections_equal=executable(left)==executable(right),
+            btf_sections_equal=btf(left)==btf(right),
+            runtime_symbols_equal=runtime_symbols(left)==runtime_symbols(right),
             metadata_bytes_before=sum(len(s.data) for s in left.sections if s.name == '.BPF.koperations'),
             metadata_bytes_after=sum(len(s.data) for s in right.sections if s.name == '.BPF.koperations'))
     with thread_map(compare, pairs, jobs=os.cpu_count() or 1) as values:
@@ -209,6 +225,9 @@ def pack_runtime(tree, out, phase):
         mappings_changed=sum(not r['mappings_equal'] for r in rows),
         other_sections_changed=sum(not r['other_sections_equal'] for r in rows),
         symbols_changed=sum(not r['symbols_equal'] for r in rows),
+        executable_sections_changed=sum(not r['executable_sections_equal']for r in rows),
+        btf_sections_changed=sum(not r['btf_sections_equal']for r in rows),
+        runtime_symbols_changed=sum(not r['runtime_symbols_equal']for r in rows),
         previous_records=str(saved), volume_before=before._asdict(),
         volume_after=shutil.disk_usage(out)._asdict(), compiler_invocations=0,
         scope='Retained ELF metadata serialization; comparisons report observations, not admission')
