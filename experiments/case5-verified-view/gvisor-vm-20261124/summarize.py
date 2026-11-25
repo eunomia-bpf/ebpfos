@@ -3,7 +3,7 @@ import csv,gzip,json,re,sys,tarfile
 from pathlib import Path
 RAW=Path('/workspaces/store/trees/edit-loop-native/raw/usecase-applications')
 G=Path('/workspaces/.agent-state/claude-sub/GVISOR')
-runs=[('native-out (USECASE, with reproducers)','1463','20261124-will-case5-native-out-selftests-r2'),
+runs=[('native-out USECASE with reproducers','1463','20261124-will-case5-native-out-selftests-r2'),
       ('gvisor','1540','20261125-will-case5-gvisor-01'),('vm-stock','1545','20261125-will-case5-vm-stock-01'),
       ('native-control','1548','20261125-will-case5-native-control-01')]
 log=G/'driver.log'
@@ -11,7 +11,7 @@ for line in (log.read_text().splitlines() if log.exists() else []):
     m=re.match(r'(\S+) (\d+) job=(\d+)',line)
     if m:runs.append((m[1],m[3],f'20261125-will-case5-{m[1]}-{m[2]}'))
 fields=['arm','job','run','status','nginx_rps','nginx_p99_ms','nginx_timeouts','peer_rps','peer_p99_ms','peer_timeouts',
-        'pg_tps','pg_p99_ms','container_processes','container_rss_kib','qemu_peak_rss_kib','file_bytes_equal','launch_rc']
+        'pg_tps','pg_p99_ms','container_processes','container_rss_kib','qemu_peak_rss_kib','file_bytes_equal','launch_rc','host_load1_max','host_window_s','host_vcpu_runqueue_wait_ms']
 rows=[]
 for arm,job,run in runs:
     d=RAW/run;row=dict(arm=arm,job=job,run=run)
@@ -32,6 +32,9 @@ for arm,job,run in runs:
         container_processes=len(rss),container_rss_kib=sum(rss.values()),
         qemu_peak_rss_kib=json.load(gzip.open(d/'run-memory.json.gz')).get('peak_rss_kib'),
         file_bytes_equal=files.get('bytes_equal'),launch_rc=read('launch.rc').strip())
+    c=json.load(open(d/'contention.json'))
+    row.update(host_load1_max=c.get('host_load1_max'),host_window_s=round(c.get('host_window_seconds') or 0,1),
+        host_vcpu_runqueue_wait_ms=round(c.get('host_vcpu_runqueue_wait_ms') or 0))
     rows.append(row)
 with open(G/'results.csv','w',newline='') as stream:
     w=csv.DictWriter(stream,fieldnames=fields);w.writeheader();w.writerows(rows)
