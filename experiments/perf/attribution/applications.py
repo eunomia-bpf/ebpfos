@@ -34,6 +34,13 @@ from runtime.measure.host_contention import observe_host, contention_metrics
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
+# A retained whole loaded version holds one program descriptor per loaded
+# program (1,023 for the full loop package), and image-link restores the fd
+# limit it inherited before it execs that holder. Raise it here, in the script
+# that starts image-link, so the limit the holder inherits is the raised one.
+# Soft first: busybox rejects a hard limit below the current soft one.
+ulimit -Sn 65535
+ulimit -Hn 65535
 export PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 export LUA_PATH="/usr/local/share/lua/5.1/?.lua"
 for app in mkdir chown cat cp grep seq sleep dmesg su uname; do

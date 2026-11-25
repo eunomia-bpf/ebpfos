@@ -988,6 +988,12 @@ def with_map_create_version(a, out, files, script):
     files[child.name] = child
     return '''exec 2>/output/map-create-controller.stderr
 set +e
+# This wrapper starts an image-link of its own; the retained-version holder
+# inside the nested one opens a descriptor per loaded program. image-link
+# restores the limit it inherits before exec, so raise it here as well as in
+# SETUP. Soft first: busybox rejects a hard limit below the current soft one.
+ulimit -Sn 65535
+ulimit -Hn 65535
 /usr/local/bin/image-link --result /output/map-create-publication.json \\
  /map-create/image.tsv -- /bin/busybox sh /after-map-create.sh
 status=$?
