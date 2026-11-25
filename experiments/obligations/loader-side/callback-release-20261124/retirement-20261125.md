@@ -56,7 +56,7 @@ five earlier Native failures (guest `cc1` OOM, HTTP continuity) can be read
 against a no-replacement baseline. Planned counts are not results; each boot
 reports its own return code, builds, OOM and HTTP/Redis continuity.
 
-Boots 01–06 pass (`will-20261124/no-replacement-controls-20261125.csv`):
+Boots 01–08 pass (`will-20261124/no-replacement-controls-20261125.csv`):
 controller return 0, 11 of 11 segments, loader/build-loop/pgbench/pg_amcheck
 all 0, no policy update in any segment (`image_only_control` on all 11), and
 no OOM line in the guest serial. Per-segment means, same image and disks, no
@@ -70,13 +70,15 @@ component loaded at all:
 | 4 | 515.9 | 193.5 | 79.7 |
 | 5 | 697.9 | 271.6 | 109.4 |
 | 6 | 578.5 | 206.6 | 87.1 |
+| 7 | 703.5 | 283.9 | 105.2 |
+| 8 | 614.7 | 207.1 | 88.2 |
 
-The spread across boots with nothing replaced is 2.0x (HTTP 354–698), so a
-policy arm's per-segment numbers are read only within its own boot, and a
-difference between arms is not attributed to the component without a
-same-boot comparison. The five earlier Native callback boots' HTTP closures
-therefore have a no-replacement baseline of their own, not an established
-cause.
+The spread across boots with nothing replaced is 2.0x (HTTP 354–704, Redis
+112–284, PG 48–109), so a policy arm's per-segment numbers are read only
+within its own boot, and a difference between arms is not attributed to the
+component without a same-boot comparison. The earlier Native callback boots'
+HTTP closures have this no-replacement baseline to be measured against; none
+of the eight control boots shows an OOM or a failed workload return code.
 
 ## 3. AOT tiered (verified-first) replacement
 

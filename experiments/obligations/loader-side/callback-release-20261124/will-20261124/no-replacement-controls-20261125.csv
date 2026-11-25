@@ -1,7 +1,9 @@
-boot,passed,segments,loader_rc,build_rc,pgbench_rc,amcheck_rc,http_mean,redis_mean,postgres_mean
-1,True,11,0,0,0,0,559.5,201.4,87.7
-2,True,11,0,0,0,0,354.4,112.1,48.2
-3,True,11,0,0,0,0,598.2,240.4,97.0
-4,True,11,0,0,0,0,515.9,193.5,79.7
-5,True,11,0,0,0,0,697.9,271.6,109.4
-6,True,11,0,0,0,0,578.5,206.6,87.1
+boot,passed,segments,loader_rc,build_rc,pgbench_rc,amcheck_rc,guest_oom_lines,http_mean,redis_mean,postgres_mean
+1,True,11,0,0,0,0,0,559.5,201.4,87.7
+2,True,11,0,0,0,0,0,354.4,112.1,48.2
+3,True,11,0,0,0,0,0,598.2,240.4,97.0
+4,True,11,0,0,0,0,0,515.9,193.5,79.7
+5,True,11,0,0,0,0,0,697.9,271.6,109.4
+6,True,11,0,0,0,0,0,578.5,206.6,87.1
+7,True,11,0,0,0,0,0,703.5,283.9,105.2
+8,True,11,0,0,0,0,0,614.7,207.1,88.2
