@@ -296,3 +296,27 @@ This makes the W1 fix a per-header task with one shape: find the header that
 defines what the branch's C files call, and if the overlay does not replace it,
 add the branch's copy to the overlay roots. The number of such headers is
 bounded by the identifiers the failing units report.
+
+### `fs/namei.c` reaches zero as well, with three headers
+
+Adding the branch's own copies of the headers it changed, in place of the
+base's, closes `fs/namei.c` in two steps:
+
+| overlay | errors |
+|---|---|
+| two fixes (`fop_flags_t`, `lockref_is_dead*`) | 20 |
+| + branch `include/linux/filelock.h` | 5 (`__O_REGULAR` 3, `EFTYPE` 2) |
+| + branch `include/linux/fcntl.h` and `uapi/asm-generic/errno.h` | **0, rc 0** |
+
+So five units now pass the recorded frontend command with zero errors:
+`fs/dcache.c`, `fs/d_path.c`, `fs/libfs.c`, `fs/inode.c`, `fs/namei.c`. Every
+one of them was closed by giving the overlay the branch's copy of a header the
+base does not have (or has at an older shape) - `filelock.h`, `fcntl.h`,
+`errno.h`, `dcache.h`, plus the two inline helpers - and by nothing else. No
+source file changed, no check was added, and the kernel tree and image are
+untouched.
+
+The working overlay is `/var/tmp/uc-w1-lockref/overlay-head.json` (134 roots:
+the 131 from the `head` set, the patched `dcache.h`/`fs.h`, and the three
+added headers), with the patched copies beside it. It is scratch, not a build
+product: the producer run that uses it builds into the tree's own `units/`.
