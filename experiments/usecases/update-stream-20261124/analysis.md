@@ -325,3 +325,23 @@ publication child died or was never reached; `stage-04` is the same kind but did
 publish (its `linked 1` appears before the stall). These are the runs whose
 guest never returns, and they are reported as "no publication" / "applied but
 rollback unobserved" rather than as a policy result.
+
+## The distinction the column set has to keep
+
+Three stages (`12`, `13`, `14`) end with `returncode 1` while their receipts
+show `linked_entries == restored_entries` (2/2, 2/2, 3/3). That is not an
+incomplete rollback: the load of one entry failed with the missing-extern
+`-ENOENT` above, `image-link` returned that error, and the entries it *did*
+link were withdrawn in full. So the table reports two separate things and must
+not merge them:
+
+- **`linked` / `restored`** - what was published and withdrawn, from the
+  console and the receipt. `14` published 3 (`verified 2 trusted 1`) and
+  restored 3, with a detach window of 0.324 ms, and its pgbench ran to
+  completion (15603 transactions, `failed 0`).
+- **`returncode`** - the loader's own exit status. Non-zero means at least one
+  entry of the package could not be loaded; it does not mean the version that
+  did load was left in place.
+
+A stage with `returncode 1` and `linked == restored` therefore has a live apply
+and a complete rollback, with a named reason why the package was partial.
