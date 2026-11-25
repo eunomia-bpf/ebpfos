@@ -476,3 +476,12 @@ the resolved projection, 8 jobs):
 
 Every unit produced its objects, so the 24 passing units give 1405 candidate
 objects in all.
+
+### The same measurement as job 1700, before and after
+
+Job 1700's own report line is the direct comparison: 26 translation units,
+**26 `producer_error`**, 0 units passing. The resolved overlay's run over the
+same 26 units is **2 `producer_error`, 24 passing**, each with its objects
+emitted (1405 in all). Both runs are `release_units` with `--jobs 8`,
+`native_entry_abi=True`, over the same plan and the same source commit; only
+the projection (raw vs resolved) differs.
