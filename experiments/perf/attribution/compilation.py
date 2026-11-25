@@ -23,7 +23,7 @@ $bb cp -r /kernel-tools/. /guestroot/src/kernel-tools/
 '''
 
 
-def guest_build(workload='libbpf',force=False):
+def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
     prefix=['/bin/busybox','chroot','/guestroot']
     library=Path('/guestroot/build/libbpf.so')
     commands=[['/usr/bin/make','--output-sync=target','-j4',
@@ -45,6 +45,15 @@ def guest_build(workload='libbpf',force=False):
                    '--no-coverage','--jobs=4']]
     if force:
         commands=[command[:1]+['--always-make']+command[1:]if command[0]=='/usr/bin/make'else command for command in commands]
+    if lease:
+        # The request lease is set on this process, the task whose calls carry
+        # the policy: PR_SET_APPLICATION_REQUEST (82), arg2 deadline in ns,
+        # arg3 the application's own identity, arg4/arg5 zero.
+        import ctypes
+        libc=ctypes.CDLL('libc.so.6',use_errno=True)
+        deadline=time.monotonic_ns()+int(lease)*1_000_000
+        if libc.prctl(82,ctypes.c_ulong(deadline),ctypes.c_ulong(lease_id),0,0)!=0:
+            raise OSError(ctypes.get_errno(),'PR_SET_APPLICATION_REQUEST failed')
     commands=[prefix+command for command in commands]
     started=time.monotonic_ns()
     with Path('/output/build.log').open('a') as log:
@@ -61,6 +70,7 @@ def guest_build(workload='libbpf',force=False):
         Path('/output/build-elf.txt').write_text(check.stdout+check.stderr)
     usage=resource.getrusage(resource.RUSAGE_CHILDREN)
     metrics=dict(command=commands[0] if len(commands)==1 else commands,workload=workload,
+        lease_ms=lease,lease_id=lease_id if lease else None,
         returncode=result.returncode,wall_ns=elapsed,
         child_user_seconds=usage.ru_utime,child_system_seconds=usage.ru_stime,
         maximum_child_rss_kib=usage.ru_maxrss,library_bytes=library.stat().st_size if library and library.exists() else None,
@@ -147,6 +157,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--guest',action='store_true')
     parser.add_argument('--workload',choices=('libbpf','linux','llvm','npm'),default='libbpf')
+    parser.add_argument('--lease-ms',type=int,default=None,
+        help='set PR_SET_APPLICATION_REQUEST on the build process for this many milliseconds')
+    parser.add_argument('--lease-id',type=int,default=1)
     parser.add_argument('--perf-guest',type=Path)
     parser.add_argument('--perf-library-path',type=Path)
     parser.add_argument('--perf-guest-mode',choices=('cycles','exits'),default='cycles')
@@ -169,7 +182,7 @@ def main():
     parser.add_argument('--witness-function',default='filemap_get_entry')
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
-    if args.guest:raise SystemExit(guest_build(args.workload))
+    if args.guest:raise SystemExit(guest_build(args.workload,lease=args.lease_ms,lease_id=args.lease_id))
     if args.dry_run:
         print(json.dumps(dict(source='retained source data disk',workload=args.workload,disk=str(args.disk),
             arms=args.pairs*3 if args.stock_kernel else 1 if args.one else args.pairs*(1 if args.single_image else 2),

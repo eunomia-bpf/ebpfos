@@ -1373,7 +1373,7 @@ exit "$status"
  while [ ! -e /output/clients-go ]; do $bb sleep 0.01; done
  $bb cat /proc/uptime > /output/build-start.uptime
  set +e
- /usr/bin/python3.12 /compile-workload.py --guest --workload @BUILD_WORKLOAD@ > /output/build-controller.stdout 2> /output/build-controller.stderr
+ /usr/bin/python3.12 /compile-workload.py --guest --workload @BUILD_WORKLOAD@ @BUILD_LEASE@ > /output/build-controller.stdout 2> /output/build-controller.stderr
  build_status=$?
  set -e
  echo "$build_status" > /output/build-controller.rc
@@ -1381,7 +1381,8 @@ exit "$status"
  exit "$build_status"
 ) &
 build_pid=$!
-echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_workload), 1)
+echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_workload).replace(
+ '@BUILD_LEASE@', f'--lease-ms {a.build_lease_ms}' if getattr(a,'build_lease_ms',None) else ''), 1)
         script = script.replace('echo CASE_REALTIME_END > /dev/console',
             'wait "$build_pid"\n'+ 'echo CASE_REALTIME_END > /dev/console', 1)
         if a.profile_kernel:
@@ -2027,6 +2028,9 @@ def argument_parser():
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
     p.add_argument('--build-workload',choices=('libbpf','linux','llvm','npm'),default='libbpf',
                    help='installed-toolchain workload beside the services')
+    p.add_argument('--build-lease-ms',type=int,
+                   help='set PR_SET_APPLICATION_REQUEST on the build controller for this many ms; '
+                        'lets a loaded version see a request identity (W2)')
     p.add_argument('--build-data-disk',type=Path,
                    help='installed userland and tracked source data for concurrent guest compilation')
     p.add_argument('--peer-services',action='store_true',help='trusted peer nginx and PostgreSQL share the peer cgroup')
