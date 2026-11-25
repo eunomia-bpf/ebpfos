@@ -215,3 +215,47 @@ stacks and source-location limits are retained in aot-view-1459/oom-allocation*.
 No budget, load-order, memory setting, image or source mechanism was changed,
 and no repeat of the OOM arm is submitted. A userspace log-buffer cleanup
 therefore remains unproved as a remedy for the observed kernel pressure.
+
+## Eight more upstream userspace programs, and the outside arm on will
+
+Job 1616/trial1795571611985785840 compiled eight upstream mm/x86 userspace
+programs with the pinned headers, in parallel, into the single canonical set
+`inputs/correctness/case5/mm/`: test_mremap_vdso, mremap_dontunmap,
+map_populate, mseal_test, mrelease_test, madv_populate, file_stressor and
+mlock-random-test. All eight build and ELF checks returned 0; the compiler
+logs, exact argv and ELF descriptions are under `raw/case5-mm-build-1616` and
+in `build.json`. Kernel/image CC, LD and AR were zero. The first attempt 1615
+failed on an argv shape defect in the build action, retained and fixed in the
+same action; it compiled nothing.
+
+The outside arm with all thirteen programs is job 1618/trial1795574164636379895,
+`20261125-will-case5-mm-native-out-r2`. It returned 0 with launch and
+publication 0, nginx/peer/Pg clients error 0 and pg_amcheck 0. Per-program
+results are in `guest-results-mm-1618.csv`:
+
+| Program | rc | Last line |
+|---|---:|---|
+| dev_in_maps | 0 | pass:1 fail:0 |
+| set_layers_via_fds | 1 | pass:5 fail:2 (unchanged from 1463/1464) |
+| test_mremap_vdso | 0 | "ok 1 # SKIP Could not open /proc..." |
+| mremap_dontunmap | 0 | pass:5 |
+| map_populate | 0 | pass:2 |
+| mseal_test | 0 | pass:86 |
+| mrelease_test | 0 | pass:1 |
+| madv_populate | 1 | bail out: /proc/self/smaps unavailable in this rootfs |
+| mlock-random-test | 1 | bail out: smaps unavailable |
+| file_stressor | 143 | Terminated by the arm's 40 s timeout |
+| splice_read | 0 | retained lower bytes match |
+| cow | 1 | pagemap unavailable (unchanged) |
+| gup_longterm | 0 | all skipped (unchanged) |
+
+Four programs reach a real conclusion on this rootfs and are new evidence:
+mremap_dontunmap, map_populate, mseal_test and mrelease_test. madv_populate
+and mlock-random-test need `/proc/self/smaps`, which the frozen initramfs does
+not mount; file_stressor exceeds the arm's unchanged 40 s timeout. Those three
+are recorded as environment limits, not as kernel failures, and no program's
+flag or timeout was changed to make it pass.
+
+The inside (verified-view) arm is 1621; `aot-census-view` holds the retained
+1368-definition package (all requested `verified`) before the container's
+servers start, with the census1802 admission receipts from 1459's partial run.
