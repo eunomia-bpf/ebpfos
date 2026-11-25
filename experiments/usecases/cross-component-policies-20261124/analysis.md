@@ -1344,11 +1344,17 @@ Six candidates lose a verdict the original function had:
 | attempt_merge | verified | rejected | R6 invalid mem access 'mem_or_null' |
 | bio_attempt_back_merge | verified | rejected | R1 type=scalar expected=percpu_ptr_ |
 
-The one gain is `bio_reuse`: the original is `incomplete`, the w2 candidate
-verifies. The ten functions verifying on both sides (`sched_rq_cmp`,
-`blk_insert_flush`, `blk_rq_init`, `submit_bio`, `bio_init`, `bio_reset`,
-`__bio_clone`, `__blk_mq_free_request`, `bio_uninit`, `blk_mq_free_request`)
-carry no admission difference.
+The one apparent gain, `bio_reuse`, is not a gain on inspection. Its original
+record reads `status: incomplete` only because the verdict file carries no
+`status` field (`sites.py:193` defaults to `incomplete`); the same record holds
+`load_error: -28`, `verified_error: -28` and `control_status: rejected`, i.e.
+the original run itself failed to load with ENOSPC, not a verifier rejection.
+So the pair is "original failed to load, w2 verifies" — a usable entry that
+the original arm never produced, but the verify counts must not be read as the
+original having been rejected by the verifier. The ten functions verifying on
+both sides (`sched_rq_cmp`, `blk_insert_flush`, `blk_rq_init`, `submit_bio`,
+`bio_init`, `bio_reset`, `__bio_clone`, `__blk_mq_free_request`, `bio_uninit`,
+`blk_mq_free_request`) carry no admission difference.
 
 ### A named packaging defect in `__tcp_transmit_skb`
 
