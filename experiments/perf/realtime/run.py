@@ -214,7 +214,6 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
         try:
             guest(Path(scratch), output, boot_image, files,
                   script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
-                  kernel_args=config.get('guest_kernel_args',''),
                   extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off',
                                    *config.get('extra_qemu_args',())),
                   timeout_seconds=timeout_seconds or seconds+180,
@@ -797,7 +796,7 @@ def main():
     if args.publication_diagnostic:config['publication_diagnostic']=True
     if args.ros2_statistics:config['ros2_statistics']=True
     if args.boot_only:config['boot_only']=True
-    if args.guest_kernel_args:config['guest_kernel_args']=args.guest_kernel_args
+    if args.guest_kernel_args:config['kernel_args']=args.guest_kernel_args
     if args.dry_run:
         if args.compare_loop_scopes:
             ros2_scope_pairs(args.tree,args.applications,raw,config,prepare_only=True)
