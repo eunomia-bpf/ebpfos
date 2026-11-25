@@ -177,3 +177,29 @@ That is the honest shape of this stream: a commit can be real in source and
 still produce no new version to apply. A live-apply run of it therefore
 measures "the same version published again", not a new update - which is
 exactly what the per-candidate table below records.
+
+### What a live-apply run measures here
+
+Each candidate is one guest: the Native image boots with nginx, PostgreSQL and
+Redis, the package is published into the server scope before the workload
+starts (`--scope-from-start`), held across the observation window, then
+withdrawn. From that run the per-candidate row is:
+
+- **applies live or not, with the cause**: `publication.json`'s `returncode`
+  and its `linked_entries`; when it fails, the receipt's own error or the
+  publication rc, never a guess;
+- **rollback result**: `restored_entries` against `linked_entries` - a receipt
+  whose restored count differs from its linked count is an incomplete
+  withdrawal, and says so;
+- **switch pause**: the loader's own stamp, `control_ns publish <ns>`
+  (`runtime/link/image_link.c:113`), which times the apply window. There is no
+  second window for the withdrawal - `image_link.c` calls `observe_control`
+  with `"detach"` on only one path and these arms do not take it - so the
+  withdrawal is reported by its receipt and by the before/after integrity
+  probes, and no detach pause is invented;
+- **service integrity**: `nginx/database/redis.worker-rc` and the
+  `before-publication`/`published`/`before-withdraw`/`after-withdraw`
+  `integrity-rc` probes.
+
+`report.py` renders exactly those fields from each run directory, so the table
+below is a rendering of the files and not a transcription.
