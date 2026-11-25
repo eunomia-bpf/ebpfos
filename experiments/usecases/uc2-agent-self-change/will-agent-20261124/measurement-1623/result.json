@@ -1,0 +1,126 @@
+{
+  "job": 1623,
+  "trial": "1795575999273886476",
+  "run": "20261125-will-agent-stat-five-pairs",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs",
+  "version": "stat-output-merge-r3",
+  "arms": 10,
+  "valid_pairs": 5,
+  "median_ratio": 0.990333286513428,
+  "median_delta_seconds": -0.31088133600000134,
+  "ratios": [
+    0.9358404340619796,
+    0.9027937252936414,
+    0.990333286513428,
+    1.0821325635847343,
+    1.0327752241397383
+  ],
+  "deltas": [
+    -2.2963493100000036,
+    -3.446669630999999,
+    -0.31088133600000134,
+    2.617862725000002,
+    1.0989484150000024
+  ],
+  "faster_than_original": 3,
+  "integrity": "all 10 arms: build/ELF/pg_amcheck 0, four byte phases 0",
+  "candidate_publication": "verified1/trusted0, linked/restored 1/1, publication_error 0, restoration_error 0 in every candidate arm",
+  "pairs": [
+    {
+      "cycle": 0,
+      "image_seconds": 35.791222656,
+      "candidate_seconds": 33.494873346,
+      "ratio": 0.9358404340619796,
+      "delta_seconds": -2.2963493100000036,
+      "host_load1": [
+        3.89,
+        5.0
+      ],
+      "nginx_p99": [
+        109.91,
+        102.72
+      ],
+      "postgres_p99": [
+        90.613,
+        170.352
+      ]
+    },
+    {
+      "cycle": 1,
+      "image_seconds": 35.457275175,
+      "candidate_seconds": 32.010605544,
+      "ratio": 0.9027937252936414,
+      "delta_seconds": -3.446669630999999,
+      "host_load1": [
+        6.59,
+        4.95
+      ],
+      "nginx_p99": [
+        891.89,
+        318.82
+      ],
+      "postgres_p99": [
+        137.203,
+        98.437
+      ]
+    },
+    {
+      "cycle": 2,
+      "image_seconds": 32.159982442,
+      "candidate_seconds": 31.849101106,
+      "ratio": 0.990333286513428,
+      "delta_seconds": -0.31088133600000134,
+      "host_load1": [
+        8.41,
+        6.18
+      ],
+      "nginx_p99": [
+        551.3,
+        462.77
+      ],
+      "postgres_p99": [
+        95.15,
+        83.227
+      ]
+    },
+    {
+      "cycle": 3,
+      "image_seconds": 31.87362735,
+      "candidate_seconds": 34.491490075,
+      "ratio": 1.0821325635847343,
+      "delta_seconds": 2.617862725000002,
+      "host_load1": [
+        7.22,
+        6.74
+      ],
+      "nginx_p99": [
+        47.79,
+        257.51
+      ],
+      "postgres_p99": [
+        106.367,
+        112.374
+      ]
+    },
+    {
+      "cycle": 4,
+      "image_seconds": 33.52985201,
+      "candidate_seconds": 34.628800425,
+      "ratio": 1.0327752241397383,
+      "delta_seconds": 1.0989484150000024,
+      "host_load1": [
+        6.97,
+        5.22
+      ],
+      "nginx_p99": [
+        310.69,
+        491.05
+      ],
+      "postgres_p99": [
+        100.352,
+        118.231
+      ]
+    }
+  ],
+  "limits": "Five alternating sequential pairs on a shared host; per-arm host load1 maxima 3.89-8.41. The candidate is faster in 3 of 5 pairs and the median paired ratio is 0.9903 (-0.311 s); pair 0 and pair 1 gain 2.30 s and 3.45 s while nginx p99 moves independently, so the effect is not separable from host and workload spread in one cohort. Reported as measured, not as a causal gain."
+}
