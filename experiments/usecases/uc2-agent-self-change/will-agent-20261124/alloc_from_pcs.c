@@ -1,3 +1,4 @@
+static __fastpath_inline
 void *alloc_from_pcs(struct kmem_cache *s, gfp_t gfp, int node)
 {
 	struct slub_percpu_sheaves *pcs;

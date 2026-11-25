@@ -824,3 +824,26 @@ decided by, and the reason their disagreeing cohorts mattered.
 
 Compilation of these three waits for quiet.lock to clear. Nothing here is a
 measurement.
+
+## The three allocator candidates compile as their real translation unit
+
+Each candidate was spliced into a copy of `mm/slub.c` at the exact definition
+span the existing `scan()` reports, and the whole file was syntax-checked with
+the tree's own `build/mm/.slub.o.cmd` flag set (`slub-syntax-check.sh`).
+
+| Version | Spliced `mm/slub.c` |
+|---|---|
+| slab-free-fastpath-order | 0 errors |
+| free-to-pcs-cached-capacity | 0 errors |
+| alloc-from-pcs-node-first | 0 errors |
+
+A defect found on the way, worth recording because it would have produced a
+silently broken candidate: the span for `slab_free` and `alloc_from_pcs`
+includes their `static __fastpath_inline` qualifier, so a definition file that
+omits it silently changes the function's linkage and inlining. Two of the three
+files omitted it on first write; both now carry the qualifier, and the check
+above is what confirmed the correction.
+
+Being a syntax check of the spliced file, this says the candidate is valid C in
+its real headers — not that the producer lowers it, not that item 19 admits it
+and not that it helps. Those remain for after quiet.lock clears.
