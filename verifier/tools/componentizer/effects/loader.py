@@ -17,6 +17,8 @@ PREMISES = {
     "shared_effects": ["claim_2_scope_system.footprint", "claim_3_shared_only.footprint"],
     "shared_invariants": ["claim_2_scope_system.footprint", "claim_3_shared_only.footprint"],
     "shared_layout": ["claim_1_configuration.history", "claim_4_atomic_rollback.history"],
+    # Empty on purpose: the tier policy is a scope/verifier contract, not one of
+    # the four PaperClaims, so it is named in EXTERNAL instead of here.
     "verified_policy": [],
     "operation_boundary": ["claim_1_configuration.wf", "claim_1_configuration.linked", "claim_1_configuration.history", "claim_4_atomic_rollback.history"],
     "retirement": ["claim_1_configuration.wf", "claim_4_atomic_rollback.retained"],
