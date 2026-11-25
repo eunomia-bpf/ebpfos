@@ -361,10 +361,11 @@ failure exactly, so the split does not need interpretation:
 | 01 | rc 0, nginx 5761.70, pg 316.16 | rc 1, `guest incomplete` |
 | 02 | rc 0, nginx 8849.57, pg 495.76 | rc 1, `guest incomplete` |
 | 03 | rc 0, nginx 12870.65, pg 793.86 | rc 1, `guest incomplete` |
-| 04 | rc 0, nginx 9501.30, pg 466.15 | (last pair, was still booting when this was read) |
+| 04 | rc 0, nginx 9501.30, pg 466.15 | rc 1, `guest incomplete` |
 
-Four candidates, four `guest incomplete`; four matching controls, four clean
-exits with full service metrics. The failure is raised by
+Five candidates, five `guest incomplete`; five matching controls, five clean
+exits with full service metrics. The cohort finished on its own (the parent
+runner outlived my earlier `kill` of the pueue wrapper, so all five pairs ran). The failure is raised by
 `tools/kvm_guest/__init__.py:398` (`if b'RT_COMPONENT_COMPLETE' not in body:
 raise RuntimeError(label + ' guest incomplete')`) - i.e. the guest never printed
 its completion marker, which is the direct consequence of the TCP WARN tainting
@@ -374,3 +375,11 @@ So in this cohort the control arms are not a task-time baseline to subtract from
 - they are the proof that the same workload, same disk, same boot, finishes when
 the package is absent. Task time for the candidate stays unmeasured, as recorded
 in `versions.csv`.
+
+The controls are also too spread to pair with anything: nginx across the five
+runs is 5761.70, 8849.57, 9501.30, 10348.02, 12870.65 req/s (median 9501.30,
+p99 median 1120 ms, one run at 15.4 ms). A 2.2x spread between identical
+control arms is host variance, and subtracting a candidate from it would report
+noise. That is a second, independent reason the candidate needs its own clean
+run (`20261125-will-w2-norecvmsg-five`, job 1684) rather than a delta against
+these controls.
