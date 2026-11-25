@@ -151,7 +151,16 @@ def build_reproducers(args):
             ('mrelease_test',[mm/'mrelease_test.c',mm/'vm_util.c',mm/'thp_settings.c'],[]),
             ('madv_populate',[mm/'madv_populate.c',mm/'vm_util.c',mm/'thp_settings.c'],[]),
             ('file_stressor',[selftests/'filesystems/file_stressor.c'],[]),
-            ('mlock-random-test',[mm/'mlock-random-test.c'],['-lcap'])]
+            ('mlock-random-test',[mm/'mlock-random-test.c'],['-lcap']),
+            # Added: plain mm-syscall programs that need no hugepage, uffd or
+            # ksm setup, so they run in the frozen image. pagemap_ioctl and
+            # mkdirty need the shared vm_util helpers; the others are single
+            # files.
+            ('mremap_test',[mm/'mremap_test.c'],[]),
+            ('map_fixed_noreplace',[mm/'map_fixed_noreplace.c'],[]),
+            ('mdwe_test',[mm/'mdwe_test.c'],[]),
+            ('pagemap_ioctl',[mm/'pagemap_ioctl.c',mm/'vm_util.c'],[]),
+            ('mkdirty',[mm/'mkdirty.c',mm/'vm_util.c'],[])]
         commands=[(name,('cc','-O2','-Wall','-isystem',str(uapi),'-I',str(selftests),'-I',str(mm),
                 *[str(p)for p in sources],'-lrt','-lpthread','-lm',*extra,'-o',str(destination/name)),
             sources[0])for name,sources,extra in plans]
