@@ -1,0 +1,50 @@
+[
+  {
+    "id": "lookup-fast-original",
+    "baseline": "lookup-fast-original",
+    "family": "namei-policy",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "lookup_fast",
+    "function": "lookup_fast",
+    "source_object": "object-0_13173.o",
+    "source_entry": 3442
+  },
+  {
+    "id": "lookup-fast-producer-original",
+    "baseline": "lookup-fast-original",
+    "family": "namei-policy",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-20261124/component/original/prepared/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "lookup_fast",
+    "function": "lookup_fast",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "lookup-fast-hide",
+    "baseline": "lookup-fast-original",
+    "family": "namei-policy",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-20261124/package/files.json",
+    "entry": 2,
+    "object": "site-input-000004.o",
+    "program": "lookup_fast",
+    "function": "lookup_fast",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "lookup-fast-hide-providers",
+    "baseline": "lookup-fast-original",
+    "family": "namei-policy",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-r2-20261124/package/files.json",
+    "entry": 3,
+    "object": "site-input-000006.o",
+    "program": "lookup_fast",
+    "function": "lookup_fast",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "version": "lookup_fast deleted.txt hide, callees as providers (producer 1549)",
+  "scope": "build cgroup; nginx, Redis, PostgreSQL keep the original in their own cgroups",
+  "workload": "existing libbpf build on the restored workload-data disk, unchanged services and windows",
+  "arms": {
+    "verified": {
+      "use_if": "1551 normal verdict verified",
+      "run": "20261124-namei-lookup-fast-hide-verified",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "native",
+        "--run",
+        "20261124-namei-lookup-fast-hide-verified",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-r2-20261124/package-verified",
+        "--switch-application",
+        "build",
+        "--scope-from-start",
+        "--load-verified-tiers",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-pairs",
+        "2",
+        "--switch-diagnostic",
+        "switch-run"
+      ]
+    },
+    "trusted": {
+      "use_if": "1551 normal verdict rejected; trusted tier loads without verification",
+      "run": "20261124-namei-lookup-fast-hide-trusted",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "native",
+        "--run",
+        "20261124-namei-lookup-fast-hide-trusted",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/namei-lookup_fast-hide-r2-20261124/package",
+        "--switch-application",
+        "build",
+        "--scope-from-start",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-pairs",
+        "2",
+        "--switch-diagnostic",
+        "switch-run"
+      ]
+    }
+  },
+  "submit": "python3 -m tools.jobs submit --kvm --lane assistant-NAMEI --cwd /workspaces/repository --memory-gib 4 -- <command>",
+  "limits": [
+    "the libbpf build never names deleted.txt: this measures the cost and scope isolation of the version, not a hidden-file observation",
+    "readdir, lookup_one_qstr_excl and O_CREAT|O_EXCL are outside lookup_fast"
+  ]
+}

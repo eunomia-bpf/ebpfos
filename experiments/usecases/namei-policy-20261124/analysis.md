@@ -116,3 +116,27 @@ version-providers.json`, `producer-1549/`). The policy costs 32
 instructions; on every lookup whose last component length is not 11 it
 executes 2 of them (length load and branch). `package-verified/` is the same object with tier
 `verified` in image.tsv, for a normal-load arm.
+
+### Item 19 replay 1551: four inputs in one guest
+
+1541 (two-input attribution replay) waited for the launcher's free-memory
+condition and was killed by us unstarted; 1551 (kvm, trial
+1795563935156064998) replaced it with four inputs and returned 0
+(`site-review-1551/`). Normal verifier and unchanged `review`:
+
+| Input | Normal load | Item 19 |
+|---|---|---|
+| image original | verified, 105 insns processed | accepted (reflexive) |
+| producer's compile of unmodified source | rejected -22 at insn 23, same ptr_or_null_ offset_bounds | rejected: normal + 8 new_shared_write, 214 pending |
+| hide version, inlined callees (1535) | rejected -22 at insn 49, same message | rejected: normal + 8 new_shared_write, 232 pending |
+| hide version, callees as providers (1549) | verified, 166 insns processed | open: 0 failures, 68 pending (50 coverage, 18 site) |
+
+The 1535 rejection is therefore the producer's single-function inlining of
+`try_to_unlazy`, present without the policy. With the callees kept as calls
+the policy version passes the normal verifier, and item 19 finds no failure.
+Its 18 pending sites are original sites whose line coordinates shifted
+(the replacement drops the 13-line doc comment and adds the test), plus one
+new read: the 1-byte loads through `nd->last.name` at line 1839
+("source/BTF/guard correspondence unresolved"). The 50 coverage entries are
+unresolved memory bases/guards. Open is the same standing as USECASE's
+atime version (1510 verified, site open); it is not item 19 acceptance.
