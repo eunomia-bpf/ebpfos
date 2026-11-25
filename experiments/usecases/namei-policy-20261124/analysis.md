@@ -140,3 +140,69 @@ new read: the 1-byte loads through `nd->last.name` at line 1839
 ("source/BTF/guard correspondence unresolved"). The 50 coverage entries are
 unresolved memory bases/guards. Open is the same standing as USECASE's
 atime version (1510 verified, site open); it is not item 19 acceptance.
+
+## 4. Guest arm: scoped publication with a real build
+
+Job 1561 (kvm, trial 1795564828136564934), started at 00:00 UTC with
+quiet.lock absent and 22 GiB available, runs `measurement-plan.json`'s
+verified arm: USECASE's unchanged runner, libbpf build (make -j4 on the
+restored Linux tools data disk) in the build cgroup, nginx/Redis/PostgreSQL
+in their own cgroups with the original, two pairs, `package-verified`
+published from start with `--load-verified-tiers`. Output:
+`raw/usecase-applications/20261124-namei-lookup-fast-hide-verified`.
+
+Observed so far (serial logs, `measurement-1561/`):
+
+| Arm | Loader | Build wall | Build/ELF/validation rc | nginx req/s | pgbench tps |
+|---|---|---|---|---|---|
+| pair-00 image (original everywhere) | none | 99.73 s | 0/0/0 | 2,655.66 | 48.40 |
+| pair-00 package (hide version in build cgroup) | `loaded lookup_fast verified`, 544-byte JIT, verified 1 / trusted 0 / refused 0, linked 1 | 70.19 s | 0/0/0 | 2,722.19 | 70.22 |
+
+In the guest the version passed the kernel verifier at publication and the
+libbpf build completed correctly under it. These are not timing results:
+will's load average was 25-35 on 16 CPUs from other lanes' guests during
+the run; USECASE's 1527 image arm on the same workload took 28.54 s with
+nginx 16,224 req/s and pgbench 809.6 tps. The image arm then returned 1:
+"guest console inactive for 600s" after its build, with redis.csv holding
+only its header, the same incomplete-guest failure USECASE recorded for
+1516/1518. That arm carries no package, so the failure is outside the
+version; it leaves no valid pair-00 comparison.
+
+## 5. Comparison with namei_ext's own numbers
+
+namei_ext measured its hook, not a replaced function (docs/evaluation.md at
+623fcce634): FxMark MRPL with the hook compiled in but unattached was
+1.0009/1.0083/1.0007 of stock at 1/2/4 workers (60 boots); an attached PASS
+program kept 0.901-0.934 of unattached throughput, SELECT/PASS 0.981-0.999.
+W2 Agent Workspaces lifecycle p50 was 5.51 us against FUSE's 62.64 us
+(11.32x [11.24, 11.64], 20 boots), and a build-cache compile ran 2.18x
+faster than FUSE. Its HIDE action ran through a cgroup-attached program
+called from the new hook on every lookup and readdir.
+
+The eBPFOS version needs no hook and no kernel change. Outside its scope the
+image's original `lookup_fast` runs, so there is no unattached cost to
+measure. Inside the scope the per-lookup addition is the 2-instruction
+length test (the full 27-instruction name test only for 11-byte names),
+against namei_ext's program dispatch per event. The scope is the
+publication's cgroup, where namei_ext used `cgroup/namei_ext` attachment.
+What namei_ext had and this version lacks: readdir hiding, the policy
+map/counters, target selection (REDIRECT/SELECT need registered lower
+objects), and a policy changeable without producing a new component.
+No task-time comparison exists yet (section 4).
+
+## What remains
+
+- Item 19 for the provider version is open (68 pending, 0 failures);
+  acceptance needs the shifted-coordinate site correspondences and the new
+  `nd->last.name` byte-read site resolved by the checker's owners. No
+  checker or verifier rule was changed here.
+- A valid task-time comparison: rerun `measurement-plan.json`'s verified
+  arm (or job 1561's remaining pair) when will is not oversubscribed; the
+  1527 run shows the same runner completes in about 4 minutes per pair.
+- A hidden-file observation in the guest: the build runner never names
+  deleted.txt, so stat/open of a whiteout in the build cgroup against a
+  service cgroup still needs a probe step in the scoped workload.
+- Rollback while running: the runner withdraws the package mid-run
+  (before/after-withdraw byte checks); no arm reached that phase here.
+- readdir hiding (`iterate_dir`/filldir) and the `lookup_one_qstr_excl`
+  path for unlink/mkdir/rename, as further versions in the same scope.
