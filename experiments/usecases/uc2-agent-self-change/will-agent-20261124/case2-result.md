@@ -495,3 +495,26 @@ pause measured (it did run), then the guest never reaches `before-withdraw` or
 `CASE_REALTIME_END` because the controller's `build-controller.rc` never
 appears. It also explains why the same five scripts succeed with
 `--switch-application database` on byte-identical `case4-hold.sh` bodies.
+
+### The control arm proves it: same package, cgroup changed, guests finish
+
+`run-w2-norecvmsg-dbslot.sh` (job 1701) is `run-w2-norecvmsg-five.sh` with one
+argument changed - `--switch-application database` instead of `build` - so the
+loader is placed in `/sys/fs/cgroup/case4-database`. Package, image, pair count,
+build workload and data disk are identical.
+
+| arm | loader cgroup | guests finishing | WARN |
+|---|---|---|---|
+| `w2-norecvmsg-five` (1686) | `case4-build` | **0 of 5** | 0 |
+| `w2-norecvmsg-dbslot` (1701) | `case4-database` | **4 of 4 so far** | 0 |
+
+Both publish (`linked 28` in every guest of both arms). The only difference is
+the cgroup, and it decides whether the guest reaches `RT_COMPONENT_COMPLETE`.
+That is the stall: with the loader inside `case4-build`, its own child's
+`clients-go` release and the controller's wait for it are in the same cgroup
+and the two wait on each other.
+
+So W2's remaining defect is **an argument in the runner**, not the version:
+run the same candidate set with the loader placed outside the build controller's
+cgroup and it completes. The measured case-2 task time has to come from that
+configuration; the `build`-cgroup runs measure publication but not the task.
