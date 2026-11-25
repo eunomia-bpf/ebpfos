@@ -38,7 +38,8 @@
     "normal_verdict": "candidate verified; original rejected (-EINVAL)",
     "site_verdict": "open (write_set pending)",
     "published": false,
-    "decision": "admitted_to_run_with_original_refusal_recorded",
-    "queued_pairs_job": null
+    "decision": "admitted but codegen-identical; not measured (no semantic difference remains after codegen)",
+    "queued_pairs_job": null,
+    "codegen_identical_to_original": true
   }
 ]

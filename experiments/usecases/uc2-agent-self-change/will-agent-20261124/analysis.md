@@ -878,3 +878,26 @@ The repository copy of the review is trimmed to the per-program verdicts,
 errors, coverage-gap counts and pending kinds; the full 440 KB review with
 every site, write and call record stays in
 `raw/agent-next3-sites-20261125/review.json`.
+
+## A candidate whose change does not survive codegen
+
+Disassembling each admitted candidate's compiled object against the original
+the same producer compiled for the same function:
+
+| Version | Instructions (original -> candidate) | Identical | First difference |
+|---|---:|---|---|
+| free-to-pcs-cached-capacity | 74 -> 74 | no | `if w2 != w3` became `if w2 < w3` at the full-sheaf test |
+| alloc-from-pcs-node-first | 61 -> 61 | **yes** | none |
+| slab-free-fastpath-order | 289 -> 302 | no | the reordered fast path (13 extra instructions) |
+
+`alloc-from-pcs-node-first` keeps its source-level reordering but produces
+byte-identical instructions: the compiler already hoisted the node test, so my
+"move the test before the lock" change has no effect on the emitted code. Its
+cohort would measure noise, so it is **not measured** — the honest outcome is
+that the candidate is not a version of the function at all, only a rewrite of
+its source.
+
+That leaves `free-to-pcs-cached-capacity` as the only candidate of the three
+whose change reaches the JIT, which is the one whose cohort is queued (1638).
+The comparison is a real change: `==` against a re-loaded header became `>=`
+against the cache's cached capacity.
