@@ -1,0 +1,13 @@
+{
+  "segments": 11,
+  "component_loads": 0,
+  "policy_loads": 0,
+  "updates": 0,
+  "memory_samples": 32,
+  "all_image": true,
+  "all_zero_held_programs": true,
+  "all_have_memavailable": true,
+  "guest": false,
+  "fixture_segment_seconds": 0,
+  "measured_guest_segment_seconds": 30
+}

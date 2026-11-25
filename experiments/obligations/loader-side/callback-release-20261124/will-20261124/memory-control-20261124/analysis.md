@@ -30,3 +30,15 @@ All failures stay in their denominators. Current full-version code remains
 held until shutdown; no subset holder,baseline result or memory slope is
 claimed before the corresponding run and exact transaction/FD mapping.
 Case3 retains first priority and its quiet cohort precedes these new boots.
+
+The no-ext4-replacement path is implemented through the same segment_windows
+function.1591 exercises its real userspace CLI on the host with a zero-
+second fixture:11 image selections,0 experimental component/policy loads,
+0 updates and32 actual host meminfo samples. This is not a KVM boot or
+retirement/memory-growth measurement. Native/AOT launch previews1592/1593
+return0 with the frozen guest11x30s windows. The same package bytes and
+common map_create prerequisite remain staged; the experimental ext4 loader
+is omitted. The same inode/write workload runs after controller exit.
+All-image adjacent windows retain null upstream ratios,not image/image gains.
+The ten planned actual controls are5Native/5AOT in alternating order and
+remain unexecuted until the preceding observation step and case3 finish.

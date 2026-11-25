@@ -1,0 +1,13 @@
+{
+  "image": "native",
+  "applications": "/workspaces/store/apps/static",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+  "peer_package": "None",
+  "workload_disk": "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
+  "scope_pair": false,
+  "rules": 1,
+  "switch_rounds": 3,
+  "seconds": 330.0,
+  "compile": false,
+  "guest": false
+}
