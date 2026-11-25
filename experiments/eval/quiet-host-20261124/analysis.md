@@ -74,11 +74,18 @@ Consequences recorded:
   1638 has ended, with the same command and the same 2 GiB/four-vCPU
   settings. Its current numbers are retained raw, not reported as a ratio.
   Measured on its first completed cycle: every arm ran a 543-607 s window
-  with 1,053-1,199 s of vCPU wait, against 36-39 s and 2.4-2.6 s in the clean
-  cohorts, and the three arms' `redis.set` rates fell together to 3,699-4,199
-  against the published cohort's 34,658-111,000. One cycle took about 24
-  minutes, so ten cycles would need four hours; that is why the cohort is
-  re-queued rather than extended here.
+  with 1,053-1,199 s of vCPU wait, and the three arms' `redis.set` rates fell
+  together to 3,699-4,199 against the published cohort's 34,658-111,000.
+  One cycle took about 24 minutes, so ten cycles would need four hours.
+
+  Once 1638 ended at ~05:44 the same cohort recovered on its own: cycle 2
+  ran 70.6-72.3 s windows with 5.1-5.2 s of wait and 27,725 `redis.set`
+  requests/s on stock. Note that a Redis arm is legitimately longer than an
+  nginx one: it issues one million SET and one million GET with
+  `redis-benchmark`, where nginx is a 30 s timer, so a 70 s window is normal
+  for Redis and only the wait column distinguishes a quiet arm from a
+  starved one. Cycle 1 is mixed (stock starved at 340 s before the kill,
+  native/AoT already clean at 75 s), so the clean cycles are 2 onward.
 - The libbpf compilation (1629) will also overlap 1638. Its reference
   behaviour is a 6.2 s median wall time with a 5.94-6.43 s spread over ten
   native arms in the retained stock-compilation run, so an arm stretched by
