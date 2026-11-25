@@ -342,5 +342,10 @@ one bad update, and the five boots disagree on the size of the lag (270, 27, ...
 bytes), which fits a miscomputed offset or a missed update rather than a fixed
 constant. What is established is deterministic and sufficient to withdraw the
 version: five boots of this candidate, five WARNs from its own receive path,
-zero clean ends, and the same function in the same five arms producing correct
-receives wherever the package is not published.
+zero clean ends. Runs that serve the same workloads with no package published
+never emit this WARN, but they never load a compiled `tcp_recvmsg_locked` at all
+(`grep -c tcp_recvmsg_locked` = 0 in e.g.
+`results/kvm-fast-export-20261125/050633-1707189`), so that is a weak control:
+they show the native receive path is fine, not that a *different* compiled
+version would be. What the five boots establish is the candidate's own
+behaviour, and that is what the withdrawal rests on.
