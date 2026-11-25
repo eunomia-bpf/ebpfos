@@ -1,0 +1,58 @@
+{
+  "case": "case study 2, the agent loop",
+  "rq": [
+    "RQ7",
+    "RQ5"
+  ],
+  "question": "Can a source version chosen from a real guest build profile pass item 19, run only in the build cgroup, and reduce task time while nginx and PostgreSQL stay correct?",
+  "workload": "libbpf build from the restored kernel tools tree, -j4, beside nginx, Redis and PostgreSQL with the unchanged 30 s windows; guest 4 vCPU / 2 GiB",
+  "mechanism": "the existing producer compiles one component; the existing loader publishes it to the build cgroup (case4-build) before the build starts; the item 19 site report runs before any execution",
+  "proposals": 13,
+  "refused_by_verifier_or_site": 10,
+  "executed": [
+    "atime-filter-order-r3",
+    "stat-output-merge-r3"
+  ],
+  "kept": [],
+  "first_kept_gain_seconds": null,
+  "executed_results": [
+    {
+      "version": "atime-filter-order-r3",
+      "jobs": [
+        1612,
+        1614
+      ],
+      "pairs": 6,
+      "median_ratio": 1.0022,
+      "decision": "withdrawn"
+    },
+    {
+      "version": "stat-output-merge-r3",
+      "jobs": [
+        1527,
+        1623,
+        1624
+      ],
+      "cohort_medians": [
+        0.9903,
+        1.0096
+      ],
+      "decision": "withdrawn (signs disagree)"
+    }
+  ],
+  "integrity": "every arm: build/ELF/pg_amcheck 0, four byte phases 0; candidate loads VERIFIED 1 / trusted 0 and publishes+restores 1/1 with errors 0",
+  "honesty": [
+    "item 19 is report-only (OPEN47): a pass admits a version without proving equivalence",
+    "task deltas come from alternating sequential pairs on a shared host whose arm-level sd (1.1-1.8 s) exceeds the paired medians",
+    "the candidate structures the same build and services workload; no isolated-host or all-CPU-pause claim"
+  ],
+  "files": [
+    "proposals-report.md",
+    "versions.csv",
+    "measurement-1612/",
+    "measurement-1614/",
+    "measurement-1623/",
+    "measurement-1624/",
+    "confirmation-1624-plan.json"
+  ]
+}
