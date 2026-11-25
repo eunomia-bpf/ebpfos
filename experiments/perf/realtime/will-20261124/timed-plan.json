@@ -50,5 +50,10 @@
   "candidate_preview_submission": {
     "job": "1580",
     "receipt": "/workspaces/store/queue/job-1580/trials/1795565437366831805/receipt.json"
-  }
+  },
+  "submission": {
+    "job": "1582",
+    "receipt": "/workspaces/store/queue/job-1582/trials/1795565591391840108/receipt.json"
+  },
+  "state": "queued with qualification-success dependencies; KVM group remains paused; manual start only after actual clean qualifications and all active guest/heavy work finishes"
 }

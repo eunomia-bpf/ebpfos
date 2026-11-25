@@ -56,12 +56,17 @@
     "job": "1559",
     "receipt": "/workspaces/store/queue/job-1559/trials/1795564799630356304/receipt.json"
   },
-  "queue_order": "After case3 timed40; actual guest not yet submitted",
+  "queue_order": "Queued after case3timed; group stays paused; start only outside another lane quiet marker",
   "image_CC": 0,
   "image_LD": 0,
   "image_AR": 0,
   "component_frontends": 0,
   "settings": "Unchanged2GiB/4vCPU/11x30s10policyupdates; common workloads/disks,held code,callback witness; userspace meminfo observations only",
   "dry_run_returncode": 0,
-  "generated_shell_returncode": 0
+  "generated_shell_returncode": 0,
+  "submission": {
+    "job": "1583",
+    "receipt": "/workspaces/store/queue/job-1583/trials/1795565593439311375/receipt.json"
+  },
+  "after_case3_job": "1582"
 }
