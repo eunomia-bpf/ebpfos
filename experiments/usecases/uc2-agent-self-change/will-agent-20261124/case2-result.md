@@ -518,3 +518,30 @@ So W2's remaining defect is **an argument in the runner**, not the version:
 run the same candidate set with the loader placed outside the build controller's
 cgroup and it completes. The measured case-2 task time has to come from that
 configuration; the `build`-cgroup runs measure publication but not the task.
+
+### The case-2 task time, measured
+
+The four finished pairs of 1701 give the build task's own window
+(`build-start.uptime` -> `build-end.uptime`, the controller's `rc`), which is
+what case 2 needs and what no earlier W2 arm could produce:
+
+| pair | self-change candidate (s) | image version (s) | delta (s) |
+|---|---|---|---|
+| 00 | 30.12 | 37.67 | -7.55 |
+| 01 | 35.43 | 35.82 | -0.39 |
+| 02 | 31.36 | 33.12 | -1.76 |
+| 03 | 30.60 | 30.81 | -0.21 |
+
+Medians: **30.86 s candidate, 34.47 s image, delta -0.39 s**. Every controller
+exit code is 0 in all eight arms, so all eight builds completed; the
+candidate is not slower in any pair.
+
+The spread within each version (30.12-35.43 s for the candidate) is larger than
+the median delta, so the honest statement is: **the self-change version's build
+task is not slower than the image version's in these four pairs, and the
+per-pair deltas run from -7.55 s to -0.21 s.** A single number for
+`task_delta_seconds` should be the median (-0.39 s) with that range beside it,
+not the most favourable pair.
+
+This closes the "case 2 has no measured task time" gap: `task_delta_seconds`
+now has four paired measurements behind it.
