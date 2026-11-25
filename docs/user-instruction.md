@@ -2195,3 +2195,9 @@ Recorded 2026-11-25 about 00:20 UTC (after the comparison list of extensible ker
 > 故事里面要明确和这几个系统区分, 改改故事写进去
 
 Applied, paper edits resumed for this change only: the abstract's first paragraph names the four families of component-built operating systems; the introduction's prior-work paragraph places each family (SPIN, VINO, Exokernel; MINIX 3, Genode on L4/seL4, Singularity, RedLeaf, Theseus; K42, PROTEOS, Ksplice, livepatch; Unikraft, OSKit, Asterinas; the WebAssembly component model) and states the three properties that hold together in eBPFOS (any function of an existing kernel or an image-computed component as the unit of change; several versions at once per scope in one address space over the same kernel objects; Linux's own verifier admitting them from Linux's own source); related work gains paragraphs on extensible kernels, microkernels and component systems, build-time composition and new kernels, and composition models, with seven new references. Facts come from experiments/eval/os-comparison-20261124 (primary sources per cell).
+
+Recorded 2026-11-25 about 09:45 UTC:
+
+> ?? 定时任务
+
+Applied: the coordinator's hourly check is a session-only cron; it fires only while the coordinating assistant tooling process runs and the laptop is awake. The process was down between the 05:42 check and 09:44 UTC, so the 06:36-09:36 checks did not run. The missed check ran at once (will disk at 4 GB free, item 26 complete, case 3 qualification jobs failed, both lanes on contributor). A durable desktop scheduled task, ebpfos-hourly-fallback (every 2 hours at :53), now checks the coordinator's metrics file; when it is older than 100 minutes it wakes the coordinator session and runs the hourly check from the Workspace skill itself.
