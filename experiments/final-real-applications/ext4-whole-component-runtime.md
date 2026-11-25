@@ -48,6 +48,15 @@ says. The controller records `component_loads: 1`, `policy_loads: 2`,
 `operations: 36`, and `image_only_control: false`, so this is a real
 replacement, not the control arm.
 
+## The network component, for comparison
+
+One virtio-net boot (`driver-upgrade/20261124-will-virtio-native-tiered-01`)
+records the same shape: 96 entries and 6 operation tables from 21 verified and
+80 trusted programs, zero publication and restoration errors, and 11 of 11
+planned within-boot segments. So the single-boot whole-component path is not
+specific to ext4, and the two components report the tier split their packages
+have (ext4 all trusted at run time, virtio-net 21 verified).
+
 ## Limits
 
 - Four boots fail one workload step (in-guest compilation). They are not
