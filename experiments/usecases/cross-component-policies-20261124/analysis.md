@@ -1508,3 +1508,21 @@ published task_struct-epoch package.** Fix that (or run the lease cohort without
 `--build-lease-ms` and state that it measures publication, not lease) before
 spending ten more boots. Reporting pair deltas from 1654 as submitted would
 compare two healthy controls against two dead candidates.
+
+## Item 23: what each policy can and cannot be measured under the freeze (USECASE, 2026-11-25)
+
+Three of item 23's four policies have a source-level answer and a measured
+answer that differ, and the difference is always the same: the frozen image
+lacks the configuration the policy is about. Recorded here so no later reader
+takes a source-level result for a measurement.
+
+| policy | in the frozen image | what a measurement needs |
+|---|---|---|
+| **W2** request deadline, end to end | runs; the lease setter is in the image and the 11 admitted entries publish (job 1603, and 1683 measures publication on the build workload) | the per-task lease *adapter* needs `CONFIG_LINK_MIGRATION`, which the frozen configuration does not define, so `task_lease_epoch.c` compiles to stubs and the lease arm (job 1654) hangs on the lease path |
+| **W3** tenant kernel-memory placement | source only: `# CONFIG_NUMA is not set`, so `node_requested` is false for every call, `tenant_placement_nid()` is never consulted and page allocation has one node | an image with `CONFIG_NUMA=y` and `CONFIG_NODES_SHIFT>=1`, plus a guest with two NUMA nodes and memory on both. `CONFIG_COMPACTION` unset and `CONFIG_MIGRATION` absent additionally rule out the compaction and migration-target boundaries |
+| **W1** parallel directory operations (not merged) | not in the image | its own lowering and a run |
+| **ext4 block allocation** (single component) | measured: the r4 policy arm moves extents 106→68 and 19→13 | nothing further |
+
+`w3-two-node-requirements.json` holds the full list and the configuration
+lines it reads from; the consequence is that **any W3 number under this freeze
+would be the source's intention, not an observation**, so none is claimed.
