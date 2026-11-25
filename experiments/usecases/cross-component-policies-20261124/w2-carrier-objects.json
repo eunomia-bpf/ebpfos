@@ -1,0 +1,42 @@
+{
+  "tcp_recvmsg_locked": {
+    "unit": "net/ipv4/tcp.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp.c/compiled/42/program.o",
+    "stage": "compiled"
+  },
+  "tcp_data_queue": {
+    "unit": "net/ipv4/tcp_input.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_input.c/compiled/43/program.o",
+    "stage": "compiled"
+  },
+  "tcp_try_coalesce": {
+    "unit": "net/ipv4/tcp_input.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_input.c/compiled/62/program.o",
+    "stage": "compiled"
+  },
+  "__tcp_transmit_skb": {
+    "unit": "net/ipv4/tcp_output.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_output.c/compiled/53/program.o",
+    "stage": "compiled"
+  },
+  "try_to_wake_up": {
+    "unit": "kernel/sched/core.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/kernel/sched/core.c/compiled/219/program.o",
+    "stage": "compiled"
+  },
+  "pick_next_task_fair": {
+    "unit": "kernel/sched/fair.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/kernel/sched/fair.c/compiled/22/program.o",
+    "stage": "compiled"
+  },
+  "folio_wait_bit_common": {
+    "unit": "mm/filemap.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2cache-1625/units/mm/filemap.c/compiled/59/program.o",
+    "stage": "compiled"
+  },
+  "wake_page_function": {
+    "unit": "mm/filemap.c",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2cache-1625/units/mm/filemap.c/compiled/128/program.o",
+    "stage": "compiled"
+  }
+}

@@ -43,5 +43,7 @@
   ],
   "rq": "RQ2",
   "evidence": "this file and the .patch files beside it",
-  "limits": "Source and lowering only. The W2 policy has never executed; every number attributed to it elsewhere belongs to a different experiment."
+  "limits": "Source and lowering only. The W2 policy has never executed; every number attributed to it elsewhere belongs to a different experiment.",
+  "lowered_objects": "w2-carrier-objects.json (per-function compiled object and unit, from jobs 1618 and 1625)",
+  "carrier_objects_note": "8 of the 10 carriers have a compiled object from this experiment; sk_init_common did not emit as its own entry (static, recorded) and the block-layer carriers were lowered by 1517/1529/1569 with 0 independently emitted entries"
 }
