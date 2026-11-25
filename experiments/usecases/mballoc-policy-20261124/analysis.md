@@ -261,3 +261,13 @@ Jobs 1611 (original arm) and 1613 (policy arm rerun; the first policy attempt in
 Both images carry the class flags as intended: the 218 MB pgbench_accounts file has flags 0x80040 (NODUMP), WAL segments 0x80002 (UNRM). The policy receipt records one linked entry, one restored entry and one loaded program in the trusted tier (verified 0), despite `--load-verified-tiers`. The upstream BPF counter of that program (id 7) stays at run_cnt 0 over the whole run; eBPFOS calls JIT text directly, which bypasses the counter, so this number neither confirms nor refutes execution. The runner's summary rejects the policy window ("publication did not overlap all continuing clients"); raw is retained.
 
 Reading: single boots on a quiet host (load below 3); the relation layout is essentially unchanged and WAL segments each take one extent under r4. Execution of r4's body is unconfirmed. Next: a JIT entry witness for ext4_mb_normalize_request in the policy arm (the runner's existing hardware-observation path), the verified-tier load explained, and a growth workload during the published window (relation files extended while the version runs), with paired repetitions.
+
+## Execution witness 1657 (coordinator, 2026-11-25 10:10-10:45 UTC)
+
+Untimed boot with r4 held globally from before the services, `--jit-witness --witness-function ext4_mb_normalize_request` (task `postgres`), pgbench scale 16, `run-witness-r4.sh`, raw raw/mballoc-policy-r4-witness-20261125 and raw/usecase-applications/20261125-mballoc-r4-witness. Result: `witness.json` is an empty list, so no entry hit was recorded; the runner's summary rejects the window again ("publication did not overlap all continuing clients"); `switch-observations.json` lists the three `*-clients-started.snapshot` files as missing and every client inactive at `midrun`; the receipt again records one trusted program and zero verified despite `--load-verified-tiers`.
+
+Named defects, which permit one rerun after they are fixed (operator 2026-11-25: "跑完一遍不允许跑第二遍, 除非我同意或者有 bug"):
+1. With `--scope-from-start --switch-global` the switch runner takes no clients-started snapshot and its overlap check rejects every window (1608, 1613, 1657).
+2. The JIT witness records nothing for ext4_mb_normalize_request in that mode; whether the observation armed is unrecorded.
+3. `--load-verified-tiers` loads r4 in the trusted tier although r3, of the same structure, passed the normal verifier in the item 19 replay (1566).
+Handed to USECASE, which owns the application runner.
