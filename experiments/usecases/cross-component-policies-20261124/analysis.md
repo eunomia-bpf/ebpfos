@@ -1248,3 +1248,24 @@ Both were in my own queue entries, and both would have wasted a slot:
 
 The new arm is gated on 1648 (the earlier next-three site replay) so that the
 timed cohort does not co-run with another guest.
+
+### The wake inheritance, read out of the packaged object
+
+The claim "a forked child gets the lease" rests on `try_to_wake_up`, so the
+emitted code was read rather than the source:
+
+```asm
+10: if r0 == r7 goto LBB0_5        ; r0 = waker (current), r7 = wakee: skip if same task
+11: r1 = *(u64 *)(r0 + 0x2d0)     ; waker->task_lease_deadline_ns
+12: if r1 == 0x0 goto LBB0_4       ; waker holds none: nothing to pass
+13: r2 = *(u64 *)(r7 + 0x2d0)     ; wakee->task_lease_deadline_ns
+14: if r2 != 0x0 goto LBB0_4       ; wakee already has one: keep it
+15: r2 = *(u64 *)(r0 + 0x9f8)     ; waker->task_lease_request_id
+16: *(u64 *)(r7 + 0x9f8) = r2
+17: *(u64 *)(r7 + 0x2d0) = r1
+```
+
+Both conditions the source promises are in the machine code: the waker and
+wakee must differ, and the wakee must hold no deadline. So the copy never
+overwrites an existing lease, and a task that has just been forked (whose
+lease `copy_process` zeroed) takes the waker's.
