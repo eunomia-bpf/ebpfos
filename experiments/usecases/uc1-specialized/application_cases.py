@@ -1228,7 +1228,8 @@ echo "$request_status" > /output/request-choices.rc
             hold=hold.replace('set -eu\n','set -eu\n'+query,1)
         begin=JIT_BEGIN.replace(
             '@WITNESS_FUNCTION@',shlex.quote(a.witness_function)).replace(
-            '/output/database.txt','/output/subprogram-jit.tsv' if a.witness_type_id is not None else '/output/publication.stdout')
+            '/output/database.txt','/output/subprogram-jit.tsv' if a.witness_type_id is not None else '/output/publication.stdout').replace(
+            'USECASE_JIT_BEGIN 0 database ', 'USECASE_JIT_BEGIN 0 '+a.switch_application+' ')
         # A subprogram address is obtained from the actual loaded program
         # before the serial handshake arms that address.
         if a.witness_type_id is not None:hold=hold.replace(query,query+begin,1)+JIT_END
@@ -1559,7 +1560,10 @@ exit "$status"
     if a.profile_kernel and build_disk:
         profile_application(out,a.duration,boot,a.tree/'inputs'/(a.image+'.vmlinux'),roles=('BUILD',))
     elif a.jit_witness:
-        observed_jit_boot(a.tree,a.image,out,boot,'postgres' if a.switch_application=='database' else a.switch_application,
+        # The compilation controller execs make; "build" names its cgroup,
+        # not a Linux task comm that the untimed observer can match.
+        comm={'database':'postgres','build':'make'}.get(a.switch_application,a.switch_application)
+        observed_jit_boot(a.tree,a.image,out,boot,comm,
                           inject_debug_list_fault if a.debug_list_fault else None)
     else:boot()
     return summarize_switch_workload(a)
