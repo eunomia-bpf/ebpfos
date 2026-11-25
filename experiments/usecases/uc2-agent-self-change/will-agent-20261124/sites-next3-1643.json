@@ -1,0 +1,188 @@
+{
+  "report_only": true,
+  "boundary": "retained original-site policy, not kernel admission or a complete source-equivalence proof",
+  "programs": [
+    {
+      "id": "slab_free-original",
+      "load_error": -13,
+      "control_status": "rejected",
+      "coverage_gaps": 91
+    },
+    {
+      "id": "slab_free-candidate",
+      "load_error": -13,
+      "control_status": "rejected",
+      "coverage_gaps": 90
+    },
+    {
+      "id": "free_to_pcs-original",
+      "load_error": -22,
+      "control_status": "rejected",
+      "coverage_gaps": 35
+    },
+    {
+      "id": "free_to_pcs-candidate",
+      "load_error": 0,
+      "control_status": "verified",
+      "coverage_gaps": 35
+    },
+    {
+      "id": "alloc_from_pcs-original",
+      "load_error": -22,
+      "control_status": "rejected",
+      "coverage_gaps": 33
+    },
+    {
+      "id": "alloc_from_pcs-candidate",
+      "load_error": 0,
+      "control_status": "verified",
+      "coverage_gaps": 33
+    },
+    {
+      "id": "handle_mm_fault-original",
+      "load_error": -22,
+      "control_status": "rejected",
+      "coverage_gaps": 702
+    },
+    {
+      "id": "handle_mm_fault-candidate",
+      "load_error": -22,
+      "control_status": "rejected",
+      "coverage_gaps": 692
+    }
+  ],
+  "versions": [
+    {
+      "id": "slab_free-original",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "site",
+        "write_set"
+      ],
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "load_error": -13
+        }
+      ]
+    },
+    {
+      "id": "slab_free-candidate",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "site",
+        "write_set"
+      ],
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "load_error": -13
+        },
+        {
+          "kind": "new_relaxation_site",
+          "load_error": null
+        },
+        {
+          "kind": "new_relaxation_site",
+          "load_error": null
+        }
+      ]
+    },
+    {
+      "id": "free_to_pcs-original",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "site",
+        "write_set"
+      ],
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "load_error": -22
+        }
+      ]
+    },
+    {
+      "id": "free_to_pcs-candidate",
+      "normal_verdict": "verified",
+      "status": "open",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "write_set"
+      ],
+      "failures": []
+    },
+    {
+      "id": "alloc_from_pcs-original",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "site",
+        "write_set"
+      ],
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "load_error": -22
+        }
+      ]
+    },
+    {
+      "id": "alloc_from_pcs-candidate",
+      "normal_verdict": "verified",
+      "status": "open",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "write_set"
+      ],
+      "failures": []
+    },
+    {
+      "id": "handle_mm_fault-original",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "site",
+        "write_set"
+      ],
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "load_error": -22
+        }
+      ]
+    },
+    {
+      "id": "handle_mm_fault-candidate",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "pending": [
+        "coverage",
+        "original_verifier",
+        "site",
+        "write_set"
+      ],
+      "failures": [
+        {
+          "kind": "normal_verifier",
+          "load_error": -22
+        }
+      ]
+    }
+  ]
+}

@@ -932,3 +932,29 @@ Its item 19 request pair is prepared in `sites-next3-config.json` (8 requests,
 `--prepare-only` returned `status: prepared`, no guest), so the report is one
 kvm job away once the item 26 quiet window closes. No verdict exists for it yet,
 and nothing about its effect on fault latency is claimed.
+
+## Item 19 for the fault-path candidate (job 1643)
+
+`handle_mm_fault` was replayed as original and candidate on the frozen Native
+image. Both arms are refused with the same `-EINVAL`, with 702 and 692
+unresolved coverage gaps respectively, and both carry the same emitted option
+notes (C and D). So the fault handler is in the same position as `slab_free`:
+the ordinary load of the *original* is not accepted, hence the site report has
+no accepted baseline to compare against, and the version is refused rather
+than run. Its change does reach the JIT (2137 vs 2135 instructions), which
+makes the refusal a statement about admissibility of this function family, not
+about whether the rewrite did anything.
+
+Third cohort outcome so far, five candidates:
+
+| Version | JIT change | Ordinary verifier | Item 19 | Sent to a cohort |
+|---|---|---|---|---|
+| slab-free-fastpath-order | 289 -> 302 | both arms rejected | rejected | no (refused) |
+| free-to-pcs-cached-capacity | 74 -> 74, `==`->`>=` | candidate verified | open (write_set) | **yes, job 1638** |
+| alloc-from-pcs-node-first | identical | candidate verified | open | no (codegen-identical) |
+| kmem-cache-free-single-load | identical | not reported | not reported | no (codegen-identical) |
+| handle-mm-fault-single-vmflags | 2135 -> 2137 | both arms rejected | rejected | no (refused) |
+
+One of five candidates reached a cohort. That ratio is the honest summary of
+what a profile-driven loop produces on these paths: two rewrites vanish in
+codegen and two functions are refused by the ordinary verifier in both arms.
