@@ -232,9 +232,24 @@ the arm:
   `CASE_REALTIME_END` are the same host: the whole interval compressed into
   that window's throughput, not a crash.
 
-So the defect is "a 12 s wrapper around a service call that this host can
-exceed", and the fix is to call it once more from a window where it answers -
-which is what job 1725 is. Per the operator's rule (one run, a second only
+So the defect is "a 12 s wrapper around a single untried service call", and it
+has two parts, both fixed:
+
+1. **The runner treated a diagnostic probe as control flow.** `ros2_metrics`
+   raises when any recorded status is nonzero (`run.py:536`), so one slow
+   `list_controllers` failed the whole arm. It is now retried: three attempts
+   at `timeout 20` each, `controllers.rc` written once from the last attempt
+   (`run.py:424-442`). Verified by generating the guest script through
+   `collect_ros2(..., prepare_only=True)`: the loop is present, 20 s per
+   attempt, and `sh -n launch.sh` passes.
+2. **The single run that was permitted used a window where the call
+   answered**, which is job 1725 (`controllers` rc 0, both controllers
+   registered).
+
+The fix's own effect is therefore **unmeasured**: 1725 ran before it was
+committed and, under the operator's one-run rule, neither arm is run again.
+
+Job 1725's window: Per the operator's rule (one run, a second only
 for a named bug), 1704 is not re-run and 1725 is the single permitted control
 rerun. Job 1726, a second candidate boot, was stopped by the coordinator for
 the same rule and is not used.
