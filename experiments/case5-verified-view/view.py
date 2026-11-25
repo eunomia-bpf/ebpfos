@@ -136,6 +136,40 @@ def build_reproducers(args):
         return dict(case=name,source=str(source),binary=str(binary),
             build_returncode=returncode,elf_returncode=validation.returncode,
             bytes=binary.stat().st_size if binary.is_file() else None)
+    if args.selftest_group=='mm':
+        destination=args.tree/'inputs/correctness/case5/mm'
+        uapi=ROOT/'kernel/tools/include/uapi'
+        selftests=ROOT/'kernel/tools/testing/selftests'
+        mm=selftests/'mm'
+        x86=selftests/'x86'
+        # Upstream source plus the two shared mm support files it needs; the
+        # pinned headers replace the host's, which lack procmap_query.
+        plans=[('test_mremap_vdso',[x86/'test_mremap_vdso.c'],[]),
+            ('mremap_dontunmap',[mm/'mremap_dontunmap.c'],[]),
+            ('map_populate',[mm/'map_populate.c'],[]),
+            ('mseal_test',[mm/'mseal_test.c'],[]),
+            ('mrelease_test',[mm/'mrelease_test.c',mm/'vm_util.c',mm/'thp_settings.c'],[]),
+            ('madv_populate',[mm/'madv_populate.c',mm/'vm_util.c',mm/'thp_settings.c'],[]),
+            ('file_stressor',[selftests/'filesystems/file_stressor.c'],[]),
+            ('mlock-random-test',[mm/'mlock-random-test.c'],['-lcap'])]
+        commands=[(name,[('cc','-O2','-Wall','-isystem',str(uapi),'-I',str(selftests),'-I',str(mm),
+                *[str(p)for p in sources],'-lrt','-lpthread','-lm',*extra,'-o',str(destination/name))],
+            sources[0])for name,sources,extra in plans]
+        if args.dry_run:
+            print(json.dumps(dict(commands=[c for _,c,_ in commands],kernel_build=False,guest=False)))
+            return 0
+        destination.mkdir(parents=True,exist_ok=True)
+        args.out.mkdir(parents=True,exist_ok=True)
+        def build(spec):
+            name,command,source=spec
+            with (args.out/(name+'.build.log')).open('a') as log:
+                result=subprocess.run(command,cwd=source.parent,stdout=log,stderr=subprocess.STDOUT)
+            return dict(describe(name,source,destination/name,result.returncode),command=list(command),cwd=str(source.parent))
+        with ThreadPoolExecutor(max_workers=4)as pool:records=list(pool.map(build,commands))
+        (args.out/'build.json').write_text(json.dumps(dict(kernel_build=False,guest=False,
+            headers='pinned kernel/tools/include/uapi',records=records),indent=2)+'\n')
+        print(json.dumps(records))
+        return int(any(r['build_returncode'] or r['elf_returncode']for r in records))
     if args.selftest_group=='memory-splice':
         destination=args.tree/'inputs/correctness/case5/memory-splice'
         optional=subprocess.run(['pkg-config','--cflags','--libs','liburing'],capture_output=True,text=True)
@@ -282,7 +316,7 @@ def main():
     parser.add_argument('--prepare-runtime',action='store_true')
     parser.add_argument('--prepare-view',action='store_true',help='prepare retained census-selected objects with explicit verified requests')
     parser.add_argument('--build-reproducers',action='store_true',help='compile upstream userland overlayfs selftests only')
-    parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice'),default='overlayfs')
+    parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice','mm'),default='overlayfs')
     parser.add_argument('--service-data-disk',type=Path)
     parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')
