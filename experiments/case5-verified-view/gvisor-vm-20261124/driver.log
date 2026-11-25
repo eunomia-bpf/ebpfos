@@ -15,3 +15,7 @@ driver-end 00:12:09
 gvisor 04 job=1581 start=00:12:12
  1581   Success             0           
 native-control 04 job=1584 start=00:13:52
+ 1584   Success             0           
+vm-stock 04 job=1585 start=00:15:39
+ 1585   Success             0           
+gvisor 05 job=1586 start=00:17:02

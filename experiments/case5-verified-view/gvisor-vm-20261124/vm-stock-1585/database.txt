@@ -1,0 +1,25 @@
+pgbench (16.4)
+transaction type: <builtin: TPC-B (sort of)>
+scaling factor: 1
+query mode: prepared
+number of clients: 16
+number of threads: 4
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 9486
+number of failed transactions: 0 (0.000%)
+latency average = 50.168 ms
+initial connection time = 400.101 ms
+tps = 318.926985 (without initial connection time)
+statement latencies in milliseconds and failures:
+         0.008           0  \set aid random(1, 100000 * :scale)
+         0.003           0  \set bid random(1, 1 * :scale)
+         0.002           0  \set tid random(1, 10 * :scale)
+         0.001           0  \set delta random(-5000, 5000)
+         1.635           0  BEGIN;
+         1.668           0  UPDATE pgbench_accounts SET abalance = abalance + :delta WHERE aid = :aid;
+         0.948           0  SELECT abalance FROM pgbench_accounts WHERE aid = :aid;
+        28.953           0  UPDATE pgbench_tellers SET tbalance = tbalance + :delta WHERE tid = :tid;
+        14.086           0  UPDATE pgbench_branches SET bbalance = bbalance + :delta WHERE bid = :bid;
+         0.836           0  INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
+         1.658           0  END;
