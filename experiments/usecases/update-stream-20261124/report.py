@@ -90,6 +90,9 @@ def one(tree, stage):
         if v is not None:
             row[phase] = v.strip()
     row['finished'] = 'yes' if 'RT_COMPONENT_COMPLETE' in log else 'no'
+    missing = [l.split("'")[1] for l in log.splitlines()
+               if 'failed to find BTF for extern' in l]
+    row['missing_externs'] = ','.join(sorted(set(missing)))[:160]
     tx = [l for l in log.splitlines() if 'actually processed' in l]
     row['pgbench_transactions'] = ''.join(c for c in tx[-1] if c.isdigit()) if tx else ''
     failed = [l for l in log.splitlines() if 'number of failed transactions' in l]
