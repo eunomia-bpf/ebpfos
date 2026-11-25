@@ -383,3 +383,17 @@ control arms is host variance, and subtracting a candidate from it would report
 noise. That is a second, independent reason the candidate needs its own clean
 run (`20261125-will-w2-norecvmsg-five`, job 1684) rather than a delta against
 these controls.
+
+### The variant package is the same set minus one entry, verified byte for byte
+
+`w2-derive.py --drop tcp_recvmsg_locked` rebuilds a package from the original's
+own bound descriptors through the same `runtime.link.image.prepare`, so the
+claim "only the dropped entry differs" is checkable and was checked:
+
+- `image.tsv`: original 31 functions, derived 30; the only name in
+  original-minus-derived is `tcp_recvmsg_locked`; derived-minus-original is empty.
+- Every one of the 30 kept objects has the **same sha256** in both packages
+  (30 identical, 0 different).
+
+That makes job 1686 a clean A/B on the publication set: if the no-recvmsg arm
+finishes where 1683's candidates did not, the difference is that one entry.
