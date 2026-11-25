@@ -25,6 +25,10 @@ RUNS = {
         'net/core/sock.c', 'kernel/sched/core.c', 'kernel/sched/fair.c',
     ],
     'raw/cross-policy-W2cache-1626j': ['mm/filemap.c'],
+    # The ordering half: the comparator and the request/bio lease carriers.
+    'raw/cross-policy-W2-1626p': ['block/blk-mq-sched.c', 'block/blk-merge.c',
+                                   'block/blk-flush.c', 'block/blk-mq.c',
+                                   'block/bio.c', 'block/blk-core.c'],
     # The explicit setter: without it nothing writes a lease, so the carriers
     # would carry zeros and the arm would measure a no-op.
     'raw/cross-policy-W2setter-1626j': ['kernel/sys.c'],
