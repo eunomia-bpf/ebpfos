@@ -395,3 +395,60 @@ Two operational facts cost most of the debugging time and are worth recording:
 The 16 units with a `proposal.json` are the ones the producer reached this
 iteration; the other 10 of the 26 are units whose proposal was not written,
 and are not counted as passing.
+
+## The remaining headers, after `d_add` and `O_EMPTYPATH`
+
+Two more of the same class were closed, and each was checked by re-running the
+unit's own frontend command from `frontend.log`:
+
+- **`d_add`**: the base `include/linux/dcache.h` declares it (line 297), the
+  branch's does not, and `fs/tracefs/event_inode.c` is a `series_added_file`
+  written against the base. `extern void d_add(struct dentry *, struct inode *);`
+  next to `d_add_ci` in the overlay's `dcache.h` takes that unit from 2 errors
+  (and 5 before the conflict resolution) to **0**.
+- **`O_EMPTYPATH`**: `fs/open.c` reported 3 uses of an identifier that no
+  commit of this kernel tree defines; the branch `fcntl.h` in the overlay was
+  the only place it appeared, inside `VALID_OPEN_FLAGS`. Removing that single
+  word takes `fs/open.c` from 3 errors to **0**.
+
+Unit by unit, before -> after the resolved overlay:
+
+| unit | errors before | errors after |
+|---|---|---|
+| `fs/d_path.c` | 3 | 0 |
+| `fs/tracefs/event_inode.c` | 5 | 0 |
+| `fs/open.c` | 3 | 0 |
+| `fs/dcache.c` | 19 | 8 |
+| `fs/namei.c` | 19 | 19 |
+| the other 11 | 0 | 0 |
+
+## What the last two units still show, and why it is the input's own defect
+
+The 8 errors in `fs/dcache.c` are not header mistakes of the overlay; they are
+the branch's own source calling things it expects its own headers to provide:
+
+```
+1474: call to undeclared function '__move_to_shrink_list'
+1548, 3493: call to undeclared function 'unlink_secondary_root'
+1428, 1473, 1499: assigning to 'bool' from incompatible type 'void'
+1567: container_of() pointer type mismatch: struct hlist_bl_node vs hlist_nulls_node
+2130: passing 'struct hlist_nulls_node *' to parameter of type 'struct hlist_bl_node *'
+```
+
+`__move_to_shrink_list` and `unlink_secondary_root` do not exist anywhere in
+this kernel repository's history (`git log --all -S` finds no commit for
+either), so the `dcache.c` that the input set carries (`d92c3d7e9857`, a commit
+that is not in this repository) was written against a `dcache.h` that declared
+them, and that header is not in the input set. The `hlist_bl_node` /
+`hlist_nulls_node` mismatch is the same thing one level down: the overlay's
+`dcache.h` (line 126) declares `struct hlist_node d_sib`, while the .c passes
+it where `hlist_bl_node` is expected.
+
+`fs/namei.c`'s 19 errors are call-arity disagreements of the same kind
+(`expected 3, have 2` ten times, `expected 2, have 3` twice, `expected 5, have
+4` twice), plus two `delegated_inode` pointer-depth mismatches and two
+undeclared labels - a branch .c against a header that is one series step away.
+
+So the honest statement is: **13 of the 16 units pass the C frontend**, the
+three that do not are units whose own branch headers are not in the input set,
+and closing them needs that header, not another overlay patch.
