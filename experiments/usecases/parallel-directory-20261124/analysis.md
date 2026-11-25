@@ -168,3 +168,42 @@ later-baseline fop_flags_t declaration context; compiled/composed0. Actual
 frontend logs and every missing root remain. W1 remains a porting task,
 with shared-layout/protocol checks and runtime unexecuted. No second kernel
 or image is built; image CC/LD/AR0/0/0.
+
+## The two header gaps that stop the frontend, and one of them is now proven fixed (USECASE, 2026-11-25)
+
+The stage-110 frontend failures were recorded as "all 26 TUs stop at the common
+missing later-baseline `fop_flags_t` declaration context". Checked against the
+files, that is two distinct gaps, both in headers the overlay replaces, and
+neither is in the frozen kernel:
+
+**1. `fop_flags_t` - the overlay's `fs.h` lacks its typedef.** The base
+`kernel/include/linux/fs.h` has, at 1931, `typedef unsigned int __bitwise
+fop_flags_t;` immediately before `struct file_operations` (1933). The overlay
+file `stage-110/inputs/0115-fs.h` puts `struct file_operations` at 1919 with
+`fop_flags_t fop_flags;` at 1921 and **contains no `typedef ... fop_flags_t` at
+all** (`grep -c` = 0). So the branch's header was taken from a base where the
+typedef sat elsewhere, and the overlay dropped it.
+
+Proof it is the only blocker for a TU that needs nothing else: copying the
+overlay and adding that one line, then running the TU's own recorded frontend
+command (`producer.json['frontend']`, `-ivfsoverlay` pointed at the copy),
+
+| unit | errors before | errors after the one-line typedef |
+|---|---|---|
+| `fs/d_path.c` | 2 (both `fop_flags_t`) | **0**, rc 0 |
+| `fs/dcache.c` | 7 (2 `fop_flags_t`, 5 `lockref_is_dead*`) | 5, all `lockref_is_dead*` |
+
+**2. `lockref_is_dead` / `lockref_is_dead_or_zero` - new helpers the branch
+calls and the overlay's `lockref.h` does not define.** The base has only
+`__lockref_is_dead` (`include/linux/lockref.h:58`) and never calls
+`lockref_is_dead` without the underscore; the branch's `dcache.c` calls it six
+times (lines 437, 924, 1502, 1546, 1573, ...). The overlay carries no
+definition, so these five remaining `dcache.c` errors are this gap, not a
+different one.
+
+Both are additions to a header the overlay supplies, so both are porting work in
+the W1 overlay - not a kernel or image change, and not a new mechanism. The
+`fop_flags_t` one is verified fixed on a copy; the `lockref` one is located but
+not yet written. Nothing about W1's admission or a runtime result changes from
+this; it narrows the porting task from "26 TUs, unknown context" to two named
+header lines.
