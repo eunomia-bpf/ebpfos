@@ -1029,3 +1029,48 @@ So the comparator does read the lease, does compare two deadlines, and puts
 the earlier one first, keeping the existing `mq_hctx` ordering ahead of it.
 That check is what makes the ordering claim evidence rather than an inspection
 of source text.
+
+### The chain from a task's lease to a sorted request queue, in the packaged code
+
+Each hop was read out of the packaged BPF objects, not the source:
+
+```asm
+; object-29.o  submit_bio: the task's lease enters the bio
+5: r1 = *(u64 *)(r0 + 0x2d0)     ; current->task_lease_deadline_ns
+6: *(u64 *)(r4 + 0x60) = r1      ; bio->bi_request_deadline_ns   (96)
+7: r1 = *(u64 *)(r0 + 0x9f8)     ; current->task_lease_request_id
+8: *(u64 *)(r4 + 0x68) = r1      ; bio->bi_request_id           (104)
+
+; object-12.o  bio_attempt_back_merge: the bio's lease enters the request
+77: r1 = *(u64 *)(r6 + 0x60)      ; bio->bi_request_deadline_ns
+82: r2 = *(u64 *)(r6 + 0x68)
+84: *(u64 *)(r7 + 0xf0) = r1      ; rq->request_deadline_ns      (240)
+83: *(u64 *)(r7 + 0xf8) = r2      ; rq->request_id               (248)
+
+; object-18.o  blk_mq_rq_ctx_init: a reused request starts clean
+41: *(u64 *)(r6 + 0xf0) = 0x0
+42: *(u64 *)(r6 + 0xf8) = 0x0
+
+; object-10.o  sched_rq_cmp: the queue is ordered by it
+ 7: r1 = *(u64 *)(r3 + 0xa8)     ; rqa->request_deadline_ns (240 - 72)
+19: w0 &= w2                       ; earlier deadline first
+```
+
+And `try_to_wake_up` reads the waker's lease and writes the wakee's when the
+wakee has none, so a task forked and woken on the lease-holder's behalf
+inherits the request identity rather than starting empty.
+
+**What this does and does not claim.** The dispatch path really is reordered:
+`list_sort(..., sched_rq_cmp)` runs at three sites in
+`blk_mq_sched_dispatch_requests` (one of them on the whole-queue list), and
+after the `mq_hctx` ordering the comparator orders by
+`request_deadline_ns`. The chain is therefore: task lease → bio → request →
+sort order. What it does **not** do yet is distinguish competing deadlines
+among a build's own I/O: the build controller's fork makes fresh I/O carry
+zero and the waker's single lease, so within one build every request ties on
+the deadline and the sort keeps its `mq_hctx` order. A run of this package
+should therefore be expected to show the mechanism intact and **no timing
+change** — the control-arm result that item 11 of case 2 already produced
+three times. Making the deadline discriminate needs per-child leases (each
+compiler child given a distinct deadline), which is a change to the workload
+harness, and is the next step if a positive task-time result is wanted.
