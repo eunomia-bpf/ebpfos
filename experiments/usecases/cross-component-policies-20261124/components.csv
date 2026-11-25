@@ -1,57 +1,57 @@
-policy,stage,source,function,shared_state,source_requirement,execution_status
-W2,receive,net/ipv4/tcp_input.c,tcp_data_queue,sock and sk_buff,retain the explicit request identity across receive and stream reassembly,not_prepared
-W2,read,net/ipv4/tcp.c,tcp_recvmsg,task_struct and sock,associate the server's explicit request lease with the received bytes,not_prepared
-W2,wakeup,kernel/sched/core.c,try_to_wake_up,task_struct and rq,preserve the request deadline across sleeping and remote wakeup,not_prepared
-W2,dispatch,kernel/sched/fair.c,pick_next_task_fair,rq and sched_entity,consume request urgency without overwriting EEVDF virtual deadlines,not_prepared
-W2,fault,mm/memory.c,handle_mm_fault,vm_area_struct and folio,preserve request identity for faulted file-backed data,not_prepared
-W2,cache-wait,mm/filemap.c,folio_wait_bit_common,folio and wait queue,preserve urgency and existing wait reference protocol,not_prepared
-W2,bio,block/blk-core.c,submit_bio_noacct,bio and block cgroup,transfer urgency to asynchronous IO rather than current worker identity,not_prepared
-W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while bios merge or split,not_prepared
-W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,retain originating request ownership after worker handoff,not_prepared
-W2,send,net/ipv4/tcp.c,tcp_sendmsg_locked,sock and sk_buff,complete the matching request without changing SO_TXTIME semantics,not_prepared
-W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,preserve identity across clone and retransmission,not_prepared
-W2,bio-init,block/bio.c,bio_init,bio,clear value-only request marker on original initialization,source_patch
-W2,bio-reset,block/bio.c,bio_reset,bio,explicitly clear side-layout marker after original memset,source_patch
-W2,bio-uninit,block/bio.c,bio_uninit,bio,clear value marker after auxiliary cleanup; side allocation lifetime remains separate,source_patch
-W2,bio-reuse,block/bio.c,bio_reuse,bio,preserve original request marker when same payload is reused,source_patch
-W2,request-reset,block/blk-mq.c,blk_rq_init,request,explicitly clear side-layout marker after original memset,source_patch
-W2,bio-clone-split,block/bio.c,__bio_clone,bio,inherit marker for clone and bio_split callers,source_patch
-W2,request-init,block/blk-mq.c,blk_mq_rq_ctx_init,request,clear reused request marker in shared constructor,source_patch
-W2,request-logical-release,block/blk-mq.c,__blk_mq_free_request,request,clear marker before final driver or scheduler tag return; preserve original refcount decision,source_patch
-W2,request-physical-release,block/blk-mq-tag.c,blk_mq_free_tags_callback,tag-set request pages,SRCU-delayed physical free needs separate side-field population and alias-drain plan,not_prepared
-W2,bio-to-request,block/blk-mq.c,blk_mq_bio_to_request,bio and request,inherit explicit bio deadline and request identity,source_patch
-W2,request-clone,block/blk-mq.c,blk_rq_prep_clone,request,copy value marker with cloned original request,source_patch
-W2,partial-completion,block/blk-mq.c,blk_update_request,request and remaining bio chain,recompute aggregate from live remaining bios after advancement and endio,source_patch
-W2,bio-transfer,block/blk-mq.c,blk_steal_bios,request and bio list,retain per-bio marker during transfer and clear detached request aggregate,source_patch
-W2,flush-batch,block/blk-flush.c,blk_kick_flush,shared flush request and pending request list,inherit earliest pending marker under existing flush lock after constructor reset,source_patch
-W2,flush-completion,block/blk-mq.c,blk_update_request,request and saved flush bio,retain original marker through data and postflush until ordinary final completion,source_patch
-W2,request-merge,block/blk-merge.c,attempt_merge,request,retain earliest nonzero deadline and its identity under existing merge lock,source_patch
-W2,bio-back-merge,block/blk-merge.c,bio_attempt_back_merge,bio and request,retain earliest marker after successful merge,source_patch
-W2,bio-front-merge,block/blk-merge.c,bio_attempt_front_merge,bio and request,retain earliest marker after successful merge,source_patch
-W3,page-allocation,mm/page_alloc.c,__alloc_frozen_pages_noprof,page and alloc_context,node-preference source hunk only; strict placement and fallback remain open,source_patch
-W3,page-bulk,mm/page_alloc.c,alloc_pages_bulk_noprof,page array and alloc_context,set node preference before bulk per-CPU page selection,source_patch
-W3,page-no-lock,mm/page_alloc.c,alloc_frozen_pages_nolock_noprof,page and alloc_context,set preferred node without changing atomic-context GFP restrictions,source_patch
-W3,slab-bulk,mm/slub.c,kmem_cache_alloc_bulk_noprof,slub_percpu_sheaves,bypass local cached bulk objects and use existing node-directed refill path,source_patch
-W3,slab-bulk-refill,mm/slub.c,refill_objects,kmem_cache_node,prefer node 1 for partial slabs and new slab pages; original fallback remains,source_patch
-W3,slab-debug-bulk,mm/slub.c,__kmem_cache_alloc_bulk,kmem_cache and slab,pass node 1 through existing debug or tiny allocation loop,source_patch
-W3,slab-allocation,mm/slub.c,slab_alloc_node,kmem_cache and slab,inlined entry needs all containing holders; node-preference source hunk only,source_patch
-W3,slab-slow-entry,mm/slub.c,__slab_alloc_node,kmem_cache and slab,carry preferred node through existing slow allocation,source_patch
-W3,slab-cache,mm/slub.c,alloc_from_pcs,slub_percpu_sheaves,carry node preference to cached and bulk slab callers,source_patch
-W3,reclaim,mm/vmscan.c,shrink_node,scan_control and mem_cgroup,select by owner when reclaim runs in another task,not_prepared
-W3,background-reclaim,mm/vmscan.c,balance_pgdat,pglist_data and mem_cgroup,preserve tenant attribution outside the allocating cgroup,not_prepared
-W3,migration,mm/migrate.c,migrate_pages,folio and migration callbacks,account for pinned and shared objects and retain owner through callbacks,not_prepared
-W3,migration-target,mm/migrate.c,alloc_migration_target,source folio and migration_target_control,prefer node 1 while preserving nodemask/GFP and existing callback transfer protocol,projection_only_no_recipe
-W3,sheaf-prefill,mm/slub.c,kmem_cache_prefill_sheaf,slab_sheaf and per-CPU/barn pools,fill a fresh sheaf through existing node-directed refill instead of reusing populated shared pools; prior sheaves and return ownership remain open,source_patch
-W2,block-scheduler-order,block/blk-mq-sched.c,sched_rq_cmp,already dequeued request list,retain hctx grouping then stable earliest nonzero deadline order; zero and equal markers retain input order,source_patch
-W2,block-scheduler-batch,block/blk-mq-sched.c,__blk_mq_do_dispatch_sched,local budget-owning request batch,apply existing synchronous list sort in single and multi hctx batches; queue selection and no-elevator paths remain unchanged,source_patch
-W3,sheaf-return,mm/slub.c,kmem_cache_return_sheaf,unused sheaf objects and shared pools,flush unused objects through existing cleanup instead of refilling or donating the sheaf to per-CPU or barn pools; live handed-out objects remain untouched,source_patch
-W2,block-no-elevator-batch,block/blk-mq-sched.c,__blk_mq_sched_dispatch_requests,already collected local software-queue request batch,stable deadline sort after original flush_busy_ctxs and before original need-budget driver dispatch; busy single-request/residual/direct paths unchanged,source_patch
-W2,lease-value-input,include/linux/sched.h,task_struct,explicit application lease marker,source fields only; existing runtime rule context has no request deadline/id and no setter or side population is installed,source_patch
-W2,fork-lease-reset,kernel/fork.c,dup_task_struct,parent and child task,new task clears value marker after original architecture task copy; no new lease is fabricated from PID or packet,source_patch
-W2,lease-to-bio,block/blk-core.c,submit_bio,current task and submitting bio,copy explicit task lease only into unattributed bio; retain existing origin across worker handoff; async writeback source still missing,source_patch
-W2,skb-marker-init,net/core/skbuff.c,skbuff_clear,sk_buff aggregate marker,explicitly reset source fields in common existing clear path instead of relying on native memset clearing side fields; all inline holders remain to inventory,source_patch
-W2,skb-marker-copy,net/core/skbuff.c,__copy_skb_header,source and destination sk_buff,copy scalar urgency aggregate through existing common header copy; segmented or mixed streams still need byte-range ownership,source_patch
-W2,tcp-send-marker,net/ipv4/tcp.c,tcp_sendmsg_locked,current explicit task lease and accepted skb payload,fold earliest nonzero deadline only after positive payload acceptance; preserve existing TCP sequence and callback order; no packet-derived identity,source_patch
-W2,writeback-request-batch,fs/fs-writeback.c,wb_writeback_work,explicit initiator task lease and request work,carry caller-request urgency through explicit sync/writeback work; background/periodic/start-all work markers zero; not ownership of every dirty folio,source_patch
-W2,writeback-split-work,fs/fs-writeback.c,bdi_split_work_to_wbs,base work and heap/stack children,explicitly copy value marker after native struct assignment; keep existing completions/list/refcounts,source_patch
-W2,writeback-worker,fs/fs-writeback.c,wb_writeback,work marker and current worker,save and restore task values in common writeback entry for queued and background callers; zero work clears borrowed values; no version-choice or per-folio proof,source_patch
+policy,stage,source,function,shared_state,source_requirement,execution_status,patch_layer
+W2,receive,net/ipv4/tcp_input.c,tcp_data_queue,sock and sk_buff,retain the explicit request identity across receive and stream reassembly,source_patch,request-receive-wakeup.patch
+W2,read,net/ipv4/tcp.c,tcp_recvmsg,task_struct and sock,associate the server's explicit request lease with the received bytes,source_patch,request-receive-wakeup.patch
+W2,wakeup,kernel/sched/core.c,try_to_wake_up,task_struct and rq,preserve the request deadline across sleeping and remote wakeup,source_patch,request-receive-wakeup.patch
+W2,dispatch,kernel/sched/fair.c,pick_next_task_fair,rq and sched_entity,consume request urgency without overwriting EEVDF virtual deadlines,source_patch,request-receive-wakeup.patch
+W2,fault,mm/memory.c,handle_mm_fault,vm_area_struct and folio,preserve request identity for faulted file-backed data,not_prepared,
+W2,cache-wait,mm/filemap.c,folio_wait_bit_common,folio and wait queue,preserve urgency and existing wait reference protocol,not_prepared,
+W2,bio,block/blk-core.c,submit_bio_noacct,bio and block cgroup,transfer urgency to asynchronous IO rather than current worker identity,not_prepared,
+W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while bios merge or split,not_prepared,
+W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,retain originating request ownership after worker handoff,source_patch,request-deadline-block.patch
+W2,send,net/ipv4/tcp.c,tcp_sendmsg_locked,sock and sk_buff,complete the matching request without changing SO_TXTIME semantics,source_patch,request-deadline-block.patch
+W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,preserve identity across clone and retransmission,source_patch,request-receive-wakeup.patch
+W2,bio-init,block/bio.c,bio_init,bio,clear value-only request marker on original initialization,source_patch,request-deadline-block.patch
+W2,bio-reset,block/bio.c,bio_reset,bio,explicitly clear side-layout marker after original memset,source_patch,request-deadline-block.patch
+W2,bio-uninit,block/bio.c,bio_uninit,bio,clear value marker after auxiliary cleanup; side allocation lifetime remains separate,source_patch,request-deadline-block.patch
+W2,bio-reuse,block/bio.c,bio_reuse,bio,preserve original request marker when same payload is reused,source_patch,request-deadline-block.patch
+W2,request-reset,block/blk-mq.c,blk_rq_init,request,explicitly clear side-layout marker after original memset,source_patch,request-deadline-block.patch
+W2,bio-clone-split,block/bio.c,__bio_clone,bio,inherit marker for clone and bio_split callers,source_patch,request-deadline-block.patch
+W2,request-init,block/blk-mq.c,blk_mq_rq_ctx_init,request,clear reused request marker in shared constructor,source_patch,request-deadline-block.patch
+W2,request-logical-release,block/blk-mq.c,__blk_mq_free_request,request,clear marker before final driver or scheduler tag return; preserve original refcount decision,source_patch,request-deadline-block.patch
+W2,request-physical-release,block/blk-mq-tag.c,blk_mq_free_tags_callback,tag-set request pages,SRCU-delayed physical free needs separate side-field population and alias-drain plan,not_prepared,
+W2,bio-to-request,block/blk-mq.c,blk_mq_bio_to_request,bio and request,inherit explicit bio deadline and request identity,source_patch,request-deadline-block.patch
+W2,request-clone,block/blk-mq.c,blk_rq_prep_clone,request,copy value marker with cloned original request,source_patch,request-deadline-block.patch
+W2,partial-completion,block/blk-mq.c,blk_update_request,request and remaining bio chain,recompute aggregate from live remaining bios after advancement and endio,source_patch,request-deadline-block.patch
+W2,bio-transfer,block/blk-mq.c,blk_steal_bios,request and bio list,retain per-bio marker during transfer and clear detached request aggregate,source_patch,request-deadline-block.patch
+W2,flush-batch,block/blk-flush.c,blk_kick_flush,shared flush request and pending request list,inherit earliest pending marker under existing flush lock after constructor reset,source_patch,request-deadline-block.patch
+W2,flush-completion,block/blk-mq.c,blk_update_request,request and saved flush bio,retain original marker through data and postflush until ordinary final completion,source_patch,request-deadline-block.patch
+W2,request-merge,block/blk-merge.c,attempt_merge,request,retain earliest nonzero deadline and its identity under existing merge lock,source_patch,request-deadline-block.patch
+W2,bio-back-merge,block/blk-merge.c,bio_attempt_back_merge,bio and request,retain earliest marker after successful merge,source_patch,request-deadline-block.patch
+W2,bio-front-merge,block/blk-merge.c,bio_attempt_front_merge,bio and request,retain earliest marker after successful merge,source_patch,request-deadline-block.patch
+W3,page-allocation,mm/page_alloc.c,__alloc_frozen_pages_noprof,page and alloc_context,node-preference source hunk only; strict placement and fallback remain open,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,page-bulk,mm/page_alloc.c,alloc_pages_bulk_noprof,page array and alloc_context,set node preference before bulk per-CPU page selection,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,page-no-lock,mm/page_alloc.c,alloc_frozen_pages_nolock_noprof,page and alloc_context,set preferred node without changing atomic-context GFP restrictions,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,slab-bulk,mm/slub.c,kmem_cache_alloc_bulk_noprof,slub_percpu_sheaves,bypass local cached bulk objects and use existing node-directed refill path,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,slab-bulk-refill,mm/slub.c,refill_objects,kmem_cache_node,prefer node 1 for partial slabs and new slab pages; original fallback remains,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,slab-debug-bulk,mm/slub.c,__kmem_cache_alloc_bulk,kmem_cache and slab,pass node 1 through existing debug or tiny allocation loop,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,slab-allocation,mm/slub.c,slab_alloc_node,kmem_cache and slab,inlined entry needs all containing holders; node-preference source hunk only,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,slab-slow-entry,mm/slub.c,__slab_alloc_node,kmem_cache and slab,carry preferred node through existing slow allocation,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,slab-cache,mm/slub.c,alloc_from_pcs,slub_percpu_sheaves,carry node preference to cached and bulk slab callers,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,reclaim,mm/vmscan.c,shrink_node,scan_control and mem_cgroup,select by owner when reclaim runs in another task,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,background-reclaim,mm/vmscan.c,balance_pgdat,pglist_data and mem_cgroup,preserve tenant attribution outside the allocating cgroup,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,migration,mm/migrate.c,migrate_pages,folio and migration callbacks,account for pinned and shared objects and retain owner through callbacks,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,migration-target,mm/migrate.c,alloc_migration_target,source folio and migration_target_control,prefer node 1 while preserving nodemask/GFP and existing callback transfer protocol,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W3,sheaf-prefill,mm/slub.c,kmem_cache_prefill_sheaf,slab_sheaf and per-CPU/barn pools,fill a fresh sheaf through existing node-directed refill instead of reusing populated shared pools; prior sheaves and return ownership remain open,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W2,block-scheduler-order,block/blk-mq-sched.c,sched_rq_cmp,already dequeued request list,retain hctx grouping then stable earliest nonzero deadline order; zero and equal markers retain input order,source_patch,request-deadline-block.patch
+W2,block-scheduler-batch,block/blk-mq-sched.c,__blk_mq_do_dispatch_sched,local budget-owning request batch,apply existing synchronous list sort in single and multi hctx batches; queue selection and no-elevator paths remain unchanged,source_patch,request-deadline-block.patch
+W3,sheaf-return,mm/slub.c,kmem_cache_return_sheaf,unused sheaf objects and shared pools,flush unused objects through existing cleanup instead of refilling or donating the sheaf to per-CPU or barn pools; live handed-out objects remain untouched,source_patch,tenant-reclaim-migration.patch or tenant-placement.patch
+W2,block-no-elevator-batch,block/blk-mq-sched.c,__blk_mq_sched_dispatch_requests,already collected local software-queue request batch,stable deadline sort after original flush_busy_ctxs and before original need-budget driver dispatch; busy single-request/residual/direct paths unchanged,source_patch,request-deadline-block.patch
+W2,lease-value-input,include/linux/sched.h,task_struct,explicit application lease marker,source fields only; existing runtime rule context has no request deadline/id and no setter or side population is installed,source_patch,request-deadline-block.patch
+W2,fork-lease-reset,kernel/fork.c,dup_task_struct,parent and child task,new task clears value marker after original architecture task copy; no new lease is fabricated from PID or packet,source_patch,request-deadline-block.patch
+W2,lease-to-bio,block/blk-core.c,submit_bio,current task and submitting bio,copy explicit task lease only into unattributed bio; retain existing origin across worker handoff; async writeback source still missing,source_patch,request-deadline-block.patch
+W2,skb-marker-init,net/core/skbuff.c,skbuff_clear,sk_buff aggregate marker,explicitly reset source fields in common existing clear path instead of relying on native memset clearing side fields; all inline holders remain to inventory,source_patch,request-deadline-block.patch
+W2,skb-marker-copy,net/core/skbuff.c,__copy_skb_header,source and destination sk_buff,copy scalar urgency aggregate through existing common header copy; segmented or mixed streams still need byte-range ownership,source_patch,request-deadline-block.patch
+W2,tcp-send-marker,net/ipv4/tcp.c,tcp_sendmsg_locked,current explicit task lease and accepted skb payload,fold earliest nonzero deadline only after positive payload acceptance; preserve existing TCP sequence and callback order; no packet-derived identity,source_patch,request-deadline-block.patch
+W2,writeback-request-batch,fs/fs-writeback.c,wb_writeback_work,explicit initiator task lease and request work,carry caller-request urgency through explicit sync/writeback work; background/periodic/start-all work markers zero; not ownership of every dirty folio,source_patch,request-deadline-block.patch
+W2,writeback-split-work,fs/fs-writeback.c,bdi_split_work_to_wbs,base work and heap/stack children,explicitly copy value marker after native struct assignment; keep existing completions/list/refcounts,source_patch,request-deadline-block.patch
+W2,writeback-worker,fs/fs-writeback.c,wb_writeback,work marker and current worker,save and restore task values in common writeback entry for queued and background callers; zero work clears borrowed values; no version-choice or per-folio proof,source_patch,request-deadline-block.patch
