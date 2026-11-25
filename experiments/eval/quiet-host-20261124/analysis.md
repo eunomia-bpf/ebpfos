@@ -73,6 +73,11 @@ Consequences recorded:
 - Redis (1628, from 05:06) overlaps 1638 throughout and must be re-run once
   1638 has ended, with the same command and the same 2 GiB/four-vCPU
   settings. Its current numbers are retained raw, not reported as a ratio.
+- The libbpf compilation (1629) will also overlap 1638. Its reference
+  behaviour is a 6.2 s median wall time with a 5.94-6.43 s spread over ten
+  native arms in the retained stock-compilation run, so an arm stretched by
+  host contention is visible directly in `wall_ns`; that column decides
+  whether each cycle counts.
 
 Nothing here changes a frozen setting; the neighbour is a scheduling fact, not
 a configuration choice.
