@@ -1,0 +1,43 @@
+{
+  "summary": "which storage each W2 carrier needs, and its present state",
+  "classes": [
+    {
+      "type": "task_struct",
+      "strategy": "epoch",
+      "adapter": "task_lease_epoch.c",
+      "state": "adapter written, hooks written, config absent"
+    },
+    {
+      "type": "sk_buff",
+      "strategy": "side",
+      "adapter": "none needed: existing side-fields pass",
+      "state": "installable, not installed"
+    },
+    {
+      "type": "bio",
+      "strategy": "epoch",
+      "adapter": "bio_lease_epoch.c",
+      "state": "adapter written, hooks written, config absent"
+    },
+    {
+      "type": "request",
+      "strategy": "unknown: request is declared in block/blk-mq.h and not present in the sched TU",
+      "adapter": "none",
+      "state": "classification pending a TU that declares it"
+    },
+    {
+      "type": "wait_page_queue",
+      "strategy": "unchanged: the lease fields were added to the struct, not to the mapped object",
+      "adapter": "inline struct fields",
+      "state": "compiled into mm/filemap.c entries"
+    },
+    {
+      "type": "sock",
+      "strategy": "epoch or unchanged: one socket object per connection, no per-object population problem",
+      "adapter": "inline struct fields",
+      "state": "not classified (sock is in net/core/sock.c, whose TU was not in the classifier pair)"
+    }
+  ],
+  "gap": "task and bio need CONFIG_LINK_MIGRATION plus the two hook call sites; sk_buff needs only the existing side pass; request and sock need a classifier run on a TU that declares them",
+  "limits": "Source and classifier reading; nothing installed."
+}
