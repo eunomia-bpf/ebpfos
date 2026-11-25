@@ -574,6 +574,8 @@ def segmented_publication_script(a,captures=None):
         (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk else''))
     if getattr(a,'retain_stored_addresses',False):
         control+=' --retain-stored-addresses --retained-version '+shlex.quote(a.retained_version)
+        if getattr(a,'stored_site_inventory',None):
+            control+=' --stored-site-inventory /stored-sites.csv --stored-image-plan /switch/image.tsv'
     if getattr(a,'callback_witness',False):control+=' --callback-witness'
     if getattr(a,'image_only_segments',False):control+=' --image-only-segments'
     if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False)):control+=' --record-update-memory'
@@ -878,6 +880,10 @@ def main():
     parser.add_argument('--record-update-memory',action='store_true',help='retain guest meminfo before load and before/after every segmented policy update')
     parser.add_argument('--callback-witness',action='store_true',help='keep upstream-created inodes and write after the original loader exits; separate untimed diagnostic')
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
+    parser.add_argument('--stored-site-inventory',type=Path,
+        help='stored-address site CSV; the holder keeps only the programs whose object carries a site')
+    parser.add_argument('--stored-image-plan',type=Path,
+        help='plan the sites were reviewed against; defaults to the staged package image.tsv')
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')
     a=parser.parse_args()
@@ -940,6 +946,10 @@ def main():
         for prefix,package in (('switch',a.package),('peer-switch',a.peer_package)):
             if package:
                 files.update({prefix+'/'+name:Path(source) for name,source in json.loads((package/'files.json').read_text()).items()})
+    if a.stored_site_inventory:
+        files['stored-sites.csv']=a.stored_site_inventory
+        if a.stored_image_plan:
+            files['switch/image.tsv']=a.stored_image_plan
     if getattr(a,'capture_loader',False):
         from experiments.perf.attribution.applications import loader_capture_files
         files.update(loader_capture_files(a.tree,a.package,out,

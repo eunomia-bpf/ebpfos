@@ -40,21 +40,66 @@ def checked(value,what):
     return value
 
 
-def retained_version_plan(programs, loader_pid, version):
-    """Keep this loaded version in full while its source escape census is open.
+def stored_address_programs(sites_path, image_path):
+    """Objects that carry a stored-address site, joined to their plan rows.
+
+    The site inventory names the containing object of each store, and the
+    plan names the one program each object loads. Selecting by object keeps
+    the join out of short program names, which 31 definitions in the ext4
+    plan share. An object that the plan loads more than once is refused:
+    then the object alone no longer identifies one program.
+    """
+    with sites_path.open(newline='') as stream:
+        sites = list(csv.DictReader(stream))
+    rows = [line.split('\t') for line in image_path.read_text().splitlines() if line]
+    by_object = {}
+    for row in rows:
+        by_object.setdefault(Path(row[0]).name, []).append(row[1])
+    objects = sorted({Path(name).name for site in sites
+                      for name in site.get('objects', '').split(';') if name.strip()})
+    ambiguous = [name for name in objects if len(by_object.get(name, [])) != 1]
+    if ambiguous:
+        raise ValueError('plan loads these site objects other than once: '+', '.join(ambiguous[:5]))
+    return dict(objects=objects, programs=sorted({by_object[name][0] for name in objects}),
+                sites=len(sites))
+
+
+def selection(args):
+    """The stored-address program set, or None for the whole loaded version."""
+    if not (getattr(args, 'stored_site_inventory', None) and
+            getattr(args, 'stored_image_plan', None)):
+        return None
+    return stored_address_programs(args.stored_site_inventory, args.stored_image_plan)
+
+
+def retained_version_plan(programs, loader_pid, version, stored=None):
+    """Keep the loaded programs whose code a stored address can reach.
 
     ID, rather than root spelling, distinguishes code graphs. Report the kernel's
     charged/JIT fields separately; their sum is not total resident memory.
     """
     selected = {p['id']: p for p in programs
                 if any(owner['pid'] == loader_pid for owner in p.get('pids', []))}
-    return dict(version=version, policy='whole loaded version; stored-address census incomplete',
+    if stored is not None:
+        wanted = set(stored['programs'])
+        absent = sorted(wanted - {p.get('name') for p in selected.values()})
+        if absent:
+            raise ValueError('stored-address programs absent from this load: '+', '.join(absent[:5]))
+        kept = {k: p for k, p in selected.items() if p.get('name') in wanted}
+    else:
+        kept = selected
+    return dict(version=version,
+        policy=('stored-address set only; every other loaded program released'
+                if stored is not None else 'whole loaded version; stored-address census incomplete'),
         programs=[dict(program_id=identity, program=p.get('name'),
             bytes_jited=p.get('bytes_jited'), bytes_memlock=p.get('bytes_memlock'),
-            map_ids=p.get('map_ids', [])) for identity, p in sorted(selected.items())],
-        bytes_jited=sum(p.get('bytes_jited', 0) for p in selected.values()),
-        bytes_memlock=sum(p.get('bytes_memlock', 0) for p in selected.values()),
-        memory_complete=all('bytes_jited' in p and 'bytes_memlock' in p for p in selected.values()),
+            map_ids=p.get('map_ids', [])) for identity, p in sorted(kept.items())],
+        bytes_jited=sum(p.get('bytes_jited', 0) for p in kept.values()),
+        bytes_memlock=sum(p.get('bytes_memlock', 0) for p in kept.values()),
+        memory_complete=all('bytes_jited' in p and 'bytes_memlock' in p for p in kept.values()),
+        released_programs=len(selected) - len(kept),
+        stored_address_selection=(dict(sites=stored['sites'], objects=len(stored['objects']),
+            programs=len(stored['programs'])) if stored is not None else None),
         memory_boundary='reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate')
 
 
@@ -78,14 +123,14 @@ def bind_retained_sites(plan, sites, transaction):
     return plan
 
 
-def retain_version(lib, inventory, loader_pid, version, path):
+def retain_version(lib, inventory, loader_pid, version, path, stored=None):
     """Fork the experiment's FD holder before any bootstrap detach.
 
     The child keeps program FDs only, never an attached link/policy. Long-lived
     slots have no observed teardown here, so this holder lives until guest
     shutdown. No time-based or controller-exit release is implemented.
     """
-    plan = retained_version_plan(inventory, loader_pid, version)
+    plan = retained_version_plan(inventory, loader_pid, version, stored)
     opened = {}
     try:
         if path.exists():
@@ -146,7 +191,8 @@ def retained_command(args):
     lib.bpf_prog_get_fd_by_id.argtypes=[C.c_uint32]
     lib.bpf_prog_get_fd_by_id.restype=C.c_int
     inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
-    opened,_=retain_version(lib,inventory,os.getppid(),args.retained_version,args.retention_result)
+    opened,_=retain_version(lib,inventory,os.getppid(),args.retained_version,args.retention_result,
+                            selection(args))
     for fd in opened.values():os.close(fd)
     os.execvp(args.retained_command[0],args.retained_command)
 
@@ -236,7 +282,8 @@ def entry_segments(args):
     try:
         if args.retain_stored_addresses:
             programs=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
-            retained,record=retain_version(lib,programs,os.getppid(),args.retained_version,args.retention_result)
+            retained,record=retain_version(lib,programs,os.getppid(),args.retained_version,args.retention_result,
+                                            selection(args))
             opened.extend(retained.values());result['retained_version']=record
         functions=[]
         for row in original['members']:
@@ -410,6 +457,10 @@ def main():
     parser.add_argument('--program-inventory',type=Path)
     parser.add_argument('--loader-pid',type=int)
     parser.add_argument('--site-inventory',type=Path)
+    parser.add_argument('--stored-site-inventory',type=Path,
+        help='stored-address site CSV; selects the holder set instead of the whole version')
+    parser.add_argument('--stored-image-plan',type=Path,
+        help='the package plan those sites were reviewed against (object to program)')
     parser.add_argument('--transaction',type=Path)
     parser.add_argument('--ready-file',type=Path)
     parser.add_argument('--go-file',type=Path)
@@ -421,15 +472,18 @@ def main():
     args=parser.parse_args()
     if args.cycles<0 or args.hold_ms<0 or args.fixed_seconds<0:parser.error('nonnegative cycles/hold/control duration required')
     if args.dry_run:
+        chosen=selection(args)
         print(json.dumps(dict(cycles=args.cycles,transitions=0 if args.image_only_segments else args.switches if args.entry_segments else 2*args.cycles,
             segments=args.switches+1 if args.entry_segments or args.image_only_segments else None,version_record_bytes=C.sizeof(Version),
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
+            stored_selection=chosen and dict(sites=chosen['sites'],objects=len(chosen['objects']),programs=len(chosen['programs'])),
             retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
     elif args.retained_command:retained_command(args)
     elif args.retention_plan:
         def read_json(path):
             return json.loads(gzip.decompress(path.read_bytes()) if path.suffix=='.gz' else path.read_bytes())
-        result=retained_version_plan(read_json(args.program_inventory),args.loader_pid,args.retained_version)
+        result=retained_version_plan(read_json(args.program_inventory),args.loader_pid,args.retained_version,
+                                      selection(args))
         if args.site_inventory and args.transaction:
             with args.site_inventory.open(newline='') as stream:
                 result=bind_retained_sites(result,list(csv.DictReader(stream)),read_json(args.transaction))
