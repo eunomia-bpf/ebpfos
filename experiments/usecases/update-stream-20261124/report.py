@@ -44,6 +44,7 @@ def one(tree, stage):
         row['applied'] = 'no package'
         return row
     raw = out/'run'
+    log = read(out, 'run-serial.log') or ''
     receipt = read(raw, 'publication.json')
     receipt = json.loads(receipt) if receipt else None
     if receipt:
@@ -57,18 +58,30 @@ def one(tree, stage):
                                receipt.get('restoration_error') or 'incomplete')[:120]
         row['rollback'] = ('entry count restored' if ok else 'incomplete')
     else:
+        # The run export keeps the console, not the receipt, when the guest
+        # never finishes. Recover the publication from the console itself so
+        # the row reports what happened rather than "no receipt".
+        linked = [l.split('\t')[1] for l in log.splitlines()
+                  if l.startswith('linked\t') and len(l.split('\t')) > 1]
+        rejected = [l.split('\t')[1].strip() for l in log.splitlines()
+                    if l.startswith('verified rejection')]
+        row['linked'] = linked[-1].strip() if linked else ''
+        row['rejected'] = ','.join(sorted(set(rejected)))[:120]
         rc = read(raw, 'publication.rc')
-        row['applied'] = 'failed'
-        row['cause'] = f'publication.rc={rc.strip()}' if rc else 'no publication receipt'
+        row['applied'] = 'yes (console)' if linked else 'no publication'
+        if rc:
+            row['cause'] = f'publication.rc={rc.strip()}'
     services = {}
     for app in ('nginx', 'database', 'redis'):
         v = read(raw, app+'.worker-rc')
         services[app] = (v or '').strip()
-    row['services_ok'] = all(v == '0' for v in services.values())
+    if any(services.values()):
+        row['services_ok'] = all(v == '0' for v in services.values())
     for phase in ('before-publication', 'published', 'before-withdraw', 'after-withdraw'):
         v = read(raw, phase+'.integrity-rc')
         if v is not None:
             row[phase] = v.strip()
+    row['finished'] = 'yes' if 'RT_COMPONENT_COMPLETE' in log else 'no'
     return row
 
 
@@ -91,11 +104,14 @@ def main():
     for s in stages:
         r = one(args.tree, s)
         log = read(args.tree/'raw/usecase-applications'/f'20261125-will-update-{s}', 'run-serial.log')
-        # The loader stamps `control_ns publish` for the apply window; the
-        # withdrawal is recorded by the receipt's restored counts and the
-        # before-withdraw / after-withdraw integrity probes, not by a second
-        # control window (image_link.c observes 'detach' only on one path).
-        pause = control(log, 'publish')
+        # The loader stamps `control_ns publish` per publication; the last one
+        # is the one made with the workload running (`--scope-from-start`),
+        # the earlier ones being boot-time passes. The withdrawal has no
+        # control window of its own (`image_link.c` observes 'detach' on one
+        # path only), so it is reported by its receipt and integrity probes.
+        pauses = [l.split('\t')[2] for l in (log or '').splitlines()
+                  if l.startswith('control_ns\tpublish\t')]
+        pause = pauses[-1].strip() if pauses else ''
         r['publish_pause_ns'] = pause
         r['publish_pause_ms'] = f'{int(pause)/1e6:.3f}' if pause.isdigit() else ''
         rows.append(r)
