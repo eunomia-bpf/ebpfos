@@ -82,3 +82,21 @@ The correct sequence for "queue behind a dependency without running it" is
 `submit --after N`, then `enqueue <id>`, leaving the group paused. Confirm with
 the state file that the status is `Queued` and the dependency is recorded, and
 that no worker process exists.
+
+## A dependency does not start a job in a paused group
+
+Measured 2026-11-25, same day as the entry above. Jobs 1636 (heavy) and
+1637/1639/1640 (kvm) were `Queued` with correct dependencies, and their
+groups were `Paused`. When 1629 in kvm ended, 1628 started because the
+coordinator's chain explicitly runs `pueue start <id>` for each next job; a
+job that only waits on a dependency and whose group is paused never starts.
+
+So "queued with `--after N`, group paused" is safe from running early but also
+never runs on its own. Two workable shapes:
+
+- let the owning chain start it (the item 26 chain does this), or
+- keep a small waiter that reads `pueue status --json` for the previous id,
+  waits for Success/Failed/Killed, then `pueue start`s the next id.
+
+Read status from `pueue status --json` (tasks keyed by id), not from
+`$HOME/pueue/state.json`, which lagged behind the daemon in every check here.
