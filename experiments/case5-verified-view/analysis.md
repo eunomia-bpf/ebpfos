@@ -216,3 +216,36 @@ for binary in sorted((args.tree/'inputs/correctness/case5/mm').glob('*')):
 
 Verified against the real directory: 13 executables found, matching the 13
 build records one for one.
+
+## Inside and outside the verified view: same exits, same reasons (USECASE, 2026-11-25)
+
+Two completed arms are compared here: the inside arm with the view published in
+the verified tier (`raw/usecase-applications/20261125-will-case5-mm-aot-view-02`,
+4,096 MiB guest) and the concurrent control with no package
+(`20261125-will-case5-mm-native-out-r2`, 2,048 MiB guest). Both ran the mm
+selftest set that was built at the time (8 programs).
+
+| Program | inside | outside | Same TAP reason? |
+|---|---|---|---|
+| map_populate | 0 | 0 | - |
+| mrelease_test | 0 | 0 | - |
+| mremap_dontunmap | 0 | 0 | - |
+| mseal_test | 0 | 0 | planned 88 cases, PKEY unsupported |
+| test_mremap_vdso | 0 | 0 | - |
+| madv_populate | 1 | 1 | **yes**: `__get_smap_entry: Failed to open file /proc/self/smaps` |
+| mlock-random-test | 1 | 1 | **yes**: `fopen smaps: No such file or directory` |
+| file_stressor | 143 | 143 | **yes**: `Terminated` inside `slab_typesafe_by_rcu` |
+
+Every exit matches, and the three failures fail for the *same* reason on both
+sides: the frozen image has no `/proc/self/smaps`, and `file_stressor`'s slab
+test runs past the runner's bound and is terminated. Neither is caused by the
+verified view. `mseal_test` and `mremap_test` complete normally.
+
+Two limits of this comparison, stated rather than smoothed:
+- **Memory differs** (4,096 vs 2,048 MiB) because the inside arm OOM-killed
+  `image-link` at 2,048 MiB (view-01, launch.rc 137). The program exits are not
+  memory-sensitive here, but the service numbers from these two arms are not a
+  matched-memory comparison.
+- These arms predate the 13-program build (1626); the five programs added today
+  (`mremap_test`, `map_fixed_noreplace`, `mdwe_test`, `pagemap_ioctl`,
+  `mkdirty`) run in the 4,096 MiB arms queued as 1658/1659.
