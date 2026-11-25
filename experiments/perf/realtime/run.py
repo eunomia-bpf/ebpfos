@@ -423,8 +423,23 @@ spawner_status=$?
 echo "$spawner_status" > /output/spawner.rc
 if [ "$spawner_status" -eq 0 ]; then
  echo CASE_REALTIME_START > /dev/console
- /bin/busybox timeout 12 ros2 control list_controllers -c /controller_manager > /output/controllers.txt 2>/output/controllers.stderr
- echo $? > /output/controllers.rc
+ # The active-controller list is a diagnostic probe, so a slow service call
+ # must not end the arm. Job 1722 (control, host loadavg 9.86-10.43) had the
+ # 12 s wrapper kill `list_controllers` (rc 143); `ros2_metrics` then read an
+ # empty controllers.txt, recorded no active set, and the harness raised on
+ # that status although the dataflow itself was intact (spawner, manager,
+ # command, position all 0; the joint reached 1.0; 20431 statistics
+ # messages with closed marks). Retry the probe instead of failing the run.
+ attempt=1
+ while [ "$attempt" -le 3 ]; do
+  /bin/busybox timeout 20 ros2 control list_controllers -c /controller_manager > /output/controllers.txt 2>/output/controllers.stderr
+  controllers_status=$?
+  [ "$controllers_status" -eq 0 ] && break
+  echo "list_controllers attempt $attempt rc $controllers_status" > /dev/console
+  attempt=$((attempt+1))
+  /bin/busybox sleep 1
+ done
+ echo "$controllers_status" > /output/controllers.rc
  /bin/busybox timeout 12 ros2 topic pub --once /forward_position_controller/commands std_msgs/msg/Float64MultiArray '{data: [1.0]}' > /output/command.txt 2>/output/command.stderr
  echo $? > /output/command.rc
  /bin/busybox timeout 12 ros2 topic echo --once /joint_states sensor_msgs/msg/JointState --field position > /output/position.txt 2>/output/position.stderr
