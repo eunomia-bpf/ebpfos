@@ -503,12 +503,12 @@ are one function each, the same class of gap in the input set.
 Item 23's remaining two bullets are the TCP loss-recovery policy (P2) and a
 lock-algorithm policy (P3). The frozen loop package
 (`raw/final-real-components/loop/candidate/image.tsv`, 1026 objects) contains
-no TCP function and no lock function:
-
-```
-grep -E '	tcp_(input|recvmsg|rack|ack_)|rack_|rwsem_|__mutex_|i_rwsem' image.tsv
--> 0 lines
-```
+no TCP function and no lock function. Counting the 1026 entries by function
+name: `tcp` matches 5, all `/proc` table helpers
+(`proc_tcp_available_congestion_control`, `proc_tcp_congestion_control`,
+`proc_tcp_ehash_entries`, `proc_tcp_fastopen_key`,
+`proc_tcp_available_ulp`) - not the input, recovery or ACK path; `rwsem`
+matches 0.
 
 The image's component set is the loop, the map-create set and the case-study
 entries; `tcp_input.c`, `tcp_recovery.c` and `locking/rwsem.c` are not in it.
