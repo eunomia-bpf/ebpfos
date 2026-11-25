@@ -36,7 +36,7 @@ The write is not the allocator's own bookkeeping: the stack puts it inside
 `copy_table` ← `ebpfos_ptview_bind` ← `ebpfos_rule_bind_view` ←
 `task_rule_resolve`, i.e. inside the rule bind that runs on a syscall
 (`ORIG_RAX 0x111`, `getppid`). The guest dies before the workload finishes:
-`RT_COMPONENT_COMPLETE` appears 0 times in 3,707 serial lines, which is why
+`RT_COMPONENT_COMPLETE` appears 0 times in 3,708 serial lines, which is why
 `tools/kvm_guest` raised `run guest incomplete`.
 
 ## Where in the sequence
@@ -51,7 +51,7 @@ The write is not the allocator's own bookkeeping: the stack puts it inside
 | `linked` | 514 |
 | crash | immediately after, on the first bound-syscall of the pilot |
 
-So publication itself completed — 514 entries linked, a 196 ms publication
+So publication itself completed — 514 entries linked, a 197 ms publication
 window — and the fault is on the first syscall that resolves a rule through
 the bound view.
 
@@ -76,10 +76,10 @@ same failure point:
 |---|---|---|
 | last load | `SEQ_printf 1768` | `SEQ_printf 1768` |
 | verified / trusted / native | 1,605 / 0 / 0 | 1,605 / 0 / 0 |
-| `control_at_ns publish` window | 196 ms | 318 ms |
+| `control_at_ns publish` window | 197 ms | 317 ms |
 | `linked` | 514 | 514 |
 | fault | `__rmqueue_pcplist+0x7eb`, CR2 `0x8` | `__rmqueue_pcplist+0x9d1`, CR2 `0x8` |
-| `RT_COMPONENT_COMPLETE` | 0 of 3,707 lines | 0 of 3,771 lines |
+| `RT_COMPONENT_COMPLETE` | 0 of 3,708 lines | 0 of 3,772 lines |
 
 The AoT trace is the stronger evidence, because the bind runs as compiled
 eBPF there and still reaches the allocator the same way:
