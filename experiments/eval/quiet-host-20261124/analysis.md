@@ -73,6 +73,12 @@ Consequences recorded:
 - Redis (1628, from 05:06) overlaps 1638 throughout and must be re-run once
   1638 has ended, with the same command and the same 2 GiB/four-vCPU
   settings. Its current numbers are retained raw, not reported as a ratio.
+  Measured on its first completed cycle: every arm ran a 542-608 s window
+  with 1,053-1,199 s of vCPU wait, against 36-39 s and 2.4-2.6 s in the clean
+  cohorts, and the three arms' `redis.set` rates fell together to 3,699-4,199
+  against the published cohort's 34,658-111,000. One cycle took about 24
+  minutes, so ten cycles would need four hours; that is why the cohort is
+  re-queued rather than extended here.
 - The libbpf compilation (1629) will also overlap 1638. Its reference
   behaviour is a 6.2 s median wall time with a 5.94-6.43 s spread over ten
   native arms in the retained stock-compilation run, so an arm stretched by
