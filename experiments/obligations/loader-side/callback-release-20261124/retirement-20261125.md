@@ -96,10 +96,10 @@ in none of the ten no-replacement control boots, which run 12 builds with
 but does not remove the build-loop OOM, and the failure is memory pressure
 from the published graph set, not from the holder's 15 MB.
 
-No second boot of this arm was run: the arm's subject — which programs the
-holder keeps — is fully observed, and the failure is an intermittent
-workload OOM that whole-version boots hit three times in five on the same
-image.
+A second boot of the same arm, same inputs, runs as
+`20261125-will-ext4-native-held-stored-03` (job 1728) to separate the arm
+from the intermittent workload OOM; the first boot's failure stays recorded
+above and its raw output stays.
 
 ## 2. Ten-boot control without component replacement
 
