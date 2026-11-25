@@ -1,0 +1,82 @@
+[
+  {
+    "image": "native",
+    "command": [
+      "python3",
+      "experiments/perf/realtime/run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--applications",
+      "/workspaces/store/apps/static",
+      "--loop-package",
+      "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+      "--loop-mode",
+      "workloads",
+      "--retain-loop-version",
+      "--ros2-statistics",
+      "--run",
+      "20261125-will-ros2-payload-boot-native",
+      "--pilot-image",
+      "native",
+      "--map-create-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+      "ros2-load-pilot",
+      "--boot-only",
+      "--guest-kernel-args",
+      "earlyprintk=serial,ttyS0,115200 ignore_loglevel"
+    ],
+    "preview": {
+      "job": "1601",
+      "receipt": "/workspaces/store/queue/job-1601/trials/1795567652857785810/receipt.json"
+    },
+    "previous_previews": [
+      {
+        "job": "1597",
+        "receipt": "/workspaces/store/queue/job-1597/trials/1795567221627301197/receipt.json",
+        "returncode": 1,
+        "reason": "duplicate kernel_args keyword in diagnostic change; corrected6c43a4d535"
+      }
+    ],
+    "dry_run_returncode": 0
+  },
+  {
+    "image": "aot",
+    "command": [
+      "python3",
+      "experiments/perf/realtime/run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--applications",
+      "/workspaces/store/apps/static",
+      "--loop-package",
+      "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+      "--loop-mode",
+      "workloads",
+      "--retain-loop-version",
+      "--ros2-statistics",
+      "--run",
+      "20261125-will-ros2-payload-boot-aot",
+      "--pilot-image",
+      "aot",
+      "--map-create-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+      "ros2-load-pilot",
+      "--boot-only",
+      "--guest-kernel-args",
+      "earlyprintk=serial,ttyS0,115200 ignore_loglevel"
+    ],
+    "preview": {
+      "job": "1602",
+      "receipt": "/workspaces/store/queue/job-1602/trials/1795567653640563262/receipt.json"
+    },
+    "previous_previews": [
+      {
+        "job": "1598",
+        "receipt": "/workspaces/store/queue/job-1598/trials/1795567222411677810/receipt.json",
+        "returncode": 1,
+        "reason": "duplicate kernel_args keyword in diagnostic change; corrected6c43a4d535"
+      }
+    ],
+    "dry_run_returncode": 0
+  }
+]
