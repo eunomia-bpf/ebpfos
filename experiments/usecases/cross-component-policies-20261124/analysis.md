@@ -1228,3 +1228,23 @@ The last row matters for the site check: if a packaged function were absent
 from the baseline export, job 1655 could only report a partial verdict set
 while looking complete. All 31 resolve, so 1655's report will cover every
 function that can be loaded.
+
+### Two job-configuration defects, found while blocked
+
+Both were in my own queue entries, and both would have wasted a slot:
+
+1. **1647 and 1655 were the same command.** Both were
+   `sites replay --config w2-sites-config.json`, so the 62-request site
+   verdict would have been computed twice and one of the two rows would have
+   looked like a second, independent result. 1655 is removed; 1647 stays and
+   now runs once.
+2. **The lease arm was queued with one pair.** Every earlier cohort in this
+   case study needed five pairs before a median meant anything (one pair gave
+   -0.311 s and the next gave +0.303 s on the same version), and a one-pair
+   arm cannot separate a policy effect from host noise. Job 1654 (one pair) is
+   removed; **1656** replaces it with `--switch-pairs 5`, which plans ten arms
+   in alternating order (`pair-00-image, pair-00-upstream, pair-01-upstream,
+   pair-01-image, …`) and passes `--build-lease-ms 300000` into every one.
+
+The new arm is gated on 1648 (the earlier next-three site replay) so that the
+timed cohort does not co-run with another guest.
