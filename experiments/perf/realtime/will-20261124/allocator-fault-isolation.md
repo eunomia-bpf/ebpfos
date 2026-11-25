@@ -26,11 +26,14 @@ already-unlinked page.
 - **Not the entry count.** Final `linked` across retained logs is 1 (54 runs),
   48 (1), 514 (3), 614 (16), 1334 (1). Only the 514 runs faulted; a
   1334-entry publish on the same AOT image was clean.
-- **Not the loader scope.** 1619 used the plain entry path, 1625 used
-  `--loop-mode process` (a `BPF_KERNEL_RULE` process bind), 1620 the AOT entry
-  path. All three fault. My earlier reading — that clean runs were
-  `--cgroup`-only and the fault was entry-path-specific — was refuted by 1625
-  itself; see "Refuted" below.
+- **Not the loader scope.** The recorded launch scripts show 1619 publishing
+  with `--cgroup /sys/fs/cgroup/realtime-shared`
+  (`pilot-native/after-map-create.sh:37`), 1625 with `--loop-mode process`
+  (`BPF_KERNEL_RULE` process bind), and 1620 the AOT `--cgroup` path. All
+  three fault. My earlier reading — that clean runs were `--cgroup`-only and
+  the fault was specific to a cgroup-less entry path — was wrong; 1625
+  refuted the scope hypothesis outright, and the launch scripts refute the
+  premise it rested on. See "Refuted" below.
 - **Not "any package with an allocator entry".** The 16 clean 614 runs are
   ext4 (`image.tsv` has no row for `__rmqueue_pcplist`,
   `__alloc_frozen_pages_noprof`, `get_page_from_freelist` or `__free_pages`).
@@ -92,11 +95,15 @@ already-unlinked page.
 
 ## Refuted by experiment
 
-I first predicted from the clean runs that only the plain entry scope faults.
-Job 1625 (`--loop-mode process`, Native, same package, same 4 GiB/4 vCPU,
-`bootstrap-controls/qualification-r2-plan.json`) refuted that: it faults in
-`exit_mmap`, during teardown of a published mm, not during publication. So the
-scope flag selects a caller, not the fault.
+I first predicted from the clean runs that the plain entry path was the
+discriminator, and that case3 published without `--cgroup`. Both halves were
+wrong: the case3 launch script publishes with
+`--cgroup /sys/fs/cgroup/realtime-shared`, and job 1625 (`--loop-mode
+process`, Native, same package and 4 GiB/4 vCPU,
+`bootstrap-controls/qualification-r2-plan.json`) faults too, in `exit_mmap`
+during teardown of a published mm. So cgroup, process and AOT-cgroup
+publication all reach the fault; the scope flag selects a caller, not the
+fault.
 
 ## Limits
 
