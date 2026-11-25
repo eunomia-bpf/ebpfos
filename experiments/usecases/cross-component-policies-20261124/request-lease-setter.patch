@@ -15,7 +15,7 @@ diff --git a/include/uapi/linux/prctl.h b/include/uapi/linux/prctl.h
 diff --git a/kernel/sys.c b/kernel/sys.c
 --- a/kernel/sys.c
 +++ b/kernel/sys.c
-@@ -2827,6 +2827,16 @@
+@@ -2827,6 +2827,15 @@
  	case PR_SET_VMA:
  		error = prctl_set_vma(arg2, arg3, arg4, arg5);
  		break;
@@ -26,8 +26,7 @@ diff --git a/kernel/sys.c b/kernel/sys.c
 +		 */
 +		if (arg4 || arg5)
 +			return -EINVAL;
-+		me->application_request_deadline_ns = arg2;
-+		me->application_request_id = arg3;
++		task_lease_write(me, arg2, arg3);
 +		break;
  	case PR_GET_AUXV:
  		if (arg4 || arg5)

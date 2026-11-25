@@ -140,7 +140,7 @@
         "__tcp_transmit_skb"
       ],
       "net/core/sock.c": [
-        "sk_init_common"
+        "sk_alloc"
       ],
       "kernel/sched/core.c": [
         "try_to_wake_up"

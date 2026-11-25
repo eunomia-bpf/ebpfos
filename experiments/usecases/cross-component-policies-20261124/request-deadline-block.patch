@@ -274,9 +274,10 @@ diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
  	return 0;
  }
 diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 67827f695..291aac847 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1658,4 +1658,8 @@
+@@ -1660,8 +1660,22 @@ struct task_struct {
  	bool ebpfos_task_rule_pending;
  #endif
  	randomized_struct_fields_end
@@ -285,6 +286,20 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 +	 * field moves and no epoch is needed for task_struct. */
 +	struct task_lease		*task_lease;
  } __attribute__ ((aligned (64)));
+ 
++/* The lease lives in a task-owned object; only its layout and its two
++ * accessors are visible to kernel code, so no translation unit needs a new
++ * include on a tree that does not carry the adapter's private header. */
++struct task_lease {
++	u64 deadline_ns;
++	u64 request_id;
++};
++void task_lease_read(struct task_struct *task, u64 *deadline_ns, u64 *request_id);
++void task_lease_write(struct task_struct *task, u64 deadline_ns, u64 request_id);
++
+ #ifdef CONFIG_SCHED_PROXY_EXEC
+ DECLARE_STATIC_KEY_TRUE(__sched_proxy_exec);
+ static inline bool sched_proxy_exec(void)
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
@@ -389,13 +404,18 @@ diff --git a/net/core/skbuff.c b/net/core/skbuff.c
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -1374,6 +1374,10 @@
+@@ -1374,6 +1374,15 @@
  		if (!copied)
  			TCP_SKB_CB(skb)->tcp_flags &= ~TCPHDR_PSH;
  
-+		if (copy)
-+			skb_inherit_application_request(skb,
-+				lease.deadline_ns, lease.request_id);
++		if (copy) {
++			u64 lease_deadline_ns, lease_request_id;
++
++			task_lease_read(current, &lease_deadline_ns,
++					&lease_request_id);
++			skb_inherit_application_request(skb, lease_deadline_ns,
++							 lease_request_id);
++		}
 +
  		WRITE_ONCE(tp->write_seq, tp->write_seq + copy);
  		TCP_SKB_CB(skb)->end_seq += copy;

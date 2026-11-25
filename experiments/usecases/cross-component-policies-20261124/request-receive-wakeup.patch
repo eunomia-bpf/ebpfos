@@ -29,7 +29,7 @@ diff --git a/net/core/sock.c b/net/core/sock.c
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -2871,6 +2871,18 @@
+@@ -2871,6 +2871,17 @@
  
  		last_copied_dmabuf = !skb_frags_readable(skb);
  
@@ -39,11 +39,10 @@ diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
 +		 * that follows carries the same request identity. The skb is
 +		 * shared, so it is read here and never rewritten.
 +		 */
-+		if (skb->application_request_deadline_ns) {
-+			current->application_request_deadline_ns =
-+				skb->application_request_deadline_ns;
-+			current->application_request_id = skb->application_request_id;
-+		}
++		if (skb->application_request_deadline_ns)
++			task_lease_write(current,
++					 skb->application_request_deadline_ns,
++					 skb->application_request_id);
 +
  		WRITE_ONCE(*seq, *seq + used);
  		copied += used;
@@ -103,7 +102,7 @@ diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -4150,6 +4150,18 @@
+@@ -4150,6 +4150,19 @@
   * Return: %true if @p->state changes (an actual wakeup was done),
   *	   %false otherwise.
   */
@@ -113,16 +112,17 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 +static inline void task_inherit_request(struct task_struct *p, u64 deadline_ns,
 +					u64 request_id)
 +{
-+	if (deadline_ns && !p->application_request_deadline_ns) {
-+		p->application_request_deadline_ns = deadline_ns;
-+		p->application_request_id = request_id;
-+	}
++	u64 existing_deadline, existing_id;
++
++	task_lease_read(p, &existing_deadline, &existing_id);
++	if (deadline_ns && !existing_deadline)
++		task_lease_write(p, deadline_ns, request_id);
 +}
 +
  int try_to_wake_up(struct task_struct *p, unsigned int state, int wake_flags)
  {
  	guard(preempt)();
-@@ -4157,6 +4169,14 @@
+@@ -4157,6 +4169,18 @@
  
  	wake_flags |= WF_TTWU;
  
@@ -131,8 +131,12 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 +	 * across the sleep. A task that already carries a lease keeps it.
 +	 */
 +	if (current != p)
-+		task_inherit_request(p, current->application_request_deadline_ns,
-+				     current->application_request_id);
++	{
++		u64 deadline_ns, request_id;
++
++		task_lease_read(current, &deadline_ns, &request_id);
++		task_inherit_request(p, deadline_ns, request_id);
++	}
 +
  	if (p == current) {
  		/*
@@ -140,7 +144,7 @@ diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -9233,6 +9233,22 @@
+@@ -9233,6 +9233,24 @@
  static void __set_next_task_fair(struct rq *rq, struct task_struct *p, bool first);
  static void set_next_task_fair(struct rq *rq, struct task_struct *p, bool first);
  
@@ -152,12 +156,14 @@ diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 +static inline void task_handoff_request(struct task_struct *p,
 +					struct task_struct *prev)
 +{
-+	if (prev && prev != p && !p->application_request_deadline_ns &&
-+	    prev->application_request_deadline_ns) {
-+		p->application_request_deadline_ns =
-+			prev->application_request_deadline_ns;
-+		p->application_request_id = prev->application_request_id;
-+	}
++	u64 own_deadline, own_id, prev_deadline, prev_id;
++
++	if (!prev || prev == p)
++		return;
++	task_lease_read(p, &own_deadline, &own_id);
++	task_lease_read(prev, &prev_deadline, &prev_id);
++	if (!own_deadline && prev_deadline)
++		task_lease_write(p, prev_deadline, prev_id);
 +}
 +
  struct task_struct *

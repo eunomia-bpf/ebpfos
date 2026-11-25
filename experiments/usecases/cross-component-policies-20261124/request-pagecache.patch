@@ -16,7 +16,7 @@ diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
 diff --git a/mm/filemap.c b/mm/filemap.c
 --- a/mm/filemap.c
 +++ b/mm/filemap.c
-@@ -1166,6 +1166,19 @@
+@@ -1166,6 +1166,23 @@
  	 * with the load-acquire in folio_wait_bit_common().
  	 */
  	smp_store_release(&wait->flags, flags | WQ_FLAG_WOKEN);
@@ -28,15 +28,19 @@ diff --git a/mm/filemap.c b/mm/filemap.c
 +		struct task_struct *waiter = wait->private;
 +		u64 deadline = wait_page->request_deadline_ns;
 +
-+		if (deadline && waiter && !waiter->application_request_deadline_ns) {
-+			waiter->application_request_deadline_ns = deadline;
-+			waiter->application_request_id = wait_page->request_id;
++		if (deadline) {
++			u64 waiter_deadline, waiter_id;
++
++			task_lease_read(waiter, &waiter_deadline, &waiter_id);
++			if (!waiter_deadline)
++				task_lease_write(waiter, deadline,
++						 wait_page->request_id);
 +		}
 +	}
  	wake_up_state(wait->private, mode);
  
  	/*
-@@ -1250,6 +1263,12 @@
+@@ -1250,6 +1263,13 @@
  	struct wait_page_queue wait_page;
  	wait_queue_entry_t *wait = &wait_page.wait;
  	bool thrashing = false;
@@ -44,8 +48,9 @@ diff --git a/mm/filemap.c b/mm/filemap.c
 +	 * folio's wait queue entry, so the waker can pass it on. The wait
 +	 * protocol itself, the bit tests and the wake order are unchanged.
 +	 */
-+	const u64 request_deadline_ns = current->application_request_deadline_ns;
-+	const u64 request_id = current->application_request_id;
++	u64 request_deadline_ns, request_id;
++
++	task_lease_read(current, &request_deadline_ns, &request_id);
  	unsigned long pflags;
  	bool in_thrashing;
  
