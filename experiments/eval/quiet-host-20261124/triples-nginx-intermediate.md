@@ -61,6 +61,24 @@ and AoT report `7.1.8+`. No component is published in these arms
 (`program-counts.jsonl` lists no registered programs), so this compares the
 three kernels' own nginx cost, not a publication.
 
+## Against the published nginx row
+
+The paper's nginx row (`RealNginxCost` 1.142, `RealNginxTail` 0.877) comes from
+job 1950: ten Native/AoT pairs on a shared host whose per-arm load1 peaked
+6.69–10.09, no stock arm. This quiet cohort measures the same witness freshly
+with a stock arm beside it:
+
+| | 1950 (shared host) | these six cycles | these, cycle 0 excluded |
+|---|---|---|---|
+| Native/AoT throughput | 1.142 | 1.2469 | 1.2402 |
+| AoT/Native p99 | 0.877 | 1.0854 | 1.0759 |
+
+The throughput cost here is about 9 % larger and the sign of the p99 figure
+reverses. Both are medians of paired ratios; the difference between them is a
+candidate effect of a quieter host and of a stock arm in the cycle, and with
+six of ten cycles it is not yet settled. The published row stands until the
+full cohort is read.
+
 ## Limits
 
 - Intermediate: six of ten cycles and only the first of the four table
