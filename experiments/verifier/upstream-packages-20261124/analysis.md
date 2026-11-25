@@ -253,3 +253,16 @@ records both whole-package joins and the separately observed Native1386
 publication. Earlier running/pending statements above describe preparation;
 1331 and1386 are now completed. No additional identical replay or AOT
 publication is claimed. Image CC/LD/AR0/0/0, producer0, RQ2/RQ5.
+
+## AOT verified-first publication preparation, November25
+
+Following coordinator23:45,1556 previews and1558 writes the existing
+AOT census-derived tier map:99 verified requests and743 trusted requests
+for842 programs.375 ordinary refusals and368 still-open normal proofs
+remain separately recorded. No source/IR/object is rebuilt.1559 previews
+the original eleven30-second segments/ten policy updates,with matching
+AOT syscall map_create prerequisite,whole-version holder and callback
+witness; shell syntax returns0. New userspace meminfo observations do not
+change settings. The guest command is in ext4-aot-tiered-run.json and
+will be submitted after case3's timed40-arm cohort has a queue ID. No AOT
+verified-tier publication/execution result is claimed from this preparation.

@@ -1,0 +1,15 @@
+{
+  "source_files": "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2395/files.json",
+  "census": "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/ext4-aot/diagnostics.json",
+  "supplemental_censuses": [
+    "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/ext4-aot-retry20/diagnostics.json"
+  ],
+  "entries": 842,
+  "programs": 842,
+  "verified_requests": 99,
+  "trusted_requests": 743,
+  "files": "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/ext4-aot-tiered/files.json",
+  "compile": false,
+  "guest": false,
+  "scope": "plan requests only; kernel execution_tier must be observed after normal verification"
+}

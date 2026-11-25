@@ -1,0 +1,67 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--within-boot-switches",
+    "10",
+    "--segment-seconds",
+    "30",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4",
+    "--capture-loader",
+    "--capture-jit-program",
+    "ext4_alloc_inode",
+    "--capture-jit-program",
+    "ext4_destroy_inode",
+    "--capture-release-trace-offset",
+    "72",
+    "--retain-stored-addresses",
+    "--callback-witness",
+    "--run",
+    "20261125-will-ext4-aot-tiered-01",
+    "--image",
+    "aot",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/upstream-normal-verifier-20261124/ext4-aot-tiered",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+    "--retained-version",
+    "ext4/upstream-aot-2395-tiered",
+    "--load-verified-tiers",
+    "--record-update-memory"
+  ],
+  "requested_tiers": {
+    "verified": 99,
+    "trusted": 743
+  },
+  "normal_counts": {
+    "verified": 99,
+    "rejected": 375,
+    "incomplete": 353,
+    "infrastructure": 15,
+    "entries": 842
+  },
+  "metadata_prepare_job": 1558,
+  "preview_submission": {
+    "job": "1559",
+    "receipt": "/workspaces/store/queue/job-1559/trials/1795564799630356304/receipt.json"
+  },
+  "queue_order": "After case3 timed40; actual guest not yet submitted",
+  "image_CC": 0,
+  "image_LD": 0,
+  "image_AR": 0,
+  "component_frontends": 0,
+  "settings": "Unchanged2GiB/4vCPU/11x30s10policyupdates; common workloads/disks,held code,callback witness; userspace meminfo observations only",
+  "dry_run_returncode": 0,
+  "generated_shell_returncode": 0
+}
