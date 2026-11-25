@@ -102,8 +102,12 @@ publish 514 entries and then die on the first bound syscall of the pilot.
 `copy_table` (`kernel/kernel/ebpfos/ptview.c:261`) copies one page-table page
 per level, keeps the copy in `binding->tables`, and dedupes by page identity:
 `list_for_each_entry(table, &binding->tables, node) if (table->page == source)
-return source;`. `free_mapping` (line 246) frees every `table->page` with
-`free_page` and every table with `kfree`, but never `list_del`s the nodes.
+return source;` — which matches only after the parent entry already points at a
+copy, so each of the four levels gets one page per binding. `free_mapping`
+(line 246) frees every `table->page` with `free_page` and every table with
+`kfree`, but never `list_del`s the nodes; with `list_for_each_entry_safe` a
+single pass over that list is correct, so the asymmetry only bites if the list
+is walked a second time.
 
 Both free paths restore `mm->pgd` before freeing, so no installed pgd entry
 points at a freed copy; the sequence inside `ebpfos_ptview_bind` is
