@@ -292,3 +292,35 @@ i.e. a known `ext4_inode_info` field-offset limit in the verifier, not a runner
 path. Defect 3 is therefore retired as named: r4 loads trusted because the
 verified proof is rejected, and the record says so. What still needs the rerun
 is defects 1 and 2, fixed in 9279668fdb.
+
+## The original arm, measured (job 1670, USECASE 2026-11-25)
+
+The original arm ran to completion: `original runner rc=0`, `original measure
+rc=0`. With defect 1 fixed, `switch-observations` reports
+`missing_client_snapshots: []` and all three clients active in
+`clients-started`, `midrun` and `after-withdraw`.
+
+| Arm | nginx req/s | nginx p99 | redis.get | PG TPS | PG p99 |
+|---|---:|---:|---:|---:|---:|
+| original (upstream ext4) | 11541.43 | 1030.00 ms | 13564.66 | 1183.66 | 45.10 ms |
+
+Extent layout after the workload (`original-extents/summary.json`):
+
+| class | files > 64k | extents | max extents | bytes |
+|---|---:|---:|---:|---:|
+| relation | 56 | 106 | 41 | 270,434,216 |
+| wal | 15 | 19 | 2 | 251,658,240 |
+| all files | 989 | | | |
+
+These are the baseline the policy arm (job 1675) is compared against. The
+policy arm's earlier attempt (1670, same job) failed on runner defects 4 and 5,
+not on anything ext4 did; see the section above.
+
+### Which runner defects each arm exercised
+
+- **1** (missing client snapshots) and **2** (witness recorded no hit): both
+  arms, fixed in `9279668fdb`.
+- **4** (`midrun` taken before the release) and **5** (hold run twice): the
+  package arm only. The original arm publishes no package, so `image-link` is
+  never involved, the hold is never inserted, and neither defect can reach it.
+  That is why the original arm's single run is valid and was not repeated.
