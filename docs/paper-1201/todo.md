@@ -24,7 +24,7 @@ USECASE 11-24 will（RQ7/RQ5/RQ2，23:15）：case2 stat配对1527完整结束�
 按这个顺序做，每项写明回答哪个 RQ（docs/evaluation.md 的"研究问题"和"实验计划"两节）。冻结的部分照旧：镜像、内核、Native 不重编；census、live、benchmark 的设置不动；摘要、引言的主张和 case study 列表不动；design.md、formal/design.md 和已发布的六个数不动。
 
 必做（审稿人会据此拒稿）：
-- A1. 第 1 项的退役缺口：2472 的修复回归。Native 上同一次启动内反复切换，制造 2472 的条件至少 100 次，跳进已释放代码的次数为 0，并报告保留的内存；AOT 再跑一遍。RQ2、RQ4。
+- A1. 第 1 项的退役缺口：2472 的修复回归。Native 上同一次启动内反复切换，制造 2472 的条件至少 100 次，跳进已释放代码的次数为 0，并报告保留的内存；AOT 再跑一遍。RQ2、RQ4。 VERIFY11-25 10:05三次高频boot（2356/2357/2358）均Failed/rc1，原因已逐层定位：host侧在summarize_switch_workload的publication_status≠0处raise（现1584行）；guest两臂rc1、loader只到loading object-1/0、verified0/trusted0/pipeline_bugs2，transaction publication_attempted=false、linked_entries0、load_error=-2(ENOENT)，程序为filemap_splice_read与splice_folio_into_pipe。日志里'no legacy compiler stack size'是设计内的提示（image_link.c:279回落到kernel_frames），不是故障；真正失败是内核加载期-ENOENT（frozen树的该路径主要是BTF id查不到，如verifier.c:1734），但verbose verifier文本未进stderr，具体站点尚未确定。结论：A1被这两个具体程序的加载失败确定性阻塞（三次一致），100次切换尚未测；下一步是一次保留verbose日志的重跑以点名确切-ENOENT站点。写入experiments/usecases/component-composition/high-frequency-20261123/a1-blocked-load.md（7e18df4813）。
 - A2. 第 24 项：整组件替换的 verified 层。RQ2、RQ5。
 - A3. 第 22 项：原版 Linux 基线（上游已编好的同版本内核二进制，不重编）。RQ6。
 - A4. 第 26 项：在安静的主机上重测性能。真实应用表（nginx、PostgreSQL、Redis、编译）和 ext4 Native 的同一次启动内比较，放到 will 上跑（负载约 0.1），每组记录主机负载和运行队列等待；共享主机上的旧结果保留，单列。RQ6、RQ2。
