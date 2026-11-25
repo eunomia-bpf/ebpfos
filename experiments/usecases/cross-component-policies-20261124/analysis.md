@@ -1269,3 +1269,33 @@ Both conditions the source promises are in the machine code: the waker and
 wakee must differ, and the wakee must hold no deadline. So the copy never
 overwrites an existing lease, and a task that has just been forked (whose
 lease `copy_process` zeroed) takes the waker's.
+
+### A requested function that never emitted — and why the path survives anyway
+
+`blk_kick_flush` was requested and is listed as
+`requested_not_emitted`: it has no standalone body in the bitcode (fully
+inlined), which is the same shape as `sk_init_common` in the socket layer.
+
+That looked like a lost policy path, because the flush-inherit line lives in
+it:
+
+```c
+blk_rq_init(q, flush_rq);
+list_for_each_entry(rq, pending, queuelist)
+        blk_rq_inherit_request_deadline(flush_rq, rq->request_deadline_ns,
+                                         rq->request_id);
+```
+
+But its only caller is `blk_flush_complete_seq`, which **is** packaged, and the
+inlined body is in that object:
+
+```asm
+135: r3 = *(u64 *)(r8 + 0xf0)   ; pending request's deadline
+139: *(u64 *)(r8 + 0xf8) = r3   ; flush_rq's id
+140: *(u64 *)(r8 + 0xf0) = r2   ; flush_rq's deadline
+```
+
+So the flush request inherits the earliest pending request's lease, in the
+packaged code, even though `blk_kick_flush` has no entry of its own. A
+`requested_not_emitted` row is therefore worth checking per case rather than
+read as a missing behaviour — here it is inlining, not absence.
