@@ -1,0 +1,87 @@
+{
+  "job": 1612,
+  "trial": "1795570127390847362",
+  "run": "20261125-will-agent-atime-complete-comparison",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison",
+  "arm_returncodes": {
+    "image": "0",
+    "upstream": "0"
+  },
+  "original_task_seconds": 30.273491911,
+  "candidate_task_seconds": 33.248941937,
+  "task_delta_seconds": 2.975450025999997,
+  "task_delta_percent": 9.82856564663046,
+  "candidate_publication": {
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "pipeline_bugs": 0,
+    "execution_tiers": {
+      "trusted": 0,
+      "verified": 1
+    }
+  },
+  "original_publication": "none (image arm; no package)",
+  "integrity": {
+    "original": {
+      "build_rc": 0,
+      "elf_rc": 0,
+      "pg_amcheck_rc": 0,
+      "byte_rcs": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "candidate": {
+      "build_rc": 0,
+      "elf_rc": 0,
+      "pg_amcheck_rc": 0,
+      "byte_rcs": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "services": {
+    "original": {
+      "nginx.requests": 13898.15,
+      "nginx.p99": 26.34,
+      "redis.set": 15949.98,
+      "redis.set.p99": 16.359,
+      "redis.get": 31196.38,
+      "redis.get.p99": 3.007,
+      "postgres.transactions": 668.815516,
+      "postgres.p99": 103.517
+    },
+    "candidate": {
+      "nginx.requests": 11897.24,
+      "nginx.p99": 800.65,
+      "redis.set": 15466.23,
+      "redis.set.p99": 18.447,
+      "redis.get": 32733.22,
+      "redis.get.p99": 2.823,
+      "postgres.transactions": 610.946457,
+      "postgres.p99": 103.415
+    }
+  },
+  "host": {
+    "original": {
+      "load1_max": 7.1,
+      "vcpu_wait_ms": 176.33258
+    },
+    "candidate": {
+      "load1_max": 6.65,
+      "vcpu_wait_ms": 106.80714
+    }
+  },
+  "decision": "withdrawn_no_observed_task_gain",
+  "first_kept_gain_seconds": null,
+  "limits": "One alternating pair, sequential arms, host load1 max 7.10/6.65 and vCPU wait 176.33/106.81 ms; task-time and service-tail differences are not a causal gain. Candidate ran verified 1/trusted 0 with publication and restoration errors 0 and all four byte phases plus pg_amcheck 0. Item 19 site verdict stays OPEN47 report-only; execution witness 1603 observed 216 finite entry hits in compilation processes.",
+  "witness_job": 1603,
+  "witness_hits": 216
+}
