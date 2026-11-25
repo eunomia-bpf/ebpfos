@@ -323,3 +323,24 @@ run the same candidate object, so they can only reproduce the same TCP WARN and
 the same 600 s stall; the lane was released rather than held for four
 confirmation runs of a defect already captured in the console log. Nothing is
 reported from the unrun pairs, and pair 0 is reported exactly as measured.
+
+### The WARN is stock code inside the compiled function
+
+`net/ipv4/tcp.c` is unmodified in this tree (`git status` clean for it), and both
+`WARN(before(*seq, TCP_SKB_CB(skb)->seq), "TCP recvmsg seq # bug ...")` and the
+`"TCP recvmsg seq # bug 2"` sit inside `tcp_recvmsg_locked` itself - lines 2656
+and 2731/2746 of that file. So the assertion is not an outside observer
+disagreeing with the kernel; it is the function's own invariant, checked by the
+function's own code, failing because the compiled version of that same function
+advanced the copied sequence wrongly. A body that computes the right answer
+passes it; this one does not.
+
+The honest limit of the claim: the WARN names the corrupt *state* (copied_seq
+behind the queue head) and the program that produced it, not the instruction
+that got it wrong. I have not disassembled the 175-instruction body to name the
+one bad update, and the five boots disagree on the size of the lag (270, 27, ...
+bytes), which fits a miscomputed offset or a missed update rather than a fixed
+constant. What is established is deterministic and sufficient to withdraw the
+version: five boots of this candidate, five WARNs from its own receive path,
+zero clean ends, and the same function in the same five arms producing correct
+receives wherever the package is not published.
