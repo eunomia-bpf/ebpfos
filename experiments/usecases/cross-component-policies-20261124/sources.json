@@ -63,6 +63,19 @@
       ],
       "net/ipv4/tcp.c": [
         "tcp_sendmsg_locked"
+      ],
+      "fs/fs-writeback.c": [
+        "cgroup_writeback_by_id",
+        "bdi_split_work_to_wbs",
+        "writeback_inodes_wb",
+        "wb_check_background_flush",
+        "wb_check_old_data_flush",
+        "wb_check_start_all",
+        "__writeback_inodes_sb_nr",
+        "sync_inodes_sb",
+        "wb_do_writeback",
+        "wb_workfn",
+        "finish_writeback_work"
       ]
     }
   },

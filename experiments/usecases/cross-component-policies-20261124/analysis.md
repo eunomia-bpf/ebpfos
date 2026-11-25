@@ -375,3 +375,31 @@ loop before starting a fresh frontend. Its empty worker log and the old
 The reserve and worker policy are unchanged; no atime guest is started
 while this memory condition remains. The lane stops until the actual retry
 can run, rather than changing settings or polling the wait.
+
+The next uncompiled source step carries explicit writeback-work urgency
+across its existing worker handoff. Private wb_writeback_work gains deadline/id
+values and one common setter. Explicit sync/superblock/cgroup work captures
+the caller's already explicit task lease; periodic/background/start-all
+constructors set zero. Direct writeback_inodes_wb captures its invoking
+context. Heap and fallback-stack work clones explicitly copy the values
+after native struct assignment, which cannot be assumed to copy side fields.
+All observed constructors/clones remain in the same original TU.
+
+For each existing dequeued work item, wb_do_writeback saves the flusher's
+previous values, supplies the work's deadline/id around the original
+wb_writeback call, and restores the previous values before finish. The
+completion helper clears the logical marker before the original optional
+free/completion decrement. Queue order, wb locks, refcounts, completions,
+callbacks, page counts and flush conditions remain. No new registry or
+callback and no fabricated worker identity is introduced. Existing submit_bio
+source can then consume the work-origin value rather than the flusher's PID.
+
+This is urgency of a requested writeback batch, not proof that every written
+folio belongs to that request. Folio/cache ownership, no-data-integrity
+wakeup-only branches, direct inode paths, root coverage, explicit lease
+set/clear and physical task/work side-storage population still need closure.
+Task scalar save/restore also does not adopt a version configuration or
+prove an existing worker executes this component scope. Source only, no
+publication. This tracked input is prepared without changing1554's already
+projected network inputs; do not run another projection in its shared output
+while that job remains pending.

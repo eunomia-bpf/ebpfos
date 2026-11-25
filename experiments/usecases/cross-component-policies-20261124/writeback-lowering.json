@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2",
+    "--unit",
+    "fs/fs-writeback.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124"
+  ],
+  "status": "prepared; do not project while1554 owns shared outputs",
+  "limits": "Source-only work urgency bridge; no caller lease setter, physical side lifetime, per-folio origin or version-scope adoption proof; no runtime publication"
+}

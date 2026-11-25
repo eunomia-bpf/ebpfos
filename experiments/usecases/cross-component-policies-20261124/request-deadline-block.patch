@@ -381,3 +381,125 @@ diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
  		WRITE_ONCE(tp->write_seq, tp->write_seq + copy);
  		TCP_SKB_CB(skb)->end_seq += copy;
  		tcp_skb_pcount_set(skb, 0);
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -49,7 +49,16 @@
+ 
+ 	struct list_head list;		/* pending work list */
+ 	struct wb_completion *done;	/* set if the caller waits */
++	u64 application_request_deadline_ns;
++	u64 application_request_id;
+ };
++
++static inline void wb_work_set_request(struct wb_writeback_work *work,
++		u64 deadline_ns, u64 request_id)
++{
++	work->application_request_deadline_ns = deadline_ns;
++	work->application_request_id = request_id;
++}
+ 
+ /*
+  * If an inode is constantly having its pages dirtied, but then the
+@@ -166,6 +175,7 @@
+ {
+ 	struct wb_completion *done = work->done;
+ 
++	wb_work_set_request(work, 0, 0);
+ 	if (work->auto_free)
+ 		kfree(work);
+ 	if (done) {
+@@ -1099,6 +1109,8 @@
+ 		work = kmalloc_obj(*work, GFP_ATOMIC);
+ 		if (work) {
+ 			*work = *base_work;
++			wb_work_set_request(work, base_work->application_request_deadline_ns,
++					base_work->application_request_id);
+ 			work->nr_pages = nr_pages;
+ 			work->auto_free = 1;
+ 			wb_queue_work(wb, work);
+@@ -1118,6 +1130,8 @@
+ 		/* alloc failed, execute synchronously using on-stack fallback */
+ 		work = &fallback_work;
+ 		*work = *base_work;
++		wb_work_set_request(work, base_work->application_request_deadline_ns,
++				base_work->application_request_id);
+ 		work->nr_pages = nr_pages;
+ 		work->auto_free = 0;
+ 		work->done = &fallback_work_done;
+@@ -1196,6 +1210,8 @@
+ 	/* issue the writeback work */
+ 	work = kzalloc_obj(*work, GFP_NOWAIT);
+ 	if (work) {
++		wb_work_set_request(work, current->application_request_deadline_ns,
++				current->application_request_id);
+ 		work->nr_pages = dirty;
+ 		work->sync_mode = WB_SYNC_NONE;
+ 		work->range_cyclic = 1;
+@@ -2175,6 +2191,8 @@
+ 		.range_cyclic	= 1,
+ 		.reason		= reason,
+ 	};
++	wb_work_set_request(&work, current->application_request_deadline_ns,
++			current->application_request_id);
+ 	struct blk_plug plug;
+ 
+ 	blk_start_plug(&plug);
+@@ -2331,6 +2349,7 @@
+ 			.range_cyclic	= 1,
+ 			.reason		= WB_REASON_BACKGROUND,
+ 		};
++		wb_work_set_request(&work, 0, 0);
+ 
+ 		return wb_writeback(wb, &work);
+ 	}
+@@ -2365,6 +2384,7 @@
+ 			.range_cyclic	= 1,
+ 			.reason		= WB_REASON_PERIODIC,
+ 		};
++		wb_work_set_request(&work, 0, 0);
+ 
+ 		return wb_writeback(wb, &work);
+ 	}
+@@ -2387,6 +2407,7 @@
+ 			.range_cyclic	= 1,
+ 			.reason		= wb->start_all_reason,
+ 		};
++		wb_work_set_request(&work, 0, 0);
+ 
+ 		nr_pages = wb_writeback(wb, &work);
+ 	}
+@@ -2406,8 +2427,15 @@
+ 
+ 	set_bit(WB_writeback_running, &wb->state);
+ 	while ((work = get_next_work_item(wb)) != NULL) {
++		u64 saved_deadline = current->application_request_deadline_ns;
++		u64 saved_id = current->application_request_id;
++
++		current->application_request_deadline_ns = work->application_request_deadline_ns;
++		current->application_request_id = work->application_request_id;
+ 		trace_writeback_exec(wb, work);
+ 		wrote += wb_writeback(wb, work);
++		current->application_request_deadline_ns = saved_deadline;
++		current->application_request_id = saved_id;
+ 		finish_writeback_work(work);
+ 	}
+ 
+@@ -2860,6 +2888,8 @@
+ 		.nr_pages		= nr,
+ 		.reason			= reason,
+ 	};
++	wb_work_set_request(&work, current->application_request_deadline_ns,
++			current->application_request_id);
+ 
+ 	if (!bdi_has_dirty_io(bdi) || bdi == &noop_backing_dev_info)
+ 		return;
+@@ -2939,6 +2969,8 @@
+ 		.reason		= WB_REASON_SYNC,
+ 		.for_sync	= 1,
+ 	};
++	wb_work_set_request(&work, current->application_request_deadline_ns,
++			current->application_request_id);
+ 
+ 	/*
+ 	 * Can't skip on !bdi_has_dirty() because we should wait for !dirty
