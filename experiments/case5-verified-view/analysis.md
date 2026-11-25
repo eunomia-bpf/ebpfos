@@ -249,3 +249,19 @@ Two limits of this comparison, stated rather than smoothed:
 - These arms predate the 13-program build (1626); the five programs added today
   (`mremap_test`, `map_fixed_noreplace`, `mdwe_test`, `pagemap_ioctl`,
   `mkdirty`) run in the 4,096 MiB arms queued as 1658/1659.
+
+### Service numbers from the existing arms are unmatched-memory, so not a comparison
+
+The only completed outside arms run at 2,048 MiB, the only completed inside arm
+at 4,096 MiB, so the service figures below are two absolute observations and
+**not** a container-overhead or trusted-service comparison:
+
+| Arm | guest | nginx req/s | nginx p99 | peer req/s | peer p99 | PG TPS | PG p99 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| inside view (`aot-view-02`) | 4096 | 5932.42 | 54.11 ms | 7164.05 | 50.89 ms | 507.28 | 132.28 ms |
+| outside control (`native-out-r2`) | 2048 | 8778.70 | 12.53 ms | 9525.65 | 12.00 ms | 657.03 | 92.24 ms |
+
+The inside arm also ran the mm test programs and the overlay/copy-up/mmap work
+inside the same window, which the control did not. A matched 4,096 MiB outside
+arm (1659) and a matched inside arm with all 13 programs (1658) are queued; the
+deciding numbers come from those, not from this table.
