@@ -1475,3 +1475,36 @@ Conclusion: 1654's numbers cannot be used, and the 11 verified entries were
 never measured under load. The re-run has to fix the build controller hang
 first; measuring pair deltas from these four arms would compare two healthy
 controls against two dead candidates.
+
+### The bug is the lease, not the package
+
+Two cohorts differ in one flag. Both publish the same kind of table package, both
+use `--switch-application build`, both run the 2,048 MiB guest, both put the
+build under `image-link --cgroup`:
+
+| cohort | package | `--build-lease-ms` | candidate arm writes `build-controller.rc`? |
+|---|---|---|---|
+| 1647 (`20261125-will-agent-freetopcs-five`) | yes | **absent** | **yes** |
+| 1654 (`20261125-will-w2-lease-five-pairs`) | yes | **300000** | **no** |
+
+So the published W2 package alone does not hang the build: 1647's candidate
+published a package and its build controller finished. What differs is that
+1654 asks for a lease, which makes `compile-workload.py` call
+`prctl(82, deadline, id, 0, 0)` on itself and `fork_leaser`'s `preexec_fn` call
+it again in every forked child. In 1654 the build controller then never writes
+`/output/build-controller.stdout` content, `/output/build-controller.rc` or
+`/output/build.done`, and `case4-hold.sh` waits on exactly those until the
+600 s console timeout.
+
+That is consistent with the setter being trusted (native body, so it should work)
+but the **epoch carrier it writes not being installed**: `task_struct` needs the
+epoch strategy and the adapter's own README says its `dup_task_struct`/`free_task`
+hooks are "written but nothing calls them". A child created by `fork` inside the
+build gets a fresh task struct; if the setter's fields are not carried there, the
+prctl path is the first place the mismatch shows.
+
+Named bug for the re-run: **the lease path hangs the build controller on a
+published task_struct-epoch package.** Fix that (or run the lease cohort without
+`--build-lease-ms` and state that it measures publication, not lease) before
+spending ten more boots. Reporting pair deltas from 1654 as submitted would
+compare two healthy controls against two dead candidates.
