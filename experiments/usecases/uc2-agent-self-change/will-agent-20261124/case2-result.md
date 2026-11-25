@@ -75,8 +75,12 @@ service and integrity cohort, and partially for the third: a version written fro
   600 s), so its local 8.636 -> 10.792 s task times are retained as
   observations, not as a comparison.
 - The task-time figures are alternating sequential pairs on a shared host, not
-  an isolated-host measurement, and the candidate always served the same build
-  and services workload as the original.
+  an isolated-host measurement. That the candidate always served the same
+  workload as its control is not an assertion: every arm in the atime
+  five-pair cohort produced the **same library, byte for byte** —
+  1,975,704 bytes, build rc 0, ELF rc 0, in all ten arms
+  (`20261125-will-agent-atime-five-pairs/pair-*/build-metrics.json`). The arms
+  differ in which version served the build, not in what the build made.
 
 ## The workload the item names, and what the guest can actually build
 
