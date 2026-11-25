@@ -474,5 +474,5 @@ the resolved projection, 8 jobs):
 | `fs/overlayfs/namei.c` | 0 | | |
 | `fs/overlayfs/readdir.c` | 0 | | |
 
-Every unit produced its objects, so the 24 passing units give 1403 candidate
+Every unit produced its objects, so the 24 passing units give 1405 candidate
 objects in all.
