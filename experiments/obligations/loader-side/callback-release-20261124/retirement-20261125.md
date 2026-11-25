@@ -96,7 +96,29 @@ receipt records the actual `execution_tier`. The only difference from the
 runtime package's plan is column 4: 842 `auto` become 743 `trusted` and 99
 `verified`, every verified label on a row the census marked verified
 (object/program/function bytes identical in all 842 rows). Run
-`20261125-will-ext4-aot-tiered-01`, job 1720. The census labels requests
-only; the observed split comes from that receipt.
+`20261125-will-ext4-aot-tiered-01`, job 1720.
 
-No claim is made here before the guest output exists.
+The boot passes: controller 0, 11 of 11 segments, loader/build-loop/pgbench/
+pg_amcheck all 0, publication and restoration errors 0/0. The receipt records
+what the kernel decided, per requested tier:
+
+| quantity | value |
+|---|---|
+| entries linked / restored | 800 / 800 |
+| programs loaded, verified / trusted | 99 / 743 |
+| requested verified / trusted | 99 / 743 |
+| function members, verified / trusted / native | 46 / 2254 / 0 |
+| program loads, verified / trusted | 12,161 / 108,552 |
+| load errors / refused / pipeline bugs | 0 / 0 / 0 |
+
+So 99 requested verified programs were all admitted by the stock verifier and
+loaded in the verified tier, 46 of them are distinct function members (the
+rest are their aliases and private copies), and 1,417 functions carry more
+than one copy. None were refused.
+
+Segment means in this boot exceed the no-replacement spread's lower half
+(HTTP 559 against the control's 354–707) and its adjacent-pair ratios
+`upstream/image` sit near 1 (HTTP throughput 0.97, Redis 1.06, PG 1.05,
+n = 10 each), i.e. the verified-first graph replaced the ext4 functions for
+the whole window without a measurable throughput or p99 change beyond the
+between-boot variation above. That is a within-boot statement only.
