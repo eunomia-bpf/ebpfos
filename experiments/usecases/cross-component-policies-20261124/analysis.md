@@ -721,3 +721,46 @@ tag pages, which carry no request lease. So the boundary inventory has no
 unexplained gap; what remains for W2 is installed storage and a run, not
 another source site.
 
+
+## A defect found by reading the W2 package's own stores
+
+The W2 package (8 entries over 6 units, built 05:20Z) was read back
+instruction by instruction before it was ever run. Two problems, both real:
+
+**1. Nothing in the package writes a lease.** The carriers read and copy the
+values, but the explicit setter (`__x64_sys_prctl`, from
+`request-lease-setter.patch`) was not among the packaged units, so no program
+would ever establish a lease. Every carrier would have carried zeros and the
+arm would have measured a no-op. The package now includes that unit: 9 entries
+over 7 units, and `__x64_sys_prctl` is one of them.
+
+**2. The task-side field does not land where the source thinks it does.** The
+candidate's `try_to_wake_up` stores to `*(u64 *)(r9 + 0x978)` — offset 2424.
+In the frozen image, `task_struct`'s last member ends at 2545 and there are 15
+bytes of tail padding, but 2424 is inside
+`struct thread_struct thread` (2376, 152 bytes), at `thread.gsbase`
+(2376 + 48). Writing there would corrupt the target task's saved `gsbase` — a
+field the kernel restores on a context switch. The BPF bodies are otherwise
+identical to the original compiled object: the old fields resolve to native
+offsets (`__state` at 0x18 = 24, as in the image), so only the added field is
+misplaced, because the header patch put it after `ptrace` and shifted
+everything from that point on.
+
+Consequences, and the decision taken:
+
+- A single 8-byte field placed in the tail padding would have fixed the
+  offsets, but the task side needs **two** 8-byte values (deadline and
+  identity) and the padding holds one.
+- So the task lease becomes a task-owned object: `task_struct` carries one
+  `struct task_lease *task_lease` in that padding, and the adapter's
+  `task_lease_read()`/`task_lease_write()` are the only accessors. Nothing
+  else in `task_struct` moves, no epoch is needed for the task type, and the
+  payload's lifetime is the task's own (created at fork, freed at final
+  release).
+- The skb, bio, request and wait-entry fields stay inline in their own types,
+  which do not shift `task_struct`.
+
+The lowered units must be rebuilt against this placement before the W2 arm is
+run: the current package's 8 carriers still use the shifted layout. That
+rebuild is the next step, and the run queued behind 1646 must read the rebuilt
+package, not this one.
