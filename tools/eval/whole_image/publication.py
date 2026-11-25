@@ -164,8 +164,39 @@ def integrate_remote(root, revision='origin/main'):
                                 '-p', commit, data=b'COMPILER: staged merge result\n').decode().strip()
             working_commit = _git(root, 'commit-tree', working, '-p', staged_commit,
                                   data=b'COMPILER: unstaged merge input\n').decode().strip()
-            working_tree = _git(root, 'merge-tree', '--write-tree', staged_merge,
-                                working_commit).decode().splitlines()[0]
+            merged = subprocess.run(['git', 'merge-tree', '--write-tree',
+                                     '--no-messages', '-z', staged_merge, working_commit],
+                                    cwd=root, capture_output=True)
+            fields = merged.stdout.split(b'\0')
+            working_tree = fields[0].decode()
+            if merged.returncode:
+                # Identical concurrent additions can differ only in their
+                # executable bit. Keep the incoming index mode and the local
+                # working mode as separate layers, just like other drafts.
+                conflicts = {}
+                for field in fields[1:]:
+                    if not field:
+                        continue
+                    metadata, separator, path = field.partition(b'\t')
+                    parts = metadata.split()
+                    if not separator or len(parts) != 3:
+                        conflicts = {}
+                        break
+                    mode, blob, stage = parts
+                    conflicts.setdefault(path, {})[stage] = (mode, blob)
+                if merged.returncode != 1 or not conflicts or any(
+                        b'2' not in stages or b'3' not in stages or
+                        stages[b'2'][1] != stages[b'3'][1] or
+                        {stages[b'2'][0], stages[b'3'][0]} != {b'100644', b'100755'}
+                        for stages in conflicts.values()):
+                    raise RuntimeError((merged.stdout + merged.stderr).decode(errors='replace'))
+                _git(root, 'read-tree', working_tree, index=temporary)
+                for path, stages in conflicts.items():
+                    mode, blob = stages[b'3']
+                    _git(root, 'update-index', '--add', '--cacheinfo', mode.decode(),
+                         blob.decode(), os.fsdecode(path), index=temporary)
+                working_tree = _git(root, 'write-tree', index=temporary).decode().strip()
+                _git(root, 'read-tree', working, index=temporary)
             # Both merges must succeed before any working file changes.
             _git(root, 'read-tree', '--no-recurse-submodules', '-m', '-u',
                  working, working_tree, index=temporary)

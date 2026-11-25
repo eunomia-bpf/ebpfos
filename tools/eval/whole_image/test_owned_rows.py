@@ -62,24 +62,30 @@ class OwnedRowTests(unittest.TestCase):
    # file. Adopt identical bytes without rewriting them; preserve a distinct
    # local draft and both tracked draft layers on Git's add/add refusal.
    unrelated=root/'still-untracked';unrelated.write_text('unrelated draft\n')
-   for name,local,incoming in [('concurrent-input',b'incoming source\n',b'incoming source\n'),
-                               ('draft-input',b'local unfinished\n',b'remote source\n')]:
-    candidate=root/name;candidate.write_bytes(local);before=candidate.stat()
+   for name,local,incoming,local_mode,incoming_mode in [
+       ('concurrent-input',b'incoming source\n',b'incoming source\n',0o644,0o644),
+       ('mode-input',b'same source\n',b'same source\n',0o644,0o755),
+       ('executable-input',b'same executable\n',b'same executable\n',0o755,0o644),
+       ('draft-input',b'local unfinished\n',b'remote source\n',0o644,0o644)]:
+    candidate=root/name;candidate.write_bytes(local);candidate.chmod(local_mode);before=candidate.stat()
     parent=git(root,'rev-parse','HEAD');index=(root/'.git/index').read_bytes()
     entries=git(root,'ls-tree','HEAD').splitlines()
     blob=git(root,'hash-object','-w','--stdin',data=incoming)
-    entries.append(b'100644 blob '+blob+b'\t'+name.encode())
+    entries.append(f'{0o100000 | incoming_mode:o} blob '.encode()+blob+b'\t'+name.encode())
     tree=git(root,'mktree',data=b'\n'.join(entries)+b'\n')
     remote=git(root,'commit-tree',tree.decode(),'-p',parent.decode(),'-m','incoming addition')
     if local==incoming:
      integrate_remote(root,remote.decode())
      self.assertEqual(git(root,'rev-parse','HEAD'),remote)
      self.assertEqual(git(root,'show',':'+name),incoming.strip())
+     self.assertTrue(git(root,'ls-files','-s','--',name).startswith(
+         f'{0o100000 | incoming_mode:o} '.encode()))
     else:
      with self.assertRaises(RuntimeError):integrate_remote(root,remote.decode())
      self.assertEqual(git(root,'rev-parse','HEAD'),parent)
      self.assertEqual((root/'.git/index').read_bytes(),index)
     self.assertEqual(candidate.read_bytes(),local)
+    self.assertEqual(candidate.stat().st_mode & 0o777,local_mode)
     self.assertEqual((candidate.stat().st_ino,candidate.stat().st_mtime_ns),
                      (before.st_ino,before.st_mtime_ns))
     self.assertEqual(git(root,'show',':foreign'),b'staged')
