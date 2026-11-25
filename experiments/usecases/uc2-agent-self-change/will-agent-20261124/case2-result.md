@@ -463,3 +463,35 @@ So the two facts separate cleanly and are not the same defect:
 - **The stall survives its removal**, so the stall is not caused by that
   function. It is the second defect, and it is what a published arm has to
   survive before this candidate is releasable.
+
+## Why the W2 arms stall and the update-stream arms do not: the switched cgroup
+
+Both run the same runner with the same `case4-hold.sh` (byte-identical:
+`published` snapshot, wait for `build-controller.rc`, wait for each
+`$app.client-rc`, `before-withdraw`), the same build controller and the same
+`--scope-from-start`. The one argument that differs is the cgroup the loader is
+placed in, and it is the gating one:
+
+| arm | `--cgroup` in `launch.sh` | outcome |
+|---|---|---|
+| `run-w2-norecvmsg-five.sh`, `run-w2-five-pairs.sh` | `/sys/fs/cgroup/case4-build` | 4/4 guests stall after publication |
+| update-stream `run-live-apply.sh` (stage-08 etc.) | `/sys/fs/cgroup/case4-database` | finishes |
+| (same scripts, `--switch-application database`) | `case4-database` | finishes |
+
+The build controller (`application_cases.py:1413-1430`) creates
+`/sys/fs/cgroup/case4-{app}`, enters it, waits for `/output/clients-go`, and
+only then runs `/compile-workload.py`, writing `build-controller.rc` when done.
+With `--scope-from-start` the release of `clients-go` is moved into the
+publication's own child (`application_cases.py:1481`), and the hold waits for
+`build-controller.rc` before it reaches the client waits. So when the loader is
+placed in `case4-build`, the process that must release `clients-go` runs in the
+same cgroup as the controller that waits for it - and the two wait on each
+other. Placing the loader in `case4-database` breaks the cycle: the controller
+still waits for `clients-go`, but the loader is released by a process outside
+its cgroup.
+
+That explains the whole shape of the result: publication is logged and its
+pause measured (it did run), then the guest never reaches `before-withdraw` or
+`CASE_REALTIME_END` because the controller's `build-controller.rc` never
+appears. It also explains why the same five scripts succeed with
+`--switch-application database` on byte-identical `case4-hold.sh` bodies.
