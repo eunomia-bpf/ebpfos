@@ -55,5 +55,22 @@
     "published": false,
     "codegen_identical_to_original": true,
     "decision": "compiled; codegen-identical, so not sent to item19 or to a cohort"
+  },
+  {
+    "id": "handle-mm-fault-single-vmflags",
+    "target": "handle_mm_fault",
+    "source": "mm/memory.c",
+    "recipe": "mm/.memory.o.cmd",
+    "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/handle_mm_fault.c",
+    "producer_job": 1642,
+    "site_job": null,
+    "normal_verdict": null,
+    "site_verdict": null,
+    "published": false,
+    "splice_check": "0 errors as a real mm/memory.c",
+    "decision": "compiled (2137 vs 2135 instructions); item19 next",
+    "codegen_identical_to_original": false,
+    "site_config": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/sites-next3-config.json",
+    "site_prepare_only": "8 requests prepared, guest not run (quiet.lock)"
   }
 ]

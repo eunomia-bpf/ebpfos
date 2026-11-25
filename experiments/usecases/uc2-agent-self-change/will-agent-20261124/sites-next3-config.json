@@ -1,0 +1,77 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "slab_free-original",
+      "baseline": "slab_free-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "slab_free"
+      ]
+    },
+    {
+      "id": "slab_free-candidate",
+      "baseline": "slab_free-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-next3-slab_free-20261125/package/files.json",
+      "functions": [
+        "slab_free"
+      ]
+    },
+    {
+      "id": "free_to_pcs-original",
+      "baseline": "free_to_pcs-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "free_to_pcs"
+      ]
+    },
+    {
+      "id": "free_to_pcs-candidate",
+      "baseline": "free_to_pcs-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-next3-free_to_pcs-20261125/package/files.json",
+      "functions": [
+        "free_to_pcs"
+      ]
+    },
+    {
+      "id": "alloc_from_pcs-original",
+      "baseline": "alloc_from_pcs-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "alloc_from_pcs"
+      ]
+    },
+    {
+      "id": "alloc_from_pcs-candidate",
+      "baseline": "alloc_from_pcs-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-next3-alloc_from_pcs-20261125/package/files.json",
+      "functions": [
+        "alloc_from_pcs"
+      ]
+    },
+    {
+      "id": "handle_mm_fault-original",
+      "baseline": "handle_mm_fault-original",
+      "family": "build-agent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "handle_mm_fault"
+      ]
+    },
+    {
+      "id": "handle_mm_fault-candidate",
+      "baseline": "handle_mm_fault-original",
+      "family": "build-agent",
+      "files": "{tree}/raw/agent-next3-handle_mm_fault-20261125/package/files.json",
+      "functions": [
+        "handle_mm_fault"
+      ]
+    }
+  ]
+}

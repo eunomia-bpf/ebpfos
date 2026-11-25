@@ -916,3 +916,19 @@ would have produced noise attributed to a version.
 The two whose code differs (`free_to_pcs` 74 -> 74 with `==` becoming `>=`,
 and `slab_free` 289 -> 302) are the real candidates. `slab_free` is refused by
 the ordinary verifier in both arms; `free_to_pcs` is the one queued to run.
+
+## A fifth candidate that reaches the JIT: handle_mm_fault
+
+`handle-mm-fault-single-vmflags` reads `vma->vm_flags` once into a local and
+computes `is_droppable` before `sanitize_fault_flags()`, which the original
+does after it. That is equivalent only because `sanitize_fault_flags()` modifies
+its `flags` argument and never the vma's flags (checked in its body: every
+branch writes `*flags`). Compiled by the same producer: 2137 instructions
+against the original's 2135, so the change reaches the JIT — unlike
+`alloc_from_pcs` and `kmem_cache_free`, whose rewrites vanished into identical
+code.
+
+Its item 19 request pair is prepared in `sites-next3-config.json` (8 requests,
+`--prepare-only` returned `status: prepared`, no guest), so the report is one
+kvm job away once the item 26 quiet window closes. No verdict exists for it yet,
+and nothing about its effect on fault latency is claimed.
