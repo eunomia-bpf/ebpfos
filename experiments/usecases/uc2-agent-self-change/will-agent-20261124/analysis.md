@@ -1034,3 +1034,7 @@ match `pending-versions.json` for every candidate:
 | free_to_pcs | verified | original still refused |
 | alloc_from_pcs | verified (codegen-identical) | no semantic difference |
 | handle_mm_fault | rejected (invalid func unknown#3216/#3480) | both arms |
+
+Integrity held in all ten arms of that cohort: `database-integrity.rc` (pg_amcheck)
+is 0 in every control and candidate arm, so withdrawing free_to_pcs on task time
+alone is not masking a correctness regression.
