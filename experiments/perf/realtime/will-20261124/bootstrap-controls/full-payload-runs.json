@@ -37,7 +37,12 @@
         "reason": "duplicate kernel_args keyword in diagnostic change; corrected6c43a4d535"
       }
     ],
-    "dry_run_returncode": 0
+    "dry_run_returncode": 0,
+    "submission": {
+      "job": "1604",
+      "receipt": "/workspaces/store/queue/job-1604/trials/1795567748687392154/receipt.json"
+    },
+    "state": "queued full-payload boot-only diagnostic; no workload or experimental publisher"
   },
   {
     "image": "aot",
@@ -77,6 +82,11 @@
         "reason": "duplicate kernel_args keyword in diagnostic change; corrected6c43a4d535"
       }
     ],
-    "dry_run_returncode": 0
+    "dry_run_returncode": 0,
+    "submission": {
+      "job": "1605",
+      "receipt": "/workspaces/store/queue/job-1605/trials/1795567749449584817/receipt.json"
+    },
+    "state": "queued full-payload boot-only diagnostic; no workload or experimental publisher"
   }
 ]
