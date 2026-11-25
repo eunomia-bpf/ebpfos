@@ -71,11 +71,50 @@ def annotate(all_rows):
     return all_rows
 
 
+def compilation_ratios(raw):
+    """Per-cycle wall-time ratios for the libbpf triple (compilation.py output).
+
+    compilation.py writes one row per arm to results.csv; a ratio above 1 means
+    that arm took longer. Missing arms and failed arms stay in the rows.
+    """
+    import csv as _csv
+    path = raw / 'results.csv'
+    if not path.exists():
+        return []
+    arms = {}
+    for row in _csv.DictReader(path.open(newline='')):
+        try:
+            cycle = int(row['cycle'])
+            wall = int(row['wall_ns'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        arms.setdefault(cycle, {})[row['image']] = dict(wall_ns=wall, returncode=row.get('returncode'))
+    out = []
+    for cycle in sorted(arms):
+        group = arms[cycle]
+        if not all(a in group for a in ARMS):
+            out.append(dict(cycle=cycle, complete=False, present=','.join(sorted(group))))
+            continue
+        s, n, a = (group[x]['wall_ns'] for x in ARMS)
+        out.append(dict(cycle=cycle, complete=True, stock_ns=s, native_ns=n, aot_ns=a,
+                        native_over_stock=n / s, aot_over_stock=a / s, aot_over_native=a / n,
+                        returncodes=','.join(str(group[x]['returncode']) for x in ARMS)))
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--compilation', action='store_true',
+        help='reduce a compilation.py triple run to per-cycle wall-time ratios')
     args = parser.parse_args(argv)
+    if args.compilation:
+        result = compilation_ratios(args.raw)
+        (args.out or args.raw / 'ratios.json').write_text(json.dumps(result, indent=2) + '\n')
+        print(json.dumps(dict(cycles=len(result),
+                              complete=sum(1 for r in result if r['complete']))))
+        return 0
     all_rows = annotate(list(rows(args.raw)))
     fields = ['cycle', 'image', 'present', 'system_release', 'host_load1_max',
               'host_window_seconds', 'vcpu_wait_ms', 'cycle_hint']
