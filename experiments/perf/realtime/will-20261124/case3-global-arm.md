@@ -58,12 +58,14 @@ skips that path, so `shared` is the one arm this image supports.
 ## The arms
 
 Both run the existing `ros2-load-pilot` with the loop candidate and the
-co-running load (pgbench plus stress-ng), differing only in the image:
+co-running load (pgbench plus stress-ng), differing only in the image. A
+first AoT job, 1705, never started (pueue marked it `Dependency failed`
+against 1704's nonzero exit); the AoT row is 1706, submitted on its own:
 
 | job | image | run |
 |---|---|---|
 | 1704 | Native | `20261125-usecase-case3-global-native` |
-| 1705 | AoT | `20261125-usecase-case3-global-aot` |
+| 1706 | AoT | `20261125-usecase-case3-global-aot` |
 
 Everything else is the qualification's own configuration: 4 threads at
 priority 80, 1000 us period, 4096 MiB guest, the retained loop version, the
