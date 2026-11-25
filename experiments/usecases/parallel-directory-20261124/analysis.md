@@ -207,3 +207,16 @@ the W1 overlay - not a kernel or image change, and not a new mechanism. The
 not yet written. Nothing about W1's admission or a runtime result changes from
 this; it narrows the porting task from "26 TUs, unknown context" to two named
 header lines.
+
+**Where the typedef fix already lives.** A later merge stage already carries it:
+`raw/w1-parallel-directory-rebased-20261124/stage-110/inputs/0115-fs.h` and
+`raw/w1-parallel-directory-rebased-added-20261124/stage-110/inputs/0115-fs.h`
+both have `typedef unsigned int __bitwise fop_flags_t;` at line 1931, in the
+same place the base has it. `rebased-added`'s `summary.json` records
+`merged: 115, added: 2` of 131 source files. So the `fop_flags_t` gap is
+already closed in the newest rebased inputs; what has never run is the
+**frontend** on them - those stages hold `inputs/`, `projection.json` and
+`source-overlay.json` only, with no `producer/` and no `frontend.log`. The next
+W1 step is therefore one producer run against `rebased-added`'s inputs, not a
+new patch, and the `lockref` helpers noted above are the remaining header
+addition to check after it.
