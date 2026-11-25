@@ -38,9 +38,19 @@ set -e
 # program (1,023 for the full loop package), and image-link restores the fd
 # limit it inherited before it execs that holder. Raise it here, in the script
 # that starts image-link, so the limit the holder inherits is the raised one.
-# Soft first: busybox rejects a hard limit below the current soft one.
-ulimit -Sn 65535
-ulimit -Hn 65535
+# Order matters, and "soft first" is wrong. A guest starts at
+# RLIMIT_NOFILE = INR_OPEN_CUR 1024 soft / INR_OPEN_MAX 4096 hard
+# (kernel/include/uapi/linux/fs.h), so `ulimit -Sn 65535` is above the
+# current hard limit, fails EINVAL, and `set -e` turns that into a dead init
+# (job 1678: `sh: error setting limit: Invalid argument`, launch.rc 1, empty
+# run/). Raise the hard limit first, then the soft one; repeat, because a
+# raised hard limit only lifts the soft one's ceiling. Each step is tolerant
+# so a kernel cap that refuses the hard limit still leaves the script running
+# at whatever the kernel grants; the load then fails on its own if that is
+# too low, which is a real result rather than a dead init.
+ulimit -Hn 65535 || :
+ulimit -Sn 65535 || :
+ulimit -Hn 65535 || :
 export PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
 export LUA_PATH="/usr/local/share/lua/5.1/?.lua"
 for app in mkdir chown cat cp grep seq sleep dmesg su uname; do

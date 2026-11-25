@@ -991,9 +991,15 @@ set +e
 # This wrapper starts an image-link of its own; the retained-version holder
 # inside the nested one opens a descriptor per loaded program. image-link
 # restores the limit it inherits before exec, so raise it here as well as in
-# SETUP. Soft first: busybox rejects a hard limit below the current soft one.
-ulimit -Sn 65535
-ulimit -Hn 65535
+# SETUP. Hard limit first, then soft: a guest starts at
+# RLIMIT_NOFILE soft 1024 / hard 4096 (INR_OPEN_CUR / INR_OPEN_MAX in
+# kernel/include/uapi/linux/fs.h), so raising the soft limit to 65535 first
+# fails EINVAL and kills the script (job 1678). Repeat because a raised hard
+# limit only lifts the soft one's ceiling, and stay tolerant so a kernel cap
+# that refuses the hard limit still leaves the wrapper running.
+ulimit -Hn 65535 || :
+ulimit -Sn 65535 || :
+ulimit -Hn 65535 || :
 /usr/local/bin/image-link --result /output/map-create-publication.json \\
  /map-create/image.tsv -- /bin/busybox sh /after-map-create.sh
 status=$?
