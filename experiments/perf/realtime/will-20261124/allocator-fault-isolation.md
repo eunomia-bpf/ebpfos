@@ -77,9 +77,14 @@ already-unlinked page.
    function components.
    So the package ships an operations object whose declared task-entry set is
    not in it, for the one component that also carries the allocator used to
-   install views. Whether the missing 804 inputs are the reason the shipped
-   object lacks the 369 syscall entries is the next thing to check; the two
-   facts are recorded independently and are not yet joined.
+   install views.
+4. **The 369 missing entries are exactly part of the 804 absent inputs.**
+   Joining `catalog.json`'s `entry_points` of `operations:sys_call_table`
+   against `reader-1530/syscall-holder-inputs.csv`: all 369 declared syscall
+   entries have `exists=False`, none has `exists=True`, and none is outside
+   the 1484-row list. The shipped object defines zero of them. So the
+   component's syscall surface is missing because its inputs are missing, and
+   the object that the image links is a partial build of that component.
 
 ## Refuted by experiment
 
@@ -97,8 +102,11 @@ scope flag selects a caller, not the fault.
   view, and (b) `ebpfos_ptview_compose`'s `alloc_page` failure branch
   (`ptview.c:232`) calling `ebpfos_ptview_put(result)` before `result` is
   added to `text_views`, relying on the `list_empty` guard in `put`.
-- Whether the thin `object-733.o` is the direct cause or a symptom of the
-  failed compose is not established here.
+- The missing entries are now joined to the missing inputs, but the causal
+  step from "partial operations object" to "double-freed page" is not proven.
+  A next check is whether the object registers its operations table with only
+  the two `timekeeping_syscore_*` methods while the view expects 369, or
+  whether the allocator member is the same partially built body.
 - No guest was run for this note; the three job records are the evidence.
 
 ## Where each number comes from
