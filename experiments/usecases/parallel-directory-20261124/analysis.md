@@ -479,9 +479,20 @@ objects in all.
 
 ### The same measurement as job 1700, before and after
 
-Job 1700's own report line is the direct comparison: 26 translation units,
-**26 `producer_error`**, 0 units passing. The resolved overlay's run over the
-same 26 units is **2 `producer_error`, 24 passing**, each with its objects
-emitted (1405 in all). Both runs are `release_units` with `--jobs 8`,
-`native_entry_abi=True`, over the same plan and the same source commit; only
-the projection (raw vs resolved) differs.
+`release-selection.json`'s `producer_results` carries one row per source
+function with its `stage`, so the counts are directly comparable across runs:
+
+| run | source functions | compiled | producer_error | source_missing |
+|---|---|---|---|---|
+| `port` (the run this series was meant to improve on) | 1293 | 655 | 619 | 19 |
+| job 1700, `rebased-added` inputs as recorded | 1293 | 0 | 1293 | 0 |
+| this run: same inputs, 14 conflicts resolved, headers closed | 1293 | **1021** | **254** | **18** |
+
+Unit by unit the same two runs are 26 `producer_error` -> 24 units passing
+(2 failing), each passing unit emitting its objects (1405 in all). Both runs
+use `release_units` with `--jobs 8`, `native_entry_abi=True`, over the same
+plan and source commit; only the projection (raw vs resolved) differs.
+
+The 254 functions that still fail are those of the two units whose branch
+headers are absent (`fs/dcache.c`, `fs/namei.c`); the 18 `source_missing`
+are one function each, the same class of gap in the input set.
