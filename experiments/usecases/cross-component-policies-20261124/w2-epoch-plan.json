@@ -1,0 +1,34 @@
+{
+  "question": "What would a W2 epoch for task_struct need, given the classifier verdict?",
+  "verdict": "The two added task fields are not installable by CO-RE offsets or by static side storage: both placements change the struct size and the classifier selects the epoch strategy. The epoch path needs complete original population/ownership adapters for every task, which the review of 2026-11-24 already found absent. So W2 needs either that epoch plan or a different storage choice; source lowering alone does not give installed storage.",
+  "requirements": [
+    {
+      "item": "one population adapter per task",
+      "detail": "cover init_task and every task from dup_task_struct up to free_task; the existing review lists fork failure cleanup, final physical release and alias drain as unmeasured inputs"
+    },
+    {
+      "item": "initializer and defaults",
+      "detail": "the two fields start at zero; a task that never declares a lease must read exactly the original behaviour"
+    },
+    {
+      "item": "complete original users",
+      "detail": "every read of the two fields must be routed through the side view; otherwise some sites read native storage that never changes"
+    },
+    {
+      "item": "publication order",
+      "detail": "the epoch must publish with the W2 component versions in one operation so no site sees one version with an empty lease"
+    },
+    {
+      "item": "retirement",
+      "detail": "the epoch must not release a task side payload while any task can still reach it"
+    }
+  ],
+  "existing_tools": [
+    "runtime/link/layout_update.py:prepare (epoch strategy)",
+    "runtime/link/object_side.h (klp_shadow adapter, unavailable: CONFIG_LIVEPATCH unset)",
+    "runtime/link/epoch_population.bpf.c"
+  ],
+  "absent": "the dynamic task population/ownership adapters; the 2026-11-24 review records this as the open input for all five W2 object classes",
+  "alternative_not_built": "a per-task side object allocated at dup_task_struct would avoid the sizeof change, but it is a new storage design, not the frozen layout path",
+  "limits": "Source and tool reading only; no adapter was written, no epoch prepared, no guest run."
+}
