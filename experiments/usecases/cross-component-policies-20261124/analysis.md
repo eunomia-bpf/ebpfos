@@ -885,3 +885,36 @@ declared in `sched.h`, so the adapter needs no header of its own).
 Verification this step: `recount-patches.py --check` — all four layers apply
 to the frozen kernel; `syntax-check.sh` on `task_lease_epoch.c` with the
 patched header root — 0 errors.
+
+### The same defect was in two more types, and is now fixed there too
+
+Placing the task fields by measurement exposed the pattern: a field inserted
+"in the middle" shifts everything after it. Two more types had it.
+
+| Type | Before | After |
+|---|---|---|
+| `struct bio` | inserted after `bi_ioprio`: `bi_write_hint` 24→40, `bi_write_stream` 25→41, `bi_status` 26→42, and every later member | appended: `bi_request_deadline_ns` 96, `bi_request_id` 104; struct 96→112 |
+| `struct sk_buff` | inserted before `tail`: `tail` 172→192, `end` 176→196, `head` 184→200, `data` 192→208, `truesize`/`users` likewise | appended: 208 and 216; struct 208→224 |
+
+Measured, member by member, against the frozen image:
+
+| Type | Shared members | Moved | Added |
+|---|---:|---:|---|
+| `sk_buff` | 12 | **0** | 208, 216 |
+| `bio` | 16 | **0** | 96, 104 |
+| `task_struct` | 163 | **0** | 720, 2552 |
+
+Both types must grow — 202 bytes of members in 208 leaves no room for 16 —
+so the only question was whether the growth moves anything, and appending
+answers it. Every `offsetof()` these headers export (`BIO_RESET_BYTES`,
+`CLONED_OFFSET`, `PKT_TYPE_OFFSET`, `SKB_BF_MONO_TC_OFFSET`) names an earlier
+member, so all of them keep their values; `bio_alloc` reserves `bi_max_vecs`
+through `BIO_RESET_BYTES`, unchanged.
+
+`skb_inherit_application_request` was a casualty of the first edit and is back
+in the same header. After both fixes, all four layers apply
+(`recount-patches.py --check`) and all six `W2receive` units plus the setter
+and page-cache units lower.
+
+Evidence: `raw/w2-layout-diff-all.json`, `raw/cross-policy-W2receive-1626k`,
+`-W2setter-1626j`, `-W2cache-1626j`.
