@@ -477,7 +477,7 @@ placed in, and it is the gating one:
 
 | arm | `--cgroup` in `launch.sh` | outcome |
 |---|---|---|
-| `run-w2-norecvmsg-five.sh`, `run-w2-five-pairs.sh` | `/sys/fs/cgroup/case4-build` | 4/4 guests stall after publication |
+| `run-w2-norecvmsg-five.sh`, `run-w2-five-pairs.sh` | `/sys/fs/cgroup/case4-build` | 5/5 guests stall after publication |
 | update-stream `run-live-apply.sh` (stage-08 etc.) | `/sys/fs/cgroup/case4-database` | finishes |
 | (same scripts, `--switch-application database`) | `case4-database` | finishes |
 
@@ -508,7 +508,7 @@ build workload and data disk are identical.
 
 | arm | loader cgroup | guests finishing | WARN |
 |---|---|---|---|
-| `w2-norecvmsg-five` (1686) | `case4-build` | **0 of 5** | 0 |
+| `w2-norecvmsg-five` (1686) | `case4-build` | **0 of 5 finish** | 0 |
 | `w2-norecvmsg-dbslot` (1701) | `case4-database` | **4 of 4 so far** | 0 |
 
 Both publish (`linked 28` in every guest of both arms). The only difference is
