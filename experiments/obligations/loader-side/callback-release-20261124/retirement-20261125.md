@@ -46,6 +46,61 @@ IDs and map IDs) and `update-memory.jsonl` (`MemAvailable` at each of the 11
 segment boundaries). Post-rollback fdinfo and liveness are collected after
 final rollback, as in the earlier boots.
 
+The corrected boot ran (job 1721, `20261125-will-ext4-native-held-stored-02`)
+and the guest applied the restricted holder exactly as planned:
+
+| quantity | planned | observed in the guest |
+|---|---|---|
+| sites / objects / names | 284 / 381 / 325 | 284 / 381 / 325 |
+| programs kept | 381 | 381 |
+| programs released from the holder | 461 | 461 |
+| `bytes_jited` kept | 17,309,535 | 17,309,535 |
+| `bytes_memlock` kept | 9,465,856 | 9,465,856 |
+| holder RSS | — | 15,523,840 B (PID 15738) |
+| holder FDs, `fdinfo` program ID match | 381 | 381, no error |
+| policy updates | 10 | 10, all return code 0 |
+| segments completed | 11 | 11 |
+| detach after final rollback | 0 | return code 0, errno 0 |
+| publication | 800 entries, 842 programs | 800 linked / 800 restored, 0 errors |
+
+`policy` reads "stored-address set only; every other loaded program
+released", `released_programs` 461, and `update-memory.jsonl` now exists in
+the guest output (32 rows: the initial reading plus `segment-end`,
+`before-update` and `after-update` at each of the 11 boundaries) with all 381
+`held_program_refs` closed only at guest shutdown.
+
+Guest memory, 2 GiB, same disks and workload:
+
+| point | MemAvailable | Slab (all unreclaimable) | Unevictable |
+|---|---:|---:|---:|
+| before apps | 1,546,832 KiB | 10,032 KiB | 415,476 KiB |
+| after loader (842 graphs published) | 87,380 KiB | — | 696,344 KiB |
+| after apps, 461 released | 499,160 KiB | 608,964 KiB | 750,712 KiB |
+| segment-end 10 (last boundary) | 6,796 KiB | — | — |
+
+Releasing 461 of the 842 graphs leaves 608,964 KiB of unreclaimable slab
+against 803,076 KiB in a whole-version holder boot (`native-held-01`), i.e.
+about 194 MiB returned; the remainder is not proportional to the kept count
+(381 programs at 9.5 MB memlock still sit on ~600 MB of slab, so most of it
+is shared maps, BTF and allocator overhead rather than program text).
+
+The boot failed: `segment-build-loop.rc` 2 with the controller at 0 and all
+11 segments and 10 policy updates complete. Eight builds returned 0 and the
+ninth's `cc1` was killed by the OOM killer
+(`global_oom`, `task=cc1 pid=23130`, 108 MiB RSS, 4,684 free pages, 196,826
+pages of unreclaimable slab, `MemAvailable` 6.8 MiB). It is the same failure
+class as three of the five whole-version Native boots (`native-held-03/04/05`,
+`cc1` killed in the libbpf build at the same `libbpf.o` step), and it appears
+in none of the ten no-replacement control boots, which run 12 builds with
+`Slab` 17,940 KiB. So the stored-address restriction returns about 194 MiB
+but does not remove the build-loop OOM, and the failure is memory pressure
+from the published graph set, not from the holder's 15 MB.
+
+No second boot of this arm was run: the arm's subject — which programs the
+holder keeps — is fully observed, and the failure is an intermittent
+workload OOM that whole-version boots hit three times in five on the same
+image.
+
 ## 2. Ten-boot control without component replacement
 
 `--image-only-segments` stages the same package bytes and runs the same 11
