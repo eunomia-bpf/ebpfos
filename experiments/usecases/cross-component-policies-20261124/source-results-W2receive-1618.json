@@ -1,0 +1,212 @@
+{
+  "policy": "W2receive",
+  "patch": [
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch"
+  ],
+  "files": [
+    "include/net/sock.h",
+    "include/linux/skbuff.h",
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "include/linux/sched.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c",
+    "block/blk-flush.c",
+    "block/blk-mq-sched.c",
+    "block/blk-core.c",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "fs/fs-writeback.c",
+    "net/ipv4/tcp_input.c",
+    "net/ipv4/tcp.c",
+    "net/ipv4/tcp_output.c",
+    "net/core/sock.c",
+    "kernel/sched/core.c",
+    "kernel/sched/fair.c"
+  ],
+  "units": {
+    "net/ipv4/tcp_input.c": [
+      "tcp_try_coalesce",
+      "tcp_data_queue"
+    ],
+    "net/ipv4/tcp.c": [
+      "tcp_recvmsg_locked"
+    ],
+    "net/ipv4/tcp_output.c": [
+      "__tcp_transmit_skb"
+    ],
+    "net/core/sock.c": [
+      "sk_init_common"
+    ],
+    "kernel/sched/core.c": [
+      "try_to_wake_up"
+    ],
+    "kernel/sched/fair.c": [
+      "pick_next_task_fair"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "block/bio.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-mq.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-merge.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-flush.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-mq-sched.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-core.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "kernel/fork.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "net/core/skbuff.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "fs/fs-writeback.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    }
+  },
+  "project_only": false,
+  "records": [
+    {
+      "source": "net/ipv4/tcp_input.c",
+      "functions": [
+        "tcp_try_coalesce",
+        "tcp_data_queue"
+      ],
+      "recipe": "net/ipv4/.tcp_input.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "43",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_input.c/compiled/43/program.o",
+          "error": "",
+          "function": "tcp_data_queue",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_input.c/compiled/43/lowered.bc"
+        },
+        {
+          "id": "62",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_input.c/compiled/62/program.o",
+          "error": "",
+          "function": "tcp_try_coalesce",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_input.c/compiled/62/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "net/ipv4/tcp.c",
+      "functions": [
+        "tcp_recvmsg_locked"
+      ],
+      "recipe": "net/ipv4/.tcp.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "42",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp.c/compiled/42/program.o",
+          "error": "",
+          "function": "tcp_recvmsg_locked",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp.c/compiled/42/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "net/ipv4/tcp_output.c",
+      "functions": [
+        "__tcp_transmit_skb"
+      ],
+      "recipe": "net/ipv4/.tcp_output.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "53",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_output.c/compiled/53/program.o",
+          "error": "",
+          "function": "__tcp_transmit_skb",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/net/ipv4/tcp_output.c/compiled/53/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "net/core/sock.c",
+      "functions": [
+        "sk_init_common"
+      ],
+      "recipe": "net/core/.sock.o.cmd",
+      "status": "lowering_incomplete",
+      "units": [],
+      "requested_not_emitted": [
+        "sk_init_common"
+      ]
+    },
+    {
+      "source": "kernel/sched/core.c",
+      "functions": [
+        "try_to_wake_up"
+      ],
+      "recipe": "kernel/sched/.core.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "219",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/kernel/sched/core.c/compiled/219/program.o",
+          "error": "",
+          "function": "try_to_wake_up",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/kernel/sched/core.c/compiled/219/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "kernel/sched/fair.c",
+      "functions": [
+        "pick_next_task_fair"
+      ],
+      "recipe": "kernel/sched/.fair.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "22",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/kernel/sched/fair.c/compiled/22/program.o",
+          "error": "",
+          "function": "pick_next_task_fair",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2receive-1618/units/kernel/sched/fair.c/compiled/22/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    }
+  ]
+}

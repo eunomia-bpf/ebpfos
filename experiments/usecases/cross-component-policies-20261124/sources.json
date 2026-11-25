@@ -192,6 +192,7 @@
         "functions": [],
         "reason": "declared by the block layer patch only; not lowered in this layer"
       }
-    }
+    },
+    "result": "source-results-W2receive-1618.json"
   }
 }
