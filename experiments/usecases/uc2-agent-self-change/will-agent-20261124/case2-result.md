@@ -208,3 +208,51 @@ One place the earlier table was imprecise and is now stated correctly: the
 3 published versions carry `site_verdict=open`, not "passed" — item 19 is
 report-only, so an open site record means "admitted to run", not "proved
 equivalent".
+
+## The W2 candidate breaks TCP receive (job 1683, USECASE 2026-11-25)
+
+The five-pair arm without the lease got its first candidate arm to publish all
+31 entries and run the whole workload - and the kernel then reported, twice,
+
+    TCP recvmsg seq # bug: copied 0, seq 4D1BD910, rcvnxt 4D1BDA1E, fl 0
+    WARNING: at bpf_prog_c8616ad16dd2f800_tcp_recvmsg_locked+0x3a9/0x1000
+    [generated-elf], CPU#0: busybox/2420
+    ...
+    TCP recvmsg seq # bug 2: copied 0, seq FB04E32B, rcvnxt FB04E346, fl 0
+    WARNING: at bpf_prog_c8616ad16dd2f800_tcp_recvmsg_locked+0x45f/0x1000
+    [generated-elf], CPU#2: redis-cli/2419
+
+This is Linux's own check in `tcp_recvmsg_locked` (`net/ipv4/tcp.c`), reached
+because the *compiled* body ran as the live receive path. It is not a harness
+artefact: the guest kept serving (nginx 10348 req/s, redis GET 33281/s,
+pgbench 626.76 TPS in that arm) but the sequence accounting was wrong, and the
+guest then failed to reach `CASE_REALTIME_END`, so the arm is recorded as
+`guest incomplete`.
+
+### Why this run loaded it trusted, and what that means
+
+The package sends `tcp_recvmsg_locked` as `auto` (try verified, fall back to
+trusted). In this run the verified body was **rejected**:
+
+    verified rejection  tcp_recvmsg_locked  -13
+    The function _printk with variable args is unsupported.
+    invalid access to memory, mem_size=744 off=1407 size=1
+    R12 min value is outside of the allowed memory range
+
+so the loader used the trusted body (`loaded tcp_recvmsg_locked trusted 87
+4663`). That trusted body is the compiled object's own bytes, and it is the one
+that WARNed. So the finding is sharper than "a bad version": **the admission
+that item 19 recorded as a pass does not cover the bytes that ran here.** Item
+19 (job 1653) paired this function verified/verified; here the same object's
+verified proof fails on a `_printk` vararg and the fallback bytes are wrong at
+run time.
+
+### What this changes in the case-2 story
+
+- The 11-entry admitted set cannot be published as one candidate: at least
+  `tcp_recvmsg_locked` is functionally wrong even when its own proof passes.
+- A site verdict is necessary but not sufficient - the item-19 check says a
+  version may be *loaded*, not that it computes the right thing. Here the
+  functional check was Linux's own TCP sequence assertion, and it failed.
+- The measurement that would have caught it (task time, service p99) needs the
+  workload to finish; the WARN is what stopped it.
