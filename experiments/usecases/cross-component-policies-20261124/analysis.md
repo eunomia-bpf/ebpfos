@@ -1097,3 +1097,25 @@ Honest limit of this step: the mechanism is now *able* to change an ordering,
 but whether it changes a measured task time is exactly what the arm must show.
 The three previous W2 cohorts measured no gain with a coarser mechanism, so
 "the policy ran" and "the task got faster" are still separate claims.
+
+### Coverage of the site check, and how the lease reaches the build's children
+
+Two loose ends closed before the arm runs.
+
+**Every packaged function is now checked.** The item 19 config covered 24 of
+the 31 packaged functions; seven had no site verdict at all — `__bio_clone`,
+`__blk_mq_free_request`, `bio_reuse`, `bio_uninit`, `blk_mq_free_request`,
+`blk_mq_submit_bio`, `blk_steal_bios`. The config now names all 31 (62
+requests: each function against the retained original and against the
+package), and the dry-run plan is `status: planned` with nothing unavailable.
+Without this, seven packed functions would have been published and run with no
+provenance record.
+
+**The lease actually reaches the work.** Verified rather than assumed:
+
+| Step | Evidence |
+|---|---|
+| parent sets its lease before any build command | the `prctl(82)` call precedes the command loop |
+| each child gets one | `preexec_fn` runs in the child (measured: the marker file holds the child's pid) |
+| each child's deadline is earlier | the shim subtracts 60 s and sends command 82 |
+| a kernel without the setter does not break the arm | live check: `prctl(82)` → `-1`, `errno 22`, recorded not raised |
