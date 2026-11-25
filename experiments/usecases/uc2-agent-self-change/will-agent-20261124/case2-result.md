@@ -10,10 +10,20 @@ kept or withdrew each by the measurement.
 
 | Outcome | Count | Versions |
 |---|---:|---|
-| proposed | 13 | kernel-init-unroll4; atime-filter-order r1/r2/r3; stat-output-merge r1/r2/r3; clockevents-compact-fallback r1/r2/r3; filemap-retry-reset r1/r2/r3 |
+| proposed | 14 | kernel-init-unroll4; atime-filter-order r1/r2/r3; stat-output-merge r1/r2/r3; clockevents-compact-fallback r1/r2/r3; filemap-retry-reset r1/r2/r3; **w2-request-lease** (31 entries) |
 | refused | 10 | 7 by the ordinary verifier with the site check agreeing, 3 that passed the verifier but were refused by the item 19 site report |
 | executed | 3 | atime-filter-order-r3, stat-output-merge-r3, clockevents-compact-fallback-r3 |
 | kept | 0 | — |
+| awaiting its arm | 1 | w2-request-lease: published package built, item 19 queued as job 1655, timed arm as job 1654 |
+
+The 13 single-function versions above are the earlier loop. The 14th,
+`w2-request-lease`, is the multi-component one this item asks for: 31 packaged
+entries carrying one request's identity from the socket receive path through
+wake, scheduling, page cache, block submission and back out through transmit,
+with `sched_rq_cmp` ordering the block queue by it. Its arm had not run when
+this table was written, so its row in `versions.csv` says
+`queued_arm_1654` and its `first_kept_gain_seconds` is empty — an empty cell
+here means "not measured", never "no gain".
 
 `proposals-report.md` lists every version with both verdicts and its jobs.
 
