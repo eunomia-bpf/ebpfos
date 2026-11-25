@@ -41,19 +41,33 @@ per-CPU list holds a page that was freed once before.
    runs faulted, and a 1334-entry publish
    (`usecase-applications/20261125-will-case5-mm-aot-view-02`) ran clean on
    the same AOT image.
+   For the record the 514 is fully accounted for: the package has 1026
+   `image.tsv` rows (518 text, 508 table-only), the loader loads 1021 lines
+   (950 distinct program names, plus the `map_create` holder's own
+   publication), 4 text entries never load
+   (`__update_load_avg_cfs_rq`, `clock_was_set`,
+   `force_compatible_cpus_allowed_ptr`, `timekeeping_notify`), and
+   518 - 4 = 514 publish. All are `trusted`; none is `verified`.
 2. **Not "any package with an allocator entry".** The 16 clean 614 runs are
    ext4, whose `image.tsv` has zero entries named `__rmqueue_pcplist`,
    `__alloc_frozen_pages_noprof`, `get_page_from_freelist` or `__free_pages`.
    The clean 1334 run loads none of those six names either.
-3. **The component that replaces `sys_call_table` also contains the allocator
-   that publication itself calls.** In the case3 candidate,
+3. **The component that replaces `sys_call_table` carries the allocator that
+   publication itself calls.** In the case3 candidate,
    `component-733/component.json` is `id: operations:sys_call_table`,
-   `kind: operations`, with 1484 members, and
-   `__alloc_frozen_pages_noprof`, `__free_pages` and `___free_pages` are
-   members of it (`get_page_from_freelist` is not a member; in the
-   component's text it appears only inside a source-path string). Both fault stacks pass through `__alloc_frozen_pages_noprof` while that
-   component is being published or has replaced the table, so the allocation
-   that installs the view is performed by the very code under publication.
+   `kind: operations`, 1484 members, and `__alloc_frozen_pages_noprof`,
+   `__free_pages` and `___free_pages` are members of it
+   (`get_page_from_freelist` is not a member; it appears in the component
+   text only inside a source-path string). Both fault stacks pass through
+   `__alloc_frozen_pages_noprof`, so the allocation that installs the view can
+   be performed by code that the same view is publishing.
+   An operations component contributes no `image.tsv` rows: it publishes
+   through BTF method slots (`populate_image_tables`, `image_link.c:455`), and
+   `operations:sys_call_table` is the only one of the 54 operations
+   components whose 369 declared syscall entry points appear as zero
+   `image.tsv` rows. Its 1,484 members, allocator included, are therefore
+   reached through the operations object, not through the task-entry table.
+
 4. **The scope flag selects the only path that binds per-call.** Clean runs
    publish with `--cgroup` (`driver-upgrade/network.py:513`,
    the clean 1334 run's `launch.sh:33` uses
