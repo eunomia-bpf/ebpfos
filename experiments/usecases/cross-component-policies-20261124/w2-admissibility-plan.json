@@ -1,0 +1,15 @@
+{
+  "question": "Before any W2 run, does the ordinary verifier accept the W2 carrier functions in this image?",
+  "method": "the item19 replay path can answer it: one original-only site request per carrier function, no candidate, no publication",
+  "carriers": [
+    "tcp_try_coalesce",
+    "tcp_data_queue",
+    "tcp_recvmsg_locked",
+    "__tcp_transmit_skb",
+    "try_to_wake_up",
+    "pick_next_task_fair"
+  ],
+  "why": "a carrier whose own original load is refused can never be compared against an accepted baseline; knowing that before building the epoch decides whether W2 needs those functions at all",
+  "state": "planned; needs one kvm job (six original arms) after the current cohort",
+  "not_claimed": "no verdict exists yet for any of the six"
+}
