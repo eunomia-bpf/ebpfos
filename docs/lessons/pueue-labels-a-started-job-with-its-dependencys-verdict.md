@@ -62,3 +62,23 @@ paused, read `pueue/state.json` for the id, then start that id alone:
 Starting one id leaves the rest of the group stopped, which is what a lane
 wants when other lanes' work is deliberately held. Never `start --group kvm`
 to get one job moving: it also releases every job every lane has parked there.
+
+## `start` on a stashed dependent runs it now; `enqueue` makes it wait
+
+Measured 2026-11-25. A job submitted with `--after` into a **paused** group is
+`Stashed`. Two different commands move it, with different meanings:
+
+    pueue -c ... start 1634    # runs it immediately, ignoring --after
+    pueue -c ... enqueue 1634  # Queued; waits for its dependency and the group
+
+`start` on a stashed task bypasses the dependency. Job 1634 was submitted with
+`--after 1629` to begin only when job 1629 ended; `start` launched it at once,
+during another lane's quiet window. Killing the task left a surviving child
+(`prepare.py` still running), so the kill and the child kill are both needed:
+
+    pueue -c ... kill 1634 ; pkill -f 'component-composition/prepare.py'
+
+The correct sequence for "queue behind a dependency without running it" is
+`submit --after N`, then `enqueue <id>`, leaving the group paused. Confirm with
+the state file that the status is `Queued` and the dependency is recorded, and
+that no worker process exists.
