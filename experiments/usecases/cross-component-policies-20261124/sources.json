@@ -59,7 +59,11 @@
         "skb_copy",
         "pskb_copy",
         "skb_morph",
-        "__copy_skb_header"
+        "__copy_skb_header",
+        "skb_split",
+        "skb_shift",
+        "skb_segment",
+        "skb_segment_list"
       ],
       "net/ipv4/tcp.c": [
         "tcp_sendmsg_locked"

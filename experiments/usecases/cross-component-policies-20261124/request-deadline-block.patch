@@ -366,6 +366,27 @@ diff --git a/net/core/skbuff.c b/net/core/skbuff.c
  	/* We do not copy old->sk */
  	new->dev		= old->dev;
  	memcpy(new->cb, old->cb, sizeof(old->cb));
+@@ -4230,6 +4234,9 @@
+ 	int pos = skb_headlen(skb);
+ 	const int zc_flags = SKBFL_SHARED_FRAG | SKBFL_PURE_ZEROCOPY;
+ 
++	/* Both pieces keep the conservative aggregate lease of their bytes. */
++	skb1->application_request_deadline_ns = skb->application_request_deadline_ns;
++	skb1->application_request_id = skb->application_request_id;
+ 	skb_zcopy_downgrade_managed(skb);
+ 
+ 	skb_shinfo(skb1)->flags |= skb_shinfo(skb)->flags & zc_flags;
+@@ -4383,6 +4390,10 @@
+ 
+ 	skb_len_add(skb, -shiftlen);
+ 	skb_len_add(tgt, shiftlen);
++	if (shiftlen)
++		skb_inherit_application_request(tgt,
++			skb->application_request_deadline_ns,
++			skb->application_request_id);
+ 
+ 	return shiftlen;
+ }
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c

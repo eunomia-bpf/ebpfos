@@ -464,3 +464,15 @@ bios also have caller storage lifetimes. These observations keep the new
 Source successes separate from installed dynamic layouts. They neither add
 a publication gate nor prove every alternative unavailable. No extra registry,
 runtime check, layout-tool build or guest was introduced by this review.
+
+The next W2 source step closes two observed buffer-transfer gaps:
+skb_split assigns the existing aggregate deadline/id to its new piece,
+covering tcp_fragment and tso_fragment; skb_shift merges that aggregate
+into its target only on the original successful nonzero shift path. All
+original early returns, byte lengths, checksum/refcount work and ordering
+remain. GSO segment/list roots are included for lowering because they reuse
+__copy_skb_header. This is conservative aggregate urgency: splitting or
+trimming may retain an earlier lease after its originating bytes left. It
+is not per-byte ownership, request completion accounting or receive-side
+attribution. No scrub/xnet policy is invented. Dynamic layout installation
+and an explicit application lease setter remain open. Compilation pending.
