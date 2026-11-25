@@ -194,5 +194,55 @@
       }
     },
     "result": "source-results-W2receive-1618.json"
+  },
+  "W3b": {
+    "patch": "tenant-reclaim-migration.patch",
+    "headers": [
+      "include/linux/memcontrol.h"
+    ],
+    "units": {
+      "mm/vmscan.c": [
+        "shrink_node",
+        "balance_pgdat"
+      ],
+      "mm/page_alloc.c": [
+        "__alloc_frozen_pages_noprof",
+        "alloc_pages_bulk_noprof",
+        "alloc_frozen_pages_nolock_noprof"
+      ],
+      "mm/slub.c": [
+        "__kmalloc_cache_node_noprof",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "__kmem_cache_alloc_bulk",
+        "alloc_from_pcs",
+        "kmalloc_nolock_noprof",
+        "kmem_cache_alloc_bulk_noprof",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_alloc_noprof",
+        "kmem_cache_prefill_sheaf",
+        "kmem_cache_refill_sheaf",
+        "kmem_cache_return_sheaf",
+        "slab_alloc_node"
+      ]
+    },
+    "projection_only": {
+      "mm/migrate.c": {
+        "functions": [
+          "migrate_pages",
+          "alloc_migration_target"
+        ],
+        "reason": "replaces the earlier single-function projection with the reclaim, allocation and migration-target boundaries; lowered separately below"
+      },
+      "mm/memcontrol.c": {
+        "functions": [
+          "mem_cgroup_alloc"
+        ],
+        "reason": "the static initializer is inlined into memcg allocation helpers; the two-field init is emitted through them, and the frontend does not emit the static definition itself"
+      }
+    },
+    "note": "the whole tenant placement boundary set: one declared node per cgroup, honoured by page allocation, slab allocation, reclaim allocation and the migration target"
   }
 }

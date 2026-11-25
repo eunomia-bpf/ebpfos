@@ -513,3 +513,34 @@ worked around. Net/image CC, LD and AR were 0. No layout was installed, no
 policy was published and no guest ran, so nothing here is a W2 deadline
 measurement.
 
+
+## Tenant placement across allocation, reclaim and migration (W3), source layer
+
+`tenant-reclaim-migration.patch` adds one declared node per memory cgroup and
+honours it at the boundaries that decide where a tenant's kernel memory lives:
+page allocation (`__alloc_frozen_pages_noprof`, `alloc_pages_bulk_noprof`,
+`alloc_frozen_pages_nolock_noprof`), slab allocation (`slab_alloc_node`, which
+carries the node into the partial lists and the sheaf), the allocation reclaim
+itself performs (`shrink_node`) and the migration target
+(`alloc_migration_target`). A caller that named a node keeps it; only an
+unspecified `NUMA_NO_NODE` is redirected, so every existing node-specific
+caller behaves as before, and an undeclared tenant keeps the original
+behaviour exactly. Which pages are eligible, scan balance, reclaimed counts,
+slab cache choice and refcounts are untouched; the declaration only moves
+where the memory comes from.
+
+Lowering through the existing producer gave all three buildable translation
+units lowered — `mm/vmscan.c` 1 entry (`balance_pgdat` stays inlined into its
+caller), `mm/page_alloc.c` 3 entries, `mm/slub.c` 15 entries — with no
+requested-but-missing function. `mm/memcontrol.c` is projection-only: the
+two-field initializer sits in the static `mem_cgroup_alloc`, which the
+frontend does not emit as its own entry. `mm/migrate.c` is projection-only
+for the previously recorded reason (no `build/mm/.migrate.o.cmd`).
+
+This closes the source scope of W3, not its measurement. `CONFIG_NUMA` is
+unset in the frozen configuration, so the whole cohort has one node: setting
+a tenant's node there changes nothing observable. A run needs a two-node
+topology and a kernel that has the NUMA paths enabled, which is an image
+change and therefore outside the frozen set. The three translation units are
+ready for that image; nothing was published and no guest ran here.
+

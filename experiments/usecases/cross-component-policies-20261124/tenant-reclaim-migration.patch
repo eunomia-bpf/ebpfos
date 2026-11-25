@@ -1,0 +1,161 @@
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -204,6 +204,12 @@
+ 	/* Private memcg ID. Used to ID objects that outlive the cgroup */
+ 	struct mem_cgroup_private_id id;
+ 
++	/* The node this tenant asked its kernel memory to be placed on, or
++	 * NUMA_NO_NODE for the original behaviour. It steers allocation,
++	 * reclaim order and migration target; it never changes eligibility.
++	 */
++	int tenant_preferred_nid;
++
+ 	/* Accounted resources */
+ 	struct page_counter memory;		/* Both v1 & v2 */
+ 
+@@ -739,6 +745,24 @@
+ 
+ struct mem_cgroup *get_mem_cgroup_from_current(void);
+ 
++/* The tenant's declared kernel-memory placement node, or NUMA_NO_NODE.
++ * An explicitly requested node always wins. Only the node a caller has not
++ * chosen is redirected, so node-specific allocations keep their target.
++ */
++static inline int tenant_placement_nid(int requested)
++{
++	struct mem_cgroup *memcg;
++	int nid;
++
++	if (requested != NUMA_NO_NODE)
++		return requested;
++	rcu_read_lock();
++	memcg = mem_cgroup_from_task(current);
++	nid = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : NUMA_NO_NODE;
++	rcu_read_unlock();
++	return nid;
++}
++
+ struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio);
+ 
+ struct lruvec *folio_lruvec_lock(struct folio *folio);
+@@ -1192,6 +1216,11 @@
+ 	return NULL;
+ }
+ 
++static inline int tenant_placement_nid(int requested)
++{
++	return requested;
++}
++
+ static inline struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio)
+ {
+ 	return NULL;
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -3986,6 +3986,7 @@
+ 	memcg = kmem_cache_zalloc(memcg_cachep, GFP_KERNEL);
+ 	if (!memcg)
+ 		return ERR_PTR(-ENOMEM);
++	memcg->tenant_preferred_nid = NUMA_NO_NODE;
+ 
+ 	error = xa_alloc(&mem_cgroup_private_ids, &memcg->id.id, NULL,
+ 			 XA_LIMIT(1, MEM_CGROUP_ID_MAX), GFP_KERNEL);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -6184,6 +6184,19 @@
+ 	} while ((memcg = mem_cgroup_iter(target_memcg, memcg, partial)));
+ }
+ 
++/* The tenant's kernel-memory placement target. A cgroup may declare the
++ * node whose memory it wants back first; scanning preference only, never a
++ * change to which pages are eligible or how many are freed.
++ */
++static int tenant_reclaim_nid(struct scan_control *sc, int fallback)
++{
++	struct mem_cgroup *memcg = sc->target_mem_cgroup;
++
++	if (memcg && memcg->tenant_preferred_nid != NUMA_NO_NODE)
++		return memcg->tenant_preferred_nid;
++	return fallback;
++}
++
+ static void shrink_node(pg_data_t *pgdat, struct scan_control *sc)
+ {
+ 	unsigned long nr_reclaimed, nr_scanned, nr_node_reclaimed;
+@@ -6201,6 +6214,14 @@
+ 
+ 	target_lruvec = mem_cgroup_lruvec(sc->target_mem_cgroup, pgdat);
+ 
++	/* Reclaim's own allocations for this node are drawn from the tenant's
++	 * declared node, so the memory kswapd needs while returning a tenant's
++	 * pages lands where the tenant lives. Which pages are eligible, the
++	 * scan balance and the reclaimed count are the original ones.
++	 */
++	if (tenant_reclaim_nid(sc, pgdat->node_id) != pgdat->node_id)
++		sc->gfp_mask |= __GFP_THISNODE;
++
+ again:
+ 	memset(&sc->nr, 0, sizeof(sc->nr));
+ 
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5048,6 +5048,8 @@
+ 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
+ 	int nr_populated = 0, nr_account = 0;
+ 
++	preferred_nid = tenant_placement_nid(preferred_nid);
++
+ 	/*
+ 	 * Skip populated array elements to determine if any pages need
+ 	 * to be allocated before disabling IRQs.
+@@ -5190,6 +5192,8 @@
+ 	gfp_t alloc_gfp; /* The gfp_t that was actually used for allocation */
+ 	struct alloc_context ac = { };
+ 
++	preferred_nid = tenant_placement_nid(preferred_nid);
++
+ 	/*
+ 	 * There are several places where we assume that the order value is sane
+ 	 * so bail out early if the request is out of bound.
+@@ -7718,6 +7722,8 @@
+ 	struct alloc_context ac = { };
+ 	struct page *page;
+ 
++	nid = tenant_placement_nid(nid);
++
+ 	VM_WARN_ON_ONCE(gfp_flags & ~__GFP_ACCOUNT);
+ 	/*
+ 	 * In PREEMPT_RT spin_trylock() will call raw_spin_lock() which is
+diff --git a/mm/slub.c b/mm/slub.c
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -4848,6 +4848,8 @@
+ 	void *object;
+ 	bool init = false;
+ 
++	node = tenant_placement_nid(node);
++
+ 	s = slab_pre_alloc_hook(s, gfpflags);
+ 	if (unlikely(!s))
+ 		return NULL;
+diff --git a/mm/migrate.c b/mm/migrate.c
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2197,7 +2197,12 @@
+ 	gfp_mask = mtc->gfp_mask;
+ 	nid = mtc->nid;
+ 	if (nid == NUMA_NO_NODE)
+-		nid = folio_nid(src);
++		/* A tenant that declared a placement node migrates onto it, so
++		 * the copy of a page it owns lands where it lives. An explicit
++		 * target keeps priority and an undeclared tenant keeps the
++		 * folio's own node.
++		 */
++		nid = tenant_placement_nid(folio_nid(src));
+ 
+ 	if (folio_test_hugetlb(src)) {
+ 		struct hstate *h = folio_hstate(src);
