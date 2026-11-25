@@ -1302,7 +1302,15 @@ echo "$request_status" > /output/request-choices.rc
         publication='/bin/busybox sh /workload-controller.sh '+shlex.quote(a.workload_argument or '')
     if getattr(a,'scope_from_start',False):
         publication='/bin/busybox sh /case4-snapshot.sh midrun'
-        if build_disk:publication+='\n/bin/busybox sh /case4-hold.sh'
+        # `--switch-global` moves the client release (CASE_REALTIME_START,
+        # clients-go, the clients-started snapshot) and the JIT arming into
+        # case4-hold.sh. Running the hold is therefore required whenever that
+        # move happened, not only for a build disk: without it the clients are
+        # never released, no clients-started snapshot exists, and the overlap
+        # check rejects the window (mballoc 1608/1613/1657). (USECASE,
+        # 2026-11-25, coordinator-named runner defect 1 and 2.)
+        if build_disk or (a.switch_global and package):
+            publication+='\n/bin/busybox sh /case4-hold.sh'
     if getattr(a,'workload_files',None):
         files.update({name:Path(path) for name,path in json.loads(a.workload_files.read_text()).items()})
     if a.preload_switch and package:
