@@ -96,7 +96,9 @@
       "trial": "1795574705745135223",
       "memory_gib": 8,
       "group": "kvm",
-      "lane": "VERIFY"
+      "lane": "VERIFY",
+      "start": "2026-11-25T02:47:42.188153032Z",
+      "queue_state_before": "1619 Queued, 1620 Stashed; kvm group Paused"
     },
     {
       "image": "aot",
@@ -104,8 +106,10 @@
       "trial": "1795574714443003814",
       "memory_gib": 8,
       "group": "kvm",
-      "lane": "VERIFY"
+      "lane": "VERIFY",
+      "start": "2026-11-25T02:47:53.806677455Z",
+      "start_action": "pueue enqueue then start by id; the whole kvm group was never unpaused"
     }
   ],
-  "state": "submitted 2026-11-25 after both dry runs returned 0; actual guest outcome pending, not claimed"
+  "state": "both started by explicit id 2026-11-25T02:47Z; guest outcome pending, not claimed"
 }
