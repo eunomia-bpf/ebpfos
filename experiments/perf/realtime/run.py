@@ -765,6 +765,8 @@ def main():
     parser.add_argument('--ros2-statistics',action='store_true',help='retain the installed controller statistics topics')
     parser.add_argument('--boot-only',action='store_true',help='diagnose the full ROS2 payload and normal pinning without loading components or running the workload')
     parser.add_argument('--guest-kernel-args',default='',help='explicit untimed boot diagnostics; the default kernel arguments stay unchanged')
+    parser.add_argument('--guest-console-seconds',type=int,default=None,
+        help='override the console-silence allowance for one guest; the default stays the configured 90s')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
@@ -797,6 +799,7 @@ def main():
     if args.ros2_statistics:config['ros2_statistics']=True
     if args.boot_only:config['boot_only']=True
     if args.guest_kernel_args:config['kernel_args']=args.guest_kernel_args
+    if args.guest_console_seconds:config['timeout_seconds']=args.guest_console_seconds
     if args.dry_run:
         if args.compare_loop_scopes:
             ros2_scope_pairs(args.tree,args.applications,raw,config,prepare_only=True)
