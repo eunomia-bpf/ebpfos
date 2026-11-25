@@ -262,13 +262,22 @@ def application_arm(args):
     for name in ('splice_read','cow','gup_longterm'):
         binary=args.tree/'inputs/correctness/case5/memory-splice'/name
         if binary.is_file():files['kst/'+name]=binary
+    # Upstream mm/x86 userspace programs compiled by the same action; a missing
+    # binary stays missing rather than being substituted.
+    for name in ('test_mremap_vdso','mremap_dontunmap','map_populate','mseal_test',
+                 'mrelease_test','madv_populate','file_stressor','mlock-random-test'):
+        binary=args.tree/'inputs/correctness/case5/mm'/name
+        if binary.is_file():files['kst/'+name]=binary
     files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
     tests=''
     for name in sorted(key for key in files if key.startswith('kst/')):
         binary=Path(name).name
         command=('/bin/busybox sh -o pipefail -c "/'+name+' /service-data/nginx/lower-before | /bin/busybox cat"'
             if binary=='splice_read' else '/'+name)
-        tests+=('/bin/busybox timeout 40 '+command+' > /output/'+binary+'.out 2>&1\necho $? > /output/'+binary+'.rc\n')
+        tests+=('echo CASE5_TEST '+binary+' > /dev/console\n'
+            '/bin/busybox timeout 40 '+command+' > /output/'+binary+'.out 2>&1\n'
+            'test_rc=$?\necho "$test_rc" > /output/'+binary+'.rc\n'
+            'echo CASE5_TEST_DONE '+binary+' "$test_rc" > /dev/console\n')
     hook='''set +e
 bb=/bin/busybox
 $bb mount --make-rprivate /
