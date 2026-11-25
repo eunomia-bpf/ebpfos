@@ -207,3 +207,43 @@ withdrawn. From that run the per-candidate row is:
 
 `report.py` renders exactly those fields from each run directory, so the table
 below is a rendering of the files and not a transcription.
+
+## First live-apply result: stage-04 applies live, then the guest stalls at withdrawal (job 1687)
+
+`stage-04` (3fb803cdfb, 2 entries) is the first candidate to run. Its own
+`run-serial.log` (the run's authoritative log) says, in order:
+
+```
+COMPONENT_PHASE warm-ready 1
+COMPONENT_PHASE before-publication
+verified rejection  ext4_split_extent_at  -13
+pipeline bug: load object-1.o: Unknown error 524 (-524)
+verified rejection  __ext4_read_dirblock  -13
+control_ns  publish  150881323          <- 150.88 ms apply window
+linked  1
+...
+guest console inactive for 600s
+```
+
+So, honestly read:
+
+- **It applies live.** The loader's own publish window is 150.88 ms and the
+  receipt reports `linked 1`. The workload ran under the published version.
+- **Only one of the two entries links.** `__ext4_read_dirblock` loads (the
+  earlier, pre-workload publications show `loaded __ext4_read_dirblock trusted
+  10 5267` + `linked 1`); `ext4_split_extent_at` is rejected by the verifier
+  (`-13`) and then fails a second path with `-ENOTSUPP` / a `-524` pipeline bug
+  (`load object-1.o: Unknown error 524`). The published set is therefore 1 of
+  the stage's 2 changed functions.
+- **The rollback is not observed.** The guest reaches `before-publication`,
+  publishes, then goes quiet for 600 s without `CASE_REALTIME_END` or
+  `RT_COMPONENT_COMPLETE`, exactly the shape W2's candidates showed.
+
+The second console for this stage (`results/kvm-fast-export-20261125/160048`)
+shows the loader producing no output at all before the same 600 s silence, so
+the stall is not a property of these two entries specifically.
+
+Both facts are the item's first answers: for this candidate, *applies live* =
+yes (1 of 2 entries, 150.88 ms), *rollback* = unobserved because the guest never
+finishes, *service integrity* = the three clients ran (the arm publishes inside
+a live window). The remaining stages are queued behind it.
