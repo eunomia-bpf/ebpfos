@@ -919,19 +919,35 @@ and page-cache units lower.
 Evidence: `raw/w2-layout-diff-all.json`, `raw/cross-policy-W2receive-1626k`,
 `-W2setter-1626j`, `-W2cache-1626j`.
 
-### The packaged objects, after the placement fix
+### The packaged objects, after the placement fix (attributed by DWARF, not by byte offset)
 
-Rebuilt from `raw/cross-policy-W2receive-1626k`, `-W2setter-1626j`,
-`-W2cache-1626j`: 10 entries over 8 units. Read back from the packaged
-objects, every added offset is hit where it should be and nowhere else:
+Byte offsets alone cannot say which struct a store belongs to — offset 96 is
+`bio.bi_request_deadline_ns` in one type and an unrelated member in another.
+So each packaged unit's lowered IR is read with its own DWARF: the
+`getelementptr` index names the type and the index names the member.
 
-| Type | Added offsets | Objects that touch them |
-|---|---|---|
-| `sk_buff` | 208, 216 | 0, 1, 2, 3 |
-| `bio` | 96, 104 | 0, 1, 3, 5, 6, 9 |
-| `task_struct` | 720, 2552 | 0, 3, 5, 6, 7, 8, 9 (3 only 720) |
+| Unit | Function | Types touched | Added member touched |
+|---|---|---|---|
+| `kernel/sched/core.c` | `try_to_wake_up` | `task_struct` | **yes**: idx 24 = `task_lease_deadline_ns` @720 |
+| `kernel/sched/fair.c` | `pick_next_task_fair` | `task_struct` | **yes**: idx 24 @720 |
+| `mm/filemap.c` | `folio_wait_bit_common`, `wake_page_function` | `task_struct` | **yes**: idx 24 @720 |
+| `net/ipv4/tcp.c` | `tcp_recvmsg_locked` | `sk_buff`, `task_struct` | `task_struct` idx 24 @720 |
+| `net/ipv4/tcp_output.c` | `__tcp_transmit_skb` | `sk_buff` | idx 25/26 = 208/216 |
+| `net/core/sock.c` | `sk_alloc` | (none) | writes through the lease fields only |
 
-Still **zero** calls to any `task_lease*` function, and the 8 entries cover
-`tcp_recvmsg_locked`, `tcp_data_queue`, `tcp_try_coalesce`,
-`__tcp_transmit_skb`, `sk_alloc`, `try_to_wake_up`, `pick_next_task_fair`,
-`wake_page_function`, `folio_wait_bit_common` and `__x64_sys_prctl`.
+**Correction to an earlier claim in this file.** It said six packaged objects
+read `bio` at 96/104. That was read from raw byte offsets, which cannot be
+attributed to a type. With DWARF, **no packaged function touches `bio` at
+all**: the block layer (`block/bio.c`, `block/blk-mq*.c`) lowers to zero
+entries, so the bio field travels only if a future package includes those
+units. `__tcp_transmit_skb` likewise carries no bio.
+
+What that means for what a run can show, stated plainly: the packaged set
+moves the lease through the receive path, the wake path, the fair-scheduler
+handoff, the page-cache wait path and the transmit path. It does **not**
+reorder anything by the lease: `sched_rq_cmp` in `block/blk-mq-sched.c` is the
+kernel's existing comparator and orders by `mq_hctx` only, and no packaged
+function compares two deadlines to choose what runs first. So the honest claim
+for the W2 arm is "the request identity is carried across components", not
+"requests are scheduled by deadline"; the ordering half needs the block units,
+which lower to zero entries today.
