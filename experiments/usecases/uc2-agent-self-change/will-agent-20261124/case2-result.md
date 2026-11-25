@@ -19,10 +19,12 @@ kept or withdrew each by the measurement.
 
 ## The executed arms
 
-All three executed versions ran the same workload: the libbpf build
-(`make -j4` in the restored `tools/lib/bpf`, 30 s service windows) beside
-nginx, Redis and PostgreSQL in a 4 vCPU / 2 GiB Native guest, the candidate
-published into the build cgroup before the build started.
+All three executed versions ran the same workload: **the libbpf build** —
+not the Linux subtree build the item names, because the data disk carries no
+kernel source (see the last section) — as `make -j4` over 21 C files in the
+restored `tools/lib/bpf`, in 30 s service windows beside nginx, Redis and
+PostgreSQL in a 4 vCPU / 2 GiB Native guest, the candidate published into the
+build cgroup before the build started.
 
 | Version | Jobs | Pairs | Median paired task time | nginx p99 (original / candidate) | PostgreSQL p99 (original / candidate) | Integrity |
 |---|---|---:|---|---|---|---|
@@ -65,3 +67,33 @@ service and integrity cohort, and partially for the third: a version written fro
 - The task-time figures are alternating sequential pairs on a shared host, not
   an isolated-host measurement, and the candidate always served the same build
   and services workload as the original.
+
+## The workload the item names, and what the guest can actually build
+
+Item 1 names "the Linux subtree build from the kernel source on will and the
+libbpf build, with nginx and PostgreSQL beside it". The second half ran; the
+first could not, and the reason is in the data disk's own manifest:
+
+```
+"source": "tracked userland libbpf and tools build/include support only;
+           no kernel boot/source checkout"
+"kernel_build": false
+"linux_tools": true
+```
+
+So the guest has **no kernel source tree**. The `--build-workload linux`
+option is not a kernel subtree build either: it compiles
+`tools/lib/api/libapi.a` (2 `.c` files) instead of libbpf's 21. Both are
+"Linux tools" builds, neither is a kernel subtree.
+
+| Buildable in the guest | Sources | Used |
+|---|---:|---|
+| libbpf (`tools/lib/bpf`) | 21 `.c` | all executing cohorts |
+| `tools/lib/api` (`--build-workload linux`) | 2 `.c` | not yet |
+
+Consequence, stated rather than glossed: every measured comparison in this
+case study is a libbpf build. A kernel subtree build needs kernel sources on
+the data disk, which is a change to `inputs/workloads/compilation` and not a
+change to any source version. Until then the case study reports a userland
+C build, not a kernel tree build, and `case2-result.md` says so in its first
+paragraph instead of borrowing the item's wording.
