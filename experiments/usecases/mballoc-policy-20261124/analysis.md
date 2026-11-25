@@ -7,6 +7,13 @@ keeps the original allocator? Mainline has only mount options (stripe=,
 delalloc) and global sysfs tunables (mb_stream_req, mb_group_prealloc, ...);
 no hook selects a window per file or per cgroup.
 
+Status, 2026-11-25 00:10 UTC: version r3 (`ext4_mb_normalize_request-r3.c`,
+producer 1564) passes the normal verifier in the native guest (1566) while
+the original function does not. Its item 19 site review (1571) is open with
+no failure. It has not been published or measured. The PostgreSQL guest arm
+is prepared but not run (section "Guest arm"), so no TPS or fragmentation
+number exists.
+
 ## What was built
 
 `ext4_mb_normalize_request.c` (r1) replaces the definition of
@@ -48,8 +55,8 @@ with this directory's root depth, this target's defaults and a
 `--definition` option. It splices one definition into a flat copy of
 mballoc.c and runs the existing producer (runtime.link.source_proposal,
 tools.aot.bind_koperations, runtime.link.image). No image, kernel or Native
-build. site-config.json and site-config-r2.json are the item 19 replay
-inputs (original + candidate).
+build. site-config.json, site-config-r2.json and site-config-r3.json are the
+item 19 replay inputs (original + candidate).
 
 ## Producer and item 19
 
