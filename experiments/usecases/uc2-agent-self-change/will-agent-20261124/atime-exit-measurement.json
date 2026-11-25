@@ -34,7 +34,7 @@
   "scope_from_start": true,
   "load_verified_tiers": true,
   "pairs": 1,
-  "status": "prepared; not submitted while1533 measures",
+  "status": "started after completed1554/1569 and memory recovery",
   "previews": [
     {
       "arm": "image",
@@ -56,5 +56,8 @@
   "profile": false,
   "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure-exits",
   "source_review": "Same atime predicates reordered for cheap filters; current_time/relatime/atime order retained; no new callback, shared write or deferred state.",
-  "limits": "A fresh pair after the output/controller correction validated by1524/1527;1516 had no usable comparison and is retained. Same workloads, memory, CPU and service settings. Item19 remains OPEN47, no complete equivalence or target-hit proof."
+  "limits": "A fresh pair after the output/controller correction validated by1524/1527;1516 had no usable comparison and is retained. Same workloads, memory, CPU and service settings. Item19 remains OPEN47, no complete equivalence or target-hit proof.",
+  "job": 1578,
+  "trial": "1795565262528161329",
+  "queue_request": "/workspaces/store/queue/job-1578/trials/1795565262528161329/request.json"
 }

@@ -631,3 +631,12 @@ comparison. Both original and candidate stalled, so no candidate cause or
 Redis deadlock is established. First kept gain remains unobserved. Full raw
 paths and failed windows are retained; measurement-1533 additionally keeps
 partial serial task/status observations with missing fields explicit.
+
+Atime/libbpf pair1578/trial1795565262528161329 is started after completed
+1554 network and1569 writeback Source jobs, with host memory recovered and
+quiet absent. Both arm commands retain the corrected controller and the
+same optional serial diagnostic, unchanged libbpf/three services/2GiB/4CPU
+and existing idle budget. The unchanged r3 object remains ordinary1510
+VERIFIED with site OPEN47; no new checker grant or complete equivalence
+proof is claimed. Actual arm metrics/publication/restoration are pending.
+Own heavy host compilation stops for this task-time window.

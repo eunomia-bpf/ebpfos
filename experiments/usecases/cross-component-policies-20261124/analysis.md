@@ -438,3 +438,9 @@ source, with no application lease setter, side-layout install, per-folio
 identity, version adoption or actual writeback-policy execution. All inputs
 and focused diagnostics are in source-results/W2-1569. Native/image
 CC/LD/AR0/0/0; one component C frontend is recorded separately.
+
+The restored kernel config explicitly has CONFIG_BLK_CGROUP unset, so the
+cgroup-writeback entry not emitted in1569 is kept separate from helper
+inlining/non-emission; no configuration is added to supply it. The queued
+and direct writeback roots actually emitted remain the scope of the Source
+result.
