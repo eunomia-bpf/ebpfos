@@ -1361,6 +1361,15 @@ echo "$request_status" > /output/request-choices.rc
         # appears both inside the image-link command and on its own).
         # (USECASE, 2026-11-25, runner defect 5.)
         hold_inside_loader = bool(package) and not getattr(a,'workload_controller',None)
+        if hold_inside_loader:
+            # The hold runs as image-link's published child, so this is the
+            # one place a snapshot sees the published version live. Without
+            # this line the `--build-data-disk` path never took one: job 1719
+            # published (`publication-return 0`), reached CASE_REALTIME_END,
+            # and produced no `whiteout.*` because no `midrun` snapshot ran.
+            hold = hold.replace('/bin/busybox sh /case4-snapshot.sh published\n',
+                '/bin/busybox sh /case4-snapshot.sh published\n'
+                '/bin/busybox sh /case4-snapshot.sh midrun\n', 1)
         if build_disk or (a.switch_global and package):
             if not hold_inside_loader:
                 publication+='\n/bin/busybox sh /case4-hold.sh'
