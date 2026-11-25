@@ -358,5 +358,35 @@ throughput (5704.78 / 7274.26) with p99 20% higher (19.21 vs 16.01 ms), and at
 unpaired, one boot each, with host load recorded per arm
 (`host-contention.jsonl`); these are first-run numbers, not medians of a cohort.
 
-The inside-view arm (job 1674) was still running, so the trusted-service
-throughput/p99 against native comes from that arm, not from this table.
+### All three arms, matched at 4,096 MiB (job 1674 completes the set)
+
+| Arm | published | nginx req/s | nginx p99 | PG TPS | PG p99 | pg failed |
+|---|---|---:|---:|---:|---:|---:|
+| `native-out` | none (native) | 7274.26 | 16.01 ms | 486.05 | 122.01 ms | 0 |
+| `aot-out` (outside the view) | none | 5704.78 | 19.21 ms | 436.79 | 145.78 ms | 0 |
+| `aot-census-view` (**inside the view**) | **1368 verified, 0 trusted, 0 native** | 5084.03 | 19.39 ms | 453.55 | 144.16 ms | 0 |
+
+Reading, against native:
+
+- **Container overhead**: the workload runs in this image either way; what the
+  view costs on top of the same AOT image is `aot-out` → `aot-census-view`:
+  nginx **-10.9%** (5704.78 → 5084.03) and p99 +0.9% (19.21 → 19.39 ms);
+  PostgreSQL **+3.8%** (436.79 → 453.55) and p99 **-1.1%** (145.78 → 144.16 ms).
+  So publishing 1368 compiled functions into the container's scope costs a tenth
+  of nginx throughput and is inside noise for PostgreSQL - the two services move
+  in opposite directions, which is what one boot each without pairing shows.
+- **Trusted service vs native**: with the whole image verified, nginx still
+  reaches **69.9%** of native throughput (5084.03 / 7274.26) at p99 19.39 vs
+  16.01 ms, and PostgreSQL **93.3%** (453.55 / 486.05) at p99 144.16 vs
+  122.01 ms. Every arm ran `failed transactions 0`.
+- **Inside vs outside, per program**: 26 of 26 programs the harness ran have
+  the **identical exit code in all three arms** - not just native vs aot, but
+  native vs aot-out vs the inside-view arm. The 5 non-zero ones fail for the
+  same environmental reason in all three (listed in the table above). So no
+  program changes its result because 1368 functions were compiled and published
+  into its scope.
+
+One caveat kept honest: these are three single boots, not a paired cohort, and
+host load differs per arm (`host-contention.jsonl`). The 16 % gradient from
+native to aot-out is large enough to survive that; the ~4 % shifts between
+aot-out and aot-census-view are not, and are reported as observed, not causal.
