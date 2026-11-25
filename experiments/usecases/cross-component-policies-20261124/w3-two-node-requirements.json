@@ -1,0 +1,23 @@
+{
+  "question": "What would a W3 two-node run need, from the frozen configuration?",
+  "frozen": [
+    "# CONFIG_NUMA is not set",
+    "CONFIG_SLUB=y",
+    "CONFIG_MEMCG=y",
+    "# CONFIG_COMPACTION is not set",
+    "CONFIG_MIGRATION absent"
+  ],
+  "consequence": [
+    "with CONFIG_NUMA unset, node_requested is false for every call, tenant_placement_nid() is never consulted by slab, and page allocation has one node: a declared node changes nothing observable",
+    "CONFIG_MIGRATION absent means alloc_migration_target is not compiled (already projection-only in the source record)",
+    "CONFIG_COMPACTION unset means no compaction-driven migration to steer"
+  ],
+  "needed_for_a_measurement": [
+    "an image with CONFIG_NUMA=y and at least CONFIG_NODES_SHIFT=1, built from the pinned tree \u2014 an image change, outside the freeze",
+    "CONFIG_MIGRATION=y if the migration-target boundary is to be exercised",
+    "a QEMU guest with two NUMA nodes and memory on both, so a both-node placement is observable at all",
+    "one service cgroup declaring a node, a batch cgroup left undeclared, and a placement observation that does not depend on the allocator choosing to honour it"
+  ],
+  "alternative": "the source records what the policy would do; without that image the honest statement is the source-level one already written, not a number",
+  "limits": "Configuration and source reading; no build, no guest."
+}
