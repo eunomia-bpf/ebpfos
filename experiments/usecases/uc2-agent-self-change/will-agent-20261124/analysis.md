@@ -958,3 +958,25 @@ Third cohort outcome so far, five candidates:
 One of five candidates reached a cohort. That ratio is the honest summary of
 what a profile-driven loop produces on these paths: two rewrites vanish in
 codegen and two functions are refused by the ordinary verifier in both arms.
+
+## The free_to_pcs cohort runs beside item 26's arm
+
+Job 1638 was force-started at 05:06:30, twenty seconds after the coordinator's
+item 26 arm 1628 started its own guest (05:06:20), because quiet.lock was
+absent at the moment of the check and reappeared immediately afterwards. So for
+this cohort two guests share the host: the item 26 Redis arm and mine, with
+host load1 around 8.8 during the first window.
+
+Consequences, recorded now rather than after reading the numbers:
+
+- the cohort is a **co-run**, not an isolated one: its task times and service
+  tails carry host interference that the atime and stat cohorts did not have at
+  the same level;
+- the alternating-pair structure is still the right comparison (each pair
+  interleaves the two arms under the same conditions), which is why the
+  previous cohorts used it;
+- if the median lands on a side and a confirmation cohort is needed, that
+  second cohort should be run after item 26's chain finishes, so at least one
+  of the two is from a quieter host.
+
+Both facts belong with any number this cohort produces.
