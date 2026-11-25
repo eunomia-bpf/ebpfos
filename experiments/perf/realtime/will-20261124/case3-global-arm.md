@@ -157,6 +157,64 @@ published and running" vs "the image's own code running", which is what the
 case-3 claim needs. 1704 is **not** re-run (operator: a cohort that ran once
 is not repeated).
 
+## Result: control, nothing published (job 1722)
+
+Same image, same ROS 2 pilot, same co-running pgbench and stress-ng, same
+10 s signalled interval; no `--loop-package`, so nothing is published and the
+controllers execute the image's own code.
+
+| quantity | Native candidate (1704) | control, nothing published (1722) |
+|---|---|---|
+| execution samples | 15394 | 13604 |
+| median | 101.052 us | 40.691 us |
+| p99 | 258.286 us | 703.715 us |
+| p999 | 3125.599 us | 4839.354 us |
+| max | 4351.906 us | 11030.975 us |
+| executions over the 1000 us period | 20 (0.13 %) | 111 (0.82 %) |
+| inter-completion median | 999.842 us | 1027.922 us |
+| inter-completion p99 / p999 / max | 1311.4 / 4168.0 / 6195.5 us | 7070.8 / 10950.7 / 1144934.4 us |
+| missing / skipped attempts | 88 / 69 | 244 / 31 |
+| controller's logged max overrun | 4.878 ms | 1921.180 ms |
+| reported joint-state rate | 664.688 Hz | 409.227 and 480.661 Hz (two windows) |
+| max state delivery gap | 6.0 ms | 336.0 ms |
+| returned joint position | 1.0 | 1.0 |
+| pgbench TPS / p99 | 748.83 / 89.117 ms | 117.27 / 2164.339 ms |
+| host loadavg (1 min) over the run | 6.21-6.96 | 9.86-10.43 |
+| `controllers` rc | 0 (both active) | **143**, `controllers.txt` empty |
+
+Two facts about this control must be stated with it, because they decide how
+much the row can bear:
+
+1. **The two arms did not see the same host.** The candidate's 14 host samples
+   sit at loadavg 1 min 6.21-6.96; the control's 21 samples at 9.86-10.43,
+   i.e. the control ran under roughly half again the load. Every one of its
+   numbers is worse in the same direction (pgbench 117 vs 749 TPS, state
+   delivery 409/481 vs 665 Hz, worst gap 336 vs 6 ms), which is the expected
+   effect of the host, not of the publication. So this row is **not** a
+   paired comparison and its medians must not be read as a publication cost.
+2. **`controllers` rc 143 is the `timeout 12` wrapper, not a control
+   failure** (`run.py:426`: `timeout 12 ros2 control list_controllers`). The
+   guest itself published nothing, ran the interval and printed
+   `CASE_REALTIME_END`; `spawner`, `controller-manager`, `command`,
+   `position` all rc 0, the joint reached 1.0, and 20431
+   `/controller_manager/statistics/values` messages were captured with closed
+   start/end marks. The 12 s service call was simply slower than its wrapper
+   under that host load, so `controllers.txt` is empty and the `active` list
+   is missing - a diagnostic gap, not a dead controller stack.
+
+What the control therefore establishes, and nothing more:
+
+- with **no publication at all** on this image, the same loop still runs, the
+  joint still reaches its commanded 1.0 and the guest completes - so the
+  candidate arm's completion is not evidence about the published version by
+  itself;
+- the candidate's period-compliance (20 of 15394 over period, 0.13 %) and its
+  state delivery (664.7 Hz, 6 ms worst gap) are achieved under a *lighter*
+  host than this control had, so they are a property of that run, not a proof
+  that the published code beats the image's own code;
+- deciding that difference needs the two arms on the same host, which is one
+  more boot of each and is queued, not inferred from this pair.
+
 ## Result: AoT (job 1706)
 
 The AoT arm booted, published (`linked 1`, `linked 514`, the same six
