@@ -424,3 +424,37 @@ That matters for how the number is stated: a single arm's pause is not a
 property of its version. What is stable across all eleven is the *order of
 magnitude* - tens to a few hundred milliseconds to apply, and a withdrawal two
 to three orders of magnitude below it.
+
+### Final tally (all fourteen candidates run)
+
+| stage | published | pause (ms) | detach (ms) | tx | finished |
+|---|---|---|---|---|---|
+| 01 | 0 entries (45 components failed `_raw_spin_lock`) | - | - | - | - |
+| 04 | 1 of 2 | 150.881 | - | 7837 | no |
+| 08 | 1 of 1 | 77.364 | 0.789 | 10950 | yes |
+| 09 | 1 of 1 | 208.294 | - | 10466 | no |
+| 10 | 1 of 1 | 68.647 | - | 6749 | yes |
+| 11 | 1 of 1 | 429.494 | - | 9126 | yes |
+| 12 | 2 of 4 | 73.951 | - | 12545 | yes |
+| 13 | 2 of 4 | 82.990 | - | 13600 | yes |
+| 14 | 3 of 5 | 56.166 | 0.324 | 15603 | yes |
+| 16 | 3 of 6 | 189.842 | 0.156 | 15397 | yes |
+| 17 | 2 of 5 | 91.168 | 0.051 | 16862 | yes |
+| 18 | 2 of 5 | 53.295 | 0.060 | 14099 | yes |
+| 19 | 2 of 5 | 147.541 | 0.319 | 15753 | yes |
+| 20 | 2 of 5 | 114.358 | 0.100 | 16543 | yes |
+
+**12 of 14 apply live; 10 withdraw in full; 10 guests finish their services.**
+
+- Publish pause over the 12 that published: **min 53.295, median 87.079, max
+  429.494 ms**.
+- Detach pause where the window exists (7): **min 0.051, median 0.238, max
+  0.789 ms**.
+- Every finished arm: three workers rc 0, pgbench `failed 0`, 6.7k-16.9k
+  transactions under the published version, `services_ok` true.
+- The two that never finished (`04`, `09`) are the guest stall the W2 set
+  documents; they are "applied, rollback unobserved", not failures of the
+  switch.
+- `stage-01` is the one candidate with nothing to load, and its reason is
+  named: all 45 components failed to link on
+  `component unit source type mismatch: _raw_spin_lock`.
