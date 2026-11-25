@@ -228,3 +228,14 @@ evidence yet for a payload-size cause,verifier refusal or bad version code.
 No publication,ROS2 dataflow,timing or rollback is claimed.1582/1583 remain
 unexecuted behind the failed qualifications; bootstrap must be isolated
 before replacing those dependencies.
+
+Minimal diagnostic1594 Native and1595 AOT both boot successfully at the
+same4GiB/four vCPUs,using the frozen images and no ROS2/component files.
+Verbose console and actual meminfo/cmdline/version are retained in
+bootstrap-controls. This rules out an unconditional4GiB boot failure; it
+does not separate the full payload from the realtime QMP/pinning callback.
+The existing realtime runner now offers an explicit boot-only diagnostic:
+keep the full payload and normal pinning,launch no experimental component
+or ROS2 workload,and optionally expose early console through the existing
+guest kernel-argument parameter. Defaults and all measured windows remain
+unchanged; diagnostic runs are separate from the timed cohort.

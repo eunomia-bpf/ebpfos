@@ -214,6 +214,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
         try:
             guest(Path(scratch), output, boot_image, files,
                   script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
+                  kernel_args=config.get('guest_kernel_args',''),
                   extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off',
                                    *config.get('extra_qemu_args',())),
                   timeout_seconds=timeout_seconds or seconds+180,
@@ -503,6 +504,10 @@ echo $? > /output/stress.rc
         case=import_module('experiments.usecases.uc1-specialized.application_cases')
         script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(holder)),
                                              output,files,script)
+    if config.get('boot_only'):
+        # Keep the full mapped input payload and the normal QMP/pinning path.
+        # This diagnostic launches no ROS2 workload or component publisher.
+        script=SETUP+'\n/bin/busybox echo ROS2_PAYLOAD_BOOT > /dev/console\n/bin/busybox cat /proc/meminfo > /output/boot-meminfo\necho done > /output/done\n'
     if prepare_only:
         subprocess.run(['sh','-n'],input=script,text=True,check=True)
         for path in output.glob('*.sh'):
@@ -517,6 +522,9 @@ echo $? > /output/stress.rc
                 host_scheduler_trace=host_scheduler_trace,serial_observer=callback)
     if witness:case.observed_jit_boot(tree,image,output,boot,None)
     else:boot()
+    if config.get('boot_only'):
+        return dict(boot_only=True,image=image,payload_files=len(files),raw=str(output),
+                    experimental_publication=False,workload=False)
     metrics = ros2_metrics(output, image)
     receipt=output/'run/publication.json.gz'
     if receipt.exists():
@@ -756,6 +764,8 @@ def main():
     parser.add_argument('--compare-loop-scopes',action='store_true',help='alternate common-workload and ROS2 process scopes in one serial cohort')
     parser.add_argument('--publication-diagnostic',action='store_true',help='separate untimed QMP samples at publication')
     parser.add_argument('--ros2-statistics',action='store_true',help='retain the installed controller statistics topics')
+    parser.add_argument('--boot-only',action='store_true',help='diagnose the full ROS2 payload and normal pinning without loading components or running the workload')
+    parser.add_argument('--guest-kernel-args',default='',help='explicit untimed boot diagnostics; the default kernel arguments stay unchanged')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
     parser.add_argument('--pilot-sample', action='store_true')
@@ -786,6 +796,8 @@ def main():
         config['ros2_statistics']=True
     if args.publication_diagnostic:config['publication_diagnostic']=True
     if args.ros2_statistics:config['ros2_statistics']=True
+    if args.boot_only:config['boot_only']=True
+    if args.guest_kernel_args:config['guest_kernel_args']=args.guest_kernel_args
     if args.dry_run:
         if args.compare_loop_scopes:
             ros2_scope_pairs(args.tree,args.applications,raw,config,prepare_only=True)

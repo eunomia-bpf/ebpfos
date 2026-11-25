@@ -1,0 +1,20 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "native_job": 1594,
+  "aot_job": 1595,
+  "successful_boots": 2,
+  "guest_memory_mib": 4096,
+  "guest_cpus": 4,
+  "files": 0,
+  "experimental_components": 0,
+  "workloads": 0,
+  "diagnostic_console": true,
+  "limits": "Generic minimal guest does not use the realtime per-vCPU QMP pin callback or full ROS2 payload; it establishes that both frozen images can boot at4GiB,not the cause of1575/1576.",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
