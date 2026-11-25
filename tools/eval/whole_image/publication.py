@@ -190,13 +190,16 @@ def integrate_remote(root, revision='origin/main'):
                         {stages[b'2'][0], stages[b'3'][0]} != {b'100644', b'100755'}
                         for stages in conflicts.values()):
                     raise RuntimeError((merged.stdout + merged.stderr).decode(errors='replace'))
+                working_index = temporary.read_bytes()
                 _git(root, 'read-tree', working_tree, index=temporary)
                 for path, stages in conflicts.items():
                     mode, blob = stages[b'3']
                     _git(root, 'update-index', '--add', '--cacheinfo', mode.decode(),
                          blob.decode(), os.fsdecode(path), index=temporary)
                 working_tree = _git(root, 'write-tree', index=temporary).decode().strip()
-                _git(root, 'read-tree', working, index=temporary)
+                # Keep cached stat information for other staged/working
+                # layers; rebuilding this index with read-tree loses it.
+                temporary.write_bytes(working_index)
             # Both merges must succeed before any working file changes.
             _git(root, 'read-tree', '--no-recurse-submodules', '-m', '-u',
                  working, working_tree, index=temporary)
