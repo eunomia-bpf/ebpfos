@@ -372,3 +372,8 @@ The two that published and never finished (`04`, `09`) are the same stall the
 W2 set shows; `04` published one of its two entries and then went silent, `09`
 published its single entry and went silent. They are reported as "applied,
 rollback unobserved", not as successful switches.
+
+`stage-16` (3ca1d19c19, the package that adds `ext4fs_dirhash`) applies 3 of its
+6 entries in **189.841 ms**, then withdraws all 3 in **0.156 ms**
+(`restored 3`, `control_ns detach 156104`). Its `publication-return` is 1 for
+the same missing-extern reason, and the guest finishes.
