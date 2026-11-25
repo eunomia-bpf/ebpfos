@@ -57,6 +57,10 @@ directions write the same object.
 
   The last row is the one that matters: the adapter compiles against the real
   kernel headers when its field and its config are present.
+
+  Queued repeat of that row as job 1630: its output is `0` (no `error:` line),
+  and the command reports failure only because `grep -c` exits 1 when it finds
+  no match — an exit-code artefact of the check, not a compiler error.
 - No kernel, image, Native build; no guest; no publication. CC/LD/AR for the
   image are 0 in this step.
 
