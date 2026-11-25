@@ -254,3 +254,19 @@ qualification ended on that budget,not on memory or image validity;payload
 size is still not separated from the per-vCPU QMP pin callback,which minimal
 1594/1595 did not run. Exact receipts,argv,meminfo and the preview history
 are in bootstrap-controls/full-payload-result.json.
+
+Raising only the allowance then produced a clean second read. 1619 Native
+and1620 AOT ran the qualification command with --guest-console-seconds600 and
+every measured setting unchanged. Both booted past BIOS, reached userspace,
+loaded1,021 programs and linked514 entries, then both faulted in the page
+allocator: Native RIP__rmqueue_pcplist+0x7eb with the stack
+copy_table->ebpfos_ptview_bind->ebpfos_rule_bind_view->task_rule_resolve,and
+AOT RIP__rmqueue_pcplist+0x332 with
+.__bpf_native___alloc_frozen_pages_noprof_0_1 beneath get_page_from_freelist.
+Both show NULL RDX/RSI with list poison and CR2=8,rc1,worker RuntimeError
+'run guest incomplete'. So the qualification has two independent blockers:
+the90s silence allowance hid a real allocator fault during publication. The
+Native signature matches2289's,an open item (todo line276);this adds the AOT
+arm and the compiled-allocator frame. Full traces and both raw folders are in
+bootstrap-controls/qualification-r2-result.json. Timed1582 and AOT-tiered1583
+stay blocked behind a clean qualification;no timed arm has run.

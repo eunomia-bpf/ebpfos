@@ -1,59 +1,64 @@
 {
-  "research_questions": [
-    "RQ7"
-  ],
-  "command": [
-    "python3",
-    "experiments/perf/realtime/run.py",
-    "--tree",
-    "/workspaces/store/trees/edit-loop-native",
-    "--applications",
-    "/workspaces/store/apps/static",
-    "--retain-loop-version",
-    "--loop-package",
-    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
-    "--run",
-    "20261124-will-ros2-scopes",
-    "--compare-loop-scopes",
-    "--map-create-native-package",
-    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
-    "--map-create-aot-package",
-    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
-    "--quiet-lock",
-    "/workspaces/.agent-state/coordinator/quiet.lock",
-    "ros2-pairs"
-  ],
-  "settings": {
-    "period_us": 1000,
-    "priority": 80,
-    "threads": 4,
-    "guest_memory_mib": 4096,
-    "duration_seconds": 60,
-    "warmup_seconds": 5,
-    "pairs": 10,
-    "planned_arms": 40,
-    "queue": "one timed arm at a time; no other guest/producer/whole-image job alongside",
-    "duration_scope": "duration_seconds=60 is the unchanged base cyclictest configuration; collect_ros2 interference uses its existing10-second pgbench arm,15-second stress timeout and4-second frequency probe",
-    "ros2_pgbench_seconds": 10,
-    "ros2_stress_timeout_seconds": 15,
-    "ros2_frequency_probe_seconds": 4
-  },
-  "actual_timed_arms": 0,
-  "prerequisites": "Actual1530 producer package and clean Native/AOT qualifications using ONE1393Kilted installation; finish already active functional guests/host work before timed run",
-  "quiet_lock": "/workspaces/.agent-state/coordinator/quiet.lock",
-  "priority": "Case3 timed40, then USECASE case2 agent loop, then VERIFY item26 triple120",
-  "image_CC": 0,
-  "image_LD": 0,
-  "image_AR": 0,
-  "dry_run_returncode": 0,
-  "preview_scope": "Actual740-graph candidate,all four Native/AOT x workloads/process payloads and shell scripts;40planned arms; no guest",
-  "candidate_preview_submission": {
-    "job": "1580",
-    "receipt": "/workspaces/store/queue/job-1580/trials/1795565437366831805/receipt.json"
-  },
-  "submission": {
-    "job": "1582",
-    "receipt": "/workspaces/store/queue/job-1582/trials/1795565591391840108/receipt.json"
-  },
-  "state": "1582 not executed; qualification1575/1576 failed at BIOS/pre-kernel stage; no timed arm. Retain old requests and diagnose bootstrap before new qualification/timing dependencies."
+ "research_questions": [
+  "RQ7"
+ ],
+ "command": [
+  "python3",
+  "experiments/perf/realtime/run.py",
+  "--tree",
+  "/workspaces/store/trees/edit-loop-native",
+  "--applications",
+  "/workspaces/store/apps/static",
+  "--retain-loop-version",
+  "--loop-package",
+  "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+  "--run",
+  "20261124-will-ros2-scopes",
+  "--compare-loop-scopes",
+  "--map-create-native-package",
+  "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+  "--map-create-aot-package",
+  "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+  "--quiet-lock",
+  "/workspaces/.agent-state/coordinator/quiet.lock",
+  "ros2-pairs"
+ ],
+ "settings": {
+  "period_us": 1000,
+  "priority": 80,
+  "threads": 4,
+  "guest_memory_mib": 4096,
+  "duration_seconds": 60,
+  "warmup_seconds": 5,
+  "pairs": 10,
+  "planned_arms": 40,
+  "queue": "one timed arm at a time; no other guest/producer/whole-image job alongside",
+  "duration_scope": "duration_seconds=60 is the unchanged base cyclictest configuration; collect_ros2 interference uses its existing10-second pgbench arm,15-second stress timeout and4-second frequency probe",
+  "ros2_pgbench_seconds": 10,
+  "ros2_stress_timeout_seconds": 15,
+  "ros2_frequency_probe_seconds": 4
+ },
+ "actual_timed_arms": 0,
+ "prerequisites": "Actual1530 producer package and clean Native/AOT qualifications using ONE1393Kilted installation; finish already active functional guests/host work before timed run",
+ "quiet_lock": "/workspaces/.agent-state/coordinator/quiet.lock",
+ "priority": "Case3 timed40, then USECASE case2 agent loop, then VERIFY item26 triple120",
+ "image_CC": 0,
+ "image_LD": 0,
+ "image_AR": 0,
+ "dry_run_returncode": 0,
+ "preview_scope": "Actual740-graph candidate,all four Native/AOT x workloads/process payloads and shell scripts;40planned arms; no guest",
+ "candidate_preview_submission": {
+  "job": "1580",
+  "receipt": "/workspaces/store/queue/job-1580/trials/1795565437366831805/receipt.json"
+ },
+ "submission": {
+  "job": "1582",
+  "receipt": "/workspaces/store/queue/job-1582/trials/1795565591391840108/receipt.json"
+ },
+ "state": "1582 not executed; qualification1575/1576 failed at BIOS/pre-kernel stage; no timed arm. Retain old requests and diagnose bootstrap before new qualification/timing dependencies.",
+ "bootstrap_consequence": {
+  "fact": "ros2_scope_pairs calls the same collect_ros2->boot path, which uses timeout_seconds=config.get('timeout_seconds',90) (run.py:520). With loglevel3 printing nothing before userspace, and full-payload boot-only1604/1605 reaching userspace at91.3955s/95.7351s, the unmodified timed command would hit the same silence allowance.",
+  "evidence": "experiments/perf/realtime/will-20261124/bootstrap-controls/full-payload-result.json",
+  "state": "recorded consequence only; the timed plan's own command bytes and all measured settings are unchanged, and no timed arm has run"
+ }
 }

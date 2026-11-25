@@ -1,0 +1,91 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "question": "Do the failed 1575/1576 qualifications complete when only the console-silence allowance is raised, with every measured setting unchanged?",
+  "answer": "No. Raising the allowance let both guests boot past BIOS and reach userspace, components loaded and entries linked, and then both faulted in the page allocator. This is a real kernel fault, not a console-timeout artifact; it is the first observation of that fault with the allowance removed from the picture.",
+  "runs": [
+    {
+      "image": "native",
+      "job": 1619,
+      "trial": "1795574705745135223",
+      "returncode": 1,
+      "status": {
+        "start": "2026-11-25T02:47:42.188153032Z",
+        "end": "2026-11-25T02:53:59.790541779Z",
+        "result": {
+          "Failed": 1
+        }
+      },
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261125-will-ros2-qualify-native-r2/pilot-native",
+      "worker_error": "tools/kvm_guest/__init__.py:398 RuntimeError: run guest incomplete (no RT_COMPONENT_COMPLETE)",
+      "loaded_lines": 1021,
+      "linked": 514,
+      "fault": {
+        "message": "BUG: kernel NULL pointer dereference, address: 0000000000000008; #PF: supervisor write access in kernel mode",
+        "rip": "__rmqueue_pcplist+0x7eb/0x930",
+        "registers": "RDX=0, RSI/R14=dead000000000122/100 (list poison), CR2=0x8",
+        "stack": [
+          "get_page_from_freelist",
+          "__alloc_frozen_pages_noprof",
+          "get_free_pages_noprof",
+          "copy_table",
+          "ebpfos_ptview_bind",
+          "ebpfos_rule_bind_view",
+          "task_rule_resolve",
+          "do_syscall_64"
+        ],
+        "cpu": "CPU 3, PID 4058, busybox, 7.1.8+ #1 PREEMPTLAZY",
+        "tail": "busybox[4058] exited with irqs disabled; exited with preempt_count 2"
+      }
+    },
+    {
+      "image": "aot",
+      "job": 1620,
+      "trial": "1795574714443003814",
+      "returncode": 1,
+      "status": {
+        "start": "2026-11-25T02:47:53.806677455Z",
+        "end": "2026-11-25T02:56:02.591288256Z",
+        "result": {
+          "Failed": 1
+        }
+      },
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261125-will-ros2-qualify-aot-r2/pilot-aot",
+      "worker_error": "tools/kvm_guest/__init__.py:398 RuntimeError: run guest incomplete (no RT_COMPONENT_COMPLETE)",
+      "loaded_lines": 1021,
+      "linked": 514,
+      "fault": {
+        "message": "BUG: kernel NULL pointer dereference, address: 0000000000000008; #PF: supervisor write access in kernel mode",
+        "rip": "__rmqueue_pcplist+0x332/0xaf0",
+        "registers": "RCX=dead000000000122 (list poison), RSI=0, CR2=0x8",
+        "stack": [
+          "get_page_from_freelist",
+          ".__bpf_native___alloc_frozen_pages_noprof_0_1+0x164/0x206"
+        ],
+        "cpu": "7.1.8+ #1 PREEMPTLAZY"
+      }
+    }
+  ],
+  "relation_to_lower": {
+    "same_signature": "experiments/final-real-applications/storage-adapter-20261123/analysis.md already records Native guest2289 faulting in __rmqueue_pcplist+0x7eb with NULL RDX and list poison before application startup on the full 1026-entry loop package.",
+    "new_information": "The AOT arm reproduces it, and the compiled allocator path (.__bpf_native___alloc_frozen_pages_noprof_0_1) shows the AOT published body itself allocating. Both arms reach linked=514 first, so the fault is inside publication, after 1021 program loads.",
+    "not_new_evidence": "This is not a new failure class, and it does not by itself localise the cause to the compiler, the image or the package.",
+    "tracked_as": "docs/paper-1201/todo.md line276 (USECASE 11-23 12:10Z, item5): 2289's bulk loop still faults in __rmqueue_pcplist before application startup and is not treated as an ABI fix or a clean RT latency."
+  },
+  "cause_of_the_original_failure": "1575/1576 stopped at the 90s console allowance (run.py:520) and so never reached this fault. 1604/1605 boot-only showed the images do reach userspace at 91--96s. Both statements stand; the qualification has a second, independent blocker behind the first.",
+  "changed": "experiments/perf/realtime/run.py --guest-console-seconds (default 90 unchanged); the two runs use 600 with every measured setting unchanged.",
+  "unchanged": {
+    "guest_memory_mib": 4096,
+    "threads": 4,
+    "kernel_arguments": "default",
+    "payload": "same 740-graph candidate and per-image map_create package",
+    "images": "frozen Native and AOT"
+  },
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "state": "actual outcome recorded; 1582 timed cohort and 1583 AOT tiered still blocked behind a clean qualification"
+}
