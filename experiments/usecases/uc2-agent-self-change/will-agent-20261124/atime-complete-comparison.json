@@ -1,0 +1,50 @@
+{
+  "version": "atime-filter-order-r3",
+  "command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--run",
+    "20261125-will-agent-atime-complete-comparison",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/package",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-workload",
+    "libbpf",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-pairs",
+    "1",
+    "--switch-diagnostic",
+    "switch-run"
+  ],
+  "run": "20261125-will-agent-atime-complete-comparison",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison",
+  "normal_job": 1510,
+  "normal_verdict": "verified",
+  "site_verdict": "open",
+  "site_pending": 47,
+  "execution_witness_job": 1603,
+  "scope": "case4-build; same scope_from_start/controller separation",
+  "status": "prepared; not submitted",
+  "reason": "1578 original lacked a complete service/integrity cohort;1603 now supplies both actual JIT entry evidence and a completed candidate. Obtain the missing complete original/candidate comparison with unchanged parameters and no debugger.",
+  "previews": [
+    {
+      "arm": "image",
+      "shell_syntax": "passed",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison/pair-00-image"
+    },
+    {
+      "arm": "upstream",
+      "shell_syntax": "passed",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison/pair-00-upstream"
+    }
+  ],
+  "limits": "One new pair, no tuning/settings changes. Retain all failures and shared-host interference; do not treat a task decrease alone as causal. First kept gain remains unobserved until a measured keep decision."
+}
