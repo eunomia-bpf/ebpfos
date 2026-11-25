@@ -55,5 +55,5 @@
     "job": "1582",
     "receipt": "/workspaces/store/queue/job-1582/trials/1795565591391840108/receipt.json"
   },
-  "state": "queued with qualification-success dependencies; KVM group remains paused; manual start only after actual clean qualifications and all active guest/heavy work finishes"
+  "state": "1582 not executed; qualification1575/1576 failed at BIOS/pre-kernel stage; no timed arm. Retain old requests and diagnose bootstrap before new qualification/timing dependencies."
 }

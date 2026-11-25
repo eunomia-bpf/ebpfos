@@ -214,3 +214,17 @@ IR files of at least64KiB using xz-1: 3699460884 ->
 ELF/BTF/plans are unchanged. No active producer input or frozen unit tree
 is compressed. The shared restore_retained helper handles the xz paths
 before any later IR consumer. All retention records remain in closed-ir-1572.
+
+## Qualification bootstrap failure,1575/1576
+
+Both real attempts return1 without a kernel/application/component-loader
+record: only SeaBIOS/iPXE and Booting from ROM precede90 seconds of console
+silence. Each waited290s for the existing memory admission reserve before
+launch; configured memory remains4GiB/four vCPUs. Full argv,input sizes/
+mtimes,serials,admission records and code snapshot remain in qualification-
+1575/1576. Recorded artifacts total1,025,517,015B including host-only image/
+compiler metadata; the mapped app files total332,978,388B. This is no
+evidence yet for a payload-size cause,verifier refusal or bad version code.
+No publication,ROS2 dataflow,timing or rollback is claimed.1582/1583 remain
+unexecuted behind the failed qualifications; bootstrap must be isolated
+before replacing those dependencies.

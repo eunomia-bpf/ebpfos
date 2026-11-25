@@ -1,0 +1,20 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "job": 1576,
+  "image": "aot",
+  "returncode": 1,
+  "stage": "BIOS Booting from ROM; no kernel/application/experimental loader evidence",
+  "console_idle_seconds": 90,
+  "configured_ram_mib": 4096,
+  "waited_memory_seconds": 290,
+  "peak_rss_kib": 1038128,
+  "workload_reached": false,
+  "component_loads_observed": false,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
