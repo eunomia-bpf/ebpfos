@@ -126,5 +126,48 @@
     },
     "unchanged": "same package, same map_create holder, same 4GiB/4vCPU; only the loop scope differs",
     "state": "running; outcome pending, not claimed"
+  },
+  "reproduce_and_qualify_chain": {
+    "why": "component-733 (operations:sys_call_table) failed compose on 804 absent member inputs; those inputs are now all on disk, so the package can be re-produced. See allocator-fault-isolation.md.",
+    "queued_2026_11_25_0445Z": [
+      {
+        "job": 1636,
+        "kind": "re-produce the loop package",
+        "group": "heavy",
+        "after": 1629,
+        "command": "python3 experiments/usecases/component-composition/prepare.py --tree ... --config experiments/final-real-applications/component-variant.json --source-prefix /kernel/sched/ --source-prefix /kernel/time/ --out .../final-real-components/loop --retain-intermediates --estimated-additional-gib 6 --wait-for .../units-0_9987-restored.marker",
+        "same_command_as": 1530,
+        "dry_run_returncode": 0
+      },
+      {
+        "job": 1637,
+        "kind": "Native qualification",
+        "group": "kvm",
+        "after": 1636,
+        "guest_console_seconds": 600,
+        "run_id": "20261125-will-ros2-qualify-native-r3",
+        "dry_run_returncode": 0,
+        "dry_run_files": 14991
+      },
+      {
+        "job": 1639,
+        "kind": "AOT qualification",
+        "group": "kvm",
+        "after": 1637,
+        "guest_console_seconds": 600,
+        "run_id": "20261125-will-ros2-qualify-aot-r3"
+      },
+      {
+        "job": 1640,
+        "kind": "40 timed case3 arms",
+        "group": "kvm",
+        "after": 1639,
+        "guest_console_seconds": 600,
+        "command_note": "the timed-plan command plus --guest-console-seconds 600, since ros2_scope_pairs reaches the same collect_ros2->boot 90s allowance",
+        "dry_run_returncode": 0
+      }
+    ],
+    "retained_old_jobs": "1582/1583 stay Queued on their failed 1575/1576 dependencies and are not reused; this chain replaces them. 1619/1620/1625 keep their raw.",
+    "state": "queued behind the item 26 quiet window (1629); all four wait, none started"
   }
 }
