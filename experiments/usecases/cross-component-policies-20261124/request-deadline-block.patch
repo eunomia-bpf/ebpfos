@@ -16,10 +16,9 @@ index 8808ee76e..0fbf12eed 100644
  
  #define BIO_RESET_BYTES		offsetof(struct bio, bi_max_vecs)
 diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
-index 18a2388ba..3cd2171e3 100644
 --- a/include/linux/blk-mq.h
 +++ b/include/linux/blk-mq.h
-@@ -216,6 +216,10 @@ struct request {
+@@ -216,8 +216,60 @@ struct request {
  	 */
  	rq_end_io_fn *end_io;
  	void *end_io_data;
@@ -29,7 +28,57 @@ index 18a2388ba..3cd2171e3 100644
 +	u64 request_id;
  };
  
++/* A request carries the lease of the bios that built it: the earliest
++ * deadline wins, and a request without one takes the incoming lease.
++ */
++static inline void blk_rq_inherit_request_deadline(struct request *rq,
++		u64 deadline_ns, u64 request_id)
++{
++	if (deadline_ns && (!rq->request_deadline_ns ||
++			   deadline_ns < rq->request_deadline_ns)) {
++		rq->request_deadline_ns = deadline_ns;
++		rq->request_id = request_id;
++	}
++}
++
++static inline void blk_rq_clear_request_deadline(struct request *rq)
++{
++	rq->request_deadline_ns = 0;
++	rq->request_id = 0;
++}
++
++static inline u64 blk_rq_request_deadline(const struct request *rq)
++{
++	return rq->request_deadline_ns;
++}
++
++/* After a bio completes or a request is split, the request's lease is the
++ * earliest deadline still carried by the bios it holds; when the last leased
++ * bio goes, the request keeps none. Reading the bios back is what makes the
++ * value correct rather than merely inherited.
++ */
++static inline void blk_rq_recompute_request_deadline(struct request *rq)
++{
++	struct bio *bio;
++	u64 deadline_ns = 0, request_id = 0;
++
++	/* The request's bios are a list through bio->bi_next; walking it here
++	 * avoids depending on a macro defined further down this header. */
++	for (bio = rq->bio; bio; bio = bio->bi_next) {
++		if (!bio->bi_request_deadline_ns)
++			continue;
++		if (!deadline_ns || bio->bi_request_deadline_ns < deadline_ns) {
++			deadline_ns = bio->bi_request_deadline_ns;
++			request_id = bio->bi_request_id;
++		}
++	}
++	rq->request_deadline_ns = deadline_ns;
++	rq->request_id = deadline_ns ? request_id : 0;
++}
++
  /*
+  * Returns a mask with all bits starting at req->phys_gap_bit set to 1.
+  */
 diff --git a/block/bio.c b/block/bio.c
 --- a/block/bio.c
 +++ b/block/bio.c
@@ -445,11 +494,12 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  		work->nr_pages = dirty;
  		work->sync_mode = WB_SYNC_NONE;
  		work->range_cyclic = 1;
-@@ -2175,6 +2191,7 @@
+@@ -2175,6 +2191,8 @@
  		.range_cyclic	= 1,
  		.reason		= reason,
  	};
-+	wb_work_set_request(&work, lease.deadline_ns, lease.request_id);
++	wb_work_set_request(&work, current->task_lease_deadline_ns,
++			    current->task_lease_request_id);
  	struct blk_plug plug;
  
  	blk_start_plug(&plug);
@@ -499,19 +549,21 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  
  		nr_pages = wb_writeback(wb, &work);
  	}
-@@ -2860,6 +2887,7 @@
+@@ -2860,6 +2887,8 @@
  		.nr_pages		= nr,
  		.reason			= reason,
  	};
-+	wb_work_set_request(&work, lease.deadline_ns, lease.request_id);
++	wb_work_set_request(&work, current->task_lease_deadline_ns,
++			    current->task_lease_request_id);
  
  	if (!bdi_has_dirty_io(bdi) || bdi == &noop_backing_dev_info)
  		return;
-@@ -2939,6 +2968,7 @@
+@@ -2939,6 +2968,8 @@
  		.reason		= WB_REASON_SYNC,
  		.for_sync	= 1,
  	};
-+	wb_work_set_request(&work, lease.deadline_ns, lease.request_id);
++	wb_work_set_request(&work, current->task_lease_deadline_ns,
++			    current->task_lease_request_id);
  
  	/*
  	 * Can't skip on !bdi_has_dirty() because we should wait for !dirty

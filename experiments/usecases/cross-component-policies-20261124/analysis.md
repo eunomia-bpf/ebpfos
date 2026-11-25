@@ -951,3 +951,51 @@ function compares two deadlines to choose what runs first. So the honest claim
 for the W2 arm is "the request identity is carried across components", not
 "requests are scheduled by deadline"; the ordering half needs the block units,
 which lower to zero entries today.
+
+## The block layer now lowers — the ordering half of W2 exists
+
+The previous section said the ordering half was missing because the block
+units produced no entries. That was a defect, not a limit, and it is fixed.
+Four things were wrong in the layer:
+
+1. `blk_rq_inherit_request_deadline`, `blk_rq_clear_request_deadline` and
+   `blk_rq_request_deadline` were **called from six translation units and
+   never defined** — the include hunk added only the two fields.
+2. A fourth, `blk_rq_recompute_request_deadline`, was likewise called and
+   never defined; that is the one that makes a request's lease correct after a
+   bio completes or a request splits, by reading the bios still attached.
+3. `fs/fs-writeback.c`'s `writeback_inodes_wb` used a `lease` local that did
+   not exist.
+4. The first version of the recompute helper used `__rq_for_each_bio`, which
+   is defined later in the same header — an include-order trap that made all
+   seven block units fail at once.
+
+With the helpers defined in `blk-mq.h` next to the struct, and the recompute
+walking `rq->bio` through `bi_next` directly, `raw/cross-policy-W2-1626p`
+lowers **every** block unit, 30 entries:
+
+| Unit | Entries |
+|---|---:|
+| `block/bio.c` | 5 (`bio_init`, `bio_reset`, `bio_reuse`, `__bio_clone`, `bio_uninit`) |
+| `block/blk-mq.c` | 7 (`blk_rq_init`, `blk_mq_rq_ctx_init`, `blk_mq_free_request`, `blk_update_request`, …) |
+| `block/blk-merge.c` | 3 (`attempt_merge`, `bio_attempt_back_merge`, `bio_attempt_front_merge`) |
+| `block/blk-flush.c` | 3 |
+| `block/blk-mq-sched.c` | 2, including **`sched_rq_cmp`** |
+| `block/blk-core.c` | 1 (`submit_bio`) |
+| `fs/fs-writeback.c` | 7 |
+| `kernel/fork.c` | 2 (`copy_process`, `dup_task_struct`) |
+
+And the comparator now orders by the lease, after the existing hctx order:
+
+```c
+if (rqa->mq_hctx != rqb->mq_hctx)
+        return rqa->mq_hctx > rqb->mq_hctx;
+if (!rqa->request_deadline_ns)
+        return !!rqb->request_deadline_ns;
+if (!rqb->request_deadline_ns)
+        ...
+```
+
+So the earlier statement in this file — "no packaged function compares two
+deadlines" — held for the package built from the receive/cache/setter runs. The
+block layer changes that, and the next package must include it.
