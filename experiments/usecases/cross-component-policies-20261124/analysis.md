@@ -638,3 +638,33 @@ hunks restructure; the comparison result is preserved in each case. This says
 what the patches touch, not that the policy is correct or measured — that is
 the epoch plan and the missing run.
 
+
+## Which W2 classes the frozen layout path can install
+
+The classifier distinguishes the classes, and the distinction is not the one
+the earlier note assumed (`layout-classes-w2.json`):
+
+| Class | Strategy | sizeof | Why |
+|---|---|---:|---|
+| `sk_buff` | **side** | 208 -> 224 | retained representations unchanged, added fields are integers |
+| `task_struct` | epoch | 2560 -> 2624 | classifier says changed representation |
+| `bio` | epoch | 96 -> 112 | same |
+
+Placement does not change this for `task_struct`: a single trailing `u64`
+inside the existing 15-byte tail padding gives 2560 -> 2560 and the classifier
+still returns `epoch` with "changed representation or removed field", and the
+same holds for a trailing pointer. So the size change is not the reason; the
+classifier's complete-source-record comparison is.
+
+`side-fields` is the pass that could install static storage, and it iterates
+*initialized static globals* only. On the two dynamic-class translation units
+it reports 0 storage rows and 0 accesses, and on `init/init_task.c` — the one
+static `task_struct` — it refuses with "field relocation needs named complete
+byte-aligned members". Hence:
+
+- `sk_buff` can be installed by the existing side-storage path;
+- `task_struct` and `bio` need the epoch strategy, whose missing input is the
+  per-task (and per-bio) population/ownership adapter.
+
+Nothing was installed, published or run here; this is tool output over the
+pinned source IRs.

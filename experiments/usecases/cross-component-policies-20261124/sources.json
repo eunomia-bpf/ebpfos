@@ -532,5 +532,171 @@
     },
     "result": "source-results-W2receive-1618.json",
     "note": "diagnostic only: the same two task fields placed at the randomized end of task_struct, to see whether the layout classifier stops calling them a representation change"
+  },
+  "W2one": {
+    "headers": [
+      "include/linux/sched.h"
+    ],
+    "units": {
+      "kernel/sched/core.c": [
+        "try_to_wake_up"
+      ]
+    },
+    "requires": {
+      "note": "applies on top of request-deadline-block.patch: it uses the task, skb and request value fields that patch adds"
+    },
+    "patches": [
+      "request-deadline-block-nosched.patch",
+      "task-lease-pointer.patch",
+      "request-lease-setter.patch"
+    ],
+    "projection_only": {
+      "block/bio.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-core.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-flush.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-merge.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-mq-sched.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-mq.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "fs/fs-writeback.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/linux/blk-mq.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/linux/blk_types.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/linux/skbuff.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/uapi/linux/prctl.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "kernel/fork.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "kernel/sys.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "net/core/skbuff.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "net/ipv4/tcp.c": {
+        "functions": [],
+        "reason": "another layer"
+      }
+    },
+    "result": "source-results-W2receive-1618.json",
+    "note": "diagnostic only: the same two task fields placed at the randomized end of task_struct, to see whether the layout classifier stops calling them a representation change"
+  },
+  "W2inittask": {
+    "headers": [],
+    "units": {
+      "init/init_task.c": [
+        "init_task"
+      ]
+    },
+    "requires": {
+      "note": "applies on top of request-deadline-block.patch: it uses the task, skb and request value fields that patch adds"
+    },
+    "patches": [
+      "request-deadline-block-nosched.patch",
+      "task-lease-pointer.patch",
+      "request-lease-setter.patch"
+    ],
+    "projection_only": {
+      "block/bio.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-core.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-flush.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-merge.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-mq-sched.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "block/blk-mq.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "fs/fs-writeback.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/linux/blk-mq.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/linux/blk_types.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/linux/sched.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/linux/skbuff.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "include/uapi/linux/prctl.h": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "kernel/fork.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "kernel/sys.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "net/core/skbuff.c": {
+        "functions": [],
+        "reason": "another layer"
+      },
+      "net/ipv4/tcp.c": {
+        "functions": [],
+        "reason": "another layer"
+      }
+    },
+    "result": "source-results-W2receive-1618.json",
+    "note": "diagnostic only: the same two task fields placed at the randomized end of task_struct, to see whether the layout classifier stops calling them a representation change"
   }
 }

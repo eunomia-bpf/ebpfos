@@ -1,0 +1,44 @@
+{
+  "question": "Which W2 object classes can the existing frozen layout path install, and which need an epoch?",
+  "method": "layout-types (explicit OLD=NEW) and side-fields over the pinned original/candidate source IR; kernel/sched/core.c for the dynamic classes, init/init_task.c for the static init_task object",
+  "dynamic_classes": [
+    {
+      "type": "task_struct",
+      "new_bytes": 2624,
+      "old_bytes": 2560,
+      "reason": "changed representation or removed field",
+      "strategy": "epoch"
+    },
+    {
+      "type": "sk_buff",
+      "new_bytes": 224,
+      "old_bytes": 208,
+      "reason": "retained representations with added integer fields",
+      "strategy": "side"
+    },
+    {
+      "type": "bio",
+      "new_bytes": 112,
+      "old_bytes": 96,
+      "reason": "changed representation or removed field",
+      "strategy": "epoch"
+    }
+  ],
+  "init_task": {
+    "returncode": 1,
+    "report": {
+      "reason": "field relocation needs named complete byte-aligned members",
+      "status": "unsupported"
+    },
+    "note": "init_task is the one static task_struct; side-fields refuses it: \"field relocation needs named complete byte-aligned members\""
+  },
+  "findings": [
+    "sk_buff is classified side: every retained field keeps its representation and the added fields are integers, so the existing static side-storage pass applies",
+    "task_struct and bio are classified epoch even when sizeof does not change (one trailing u64 also gives 2560 -> 2560 with reason \"changed representation or removed field\")",
+    "side-fields rewrites static initialized globals only; for the dynamic classes it reports 0 storage rows and 0 accesses on these translation units, so it cannot supply per-object storage by itself",
+    "the static task_struct (init_task) is refused by side-fields, so a task epoch cannot lean on it"
+  ],
+  "conclusion": "W2 needs an epoch for task_struct (and bio); sk_buff can use side storage. The epoch input that is still absent is the per-task population/ownership adapter (w2-epoch-plan.json).",
+  "limits": "Classifier output and one static pass over two source IRs per class; nothing installed, published or run. A refusal is a tool limitation on this input, not a proof that no strategy exists.",
+  "tools": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/{layout-types,side-fields}"
+}
