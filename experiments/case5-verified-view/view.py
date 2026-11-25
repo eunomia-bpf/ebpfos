@@ -152,8 +152,8 @@ def build_reproducers(args):
             ('madv_populate',[mm/'madv_populate.c',mm/'vm_util.c',mm/'thp_settings.c'],[]),
             ('file_stressor',[selftests/'filesystems/file_stressor.c'],[]),
             ('mlock-random-test',[mm/'mlock-random-test.c'],['-lcap'])]
-        commands=[(name,[('cc','-O2','-Wall','-isystem',str(uapi),'-I',str(selftests),'-I',str(mm),
-                *[str(p)for p in sources],'-lrt','-lpthread','-lm',*extra,'-o',str(destination/name))],
+        commands=[(name,('cc','-O2','-Wall','-isystem',str(uapi),'-I',str(selftests),'-I',str(mm),
+                *[str(p)for p in sources],'-lrt','-lpthread','-lm',*extra,'-o',str(destination/name)),
             sources[0])for name,sources,extra in plans]
         if args.dry_run:
             print(json.dumps(dict(commands=[c for _,c,_ in commands],kernel_build=False,guest=False)))
