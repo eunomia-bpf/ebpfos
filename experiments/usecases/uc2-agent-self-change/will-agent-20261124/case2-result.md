@@ -45,10 +45,36 @@ field is written. `__tcp_transmit_skb`'s w2 object cannot load because
 for a projection unit is the transient staging path
 `.../raw/cross-policy-W2receive-1626k/projection/new/net/ipv4/tcp_output.c`.
 
-The timed arm (job 1654) is measuring the 11 admitted entries; its row in
-`versions.csv` still reads `pending` and its `first_kept_gain_seconds` is
-empty, which means "not measured", never "no gain". The full per-function table
-is in `experiments/usecases/cross-component-policies-20261124/analysis.md`.
+The timed arm (job 1654) **died and was killed as a named bug**, so the
+11 admitted entries have no measured task time yet; its row in `versions.csv`
+reads `pending` and its `first_kept_gain_seconds` is empty, which means
+"not measured", never "no gain". The full per-function table is in
+`experiments/usecases/cross-component-policies-20261124/analysis.md`.
+
+### Why job 1654 is a bug, not noise
+
+Every **control** arm returned 0. Every **candidate** arm reached
+`COMPONENT_PHASE before-publication` and then hung to `guest console inactive
+for 600s`; `build-controller.rc`, its `.stdout` and its `.done` were never
+written and no `run/` was exported. The isolation is one flag: job 1647 ran the
+same `--switch-application build` with the same package and 2048 MiB and **no
+`--build-lease-ms`**, and its candidate finished. So the lease path is the
+cause, and it matches the layout verdict: `layout-classes-w2.json` says
+`task_struct` needs the `epoch` strategy (2624 vs 2560 bytes), and
+`task-lease-epoch/README.md` states that its `dup_task_struct`/`free_task`
+hooks "are written but nothing calls them".
+
+The lease cannot be repaired without an image change: the adapter needs
+`CONFIG_LINK_MIGRATION`, which the frozen configuration does not define, so it
+compiles to stubs. Under the freeze the arm is therefore re-run either once
+**without** `--build-lease-ms` (which measures publication, not the lease) or
+after the freeze lifts.
+
+Some of what 1654 was killed before settling is already known from the
+candidate's own publication output: it published `__x64_sys_prctl` as a
+**trusted** entry (`loaded __x64_sys_prctl trusted 8 12892`) and reported
+`functions verified 11 trusted 19 native 0 pipeline_bugs 1 refused 0` = 31,
+matching item 19's admission exactly.
 
 `proposals-report.md` lists every version with both verdicts and its jobs.
 
