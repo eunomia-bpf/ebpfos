@@ -410,3 +410,17 @@ Twelve of the fourteen candidates have run (the last two are in the queue);
   under the published version.
 - Two published and never finished (`04`, `09`); both are the same guest stall
   the W2 set shows, reported as "applied, rollback unobserved".
+
+### The publish pause is a property of the run, not of the version
+
+`stage-18` and `stage-19` publish **byte-identical** packages (verified by
+sha256 over the (target, program) -> object mapping earlier in this file). Their
+measured publish pauses are **53.295 ms** and **147.541 ms** - a factor of 2.8
+for the same bytes, same entry count, same image. So the pause is dominated by
+the host and the guest's state at the moment of the switch, not by which
+functions the package contains.
+
+That matters for how the number is stated: a single arm's pause is not a
+property of its version. What is stable across all eleven is the *order of
+magnitude* - tens to a few hundred milliseconds to apply, and a withdrawal two
+to three orders of magnitude below it.
