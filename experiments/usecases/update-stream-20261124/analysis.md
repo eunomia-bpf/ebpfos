@@ -132,3 +132,48 @@ paper and frozen configuration are unchanged.
 ## First cumulative producer step on will
 
 See [will-source-1384/analysis.md](will-source-1384/analysis.md):13 of14 runtime patches project,11 complete prefixes, stage18 exact-context gap. First stage105/105 selected functions lower through the existing producer after correcting restored header/index handling. No ordinary load or live update result is claimed. Image CC/LD/AR0/0/0;4 component frontend invocations (2 failed,2 successful).
+
+## Live-apply run: the packages, and three commits that package the same bytes (USECASE, 2026-11-25)
+
+Item 21 asks for apply-and-rollback of the stream's runtime candidates at run
+time. `packages.py` builds each stage's package from VERIFY's own bound
+`entries.json` through `runtime.link.image.prepare` - no new mechanism, no
+compile, no image build. Every stage with entries packaged; `stage-01` has none.
+
+| stage | commit | entries | new at this stage |
+|---|---|---|---|
+| 01 | 769e143b11 | 0 | - (45 components all failed to link: `component unit source type mismatch: _raw_spin_lock`) |
+| 04 | 3fb803cdfb | 2 | `__ext4_read_dirblock`, `ext4_split_extent_at` |
+| 08 | e9c6e0b8e0 | 1 | `ext4_fc_init_inode` |
+| 09 | 7f473f9713 | 1 | (same body as 08) |
+| 10 | b3060e9653 | 1 | `ext4_fc_init_inode` (changed) |
+| 11 | 2b9b216628 | 1 | `ext4_fc_init_inode` (changed) |
+| 12 | 22d887e06a | 4 | `ext4_fc_destroy_dentry_cache`, `ext4_fc_init_dentry_cache`, `ext4_fc_update_stats` |
+| 13 | d2f6e83bbb | 4 | (bodies changed) |
+| 14 | 56bb0b64f4 | 5 | `ext4_fast_commit_init` |
+| 16 | 3ca1d19c19 | 6 | `ext4fs_dirhash` |
+| 17 | 576c783cc0 | 5 | (bodies changed, `ext4fs_dirhash` changed) |
+| 18 | cf3c71eed0 | 5 | (bodies changed) |
+| 19 | 786a9941c7 | 5 | **none - identical to 18** |
+| 20 | aa17449d60 | 5 | **none - identical to 19** |
+
+### Three separate commits are one observable version
+
+Comparing each package's objects by sha256, `stage-18`, `stage-19` and
+`stage-20` are byte-identical (18==19 and 19==20 both true, on the
+(target, program) -> object mapping). So of the 14 candidates, three carry no
+observable runtime difference from the one before them: applying stage 19 or 20
+after 18 loads the same bytes. Two causes are already visible in the records:
+
+- `stage-19` changes only `fs/ext4/mmp.c` (`write_mmp_block_thawed`), and its
+  `results.csv` row carries `candidate_is_complete_prefix = False` with
+  `unresolved = ["cf3c71eed0b7...", ...]` - the stage-18 hunk that does not
+  apply. The mmp change did not reach the emitted body.
+- `stage-20` changes only `fs/ext4/super.c` (`ext4_commit_super`) and carries
+  the same unresolved stage-18 prefix, so its change is likewise not in the
+  bytes.
+
+That is the honest shape of this stream: a commit can be real in source and
+still produce no new version to apply. A live-apply run of it therefore
+measures "the same version published again", not a new update - which is
+exactly what the per-candidate table below records.
