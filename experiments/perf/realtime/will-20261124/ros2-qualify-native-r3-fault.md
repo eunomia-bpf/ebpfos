@@ -67,12 +67,55 @@ the bound view.
   this image's load; they are the producer-side count, reported as observed,
   and are not this failure's cause (loading completed past them).
 
-## What is still needed
+## Both images fault in the same function (job 1639, AoT)
 
-Same-run AoT evidence (job 1639 was running when this was written) decides
-whether the fault is Native-only or common to both images. Either way the
-publication is exercised and the fault is in the bind path, which is what the
-qualification run exists to find.
+Job 1639 ran the same pilot on the AoT image and also returned 1, with the
+same failure point:
+
+| | Native (1637) | AoT (1639) |
+|---|---|---|
+| last load | `SEQ_printf 1768` | `SEQ_printf 1768` |
+| verified / trusted / native | 1,605 / 0 / 0 | 1,605 / 0 / 0 |
+| `control_at_ns publish` window | 196 ms | 318 ms |
+| `linked` | 514 | 514 |
+| fault | `__rmqueue_pcplist+0x7eb`, CR2 `0x8` | `__rmqueue_pcplist+0x9d1`, CR2 `0x8` |
+| `RT_COMPONENT_COMPLETE` | 0 of 3,707 lines | 0 of 3,771 lines |
+
+The AoT trace is the stronger evidence, because the bind runs as compiled
+eBPF there and still reaches the allocator the same way:
+
+```
+ copy_table+0x78/0xe0
+ .__bpf_native_ebpfos_ptview_bind_1_1+0x161/0x34c
+ ebpfos_rule_bind_view+0xe1/0x160
+ task_rule_resolve+0xd7/0x1a0
+```
+
+So the fault is in `copy_table`'s allocator interaction, not in one image's
+compilation path, and it reproduces on two independent boots. Both images
+publish 514 entries and then die on the first bound syscall of the pilot.
+
+## Where the allocator sees a poisoned node
+
+`copy_table` (`kernel/kernel/ebpfos/ptview.c:261`) copies one page-table page
+per level, keeps the copy in `binding->tables`, and dedupes by page identity:
+`list_for_each_entry(table, &binding->tables, node) if (table->page == source)
+return source;`. `free_mapping` (line 246) frees every `table->page` with
+`free_page` and every table with `kfree`, but never `list_del`s the nodes.
+
+Both free paths restore `mm->pgd` before freeing, so no installed pgd entry
+points at a freed copy; the sequence inside `ebpfos_ptview_bind` is
+restore-old, install-next, flush, free-old. What remains is the dedupe list
+itself: after `free_mapping`, the `ptview_table` nodes it walked are freed
+while the list still links them, and the list head lives inside the binding
+that is freed last. A second pass over that binding therefore reads freed
+nodes. The poisoned store the allocator performs while splicing a page
+(`dead000000000122`) is consistent with reusing a page that this list still
+describes.
+
+This is recorded as the next thing to test, not as a proven cause: no source
+change was made, and the exact second pass that re-reads a freed list is not
+yet identified.
 
 ## Limits
 
