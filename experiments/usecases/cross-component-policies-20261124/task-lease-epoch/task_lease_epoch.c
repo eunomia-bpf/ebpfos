@@ -74,19 +74,26 @@ void task_lease_release(struct task_struct *task)
 
 static int prepare(void *buffer, unsigned int bytes)
 {
-	struct task_struct *task;
+	struct task_struct *process, *thread;
 	int error;
 
 	error = rt_epoch_snapshot_begin(&task_lease_snapshot, buffer, bytes);
 	if (error)
 		return error;
-	/* Every live task, in one stopped transaction. */
-	for_each_process_thread(task, task) {
+	/* Every live task, enumerated under the task list's own read lock.
+	 * for_each_thread walks the group's thread_head, which holds the leader
+	 * as well, so each task is visited exactly once.
+	 */
+	read_lock(&tasklist_lock);
+	for_each_process_thread(process, thread) {
 		error = rt_epoch_snapshot_add(&task_lease_snapshot, buffer,
-					      task_lease_payload(task));
+					      task_lease_payload(thread));
 		if (error)
-			return error;
+			break;
 	}
+	read_unlock(&tasklist_lock);
+	if (error)
+		return error;
 	rt_epoch_snapshot_finish(&task_lease_snapshot, buffer);
 	return 0;
 }

@@ -13,7 +13,7 @@ ownership adapter — written against the existing snapshot API in
 
 | Part | Contract it satisfies |
 |---|---|
-| `prepare()` | enumerates every live task with `for_each_process_thread` into one stopped transaction and records each task's lease payload |
+| `prepare()` | enumerates every live task with `for_each_process_thread` under `tasklist_lock` (read) into one stopped transaction and records each task's lease payload |
 | `commit()` / `restore()` | writes the converted records and restores the saved payloads; both refuse a frame count that disagrees with the enumeration |
 | `task_lease_allocate()` | creates the payload at first use of a task; `kzalloc(16, GFP_KERNEL)`, zero means "no lease" |
 | `task_lease_release()` | frees it in the existing task-release path |
@@ -34,8 +34,13 @@ directions write the same object.
 - It carries no conversion IR of its own; the epoch build generates that from
   the old/new `task_struct` layouts.
 - It does not prove the population complete for kernel threads and idle tasks;
-  `for_each_process_thread` covers the task list, and the capacity bound
-  (4096) fails the transaction rather than truncating it.
+  `for_each_process_thread` covers the task list under `tasklist_lock`
+  (`for_each_thread` walks `thread_head`, which includes the leader, so each
+  task is visited once), and the capacity bound (4096) fails the transaction
+  rather than truncating it.
+- A stop-the-world transaction is assumed, not enforced here: the adapter takes
+  the task list's read lock, which prevents tasks from appearing or vanishing
+  during the walk but does not stop a running task from changing its own lease.
 
 ## Verification done here
 
