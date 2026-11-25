@@ -37,7 +37,12 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
         "ros2-load-pilot"
       ],
-      "state": "prepared, not submitted; actual candidate package precedes dry-run"
+      "state": "actual candidate payload preview passed; ready for guest",
+      "preview": {
+        "job": "1573",
+        "receipt": "/workspaces/store/queue/job-1573/trials/1795565191232834203/receipt.json"
+      },
+      "dry_run_returncode": 0
     },
     {
       "image": "aot",
@@ -62,7 +67,12 @@
         "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
         "ros2-load-pilot"
       ],
-      "state": "prepared, not submitted; actual candidate package precedes dry-run"
+      "state": "actual candidate payload preview passed; ready for guest",
+      "preview": {
+        "job": "1574",
+        "receipt": "/workspaces/store/queue/job-1574/trials/1795565192987801690/receipt.json"
+      },
+      "dry_run_returncode": 0
     }
   ],
   "sequence": "read1530 actual outputs; metadata dry-run and pack; qualification command dry-runs; actual Native/AOT qualifications; then quiet40-arm cohort after other guests/CPU work finish",
