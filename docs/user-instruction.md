@@ -2201,3 +2201,9 @@ Recorded 2026-11-25 about 09:45 UTC:
 > ?? 定时任务
 
 Applied: the coordinator's hourly check is a session-only cron; it fires only while the coordinating assistant tooling process runs and the laptop is awake. The process was down between the 05:42 check and 09:44 UTC, so the 06:36-09:36 checks did not run. The missed check ran at once (will disk at 4 GB free, item 26 complete, case 3 qualification jobs failed, both lanes on contributor). A durable desktop scheduled task, ebpfos-hourly-fallback (every 2 hours at :53), now checks the coordinator's metrics file; when it is older than 100 minutes it wakes the coordinator session and runs the hourly check from the Workspace skill itself.
+
+Recorded 2026-11-25 about 10:05 UTC:
+
+> 以后不允许继续要求 安静主机计时. 跑完一遍不允许跑第二遍, 除非我同意或者有 bug
+
+Applied: quiet-host timing is no longer required for any experiment, and quiet.lock no longer holds other lanes' jobs. A cohort that has run once is not run again unless the operator agrees or a bug is found (the bug is named in the record). The item 26 table (1626-1629, Redis 1646 after the co-running guest) stands as run; the case 2 confirmation cohort, the path-lookup rerun and further mballoc policy arms are not run again on this basis.
