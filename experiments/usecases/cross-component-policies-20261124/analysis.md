@@ -1119,3 +1119,30 @@ provenance record.
 | each child gets one | `preexec_fn` runs in the child (measured: the marker file holds the child's pid) |
 | each child's deadline is earlier | the shim subtracts 60 s and sends command 82 |
 | a kernel without the setter does not break the arm | live check: `prctl(82)` → `-1`, `errno 22`, recorded not raised |
+
+## W3: which of the two patches is the policy
+
+W3 has two patches, and only one of them is the policy:
+
+| Patch | What it adds | Applies |
+|---|---|---|
+| `tenant-placement.patch` | the node override at each allocation point (`node = 1` in 4 slub sites, `preferred_nid = 1` in 2 page-allocator sites) | yes |
+| `tenant-reclaim-migration.patch` | the **declaration** — a `tenant_preferred_nid` on the memory cgroup, stored as `nid + 1` so a zero-filled memcg means "not declared" — plus reclaim ordering and migration target | **conflicts** with the first on `mm/page_alloc.c` and `mm/slub.c` |
+
+So `W3b` (declaration only, 19 functions) carries **no** node override: its
+projected `mm/slub.c` has zero `node = 1` sites, which is why
+`slab_alloc_node` looked untouched. `W3` is the family with the policy, and
+it lowers too: `raw/cross-policy-W3-1626q`, 3 page-allocator functions and 13
+slub functions, with the override present in the projected source (4 and 2
+sites) and reaching the allocator as a literal:
+
+```
+%187 = tail call ptr @__alloc_frozen_pages_noprof(i32 noundef %183, i32 noundef %174, i32 noundef 1, ptr noundef null)
+```
+
+The third argument is the node, and it is constant `1` after the override.
+
+The two patches must be merged into one family before a W3 arm can carry both
+the declaration and the override; today they are alternatives, and only the
+override one lowers. That is a concrete next step, not a hidden limit: the
+conflict is two patches editing the same two files, not a design问题.
