@@ -1,0 +1,45 @@
+group,option,native,stock,note
+Timer and tick,CONFIG_HZ,1000,1000,
+Timer and tick,CONFIG_HZ_PERIODIC,y,n,
+Timer and tick,CONFIG_NO_HZ_IDLE,n,n,
+Timer and tick,CONFIG_NO_HZ_FULL,n,y,
+Timer and tick,CONFIG_NO_HZ_COMMON,absent,y,
+Timer and tick,CONFIG_HIGH_RES_TIMERS,y,y,
+Timer and tick,CONFIG_TICK_ONESHOT,y,y,
+Timer and tick,CONFIG_SCHED_HRTICK,y,y,
+Preemption,CONFIG_PREEMPT,n,n,
+Preemption,CONFIG_PREEMPT_DYNAMIC,n,y,
+Preemption,CONFIG_PREEMPT_LAZY,y,y,
+Preemption,CONFIG_PREEMPTION,y,y,
+Preemption,CONFIG_PREEMPT_COUNT,y,y,
+Preemption,CONFIG_PREEMPT_BUILD,y,y,
+Preemption,CONFIG_PREEMPT_RT,n,n,
+Preemption,CONFIG_PREEMPT_NONE,absent,absent,
+Preemption,CONFIG_PREEMPT_VOLUNTARY,absent,absent,
+Hypervisor guest support,CONFIG_HYPERVISOR_GUEST,n,y,
+Hypervisor guest support,CONFIG_PARAVIRT,absent,y,"native leaves it unrecorded because menuconfig HYPERVISOR_GUEST is n (arch/x86/Kconfig:796), so the whole if HYPERVISOR_GUEST block at 806 is skipped (this option is declared inside that block; confirmed in the frozen Kconfig)"
+Hypervisor guest support,CONFIG_PARAVIRT_XXL,absent,y,"native leaves it unrecorded because menuconfig HYPERVISOR_GUEST is n (arch/x86/Kconfig:796), so the whole if HYPERVISOR_GUEST block at 806 is skipped (this option is declared inside that block; confirmed in the frozen Kconfig)"
+Hypervisor guest support,CONFIG_PARAVIRT_CLOCK,absent,y,"native leaves it unrecorded because menuconfig HYPERVISOR_GUEST is n (arch/x86/Kconfig:796), so the whole if HYPERVISOR_GUEST block at 806 is skipped (this option is declared inside that block; confirmed in the frozen Kconfig)"
+Hypervisor guest support,CONFIG_PARAVIRT_SPINLOCKS,absent,y,"native leaves it unrecorded because menuconfig HYPERVISOR_GUEST is n (arch/x86/Kconfig:796), so the whole if HYPERVISOR_GUEST block at 806 is skipped (this option is declared inside that block; confirmed in the frozen Kconfig)"
+Hypervisor guest support,CONFIG_PARAVIRT_TIME_ACCOUNTING,absent,n,"native leaves it unrecorded because menuconfig HYPERVISOR_GUEST is n (arch/x86/Kconfig:796), so the whole if HYPERVISOR_GUEST block at 806 is skipped (this option is declared inside that block; confirmed in the frozen Kconfig)"
+Hypervisor guest support,CONFIG_KVM_GUEST,absent,y,"native leaves it unrecorded because menuconfig HYPERVISOR_GUEST is n (arch/x86/Kconfig:796), so the whole if HYPERVISOR_GUEST block at 806 is skipped (this option is declared inside that block; confirmed in the frozen Kconfig)"
+Hypervisor guest support,CONFIG_KVM_GUEST_MEMFD,absent,y,"declared in kernel/virt/kvm/Kconfig:106, so it is gated by KVM_GUEST, not by the x86 block; unrecorded in native for that reason"
+Hypervisor guest support,CONFIG_KVM_ASYNC_PF,absent,y,declared in kernel/virt/kvm/Kconfig:46
+CPU families and topology,CONFIG_SMP,y,y,
+CPU families and topology,CONFIG_NR_CPUS,8,8192,
+CPU families and topology,CONFIG_SCHED_SMT,y,y,
+CPU families and topology,CONFIG_SCHED_MC,n,y,
+CPU families and topology,CONFIG_SCHED_CORE,n,y,
+Mitigations and layout,CONFIG_CPU_MITIGATIONS,n,y,
+Mitigations and layout,CONFIG_X86_KERNEL_IBT,n,n,
+Mitigations and layout,CONFIG_RANDOMIZE_BASE,absent,y,
+Mitigations and layout,CONFIG_X86_PAT,absent,y,
+Mitigations and layout,CONFIG_TRANSPARENT_HUGEPAGE,n,y,
+Virtio transport and other extensions,CONFIG_VIRTIO_PCI,y,y,
+Virtio transport and other extensions,CONFIG_VIRTIO_PCI_LEGACY,n,y,
+Virtio transport and other extensions,CONFIG_VIRTIO_NET,y,y,
+Virtio transport and other extensions,CONFIG_VIRTIO_BALLOON,n,y,
+Virtio transport and other extensions,CONFIG_VIRTIO_MMIO,n,y,
+Virtio transport and other extensions,CONFIG_OVERLAY_FS,y,m,
+Virtio transport and other extensions,CONFIG_LIVEPATCH,absent,y,
+Virtio transport and other extensions,CONFIG_SCHED_CLASS_EXT,n,y,
