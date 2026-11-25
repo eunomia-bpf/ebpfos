@@ -428,3 +428,18 @@ Two consequences:
 
 This is recorded as the next thing to chase for W2, and 1686 is left to finish
 its pairs rather than chased batch by batch.
+
+### Reported at two pairs: the stall reproduces, the WARN does not (job 1686)
+
+| arm | WARN count | linked | redis GET | control arms | finished |
+|---|---|---|---|---|---|
+| pair-00-upstream | 0 | 28 | 33277.87/s | rc 0 | no |
+| pair-01-upstream | 0 | 28 | 31690.70/s | rc 0 | no |
+| pair-01-image | - | (no package) | - | rc 0 | yes |
+
+Two separate candidate arms, two separate guests, both with the 30-entry set
+minus `tcp_recvmsg_locked`: zero WARNs, the same `linked 28`, the clients
+completing at 31-33k GET/s, and neither reaching `RT_COMPONENT_COMPLETE`, while
+each matching control in the same cohort finishes. The stall is therefore
+reproducible and independent of the entry that produced the WARN, and the WARN
+finding is reproducible only when that entry is present.
