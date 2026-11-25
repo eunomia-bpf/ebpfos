@@ -17,7 +17,7 @@ execution. `ran` names the jobs that executed the version.
 | filemap-retry-reset-r2 | filemap_get_entry | 1502 | 1503 | verified | rejected | not run | - | refused |
 | atime-filter-order-r3 | atime_needs_update | 1506 | 1510 | verified | open | 1612,1614 | 0.074936191 (median of 5 pairs) | withdrawn_no_observed_task_gain |
 | stat-output-merge-r3 | vfs_getattr_nosec | 1507 | 1510 | verified | open | 1527,1623,1624 | cohort medians -0.311 (1623) and +0.303 (1624) s | withdrawn_no_confirmed_task_gain |
-| clockevents-compact-fallback-r3 | clockevents_program_event | 1508 | 1510 | verified | open | not run | 2.156825134 | not_kept_incomplete_comparison |
+| clockevents-compact-fallback-r3 | clockevents_program_event | 1508 | 1510 | verified | open | 1533 (one pair, both arms timed out at 600 s) | 2.156825134 (partial task window; nginx p99 855.35 ms on the candidate arm) | not_kept_incomplete_comparison |
 | filemap-retry-reset-r3 | filemap_get_entry | 1509 | 1510 | verified | rejected | not run | - | refused |
 
 ## Counts
@@ -25,14 +25,18 @@ execution. `ran` names the jobs that executed the version.
 - versions proposed: 13
 - ordinary verifier: rejected 7, verified 6
 - item 19 site: open 3, rejected 10
-- executed in a guest: 2 (atime-filter-order-r3: jobs 1612, 1614; stat-output-merge-r3: jobs 1527, 1623, 1624)
+- executed in a guest: 3 (atime-filter-order-r3: jobs 1612, 1614; stat-output-merge-r3: jobs 1527, 1623, 1624; clockevents-compact-fallback-r3: job 1533, one pair, both arms timed out at 600 s so its comparison is incomplete)
 - kept: 0
 
 ## Time to the first kept gain
 
-Unobserved. Both versions that reached execution were withdrawn after their
-cohorts disagreed or showed no gain, so the interval has no end; its start is
-the first producer, 1452 (2026-11-24 20:16 UTC).
+Unobserved. The three versions of this report that reached a guest were
+withdrawn or left with an incomplete comparison, so the interval has no end; its
+start is the first producer, 1452 (2026-11-24 20:16 UTC). Two later rounds add
+five allocator candidates (one run, withdrawn on task time) and the W2 set (task
+time measured once in job 1701, not kept because the keep rule needs a second
+cohort), so the count of executed versions across all rounds is six and
+`first_kept_gain_seconds` stays null.
 
 ## Limits
 
