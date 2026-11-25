@@ -34,5 +34,14 @@ for arm in ('gvisor','vm-stock','native-control'):
         base=[v for _,v in ratios.get('native-control',[])]
         share=f"{100*statistics.mean(v for _,v in values)/statistics.mean(base):.0f} %" if values and base else 'pending'
         text=text.replace('@SHARE_'+arm+'@',share)
+keys=('nginx_rps','nginx_p99_ms','peer_rps','peer_p99_ms','pg_tps','pg_p99_ms','nginx_timeouts','guest_steal_fraction')
+for arm in ('gvisor','vm-stock','native-control'):
+    runs=[r for r in ok if r['arm']==arm]
+    for k in keys:
+        vals=[float(r[k]) for r in runs if r.get(k) not in (None,'')]
+        text=text.replace('@ABS_'+arm+'_'+k+'@',f'{min(vals):,.4g}-{max(vals):,.4g}' if vals else 'pending')
+        if native and k in keys[:6]:
+            rel=[v/mean(k) for v in vals]
+            text=text.replace('@REL_'+arm+'_'+k+'@',f'{min(rel):.2f}-{max(rel):.2f}x' if rel else 'pending')
 open(G+'/analysis.md','w').write(text)
 print('\n'.join(out))

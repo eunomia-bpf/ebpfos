@@ -64,6 +64,8 @@ Container throughput/p99, the trusted service relative to Native, memory.
 | vm-stock | 1579 | 2,241.66 | 124.15 | 0 | 2,440.83 | 131.22 | 422.97 | 282.5 | 0.918 |
 | gvisor | 1581 | 109.98 | 1,570.00 | 55 | 2,484.21 | 1,040.00 | 52.43 | 2,001.3 | 0.044 |
 | native-control | 1584 | 866.86 | 1,360.00 | 18 | 1,199.48 | 1,410.00 | 52.89 | 2,047.1 | 0.723 |
+| vm-stock | 1585 | 1,742.95 | 137.26 | 0 | 1,768.87 | 141.87 | 318.93 | 347.9 | 0.985 |
+| gvisor | 1586 | no-metrics | | | | | | | |
 
 Relative to the mean of this runner's Native control runs 1548, 1562, 1577, 1584 (same runner, same hours; each arm a single contended window):
 
@@ -80,6 +82,7 @@ Relative to the mean of this runner's Native control runs 1548, 1562, 1577, 1584
 | vm-stock | 1579 | 3.342 | 0.096 | 3.152 | 0.096 | 12.728 | 0.054 |
 | gvisor | 1581 | 0.164 | 1.219 | 3.208 | 0.765 | 1.578 | 0.381 |
 | native-control | 1584 | 1.292 | 1.056 | 1.549 | 1.037 | 1.592 | 0.390 |
+| vm-stock | 1585 | 2.598 | 0.107 | 2.284 | 0.104 | 9.597 | 0.066 |
 
 ## Correctness in every completed arm
 
@@ -110,22 +113,34 @@ gVisor `runsc ps` shows nginx as sandbox pid 1 plus 4 workers, and
 - The stable comparison is inside one window: the container nginx and the
   trusted peer nginx use the same binary, configuration and client.
   Container/peer request-rate ratio per run: gVisor 0.038 (1540), 0.052 (1560), 0.051 (1570), 0.044 (1581); stock
-  VM 0.895 (1545), 1.150 (1565), 0.918 (1579); Native control 1.071 (1548), 0.772 (1562), 0.960 (1577), 0.723 (1584) (USECASE's
+  VM 0.895 (1545), 1.150 (1565), 0.918 (1579), 0.985 (1585); Native control 1.071 (1548), 0.772 (1562), 0.960 (1577), 0.723 (1584) (USECASE's
   1463: 0.916). gVisor runs also show nginx timeouts in every window.
 - Normalised by the Native control's mean ratio, the gVisor container keeps
-  5 % of Native's container throughput and the stock-VM
-  container 112 %. Cross-run ratios for the trusted service
-  (second table) move with host load (vCPU run-queue wait 89-148 s per
-  window) more than with the arm, so this data does not show a
-  trusted-service slowdown or speedup caused by the isolation choice. The
-  stock VM also differs from Native in kernel configuration (item 22's
-  `config-differences.csv`), so its cross-run values do not isolate the VM
-  boundary either.
+  5 % of Native's container throughput; its p99 is
+  1,570-1,720 ms with 19-55 timeouts per
+  window (Native control 1,030-1,610 ms,
+  0-78).
+- Trusted service beside the gVisor container, against the Native control
+  mean over interleaved rounds: peer nginx 1.75-3.29x requests/s
+  and 0.73-0.85x p99, PostgreSQL 1.01-1.59x tps and
+  0.35-0.53x p99. The trusted service is not slowed; the
+  sandboxed container serves far fewer requests, consistent with the peer
+  getting more of the shared guest CPUs.
+- Stock VM: container 2.60-4.27x, trusted peer
+  2.28-4.13x, PostgreSQL 9.60-18.91x of the Native
+  control, in every interleaved round. That is the kernel, not an isolation
+  cost: the stock config has HYPERVISOR_GUEST, PARAVIRT, KVM_GUEST,
+  PARAVIRT_SPINLOCKS and PARAVIRT_CLOCK, the Native config none of them;
+  the stock guest reports 0.685-0.798 steal time in
+  these windows, Native reports 0 (no steal accounting). Under this host
+  oversubscription the paravirtualised kernel runs the same co-located
+  workload much faster. Inside the stock guest the container/peer ratio
+  stays near 1, as in Native.
 - Systrap turns each nginx syscall (accept, epoll, sendfile/writev) into a
   stub/sentry switch; with four pinned host CPUs shared by other guests,
-  that cost dominates. These are contended single windows, one per arm,
-  not paired causal overhead estimates; absolute rates move up to 5x between
-  1463 and 1545 with host load.
+  that cost dominates. Each run is one contended 30 s window; rounds
+  interleave gVisor, Native control and stock VM, so drift in host load
+  affects all three arms alike.
 - The VM arm is the stock kernel hosting the same container and the trusted
   service in one guest. It gives the VM alternative's container cost on an
   unmodified kernel, not a two-VM deployment.

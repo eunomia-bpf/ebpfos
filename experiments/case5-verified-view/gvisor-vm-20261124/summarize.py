@@ -11,7 +11,7 @@ for line in (log.read_text().splitlines() if log.exists() else []):
     m=re.match(r'(\S+) (\d+) job=(\d+)',line)
     if m:runs.append((m[1],m[3],f'20261125-will-case5-{m[1]}-{m[2]}'))
 fields=['arm','job','run','status','nginx_rps','nginx_p99_ms','nginx_timeouts','peer_rps','peer_p99_ms','peer_timeouts',
-        'pg_tps','pg_p99_ms','container_processes','container_rss_kib','qemu_peak_rss_kib','file_bytes_equal','launch_rc','host_load1_max','host_window_s','host_vcpu_runqueue_wait_ms']
+        'pg_tps','pg_p99_ms','container_processes','container_rss_kib','qemu_peak_rss_kib','file_bytes_equal','launch_rc','host_load1_max','host_window_s','host_vcpu_runqueue_wait_ms','guest_steal_fraction']
 rows=[]
 for arm,job,run in runs:
     d=RAW/run;row=dict(arm=arm,job=job,run=run)
@@ -34,7 +34,8 @@ for arm,job,run in runs:
         file_bytes_equal=files.get('bytes_equal'),launch_rc=read('launch.rc').strip())
     c=json.load(open(d/'contention.json'))
     row.update(host_load1_max=c.get('host_load1_max'),host_window_s=round(c.get('host_window_seconds') or 0,1),
-        host_vcpu_runqueue_wait_ms=round(c.get('host_vcpu_runqueue_wait_ms') or 0))
+        host_vcpu_runqueue_wait_ms=round(c.get('host_vcpu_runqueue_wait_ms') or 0),
+        guest_steal_fraction=round(c['guest_cpu_counters']['cpu']['steal_fraction'],3))
     rows.append(row)
 with open(G/'results.csv','w',newline='') as stream:
     w=csv.DictWriter(stream,fieldnames=fields);w.writeheader();w.writerows(rows)
