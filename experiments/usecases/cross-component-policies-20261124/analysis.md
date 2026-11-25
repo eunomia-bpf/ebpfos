@@ -1120,29 +1120,42 @@ provenance record.
 | each child's deadline is earlier | the shim subtracts 60 s and sends command 82 |
 | a kernel without the setter does not break the arm | live check: `prctl(82)` → `-1`, `errno 22`, recorded not raised |
 
-## W3: which of the two patches is the policy
+## W3: which patch is the policy (and a grep that misled me first)
 
-W3 has two patches, and only one of them is the policy:
+W3 has two patches. The first check I ran — `grep "node = 1"` — found four
+sites in `tenant-placement.patch` and none in `tenant-reclaim-migration.patch`,
+so I concluded the latter carried no override and that `W3b` therefore carried
+no policy. That was a **wrong pattern**, and the conclusion was wrong with it.
 
-| Patch | What it adds | Applies |
-|---|---|---|
-| `tenant-placement.patch` | the node override at each allocation point (`node = 1` in 4 slub sites, `preferred_nid = 1` in 2 page-allocator sites) | yes |
-| `tenant-reclaim-migration.patch` | the **declaration** — a `tenant_preferred_nid` on the memory cgroup, stored as `nid + 1` so a zero-filled memcg means "not declared" — plus reclaim ordering and migration target | **conflicts** with the first on `mm/page_alloc.c` and `mm/slub.c` |
+`tenant-reclaim-migration.patch` redirects through a function rather than a
+literal:
 
-So `W3b` (declaration only, 19 functions) carries **no** node override: its
-projected `mm/slub.c` has zero `node = 1` sites, which is why
-`slab_alloc_node` looked untouched. `W3` is the family with the policy, and
-it lowers too: `raw/cross-policy-W3-1626q`, 3 page-allocator functions and 13
-slub functions, with the override present in the projected source (4 and 2
-sites) and reaching the allocator as a literal:
-
-```
-%187 = tail call ptr @__alloc_frozen_pages_noprof(i32 noundef %183, i32 noundef %174, i32 noundef 1, ptr noundef null)
+```c
+node = tenant_placement_nid(node);          /* mm/slub.c */
+preferred_nid = tenant_placement_nid(preferred_nid);   /* mm/page_alloc.c, 2 sites */
+nid = tenant_placement_nid(nid);            /* mm/page_alloc.c */
+nid = tenant_placement_nid(folio_nid(src)); /* mm/migrate.c */
 ```
 
-The third argument is the node, and it is constant `1` after the override.
+`tenant-placement.patch` is the earlier, cruder form of the same idea
+(`node = 1`). The two edit the same lines and do not coexist; the declaration
+version is the complete one — it carries the override at every anchor *and* the
+per-cgroup declaration that decides what the override returns.
 
-The two patches must be merged into one family before a W3 arm can carry both
-the declaration and the override; today they are alternatives, and only the
-override one lowers. That is a concrete next step, not a hidden limit: the
-conflict is two patches editing the same two files, not a design问题.
+So `W3b` **is** the full family, verified in its own projection:
+
+| Check | Result |
+|---|---|
+| `tenant_placement_nid` in projected `mm/slub.c` | present, at the `slab_alloc_node` anchor |
+| in projected `mm/page_alloc.c` | 3 sites |
+| in projected `mm/migrate.c` | migration target |
+| functions lowered | 19 (`raw/cross-policy-W3b-1626x`) |
+
+`raw/cross-policy-W3-1626q` is the cruder literal family (16 functions) and
+remains valid as a second point, but `W3b` is the one that matches the todo's
+description: slab, page cache, network buffers, page tables, plus reclaim and
+migration, all placed by one per-cgroup declaration.
+
+The frozen image still limits what a run can observe — `# CONFIG_NUMA is not
+set` — so the declaration can be installed and read, and the node it returns
+is the single online node.
