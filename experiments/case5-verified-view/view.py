@@ -252,6 +252,23 @@ def prepare_view(args):
         execution='pending normal loader verdicts; no automatic trusted retry requested')))
 
 
+def default_service_data_disk(tree):
+    """The e4 service-data disk every completed arm actually used.
+
+    `inputs/workloads/e4/disk.raw` was the earlier default and no longer
+    exists; three arms queued on 2026-11-25 died at QEMU startup because of
+    it ("Could not open ... disk.raw: No such file or directory") and wrote no
+    run output. The surviving disk is the prepared one every arm that did
+    complete booted from, so prefer it and fail loudly rather than passing a
+    path that does not exist.
+    """
+    for candidate in (tree/'raw/will-run-preparation-20261124/service-data/e4/disk.raw',
+                      tree/'inputs/workloads/e4/disk.raw'):
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError('no e4 service-data disk under '+str(tree))
+
+
 def application_arm(args):
     import importlib,subprocess
     from experiments.perf.attribution.applications import runtime_dependencies
@@ -316,7 +333,7 @@ echo $? > /output/container-files.rc
     mapping=output/'container-files.json';mapping.write_text(json.dumps({k:str(v) for k,v in files.items()},indent=2)+'\n')
     argv=['--tree',str(args.tree),'--image',image,'--run',run,'--peer-services',
         '--guest-memory-mib',str(args.guest_memory_mib),
-        '--service-data-disk',str(args.service_data_disk or args.tree/'inputs/workloads/e4/disk.raw'),
+        '--service-data-disk',str(args.service_data_disk or default_service_data_disk(args.tree)),
         '--container-hook',str(path),'--workload-files',str(mapping)]
     if args.arm=='aot-census-view':argv+=['--switch-package',str(args.view_package or args.tree/'raw/case5-view-20261123/prepared/plan-000'),
         '--scope-from-start','--load-verified-tiers']
