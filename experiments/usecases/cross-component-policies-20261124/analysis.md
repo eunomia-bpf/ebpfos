@@ -999,3 +999,33 @@ if (!rqb->request_deadline_ns)
 So the earlier statement in this file — "no packaged function compares two
 deadlines" — held for the package built from the receive/cache/setter runs. The
 block layer changes that, and the next package must include it.
+
+### Verifying the comparator's emitted code (and one false alarm)
+
+`sched_rq_cmp`'s packaged object is 22 instructions. Reading it directly:
+
+```
+0: r1 = *(u64 *)(r3 - 0x38)      // rqb->mq_hctx   (16 - 72)
+2: if r4 == r1 goto LBB0_3
+7: r1 = *(u64 *)(r3 + 0xa8)      // rqa->request_deadline_ns (240 - 72)
+9: if r1 != 0x0 goto LBB0_5
+11: r3 = *(u64 *)(r2 + 0xa8)
+19: w0 &= w2                       // latest of the two deadlines wins
+21: exit
+```
+
+Two offsets appear: `-0x38` and `+0xa8`. Neither is the struct-relative
+offset of an added field, which looked wrong at first, and was not:
+`container_of(a, struct request, queuelist)` subtracts the **offset of
+queuelist (72)** from the `list_head *` argument, so every later access is
+`member - 72`.
+
+| Member | Struct offset | In a `list_head *` frame | Emitted |
+|---|---:|---:|---:|
+| `mq_hctx` | 16 | −56 = **−0x38** | −0x38 |
+| `request_deadline_ns` | 240 | 168 = **0xa8** | 0xa8 |
+
+So the comparator does read the lease, does compare two deadlines, and puts
+the earlier one first, keeping the existing `mq_hctx` ordering ahead of it.
+That check is what makes the ordering claim evidence rather than an inspection
+of source text.
