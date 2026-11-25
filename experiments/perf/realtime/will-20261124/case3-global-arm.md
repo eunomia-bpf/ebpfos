@@ -85,6 +85,53 @@ From `ros2_metrics` and `ros2_statistics.summarize`, without adding anything:
   mistaken for an applied one;
 - **the interfering load's cost**: pgbench TPS and p99 while the loop runs.
 
+## Result: Native (job 1704)
+
+The guest booted, published, ran the 10 s signalled interval and printed
+`CASE_REALTIME_END`; no oops and no `BUG:` line. Publication reported
+`linked 1` (the 1-entry loop component) and `linked 514` (the 514 functions
+it carries).
+
+| quantity | value |
+|---|---|
+| control-loop execution, samples | 15394 |
+| median | 101.052 us |
+| p99 | 258.286 us |
+| p999 | 3125.599 us |
+| max | 4351.906 us |
+| executions over the 1000 us period | 20 (0.13 %) |
+| the controller's own logged max overrun | 4.878 ms |
+| observed inter-completion interval, median | 999.842 us |
+| inter-completion p99 / p999 / max | 1311.4 / 4168.0 / 6195.5 us |
+| missing attempts / skipped completion intervals | 88 / 69 |
+| reported joint-state rate | 664.688 Hz per topic |
+| max reported state delivery gap | 6.0 ms |
+| reported lost state messages | 1 |
+| returned joint position | 1.0 (the commanded value) |
+| pgbench TPS / p99 under the loop | 748.83 / 89.117 ms |
+
+Reading: the loop's own work is two orders of magnitude inside its 1000 us
+period at the median (101 us), and it exceeds the deadline on 20 of 15394
+executions (0.13 %), the longest by 4.35 ms. The observed period is the
+requested one to within 0.2 us at the median. The state topic delivers at
+664.7 Hz with a 6.0 ms worst gap and 1 lost message out of the run; the
+command reaches the joint (position 1.0). The co-running load keeps 748.83
+TPS and an 89.1 ms p99, which is the same order as the load without the loop
+in this configuration (the qualification's own figures), so the loop is not
+free but it is small relative to the 1 ms period.
+
+Image state: both controllers `active`; every other component's rc is 0.
+`controller-manager` (which is the loader) exits 1, and its log names why:
+six `load object-NNN.o.gz: No such file or directory (-2)` lines, each right
+after `libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624'`
+- the same missing-extern defect item 21 recorded (CONFIG_LOCK_STAT off, so
+that base symbol does not exist). 6 of the 1026 objects of the loop package
+therefore did not load; the publication still reported `linked 514`, and the
+controllers of the measured loop are active.
+
+The AoT arm (1705) runs next with the same arguments; its numbers go below
+when it lands.
+
 ## Limit
 
 The scoped form (`--loop-mode process`, one ROS 2 node tree under the
