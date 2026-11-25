@@ -1,0 +1,14 @@
+{
+  "config": "minimal-boot.json",
+  "files": 0,
+  "shell_returncode": 0,
+  "guest_memory_mib": 4096,
+  "guest_cpus": 4,
+  "kernels": [
+    "inputs/native.bzImage",
+    "inputs/aot.bzImage"
+  ],
+  "diagnostic_console": true,
+  "guest": false,
+  "compile": false
+}

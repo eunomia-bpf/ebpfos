@@ -1,0 +1,19 @@
+{
+  "research_questions": [
+    "RQ7"
+  ],
+  "files": {},
+  "launch": [
+    "/bin/busybox echo CASE3_MINIMAL_BOOT > /dev/console",
+    "/bin/busybox cat /proc/meminfo > /output/minimal-meminfo",
+    "/bin/busybox cat /proc/cmdline > /output/minimal-cmdline",
+    "/bin/busybox echo done > /output/done"
+  ],
+  "kernel_args": "earlyprintk=serial,ttyS0,115200 ignore_loglevel",
+  "scope": "Untimed minimal-root boot diagnostic; same frozen Native/AOT and4GiB4vCPU; no ROS2,component,producer or image build",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

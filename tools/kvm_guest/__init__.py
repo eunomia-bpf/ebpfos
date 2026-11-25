@@ -487,6 +487,7 @@ def main():
     guest(work, out, args.image.resolve(), {name: Path(path).resolve()
         for name, path in config.get('files', {}).items()}, launch, 'guest',
         memory_mib=args.memory_mib, timeout_seconds=180, retire_staging=True,
+        kernel_args=config.get('kernel_args', ''),
         export_transport=config.get('export_transport') or None)
     code = int(gzip.decompress((out / 'guest/launch.rc.gz').read_bytes()))
     print(json.dumps(dict(kvm_runs=1, command_exit=code)))
