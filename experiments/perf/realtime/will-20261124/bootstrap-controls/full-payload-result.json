@@ -1,0 +1,51 @@
+{
+  "research_questions": ["RQ7"],
+  "question": "Do the frozen Native and AOT images boot and reach userspace at 4 GiB when the full 14,993-file ROS2 payload is mapped by the normal realtime path with normal QMP per-vCPU pinning, if no experimental component or workload is published?",
+  "answer": "Yes on both images, rc 0, guest completion marker.",
+  "native": {
+    "job": 1604,
+    "trial": "1795567748687392154",
+    "returncode": 0,
+    "task_status": {"start": "2026-11-25T00:50:54.738340687Z", "end": "2026-11-25T00:53:12.243451549Z", "result": "Success"},
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261125-will-ros2-payload-boot-native/pilot-native",
+    "elapsed_seconds": 91.39547922834754,
+    "stop_reason": "guest completion marker",
+    "payload_files": 14993, "payload_files_source": "runner worker output line of this job",
+    "guest": {"MemTotal_kB": 4034836, "MemAvailable_kB": 3334640},
+    "peak_rss_kB": 1442072,
+    "kernel": "Linux version 7.1.8+ (ebpfos@ebpfos) (Ubuntu clang version 18.1.3, Ubuntu LLD 18.1.3) #1 SMP PREEMPT"
+  },
+  "aot": {
+    "job": 1605,
+    "trial": "1795567749449584817",
+    "returncode": 0,
+    "task_status": {"start": "2026-11-25T00:50:55.023953933Z", "end": "2026-11-25T00:53:15.405723385Z", "result": "Success"},
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261125-will-ros2-payload-boot-aot/pilot-aot",
+    "elapsed_seconds": 95.73512605205178,
+    "stop_reason": "guest completion marker",
+    "payload_files": 14993, "payload_files_source": "runner worker output line of this job",
+    "guest": {"MemTotal_kB": 4019708, "MemAvailable_kB": 3315040},
+    "peak_rss_kB": 1449616
+  },
+  "previews": [
+    {"image": "native", "job": 1601, "trial": "1795567652857785810", "returncode": 0},
+    {"image": "aot", "job": 1602, "trial": "1795567653640563262", "returncode": 0}
+  ],
+  "failed_previews": [
+    {"image": "native", "job": 1597, "trial": "1795567221627301197", "returncode": 1, "reason": "duplicate kernel_args keyword in the diagnostic change; corrected 6c43a4d535"},
+    {"image": "aot", "job": 1598, "trial": "1795567222411677810", "returncode": 1, "reason": "duplicate kernel_args keyword in the diagnostic change; corrected 6c43a4d535"}
+  ],
+  "settings_unchanged": {
+    "guest_memory_mib": 4096,
+    "vCPUs": 4,
+    "realtime_runner": "experiments/perf/realtime/run.py",
+    "images": "frozen Native and AOT, no build",
+    "extra_argv": ["--boot-only", "--guest-kernel-args", "earlyprintk=serial,ttyS0,115200 ignore_loglevel"]
+  },
+  "diagnostic_only": "Un-timed. --boot-only keeps every mapped payload file and the normal QMP per-vCPU pin path, then returns before ros2_metrics; no experimental component, no ROS2 or loop workload, no publication, no rollback, no performance number.",
+  "what_it_establishes": "The earlier 1575/1576 qualification failures printed only SeaBIOS/iPXE/ROM and then stopped on the runner's 90s console-inactivity allowance (experiments/perf/realtime/run.py:520 timeout_seconds=config.get('timeout_seconds',90); config.json records no timeout_seconds, so 90s applies). With the default loglevel=3 the kernel prints nothing until userspace writes to /dev/console, so 90s of silence was reached before the first userspace marker. Both images in fact reach userspace under the full payload in 91-96s. The witness must remain that the qualification's own console budget, not memory or image validity, ended those two runs.",
+  "what_it_does_not_establish": "It does not separate payload size from the per-vCPU QMP pin callback (minimal 1594/1595 had no payload and no per-vCPU pin). It does not claim any workload, publication, timing or qualification result, and it changes no frozen setting.",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0},
+  "producer_runs": 0,
+  "guest_runs": 2
+}

@@ -239,3 +239,18 @@ keep the full payload and normal pinning,launch no experimental component
 or ROS2 workload,and optionally expose early console through the existing
 guest kernel-argument parameter. Defaults and all measured windows remain
 unchanged; diagnostic runs are separate from the timed cohort.
+
+Full-payload boot-only1604 Native and1605 AOT then succeeded,rc0,guest
+completion marker,on the same frozen4GiB/four-vCPU images with all14,993
+payload files mapped and the normal QMP per-vCPU pin path. Elapsed91.3955s
+Native and95.7351s AOT;guest MemTotal4,034,836/4,019,708kB and MemAvailable
+3,334,640/3,315,040kB at userspace;peak RSS1,442,072/1,449,616kB. No
+experimental component was published and no workload ran,so these are boot
+facts,not qualifications or timings. They explain the failed1575/1576 as the
+runner's90s console-inactivity allowance being spent before userspace:with
+default loglevel=3 the kernel prints nothing until userspace writes to
+/dev/console,and both images reach userspace only after91--96s. The
+qualification ended on that budget,not on memory or image validity;payload
+size is still not separated from the per-vCPU QMP pin callback,which minimal
+1594/1595 did not run. Exact receipts,argv,meminfo and the preview history
+are in bootstrap-controls/full-payload-result.json.
