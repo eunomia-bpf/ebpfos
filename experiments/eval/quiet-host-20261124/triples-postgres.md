@@ -93,6 +93,14 @@ Throughput cost reproduces closely (1.058 against 1.0609, under 0.3 %); the
 p99 cost is about 6.6 % larger here. That is a much smaller divergence than
 nginx's, and it is recorded rather than applied: the published row stands.
 
+One design difference is visible in both pair files and should be read with
+the numbers: 1951 alternates its order (`native-aot` on even pairs,
+`aot-native` on odd), while this cohort always runs `stock-native-aot` in that
+order, because a stock arm was added in front. Within each arm order, 1951's
+own spread is wide enough (per-pair throughput cost 0.86-1.05 in the same
+file) that the 0.3 % agreement of the medians is a consistency check, not a
+precision claim.
+
 ## Limits
 
 - Second of four commands; Redis and the libbpf compilation follow.
