@@ -42,3 +42,23 @@ The receipt arrived afterwards. Pair-result transport now lists missing
 queue attachments explicitly and continues exporting actual experiment
 records; it does not invent a receipt or infer completion from the label.
 The same retained inputs can be exported again after the real receipt arrives.
+
+## A submitted job is not a started job
+
+Measured 2026-11-25. `tools.jobs submit` returned ids 1619 and 1620 with
+receipt paths, and a minute later the lane's own status read still showed
+nothing. `pueue group --json` showed `kvm: Paused`, so the queue had accepted
+both and started neither: 1619 sat in `Queued`, and 1620 did not even appear
+as queued but as `Stashed`, because a submit into a paused group stashes
+rather than enqueues.
+
+The receipt path printed by `submit` is a promise of where a receipt will go,
+not evidence of one. For a job that must actually run while the group is
+paused, read `pueue/state.json` for the id, then start that id alone:
+
+    pueue -c /workspaces/store/queue/pueue.yml enqueue <id>   # only if Stashed
+    pueue -c /workspaces/store/queue/pueue.yml start <id>
+
+Starting one id leaves the rest of the group stopped, which is what a lane
+wants when other lanes' work is deliberately held. Never `start --group kvm`
+to get one job moving: it also releases every job every lane has parked there.
