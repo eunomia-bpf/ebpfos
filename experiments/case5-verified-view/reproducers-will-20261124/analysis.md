@@ -259,3 +259,19 @@ flag or timeout was changed to make it pass.
 The inside (verified-view) arm is 1621; `aot-census-view` holds the retained
 1368-definition package (all requested `verified`) before the container's
 servers start, with the census1802 admission receipts from 1459's partial run.
+
+## Inside arm first attempt, job 1621
+
+1621/trial1795575019919686507 ran `aot-census-view` with the retained 1368
+verified-definition package and the same thirteen programs. The loader got to
+**1067 verified, 0 trusted** before the guest was killed: the publication
+controller exited 137, the same point at which 1459 stopped. The console
+retains the per-object loads and JIT addresses up to that point, and the
+remaining 301 pipeline entries are unfinished placeholders, not verdicts. No
+container arm, no program result and no publication receipt follows from
+1621. The 2 GiB guest memory is the frozen plan value; the parcel that
+exhausts it is verifier state, as the 1459 allocation stacks already showed.
+
+For the retry only, the arm takes a 4096 MiB guest so the same package can
+finish loading. That is a guest size, not a benchmark setting, and the retry
+is named separately (1622) so the 2 GiB attempt stays comparable.
