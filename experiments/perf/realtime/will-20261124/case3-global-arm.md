@@ -48,6 +48,13 @@ Two facts make a publishable arm possible without touching the per-task view:
 
 No `--process-tree`, no `--cgroup`, no `--objects`.
 
+The cgroup mode is not an escape: `--loop-mode workloads` publishes with
+`--cgroup`, `image-link` then takes `rt_cgroup_rule_create`
+(`image_link.c:1025`), and its crash traces carry the same
+`ebpfos_ptview_bind <- ebpfos_rule_bind_view <- task_rule_resolve` frames
+(checked in the r9/r10 Native and AOT serials). Only the global publication
+skips that path, so `shared` is the one arm this image supports.
+
 ## The arms
 
 Both run the existing `ros2-load-pilot` with the loop candidate and the
