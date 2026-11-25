@@ -247,17 +247,36 @@ version is withdrawn before the run ends. The differences between the arms are
 inside the run-to-run spread of this workload, which is the expected size for
 a component that only changes one function's first test.
 
-### `verified` tier vs `auto` tier: same package, one column apart
+### `verified` tier vs `auto` tier: the packages differ, the stall does not
 
 The two packages differ in exactly one thing - the `tier` column of
-`image.tsv`, `auto` in `package/` and `verified` in `package-verified/` (the
-files are otherwise identical). In the `database` cgroup the `auto` package
-completes both guests of pair 00 (above); **the `verified` package publishes
-and then the guest goes silent in `before-publication` for the full 600 s
-allowance, in both its own arm and its control**.
+`image.tsv`, `auto` in `package/` and `verified` in `package-verified/`; the
+files are otherwise identical.
 
-That is a difference in the component's own verification/load path, not in the
-scope: the cgroup is the same, the script is byte-identical, and the control
-arm (`image`, no package) also stalls in the verified cohort. It is recorded
-here as what the runs show, and it is the one number this delivery could not
-turn into an applied measurement. The `auto` tier is the working one.
+All eight guests of the two cohorts (jobs 1702 verified, 1703 trusted) split
+by one observable, not by the package:
+
+| run | guests | reached `publication-return` | reached `CASE_REALTIME_END` |
+|---|---|---|---|
+| verified pair-00/01 image + upstream | 4 | 0 | 0 |
+| trusted pair-00 image + upstream | 2 | 2 | 2 |
+| trusted pair-01 upstream | 1 | 1 | 1 |
+| trusted pair-01 image | 1 | 0 | 0 |
+
+Every guest that passed `COMPONENT_PHASE publication-return` finished; every
+guest that stopped at `COMPONENT_PHASE before-publication` sat for the full
+600 s console allowance and never reached the end marker. The trusted
+cohort's own image control (no package at all) is one of the four stalled
+guests, so the stall is not caused by either package and not by the tier
+column.
+
+What the runs establish, and nothing more:
+
+- the `auto` package's complete pair is a real measurement (table above);
+- the `verified` package did not produce a pair in this run, because all four
+  of its guests stalled at the same phase - recorded as what the runs show;
+- the stalling phase is before publication returns, so the confined number
+  is the publication step itself, not the function the entry replaces.
+
+`1702` was killed after its first pair to free a KVM slot; its pair-00
+directories are kept at `/var/tmp/pair-00-image`.
