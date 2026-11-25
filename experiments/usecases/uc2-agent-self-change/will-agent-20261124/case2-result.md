@@ -241,11 +241,21 @@ trusted). In this run the verified body was **rejected**:
 
 so the loader used the trusted body (`loaded tcp_recvmsg_locked trusted 87
 4663`). That trusted body is the compiled object's own bytes, and it is the one
-that WARNed. So the finding is sharper than "a bad version": **the admission
-that item 19 recorded as a pass does not cover the bytes that ran here.** Item
-19 (job 1653) paired this function verified/verified; here the same object's
-verified proof fails on a `_printk` vararg and the fallback bytes are wrong at
-run time.
+that WARNed.
+
+**Correction to an earlier draft of this section.** I first wrote that item 19
+had paired this function `verified/verified`. It had not: the item 19 replay
+(job 1653, `raw/w2-sites-20261125/native/load-000/verdict/verifications.json`,
+paired through `inputs/plan-000/origins.json`) records
+
+    tcp_recvmsg_locked-original  rejected  -22
+    tcp_recvmsg_locked-w2        rejected  -13
+
+so this function was always one of the 19 rejected entries, never one of the 11
+admitted ones. The -13 message in the live run (the `_printk` vararg, `off=1407`)
+is the same rejection item 19 already recorded - the loader simply fell back to
+trusted at publication time, which is what the rejection means for a trusted-tier
+function.
 
 ### What this changes in the case-2 story
 
