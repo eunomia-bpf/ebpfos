@@ -767,3 +767,29 @@ worked around: the atime version stays withdrawn (no observed gain), and the
 stat version is only called kept if a second identical cohort puts its median
 on the same side with a comparable magnitude. Enlarging the cohort further
 would be the ordinary way to settle it, at the cost of more guest time.
+
+## The stat version's confirmation cohort, and the decision
+
+1624/trial1795577239239999159 ran the identical five alternating pairs
+(`20261125-will-agent-stat-confirm-pairs`). All ten arms returned 0 with
+build/ELF/pg_amcheck 0 and four byte phases 0, and every candidate arm again
+loaded VERIFIED 1/trusted 0 with publication and restoration 1/1 and errors 0.
+Paired ratios were 1.0637, 0.9425, 1.0096, 1.0978 and 0.8588: median 1.0096
+(+0.303 s, candidate slower), two of five pairs faster. Host load1 maxima were
+6.2 and 6.52.
+
+The two cohorts therefore disagree in sign at the same magnitude — 1623 gave
+0.9903 (-0.311 s, 3/5 faster), 1624 gives 1.0096 (+0.303 s, 2/5 faster) —
+which is exactly what the arm-level spread (standard deviations 1.1-1.8 s
+against sub-second paired medians) predicts. Decision: stat-output-merge-r3 is
+withdrawn for lack of a confirmed gain. The rule was fixed in
+`confirmation-1624-plan.json` before reading: the version is kept only if the
+second cohort lands on the same side.
+
+Consequence for case study 2's agent loop: of thirteen proposed versions, ten
+were refused by the ordinary verifier or the item 19 site review, one
+(filemap) passed the verifier but was refused by the site check, and two ran —
+atime-filter-order-r3 (withdrawn) and stat-output-merge-r3 (withdrawn). No
+version is kept, so the time to the first kept gain remains unobserved. Every
+run's services and integrity checks passed, so the loop's mechanism is shown
+end to end; only the gain is absent.

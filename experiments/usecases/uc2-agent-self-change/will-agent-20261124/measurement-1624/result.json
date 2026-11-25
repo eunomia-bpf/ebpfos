@@ -1,0 +1,94 @@
+{
+  "job": 1624,
+  "trial": "1795577239239999159",
+  "run": "20261125-will-agent-stat-confirm-pairs",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs",
+  "version": "stat-output-merge-r3",
+  "arms": 10,
+  "valid_pairs": 5,
+  "median_ratio": 1.0095767018917445,
+  "median_delta_seconds": 0.3032924940000008,
+  "ratios": [
+    1.0636805720854527,
+    0.9424789724071819,
+    1.0095767018917445,
+    1.0978041425032172,
+    0.8588499000049672
+  ],
+  "deltas": [
+    2.054849834999999,
+    -1.9185235670000012,
+    0.3032924940000008,
+    2.962058639000002,
+    -4.833086949999998
+  ],
+  "faster_than_original": 2,
+  "integrity": "all 10 arms: build/ELF/pg_amcheck 0, four byte phases 0; candidate verified1/trusted0, linked/restored 1/1, errors 0",
+  "first_cohort": {
+    "job": 1623,
+    "median_ratio": 0.990333286513428,
+    "median_delta_seconds": -0.31088133600000134,
+    "faster": 3
+  },
+  "same_side": false,
+  "decision": "withdrawn_no_confirmed_task_gain",
+  "first_kept_gain_seconds": null,
+  "limits": "Cohort 1623 had median 0.9903 (-0.311 s, 3/5 faster); this identical cohort has 1.0096 (+0.303 s, 2/5 faster). The two cohorts disagree in sign with similar magnitude, i.e. the observed difference is host/workload noise at this cohort size. Host load1 maxima 6.2-6.52 here. Reported as measured, not as a slowdown claim.",
+  "pairs": [
+    {
+      "cycle": 0,
+      "image_seconds": 32.268080636,
+      "candidate_seconds": 34.322930471,
+      "ratio": 1.0636805720854527,
+      "delta_seconds": 2.054849834999999,
+      "host_load1": [
+        6.2,
+        6.52
+      ]
+    },
+    {
+      "cycle": 1,
+      "image_seconds": 33.353429994,
+      "candidate_seconds": 31.434906427,
+      "ratio": 0.9424789724071819,
+      "delta_seconds": -1.9185235670000012,
+      "host_load1": [
+        5.18,
+        5.04
+      ]
+    },
+    {
+      "cycle": 2,
+      "image_seconds": 31.669827194,
+      "candidate_seconds": 31.973119688,
+      "ratio": 1.0095767018917445,
+      "delta_seconds": 0.3032924940000008,
+      "host_load1": [
+        5.6,
+        5.21
+      ]
+    },
+    {
+      "cycle": 3,
+      "image_seconds": 30.285615345,
+      "candidate_seconds": 33.247673984,
+      "ratio": 1.0978041425032172,
+      "delta_seconds": 2.962058639000002,
+      "host_load1": [
+        5.03,
+        4.54
+      ]
+    },
+    {
+      "cycle": 4,
+      "image_seconds": 34.240761786,
+      "candidate_seconds": 29.407674836,
+      "ratio": 0.8588499000049672,
+      "delta_seconds": -4.833086949999998,
+      "host_load1": [
+        7.11,
+        6.01
+      ]
+    }
+  ]
+}
