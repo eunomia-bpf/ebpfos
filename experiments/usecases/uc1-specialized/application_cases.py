@@ -1154,9 +1154,14 @@ for app in nginx redis database; do
  } > /output/$app-$phase.snapshot
 done
 $bb cat /proc/stat > /output/$phase.stat
+# A diagnostic: its exit code is recorded in $phase.integrity-rc and read
+# later. Snapshot runs under `set -u` inside a hold that runs under `set -eu`,
+# so an unguarded nonzero here aborted the whole live window - job 1675's
+# before-withdraw HTTP probe was refused (nginx 155k of ~350k requests,
+# pgbench wrote no tps, no `done`). The probe must never drive control flow.
 case "$phase" in
  before-publication|published|before-withdraw|midrun|after-withdraw)
-  $bb sh /case4-integrity.sh "$phase" ;;
+  $bb sh /case4-integrity.sh "$phase" || : ;;
 esac
 '''
     integrity = '''set -eu
