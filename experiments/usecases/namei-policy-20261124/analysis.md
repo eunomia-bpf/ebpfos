@@ -304,8 +304,10 @@ database`, `--scope-from-start`, package `raw/namei-lookup_fast-hide-r2-20261124
 | pair-00-image (no package) | `before-publication` | no (600 s) | none |
 | pair-00-upstream (package) | `publication-return 0` | yes | none |
 
-The candidate guest published and finished, so this is the first run in which
-the probe could have fired - and it produced no `whiteout.*`. Cause, from the
+The candidate guest published and finished (`publication.rc 0`, 4697.3 nginx
+requests, 176.35 pgbench transactions, Redis GET 3761.18 rps; 1 trusted
+entry linked and restored), so this is the first run in which the probe could
+have fired - and it produced no `whiteout.*`. Cause, from the
 built guest scripts:
 
 - `case4-snapshot.sh` did contain the probe (`grep -c "Whiteout
@@ -328,4 +330,9 @@ Fixed in `application_cases.py`: when the hold runs inside the loader, take
 the `midrun` snapshot immediately after `published`, i.e. inside the live
 window. Re-run as job 1723 (`20261125-namei-whiteout-probe2`, same arguments).
 Job 1719's own guests are kept as what they show: the package publishes and
-the run completes, and the probe measured nothing.
+the candidate arm completes with full service metrics, the control arm stopped
+at `before-publication` (the same stall as the other control arms), so the pair
+is not matched; and the probe measured nothing. `run-output.tar.gz` of the
+candidate lists 166 exported files and none of them is `midrun` or
+`whiteout*`, which confirms the snapshot was never taken rather than taken and
+lost.
