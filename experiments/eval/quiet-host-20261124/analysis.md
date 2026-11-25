@@ -40,6 +40,29 @@ for the Native/AOT pair; the three explicitly named value ratios carry the
 requested comparison. The compiler reader similarly joins the three wall
 times by cycle. All arms remain in raw/cycle directories and output CSVs.
 
+## A neighbour guest inside the item 26 window
+
+The item 26 plan assumes no unrelated will job runs during the window
+("No unrelated will job runs during these windows", above). One did: USECASE
+job 1638, its own kvm guest (`application_cases.py --build-workload libbpf
+--scope-from-start`, 4 GiB), started 2026-11-25 05:06 and was still running
+while 1627 PostgreSQL finished and 1628 Redis ran. Both jobs share the kvm
+group's two slots.
+
+What this changes, per cohort:
+
+- nginx (1626, 04:21-04:42) finished before 1638 started; its own per-arm
+  load and wait record that window.
+- PostgreSQL (1627, 04:43-05:05) overlapped 1638 only in its last minutes,
+  and its six-clean-cycle restriction (all three arms under 4 s of vCPU wait)
+  removes those cycles from the restricted read.
+- Redis (1628, from 05:06) overlaps 1638 throughout, so its host covariates
+  are the primary evidence of whether a cycle is usable, and its ratios must
+  be read beside them rather than as an isolated-window measurement.
+
+The neighbour is recorded rather than removed, and no ratio here is called a
+quiet-window result without its per-arm host columns.
+
 ## Configuration difference behind the item 26 table
 
 The item 26 triples compare three configured systems, not three builds of one.
