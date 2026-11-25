@@ -276,7 +276,7 @@ diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
 diff --git a/include/linux/sched.h b/include/linux/sched.h
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1658,4 +1658,7 @@
+@@ -1658,4 +1658,8 @@
  	bool ebpfos_task_rule_pending;
  #endif
  	randomized_struct_fields_end
@@ -288,7 +288,7 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
 diff --git a/kernel/fork.c b/kernel/fork.c
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -925,6 +925,10 @@
+@@ -925,6 +925,9 @@
  	if (err)
  		goto free_tsk;
  
@@ -307,8 +307,8 @@ diff --git a/block/blk-core.c b/block/blk-core.c
  {
 +	/* Keep an already attributed bio's owner across worker handoffs. */
 +	if (!bio->bi_request_deadline_ns) {
-+		bio->bi_request_deadline_ns = current->application_request_deadline_ns;
-+		bio->bi_request_id = current->application_request_id;
++		task_lease_read(current, &bio->bi_request_deadline_ns,
++				&bio->bi_request_id);
 +	}
 +
  	if (bio_op(bio) == REQ_OP_READ) {
@@ -389,14 +389,13 @@ diff --git a/net/core/skbuff.c b/net/core/skbuff.c
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -1374,6 +1374,11 @@
+@@ -1374,6 +1374,10 @@
  		if (!copied)
  			TCP_SKB_CB(skb)->tcp_flags &= ~TCPHDR_PSH;
  
 +		if (copy)
 +			skb_inherit_application_request(skb,
-+				current->application_request_deadline_ns,
-+				current->application_request_id);
++				lease.deadline_ns, lease.request_id);
 +
  		WRITE_ONCE(tp->write_seq, tp->write_seq + copy);
  		TCP_SKB_CB(skb)->end_seq += copy;
@@ -447,21 +446,19 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  		work->nr_pages = nr_pages;
  		work->auto_free = 0;
  		work->done = &fallback_work_done;
-@@ -1196,6 +1210,8 @@
+@@ -1196,6 +1210,7 @@
  	/* issue the writeback work */
  	work = kzalloc_obj(*work, GFP_NOWAIT);
  	if (work) {
-+		wb_work_set_request(work, current->application_request_deadline_ns,
-+				current->application_request_id);
++		wb_work_set_request(work, lease.deadline_ns, lease.request_id);
  		work->nr_pages = dirty;
  		work->sync_mode = WB_SYNC_NONE;
  		work->range_cyclic = 1;
-@@ -2175,6 +2191,8 @@
+@@ -2175,6 +2191,7 @@
  		.range_cyclic	= 1,
  		.reason		= reason,
  	};
-+	wb_work_set_request(&work, current->application_request_deadline_ns,
-+			current->application_request_id);
++	wb_work_set_request(&work, lease.deadline_ns, lease.request_id);
  	struct blk_plug plug;
  
  	blk_start_plug(&plug);
@@ -470,20 +467,19 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  	struct blk_plug plug;
  	bool queued = false;
 -
-+	u64 saved_deadline = current->application_request_deadline_ns;
-+	u64 saved_id = current->application_request_id;
++	struct task_lease saved = { .deadline_ns = 0, .request_id = 0 };
++	task_lease_read(current, &saved.deadline_ns, &saved.request_id);
 +
-+	current->application_request_deadline_ns = work->application_request_deadline_ns;
-+	current->application_request_id = work->application_request_id;
++	task_lease_write(current, work->application_request_deadline_ns,
++			 work->application_request_id);
  	blk_start_plug(&plug);
  	for (;;) {
  		/*
-@@ -2299,6 +2321,8 @@
+@@ -2299,6 +2321,7 @@
  		inode_sleep_on_writeback(inode);
  	}
  	blk_finish_plug(&plug);
-+	current->application_request_deadline_ns = saved_deadline;
-+	current->application_request_id = saved_id;
++	task_lease_write(current, saved.deadline_ns, saved.request_id);
  
  	return nr_pages - work->nr_pages;
  }
@@ -511,21 +507,19 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  
  		nr_pages = wb_writeback(wb, &work);
  	}
-@@ -2860,6 +2887,8 @@
+@@ -2860,6 +2887,7 @@
  		.nr_pages		= nr,
  		.reason			= reason,
  	};
-+	wb_work_set_request(&work, current->application_request_deadline_ns,
-+			current->application_request_id);
++	wb_work_set_request(&work, lease.deadline_ns, lease.request_id);
  
  	if (!bdi_has_dirty_io(bdi) || bdi == &noop_backing_dev_info)
  		return;
-@@ -2939,6 +2968,8 @@
+@@ -2939,6 +2968,7 @@
  		.reason		= WB_REASON_SYNC,
  		.for_sync	= 1,
  	};
-+	wb_work_set_request(&work, current->application_request_deadline_ns,
-+			current->application_request_id);
++	wb_work_set_request(&work, lease.deadline_ns, lease.request_id);
  
  	/*
  	 * Can't skip on !bdi_has_dirty() because we should wait for !dirty

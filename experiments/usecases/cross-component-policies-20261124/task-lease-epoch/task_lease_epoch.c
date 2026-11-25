@@ -32,7 +32,7 @@
 
 #ifdef CONFIG_LINK_MIGRATION
 
-#define TASK_LEASE_BYTES 16
+#define TASK_LEASE_BYTES (sizeof(struct task_lease))
 
 /* One record per stopped task, by identity: the task pointer is the record
  * owner and the payload pointer is looked up from it at commit time, so a
@@ -71,6 +71,37 @@ void task_lease_release(struct task_struct *task)
 
 	task->task_lease = NULL;
 	kfree(payload);
+}
+
+/* The only accessors of a task's lease. Reading a task without a lease gives
+ * (0, 0), which every carrier treats as "no request"; writing one allocates it
+ * if the task has none, so a caller that writes before fork's hook ran still
+ * gets a payload rather than dropping the value.
+ */
+void task_lease_read(struct task_struct *task, u64 *deadline_ns, u64 *request_id)
+{
+	struct task_lease *lease = task->task_lease;
+
+	if (!lease) {
+		*deadline_ns = 0;
+		*request_id = 0;
+		return;
+	}
+	*deadline_ns = lease->deadline_ns;
+	*request_id = lease->request_id;
+}
+
+void task_lease_write(struct task_struct *task, u64 deadline_ns, u64 request_id)
+{
+	struct task_lease *lease = task->task_lease;
+
+	if (!lease) {
+		if (task_lease_allocate(task))
+			return;
+		lease = task->task_lease;
+	}
+	lease->deadline_ns = deadline_ns;
+	lease->request_id = request_id;
 }
 
 static int prepare(void *buffer, unsigned int bytes)
