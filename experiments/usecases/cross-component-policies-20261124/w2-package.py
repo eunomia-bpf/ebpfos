@@ -25,6 +25,9 @@ RUNS = {
         'kernel/sched/core.c', 'kernel/sched/fair.c',
     ],
     'raw/cross-policy-W2cache-1625': ['mm/filemap.c'],
+    # The explicit setter: without it nothing writes a lease, so the carriers
+    # would carry zeros and the arm would measure a no-op.
+    'raw/cross-policy-W2setter-1620': ['kernel/sys.c'],
 }
 
 
