@@ -53,19 +53,33 @@ def release(cycle_dir, image):
     return gzip.decompress(path.read_bytes()).decode().strip()
 
 
+# A quiet arm in these cohorts runs roughly 2.4-2.6 s of cumulative vCPU
+# runqueue wait across its four vCPUs; a neighbour guest pushed it past 600 s.
+# The threshold is only a reading aid: every arm keeps its own value.
+WAIT_CEILING_MS = 60000
+
+
 def annotate(all_rows):
-    """Per cycle: the load spread across present arms, and a contamination hint."""
+    """Per cycle: load spread and wait-based hints. No arm is dropped.
+
+    Peak load1 alone misses a starved guest whose sibling arms were idle at
+    sampling time (Redis cycle 1: load matched, one arm waited 612 s), so the
+    cumulative vCPU wait is checked too.
+    """
     cycles = {}
     for row in all_rows:
         cycles.setdefault(row['cycle'], []).append(row)
     for cycle, group in cycles.items():
         loads = [r['host_load1_max'] for r in group if r.get('present') and r['host_load1_max']]
+        waits = [r['vcpu_wait_ms'] for r in group if r.get('present') and r['vcpu_wait_ms']]
+        hints = []
         if len(loads) < len(ARMS):
-            hint = f'{len(loads)}/{len(ARMS)} arms recorded'
+            hints.append(f'{len(loads)}/{len(ARMS)} arms recorded')
         elif max(loads) > 2 * min(loads):
-            hint = 'one arm above twice another arm load1'
-        else:
-            hint = ''
+            hints.append('one arm above twice another arm load1')
+        if waits and max(waits) > WAIT_CEILING_MS:
+            hints.append(f'vCPU wait above {WAIT_CEILING_MS // 1000}s in at least one arm')
+        hint = '; '.join(hints)
         for row in group:
             row['cycle_hint'] = hint
     return all_rows
