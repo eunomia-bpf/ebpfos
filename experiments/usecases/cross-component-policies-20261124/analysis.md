@@ -711,3 +711,13 @@ a redundant write.
 Re-verified after the fix: `mm/vmscan.c` 1 entry, `mm/page_alloc.c` 3,
 `mm/slub.c` 15, all lowered (`source-results-W3b-1627.json`). This is a
 correctness fix to my own experiment source, not a change to any frozen input.
+
+Every W2 boundary row now carries a terminal state: 38 `source_patch` (the
+patch layer that changes it is named in `patch_layer`) and 3 `no_change_needed`
+with the reason written into the row — `submit_bio_noacct` and
+`blk_mq_submit_bio` only route, because the lease is attached in `submit_bio`
+and copied in `blk_mq_bio_to_request`, and `blk_mq_free_tags_callback` frees
+tag pages, which carry no request lease. So the boundary inventory has no
+unexplained gap; what remains for W2 is installed storage and a run, not
+another source site.
+

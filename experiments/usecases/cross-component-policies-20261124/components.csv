@@ -5,8 +5,8 @@ W2,wakeup,kernel/sched/core.c,try_to_wake_up,task_struct and rq,preserve the req
 W2,dispatch,kernel/sched/fair.c,pick_next_task_fair,rq and sched_entity,consume request urgency without overwriting EEVDF virtual deadlines,source_patch,request-receive-wakeup.patch
 W2,fault,mm/memory.c,handle_mm_fault,vm_area_struct and folio,preserve request identity for faulted file-backed data,source_patch,request-pagecache.patch
 W2,cache-wait,mm/filemap.c,folio_wait_bit_common,folio and wait queue,preserve urgency and existing wait reference protocol,source_patch,request-pagecache.patch
-W2,bio,block/blk-core.c,submit_bio_noacct,bio and block cgroup,transfer urgency to asynchronous IO rather than current worker identity,not_prepared,
-W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while bios merge or split,not_prepared,
+W2,bio,block/blk-core.c,submit_bio_noacct,bio and block cgroup,transfer urgency to asynchronous IO rather than current worker identity [no lease change needed: submit_bio attaches the task lease one level up; submit_bio_noacct only routes],no_change_needed,-
+W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while bios merge or split [no lease change needed: blk_mq_bio_to_request copies the bio lease and attempt_merge keeps the earliest],no_change_needed,-
 W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,retain originating request ownership after worker handoff,source_patch,request-deadline-block.patch
 W2,send,net/ipv4/tcp.c,tcp_sendmsg_locked,sock and sk_buff,complete the matching request without changing SO_TXTIME semantics,source_patch,request-deadline-block.patch
 W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,preserve identity across clone and retransmission,source_patch,request-receive-wakeup.patch
@@ -18,7 +18,7 @@ W2,request-reset,block/blk-mq.c,blk_rq_init,request,explicitly clear side-layout
 W2,bio-clone-split,block/bio.c,__bio_clone,bio,inherit marker for clone and bio_split callers,source_patch,request-deadline-block.patch
 W2,request-init,block/blk-mq.c,blk_mq_rq_ctx_init,request,clear reused request marker in shared constructor,source_patch,request-deadline-block.patch
 W2,request-logical-release,block/blk-mq.c,__blk_mq_free_request,request,clear marker before final driver or scheduler tag return; preserve original refcount decision,source_patch,request-deadline-block.patch
-W2,request-physical-release,block/blk-mq-tag.c,blk_mq_free_tags_callback,tag-set request pages,SRCU-delayed physical free needs separate side-field population and alias-drain plan,not_prepared,
+W2,request-physical-release,block/blk-mq-tag.c,blk_mq_free_tags_callback,tag-set request pages,"SRCU-delayed physical free needs separate side-field population and alias-drain plan [no lease change needed: blk_mq_free_tags_callback frees tag pages, which carry no request lease]",no_change_needed,-
 W2,bio-to-request,block/blk-mq.c,blk_mq_bio_to_request,bio and request,inherit explicit bio deadline and request identity,source_patch,request-deadline-block.patch
 W2,request-clone,block/blk-mq.c,blk_rq_prep_clone,request,copy value marker with cloned original request,source_patch,request-deadline-block.patch
 W2,partial-completion,block/blk-mq.c,blk_update_request,request and remaining bio chain,recompute aggregate from live remaining bios after advancement and endio,source_patch,request-deadline-block.patch
