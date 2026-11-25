@@ -96,10 +96,13 @@ in none of the ten no-replacement control boots, which run 12 builds with
 but does not remove the build-loop OOM, and the failure is memory pressure
 from the published graph set, not from the holder's 15 MB.
 
-A second boot of the same arm, same inputs, runs as
-`20261125-will-ext4-native-held-stored-03` (job 1728) to separate the arm
-from the intermittent workload OOM; the first boot's failure stays recorded
-above and its raw output stays.
+`20261125-will-ext4-native-held-stored-03` (job 1728) was started and
+stopped at 22:12 UTC under the measurement rule that one boot is run once
+(operator: "跑完一遍不允许跑第二遍, 除非我同意或者有 bug"). 1721 is this
+arm's single result; its failure stays recorded above and its raw output
+stays. The partial raw directory
+`raw/driver-upgrade/20261125-will-ext4-native-held-stored-03` remains where
+it is, unread, and the boot is not resubmitted.
 
 ## 2. Ten-boot control without component replacement
 
