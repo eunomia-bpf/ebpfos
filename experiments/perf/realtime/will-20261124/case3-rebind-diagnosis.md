@@ -87,6 +87,24 @@ that build, `ebpfos_ptview_bind` at `ffffffff813eb550` contains exactly **one**
 `next && !old` one. So the defect is in the image under test, not only in
 today's source.
 
+## The fixed version, as one component version
+
+`component/prepare.py` splices the three changed definitions into a flat copy
+of `kernel/ebpfos/ptview.c` and compiles it through the existing producer (the
+same splice-and-overlay path as `experiments/usecases/mballoc-policy-20261124`).
+`component/publish.py` makes the package that image-link publishes: the loop
+candidate's 1,026 entries plus these three, so the fixed definitions go in
+first in the same run.
+
+| object | function | `on_each_cpu_cond_mask` calls | meaning |
+|---|---|---|---|
+| object-0 | ebpfos_ptview_bind | 1 | the single merged `if (next)` drain, for first bind and rebind |
+| object-1 | free_mapping | 0 | unchanged |
+| object-2 | ebpfos_ptview_mm_free | 1 | new drain before the teardown free |
+
+Raw: `raw/ptview-drain-20261125/` (component, bound, package,
+`loop-with-fix`: 1,029 entries, 1,486 files, no missing file).
+
 ## What this means for re-queuing
 
 The patch is a kernel change, and the kernel is pinned, so re-queuing the
