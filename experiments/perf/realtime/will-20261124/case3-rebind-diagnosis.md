@@ -132,20 +132,48 @@ The superproject `git status` shows the kernel clean at c6426300d8.
 
 ## What this means for re-queuing
 
-The patch is a kernel change, and the kernel is pinned, so re-queuing the
-qualification from a fixed kernel needs a submodule commit plus an image build —
-not a job parameter. Two options, in order of cost:
+**Corrected 2026-11-25 16:20 UTC: the answer is neither a rebuild nor a
+single-bind rerun. The fix is published as a component version and takes
+effect, and the same fault still occurs, so it is a kernel change in a
+function this image runs natively on the path that binds the view.**
 
-1. **Rebuild once** with this patch, then re-run 1637/1639 and 1640. This is
-   the only path that can produce case 3's numbers.
-2. If a rebuild is not authorised now, re-run the qualification on a *single*
-   bind (no selection change after the first) to confirm the first-bind path is
-   clean, which separates "rebind-only" from "any bind" without a rebuild.
+The three fixed definitions were compiled as one component version
+(`raw/ptview-drain-20261125/loop-with-fix`, 1,029 rows) and published with
+the loop package in the same run — `linked 517` (514 + 3) on three
+occasions, jobs 1679 (Native r9), 1681 (Native r10) and 1682 (AoT r10). All
+three still fault in `__rmqueue_pcplist` under `copy_table`:
+
+| run | crash frame under `copy_table` |
+|---|---|
+| 1679, 1681 (Native) | `ebpfos_ptview_bind+0x1ea`, a direct call from `ebpfos_rule_bind_view` |
+| 1682 (AoT) | `.__bpf_native_ebpfos_ptview_bind_1_1+0x161` — the loaded replacement body itself |
+
+The AoT frame is the stronger fact: there the fixed body **did** execute, and
+the fault occurred anyway, at `+0x9d1` in `__rmqueue_pcplist` instead of
+`+0x7eb`. So adding the drain does not remove the fault even when it runs;
+the freelist is already poisoned when the bind allocates its page-table
+copies, which points at a *free* of pages a lazy borrower may still walk (the
+detach path frees them) rather than only at the rebind the patch names. On
+the Native runs the same conclusion is reached from the other side: the mm
+that faults is the one whose first resolve installs the view, so an entry
+replacement cannot cover that call, and the image's own body runs.
+
+Every ROS 2 qualification failed here — 1637, 1639, 1640-00, r3, r9 and the
+r10 pair — so no re-run on this image moves the number. The source fix stays
+on kernel branch `ptview-lazy-drain-20261125`, in the complete `old || next`
+form (drain on install and on teardown); it takes effect only in a rebuilt
+kernel, which stays forbidden.
+
+The arm this image does support is the global publication, and USECASE runs
+it (jobs 1704 Native / 1705 AoT, `--loop-mode shared`; see
+`case3-global-arm.md`). Entry-level evidence for why no *scoped* subset can
+avoid the view is in `case3-view-entries.md`: 857 of the package's 1,026
+entries create a view page and zero bind a `sys_call_table` slot.
 
 ## Limits
 
-- The patch is a hypothesis backed by the code path, the two-bind serial and
-  the disassembly; it has not been run, because running it needs a build.
+- These numbers ran the fix; they do not prove the fix incomplete in a rebuilt
+  kernel. What they prove is that a component version cannot deliver it here.
 - `pipeline_bugs 150` in the same boots is the loader's own counter and does
   not block loading (1,605 definitions got that far); it is not this fault.
 - No other `free_mapping` caller looks unguarded: `ebpfos_ptview_mm_free`
