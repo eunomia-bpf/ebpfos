@@ -14,5 +14,9 @@
   "question": "Carry the existing conservative skb lease through TCP split/shift and retain GSO clone/header-copy lowering roots.",
   "semantics": "skb_split copies the aggregate to both output pieces; successful nonzero skb_shift merges the source lease into its target using the existing earliest-deadline helper. Original failure branches and byte/refcount/checksum mutations stay in their order.",
   "limits": "Aggregate earliest lease may outlive bytes that supplied it after trimming/splitting; no exact per-byte owner. No socket receive/wakeup attribution, cross-netns transfer rule, lease setter or installed dynamic layout. Source-only.",
-  "status": "source written; not yet lowered"
+  "status": "submitted; dry-run0; projection/lowering pending",
+  "source": "ae0b38c628",
+  "job": "1606",
+  "trial": "1795567876215355328",
+  "queue_request": "/workspaces/store/queue/job-1606/trials/1795567876215355328/request.json"
 }
