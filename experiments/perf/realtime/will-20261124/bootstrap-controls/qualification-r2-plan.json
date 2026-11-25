@@ -111,5 +111,20 @@
       "start_action": "pueue enqueue then start by id; the whole kvm group was never unpaused"
     }
   ],
-  "state": "both started by explicit id 2026-11-25T02:47Z; guest outcome pending, not claimed"
+  "state": "both started by explicit id 2026-11-25T02:47Z; guest outcome pending, not claimed",
+  "scope_discriminator": {
+    "question": "Is the allocator fault specific to the plain entry path that --loop-mode workloads selects, or does any publication of this package fault?",
+    "why": "See allocator-fault-isolation.md: clean 614 and 1334 publishes used --cgroup; workloads mode adds neither --process-tree nor --cgroup and so reaches task_rule_resolve -> ebpfos_ptview_bind -> copy_table.",
+    "run": {
+      "image": "native",
+      "loop_mode": "process",
+      "job": 1625,
+      "trial": "1795578799261031300",
+      "start": "2026-11-25T03:53:30.247817969Z",
+      "guest_console_seconds": 600,
+      "run_id": "20261125-will-ros2-qualify-native-procscope"
+    },
+    "unchanged": "same package, same map_create holder, same 4GiB/4vCPU; only the loop scope differs",
+    "state": "running; outcome pending, not claimed"
+  }
 }
