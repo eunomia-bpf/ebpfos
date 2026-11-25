@@ -64,7 +64,7 @@ def stored_address_programs(sites_path, image_path):
                 sites=len(sites))
 
 
-def selection(args):
+def holder_selection(args):
     """The stored-address program set, or None for the whole loaded version."""
     if not (getattr(args, 'stored_site_inventory', None) and
             getattr(args, 'stored_image_plan', None)):
@@ -192,7 +192,7 @@ def retained_command(args):
     lib.bpf_prog_get_fd_by_id.restype=C.c_int
     inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
     opened,_=retain_version(lib,inventory,os.getppid(),args.retained_version,args.retention_result,
-                            selection(args))
+                            holder_selection(args))
     for fd in opened.values():os.close(fd)
     os.execvp(args.retained_command[0],args.retained_command)
 
@@ -283,7 +283,7 @@ def entry_segments(args):
         if args.retain_stored_addresses:
             programs=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
             retained,record=retain_version(lib,programs,os.getppid(),args.retained_version,args.retention_result,
-                                            selection(args))
+                                            holder_selection(args))
             opened.extend(retained.values());result['retained_version']=record
         functions=[]
         for row in original['members']:
@@ -472,7 +472,7 @@ def main():
     args=parser.parse_args()
     if args.cycles<0 or args.hold_ms<0 or args.fixed_seconds<0:parser.error('nonnegative cycles/hold/control duration required')
     if args.dry_run:
-        chosen=selection(args)
+        chosen=holder_selection(args)
         print(json.dumps(dict(cycles=args.cycles,transitions=0 if args.image_only_segments else args.switches if args.entry_segments else 2*args.cycles,
             segments=args.switches+1 if args.entry_segments or args.image_only_segments else None,version_record_bytes=C.sizeof(Version),
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
@@ -483,7 +483,7 @@ def main():
         def read_json(path):
             return json.loads(gzip.decompress(path.read_bytes()) if path.suffix=='.gz' else path.read_bytes())
         result=retained_version_plan(read_json(args.program_inventory),args.loader_pid,args.retained_version,
-                                      selection(args))
+                                      holder_selection(args))
         if args.site_inventory and args.transaction:
             with args.site_inventory.open(newline='') as stream:
                 result=bind_retained_sites(result,list(csv.DictReader(stream)),read_json(args.transaction))
