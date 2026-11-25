@@ -1211,3 +1211,20 @@ than assumed.
 Nothing in this list is assumed from source text: each row was read out of an
 artifact (the package's own `image.tsv`, the lowered IR, the packaged
 objects, or the harness's own script text).
+
+### The package is internally consistent (checked, not assumed)
+
+Before the arm runs, every entry was resolved against the artifacts it names:
+
+| Check | Result |
+|---|---|
+| entries in `image.tsv` | 31 |
+| every `object-N.o` exists | yes |
+| every `frames-N.tsv` exists | yes |
+| entries needing a trap table | 1 — `__bio_clone` (it takes a `list_head *` and uses `container_of`) |
+| packaged functions present in the 31,692-entry baseline export | **31 of 31** |
+
+The last row matters for the site check: if a packaged function were absent
+from the baseline export, job 1655 could only report a partial verdict set
+while looking complete. All 31 resolve, so 1655's report will cover every
+function that can be loaded.
