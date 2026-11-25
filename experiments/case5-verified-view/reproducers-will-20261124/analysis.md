@@ -334,3 +334,11 @@ outside Native arm is 1618 (`20261125-will-case5-mm-native-out-r2`), and the
 two AOT outside arms from the previous day are 1464 with 1463 as its Native
 counterpart; all four are retained, and the two failed inside attempts (1459
 at 2 GiB, 1621 at 2 GiB) are listed rather than dropped.
+
+Three things differ between the inside arm and the outside Native arm, listed
+in `arm-differences-1622.json`: the image (AOT with the verified view vs
+Native), the guest size (4096 vs 2048 MiB, raised only because the retained
+view exhausted 2 GiB during verification) and the publication itself. The
+service numbers therefore cannot be attributed to the view; the program
+outcomes can be compared as outcomes and are identical. A paired cohort at one
+guest size and one host load is still missing.

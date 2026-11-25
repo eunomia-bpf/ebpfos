@@ -1,0 +1,27 @@
+{
+  "inside": {
+    "job": 1622,
+    "image": "aot",
+    "guest_memory_mib": 4096,
+    "diff_from_outside": [
+      "image aot vs native",
+      "guest memory 4096 vs 2048",
+      "publication of 1368 verified definitions into case4-nginx"
+    ]
+  },
+  "outside": {
+    "job": 1618,
+    "image": "native",
+    "guest_memory_mib": 2048
+  },
+  "same": [
+    "rootfs",
+    "13 programs and their argv",
+    "container hook",
+    "service commands and 30 s windows",
+    "host cpus 0-3 and 4 threads",
+    "data disk"
+  ],
+  "conclusion": "The two arms differ in three ways at once, so their service numbers cannot be attributed to the verified view. The program outcomes can be compared as outcomes: they are identical in all 13.",
+  "not_done": "a paired inside/outside timing cohort at one guest size and one host load"
+}
