@@ -5,8 +5,8 @@ diff --git a/include/linux/sched.h b/include/linux/sched.h
  	bool ebpfos_task_rule_pending;
  #endif
  	randomized_struct_fields_end
-+	/* Identity of the request this task is serving; zero means none. */
-+	u64				application_request_id;
++	/* The request this task is serving, as a task-owned object. */
++	struct ebpfos_task_lease *task_lease;
  } __attribute__ ((aligned (64)));
  
  #ifdef CONFIG_SCHED_PROXY_EXEC

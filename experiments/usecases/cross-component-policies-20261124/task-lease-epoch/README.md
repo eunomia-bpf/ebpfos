@@ -1,0 +1,66 @@
+# Task-lease epoch adapter (W2)
+
+The layout verdict (`layout-classes-w2.json`) says `task_struct` needs the
+epoch strategy: its added fields are not installable by CO-RE offsets or static
+side storage, and the static `init_task` object is refused by `side-fields`.
+This directory holds the one input that was missing — a per-task population and
+ownership adapter — written against the existing snapshot API in
+`runtime/link/epoch_snapshot.h`, not a new mechanism.
+
+## What it is
+
+`task_lease_epoch.c` (162 lines):
+
+| Part | Contract it satisfies |
+|---|---|
+| `prepare()` | enumerates every live task with `for_each_process_thread` into one stopped transaction and records each task's lease payload |
+| `commit()` / `restore()` | writes the converted records and restores the saved payloads; both refuse a frame count that disagrees with the enumeration |
+| `task_lease_allocate()` | creates the payload at first use of a task; `kzalloc(16, GFP_KERNEL)`, zero means "no lease" |
+| `task_lease_release()` | frees it in the existing task-release path |
+| three `__bpf_kfunc` wrappers | the entry points a component callback calls, registered through one `btf_kfunc_id_set` |
+
+The payload is 16 bytes — exactly the two `u64` fields W2 reads — and it is
+owned by the task, so it outlives any component version and both migration
+directions write the same object.
+
+## What it does not do
+
+- It is not wired into `dup_task_struct`/`free_task` yet: the two hooks are
+  written and exported but nothing calls them, so no build in this tree
+  allocates a payload.
+- It needs a `CONFIG_LINK_MIGRATION` build switch; the frozen configuration
+  does not define it, so the file compiles to stubs there. Turning it on is an
+  image change, which the freeze excludes.
+- It carries no conversion IR of its own; the epoch build generates that from
+  the old/new `task_struct` layouts.
+- It does not prove the population complete for kernel threads and idle tasks;
+  `for_each_process_thread` covers the task list, and the capacity bound
+  (4096) fails the transaction rather than truncating it.
+
+## Verification done here
+
+- `syntax-check.sh` runs the tree's own `build/init/.init_task.o.cmd` flag set
+  (same compiler, target and defines). Four cases, error counts from the
+  compiler:
+
+  | Headers | `CONFIG_LINK_MIGRATION` | Result |
+  |---|---|---|
+  | pinned | off (stub path) | 0 errors |
+  | pinned | on | 5 errors: `no member named 'task_lease'` — the field is not in the frozen header, as expected |
+  | pinned + `task-lease-pointer.patch` | off (stub path) | 0 errors |
+  | pinned + `task-lease-pointer.patch` | on (full adapter) | 0 errors |
+
+  The last row is the one that matters: the adapter compiles against the real
+  kernel headers when its field and its config are present.
+- No kernel, image, Native build; no guest; no publication. CC/LD/AR for the
+  image are 0 in this step.
+
+## What a run would still need
+
+1. `CONFIG_LINK_MIGRATION=y` in a build of the pinned tree, with the file
+   compiled into `init/` and the two hooks called from `dup_task_struct` and
+   `free_task`.
+2. The epoch build for `task_struct` (old/new layout pair, conversion IR) via
+   `runtime/link/layout_update.py:prepare` with this adapter as the population.
+3. A W2 component version published together with the epoch in one operation,
+   and the key-request tail-latency measurement.
