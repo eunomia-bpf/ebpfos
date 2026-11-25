@@ -40,6 +40,121 @@ for the Native/AOT pair; the three explicitly named value ratios carry the
 requested comparison. The compiler reader similarly joins the three wall
 times by cycle. All arms remain in raw/cycle directories and output CSVs.
 
+## Configuration difference behind the item 26 table
+
+The item 26 triples compare three configured systems, not three builds of one.
+`stock.config` is the configuration member of the same Ubuntu mainline
+v7.1.8-070108 package whose `stock.vmlinuz` the stock arms boot; the c642
+column is `inputs/kernel.config`, the config the realtime runner records and
+both images boot. 724 options are recorded in both configs and every one of
+them differs; 9,622 more exist in only one config and stay `absent`, never
+converted to `n`. The table below lists the options that can move an
+application measurement.
+
+
+### Tick and preemption
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_HZ` | 1000 | 1000 |
+| `CONFIG_HZ_PERIODIC` | y | n |
+| `CONFIG_NO_HZ` | n | y |
+| `CONFIG_NO_HZ_FULL` | n | y |
+| `CONFIG_PREEMPT` | n | n |
+| `CONFIG_PREEMPT_DYNAMIC` | n | y |
+| `CONFIG_PREEMPT_LAZY` | y | y |
+
+### CPU count, topology, scheduler
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_NR_CPUS` | 8 | 8192 |
+| `CONFIG_MAXSMP` | n | y |
+| `CONFIG_NUMA` | n | y |
+| `CONFIG_SCHED_CLASS_EXT` | n | y |
+| `CONFIG_SCHEDSTATS` | n | y |
+| `CONFIG_SCHED_AUTOGROUP` | n | y |
+| `CONFIG_CGROUP_SCHED` | n | y |
+
+### Hypervisor and mitigations
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_HYPERVISOR_GUEST` | n | y |
+| `CONFIG_CPU_MITIGATIONS` | n | y |
+| `CONFIG_TRANSPARENT_HUGEPAGE` | n | y |
+
+### Memory management
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_COMPACTION` | n | y |
+| `CONFIG_SLUB_TINY` | y | n |
+
+### Container and cgroup facilities
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_CGROUP_BPF` | n | y |
+| `CONFIG_CGROUP_CPUACCT` | n | y |
+| `CONFIG_BLK_CGROUP` | n | y |
+
+### Networking
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_NET_SCHED` | n | y |
+| `CONFIG_BQL` | n | y |
+| `CONFIG_BRIDGE` | n | m |
+
+### Virtio and filesystems
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_VIRTIO_PCI_LEGACY` | n | y |
+| `CONFIG_VIRTIO_BALLOON` | n | y |
+| `CONFIG_VIRTIO_MMIO` | n | y |
+| `CONFIG_OVERLAY_FS` | y | m |
+| `CONFIG_FUSE_FS` | n | y |
+
+### Tracing, BPF and modules
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_FUNCTION_TRACER` | n | y |
+| `CONFIG_UPROBE_EVENTS` | n | y |
+| `CONFIG_BPF_LSM` | n | y |
+| `CONFIG_MODULE_UNLOAD` | n | y |
+| `CONFIG_MODULE_SIG` | n | y |
+
+### Toolchain
+
+| option | c642 Native/AOT | stock 7.1.8-070108 |
+|---|---|---|
+| `CONFIG_CC_VERSION_TEXT` | Ubuntu clang version 18.1.3 (1ubuntu1) | x86_64-linux-gnu-gcc-15 (Ubuntu 15.2.0-12ubuntu1) 15.2.0 |
+| `CONFIG_DEBUG_INFO_DWARF5` | n | y |
+
+Reading the table: stock is a general distribution kernel (8,192 possible
+CPUs, NUMA, scheduler statistics, cgroups, network shaping, tracing, module
+signature checks, paravirtual guest support, mitigations on), ours is a
+minimal one (8 CPUs, `SLUB_TINY`, `HZ_PERIODIC`, paravirtual support compiled
+out). The compiler differs too (Clang 18.1.3 against GCC 15.2.0).
+
+Two consequences are already visible in the triples and are recorded with the
+numbers rather than hidden:
+
+- Native reports zero steal time because `PARAVIRT_TIME_ACCOUNTING` is gated
+  off by `HYPERVISOR_GUEST=n`, not because no vCPU time was stolen. A steal
+  figure compares only within one hypervisor block.
+- The stock kernel is a slightly different upstream revision with different
+  timer and scheduler machinery, so a stock/Native ratio mixes "our compiled
+  image costs X" with "an Ubuntu distribution kernel configured differently
+  costs Y". No ratio here is an isolated compiler or verifier cost.
+
+Source files: `experiments/eval/stock-linux-20261124/stock.config`,
+`paravirt-config-differences.{csv,md}` and this table's selections; the full
+724-row difference is `config-differences.csv` beside them.
+
 ## Separate stock input, unchanged c642 outputs
 
 Job1407 returns0,reading the same pinned official Ubuntu mainline package
