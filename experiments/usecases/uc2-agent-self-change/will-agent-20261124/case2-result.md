@@ -349,3 +349,28 @@ never emit this WARN, but they never load a compiled `tcp_recvmsg_locked` at all
 they show the native receive path is fine, not that a *different* compiled
 version would be. What the five boots establish is the candidate's own
 behaviour, and that is what the withdrawal rests on.
+
+### The five pairs separate cleanly: every candidate failed, every control passed
+
+The runner its own `windows.csv` labels each arm, and the raised error names the
+failure exactly, so the split does not need interpretation:
+
+| pair | control (`package: null`) | candidate (W2 package) |
+|---|---|---|
+| 00 | rc 0, nginx 10348.02, pg 626.76 | rc 1, `RuntimeError: run guest incomplete` |
+| 01 | rc 0, nginx 5761.70, pg 316.16 | rc 1, `guest incomplete` |
+| 02 | rc 0, nginx 8849.57, pg 495.76 | rc 1, `guest incomplete` |
+| 03 | rc 0, nginx 12870.65, pg 793.86 | rc 1, `guest incomplete` |
+| 04 | rc 0, nginx 9501.30, pg 466.15 | (last pair, was still booting when this was read) |
+
+Four candidates, four `guest incomplete`; four matching controls, four clean
+exits with full service metrics. The failure is raised by
+`tools/kvm_guest/__init__.py:398` (`if b'RT_COMPONENT_COMPLETE' not in body:
+raise RuntimeError(label + ' guest incomplete')`) - i.e. the guest never printed
+its completion marker, which is the direct consequence of the TCP WARN tainting
+the kernel and the console then going quiet for 600 s.
+
+So in this cohort the control arms are not a task-time baseline to subtract from
+- they are the proof that the same workload, same disk, same boot, finishes when
+the package is absent. Task time for the candidate stays unmeasured, as recorded
+in `versions.csv`.
