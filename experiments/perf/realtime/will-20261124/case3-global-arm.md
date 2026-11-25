@@ -264,7 +264,7 @@ Reading, in the terms the numbers support:
 
 - **Period compliance is the deciding axis, and it favors the published
   version**: 20 of 15394 executions exceed the 1000 us period on the
-  candidate (0.13 %), 143 of 18849 on the control (0.76 %) - seven times the
+  candidate (0.13 %), 143 of 18849 on the control (0.76 %) - 5.8 times the
   relative rate - and the candidate's completion interval stays inside
   1.31 ms at p99 and 6.20 ms at its worst, against 3.78 ms and 896 ms on the
   control. Both arms deliver the joint command (position 1.0) and both log a
