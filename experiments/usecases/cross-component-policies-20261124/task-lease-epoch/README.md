@@ -73,3 +73,25 @@ directions write the same object.
    `runtime/link/layout_update.py:prepare` with this adapter as the population.
 3. A W2 component version published together with the epoch in one operation,
    and the key-request tail-latency measurement.
+
+## The bio population adapter
+
+`bio_lease_epoch.c` is the second adapter, for the other epoch class the
+layout matrix names. A `bio` has no spare field and its slab object carries a
+caller-owned `front_pad`, so its lease lives in a pointer-keyed xarray rather
+than in the object: `bio_lease_get()` creates an entry at first use,
+`bio_lease_put()` removes it, and `bio_lease_read()` returns the pair or
+zeros. `prepare()` walks the xarray into one stopped transaction, and
+`commit()`/`restore()` write and roll back the entries; three `__bpf_kfunc`
+wrappers expose the same entry points as the task adapter.
+
+Removal belongs at `bio_uninit()`, which every bio passes through before its
+storage returns (`bio_free`, the percpu cache, and the explicit
+`bio_init`/`bio_uninit` users). That is what stops a pointer key outliving its
+bio and a reallocated bio inheriting a stale entry — a property of a
+pointer-keyed table that object-embedded storage does not need.
+
+Compile checks with the same `syntax-check.sh`: 0 errors with
+`CONFIG_LINK_MIGRATION` and 0 on the stub path. Like the task adapter, nothing
+calls its hooks yet, the config is not in the frozen image, and no epoch was
+built or run.
