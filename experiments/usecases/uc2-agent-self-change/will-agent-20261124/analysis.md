@@ -1000,3 +1000,37 @@ only after item 26's chain (1629, then VERIFY's 1646) has ended.
 The rule this broke, written here so it is not repeated: while quiet.lock
 exists, no guest is started — not by the queue's own scheduling and not by
 force-start — and every guest goes through the queue only.
+
+## free_to_pcs five-pair arm (1647) and the item 19 replay (1648), 2026-11-25 10:20 UTC
+
+`free_to_pcs` (candidate verified, original refused with -EINVAL) ran five pairs on
+the libbpf build, candidate and control alternating. Task wall time, seconds:
+
+| Pair | control (no package) | candidate | delta |
+|---|---:|---:|---:|
+| 00 | 46.963 | 31.996 | -14.967 |
+| 01 | 27.128 | 27.720 | +0.593 |
+| 02 | 30.523 | 32.054 | +1.531 |
+| 03 | 32.419 | 32.883 | +0.465 |
+| 04 | 31.729 | 30.707 | -1.022 |
+| **median** | **31.729** | **31.996** | **+0.465** |
+
+All ten arms returned 0. Pair 00's control is a 46.96 s first-boot outlier; with it
+dropped the remaining four pairs give a median delta of +0.529 s. Either way the
+candidate is not faster, so it is withdrawn rather than kept. The five candidate
+arms each published a **table-only** package (one function, zero operation
+tables): the receipt records one verified program loaded, zero trusted, and no
+entry bindings, which is the intended act for that form. The runner's overlap
+check rejected those receipts because it required a non-zero entry count; fixed
+in 4f762cb88e after confirming all five receipts and an empty one behave
+correctly.
+
+Item 19 replay 1648 re-ran the next-three site config without a cohort. Verdicts
+match `pending-versions.json` for every candidate:
+
+| Candidate | site verdict | Note |
+|---|---|---|
+| slab_free | rejected (pointer_provenance, R5/R1 invalid mem access) | both arms |
+| free_to_pcs | verified | original still refused |
+| alloc_from_pcs | verified (codegen-identical) | no semantic difference |
+| handle_mm_fault | rejected (invalid func unknown#3216/#3480) | both arms |
