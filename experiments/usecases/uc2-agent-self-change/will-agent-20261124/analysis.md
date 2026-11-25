@@ -664,3 +664,12 @@ max16.49 and vCPU runqueue wait851081.612592ms further limit causal timing
 attribution. OPEN47 is the existing report-only site verdict; normal
 publication does not establish target execution or complete equivalence.
 Full candidate output and both arm receipts are in measurement-1578.
+
+Untimed execution witness1603/trial1795567745596206522 reuses the exact
+atime r3 package and the existing RSP/BTF observer, with unchanged build
+and service inputs. The diagnostic now matches the actual make task comm
+and labels its participant build; neither change affects ordinary timing
+arms. Prepared shells and Python syntax pass; Native/image CC/LD/AR0/0/0,
+component compiles0. This run can supply a finite target-hit observation,
+not a performance comparison, complete isolation or a new item19 grant.
+Actual guest execution remains pending.

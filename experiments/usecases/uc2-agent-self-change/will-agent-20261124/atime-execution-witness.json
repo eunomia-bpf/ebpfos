@@ -35,5 +35,22 @@
   "measurement": "untimed diagnostic only; do not use debugger task-time or service p99 for gain decisions",
   "scope": "unchanged case4-build publication; controller/services remain outside",
   "limits": "One finite observed hit is a lower bound, not all calls, full scope isolation, memory safety or equivalent behavior. Item19 OPEN47 is report-only. Original1578 incomplete comparison remains not kept.",
-  "status": "prepared source; guest not yet submitted"
+  "status": "submitted; shell preparation and Python syntax passed; actual witness pending",
+  "job": "1603",
+  "trial": "1795567745596206522",
+  "queue_request": "/workspaces/store/queue/job-1603/trials/1795567745596206522/request.json",
+  "preparation": {
+    "returncode": 0,
+    "shell_syntax": "passed",
+    "participant": "build",
+    "expected_task_comm": "make",
+    "guest_memory_mib": 2048,
+    "vcpus": 4,
+    "Native_image_CC_LD_AR": [
+      0,
+      0,
+      0
+    ],
+    "component_compiles": 0
+  }
 }
