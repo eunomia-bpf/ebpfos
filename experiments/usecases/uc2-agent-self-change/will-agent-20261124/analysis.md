@@ -640,3 +640,12 @@ and existing idle budget. The unchanged r3 object remains ordinary1510
 VERIFIED with site OPEN47; no new checker grant or complete equivalence
 proof is claimed. Actual arm metrics/publication/restoration are pending.
 Own heavy host compilation stops for this task-time window.
+
+Atime1578 original arm has ended1 after600 seconds of console silence; its
+completed task/controller and nginx/database client status observations are
+retained under measurement-1578/control, while Redis client completion and
+the final archive remain missing. The candidate arm is still running after
+verified publication. windows-prefix.csv is a historical prefix, not the
+final pair table. No gain, final integrity or normal-restoration conclusion
+is drawn while the candidate is pending; the original failure occurred
+without this candidate. No additional guest or setting change was made.

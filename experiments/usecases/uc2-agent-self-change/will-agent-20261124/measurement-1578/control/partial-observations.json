@@ -1,0 +1,16 @@
+{
+  "job": 1578,
+  "trial": "1795565262528161329",
+  "arm": "original",
+  "returncode": 1,
+  "outcome": "console inactive600s; no final archive",
+  "statuses": {
+    "build.done": "0",
+    "build-controller.rc": "0",
+    "nginx.client-rc": "0",
+    "database.client-rc": "0",
+    "redis.client-rc": null
+  },
+  "candidate": "running; no complete pair verdict",
+  "limits": "Completed-task markers are partial observations, not a completed services/integrity cohort or retention baseline. Do not attribute original failure to a candidate not yet used in this arm."
+}
