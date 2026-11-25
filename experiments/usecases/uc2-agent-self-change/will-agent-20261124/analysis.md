@@ -752,3 +752,18 @@ The direction is therefore recorded as measured but unconfirmed: the version
 is not yet kept. 1624 runs a second, identical five-pair cohort; only a median
 that stays on the same side in both cohorts will be reported as a kept gain,
 and that is what would define the first-kept-gain time.
+
+## Why one cohort cannot decide either candidate
+
+The build times of the ten arms in each cohort spread by more than the paired
+median difference. For the stat cohort the two arms' own standard deviations
+are 1.82 s (original) and 1.32 s (candidate) around means near 33.5 s, while
+the paired median difference is 0.311 s; for the atime cohort the same
+numbers are 1.23 s and 1.11 s around 32.4 s with a paired median of 0.075 s.
+Arm-level noise therefore exceeds the paired median by four to six times in
+both cases, so neither cohort alone separates a candidate effect from the
+host's own variance. Two things follow, and both are recorded rather than
+worked around: the atime version stays withdrawn (no observed gain), and the
+stat version is only called kept if a second identical cohort puts its median
+on the same side with a comparable magnitude. Enlarging the cohort further
+would be the ordinary way to settle it, at the cost of more guest time.
