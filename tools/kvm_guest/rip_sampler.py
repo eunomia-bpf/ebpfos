@@ -159,3 +159,20 @@ def symbolize(vmlinux, rips, kallsyms=None):
     """Count instruction pointers by the symbol that holds them."""
     starts, names = symbols_of(vmlinux, kallsyms)
     return symbol_counts(starts, names, rips)
+
+
+def executed_definitions(rips, vmlinux=None, kallsyms=None, definitions=None):
+    """Distinct started functions in a sample set, each counted once.
+
+    A start address is a function's first byte in the image, so one function
+    reached through its aliases still counts once. `definitions` (a set of
+    names) restricts the count to one census's definitions. Samples in no
+    text symbol are user space, JIT or module code, not unexecuted functions.
+    """
+    starts, names = symbols_of(vmlinux, kallsyms)
+    counts = symbol_counts(starts, names, rips)
+    named = {name:n for name,n in counts.items() if not name.startswith('0x')}
+    selected = named if definitions is None else {n:c for n,c in named.items() if n in definitions}
+    return dict(counts=selected, distinct=len(selected),
+                samples_in_definitions=sum(selected.values()),
+                samples_unnamed=sum(c for n,c in counts.items() if n.startswith('0x')))

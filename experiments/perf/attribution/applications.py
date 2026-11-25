@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -31,6 +32,7 @@ from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
 from tools.common import write_csv_stream
 from runtime.measure.host_contention import observe_host, contention_metrics
+from tools.kvm_guest.rip_sampler import sample_rips, executed_definitions
 
 SETUP = '''exec 2>/output/controller.stderr
 set -e
@@ -433,6 +435,42 @@ def application_files(directory, apps, database, *, postgres_tools=()):
     return files
 
 
+def count_executed(tree, out, image, rips, sampler):
+    """Count the distinct running definitions a workload reached, once each.
+
+    The population is the tree's own definition census (the inventory rows
+    the image was built from), and a sample counts for a definition when its
+    address falls inside that function in the image's symbol table. Samples
+    in no text symbol are user space, JIT or module code and are reported
+    separately, not as unexecuted definitions.
+    """
+    definitions = set()
+    for path in json.loads((tree/'inputs/measurement.json').read_text())['definitions']:
+        with open(path) as stream:
+            definitions.update(row['function'] for row in csv.DictReader(stream, delimiter='\t'))
+    (out/'rips.txt').write_text(''.join(f'{rip:x}\n' for rip in rips))
+    observed = executed_definitions(rips, vmlinux=tree/'inputs'/(image+'.vmlinux'),
+                                    definitions=definitions)
+    with (out/'executed-counts.csv').open('w', newline='') as stream:
+        write_csv_stream(stream, [dict(function=name, samples=count)
+                                  for name, count in sorted(observed['counts'].items(),
+                                                            key=lambda row:(-row[1], row[0]))],
+                         ['function', 'samples'])
+    report = dict(image=image, samples=len(rips), interval_seconds=sampler.get('interval_seconds'),
+                  sampling_wall_seconds=sampler.get('wall_seconds'),
+                  population='tree definition census', population_definitions=len(definitions),
+                  distinct_definitions_observed=observed['distinct'],
+                  samples_in_definitions=observed['samples_in_definitions'],
+                  samples_unnamed=observed['samples_unnamed'],
+                  window=sampler.get('window'), scope=sampler.get('scope'), sampler=sampler,
+                  bias=('time-based QMP sampling of every vCPU through `info registers -a`; '
+                        'each round stops all vCPUs, so an idle vCPU is sampled too. It is '
+                        'not exit-biased and not a frequency estimate.'))
+    (out/'executed-counts.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps(report), flush=True)
+    return report
+
+
 def read(raw, name):
     return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
 
@@ -552,6 +590,10 @@ def main():
     parser.add_argument('--base-receipt',type=Path,help='CORE guest-userspace build receipt to retain with inputs')
     parser.add_argument('--summarize-only',action='store_true')
     parser.add_argument('--resume',action='store_true',help='reuse complete exports and collect only missing arms')
+    parser.add_argument('--sample', action='store_true',
+                        help='count executed definitions: sample every vCPU through QMP for the arm')
+    parser.add_argument('--interval', type=float, default=0.1,
+                        help='seconds between sampling rounds (each round stops all vCPUs)')
     parser.add_argument('--dry-run', action='store_true', help='map existing application files and print launch; no guest or build')
     parser.add_argument('--wait-for', type=Path, help='start on the restored image marker')
     args=parser.parse_args()
@@ -671,7 +713,7 @@ def main():
                     pinned=[]; serial=bytearray()
                     started, stop = threading.Event(), threading.Event()
                     def pin(process,data):
-                        if args.pin_vcpus and not pinned:
+                        if (args.pin_vcpus or args.sample) and not pinned:
                             pinned.extend(pin_vcpus(qmp,sorted(os.sched_getaffinity(0))))
                             (out/'pinning.json').write_text(json.dumps(pinned,indent=2)+'\n')
                         serial.extend(data)
@@ -679,17 +721,39 @@ def main():
                         if b'CASE_APPLICATIONS_END' in serial: stop.set()
                         del serial[:-256]
                     placement=dict(on_serial=pin)
-                    if args.pin_vcpus:
+                    if args.pin_vcpus or args.sample:
                         placement['extra_qemu_args']=('-qmp',f'unix:{qmp},server=on,wait=off')
+                    # The whole guest run is time-sampled at one interval, every
+                    # vCPU, on the workload's own start/end markers: an
+                    # executed-definition population, not exit-biased.
+                    rips, sampler = [], {}
+                    rounds = int(len(args.apps)*(args.warmup+args.duration)/args.interval)+16
+                    def collect():
+                        while not stop.is_set() and not started.wait(.1):
+                            pass
+                        if not stop.is_set():
+                            begin = time.monotonic()
+                            sample_rips(qmp, rounds, 0, rips, stop, args.interval,
+                                        diagnostics=sampler)
+                            sampler.update(samples=len(rips), interval_seconds=args.interval,
+                                           wall_seconds=time.monotonic()-begin,
+                                           window='CASE_APPLICATIONS_START to CASE_APPLICATIONS_END',
+                                           scope='all guest vCPUs, every service and client in the arm')
+                    sampler_thread = threading.Thread(target=collect) if args.sample else None
                     observer=threading.Thread(target=observe_host,args=(out,pinned,started,stop))
                     observer.start()
+                    if sampler_thread: sampler_thread.start()
                     try:
                         guest(out,out,kernel,files,launch,image,
                               memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),
                               staging_root=raw/'staging',**placement)
                     finally:
-                        stop.set();observer.join()
+                        stop.set()
+                        if sampler_thread: sampler_thread.join()
+                        observer.join()
                         (out/'contention.json').write_text(json.dumps(contention_metrics(out,run=out/image),indent=2)+'\n')
+                    if args.sample:
+                        count_executed(tree, out, image, rips, sampler)
                 unchanged_sources()
                 stat=kernel.stat()
                 if (stat.st_size,stat.st_mtime_ns)!=state:
