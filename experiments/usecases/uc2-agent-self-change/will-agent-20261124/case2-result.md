@@ -443,3 +443,8 @@ completing at 31-33k GET/s, and neither reaching `RT_COMPONENT_COMPLETE`, while
 each matching control in the same cohort finishes. The stall is therefore
 reproducible and independent of the entry that produced the WARN, and the WARN
 finding is reproducible only when that entry is present.
+
+Third candidate arm (`pair-02-upstream`) gives the same result again: WARN
+count 0, `linked 28`, no `RT_COMPONENT_COMPLETE`. Three independent guests, the
+same split - so the stall and the WARN are two facts about two different
+entries, and the stall is what a published arm has to survive.
