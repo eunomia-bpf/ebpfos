@@ -426,3 +426,15 @@ common entry has one return after blk_finish_plug, so all its existing
 break/continue paths restore previous values. The trace before the call
 remains in its original caller context. No runtime safety check, callback,
 lock or queue-order change is added by this correction.
+
+Writeback Source1569/trial1795565091928092130 returned0: fs/fs-writeback.c
+lowered and emitted wb_writeback, wb_workfn, writeback_inodes_wb,
+__writeback_inodes_sb_nr, sync_inodes_sb, bdi_split_work_to_wbs and
+finish_writeback_work. cgroup_writeback_by_id and the three background
+helpers/wb_do_writeback were not independently emitted; their absence is
+not a verifier refusal or proof of independent roots. This confirms frontend
+and BPF lowering of the common save/restore path and work value transfer
+source, with no application lease setter, side-layout install, per-folio
+identity, version adoption or actual writeback-policy execution. All inputs
+and focused diagnostics are in source-results/W2-1569. Native/image
+CC/LD/AR0/0/0; one component C frontend is recorded separately.

@@ -157,3 +157,15 @@ W2,1554,1795564314817513585,net/core/skbuff.c,pskb_copy,not_emitted,not emitted 
 W2,1554,1795564314817513585,net/core/skbuff.c,skb_morph,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1554,1795564314817513585,net/core/skbuff.c,__copy_skb_header,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
 W2,1554,1795564314817513585,net/ipv4/tcp.c,tcp_sendmsg_locked,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,cgroup_writeback_by_id,not_emitted,not emitted independently; configured branch/inlined holder remains distinct,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,bdi_split_work_to_wbs,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,writeback_inodes_wb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,wb_check_background_flush,not_emitted,not emitted independently; configured branch/inlined holder remains distinct,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,wb_check_old_data_flush,not_emitted,not emitted independently; configured branch/inlined holder remains distinct,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,wb_check_start_all,not_emitted,not emitted independently; configured branch/inlined holder remains distinct,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,__writeback_inodes_sb_nr,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,sync_inodes_sb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,wb_do_writeback,not_emitted,not emitted independently; configured branch/inlined holder remains distinct,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,wb_workfn,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,finish_writeback_work,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124
+W2,1569,1795565091928092130,fs/fs-writeback.c,wb_writeback,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124

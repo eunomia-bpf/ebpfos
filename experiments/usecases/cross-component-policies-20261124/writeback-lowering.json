@@ -11,6 +11,9 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124"
   ],
-  "status": "prepared after common-entry source review;1554 complete, no shared-output reader",
-  "limits": "Source-only work urgency bridge; no caller lease setter, physical side lifetime, per-folio origin or version-scope adoption proof; no runtime publication"
+  "status": "completed rc0; fs/fs-writeback.c lowered",
+  "limits": "Source lowering only; several requested helpers/cgroup entry not independently emitted. No lease setter, physical side population, per-folio ownership or worker version-scope adoption/admission/publication.",
+  "job": 1569,
+  "trial": "1795565091928092130",
+  "returncode": 0
 }

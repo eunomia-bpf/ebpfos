@@ -1,0 +1,164 @@
+{
+  "policy": "W2",
+  "patch": "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+  "files": [
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "include/linux/sched.h",
+    "include/linux/skbuff.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c",
+    "block/blk-flush.c",
+    "block/blk-mq-sched.c",
+    "kernel/fork.c",
+    "block/blk-core.c",
+    "net/core/skbuff.c",
+    "net/ipv4/tcp.c",
+    "fs/fs-writeback.c"
+  ],
+  "units": {
+    "fs/fs-writeback.c": [
+      "cgroup_writeback_by_id",
+      "bdi_split_work_to_wbs",
+      "writeback_inodes_wb",
+      "wb_check_background_flush",
+      "wb_check_old_data_flush",
+      "wb_check_start_all",
+      "__writeback_inodes_sb_nr",
+      "sync_inodes_sb",
+      "wb_do_writeback",
+      "wb_workfn",
+      "finish_writeback_work",
+      "wb_writeback"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {},
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h",
+      "include/linux/skbuff.h",
+      "block/bio.c",
+      "block/blk-mq.c",
+      "block/blk-merge.c",
+      "block/blk-flush.c",
+      "block/blk-mq-sched.c",
+      "kernel/fork.c",
+      "block/blk-core.c",
+      "net/core/skbuff.c",
+      "net/ipv4/tcp.c",
+      "fs/fs-writeback.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-core.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file fs/fs-writeback.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\nchecking file include/linux/sched.h\nchecking file include/linux/skbuff.h\nchecking file kernel/fork.c\nchecking file net/core/skbuff.c\nchecking file net/ipv4/tcp.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-core.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file fs/fs-writeback.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\npatching file include/linux/sched.h\npatching file include/linux/skbuff.h\npatching file kernel/fork.c\npatching file net/core/skbuff.c\npatching file net/ipv4/tcp.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "fs/fs-writeback.c",
+      "functions": [
+        "cgroup_writeback_by_id",
+        "bdi_split_work_to_wbs",
+        "writeback_inodes_wb",
+        "wb_check_background_flush",
+        "wb_check_old_data_flush",
+        "wb_check_start_all",
+        "__writeback_inodes_sb_nr",
+        "sync_inodes_sb",
+        "wb_do_writeback",
+        "wb_workfn",
+        "finish_writeback_work",
+        "wb_writeback"
+      ],
+      "recipe": "fs/.fs-writeback.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "108",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/108/program.o",
+          "error": "",
+          "function": "wb_workfn",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/108/lowered.bc"
+        },
+        {
+          "id": "109",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/109/program.o",
+          "error": "",
+          "function": "writeback_inodes_wb",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/109/lowered.bc"
+        },
+        {
+          "id": "119",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/119/program.o",
+          "error": "",
+          "function": "__writeback_inodes_sb_nr",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/119/lowered.bc"
+        },
+        {
+          "id": "122",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/122/program.o",
+          "error": "",
+          "function": "sync_inodes_sb",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/122/lowered.bc"
+        },
+        {
+          "id": "123",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/123/program.o",
+          "error": "",
+          "function": "bdi_split_work_to_wbs",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/123/lowered.bc"
+        },
+        {
+          "id": "146",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/146/program.o",
+          "error": "",
+          "function": "wb_writeback",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/146/lowered.bc"
+        },
+        {
+          "id": "147",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/147/program.o",
+          "error": "",
+          "function": "finish_writeback_work",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-deadline-source-20261124/units/fs/fs-writeback.c/compiled/147/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": [
+        "cgroup_writeback_by_id",
+        "wb_check_background_flush",
+        "wb_check_old_data_flush",
+        "wb_check_start_all",
+        "wb_do_writeback"
+      ]
+    }
+  ]
+}
