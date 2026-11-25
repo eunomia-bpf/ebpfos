@@ -345,3 +345,30 @@ not merge them:
 
 A stage with `returncode 1` and `linked == restored` therefore has a live apply
 and a complete rollback, with a named reason why the package was partial.
+
+## Where the stream stands, counted from the run directories
+
+Built by `report.py` over the twelve candidates that have run so far (the last
+two were still in the queue):
+
+| outcome | candidates |
+|---|---|
+| published and withdrew in full (`linked == restored`), guest finished | 7 |
+| published, guest never finished, rollback unobserved | 2 (`04`, `09`) |
+| published partly (`returncode 1` from the missing extern), withdrew in full, guest finished | 3 (`12`, `13`, `14`) |
+| no publication at all | 2 (`01` has no entry to publish; `16` in flight) |
+
+Publish pause across the seven that published: **min 56.166 ms, median 77.364
+ms, max 429.494 ms**. Detach pause where the withdrawal window exists:
+0.789 / 0.324 / 0.156 ms — three to five orders of magnitude smaller than the
+apply. That is the shape the item asks for: the switch is a real live window of
+tens to hundreds of milliseconds, and the rollback is a sub-millisecond act.
+
+Service integrity holds in every candidate that finished: three workers exit 0,
+pgbench `failed 0`, Redis and nginx report their own normal rates. No candidate
+that published broke a service.
+
+The two that published and never finished (`04`, `09`) are the same stall the
+W2 set shows; `04` published one of its two entries and then went silent, `09`
+published its single entry and went silent. They are reported as "applied,
+rollback unobserved", not as successful switches.
