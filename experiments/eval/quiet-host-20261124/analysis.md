@@ -84,8 +84,10 @@ Consequences recorded:
   nginx one: it issues one million SET and one million GET with
   `redis-benchmark`, where nginx is a 30 s timer, so a 70 s window is normal
   for Redis and only the wait column distinguishes a quiet arm from a
-  starved one. Cycle 1 is mixed (stock starved at 340 s before the kill,
-  native/AoT already clean at 75 s), so the clean cycles are 2 onward.
+  starved one. USECASE 1638 ran 05:06:30-05:40:26, so cycle 1 is mixed
+  (stock starved at 340 s during the neighbour, native/AoT already clean at
+  75 s after it) and cycle 2, whose stock arm finished after the kill, is the
+  first clean one. Each arm's own wait value decides, not its cycle number.
 - The libbpf compilation (1629) will also overlap 1638. Its reference
   behaviour is a 6.2 s median wall time with a 5.94-6.43 s spread over ten
   native arms in the retained stock-compilation run, so an arm stretched by
