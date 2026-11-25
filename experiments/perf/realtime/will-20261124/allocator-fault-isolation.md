@@ -65,8 +65,11 @@ already-unlinked page.
    `producer-failures.json` entry is `stage: producer_error`,
    `reason: compose: pipeline bug`, and `component-733/` retains
    `compose.pipeline-bug.json` with
-   `Could not open input file: .../units/0_27098/lowered.bc` — a missing
-   intermediate at compose time (the file exists now). The shipped
+   `Could not open input file: .../units/0_27098/lowered.bc`. The recorded
+   cause is an absent input set, not a compiler refusal:
+   `reader-1530/syscall-holder-inputs.csv` lists all 1484 member inputs and
+   records 804 of them absent and 680 present, with an explicit
+   `additional-units-request.txt` restore request outstanding. The shipped
    `object-733.o.gz` that the image links is correspondingly thin: 207 defined
    functions but **zero** `__x64_sys_*` symbols, while the catalog declares
    369 syscall entry points. Only two `__x64_sys_` names are loaded at
@@ -74,7 +77,9 @@ already-unlinked page.
    function components.
    So the package ships an operations object whose declared task-entry set is
    not in it, for the one component that also carries the allocator used to
-   install views.
+   install views. Whether the missing 804 inputs are the reason the shipped
+   object lacks the 369 syscall entries is the next thing to check; the two
+   facts are recorded independently and are not yet joined.
 
 ## Refuted by experiment
 
