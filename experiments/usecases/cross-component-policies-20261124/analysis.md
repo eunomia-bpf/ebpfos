@@ -799,3 +799,22 @@ population snapshot for a version that wants the lease to survive a transition.
 Evidence: `raw/w2-layout-diff.json` (member-by-member comparison),
 `raw/cross-policy-W2receive-1626i`, `-W2setter-1626i`, `-W2cache-1626i`
 (all 8 units `lowered`).
+
+### The package, verified byte by byte before it runs
+
+The rebuilt package holds 10 entries over 8 units:
+`tcp_recvmsg_locked`, `tcp_data_queue`, `tcp_try_coalesce`,
+`__tcp_transmit_skb`, `sk_alloc`, `try_to_wake_up`, `pick_next_task_fair`,
+`wake_page_function`, `folio_wait_bit_common`, `__x64_sys_prctl` (the setter).
+
+Read back from the packaged objects, 7 of the 10 touch the two added offsets
+when they touch a task at all: `0x2d0` (720, `task_lease_deadline_ns`) and
+`0x9f8` (2552, `task_lease_request_id`). **No object contains a call to a
+`task_lease*` function** — the carriers are loads and stores on the task
+itself, which is the whole reason for the in-hole placement. The three that
+touch neither offset carry a lease on another object (`skb`, `bio`,
+wait-queue entry) or, for the setter, take it from arguments.
+
+Evidence: `raw/w2-package-20261125/package/` (files.json, image.tsv,
+frames-*.tsv, object-*.o), built by `w2-package.py` from
+`raw/cross-policy-W2receive-1626i`, `-W2setter-1626i`, `-W2cache-1626i`.

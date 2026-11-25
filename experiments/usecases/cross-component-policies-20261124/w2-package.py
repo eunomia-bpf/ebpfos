@@ -103,8 +103,11 @@ def main():
                  codegen=compiler / 'bpf-codegen', bind_pools=True)
             descriptors.extend(json.loads((entry_work / 'bound/entries.json').read_text()))
     args.out.mkdir(parents=True, exist_ok=True)
-    package = prepare(descriptors, args.out, pack_objects=False)
-    record['package'] = str(args.out)
+    # The loaders take a package folder the way every other arm's does:
+    # <out>/package holds files.json and the image tables it names.
+    target = args.out / 'package'
+    package = prepare(descriptors, target, pack_objects=False)
+    record['package'] = str(target)
     (args.out / 'w2-package.json').write_text(json.dumps(record, indent=2) + '\n')
     print(json.dumps(dict(record, package_entries=len(package.get('entries', []))
                           if isinstance(package, dict) else None)))
