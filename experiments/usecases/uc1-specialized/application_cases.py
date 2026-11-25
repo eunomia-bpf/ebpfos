@@ -1225,6 +1225,17 @@ exit "$status"
 /bin/busybox sh /case4-snapshot.sh before-withdraw
 '''
     if build_disk:
+        # The hold IS the live window on this path (it is appended to the
+        # script because a build disk is attached), so the `midrun` snapshot
+        # belongs in it. Without it neither the candidate nor its no-package
+        # control ever took one: job 1719 published (`publication-return 0`),
+        # reached CASE_REALTIME_END, and its 166 exported files hold no
+        # `midrun`/`whiteout*`. This is installed here, before the hold files
+        # are written at `for name, text in (...)`: a later insertion would
+        # land after the write and never reach the guest (probe 1723).
+        hold = hold.replace('/bin/busybox sh /case4-snapshot.sh published\n',
+            '/bin/busybox sh /case4-snapshot.sh published\n'
+            '/bin/busybox sh /case4-snapshot.sh midrun\n', 1)
         hold = hold.replace('/bin/busybox sleep 1',
             'while [ ! -e /output/build-controller.rc ]; do /bin/busybox sleep 0.05; done\n'
             '[ "$(/bin/busybox cat /output/build-controller.rc)" = 0 ]\n'
@@ -1336,6 +1347,7 @@ echo "$request_status" > /output/request-choices.rc
     if getattr(a,'workload_controller',None):
         files['workload-controller.sh']=a.workload_controller
         publication='/bin/busybox sh /workload-controller.sh '+shlex.quote(a.workload_argument or '')
+    hold_inside_loader = False
     if getattr(a,'scope_from_start',False):
         # `--switch-global` moves the client release (CASE_REALTIME_START,
         # clients-go, the clients-started snapshot) and the JIT arming into
@@ -1361,17 +1373,6 @@ echo "$request_status" > /output/request-choices.rc
         # appears both inside the image-link command and on its own).
         # (USECASE, 2026-11-25, runner defect 5.)
         hold_inside_loader = bool(package) and not getattr(a,'workload_controller',None)
-        # Whichever way the hold is reached - as image-link's published child
-        # (`hold_inside_loader`) or appended to the script because a build disk
-        # is attached - running the hold IS the live window, so the `midrun`
-        # snapshot belongs in it. Without this line neither the `--build-data-disk`
-        # candidate nor its no-package control ever took one: job 1719 published
-        # (`publication-return 0`), reached CASE_REALTIME_END, and produced no
-        # `midrun`/`whiteout*` in its 166 exported files.
-        if hold_inside_loader or build_disk:
-            hold = hold.replace('/bin/busybox sh /case4-snapshot.sh published\n',
-                '/bin/busybox sh /case4-snapshot.sh published\n'
-                '/bin/busybox sh /case4-snapshot.sh midrun\n', 1)
         if build_disk or (a.switch_global and package):
             if not hold_inside_loader:
                 publication+='\n/bin/busybox sh /case4-hold.sh'
@@ -1521,6 +1522,14 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
             script=script.replace(publication,capture('before')+publication,1)
             script=script.replace('publication_status=$?\n','publication_status=$?\n'+capture('rollback'),1)
             hold=hold.replace('set -eu\n','set -eu\n'+capture('live'),1)
+        if hold_inside_loader:
+            # This hold runs as image-link's published child (bound in the
+            # `--scope-from-start` block above), so it is the live window of a
+            # package arm; the `midrun` snapshot has to be inside it. The
+            # build-disk path got the same line where its hold is built.
+            hold = hold.replace('/bin/busybox sh /case4-snapshot.sh published\n',
+                '/bin/busybox sh /case4-snapshot.sh published\n'
+                '/bin/busybox sh /case4-snapshot.sh midrun\n', 1)
         (out/'case4-hold.sh').write_text(hold)
         subprocess.run(['sh', '-n', out/'case4-hold.sh'], check=True)
     if a.switch_diagnostic:
