@@ -59,8 +59,8 @@ int ebpfos_ptview_bind(struct ebpfos_ptview *view)
 	 * walking this mm lazily would reach the tables this call is about to
 	 * replace and free; drain it in both directions. Cold publication work,
 	 * never an ordinary call-path test. */
-	if (next) {
-		if (!old) WRITE_ONCE(mm->context.ptview, next);
+	if (old || next) {
+		if (next && !old) WRITE_ONCE(mm->context.ptview, next);
 		on_each_cpu_mask(mm_cpumask(mm), evict_lazy_borrower, mm, true);
 	}
 	/* Only root slots for changed kernel paths are published. User mappings

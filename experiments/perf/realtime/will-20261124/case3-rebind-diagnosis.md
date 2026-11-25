@@ -79,6 +79,13 @@ needs the same drain, and does not have it.
 The write of `mm->context.ptview` stays first-bind-only: a rebind must not
 advertise `next` before its root slots are installed.
 
+The first version of this patch drained only when `next` was set, which still
+left the **unbind** (`view` NULL, `old` set) free-running into the same window.
+Case 3's rollback phase performs exactly that unbind, so the fixed version
+drains whenever a binding is installed *or* freed: `if (old || next)`. The
+kernel branch `ptview-lazy-drain-20261125` keeps the narrower `if (next)`; the
+component version below is the complete fix.
+
 ## Evidence that the frozen image really lacks the drain
 
 The running image is built from the pinned submodule commit `c6426300d832`. In
