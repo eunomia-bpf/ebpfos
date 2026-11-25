@@ -25,7 +25,8 @@
 #include <linux/btf.h>
 #include <linux/btf_ids.h>
 #include <linux/module.h>
-#include <linux/task-lease.h>
+/* The lease layout and its two fields are declared in sched.h, which this
+ * unit already includes; the adapter needs no separate header. */
 #include "epoch_snapshot.h"
 
 /* Upper bound of live tasks in one stopped migration transaction. The

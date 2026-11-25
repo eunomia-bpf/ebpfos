@@ -49,5 +49,5 @@
     "reason": "changed representation or removed field",
     "note": "same size, still epoch: the classifier compares the complete source record, so a pointer field is not \"an added integer field\" even when sizeof is unchanged"
   },
-  "adapter": "task-lease-epoch/task_lease_epoch.c implements the population and ownership half of this epoch; the field patch is task-lease-pointer.patch"
+  "adapter": "task-lease-epoch/task_lease_epoch.c snapshots the two added fields; the fields live inline in sched.h (request-deadline-block.patch), so no pointer and no allocation"
 }

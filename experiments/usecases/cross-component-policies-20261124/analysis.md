@@ -859,3 +859,29 @@ lane that runs the W3 arm; the source side is no longer the blocker.
 Evidence: `raw/cross-policy-W3b-1626x/source-results.json` and each unit's
 `result.json`; the config lines are in
 `/workspaces/store/trees/edit-loop-native/build/.config`.
+
+## Retired: the pointer design and its side storage
+
+The first design kept a task's lease in a `kzalloc`ed object and reached it
+through a pointer in `task_struct`, with a bio's lease in an xarray keyed by
+the bio pointer. Both existed only because the fields could not be placed
+without moving something. They can be, so both are gone:
+
+- `task-lease-pointer.patch` (the pointer member), `lease-hooks.patch` (the
+  fork/release and bio hooks that kept the objects alive), `bio_lease_epoch.c`
+  and `bio-lease.h` (the xarray side storage) are deleted.
+- `sources.json` no longer offers the `W2one`/`W2inittask` policies that were
+  built on the pointer patch; `prepare.py` no longer accepts them.
+
+Why it matters beyond tidiness: the pointer design put an indirect access —
+load the pointer, test it for null — on the carrier path, which is exactly what
+the design forbids (no check the original function did not run). With the
+fields inline, a carrier is a load or a store on the task itself.
+
+`task_lease_epoch.c` stays as the optional population snapshot, now rebuilding
+0 errors against the corrected headers (the lease layout and its two fields are
+declared in `sched.h`, so the adapter needs no header of its own).
+
+Verification this step: `recount-patches.py --check` — all four layers apply
+to the frozen kernel; `syntax-check.sh` on `task_lease_epoch.c` with the
+patched header root — 0 errors.
