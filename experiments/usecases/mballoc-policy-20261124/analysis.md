@@ -185,7 +185,15 @@ experiments/usecases/uc1-specialized/application_cases.py as it is and wraps
   (mballoc-arm.json, mballoc-guest-script.sh, mballoc-database-midrun.sh).
 
 The runner's prepare action with these arguments passed its shell syntax
-preview (raw/usecase-applications/20261125-mballoc-pg-preview-policy). The
+preview (raw/usecase-applications/20261125-mballoc-pg-preview-policy). A
+second invocation replaced the guest launcher with a stub that records its
+arguments and starts nothing (raw/usecase-applications/
+20261125-mballoc-pg-preview-stub): the drive was
+`if=virtio,format=raw,file=<copy>` without snapshot, launch.sh gained the
+three relocation lines after the mount, the guest's case4-database.sh ran
+`initdb -X /service-data/policy-wal/pg_wal -L ... -D /tmp/pg/data`, and the
+publication line was `image-link --jit-metadata --load-verified-tiers
+/switch/image.tsv` with no --cgroup (global). The
 runner itself places PostgreSQL in /sys/fs/cgroup/case4-database, runs
 `pgbench -i -s1`, a 5 s warmup and the timed `pgbench -c16 -j4 -T30`, and
 for the policy arm publishes r3 globally (`image-link --load-verified-tiers
