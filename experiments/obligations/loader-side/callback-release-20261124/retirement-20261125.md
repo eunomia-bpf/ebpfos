@@ -56,6 +56,15 @@ five earlier Native failures (guest `cc1` OOM, HTTP continuity) can be read
 against a no-replacement baseline. Planned counts are not results; each boot
 reports its own return code, builds, OOM and HTTP/Redis continuity.
 
+Boots 01 and 02 pass: controller return 0, 11 of 11 segments, and the
+loader, build loop, pgbench and pg_amcheck all return 0, with no policy
+update in any segment (`image_only_control` on all 11). Boot 01 throughput
+per segment: HTTP selected mean 559 (CV 0.041), peer 560, Redis 201,
+PostgreSQL 88. Boot 02 is lower on the same image and disks (HTTP 347/362,
+Redis 112, PG 48), so the two boots differ by up to 1.6x with no component
+change at all; a later policy arm's segment numbers are compared only within
+its own boot.
+
 ## 3. AOT tiered (verified-first) replacement
 
 The runtime plan relabelled from the normal-load census
