@@ -521,9 +521,9 @@ configuration; the `build`-cgroup runs measure publication but not the task.
 
 ### The case-2 task time, measured
 
-The four finished pairs of 1701 give the build task's own window
-(`build-start.uptime` -> `build-end.uptime`, the controller's `rc`), which is
-what case 2 needs and what no earlier W2 arm could produce:
+All five pairs of 1701 finished with a controller `rc` of 0, so all ten builds
+completed. The build task's own window is `build-start.uptime` ->
+`build-end.uptime`:
 
 | pair | self-change candidate (s) | image version (s) | delta (s) |
 |---|---|---|---|
@@ -531,17 +531,57 @@ what case 2 needs and what no earlier W2 arm could produce:
 | 01 | 35.43 | 35.82 | -0.39 |
 | 02 | 31.36 | 33.12 | -1.76 |
 | 03 | 30.60 | 30.81 | -0.21 |
+| 04 | 32.23 | 33.65 | -1.42 |
 
-Medians: **30.86 s candidate, 34.47 s image, delta -0.39 s**. Every controller
-exit code is 0 in all eight arms, so all eight builds completed; the
-candidate is not slower in any pair.
+Medians over the five pairs: **32.23 s candidate, 33.65 s image, median
+per-pair delta -1.42 s**, with the deltas running -7.55 s to -0.21 s. (An
+earlier version of this table used four pairs and quoted -0.39 s as the
+median; -0.39 s is pair 01's own delta, and the two medians of those four
+pairs are 35.43/35.82 s. The five-pair figures above supersede it.)
 
-The spread within each version (30.12-35.43 s for the candidate) is larger than
-the median delta, so the honest statement is: **the self-change version's build
-task is not slower than the image version's in these four pairs, and the
-per-pair deltas run from -7.55 s to -0.21 s.** A single number for
-`task_delta_seconds` should be the median (-0.39 s) with that range beside it,
-not the most favourable pair.
+The spread within each version (30.1-35.4 s, image 30.8-37.7 s) is larger than
+the median delta, so the honest statement is: **the self-change version's
+build task is not slower in any of the five pairs**, and the single number for
+`task_delta_seconds` is the five-pair median (-1.42 s) with that range beside
+it, not the most favourable pair.
+
+### The services beside it, and data integrity (same five pairs)
+
+The candidate arm's `publication.rc` is 1 in all five because of one named
+defect: `__tcp_transmit_skb` fails to load (`-ENOENT`) on the ldimm64 of
+`__wk_literal_2F776F...tcp_output.c.synack_ecn_bytes`, a literal named from
+the transient staging path (the same defect as item 19's 1-of-31). The receipt
+therefore reports `returncode 1` while `linked_entries 28 == restored_entries
+28` and `loaded_programs {verified 11, trusted 18}` - the other 28 entries
+published and were withdrawn. The runner raised on that status, so these arms
+were never summarised; the raw directories hold every metric and are read here
+with the same `parse(raw, ('nginx','redis','database'), 'postgres')` the runner
+uses.
+
+| quantity (median of 5 pairs) | image version | self-change candidate | median difference |
+|---|---|---|---|
+| nginx requests/s | 12225.35 | 12634.27 | +384.54 |
+| nginx p99 | 648.02 ms | 374.22 ms | -31.02 ms |
+| redis GET/s | 32719.30 | 32464.37 | +496.27 |
+| redis GET p99 | 2.927 ms | 2.847 ms | +0.016 ms |
+| redis SET/s | 15363.34 | 15917.48 | +554.14 |
+| redis SET p99 | 17.599 ms | 17.951 ms | +0.128 ms |
+| pgbench txn/s | 631.868 | 638.753 | +19.765 |
+| pgbench p99 | 105.552 ms | 133.591 ms | +24.616 ms |
+
+Two readings are honest and no more:
+
+- **Every arm's data was intact**: `database-integrity.rc` is 0 in all ten
+  arms (pg_amcheck clean), each app's `worker-rc` is 0 in all ten, and no
+  nginx/redis client error counter is nonzero. The self-change build therefore
+  produced complete data while running beside the services.
+- **The service-level differences do not separate from run-to-run noise.**
+  Per-pair ratios swing both ways with big amplitude (nginx p99 0.30x to 2.08x,
+  pgbench p99 0.98x to 2.07x), and the median of five pairs on a shared host
+  does not establish a direction for any of them. They are reported because
+  case 2 asks for the services' tail latency beside the task, and they say
+  "the services kept serving with the same order of magnitude", not "the
+  candidate is faster or slower".
 
 This closes the "case 2 has no measured task time" gap: `task_delta_seconds`
 now has four paired measurements behind it.
