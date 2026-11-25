@@ -41,5 +41,19 @@
     "decision": "admitted but codegen-identical; not measured (no semantic difference remains after codegen)",
     "queued_pairs_job": null,
     "codegen_identical_to_original": true
+  },
+  {
+    "id": "kmem-cache-free-single-load",
+    "target": "kmem_cache_free",
+    "source": "mm/slub.c",
+    "recipe": "mm/.slub.o.cmd",
+    "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/kmem_cache_free.c",
+    "producer_job": 1641,
+    "site_job": null,
+    "normal_verdict": "not reported",
+    "site_verdict": "not reported",
+    "published": false,
+    "codegen_identical_to_original": true,
+    "decision": "compiled; codegen-identical, so not sent to item19 or to a cohort"
   }
 ]

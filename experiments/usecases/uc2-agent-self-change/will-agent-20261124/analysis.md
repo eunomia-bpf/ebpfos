@@ -901,3 +901,18 @@ That leaves `free-to-pcs-cached-capacity` as the only candidate of the three
 whose change reaches the JIT, which is the one whose cohort is queued (1638).
 The comparison is a real change: `==` against a re-loaded header became `>=`
 against the cache's cached capacity.
+
+## Two of four rewrites do not reach the JIT
+
+A fourth candidate written the same way — `kmem_cache_free` loading the slab's
+cache pointer once instead of twice — compiled to 346 instructions, byte
+identical to the original's 346. Together with `alloc_from_pcs` (61 vs 61,
+identical), that is a pattern worth stating: on these hot allocator paths the
+compiler already performs the load-hoisting and branch-hoisting a source rewrite
+would express, so a plausible-looking "optimisation" can leave the machine code
+untouched. Neither candidate was sent to item 19 or to a cohort; measuring them
+would have produced noise attributed to a version.
+
+The two whose code differs (`free_to_pcs` 74 -> 74 with `==` becoming `>=`,
+and `slab_free` 289 -> 302) are the real candidates. `slab_free` is refused by
+the ordinary verifier in both arms; `free_to_pcs` is the one queued to run.
