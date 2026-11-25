@@ -1,0 +1,67 @@
+{
+  "job": 1614,
+  "trial": "1795571274900692929",
+  "run": "20261125-will-agent-atime-five-pairs",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs",
+  "arms": 10,
+  "valid_pairs": 5,
+  "median_ratio": 1.0021828344668482,
+  "median_delta_seconds": 0.07493619099999904,
+  "ratios": [
+    0.9365280377429305,
+    0.9869465363887943,
+    1.026797674877601,
+    1.0021828344668482,
+    1.0325172073453937
+  ],
+  "deltas": [
+    -2.164042658999996,
+    -0.42214293800000036,
+    0.8426172799999989,
+    0.07493619099999904,
+    1.0570367519999948
+  ],
+  "faster_than_original": 2,
+  "integrity": "all arms: build_rc0 elf_rc0 pg_amcheck_rc0, four byte phases 0",
+  "candidate_publication": "verified1/trusted0, linked/restored 1/1, errors 0 per arm",
+  "decision": "withdrawn_no_observed_task_gain",
+  "first_kept_gain_seconds": null,
+  "limits": "Five alternating sequential pairs on a shared host. Per-arm host load1 max 4.42-7.57; nginx p99 spans 95-1200 ms across both arms, so a per-pair task difference of +-2 s lies inside the observed spread. Median paired ratio 1.0022 (+0.22 %, +0.075 s) with 2 of 5 pairs faster is reported as measured; it is not a slowdown claim. Every arm: build/ELF/pg_amcheck 0, four byte phases 0; candidate verified1/trusted0, published and restored 1/1, errors 0.",
+  "pairs": [
+    {
+      "cycle": 0,
+      "image": 34.094465998,
+      "candidate": 31.930423339,
+      "ratio": 0.9365280377429305,
+      "delta": -2.164042658999996
+    },
+    {
+      "cycle": 1,
+      "image": 32.339534592,
+      "candidate": 31.917391654,
+      "ratio": 0.9869465363887943,
+      "delta": -0.42214293800000036
+    },
+    {
+      "cycle": 2,
+      "image": 31.443671283,
+      "candidate": 32.286288563,
+      "ratio": 1.026797674877601,
+      "delta": 0.8426172799999989
+    },
+    {
+      "cycle": 3,
+      "image": 34.329763497,
+      "candidate": 34.404699688,
+      "ratio": 1.0021828344668482,
+      "delta": 0.07493619099999904
+    },
+    {
+      "cycle": 4,
+      "image": 32.506996704,
+      "candidate": 33.564033456,
+      "ratio": 1.0325172073453937,
+      "delta": 1.0570367519999948
+    }
+  ]
+}

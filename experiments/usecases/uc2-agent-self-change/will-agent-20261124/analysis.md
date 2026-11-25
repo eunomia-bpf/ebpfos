@@ -699,3 +699,38 @@ distinct-content refusal and foreign staged/working layers. The actual
 shared integration9eeed1b957 preserved the other worker's content, mode,
 inode and mtime exactly; all USECASE commits then pushed successfully.
 No compiler/kernel/image inputs or foreign drafts were changed.
+
+## The first complete atime comparison and the five-pair repeat
+
+1612/trial1795570127390847362 finally produced the pair 1578 lacked: both
+arms returned 0, with the complete services and integrity cohort. Original
+build 30.273491911 s; candidate 33.248941937 s (+2.975 s, +9.83 %). The
+candidate published VERIFIED 1/trusted 0, restored 1/1, with publication,
+restoration and pipeline errors 0; all four byte phases and pg_amcheck were 0
+in both arms. nginx p99 was 26.34 ms original and 800.65 ms candidate; Redis
+and PostgreSQL p99 moved by less than a millisecond and PostgreSQL's p99 was
+essentially unchanged (103.517 vs 103.415 ms). Host load1 maxima were 7.10 and
+6.65 and vCPU runqueue waits 176.33 and 106.81 ms. One sequential pair on a
+shared host does not separate a candidate effect from the 95-1200 ms nginx
+spread the same host produced in both arms, so the decision recorded for 1612
+alone is `withdrawn_no_observed_task_gain`.
+
+1614/trial1795571274900692929 repeated the identical command as five
+alternating pairs (image, candidate, candidate, image, ...), ten arms, all of
+which returned 0 with build/ELF/pg_amcheck 0 and four byte phases 0; the
+candidate again loaded VERIFIED 1/trusted 0 and published and restored 1/1 with
+zero errors in every arm. Paired build ratios were 0.9365, 0.9869, 1.0268,
+1.0022 and 1.0325; median 1.0022 (+0.075 s), with two of five pairs faster
+than the original. Per-arm host load1 maxima were 4.42-7.57. Atime-unroll4
+therefore shows no task-time gain to keep: it is withdrawn, the first kept
+gain is still unobserved, and its task time is reported as a distribution
+rather than a claim in either direction.
+
+Item 19 remains OPEN47, report-only: neither run establishes that every
+unresolved memory path or decoded native-sequence contract matches. The
+execution witness 1603 does establish that the candidate body actually ran in
+compilation processes (216 finite entry hits, final hit in a task whose
+comm is `make`), which is separate from admissibility and from a gain.
+
+Both results are retained under `measurement-1612/` and `measurement-1614/`
+with the raw tree paths in `result.json`; `versions.csv` carries the decision.
