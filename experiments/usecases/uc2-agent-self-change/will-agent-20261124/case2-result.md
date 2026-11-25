@@ -129,3 +129,31 @@ the real object rather than a request count:
 `postgres_integrity=True`, which the switch path sets
 (`postgres_integrity=app == 'database'`); the earlier single-function cohorts
 also recorded it, and every one of them reported 0.
+
+## Cross-check of this report against its own ledger
+
+The counts above and `versions.csv` were written separately, so they were
+checked against each other rather than trusted:
+
+| Ledger fact (14 rows) | Count |
+|---|---:|
+| `normal_verdict=rejected` | 7 |
+| `normal_verdict=verified` and `site_verdict=rejected` | 3 |
+| `normal_verdict=verified`, `site_verdict=open`, `published=true` | 3 |
+| awaiting its arm (`pending_arm`) | 1 |
+
+So refused = 7 (verifier) + 3 (site check on a verified version) = **10**, and
+executed = **3**, which is what the earlier table says. The claim that the
+verifier-refused seven also had the site check agree is true of all seven.
+
+The "loaded verified, 0 trusted" claim is likewise read from a record rather
+than repeated: `measurement-1612/result.json` carries
+`candidate_publication: {linked_entries: 1, restored_entries: 1,
+publication_error: 0, restoration_error: 0, execution_tiers: {trusted: 0,
+verified: 1}}`, and `measurement-1623` states the same for every candidate arm
+in its cohort.
+
+One place the earlier table was imprecise and is now stated correctly: the
+3 published versions carry `site_verdict=open`, not "passed" — item 19 is
+report-only, so an open site record means "admitted to run", not "proved
+equivalent".
