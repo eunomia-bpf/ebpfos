@@ -326,9 +326,17 @@ snapshot. Job 1670's earlier finding - that a `midrun` taken before the
 release sees no client - does not apply here, because the hold runs after the
 release.
 
-Fixed in `application_cases.py`: when the hold runs inside the loader, take
-the `midrun` snapshot immediately after `published`, i.e. inside the live
-window. Re-run as job 1723 (`20261125-namei-whiteout-probe2`, same arguments).
+Fixed in `application_cases.py`. The first fix was still wrong and job 1723
+showed it: the insertion ran *after* the hold files were written (`for name,
+text in [...]`), so the guest received the old text, and its control arm's
+hold had no `midrun` at all. The line is now installed where the hold is
+built, for both hold paths - `--build-data-disk` (`build_disk`) and the
+loader-child path (`hold_inside_loader`). Verified by calling
+`switch_workload(a, execute=False)` and reading the two generated
+`case4-hold.sh` files: candidate and control both now run
+`published` -> `midrun` -> the build/client wait -> `before-withdraw`, and
+`sh -n` passes on each. Re-run as job 1726 (`20261125-namei-whiteout-probe4`).
+
 Job 1719's own guests are kept as what they show: the package publishes and
 the candidate arm completes with full service metrics, the control arm stopped
 at `before-publication` (the same stall as the other control arms), so the pair
