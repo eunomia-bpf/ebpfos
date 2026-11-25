@@ -407,6 +407,10 @@ export ROS_LOG_DIR=/output/ros-logs
 /bin/busybox ln -s python3.12 /usr/bin/python3
 echo '127.0.0.1 localhost' > /etc/hosts
 ulimit -l unlimited
+# The retained-version controller holds one program fd per loaded program
+# (1,023 with the whole loop package), so the default 1,024 fd limit is below
+# what publication needs. Memlock is separate and already unlimited.
+ulimit -n 65535
 set +e
 /opt/ros/kilted/lib/robot_state_publisher/robot_state_publisher --ros-args -p robot_description:="$(/bin/busybox cat /control-system.urdf)" > /output/robot-description.txt 2>&1 &
 publisher_pid=$!
