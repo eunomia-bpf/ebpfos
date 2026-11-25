@@ -281,6 +281,31 @@ The other four pairs of this cohort would repeat the same defective candidate,
 so the cohort cannot yield a task-time comparison; the finding above does not
 depend on them.
 
+### Five independent boots reproduce it (USECASE, 2026-11-25)
+
+The same W2 package was published into five separate guests, from five different
+runs (all `linked 29` of the 31-entry publication):
+
+| console | booted (UTC) | `TCP recvmsg seq # bug` | reached `CASE_REALTIME_END` |
+|---|---|---|---|
+| `results/kvm-fast-export-20261125/124407-2026567` | 12:45:57 | 1 | no |
+| `results/kvm-fast-export-20261125/142251-2089480` | 14:22:51 | 2 | no |
+| `results/kvm-fast-export-20261125/143454-2092159` | 14:36:57 | 3 | no |
+| `results/kvm-fast-export-20261125/145144-2098217` | 14:53:43 | 3 | no |
+| `results/kvm-fast-export-20261125/150346-2100714` | 15:05:41 | 3 | no |
+
+Every one loads `tcp_recvmsg_locked` as a trusted body (both the 87-instruction
+and the 175-instruction object appear, `4663` bytes each), every one WARNs, and
+no boot of this package has ever reached the end of the realtime window. So the
+defect is deterministic in the candidate, not a fluke of one guest: five boots,
+five WARNs, zero clean ends. The WARN's own numbers differ per boot
+(`copied_seq` lagging `rcv_nxt` by 270, 27, ... bytes), which is what a wrong
+sequence update looks like rather than a fixed bad offset.
+
+This also settles the counting question: case 2 does not need another pair run
+to establish the defect, and none of the five was a re-run of a completed
+cohort - each is a distinct publication of the same package.
+
 ### Job 1683 was stopped after its first pair
 
 Pair 0 completed: the control arm finished and the candidate arm published all
