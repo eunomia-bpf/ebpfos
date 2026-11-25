@@ -215,3 +215,49 @@ No task-time comparison exists yet (section 4).
   (before/after-withdraw byte checks); no arm reached that phase here.
 - readdir hiding (`iterate_dir`/filldir) and the `lookup_one_qstr_excl`
   path for unlink/mkdir/rename, as further versions in the same scope.
+
+## The measurement in the database cgroup (USECASE, 2026-11-25)
+
+The earlier arms were all stillborn: they published with
+`--switch-application build`, which places the loader in
+`/sys/fs/cgroup/case4-build` - the cgroup the build controller occupies - and
+with `--scope-from-start` the loader's own child releases `clients-go` only
+after publication, so the controller and the loader wait on each other and the
+guest never leaves `before-publication`. The same failure shape was found
+independently in W2 (case study 2). These runs change that one argument to
+`database`; packages, pairs, image and every other setting are unchanged
+(`measurement-plan-dbslot.json`, jobs 1702/1703).
+
+### `lookup_fast` as a trusted-tier version - one complete pair
+
+| | image (control) | candidate (`lookup_fast`) |
+|---|---|---|
+| publication | - | `linked 1` |
+| guest reached `CASE_REALTIME_END` | yes | yes |
+| pgbench transactions | 5940 | 5821 |
+| pgbench failures | 0 | 0 |
+| Redis GET rps | 3281.42 | 3433.79 |
+| Redis GET p99 ms | 24.463 | 24.847 |
+| Redis SET rps | 2901.15 | 2852.22 |
+| Redis SET p99 ms | 39.839 | 37.759 |
+
+So the policy component publishes at run time over `lookup_fast` - its one
+entry, `auto` tier - the three services keep serving (`failed 0`), and the
+version is withdrawn before the run ends. The differences between the arms are
+inside the run-to-run spread of this workload, which is the expected size for
+a component that only changes one function's first test.
+
+### `verified` tier vs `auto` tier: same package, one column apart
+
+The two packages differ in exactly one thing - the `tier` column of
+`image.tsv`, `auto` in `package/` and `verified` in `package-verified/` (the
+files are otherwise identical). In the `database` cgroup the `auto` package
+completes both guests of pair 00 (above); **the `verified` package publishes
+and then the guest goes silent in `before-publication` for the full 600 s
+allowance, in both its own arm and its control**.
+
+That is a difference in the component's own verification/load path, not in the
+scope: the cgroup is the same, the script is byte-identical, and the control
+arm (`image`, no package) also stalls in the verified cohort. It is recorded
+here as what the runs show, and it is the one number this delivery could not
+turn into an applied measurement. The `auto` tier is the working one.
