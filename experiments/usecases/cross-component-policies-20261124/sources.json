@@ -429,5 +429,108 @@
     },
     "result": "source-results-W2receive-1618.json",
     "note": "diagnostic only: the same two task fields placed at the randomized end of task_struct, to see whether the layout classifier stops calling them a representation change"
+  },
+  "W2cache": {
+    "headers": [
+      "include/linux/pagemap.h"
+    ],
+    "units": {
+      "mm/filemap.c": [
+        "wake_page_function",
+        "folio_wait_bit_common"
+      ]
+    },
+    "requires": {
+      "note": "applies on top of request-deadline-block.patch: it uses the task, skb and request value fields that patch adds"
+    },
+    "patches": [
+      "request-deadline-block.patch",
+      "request-receive-wakeup.patch",
+      "request-pagecache.patch"
+    ],
+    "projection_only": {
+      "block/bio.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "block/blk-core.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "block/blk-flush.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "block/blk-merge.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "block/blk-mq-sched.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "block/blk-mq.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "fs/fs-writeback.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "include/linux/blk-mq.h": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "include/linux/blk_types.h": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "include/linux/sched.h": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "include/linux/skbuff.h": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "include/net/sock.h": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "kernel/fork.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "kernel/sched/core.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "kernel/sched/fair.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "net/core/skbuff.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "net/core/sock.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "net/ipv4/tcp.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "net/ipv4/tcp_input.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      },
+      "net/ipv4/tcp_output.c": {
+        "functions": [],
+        "reason": "another layer of the same policy"
+      }
+    },
+    "result": "source-results-W2receive-1618.json",
+    "note": "diagnostic only: the same two task fields placed at the randomized end of task_struct, to see whether the layout classifier stops calling them a representation change"
   }
 }

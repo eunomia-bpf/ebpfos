@@ -19,7 +19,7 @@ HERE=Path(__file__).resolve().parent
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
-    parser.add_argument('--policy',choices=('W2','W3','W2receive','W3b','W2setter','W2end'),required=True)
+    parser.add_argument('--policy',choices=('W2','W3','W2receive','W3b','W2setter','W2end','W2cache'),required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--project-only',action='store_true',

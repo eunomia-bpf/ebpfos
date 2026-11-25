@@ -594,3 +594,27 @@ outside the frozen layout path and was not built here. No layout was installed,
 nothing was published and no guest ran. Full record:
 `layout-verdict-task-1624.json`.
 
+
+## The page-cache wait boundary (W2)
+
+`request-pagecache.patch` closes the two remaining page-cache boundaries.
+`struct wait_page_queue` carries the waiting task's lease, and
+`wake_page_function` hands that lease to the task it wakes when that task has
+none; `handle_mm_fault` was reviewed and needs no change of its own, because a
+fault taken while serving a leased request already runs on the task that holds
+the lease, and the folio wait it may enter is where the handoff rides. The
+wait protocol, the bit tests, wake ordering, `WQ_FLAG_*` transitions and the
+reference handling are untouched; only the value pair is added and copied.
+
+Lowering: `mm/filemap.c` gives 2 entries (`wake_page_function`,
+`folio_wait_bit_common`), none missing. Net/image CC, LD and AR were 0; no
+layout was installed and no guest ran.
+
+Three W2 boundary rows remain `not_prepared`, and each has a stated reason
+rather than a gap: `submit_bio_noacct` and `blk_mq_submit_bio` only route,
+while the marker is attached one level up in `submit_bio` and carried by the
+request conversion; `blk_mq_free_tags_callback` releases tag pages, which hold
+no request marker. So the W2 boundary set is now complete in source. What W2
+still lacks to run is installed storage: `layout-verdict-task-1624.json`
+shows the classifier calling the task fields an epoch change.
+
