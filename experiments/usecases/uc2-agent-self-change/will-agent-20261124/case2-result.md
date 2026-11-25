@@ -1,0 +1,63 @@
+# Case study 2, the agent loop: result (RQ7, RQ5)
+
+A coding agent worked inside a guest build loop: it read a real build profile,
+wrote new C versions of kernel functions on that profile's hot path, compiled
+each with the existing producer, took each one's item 19 site report before
+running it, published the admitted ones into the build's own cgroup scope, and
+kept or withdrew each by the measurement.
+
+## Counts
+
+| Outcome | Count | Versions |
+|---|---:|---|
+| proposed | 13 | kernel-init-unroll4, filemap-retry-reset, atime-filter-order (r1/r2/r3), stat-output-merge (r1/r2/r3), clockevents-compact-fallback (r1/r2/r3), filemap-retry-reset-r2/r3 |
+| refused by the ordinary verifier | 9 | every r1/r2 of the three function families plus kernel-init-unroll4 |
+| passed the ordinary verifier, refused by the item 19 site report | 1 | filemap-retry-reset / -r2 |
+| passed both and executed | 2 | atime-filter-order-r3, stat-output-merge-r3 |
+| kept | 0 | — |
+
+`proposals-report.md` lists every version with both verdicts and its jobs.
+
+## The executed arms
+
+Both executed versions ran the same workload: the libbpf build
+(`make -j4` in the restored `tools/lib/bpf`, 30 s service windows) beside
+nginx, Redis and PostgreSQL in a 4 vCPU / 2 GiB Native guest, the candidate
+published into the build cgroup before the build started.
+
+| Version | Jobs | Pairs | Median paired task time | nginx p99 (original / candidate) | PostgreSQL p99 (original / candidate) | Integrity |
+|---|---|---:|---|---|---|---|
+| atime-filter-order-r3 | 1612, 1614 | 1 + 5 | 1.0022 (+0.075 s), 2/5 pairs faster | 26.34 / 800.65 ms (1612); 320.78–1200.0 / 94.96–605.34 ms (1614) | 103.517 / 103.415 ms (1612); 109.1–198.0 / 108.5–149.8 ms (1614) | every arm: build 0, ELF 0, pg_amcheck 0, four byte phases 0 |
+| stat-output-merge-r3 | 1527, 1623, 1624 | 1 + 5 + 5 | 0.9903 (−0.311 s) then 1.0096 (+0.303 s), 3/5 then 2/5 faster | 8.23 / 8.64 ms (1527); 47.8–891.9 / 102.7–491.1 ms (1623); 26.4–876.1 / 172.9–946.7 ms (1624) | 79.647 / 84.921 ms (1527); 90.6–137.2 / 83.2–170.4 (1623); 98.1–109.6 / 120.9–129.6 (1624) | same: all arms zero on build/ELF/pg_amcheck and on every byte phase |
+
+In every candidate arm the version loaded in the **verified** tier
+(1 verified, 0 trusted), was published to `case4-build` and restored, with
+published/restored entries 1/1 and publication, restoration and pipeline
+errors 0. Item 19 stayed report-only (OPEN47): a pass admits a version to run,
+it does not prove equivalence. Execution witness job 1603 separately observed
+216 finite entry hits of the atime candidate in real compilation processes
+(as, gcc, mv, sh, fixdep, rm, make), including a final hit in a task whose
+`comm` is `make`.
+
+## Why nothing was kept
+
+The two cohorts of the stat version disagree in sign at the same magnitude
+(−0.311 s then +0.303 s), and the atime version's median is +0.075 s. In both
+cases the arms' own build-time spread (standard deviations 1.1–1.8 s) is four
+to six times the paired median, so at this cohort size the observed
+differences are not separable from host and workload variance. The decision
+rule for the stat version was fixed before reading its confirmation cohort
+(`confirmation-1624-plan.json`) and applied as written.
+
+## What the loop does and does not show
+
+- It shows the mechanism end to end, twice: a version written from a profile,
+  compiled by the existing producer, admitted (or refused) by the existing
+  checkers, published into one cgroup scope while the build ran, executed, and
+  withdrawn on its own numbers — with every arm's services error-free and its
+  four byte phases and pg_amcheck zero.
+- It does not show a gain. The time to the first kept gain is unobserved; its
+  start is the first producer, job 1452 (2026-11-24 20:16 UTC).
+- The task-time figures are alternating sequential pairs on a shared host, not
+  an isolated-host measurement, and the candidate always served the same build
+  and services workload as the original.

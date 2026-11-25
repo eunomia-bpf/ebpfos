@@ -980,3 +980,23 @@ Consequences, recorded now rather than after reading the numbers:
   of the two is from a quieter host.
 
 Both facts belong with any number this cohort produces.
+
+## Excluded attempt: free_to_pcs cohort job 1638
+
+Job 1638 (`20261125-will-agent-freetopcs-five`) is **excluded**. It was
+force-started at 05:06:30 while the coordinator's quiet.lock was held for the
+item 26 table, twenty seconds after item 26's own arm 1628 started, so its two
+timed guests co-ran and pushed the host to load ~10; item 26's Redis cohort
+was contaminated and VERIFY reruns it as 1646. The coordinator killed 1638 and
+the runner processes outside the queue (1706331, 1742321, 1743183, 1743184,
+1743202). It reached two arms (pair-00 image and upstream, pair-01 upstream)
+before being killed, so it has no complete pair and no usable measurement.
+
+Its raw output stays at `raw/usecase-applications/20261125-will-agent-freetopcs-five/`
+— three of ten arms, retained and not used. The rerun is job 1647
+(`20261125-will-agent-freetopcs-five-r2`), queued `--after 1646` so it starts
+only after item 26's chain (1629, then VERIFY's 1646) has ended.
+
+The rule this broke, written here so it is not repeated: while quiet.lock
+exists, no guest is started — not by the queue's own scheduling and not by
+force-start — and every guest goes through the queue only.
