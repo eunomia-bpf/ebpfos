@@ -178,3 +178,41 @@ and unresolved indirect targets change the reachable set, while static
 branches may include paths a workload never takes. A verified-share change
 has no guaranteed direction. Existing historical CSVs are retained unchanged
 and are not relabelled as a complete frozen or dynamic path measurement.
+
+## The mm selftest set: 13 programs, and a staging gap that would have hidden 5
+
+Item 2 asks for the remaining userspace test programs from the upstream kernel
+selftests. The build step now produces **13** programs from the pinned headers,
+all with `build_returncode 0` and `elf_returncode 0`
+(`raw/case5-mm-build-1626/build.json`):
+
+| Program | Loads | Added |
+|---|---|---|
+| `test_mremap_vdso`, `mremap_dontunmap`, `map_populate`, `mseal_test`, `mrelease_test`, `madv_populate`, `file_stressor`, `mlock-random-test` | earlier set | — |
+| `mremap_test`, `map_fixed_noreplace`, `mdwe_test` | single file each | this step |
+| `pagemap_ioctl`, `mkdirty` | need `vm_util.c` (`detect_huge_zeropage`, `read_pmd_pagesize`) | this step |
+
+Chosen so they can actually run in the frozen image: no hugepage pool, no
+userfaultfd handler, no KSM setup. `memfd_secret` was tried and left out — it
+needs `libcap` (`cap_init`, `cap_set_proc`) and the pinned set does not link it.
+
+**The gap found before it could waste a run.** The guest staging step listed the
+eight original names literally:
+
+```python
+for name in ('test_mremap_vdso','mremap_dontunmap','map_populate','mseal_test',
+             'mrelease_test','madv_populate','file_stressor','mlock-random-test'):
+```
+
+so the five newly built programs would have compiled, been recorded as built,and
+never entered the guest — the run would report the old set and look like the
+new programs had failed. It now discovers executables:
+
+```python
+for binary in sorted((args.tree/'inputs/correctness/case5/mm').glob('*')):
+    if binary.is_file() and os.access(binary, os.X_OK):
+        files['kst/'+binary.name] = binary
+```
+
+Verified against the real directory: 13 executables found, matching the 13
+build records one for one.

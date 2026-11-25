@@ -9,6 +9,7 @@ from collections import Counter,defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -273,10 +274,11 @@ def application_arm(args):
         if binary.is_file():files['kst/'+name]=binary
     # Upstream mm/x86 userspace programs compiled by the same action; a missing
     # binary stays missing rather than being substituted.
-    for name in ('test_mremap_vdso','mremap_dontunmap','map_populate','mseal_test',
-                 'mrelease_test','madv_populate','file_stressor','mlock-random-test'):
-        binary=args.tree/'inputs/correctness/case5/mm'/name
-        if binary.is_file():files['kst/'+name]=binary
+    # Every program the build step produced, discovered rather than listed: a
+    # hardcoded list silently leaves a newly built program out of the guest.
+    for binary in sorted((args.tree/'inputs/correctness/case5/mm').glob('*')):
+        if binary.is_file() and os.access(binary,os.X_OK):
+            files['kst/'+binary.name]=binary
     files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
     tests=''
     for name in sorted(key for key in files if key.startswith('kst/')):
