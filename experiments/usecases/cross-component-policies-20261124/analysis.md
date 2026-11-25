@@ -1159,3 +1159,23 @@ migration, all placed by one per-cgroup declaration.
 The frozen image still limits what a run can observe — `# CONFIG_NUMA is not
 set` — so the declaration can be installed and read, and the node it returns
 is the single online node.
+
+### Why the W3b lookup folds away in this image, exactly
+
+`kmem_cache_alloc_node`'s W3b body does call the policy:
+
+```c
+node = tenant_placement_nid(node);
+```
+
+but the callers pass `NUMA_NO_NODE`
+(`slub.c:4881`, `4893`), and with `CONFIG_NUMA` off `NUMA_NO_NODE` is `-1`,
+which in the emitted call becomes a literal `0` — the single online node. So
+the whole `mem_cgroup_from_task` walk is provably dead in this image and the
+lowered code calls `alloc_frozen_pages_nolock_noprof(..., i32 noundef 0, ...)`
+with no reference to `tenant_placement_nid` at all.
+
+That is the frozen image, not a defect in the source: the declaration is
+present, readable and correct, and its effect is a no-op because there is one
+node. A two-node image would make the same code select a node; images are
+frozen, so W3 is recorded as source-complete and run-blocked on configuration.
