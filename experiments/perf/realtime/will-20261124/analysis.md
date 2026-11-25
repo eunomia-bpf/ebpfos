@@ -193,3 +193,17 @@ This supplies the emitted code-generation-control package for qualification;
 it does not establish publication or a complete741-component closure.
 Image CC/LD/AR0/0/0. Next step is the existing metadata-only pack and actual
 Native/AOT shared-workload qualifications with the current Kilted payload.
+
+## Candidate runtime metadata packing
+
+1563 packs the740 emitted candidate objects. The first strict comparison
+includes DWARF section/file-symbol removal by the existing strip-debug step.
+The report now keeps those strict differences and separately records runtime
+code,BTF and section-name-normalized runtime symbols.1568 reuses the same
+packed bytes and compares all740:executable sections0 changes,BTF0,
+runtime symbols0,KOperation mappings0. Strict sections/symbols differ in740
+objects because debug metadata was removed; that is not code change.
+Duplicate KOperation records8,122,259 ->155,750,metadata284,239,254 ->
+5,450,160B. Compiler invocations0,image CC/LD/AR0/0/0.
+The emitted740-graph package is ready for candidate payload previews and
+real Native/AOT qualifications; the missing741st holder remains explicit.
