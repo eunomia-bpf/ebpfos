@@ -2183,3 +2183,9 @@ Recorded 2026-11-24 about 23:15 UTC:
 > 到5点重置之前
 
 Applied: until the assistant weekly reset at 17:00 Pacific (01:00 UTC on 11-25), the coordinator runs assistant subagents beside the two assistant lanes, each on work no lane holds: the path-lookup system call as a policy component (item 23, namei_ext policy without a hook), the ext4 block-allocation policy P1 (item 23), the gVisor and VM comparison arms of case study 5, and an evidence digest of the twelve reviewer items against the published results. They follow the Workspace rules (no image, kernel or Native rebuild; single component versions through the existing producer; the quiet lock; raw data kept; commits through a private index under their own experiment directories).
+
+Recorded 2026-11-24 about 23:50 UTC:
+
+> 你这个故事是不是需要和 exkerenl 之类的对比? 包括别的 OS?
+
+Applied: yes. The related-work section names live update, specialization and safe extensions, while the extensible kernels (Exokernel, SPIN, VINO), microkernel and component systems (L4/seL4 with Genode, MINIX 3, OSKit, Singularity, RedLeaf, Theseus), library operating systems and unikernels (Unikraft), framekernels (Asterinas) and the WebAssembly component model that the abstract invokes are absent. Item 25's comparison table takes them as rows; these systems run other code bases than Linux, so their rows come from the facts and numbers their papers report (unit of replacement, replacement while running, per-scope coexisting versions, shared state, safety basis, what an existing kernel must change), and the related-work paragraph follows from the table when paper edits resume.
