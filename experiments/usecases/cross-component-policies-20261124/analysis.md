@@ -918,3 +918,20 @@ and page-cache units lower.
 
 Evidence: `raw/w2-layout-diff-all.json`, `raw/cross-policy-W2receive-1626k`,
 `-W2setter-1626j`, `-W2cache-1626j`.
+
+### The packaged objects, after the placement fix
+
+Rebuilt from `raw/cross-policy-W2receive-1626k`, `-W2setter-1626j`,
+`-W2cache-1626j`: 10 entries over 8 units. Read back from the packaged
+objects, every added offset is hit where it should be and nowhere else:
+
+| Type | Added offsets | Objects that touch them |
+|---|---|---|
+| `sk_buff` | 208, 216 | 0, 1, 2, 3 |
+| `bio` | 96, 104 | 0, 1, 3, 5, 6, 9 |
+| `task_struct` | 720, 2552 | 0, 3, 5, 6, 7, 8, 9 (3 only 720) |
+
+Still **zero** calls to any `task_lease*` function, and the 8 entries cover
+`tcp_recvmsg_locked`, `tcp_data_queue`, `tcp_try_coalesce`,
+`__tcp_transmit_skb`, `sk_alloc`, `try_to_wake_up`, `pick_next_task_fair`,
+`wake_page_function`, `folio_wait_bit_common` and `__x64_sys_prctl`.
