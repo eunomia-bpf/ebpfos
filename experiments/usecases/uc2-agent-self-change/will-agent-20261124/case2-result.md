@@ -224,10 +224,19 @@ The five-pair arm without the lease got its first candidate arm to publish all
 
 This is Linux's own check in `tcp_recvmsg_locked` (`net/ipv4/tcp.c`), reached
 because the *compiled* body ran as the live receive path. It is not a harness
-artefact: the guest kept serving (nginx 10348 req/s, redis GET 33281/s,
-pgbench 626.76 TPS in that arm) but the sequence accounting was wrong, and the
-guest then failed to reach `CASE_REALTIME_END`, so the arm is recorded as
-`guest incomplete`.
+artefact: the guest kept serving (nginx 16398 req/s, redis GET 33281/s,
+pgbench 843.79 TPS with failed transactions 0, from this console) but the
+sequence accounting was wrong, and the guest then failed to reach
+`CASE_REALTIME_END`, so the arm is recorded as `guest incomplete`.
+
+**A number in an earlier draft of this paragraph was wrong.** I first wrote
+"nginx 10348 req/s ... pgbench 626.76 TPS". Those are the numbers of a
+*different* arm: `pair-00-image.worker.log` (nginx 10348.02, pg 626.76) is the
+pair's **control** (`switch-workload.json: package = null`), while this console
+- a **candidate** arm, `linked 29`, the one that WARNed - reports 16398 req/s
+and 843.79 TPS. Quoting the control's throughput as the candidate's would have
+made the candidate look ~37% slower than it was; corrected here from the console
+itself (`results/kvm-fast-export-20261125/142251-2089480`).
 
 ### Why this run loaded it trusted, and what that means
 
