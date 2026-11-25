@@ -1379,36 +1379,99 @@ published as a whole. 11 verified entries would publish; 6 of them would be
 strictly worse than the original on the site check, which is exactly the
 question item 19 exists to answer.
 
-## The W2 lease arm carries a setter that does not verify (USECASE, 2026-11-25)
+## The W2 lease arm's setter loads as a trusted entry (USECASE, 2026-11-25)
 
-`__x64_sys_prctl` is packaged as entry 31 of the W2 package
-(`package/image.tsv:31`), because the package is a table: it publishes 31
-entries regardless of what the item 19 replay says about their bodies. The item
-19 replay says this one's w2 body is **rejected**:
+`__x64_sys_prctl` is entry 31 of the W2 package (`package/image.tsv:31`) and is
+the one function there that handles `PR_SET_APPLICATION_REQUEST (82)`. Its w2
+**verified** body is rejected by the item 19 replay:
 
 - `__x64_sys_prctl-original`: `program must be sleepable to call sleepable
   kfunc strncpy_from_user`
 - `__x64_sys_prctl-w2`: `R1 invalid mem access 'ptr_or_null_'`
 
-So the lease arm's setter is the one function in the package that handles
-`PR_SET_APPLICATION_REQUEST (82)`, and it cannot be admitted. Two consequences
-the arm's numbers must be read with:
+That is a rejection of the eBPF body only. The candidate arm published it as a
+**trusted** entry and loaded it: `loaded __x64_sys_prctl trusted 8 12892`
+followed by `jit __x64_sys_prctl 8 ffffffffa0000000 4096 btf_function 0`. So the
+setter is in force in the candidate arm — trusted tier runs the native body —
+and the lease can be accepted there. Final publication tally, from the last
+`functions` line of the candidate's own publication output:
+
+```
+functions   verified 11   trusted 19   native 0   pipeline_bugs 1   refused 0
+```
+
+11 + 19 + 1 = 31, which matches the item 19 replay exactly: the 11 admitted
+candidates run as verified, the 19 rejected bodies run as trusted, and one
+(`__tcp_transmit_skb`, the unresolvable path-named literal) is a pipeline bug
+that never enters the table.
+
+Two consequences for reading the arm's numbers:
 
 1. **The control arm's `-EINVAL` is the documented correct answer.**
-   `experiments/perf/attribution/compilation.py:52-55` says so: "before the
-   version that handles command 82 is published the kernel answers -EINVAL,
-   which is the control arm's correct answer". Pair-00 image indeed recorded
-   `returncode -1, errno 22, accepted: false`, and its build still ran to
-   rc 0 with integrity intact.
-2. **A candidate arm that also reports `accepted: false` measured no lease.**
-   The runner records the verdict in `lease-verdict.json` but does not raise on
-   `accepted: false` (`application_cases.py:1602-1607`). So `accepted: true` in
-   a candidate arm is the only evidence the published setter was in force; a
-   candidate whose verdict is also `-EINVAL` is a same-as-control build run, not
-   a lease measurement.
+   `experiments/perf/attribution/compilation.py:52-55`: "before the version
+   that handles command 82 is published the kernel answers -EINVAL, which is the
+   control arm's correct answer, not a failure of the build". Pair-00 image
+   recorded `returncode -1, errno 22, accepted: false` and its build still ran
+   to rc 0 with integrity intact.
+2. **`accepted: true` in a candidate arm is the witness its setter was in
+   force.** The runner records the verdict in `lease-verdict.json` but does not
+   raise on `accepted: false` (`application_cases.py:1602-1607`), so a candidate
+   arm must be checked for `accepted` rather than assumed to have leased.
 
 Separately, the earlier five-pair cohort quoted as the lease arm (job 1647,
 `20261125-will-agent-freetopcs-five`) has **no `--build-lease-ms` at all** and
 wrote no `build-metrics.json`/`lease-verdict.json`. Its +0.465 s pair delta is
 a build-time comparison under a published package; it is not a lease result and
 is not evidence about lease behaviour either way.
+
+## Job 1654 as submitted cannot measure the lease: candidate arms hang (USECASE, 2026-11-25)
+
+Named bug, so the operator's rule allows a re-run. The 5-pair lease arm
+(`--build-lease-ms 300000`, package `w2-package-20261125/package`, 2,048 MiB
+guest) fails in every **candidate** arm and succeeds in every **control** arm:
+
+| arm | package | publication-return | raw dir |
+|---|---|---|---|
+| pair-00-image (control) | none | 0 | written |
+| pair-00-upstream (candidate) | w2 package | **never reached** | **none** |
+| pair-01-image (control) | none | 0 | written |
+| pair-01-upstream (candidate) | w2 package | **never reached** | **none** |
+
+The candidate reaches `COMPONENT_PHASE before-publication`, then goes silent
+until `guest console inactive for 600s` kills the boot. `/output` shows the
+services ran fine (nginx 18,014 req/s, pgbench 894 tps, all three
+`*.client-rc` = 0) and the publication itself succeeded:
+`loaded __x64_sys_prctl trusted 8 12892`, final tally
+`verified 11 / trusted 19 / pipeline_bugs 1`. What never appears is
+`/output/build-controller.rc`, `/output/build.done`, `/output/build-controller.stdout`
+content, or `/output/build-start.uptime`.
+
+`case4-hold.sh` waits on exactly those:
+
+```sh
+while [ ! -e /output/build-controller.rc ]; do /bin/busybox sleep 0.05; done
+...
+while [ ! -e /output/$app.client-rc ]; do /bin/busybox sleep 0.05; done
+```
+
+so the hang is the build controller never reporting. The candidate runs the
+build inside `image-link --cgroup /sys/fs/cgroup/case4-build ... -- /bin/busybox
+sh /scoped-services.sh` (the control runs it directly), i.e. the **published**
+`__x64_sys_prctl` is in force on the very cgroup that runs the build, and
+`compile-workload.py` hangs before writing its first line.
+
+Two facts make this a W2-package bug rather than a host one:
+
+- `layout-classes-w2.json` says `task_struct` needs the **epoch** strategy
+  (2624 bytes new vs 2560 old), and `task-lease-epoch/README.md` states the
+  adapter "is not wired into `dup_task_struct`/`free_task` yet: the two hooks
+  are written but nothing calls them". So the setter's
+  `me->task_lease_deadline_ns` / `task_lease_request_id` writes and the epoch
+  population have no installed carrier behind them.
+- The control arm, with no package published, runs the same build to rc 0 in
+  30.5 s.
+
+Conclusion: 1654's numbers cannot be used, and the 11 verified entries were
+never measured under load. The re-run has to fix the build controller hang
+first; measuring pair deltas from these four arms would compare two healthy
+controls against two dead candidates.
