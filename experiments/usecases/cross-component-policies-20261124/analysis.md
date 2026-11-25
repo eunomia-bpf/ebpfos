@@ -385,9 +385,12 @@ context. Heap and fallback-stack work clones explicitly copy the values
 after native struct assignment, which cannot be assumed to copy side fields.
 All observed constructors/clones remain in the same original TU.
 
-For each existing dequeued work item, wb_do_writeback saves the flusher's
-previous values, supplies the work's deadline/id around the original
-wb_writeback call, and restores the previous values before finish. The
+The common wb_writeback entry saves the flusher's previous values, supplies
+the work's deadline/id before the existing plug/body, and restores the
+previous values after blk_finish_plug and before its single return. This
+covers both queued work and direct background/periodic calls; zero-marked
+background work cannot borrow an older task lease. wb_do_writeback keeps
+its original trace/call/finish sequence. The
 completion helper clears the logical marker before the original optional
 free/completion decrement. Queue order, wb locks, refcounts, completions,
 callbacks, page counts and flush conditions remain. No new registry or
@@ -415,3 +418,11 @@ lease setter, byte-range ownership or live deadline policy follows from
 Source lowering. Exact normalized inputs, per-unit logs and queue receipts
 are retained in source-results/W2-1554. Native/image CC/LD/AR remain0/0/0;
 the two component C frontends are separate work, not a kernel/image build.
+
+Source review before compilation moved task value save/restore from the
+queue loop to the common wb_writeback body. The queue-only draft would
+have left direct background/periodic callers outside that handling. The
+common entry has one return after blk_finish_plug, so all its existing
+break/continue paths restore previous values. The trace before the call
+remains in its original caller context. No runtime safety check, callback,
+lock or queue-order change is added by this correction.

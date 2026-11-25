@@ -75,7 +75,8 @@
         "sync_inodes_sb",
         "wb_do_writeback",
         "wb_workfn",
-        "finish_writeback_work"
+        "finish_writeback_work",
+        "wb_writeback"
       ]
     }
   },

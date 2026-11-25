@@ -445,7 +445,29 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  	struct blk_plug plug;
  
  	blk_start_plug(&plug);
-@@ -2331,6 +2349,7 @@
+@@ -2212,7 +2230,11 @@
+ 	long progress;
+ 	struct blk_plug plug;
+ 	bool queued = false;
+-
++	u64 saved_deadline = current->application_request_deadline_ns;
++	u64 saved_id = current->application_request_id;
++
++	current->application_request_deadline_ns = work->application_request_deadline_ns;
++	current->application_request_id = work->application_request_id;
+ 	blk_start_plug(&plug);
+ 	for (;;) {
+ 		/*
+@@ -2299,6 +2321,8 @@
+ 		inode_sleep_on_writeback(inode);
+ 	}
+ 	blk_finish_plug(&plug);
++	current->application_request_deadline_ns = saved_deadline;
++	current->application_request_id = saved_id;
+ 
+ 	return nr_pages - work->nr_pages;
+ }
+@@ -2331,6 +2355,7 @@
  			.range_cyclic	= 1,
  			.reason		= WB_REASON_BACKGROUND,
  		};
@@ -453,7 +475,7 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  
  		return wb_writeback(wb, &work);
  	}
-@@ -2365,6 +2384,7 @@
+@@ -2365,6 +2390,7 @@
  			.range_cyclic	= 1,
  			.reason		= WB_REASON_PERIODIC,
  		};
@@ -461,7 +483,7 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  
  		return wb_writeback(wb, &work);
  	}
-@@ -2387,6 +2407,7 @@
+@@ -2387,6 +2413,7 @@
  			.range_cyclic	= 1,
  			.reason		= wb->start_all_reason,
  		};
@@ -469,23 +491,7 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  
  		nr_pages = wb_writeback(wb, &work);
  	}
-@@ -2406,8 +2427,15 @@
- 
- 	set_bit(WB_writeback_running, &wb->state);
- 	while ((work = get_next_work_item(wb)) != NULL) {
-+		u64 saved_deadline = current->application_request_deadline_ns;
-+		u64 saved_id = current->application_request_id;
-+
-+		current->application_request_deadline_ns = work->application_request_deadline_ns;
-+		current->application_request_id = work->application_request_id;
- 		trace_writeback_exec(wb, work);
- 		wrote += wb_writeback(wb, work);
-+		current->application_request_deadline_ns = saved_deadline;
-+		current->application_request_id = saved_id;
- 		finish_writeback_work(work);
- 	}
- 
-@@ -2860,6 +2888,8 @@
+@@ -2860,6 +2887,8 @@
  		.nr_pages		= nr,
  		.reason			= reason,
  	};
@@ -494,7 +500,7 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  
  	if (!bdi_has_dirty_io(bdi) || bdi == &noop_backing_dev_info)
  		return;
-@@ -2939,6 +2969,8 @@
+@@ -2939,6 +2968,8 @@
  		.reason		= WB_REASON_SYNC,
  		.for_sync	= 1,
  	};
