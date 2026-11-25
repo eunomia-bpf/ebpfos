@@ -262,3 +262,37 @@ The overlay `name` entries must use the literal `/workspaces/repository/kernel/`
 prefix, not `/workspaces/store/trees/edit-loop-native/kernel/` (a symlink to the
 same directory): clang matches a VFS overlay root by path string, so the
 symlinked spelling silently overrides nothing.
+
+### The same gap class repeats, one header at a time
+
+With `fs/dcache.c` clean, the next units separate into two groups. Four pass
+with no further change, using only the two overlay fixes above:
+
+| unit | errors |
+|---|---|
+| `fs/dcache.c` | 0, rc 0 |
+| `fs/d_path.c` | 0, rc 0 |
+| `fs/libfs.c` | 0, rc 0 |
+| `fs/inode.c` | 0, rc 0 |
+
+`fs/namei.c` does not, and its 20 errors are a third instance of the same
+class: identifiers the branch adds in a header the overlay does not replace.
+
+| missing identifier | count | where the branch defines it | in the 131 overlay roots? |
+|---|---|---|---|
+| `LEASE_BREAK_DIR_CREATE` | 7 | `include/linux/filelock.h` | no |
+| `LEASE_BREAK_DIR_DELETE` | 3 | `include/linux/filelock.h` | no |
+| `__O_REGULAR` | 3 | `include/linux/filelock.h` | no |
+| `LEASE_BREAK_DIR_RENAME` | 1 | `include/linux/filelock.h` | no |
+| `EFTYPE` | 2 | new errno (`uapi/asm-generic/errno-base.h`) | no |
+
+The base kernel's `include/linux/filelock.h` has none of these, so this is not
+a file the branch modified in place - it is a header whose new content the
+overlay has to carry, exactly like `lockref.h`. The remaining errors
+(`too many arguments to function call, expected 2, have 3`, 3x) are a
+signature the overlay's header still has at the old arity.
+
+This makes the W1 fix a per-header task with one shape: find the header that
+defines what the branch's C files call, and if the overlay does not replace it,
+add the branch's copy to the overlay roots. The number of such headers is
+bounded by the identifiers the failing units report.
