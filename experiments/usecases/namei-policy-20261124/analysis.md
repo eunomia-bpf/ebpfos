@@ -344,3 +344,42 @@ is not matched; and the probe measured nothing. `run-output.tar.gz` of the
 candidate lists 166 exported files and none of them is `midrun` or
 `whiteout*`, which confirms the snapshot was never taken rather than taken and
 lost.
+
+## The whiteout observation, measured (job 1727, 2026-11-25)
+
+Job 1727 (`20261125-namei-whiteout-probe4`, same arguments as 1719) is the
+first run in which the `midrun` snapshot exists in both holds, so the probe
+fires. Each guest writes `/tmp/nginx/html/deleted.txt` at nginx start, then at
+`midrun` stats it twice from a child that moves itself into a different cgroup
+first: once inside `case4-build`, once inside `case4-database` (the cgroup the
+package is published to, `--switch-application database`).
+
+| arm | package | `case4-build` | `case4-database` |
+|---|---|---|---|
+| pair-00-image (control) | none | `25 /tmp/nginx/html/deleted.txt`, rc 0 | `25 /tmp/nginx/html/deleted.txt`, rc 0 |
+| pair-00-upstream (candidate) | `namei-lookup_fast-hide-r2` | `25 /tmp/nginx/html/deleted.txt`, rc 0 | `stat: can't stat '/tmp/nginx/html/deleted.txt': No such file or directory`, rc 1 |
+
+What this shows, exactly:
+
+- With the `lookup_fast` version published over `case4-database`, a lookup of
+  the same name from inside that scope returns **ENOENT**, while the identical
+  lookup from `case4-build` in the same guest at the same instant returns the
+  file and its 25 bytes.
+- With nothing published, both scopes return the file. So the difference is
+  the published version, not the probe or the cgroup the child sits in.
+- The two stats run back to back from one child, in a fixed order
+  (`case4-build` then `case4-database`), and the name exists for the whole
+  window (nginx wrote it at start, the control arm reads it twice).
+
+The arm also completed as a pair: both return codes 0, and the ratio table
+(`pairs.csv`) is populated - nginx requests 1.84x, redis SET 2.06x,
+redis GET 1.65x, pgbench transactions 2.10x for the candidate over its own
+control. Those ratios are from two different boots in one window, so they are
+recorded as what the run reported, not as a causal claim; the deciding
+observation for the namei case is the scope-local ENOENT above, which is a
+bisected result inside a single guest.
+
+Note on cost: this took three submissions because the probe was placed after
+the hold files were written (1719: no `midrun` at all; 1723: `midrun` in the
+candidate's hold, still absent from the control's). 1727 is the run where the
+snapshot is in both holds, and it is the one reported.
