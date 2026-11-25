@@ -1179,3 +1179,20 @@ That is the frozen image, not a defect in the source: the declaration is
 present, readable and correct, and its effect is a no-op because there is one
 node. A two-node image would make the same code select a node; images are
 frozen, so W3 is recorded as source-complete and run-blocked on configuration.
+
+### The build really is inside the scope the version is published into
+
+Checked end to end in the harness, because "published" and "published where
+the work runs" are different claims:
+
+| Step | Where |
+|---|---|
+| loader publishes into `case4-<application>` | `image-link --cgroup /sys/fs/cgroup/case4-build` (the application here is `build`) |
+| the cgroup is created before the loader runs | `mkdir -p /sys/fs/cgroup/case4-controller /sys/fs/cgroup/case4-build` |
+| the build controller joins it | the build subshell writes `0 > /sys/fs/cgroup/case4-build/cgroup.procs`, then runs `/compile-workload.py` |
+| its children stay in it | cgroup membership is inherited across `fork`/`exec` |
+
+So the process that sets the lease (and its `preexec_fn` children) is inside
+`case4-build`, which is the scope the loaded version applies to. Neither arm
+needed a change for this; it was already right, and it is now recorded rather
+than assumed.
