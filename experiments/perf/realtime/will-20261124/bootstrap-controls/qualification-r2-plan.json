@@ -1,183 +1,183 @@
 {
-  "research_questions": [
-    "RQ7"
+ "research_questions": [
+  "RQ7"
+ ],
+ "question": "Do the failed 1575/1576 qualifications complete when only the console-silence allowance is raised, with every measured setting unchanged?",
+ "cause": {
+  "failed_jobs": [
+   1575,
+   1576
   ],
-  "question": "Do the failed 1575/1576 qualifications complete when only the console-silence allowance is raised, with every measured setting unchanged?",
-  "cause": {
-    "failed_jobs": [
-      1575,
-      1576
-    ],
-    "symptom": "SeaBIOS/iPXE/Booting from ROM, then no further serial output; runner reported 'guest console inactive for 90s'",
-    "cause": "experiments/perf/realtime/run.py:520 timeout_seconds=config.get('timeout_seconds', 90); config.json records no timeout_seconds, so a guest must print within 90s of silence. The images boot with loglevel=3, which prints nothing between BIOS and the first userspace write, and full-payload boot-only 1604/1605 reached userspace only after 91.3955s and 95.7351s.",
-    "evidence": "experiments/perf/realtime/will-20261124/bootstrap-controls/full-payload-result.json"
+  "symptom": "SeaBIOS/iPXE/Booting from ROM, then no further serial output; runner reported 'guest console inactive for 90s'",
+  "cause": "experiments/perf/realtime/run.py:520 timeout_seconds=config.get('timeout_seconds', 90); config.json records no timeout_seconds, so a guest must print within 90s of silence. The images boot with loglevel=3, which prints nothing between BIOS and the first userspace write, and full-payload boot-only 1604/1605 reached userspace only after 91.3955s and 95.7351s.",
+  "evidence": "experiments/perf/realtime/will-20261124/bootstrap-controls/full-payload-result.json"
+ },
+ "change": {
+  "file": "experiments/perf/realtime/run.py",
+  "option": "--guest-console-seconds",
+  "effect": "sets config['timeout_seconds'] for one guest; with the flag absent the default 90s is unchanged",
+  "measured_settings_touched": false
+ },
+ "commands": [
+  {
+   "image": "native",
+   "argv": [
+    "python3",
+    "experiments/perf/realtime/run.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--loop-package",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+    "--loop-mode",
+    "workloads",
+    "--retain-loop-version",
+    "--ros2-statistics",
+    "--run",
+    "20261125-will-ros2-qualify-native-r2",
+    "--pilot-image",
+    "native",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--guest-console-seconds",
+    "600",
+    "ros2-load-pilot"
+   ],
+   "dry_run_returncode": 0,
+   "dry_run_files": 14991
   },
-  "change": {
-    "file": "experiments/perf/realtime/run.py",
-    "option": "--guest-console-seconds",
-    "effect": "sets config['timeout_seconds'] for one guest; with the flag absent the default 90s is unchanged",
-    "measured_settings_touched": false
-  },
-  "commands": [
-    {
-      "image": "native",
-      "argv": [
-        "python3",
-        "experiments/perf/realtime/run.py",
-        "--tree",
-        "/workspaces/store/trees/edit-loop-native",
-        "--applications",
-        "/workspaces/store/apps/static",
-        "--loop-package",
-        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
-        "--loop-mode",
-        "workloads",
-        "--retain-loop-version",
-        "--ros2-statistics",
-        "--run",
-        "20261125-will-ros2-qualify-native-r2",
-        "--pilot-image",
-        "native",
-        "--map-create-package",
-        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
-        "--guest-console-seconds",
-        "600",
-        "ros2-load-pilot"
-      ],
-      "dry_run_returncode": 0,
-      "dry_run_files": 14991
-    },
-    {
-      "image": "aot",
-      "argv": [
-        "python3",
-        "experiments/perf/realtime/run.py",
-        "--tree",
-        "/workspaces/store/trees/edit-loop-native",
-        "--applications",
-        "/workspaces/store/apps/static",
-        "--loop-package",
-        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
-        "--loop-mode",
-        "workloads",
-        "--retain-loop-version",
-        "--ros2-statistics",
-        "--run",
-        "20261125-will-ros2-qualify-aot-r2",
-        "--pilot-image",
-        "aot",
-        "--map-create-package",
-        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
-        "--guest-console-seconds",
-        "600",
-        "ros2-load-pilot"
-      ],
-      "dry_run_returncode": 0,
-      "dry_run_files": 14991
-    }
-  ],
-  "unchanged": {
-    "guest_memory_mib": 4096,
-    "threads": 4,
-    "payload": "the same 740-graph candidate package and the same map_create package per image",
-    "kernel_arguments": "default; no --guest-kernel-args, so no earlyprintk added",
-    "images": "frozen Native and AOT"
-  },
-  "old_jobs_retained": "1575/1576 keep their requests, receipts and raw; this rerun writes new run ids and does not overwrite them.",
-  "image_compilation": {
-    "CC": 0,
-    "LD": 0,
-    "AR": 0
-  },
-  "submissions": [
-    {
-      "image": "native",
-      "job": 1619,
-      "trial": "1795574705745135223",
-      "memory_gib": 8,
-      "group": "kvm",
-      "lane": "VERIFY",
-      "start": "2026-11-25T02:47:42.188153032Z",
-      "queue_state_before": "1619 Queued, 1620 Stashed; kvm group Paused"
-    },
-    {
-      "image": "aot",
-      "job": 1620,
-      "trial": "1795574714443003814",
-      "memory_gib": 8,
-      "group": "kvm",
-      "lane": "VERIFY",
-      "start": "2026-11-25T02:47:53.806677455Z",
-      "start_action": "pueue enqueue then start by id; the whole kvm group was never unpaused"
-    }
-  ],
-  "state": "both started by explicit id 2026-11-25T02:47Z; guest outcome pending, not claimed",
-  "scope_discriminator": {
-    "question": "Is the allocator fault specific to the plain entry path that --loop-mode workloads selects, or does any publication of this package fault?",
-    "why": "See allocator-fault-isolation.md: clean 614 and 1334 publishes used --cgroup; workloads mode adds neither --process-tree nor --cgroup and so reaches task_rule_resolve -> ebpfos_ptview_bind -> copy_table.",
-    "run": {
-      "image": "native",
-      "loop_mode": "process",
-      "job": 1625,
-      "trial": "1795578799261031300",
-      "start": "2026-11-25T03:53:30.247817969Z",
-      "guest_console_seconds": 600,
-      "run_id": "20261125-will-ros2-qualify-native-procscope"
-    },
-    "unchanged": "same package, same map_create holder, same 4GiB/4vCPU; only the loop scope differs",
-    "state": "running; outcome pending, not claimed"
-  },
-  "reproduce_and_qualify_chain": {
-    "why": "component-733 (operations:sys_call_table) failed compose on 804 absent member inputs; those inputs are now all on disk, so the package can be re-produced. See allocator-fault-isolation.md.",
-    "queued_2026_11_25_0445Z": [
-      {
-        "job": 1636,
-        "kind": "re-produce the loop package",
-        "group": "heavy",
-        "after": 1629,
-        "command": "python3 experiments/usecases/component-composition/prepare.py --tree ... --config experiments/final-real-applications/component-variant.json --source-prefix /kernel/sched/ --source-prefix /kernel/time/ --out .../final-real-components/loop --retain-intermediates --estimated-additional-gib 6 --wait-for .../units-0_9987-restored.marker",
-        "same_command_as": 1530,
-        "dry_run_returncode": 0
-      },
-      {
-        "job": 1637,
-        "kind": "Native qualification",
-        "group": "kvm",
-        "after": 1636,
-        "guest_console_seconds": 600,
-        "run_id": "20261125-will-ros2-qualify-native-r3",
-        "dry_run_returncode": 0,
-        "dry_run_files": 14991
-      },
-      {
-        "job": 1639,
-        "kind": "AOT qualification",
-        "group": "kvm",
-        "after": 1637,
-        "guest_console_seconds": 600,
-        "run_id": "20261125-will-ros2-qualify-aot-r3"
-      },
-      {
-        "job": 1640,
-        "kind": "40 timed case3 arms",
-        "group": "kvm",
-        "after": 1639,
-        "guest_console_seconds": 600,
-        "command_note": "the timed-plan command plus --guest-console-seconds 600, since ros2_scope_pairs reaches the same collect_ros2->boot 90s allowance",
-        "dry_run_returncode": 0
-      }
-    ],
-    "retained_old_jobs": "1582/1583 stay Queued on their failed 1575/1576 dependencies and are not reused; this chain replaces them. 1619/1620/1625 keep their raw.",
-    "state": "queued behind the item 26 quiet window (1629); all four wait, none started",
-    "starter": {
-      "why": "1636 is in the paused heavy group and 1637/1639/1640 in the paused kvm group, so a dependency alone never starts them; the item 26 chain starts each job explicitly the same way (coordinator item26-chain.sh).",
-      "script": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.sh",
-      "log": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.log",
-      "sequence": "order fixed by coordinator 05:42: 1629 ends -> coordinator's item26-chain2.sh starts 1646 (Redis rerun) -> this lane's waiter waits for 1646, then starts 1636 -> 1637 -> 1639 -> 1640",
-      "state": "waiting on 1629",
-      "coordinator_chain": "/workspaces/.agent-state/coordinator/item26-chain2.sh (starts 1646 when 1629 ends)",
-      "no_double_start": "the waiter does not start 1646 itself; it only waits for it, so the coordinator's starter owns that job",
-      "ordering_note": "pueue start ignores dependencies, so the starter list is the real order; 1629 -> 1646 -> 1636 -> 1637 -> 1639 -> 1640"
-    }
+  {
+   "image": "aot",
+   "argv": [
+    "python3",
+    "experiments/perf/realtime/run.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--loop-package",
+    "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+    "--loop-mode",
+    "workloads",
+    "--retain-loop-version",
+    "--ros2-statistics",
+    "--run",
+    "20261125-will-ros2-qualify-aot-r2",
+    "--pilot-image",
+    "aot",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+    "--guest-console-seconds",
+    "600",
+    "ros2-load-pilot"
+   ],
+   "dry_run_returncode": 0,
+   "dry_run_files": 14991
   }
+ ],
+ "unchanged": {
+  "guest_memory_mib": 4096,
+  "threads": 4,
+  "payload": "the same 740-graph candidate package and the same map_create package per image",
+  "kernel_arguments": "default; no --guest-kernel-args, so no earlyprintk added",
+  "images": "frozen Native and AOT"
+ },
+ "old_jobs_retained": "1575/1576 keep their requests, receipts and raw; this rerun writes new run ids and does not overwrite them.",
+ "image_compilation": {
+  "CC": 0,
+  "LD": 0,
+  "AR": 0
+ },
+ "submissions": [
+  {
+   "image": "native",
+   "job": 1619,
+   "trial": "1795574705745135223",
+   "memory_gib": 8,
+   "group": "kvm",
+   "lane": "VERIFY",
+   "start": "2026-11-25T02:47:42.188153032Z",
+   "queue_state_before": "1619 Queued, 1620 Stashed; kvm group Paused"
+  },
+  {
+   "image": "aot",
+   "job": 1620,
+   "trial": "1795574714443003814",
+   "memory_gib": 8,
+   "group": "kvm",
+   "lane": "VERIFY",
+   "start": "2026-11-25T02:47:53.806677455Z",
+   "start_action": "pueue enqueue then start by id; the whole kvm group was never unpaused"
+  }
+ ],
+ "state": "both started by explicit id 2026-11-25T02:47Z; guest outcome pending, not claimed",
+ "scope_discriminator": {
+  "question": "Is the allocator fault specific to the plain entry path that --loop-mode workloads selects, or does any publication of this package fault?",
+  "why": "See allocator-fault-isolation.md: clean 614 and 1334 publishes used --cgroup; workloads mode adds neither --process-tree nor --cgroup and so reaches task_rule_resolve -> ebpfos_ptview_bind -> copy_table.",
+  "run": {
+   "image": "native",
+   "loop_mode": "process",
+   "job": 1625,
+   "trial": "1795578799261031300",
+   "start": "2026-11-25T03:53:30.247817969Z",
+   "guest_console_seconds": 600,
+   "run_id": "20261125-will-ros2-qualify-native-procscope"
+  },
+  "unchanged": "same package, same map_create holder, same 4GiB/4vCPU; only the loop scope differs",
+  "state": "running; outcome pending, not claimed"
+ },
+ "reproduce_and_qualify_chain": {
+  "why": "component-733 (operations:sys_call_table) failed compose on 804 absent member inputs; those inputs are now all on disk, so the package can be re-produced. See allocator-fault-isolation.md.",
+  "queued_2026_11_25_0445Z": [
+   {
+    "job": 1636,
+    "kind": "re-produce the loop package",
+    "group": "heavy",
+    "after": 1629,
+    "command": "python3 experiments/usecases/component-composition/prepare.py --tree ... --config experiments/final-real-applications/component-variant.json --source-prefix /kernel/sched/ --source-prefix /kernel/time/ --out .../final-real-components/loop --retain-intermediates --estimated-additional-gib 6 --wait-for .../units-0_9987-restored.marker",
+    "same_command_as": 1530,
+    "dry_run_returncode": 0
+   },
+   {
+    "job": 1637,
+    "kind": "Native qualification",
+    "group": "kvm",
+    "after": 1636,
+    "guest_console_seconds": 600,
+    "run_id": "20261125-will-ros2-qualify-native-r3",
+    "dry_run_returncode": 0,
+    "dry_run_files": 14991
+   },
+   {
+    "job": 1639,
+    "kind": "AOT qualification",
+    "group": "kvm",
+    "after": 1637,
+    "guest_console_seconds": 600,
+    "run_id": "20261125-will-ros2-qualify-aot-r3"
+   },
+   {
+    "job": 1640,
+    "kind": "40 timed case3 arms",
+    "group": "kvm",
+    "after": 1639,
+    "guest_console_seconds": 600,
+    "command_note": "the timed-plan command plus --guest-console-seconds 600, since ros2_scope_pairs reaches the same collect_ros2->boot 90s allowance",
+    "dry_run_returncode": 0
+   }
+  ],
+  "retained_old_jobs": "1582/1583 stay Queued on their failed 1575/1576 dependencies and are not reused; this chain replaces them. 1619/1620/1625 keep their raw.",
+  "state": "queued behind the item 26 quiet window (1629); all four wait, none started",
+  "starter": {
+   "why": "1636 sits in the paused heavy group and 1637/1639/1640 in the paused kvm group, so a dependency alone never starts them; the waiter starts each job explicitly, as the coordinator's item26-chain.sh did.",
+   "script": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.sh",
+   "log": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.log",
+   "sequence": "1629 ended 06:21:34; the coordinator's item26-chain2.sh started 1646 (Redis rerun), which ended 06:59:24; the waiter then started 1636 at 07:07:55, and will start 1637, 1639 and 1640 as each predecessor finishes.",
+   "state": "1636 running; 1637/1639/1640 queued",
+   "status_vocabulary": "pueue JSON reports a finished task as status Done with result Success or Failed inside. A waiter that matches Success|Failed|Killed never sees a finish and stalls. Match Done|missing|Stashed.",
+   "explicit_start": "pueue start <id> ignores dependencies, so the starter list is the real order; never hand-start a job this chain owns.",
+   "ext4_within_boot": "job 1651 (kvm, after 1640, 6 GiB) carries the same-boot ext4 Native comparison; the queue starts it when 1640 is Done, and it must not be hand-started either."
+  }
+ }
 }
