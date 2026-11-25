@@ -271,3 +271,24 @@ Named defects, which permit one rerun after they are fixed (operator 2026-11-25:
 2. The JIT witness records nothing for ext4_mb_normalize_request in that mode; whether the observation armed is unrecorded.
 3. `--load-verified-tiers` loads r4 in the trusted tier although r3, of the same structure, passed the normal verifier in the item 19 replay (1566).
 Handed to USECASE, which owns the application runner.
+
+## Runner defect 3 is a verifier rejection, not a load-path defect (USECASE, 2026-11-25)
+
+`--load-verified-tiers` did request the verified tier for r4. The witness
+receipt keeps the attempt: `verified_error: -13` with the verifier's own log,
+
+    R12 is ptr_inode invalid negative access: off=-144
+
+followed by `trusted kernel tier: no resident native target; no entry binding`.
+The entry is `auto` in `package/image.tsv`, so the loader tried verified first
+and kept trusted only because the proof failed. The receipt's `flags: 3072`
+(0x800|0x400) is the fallback's trusted flag, and `loaded_programs` reads the
+kernel's answer, so `trusted 1 / verified 0` is a true measurement of what ran.
+
+The same `off=-144` rejection already appears for dated ext4 functions in
+`experiments/measure/rungs/03-filesystems/2026-11-21/stages/verification-001.csv`
+(ext4_clear_blocks, ext4_clu_mapped, ext4_delete_entry, ext4_dio_alignment),
+i.e. a known `ext4_inode_info` field-offset limit in the verifier, not a runner
+path. Defect 3 is therefore retired as named: r4 loads trusted because the
+verified proof is rejected, and the record says so. What still needs the rerun
+is defects 1 and 2, fixed in 9279668fdb.
