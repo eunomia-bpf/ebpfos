@@ -220,3 +220,45 @@ already closed in the newest rebased inputs; what has never run is the
 W1 step is therefore one producer run against `rebased-added`'s inputs, not a
 new patch, and the `lockref` helpers noted above are the remaining header
 addition to check after it.
+
+## `fs/dcache.c` now passes the frontend with zero errors (USECASE, 2026-11-25)
+
+The `lockref_is_dead` gap closed the last two errors. Three facts, each
+checked against the files rather than inferred:
+
+**1. The `rebased` and `rebased-added` inputs carry an unresolved merge.**
+`stage-110/inputs/0114-dcache.h` in both has three `<<<<<<< image` /
+`||||||| series-base` / `=======` / `>>>>>>> series-head` blocks (lines 123, 223,
+289). The same file in the `head` set has none and is the `series-head` side
+(`DCACHE_LOCK_WAITERS`, `struct lockdep_map lock_map`, two-argument
+`d_alloc_parallel`). Since the branch's `dcache.c` calls the two-argument form,
+`series-head` is the side that belongs in the overlay.
+
+**2. `rebased` also lacks content the branch needs.** `dget_alias_ilocked`
+appears in the `head` set's `0114-dcache.h` (1x) and `0032-dcache.c` (1x), and
+in neither file of the `rebased-added` set, though `dcache.c:1133` calls it.
+Both sets are projections of the same commit (`d92c3d7e9857`, 131 roots), so
+this is a defect in how the rebased set was produced, not a different source.
+
+**3. Neither set defines `lockref_is_dead` / `lockref_is_dead_or_zero`.** The
+branch puts them in `include/linux/lockref.h` with its own
+`__LOCKREF_DEAD_VAL == -128` (base `lockref.h` has no such constant, only
+`__lockref_is_dead`, which tests `< 0`). No `lockref.h` root exists in any of
+the three overlays, so the definitions have to ride in a header the overlay does
+replace. `dcache.h` is that header: it defines `struct dentry`, includes
+`lockref.h`, and is what `dcache.c` gets both through.
+
+With all three handled in the overlay copies only, the recorded frontend
+command for `fs/dcache.c` returns **rc 0, 0 errors** (`build/`,
+`-ivfsoverlay` at the patched copy):
+
+| overlay | errors |
+|---|---|
+| `rebased-added` as produced | 20 (3 conflict markers, `lockref_is_dead*`, `dget_alias_ilocked`, `s_roots_lock`, ...) |
+| `head` set, conflict-free | 2 (both `fop_flags_t`) |
+| `head` set + `fop_flags_t` typedef + `lockref_is_dead*` in `dcache.h` | **0, rc 0** |
+
+The overlay `name` entries must use the literal `/workspaces/repository/kernel/`
+prefix, not `/workspaces/store/trees/edit-loop-native/kernel/` (a symlink to the
+same directory): clang matches a VFS overlay root by path string, so the
+symlinked spelling silently overrides nothing.
