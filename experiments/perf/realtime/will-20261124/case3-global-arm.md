@@ -184,3 +184,33 @@ this image it is blocked by the view defect above: any publication that
 attaches to a task creates a view before the workload can be measured, and the
 first bound syscall of the pilot faults. That is recorded as a limit of this
 result, not as a working arm.
+
+## The scoped form on this image: blocked, with the reason named
+
+The coordinator's second question was whether the number can be had in the
+scoped form (`--loop-mode process`, the pilot's own node tree under the
+published rule; or `--loop-mode workloads`, one cgroup). Both publish in a
+shape that creates a per-task view:
+
+- `process` adds `--process-tree $$` (`run.py:64-68`), `image-link` takes
+  the task-rule path, and that path is `ebpfos_rule_bind_view` ->
+  `ebpfos_ptview_bind` (`kernel/kernel/ebpfos/rule_tasks.c:62`,
+  `kernel/kernel/ebpfos/kernel_rule.c:230`).
+- `workloads` adds `--cgroup`, `image-link` takes
+  `rt_cgroup_rule_create` (`runtime/link/image_link.c:1025`), and the crash
+  traces of r9/r10 carry the same `task_rule_resolve` frames.
+
+`ebpfos_ptview_bind` (`kernel/kernel/ebpfos/ptview.c:312`) drains lazy
+borrowers only when `next && !old`; a rebind frees page-table copies a lazy
+CPU may still be walking, and the next user-space page fault on that CPU oopses
+in `__rmqueue_pcplist` with `copy_table <- ebpfos_ptview_bind <-
+ebpfos_rule_bind_view <- task_rule_resolve` (`case3-rebind-diagnosis.md`).
+The fix is the kernel patch on branch `ptview-lazy-drain-20261125`, and a
+kernel patch takes effect only through a rebuild, which this delivery does not
+have.
+
+No binding path on this image publishes to a task or a cgroup without creating
+a view: `image-link`'s scope branches are global (`rt_entry_objects_link`),
+cgroup (`rt_cgroup_rule_create`) and task (`rt_task_rule_create`), and the
+last two both compose views. So the scoped number is blocked on the frozen
+image, and the global arm above is what it supports.
