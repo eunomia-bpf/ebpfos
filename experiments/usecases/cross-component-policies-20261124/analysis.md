@@ -818,3 +818,44 @@ wait-queue entry) or, for the setter, take it from arguments.
 Evidence: `raw/w2-package-20261125/package/` (files.json, image.tsv,
 frames-*.tsv, object-*.o), built by `w2-package.py` from
 `raw/cross-policy-W2receive-1626i`, `-W2setter-1626i`, `-W2cache-1626i`.
+
+## W3: the component version exists and lowers; the frozen configuration is the limit
+
+W3 (tenant kernel-memory placement) is now built as a component version the
+same way W2 is, and it lowers with no unemitted function:
+
+| Unit | Functions | Status |
+|---|---|---|
+| `mm/page_alloc.c` | `__alloc_frozen_pages_noprof`, `alloc_pages_bulk_noprof`, `alloc_frozen_pages_nolock_noprof` | lowered |
+| `mm/slub.c` | the `kmalloc`/`kmem_cache_alloc` family, `slab_alloc_node`, the sheaf path (16 functions) | lowered |
+| `mm/vmscan.c` | `shrink_node`, `balance_pgdat` | lowered |
+
+Run: `raw/cross-policy-W3b-1626x` (three units, `requested_not_emitted` empty
+for all three). The mechanism is the version-conditional one W2 uses: the
+published version stores the tenant's node at each allocation point
+(`node = 1`, `preferred_nid = 1`, `nid = 1`), the original version leaves the
+caller's value, and the tenant's cgroup scope decides which is loaded.
+
+**The limit is the frozen image, not the source.** The image was built with
+`# CONFIG_NUMA is not set`, and `CONFIG_MIGRATION`, `CONFIG_NODES_SHIFT`,
+`CONFIG_NUMA_BALANCING` and `CONFIG_COMPACTION` are absent:
+
+```
+# CONFIG_NUMA is not set
+```
+Under that configuration the `node`/`nid` a `slub` or page-allocator path
+takes is the single online node, so storing `1` instead of the caller's value
+changes nothing observable — the arm would measure a no-op for the placement
+itself. `shrink_node`/`alloc_migration_target` likewise exist only inside
+`CONFIG_MIGRATION`, so the reclaim-and-migrate half compiles but cannot
+observe a second node.
+
+Consequence, recorded in the todo's item 23 line: W3's sources and their
+lowering are complete and committed; a **timed W3 arm** needs either a
+two-node image (forbidden: images are frozen) or a W3 workload that observes
+placement through something other than node choice. That is a choice for the
+lane that runs the W3 arm; the source side is no longer the blocker.
+
+Evidence: `raw/cross-policy-W3b-1626x/source-results.json` and each unit's
+`result.json`; the config lines are in
+`/workspaces/store/trees/edit-loop-native/build/.config`.
