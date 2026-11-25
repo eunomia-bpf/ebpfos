@@ -54,10 +54,12 @@ reports its own return code, builds, OOM and HTTP/Redis continuity.
 
 The runtime plan relabelled from the normal-load census
 (`raw/upstream-normal-verifier-20261124/ext4-aot-tiered`: 99 verified
-requests, 743 trusted of 842) staged with its own `files.json`, loaded by
-`image-link --load-verified-tiers`, so the stock verifier decides each entry
-and the receipt records the actual `execution_tier`. Run
-`20261125-will-ext4-aot-tiered-01`, job 1718. The census labels requests
+requests, 743 trusted of 842) is its own package: the directory holds the
+relabelled `image.tsv` and the census's `files.json`, which names the
+runtime package's 1,688 object/frame/entry files. `image-link
+--load-verified-tiers` makes the stock verifier decide each entry, and the
+receipt records the actual `execution_tier`. Run
+`20261125-will-ext4-aot-tiered-01`, job 1720. The census labels requests
 only; the observed split comes from that receipt.
 
 No claim is made here before the guest output exists.
