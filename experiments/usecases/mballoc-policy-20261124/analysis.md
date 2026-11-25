@@ -7,12 +7,13 @@ keeps the original allocator? Mainline has only mount options (stripe=,
 delalloc) and global sysfs tunables (mb_stream_req, mb_group_prealloc, ...);
 no hook selects a window per file or per cgroup.
 
-Status, 2026-11-25 00:10 UTC: version r3 (`ext4_mb_normalize_request-r3.c`,
+Status, 2026-11-25 00:45 UTC: version r3 (`ext4_mb_normalize_request-r3.c`,
 producer 1564) passes the normal verifier in the native guest (1566) while
 the original function does not. Its item 19 site review (1571) is open with
 no failure. It has not been published or measured. The PostgreSQL guest arm
-is prepared but not run (section "Guest arm"), so no TPS or fragmentation
-number exists.
+is prepared but not run: the wrapper and the exact commands are in the section
+"PostgreSQL arm on the project-marked disk". Submission waits for free disk
+above the 25 GB floor, so no TPS or fragmentation number exists.
 
 ## What was built
 
@@ -216,11 +217,14 @@ Results land in raw/mballoc-policy-pg-20261125/{status.txt, <arm>.runner.log,
 <arm>-extents/{extents.csv,summary.json,e2freefrag.txt}} and pgbench TPS in
 raw/usecase-applications/20261125-mballoc-pg-<arm>/run/database.txt.
 
-Run state, 00:22 UTC: not submitted. /workspaces had 23,523 MiB free and
-falling (24.7 GB, under the 25 GB floor) from other lanes' jobs; quiet.lock
-was absent and memory available was 20-21 GiB. Both boots add their image
-copies and run output (estimated a few hundred MB), so the job waits for
-free space above the floor. No TPS or extent number exists yet.
+Run state at the 00:45 UTC start deadline: not submitted. From 00:16 to
+00:40 UTC, free space on /workspaces fell from 23,789 to 22,255 MiB (24.9 to
+23.3 GB), below the 25 GB floor, because other lanes' jobs were writing. It
+rose above the floor once, to 23,891 MiB at 00:25, and the run's image copies
+and output (a few hundred MB) would have taken it back under. quiet.lock was
+absent and 20-23 GiB of memory was available. The job (both arms, about two
+guest boots of at most 600 s each) can be submitted with the two commands
+above once free space allows. No TPS or extent number exists yet.
 
 ## Remaining
 
