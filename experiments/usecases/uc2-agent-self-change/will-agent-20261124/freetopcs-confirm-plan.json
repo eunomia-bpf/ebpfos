@@ -1,0 +1,30 @@
+{
+  "cohort": "free_to_pcs confirmation, to run after item 26 finishes",
+  "command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--run",
+    "20261125-will-agent-freetopcs-confirm",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next3-free_to_pcs-20261125/package",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-workload",
+    "libbpf",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-pairs",
+    "5",
+    "--switch-diagnostic",
+    "switch-run"
+  ],
+  "precondition": "quiet.lock absent AND no job of another lane running (item 26 chain finished)",
+  "rule": "kept only if this cohort median is on the same side as the first with comparable magnitude; otherwise withdrawn",
+  "state": "prepared, not submitted"
+}
