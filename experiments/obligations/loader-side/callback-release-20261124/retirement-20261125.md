@@ -180,3 +180,32 @@ Segment means in this boot exceed the no-replacement spread's lower half
 n = 10 each), i.e. the verified-first graph replaced the ext4 functions for
 the whole window without a measurable throughput or p99 change beyond the
 between-boot variation above. That is a within-boot statement only.
+
+## 4. Executed definitions per workload on this image, 2026-11-26
+
+The counting arm for reviewer item 6/7 on the same final AOT image, run without
+any rebuild: `experiments/perf/attribution/applications.py --sample
+--interval 0.1 --duration 30 --warmup 5` for nginx, Redis and PostgreSQL (10
+cycles each) and `experiments/perf/realtime/run.py --pilot-sample
+ros2-load-pilot` for the ROS 2 dataflow (one arm). Each round goes through QMP
+`info registers -a` after stopping every vCPU, so an idle vCPU is counted too.
+Raw: `raw/attribution/20261125-will-executed-<app>-01/cycle*/aot/{rips.txt,executed-counts.json}`
+and `raw/realtime/20261125-will-executed-ros2-02/pilot-aot/rips.txt`.
+
+| workload | rounds | samples | distinct definitions | in definitions | image text outside census | no text symbol |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| nginx | 10 cycles | 13,048 | 495 | 7,634 | 4,497 | 917 |
+| Redis | 10 cycles | 14,640 | 254 | 2,716 | 2,518 | 9,406 |
+| PostgreSQL | 10 cycles | 14,640 | 200 | 10,862 | 2,583 | 1,195 |
+| ROS 2 | 1 arm | 744 | 24 | 202 | 176 | 366 |
+
+The ROS 2 arm first ran as job 1732 without sampling: `collect_ros2` accepted
+`--pilot-sample` and never passed it to `execute`, so its `metrics.json` had
+`commands_completed: true` and no RIPs. Job 1733 reran that one arm after the
+flag was wired through. The Redis arm's 9,406 samples in no text symbol are
+the redis-server user-space loop, which is why its definition count is the
+lowest of the three server workloads per sample.
+
+Union with job 2303's 996 start addresses: 1,286 distinct entries, 1,165 of
+them among the image's 31,692 definitions, i.e. 3.68% of the 31,691 that run
+from boot. Lower bound: 30 s per workload.
