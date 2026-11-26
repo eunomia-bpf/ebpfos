@@ -11683,3 +11683,5 @@ USECASE 2026-11-26 14:13UTC: 在d388aac533原版make实际入口证据之后才�
 USECASE 2026-11-26 14:14UTC: lruvec-inline候选source6c2189f61d已推送；唯一既有producer1827/trial1795702467029835256已提交，dry-run0/free25GiB/AS12GiB，单mm/memcontrol.c函数，无镜像/Native/工具编译。候选普通验证/site/实际入口/任务时间未测，不从原版make1或5478混合上下文命中估计收益。
 
 USECASE 2026-11-26 14:15UTC: lruvec候选producer1827 rc0，1个text target，原field facts保留；原/候选可执行section字节分别584/2008（只作codegen诊断）。证据next6-lruvec/candidate-producer-1827；普通验证/site/候选执行均pending，不称安全/等价/收益。
+
+USECASE 2026-11-26 14:17UTC: lruvec候选唯一ordinary/item19重放1828/trial1795702599835776492已提交（两请求，config用id，6144MiB4CPU/loadjobs4/60s不变；free25GiB/AS12GiB）。只验证不执行，接着collect/review留拒绝或OPEN原因；候选入口脚本可独立prepare，只有ordinary verified才开一次候选untimed见证，不进trusted回退计时。
