@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "original binding1876 submitted;no new C/version/execution or timing",
+  "status": "original bind1876 complete0;ordinary/site1878 andhostentryprep1877 submitted;no new C or witness/timing guest",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -167,5 +167,23 @@
     "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126",
     "--image",
     "native"
-  ]
+  ],
+  "entry_preparation": {
+    "job": 1877,
+    "trial": "1795714952625853428",
+    "request": "/workspaces/store/queue/job-1877/trials/1795714952625853428/request.json",
+    "status": "submitted;no completed result yet",
+    "dry_run": "complete0;original-only unchanged path",
+    "available_gib_before_submit": 15,
+    "queue_note": "If queued,started same1877 ID after host-only source review and prior27.7MiB preparation peak;no guest/group/other job or repeat."
+  },
+  "original_site": {
+    "job": 1878,
+    "trial": "1795714953140589750",
+    "request": "/workspaces/store/queue/job-1878/trials/1795714953140589750/request.json",
+    "status": "submitted;no completed result yet",
+    "dry_run": "complete0;original-only unchanged path",
+    "available_gib_before_submit": 15,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126"
+  }
 }
