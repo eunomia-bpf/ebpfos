@@ -1,0 +1,8 @@
+{
+  "target": "avg_vruntime",
+  "profile": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-libbpf-profile-r3/kernel-profile.csv",
+  "samples": 1,
+  "total_samples": 1244,
+  "scope": "whole-guest during libbpf BUILD window; not build-task attribution, frequency proof or candidate execution",
+  "retained_original_normal_verdict": "verified"
+}

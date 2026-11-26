@@ -1,0 +1,57 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "stated_utc": "2026-11-26T06:05:43.351792+00:00",
+  "stated_before_any_run": true,
+  "target": "avg_vruntime",
+  "candidate": "avg-vruntime-nice0-divide",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "source": "kernel/sched/fair.c",
+  "recipe": "kernel/sched/.fair.o.cmd",
+  "reach": {
+    "target": "avg_vruntime",
+    "profile": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-libbpf-profile-r3/kernel-profile.csv",
+    "samples": 1,
+    "total_samples": 1244,
+    "scope": "whole-guest during libbpf BUILD window; not build-task attribution, frequency proof or candidate execution",
+    "retained_original_normal_verdict": "verified"
+  },
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-avg-vruntime-20261126/package",
+  "change": "After original negative-runtime adjustment, specialize signed division for weight==NICE_0_LOAD using the same div64_long with a constant denominator; every other line/path/update is unchanged",
+  "semantics": [
+    "Both branches divide the identical adjusted s64 runtime by an identical nonzero long value; no manual unsigned/arithmetic-shift rewrite",
+    "Original weight gathering, negative-runtime rounding adjustment, zero-weight/current handling and update_zero_vruntime remain unchanged",
+    "No new call,field,write,lock,allocation,boundary contract or safety check; this branch is arithmetic specialization",
+    "Existing rq serialization and invariant premises remain; no proof claimed for the entire scheduler"
+  ],
+  "keep_rule": {
+    "reference": "next5-sched-plan.json predeclared rule,unchanged",
+    "pairs": 5,
+    "all_five_faster": true,
+    "median_delta_threshold": "median(candidate-control) <= -0.005 * median(control)",
+    "integrity": "all ten arms build_rc0/elf_rc0/pg_amcheck_rc0/four byte phases0/service client+worker statuses0; each candidate publication/restoration errors0,pipeline_bugs0,refused0,linked entries==restored entries",
+    "reach": "Positive actual candidate program counter or JIT hit required before attributing label deltas; missing reach means not_measured,not a kept gain",
+    "otherwise": "withdraw or not_measured with named cause; no second cohort for noise/contention"
+  },
+  "scope": {
+    "control": "/sys/fs/cgroup/case4-build/case4-build",
+    "candidate": "/sys/fs/cgroup/case4-build/case4-build",
+    "rule_parent": "/sys/fs/cgroup/case4-build",
+    "services": "nginx/Redis/PostgreSQL sibling scopes",
+    "before_measurement": "actual generated scripts of both arms"
+  },
+  "workload": "unchanged libbpf tools/lib/bpf build plus nginx/Redis/PostgreSQL;2GiB4vCPU;five alternating pairs",
+  "sequence": [
+    "One single-component existing source producer; record actual executable byte difference; identical code is not a new version",
+    "One original/candidate normal verify-only log15 replay and standalone site report; no publication of refused/unavailable code",
+    "If normally admitted,read actual same-path scripts,then one five-pair cohort only;retain every arm and exact-ID reach"
+  ],
+  "one_run": "No second cohort for noise or contention; no quiet requirement,no micro,no image/kernel/Native rebuild,no paper edit",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

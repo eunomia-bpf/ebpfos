@@ -1,0 +1,14 @@
+--- frozen/avg_vruntime
++++ candidate/avg_vruntime
+@@ -33,7 +33,11 @@
+ 		if (runtime < 0)
+ 			runtime -= (weight - 1);
+ 
++		if (weight == NICE_0_LOAD)
++			delta = div64_long(runtime, NICE_0_LOAD);
++		else
+ 		delta = div64_long(runtime, weight);
++
+ 	} else if (curr) {
+ 		/*
+ 		 * When there is but one element, it is the average.

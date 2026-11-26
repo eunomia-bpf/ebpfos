@@ -1,0 +1,24 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "avg_vruntime-original",
+      "baseline": "avg_vruntime-original",
+      "family": "avg-vruntime-nice0-divide",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "avg_vruntime"
+      ]
+    },
+    {
+      "id": "avg_vruntime-nice0-divide",
+      "baseline": "avg_vruntime-original",
+      "family": "avg-vruntime-nice0-divide",
+      "files": "{tree}/raw/agent-next5-avg-vruntime-20261126/package/files.json",
+      "functions": [
+        "avg_vruntime"
+      ]
+    }
+  ],
+  "log_level": 15
+}
