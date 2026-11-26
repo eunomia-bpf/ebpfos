@@ -1,0 +1,3 @@
+id,normal_status,load_error,control_status,control_load_error,log_truncated,site_status,site_failures,site_pending,published
+map_id_range_up-original,verified,0,verified,0,False,accepted,0,0,False
+map_id_range_up-single-id,verified,0,verified,0,False,open,0,32,False

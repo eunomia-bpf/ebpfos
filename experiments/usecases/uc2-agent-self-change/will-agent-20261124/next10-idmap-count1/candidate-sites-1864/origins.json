@@ -1,0 +1,26 @@
+[
+  {
+    "id": "map_id_range_up-original",
+    "baseline": "map_id_range_up-original",
+    "family": "build-idmap-single-id",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "map_id_range_up",
+    "function": "map_id_range_up",
+    "source_object": "object-0_27386.o",
+    "source_entry": 18368
+  },
+  {
+    "id": "map_id_range_up-single-id",
+    "baseline": "map_id_range_up-original",
+    "family": "build-idmap-single-id",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "map_id_range_up",
+    "function": "map_id_range_up",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]
