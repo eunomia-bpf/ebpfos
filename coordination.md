@@ -1,3 +1,5 @@
+VERIFY W1具名输入修正对照已启动（RQ2）：1803/trial1795693212070462644，sys_call_table1484成员同一原Source/Native ABI路线，原659826B fact恢复后四个命名输入均确认存在、真实dry0，mem ref12GiB/进程AS12GiB，提交available18GiB；固定四并行root producer，无C前端/镜像构建。1802所有失败证据已在ab20ea53a5提交，1803结果未到，不声称类型闭合。
+
 VERIFY W1 identity输入缺陷（RQ2）：1802 queue0但1484成员全make2/产品0，原native-unused-formals.json已被闭合保留成.json.xz，提交前未查到；不是类型结论。native-identity-1802完整归档全部旧日志/结果，既有restore_retained恢复原659826B事实数据，不C编译/不改code/settings；同一对照仅修此具名输入缺陷后运行。
 
 VERIFY W1类型/ABI宿主定位（RQ2）：逐实际IR见6类ABI为声明zeroext/定义无该属性；nop_mnt_idmap为.ksyms opaque/具体view，init_user_ns命名/initializer view；WARN_trap LLVM同void(ptr,...)但Source metadata差异，未仅凭同签名判匹配已解决；d_scan_positives在两实际unit外部定义。原始证据在type-diagnosis。下一步既有Native ABI identity control选真实sys_call_table1484成员，1484原source.bc全在本机、真实dry0；不依赖待恢复532目录、不改冻结Cpp比较/不C编译，plan已记录。

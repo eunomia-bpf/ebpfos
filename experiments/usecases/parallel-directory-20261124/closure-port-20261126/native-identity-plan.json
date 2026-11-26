@@ -94,5 +94,9 @@
       "present": true
     }
   },
-  "corrected_run": "planned; exact retained fact restored after original failure records archived"
+  "corrected_run": "submitted after exact fact restoration and successful dry-run",
+  "corrected_submission": {
+    "job": "1803",
+    "receipt": "/workspaces/store/queue/job-1803/trials/1795693212070462644/receipt.json"
+  }
 }

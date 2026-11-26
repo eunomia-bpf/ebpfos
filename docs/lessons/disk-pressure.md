@@ -854,3 +854,14 @@ before choosing intermediates. The corrected reports retain before/after bytes,
 volume space and the original mistaken selection; concurrent writers explain
 why volume-space changes differ from per-file changes. See
 [retention results](../../experiments/final-real-applications/retention-20261123/analysis.md).
+
+The November26 W1 unchanged-code control reused an earlier command naming
+native-unused-formals.json after that record had been retained as .json.xz.
+All1484 member preparations stopped at the missing make prerequisite,while
+the collecting job still returned0. A CLI dry-run did not read this input.
+The original failed diagnostics were archived before the existing
+restore_retained helper decoded the exact659826B record at its named path;
+no Native or Source recompilation was needed to restore it. When reusing a
+recorded command,read the actual prerequisite representations as well as
+the source inputs. The [control record](../../experiments/usecases/parallel-directory-20261124/closure-port-20261126/native-identity-1802/summary.json)
+keeps this input failure separate from the later type/composition verdict.
