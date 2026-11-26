@@ -106,6 +106,16 @@
   "before_execution": "New ordinary/item19 report; refusal retained/no trusted fallback; if admitted, own new-version hardware build witness, then at most one5pair cohort under unchanged keep rule. No replay of prior version or prediction from profile shares.",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
   "parallel_limit": "Current_time cohort1860 runs unchanged; no modification to its package, source, runner or settings. New ID-map targets libbpf; Linux results are not inferred.",
-  "status": "reach evidence recorded and new C proposed; compile/site/execution/timing pending",
-  "first_kept_gain_seconds": null
+  "status": "new candidate compiled;normal/site/own execution/timing pending",
+  "first_kept_gain_seconds": null,
+  "producer": {
+    "job": 1863,
+    "trial": "1795711213909140358",
+    "request": "/workspaces/store/queue/job-1863/trials/1795711213909140358/request.json",
+    "source_commit": "977c976be6",
+    "available_gib_before_submit": 25,
+    "dry_run": "complete0;existing one-component producer,no image/Native build or guest",
+    "status": "complete0;new BPF differs from prior1762 and C-original",
+    "result": "next10-idmap-count1/candidate-producer-1863/result.json"
+  }
 }

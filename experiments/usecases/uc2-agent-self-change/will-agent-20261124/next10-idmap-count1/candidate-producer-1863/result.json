@@ -1,0 +1,47 @@
+{
+  "job": 1863,
+  "trial": "1795711213909140358",
+  "returncode": 0,
+  "source_commit": "977c976be6",
+  "target": "map_id_range_up",
+  "entries": 1,
+  "text_target": true,
+  "C_original_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/map_id_range_up",
+      "bytes": 328
+    }
+  ],
+  "prior1762_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/map_id_range_up",
+      "bytes": 632
+    }
+  ],
+  "candidate_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/map_id_range_up",
+      "bytes": 648
+    }
+  ],
+  "candidate_equals_C_original": false,
+  "candidate_equals_prior1762": false,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126/package",
+  "normal_verdict": "pending",
+  "site_verdict": "pending",
+  "published": false,
+  "first_kept_gain_seconds": null,
+  "limits": "C-compiled BPF code differs from prior measured candidate632->648B and C-original328B; this is not a task gain or JIT-size claim. Original target selection uses1786 actual build entry, not new-version execution/count==1 branch proof. No image/Native build."
+}
