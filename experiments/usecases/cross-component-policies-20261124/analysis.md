@@ -2115,3 +2115,27 @@ source-results/W3-1917. Peak process-tree RSS was
 1584918528 bytes. This is the actual existing producer output,not a
 normal/site,binding,layout or guest result. No claim of all-page default
 routing,per-tenant final ownership,placement change or task-time gain follows.
+
+## W2 source correction: explicit cgroup-flush initiator (2026-11-26)
+
+Question: what initializes the request marker on an explicit cgroup flush
+work item? The current patch used lease.deadline_ns/request_id inside
+cgroup_writeback_by_id,while the pinned function and projected declarations
+contain no lease local. This is a source inspection finding;no pre-repair
+compiler or guest failure is asserted. The older undefined lease record in
+writeback_inodes_wb concerns another historical hunk.
+
+The successful-allocation path now copies the initiating task's explicit
+request deadline/id with the existing wb_work_set_request helper,as the
+other proactive writeback entry paths do. Zero task marker leaves the work
+undeclared. This attributes urgency of the explicit flush work,not original
+ownership of every dirty folio in the selected cgroup. Allocation failure,
+memcg/bdi references,queue flags,completion and returns remain unchanged.
+Existing split-copy and worker task-marker save/restore paths are preserved.
+
+Setup: frozen kernel/config,existing producer,only fs/fs-writeback.c and
+the existing12 requested roots. Dry0 and concrete cases are retained in
+w2-writeback-initiator-source-plan.json;actual emitted/omitted roots will be
+recorded after the committed source is compiled. No image or guest.
+Task/work storage and population,lifetime,per-folio attribution,application
+request boundaries,full holders and normal/site/binding remain unresolved.

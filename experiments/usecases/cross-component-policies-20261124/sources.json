@@ -83,7 +83,8 @@
         "wb_writeback"
       ]
     },
-    "task_side_contract": "Current request-deadline-block.patch reads/writes two inline task_struct fields in the frozen-layout holes; it does not call a task-owned pointer/payload adapter. This source placement preserves retained offsets in the recorded frozen configuration, but existing-task initialization/population, fork/lifetime/ownership, complete holder closure and normal/site admission are separate unresolved inputs. Other dynamic carriers also need storage/lifetime support; no wait-entry fields remain. The optional stopped snapshot adapter is not installed or required by a current layout verdict."
+    "task_side_contract": "Current request-deadline-block.patch reads/writes two inline task_struct fields in the frozen-layout holes; it does not call a task-owned pointer/payload adapter. This source placement preserves retained offsets in the recorded frozen configuration, but existing-task initialization/population, fork/lifetime/ownership, complete holder closure and normal/site admission are separate unresolved inputs. Other dynamic carriers also need storage/lifetime support; no wait-entry fields remain. The optional stopped snapshot adapter is not installed or required by a current layout verdict.",
+    "writeback_initiator_note": "cgroup_writeback_by_id now reads the initiating current task explicit request marker instead of an undeclared lease local. It marks this explicit flush work,not ownership of every dirty folio in the cgroup. Work queue and split/worker save/restore remain source proposals;object storage/holders/request lifetime are not installed."
   },
   "W3": {
     "patch": "tenant-placement.patch",

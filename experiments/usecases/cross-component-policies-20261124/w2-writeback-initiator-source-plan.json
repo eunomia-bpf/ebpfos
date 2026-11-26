@@ -1,0 +1,94 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T20:49:05.878071+00:00",
+  "named_source_defect": "Current fs/fs-writeback.c hunk for cgroup_writeback_by_id uses lease.deadline_ns/request_id with no lease variable in the pinned function or current patch. This is a source reading finding;no pre-repair compiler/guest failure is claimed.",
+  "change": "After successful kzalloc of the explicit flush work,copy current task declared deadline/id via the existing wb_work_set_request helper,matching the other initiating flush entry paths. Keep allocation failure,queue flags,memcg/bdi references,completion and return paths unchanged.",
+  "cases": [
+    {
+      "initiator": "declared A",
+      "result": "explicit flush work carries A urgency;not every dirty folio identity"
+    },
+    {
+      "initiator": "undeclared zero",
+      "result": "work remains undeclared"
+    },
+    {
+      "allocation": "fails",
+      "result": "original ENOMEM,queue never called"
+    },
+    {
+      "worker": "later executes queued work",
+      "result": "existing work marker borrowing/save/restore path unchanged"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2",
+    "--unit",
+    "fs/fs-writeback.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-writeback-initiator-source-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch"
+      ],
+      "files": [
+        "include/linux/blk_types.h",
+        "include/linux/blk-mq.h",
+        "include/linux/sched.h",
+        "include/linux/skbuff.h",
+        "block/bio.c",
+        "block/blk-mq.c",
+        "block/blk-merge.c",
+        "block/blk-flush.c",
+        "block/blk-mq-sched.c",
+        "kernel/fork.c",
+        "block/blk-core.c",
+        "net/core/skbuff.c",
+        "net/ipv4/tcp.c",
+        "fs/fs-writeback.c"
+      ],
+      "units": {
+        "fs/fs-writeback.c": [
+          "cgroup_writeback_by_id",
+          "bdi_split_work_to_wbs",
+          "writeback_inodes_wb",
+          "wb_check_background_flush",
+          "wb_check_old_data_flush",
+          "wb_check_start_all",
+          "__writeback_inodes_sb_nr",
+          "sync_inodes_sb",
+          "wb_do_writeback",
+          "wb_workfn",
+          "finish_writeback_work",
+          "wb_writeback"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {},
+      "project_only": false
+    }
+  },
+  "status": "source ready;compile after commit",
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Source correction only,no prior guest rerun or new runtime hook/check. Full work/task storage/population/lifetime/holder closure,per-folio ownership,request boundaries,normal/site/binding and execution remain unresolved. No W2 performance or historical TCP WARN fix claim."
+}

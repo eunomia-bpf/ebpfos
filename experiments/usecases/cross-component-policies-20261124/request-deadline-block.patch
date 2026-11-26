@@ -486,11 +486,12 @@ diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
  		work->nr_pages = nr_pages;
  		work->auto_free = 0;
  		work->done = &fallback_work_done;
-@@ -1196,6 +1210,7 @@
+@@ -1196,6 +1210,8 @@
  	/* issue the writeback work */
  	work = kzalloc_obj(*work, GFP_NOWAIT);
  	if (work) {
-+		wb_work_set_request(work, lease.deadline_ns, lease.request_id);
++		wb_work_set_request(work, current->task_lease_deadline_ns,
++				    current->task_lease_request_id);
  		work->nr_pages = dirty;
  		work->sync_mode = WB_SYNC_NONE;
  		work->range_cyclic = 1;

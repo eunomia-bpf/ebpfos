@@ -506,3 +506,5 @@ USECASE11-26 W3内联闭包源码926deebec8经1916/trial1795725508934535256 prod
 USECASE11-26 W3默认页路由源码：gfp.h默认/node/bulk包装在底层helper之前把未指定node转成具体CPU node，故底层保留显式目标会漏掉这些默认入口。现只在无node参数的get_free_pages_noprof先读声明，未声明走原alloc_pages，声明走既有alloc_pages_node，flags/order/返回协议不变；get_zeroed_page原公共调用保留。w3-default-page-source-plan.json dry0/patch0，提交后仅编译page_alloc五root；其他默认/pagecache/页表入口仍未完成。同时纠正实验旧记录“NUMA关则从不读helper/节点1无影响/迁移关则无reclaim”：当前部分slab路由仍读声明，get_node直接索引，node authority未证明；shrink_node仍存在。无新guest/镜像/设置/准入/放置结论。
 
 USECASE11-26 W3默认页路由1d8cc75d93经1917/trial1795725895048717350 producer完成0：get_free_pages/get_zeroed_page及三个底层根均compiled，无缺root；零页包装C逐字未变，五对象无新增策略/helper UND。AS12GiB/available17GiB/RSS1584918528B，完整metadata/符号/资源及逐函数CSV在source-results/W3-1917。仅这两个默认API源码路由修正；其他默认/pagecache/页表入口及owner/nodeauthority/人口/holder/准入未闭合，无guest/镜像/放置或计时结论。
+
+USECASE11-26 W2显式cgroup flush源码：当前cgroup_writeback_by_id补丁引用未声明lease局部量，现用成功分配work时发起task已有显式deadline/id，经现有helper写入；仅flush work紧急度，不冒充全部dirty folio原归属。队列/ref/completion/failure及worker借用恢复不变；w2-writeback-initiator-source-plan.json dry0，提交后只编译现有fs-writeback单TU/12请求root，无此前compiler/guest失败或重跑声称，无新guest/镜像/准入结论。
