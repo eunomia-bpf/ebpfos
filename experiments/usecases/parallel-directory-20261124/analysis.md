@@ -586,3 +586,12 @@ two exact value expressions are retained from kernel/fs/namei.c;no placeholder
 argument or callback cast is introduced. The preceding input projection stays
 raw preparation evidence. A separate final input variant includes this API
 port before the first focused frontend. All image CC/LD/AR remain0/0/0.
+
+1797 completes the final reviewed input projection rc0:24 complete-definition
+rows and5 explicit declaration/constructor/frozen-callback fragments across
+five files. All old archive inputs remain in the persistent tree's raw data;
+other providers are retained. The existing lower-stage dry-run selects
+fs/dcache.c101,fs/namei.c153 andfs/super.c68 original roots(322 total),three
+parallel TUs. The focused-source plan precedes submission. No compiler or
+guest has run for this variant yet. Full26-unit confirmation,composition,
+normal verification and publication are separate and unclaimed.

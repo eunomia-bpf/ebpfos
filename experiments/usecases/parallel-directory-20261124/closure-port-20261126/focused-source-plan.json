@@ -1,0 +1,39 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "preparation_job": 1797,
+  "preparation_status": "projected",
+  "definition_rows": 24,
+  "fragment_rows": 5,
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/update_stream.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--plan",
+    "experiments/usecases/parallel-directory-20261124/producer-plan.csv",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/focused",
+    "--lower-stage",
+    "110",
+    "--jobs",
+    "3"
+  ],
+  "dry_run_returncode": 0,
+  "translation_units": {
+    "fs/super.c": 68,
+    "fs/namei.c": 153,
+    "fs/dcache.c": 101
+  },
+  "selected_original_roots": 322,
+  "scope": "focused source lowering only;not full26-unit confirmation,composition,normal verification or publication",
+  "new_component_frontends": "at most3 selected TUs in this source variant through the existing producer",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "runtime": "layout/invariant/provider/migration obligations remain open;no guest requested",
+  "result": "not yet submitted"
+}

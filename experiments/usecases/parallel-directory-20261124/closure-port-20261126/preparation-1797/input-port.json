@@ -1,0 +1,10 @@
+{
+  "files": {
+    "fs/dcache.c": "0000-dcache.c",
+    "fs/namei.c": "0001-namei.c",
+    "fs/super.c": "0002-super.c",
+    "include/linux/dcache.h": "0003-dcache.h",
+    "include/linux/fs/super_types.h": "0004-super_types.h"
+  },
+  "patch": "closure.patch"
+}

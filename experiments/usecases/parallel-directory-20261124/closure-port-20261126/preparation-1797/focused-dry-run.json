@@ -1,0 +1,15 @@
+{
+  "stage": 110,
+  "commit": "d92c3d7e9857cdb53fd59d527bd345d50e77335b",
+  "source_projection": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/focused/stage-110/projection.json",
+  "translation_units": {
+    "fs/super.c": 68,
+    "fs/namei.c": 153,
+    "fs/dcache.c": 101
+  },
+  "source_functions": 322,
+  "jobs": 3,
+  "image_build": false,
+  "guest": false,
+  "prefix_complete": false
+}
