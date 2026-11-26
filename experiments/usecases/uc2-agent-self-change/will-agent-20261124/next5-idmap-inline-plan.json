@@ -1,0 +1,60 @@
+{
+  "candidate": "idmap-inline-search",
+  "target": "map_id_range_up",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "kernel_source": "kernel/user_namespace.c",
+  "recipe": "kernel/.user_namespace.o.cmd",
+  "definition": "map_id_range_up.c",
+  "prior_definition_commit": "e34a1feea6c343f9e1e748c70b3a1accfe4a2d4c",
+  "prior_attempt": "1751/1752 one-extent version never measured: missing Native cmp_map_id callback, no verifier instructions processed",
+  "reach": [
+    {
+      "job": 1448,
+      "profile": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448/kernel-profile.csv",
+      "samples": 0,
+      "scope": "all guest vCPUs during BUILD window, not PID-specific"
+    },
+    {
+      "job": 1449,
+      "profile": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449/kernel-profile.csv",
+      "samples": 1,
+      "scope": "all guest vCPUs during BUILD window, not PID-specific"
+    },
+    {
+      "item": 6,
+      "application": "nginx",
+      "arms": 10,
+      "samples": 3,
+      "scope": "AOT definition samples; not an effect estimate"
+    },
+    {
+      "item": 6,
+      "application": "redis",
+      "arms": 10,
+      "samples": 0,
+      "scope": "AOT definition samples; not an effect estimate"
+    },
+    {
+      "item": 6,
+      "application": "database",
+      "arms": 10,
+      "samples": 1,
+      "scope": "AOT definition samples; not an effect estimate"
+    }
+  ],
+  "reach_boundary": "The function is actually sampled during the libbpf build window. Historical samples have no task attribution and do not size expected benefit; own scoped execution counter is still needed.",
+  "change": "Keep the existing one-extent direct path and base-extent search. For the large reverse-array branch, inline the existing __inline_bsearch and cmp_map_id comparisons into this C version rather than taking an unresolved Native callback address.",
+  "semantics": "Same unsigned id2/last arithmetic (including wrap and count0), same sorted reverse-array pivot and num update, same match and left/right choice. smp_rmb stays after nr_extents. No array truncation, retry cap, added field/check/lock/allocation or external contract.",
+  "risks": "Native published-map immutability and sorted reverse array remain required; manual expansion may increase code size or verifier work. Different emitted code alone is not correctness or runtime execution.",
+  "keep_rule": {
+    "pairs": 5,
+    "one_cohort_only": true,
+    "task_time": "candidate faster in all5 pairs and median(candidate-control)<=-0.005*median(control)",
+    "correctness": "all task/ELF/client+worker/pg_amcheck/four byte phases0; publication and restoration without errors; positive actual candidate execution before attributing task delta",
+    "otherwise": "withdraw or not_measured with named cause; no repeat for contention",
+    "first_kept_gain": "elapsed time to the keep decision, distinct from task delta; remain null if no keep"
+  },
+  "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
+  "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
+  "status": "reach and rule recorded before new source/producer"
+}
