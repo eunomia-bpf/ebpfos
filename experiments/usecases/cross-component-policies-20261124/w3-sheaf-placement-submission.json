@@ -1,0 +1,11 @@
+{
+  "job": 1899,
+  "trial": "1795720561003778106",
+  "request": "/workspaces/store/queue/job-1899/trials/1795720561003778106/request.json",
+  "source_commit": "c24d0c47b2",
+  "available_gib": 23,
+  "dry_run_returncode": 0,
+  "guest": false,
+  "image_build": false,
+  "publication": false
+}

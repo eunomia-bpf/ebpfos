@@ -248,7 +248,8 @@
     "patches": [
       "tenant-reclaim-migration.patch"
     ],
-    "bulk_placement_result": "source-results/W3-1898/result.json"
+    "bulk_placement_result": "source-results/W3-1898/result.json",
+    "sheaf_placement_result": "source-results/W3-1899/result.json"
   },
   "W2setter": {
     "patches": [

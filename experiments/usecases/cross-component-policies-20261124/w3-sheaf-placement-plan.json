@@ -53,7 +53,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W3-sheaf-placement-source-20261126"
   ],
-  "status": "source ready;dry-run0 and patch applies;existing producer follows source commit",
+  "status": "producer complete0;15 emitted roots compiled;static refill_objects requested but not independently emitted",
   "image_build": false,
   "guest": false,
   "publication": false,
@@ -107,5 +107,18 @@
     },
     "project_only": false
   },
-  "patch_application": "git -C kernel apply --check:0"
+  "patch_application": "git -C kernel apply --check:0",
+  "source_commit": "c24d0c47b2",
+  "job": {
+    "job": 1899,
+    "trial": "1795720561003778106",
+    "request": "/workspaces/store/queue/job-1899/trials/1795720561003778106/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "queue_note": "Same queued job started by ID after confirming host-only lower_only and committed source;AS12GiB,23GiB available,prior same-TU1898 peak4236525568B. No group/other-job change or guest.",
+  "result": "source-results/W3-1899/result.json",
+  "sampled_tree_rss_peak_bytes": 5578747904,
+  "requested_not_emitted": [
+    "refill_objects"
+  ]
 }

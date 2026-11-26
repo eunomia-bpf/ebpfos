@@ -1834,3 +1834,56 @@ unimplemented. The earlier literal-node family and all raw results remain
 historical evidence, not a second installed policy. Conclusion: one concrete
 bulk source bypass is corrected and lowers with the existing producer; W3 is
 still source-only and incomplete as an installed end-to-end placement policy.
+
+
+## W3 source correction: shared-pool prefill and direct refill (2026-11-26)
+
+Question: does the declared-node source reach regular sheaf prefill/refill,
+which can bypass the bulk entry corrected in06cc4eb047? Regular prefill
+selected an existing PCS spare or barn sheaf without a node declaration.
+Its refill_sheaf then called refill_objects directly, whose first partial
+lookup and new_slab input were always numa_mem_id. The existing bulk-only
+correction did not redirect either path.
+
+Sourcec24d0c47b2 extends the same tenant-reclaim-migration.patch. A declared
+regular prefill follows the original fresh alloc_empty_sheaf path, while the
+undeclared shared-pool path and original zero/oversize behavior remain.
+The common refill_objects selects the declared node for its first partial
+lookup and new-slab input; absent a declaration,it retains numa_mem_id.
+The original spinning-flags rejection precedes the new lookup. Existing
+min/max accounting, partial fills, remote fallback, GFP and cleanup remain.
+No new allocator, field, validation check, __GFP_THISNODE restriction,
+node eligibility filter or kernel/image change is introduced.
+
+Setup: frozen kernel c6426300d83284b1a41d6fc039ca20944912e017 and existing
+W3b producer,only mm/slub.c,AS12GiB,23GiB available. Dry-run and patch apply
+were0 before submission.1899/trial1795720561003778106 ran the committed
+source through the existing prepare.py/source_proposal lower_only route.
+[Full retained evidence](source-results/W3-1899/result.json) includes the
+frontend and lower logs,normalized patch,flat projected inputs,all emitted
+function results,request/receipt,memory record and a16-row result CSV.
+No executable object is duplicated into the report directory.
+
+| Observation | Result |
+|---|---|
+| Queue/producer return code | 0 |
+| Configured mm/slub.c frontend | successful |
+| Emitted requested caller roots | 15 compiled |
+| Requested static refill_objects | not independently emitted; retained as a missing root,not16/16 success |
+| kmem_cache_prefill_sheaf / kmem_cache_refill_sheaf | compiled |
+| Bulk roots from the preceding correction | compiled in the same result |
+| Normal/site admission,guest,publication,layout,NUMA measurement | not run |
+
+Limits: a declaration still needs a valid,eligible,populated cache node and
+complete memcg storage/authority/lifetime. The new selection supplies no proof
+of these premises and adds no validation for them. Existing remote fallback
+is retained,so this is preference rather than strict residence. Already-held
+sheaves and previously allocated objects are not moved or relabeled;returns
+can still populate shared pools. Independent lookups can observe concurrent
+declaration changes;there is no atomic policy update. Frozen CONFIG_NUMA is
+off,so configured lowering cannot demonstrate cross-node behavior. Missing
+standalone refill_objects output is not an independent verifier or execution
+verdict. Reclaim preference and asynchronous owner attribution remain open.
+Conclusion: the two additional source bypasses are corrected and15 caller
+roots compile;this does not complete installed W3 placement or establish a
+performance result.
