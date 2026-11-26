@@ -1,0 +1,20 @@
+{
+  "research_questions": ["RQ7", "RQ5"],
+  "job": 1903,
+  "trial": "/workspaces/store/queue/job-1903/trials/1795721517096619265",
+  "request": "cohort-request.json",
+  "code_and_entry_results_commit": "099b8e9853",
+  "dry_run_returncode": 0,
+  "exact_request_verified": true,
+  "available_gib_before_submission": 15,
+  "memory_reference_gib": 6,
+  "per_process_address_space_limit_bytes": 12884901888,
+  "started_by_own_queue_id": true,
+  "pairs": 5,
+  "arms": 10,
+  "debugger": false,
+  "tier": "existing auto-to-trusted fallback;ordinary/site rejected;unverified service measurement",
+  "keep_rule": "plan.json keep_rule unchanged;one cohort,no repeat for noise",
+  "result": "pending;no kept gain or verified-safe gain claimed",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}

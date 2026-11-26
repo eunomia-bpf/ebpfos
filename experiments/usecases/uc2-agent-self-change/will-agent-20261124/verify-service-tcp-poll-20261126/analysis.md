@@ -159,3 +159,12 @@ and site refusals remain recorded. The existing committed runner again
 dry-runs0 with10 alternating arms/5 pairs,no debugger and unchanged
 nginx/build placements. After retaining this result,the single predeclared
 cohort proceeds under its original keep rule,with no noise rerun.
+
+Evidence publication099b8e9853 precedes cohort1903/trial1795721517096619265.
+Actual dry-run0 again gives10 alternating arms/5 pairs. With15GiB available,
+the one6GiB-reference/12GiB-address-limit job is submitted,its actual queued
+request verified,and its own queue ID started. cohort-request.json and
+cohort-submission.json preserve the command and scope. The existing runner
+keeps2GiB/4vCPU,nginx scope and sibling libbpf build,without a debugger.
+No cohort result or kept gain exists yet. Collector1904 continues unattended
+from the committed28-guest real-fix snapshot and is no lane wait point.

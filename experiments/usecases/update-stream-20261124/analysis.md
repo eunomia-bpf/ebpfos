@@ -1224,3 +1224,34 @@ collector1890 and snapshot1901 requests,receipts and resources are retained.
 No guest replay,producer,frontend or image compilation:CC/LD/AR0/0/0.
 The next event collector continues unattended from this committed table;
 the service candidate remains primary and collectors are no lane wait point.
+
+After result publication099b8e9853,successor1904/trial1795721530849958038
+is submitted after actual dry-run0 and exact queued-request verification.
+It observes the next completion beyond the committed28-arm snapshot,
+unattended with1GiB reference/address limit. Service cohort1903 is running;
+neither collector nor either real-fix batch is a lane wait point.
+
+## Thirtieth completed guest snapshot (RQ2)
+
+Collector1904 immediately observes two more already-completed directories,
+returns0,and records30 completed guests/27 receipts in next-arm-after-28:
+12 complete transactions,2 partial,13 without runnable binding,and the
+same3 OOM completions with unknown final admission and service/integrity
+failures. The79-commit/103-function population and18 production failures
+stay unchanged. Full new raw directories and1904 resources are retained.
+
+159fdc3e01dc publishes/restores both enable_trigger_private_data_free and
+event_enable_trigger_free,ordinary verified programs16/19,without trusted
+fallback. Publish732.792248ms,detach0.288146ms. Three workers,four named
+integrity phases,build/ELF and pg_amcheck all return0;pgbench349 transactions,
+zero failures. Both program FDs remain held after withdrawal,JIT153B and
+memlock8192B separate. This proves this finite transaction,not code entry,
+full composition or physical retirement.
+
+314bd592085c has no runnable publication:__check_buffer_access,
+check_buffer_access and check_tp_buffer_access each fail normal and trusted
+loads-2 for missing .str.305.9072,.str.329.9070 and .str.51.11391 respectively.
+No publish/detach interval exists. Three workers,build/ELF,initial and
+after-withdraw integrity and pg_amcheck return0. No guest replay,producer,
+frontend or image compilation is involved:CC/LD/AR0/0/0. Next collection
+continues unattended from the committed30-guest table while1903 measures.

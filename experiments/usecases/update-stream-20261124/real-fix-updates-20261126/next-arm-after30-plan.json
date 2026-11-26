@@ -1,0 +1,18 @@
+{
+  "research_questions": ["RQ2"],
+  "command": [
+    "python3",
+    "experiments/usecases/update-stream-20261124/report.py",
+    "--tree", "/workspaces/store/trees/edit-loop-native",
+    "--real-fix-plan", "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/live-plan.json",
+    "--next-since", "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-28/commits.csv",
+    "--out", "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-30"
+  ],
+  "source_completed_rows": 30,
+  "source_receipts": 27,
+  "memory_reference_gib": 1,
+  "per_process_address_space_limit_bytes": 1073741824,
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0},
+  "guest": false,
+  "scope": "Unattended next completion after30 arms;not a lane wait point,no new guest or discovery"
+}

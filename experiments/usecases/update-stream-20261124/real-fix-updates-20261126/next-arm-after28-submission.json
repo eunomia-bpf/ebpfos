@@ -1,0 +1,14 @@
+{
+  "job": 1904,
+  "trial": "/workspaces/store/queue/job-1904/trials/1795721530849958038",
+  "request": "next-arm-after28-request.json",
+  "source_commit": "099b8e9853",
+  "source_completed_rows": 28,
+  "source_receipts": 25,
+  "dry_run_returncode": 0,
+  "exact_request_verified": true,
+  "result": "next-arm-after-28/summary.json;returncode0,30completed,27receipts",
+  "unattended": true,
+  "lane_wait_point": false,
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}
