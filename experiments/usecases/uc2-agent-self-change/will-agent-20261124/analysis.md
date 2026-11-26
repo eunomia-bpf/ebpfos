@@ -1196,3 +1196,13 @@ candidate arms observe page_cache_asyn run_cnt0, while scope_query reaches
 22723/22223. B began05:47:59 and has no completed arm at this observation.
 These are partial counter observations, not finished task-effect results.
 No extra repeat, setting change or source build is requested for A/B.
+
+The first pair of permitted sync rerun1743 is incomplete in both arms.
+Both build/ELF/controller observations are0 before600 seconds of console
+silence and runner rc1; neither guest exported its final archive. The
+serial prefixes and partial task/status records are retained under
+next4-sync-rerun-prefix-1743. Final service/integrity, normal restoration
+and target execution counters remain unobserved, not zero or successful.
+No causal component effect, kept gain or Redis deadlock is inferred; the
+control also failed without the candidate. The existing cohort continues,
+with no additional repeat or settings change.

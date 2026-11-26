@@ -1,0 +1,51 @@
+{
+  "job": 1743,
+  "trial": "1795669356621199647",
+  "status": "cohort still running; historical prefix only",
+  "completed_arms": 2,
+  "arm_results": [
+    {
+      "arm": "pair-00-image",
+      "guest_returncode": 1,
+      "outcome": "guest incomplete after600s console silence",
+      "observed_statuses": {
+        "build-controller.rc": 0,
+        "build.done": 0,
+        "nginx.client-rc": 0,
+        "redis.client-rc": null,
+        "database.client-rc": 0
+      },
+      "task_seconds": 44.599194738,
+      "final_archive": false,
+      "final_integrity": "unmeasured",
+      "normal_restoration": "unobserved",
+      "target_execution_count": "no final program-counter export",
+      "publication_prefix": []
+    },
+    {
+      "arm": "pair-00-upstream",
+      "guest_returncode": 1,
+      "outcome": "guest incomplete after600s console silence",
+      "observed_statuses": {
+        "build-controller.rc": 0,
+        "build.done": 0,
+        "nginx.client-rc": 0,
+        "redis.client-rc": null,
+        "database.client-rc": 0
+      },
+      "task_seconds": 40.690376061,
+      "final_archive": false,
+      "final_integrity": "unmeasured",
+      "normal_restoration": "unobserved",
+      "target_execution_count": "no final program-counter export",
+      "publication_prefix": [
+        "jit\tpage_cache_sync_ra\t5\tffffffffa000001c\t850\tbtf_function\t0",
+        "jit\tpage_cache_sync_ra\t5\tffffffffa000001c\t850\tbtf_function\t0",
+        "jit\tpage_cache_sync_ra\t11\tffffffffa000054c\t850\tbtf_function\t0",
+        "jit\tpage_cache_sync_ra\t11\tffffffffa000054c\t850\tbtf_function\t0"
+      ]
+    }
+  ],
+  "interpretation": "Both control and candidate completed build/controller/ELF but lacked final service/integrity export. No complete task/service comparison, no gain decision or target-hit claim. The control failure occurred without a candidate. No root cause or Redis deadlock proved.",
+  "next": "Let the existing permitted cohort finish; no new run submitted."
+}

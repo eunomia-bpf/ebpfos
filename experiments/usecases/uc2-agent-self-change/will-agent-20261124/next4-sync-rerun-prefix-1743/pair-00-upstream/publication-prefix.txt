@@ -1,0 +1,4 @@
+jit	page_cache_sync_ra	5	ffffffffa000001c	850	btf_function	0
+jit	page_cache_sync_ra	5	ffffffffa000001c	850	btf_function	0
+jit	page_cache_sync_ra	11	ffffffffa000054c	850	btf_function	0
+jit	page_cache_sync_ra	11	ffffffffa000054c	850	btf_function	0
