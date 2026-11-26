@@ -1,0 +1,6 @@
+artifact,btf_id,struct,size_bytes,field,offset_bytes,offset_hex
+retained object-1.o,2,task_struct,2368,sighand,1496,0x5d8
+native.vmlinux,105662,task_struct,2560,sighand,1648,0x670
+native.vmlinux,105662,task_struct,2560,posix_cputimers_work,1496,0x5d8
+native.vmlinux,97455,posix_cputimers_work,48,work,0,0x0
+native.vmlinux,75709,callback_head,16,next,0,0x0

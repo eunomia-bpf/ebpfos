@@ -1,0 +1,48 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff8126d210 <lock_task_sighand>:
+ffffffff8126d210: 41 57                	pushq	%r15
+ffffffff8126d212: 41 56                	pushq	%r14
+ffffffff8126d214: 53                   	pushq	%rbx
+ffffffff8126d215: 65 ff 05 10 be 1f 01 	incl	%gs:0x11fbe10(%rip)
+ffffffff8126d21c: 48 8b 9f 70 06 00 00 	movq	0x670(%rdi), %rbx
+ffffffff8126d223: 48 85 db             	testq	%rbx, %rbx
+ffffffff8126d226: 74 31                	je	0xffffffff8126d259 <lock_task_sighand+0x49>
+ffffffff8126d228: 49 89 f6             	movq	%rsi, %r14
+ffffffff8126d22b: 49 89 ff             	movq	%rdi, %r15
+ffffffff8126d22e: 48 89 df             	movq	%rbx, %rdi
+ffffffff8126d231: e8 ba 17 55 00       	callq	0xffffffff817be9f0 <_raw_spin_lock_irqsave>
+ffffffff8126d236: 49 89 06             	movq	%rax, (%r14)
+ffffffff8126d239: 49 3b 9f 70 06 00 00 	cmpq	0x670(%r15), %rbx
+ffffffff8126d240: 74 19                	je	0xffffffff8126d25b <lock_task_sighand+0x4b>
+ffffffff8126d242: 48 89 df             	movq	%rbx, %rdi
+ffffffff8126d245: 48 89 c6             	movq	%rax, %rsi
+ffffffff8126d248: e8 d3 16 55 00       	callq	0xffffffff817be920 <_raw_spin_unlock_irqrestore>
+ffffffff8126d24d: 49 8b 9f 70 06 00 00 	movq	0x670(%r15), %rbx
+ffffffff8126d254: 48 85 db             	testq	%rbx, %rbx
+ffffffff8126d257: 75 d5                	jne	0xffffffff8126d22e <lock_task_sighand+0x1e>
+ffffffff8126d259: 31 db                	xorl	%ebx, %ebx
+ffffffff8126d25b: 65 ff 0d ca bd 1f 01 	decl	%gs:0x11fbdca(%rip)
+ffffffff8126d262: 74 09                	je	0xffffffff8126d26d <lock_task_sighand+0x5d>
+ffffffff8126d264: 48 89 d8             	movq	%rbx, %rax
+ffffffff8126d267: 5b                   	popq	%rbx
+ffffffff8126d268: 41 5e                	popq	%r14
+ffffffff8126d26a: 41 5f                	popq	%r15
+ffffffff8126d26c: c3                   	retq
+ffffffff8126d26d: e8 4e 4e f9 ff       	callq	0xffffffff812020c0 <preempt_schedule_thunk>
+ffffffff8126d272: eb f0                	jmp	0xffffffff8126d264 <lock_task_sighand+0x54>
+ffffffff8126d274: cc                   	int3
+ffffffff8126d275: cc                   	int3
+ffffffff8126d276: cc                   	int3
+ffffffff8126d277: cc                   	int3
+ffffffff8126d278: cc                   	int3
+ffffffff8126d279: cc                   	int3
+ffffffff8126d27a: cc                   	int3
+ffffffff8126d27b: cc                   	int3
+ffffffff8126d27c: cc                   	int3
+ffffffff8126d27d: cc                   	int3
+ffffffff8126d27e: cc                   	int3
+ffffffff8126d27f: cc                   	int3

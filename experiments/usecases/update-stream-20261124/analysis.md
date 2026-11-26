@@ -1406,3 +1406,33 @@ or name the exact branch/loop responsible for the number of cloned states.
 For RQ5,the observed consequence is loss of service availability during
 verification itself,before a decision. No new guest,resource adjustment,
 budget,compiler,verifier rule or pipeline change is made;CC/LD/AR0/0/0.
+
+## Companion ordinary acceptance and layout correspondence (RQ2,RQ5)
+
+The samead1cafa1bdaa package records lock_task_sighand as verified program16
+before release_task is retried as trusted19. The retained object-1.o has
+task_struct.sighand at0x5d8. Its PCs6,11 and16 load that offset;line info
+maps to kernel/signal.c:1364/1388,the original and repeated tsk->sighand
+reads. In the actual Native BTF,sighand is at0x670,and native
+lock_task_sighand uses0x670 at all three reads. Actual task+0x5d8 is
+posix_cputimers_work.work.next,a callback_head pointer,not sighand.
+Object BTF gives task size2368B versus2560B in the image;its .BTF.ext
+again has core_relo_len0. diagnosis/companion-layout.csv,full object/native
+disassemblies and companion-conclusion.json retain this correspondence.
+
+This separates two different observations:ordinary acceptance is recorded
+for the companion,and its supplied object representation differs from
+the image's representation. That acceptance does not discharge the
+shared_layout obligation or the component/environment representation
+contract;it is separate from the verified-policy condition. No complete
+current binding snapshot,type inventory,migration or inverse is supplied.
+The report-only loader's existing layout obligation remains applicable;
+no new check or gate is introduced.
+
+Only release_task has the captured runtime fault and JIT instruction
+window. For lock_task_sighand there is no complete resident JIT dump,
+entry witness or full normal-verifier trace. Therefore these observations
+do not identify why the verifier accepted,establish what offsets that
+resident companion executed,or demonstrate another fault or an unsound
+normal proof. No new guest or compilation is needed for this finite
+object/image comparison;the existing31-ended-guest results stay as recorded.

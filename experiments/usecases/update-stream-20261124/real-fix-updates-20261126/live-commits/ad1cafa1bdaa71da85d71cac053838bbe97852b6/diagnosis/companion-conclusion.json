@@ -1,0 +1,18 @@
+{
+  "research_questions": ["RQ2", "RQ5"],
+  "function": "lock_task_sighand",
+  "object": "object-1.o",
+  "recorded_load": {"tier": "verified", "program_id": 16, "jit_address": "0xffffffffa0000000", "jit_length": 4096},
+  "source_expression": "rcu_dereference(tsk->sighand), then repeated rcu_access_pointer(tsk->sighand)",
+  "source_locations": ["kernel/signal.c:1364", "kernel/signal.c:1388"],
+  "retained_bpf_loads": [{"pc": 6, "offset": 1496}, {"pc": 11, "offset": 1496}, {"pc": 16, "offset": 1496}],
+  "retained_layout": {"task_struct_size": 2368, "task_struct.sighand": 1496},
+  "native_layout": {"task_struct_size": 2560, "task_struct.sighand": 1648},
+  "native_field_at_retained_offset": "task_struct.posix_cputimers_work.work.next",
+  "core_relocation_length_bytes": 0,
+  "native_body_sighand_offset": 1648,
+  "conclusion": "The recorded ordinary acceptance of the companion does not establish correspondence of its supplied object layout with the running image. This package contains one recorded verified program and one trusted program;only release_task has the captured runtime fault.",
+  "model_obligation": "shared_layout; component/environment representation contract, separate from verified_policy",
+  "limits": "No complete resident JIT dump or entry witness was retained for lock_task_sighand,and no full verifier trace identifies why it accepted. Object offsets and acceptance are observed separately. Do not infer companion execution,its executed offsets,a second runtime fault,or an unsound normal-verifier proof from these data. No complete binding snapshot,migration/inverse or type inventory is present.",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}

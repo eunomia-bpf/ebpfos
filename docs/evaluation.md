@@ -76,6 +76,12 @@ walk_page_range_debug 与 __trace_probe_log_err 的分配栈对应
 但没有逐 cache/逐 state 记录来归属全部 slab 或证明永久泄漏。
 逐版本表及原始记录见同一[更新流分析](../experiments/usecases/update-stream-20261124/analysis.md)。
 
+同一故障包的 companion `lock_task_sighand` 记录为普通验证通过的程序16，
+但其保留对象把 `task_struct.sighand` 放在 `0x5d8`，当前镜像为 `0x670`；
+前者在镜像中属于 CPU timer work 的 callback 指针。这个接受结果不能代替
+共享表示匹配的独立前提。该函数没有保留完整 resident JIT、入口见证或完整
+验证日志，因此不据此宣称它执行了错误偏移、发生第二个故障或普通验证证明不可靠。
+
 ### 执行过的函数数怎么测（RQ1，第 7 项）
 
 最终 AOT 镜像上按时间采样，不再依赖 bpf_stats（静态 AOT 定义不经过它）。will 上没有 perf 和 tracefs，

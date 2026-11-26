@@ -1,0 +1,58 @@
+
+/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package/object-1.o:	file format elf64-bpf
+
+Disassembly of section component/lock_task_sighand:
+
+0000000000000000 <lock_task_sighand>:
+; /ebpfos/source/kernel/signal.c:1357
+       0:	bf 27 00 00 00 00 00 00	r7 = r2
+       1:	bf 18 00 00 00 00 00 00	r8 = r1
+; /ebpfos/source/arch/x86/include/asm/preempt.h:80
+       2:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+		0000000000000010:  R_BPF_64_64	__percpu_area
+       4:	07 01 00 00 2c 40 01 00	r1 += 0x1402c
+       5:	85 50 00 00 00 00 00 00	call 0x0
+; /ebpfos/source/kernel/signal.c:1364
+       6:	79 86 d8 05 00 00 00 00	r6 = *(u64 *)(r8 + 0x5d8)
+; /ebpfos/source/kernel/signal.c:1365
+       7:	15 06 0b 00 00 00 00 00	if r6 == 0x0 goto +0xb <LBB0_3>
+
+0000000000000040 <LBB0_1>:
+; /ebpfos/source/kernel/signal.c:1387
+       8:	bf 61 00 00 00 00 00 00	r1 = r6
+       9:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000048:  R_BPF_64_32	_raw_spin_lock_irqsave
+      10:	7b 07 00 00 00 00 00 00	*(u64 *)(r7 + 0x0) = r0
+; /ebpfos/source/kernel/signal.c:1388
+      11:	79 81 d8 05 00 00 00 00	r1 = *(u64 *)(r8 + 0x5d8)
+      12:	1d 16 07 00 00 00 00 00	if r6 == r1 goto +0x7 <LBB0_4>
+; /ebpfos/source/include/linux/spinlock.h:408
+      13:	bf 61 00 00 00 00 00 00	r1 = r6
+      14:	bf 02 00 00 00 00 00 00	r2 = r0
+      15:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000078:  R_BPF_64_32	_raw_spin_unlock_irqrestore
+; /ebpfos/source/kernel/signal.c:1364
+      16:	79 86 d8 05 00 00 00 00	r6 = *(u64 *)(r8 + 0x5d8)
+; /ebpfos/source/kernel/signal.c:1365
+      17:	15 06 01 00 00 00 00 00	if r6 == 0x0 goto +0x1 <LBB0_3>
+      18:	05 00 f5 ff 00 00 00 00	goto -0xb <LBB0_1>
+
+0000000000000098 <LBB0_3>:
+      19:	b7 06 00 00 00 00 00 00	r6 = 0x0
+
+00000000000000a0 <LBB0_4>:
+; /ebpfos/source/arch/x86/include/asm/preempt.h:95
+      20:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+		00000000000000a0:  R_BPF_64_64	__percpu_area
+      22:	07 01 00 00 2c 40 01 00	r1 += 0x1402c
+      23:	85 50 00 00 c8 01 00 00	call 0x1c8
+      24:	54 02 00 00 ff 00 00 00	w2 &= 0xff
+; /ebpfos/source/include/linux/rcupdate.h:110
+      25:	16 02 01 00 00 00 00 00	if w2 == 0x0 goto +0x1 <LBB0_6>
+      26:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000000d0:  R_BPF_64_32	preempt_schedule_thunk
+
+00000000000000d8 <LBB0_6>:
+; /ebpfos/source/kernel/signal.c:1394
+      27:	bf 60 00 00 00 00 00 00	r0 = r6
+      28:	95 00 00 00 00 00 00 00	exit

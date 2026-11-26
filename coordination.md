@@ -1,3 +1,5 @@
+VERIFY11-26接续（RQ2/RQ5）：核对ad1cafa1同包普通verified16的lock_task_sighand：对象三处tsk->sighand读0x5d8，Native实际0x670；旧位置为posix_cputimers_work.work.next，CO-RE字段记录0。普通接受记录不证明对象/镜像共享表示相同；无完整resident JIT/入口/验证trace，不推另一个故障、实际执行偏移或普通证明不可靠。diagnosis新增companion表/反汇编/结论，analysis/RQ5已记；31guest计数不变，无新guest/检查/编译。
+
 VERIFY11-26，19:58指示第2步（RQ2/RQ5）：第1步0318893560已推。三OOM已定位普通verifier state cloning：walk_page_range_debug/__trace_probe_log_err在bpf_copy_verifier_state+0x1ae复制128B栈槽状态数组，regex_match_full在+0x15f分配1856B函数帧；Native机器码/行号与串口调用栈对应。不可回收slab峰1661436/1667236/1665324KiB，加载器用户态anon RSS仅约1–2MiB，死后slab回约11MiB。三目标最终判定缺失，vmap sibling原有缺符号-2单列；非trusted执行/应用构建OOM，不能推永久泄漏或把全部slab逐字节归属。完整数据/analysis/RQ5已记；无新guest、重编、参数或规则改动。
 
 VERIFY11-26，19:58指示第1步（RQ2/RQ5）：release_task fault具名为历史布局对象接入当前镜像。保留BPF PC9/10与JIT+0x58/+0x5f均取task+0x590再cred+0x68，源exit.c:261的task_ucounts(p)；本镜像对应0x610/0x70，旧task偏移实际落CPU timer rb_node。BTF、native反汇编、无CO-RE记录及串口机器码彼此对应；故障先于sighand补丁变化，非后修复源码或JIT编码错误。普通-13后trusted19跳过proof并崩溃，是trusted边界证据、非verified准入；完整数据/analysis/RQ5已记。继续第2步OOM归因，不起新guest/重编/改准入。
