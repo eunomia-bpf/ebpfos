@@ -1,0 +1,9 @@
+[
+  {
+    "id": "scope-payload-fixture",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "functions": [
+      "map_id_range_up"
+    ]
+  }
+]

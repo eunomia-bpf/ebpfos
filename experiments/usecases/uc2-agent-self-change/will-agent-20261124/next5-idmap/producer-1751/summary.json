@@ -1,0 +1,20 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1751,
+  "entries": 1,
+  "target": "map_id_range_up",
+  "original_executable_bytes": 328,
+  "candidate_executable_bytes": 448,
+  "executable_changed": true,
+  "normal_verdict": "pending1752",
+  "runtime": "unexecuted; no performance claim",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "component_compilation": "existing source producer on one function; original facts retained"
+}

@@ -63,5 +63,37 @@
     "CC": 0,
     "LD": 0,
     "AR": 0
+  },
+  "producer_submission": {
+    "job": 1751,
+    "receipt": "/workspaces/store/queue/job-1751/trials/1795672710965467349/receipt.json",
+    "memory_gib_reference": 12,
+    "per_process_address_space_limit_bytes": 12884901888,
+    "dry_run_returncode": 0
+  },
+  "producer_result": {
+    "research_questions": [
+      "RQ7",
+      "RQ5"
+    ],
+    "job": 1751,
+    "entries": 1,
+    "target": "map_id_range_up",
+    "original_executable_bytes": 328,
+    "candidate_executable_bytes": 448,
+    "executable_changed": true,
+    "normal_verdict": "pending1752",
+    "runtime": "unexecuted; no performance claim",
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "component_compilation": "existing source producer on one function; original facts retained"
+  },
+  "site_replay_submission": {
+    "job": 1752,
+    "receipt": "/workspaces/store/queue/job-1752/trials/1795672748404847218/receipt.json",
+    "dry_run_returncode": 0
   }
 }

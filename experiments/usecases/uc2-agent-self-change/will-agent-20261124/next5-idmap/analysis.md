@@ -22,3 +22,12 @@ Both variants explicitly name the same full build cgroup path
 group. Generated scripts and exact-ID counters remain to be read before
 any measurement is attributed. There is no normal-load/site/cohort result
 at the time this plan is committed. No readahead experiment is repeated.
+
+1751 completes the single existing source-producer invocation:one entry,
+original executable328B,candidate448B. The added specialization survives
+codegen; larger code is not evidence of lower task time. Metadata/runtime
+objects and complete producer receipt/log are saved in producer-1751.
+Normal/site replay1752 is queued after its real dry-run; no publication or
+measurement guest has run. The temporary original-only scope-fixture
+request remains as unused preparation data because actual production
+finished first; it is never used as a candidate or submitted to a guest.
