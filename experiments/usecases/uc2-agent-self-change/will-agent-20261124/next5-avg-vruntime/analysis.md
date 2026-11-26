@@ -124,3 +124,30 @@ including controls with no publication receipt;arms.csv retains those statuses.
 1767 actual host preparation finishes0:outer image-link1,inner0,hold1;exact build child path unchanged;all three launch/scoped/hold scripts pass sh -n. The observer reads the candidate address from the actual outer publication stdout. These are host preparation facts,not an execution witness.
 
 1768/trial1795676700461637260 is submitted once after real dry-run0 and1767 host preparation. It is the single untimed full-build execution diagnostic under the named c6729a4fa5 runner correction;no new producer,normal-load replay,timing cohort or micro is submitted. Guest2GiB/4CPU and prior full workload/windows remain. At submission no hit or performance result is claimed.
+
+1768 finishes07:17:05 rc0. The actual publication receipt and JIT stdout
+identify changed avg_vruntime program5,address0xffffffffa0000008,length293B.
+All seven observed stops are T05 hardware-breakpoint stops exactly at this
+address:make PID/TGID4801 once,cc1 PID4821 twice,gcc PID4986 once,and sh
+PID4985 three times. RSP RIP/current_task/comm/PID/TGID and register layout
+are retained. The final make stop matches the observer's expected comm;
+the earlier compiler/shell hits remain distinct rather than relabelled make.
+The generated build child is case4-build/case4-build and observer controller
+reports case4-controller. This is a positive finite candidate-entry witness.
+An independent stopped-PID cgroup/parent capture is absent;build attribution
+uses the stopped names/PIDs and sole recorded make workload. No claim covers
+every call,other-scope exclusion,the new constant-divide branch,or scheduler
+invariants. In particular,seven entry hits are not seven optimized-branch hits.
+
+The same actual program5 has615 registered-counter observations,all run_cnt0,
+despite those seven hardware entry hits. Thus zero in this record cannot
+establish absence of direct kernel execution. This result does not assert
+why every other historical program's counter was zero.
+
+One verified/zero trusted is published/restored1/1 with all transaction errors,
+pipeline_bugs and refused0. Build/ELF/validation,all three service client and
+worker statuses,pg_amcheck and all four byte phases are0. The observer detaches
+OK,guest export completes,and no observer error is recorded. Complete kernel,
+serial,guest archive and raw metrics remain in witness-1768. Debugger pauses
+make all its task times/rates/p99 diagnostic only;no measured gain or first
+kept-gain time is claimed. The standalone site report remains OPEN20.

@@ -1,0 +1,61 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1768,
+  "returncode": 0,
+  "publication": {
+    "program_id": 5,
+    "jit_address": "0xffffffffa0000008",
+    "jit_bytes": 293,
+    "verified": 1,
+    "trusted": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "pipeline_bugs": 0,
+    "refused": 0
+  },
+  "hardware_entry_hits": 7,
+  "task_counts": {
+    "cc1": 2,
+    "gcc": 1,
+    "sh": 3,
+    "make": 1
+  },
+  "make_pid": 4801,
+  "observed_counter_records": 615,
+  "max_counter": 0,
+  "statuses": {
+    "build-controller.rc": "0",
+    "build.done": "0",
+    "nginx.client-rc": "0",
+    "redis.client-rc": "0",
+    "database.client-rc": "0",
+    "nginx.worker-rc": "0",
+    "redis.worker-rc": "0",
+    "database.worker-rc": "0",
+    "database-integrity.rc": "0",
+    "before-publication.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0"
+  },
+  "scope": {
+    "rule_parent": "/sys/fs/cgroup/case4-build",
+    "generated_build_child": "/sys/fs/cgroup/case4-build/case4-build",
+    "controller": "0::/case4-controller",
+    "exact_stopped_pid_cgroup_and_parent_records": "not captured; make/build attribution uses stopped comm/PID and the sole recorded make workload,not an independent PID-cgroup join"
+  },
+  "result": "positive finite execution witness of the actual changed version under corrected single publication; no performance or full-isolation/branch-coverage claim",
+  "observer_errors": [],
+  "performance_comparison": false,
+  "first_kept_gain_seconds": null,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

@@ -1,0 +1,8 @@
+program_id,loader_program_id,loader_address,rip,stop_packet,hardware_hit,at_armed_address,jit_address_matches,task_pid,task_tgid,task_comm,observed_task,observer_error
+5,5,0xffffffffa0000008,0xffffffffa0000008,T05thread:02;,True,True,True,4821,4821,cc1,0xffff88800d040dc0,
+5,5,0xffffffffa0000008,0xffffffffa0000008,T05thread:02;,True,True,True,4821,4821,cc1,0xffff88800d040dc0,
+5,5,0xffffffffa0000008,0xffffffffa0000008,T05thread:03;,True,True,True,4986,4986,gcc,0xffff888011704dc0,
+5,5,0xffffffffa0000008,0xffffffffa0000008,T05thread:03;,True,True,True,4985,4985,sh,0xffff888011c84dc0,
+5,5,0xffffffffa0000008,0xffffffffa0000008,T05thread:03;,True,True,True,4985,4985,sh,0xffff888011c84dc0,
+5,5,0xffffffffa0000008,0xffffffffa0000008,T05thread:03;,True,True,True,4985,4985,sh,0xffff888011c84dc0,
+5,5,0xffffffffa0000008,0xffffffffa0000008,T05thread:02;,True,True,True,4801,4801,make,0xffff888011c84000,
