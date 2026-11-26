@@ -203,5 +203,40 @@
     "status": "submitted;no result yet",
     "available_gib_before_submit": 25,
     "dry_run": "complete0;1865 actual single publisher/build scope/observer reviewed;unchanged2GiB4CPU/libbpf/services;AS12GiB"
+  },
+  "conditional_timing_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build/case4-build",
+    "--build-workload",
+    "libbpf",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126/package",
+    "--run",
+    "20261126-idmap-count1-libbpf-five-pairs",
+    "--switch-pairs",
+    "5",
+    "switch-run"
+  ],
+  "conditional_timing_preconditions": "Future execution only after1867 actual new-version build entry and full diagnostic0, plus actual timed control/candidate shells reviewed matched-scope/single-publisher/no observer. Ordinary1864 verified/siteOPEN32 retained,not full proof. Exactlyone5pairlibbpfcohort,unchanged keep rule;no guest timing yet.",
+  "timing_preparation": {
+    "status": "host-only commands/dryrun ready;not submitted;not execution evidence",
+    "dry_run": "next10-idmap-count1/timing-preparation/five-pair-dry-run.json",
+    "commands": "next10-idmap-count1/timing-preparation/commands.json"
   }
 }
