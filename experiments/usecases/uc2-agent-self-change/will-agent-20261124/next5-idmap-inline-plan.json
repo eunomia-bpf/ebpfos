@@ -56,7 +56,7 @@
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
-  "status": "ordinary verified; runtime execution unresolved; premature zero-counter stop recorded; no timing repeat",
+  "status": "one full retry authorized under named process defect; ordinary/site result unchanged",
   "producer_command": [
     "python3",
     "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
@@ -82,7 +82,7 @@
     "emitted_identical": false
   },
   "cohort_runner": "run-next5-idmap-inline.sh",
-  "cohort_status": "actual control/candidate preparations0; identical build paths/workloads; one outer publication and one hold; ready for single cohort",
+  "cohort_status": "fresh full-rerun name prepared; not yet submitted",
   "site_command": [
     "python3",
     "-m",
@@ -179,32 +179,41 @@
       ]
     }
   ],
-  "cohort": {
-    "job": "1766",
-    "trial": "1795676502724890786",
-    "request": "/workspaces/store/queue/job-1766/trials/1795676502724890786/request.json",
-    "command": [
-      "prlimit",
-      "--as=12884901888",
-      "--",
-      "sh",
-      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
-    ],
-    "status": "stopped;3 complete arms/1 complete pair; no keep",
-    "normal_site_job": 1763,
-    "preparation_jobs": [
-      1764,
-      1765
-    ],
-    "host_address_space_limit_bytes": 12884901888,
-    "guest_memory_mib": 2048,
-    "vcpus": 4,
-    "Native_image_CC_LD_AR": [
-      0,
-      0,
-      0
-    ],
-    "extra_micro_or_witness_runs": 0,
-    "result": "next5-idmap-inline/cohort-1766/result.json"
-  }
+  "process_defect_correction": {
+    "coordinator": "2026-11-26 07:22UTC",
+    "named_defect": "Clean1766 prematurely stopped on registered run_cnt0, an invalid complete-execution criterion for direct kernel calls.",
+    "evidence": "VERIFY1768/0e9f1479d7:7 actual hardware entry hits while same program run_cnt0 in615 observations",
+    "allowed_action": "Resubmit the full5-pair cohort once; preserve1766 first pair/all3 complete arms.",
+    "reach_rule": "Use hardware entry witness for later reach claims. Registered counters remain diagnostic and zero does not stop/classify the cohort."
+  },
+  "cohort_history": [
+    {
+      "job": "1766",
+      "trial": "1795676502724890786",
+      "request": "/workspaces/store/queue/job-1766/trials/1795676502724890786/request.json",
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
+      ],
+      "status": "stopped;3 complete arms/1 complete pair; no keep",
+      "normal_site_job": 1763,
+      "preparation_jobs": [
+        1764,
+        1765
+      ],
+      "host_address_space_limit_bytes": 12884901888,
+      "guest_memory_mib": 2048,
+      "vcpus": 4,
+      "Native_image_CC_LD_AR": [
+        0,
+        0,
+        0
+      ],
+      "extra_micro_or_witness_runs": 0,
+      "result": "next5-idmap-inline/cohort-1766/result.json"
+    }
+  ]
 }

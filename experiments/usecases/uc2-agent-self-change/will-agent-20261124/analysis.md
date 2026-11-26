@@ -1077,7 +1077,7 @@ observation names the nested path when the build is nested.
 The rerun is `20261126-verify-linux-ra-async-r2`; cohorts A and B are rerun by
 USECASE with this fix, not here.
 
-### The readahead functions do not run in this workload at all
+### Retained readahead RIP samples and corrected reach limit
 
 Reach evidence, from the retained samples rather than from the counters above:
 `raw/usecase-applications/20261124-will-agent-linux-profile-r3` profiled the
@@ -1088,12 +1088,12 @@ Linux build itself (360 RIP samples, 63 distinct functions). Read through
 that arm (it does appear in the libbpf arm,
 `20261124-will-agent-libbpf-profile-r3`, 175 distinct).
 
-So a readahead window-ramp version cannot change this workload's task time:
-the build's inputs are small files read through the page cache with no
-sequential stream long enough to reach `page_cache_async_ra`, and the writes
-land in a tmpfs overlay (`upperdir=/tmp/compile-upper` over the read-only data
-disk), so ext4 allocation never runs either. This is a reach limit, not an
-effect size, and it applies to any readahead candidate in this set.
+No readahead sample appears in those finite windows. That observation does
+not establish absence or an effect-size ceiling; hardware entry evidence
+is required (coordinator07:22 correction). Writes use a tmpfs overlay
+(`upperdir=/tmp/compile-upper` over the read-only disk), but reads of lower
+files and readahead entry still need actual observation. Earlier categorical
+no-execution conclusions from sampling/counter zeros are superseded.
 
 Two candidates are therefore worth distinguishing for the next set:
 `select_task_rq_fair` (wake placement) is reached by the libbpf build arm,
@@ -1300,3 +1300,12 @@ optimized branch ran. The stopped1766 is execution-unresolved, not a
 not-reached finding; its timing cohort is not restarted. A single untimed
 full-build RSP witness will address this named interpretation gap with the
 unchanged admitted object; debugger timings will never be used as gains.
+
+Coordinator07:22 corrects both stop interpretations. Clean1766 was stopped
+on an invalid registered-counter criterion: standard run_cnt can remain0
+for direct kernel calls. It is a named process defect, and one full5-pair
+retry is authorized while retaining the completed original pair/all raw.
+A/B1742/1743 are instead stopped under duplicate startup publication,
+reach unknown; a hardware entry witness precedes any further corrected run.
+All later reach claims use entry witnesses, not registered counts. Original
+speed/integrity criteria are unchanged.

@@ -1,7 +1,7 @@
 {
   "job": 1743,
   "trial": "1795669356621199647",
-  "decision": "stopped_not_reached_no_task_time_verdict",
+  "decision": "stopped_duplicate_startup_publication_defect_reach_unknown",
   "stopped_by": "coordinator by job id and exact runner/guest PIDs; operator message06:42 reports stop06:41",
   "queue_status": {
     "Done": {
@@ -18,6 +18,8 @@
   "observed_counters": [],
   "task_time_verdict": null,
   "first_kept_gain_seconds": null,
-  "limits": "A: two complete candidate arms observe target run_cnt0 despite resolver activity. B: no complete arm. Both retain startup nested-publication defect and incomplete boots. No component speedup/slowdown claim; raw task values remain diagnostic. Not another resubmission opportunity.",
-  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build"
+  "limits": "Stopped under named duplicate startup publication defect52ca6e43eb, repairedc6729a4fa5. Timing values diagnostic only. Hardware witness required before any further A/B cohort; if positive, one corrected cohort allowed by coordinator07:22.",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build",
+  "initial_stop_classification": "Coordinator06:42 and earlier USECASE reports called this not reached using registered run_cnt0; explicitly corrected07:22.",
+  "reach": "unknown; registered run_cnt0 and absence from finite RIP samples do not establish not entered"
 }

@@ -159,19 +159,19 @@ candidate.
 `first_kept_gain_seconds` stays null: no candidate has been measured against
 the workload yet in this cohort.
 
-## Permitted reruns stopped by coordinator, 2026-11-26 06:41 UTC
+## Stopped A/B cohorts: corrected interpretation, 07:22 UTC
 
-A1742 and B1743 are stopped, not reached, with no task-time verdict and no
-resubmission. A's two completed candidate arms record page_cache_asyn
-run_cnt0 while scope_query reaches22723/22223. B has no completed arm.
-Retained profiles independently predicted no readahead reach in this build.
-The additional startup nested-publication defect is recorded at52ca6e43eb;
-it does not establish the cause of Redis completion loss.
+A1742 and B1743 stopped under the duplicate startup-publication defect
+52ca6e43eb, repairedc6729a4fa5. Their execution reach is unknown. Earlier
+"not reached" wording from coordinator06:42 and USECASE is superseded:
+registered run_cnt0 does not count every direct kernel call. VERIFY1768
+observed7 actual scheduler entry hits with615 zero-counter observations.
+Absence from a finite RIP sample is also not proof of no execution.
 
-A retained8 arm rows (5 successful,3 incomplete); B retained4 incomplete
-rows. Unfinished/current-arm raw data also stays. The queue labels both
-Killed (end06:40:42, receipt1); coordinator reports exact runner and guest
-PIDs stopped at06:41. No ratio, faster-pair count, kept gain or causal service
-effect is derived. Per-arm diagnostic task/service/integrity values, original
-serials, receipts and program counters are in next4-stopped-1742/1743.
-Host load is contextual evidence, not a quiet-host requirement or rerun basis.
+A retains8 returned rows (5 successful,3 incomplete); B4 incomplete rows.
+No causal task-time verdict is derived. All raw stays in next4-stopped-1742
+and next4-stopped-1743. A hardware entry witness on the full libbpf workload
+will precede any further A/B run. If entered, coordinator07:22 authorizes
+one repaired cohort per version under the named publication defect; if not
+entered in the complete observed window, record the bounded negative witness.
+Host load is contextual evidence and never a quiet-host requirement.

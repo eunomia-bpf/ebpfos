@@ -38,6 +38,12 @@
   "observation": "Existing external RSP hardware breakpoint at actual loaded JIT entry, existing BTF task comm/pid/tgid; no inserted body counters/checks or microbenchmark.",
   "workload": "Same complete libbpf build with nginx/Redis/PostgreSQL,2GiB4vCPU; one untimed diagnostic only",
   "limits": "Finite observation interval, not exhaustive calls or isolation proof. Entry hits do not prove the optimized one-extent/large-map branch was executed. Debugger task/service metrics are diagnostic only, never a keep/gain result.",
-  "repeat": "No timing restart/resubmission. Same object, no producer or admission replay. This diagnostic addresses the named registered-counter interpretation gap after the fixed single-publication path.",
-  "status": "plan recorded before preparation or guest; no execution claimed"
+  "repeat": "One untimed hardware witness on unchanged admitted object; coordinator07:22 separately authorizes one full timing retry under the named process defect.",
+  "status": "plan recorded before preparation or guest; no execution claimed",
+  "preparation_job": {
+    "job": "1772",
+    "trial": "1795677686343047151",
+    "request": "/workspaces/store/queue/job-1772/trials/1795677686343047151/request.json",
+    "run": "20261126-idmap-inline-witness-preview"
+  }
 }
