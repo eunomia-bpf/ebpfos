@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "shared-original-witness-package-target-clobber fixed in source;explicit original rebind/report/new hostinput proof pending",
+  "status": "explicit counterbinding1883 complete0;repairednormal/site andnewhostentryproof pending",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -243,8 +243,26 @@
     "job": 1883,
     "trial": "1795715449521922098",
     "request": "/workspaces/store/queue/job-1883/trials/1795715449521922098/request.json",
-    "status": "submitted;target-specific retained original binding,not compiledcandidate",
+    "status": "complete0;explicit target package contains counter;default package remains observedtcp_poll",
     "named_process_defect": "shared-original-witness-package-target-clobber",
-    "queue_note": "same queued host-only1883 started byID after370MB original-binding reference/source review;no guest memory-guard bypass/group/other job change"
-  }
+    "queue_note": "same queued host-only1883 started byID after370MB original-binding reference/source review;no guest memory-guard bypass/group/other job change",
+    "result": "next11-counter/repaired-preparation-1883/result.json"
+  },
+  "repaired_original_site_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "replay",
+    "--config",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next11-counter-original-site-config.json",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126-r2",
+    "--image",
+    "native"
+  ]
 }

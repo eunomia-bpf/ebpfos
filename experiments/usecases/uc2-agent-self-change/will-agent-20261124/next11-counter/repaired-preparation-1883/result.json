@@ -1,0 +1,12 @@
+{
+  "job": 1883,
+  "trial": "1795715449521922098",
+  "returncode": 0,
+  "named_process_defect": "shared-original-witness-package-target-clobber",
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
+  "actual_target": "object-0.o\tpercpu_counter_add_batch\tpercpu_counter_add_batch\tauto\tframes-0.tsv",
+  "method": "existing explicit package parent in original prepare;retained IR/binding only,no C/image compilation",
+  "guest": false,
+  "original_default_target_observed": "object-0.o\ttcp_poll\ttcp_poll\tauto\tframes-0.tsv",
+  "limits": "Host binding path proof only;new normal/site and own hardware entry still required,not gain."
+}

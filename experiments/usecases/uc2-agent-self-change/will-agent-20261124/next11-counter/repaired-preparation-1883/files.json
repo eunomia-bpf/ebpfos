@@ -1,0 +1,7 @@
+{
+  "object-0.o": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package/object-0.o",
+  "frames-0.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package/frames-0.tsv",
+  "image.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package/image.tsv",
+  "functions.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package/functions.tsv",
+  "operations.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package/operations.tsv"
+}
