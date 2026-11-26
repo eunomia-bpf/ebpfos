@@ -1103,3 +1103,10 @@ new measurement directory is retained in live-commits/1ddf73ad.../record.tar.gz;
 collector request/receipt/resources accompany the table. No guest replay,
 producer,frontend or image compilation:CC/LD/AR0/0/0. The committed successor
 plan continues from these23 completed arms with the same host-only collector.
+
+The23-arm snapshot and raw records are pushed. Successor1873/
+trial1795713390783010169 is submitted after actual dry-run0;its exact initial
+queue command/request matches next-arm-after23-plan.json. It observes the
+next completed export after23 arms,no new guest or compilation. Thirty-eight
+retained package arms remain outside this snapshot;18 named production
+failures remain in the full population. Image CC/LD/AR0/0/0.

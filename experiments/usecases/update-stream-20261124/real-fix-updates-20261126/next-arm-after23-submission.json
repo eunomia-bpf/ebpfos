@@ -1,0 +1,53 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": "1873",
+  "trial": "/workspaces/store/queue/job-1873/trials/1795713390783010169",
+  "queue_at_submission": {
+    "id": 1873,
+    "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1873/trials/1795713390783010169/request.json --home /workspaces/store/queue",
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-26T17:16:31.378930960Z",
+        "start": "2026-11-26T17:16:31.493445885Z"
+      }
+    }
+  },
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=1073741824",
+      "--",
+      "python3",
+      "experiments/usecases/update-stream-20261124/report.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--real-fix-plan",
+      "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/live-plan.json",
+      "--next-since",
+      "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-22/commits.csv",
+      "--out",
+      "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-23"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "VERIFY",
+    "group": "light",
+    "priority": 0,
+    "memory_gib": 1.0,
+    "task": "1873",
+    "key": "job-1873",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-1873"
+  },
+  "dry_run_returncode": 0,
+  "source_completed_rows": 23,
+  "source_receipts": 20,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "mechanism": "One-shot completed guest export after23 arms; no interval polling"
+}
