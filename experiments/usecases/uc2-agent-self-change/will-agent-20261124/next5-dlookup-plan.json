@@ -55,5 +55,11 @@
     "fs/dcache.c",
     "--recipe",
     "fs/.dcache.o.cmd"
-  ]
+  ],
+  "producer": {
+    "job": "1747",
+    "trial": "1795672115720491288",
+    "request": "/workspaces/store/queue/job-1747/trials/1795672115720491288/request.json",
+    "status": "submitted"
+  }
 }
