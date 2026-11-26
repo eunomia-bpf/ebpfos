@@ -1,0 +1,132 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T10:26:52.311143+00:00",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "series_head": "d92c3d7e9857cdb53fd59d527bd345d50e77335b",
+  "input_archive": "/workspaces/repository/experiments/usecases/parallel-directory-20261124/input-closure-20261126/actual-flat-inputs.zip",
+  "projection": "/workspaces/repository/experiments/usecases/parallel-directory-20261124/input-closure-20261126/projection-resolved.json.gz",
+  "donor_projection": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/projection.json",
+  "functions": {
+    "fs/dcache.c": [
+      {
+        "name": "d_add_waiter"
+      },
+      {
+        "name": "dentry_unlist"
+      },
+      {
+        "name": "dput_to_list"
+      },
+      {
+        "name": "d_prune_aliases"
+      },
+      {
+        "name": "shrink_dcache_tree"
+      },
+      {
+        "name": "do_one_tree"
+      },
+      {
+        "name": "shrink_dcache_for_umount"
+      },
+      {
+        "name": "__d_obtain_alias"
+      },
+      {
+        "name": "__d_drop"
+      },
+      {
+        "name": "d_splice_alias_ops"
+      },
+      {
+        "name": "unlink_secondary_root",
+        "before": "dentry_unlist"
+      },
+      {
+        "name": "__move_to_shrink_list",
+        "before": "dput_to_list",
+        "suffix": "\nEXPORT_SYMBOL(__move_to_shrink_list);\n"
+      }
+    ],
+    "fs/namei.c": [
+      {
+        "name": "lookup_one_qstr"
+      },
+      {
+        "name": "rmdir_lock"
+      },
+      {
+        "name": "lookup_slow"
+      },
+      {
+        "name": "vfs_create"
+      },
+      {
+        "name": "atomic_open"
+      },
+      {
+        "name": "lookup_open"
+      },
+      {
+        "name": "dentry_create"
+      },
+      {
+        "name": "vfs_mknod"
+      },
+      {
+        "name": "vfs_mkdir"
+      },
+      {
+        "name": "vfs_rmdir"
+      },
+      {
+        "name": "vfs_unlink"
+      },
+      {
+        "name": "vfs_symlink"
+      },
+      {
+        "name": "vfs_link"
+      },
+      {
+        "name": "vfs_rename"
+      }
+    ]
+  },
+  "fragments": [
+    {
+      "path": "include/linux/dcache.h",
+      "description": "matching shrink-list helper declaration from pinned dcache header",
+      "old": "extern void d_prune_aliases(struct inode *);\n",
+      "new": "extern void d_prune_aliases(struct inode *);\nextern bool __move_to_shrink_list(struct dentry *, struct list_head *);\n"
+    },
+    {
+      "path": "include/linux/fs/super_types.h",
+      "description": "root list and separate root lock as one declared protocol",
+      "old": "\tstruct hlist_bl_head\t\t\ts_roots;\t/* alternate root dentries for NFS */\n",
+      "new": "\tstruct hlist_head\t\t\ts_roots;\t/* alternate root dentries for NFS */\n\tspinlock_t\t\t\t\ts_roots_lock;\n"
+    },
+    {
+      "path": "fs/super.c",
+      "description": "initialize the new root lock in the existing superblock constructor",
+      "old": "\tINIT_HLIST_BL_HEAD(&s->s_roots);\n",
+      "new": "\tINIT_HLIST_BL_HEAD(&s->s_roots);\n\tspin_lock_init(&s->s_roots_lock);\n"
+    }
+  ],
+  "focused_sources": [
+    "fs/dcache.c",
+    "fs/namei.c",
+    "fs/super.c"
+  ],
+  "reason": "Restore complete helper/caller blocks for the five retained semantic port gaps;also restore the paired root-list/lock declaration and constructor initialization;preserve other image-specific input text",
+  "preparation": "existing resolve_conflicts.py --closure-plan generates a retained patch and existing update_stream input-port projection;no compiler or image changes",
+  "source_boundary": "reviewed W1 source proposal only;not an automatic general compiler transform or admission check",
+  "runtime": "shared object ownership/layout/invariant/migration/provider obligations remain open;no guest publication requested",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

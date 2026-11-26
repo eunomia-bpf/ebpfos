@@ -542,3 +542,23 @@ covers the two remaining units;other units and shared layout/provider/
 invariant/migration obligations still need their own evidence. No new
 compiler run,producer,guest,pipeline check,refusal,or kernel/image change is
 made by this diagnosis. Image CC/LD/AR=0/0/0.
+
+## Coherent participant input port,planned before execution (RQ2)
+
+closure-port-plan.json records complete donor helper/caller definitions for
+the retained five gap classes,plus the exact root-list/lock declaration and
+constructor initialization. It does not replace either entire upstream C
+file. Nonparticipant image-specific input text stays in place. Matching
+s_roots/s_roots_lock declarations and alloc_super initialization extend the
+focused subset to three changed units:dcache,namei and super. Full source
+layout/invariant/migration obligations remain open;no guest is proposed.
+
+The existing resolve_conflicts.py gains --closure-plan:restore the archived
+flat inputs into the persistent tree's raw data,retain the old projection,
+use alternate.scan for the manifest's complete definition spans,and produce
+an ordinary patch for existing update_stream.adapt_source_projection. It
+records full/focused projections and all participants. This is manual source
+proposal preparation,outside admission/publication;it adds no compiler,
+verifier or runtime rule. Source bodies and declaration fragments come from
+the already-retained pinned branch. New compiler/guest/image runs at this
+plan's commit are0;image CC/LD/AR=0/0/0.
