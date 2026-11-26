@@ -1,0 +1,41 @@
+[
+  {
+    "job": "1789",
+    "arm": "control",
+    "status": "complete0",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-next4-postdefect-scope-preview/control",
+    "build_group": "/sys/fs/cgroup/case4-build/case4-build",
+    "explicit_build_group_in_script": true,
+    "publishers": 0,
+    "hold_count": 1,
+    "debugger_markers": false,
+    "progress_counter": true,
+    "same_hold_as_control": true
+  },
+  {
+    "job": "1790",
+    "arm": "async",
+    "status": "complete0",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-next4-postdefect-scope-preview/async",
+    "build_group": "/sys/fs/cgroup/case4-build/case4-build",
+    "explicit_build_group_in_script": true,
+    "publishers": 1,
+    "hold_count": 1,
+    "debugger_markers": false,
+    "progress_counter": true,
+    "same_hold_as_control": true
+  },
+  {
+    "job": "1791",
+    "arm": "sync",
+    "status": "complete0",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-next4-postdefect-scope-preview/sync",
+    "build_group": "/sys/fs/cgroup/case4-build/case4-build",
+    "explicit_build_group_in_script": true,
+    "publishers": 1,
+    "hold_count": 1,
+    "debugger_markers": false,
+    "progress_counter": true,
+    "same_hold_as_control": true
+  }
+]
