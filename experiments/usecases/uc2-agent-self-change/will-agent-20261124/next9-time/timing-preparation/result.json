@@ -5,17 +5,33 @@
       "trial": "1795708752193920809",
       "variant": "image",
       "request": "/workspaces/store/queue/job-1853/trials/1795708752193920809/request.json",
-      "status": "submitted"
+      "status": "complete0",
+      "outer_publishers": 0,
+      "inner_publishers": 0,
+      "body_file": "launch.sh",
+      "build_scope": "/sys/fs/cgroup/case4-build/case4-build",
+      "hold_calls": 1,
+      "debugger": false,
+      "guest": false,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-image"
     },
     {
       "job": 1854,
       "trial": "1795708753017541008",
       "variant": "upstream",
       "request": "/workspaces/store/queue/job-1854/trials/1795708753017541008/request.json",
-      "status": "submitted"
+      "status": "complete0",
+      "outer_publishers": 1,
+      "inner_publishers": 0,
+      "body_file": "scoped-services.sh",
+      "build_scope": "/sys/fs/cgroup/case4-build/case4-build",
+      "hold_calls": 1,
+      "debugger": false,
+      "guest": false,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-upstream"
     }
   ],
   "guest": false,
   "timing_submitted": false,
-  "limits": "Generated control/candidate host shells only, not task-time/service/integrity or candidate hardware entry. Timing still requires candidate1852 full diagnostic and actual entry; siteOPEN8 remains."
+  "limits": "Actual control body is in launch.sh; candidate body is scoped-services.sh. Host preparations only, not candidate hardware entry or timing/services/integrity. Candidate1852 full diagnostic and actual entry still required; siteOPEN8 retained."
 }
