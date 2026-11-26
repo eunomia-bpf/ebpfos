@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "original verified/site accepted; one original Linux hardware entry witness1847 submitted; no candidate C",
+  "status": "positive original build entry;candidate C not yet written",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -201,8 +201,9 @@
     "request": "/workspaces/store/queue/job-1847/trials/1795707378978089889/request.json",
     "run": "20261126-time-original-linux-entry-witness",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-original-linux-entry-witness",
-    "status": "submitted; no build entry claim yet",
+    "status": "actual make PID9252 entry;observer complete/arm-remove-detachOK;final services/restoration pending",
     "available_gib_before_submit": 18,
-    "dry_run": "complete0;actual1846 scope/publisher/observer reviewed;unchanged2GiB4CPU/Linux tools/lib/api and services"
+    "dry_run": "complete0;actual1846 scope/publisher/observer reviewed;unchanged2GiB4CPU/Linux tools/lib/api and services",
+    "build_entry_evidence": "next9-time/original-witness-1847/build-entry-result.json"
   }
 }

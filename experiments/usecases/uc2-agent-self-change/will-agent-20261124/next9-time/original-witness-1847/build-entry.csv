@@ -1,0 +1,2 @@
+task_comm,task_pid,task_tgid,rip,address,hardware_hit,at_armed_address
+make,9252,9252,18446744072098938916,18446744072098938916,True,True

@@ -1,0 +1,38 @@
+{
+  "job": 1847,
+  "trial": "1795707378978089889",
+  "status": "positive original make entry; build observer complete/detached; final services/restoration pending",
+  "target": "current_time",
+  "workload": "existing Linux tools/lib/api libapi.a -j4",
+  "original": true,
+  "entry_hits_before_first_expected_make": 421,
+  "task_comm_counts": {
+    "make": 1,
+    "busybox": 43,
+    "python3.12": 377
+  },
+  "build_make_entries": [
+    {
+      "task_comm": "make",
+      "task_pid": 9252,
+      "task_tgid": 9252,
+      "rip": 18446744072098938916,
+      "address": 18446744072098938916,
+      "hardware_hit": true,
+      "at_armed_address": true
+    }
+  ],
+  "observer": [
+    {
+      "guest_completed": true,
+      "arm_reply": "OK",
+      "remove_reply": "OK",
+      "detach_reply": "OK",
+      "observer_error": null
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-original-linux-entry-witness",
+  "prewarm_observation": "RCU stall at kernel_init_pages in busybox before warm-ready/CASE_REALTIME_START/USECASE_JIT_BEGIN; retain raw, no candidate causation or host-noise exclusion/repeat",
+  "limits": "Prefix includes setup/controller and ends first expected make, not full-build calls, actual inode MG flag, queried/fine-clock branch, candidate execution, complete isolation proof or gain. Final original services/integrity/restoration pending.",
+  "first_kept_gain_seconds": null
+}
