@@ -247,13 +247,14 @@
       "sh",
       "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
     ],
-    "status": "submitted once under named post-build-client-wait-silent-progress",
+    "status": "running; first control complete0, candidate pending; no timing verdict",
     "run": "20261126-will-next5-idmap-inline-r3",
     "host_address_space_limit_bytes": 12884901888,
     "guest_memory_mib": 2048,
     "vcpus": 4,
     "normal_site_job": 1763,
-    "entry_witness_job": 1786
+    "entry_witness_job": 1786,
+    "progress_evidence": "next5-idmap-inline/cohort-1794/windows-through-pair00-image.csv"
   },
   "postbuild_retry": {
     "authorization": "Coordinator2026-11-26 10:22 and superseding10:24: rerun ID-map inline once now beside1792/1793; do not wait for readahead cohorts.",
