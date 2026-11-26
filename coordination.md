@@ -11629,3 +11629,5 @@ USECASE 2026-11-26 13:14UTC: 1792 now9/10arms0(finalcandidatepending);1794 now7/
 USECASE 2026-11-26 13:29UTC: async1792完整10/10臂0，5对中2对候选更快，中位(candidate-control)+2.066878986s（控制中位+3.141%），按原keep规则撤回。task/ELF/3clientworker/5命名字节/finalpg_amcheck0，5候选verified1/trusted0、pubrestore1/1错误0；nginx超时控制56/候选24保留。完整报告next4-postdefect-timing-result/1792，host噪声全保留、不补跑，首次保留收益无；1794继续。
 
 USECASE 2026-11-26 13:31UTC: IDmap1794已9/10臂0（四对及末对控制），新增pair03控制/pair04控制task/ELF/三clientworker/5命名字节/finalpg_amcheck0，原始指标/serial/rcs保留cohort-1794。最后候选尚未完成，不作五对或keep判定；不补跑。
+
+USECASE 2026-11-26 13:35UTC: 修复命名缺陷cohort-summary-success-after-child-failure（1793外层Success但末两臂rc1）：switch_pairs仍完成全部原定臂并写完两表，然后传播已有子进程失败为整体rc1；不改负载/参数，不重跑1793。提交后排队host mock诊断覆盖全成功/末候选失败/首控制失败；该诊断不声称KVM执行。1794已运行进程不受本次源文件修改影响。

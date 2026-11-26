@@ -1893,6 +1893,10 @@ def switch_pairs(a):
         pairs.append(row)
     with (out/'pairs.csv').open('w')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(pairs[0]));writer.writeheader();writer.writerows(pairs)
+    # Retain every planned arm and both tables before propagating child failure.
+    # A successful summary write does not make a failed guest successful.
+    if any(row['returncode'] != 0 for row in rows):
+        raise SystemExit(1)
 
 
 def file_switch_workload(a, execute=False):
