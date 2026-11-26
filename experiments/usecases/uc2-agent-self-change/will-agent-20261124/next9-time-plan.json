@@ -1,0 +1,170 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+  "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
+  "stated_utc": "2026-11-26T15:33:11.410030+00:00",
+  "target": "current_time",
+  "source": "kernel/fs/inode.c",
+  "recipe": "fs/.inode.o.cmd",
+  "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "first_kept_gain_seconds": null,
+  "status": "original-only preparation planned; no candidate C",
+  "evidence_before_candidate_source": [
+    {
+      "job": 1448,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448/kernel-profile.csv",
+      "samples": 1,
+      "scope": "all-vCPU mixed BUILD samples, no task attribution, absence, frequency or effect claim"
+    },
+    {
+      "job": 1449,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449/kernel-profile.csv",
+      "samples": 0,
+      "scope": "all-vCPU mixed BUILD samples, no task attribution, absence, frequency or effect claim"
+    },
+    {
+      "item": 6,
+      "application": "nginx",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-nginx-01",
+      "arms": 10,
+      "samples": 0,
+      "scope": "whole service sampler context, not build frequency or expected effect"
+    },
+    {
+      "item": 6,
+      "application": "redis",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01",
+      "arms": 10,
+      "samples": 0,
+      "scope": "whole service sampler context, not build frequency or expected effect"
+    },
+    {
+      "item": 6,
+      "application": "database",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-database-01",
+      "arms": 10,
+      "samples": 1,
+      "scope": "whole service sampler context, not build frequency or expected effect"
+    }
+  ],
+  "original_census": {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z/diagnostics.json",
+    "status": "verified",
+    "load_error": 0
+  },
+  "possible_change_after_positive_entry": "Combine existing queried-bit and equal-normalized-nanoseconds predicates into one XOR equality; preserve coarse/fine clock calls, acquire load, multigrain branch and timestamp_truncate. No C before actual original build entry.",
+  "source_semantics_before_candidate": {
+    "original_predicate": "(cns & I_CTIME_QUERIED) && (now.tv_nsec == (cns & ~I_CTIME_QUERIED))",
+    "possible_predicate": "(cns ^ (u32)now.tv_nsec) == I_CTIME_QUERIED",
+    "reason": "The existing clock API returns normalized0<=tv_nsec<NSEC_PER_SEC=1000000000<2^31 and I_CTIME_QUERIED is bit31. For any32-bit cns, XOR equality therefore is exactly queried-bit-set plus equal low31 nanoseconds. This uses the existing clock result, not a new caller restriction or runtime check.",
+    "source_clock": "kernel/kernel/time/timekeeping.c:2598 chooses normalized tk_xtime_coarse or ktime_to_timespec64 result",
+    "filesystem_context": "kernel/mm/shmem.c:5341 sets FS_MGTIME; fs/inode.c:252 maps FS_MGTIME to inode IOP_MGTIME. This is source context, not observed build inode/branch reach.",
+    "limits": "Finite original function entry required; neither original whole-function entry nor filesystem source proves that fine-clock branch is taken or candidate produces different code/normal admission/gain."
+  },
+  "linux_arm_actual_workload": {
+    "retained_job": 1448,
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/api",
+      "OUTPUT=/build/linux/",
+      "/build/linux/libapi.a"
+    ],
+    "description": "Existing frozen linux arm: tools/lib/api subtree of the retained Linux source, producing libapi.a. Keep its original command and arguments.",
+    "scope": "Kernel-source tools subtree workload; no kernel image/Native rebuild. Do not infer a larger kernel compilation from the linux label."
+  },
+  "original_package_preparation_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--run",
+    "20261126-time-original-entry-package",
+    "--jit-witness",
+    "--witness-function",
+    "current_time",
+    "prepare"
+  ],
+  "entry_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build/case4-build",
+    "--build-workload",
+    "linux",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--jit-witness",
+    "--witness-function",
+    "current_time",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+    "--run",
+    "20261126-time-original-linux-entry-witness",
+    "switch-run"
+  ],
+  "entry_preparation_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build/case4-build",
+    "--build-workload",
+    "linux",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--jit-witness",
+    "--witness-function",
+    "current_time",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+    "--run",
+    "20261126-time-original-linux-entry-witness",
+    "switch-prepare"
+  ],
+  "sequence": [
+    "rebind retained original IR/object in the shared package after1841 consumed its guest inputs, no C/image compilation",
+    "one original-only normal/item19 report",
+    "review actual single publisher/build scope and observer lifecycle",
+    "one untimed original Linux tools/lib/api build entry witness",
+    "only after actual build-task armed-address entry, write C and compile/report before candidate execution"
+  ],
+  "entry_limits": "Use actual hardware_hit && at_armed_address with comm/pid/tgid and other_task_hits; zero registered run_cnt is not absence. Prefix stops at first expected make and includes setup/controller, not full-build calls or effect. Debugger measurements are not task-time comparison."
+}
