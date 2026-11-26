@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY同包普通接受与布局对应分析完成 c3d2118197；三个旧偏移读取、Native字段表和证据限制均已入更新流analysis及RQ5。
+
 VERIFY11-26接续（RQ2/RQ5）：同一ad1cafa1故障包中普通verified16的lock_task_sighand也已核对对象/镜像布局。对象PC6/11/16的tsk->sighand读0x5d8，Native BTF及本体均0x670；0x5d8实际为posix_cputimers_work.work.next，core_relo_len0。记录的普通接受不能代替shared_layout前提；因无该函数完整resident JIT/入口/验证trace，不声称它执行错偏移、另有运行故障或普通证明不可靠。companion字段表/反汇编/结论已入diagnosis，analysis和RQ5已记，无新guest/工具/检查或编译。
 
 VERIFY 19:58两步保留数据归因均完成并推送：第1步完成 0318893560；第2步完成 2b0a1c8e4c。更新流analysis及RQ5均已记录具名原因与证据边界，未新跑guest或改变镜像/规则。
