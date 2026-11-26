@@ -253,7 +253,7 @@
       "Original wrapper helper body expanded without replacing any other kernel function."
     ],
     "risks": "Compiler may emit identical or larger code; ordinary verifier/site correspondence may reject. No expected gain from profile shares or prefix counts; function entry does not prove waiters branch entry.",
-    "status": "producer1842 submitted; no candidate load/execution/timing",
+    "status": "compiled different code; normal/site/candidate entry/timing pending",
     "producer": {
       "job": 1842,
       "trial": "1795706650366708935",
@@ -261,7 +261,8 @@
       "source_commit": "2d9ef12540",
       "available_gib_before_submit": 17,
       "dry_run": "complete0;existing single component producer,no Native/image/guest build",
-      "status": "submitted"
+      "status": "complete0;single bound text target, different code",
+      "result": "next8-rwsem/candidate-producer-1842/result.json"
     },
     "config_scope": "# CONFIG_PREEMPT_RT is not set; frozen non-RT implementation only; no cross-config claim",
     "site_config": "next8-rwsem-candidate-site-config.json",

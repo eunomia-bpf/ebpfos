@@ -1,0 +1,39 @@
+{
+  "job": 1842,
+  "trial": "1795706650366708935",
+  "source_commit": "2d9ef12540",
+  "returncode": 0,
+  "target": "up_write",
+  "entries": 1,
+  "text_target": true,
+  "original_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/up_write",
+      "bytes": 1216
+    }
+  ],
+  "candidate_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/up_write",
+      "bytes": 1224
+    }
+  ],
+  "executable_identical": false,
+  "executable_comparison_basis": "C-recompiled original versus candidate from existing producer; not retained ordinary baseline",
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-postdecrement-20261126/package",
+  "normal_verdict": "pending",
+  "site_verdict": "pending",
+  "published": false,
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Compilation/binding success only, not ordinary/site admission, candidate entry, task gain or waiter-branch reach. No image rebuild."
+}
