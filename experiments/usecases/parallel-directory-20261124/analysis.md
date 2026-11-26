@@ -710,3 +710,26 @@ state acceptance and field/operation contracts have not been supplied.
 Source generation and actual holder discovery do not discharge them. No
 new frontend,compiler rule,verifier load,guest or image build was needed
 for this inspection;image CC/LD/AR0/0/0.
+
+## Actual component production1801 (RQ2)
+
+The existing producer completes in807.43s,queue rc0,with no new C frontend.
+All872 selected groups are accounted for:495 emit526 entries(348 text
+targets,178 operations entries),377 stop at composition,and0 are classified
+as BPF backend exceptions. First terminating diagnostics are228 absent
+unchanged provider files,53 absent proposed roots,60 source function type
+mismatches(__SCT__WARN_trap),29 shared data type mismatches(24 nop_mnt_idmap,
+5 init_user_ns),6 ABI mismatches(2 logfc,2 inode_init_owner,1 mode_strip_sgid,
+1 __request_module),and1 multiply-defined d_scan_positives. These categories
+are the compiler's observed first failure,not a prediction of success after
+restoring the named file. Full diagnostics per group,all metadata,actual
+entry maps/binding logs and queue evidence are retained in composition-1801.
+
+The job samples RSS1364107264B/PSS1303363584B with two PSS fallback processes;
+its16GiB reference is observational,not an aggregate cgroup cap. The separate
+per-process address-space cap remains12GiB. Source frontends0;image
+CC/LD/AR0/0/0. No normal verifier or guest ran. All45 missing Source roots
+remain explicit,including those only encountered through a larger holder;
+27 original roots have no retained holder in this discovery. The emitted
+subset is not the full W1 version. Shared-layout migration and inverse,
+state acceptance and field/protocol contracts remain open.

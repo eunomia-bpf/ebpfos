@@ -1,0 +1,45 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1801,
+  "trial": "1795691757121606391",
+  "queue_returncode": 0,
+  "selected_components": 872,
+  "emitted_components": 495,
+  "compiled_entries": 526,
+  "text_targets": 348,
+  "operations_entries": 178,
+  "producer_failures": 377,
+  "first_termination_classes": {
+    "unchanged_provider_missing": 228,
+    "source_function_type_mismatch": 60,
+    "data_type_mismatch": 29,
+    "proposed_root_missing": 53,
+    "ABI_mismatch": 6,
+    "duplicate_symbol": 1
+  },
+  "native_backend_exceptions": 0,
+  "memory": {
+    "budget_bytes": 17179869184,
+    "declared_budget_bytes": 17179869184,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 1364107264,
+    "sampled_tree_pss_peak_bytes": 1303363584,
+    "pss_fallback_processes": 2,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "source_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "normal_verification": false,
+  "new_guest": false,
+  "limits": "495+377=872. First terminating diagnostic only; another failure can be exposed after a missing input is restored. Emission/binding is not proof of scope/layout/protocol safety or ordinary verifier admission. 27 original roots have no retained holder. Full W1 remains open."
+}
