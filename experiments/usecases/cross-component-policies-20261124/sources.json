@@ -199,7 +199,8 @@
     "scheduler_note": "Scheduler roots now compile unchanged: a task retains its own lease over sleep and scheduling; waker and previous-task leases are not request ownership. No deadline dispatch policy is implemented.",
     "receive_note": "tcp_recvmsg_locked now compiles unchanged: reading a TCP skb does not identify an application request or authorize overwriting the reader's explicit task lease. Stream/coalescing attribution and request lifetime remain open. Future packages omit this unchanged root, alongside the two scheduler roots; retained packages are unchanged.",
     "transmit_note": "__tcp_transmit_skb now has unchanged C source:queued bytes retain their existing skb aggregate through the common header copy/clone/segmentation paths;transmission/retransmission must not merge a later socket lease. The unit remains a lowering diagnostic with changed headers;future policy packaging omits the obsolete transmit-time adoption body. No complete layout/holder/byte ownership proof follows.",
-    "transmit_ownership_result": "source-results/W2-1907/result.json"
+    "transmit_ownership_result": "source-results/W2-1907/result.json",
+    "receive_ownership_note": "tcp_data_queue has unchanged C: incoming bytes are not identified by the current socket lease. An existing skb aggregate remains; an unmarked segment stays undeclared. tcp_try_coalesce merges aggregates already carried by absorbed bytes, not a socket/task marker. Persistent streams, application framing and per-byte identity remain unresolved. Future packaging uses the corrected tcp_input source, never the historical socket-adoption body."
   },
   "W3b": {
     "headers": [

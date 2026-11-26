@@ -23,10 +23,9 @@ HERE = Path(__file__).resolve().parent
 # omission here is not a compatibility or installation proof.
 # CPU selection now has its own source version; the clear setter is current.
 RUNS = {
-    'raw/cross-policy-W2receive-1626k': [
-        'net/ipv4/tcp_input.c',
-        'net/core/sock.c',
-    ],
+    'raw/cross-policy-W2receive-1626k': ['net/core/sock.c'],
+    # Incoming bytes keep their declared aggregate; no current-socket adoption.
+    'raw/W2-receive-enqueue-ownership-20261126': ['net/ipv4/tcp_input.c'],
     'raw/W2-cpu-request-order-20261126': ['kernel/sched/fair.c'],
     # The ordering half: the comparator and the request/bio lease carriers.
     'raw/cross-policy-W2-1626p': ['block/blk-mq-sched.c', 'block/blk-merge.c',

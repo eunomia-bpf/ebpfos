@@ -1,0 +1,138 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T20:15:56.263083+00:00",
+  "question": "Can receive enqueue identify incoming request bytes from the current socket lease?",
+  "named_source_defect": "tcp_data_queue merged sk_request_deadline_ns/id into arriving bytes before application framing. An earlier current-socket lease replaces an existing skb aggregate, contrary to the old keeps-its-own comment; an unmarked segment is also guessed to be the current request.",
+  "change": [
+    "Remove current socket lease adoption at tcp_data_queue; unchanged C body remains compiled under the projected headers.",
+    "Keep tcp_try_coalesce inheritance only after successful byte absorption.",
+    "Select the new tcp_input source diagnostic in future packages; historical packages/results stay intact."
+  ],
+  "cases": [
+    {
+      "incoming": "100,idA",
+      "socket": "50,idB",
+      "old": "50,idB",
+      "new": "100,idA"
+    },
+    {
+      "incoming": "0,0",
+      "socket": "50,idB",
+      "old": "50,idB",
+      "new": "0,0"
+    },
+    {
+      "incoming": "50,idA",
+      "socket": "100,idB",
+      "new": "50,idA"
+    },
+    {
+      "coalescing": "successful absorption",
+      "new": "earliest existing skb aggregate retained;not per-byte identity proof"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2receive",
+    "--unit",
+    "net/ipv4/tcp_input.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-receive-enqueue-ownership-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2receive",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch"
+      ],
+      "files": [
+        "include/net/sock.h",
+        "include/linux/skbuff.h",
+        "include/linux/blk_types.h",
+        "include/linux/blk-mq.h",
+        "include/linux/sched.h",
+        "block/bio.c",
+        "block/blk-mq.c",
+        "block/blk-merge.c",
+        "block/blk-flush.c",
+        "block/blk-mq-sched.c",
+        "block/blk-core.c",
+        "kernel/fork.c",
+        "net/core/skbuff.c",
+        "fs/fs-writeback.c",
+        "net/ipv4/tcp_input.c",
+        "net/ipv4/tcp.c",
+        "net/ipv4/tcp_output.c",
+        "net/core/sock.c",
+        "kernel/sched/core.c",
+        "kernel/sched/fair.c"
+      ],
+      "units": {
+        "net/ipv4/tcp_input.c": [
+          "tcp_try_coalesce",
+          "tcp_data_queue"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "block/bio.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-merge.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-flush.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq-sched.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-core.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "kernel/fork.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "net/core/skbuff.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "fs/fs-writeback.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        }
+      },
+      "project_only": false
+    }
+  },
+  "status": "source committed before one focused producer job",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "limits": "No socket setter or framing implementation;no normal/site/network runtime,old TCP WARN repair or complete W2 policy claim. Dynamic fields,storage/lifetime/holders and per-byte request ownership remain unresolved."
+}

@@ -1931,3 +1931,27 @@ historical evidence;this does not establish their repair or solve literal
 binding. C equality and lowering do not prove ABI/behavioral equivalence.
 Conclusion:one unsupported cross-request retagging step is removed;W2 remains
 incomplete as an installed end-to-end deadline policy.
+
+## W2 receive ownership correction (2026-11-26)
+
+Question: can receive enqueue identify newly arriving request bytes from the
+socket currently serving a request? The tcp_data_queue source merged that
+socket marker before application framing. An incoming skb marked100/idA and
+a socket now marked50/idB became50/idB, despite the old comment claiming
+that an already marked segment kept its own identity. Unmarked bytes also
+acquired the socket marker without a byte/request boundary.
+
+The receive adoption hunk is removed. tcp_data_queue C is unchanged; the
+existing tcp_try_coalesce aggregate propagation remains after successful
+byte absorption. This preserves already attached markers and leaves unknown
+incoming bytes undeclared. Future package selection points tcp_input.c at
+the corrected source diagnostic rather than the historical adoption body.
+The old packages and measurements remain historical evidence.
+
+Setup: frozen c6426300d83284b1a41d6fc039ca20944912e017, existing producer,
+only net/ipv4/tcp_input.c and its two requested roots; no image or guest.
+Command and concrete ownership cases are in w2-receive-enqueue-ownership-plan.json;
+the producer dry-run returns0. Compilation is pending the source commit.
+No network result, TCP WARN repair, layout/holder compatibility, socket
+declaration/framing or complete end-to-end deadline policy is established.
+A scalar aggregate still cannot express all request identities in mixed bytes.

@@ -42,23 +42,3 @@ diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
  	atomic_add(delta, &sk->sk_rmem_alloc);
  	sk_mem_charge(sk, delta);
  	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPRCVCOALESCE);
-@@ -5626,10 +5632,19 @@
- 	reason = SKB_DROP_REASON_NOT_SPECIFIED;
- 	tp->rx_opt.dsack = 0;
- 
-+	/* Attach the socket's explicit lease to bytes entering the receive
-+	 * queue, so a later recvmsg and the wakeup it schedules carry the
-+	 * request identity the application set on its socket. A segment that
-+	 * already carries a lease keeps its own.
-+	 */
-+	skb_inherit_application_request(skb, READ_ONCE(sk->sk_request_deadline_ns),
-+					sk->sk_request_id);
-+
- 	/*  Queue data for delivery to the user.
- 	 *  Packets in sequence go to the receive queue.
- 	 *  Out of sequence packets to the out_of_order_queue.
- 	 */
-+
- 	if (TCP_SKB_CB(skb)->seq == tp->rcv_nxt) {
- 		if (tcp_receive_window(tp) == 0) {
- 			/* Some stacks are known to send bare FIN packets

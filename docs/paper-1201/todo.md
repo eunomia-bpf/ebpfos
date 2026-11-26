@@ -464,3 +464,5 @@ USECASE11-26 W2发送归属1680b325f6经1907现有producer确认0：__tcp_transm
 USECASE11-26 counter双边稿1902准入已完成0：原/候选普通verified/load_error0/control0/log未截断，原版siteaccepted0pending、候选OPEN38/0failures（source/BTF/guard及3项write-set未解决，非完整证明）；完整报告next12-counter-two-sided/sites-1902。1905候选入口实际脚本准备0已留，下一步仅该新版本自己的一次真实libbpf入口诊断；当前候选尚未执行/计时，N36/M29/kept0不变，不重跑旧稿或两现行计时组。
 
 USECASE11-26 counter新稿1908/trial1795722990633660736已在16GiB available/AS12GiB下启动唯一libbpf入口诊断，1902准入完整报告408679edea先提交；原2GiB4CPU/同build子cgroup/1905单发布和观察器关闭修正/内存reserve保留，尚无新候选entry/full结果或计时。另沿1875原十臂命令只换counter包和run名预备同参数五对，dry-run0；未提交计时，仍须1908自身实际入口及完整诊断0，不追加确认/重跑。
+
+USECASE11-26 W2接收入队归属源码：移除tcp_data_queue把当前socket租约推给到达字节的猜测；100/idA与socket50/idB原会改成50/idB，未标记字节也被误归属。保留成功coalesce后已有skb聚合传播；后续包仅选新tcp_input源，旧证据保留。w2-receive-enqueue-ownership-plan.json含具体用例及现有producer单TU双root dry0，源码先提交；无新guest/镜像/普通site/TCP效果结论。
