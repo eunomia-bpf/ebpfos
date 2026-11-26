@@ -11627,3 +11627,5 @@ USECASE 2026-11-26 13:12UTC: IDmap1794 now6/10arms(3pairs)all0; newcandidate tas
 USECASE 2026-11-26 13:14UTC: 1792 now9/10arms0(finalcandidatepending);1794 now7/10arms0. Newarms task/ELF/pg_amcheck/bytes0; IDmapcandidateverified1/trusted0,publishrestore1/1/errors0. Rawmetrics/serial/rcs/CSV retained existingprogressdirs.1793 remainsincomplete/report4dd4a65ec7/no rerun. No partialkeep/speedverdict;1792/1794continueunchanged.
 
 USECASE 2026-11-26 13:29UTC: async1792完整10/10臂0，5对中2对候选更快，中位(candidate-control)+2.066878986s（控制中位+3.141%），按原keep规则撤回。task/ELF/3clientworker/5命名字节/finalpg_amcheck0，5候选verified1/trusted0、pubrestore1/1错误0；nginx超时控制56/候选24保留。完整报告next4-postdefect-timing-result/1792，host噪声全保留、不补跑，首次保留收益无；1794继续。
+
+USECASE 2026-11-26 13:31UTC: IDmap1794已9/10臂0（四对及末对控制），新增pair03控制/pair04控制task/ELF/三clientworker/5命名字节/finalpg_amcheck0，原始指标/serial/rcs保留cohort-1794。最后候选尚未完成，不作五对或keep判定；不补跑。
