@@ -104,11 +104,19 @@
       "byte_identical": true
     }
   ],
-  "status": "planned host preparation;not submitted",
+  "status": "host preparation submitted;no loader/guest",
   "normal_admission": false,
   "site_report": false,
   "publication": false,
   "guest": false,
   "image_build": false,
-  "limits": "27 emitted roots/four source units only,not complete holders. Static internal helpers absent as independent roots;reclaim unchanged,migration configuration-excluded. Header equality is not BTF/ABI/layout/population/owner or node authority proof. No normal/site result,loading,placement experiment or frozen configuration change."
+  "limits": "27 emitted roots/four source units only,not complete holders. Static internal helpers absent as independent roots;reclaim unchanged,migration configuration-excluded. Header equality is not BTF/ABI/layout/population/owner or node authority proof. No normal/site result,loading,placement experiment or frozen configuration change.",
+  "source_commit": "5cff4f1f17",
+  "job": {
+    "job": 1927,
+    "trial": "1795730665316857731",
+    "request": "/workspaces/store/queue/job-1927/trials/1795730665316857731/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "result": "source-results/W3-1927/result.json"
 }

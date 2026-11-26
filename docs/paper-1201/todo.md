@@ -554,3 +554,5 @@ USECASE11-26 当前W2整组host构包1926/trial1795730187049739595已在9437cfe6
 USECASE11-26 W2当前整组构包1926/trial1795730187049739595完成0：12TU/50 bound条目，最终image表50行、files.json列103文件均在。完整构包/逐单元metadata/表/资源保留source-results/W2-1926，CSV新增50 prepared行；AS12GiB/RSS1830346752B，无超预算。仅host准备，无loader/发布/guest；auto不是准入，direct_call_closure=false及1830 site拒绝/当前normal-site/布局人口holder仍open，不当完整W2或性能结果。
 
 USECASE11-26 W3当前源码包准备：复用现有w2-package的policy选择，W2默认/marker保持；W3选1916 memcontrol/1917 page/1923 slab/1919 vmalloc，dry0列4TU/27实际入口，两公共头在四来源逐字同。计划w3-current-package-plan.json；提交后仅已有producer/binder host构包，无loader/发布/guest。静态root缺口/reclaim未改/migration配置排除照录，非布局人口holder/节点归属/准入或NUMA放置证明。
+
+USECASE11-26 W3当前host构包1927/trial1795730665316857731在5cff4f1f17提交后启动（23GiB available/AS12GiB，quiet不存在）。四来源27入口dry0，复用既有producer/binder；尚无构包结果，不加载/发布/guest或normal-site/NUMA实测。请求及资源起点source-results/W3-1927已留，W2构包1926完成0的限制不变。
