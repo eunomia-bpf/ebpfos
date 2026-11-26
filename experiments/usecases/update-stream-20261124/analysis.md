@@ -795,3 +795,20 @@ projections/paths and actual current recipe presence are in missing18-inputs.
 The next step invokes the existing producer for the post-fix component inputs,
 retaining patch/projection/frontend/emission failures and the exact reason.
 Image CC/LD/AR0/0/0;single-component production is separate from image work.
+
+## Missing18 post-fix producer preparation (RQ2)
+
+The existing package helper now exposes the already used project_files,
+source_proposal.prepare and image.prepare APIs for the exact18 missing
+commits/22 requested functions. It projects only their changed files onto
+the actual configured checkout HEAD(c642),not the stale tree/sync.json
+identity or historical5ee projection. The checkout/build/image/configuration
+are unchanged;candidate Source overlays and products stay under the same
+persistent tree,in missing-components-c642,separate from61 running packages.
+Only post-fix functions are selected,no old versions or whole-IR discovery.
+Two host workers retain each projection/recipe/frontend/emission outcome.
+Missing .o.cmd inputs are reported by the existing producer rather than
+inventing a build command or enabling a kernel configuration. New code
+receives no blanket original-source field relaxation;normal admission is
+a later observation. Actual CLI dry-run0 precedes the host job. Image
+CC/LD/AR0/0/0;component frontend outputs are recorded separately.

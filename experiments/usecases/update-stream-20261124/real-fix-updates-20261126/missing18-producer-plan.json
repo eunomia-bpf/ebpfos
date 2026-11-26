@@ -1,0 +1,31 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "command": [
+    "python3",
+    "experiments/usecases/update-stream-20261124/packages.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/missing-components-c642",
+    "--produce-missing-real-fixes",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/missing18-inputs.json"
+  ],
+  "dry_run_returncode": 0,
+  "requested_commits": 18,
+  "requested_functions": 22,
+  "host_producer_workers": 2,
+  "source_identity": "Actual configured kernel checkout HEAD; not stale tree/sync.json",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "component_frontends": "Requested only for the named changed translation units through existing source_proposal.prepare; actual outputs recorded per attempt",
+  "guest": false,
+  "discovery": false,
+  "memory_reference_gib": 8,
+  "per_process_address_space_limit_bytes": 12884901888,
+  "output_separate_from_61_running_packages": true
+}

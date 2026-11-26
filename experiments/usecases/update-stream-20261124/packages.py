@@ -102,6 +102,94 @@ def prepare_real_fixes(inputs, pairs, out, *, dry_run=False):
     return result
 
 
+def produce_missing_real_fixes(tree, inventory, out, *, dry_run=False):
+    """Produce only the named post-fix components with the configured producer."""
+    from runtime.link.source_projection import project_files
+    from runtime.link.source_proposal import prepare as proposal
+    from runtime.link.image import prepare as package
+    from tools.common import thread_map
+
+    tree, out = tree.resolve(), out.resolve()
+    records = json.loads(inventory.read_text())['records']
+    kernel = subprocess.check_output(['git', '-C', tree/'kernel', 'rev-parse', 'HEAD'], text=True).strip()
+    if dry_run:
+        return dict(research_questions=['RQ2'], requested_commits=len(records),
+                    requested_functions=sum(len(r['pairs']) for r in records), source_kernel=kernel,
+                    inputs=str(inventory), out=str(out), workers=2, component_producer=True,
+                    image_compilation=dict(CC=0, LD=0, AR=0), guest=False, dry_run=True)
+    out.mkdir(parents=True, exist_ok=True)
+
+    def one(record):
+        folder = out/record['commit']
+        folder.mkdir(exist_ok=True)
+        result = dict(commit=record['commit'], pairs=record['pairs'], source_kernel=kernel,
+                      attempts=[], entries=[], package=None,
+                      image_compilation=dict(CC=0, LD=0, AR=0), guest=False)
+        try:
+            names = [row['source'] for row in record['files']]
+            projection = project_files({name: tree/'kernel'/name for name in names},
+                                       Path(record['patch']), folder/'projection')
+            result['projection'] = projection
+            (folder/'projection.json').write_text(json.dumps(dict(kernel=kernel, **projection), indent=2)+'\n')
+            if projection['status'] == 'projected':
+                overlay = folder/'source-overlay.json'
+                overlay.write_text(json.dumps(dict(version=0, roots=[dict(type='file',
+                    name=str(tree/'kernel'/name), **{'external-contents': str(folder/'projection/new'/name),
+                    'use-external-name': False}) for name in names
+                    if (folder/'projection/new'/name).is_file()]), indent=2)+'\n')
+                requested = [p['function'] for p in record['pairs']]
+                for source in [name for name in names if name.endswith('.c')]:
+                    path = Path(source)
+                    recipe = path.parent/('.'+path.with_suffix('.o').name+'.cmd')
+                    work = folder/('component-'+str(len(result['attempts'])))
+                    attempt = dict(source=source, recipe=str(tree/'build'/recipe),
+                                   recipe_present=(tree/'build'/recipe).is_file(), output=str(work))
+                    result['attempts'].append(attempt)
+                    try:
+                        # The change receives no blanket original-site field
+                        # relaxation. Normal admission and trusted retry are
+                        # later observations, never decisions of this adapter.
+                        entries = proposal(tree, recipe, requested, work, overlay=overlay,
+                                           codegen_options=())
+                        result['entries'].extend(dict(entry, tier='auto') for entry in entries)
+                        attempt.update(status='prepared' if entries else 'no emitted entry',
+                                       targets=[entry['target'] for entry in entries])
+                    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+                        attempt.update(status='producer failed', error=str(error))
+                    attempt['frontend_output_present'] = (work/'source.bc').is_file()
+                    compilation = work/'compiled/compilation.json'
+                    if compilation.is_file():
+                        attempt['compilation'] = json.loads(compilation.read_text())
+                if result['entries']:
+                    package(result['entries'], folder/'package', pack_objects=False)
+                    result.update(status='packaged', package=str(folder/'package'))
+                else:
+                    result['status'] = 'no post-fix entry produced'
+            else:
+                result['status'] = 'patch did not apply to current source'
+        except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+            result.update(status='preparation failed', error=str(error))
+        targets = {entry['target'] for entry in result['entries']}
+        result['functions_without_entries'] = [p['function'] for p in record['pairs']
+                                               if p['function'] not in targets]
+        (folder/'result.json').write_text(json.dumps(result, indent=2)+'\n')
+        print(json.dumps(dict(commit=record['commit'], status=result['status'],
+                              entries=len(result['entries']), package=result['package'])), flush=True)
+        return result
+
+    with thread_map(one, records, jobs=2) as values:
+        results = list(values)
+    result = dict(research_questions=['RQ2'], records=results, source_kernel=kernel,
+                  requested_commits=len(records), requested_functions=sum(len(r['pairs']) for r in records),
+                  successful_component_frontend_outputs=sum(a['frontend_output_present']
+                      for r in results for a in r['attempts']),
+                  image_compilation=dict(CC=0, LD=0, AR=0), guest=False,
+                  scope='Current-source post-fix component production only. No caller rediscovery, image build, '
+                        'normal admission, publication, execution or closure proof.')
+    (out/'missing-component-packages.json').write_text(json.dumps(result, indent=2)+'\n')
+    return result
+
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -111,11 +199,18 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--holder-files', type=Path,
                         help='write the existing version-holder payload map from already packaged real fixes; no packaging or compilation')
+    parser.add_argument('--produce-missing-real-fixes', type=Path,
+                        help='inventory of missing commits to produce as post-fix single-component versions; no image build or guest')
     parser.add_argument('--real-fix-inputs', type=Path,
                         help='retained real-fix producer outputs; package recorded post-fix entry maps without compiling')
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.produce_missing_real_fixes is not None:
+        result = produce_missing_real_fixes(args.tree, args.produce_missing_real_fixes,
+                                           args.out, dry_run=args.dry_run)
+        print(json.dumps({key: value for key, value in result.items() if key != 'records'}))
+        return
     if args.holder_files is not None:
         from experiments.perf.realtime.run import loop_binding
         records = json.loads((args.out/'real-fix-packages.json').read_text())['records']
