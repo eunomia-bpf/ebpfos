@@ -623,3 +623,5 @@ committed plan,using the same final input port with8 workers. It is needed
 because shared declarations affect the previously passing units. No full
 result,component composition,normal load or guest is claimed at this point.
 Image CC/LD/AR=0/0/0;component frontends ran only in the focused producer.
+
+The one full confirmation1799/trial1795689941392829640 is submitted after its real dry-run0:26 TUs/1293 original roots,8workers,the same final reviewed input proposal. Host available25GiB at submission;memory reference16GiB is observational and each process has12GiB address-space cap. No full Source outcome is recorded in this submission. This job performs no component composition,normal verifier replay,guest or image build;all image CC/LD/AR remain0/0/0.

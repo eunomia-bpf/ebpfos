@@ -1,0 +1,23 @@
+{
+  "job": 1799,
+  "trial": "1795689941392829640",
+  "receipt": "/workspaces/store/queue/job-1799/trials/1795689941392829640/receipt.json",
+  "dry_run_returncode": 0,
+  "memory_reference_gib": 16,
+  "per_process_address_space_limit_bytes": 12884901888,
+  "host_available_gib_at_submission": 25,
+  "selected_units": 26,
+  "selected_original_roots": 1293,
+  "jobs": 8,
+  "observed_status": {
+    "Running": {
+      "enqueued_at": "2026-11-26T10:45:41.850724643Z",
+      "start": "2026-11-26T10:45:41.972076344Z"
+    }
+  },
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
