@@ -36,6 +36,7 @@ from runtime.measure.native_trace import capture_start, capture_end, captured_pa
 
 HERE = Path(__file__).resolve().parent
 
+SAMPLE_INTERVAL = 0.1
 
 def loop_binding(config):
     """Use one prepared version for the loop process or the shared control."""
@@ -133,7 +134,7 @@ def cyclic_result(text):
 
 
 def execute(tree, output, image, config, seconds, files, script, sampled=False, timeout_seconds=None,
-            host_scheduler_trace=False, serial_observer=None):
+            host_scheduler_trace=False, serial_observer=None, sample_interval=.01):
     """One guest, input recorder and CPU-pinning path for both control programs."""
     output.mkdir(parents=True, exist_ok=True)
     from experiments.perf.attribution.applications import observed_launch, measurement_files
@@ -201,7 +202,8 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             while not stop.is_set() and not started.wait(.1):
                 pass
             if not stop.is_set():
-                sample_rips(qmp, seconds*100, 0, rips, stop, interval=.01)
+                rounds = int((timeout_seconds or seconds+180)/sample_interval)
+                sample_rips(qmp, rounds, 0, rips, stop, interval=sample_interval)
 
 
         worker = threading.Thread(target=sample) if sampled else None
@@ -365,7 +367,7 @@ def ros2_metrics(output, image):
 
 
 def collect_ros2(tree, applications, output, image, config, interference=False, host_scheduler_trace=False,
-                 bind=None, keep_failed=False, prepare_only=False):
+                 bind=None, keep_failed=False, prepare_only=False, sampled=False):
     """One ROS 2 dataflow boot.
 
     `bind` runs the controller manager under a published kernel rule, so that
@@ -528,14 +530,18 @@ echo $? > /output/stress.rc
             subprocess.run(['sh','-n',str(path)],check=True)
         (output/'launch.sh').write_text(script)
         return dict(prepared=str(output),files=len(files),guest=False,compile=False)
+    rips=[]
     def boot(extra=(),callback=None):
         observed=dict(config)
         observed['extra_qemu_args']=list(config.get('extra_qemu_args',()))+list(extra)
-        execute(tree, output, image, observed, 2, files, script,
-                timeout_seconds=config.get('timeout_seconds', 90),
-                host_scheduler_trace=host_scheduler_trace,serial_observer=callback)
+        rips.extend(execute(tree, output, image, observed, 2, files, script,
+                timeout_seconds=config.get('timeout_seconds', 90), sampled=sampled,
+                host_scheduler_trace=host_scheduler_trace,serial_observer=callback,
+                sample_interval=SAMPLE_INTERVAL))
     if witness:case.observed_jit_boot(tree,image,output,boot,None)
     else:boot()
+    if sampled:
+        (output/'rips.txt').write_text(''.join(f'{rip:x}\n' for rip in rips))
     if config.get('boot_only'):
         return dict(boot_only=True,image=image,payload_files=len(files),raw=str(output),
                     experimental_publication=False,workload=False)
@@ -545,6 +551,8 @@ echo $? > /output/stress.rc
         metrics['publication']={key:value for key,value in json.loads(read(output/'run','publication.json')).items()
                                 if key!='functions'}
     metrics['contention'] = json.loads((output/'contention.json').read_text())
+    if sampled:
+        metrics.update(sampled_rips=len(rips), sample_interval_seconds=SAMPLE_INTERVAL)
     metrics['commands_completed'] = all(status == 0 for status in metrics['statuses'].values())
     (output/'metrics.json').write_text(json.dumps(metrics, indent=2)+'\n')
     if not metrics['commands_completed'] and not keep_failed:
@@ -881,7 +889,8 @@ echo CASE_REALTIME_END > /dev/console
     if args.phase in ('ros2-pilot', 'ros2-load-pilot'):
         print(json.dumps(collect_ros2(args.tree, args.applications, raw/('pilot-'+args.pilot_image), args.pilot_image, config,
                                      interference=args.phase == 'ros2-load-pilot',
-                                     host_scheduler_trace=args.host_scheduler_trace)))
+                                     host_scheduler_trace=args.host_scheduler_trace,
+                                     sampled=args.pilot_sample)))
         return
     if args.phase == 'ros2-pairs':
         if args.compare_loop_scopes:ros2_scope_pairs(args.tree,args.applications,raw,config)
