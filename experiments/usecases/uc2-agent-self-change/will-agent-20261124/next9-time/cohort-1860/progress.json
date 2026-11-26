@@ -1,7 +1,7 @@
 {
   "job": 1860,
   "trial": "1795710174982655377",
-  "status": "running;first pair complete",
+  "status": "running;three arms complete,one full pair plus second-pair candidate",
   "arms": [
     {
       "arm": "pair-00-image",
@@ -100,6 +100,60 @@
       "host_load1_max": 22.23,
       "host_vcpu_runqueue_wait_ms": 5260362.433192,
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-upstream"
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncode": 0,
+      "build_seconds": 45.430317962,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0",
+        "whiteout.rc": "case4-build 0\ncase4-database 0\ncase4-build-path 0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 157.27,
+        "redis.set.p99": 58.847,
+        "redis.get.p99": 44.735,
+        "postgres.p99": 15339.329
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 70,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 23.49,
+      "host_vcpu_runqueue_wait_ms": 3679094.697101,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-01-upstream"
     }
   ],
   "pairs": [
@@ -123,5 +177,6 @@
   "pairs_complete": 1,
   "keep_verdict": "pending all5pairs",
   "first_kept_gain_seconds": null,
-  "limits": "Single completed pair,not a keep or causal gain verdict. Full five pairs required under unchanged rule. All named bytes/pg/clientworker checks0;named after-withdraw snapshot remains before actual outer restore. Full host contention and service tails retained;no exclusion or repeat."
+  "limits": "Only one complete pair,not a keep or causal gain verdict. Second-pair candidate has70nginx timeouts andPGp9915339.329ms despite all related rc0;retain every result,do not exclude/repeat. Full five pairs required under unchanged rule. Named after-withdraw snapshots precede actual outer restore.",
+  "completed_arms": 3
 }

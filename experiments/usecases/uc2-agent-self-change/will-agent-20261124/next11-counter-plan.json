@@ -185,6 +185,7 @@
     "status": "submitted;no completed result yet",
     "dry_run": "complete0;original-only unchanged path",
     "available_gib_before_submit": 15,
-    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126"
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126",
+    "queue_note": "Started same queued1878 once by ID after MemAvailable24GiB/quiet.lockabsent,12GiBAS and frozen6GiBguest known. Existing guest memory reserve remains in force;no group/other job/setting change or repeat."
   }
 }

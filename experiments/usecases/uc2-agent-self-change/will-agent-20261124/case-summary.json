@@ -317,7 +317,7 @@
       }
     },
     "time_queried_xor_cohort_1860_progress": {
-      "completed_arms": 2,
+      "completed_arms": 3,
       "completed_pairs": 1,
       "first_pair": {
         "cycle": 0,
@@ -336,7 +336,25 @@
         "candidate_postgres_p99_ms": 931.286
       },
       "result": "next9-time/cohort-1860/progress.json",
-      "verdict": "pending all5pairs"
+      "verdict": "pending all5pairs;no exclusion/repeat",
+      "latest_unpaired_candidate": {
+        "arm": "pair-01-upstream",
+        "build_seconds": 45.430317962,
+        "service_p99_ms": {
+          "nginx.p99": 157.27,
+          "redis.set.p99": 58.847,
+          "redis.get.p99": 44.735,
+          "postgres.p99": 15339.329
+        },
+        "nginx_errors": {
+          "connect_errors": 0,
+          "read_errors": 0,
+          "write_errors": 0,
+          "timeouts": 70,
+          "http_errors": 0
+        },
+        "host_load1_max": 23.49
+      }
     },
     "idmap_count1_entry_1867": {
       "job": 1867,
