@@ -695,3 +695,13 @@ workload-controller.sh after client startup;scope-from-start is not used,
 so no outer duplicate preloading hides the actual mid-run transaction.
 The24-file holder payload map and exact preparation manifests are retained
 in real-fix-updates-20261126. No guest has yet executed these two versions.
+
+First real-fix online jobs1816/trial1795700229781250793 (check_mem_reg)
+and1817/trial1795700237903852961 (futex_private_hash_put) are submitted
+after the committed code and complete switch-prepare runs. Exact queue
+commands/requests match the two planned commits. Host available memory
+was18GiB;each uses the unchanged2GiB/4vCPU Native guest,an8GiB per-process
+address-space cap and6GiB observational reference. Initial submission
+records are in live-first-two-submission.json. Their actual publication,
+restoration,services and holder observations are not yet read. Image
+CC/LD/AR0/0/0,C frontends0;no fresh discovery or component build.

@@ -1,0 +1,92 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "records": [
+    {
+      "commit": "b66529dc933ed2a698b5bf1a7e4ce652b4861a5e",
+      "job": "1816",
+      "trial": "1795700229781250793",
+      "receipt": "/workspaces/store/queue/job-1816/trials/1795700229781250793/receipt.json",
+      "queue_at_submission": {
+        "id": 1816,
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1816/trials/1795700229781250793/request.json --home /workspaces/store/queue",
+        "status": {
+          "Running": {
+            "enqueued_at": "2026-11-26T13:37:10.232051610Z",
+            "start": "2026-11-26T13:37:10.496365781Z"
+          }
+        }
+      },
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "sh",
+          "experiments/usecases/update-stream-20261124/run-live-apply.sh",
+          "--real-fixes",
+          "b66529dc933ed2a698b5bf1a7e4ce652b4861a5e"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "VERIFY",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 6.0,
+        "task": "1816",
+        "key": "job-1816",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-1816"
+      }
+    },
+    {
+      "commit": "12cd315a7b6a7d7db3f69d98bfe3909275e9451d",
+      "job": "1817",
+      "trial": "1795700237903852961",
+      "receipt": "/workspaces/store/queue/job-1817/trials/1795700237903852961/receipt.json",
+      "queue_at_submission": {
+        "id": 1817,
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1817/trials/1795700237903852961/request.json --home /workspaces/store/queue",
+        "status": {
+          "Running": {
+            "enqueued_at": "2026-11-26T13:37:18.398694599Z",
+            "start": "2026-11-26T13:37:18.499262179Z"
+          }
+        }
+      },
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "sh",
+          "experiments/usecases/update-stream-20261124/run-live-apply.sh",
+          "--real-fixes",
+          "12cd315a7b6a7d7db3f69d98bfe3909275e9451d"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "VERIFY",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 6.0,
+        "task": "1817",
+        "key": "job-1817",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-1817"
+      }
+    }
+  ],
+  "preparation": "live-first-two-preparation.json",
+  "available_host_memory_gib_before_submission": 18,
+  "guest_memory_mib": 2048,
+  "guest_vcpus": 4,
+  "per_process_address_space_limit_bytes": 8589934592,
+  "memory_reference_gib": 6,
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "result": "unobserved; initial queue command only"
+}
