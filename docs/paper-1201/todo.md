@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY11-26服务侧case2（RQ7/RQ5）：1903原唯一五对的首个control pair-00-image完整rc0，nginx1566.45req/s、p991120ms且请求错误全0，build115.589126724s/ELF/validation/controller/六clientworker/五命名字节/pg全0，无候选发布。完整raw/result、原plan与runner窗口表已留cohort-1903；hostload31.03/vCPU wait9719193.158135ms原样保留。当前1/10臂、0/5对，候选pair-00-upstream运行；无配对比值或保留收益，不重跑/不调设置/不新guest，普通/site拒绝及trusted未验证标记不变。
+
 VERIFY第33个guest的保留结果与外部类型归因完成 390733ad04；112B对象导入对336B镜像提供者的差异已记录，未修改加载器或改变失败结果。
 
 VERIFY11-26 20:26（RQ2/RQ5，item21）：1915现有report dry0/精确请求核对后rc0，progress-20261126T2026为33结束/29收据=12完整、2部分、15无绑定，另3OOM及1个release fault无最终状态。新aac98ec816b0的parse_probe_arg为table-only，libbpf解析kmalloc_caches外部类型时-22，0加载/未发布/无verifier结论。BTF核实外层1对3、内层均14，共112对336B；日志[206]/[9018]是类型ID而非长度。三worker/字节/buildELF/pg0，但串口32个nginx timeout保留；build97.198991489s，pgbench1102/0失败。完整raw/表/job资源及import-type.json已留，无新guest/编译/参数或规则变化，1903原组不变。

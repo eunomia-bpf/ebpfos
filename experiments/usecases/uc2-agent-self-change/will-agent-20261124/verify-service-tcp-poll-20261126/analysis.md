@@ -168,3 +168,20 @@ cohort-submission.json preserve the command and scope. The existing runner
 keeps2GiB/4vCPU,nginx scope and sibling libbpf build,without a debugger.
 No cohort result or kept gain exists yet. Collector1904 continues unattended
 from the committed28-guest real-fix snapshot and is no lane wait point.
+
+The first timing control,pair-00-image,has now completed0. The original
+runner's windows.csv records nginx1566.45requests/s,p991120.0ms;Redis
+SET734.72/GET619.45requests/s,p99107.839/121.983ms;PostgreSQL32.780266TPS,
+p993360.893ms. Build115.589126724s,build/ELF/validation/controller,
+six client/worker statuses,five named byte-integrity phases and pg_amcheck
+all return0. nginx request connect/read/write/timeout/HTTP errors are0.
+The control has no changed-version publication. The retained export ends
+with the guest completion marker and return0;actual QEMU argv has no-gdb.
+
+cohort-1903/pair-00-image/ retains the complete raw directory and compact
+result;the cohort plan and emitted windows-through-pair-00-image.csv are
+also retained. Host load1 max31.03 and vCPU runqueue wait9719193.158135ms
+remain context,without exclusion or replay. Only1 of10 arms and0 of5
+pairs have completed;pair-00-upstream is in progress. No candidate/control
+ratio,median,keep or verified-safe gain is claimed. The single cohort and
+original service keep rule remain unchanged. Image CC/LD/AR0/0/0.

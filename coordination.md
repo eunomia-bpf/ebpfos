@@ -1,3 +1,5 @@
+VERIFY11-26服务侧case2（RQ7/RQ5）：1903首个control pair-00-image完整0，nginxp991120ms/1566.45req/s/请求错误0，build115.589126724s及ELF/validation/controller/六clientworker/五字节/pg0，无候选发布。cohort-1903保留完整raw/result、plan及runner窗口表，hostload31.03/vCPU wait9719193.158135ms不排除；当前1/10臂、0/5对，candidate臂继续原单组，不报配对/收益、不重跑或调设置。
+
 VERIFY11-26 20:26（RQ2/RQ5）：33结束guest/29收据=12完整、2部分、15无绑定，另3OOM和1个release fault无最终状态。新aac98ec816b0 parse_probe_arg在libbpf外部类型匹配-22：kmalloc_caches实际对象1×14指针/112B，对当前镜像3×14/336B；[206]/[9018]为BTF ID。0加载/未发布，不当verifier拒绝。三worker/字节/buildELF/pg0但nginx32timeout明确保留，raw/import-type.json及1915报告资源已记。1903仍原唯一服务组，无新guest/编译/设置或规则变化。
 
 VERIFY11-26入口契约追踪（RQ2/RQ5）：lock_task_sighand的保留对象有两arg:nonnull及bpf:stack-args；c642 native入口通过自身BTF构造tsk2368B/flags8B内存权限。旧sighand读取末端1504在该范围内，不能由此证明当前镜像sighand字段对应。现有发布辅助函数作地址选取、未提供shared_layout证明；不新增检查。对象元数据/源码map及analysis/RQ5已记录，明确不是完整验证轨迹/新运行故障；本turn开头32结束guest无新增，1903仍原唯一测量，无新guest/重编。
