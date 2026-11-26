@@ -1,0 +1,2 @@
+job,body,returncode,make_entry_hits,nginx_p99_ms,redis_set_p99_ms,redis_get_p99_ms,postgres_p99_ms,build_seconds_diagnostic_only,build_rc,elf_rc,all_client_worker_rc,all_five_named_byte_rc,pg_amcheck_rc,published_entries,restored_entries,publication_error,restoration_error,task_time_gain,first_kept_gain_seconds
+1824,original,0,1,816.17,335.615,44.927,2675.071,62.457911665,0,0,0,0,0,1,1,0,0,unmeasured,null

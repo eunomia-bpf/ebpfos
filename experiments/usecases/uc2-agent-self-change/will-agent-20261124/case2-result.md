@@ -41,8 +41,9 @@ for the Linux subtree. Original-only lruvec diagnostic1824 subsequently observed
 loaded entry before candidate C was written. Producer1827 compiled the wrapper
 expansion, but1828 rejected it (-22 offset_bounds at74), so it was never
 published or timed. The [proposal report](next6-lruvec/analysis.md) retains the
-original control and every unresolved premise. Final service/restoration output
-for original1824 is still pending. No completed cohort is repeated or excluded
+original control and every unresolved premise. Original1824 has now completed0: build/ELF/three client+worker/five named byte
+snapshots/finalpg_amcheck all0, verified1/trusted0 and publication/restoration1/1
+with errors0; these are instrumented execution diagnostics, not a gain. No completed cohort is repeated or excluded
 for contention. No paper, benchmark setting or image is
 changed by this reconciliation.
 

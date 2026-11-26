@@ -89,4 +89,6 @@ also rejected and139 unresolved premises retained. The original verified/site
 accepted control remains. Candidate publication, entry witness, task-time change,
 service p99 and integrity are unmeasured; no trusted fallback or timing cohort.
 Full evidence: [next6-lruvec](next6-lruvec/analysis.md). First kept gain remains
-unobserved. Original1824 final service/restoration outcome is pending.
+unobserved. Original1824 final service/restoration outcome is complete0, with task/ELF/
+clientworker/5namedbytes/pg0 and verified1/pubrestore1/1/errors0. Its debug
+metrics remain diagnostic, never a task-time gain.
