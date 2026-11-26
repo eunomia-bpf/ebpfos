@@ -140,7 +140,7 @@
   "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "status": "Linux make actual original entry established before new C; full original diagnostic pending",
+  "status": "new C written after original Linux make entry; original final services/restoration still pending",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1831,
@@ -200,5 +200,42 @@
     "dry_run": "complete0; actual1833 hold reviewed",
     "status": "actual make PID7858 entry, arm/remove/detachOK; build observer complete; final services/restoration pending",
     "build_entry_evidence": "next7-filename/original-witness-1834/build-entry-result.json"
+  },
+  "candidate": {
+    "version": "filename-success-first",
+    "definition": "filename_lookup.c",
+    "source": "kernel/fs/namei.c",
+    "recipe": "fs/.namei.o.cmd",
+    "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-success-20261126/package",
+    "producer_command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-success-20261126",
+      "--function",
+      "filename_lookup",
+      "--source",
+      "fs/namei.c",
+      "--recipe",
+      "fs/.namei.o.cmd"
+    ],
+    "stated_utc": "2026-11-26T14:56:39.695597+00:00",
+    "entry_evidence_before_source_commit": "ed122366b9 / next7-filename/original-witness-1834/build-entry-result.json",
+    "change": "Move the existing retval==0 audit decision immediately after the first RCU lookup. Preserve the one ECHILD fallback followed by the one ESTALE revalidation and the shared restore.",
+    "semantics": [
+      "IS_ERR(name) returns the same PTR_ERR without set/restore; all other calls set nameidata once.",
+      "RCU success audits once and restores once, without errno retry comparisons.",
+      "RCU ECHILD does one original-flags attempt; its ESTALE result still does one LOOKUP_REVAL attempt.",
+      "RCU ESTALE directly does one LOOKUP_REVAL attempt; no later ECHILD loop is added.",
+      "All remaining errors skip audit and restore once. Same audit flags LOOKUP_MOUNTPOINT and AUDIT_INODE_NOEVAL.",
+      "No putname call, field/state/lock/allocation/new validation, bounded-retry change or caller contract."
+    ],
+    "risks": "May emit identical or larger code; ordinary/site correspondence may remain unavailable. Original entry does not establish that the success branch dominates. No predicted effect from profile/prefix counts.",
+    "status": "source proposed only; producer/normal/site/candidate execution/timing pending"
   }
 }
