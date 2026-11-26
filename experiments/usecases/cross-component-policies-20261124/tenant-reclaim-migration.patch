@@ -98,6 +98,38 @@ diff --git a/mm/slub.c b/mm/slub.c
  	s = slab_pre_alloc_hook(s, gfpflags);
  	if (unlikely(!s))
  		return NULL;
+@@ -7267,12 +7269,14 @@
+ int __kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags, size_t size,
+ 			    void **p)
+ {
+ 	int i;
++	int node = tenant_placement_nid(NUMA_NO_NODE);
+ 
+-	if (IS_ENABLED(CONFIG_SLUB_TINY) || kmem_cache_debug(s)) {
++	if (node != NUMA_NO_NODE || IS_ENABLED(CONFIG_SLUB_TINY) ||
++	    kmem_cache_debug(s)) {
+ 		for (i = 0; i < size; i++) {
+ 
+-			p[i] = ___slab_alloc(s, flags, NUMA_NO_NODE, _RET_IP_,
++			p[i] = ___slab_alloc(s, flags, node, _RET_IP_,
+ 					     s->object_size);
+ 			if (unlikely(!p[i]))
+ 				goto error;
+@@ -7325,7 +7329,13 @@
+ 		size--;
+ 	}
+ 
+-	i = alloc_from_pcs_bulk(s, flags, size, p);
++	/* Shared per-CPU sheaves do not carry this tenant's node choice.
++	 * Let the existing slow path allocate at the declared node instead.
++	 */
++	if (tenant_placement_nid(NUMA_NO_NODE) == NUMA_NO_NODE)
++		i = alloc_from_pcs_bulk(s, flags, size, p);
++	else
++		i = 0;
+ 
+ 	if (i < size) {
+ 		/*
 diff --git a/mm/migrate.c b/mm/migrate.c
 --- a/mm/migrate.c
 +++ b/mm/migrate.c

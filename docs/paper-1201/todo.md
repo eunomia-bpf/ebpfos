@@ -428,3 +428,5 @@ VERIFY23:10第21项输入对照（RQ2）：补igrab后1520原134成员组合通�
 VERIFY23:13 Native退役（RQ2/RQ4/RQ5）：1358整体rc1，1有效build后第2次guest OOM cc1PID9189失败；8HTTP响应均200/正文4096B正确/连接ID一致，但will_close真、原socket已关闭，失败保留。3729427成功前缀timestamp全部保留，真实失败co-run验证数据修复。callback102/写相关1，观察群释放文本派发0；842FD/284已知地址覆盖，800/36 pub-rest0。Native六boot=2整体pass4fail，累计646callback/26相关，结果native-held-1358；下一Native1359/AOT1417原参数预演0后启动，CC/LD/AR0/0/0。
 
 VERIFY23:17 case3 reader接续（RQ7）：coordinator确认1400用11-17旧reader，remark-scan自17:22无后续；已取消1400并停止确切PID222506，5h50 reader时间及partial留discovery-1400-old-reader-at-cancel-20261124T2315Z。只从34e829dea4重建host reader（1 CXX/1 link、40s、rc0），装入compiler/link-units，旧binary留.20261117；已有phobos2049–2051为59/59字段匹配、ext4 692组件/142s对旧41432s，非本机新测量。原命令替代1530/trial1795561947478998415已运行，从其产物继续loop包、Native/AOT资格及quiet.lock40臂；reader-1530保留build/请求，code-map已记，imageCC/LD/AR0/0/0。
+
+USECASE11-26 W3批量slab源码：发现bulk入口直接消费per-CPU sheaf，fallback也未经过已有slab_alloc_node节点选择。现有tenant-reclaim-migration.patch补为仅有租户节点声明时绕过共享bulk缓存、在既有逐对象slow分支传入声明节点；未声明、GFP回退、失败清理、初始化/计费/KFENCE不变。仅源码改动，dry-run0/patch applies；现有单TU producer待收，不新增guest/布局/NUMA实测，不称完整W3策略。w3-bulk-placement-plan.json。

@@ -1,0 +1,103 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T19:07:56.746556+00:00",
+  "question": "Does the declared tenant-node source policy reach the bulk slab allocation entry rather than only slab_alloc_node?",
+  "named_source_defect": "kmem_cache_alloc_bulk_noprof obtains arbitrary local objects from alloc_from_pcs_bulk; its __kmem_cache_alloc_bulk fallback calls refill_objects or ___slab_alloc with NUMA_NO_NODE. Neither path traverses the existing slab_alloc_node tenant lookup, so bulk allocations bypass the declaration.",
+  "source": "tenant-reclaim-migration.patch",
+  "change": [
+    "Keep the original per-CPU fast path when the tenant has no declaration. A declared tenant bypasses it and follows the existing bulk fallback.",
+    "In __kmem_cache_alloc_bulk, use the existing per-object allocation branch with the declared node; keep NUMA_NO_NODE and the original branch choice when undeclared.",
+    "Retain original GFP flags, failure cleanup, object initialization/accounting hooks and KFENCE handling; no __GFP_THISNODE, eligibility restriction, node-validation check, new field or change to the kernel checkout."
+  ],
+  "cases": [
+    {
+      "declaration": "undeclared0",
+      "bulk_fast_path": "original alloc_from_pcs_bulk",
+      "fallback": "original refill/debug branch with NUMA_NO_NODE"
+    },
+    {
+      "declaration": "valid node N encoded N+1",
+      "bulk_fast_path": "bypassed",
+      "fallback": "existing ___slab_alloc loop with node N and original GFP/fallback semantics"
+    },
+    {
+      "allocation_failure": "any index of existing slow loop",
+      "behavior": "original partial cleanup and all-or-nothing bulk result"
+    },
+    {
+      "size": "zero",
+      "behavior": "original public early return before policy lookup"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/slub.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126"
+  ],
+  "status": "source ready; dry-run0 and patch applies; existing producer submission follows source commit",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "limits": "Source-only component correction. Frozen CONFIG_NUMA is off; no node-placement measurement or normal/site admission claimed. Existing memcg objects need population/layout/lifetime support and valid-node authority; no setter installed. Concurrent declaration updates can be observed independently at bulk cache and fallback boundaries; no atomic transaction is claimed. Existing prefilled sheaf reuse and all asynchronous owner attribution remain open; this does not make W3 source-complete or implement reclaim preference.",
+  "dry_run": {
+    "policy": "W3b",
+    "patch": [
+      "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-reclaim-migration.patch"
+    ],
+    "files": [
+      "include/linux/memcontrol.h",
+      "mm/migrate.c",
+      "mm/vmscan.c",
+      "mm/page_alloc.c",
+      "mm/slub.c",
+      "mm/memcontrol.c"
+    ],
+    "units": {
+      "mm/slub.c": [
+        "__kmalloc_cache_node_noprof",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "__kmem_cache_alloc_bulk",
+        "alloc_from_pcs",
+        "kmalloc_nolock_noprof",
+        "kmem_cache_alloc_bulk_noprof",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_alloc_noprof",
+        "kmem_cache_prefill_sheaf",
+        "kmem_cache_refill_sheaf",
+        "kmem_cache_return_sheaf",
+        "slab_alloc_node"
+      ]
+    },
+    "lower_only": true,
+    "layout_install": false,
+    "publication": false,
+    "image_build": false,
+    "guest": false,
+    "projection_only": {
+      "mm/migrate.c": {
+        "functions": [
+          "migrate_pages",
+          "alloc_migration_target"
+        ],
+        "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
+      }
+    },
+    "project_only": false
+  },
+  "patch_application": "git -C kernel apply --check:0; corrected hunk counts with existing recount helper"
+}
