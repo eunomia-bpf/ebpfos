@@ -984,3 +984,21 @@ the committed17-receipt table and actual dry-run0. Its exact initial queue
 request matches next-arm-after17-plan.json. It runs only the host report
 on the next completion event;no new guest,Source frontend or discovery.
 The next event itself remains unobserved.
+
+## Eighteenth completed arm (RQ2)
+
+Collector1861 completes0 at16:36:15Z on4c483644d1a7. All three freeze/thaw
+callbacks fail normal load and trusted retry with-2:do_thaw_all_callback
+lacks .str.29.13949;filesystems_freeze_callback and filesystems_thaw_callback
+lack .str.30.13950. The _printk varargs notes are also retained. Zero programs
+load and publication is not attempted;no publish/detach interval exists.
+All3 service workers,libbpf build and database-integrity checks return0.
+These baseline results do not establish successful callback replacement.
+
+next-arm-after-17 now records18 receipts:7 complete transactions,2 partial,
+9 with no runnable binding. Population79 commits/103 requested functions,
+61 retained packages and18 named production failures remains unchanged.
+The complete new raw directory is retained as live-commits/4c483644.../
+record.tar.gz and the collector metadata/resources accompany the new table.
+No guest,frontend,discovery or image build was started to collect these data.
+Image CC/LD/AR0/0/0. Source-code execution and full composition remain open.
