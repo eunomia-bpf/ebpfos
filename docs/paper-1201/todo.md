@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY第39/40个结束guest的原始数据、逐版本表及边界说明更新完成 df062bf4c7；40结束/35收据，真实修复流整体仍未完成。
+
 VERIFY11-26 23:22（RQ2/RQ5，item21）：report1931实际dry0/请求核对后rc0，progress-20261126T2340为40结束/35收据=16完整、2部分、17无绑定，另3OOM及2执行故障缺最终状态，前38行逐字段未变（目录为输出名，实际时间见收据）。dd3dba6c serial8250_handle_irq普通verified16（87insns）发布恢复1/1、238.911603/0.365629ms；f611db9b try_to_unmap_one普通-22（nullable指针与无界最小值算术）后trusted18发布恢复1/1、602.524896/0.630913ms。两guest六clientworker/五字节/buildELFvalidation/pg0，但nginx32/48timeout保留；build178.383243429/177.228323570s、pgbench313/596且失败0。发布前及发布时仅Redis活跃，不作入口执行或完整退役证明。完整raw/观察JSON/逐版本表/1931资源已留，无新guest/编译/准入或设置变化；1903仍3/10臂1/5对。
 
 VERIFY 1903第三臂的原始数据与逐臂结果更新完成 0248dd75b3；3/10臂、1/5对，整体五对尚未结束。
