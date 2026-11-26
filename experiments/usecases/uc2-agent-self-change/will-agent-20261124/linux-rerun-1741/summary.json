@@ -1,0 +1,27 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1741,
+  "queue_returncode": 0,
+  "arm_passes": 6,
+  "arm_failures": 4,
+  "complete_pairs": 3,
+  "planned_pairs": 5,
+  "positive_candidate_counter_observations": 0,
+  "exact_id_counter_observations": 284,
+  "decision": "not_measured; no positive candidate execution witness,4 incomplete arms; not kept; no further repeat",
+  "known_scope_bug_fixed_in_generated_scripts": true,
+  "no_new_guest": true,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "labelled_time_observations": {
+    "candidate_label_faster_pairs": 3,
+    "median_delta_seconds": -0.4895340380000004,
+    "scope": "descriptive labels only; no claimed candidate effect"
+  }
+}

@@ -1,0 +1,4 @@
+cycle,program_id,source,counter_observations,max_run_cnt,positive_counter_observed,published_scope,build_group,linked_entries,restored_entries,publication_error,restoration_error,pipeline_bugs
+0,5,actual publication.functions[].copies[].load.program_id,93,0,False,/sys/fs/cgroup/case4-database,/sys/fs/cgroup/case4-database/case4-build,1,1,0,0,0
+1,5,actual publication.functions[].copies[].load.program_id,97,0,False,/sys/fs/cgroup/case4-database,/sys/fs/cgroup/case4-database/case4-build,1,1,0,0,0
+2,5,actual publication.functions[].copies[].load.program_id,94,0,False,/sys/fs/cgroup/case4-database,/sys/fs/cgroup/case4-database/case4-build,1,1,0,0,0

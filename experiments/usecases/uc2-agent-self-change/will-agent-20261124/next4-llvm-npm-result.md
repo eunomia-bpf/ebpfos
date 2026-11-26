@@ -72,4 +72,37 @@ Same packages, same workload, same five-pair shape, run once under the named
 defect above, with the build nested inside the published cgroup
 (`case4-database/case4-build`) so the rule covers it.
 
-_Pending job 1741._
+The single named-defect rerun has ended. Six arms export successfully (three
+complete pairs),while the four arms of cycles3–4 stop after600s of console
+silence. Both control and candidate labels fail in those cycles. Each emits
+build success and nginx/PostgreSQL client status0,but the Redis CSV stays
+at its header and no Redis completion/final archive is emitted. The exact
+Redis stall cause lacks a socket/process capture; no cause is invented.
+Serial-only build observations stay separate from complete arm results.
+
+The generated candidate scripts now publish at case4-database and put the
+build in case4-database/case4-build,confirming eb5c14d948's scope correction.
+All three complete candidate arms load one verified program,publish and
+restore one entry without errors,and pass byte/ELF/build/pg_amcheck checks.
+Actual publication receipts identify program5; joining that ID to the
+counters gives93,97 and94 observations respectively,with maximum run_cnt0
+in each. This gives no positive execution witness. A zero counter alone
+cannot prove that every direct call was absent; the retained samples also
+have no readahead hit. No candidate effect is established.
+
+| Cycle | Control seconds | Candidate label seconds | Outcome |
+|---|---:|---:|---|
+|0|3.636573236|3.256105427|complete; no positive candidate counter|
+|1|3.055633579|2.566099541|complete; no positive candidate counter|
+|2|3.097191171|2.582737313|complete; no positive candidate counter|
+|3|missing final arm|missing final arm|both console-idle failures|
+|4|missing final arm|missing final arm|both console-idle failures|
+
+The three complete pair labels have median delta-0.489534038s. That is a
+descriptive workload observation,not a gain attributed to the proposed
+readahead version. The predeclared five-pair integrity/speed rule is not
+satisfied,and execution reach remains unmeasured. Decision: not_measured,
+not kept; no further repeat. Queue return0 comes from the shell runner's
+closing echo and the pair driver retaining failures; it does not override
+the four failed arms. Full windows,pairs,counters,scripts,serials,exports
+and receipts are retained in linux-rerun-1741. Image CC/LD/AR0/0/0.
