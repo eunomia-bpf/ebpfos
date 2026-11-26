@@ -13,8 +13,11 @@ The snapshot still referenced ____task_lease_offsets from a retired header
 that it no longer included. Its active branch now uses standard offsetof
 against the actual proposed task_struct; the unused header with a stale
 numeric deadline offset is removed. This is a compile-time source repair,
-not new runtime validation or an image/configuration change. Active-branch
-and frozen-stub syntax evidence will be recorded in the source plan.
+not new runtime validation or an image/configuration change. Existing-script syntax jobs1858 (frozen stub) and1859 (active snapshot with
+-D and the existing1826 source overlay) both returned0. They retained101
+and99 warnings respectively. Full logs are in ../source-results/W2-1858 and
+W2-1859; w2-task-snapshot-source-plan.json records the commands. No BPF
+object, normal/site admission, installed storage, image or guest was produced.
 
 The records below describe earlier pointer/bio-table proposals and their
 then-current syntax runs. They are historical, not a current installation or

@@ -897,7 +897,7 @@ CONFIG_LINK_MIGRATION branch. It now uses standard offsetof on the proposed
 fields; the unused header with a stale numeric offset is removed. This changes
 only compile-time range declarations, not snapshot enumeration/locking or
 any running policy. See w2-task-snapshot-source-plan.json for focused syntax
-evidence; no image, frozen configuration or runtime layout is changed.
+evidence; no image, frozen configuration or runtime layout is changed. Jobs1858/1859 completed0 with the existing clang-18 -fsyntax-only script; stub101/active99 warnings are retained. The active case used the existing1826 projection and a command-line CONFIG_LINK_MIGRATION define only. No BPF object/admission, image or running layout was produced. Full source-results/W2-1858 and W2-1859 records preserve the limits.
 
 
 The first design kept a task's lease in a `kzalloc`ed object and reached it

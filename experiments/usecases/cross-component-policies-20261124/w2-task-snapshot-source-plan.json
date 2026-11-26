@@ -32,6 +32,43 @@
       ]
     }
   ],
-  "status": "source committed before focused syntax proof; no runtime installation",
-  "limits": "Existing syntax-check front-end only, not BPF production/admission or execution. -D selects a syntax-only branch and reads an existing component projection; frozen kernel.config/image/Native remain untouched. Source population/idle-task coverage/stopped transaction/lifetime/holder closure remain open."
+  "status": "both syntax cases complete0;stub101warnings/active99warnings retained;no BPF/image/layout/runtime proof",
+  "limits": "Existing syntax-check front-end only, not BPF production/admission or execution. -D selects a syntax-only branch and reads an existing component projection; frozen kernel.config/image/Native remain untouched. Source population/idle-task coverage/stopped transaction/lifetime/holder closure remain open.",
+  "source_commit": "82ec2bcd8f",
+  "dry_run": "sh -n existing syntax-check.sh0; inspected two argv and existing source overlay; no guest",
+  "available_gib_before_submit": 18,
+  "results": [
+    {
+      "job": 1858,
+      "trial": "1795710076353468816",
+      "case": "frozen-stub",
+      "returncode": 0,
+      "source_commit": "82ec2bcd8f",
+      "source": "task-lease-epoch/task_lease_epoch.c",
+      "frontend": "existing syntax-check.sh clang-18, -fsyntax-only",
+      "warnings": 101,
+      "bpf_production": false,
+      "image_build": false,
+      "guest": false,
+      "publication": false,
+      "request": "/workspaces/store/queue/job-1858/trials/1795710076353468816/request.json",
+      "limits": "Syntax only, with all warnings retained. Active case selects CONFIG_LINK_MIGRATION via -D and reads existing1826 source overlay; frozen config/image unchanged. No storage population/lifetime/idle-task coverage/stopped transaction or normal/site admission proof."
+    },
+    {
+      "job": 1859,
+      "trial": "1795710077230736180",
+      "case": "active-snapshot-syntax-only",
+      "returncode": 0,
+      "source_commit": "82ec2bcd8f",
+      "source": "task-lease-epoch/task_lease_epoch.c",
+      "frontend": "existing syntax-check.sh clang-18, -fsyntax-only",
+      "warnings": 99,
+      "bpf_production": false,
+      "image_build": false,
+      "guest": false,
+      "publication": false,
+      "request": "/workspaces/store/queue/job-1859/trials/1795710077230736180/request.json",
+      "limits": "Syntax only, with all warnings retained. Active case selects CONFIG_LINK_MIGRATION via -D and reads existing1826 source overlay; frozen config/image unchanged. No storage population/lifetime/idle-task coverage/stopped transaction or normal/site admission proof."
+    }
+  ]
 }

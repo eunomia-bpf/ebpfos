@@ -186,3 +186,5 @@ W2,1606,1795567876215355328,net/core/skbuff.c,skb_segment_list,compiled,,/worksp
 W3b,1837,1795705452671025569,mm/vmscan.c,shrink_node,compiled,source byte-identical to pinned; invalid GFP override removed,/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126
 W3b,1837,1795705452671025569,mm/vmscan.c,balance_pgdat,not_independently_emitted,requested root absent from independent producer outputs,/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126
 W3b,1837,1795705452671025569,mm/migrate.c,alloc_migration_target,projected_only,no recipe/CONFIG_MIGRATION; source owner corrected,/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126
+W2-task-snapshot,1858,1795710076353468816,task-lease-epoch/task_lease_epoch.c,frozen-stub,syntax_only_pass,101warnings retained; no BPF/image/layout,/workspaces/store/queue/job-1858/trials/1795710076353468816/request.json
+W2-task-snapshot,1859,1795710077230736180,task-lease-epoch/task_lease_epoch.c,active-snapshot-syntax-only,syntax_only_pass,99warnings retained; no BPF/image/layout,/workspaces/store/queue/job-1859/trials/1795710077230736180/request.json

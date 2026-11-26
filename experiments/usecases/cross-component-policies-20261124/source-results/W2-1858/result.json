@@ -1,0 +1,16 @@
+{
+  "job": 1858,
+  "trial": "1795710076353468816",
+  "case": "frozen-stub",
+  "returncode": 0,
+  "source_commit": "82ec2bcd8f",
+  "source": "task-lease-epoch/task_lease_epoch.c",
+  "frontend": "existing syntax-check.sh clang-18, -fsyntax-only",
+  "warnings": 101,
+  "bpf_production": false,
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "request": "/workspaces/store/queue/job-1858/trials/1795710076353468816/request.json",
+  "limits": "Syntax only, with all warnings retained. Active case selects CONFIG_LINK_MIGRATION via -D and reads existing1826 source overlay; frozen config/image unchanged. No storage population/lifetime/idle-task coverage/stopped transaction or normal/site admission proof."
+}

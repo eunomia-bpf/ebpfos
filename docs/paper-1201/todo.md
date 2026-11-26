@@ -50,6 +50,8 @@ USECASE11-26 current_time原版1847完整0：实际make9252入口，16rc0/verifi
 
 USECASE11-26 current_time候选1852完整0：make9724已实入候选JIT，verified1/trusted0、发布恢复1/1错误0，build/ELF/三服务clientworker/5命名字节/pg等16rc0，nginx请求错误全0。调试p99 nginx698.57/RedisSET79.999GET44.991/PG2292.722ms、build7.144190169s只保存诊断不作比较。2962b3d53f存完整结果后，唯一五对Linux计时1860/trial1795710174982655377已提交，free25GiB、AS12GiB/原2GiB4CPU/原交替顺序/同build作用域/无调试器；1850 site OPEN8仍保留。计时尚无结果/不提前宣称保留收益。
 
+USECASE11-26 W2源修复82ec2bcd8f：可选task快照仍调用未再包含的旧偏移宏，改为实际字段offsetof，并移除未使用且固定偏移过期的头文件；当前源码目录同步改正“任务指针适配器/动态skb已可安装/仍有wait-entry字段”等旧描述，历史classifier与原始数据保留。1858冻结stub/1859命令行选择完整快照+既有1826 overlay的现有clang-18语法检查均0，101/99警告完整保存；只验证语法，不是BPF生产、字段人口/寿命、准入、布局安装或W2运行。source-results/W2-1858、W2-1859及w2-task-snapshot-source-plan.json；冻结配置/镜像未改。
+
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。
