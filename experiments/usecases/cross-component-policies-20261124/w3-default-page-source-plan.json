@@ -1,0 +1,111 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T20:43:33.846736+00:00",
+  "named_source_gap": "An unspecified allocation API can normalize NUMA_NO_NODE or directly select numa_mem_id before reaching tenant_placement_nid(preferred_nid);the latter preserves every concrete node and therefore cannot identify that lost default intent.",
+  "source": "get_free_pages_noprof (actual c642 name,without a double-underscore prefix)",
+  "source_references": [
+    {
+      "path": "kernel/include/linux/gfp.h",
+      "line": 249,
+      "observation": "default bulk wrapper passes concrete numa_mem_id"
+    },
+    {
+      "path": "kernel/include/linux/gfp.h",
+      "line": 310,
+      "observation": "alloc_pages_node converts NUMA_NO_NODE to numa_mem_id"
+    },
+    {
+      "path": "kernel/include/linux/gfp.h",
+      "line": 329,
+      "observation": "UMA alloc_pages_noprof passes concrete numa_node_id"
+    },
+    {
+      "path": "kernel/mm/page_alloc.c",
+      "line": 5275,
+      "observation": "get_free_pages_noprof has no node parameter and selects alloc_pages_noprof"
+    }
+  ],
+  "change": "At the no-node get_free_pages_noprof API,read scope declaration before calling default wrapper. Undeclared calls original alloc_pages_noprof;declared calls existing alloc_pages_node_noprof. Same gfp & ~__GFP_HIGHMEM,order,null return and page_address. Existing get_zeroed_page_noprof unchanged.",
+  "cases": [
+    {
+      "scope": "undeclared",
+      "result": "original alloc_pages_noprof policy and flags/order"
+    },
+    {
+      "scope": "declared valid eligible nodeN",
+      "result": "alloc_pages_node_noprof(N,same flags/order)"
+    },
+    {
+      "api": "get_zeroed_page_noprof",
+      "result": "existing common helper gets gfp|__GFP_ZERO,order0"
+    },
+    {
+      "api": "explicit-node or mempolicy-selected lower-level caller",
+      "result": "existing concrete-node preservation unchanged;this step does not infer lost intent"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/page_alloc.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W3b",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-reclaim-migration.patch"
+      ],
+      "files": [
+        "include/linux/memcontrol.h",
+        "include/linux/sched/mm.h",
+        "mm/migrate.c",
+        "mm/vmscan.c",
+        "mm/page_alloc.c",
+        "mm/slub.c",
+        "mm/memcontrol.c"
+      ],
+      "units": {
+        "mm/page_alloc.c": [
+          "__alloc_frozen_pages_noprof",
+          "alloc_pages_bulk_noprof",
+          "alloc_frozen_pages_nolock_noprof",
+          "get_free_pages_noprof",
+          "get_zeroed_page_noprof"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "mm/migrate.c": {
+          "functions": [
+            "migrate_pages",
+            "alloc_migration_target"
+          ],
+          "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
+        }
+      },
+      "project_only": false
+    }
+  },
+  "status": "source ready;compile after commit",
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Partial API coverage only,no general page-cache/page-table placement claim. NUMA off means no distinct two-node observation,not proof that declarations are ignored or invalid nodes are safe. Valid populated eligible node/declaration writer,population/layout/holders,final objcg ownership and normal/site/binding remain unresolved. No benchmark or kernel configuration change."
+}

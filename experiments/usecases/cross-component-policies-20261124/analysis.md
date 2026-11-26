@@ -864,18 +864,19 @@ caller's value, and the tenant's cgroup scope decides which is loaded.
 ```
 # CONFIG_NUMA is not set
 ```
-Under that configuration the `node`/`nid` a `slub` or page-allocator path
-takes is the single online node, so storing `1` instead of the caller's value
-changes nothing observable — the arm would measure a no-op for the placement
-itself. `shrink_node`/`alloc_migration_target` likewise exist only inside
-`CONFIG_MIGRATION`, so the reclaim-and-migrate half compiles but cannot
-observe a second node.
+Correction2026-11-26: the configuration has no distinct second-node placement
+observation,but this does not make a node1 override harmless or a no-op.
+Current bulk/prefill/refill code consults the declaration outside CONFIG_NUMA;
+get_node directly indexes per_node[node]. Node authority remains unresolved.
+Only the local alloc_from_pcs node_requested branch is necessarily false.
+alloc_migration_target is excluded by absent CONFIG_MIGRATION;shrink_node
+exists and was lowered unchanged,so reclaim itself is not disabled.
 
-Consequence, recorded in the todo's item 23 line: W3's sources and their
-lowering are complete and committed; a **timed W3 arm** needs either a
-two-node image (forbidden: images are frozen) or a W3 workload that observes
-placement through something other than node choice. That is a choice for the
-lane that runs the W3 arm; the source side is no longer the blocker.
+W3 remains partial source preparation. Default page wrappers can normalize
+an implicit node before the lower helper,while object population,holder
+closure,final charge ownership and reclaim policy remain incomplete. The
+frozen image blocks a distinct two-node measurement;source completeness is
+an additional unresolved requirement,not a consequence of changing config.
 
 Evidence: `raw/cross-policy-W3b-1626x/source-results.json` and each unit's
 `result.json`; the config lines are in
@@ -1177,10 +1178,12 @@ nid = tenant_placement_nid(folio_nid(src)); /* mm/migrate.c */
 
 `tenant-placement.patch` is the earlier, cruder form of the same idea
 (`node = 1`). The two edit the same lines and do not coexist; the declaration
-version is the complete one — it carries the override at every anchor *and* the
-per-cgroup declaration that decides what the override returns.
+version is the later declaration-based source. Its projected anchors do not
+establish that every default API reaches the declaration or that the full
+placement policy,ownership and layout protocol are implemented.
 
-So `W3b` **is** the full family, verified in its own projection:
+The recorded W3b projection contains the declared source anchors;this is
+not normal verification or complete placement coverage:
 
 | Check | Result |
 |---|---|
@@ -1557,7 +1560,7 @@ takes a source-level result for a measurement.
 | policy | in the frozen image | what a measurement needs |
 |---|---|---|
 | **W2** request deadline, end to end | publication only, and it does not survive a run: five separate boots of the package published `linked 29` and each one WARNed in the compiled `tcp_recvmsg_locked` ("TCP recvmsg seq # bug") and never reached `CASE_REALTIME_END`; in the 5-pair cohort every candidate arm is rc 1 `guest incomplete` against a clean rc 0 control. See `uc2-agent-self-change/will-agent-20261124/case2-result.md`. | the per-task lease *adapter* needs `CONFIG_LINK_MIGRATION`, which the frozen configuration does not define, so `task_lease_epoch.c` compiles to stubs and the lease arm (job 1654) hangs on the lease path |
-| **W3** tenant kernel-memory placement | source only: `# CONFIG_NUMA is not set`, so `node_requested` is false for every call, `tenant_placement_nid()` is never consulted and page allocation has one node | an image with `CONFIG_NUMA=y` and `CONFIG_NODES_SHIFT>=1`, plus a guest with two NUMA nodes and memory on both. `CONFIG_COMPACTION` unset and `CONFIG_MIGRATION` absent additionally rule out the compaction and migration-target boundaries |
+| **W3** tenant kernel-memory placement | partial source only. Frozen NUMA off prevents distinct two-node observation;current policy reads are not all compiled away. Default page routing,node authority,population/holders and ownership remain incomplete | Frozen configuration unchanged;no placement run. CONFIG_MIGRATION excludes migration target but not unchanged reclaim. Component source observations and limits are recorded below |
 | **W1** parallel directory operations (not merged) | not in the image | its own lowering and a run |
 | **ext4 block allocation** (single component) | measured: the r4 policy arm moves extents 106→68 and 19→13 | nothing further |
 
@@ -2061,3 +2064,35 @@ outputs remain in the recorded store path. Peak process-tree RSS was
 and complete typed/binding/layout/holder closure remain unverified.
 The original charging-scope accessor body was moved byte-identically,not
 reimplemented. No normal/site report,guest,image or placement result exists.
+
+## W3 source routing: default page APIs before node normalization (2026-11-26)
+
+Question: does the low-level unspecified-node helper actually see an
+unspecified request? The pinned gfp.h:310 wrapper resolves NUMA_NO_NODE to
+numa_mem_id before calling the lower allocator;the non-NUMA alloc_pages
+wrapper at:329 and bulk macro at:249 pass a concrete CPU node directly.
+The policy correctly preserves every concrete caller target,so these
+default routes do not consult the declaration at the existing low anchor.
+Changing all concrete targets would also replace explicit caller choices.
+
+The actual no-node source API is get_free_pages_noprof(gfp,order) at
+page_alloc.c:5275. It now reads tenant_placement_nid(NUMA_NO_NODE) before
+normalization:undeclared uses the exact original alloc_pages_noprof call;
+declared uses existing alloc_pages_node_noprof. Both keep the original
+gfp & ~__GFP_HIGHMEM,order,null return and page_address behavior. The
+existing get_zeroed_page_noprof common-helper call remains unchanged.
+This step covers those APIs only;other default,page-cache and page-table
+allocation boundaries are still unimplemented. No global concrete-node
+override,eligibility check,hook or configuration change is added.
+
+The earlier claim that NUMA off makes every policy read disappear or every
+node1 override a no-op is withdrawn in this analysis and the existing
+w3-two-node-requirements.json. Current bulk/prefill/refill source reads the
+policy outside CONFIG_NUMA,and slub.c:441 get_node indexes per_node[node].
+This is a source premise gap,no observed runtime fault or safety result.
+Absent CONFIG_MIGRATION excludes migration target,not shrink_node reclaim.
+
+Setup: same frozen kernel/config,existing producer and only mm/page_alloc.c
+with its three retained roots plus the two default API roots. Source dry0
+and patch-apply0 are recorded in w3-default-page-source-plan.json. No guest,
+image,normal/site admission or placement result is requested.

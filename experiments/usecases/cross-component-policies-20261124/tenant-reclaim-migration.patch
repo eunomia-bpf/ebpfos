@@ -87,6 +87,23 @@ diff --git a/mm/page_alloc.c b/mm/page_alloc.c
  	/*
  	 * There are several places where we assume that the order value is sane
  	 * so bail out early if the request is out of bound.
+@@ -5274,8 +5274,15 @@
+  */
+ unsigned long get_free_pages_noprof(gfp_t gfp_mask, unsigned int order)
+ {
+ 	struct page *page;
++	int node = tenant_placement_nid(NUMA_NO_NODE);
+ 
+-	page = alloc_pages_noprof(gfp_mask & ~__GFP_HIGHMEM, order);
++	/* This API has no caller-specified node; keep the original policy when
++	 * the allocation scope has no declaration.
++	 */
++	if (node == NUMA_NO_NODE)
++		page = alloc_pages_noprof(gfp_mask & ~__GFP_HIGHMEM, order);
++	else
++		page = alloc_pages_node_noprof(node, gfp_mask & ~__GFP_HIGHMEM, order);
+ 	if (!page)
+ 		return 0;
 @@ -7718,6 +7722,8 @@
  	struct alloc_context ac = { };
  	struct page *page;

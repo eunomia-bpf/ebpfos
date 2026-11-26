@@ -8,9 +8,11 @@
     "CONFIG_MIGRATION absent"
   ],
   "consequence": [
-    "with CONFIG_NUMA unset, node_requested is false for every call, tenant_placement_nid() is never consulted by slab, and page allocation has one node: a declared node changes nothing observable",
-    "CONFIG_MIGRATION absent means alloc_migration_target is not compiled (already projection-only in the source record)",
-    "CONFIG_COMPACTION unset means no compaction-driven migration to steer"
+    "CONFIG_NUMA unset provides no distinct two-node placement observation. This does not establish that a declared node is ignored or harmless:current bulk/prefill/refill source calls the policy outside CONFIG_NUMA,while get_node indexes per_node[node] directly. Valid node authority remains unresolved.",
+    "The original alloc_from_pcs node_requested expression is false in the frozen UMA configuration;this describes that local reuse branch only,not every policy read or allocation path.",
+    "CONFIG_MIGRATION absent excludes alloc_migration_target from this frozen compilation. shrink_node still exists and has been lowered unchanged;reclaim is not disabled by absence of migration.",
+    "Default page wrappers can convert an implicit node to a concrete CPU node before the lower helper,which preserves concrete nodes. The no-node get_free_pages_noprof source correction covers that API and its existing zeroed-page wrapper only;other default/mempolicy/page-cache/page-table boundaries remain unimplemented.",
+    "CONFIG_COMPACTION unset supplies no compaction-driven migration workload."
   ],
   "needed_for_a_measurement": [
     "an image with CONFIG_NUMA=y and at least CONFIG_NODES_SHIFT=1, built from the pinned tree \u2014 an image change, outside the freeze",
@@ -18,6 +20,6 @@
     "a QEMU guest with two NUMA nodes and memory on both, so a both-node placement is observable at all",
     "one service cgroup declaring a node, a batch cgroup left undeclared, and a placement observation that does not depend on the allocator choosing to honour it"
   ],
-  "alternative": "the source records what the policy would do; without that image the honest statement is the source-level one already written, not a number",
-  "limits": "Configuration and source reading; no build, no guest."
+  "alternative": "Retain source and actual component compilation observations with their partial coverage. Frozen configuration prevents a two-node measurement but does not make the policy source complete or establish harmless no-op behavior.",
+  "limits": "Configuration and pinned-source reasoning;no guest,placement result or runtime safety proof. Current routing details in w3-default-page-source-plan.json supersede the old never-consulted/no-op premise."
 }
