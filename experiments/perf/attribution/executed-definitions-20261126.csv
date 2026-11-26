@@ -1,0 +1,5 @@
+workload,arms,interval_seconds,samples,distinct_definitions,per_arm_distinct_min,per_arm_distinct_max,samples_in_definitions,samples_in_image_text_outside_census,samples_in_no_text_symbol,population_definitions,raw
+nginx,10,0.1,13048,495,130,199,7634,4497,917,31692,raw/attribution/20261125-will-executed-nginx-01/cycle*/aot/rips.txt
+redis,10,0.1,14640,254,56,85,2716,2518,9406,31692,raw/attribution/20261125-will-executed-redis-01/cycle*/aot/rips.txt
+postgresql,10,0.1,14640,200,38,53,10862,2583,1195,31692,raw/attribution/20261125-will-executed-database-01/cycle*/aot/rips.txt
+ros2,1,0.1,744,24,24,24,202,176,366,31692,raw/realtime/20261125-will-executed-ros2-02/pilot-aot/rips.txt
