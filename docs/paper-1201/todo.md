@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY 1903第三臂的原始数据与逐臂结果更新完成 0248dd75b3；3/10臂、1/5对，整体五对尚未结束。
+
 VERIFY11-26 23:10续接（RQ7/RQ5）：1903第三臂pair-01-upstream完整0，现3/10臂1/5对；nginx774.50req/s、p99438.72ms、32timeout，host30.25原样保留。trusted1/verified0发布恢复1/1、错误0，六clientworker/五字节/buildELFvalidation/pg0不抹去请求错误；build141.591194418s。完整raw/result/三臂window及progress已留；pair-01-image未完，不报第二对比值或五对median，结束后按原keep规则一次记录，首对失败事实保持。1822/1823仍38结束guest，与progressT2219相同；本次无新增guest/编译/设置或规则变化。
 
 VERIFY11-26 22:19（RQ2/RQ5，item21）：report1930实际dry0/请求核对后rc0，progress-20261126T2219为38结束/33收据=14完整、2部分、17无绑定，另3OOM及2个执行故障缺最终状态；前36行未变。ee1f4075 dentry_create普通-13后trusted18发布恢复1/1（345.734166/0.256457ms），六clientworker/五字节/buildELFvalidation/pg/请求错误0，build109.820498698s、pgbench1143/0失败，发布时仅Redis活跃。dfcd0ba1 zap_other_threads普通-13后trusted17、linked1/publish429.774280ms，随后cc1/bpftool两次NULL写Oops（+0x29/0xf9、CR2=0x70），无最终export/恢复/服务状态，不当成功或OOM，字段归因下一步保留对象核对。两份完整raw/观察JSON及表/资源已留，无新guest/编译/规则变化；1903仍2/10臂1/5对原组。
