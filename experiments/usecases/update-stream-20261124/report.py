@@ -132,7 +132,8 @@ def next_completion(tree, plan_path, since_table, destination):
     """One filesystem event wakes collection; no interval or sleep polling."""
     plan = json.loads(plan_path.read_text())
     observed = {row['commit'] for row in csv.DictReader(since_table.open())
-                if row['run_status'] not in ('transaction_unobserved', 'not_run', 'no_retained_package')}
+                if row.get('completion_observed') == 'True' or
+                   ('completion_observed' not in row and row['run_status'] == 'receipt_observed')}
     pending = [(row['commit'], tree/'raw/usecase-applications'/('20261126-will-real-fix-'+row['commit']))
                for row in plan['records'] if row.get('package') and row['commit'] not in observed]
     jobs = [row for row in completion_jobs(plan_path, plan) if set(row['commits'])-observed]
@@ -260,7 +261,7 @@ def real_fixes(tree, plan_path, destination):
                 row.update(production_status=produced['status'],
                            production_source_kernel=produced.get('source_kernel'),
                            cause=(produced['status']+'\n'+'\n'.join(details))[:3000])
-        elif read(out, 'run-serial.log'):
+        elif row['completion_observed']:
             row.update(run_status='guest_without_publication_receipt',
                        cause='Missing run/publication.json; publication.rc='+
                            (row['publication_controller_returncode'] or 'unobserved'),
