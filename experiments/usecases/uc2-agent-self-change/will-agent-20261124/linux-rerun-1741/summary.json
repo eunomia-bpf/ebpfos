@@ -23,5 +23,12 @@
     "candidate_label_faster_pairs": 3,
     "median_delta_seconds": -0.4895340380000004,
     "scope": "descriptive labels only; no claimed candidate effect"
-  }
+  },
+  "named_confound": {
+    "control_build_cgroup": "/sys/fs/cgroup/case4-build",
+    "candidate_build_cgroup": "/sys/fs/cgroup/case4-database/case4-build",
+    "difference": "candidate build shares a cgroup parent with PostgreSQL; control build is a sibling. Labelled differences conflate placement and candidate,independently of the missing execution witness.",
+    "coordinator": "2026-11-26 05:55UTC"
+  },
+  "readahead_line": "closed; no further readahead runs"
 }

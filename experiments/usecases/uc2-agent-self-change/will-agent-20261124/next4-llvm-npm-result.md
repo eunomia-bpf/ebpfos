@@ -106,3 +106,15 @@ not kept; no further repeat. Queue return0 comes from the shell runner's
 closing echo and the pair driver retaining failures; it does not override
 the four failed arms. Full windows,pairs,counters,scripts,serials,exports
 and receipts are retained in linux-rerun-1741. Image CC/LD/AR0/0/0.
+### Named placement confound (coordinator05:55)
+
+The scope fix nests only the candidate build: pair-00-image launch.sh
+places it at /sys/fs/cgroup/case4-build,whereas pair-00-upstream
+scoped-services.sh places it at /sys/fs/cgroup/case4-database/case4-build,
+under the PostgreSQL group. Thus the three complete pair labels also
+compare cgroup placement; the deltas-0.380467809/-0.489534038/
+-0.514453858s cannot isolate the candidate. Cycles3 and4 each retain
+`run guest incomplete` for both arms. No kept gain and no further
+readahead run. Future paired arms will explicitly use the same build
+cgroup path in control and candidate. USECASE1742/1743 use the build
+parent and are a separate cohort; they are not changed by this record.
