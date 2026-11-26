@@ -675,3 +675,10 @@ operator |= on pointer prohibited; item19 rejected/91pending. No candidate
 publication, entry, timing, p99/integrity comparison or trusted fallback.
 Original1841 final services/restoration pending. See next8-rwsem/analysis.md.
 First kept gain remains null; planned candidate witness/cohort withdrawn.
+
+1841 up_write original full diagnostic is complete0: make7791 entry, all16
+controller/build/ELF/clientworker/5namedbytes/pg/publication rc0, verified1,
+publication/restoration1/1 and errors0; nginx errors0. Debug observations
+stay in next8-rwsem/original-witness-1841/result.json/results.csv, without
+paired control/gain claims. Candidate1843 stays refused/unexecuted; first
+kept gain null. No unfinished1841 or repeated witness.

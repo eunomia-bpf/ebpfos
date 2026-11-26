@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "candidate refused1843 before publication; original full services/restoration1841 pending",
+  "status": "original full diagnostic complete0;candidate refused1843 before execution;no timing/gain",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -214,10 +214,11 @@
     "trial": "1795706236399902798",
     "request": "/workspaces/store/queue/job-1841/trials/1795706236399902798/request.json",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-rwsem-original-linux-entry-witness",
-    "status": "actual make PID7791 entry; observer complete/arm-remove-detachOK;final services/restoration pending",
+    "status": "complete0;actual make entry/all16rc0/verified1pubrestore1/1errors0/nginx errors0",
     "available_gib_before_submit": 23,
     "dry_run": "complete0; actual1840 inputs reviewed; unchanged2GiB4CPU/Linux tools/lib/api and same services/counts; no C/image build",
-    "build_entry_evidence": "next8-rwsem/original-witness-1841/build-entry-result.json"
+    "build_entry_evidence": "next8-rwsem/original-witness-1841/build-entry-result.json",
+    "result": "next8-rwsem/original-witness-1841/result.json"
   },
   "candidate": {
     "version": "rwsem-postdecrement-waiters",

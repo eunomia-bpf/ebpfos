@@ -17,8 +17,8 @@ Before writing candidate C, hardware witness1841 hit the loaded original JIT
 entry in make PID/TGID7791. Arm/remove/detach were OK; the build observer
 completed. Its723-hit prefix includes make1/busybox135/Python587 and stops
 at first expected make. That is not full-build frequency, waiter-branch reach
-or complete isolation evidence. Original final services/integrity/restoration
-remain pending; the positive entry was committed f0f4e63ac7 before source
+or complete isolation evidence. Original final services/integrity/restoration completed0 (details below);
+the positive entry was committed f0f4e63ac7 before source
 2d9ef12540. It is not candidate execution or a paired timing baseline.
 
 The C expands the existing wrapper and preserves rwsem_release, original
@@ -51,5 +51,24 @@ is used to force admission. The rejected guest is not repeated.
 Conclusion: refused before measurement. No candidate publication/entry witness,
 cohort, task-time delta, service p99 or candidate integrity result exists.
 The planned candidate entry and five-pair commands are withdrawn and must not
-run. Time to first kept gain remains null. Original1841 final results will be
-retained separately without turning the diagnostic into a performance result.
+run. Time to first kept gain remains null. Original1841 full results below remain an execution diagnostic.
+
+## Completed original diagnostic1841
+
+The one original-only Linux tools/lib/api build witness completed0. All16
+controller/build/ELF, three client/worker, five named byte, final pg_amcheck
+and publication return codes are0. The loaded original is verified1/trusted0,
+publication/restoration1/1, with publication/restoration/pipeline errors0.
+Nginx connect/read/write/timeout/HTTP errors are all0. The hardware entry
+remains make7791 with observer arm/remove/detachOK and no observer error.
+
+Diagnostic p99s and build wall time are recorded in
+original-witness-1841/results.csv and result.json. They are debugger-run
+observations, not a speed gain or a paired control. The723 captured prefix
+hits are not a full-build call count. The after-withdraw named byte snapshot
+precedes outer actual restoration;1/1 restoration is not postrestore byte
+evidence. All raw output stays at the plan's raw path.
+
+Candidate1843 remains refused, unpublished and unexecuted, with no timing,
+service or candidate-integrity comparison. This closes the original reach
+diagnostic; time to first kept gain remains null. No repeat is needed.

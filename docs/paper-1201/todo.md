@@ -42,6 +42,8 @@ USECASE11-26 up_write报告1843已结束0：原版verified0/site accepted；候�
 
 USECASE11-26 case2 current_time：1448混合BUILD采样1/1449为0、census原版verified，先做原版1844绑定0/1845普通verified0及site accepted/1846实际入口脚本准备0；一次Linux tools/lib/api构建原版硬件见证1847已提交。未来时间戳queried位/纳秒相等条件可合并的思路只记代数与源码语义，未写C；tmpfs FS_MGTIME源码不是本次构建inode/分支命中证明。先收实际make入口再写版本，next9-time-plan.json；不改设置/镜像/编译器或追加被拒绝版本运行。
 
+USECASE11-26 up_write原版1841完整0：实际make7791入口，controller/build/ELF/三服务clientworker/5命名字节/pg/publication等16rc0，verified1/trusted0、发布恢复1/1错误0，nginx请求错误全0。完整debug p99及task wall保存next8-rwsem/original-witness-1841，不作性能比较；候选1843仍拒绝未执行/未计时，无首个保留收益，不重跑。
+
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/bin/busybox",
+    "chroot",
+    "/guestroot",
+    "/usr/bin/make",
+    "--output-sync=target",
+    "-j4",
+    "-C",
+    "/src/kernel-tools/tools/lib/api",
+    "OUTPUT=/build/linux/",
+    "/build/linux/libapi.a"
+  ],
+  "workload": "linux",
+  "lease_ms": null,
+  "lease_result": null,
+  "returncode": 0,
+  "wall_ns": 2824221692,
+  "child_user_seconds": 0.780698,
+  "child_system_seconds": 1.50668,
+  "maximum_child_rss_kib": 28936,
+  "library_bytes": 568274,
+  "elf_returncode": 0,
+  "validation_returncode": 0
+}

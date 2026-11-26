@@ -183,7 +183,7 @@
     ],
     "first_kept_gain_seconds": null,
     "loop_complete": false,
-    "open": "No kept gain; Linux tools/lib/api lacks a successful matched candidate timing cohort. Up_write candidate refused1843, original1841 final services pending. Next current_time original verified1845/shell1846 reviewed; one entry witness1847 submitted, no candidate C yet.",
+    "open": "No kept gain; Linux tools/lib/api lacks a successful matched candidate timing cohort. Up_write original1841 now complete0/candidate1843 refused. Next current_time original verified1845/shell1846 reviewed; entry witness1847 running, no candidate C yet.",
     "inventory": "versions.csv (27 version/set rows) plus pending-versions.json (5 allocator proposals); earlier counts historical, not official coverage numbers.",
     "reach_correction": "Registered program run_cnt0 is not absence for direct kernel calls. Hardware witnesses1786/1787/1788 positive1194/1/3 in one build each.",
     "integrity_limit": "Named after-withdraw byte snapshot precedes actual outer restoration.",
@@ -222,7 +222,8 @@
       "original_build_entry_job": 1841,
       "candidate_published": false,
       "decision": "refused:-13 at59 pointer-bitwise;site rejected91pending;no candidate execution/timing",
-      "result": "next8-rwsem/candidate-sites-1843/result.json"
+      "result": "next8-rwsem/candidate-sites-1843/result.json",
+      "original_witness_status": "complete0;make7791/all16rc0/verified1pubrestore1/1/errors0/nginxerrors0"
     },
     "time_original": {
       "preparation": 1844,

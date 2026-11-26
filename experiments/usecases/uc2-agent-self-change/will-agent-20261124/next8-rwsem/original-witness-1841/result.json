@@ -1,0 +1,314 @@
+{
+  "job": 1841,
+  "trial": "1795706236399902798",
+  "returncode": 0,
+  "status": "complete original-only Linux build/services/restoration diagnostic",
+  "target": "up_write",
+  "original_only": true,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-rwsem-original-linux-entry-witness",
+  "entry_hits_before_first_expected_make": 723,
+  "task_comm_counts": {
+    "make": 1,
+    "busybox": 135,
+    "python3.12": 587
+  },
+  "build_make_entries": [
+    {
+      "task_comm": "make",
+      "task_pid": 7791,
+      "task_tgid": 7791,
+      "rip": 18446744072098938900,
+      "address": 18446744072098938900,
+      "hardware_hit": true,
+      "at_armed_address": true
+    }
+  ],
+  "observer": [
+    {
+      "guest_completed": true,
+      "arm_reply": "OK",
+      "remove_reply": "OK",
+      "detach_reply": "OK",
+      "observer_error": null
+    }
+  ],
+  "returncodes": {
+    "database.client-rc.gz": 0,
+    "database.worker-rc.gz": 0,
+    "midrun.integrity-rc.gz": 0,
+    "after-withdraw.integrity-rc.gz": 0,
+    "published.integrity-rc.gz": 0,
+    "database-integrity.rc.gz": 0,
+    "redis.worker-rc.gz": 0,
+    "before-withdraw.integrity-rc.gz": 0,
+    "publication.rc.gz": 0,
+    "redis.client-rc.gz": 0,
+    "before-publication.integrity-rc.gz": 0,
+    "nginx.worker-rc.gz": 0,
+    "nginx.client-rc.gz": 0,
+    "launch.rc.gz": 0,
+    "build-controller.rc.gz": 0,
+    "build.done.gz": 0
+  },
+  "build_metrics_diagnostic_only": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/api",
+      "OUTPUT=/build/linux/",
+      "/build/linux/libapi.a"
+    ],
+    "workload": "linux",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 2824221692,
+    "child_user_seconds": 0.780698,
+    "child_system_seconds": 1.50668,
+    "maximum_child_rss_kib": 28936,
+    "library_bytes": 568274,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "application_metrics_diagnostic_only": {
+    "nginx.requests": {
+      "value": 4030.58,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "nginx.p99": {
+      "value": 184.03,
+      "unit": "ms",
+      "rate": false,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "redis.set": {
+      "value": 1874.11,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.set.p99": {
+      "value": 71.935,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "redis.get": {
+      "value": 1474.32,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.get.p99": {
+      "value": 54.751,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.transactions": {
+      "value": 90.963959,
+      "unit": "transactions/s",
+      "rate": true,
+      "errors": {}
+    },
+    "postgres.latency": {
+      "value": 175.894,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.p99": {
+      "value": 963.666,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    }
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "functions": [
+      {
+        "function": "up_write",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "up_write",
+              "object": "object-0.o",
+              "load_error": 0,
+              "program": "up_write",
+              "program_id": 5,
+              "target_btf_id": 110929,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "kernel_rule",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "verified",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 1024,
+                "attach_btf_id": 110929
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "verification time 57264 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "up_write": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/kernel/locking/rwsem.c",
+                    "line": 1678,
+                    "linkage_name": "",
+                    "name": "up_write",
+                    "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                      "line": 18,
+                      "linkage_name": "",
+                      "name": "arch_atomic64_set",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                      "line": 85,
+                      "linkage_name": "",
+                      "name": "arch_atomic64_fetch_add",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "__preempt_count_add",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 93,
+                      "linkage_name": "",
+                      "name": "__preempt_count_dec_and_test",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 2627,
+                      "linkage_name": "",
+                      "name": "raw_atomic64_set",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 2844,
+                      "linkage_name": "",
+                      "name": "raw_atomic64_fetch_add_release",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 3221,
+                      "linkage_name": "",
+                      "name": "atomic_long_set",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 3387,
+                      "linkage_name": "",
+                      "name": "atomic_long_fetch_add_release",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                      "line": 76,
+                      "linkage_name": "",
+                      "name": "raw_atomic_long_set",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                      "line": 265,
+                      "linkage_name": "",
+                      "name": "raw_atomic_long_fetch_add_release",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/kernel/locking/rwsem.c",
+                      "line": 147,
+                      "linkage_name": "",
+                      "name": "rwsem_clear_owner",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/kernel/locking/rwsem.c",
+                      "line": 1401,
+                      "linkage_name": "",
+                      "name": "__up_write",
+                      "unit": "/ebpfos/build/kernel/locking/rwsem.c"
+                    }
+                  ],
+                  "instructions_without_location": 1,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Original hardware entry diagnostic only, not candidate execution, paired control or gain. Prefix723 includes setup/controller and stops at first expected make, not full-build calls, waiter-branch hit or complete isolation proof. Named after-withdraw bytes precede outer actual restoration, not postrestore byte proof. Full raw archive retained at /workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-rwsem-original-linux-entry-witness/run-output.tar.gz"
+}
