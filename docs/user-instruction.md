@@ -2214,3 +2214,9 @@ Recorded 2026-11-25 about 16:00 UTC (after the coordinator reported will at 15 G
 > 扩容啊, 扩 150G. 旧的快照删掉
 
 Applied: the move to um760 and further in-place compression are dropped. The eBPFOS Workspace volume on will (Longhorn pvc-f9e22130-1973-471f-bac5-90904fa36003, PVC coder/coder-9891a55a-31fa-4b48-941d-935bf61e004b-longhorn-workspaces) grows online from 492Gi to 642Gi. The old snapshot coordinator-20261118 (239 GB, already marked removed) and the snapshot the expansion adds are removed; their space is reclaimed by the filesystem trim with unmapMarkSnapChainRemoved enabled, and a full Longhorn purge runs only while will's node keeps more than 15% of its disk free during the merge (the 2026-10-28 purge outage).
+
+Recorded 2026-11-26 about 03:25 UTC:
+
+> 我们最优先做啥? 两个lane 是啥? 所有3个实验都不允许 assistant 的 lane, 需要的话你自己前台做
+
+Applied: eBPFOS runs no assistant lane. VERIFY and USECASE run `agent-loop.sh <lane> omp` (local-large) until the assistant accounts return, KOPS is stopped, and no assistant process runs on will; the phobos-vt AUDIT loop (`assistant -p`) has been stopped since 2026-11-21 and phobos-vt is offline. Work that needs assistant is done by the coordinator in its own foreground session. The rule was passed to the ModelOS and kprog coordinators.
