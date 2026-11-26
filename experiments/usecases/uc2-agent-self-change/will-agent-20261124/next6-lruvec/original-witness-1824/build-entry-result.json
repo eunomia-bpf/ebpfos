@@ -1,0 +1,37 @@
+{
+  "job": 1824,
+  "trial": "1795701527688347228",
+  "status": "positive original build-task entry; build observer complete and detached; service/restoration completion still pending",
+  "target": "lruvec_stat_mod_folio",
+  "original_only": true,
+  "hardware_hits_before_first_expected_make": 5478,
+  "task_comm_counts": {
+    "make": 1,
+    "busybox": 308,
+    "python3.12": 5169
+  },
+  "build_make_entries": [
+    {
+      "task_comm": "make",
+      "task_pid": 15981,
+      "task_tgid": 15981,
+      "rip": 18446744072098938900,
+      "address": 18446744072098938900,
+      "hardware_hit": true,
+      "at_armed_address": true
+    }
+  ],
+  "observer": [
+    {
+      "guest_completed": true,
+      "arm_reply": "OK",
+      "remove_reply": "OK",
+      "detach_reply": "OK",
+      "observer_error": null
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-lruvec-original-entry-witness",
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Capture stops on first expected make entry; other hits include setup/controller activity, not build-only counts. Complete build observer is not complete service/restore verdict. This proves original function entry, not that the proposed inline-wrapper branch executed, full scope isolation or a candidate gain."
+}

@@ -11675,3 +11675,5 @@ USECASE 2026-11-26 14:09UTC: W2补CPU消费边界源request-deadline-scheduler.p
 USECASE 2026-11-26 14:10UTC: W2 CPU选择源a4d831f396已推送；fair.c既有producer五个请求根证明1826/trial1795702222124287050已提交，dry-run0/free25GiB/AS12GiB。缺失/未独立输出根照实记录，不把source编译作完整holder闭包或运行结果。无W2 guest/包/参数更改。
 
 USECASE 2026-11-26 14:12UTC: W2 CPU源确认1826 rc0，五个请求fair.c根全部compiled、无缺root，source-results/W2-1826保留projection/compiler/request/receipt。仅降编译，不称全部holder闭包、普通验证通过、存储安装、线性扫描成本或请求延迟。无W2 guest/新计时。
+
+USECASE 2026-11-26 14:12UTC: 1824原版hardware entry已实证make PID/TGID15981命中lruvec_stat_mod_folio的已加载入口；arm/remove/detach OK、build observer completed、无observer错误，三服务/最终恢复仍待收。总5478命中含make1/busybox308/Python5169，是捕获至首个make的窗口、含setup，不能作build频率/效应估计；尚未证明拟内联wrapper分支命中。证据next6-lruvec/original-witness-1824/build-entry-result.json+witness.gz，先于候选C。

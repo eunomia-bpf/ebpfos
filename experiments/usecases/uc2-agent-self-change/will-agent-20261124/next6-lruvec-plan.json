@@ -72,7 +72,7 @@
   "scope": "No candidate C source yet, no source compile or timed cohort. Rebind only the retained original IR/object with current image bindings.",
   "witness_rules": "Same libbpfmake-j4 with services,2GiB4vCPU,matched build cgroup; hardware entry observation armed before release, detached after build; verified original only. Registered run_cnt0 not absence. A finite complete window without build-task entry is not a performance verdict.",
   "keep_rule": "For a future admitted candidate only: one five-pair cohort, all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/bytes/pg_amcheck/pubrestore successful; otherwise withdraw/incomplete. No repeat for host contention.",
-  "status": "one original-only hardware build-entry witness1824 submitted after original report accepted; no new C candidate",
+  "status": "original build-task entry established before any new candidate C; service completion pending",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1818,
@@ -173,6 +173,7 @@
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-lruvec-original-entry-witness",
     "available_gib_before_submit": 26,
     "dry_run": "complete0; actual generated hold reviewed in1820",
-    "status": "submitted once; original only, no candidate or timing verdict"
+    "status": "positive make PID15981 hardware entry; build observer completed/detachedOK; services/restoration pending",
+    "build_entry_evidence": "next6-lruvec/original-witness-1824/build-entry-result.json"
   }
 }
