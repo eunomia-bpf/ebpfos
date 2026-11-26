@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "positive original make entry committed; candidate source proposed; original final services/restoration pending",
+  "status": "original entry positive; candidate compiled1842, normal/site1843 submitted; original final services/restoration pending",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -326,6 +326,45 @@
       "20261126-rwsem-postdecrement-linux-entry-witness",
       "switch-prepare"
     ],
-    "conditional_future_steps": "Candidate entry/preparation commands are plans only; do not run if ordinary/site report refuses. If admitted, one own candidate entry witness before a single5pair Linux cohort under unchanged keep rule."
+    "conditional_future_steps": "Candidate entry/preparation commands are plans only; do not run if ordinary/site report refuses. If admitted, one own candidate entry witness before a single5pair Linux cohort under unchanged keep rule.",
+    "sites": {
+      "job": 1843,
+      "trial": "1795706752314171754",
+      "request": "/workspaces/store/queue/job-1843/trials/1795706752314171754/request.json",
+      "status": "submitted",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-candidate-sites-20261126",
+      "available_gib_before_submit": 24,
+      "dry_run": "complete0;normal verify-only original/candidate pair,6144MiB4CPU/loadjobs4/60s unchanged;no execution"
+    },
+    "conditional_timing_command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--image",
+      "native",
+      "--switch-application",
+      "build",
+      "--scope-from-start",
+      "--load-verified-tiers",
+      "--build-cgroup-path",
+      "/sys/fs/cgroup/case4-build/case4-build",
+      "--build-workload",
+      "linux",
+      "--build-data-disk",
+      "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+      "--switch-diagnostic",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-postdecrement-20261126/package",
+      "--run",
+      "20261126-rwsem-postdecrement-linux-five-pairs",
+      "--switch-pairs",
+      "5",
+      "switch-run"
+    ],
+    "conditional_timing_preconditions": "Plan only, not submitted: ordinary admission/report before execution; actual candidate loaded verified and build-task hardware entry before any timed cohort; full candidate diagnostic services/bytes/pg/restoration result retained. Exactly one5pair cohort, unchanged keep rule; no debugger or host-noise exclusion/repeat."
   }
 }
