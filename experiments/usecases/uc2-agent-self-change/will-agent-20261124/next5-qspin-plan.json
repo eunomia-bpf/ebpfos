@@ -62,5 +62,11 @@
     "kernel/locking/qspinlock.c",
     "--recipe",
     "kernel/locking/.qspinlock.o.cmd"
-  ]
+  ],
+  "producer": {
+    "job": "1749",
+    "trial": "1795672460633635029",
+    "request": "/workspaces/store/queue/job-1749/trials/1795672460633635029/request.json",
+    "status": "submitted"
+  }
 }
