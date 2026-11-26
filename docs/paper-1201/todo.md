@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY第36个完成guest的原始数据、逐版本表及边界说明更新完成 125a5ce737；36结束/32收据，真实修复流整体仍未完成。
+
 VERIFY11-26 22:04（RQ2/RQ5，item21）：1928实际dry0/精确请求核对后rc0，progress-20261126T2204为36结束/32收据=13完整、2部分、17无绑定，另3OOM及release fault无最终状态；前35行逐字段未变。新增55363fa0的rt_mutex_start_proxy_lock普通/受信均-2缺.str.2.5370、processed0，_printk varargs/旧stack metadata注记原样保留；0加载/未发布/无切换时长，不作代码安全判定。六clientworker/初末字节/buildELFvalidation/pg0，build103.359873354s、pgbench1165/0失败，但nginx6timeout保留。完整162文件raw/观察JSON/逐版本表/1928资源已留，无新guest/编译/准入或设置变化，1903仍2/10臂1/5对，首对保留条件失败不变。
 
 VERIFY 1903首对原始结果及保留条件判定的增量保存完成 60f15448dd；2/10臂、1/5对，无保留收益，整组仍继续。
