@@ -978,3 +978,9 @@ population. The complete new raw directory is retained in live-commits/
 the new table. No guest or load was repeated. The18 production failures
 and all unobserved arms retain their named causes and population rows.
 Image CC/LD/AR0/0/0,no new Source frontend or discovery.
+
+Successor collection1861/trial1795710529293121251 is submitted after
+the committed17-receipt table and actual dry-run0. Its exact initial queue
+request matches next-arm-after17-plan.json. It runs only the host report
+on the next completion event;no new guest,Source frontend or discovery.
+The next event itself remains unobserved.
