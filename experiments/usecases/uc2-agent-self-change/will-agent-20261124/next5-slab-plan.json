@@ -52,5 +52,25 @@
     "text_target": false,
     "callable_native_symbol_present": false
   },
-  "source_build_boundary": "No Native/image CC/LD/AR, one component frontend through existing producer"
+  "source_build_boundary": "No Native/image CC/LD/AR, one component frontend through existing producer",
+  "site_job": {
+    "job": "1746",
+    "trial": "1795672036576385871",
+    "request": "/workspaces/store/queue/job-1746/trials/1795672036576385871/request.json",
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-slab-site-config.json",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-sites-r1-20261126",
+      "--image",
+      "native"
+    ],
+    "status": "submitted"
+  }
 }
