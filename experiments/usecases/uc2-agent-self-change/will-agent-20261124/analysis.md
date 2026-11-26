@@ -1099,3 +1099,24 @@ Two candidates are therefore worth distinguishing for the next set:
 `select_task_rq_fair` (wake placement) is reached by the libbpf build arm,
 which is the same shape this runner uses; `ext4_mb_normalize_request`
 (mballoc) is not reached, because the build's writes go to tmpfs.
+
+## Fifth candidate: wake placement (RQ7,RQ5), one verify-only replay
+
+The fifth candidate sync-stay targets select_task_rq_fair after one positive
+retained sample in the libbpf build arm (1/1,244). Its advance rule and the
+eb5c14d948 build-scope form are in next5-sched-plan.json. Normal replay1744
+refuses both original and candidate with-13 at different pointer levels:
+original PC51 reads nullable cpumask.bits after p->cpus_ptr; candidate PC48
+reads nullable p->cpus_ptr at+792 in the same preexisting WF_CURRENT_CPU
+branch. The candidate never reaches a reliance note before refusal; that
+absence does not justify a relaxation. The standalone site decision is
+rejected. No candidate publication or task-time cohort runs. Full source
+diff,retained reach table,producer metadata,syscall buffers and verdicts
+are in next5-sched/; versions.csv records refused_before_measurement.
+
+Earlier text interpreting zero samples as proof that readahead never runs
+is too strong: the finite profiles show no sampled hit. The tmpfs output
+setup independently rules out ext4 allocation for those output writes; it
+does not prove every possible kernel execution path absent. Fifth-cohort
+selection rests on a positive wake-placement sample,and actual candidate
+reach remains unmeasured because normal verification refused it.
