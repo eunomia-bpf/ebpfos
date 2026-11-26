@@ -1,0 +1,25 @@
+{
+  "job": 1917,
+  "trial": "1795725895048717350",
+  "source_commit": "1d8cc75d93",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126",
+  "returncode": 0,
+  "compiled_functions": [
+    "alloc_pages_bulk_noprof",
+    "__alloc_frozen_pages_noprof",
+    "get_free_pages_noprof",
+    "get_zeroed_page_noprof",
+    "alloc_frozen_pages_nolock_noprof"
+  ],
+  "requested_not_emitted": [],
+  "zeroed_page_source_body_byte_identical": true,
+  "extra_helper_undefined_objects": [],
+  "sampled_tree_rss_peak_bytes": 1584918528,
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Source lowering of these APIs only,no global page-cache/page-table coverage,placement or runtime proof. Concrete-target lower allocator and original flags/order/returns preserved;valid eligible node authority,final owner,storage/population/holders and full type/binding/normal/site closure unresolved. Non-NUMA does not imply harmless no-op."
+}

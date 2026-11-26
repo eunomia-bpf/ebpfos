@@ -1,0 +1,31 @@
+{
+  "method": "readelf --wide --syms;helper symbol roots including dotted compiler suffixes",
+  "records": [
+    {
+      "function": "alloc_pages_bulk_noprof",
+      "helper_symbols": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "__alloc_frozen_pages_noprof",
+      "helper_symbols": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "get_free_pages_noprof",
+      "helper_symbols": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "get_zeroed_page_noprof",
+      "helper_symbols": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "alloc_frozen_pages_nolock_noprof",
+      "helper_symbols": [],
+      "extra_helper_undefined": false
+    }
+  ],
+  "limits": "This extra call boundary only;full import/type closure not established."
+}

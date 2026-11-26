@@ -103,9 +103,18 @@
       "project_only": false
     }
   },
-  "status": "source ready;compile after commit",
+  "status": "producer complete0;five requested roots emitted;zeroed wrapper source unchanged;no extra helper UND",
   "guest": false,
   "publication": false,
   "image_build": false,
-  "limits": "Partial API coverage only,no general page-cache/page-table placement claim. NUMA off means no distinct two-node observation,not proof that declarations are ignored or invalid nodes are safe. Valid populated eligible node/declaration writer,population/layout/holders,final objcg ownership and normal/site/binding remain unresolved. No benchmark or kernel configuration change."
+  "limits": "Partial API coverage only,no general page-cache/page-table placement claim. NUMA off means no distinct two-node observation,not proof that declarations are ignored or invalid nodes are safe. Valid populated eligible node/declaration writer,population/layout/holders,final objcg ownership and normal/site/binding remain unresolved. No benchmark or kernel configuration change.",
+  "source_commit": "1d8cc75d93",
+  "job": {
+    "job": 1917,
+    "trial": "1795725895048717350",
+    "request": "/workspaces/store/queue/job-1917/trials/1795725895048717350/request.json"
+  },
+  "available_gib_before_submit": 17,
+  "result": "source-results/W3-1917/result.json",
+  "sampled_tree_rss_peak_bytes": 1584918528
 }

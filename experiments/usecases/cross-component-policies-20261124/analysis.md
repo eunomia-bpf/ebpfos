@@ -2096,3 +2096,22 @@ Setup: same frozen kernel/config,existing producer and only mm/page_alloc.c
 with its three retained roots plus the two default API roots. Source dry0
 and patch-apply0 are recorded in w3-default-page-source-plan.json. No guest,
 image,normal/site admission or placement result is requested.
+
+Producer1917/trial1795725895048717350 returned0 on source1d8cc75d93
+(17GiB available before submission,AS12GiB).
+
+| Requested source root | Actual result |
+|---|---|
+| get_free_pages_noprof | compiled |
+| get_zeroed_page_noprof | compiled;C body byte-identical to frozen source |
+| __alloc_frozen_pages_noprof | compiled |
+| alloc_pages_bulk_noprof | compiled |
+| alloc_frozen_pages_nolock_noprof | compiled |
+
+No requested root is missing. System readelf finds no new policy/accessor
+helper UND import in these five objects;complete compressed symbol tables,
+source projection metadata and resource logs are retained under
+source-results/W3-1917. Peak process-tree RSS was
+1584918528 bytes. This is the actual existing producer output,not a
+normal/site,binding,layout or guest result. No claim of all-page default
+routing,per-tenant final ownership,placement change or task-time gain follows.

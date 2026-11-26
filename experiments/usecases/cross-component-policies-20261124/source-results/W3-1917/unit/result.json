@@ -1,0 +1,55 @@
+{
+  "source": "mm/page_alloc.c",
+  "functions": [
+    "__alloc_frozen_pages_noprof",
+    "alloc_pages_bulk_noprof",
+    "alloc_frozen_pages_nolock_noprof",
+    "get_free_pages_noprof",
+    "get_zeroed_page_noprof"
+  ],
+  "recipe": "mm/.page_alloc.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "42",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/42/program.o",
+      "error": "",
+      "function": "alloc_pages_bulk_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/42/lowered.bc"
+    },
+    {
+      "id": "46",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/46/program.o",
+      "error": "",
+      "function": "__alloc_frozen_pages_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/46/lowered.bc"
+    },
+    {
+      "id": "50",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/50/program.o",
+      "error": "",
+      "function": "get_free_pages_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/50/lowered.bc"
+    },
+    {
+      "id": "51",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/51/program.o",
+      "error": "",
+      "function": "get_zeroed_page_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/51/lowered.bc"
+    },
+    {
+      "id": "87",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/87/program.o",
+      "error": "",
+      "function": "alloc_frozen_pages_nolock_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/units/mm/page_alloc.c/compiled/87/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": []
+}
