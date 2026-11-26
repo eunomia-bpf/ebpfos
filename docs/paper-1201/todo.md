@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY第32个guest的保留结果及逐版本表更新完成 f15ede2a53；bus_add_device为加载依赖失败，原始数据/1911回执及限制已记录。
+
 VERIFY11-26 20:16（RQ2/RQ5，item21）：turn开头新到fcb813b12e5b，现有report1911实际dry0/精确请求核对后rc0，progress-20261126T2016为32结束/28收据=12完整、2部分、14无绑定，另3OOM和1个已归因release_task故障无最终状态。新bus_add_device普通/受信均-2缺.str.21709、processed0并保留_printk varargs注记；0加载/未发布/无切换时长，不计安全验证结论。三服务worker/字节/构建ELF/pg0，build87.913263520s、pgbench1102/0失败；完整raw/表/job资源已留，79/103及18生产失败不变，1903仍原唯一服务五对，无新guest/编译/设置变更。
 
 VERIFY同包普通接受与布局对应分析完成 c3d2118197；三个旧偏移读取、Native字段表和证据限制均已入更新流analysis及RQ5。

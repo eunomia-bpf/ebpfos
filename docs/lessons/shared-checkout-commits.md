@@ -808,3 +808,12 @@ byte unchanged and remained unstaged against the fetched file. No foreign
 source was edited or committed.172b099743 records the integration. This
 case differs from an already staged foreign change or two independent
 implementations; it does not resolve their conflicts automatically.
+
+On November26,VERIFY's f15ede2a53 repeated the shared-document case:
+an unrelated USECASE progress paragraph arrived in docs/paper-1201/todo.md
+between inspection and commit. Explicit paths and commit --only selected
+the whole current file,including that paragraph. Its bytes and history
+remain intact;the paragraph and its validation belong to USECASE.
+For a shared document,stage the reviewed owned hunk and commit that index;
+commit --only would reread the whole working file and lose that isolation.
+This is the existing ownership lesson,not a new check or workflow gate.
