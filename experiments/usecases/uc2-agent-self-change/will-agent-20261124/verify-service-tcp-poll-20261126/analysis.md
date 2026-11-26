@@ -102,3 +102,14 @@ identical nginx case4-nginx and sibling build case4-build paths. Candidate
 has1 outer loader,0 inner loaders and1 hold;shell syntax passes. Both script
 sets are retained. The prospective runner's actual dry-run produces exactly
 10 alternating arms/5 pairs and creates no guest. It remains unexecuted.
+
+Candidate entry preparation1894 returns0 with1 outer loader,0 inner loaders,
+1 hold,and the nginx JIT handshake before clients-go. Both selected nginx
+and sibling build paths match the timing previews. One untimed candidate
+entry guest1895/trial1795716477069627292 is submitted after actual dry-run0,
+exact request verification and23GiB host availability. It uses the unchanged
+AOT image,2GiB/4vCPU,existing auto-tier loader and application workload.
+Candidate entry,final service checks and restoration are not yet observed.
+The five-pair cohort has not run;no kept gain or verified-safe gain exists.
+Image CC/LD/AR0/0/0. Background collector1890 remains unattended,not a lane
+wait point;its next receipt is consumed alongside primary work.

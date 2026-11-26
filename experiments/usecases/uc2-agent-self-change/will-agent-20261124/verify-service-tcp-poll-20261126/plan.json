@@ -140,7 +140,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "Paired normal/site rejected;existing trusted fallback explicit;candidate nginx entry next before one unverified service cohort",
+  "status": "Candidate entry1895 submitted once;ordinary/site rejection and trusted scope explicit;five-pair runner not yet executed",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -896,5 +896,62 @@
       "LD": 0,
       "AR": 0
     }
+  },
+  "candidate_entry_submission": {
+    "job": 1895,
+    "trial": "/workspaces/store/queue/job-1895/trials/1795716477069627292",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "aot",
+        "--switch-application",
+        "nginx",
+        "--scope-from-start",
+        "--load-verified-tiers",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-diagnostic",
+        "--jit-witness",
+        "--witness-function",
+        "tcp_poll",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-20261126/package",
+        "--run",
+        "20261126-verify-service-tcp-poll-candidate-entry",
+        "switch-run"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 6.0,
+      "task": "1895",
+      "key": "job-1895",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-1895"
+    },
+    "queue_at_submission": {
+      "id": 1895,
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1895/trials/1795716477069627292/request.json --home /workspaces/store/queue",
+      "status": {
+        "Queued": {
+          "enqueued_at": "2026-11-26T18:07:57.609301844Z"
+        }
+      }
+    },
+    "dry_run_returncode": 0,
+    "available_gib_before_submission": 23,
+    "timed": false
   }
 }
