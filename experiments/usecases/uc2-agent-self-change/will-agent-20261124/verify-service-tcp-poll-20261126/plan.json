@@ -140,7 +140,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "Producer1889 complete;paired ordinary/site replay next,no candidate publication or timing",
+  "status": "Paired normal/site rejected;existing trusted fallback explicit;candidate nginx entry next before one unverified service cohort",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -657,5 +657,172 @@
     "arms": 10,
     "guest": false,
     "image_build": false
+  },
+  "candidate_timing_preparation_submission": {
+    "job": 1893,
+    "trial": "/workspaces/store/queue/job-1893/trials/1795716269306330375",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "aot",
+        "--switch-application",
+        "nginx",
+        "--scope-from-start",
+        "--load-verified-tiers",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-diagnostic",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-20261126/package",
+        "--run",
+        "20261126-verify-service-tcp-poll-candidate-preview",
+        "switch-prepare"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 1.0,
+      "task": "1893",
+      "key": "job-1893",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-1893"
+    },
+    "queue_at_submission": {
+      "id": 1893,
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1893/trials/1795716269306330375/request.json --home /workspaces/store/queue",
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-26T18:04:29.739406431Z",
+          "start": "2026-11-26T18:04:29.859233043Z",
+          "end": "2026-11-26T18:04:30.551860097Z",
+          "result": "Success"
+        }
+      }
+    },
+    "dry_run_returncode": 0
+  },
+  "paired_admission_result": {
+    "job": 1891,
+    "returncode": 0,
+    "versions": [
+      {
+        "id": "tcp_poll-original",
+        "normal_verdict": "rejected",
+        "site_status": "rejected",
+        "load_error": -13,
+        "failures": 1,
+        "pending": 120,
+        "reason": "rcu_untrusted_ptr_or_null_socket_wq byte access;original pc137,candidate pc132;unchanged sk_set_bit path",
+        "published": false,
+        "image_CC": 0,
+        "image_LD": 0,
+        "image_AR": 0
+      },
+      {
+        "id": "tcp_poll-established-likely",
+        "normal_verdict": "rejected",
+        "site_status": "rejected",
+        "load_error": -13,
+        "failures": 1,
+        "pending": 120,
+        "reason": "rcu_untrusted_ptr_or_null_socket_wq byte access;original pc137,candidate pc132;unchanged sk_set_bit path",
+        "published": false,
+        "image_CC": 0,
+        "image_LD": 0,
+        "image_AR": 0
+      }
+    ],
+    "no_boundary_contract_added": true,
+    "no_candidate_publication": true
+  },
+  "measurement_tier_decision": {
+    "stated_utc": "2026-11-26T18:06:34.930785+00:00",
+    "tier": "existing auto-to-trusted fallback",
+    "ordinary_and_site": "both original and candidate rejected at same existing nullable socket_wq access;120 pending rows each",
+    "authority": "Repository rule: verifier rejection means the trusted tier;standalone check remains report only. Coordinator requested one service cohort.",
+    "source_review": "Only redundant state-test disjunct and branch hint changes;all shared-field accesses,barriers and calls unchanged. No additional source safety premise is claimed discharged.",
+    "claims": "Unverified trusted-version service result only;not a verified-safe gain or complete composition proof",
+    "keep_rule": "Original service p99/integrity rule unchanged;reported tier stays trusted"
+  },
+  "candidate_entry_command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "aot",
+    "--switch-application",
+    "nginx",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build",
+    "--build-workload",
+    "libbpf",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--jit-witness",
+    "--witness-function",
+    "tcp_poll",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-20261126/package",
+    "--run",
+    "20261126-verify-service-tcp-poll-candidate-entry",
+    "switch-run"
+  ],
+  "candidate_entry_preparation_command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "aot",
+    "--switch-application",
+    "nginx",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build",
+    "--build-workload",
+    "libbpf",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--jit-witness",
+    "--witness-function",
+    "tcp_poll",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-20261126/package",
+    "--run",
+    "20261126-verify-service-tcp-poll-candidate-entry",
+    "switch-prepare"
+  ],
+  "timing_placement_result": {
+    "control_job": 1892,
+    "candidate_job": 1893,
+    "returncodes": [
+      0,
+      0
+    ],
+    "nginx_both": "/sys/fs/cgroup/case4-nginx",
+    "build_both": "/sys/fs/cgroup/case4-build",
+    "candidate_outer_publications": 1,
+    "candidate_inner_publications": 0,
+    "candidate_hold_calls": 1,
+    "shell_syntax_returncode": 0,
+    "timed": false
   }
 }

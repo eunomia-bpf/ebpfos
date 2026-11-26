@@ -1,0 +1,3 @@
+id,normal_verdict,site_status,load_error,failures,pending,reason,published,image_CC,image_LD,image_AR
+tcp_poll-original,rejected,rejected,-13,1,120,"rcu_untrusted_ptr_or_null_socket_wq byte access;original pc137,candidate pc132;unchanged sk_set_bit path",False,0,0,0
+tcp_poll-established-likely,rejected,rejected,-13,1,120,"rcu_untrusted_ptr_or_null_socket_wq byte access;original pc137,candidate pc132;unchanged sk_set_bit path",False,0,0,0

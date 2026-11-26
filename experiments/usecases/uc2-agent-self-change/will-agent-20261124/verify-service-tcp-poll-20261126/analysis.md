@@ -79,3 +79,26 @@ Its actual verdicts are pending. Control timing-script preparation1892 is
 also submitted after dry-run0. The committed prospective five-pair runner
 uses the same nginx and sibling build placements;it has not been executed
 for timing. Collector1890 remains unattended in parallel with this work.
+
+Paired1891 finishes0 with complete,untruncated normal logs:original and
+candidate both reject-13 at the same existing socket_wq nullable-pointer
+access (PC137 and132 respectively). Both site reports are rejected on the
+normal-verifier result and retain120 pending rows. No new boundary contract
+or verifier change is introduced. candidate-sites-1891/results.csv and full
+raw archive retain these results;they are not ordinary/site acceptance.
+
+The requested service measurement uses the repository's existing auto-to-
+trusted fallback explicitly. The changed source retains the original shared
+accesses/calls/barriers;the new condition is redundant for every state. This
+source review supplies no complete invariant or composition proof. Any
+result will be labelled an unverified trusted-version measurement,and a
+possible performance keep will not count as a verified-safe gain. The
+original p99/integrity keep rule stays unchanged. Candidate nginx entry
+must still be observed before timing attribution;no such entry or timing
+result exists yet. No report-only checker becomes a pipeline gate.
+
+Actual control1892/candidate1893 timing preparations both return0,with
+identical nginx case4-nginx and sibling build case4-build paths. Candidate
+has1 outer loader,0 inner loaders and1 hold;shell syntax passes. Both script
+sets are retained. The prospective runner's actual dry-run produces exactly
+10 alternating arms/5 pairs and creates no guest. It remains unexecuted.
