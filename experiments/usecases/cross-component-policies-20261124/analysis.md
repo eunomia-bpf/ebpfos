@@ -2162,3 +2162,28 @@ source-results.csv. Peak process-tree RSS was
 no normal/site,binding,guest,deadline effect or historical fault repair is
 established. The work marker represents explicit flush urgency,not the
 original request identity of every dirty folio.
+
+## W3 source routing: new vmalloc backing pages (2026-11-26)
+
+Question: do default vmalloc backing-page allocations reach tenant preference
+before the node wrappers normalize an unspecified request? The pinned
+vm_area_alloc_pages at vmalloc.c:3632 branches on nid for large-order,
+order0 bulk and single-page fallback. Its default bulk-node wrapper resolves
+NUMA_NO_NODE before the lower allocator,so the previous lower anchor cannot
+recover that intent. One shared helper call now resolves nid at entry to
+this common backing-page path,before all three existing branches.
+
+Explicit nodes remain explicit. An undeclared scope keeps NUMA_NO_NODE and
+the existing task-mempolicy/default allocation branches. A declared scope
+uses the existing node-directed branches without changing GFP bits,orders,
+bulk limits,loop termination,retries,partial allocation cleanup,accounting
+or mapping protocols. Vmap of caller-supplied pages and existing vmalloc
+regions do not enter this new allocation step and are not moved.
+
+Setup: frozen kernel/config,existing producer,only mm/vmalloc.c with the
+seven requested common/helper/wrapper roots in w3-vmalloc-source-plan.json.
+Dry0 and patch-apply0 precede the source commit. Static omission or backend
+failures will be reported as such. No new hook,check,gate or image/guest.
+This is backing-page preference,not strict residency,complete metadata or
+page-table placement,final charge ownership or a policy transaction. Node
+authority,population/layout/holders,normal/site and binding remain open.
