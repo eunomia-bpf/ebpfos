@@ -8,6 +8,13 @@
   "package_job": 1829,
   "source": "a4d831f396",
   "scope": "Ten normal verify-only requests in one existing6144MiB4CPU/loadjobs4/60s guest; no function execution, rule publication or layout installation.",
-  "status": "ready for dry-run and submission",
-  "limits": "Even normal acceptance does not install task fields or prove complete holder/ownership closure. No W2 publication planned from this diagnostic. Retain every rejection/unavailable baseline/unresolved premise; no new verifier rule, source guard or trusted run."
+  "status": "submitted once; no rule publication or function execution",
+  "limits": "Even normal acceptance does not install task fields or prove complete holder/ownership closure. No W2 publication planned from this diagnostic. Retain every rejection/unavailable baseline/unresolved premise; no new verifier rule, source guard or trusted run.",
+  "job": {
+    "job": 1830,
+    "trial": "1795703300440967854",
+    "request": "/workspaces/store/queue/job-1830/trials/1795703300440967854/request.json"
+  },
+  "dry_run": "complete0;10requests/source_maps10,one normal verify-only guest,unavailable0",
+  "available_gib_before_submit": 23
 }
