@@ -1179,13 +1179,15 @@ esac
 # observation, never a control-flow input: the status goes to whiteout.rc and
 # nothing downstream reads it.
 if [ "$phase" = midrun ]; then
- for group in case4-build case4-database; do
+ for entry in case4-build:/sys/fs/cgroup/case4-build case4-database:/sys/fs/cgroup/case4-database @BUILD_GROUP_ENTRY@; do
+  name=${entry%%:*}; group=${entry#*:}
+  [ -d "$group" ] || continue
   {
-   $bb sh -c 'echo 0 > "/sys/fs/cgroup/$1/cgroup.procs"; shift; exec "$@"' \
+   $bb sh -c 'echo 0 > "$1/cgroup.procs"; shift; exec "$@"' \
      sh "$group" $bb stat -c '%s %n' /tmp/nginx/html/deleted.txt
-  } > /output/whiteout-$group.stdout 2> /output/whiteout-$group.stderr
+  } > /output/whiteout-$name.stdout 2> /output/whiteout-$name.stderr
   # Record the stat's own status; `|| :` would leave $? at 0 every time.
-  echo "$group $?" >> /output/whiteout.rc
+  echo "$name $?" >> /output/whiteout.rc
  done
 fi
 '''
@@ -1281,6 +1283,15 @@ echo "$request_status" > /output/request-choices.rc
         # before the serial handshake arms that address.
         if a.witness_type_id is not None:hold=hold.replace(query,query+begin,1)+JIT_END
         else:hold=hold.replace('set -eu\n','set -eu\n'+begin,1)+JIT_END
+    # With a build disk and a package the build runs inside the published
+    # group (see the build_disk block below), so the midrun whiteout
+    # observation has to name that path too.
+    if getattr(a, 'build_data_disk', None) and a.switch_package:
+        published_group = 'case4-' + a.switch_application
+        snapshot = snapshot.replace('@BUILD_GROUP_ENTRY@',
+            'case4-build-in-scope:/sys/fs/cgroup/'+published_group+'/case4-build')
+    else:
+        snapshot = snapshot.replace('@BUILD_GROUP_ENTRY@', '')
     for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold),
                        ('case4-integrity.sh', integrity)]:
         path = out/name
@@ -1441,10 +1452,25 @@ dmesg > /output/dmesg
 exit "$status"
 '''
     if build_disk:
+        # The build runs in a cgroup nested INSIDE the group the version is
+        # published into, so a scoped rule binds the build too. Before this the
+        # build entered the sibling `case4-build` while a run published into
+        # `case4-database` (or into `case4-build` itself): the rule keys on the
+        # cgroup inode (rt_cgroup_rule_program) and matches with
+        # cgroup_is_descendant, so a sibling is outside the scope and the
+        # candidate never ran - cohorts A/B and the first VERIFY set measured
+        # the same kernel twice, the candidate's `run_cnt` 0 (VERIFY,
+        # 2026-11-26). Nesting also keeps the loader's own child out of the
+        # build's group: the deadlock that stalled run-w2-norecvmsg-five.sh was
+        # that child (it releases clients-go) and the build controller waiting
+        # for the same file inside one group.
+        # A package run publishes into `case4-<application>`, so its build
+        # goes one level deeper; a control run keeps the build's own group.
+        build_path = ('/sys/fs/cgroup/case4-'+a.switch_application+'/case4-build'
+                      if package else '/sys/fs/cgroup/case4-build')
         script = script.replace(SETUP, SETUP+DISK_SETUP, 1)
-        script = script.replace('echo CASE_REALTIME_START > /dev/console', '''$bb mkdir -p /sys/fs/cgroup/case4-build
-(
- echo 0 > /sys/fs/cgroup/case4-build/cgroup.procs
+        script = script.replace('echo CASE_REALTIME_START > /dev/console',
+            '$bb mkdir -p '+build_path+'\n(\n echo 0 > '+build_path+'/cgroup.procs'+'''
  while [ ! -e /output/clients-go ]; do $bb sleep 0.01; done
  $bb cat /proc/uptime > /output/build-start.uptime
  set +e
