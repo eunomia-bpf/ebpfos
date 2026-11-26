@@ -1,0 +1,146 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "commit": "19b4be0717fa83265d66aea836b7022d898422cf",
+  "files": [
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/launch.sh",
+      "retained": "launch.sh.gz",
+      "bytes": 6424,
+      "mtime_ns": 1795702394526583204
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/case4-hold.sh",
+      "retained": "case4-hold.sh.gz",
+      "bytes": 651,
+      "mtime_ns": 1795702394033572717
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/case4-snapshot.sh",
+      "retained": "case4-snapshot.sh.gz",
+      "bytes": 2224,
+      "mtime_ns": 1795702394032572696
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/case4-integrity.sh",
+      "retained": "case4-integrity.sh.gz",
+      "bytes": 1157,
+      "mtime_ns": 1795702394034572738
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/nginx-midrun.sh",
+      "retained": "nginx-midrun.sh.gz",
+      "bytes": 1702,
+      "mtime_ns": 1795702394031572675
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/redis-midrun.sh",
+      "retained": "redis-midrun.sh.gz",
+      "bytes": 2337,
+      "mtime_ns": 1795702394031572675
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/database-midrun.sh",
+      "retained": "database-midrun.sh.gz",
+      "bytes": 2505,
+      "mtime_ns": 1795702394032572696
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/switch-workload.json",
+      "retained": "switch-workload.json.gz",
+      "bytes": 1239,
+      "mtime_ns": 1795702394037572802
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/configuration.json",
+      "retained": "configuration.json.gz",
+      "bytes": 59448,
+      "mtime_ns": 1795702394527583226
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/pinning.json",
+      "retained": "pinning.json.gz",
+      "bytes": 311,
+      "mtime_ns": 1795702399880697093
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/inputs.json",
+      "retained": "inputs.json.gz",
+      "bytes": 204887,
+      "mtime_ns": 1795702394870590522
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/definition-programs.json",
+      "retained": "definition-programs.json.gz",
+      "bytes": 3784789,
+      "mtime_ns": 1795702394317578758
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/host-contention.jsonl",
+      "retained": "host-contention.jsonl.gz",
+      "bytes": 2499900,
+      "mtime_ns": 1795703474394179456
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/contention.json",
+      "retained": "contention.json.gz",
+      "bytes": 2662,
+      "mtime_ns": 1795703474546182600
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/run-output.tar.gz",
+      "retained": "run-output.tar.gz",
+      "bytes": 90067,
+      "mtime_ns": 1795703473847168141
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/run-serial.log.gz",
+      "retained": "run-serial.log.gz",
+      "bytes": 94134,
+      "mtime_ns": 1795703473846168120
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/run-command.json.gz",
+      "retained": "run-command.json.gz",
+      "bytes": 374,
+      "mtime_ns": 1795702398875675715
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/run-export.json.gz",
+      "retained": "run-export.json.gz",
+      "bytes": 701,
+      "mtime_ns": 1795703473847168141
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/run-memory.json.gz",
+      "retained": "run-memory.json.gz",
+      "bytes": 126,
+      "mtime_ns": 1795703473846168120
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/switch-metrics.json.gz",
+      "retained": "switch-metrics.json.gz",
+      "bytes": 1331,
+      "mtime_ns": 1795703474554182765
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/switch-observations.json.gz",
+      "retained": "switch-observations.json.gz",
+      "bytes": 1161,
+      "mtime_ns": 1795703474553182745
+    },
+    {
+      "source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/build-metrics.json",
+      "retained": "build-metrics.json.gz",
+      "bytes": 530,
+      "mtime_ns": 1795703474551182703
+    }
+  ],
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

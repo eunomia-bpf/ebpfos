@@ -1,0 +1,15 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "receipt_commits": 13,
+  "complete_transactions": 7,
+  "partial_transactions": 1,
+  "no_runnable_binding": 5,
+  "all_services_zero": 13,
+  "database_integrity_zero": 13,
+  "build_zero": 13,
+  "new_raw_archives": 11,
+  "first_two_raw": "live-1816 and live-1817",
+  "scope": "Incremental completed guest records, not whole batch completion or a causal speedup estimate"
+}

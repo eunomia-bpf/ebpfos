@@ -763,3 +763,35 @@ at a time. No discovery,producer or binary build is part of either
 command. Their actual per-version outcomes remain unobserved. Each
 batch continues after a candidate fails and retains the original runner
 status;its final queue status does not replace per-version receipts.
+
+## Incremental completed arms,15:41UTC (RQ2)
+
+The report now contains13 actual transaction receipts:7 complete publication/
+restoration transactions,1 partial publication and5 with no runnable binding.
+Both original runs and all11 newly completed arms remain in the table;the
+59-guest batches need not finish before their individual exports are reported.
+All13 have zero service-worker,libbpf build and database-integrity return codes.
+Those service results do not turn a load failure into an accepted update.
+Raw archives for the11 new completed directories are in live-commits/;the
+original two remain in live-1816/17. The79-commit/103-function table and
+metrics snapshot are progress-20261126T1541,including all still-unobserved
+and18 missing-package rows. No fresh guest or discovery was started to
+obtain this snapshot. No entry-execution or composition-closure claim is made.
+
+The partial004f7232e497 transaction publishes/restores eventfs_remove_rec
+trusted after the normal recursion refusal. eventfs_create_dir and
+create_events_dir fail libbpf type correspondence for kmalloc_caches;
+eventfs_iterate lacks .str.13.22222. trace_event_update_all likewise fails
+kmalloc_caches array type correspondence before a normal verifier verdict.
+These exact stderr records are retained;an empty verifier-rejection field
+for a libbpf failure is not normal acceptance. alloc_pid lacks alloc_pid.__key;
+two rb_allocate_cpu_buffer versions lack init_completion.__key. No compiler
+or image changes are used to hide these first outcomes.
+
+For the requested18 missing commits,the current inputs have15 commits with
+absent configured .o.cmd recipes and3 with at least one recipe present.
+This is an input inventory,not the new producer outcome. Existing historical
+projections/paths and actual current recipe presence are in missing18-inputs.
+The next step invokes the existing producer for the post-fix component inputs,
+retaining patch/projection/frontend/emission failures and the exact reason.
+Image CC/LD/AR0/0/0;single-component production is separate from image work.
