@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "original prepared; original normal/site1845 and actual entry shell1846 submitted; no new C",
+  "status": "original normal/site accepted and actual entry shell reviewed; ready for one original build hardware witness; no new C",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -181,10 +181,11 @@
     "job": 1845,
     "trial": "1795707273149182569",
     "request": "/workspaces/store/queue/job-1845/trials/1795707273149182569/request.json",
-    "status": "submitted",
+    "status": "complete0;original verified/load_error0;site accepted identical original",
     "dry_run": "complete0;original-only existing path,no C/image build",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-original-sites-20261126",
-    "available_gib_before_submit": 19
+    "available_gib_before_submit": 19,
+    "result": "next9-time/original-site-1845/result.json"
   },
   "entry_preparation": {
     "job": 1846,

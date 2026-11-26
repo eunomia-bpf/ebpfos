@@ -1,0 +1,2 @@
+job,trial,returncode,target,original_only,normal_status,load_error,site_status,site_failures,site_pending,published,raw,limits
+1845,1795707273149182569,0,current_time,True,verified,0,accepted,0,0,False,/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-original-sites-20261126,Ordinary normal verify-only load and identical original site inheritance only; no function/branch execution or task gain.

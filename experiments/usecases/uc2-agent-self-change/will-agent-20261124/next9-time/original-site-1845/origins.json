@@ -1,0 +1,14 @@
+[
+  {
+    "id": "current_time-original-current",
+    "baseline": "current_time-original-current",
+    "family": "build-time-original-entry",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "current_time",
+    "function": "current_time",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

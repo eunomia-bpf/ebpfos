@@ -1,0 +1,15 @@
+{
+  "job": 1845,
+  "trial": "1795707273149182569",
+  "returncode": 0,
+  "target": "current_time",
+  "original_only": true,
+  "normal_status": "verified",
+  "load_error": 0,
+  "site_status": "accepted",
+  "site_failures": 0,
+  "site_pending": 0,
+  "published": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-original-sites-20261126",
+  "limits": "Ordinary normal verify-only load and identical original site inheritance only; no function/branch execution or task gain."
+}
