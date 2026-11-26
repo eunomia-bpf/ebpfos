@@ -39,7 +39,7 @@
   "workload": "Same complete libbpf build with nginx/Redis/PostgreSQL,2GiB4vCPU; one untimed diagnostic only",
   "limits": "Finite observation interval, not exhaustive calls or isolation proof. Entry hits do not prove the optimized one-extent/large-map branch was executed. Debugger task/service metrics are diagnostic only, never a keep/gain result.",
   "repeat": "One untimed hardware witness on unchanged admitted object; coordinator07:22 separately authorizes one full timing retry under the named process defect.",
-  "status": "needs fresh preparation after observer-only full-window correction; no guest yet",
+  "status": "one hardware entry witness submitted",
   "superseded_preparation_job": {
     "job": "1772",
     "trial": "1795677686343047151",
@@ -54,5 +54,41 @@
     "request": "/workspaces/store/queue/job-1774/trials/1795678074720065661/request.json",
     "run": "20261126-entry-observer-preview/idmap",
     "status": "complete0; entry armed before build release, single publication/hold"
+  },
+  "guest_job": {
+    "job": "1779",
+    "trial": "1795678189364766403",
+    "request": "/workspaces/store/queue/job-1779/trials/1795678189364766403/request.json",
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--image",
+      "native",
+      "--switch-application",
+      "build",
+      "--scope-from-start",
+      "--load-verified-tiers",
+      "--build-cgroup-path",
+      "/sys/fs/cgroup/case4-build/case4-build",
+      "--build-workload",
+      "libbpf",
+      "--build-data-disk",
+      "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+      "--switch-diagnostic",
+      "--jit-witness",
+      "--witness-function",
+      "map_id_range_up",
+      "switch-run",
+      "--run",
+      "20261126-will-idmap-inline-untimed-witness",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package"
+    ],
+    "status": "submitted once; untimed full build; no entry result yet"
   }
 }
