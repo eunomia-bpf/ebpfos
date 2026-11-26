@@ -11665,3 +11665,5 @@ USECASE 2026-11-26 13:59UTC: 原版1819报告完成：ordinary verified/load_err
 USECASE 2026-11-26 13:59UTC: 原版lruvec完整build入口见证1824/trial1795701527688347228已提交一次；1819原版normal verified/site accepted后，1820实际hold单发布/匹配scope/提前设断点，switch-run CLI dry-run0/free26GiB/AS12GiB。2GiB4vCPU/原libbpf及三服务负载，原版包无新C/无编译/无新计时。结果须以硬件入口task comm/PID证明，零registered计数不作未进入结论；不因负载补跑。
 
 USECASE 2026-11-26 14:02UTC: W2 setter源码修正：arg2=0的clear此前仍保存arg3身份，现在清deadline时身份也归零；非零deadline仍保留arg3，既有arg4/arg5校验及其他prctl分支不变。w2-lease-clear-plan.json单kernel/sys.c既有producer证明，未运行W2 guest/安装存储，未推断隐式请求结束边界。1824原版lruvec见证继续，无新候选C/计时。
+
+USECASE 2026-11-26 14:03UTC: W2显式clear源0e20f5356d已推送；单root既有producer证明1825/trial1795701785763291495已提交，dry-run0/free25GiB/AS12GiB，无W2 guest。1824原版lruvec见证仍独立进行；未读registered计数推断reach，未写候选C。
