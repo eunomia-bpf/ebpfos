@@ -1436,3 +1436,36 @@ do not identify why the verifier accepted,establish what offsets that
 resident companion executed,or demonstrate another fault or an unsound
 normal proof. No new guest or compilation is needed for this finite
 object/image comparison;the existing31-ended-guest results stay as recorded.
+
+## Thirty-second ended guest: bus_add_device dependency failure (RQ2,RQ5)
+
+At turn start,the existing completion reader observesfcb813b12e5b beyond
+the committed31-guest table. Nonwaiting report1911/trial1795724181379188923
+is submitted after actual dry-run0 and exact queued-request verification;
+it returns0. progress-20261126T2016 retains its tables,request,receipt and
+resources. The complete new guest raw directory is retained in
+live-commits/fcb813b12e5ba8d17d71fd560f724434a7dd85f5/record.tar.gz.
+
+bus_add_device normal load returns-2 for missing.str.21709,processed0;
+the trusted retry also returns-2 for the same literal,processed0. Both
+logs additionally retain the unsupported _printk varargs note. No program
+loads and no publication is attempted,so no publish/detach interval exists.
+The controller returns1 with package load_error-2. This is a dependency/load
+failure before a body safety decision,not a verifier finding at the fix,
+trusted execution,or a failed runtime rollback.
+
+Three workers,before-publication and after-withdraw integrity,libbpf
+build/ELF and pg_amcheck all return0;build87.913263520s,pgbench1102
+transactions with0 failures. These baseline service completions do not
+establish a successful update. No image/kernel/Native/component is compiled
+or guest replayed:CC/LD/AR0/0/0.
+
+The snapshot is32 ended guests/28 publication receipts:12 complete
+transactions,2 partial,14 without runnable binding,plus3 earlier OOM
+interruptions and the separately diagnosed release_task fault without final
+export/status. The automatic3 service/integrity failures still omit that
+additional unknown final status. Population79 commits/103 requested
+functions,61 retained packages and18 production failures is unchanged.
+Existing1903 service cohort remains in progress;no second cohort or new
+guest is submitted,and this result is consumed without waiting for either
+real-fix batch or any collector.

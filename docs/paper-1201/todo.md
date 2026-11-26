@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY11-26 20:16（RQ2/RQ5，item21）：turn开头新到fcb813b12e5b，现有report1911实际dry0/精确请求核对后rc0，progress-20261126T2016为32结束/28收据=12完整、2部分、14无绑定，另3OOM和1个已归因release_task故障无最终状态。新bus_add_device普通/受信均-2缺.str.21709、processed0并保留_printk varargs注记；0加载/未发布/无切换时长，不计安全验证结论。三服务worker/字节/构建ELF/pg0，build87.913263520s、pgbench1102/0失败；完整raw/表/job资源已留，79/103及18生产失败不变，1903仍原唯一服务五对，无新guest/编译/设置变更。
+
 VERIFY同包普通接受与布局对应分析完成 c3d2118197；三个旧偏移读取、Native字段表和证据限制均已入更新流analysis及RQ5。
 
 VERIFY11-26接续（RQ2/RQ5）：同一ad1cafa1故障包中普通verified16的lock_task_sighand也已核对对象/镜像布局。对象PC6/11/16的tsk->sighand读0x5d8，Native BTF及本体均0x670；0x5d8实际为posix_cputimers_work.work.next，core_relo_len0。记录的普通接受不能代替shared_layout前提；因无该函数完整resident JIT/入口/验证trace，不声称它执行错偏移、另有运行故障或普通证明不可靠。companion字段表/反汇编/结论已入diagnosis，analysis和RQ5已记，无新guest/工具/检查或编译。
@@ -466,3 +468,5 @@ USECASE11-26 counter双边稿1902准入已完成0：原/候选普通verified/loa
 USECASE11-26 counter新稿1908/trial1795722990633660736已在16GiB available/AS12GiB下启动唯一libbpf入口诊断，1902准入完整报告408679edea先提交；原2GiB4CPU/同build子cgroup/1905单发布和观察器关闭修正/内存reserve保留，尚无新候选entry/full结果或计时。另沿1875原十臂命令只换counter包和run名预备同参数五对，dry-run0；未提交计时，仍须1908自身实际入口及完整诊断0，不追加确认/重跑。
 
 USECASE11-26 W2接收入队归属源码：移除tcp_data_queue把当前socket租约推给到达字节的猜测；100/idA与socket50/idB原会改成50/idB，未标记字节也被误归属。保留成功coalesce后已有skb聚合传播；后续包仅选新tcp_input源，旧证据保留。w2-receive-enqueue-ownership-plan.json含具体用例及现有producer单TU双root dry0，源码先提交；无新guest/镜像/普通site/TCP效果结论。
+
+USECASE11-26 counter1908硬件入口已命中候选JIT入口：make PID/TGID22302，hardware_hit/at_armed_address均true；next12-counter-two-sided/candidate-witness-1908保留完整压缩观察记录及有限前缀限定，完整guest尚未返回，不作频率/性能结论、不提交计时。W2接收入队源码0b2b67b905后1912因提交漏cwd在producer启动前失败（无worker.log），原请求/收据保留source-results/W2-1912；只修请求必需cwd，原编译命令/限额不变。
