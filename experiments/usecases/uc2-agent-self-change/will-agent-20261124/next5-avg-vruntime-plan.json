@@ -176,5 +176,47 @@
       "AR": 0
     },
     "decision": "submitted_once; no measured result yet"
-  }
+  },
+  "cohort_result": {
+    "research_questions": [
+      "RQ7",
+      "RQ5"
+    ],
+    "job": 1759,
+    "queue_returncode": 0,
+    "arm_passes": 8,
+    "arm_failures": 2,
+    "complete_pairs": 4,
+    "planned_pairs": 5,
+    "label_faster_pairs": 2,
+    "label_median_delta_seconds": -0.4159056175,
+    "execution": {
+      "exact_final_receipt_id_observations": 513,
+      "all_candidate_id_observations": 770,
+      "positive_observations": 0,
+      "scope": "zero run_cnt does not prove absence of direct calls"
+    },
+    "named_defect": {
+      "fix": "c6729a4fa5",
+      "control_hold_calls": {
+        "cycles0-2": 2,
+        "cycles3-4": 1
+      },
+      "candidate_loaders": {
+        "cycles0-3": "outer1+inner1,same publication output files",
+        "cycle4": "outer1+inner0"
+      },
+      "receipt_limit": "final outer receipt does not inventory both transactions; early completed candidates also have program11",
+      "cohort_limit": "source changed between arm generations; only cycle4 has both arms under single hold/publication"
+    },
+    "decision": "not_kept; incomplete/mixed runner cohort and no positive execution witness;2/4 completed label pairs faster",
+    "first_kept_gain_seconds": null,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "new_guests_for_this_analysis": 0
+  },
+  "decision": "not_kept; incomplete/mixed runner cohort and no positive execution witness;2/4 completed label pairs faster"
 }

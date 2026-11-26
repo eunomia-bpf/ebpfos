@@ -56,3 +56,45 @@ workloads/windows. The process address-space cap is12GiB (job memory reference
 also12GiB); host MemAvailable26GiB at submission. No additional diagnostic,
 micro or repeated timing cohort is submitted. Execution/integrity/task-time
 results are not yet available in this submission record. No gain is claimed.
+
+1759 finishes06:57:26 with queue rc0,but only8/10 arms export;cycle0 control
+and candidate both stop at600s console inactivity. Their serial prefixes
+show successful builds/ELFs (62.424685748s/70.778101678s) and nginx/PostgreSQL
+client0,but no Redis completion/final export. Prefix times are not filled
+into failed windows. The Redis stall's exact process/socket cause is absent.
+
+|Cycle|Control s|Candidate label s|Delta s|Arm outcome|
+|---|---:|---:|---:|---|
+|0|missing|missing|missing|both guest incomplete|
+|1|39.523059984|79.703132088|40.180072104000004|complete|
+|2|46.579580301|44.247069546|-2.3325107550000013|complete|
+|3|39.727644843|33.02677823|-6.700866613000002|complete|
+|4|30.298937835|31.799637355|1.5006995200000013|complete|
+
+The four completed pairs have two faster/two slower candidate labels,median
+delta-0.415905617s:descriptive,not a version gain.
+All eight completed arms have build/ELF/pg_amcheck0,four byte phases0,and
+three client/worker statuses0. Four final candidate receipts each report1
+verified/0 trusted,one linked/restored entry,and0 publication/restoration/
+pipeline/refusal errors. Final receipt program5 has513 counter observations,
+max0;including additional observed candidate program11 gives770,max0.
+No positive candidate execution witness exists. Zero counters alone do not
+prove absence of direct kernel calls. No untimed JIT observation was made.
+
+Actual per-arm scripts expose the named runner defect fixed in c6729a4fa5
+while this job ran:control cycles0–2 call case4-hold twice;cycles3–4 once.
+Candidate cycles0–3 invoke an outer startup loader and a nested loader with
+the same publication output files;cycle4 has only the outer loader. Early
+completed candidate counters show both program5 and11,and stdout records11
+while the final outer receipt identifies5. That receipt is not a complete
+journal of both publications. Only cycle4 has both arms generated with
+single hold/publication;its label delta is slower (+1.500699520s). Every
+build path is equal across labels:1741's placement confound is fixed,but
+this independent defect and cross-arm source transition preclude treating
+the cohort as uniform. No exact cause of the failed Redis wait is asserted.
+
+Decision:not kept. The predeclared five-complete/all-five-faster rule fails,
+and execution evidence is missing independently. First kept gain remains
+unobserved. No timing rerun for noise is made. Raw serials,full guest archives,
+inputs,receipts,counters and scripts stay in cohort-1759. Image CC/LD/AR=0/0/0;
+this analysis compiles and runs no guest. No complete safety proof is claimed.

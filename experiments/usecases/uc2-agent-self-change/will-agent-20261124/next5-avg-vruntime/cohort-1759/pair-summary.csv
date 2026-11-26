@@ -1,0 +1,6 @@
+cycle,complete,control_seconds,candidate_label_seconds,delta_seconds,faster,uniform_single_publication_and_hold
+0,False,,,,,False
+1,True,39.523059984,79.703132088,40.180072104000004,False,False
+2,True,46.579580301,44.247069546,-2.3325107550000013,True,False
+3,True,39.727644843,33.02677823,-6.700866613000002,True,False
+4,True,30.298937835,31.799637355,1.5006995200000013,False,True

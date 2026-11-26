@@ -1,0 +1,212 @@
+[
+  {
+    "cycle": "0",
+    "variant": "image",
+    "build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 62424685748,
+        "child_user_seconds": 42.673918,
+        "child_system_seconds": 20.822344,
+        "maximum_child_rss_kib": 144940,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "scope": "console prefixes only,not completed window values",
+    "console_idle_600": true,
+    "redis_completion_marker": false,
+    "final_export": false
+  },
+  {
+    "cycle": "0",
+    "variant": "upstream",
+    "build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 70778101678,
+        "child_user_seconds": 53.435409,
+        "child_system_seconds": 31.124182,
+        "maximum_child_rss_kib": 145168,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "scope": "console prefixes only,not completed window values",
+    "console_idle_600": true,
+    "redis_completion_marker": false,
+    "final_export": false
+  },
+  {
+    "cycle": "1",
+    "variant": "image",
+    "build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 39523059984,
+        "child_user_seconds": 27.729643,
+        "child_system_seconds": 12.899815,
+        "maximum_child_rss_kib": 145056,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "scope": "console prefixes only,not completed window values",
+    "console_idle_600": false,
+    "redis_completion_marker": true,
+    "final_export": false
+  },
+  {
+    "cycle": "2",
+    "variant": "image",
+    "build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 46579580301,
+        "child_user_seconds": 23.793903,
+        "child_system_seconds": 38.454871,
+        "maximum_child_rss_kib": 144764,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "scope": "console prefixes only,not completed window values",
+    "console_idle_600": false,
+    "redis_completion_marker": true,
+    "final_export": false
+  },
+  {
+    "cycle": "3",
+    "variant": "image",
+    "build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 39727644843,
+        "child_user_seconds": 30.260887,
+        "child_system_seconds": 15.568878,
+        "maximum_child_rss_kib": 145272,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "scope": "console prefixes only,not completed window values",
+    "console_idle_600": false,
+    "redis_completion_marker": false,
+    "final_export": false
+  },
+  {
+    "cycle": "4",
+    "variant": "image",
+    "build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 30298937835,
+        "child_user_seconds": 16.586518,
+        "child_system_seconds": 5.472045,
+        "maximum_child_rss_kib": 144928,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "scope": "console prefixes only,not completed window values",
+    "console_idle_600": false,
+    "redis_completion_marker": true,
+    "final_export": false
+  }
+]
