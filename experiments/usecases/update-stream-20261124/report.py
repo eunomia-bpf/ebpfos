@@ -339,10 +339,24 @@ def main():
     parser.add_argument('--out', type=Path)
     parser.add_argument('--next-since', type=Path,
                         help='collect on the next guest completion event beyond this committed commit table')
+    parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    if args.dry_run and args.real_fix_plan is None:
+        print(json.dumps(dict(stages=args.stage or STAGES, image_build=False, guest=False)))
+        return
     if args.real_fix_plan is not None:
         if args.out is None:
             parser.error('--real-fix-plan requires --out')
+        if args.dry_run:
+            plan = json.loads(args.real_fix_plan.read_text())
+            if args.next_since is not None:
+                with args.next_since.open() as source:
+                    since_rows = len(list(csv.DictReader(source)))
+            else:
+                since_rows = None
+            print(json.dumps(dict(records=len(plan['records']), since_rows=since_rows,
+                next_since=str(args.next_since), out=str(args.out), image_build=False, guest=False)))
+            return
         if args.next_since is not None:
             next_completion(args.tree, args.real_fix_plan, args.next_since, args.out)
         real_fixes(args.tree, args.real_fix_plan, args.out)

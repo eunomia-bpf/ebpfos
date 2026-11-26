@@ -1,0 +1,13 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "first_observed": "2026-11-26T15:54:14Z",
+  "production_join_refresh": "2026-11-26T16:01:29Z",
+  "receipts": 14,
+  "complete": 7,
+  "partial": 1,
+  "no_runnable_binding": 6,
+  "production_results": "missing18-producer-1849/results.json",
+  "scope": "Incremental completed arms; binding and service evidence only, not execution or full closure"
+}

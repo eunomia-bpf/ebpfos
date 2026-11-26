@@ -883,3 +883,22 @@ or verifier. No image,component,loader or queue setting changes. With host
 preparation finished,the model can stop until an individual arm completes,
 instead of waiting for the30-fix batch. Actual next-event collection is still
 to be observed;the existing application windows remain unchanged.
+
+## Incremental table through14 receipts (RQ2)
+
+A newly completed traceprobe_expand_meta_args arm (cad531c857f4) fails
+both normal load and trusted retry on missing .str.12.8622. Its services,
+libbpf build and database-integrity checks finish0;no publication is
+attempted. Its full raw directory is retained as live-commits/cad531.../
+record.tar.gz. The growing snapshot now has14 receipts:7 complete
+publication/restoration transactions,1 partial and6 without runnable binding.
+All14 service/build/database check results are0. No live-loop rerun occurred.
+
+progress-20261126T1553 includes separate normal/trusted fields and current
+production causes for all18 missing commits. Its pre-production-join tables
+are retained in before-production-join.tar.gz. The row counts remain79 commits/
+103 functions and18 missing packages. A one-shot collection is planned from
+this committed14-receipt table;the output next-arm-after-14 will name the
+individual guest completion event and collect the next growth. Its1GiB host
+address-space/reference applies only to the lightweight report process;it
+runs no guest,Source compiler or discovery and changes no workload setting.
