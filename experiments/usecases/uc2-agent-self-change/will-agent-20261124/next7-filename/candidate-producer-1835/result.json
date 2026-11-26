@@ -1,0 +1,38 @@
+{
+  "job": 1835,
+  "trial": "1795705080315400481",
+  "source_commit": "06c8bedfd0",
+  "returncode": 0,
+  "target": "filename_lookup",
+  "entries": 1,
+  "text_target": true,
+  "original_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 13488
+    },
+    {
+      "name": "component/filename_lookup",
+      "bytes": 45992
+    }
+  ],
+  "candidate_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 13488
+    },
+    {
+      "name": "component/filename_lookup",
+      "bytes": 45584
+    }
+  ],
+  "executable_identical": false,
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-success-20261126/package",
+  "normal_verdict": "pending",
+  "site_verdict": "pending",
+  "published": false,
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Existing component compiler/binder success only. Smaller executable code is not task-time gain; ordinary/site/candidate entry still pending."
+}
