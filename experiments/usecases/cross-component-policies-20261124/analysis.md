@@ -2001,3 +2001,20 @@ population/lifetime,valid eligible node authority,unaccounted/asynchronous
 ownership,full compiled closure and reclaim policy remain unresolved.
 The new out-of-line helper has no frozen Native identity: source compilation
 will not establish that its callers can be bound or jointly published.
+
+Actual producer1914/trial1795724618774991636 returned0 (18GiB available
+before submission,AS12GiB unchanged).
+
+| Source unit | Emitted requested roots | Requested but not independently emitted |
+|---|---|---|
+| mm/memcontrol.c | tenant_placement_nid,mem_cgroup_css_reset | none |
+| mm/page_alloc.c | alloc_pages_bulk_noprof,__alloc_frozen_pages_noprof,alloc_frozen_pages_nolock_noprof | none |
+| mm/slub.c | 15 emitted roots,full names in result.json | static refill_objects |
+
+System readelf on the actual objects finds a defined tenant_placement_nid
+body and UND references from page/slab callers,retained in helper-symbols.json.
+This identifies the pending compiled-call boundary;it is not a binding or
+admission result. Full unit metadata,source patch,resource records and raw
+path are retained under source-results/W3-1914. No compiled objects are copied
+into git. Peak process-tree RSS was 2832732160 bytes.
+No guest,image,placement gain or end-to-end W3 execution is claimed.

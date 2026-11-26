@@ -66,7 +66,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126"
   ],
-  "status": "source prepared;patch/dry-run0;component lowering after commit",
+  "status": "producer complete0 across memcontrol/page_alloc/slub;20 emitted functions;static refill_objects not independently emitted;no binding or runtime",
   "image_build": false,
   "guest": false,
   "publication": false,
@@ -153,5 +153,14 @@
     },
     "stderr": ""
   },
-  "patch_application": "git -C kernel apply --check:0"
+  "patch_application": "git -C kernel apply --check:0",
+  "source_commit": "7516bd022c",
+  "job": {
+    "job": 1914,
+    "trial": "1795724618774991636",
+    "request": "/workspaces/store/queue/job-1914/trials/1795724618774991636/request.json"
+  },
+  "available_gib_before_submit": 18,
+  "result": "source-results/W3-1914/result.json",
+  "sampled_tree_rss_peak_bytes": 2832732160
 }

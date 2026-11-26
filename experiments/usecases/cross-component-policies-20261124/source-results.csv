@@ -189,3 +189,24 @@ W3b,1837,1795705452671025569,mm/migrate.c,alloc_migration_target,projected_only,
 W2-task-snapshot,1858,1795710076353468816,task-lease-epoch/task_lease_epoch.c,frozen-stub,syntax_only_pass,101warnings retained; no BPF/image/layout,/workspaces/store/queue/job-1858/trials/1795710076353468816/request.json
 W2-task-snapshot,1859,1795710077230736180,task-lease-epoch/task_lease_epoch.c,active-snapshot-syntax-only,syntax_only_pass,99warnings retained; no BPF/image/layout,/workspaces/store/queue/job-1859/trials/1795710077230736180/request.json
 W3b,1870,1795712025162257720,mm/memcontrol.c,mem_cgroup_css_reset,compiled,"clear node declaration on controller reset;source only,no admission/installation",/workspaces/store/trees/edit-loop-native/raw/W3-declaration-reset-source-20261126
+W3b,1914,1795724618774991636,mm/memcontrol.c,tenant_placement_nid,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/memcontrol.c,mem_cgroup_css_reset,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/page_alloc.c,alloc_pages_bulk_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/page_alloc.c,__alloc_frozen_pages_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/page_alloc.c,alloc_frozen_pages_nolock_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmalloc_nolock_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmem_cache_alloc_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,slab_alloc_node,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmem_cache_alloc_lru_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmem_cache_alloc_node_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmem_cache_prefill_sheaf,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,__kmem_cache_alloc_bulk,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmem_cache_return_sheaf,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmem_cache_refill_sheaf,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,__kmalloc_node_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,__kmalloc_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,alloc_from_pcs,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,__kmalloc_cache_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,__kmalloc_cache_node_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,kmem_cache_alloc_bulk_noprof,compiled,active charging scope precedence;source-only,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126
+W3b,1914,1795724618774991636,mm/slub.c,refill_objects,not_independently_emitted,static inline refill path may appear in callers;not an independently compiled root,/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126

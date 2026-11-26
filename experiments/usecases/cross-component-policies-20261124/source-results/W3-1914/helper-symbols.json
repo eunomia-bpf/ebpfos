@@ -1,0 +1,142 @@
+{
+  "method": "system readelf --wide --syms on each actual emitted object",
+  "records": [
+    {
+      "function": "tenant_placement_nid",
+      "source": "mm/memcontrol.c",
+      "symbol_rows": [
+        "7: 0000000000000000   312 FUNC    GLOBAL DEFAULT    2 tenant_placement_nid"
+      ],
+      "undefined": false
+    },
+    {
+      "function": "alloc_pages_bulk_noprof",
+      "source": "mm/page_alloc.c",
+      "symbol_rows": [
+        "174: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "__alloc_frozen_pages_noprof",
+      "source": "mm/page_alloc.c",
+      "symbol_rows": [
+        "930: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "alloc_frozen_pages_nolock_noprof",
+      "source": "mm/page_alloc.c",
+      "symbol_rows": [
+        "363: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "kmem_cache_alloc_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "143: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "slab_alloc_node",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "115: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "kmem_cache_alloc_lru_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "143: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "kmem_cache_alloc_node_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "143: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "kmem_cache_prefill_sheaf",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "474: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "__kmem_cache_alloc_bulk",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "131: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "kmem_cache_return_sheaf",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "210: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "kmem_cache_refill_sheaf",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "440: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "__kmalloc_node_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "155: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "__kmalloc_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "155: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "__kmalloc_cache_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "143: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "__kmalloc_cache_node_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "143: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    },
+    {
+      "function": "kmem_cache_alloc_bulk_noprof",
+      "source": "mm/slub.c",
+      "symbol_rows": [
+        "206: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND tenant_placement_nid"
+      ],
+      "undefined": true
+    }
+  ],
+  "limits": "Defined helper and caller UND records only;no binding,normal admission or complete transitive call closure established."
+}

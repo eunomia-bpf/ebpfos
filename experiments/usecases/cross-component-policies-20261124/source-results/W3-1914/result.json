@@ -1,0 +1,79 @@
+{
+  "job": 1914,
+  "trial": "1795724618774991636",
+  "source_commit": "7516bd022c",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126",
+  "returncode": 0,
+  "units": [
+    {
+      "source": "mm/memcontrol.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "tenant_placement_nid",
+        "mem_cgroup_css_reset"
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "mm/page_alloc.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "alloc_pages_bulk_noprof",
+        "__alloc_frozen_pages_noprof",
+        "alloc_frozen_pages_nolock_noprof"
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "mm/slub.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "kmalloc_nolock_noprof",
+        "kmem_cache_alloc_noprof",
+        "slab_alloc_node",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_prefill_sheaf",
+        "__kmem_cache_alloc_bulk",
+        "kmem_cache_return_sheaf",
+        "kmem_cache_refill_sheaf",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "alloc_from_pcs",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_cache_node_noprof",
+        "kmem_cache_alloc_bulk_noprof"
+      ],
+      "requested_not_emitted": [
+        "refill_objects"
+      ]
+    }
+  ],
+  "sampled_tree_rss_peak_bytes": 2832732160,
+  "helper_defined": true,
+  "helper_undefined_in_callers": [
+    "alloc_pages_bulk_noprof",
+    "__alloc_frozen_pages_noprof",
+    "alloc_frozen_pages_nolock_noprof",
+    "kmem_cache_alloc_noprof",
+    "slab_alloc_node",
+    "kmem_cache_alloc_lru_noprof",
+    "kmem_cache_alloc_node_noprof",
+    "kmem_cache_prefill_sheaf",
+    "__kmem_cache_alloc_bulk",
+    "kmem_cache_return_sheaf",
+    "kmem_cache_refill_sheaf",
+    "__kmalloc_node_noprof",
+    "__kmalloc_noprof",
+    "__kmalloc_cache_noprof",
+    "__kmalloc_cache_node_noprof",
+    "kmem_cache_alloc_bulk_noprof"
+  ],
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Frozen NUMA/MIGRATION off;compiled source only. New helper has no frozen Native address and requires compiled call closure. Static refill_objects not independently emitted;final objcg owner/reparenting,unaccounted/asynchronous ownership,valid eligible node authority and existing memcg population/layout/holders remain unresolved."
+}

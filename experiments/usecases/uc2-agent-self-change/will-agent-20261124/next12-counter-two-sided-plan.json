@@ -229,7 +229,7 @@
     "trial": "1795722990633660736",
     "request": "/workspaces/store/queue/job-1908/trials/1795722990633660736/request.json",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-entry-witness",
-    "status": "submitted unique new-candidate libbpf actual-entry/full diagnostic;no entry or task verdict yet",
+    "status": "actual candidate make22302 hardware entry proven;full diagnostic pending;no timed submission",
     "source_result_commit": "408679edea",
     "available_gib_before_submit": 16,
     "dry_run": "0;exact1905 candidate package,single publisher/same build child,observer close before clients wait",
