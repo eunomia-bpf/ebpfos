@@ -1,0 +1,51 @@
+{
+  "job": 1860,
+  "trial": "1795710174982655377",
+  "status": "running;only first control arm complete",
+  "arm": "pair-00-image",
+  "arm_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-image",
+  "build_seconds": 8.159192724,
+  "build_rc": 0,
+  "elf_rc": 0,
+  "validation_rc": 0,
+  "return_codes": {
+    "database.client-rc": "0",
+    "database.worker-rc": "0",
+    "midrun.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "redis.client-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "nginx.worker-rc": "0",
+    "nginx.client-rc": "0",
+    "launch.rc": "0",
+    "build-controller.rc": "0",
+    "bpf-stats-enable.rc": "0",
+    "whiteout.rc": "case4-build 0\ncase4-database 0\ncase4-build-path 0"
+  },
+  "service_p99_ms": {
+    "nginx.p99": 444.67,
+    "redis.set.p99": 53.983,
+    "redis.get.p99": 42.591,
+    "postgres.p99": 996.45
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "host_load1_max": 13.98,
+  "host_vcpu_runqueue_wait_ms": 2993551.176532,
+  "publication": "control;publicationnull,no candidate",
+  "pairs_complete": 0,
+  "task_time_delta_seconds": null,
+  "keep_verdict": "pending all5pairs",
+  "first_kept_gain_seconds": null,
+  "limits": "Control arm only,not gain. Five named byte snapshots/pg_amcheck/clientworkers all0;named after-withdraw snapshot is inside body before outer restoration. Host contention retained,no exclusion or rerun."
+}

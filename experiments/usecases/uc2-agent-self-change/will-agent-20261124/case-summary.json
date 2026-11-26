@@ -264,7 +264,7 @@
       "producer": 1863,
       "site_job": 1864,
       "source_reach": "1786 prior-version make12114 entry in unchanged libbpf workload, not new-version execution",
-      "status": "verified0/siteOPEN32;new-version entry pending",
+      "status": "normal verified0/siteOPEN32;host prep1865 complete0;own candidate entry1867 submitted",
       "plan": "next10-idmap-count1-plan.json",
       "sites": {
         "job": 1864,
@@ -305,7 +305,23 @@
         "first_kept_gain_seconds": null,
         "repeat": false,
         "limits": "Normal admission is not full original-site proof;32 unresolved source/guard/coverage premises retained.1786 was previous-version target entry, not this version or optimized branch. No candidate task-time/service/integrity result."
+      },
+      "entry_witness": {
+        "job": 1867,
+        "trial": "1795711709291591233",
+        "request": "/workspaces/store/queue/job-1867/trials/1795711709291591233/request.json",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-entry-witness",
+        "status": "submitted;no result yet",
+        "available_gib_before_submit": 25,
+        "dry_run": "complete0;1865 actual single publisher/build scope/observer reviewed;unchanged2GiB4CPU/libbpf/services;AS12GiB"
       }
+    },
+    "time_queried_xor_cohort_1860_progress": {
+      "completed_arms": 1,
+      "completed_pairs": 0,
+      "control_seconds": 8.159192724,
+      "result": "next9-time/cohort-1860/progress.json",
+      "verdict": "pending"
     }
   }
 }
