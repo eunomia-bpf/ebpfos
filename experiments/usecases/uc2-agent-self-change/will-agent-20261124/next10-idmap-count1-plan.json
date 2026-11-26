@@ -106,7 +106,7 @@
   "before_execution": "New ordinary/item19 report; refusal retained/no trusted fallback; if admitted, own new-version hardware build witness, then at most one5pair cohort under unchanged keep rule. No replay of prior version or prediction from profile shares.",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
   "parallel_limit": "Current_time cohort1860 runs unchanged; no modification to its package, source, runner or settings. New ID-map targets libbpf; Linux results are not inferred.",
-  "status": "actual candidate entry/full1867 diagnostic0;one five-pair timing cohort ready,not submitted",
+  "status": "1867 full diagnostic0;only5pairlibbpf timing1875 submitted",
   "first_kept_gain_seconds": null,
   "producer": {
     "job": 1863,
@@ -258,5 +258,18 @@
     ],
     "queue_note": "Started the same queued1871/72 explicitly by IDs after host-only switch-prepare source review,prior preparation peak27.7MiB and21GiB available. No guest/group/other job or repeat.",
     "result": "next10-idmap-count1/timing-preparation/result.json"
+  },
+  "cohort": {
+    "job": 1875,
+    "trial": "1795714512942670529",
+    "request": "/workspaces/store/queue/job-1875/trials/1795714512942670529/request.json",
+    "source_commit": "cd244baca3",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
+    "status": "submitted;queue runnerRunning since17:35:13;no timing arm result yet",
+    "available_gib_before_submit": 14,
+    "quiet_lock": "absent",
+    "dry_run": "existing committed ten-arm dryrun0;actual1871/72 control/candidate scripts reviewed;1867 full diagnostic0 saved before submission",
+    "execution": "AS12GiB;existing guest memory reserve retained,not bypassed;queueRunning alone is not proof a guest started",
+    "repeat": false
   }
 }

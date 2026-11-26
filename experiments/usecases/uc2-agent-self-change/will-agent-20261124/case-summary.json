@@ -384,6 +384,14 @@
       },
       "task_time_gain": "unmeasured;not a paired control",
       "first_kept_gain_seconds": null
+    },
+    "idmap_count1_cohort_1875": {
+      "status": "only5pairlibbpfcohort submitted;no result yet",
+      "request": "next10-idmap-count1/cohort-1875/request.json",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
+      "keep_rule": "all5 faster AND median(candidate-control)<=-0.005*median(control),all task/ELF/clientworker/5namedbytes/finalpg/pubrestore good;otherwise withdraw/incomplete",
+      "repeat": false,
+      "first_kept_gain_seconds": null
     }
   }
 }
