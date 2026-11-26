@@ -1,5 +1,5 @@
 {
-  "definition": "29 actual timed cohort submissions;includes incomplete,named-defect andrunning;not29 valid completecohorts. Hardware witness/preparation/producer requests excluded. Per-arm load is marker-window maximum,or explicitly partial stream;no contention exclusion.",
+  "definition": "29 actual BUILD timed-cohort submissions,including incomplete,named-defect and running;not29 valid completecohorts. Separate service extension adds1 submission,total30 across both lanes. Hardware witness/preparation/producer requests excluded;no contention exclusion.",
   "build_proposal_records": 36,
   "service_extension_proposals": 1,
   "timed_cohort_submissions": 29,
@@ -1180,5 +1180,94 @@
   "admitted_proposals_pending_candidate_entry": 0,
   "new_proposal_admission": "next12-counter-two-sided/sites-1902/result.json",
   "admitted_entered_proposals_pending_full_diagnostic": 1,
-  "new_proposal_entry": "next12-counter-two-sided/candidate-witness-1908/entry-result.json"
+  "new_proposal_entry": "next12-counter-two-sided/candidate-witness-1908/entry-result.json",
+  "service_timed_cohort_submissions": 1,
+  "all_timed_cohort_submissions": 30,
+  "service_cohorts": [
+    {
+      "job": 1903,
+      "trial": "1795721517096619265",
+      "proposal": "tcp-poll-established-likely",
+      "target": "tcp_poll",
+      "service": "nginx",
+      "queue_state": "Running",
+      "primary_metric": "nginx.p99_ms",
+      "candidate_tier": "trusted unverified;ordinary/site refusals retained",
+      "returned_arms": 1,
+      "complete_pairs": 0,
+      "paired_primary_ratio": null,
+      "kept": false,
+      "first_kept_gain_seconds": null,
+      "control": {
+        "arm": "pair-00-image",
+        "returncode": 0,
+        "nginx_requests_per_second": 1566.45,
+        "nginx_p99_ms": 1120.0,
+        "nginx_request_errors": {
+          "connect_errors": 0,
+          "read_errors": 0,
+          "write_errors": 0,
+          "timeouts": 0,
+          "http_errors": 0
+        },
+        "redis_set_p99_ms": 107.839,
+        "redis_get_p99_ms": 121.983,
+        "postgres_p99_ms": 3360.893,
+        "background_build_seconds": 115.589126724,
+        "host_load1_max": 31.03,
+        "host_vcpu_runqueue_wait_ms": 9719193.158135,
+        "publication": null
+      },
+      "keep_rule": {
+        "pairs": 5,
+        "one_timing_cohort_only": true,
+        "primary_metric": "nginx.p99;lower is better",
+        "all_five_candidate_over_control_below": 1.0,
+        "median_candidate_over_control_at_most": 0.995,
+        "integrity": "All10 arms client/worker statuses0,all captured named byte-integrity phases0,pg_amcheck0,build/ELF0,nginx request errors0;candidate publication/restoration errors0 and equal nonzero linked/restored entry count",
+        "reach": "Positive stopped nginx task at actual original entry before C; positive candidate nginx entry before timing attribution;zero run_cnt is not absence",
+        "otherwise": "withdraw or incomplete with named cause;retain all arms;no second cohort for host load/noise",
+        "first_kept_gain_seconds": null
+      },
+      "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-image/result.json",
+      "source_commit": "9cf3aae894",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/windows-through-pair-00-image.csv",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-service-tcp-poll-five-pairs",
+      "limits": "One completed control,not a pair or gain. Primary p99 rule is separate from build task-time rule;debug1895 is not a timed arm. Snapshot uses already committed VERIFY evidence without changing its jobs or files."
+    }
+  ],
+  "returned_build_arm_rows": 209,
+  "returned_service_arm_rows": 1,
+  "all_returned_arm_rows": 210,
+  "service_evidence_recorded_utc": "2026-11-26T21:01:37.979112+00:00",
+  "service_untimed_diagnostics": [
+    {
+      "job": 1895,
+      "returncode": 0,
+      "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/candidate-entry-1895/final/result.json",
+      "execution_tiers": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "nginx_request_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 47,
+        "http_errors": 0
+      },
+      "diagnostic_p99_ms": {
+        "nginx": 543.44,
+        "redis_set": 168.703,
+        "redis_get": 111.551,
+        "postgres": 2606.232
+      },
+      "counted_as_timed_cohort": false,
+      "limits": "Instrumented candidate entry/full diagnostic,not a matched service or build gain."
+    }
+  ]
 }
