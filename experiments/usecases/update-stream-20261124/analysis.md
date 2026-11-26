@@ -534,3 +534,20 @@ their behavior. The75-member union is conservative for selecting required
 caller paths;it is not a per-fix proof of complete provenance or of layout/
 state compatibility. Actual dry-run returns0 before submission. No C++
 reader/compiler rebuild,C frontend,verifier rule or guest is included.
+
+## Change-driven caller attempt1808 (RQ2)
+
+The same reader's per-view caller mode aborts with std::bad_alloc/SIGABRT
+after198.52s;the collecting job returns1 and no catalog is generated.
+The last completed printed stage is root-functions. The process had a
+12GiB address-space cap;sampled tree RSS peaks at12226813952B and PSS
+at12216792064B. The observational aggregate reference was not exceeded;
+there is no recorded OOM-kill conclusion. This failed allocation is not a
+closure,missing-provider or code-admission verdict. Full worker/resource
+records remain in caller-holders-1808. Image CC/LD/AR0/0/0,C frontends0.
+
+The corrected host discovery raises only its own address-space cap and
+memory reference to20GiB,keeping all75 members,reader binary and parallel
+settings unchanged. This fixes an underestimated experiment resource
+allowance;no benchmark/verifier/compiler budget,image,or guest changes.
+The complete corrected catalog remains to be read.
