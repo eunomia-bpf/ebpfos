@@ -682,3 +682,13 @@ publication/restoration1/1 and errors0; nginx errors0. Debug observations
 stay in next8-rwsem/original-witness-1841/result.json/results.csv, without
 paired control/gain claims. Candidate1843 stays refused/unexecuted; first
 kept gain null. No unfinished1841 or repeated witness.
+
+current_time queried-XOR proposal: original1847 actual make9252 JIT entry
+was committed18ecccfd84 before C source9c7ca6591e. Producer1848 compiled
+one bound target, C-baseline BPF176B/candidate168B (not JIT/time gain).
+1850 original and candidate both ordinary verified0; candidate item19 OPEN8
+with0failures retained, not full proof. Actual candidate entry shell1851
+complete0/scope and single publisher reviewed; one candidate build hardware
+diagnostic1852 submitted, no publication/entry or service/integrity result
+claimed yet. Original1847 final services/restoration pending. No task-time
+cohort submitted; first kept gain null. Plan: next9-time-plan.json.

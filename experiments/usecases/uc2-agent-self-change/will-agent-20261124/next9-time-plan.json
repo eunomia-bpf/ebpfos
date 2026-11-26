@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "original entry positive;candidate1850 ordinary verified/siteOPEN8;actual candidate entry preparation next",
+  "status": "original make entry positive;candidate compiled/admitted and entry1852 submitted; original1847 final services pending",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -240,7 +240,7 @@
       "No added fields, guards, state/lock/clock read, removal of acquisition semantics, cached clock or output approximation."
     ],
     "risks": "May emit identical/larger code or lose ordinary/site admission. Original make entry does not prove inode MG flag or fine-clock branch reach; source FS_MGTIME context is not execution proof. No predicted gain from profile/prefix counts.",
-    "status": "ordinaryverified/siteOPEN8;actual candidate entry shell reviewed;ready for one untimed candidate build witness",
+    "status": "ordinary verified/siteOPEN8; one actual candidate hardware entry diagnostic1852 submitted; no task-time verdict",
     "producer": {
       "job": 1848,
       "trial": "1795707837540104633",
@@ -359,6 +359,16 @@
       "status": "complete0;actual candidate package/single publisher/scope/observer reviewed",
       "dry_run": "complete0;existing switch-prepare only,no guest/image/source rebuild",
       "result": "next9-time/candidate-entry-preparation-1851/result.json"
+    },
+    "entry_witness": {
+      "job": 1852,
+      "trial": "1795708522151300285",
+      "request": "/workspaces/store/queue/job-1852/trials/1795708522151300285/request.json",
+      "run": "20261126-time-queried-xor-linux-entry-witness",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-entry-witness",
+      "status": "submitted; actual candidate publication/entry/services/integrity/restoration unobserved so far",
+      "available_gib_before_submit": 24,
+      "dry_run": "complete0;1851 actual candidate package/single publisher/build scope/observer reviewed; unchanged2GiB4CPU/Linux workload/services"
     }
   }
 }
