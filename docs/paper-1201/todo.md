@@ -484,3 +484,5 @@ USECASE11-26 W2接收入队归属0b2b67b905经1913/trial1795724300746987792现�
 USECASE11-26 W3远端charge归属源码：原helper固定读current任务memcg，set_active_memcg(B)下A worker会错选A；现复用原active_memcg选择器，显式node优先，再active scope，只有task上下文无scope才退到任务memcg，无scope中断不猜归属。helper移到memcontrol.c唯一实现；w3-active-owner-plan.json列六类具体情形，补丁/dry0，提交后只编译现有producer的memcontrol/page_alloc/slub。新helper无冻结Native身份，联合compiled调用闭包/最终objcg重归属/节点authority/布局人口仍未解决；无guest或放置结论。
 
 USECASE11-26 W3远端charge修正7516bd022c经1914/trial1795724618774991636现有producer完成0：memcontrol2/page_alloc3/slub15个实际产出，static refill_objects未独立产出；AS12GiB、available18GiB、RSS2832732160B。实际readelf显示新helper定义及16调用对象UND，联合绑定闭包未证明，不宣称可发布。source-results/W3-1914保留完整单元/资源/符号证据，source-results.csv逐条录入；无guest/镜像/normal/site/NUMA放置或收益。
+
+USECASE11-26 20:29增量：1860第三对完整返回0，23.356037974→12.742847161秒/差−10.613190813秒；累计6臂3对、2/3更快、中位−0.652358035秒，未给五对保留结论。新候选16标量/build/ELF/validation/byte/pg0，verified1/trusted0、发布恢复1/1错误0；p99ms nginx1220/RedisSET103.231 GET119.615/PG3561.75，nginx错误0；对照58超时及load32.74/31.03照录。完整raw、窗口快照、208臂总表和RQ7已同步，N36/M29/kept0不变；1875/1908无新完整结果，不重跑。
