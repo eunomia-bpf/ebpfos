@@ -1139,11 +1139,11 @@
       "trial": "1795714512942670529",
       "run": "20261126-idmap-count1-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 5,
-      "complete_pairs": 2,
-      "faster_pairs": 1,
-      "median_delta_seconds": 26.860855821500003,
-      "median_control_of_paired_seconds": 134.743629492,
+      "returned_rows": 6,
+      "complete_pairs": 3,
+      "faster_pairs": 2,
+      "median_delta_seconds": -36.501242613,
+      "median_control_of_paired_seconds": 149.955998978,
       "pairs": [
         {
           "pair": 0,
@@ -1156,6 +1156,12 @@
           "control_seconds": 149.955998978,
           "candidate_seconds": 113.454756365,
           "delta_seconds": -36.501242613
+        },
+        {
+          "pair": 2,
+          "control_seconds": 180.974299511,
+          "candidate_seconds": 125.685519262,
+          "delta_seconds": -55.288780249
         }
       ],
       "control_hostload": [
@@ -1163,14 +1169,14 @@
         33.13
       ],
       "candidate_hostload": [
-        31.03,
+        29.68,
         32.74
       ],
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T223248Z.csv",
-      "control_median_seconds": 134.743629492,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T233558Z.csv",
+      "control_median_seconds": 149.955998978,
       "control_median_source": "complete paired cycles only;not an interim keep verdict"
     },
     {
@@ -1178,27 +1184,37 @@
       "trial": "1795728390957559202",
       "run": "20261126-counter-two-sided-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 1,
-      "complete_pairs": 0,
-      "faster_pairs": 0,
-      "median_delta_seconds": null,
-      "median_control_of_paired_seconds": null,
-      "pairs": [],
+      "returned_rows": 2,
+      "complete_pairs": 1,
+      "faster_pairs": 1,
+      "median_delta_seconds": -23.682980206999986,
+      "median_control_of_paired_seconds": 156.472772183,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 156.472772183,
+          "candidate_seconds": 132.789791976,
+          "delta_seconds": -23.682980206999986
+        }
+      ],
       "control_hostload": [
         30.25,
         30.25
       ],
-      "candidate_hostload": [],
+      "candidate_hostload": [
+        29.68,
+        29.68
+      ],
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261126T223248Z.csv",
-      "control_median_seconds": null,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261126T233558Z.csv",
+      "control_median_seconds": 156.472772183,
       "control_median_source": "complete paired cycles only;not an interim keep verdict"
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-26T23:31:57.473900+00:00",
+  "timing_windows_snapshot_utc": "2026-11-26T23:35:58.930447+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
@@ -1383,9 +1399,9 @@
       "last_evidence_commit": "0248dd75b3"
     }
   ],
-  "returned_build_arm_rows": 215,
+  "returned_build_arm_rows": 217,
   "returned_service_arm_rows": 3,
-  "all_returned_arm_rows": 218,
+  "all_returned_arm_rows": 220,
   "service_evidence_recorded_utc": "2026-11-26T23:19:11.579183+00:00",
   "service_untimed_diagnostics": [
     {

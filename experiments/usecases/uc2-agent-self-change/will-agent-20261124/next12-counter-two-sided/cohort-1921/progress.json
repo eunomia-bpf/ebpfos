@@ -43,14 +43,84 @@
       "host_load1_max": 30.25,
       "host_vcpu_runqueue_wait_ms": 11267328.608787,
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image"
+    },
+    {
+      "arm": "pair-00-upstream",
+      "returncode": 0,
+      "build_seconds": 132.789791976,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1280.0,
+        "redis.set.p99": 134.911,
+        "redis.get.p99": 118.015,
+        "postgres.p99": 4552.245
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 42,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 29.68,
+      "host_vcpu_runqueue_wait_ms": 11179839.126132,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream"
     }
   ],
   "first_kept_gain_seconds": null,
   "limits": "Every returned arm/service error retained;after-withdraw named bytes precede actual outer restore;no load exclusion or repeat.",
   "status": "running;partial returned arms,no full five-pair verdict",
-  "snapshot_utc": "2026-11-26T22:32:48.442844+00:00",
-  "completed_arms": 1,
-  "pairs_complete": 0,
-  "pairs": [],
+  "snapshot_utc": "2026-11-26T23:35:58.930447+00:00",
+  "completed_arms": 2,
+  "pairs_complete": 1,
+  "pairs": [
+    {
+      "cycle": 0,
+      "control_seconds": 156.472772183,
+      "candidate_seconds": 132.789791976,
+      "candidate_minus_control_seconds": -23.682980206999986,
+      "candidate_over_control": 0.8486447202501022,
+      "faster": true,
+      "control_nginx_p99_ms": 1380.0,
+      "control_redis_set_p99_ms": 138.239,
+      "control_redis_get_p99_ms": 122.879,
+      "control_postgres_p99_ms": 3751.487,
+      "candidate_nginx_p99_ms": 1280.0,
+      "candidate_redis_set_p99_ms": 134.911,
+      "candidate_redis_get_p99_ms": 118.015,
+      "candidate_postgres_p99_ms": 4552.245
+    }
+  ],
   "keep_verdict": "pending full five pairs"
 }
