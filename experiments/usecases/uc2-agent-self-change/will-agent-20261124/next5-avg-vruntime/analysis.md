@@ -151,3 +151,20 @@ OK,guest export completes,and no observer error is recorded. Complete kernel,
 serial,guest archive and raw metrics remain in witness-1768. Debugger pauses
 make all its task times/rates/p99 diagnostic only;no measured gain or first
 kept-gain time is claimed. The standalone site report remains OPEN20.
+
+A single corrected timing cohort is now predeclared under the operator's
+named-bug exception,not a noise repeat. The specific original1759 defect is
+the generic double publication/shared receipt paths and double hold fixed
+byc6729a4fa5. Actual scripts document the mixed original cohort;1767 and1768
+confirm the corrected single-publication path and positive candidate entry.
+The candidate remains exactly1755's normally verified version;no C source,
+producer,contract,normal-verifier replay,benchmark window or memory/CPU
+setting changes. The original five-pair/all-five-faster/0.5%-median/integrity
+keep rule remains. The full-build diagnostic satisfies only finite actual
+version reach;it does not prove all timing-arm executions or branch coverage.
+
+The correction uses the same full build path for both labels. Host preparation
+of both actual arms precedes submission;the measurement includes no debugger.
+All ten arms,host contention,errors and missing records are retained. No third
+cohort is planned for noise or a failed keep criterion. This plan precedes any
+corrected-cohort preparation or guest;next5-avg-vruntime-corrected-plan.json.

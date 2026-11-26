@@ -1,0 +1,67 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "stated_utc": "2026-11-26T07:19:55.611611+00:00",
+  "named_bug_exception": {
+    "authorization": "Operator no second run unless a named bug; this is one correction for the concretely retained double-publication/double-hold runner defect",
+    "original_job": 1759,
+    "original_decision": "not kept; mixed runner histories/2 incomplete arms,no causal time result",
+    "repair": "c6729a4fa5",
+    "evidence": "cohort-1759/arms.csv and exact generated launch/scoped-services scripts:control0\u20132 hold2,candidate0\u20133 outer1+inner1 same output files;source changed during job",
+    "scope": "fix the generic runner protocol only,no candidate optimization,workload change,noise rerun or favorable-pair selection"
+  },
+  "run": "20261126-verify-libbpf-avg-vruntime-r2-single-publication",
+  "command": [
+    "sh",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-verify-libbpf-avg-vruntime.sh",
+    "--run",
+    "20261126-verify-libbpf-avg-vruntime-r2-single-publication"
+  ],
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-avg-vruntime-20261126/package",
+  "candidate": "avg-vruntime-nice0-divide",
+  "source_producer_job": 1755,
+  "normal_and_site_job": 1756,
+  "source_changed": false,
+  "producer": false,
+  "normal_replay": false,
+  "finite_execution_witness": {
+    "job": 1768,
+    "actual_candidate_id": 5,
+    "jit_entry": "0xffffffffa0000008",
+    "hits": 7,
+    "make_pid": 4801,
+    "scope": "one corrected full-build diagnostic; confirms actual entry,not every future arm/branch or other-scope exclusion"
+  },
+  "keep_rule": {
+    "reference": "next5-sched-plan.json predeclared rule,unchanged",
+    "pairs": 5,
+    "all_five_faster": true,
+    "median_delta_threshold": "median(candidate-control) <= -0.005 * median(control)",
+    "integrity": "all ten arms build_rc0/elf_rc0/pg_amcheck_rc0/four byte phases0/service client+worker statuses0; each candidate publication/restoration errors0,pipeline_bugs0,refused0,linked entries==restored entries",
+    "reach": "Positive actual candidate program counter or JIT hit required before attributing label deltas; missing reach means not_measured,not a kept gain",
+    "otherwise": "withdraw or not_measured with named cause; no second cohort for noise/contention"
+  },
+  "scope": {
+    "control": "/sys/fs/cgroup/case4-build/case4-build",
+    "candidate": "/sys/fs/cgroup/case4-build/case4-build",
+    "rule_parent": "/sys/fs/cgroup/case4-build",
+    "services": "nginx/Redis/PostgreSQL sibling scopes",
+    "before_measurement": "actual generated scripts of both arms"
+  },
+  "setup": "unchanged libbpf tools/lib/bpf build plus nginx/Redis/PostgreSQL;2GiB4vCPU;five alternating pairs",
+  "pairs": 5,
+  "arms": 10,
+  "alternation": "image/upstream on even cycles,upstream/image on odd cycles",
+  "before_measurement": "dry-run and both actual generated arm scripts:control hold1,outer/inner loaders0;candidate hold1,outer1/inner0;identical fullbuild path;no JIT observer in measurement",
+  "timing_observer": "none;existing diagnostic counters/contention unchanged;1768 debugger-paused values excluded",
+  "no_third_cohort_for_noise": true,
+  "retain_all_arms": true,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "decision": "planned,not yet submitted;no gain claimed"
+}
