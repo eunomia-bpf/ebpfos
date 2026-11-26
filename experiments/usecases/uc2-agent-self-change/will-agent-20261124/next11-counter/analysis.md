@@ -48,3 +48,20 @@ for other actual cohorts still requires all five pairs faster plus the0.5%
 median threshold and all required completion/integrity/restoration checks.
 Full reports and logs are in candidate-producer-1896,candidate-sites-1897 and
 the original preparation/admission/witness directories alongside this file.
+
+
+Original1888 finalized successfully at2026-11-26T19:16:33.150075619Z.
+The full instrumented libbpf guest has build/ELF/validation0,all16 exported
+scalar return codes0 (controller,clients/workers,five named byte phases,
+pg_amcheck,publication,launch and stats setup),verified1/trusted0 and
+publication/restoration1/1 with errors0. Nginx request errors are all0.
+Debug task138.624377728s;p99ms nginx878.82,Redis SET466.431/GET129.407,
+PostgreSQL9908.623;host load1 maximum33.13 is retained. The same original
+make22063 hardware entry,breakpoint removal/detach and finite4710-hit prefix
+remain the entry evidence. Full raw export,serial,metrics,observer data and
+queue receipt are retained in original-witness-1888 alongside result.json
+and results.csv. Initial prefix evidence is preserved separately.
+These original-only debugger values do not measure the codegen-identical
+candidate. Kept remains0,first kept-gain time null,N35/M29 unchanged.
+The named after-withdraw snapshots still precede actual outer restoration;
+restoration receipt1/1 supplies binding evidence,not physical retirement.

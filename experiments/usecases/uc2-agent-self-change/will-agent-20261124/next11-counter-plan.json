@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "signfold proposal finished without runtime because generated code identical;original1888 full services pending",
+  "status": "signfold proposal finished codegen-identical/no candidate runtime;original1888 full instrumented diagnostic complete0",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -297,13 +297,14 @@
     "request": "/workspaces/store/queue/job-1888/trials/1795715824292532050/request.json",
     "run": "20261126-counter-original-libbpf-entry-witness-r2-r2",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-original-libbpf-entry-witness-r2-r2",
-    "status": "actual make22063 armed-address entry/observerdetachOK;full original completion pending",
+    "status": "complete0;actual make22063 hardware entry and full service/integrity/publication/restoration success",
     "available_gib_before_submit": 21,
     "quiet_lock": "absent",
     "source_commit": "a98aa23888",
     "dry_run": "complete0;1884 actualoriginalverified0/siteaccepted;1885 actualexplicitpackage/singlepublisher/scope/observer proof",
     "queue_note": "Started same queued1888 byID with21GiB available/frozen2GiBguest,keeping existing memoryguard/AS12GiB;no group/otherjob/settings change or repeat",
-    "build_entry_evidence": "next11-counter/original-witness-1888/build-entry-result.json"
+    "build_entry_evidence": "next11-counter/original-witness-1888/build-entry-result.json",
+    "result": "next11-counter/original-witness-1888/result.json"
   },
   "candidate_sequence_note": "Actual original build-make armed-address entry is required before new C. Compilation may proceed once that finite entry exists while original service completion is still recorded;no added full-original-service gate. Ordinary/site report precedes new candidate execution;full candidate diagnostic0 precedes one timing cohort.",
   "candidate": {

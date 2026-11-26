@@ -1,0 +1,98 @@
+{
+  "job": 1888,
+  "trial": "1795715824292532050",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-original-libbpf-entry-witness-r2-r2",
+  "status": "complete0;original-only instrumented build entry/service diagnostic",
+  "returncode": 0,
+  "queue_ended_utc": "2026-11-26T19:16:33.150075619Z",
+  "original_only": true,
+  "timed_cohort": false,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 138624377728,
+    "child_user_seconds": 112.982516,
+    "child_system_seconds": 52.887085,
+    "maximum_child_rss_kib": 145152,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "return_codes": {
+    "database.client-rc": "0",
+    "database.worker-rc": "0",
+    "midrun.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "redis.client-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "nginx.worker-rc": "0",
+    "nginx.client-rc": "0",
+    "launch.rc": "0",
+    "build-controller.rc": "0",
+    "bpf-stats-enable.rc": "0"
+  },
+  "whiteout_rc": "case4-build 0\ncase4-database 0\ncase4-build-path 0",
+  "service_p99_ms": {
+    "nginx.p99": 878.82,
+    "redis.set.p99": 466.431,
+    "redis.get.p99": 129.407,
+    "postgres.p99": 9908.623
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "publication": {
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "pipeline_bugs": 0,
+    "returncode": 0
+  },
+  "hardware_entry": {
+    "hardware_hit": true,
+    "at_armed_address": true,
+    "task_pid": 22063,
+    "task_tgid": 22063,
+    "task_comm": "make",
+    "program_id": 5,
+    "address": 18446744072098938904,
+    "length": 336,
+    "remove_reply": "OK",
+    "detach_reply": "OK",
+    "guest_completed": true
+  },
+  "host_load1_max": 33.13,
+  "host_vcpu_runqueue_wait_ms": 12976895.162043,
+  "first_kept_gain_seconds": null,
+  "limits": "Instrumented original-only data;debug task138.624377728s/p99 are not a candidate comparison,gain or full-build frequency. Named after-withdraw snapshots precede outer actual restore;loader binding restoration is not physical retirement. Candidate1896/1897 remains discarded because executable bytes identical560B,no candidate runtime."
+}

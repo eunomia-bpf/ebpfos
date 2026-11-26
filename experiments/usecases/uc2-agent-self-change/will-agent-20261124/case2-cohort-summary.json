@@ -1155,5 +1155,16 @@
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-26T18:56:59.719539+00:00"
+  "timing_windows_snapshot_utc": "2026-11-26T18:56:59.719539+00:00",
+  "untimed_diagnostics": {
+    "1888": {
+      "job": 1888,
+      "trial": "1795715824292532050",
+      "result": "next11-counter/original-witness-1888/result.json",
+      "completed_utc": "2026-11-26T19:16:33.150075619Z",
+      "returncode": 0,
+      "original_only": true,
+      "included_in_timed_cohort_count": false
+    }
+  }
 }
