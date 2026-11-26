@@ -1,0 +1,28 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "command": [
+    "python3",
+    "experiments/usecases/update-stream-20261124/report.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--real-fix-plan",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/live-plan.json",
+    "--next-since",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-22/commits.csv",
+    "--out",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-23"
+  ],
+  "source_completed_rows": 23,
+  "memory_reference_gib": 1,
+  "per_process_address_space_limit_bytes": 1073741824,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "scope": "One next completed guest export after23 completed arms, including3 without publication receipts; no guest or discovery",
+  "source_receipts": 20
+}

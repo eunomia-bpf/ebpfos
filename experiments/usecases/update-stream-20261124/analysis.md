@@ -1074,3 +1074,32 @@ export remains eligible. This1GiB host-only collection creates no new
 guest,Source output or discovery. Thirty-nine retained package arms remain
 outside this completed snapshot;the18 named production failures stay in
 the79-commit/103-function population. Image CC/LD/AR0/0/0.
+
+## Twenty-third completed guest (RQ2)
+
+Collector1869 completes0 at17:13:54Z on1ddf73ad334f,
+trace_probe_match_command_args. Normal verification returns-13 for
+mem_size48/off72/size8 with R2 outside the allowed range. The actual trusted
+retry loads program17;target_binding.error0 and publication.published/restored
+both true record1 runnable entry published and1 restored. The earlier
+trusted verifier-log note about no resident target precedes the separate
+binding result;it does not override the successful binding receipt.
+Publish191.141525ms,detach0.035340ms. All3 service workers,4 integrity phases,
+libbpf build/ELF and database-integrity checks return0;pgbench records3121
+transactions with0 failures. These are this arm's results,not acceptance
+of the3 earlier OOM arms.
+
+Holder6828 still has program17 in its actual post-withdraw FD record.
+JIT393B,memlock4096B and holder acquisition RSS13828096B describe separate
+memory boundaries. No entry witness or physical retirement is established;
+zero run_cnt is not a reach conclusion. The historical-source/current-image
+correspondence and full caller/ABI/layout/invariant obligations stay open.
+
+next-arm-after-22 now contains23 completed guests/20 receipts:
+8 complete publication/restoration,2 partial,10 with no runnable binding,
+and3 completed OOM admissions without final verdicts. The79-commit/103-function
+population and18 named production failures remain unchanged. The complete
+new measurement directory is retained in live-commits/1ddf73ad.../record.tar.gz;
+collector request/receipt/resources accompany the table. No guest replay,
+producer,frontend or image compilation:CC/LD/AR0/0/0. The committed successor
+plan continues from these23 completed arms with the same host-only collector.
