@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "original normal/site accepted and actual entry shell reviewed; ready for one original build hardware witness; no new C",
+  "status": "original verified/site accepted; one original Linux hardware entry witness1847 submitted; no candidate C",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -194,5 +194,15 @@
     "status": "complete0;actual single publisher/build scope/observer reviewed",
     "dry_run": "complete0;original-only existing path,no C/image build",
     "result": "next9-time/entry-preparation-1846/result.json"
+  },
+  "original_witness": {
+    "job": 1847,
+    "trial": "1795707378978089889",
+    "request": "/workspaces/store/queue/job-1847/trials/1795707378978089889/request.json",
+    "run": "20261126-time-original-linux-entry-witness",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-original-linux-entry-witness",
+    "status": "submitted; no build entry claim yet",
+    "available_gib_before_submit": 18,
+    "dry_run": "complete0;actual1846 scope/publisher/observer reviewed;unchanged2GiB4CPU/Linux tools/lib/api and services"
   }
 }
