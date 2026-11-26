@@ -1,0 +1,33 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-holders",
+    "--component-roots",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+    "--reader",
+    "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+    "--discover-only"
+  ],
+  "dry_run_returncode": 0,
+  "target_roots": 75,
+  "entry_occurrences": 81,
+  "reason": "Read actual current Native holder/inline ownership before online use of historical post-fix packages; symbol presence alone does not establish closure or post-boot callable state",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "memory_reference_gib": 12,
+  "per_process_address_space_limit_bytes": 12884901888,
+  "estimated_additional_bytes": 536870912,
+  "limits": "Compiler discovery only, not a load/admission or shared-layout verdict. Boot-only and missing/inline records remain explicit. Existing prefix-based discovery path unchanged."
+}

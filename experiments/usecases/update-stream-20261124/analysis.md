@@ -496,3 +496,12 @@ the historical object,or that all inlined holders are updated. The next
 step reads current compiler holder/inline closure for these actual target
 roots with the existing discovery reader before selecting live publication
 material;it changes no image or admission rule.
+
+The current-holder discovery plan supplies the unique actual producer
+targets through --component-roots on the existing component preparation
+command. That option only replaces the Source-file prefix root list;the
+same reader,inline inputs,after-initmem observation and component output
+path are reused. Prefix-based callers keep their existing selection.
+The actual CLI dry-run returns0. No new image,compiler binary,verifier
+rule or publication check is introduced;this produces the current closure
+records needed to interpret historical root-only packages.

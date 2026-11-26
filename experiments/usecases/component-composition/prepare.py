@@ -324,7 +324,7 @@ def repackage_retained(tree,out,phase,components,config,estimate=None):
     (saved/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 
 
-def subsystem_catalog(tree, prefixes, out, discovery_input=None, *, reader=None):
+def subsystem_catalog(tree, prefixes, out, discovery_input=None, *, reader=None, component_roots=None):
     """Select all compiler-discovered roots in a source subsystem, not one holder."""
     from tools.aot.tree import modules
     from tools.common import thread_map
@@ -333,8 +333,11 @@ def subsystem_catalog(tree, prefixes, out, discovery_input=None, *, reader=None)
         with path.open() as stream:
             return [r['function'] for r in csv.DictReader(stream, delimiter='\t')
                     if any(prefix in '/'+r.get('source', '').lstrip('/') for prefix in prefixes)]
-    with thread_map(names, sorted((tree/'inputs/inventory').glob('*/functions.tsv'))) as results:
-        wanted = {name: True for group in results for name in group}
+    if component_roots is not None:
+        wanted = json.loads(Path(component_roots).read_text())
+    else:
+        with thread_map(names, sorted((tree/'inputs/inventory').glob('*/functions.tsv'))) as results:
+            wanted = {name: True for group in results for name in group}
     selected = out/'source-functions.json'
     selected.write_text(json.dumps(wanted)+'\n')
     listed = modules(tree)
@@ -375,6 +378,7 @@ def subsystem_catalog(tree, prefixes, out, discovery_input=None, *, reader=None)
     catalog = Components(dict(components=components))
     catalog.write(out/'catalog.json')
     (out/'selection.json').write_text(json.dumps(dict(source_prefixes=prefixes,
+        component_roots=str(component_roots) if component_roots is not None else None,
         source_functions=len(wanted), components=len(components),
         selection='all matching source roots and holders; no replaceability filter',
         scope='compiler-discovered subsystem closures; actual native exceptions and publication remain measured'))+'\n')
@@ -868,6 +872,8 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--config', type=Path, default=Path(__file__).with_name('config.json'))
     parser.add_argument('--source-prefix', action='append', help='all roots of these subsystems from the restored Source inventory')
+    parser.add_argument('--component-roots', type=Path,
+        help='explicit producer target/root JSON for the same discovery reader, instead of Source-file prefixes')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
     parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
@@ -1111,6 +1117,7 @@ def main():
         return
     if args.dry_run:
         print(json.dumps(dict(tree=str(args.tree), source_prefix=args.source_prefix,
+            component_roots=str(args.component_roots) if args.component_roots is not None else None,
             out=str(args.out), compiler='existing component producer only',
             releases=args.releases, implementation='upstream' if args.releases else 'code-generation control',
             catalog=str(args.catalog) if args.catalog else None,
@@ -1200,8 +1207,8 @@ def main():
             return code
     catalog = (Components.open(args.catalog) if args.catalog else
                subsystem_catalog(args.tree, args.source_prefix, args.out/'discovery', args.discovery_input,
-                                 reader=args.reader)
-               if args.source_prefix else None)
+                                 reader=args.reader, component_roots=args.component_roots)
+               if args.source_prefix or args.component_roots is not None else None)
     if args.discover_only:
         print(json.dumps(dict(components=len(catalog.list()), out=str(args.out/'discovery/catalog.json'))))
         return
