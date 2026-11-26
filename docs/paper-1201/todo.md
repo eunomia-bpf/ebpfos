@@ -32,7 +32,7 @@ USECASE11-26 filename续：1834实际Linux tools/lib/api构建make PID7858命中
 
 USECASE11-26 W3源修正210270b656：迁移不再将具体folio节点传给会直接返回的helper，未指定目标时改读源folio memcg声明、保持显式目标和未声明fallback；移除shrink_node无效的__GFP_THISNODE覆盖，reclaim偏好仍未实现。1837现有producer0：shrink_node compiled、balance_pgdat未独立输出，vmscan投影逐字节原样；migration因冻结配置/缺recipe仅投影，未编译/运行/布局安装/NUMA实测。证据source-results/W3-1837。
 
-USECASE11-26 case2 up_write：1448 Linux混合BUILD窗口采样1、1449为0，原版census verified；先走原版1838绑定0/1839 ordinary verified0且site accepted/1840实际入口脚本准备0。单外层发布、相同build子cgroup及构建后先关闭观察器均已复核。下一步唯一原版Linux tools/lib/api构建硬件入口见证，命中前不写新C；原子post-decrement waiter位候选仍只是待验证思路，无收益估计。next8-rwsem-plan.json。1834原版filename最终服务/完整性/恢复仍待收，不重跑。
+USECASE11-26 case2 up_write：1448 Linux混合BUILD窗口采样1、1449为0，原版census verified；先走原版1838绑定0/1839 ordinary verified0且site accepted/1840实际入口脚本准备0。单外层发布、相同build子cgroup及构建后先关闭观察器均已复核。唯一原版Linux tools/lib/api构建硬件入口见证1841已提交，命中前不写新C；原子post-decrement waiter位候选仍只是待验证思路，无收益估计。next8-rwsem-plan.json。1834原版filename最终服务/完整性/恢复仍待收，不重跑。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
