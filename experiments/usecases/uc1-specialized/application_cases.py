@@ -1502,6 +1502,20 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
             script=script.replace('$bb cat /proc/uptime > /output/build-end.uptime',
                 'echo USECASE_PROFILE_BUILD_END > /dev/console\n'
                 ' $bb cat /proc/uptime > /output/build-end.uptime',1)
+        if a.jit_witness and a.scope_from_start and package and not a.switch_global:
+            # Startup publication already supplied the actual JIT address.
+            # Arm before releasing the build, so a completed no-hit witness
+            # includes its opening calls as well as its later work. Timed
+            # arms never enter this observer-only branch.
+            hold_path = out/'case4-hold.sh'
+            observed_hold = hold_path.read_text().replace(begin, '', 1)
+            observer_begin = begin
+            if a.jit_subprograms:
+                observed_hold = observed_hold.replace(query, '', 1)
+                observer_begin = query + observer_begin
+            hold_path.write_text(observed_hold)
+            script = script.replace('echo go > /output/clients-go\n',
+                                    observer_begin+'echo go > /output/clients-go\n', 1)
     if hold_services:
         script=script.replace('status=$publication_status\n',
             '$bb touch /output/servers-stop\nstatus=$publication_status\n',1)
