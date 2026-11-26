@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "original retained package preparation planned;no new candidate C or measurement",
+  "status": "original binding1876 submitted;no new C/version/execution or timing",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -140,5 +140,14 @@
     "only if actual build make entry,write C and compile;different code then candidate normal/item19 report before any execution"
   ],
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "concurrent_cohorts": "1860 and1875 unchanged;do not touch their package/source/runner/settings or infer libbpf gain from Linux"
+  "concurrent_cohorts": "1860 and1875 unchanged;do not touch their package/source/runner/settings or infer libbpf gain from Linux",
+  "original_preparation": {
+    "job": 1876,
+    "trial": "1795714868520102391",
+    "request": "/workspaces/store/queue/job-1876/trials/1795714868520102391/request.json",
+    "status": "submitted;no binding result yet",
+    "available_gib_before_start": 13,
+    "dry_run": "complete0;one retained original entry and CONFIG_HAVE_CMPXCHG_LOCAL=y confirmed;no C/image compile or guest",
+    "queue_note": "Started same queued1876 by ID after host-only original rebind source review and prior1844 memory evidence;no group/guest/other job change or repeat."
+  }
 }
