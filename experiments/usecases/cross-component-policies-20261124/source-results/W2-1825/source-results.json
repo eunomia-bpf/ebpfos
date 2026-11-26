@@ -1,0 +1,171 @@
+{
+  "policy": "W2setter",
+  "patch": [
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-lease-setter.patch"
+  ],
+  "files": [
+    "block/bio.c",
+    "block/blk-core.c",
+    "block/blk-flush.c",
+    "block/blk-merge.c",
+    "block/blk-mq-sched.c",
+    "block/blk-mq.c",
+    "fs/fs-writeback.c",
+    "include/linux/blk-mq.h",
+    "include/linux/blk_types.h",
+    "include/linux/sched.h",
+    "include/linux/skbuff.h",
+    "include/uapi/linux/prctl.h",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "net/ipv4/tcp.c",
+    "block/bio.c",
+    "block/blk-core.c",
+    "block/blk-flush.c",
+    "block/blk-merge.c",
+    "block/blk-mq-sched.c",
+    "block/blk-mq.c",
+    "fs/fs-writeback.c",
+    "include/linux/blk-mq.h",
+    "include/linux/blk_types.h",
+    "include/linux/sched.h",
+    "include/linux/skbuff.h",
+    "include/uapi/linux/prctl.h",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "net/ipv4/tcp.c",
+    "kernel/sys.c"
+  ],
+  "units": {
+    "kernel/sys.c": [
+      "__x64_sys_prctl"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "block/bio.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-core.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-flush.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-merge.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-mq-sched.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "block/blk-mq.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "fs/fs-writeback.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/blk-mq.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/blk_types.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/sched.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/linux/skbuff.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "include/uapi/linux/prctl.h": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "kernel/fork.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "net/core/skbuff.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    },
+    "net/ipv4/tcp.c": {
+      "functions": [],
+      "reason": "declared by another layer of the same policy; not lowered in this layer"
+    }
+  },
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "block/bio.c",
+      "block/blk-core.c",
+      "block/blk-flush.c",
+      "block/blk-merge.c",
+      "block/blk-mq-sched.c",
+      "block/blk-mq.c",
+      "fs/fs-writeback.c",
+      "include/linux/blk-mq.h",
+      "include/linux/blk_types.h",
+      "include/linux/sched.h",
+      "include/linux/skbuff.h",
+      "include/uapi/linux/prctl.h",
+      "kernel/fork.c",
+      "net/core/skbuff.c",
+      "net/ipv4/tcp.c",
+      "kernel/sys.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-core.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file fs/fs-writeback.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\nchecking file include/linux/sched.h\nchecking file include/linux/skbuff.h\nchecking file include/uapi/linux/prctl.h\nchecking file kernel/fork.c\nchecking file kernel/sys.c\nchecking file net/core/skbuff.c\nchecking file net/ipv4/tcp.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-core.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file fs/fs-writeback.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\npatching file include/linux/sched.h\npatching file include/linux/skbuff.h\npatching file include/uapi/linux/prctl.h\npatching file kernel/fork.c\npatching file kernel/sys.c\npatching file net/core/skbuff.c\npatching file net/ipv4/tcp.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "kernel/sys.c",
+      "functions": [
+        "__x64_sys_prctl"
+      ],
+      "recipe": "kernel/.sys.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "58",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-lease-clear-20261126/units/kernel/sys.c/compiled/58/program.o",
+          "error": "",
+          "function": "__x64_sys_prctl",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-lease-clear-20261126/units/kernel/sys.c/compiled/58/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    }
+  ]
+}

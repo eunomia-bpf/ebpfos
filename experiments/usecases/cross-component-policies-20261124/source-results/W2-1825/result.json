@@ -1,0 +1,13 @@
+{
+  "job": 1825,
+  "trial": "1795701785763291495",
+  "returncode": 0,
+  "source_commit": "0e20f5356d",
+  "root": "__x64_sys_prctl",
+  "stage": "compiled",
+  "requested_not_emitted": [],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-lease-clear-20261126",
+  "guest": false,
+  "publication": false,
+  "limits": "Source lowering only. No runtime clear/set test, installed task storage, application request-end boundary or full deadline policy proof."
+}

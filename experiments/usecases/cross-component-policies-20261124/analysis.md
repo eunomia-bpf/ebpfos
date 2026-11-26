@@ -1639,3 +1639,9 @@ kernel/sys.c only (w2-lease-clear-plan.json). It is a source diagnostic, not
 installed task storage or an executed request lifecycle. An application still
 must declare the boundary at which it clears or replaces its lease; no expiry,
 implicit network boundary or worker ownership is inferred by this correction.
+
+Job1825 (`trials/1795701785763291495`) completed0. The existing producer
+emitted __x64_sys_prctl with no requested root missing. Compiler/projection
+logs and receipts are in source-results/W2-1825. This confirms lowering of the
+source transition only; it is not an executed clear/set or storage-lifetime
+test and introduces no new W2 performance result.

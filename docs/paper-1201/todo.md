@@ -20,6 +20,8 @@ USECASE11-26 W2源：删除tcp_recvmsg_locked把skb聚合标记覆盖任务显�
 
 USECASE11-26 case2下一项：lruvec_stat_mod_folio 原版绑定1818、实际入口脚本准备1820均0；1819原版ordinary verified/load_error0及site原版本体accepted，缺id的报告配置已修并复用同次capture、无guest重跑。一次原版完整build硬件见证1824已提交，先证明build任务实际入口再写候选C；不是新候选/计时收益。W2 folio等待冗余回写源修正32ed58401f，1821两根compiled/源码原样确认已保留。
 
+USECASE11-26 W2显式clear：0e20f5356d将deadline=0时request id同时清零，保留非零设置及其他prctl行为；1825既有producer单根__x64_sys_prctl compiled/无缺root，证据source-results/W2-1825。只是source lowering，无运行clear/set、任务存储安装或完整生命周期证明。
+
 USECASE11-26 W2 folio等待：移除多余wait_page_queue字段及wake侧回写，任务自己的lease跨等待保留；原migration构造未初始化这些新增字段是source缺陷（冻结关闭MIGRATION，非guest复现）。32ed58401f源码，1821既有producer两根均compiled/无缺root，pagemap.h/filemap.c投影与固定源码逐字节一致；证据source-results/W2-1821。无guest/布局安装，异步folio归属/完整deadline策略仍open。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）

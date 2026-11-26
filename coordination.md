@@ -11667,3 +11667,5 @@ USECASE 2026-11-26 13:59UTC: 原版lruvec完整build入口见证1824/trial179570
 USECASE 2026-11-26 14:02UTC: W2 setter源码修正：arg2=0的clear此前仍保存arg3身份，现在清deadline时身份也归零；非零deadline仍保留arg3，既有arg4/arg5校验及其他prctl分支不变。w2-lease-clear-plan.json单kernel/sys.c既有producer证明，未运行W2 guest/安装存储，未推断隐式请求结束边界。1824原版lruvec见证继续，无新候选C/计时。
 
 USECASE 2026-11-26 14:03UTC: W2显式clear源0e20f5356d已推送；单root既有producer证明1825/trial1795701785763291495已提交，dry-run0/free25GiB/AS12GiB，无W2 guest。1824原版lruvec见证仍独立进行；未读registered计数推断reach，未写候选C。
+
+USECASE 2026-11-26 14:04UTC: W2显式clear证明1825 rc0，__x64_sys_prctl compiled且无缺root；source-results/W2-1825保留source/projection/编译/请求/收据。仅降编译，未声称guest clear/set通过、安装任务存储或完整请求寿命。1824硬件见证继续，无新候选/计时。

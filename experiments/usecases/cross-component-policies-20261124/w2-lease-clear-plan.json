@@ -21,7 +21,7 @@
     "/workspaces/store/trees/edit-loop-native/raw/W2-lease-clear-20261126"
   ],
   "scope": "Existing producer kernel/sys.c root __x64_sys_prctl only; source lowering, no guest/package/layout/image/Native build.",
-  "status": "focused producer proof submitted after source commit",
+  "status": "complete0; __x64_sys_prctl compiled, no missing root",
   "limits": "No installed task-storage or request-end boundary proof. Application still must explicitly clear or replace its request lease. No claim about historical W2 guest failures.",
   "source_commit": "0e20f5356d",
   "available_gib_before_submit": 25,
@@ -31,5 +31,6 @@
     "trial": "1795701785763291495",
     "request": "/workspaces/store/queue/job-1825/trials/1795701785763291495/request.json"
   },
-  "dry_run": "complete0; existing producer one kernel/sys.c root; no guest or image build"
+  "dry_run": "complete0; existing producer one kernel/sys.c root; no guest or image build",
+  "result": "source-results/W2-1825/result.json"
 }
