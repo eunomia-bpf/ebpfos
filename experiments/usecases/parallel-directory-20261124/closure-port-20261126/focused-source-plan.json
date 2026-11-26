@@ -35,7 +35,61 @@
     "AR": 0
   },
   "runtime": "layout/invariant/provider/migration obligations remain open;no guest requested",
-  "result": "submitted focused three-TU source lowering;not a full component/runtime result",
+  "result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1798,
+    "returncode": 0,
+    "selected_roots": 322,
+    "counts": {
+      "compiled": 295,
+      "source_missing": 27
+    },
+    "units": [
+      {
+        "source": "fs/dcache.c",
+        "selected": 86,
+        "compiled": 86,
+        "producer_error": 0,
+        "source_missing": 0
+      },
+      {
+        "source": "fs/namei.c",
+        "selected": 141,
+        "compiled": 141,
+        "producer_error": 0,
+        "source_missing": 0
+      },
+      {
+        "source": "fs/super.c",
+        "selected": 68,
+        "compiled": 68,
+        "producer_error": 0,
+        "source_missing": 0
+      }
+    ],
+    "frontend_error_units": 0,
+    "old_matched_subset": {
+      "compiled": 68,
+      "producer_error": 254,
+      "source_missing": 0
+    },
+    "scope": "same3TUs only,not full1293 results",
+    "sampled_job_memory": {
+      "tree_rss_peak_bytes": 3904606208,
+      "tree_pss_peak_bytes": 2414593024,
+      "aggregate_budget_exceeded": false,
+      "mechanism": "observation-only;per-process address-space cap separately12GiB"
+    },
+    "new_guest": false,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "limits": "Source generation,not BPF normal verification/complete composition/publication;27 exact missing source roots retained;shared Native BTF layout gaps remain open"
+  },
   "submission": {
     "job": 1798,
     "trial": "1795689407462077363",

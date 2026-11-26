@@ -597,3 +597,29 @@ guest has run for this variant yet. Full26-unit confirmation,composition,
 normal verification and publication are separate and unclaimed.
 
 Focused existing producer1798/trial1795689407462077363 is submitted after actual dry-run0 and committed reviewed inputs. It targets only the three changed TUs/322 original roots with3 workers,12GiB process address-space cap and memory reference12GiB;host available22GiB at submission. No source-lowering outcome,composition or runtime result is claimed at submission. Image CC/LD/AR=0/0/0.
+
+1798 completes focused Source generation rc0 in99.34s. All three frontends
+finish0. Of322 selected original roots,295 are compiled Source,27
+source_missing and0 producer_error:dcache86/15,namei141/12,super68/0
+(compiled/missing). The corresponding prior failed subset was68 compiled
+and254 producer_error among the same322 roots. This closes the observed
+frontend error classes;27 exact missing names remain in focused-1798/missing.csv,
+not converted to success or silently supplied by old bodies. It is not a
+295-entry runtime or normal-verifier verdict.
+
+Actual frozen Native BTF is retained too:super_block1344B has s_roots as
+hlist_bl_head at byte168 and no s_roots_lock;dentry192B has hlist_bl_node
+hash at byte8 and no waiters/d_version members. The create callback's actual
+Native BTF has five parameters,matching the retained image source expressions.
+The proposed new root-lock/field protocols therefore still require layout,
+state/invariant,ownership and inverse/migration evidence before any safety
+claim. Source generation does not discharge those obligations.
+
+The focused job's observed tree RSS peak is3904606208B/PSS2414593024B;
+aggregate budget observation did not exceed12GiB. The observer is not a
+cgroup memory limit;the separate per-process address-space cap is recorded.
+The one full26TU/1293-root confirmation now has an actual dry-run0 and a
+committed plan,using the same final input port with8 workers. It is needed
+because shared declarations affect the previously passing units. No full
+result,component composition,normal load or guest is claimed at this point.
+Image CC/LD/AR=0/0/0;component frontends ran only in the focused producer.

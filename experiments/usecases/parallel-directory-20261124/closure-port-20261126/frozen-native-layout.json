@@ -1,0 +1,84 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "types": [
+    {
+      "type": "dentry",
+      "type_id": 77992,
+      "bytes": 192,
+      "members": {
+        "d_hash": {
+          "type_id": 85930,
+          "offset_bits": 64,
+          "type_record": [
+            85930,
+            "hlist_bl_node",
+            4,
+            16
+          ]
+        },
+        "d_sib": {
+          "type_id": 85932,
+          "offset_bits": 1216,
+          "type_record": [
+            85932,
+            "hlist_node",
+            4,
+            16
+          ]
+        },
+        "waiters": null,
+        "d_version": null
+      }
+    },
+    {
+      "type": "inode_operations",
+      "type_id": 87125,
+      "bytes": 256,
+      "members": {
+        "create": {
+          "type_id": 1599,
+          "offset_bits": 320,
+          "type_record": [
+            1599,
+            "",
+            2,
+            1600
+          ]
+        }
+      }
+    },
+    {
+      "type": "super_block",
+      "type_id": 105111,
+      "bytes": 1344,
+      "members": {
+        "s_roots": {
+          "type_id": 85929,
+          "offset_bits": 1344,
+          "type_record": [
+            85929,
+            "hlist_bl_head",
+            4,
+            8
+          ]
+        },
+        "s_roots_lock": null,
+        "s_mounts": {
+          "type_id": 1561,
+          "offset_bits": 1408,
+          "type_record": [
+            1561,
+            "",
+            2,
+            91316
+          ]
+        }
+      }
+    }
+  ],
+  "limits": "actual frozen Native BTF only;new dentry fields and root-lock have no field there;no candidate size/layout or migration proof follows"
+}

@@ -1,0 +1,51 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "owner_type": 87125,
+  "field": {
+    "name": "create",
+    "type_id": 1599,
+    "bits_offset": 320
+  },
+  "type_chain": [
+    {
+      "id": 1599,
+      "kind": "PTR",
+      "name": "(anon)"
+    }
+  ],
+  "function_prototype": {
+    "id": 1600,
+    "kind": "FUNC_PROTO",
+    "name": "(anon)",
+    "ret_type_id": 87244,
+    "vlen": 5,
+    "params": [
+      {
+        "name": "(anon)",
+        "type_id": 1560
+      },
+      {
+        "name": "(anon)",
+        "type_id": 116
+      },
+      {
+        "name": "(anon)",
+        "type_id": 128
+      },
+      {
+        "name": "(anon)",
+        "type_id": 110549
+      },
+      {
+        "name": "(anon)",
+        "type_id": 64061
+      }
+    ]
+  },
+  "parameter_count": 5,
+  "source_port": "preserve the frozen five-argument create callback and the two original exclusive expressions",
+  "limits": "field ABI observation only;no call contract/behavior proof"
+}
