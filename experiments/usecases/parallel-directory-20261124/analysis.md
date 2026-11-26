@@ -574,3 +574,15 @@ lookup_open's changed signature and moved lock/write/delegation ownership.
 This prevents a compile-only arity repair from leaving caller/callee locking
 mixed. The original1795 projection and patch remain as preparation evidence;
 the reviewed plan produces a separate input variant before any frontend.
+
+1796 projects the reviewed five-file variant rc0(183 insertions/112 deletions),
+with24 complete definitions and3 declaration/constructor fragments. Before
+frontend execution,interface review also closes the frozen create callback:
+branch inode_operations.create has four parameters;the frozen image and
+retained providers have five(including exclusive). Keep that existing
+provider/declaration ABI. The restored vfs_create caller passes the image's
+original true,and lookup_open passes its original open_flag & O_EXCL. These
+two exact value expressions are retained from kernel/fs/namei.c;no placeholder
+argument or callback cast is introduced. The preceding input projection stays
+raw preparation evidence. A separate final input variant includes this API
+port before the first focused frontend. All image CC/LD/AR remain0/0/0.

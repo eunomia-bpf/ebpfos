@@ -1,0 +1,573 @@
+--- a/0000-dcache.c
++++ b/0000-dcache.c
+@@ -624,12 +624,14 @@
+  *  Use ->waiters for a single-linked list of struct completion_list of
+  *  waiters.
+  */
+-static inline void d_add_waiter(struct dentry *dentry, struct completion_list *p)
+-{
+-	struct completion_list *v = dentry->waiters;
++static inline bool d_add_waiter(struct dentry *dentry, struct completion_list *p)
++{
++	if (unlikely(dentry->d_flags & DCACHE_DENTRY_KILLED))
++		return false;
+ 	init_completion(&p->completion);
+-	p->next = v;
++	p->next = dentry->waiters;
+ 	dentry->waiters = p;
++	return true;
+ }
+ 
+ static inline void d_complete_waiters(struct dentry *dentry)
+@@ -646,6 +648,14 @@
+ 	}
+ }
+ 
++static void unlink_secondary_root(struct dentry *dentry)
++{
++	spin_lock(&dentry->d_sb->s_roots_lock);
++	hlist_del_init(&dentry->d_sib);
++	spin_unlock(&dentry->d_sb->s_roots_lock);
++}
++
++
+ static inline void dentry_unlist(struct dentry *dentry)
+ {
+ 	/*
+@@ -656,6 +666,10 @@
+ 	d_complete_waiters(dentry);
+ 	if (unlikely(hlist_unhashed(&dentry->d_sib)))
+ 		return;
++	if (unlikely(IS_ROOT(dentry))) {
++		unlink_secondary_root(dentry); // secondary root goes away
++		return;
++	}
+ 	__hlist_del(&dentry->d_sib);
+ 	if (hlist_empty(&dentry->d_parent->d_children))
+ 		dentry->d_parent->d_lockref.count--;
+@@ -967,6 +981,39 @@
+ 		d_shrink_add(dentry, list);
+ 	}
+ }
++
++/**
++ * __move_to_shrink_list - try to place a dentry into a shrink list
++ * @dentry:	dentry to try putting into shrink list
++ * @list:	the list to put @dentry into.
++ * Returns:	true @dentry had been placed into @list, false otherwise
++ *
++ * If @dentry is idle and not already include into a shrink list, move
++ * it into @list and return %true; otherwise do nothing and return %false.
++ *
++ * Caller must be holding @dentry->d_lock.  There must have been no calls of
++ * dentry_free(@dentry) prior to the beginning of the RCU read-side critical
++ * area in which __move_to_shrink_list(@dentry, @list) is called.
++ *
++ * @list should be thread-private and eventually emptied by passing it to
++ * shrink_dentry_list().
++ */
++
++bool __move_to_shrink_list(struct dentry *dentry, struct list_head *list)
++__must_hold(&dentry->d_lock)
++{
++	if (likely(!dentry->d_lockref.count &&
++	    !(dentry->d_flags & DCACHE_SHRINK_LIST))) {
++		if (dentry->d_flags & DCACHE_LRU_LIST)
++			d_lru_del(dentry);
++		d_shrink_add(dentry, list);
++		return true;
++	}
++	return false;
++}
++EXPORT_SYMBOL(__move_to_shrink_list);
++
++
+ 
+ void dput_to_list(struct dentry *dentry, struct list_head *list)
+ {
+@@ -1563,9 +1610,30 @@
+ 	sb->s_root = NULL;
+ 	do_one_tree(dentry);
+ 
+-	while (!hlist_bl_empty(&sb->s_roots)) {
+-		dentry = dget(hlist_bl_entry(hlist_bl_first(&sb->s_roots), struct dentry, d_hash));
+-		do_one_tree(dentry);
++	for (;;) {
++		spin_lock(&sb->s_roots_lock);
++		dentry = hlist_entry_safe(sb->s_roots.first,
++					  struct dentry, d_sib);
++		if (!dentry) {
++			spin_unlock(&sb->s_roots_lock);
++			break;
++		}
++		rcu_read_lock();
++		spin_unlock(&sb->s_roots_lock);
++		spin_lock(&dentry->d_lock);
++		rcu_read_unlock();
++		if (unlikely(lockref_is_dead(&dentry->d_lockref))) {
++			struct completion_list wait;
++			bool need_wait = d_add_waiter(dentry, &wait);
++
++			spin_unlock(&dentry->d_lock);
++			if (need_wait)
++				wait_for_completion(&wait.completion);
++		} else {
++			dget_dlock(dentry);
++			spin_unlock(&dentry->d_lock);
++			do_one_tree(dentry);
++		}
+ 	}
+ }
+ 
+@@ -2126,9 +2194,9 @@
+ 		__d_set_inode_and_type(new, inode, add_flags);
+ 		hlist_add_head(&new->d_alias, &inode->i_dentry);
+ 		if (!disconnected) {
+-			hlist_bl_lock(&sb->s_roots);
+-			hlist_bl_add_head(&new->d_hash, &sb->s_roots);
+-			hlist_bl_unlock(&sb->s_roots);
++			spin_lock(&sb->s_roots_lock);
++			hlist_add_head(&new->d_sib, &sb->s_roots);
++			spin_unlock(&sb->s_roots_lock);
+ 		}
+ 		spin_unlock(&new->d_lock);
+ 		spin_unlock(&inode->i_lock);
+--- a/0001-namei.c
++++ b/0001-namei.c
+@@ -1992,10 +1992,9 @@
+ {
+ 	struct dentry *dentry, *old;
+ 	struct inode *inode = dir->d_inode;
+-	DECLARE_WAIT_QUEUE_HEAD_ONSTACK(wq);
+ 
+ again:
+-	dentry = d_alloc_parallel(dir, name, &wq);
++	dentry = d_alloc_parallel(dir, name);
+ 	if (IS_ERR(dentry))
+ 		return dentry;
+ 	if (unlikely(!d_in_lookup(dentry))) {
+@@ -4225,7 +4224,7 @@
+ 	error = security_inode_create(dir, dentry, mode);
+ 	if (error)
+ 		return error;
+-	error = try_break_deleg(dir, di);
++	error = try_break_deleg(dir, LEASE_BREAK_DIR_CREATE, di);
+ 	if (error)
+ 		return error;
+ 	inode_lock_nested(dir, I_MUTEX_PARENT);
+@@ -4397,7 +4396,7 @@
+  */
+ static struct dentry *atomic_open(const struct path *path, struct dentry *dentry,
+ 				  struct file *file,
+-				  int open_flag, umode_t mode)
++				  int open_flag, umode_t mode, int create_error)
+ {
+ 	struct dentry *const DENTRY_NOT_SET = (void *) -1UL;
+ 	struct inode *dir_inode = path->dentry->d_inode;
+@@ -4440,9 +4439,12 @@
+ 
+ 	if (!error) {
+ 		if (file->f_mode & FMODE_OPENED) {
+-			if (unlikely(dentry != file->f_path.dentry)) {
++			/* finish_open() called */
++			struct dentry *opened = file->f_path.dentry;
++
++			if (unlikely(opened != dentry)) {
+ 				dput(dentry);
+-				dentry = dget(file->f_path.dentry);
++				dentry = dget(opened);
+ 			}
+ 		} else if (likely(file->f_path.dentry != DENTRY_NOT_SET)) {
+ 			/* finish_no_open() called */
+@@ -4453,10 +4455,16 @@
+ 				 * to new.
+ 				 */
+ 				dput(dentry);
+-				dentry = file->f_path.dentry;
++				dentry = replaced;
+ 			}
+ 			if (unlikely(d_is_negative(dentry)))
+ 				error = -ENOENT;
++		} else {
++			const char *fsname = dentry->d_sb->s_type->name;
++
++			WARN(1, "%s: ->atomic_open() left file->f_path.dentry unset!\n",
++			     fsname);
++			error = -EIO;
+ 		}
+ 	}
+ out:
+@@ -4464,6 +4472,17 @@
+ 	if (!error && (file->f_mode & FMODE_CREATED))
+ 		fsnotify_create(dir_inode, dentry);
+ 	if (error) {
++		if (unlikely(create_error) && error == -ENOENT) {
++			/*
++			 * Should have done a create, but errored before.
++			 * Some filesystems return -ENOENT directly instead of
++			 * calling finish_no_open() with a negative dentry;
++			 * either way it should only mean the child doesn't exist,
++			 * so a refused create is safe to record here.
++			 */
++			audit_inode_child(dir_inode, dentry, AUDIT_TYPE_CHILD_CREATE);
++			error = create_error;
++		}
+ 		dput(dentry);
+ 		dentry = ERR_PTR(error);
+ 	}
+@@ -4473,30 +4492,35 @@
+ /*
+  * Look up and maybe create and open the last component.
+  *
+- * Must be called with parent locked (exclusive in O_CREAT case).
+- *
+- * Returns 0 on success, that is, if
+- *  the file was successfully atomically created (if necessary) and opened, or
+- *  the file was not completely opened at this time, though lookups and
+- *  creations were performed.
+- * These case are distinguished by presence of FMODE_OPENED on file->f_mode.
+- * In the latter case dentry returned in @path might be negative if O_CREAT
+- * hadn't been specified.
+- *
+- * An error code is returned on failure.
++ * Takes the parent inode lock itself, exclusive if O_CREAT was requested and
++ * shared otherwise, and drops it again before returning.  The caller must not
++ * hold it.
++ *
++ * On success returns the dentry of the last component.  If FMODE_OPENED is set
++ * on file->f_mode the file was also opened and attached to @file; otherwise
++ * only lookup and creation were performed and the caller has to open it.  In
++ * the latter case the dentry may be negative if O_CREAT hadn't been specified.
++ *
++ * Returns ERR_PTR() on failure.
+  */
+ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+-				  const struct open_flags *op,
+-				  bool got_write, struct delegated_inode *delegated_inode)
+-{
++				  const struct open_flags *op)
++{
++	struct delegated_inode delegated_inode = { };
+ 	struct mnt_idmap *idmap;
+ 	struct dentry *dir = nd->path.dentry;
+ 	struct inode *dir_inode = dir->d_inode;
+-	int open_flag = op->open_flag;
++	int open_flag;
+ 	struct dentry *dentry;
+-	int error, create_error = 0;
+-	umode_t mode = op->mode;
+-	DECLARE_WAIT_QUEUE_HEAD_ONSTACK(wq);
++	int error, create_error;
++	umode_t mode;
++	bool got_write;
++
++retry:
++	open_flag = op->open_flag;
++	got_write = false;
++	mode = op->mode;
++	create_error = 0;
+ 
+ 	if (open_flag & (O_CREAT | O_TRUNC | O_WRONLY | O_RDWR)) {
+ 		got_write = !mnt_want_write(nd->path.mnt);
+@@ -4511,9 +4535,9 @@
+ 	dentry = d_lookup(dir, &nd->last);
+ 	for (;;) {
+ 		if (!dentry) {
+-			dentry = d_alloc_parallel(dir, &nd->last, &wq);
++			dentry = d_alloc_parallel(dir, &nd->last);
+ 			if (IS_ERR(dentry))
+-				return dentry;
++				goto out;
+ 		}
+ 		if (d_in_lookup(dentry))
+ 			break;
+@@ -4528,8 +4552,8 @@
+ 		dentry = NULL;
+ 	}
+ 	if (dentry->d_inode) {
+-		/* Cached positive dentry: will open in f_op->open */
+-		return dentry;
++		/* Cached positive dentry: will open in do_open(). */
++		goto out;
+ 	}
+ 	if (fatal_signal_pending(current)){
+ 		dput(dentry);
+@@ -4555,7 +4579,7 @@
+ 	if (open_flag & O_CREAT) {
+ 		if (open_flag & O_EXCL)
+ 			open_flag &= ~O_TRUNC;
+-		mode = vfs_prepare_mode(idmap, dir->d_inode, mode, mode, mode);
++		mode = vfs_prepare_mode(idmap, dir_inode, mode, mode, mode);
+ 		if (likely(got_write))
+ 			create_error = may_o_create(idmap, &nd->path,
+ 						    dentry, mode);
+@@ -4593,20 +4617,26 @@
+ 		}
+ 		dentry_unlock(dentry);
+ 	}
+-
+-	/* Negative dentry, just create the file */
+-	if (!dentry->d_inode && (open_flag & O_CREAT)) {
+-		/* but break the directory lease first! */
+-		error = try_break_deleg(dir_inode, delegated_inode);
+-		if (error)
+-			goto out_dput;
+-
+-		file->f_mode |= FMODE_CREATED;
+-		audit_inode_child(dir_inode, dentry, AUDIT_TYPE_CHILD_CREATE);
+-		if (!dir_inode->i_op->create) {
+-			error = -EACCES;
+-			goto out_dput;
+-		}
++	if (dentry->d_inode || !(op->open_flag & O_CREAT)) {
++		/*
++		 * No need to create a file.  If lookup returned a positive
++		 * dentry, the file will be opened in do_open().
++		 */
++		goto out;
++	}
++
++	/* Negative dentry with O_CREAT flag set */
++	audit_inode_child(dir_inode, dentry, AUDIT_TYPE_CHILD_CREATE);
++
++	if (unlikely(create_error)) {
++		/* should have done a create, but we already errored */
++		error = create_error;
++		goto out_dput;
++	}
++
++	error = try_break_deleg(dir_inode, LEASE_BREAK_DIR_CREATE, &delegated_inode);
++	if (error)
++		goto out_dput;
+ 
+ 	if (!dentry_lock(dentry, NULL, NULL, 0, LOOKUP_EXCL)) {
+ 			/* interrupted, or became unhashed or positive: try again */
+@@ -4626,6 +4656,12 @@
+ 		dentry_unlock(dentry);
+ 		if (error)
+ 		goto out_dput;
++out:
++	if (!IS_ERR(dentry)) {
++		if (file->f_mode & FMODE_CREATED)
++			fsnotify_create(dir_inode, dentry);
++		if (file->f_mode & FMODE_OPENED)
++			fsnotify_open(file);
+ 	}
+ 	if (got_write)
+ 		mnt_drop_write(nd->path.mnt);
+@@ -4646,7 +4682,8 @@
+ 	dentry_unlock(dentry);
+ out_dput:
+ 	dput(dentry);
+-	return ERR_PTR(error);
++	dentry = ERR_PTR(error);
++	goto out;
+ }
+ 
+ static inline bool trailing_slashes(struct nameidata *nd)
+@@ -4688,10 +4725,7 @@
+ static const char *open_last_lookups(struct nameidata *nd,
+ 		   struct file *file, const struct open_flags *op)
+ {
+-	struct delegated_inode delegated_inode = { };
+-	struct dentry *dir = nd->path.dentry;
+ 	int open_flag = op->open_flag;
+-	bool got_write = false;
+ 	struct dentry *dentry;
+ 	const char *res;
+ 
+@@ -4720,44 +4754,10 @@
+ 				return ERR_PTR(-ECHILD);
+ 		}
+ 	}
+-retry:
+-	if (open_flag & (O_CREAT | O_TRUNC | O_WRONLY | O_RDWR)) {
+-		got_write = !mnt_want_write(nd->path.mnt);
+-		/*
+-		 * do _not_ fail yet - we might not need that or fail with
+-		 * a different error; let lookup_open() decide; we'll be
+-		 * dropping this one anyway.
+-		 */
+-	}
+-	if (open_flag & O_CREAT)
+-		inode_lock(dir->d_inode);
+-	else
+-		inode_lock_shared(dir->d_inode);
+-	dentry = lookup_open(nd, file, op, got_write, &delegated_inode);
+-	if (!IS_ERR(dentry)) {
+-		if (file->f_mode & FMODE_CREATED)
+-			fsnotify_create(dir->d_inode, dentry);
+-		if (file->f_mode & FMODE_OPENED)
+-			fsnotify_open(file);
+-	}
+-	if (open_flag & O_CREAT)
+-		inode_unlock(dir->d_inode);
+-	else
+-		inode_unlock_shared(dir->d_inode);
+-
+-	if (got_write)
+-		mnt_drop_write(nd->path.mnt);
+-
+-	if (IS_ERR(dentry)) {
+-		if (is_delegated(&delegated_inode)) {
+-			int error = break_deleg_wait(&delegated_inode);
+-
+-			if (!error)
+-				goto retry;
+-			return ERR_PTR(error);
+-		}
++
++	dentry = lookup_open(nd, file, op);
++	if (IS_ERR(dentry))
+ 		return ERR_CAST(dentry);
+-	}
+ 
+ 	if (file->f_mode & (FMODE_OPENED | FMODE_CREATED)) {
+ 		dput(nd->path.dentry);
+@@ -5175,7 +5175,7 @@
+ 
+ 		/* atomic_open will dput(dentry) on error */
+ 		dget(orig_dentry);
+-		dentry = atomic_open(path, dentry, file, flags, mode);
++		dentry = atomic_open(path, dentry, file, flags, mode, create_error);
+ 		error = PTR_ERR_OR_ZERO(dentry);
+ 
+ 		if (IS_ERR(dentry))
+@@ -5184,9 +5184,6 @@
+ 		else
+ 			/* Drop the extra reference */
+ 			dput(orig_dentry);
+-
+-		if (unlikely(create_error) && error == -ENOENT)
+-			error = create_error;
+ 
+ 		if (!error) {
+ 			if (file->f_mode & FMODE_CREATED)
+@@ -5252,7 +5249,7 @@
+ 	if (error)
+ 		return error;
+ 
+-	error = try_break_deleg(dir, delegated_inode);
++	error = try_break_deleg(dir, LEASE_BREAK_DIR_CREATE, delegated_inode);
+ 	if (error)
+ 		return error;
+ 
+@@ -5386,7 +5383,7 @@
+ 	if (!dir->i_op->mkdir)
+ 		goto err;
+ 
+-	mode = vfs_prepare_mode(idmap, dir, mode, S_IRWXUGO | S_ISVTX, 0);
++	mode = vfs_prepare_mode(idmap, dir, mode, S_IRWXUGO | S_ISVTX, S_IFDIR);
+ 	error = security_inode_mkdir(dir, dentry, mode);
+ 	if (error)
+ 		goto err;
+@@ -5395,7 +5392,7 @@
+ 	if (max_links && dir->i_nlink >= max_links)
+ 		goto err;
+ 
+-	error = try_break_deleg(dir, delegated_inode);
++	error = try_break_deleg(dir, LEASE_BREAK_DIR_CREATE, delegated_inode);
+ 	if (error)
+ 		goto err;
+ 
+@@ -5502,7 +5499,7 @@
+ 	if (error)
+ 		goto out;
+ 
+-	error = try_break_deleg(dir, delegated_inode);
++	error = try_break_deleg(dir, LEASE_BREAK_DIR_DELETE, delegated_inode);
+ 	if (error)
+ 		goto out;
+ 
+@@ -5634,10 +5631,10 @@
+ 	else {
+ 		error = security_inode_unlink(dir, dentry);
+ 		if (!error) {
+-			error = try_break_deleg(dir, delegated_inode);
++			error = try_break_deleg(dir, LEASE_BREAK_DIR_DELETE, delegated_inode);
+ 			if (error)
+ 				goto out;
+-			error = try_break_deleg(target, delegated_inode);
++			error = try_break_deleg(target, 0, delegated_inode);
+ 			if (error)
+ 				goto out;
+ 			inode_lock_nested(dir, I_MUTEX_PARENT);
+@@ -5783,7 +5780,7 @@
+ 	if (error)
+ 		return error;
+ 
+-	error = try_break_deleg(dir, delegated_inode);
++	error = try_break_deleg(dir, LEASE_BREAK_DIR_CREATE, delegated_inode);
+ 	if (error)
+ 		return error;
+ 
+@@ -5916,7 +5913,7 @@
+ 	else if (max_links && inode->i_nlink >= max_links)
+ 		error = -EMLINK;
+ 	else {
+-		error = try_break_deleg(dir, delegated_inode);
++		error = try_break_deleg(dir, LEASE_BREAK_DIR_CREATE, delegated_inode);
+ 		if (!error)
+ 			error = try_break_deleg(inode, 0, delegated_inode);
+ 		if (!error) {
+@@ -6190,21 +6187,24 @@
+ 		    old_dir->i_nlink >= max_links)
+ 			goto out;
+ 	}
+-	error = try_break_deleg(old_dir, delegated_inode);
++	error = try_break_deleg(old_dir,
++				old_dir == new_dir ? LEASE_BREAK_DIR_RENAME :
++						     LEASE_BREAK_DIR_DELETE,
++				delegated_inode);
+ 	if (error)
+ 		goto out;
+ 	if (new_dir != old_dir) {
+-		error = try_break_deleg(new_dir, delegated_inode);
++		error = try_break_deleg(new_dir, LEASE_BREAK_DIR_CREATE, delegated_inode);
+ 		if (error)
+ 			goto out;
+ 	}
+ 	if (!is_dir) {
+-		error = try_break_deleg(source, delegated_inode);
++		error = try_break_deleg(source, 0, delegated_inode);
+ 		if (error)
+ 			goto out;
+ 	}
+ 	if (target && !new_is_dir) {
+-		error = try_break_deleg(target, delegated_inode);
++		error = try_break_deleg(target, 0, delegated_inode);
+ 		if (error)
+ 			goto out;
+ 	}
+--- a/0002-super.c
++++ b/0002-super.c
+@@ -359,6 +359,7 @@
+ 		s->s_iflags |= SB_I_NODEV;
+ 	INIT_HLIST_NODE(&s->s_instances);
+ 	INIT_HLIST_BL_HEAD(&s->s_roots);
++	spin_lock_init(&s->s_roots_lock);
+ 	mutex_init(&s->s_sync_lock);
+ 	INIT_LIST_HEAD(&s->s_inodes);
+ 	spin_lock_init(&s->s_inode_list_lock);
+--- a/0003-dcache.h
++++ b/0003-dcache.h
+@@ -297,6 +297,7 @@
+ 
+ extern struct dentry *d_find_alias(struct inode *);
+ extern void d_prune_aliases(struct inode *);
++extern bool __move_to_shrink_list(struct dentry *, struct list_head *);
+ extern void d_dispose_if_unused(struct dentry *, struct list_head *);
+ extern void shrink_dentry_list(struct list_head *);
+ 
+--- a/0004-super_types.h
++++ b/0004-super_types.h
+@@ -162,7 +162,8 @@
+ 	struct unicode_map			*s_encoding;
+ 	__u16					s_encoding_flags;
+ #endif
+-	struct hlist_bl_head			s_roots;	/* alternate root dentries for NFS */
++	struct hlist_head			s_roots;	/* alternate root dentries for NFS */
++	spinlock_t				s_roots_lock;
+ 	struct mount				*s_mounts;	/* list of mounts; _not_ for fs use */
+ 	struct block_device			*s_bdev;	/* can go away once we use an accessor for @s_bdev_file */
+ 	struct file				*s_bdev_file;

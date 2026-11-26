@@ -1,0 +1,357 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "plan": "/workspaces/repository/experiments/usecases/parallel-directory-20261124/closure-port-plan.json",
+  "focused_sources": [
+    "fs/dcache.c",
+    "fs/namei.c",
+    "fs/super.c"
+  ],
+  "definition_groups": {
+    "fs/dcache.c": [
+      {
+        "name": "d_add_waiter"
+      },
+      {
+        "name": "dentry_unlist"
+      },
+      {
+        "name": "shrink_dcache_tree"
+      },
+      {
+        "name": "do_one_tree"
+      },
+      {
+        "name": "shrink_dcache_for_umount"
+      },
+      {
+        "name": "__d_obtain_alias"
+      },
+      {
+        "name": "__d_drop"
+      },
+      {
+        "name": "unlink_secondary_root",
+        "before": "dentry_unlist"
+      },
+      {
+        "name": "__move_to_shrink_list",
+        "before": "dput_to_list",
+        "suffix": "\nEXPORT_SYMBOL(__move_to_shrink_list);\n"
+      }
+    ],
+    "fs/namei.c": [
+      {
+        "name": "lookup_one_qstr"
+      },
+      {
+        "name": "rmdir_lock"
+      },
+      {
+        "name": "lookup_slow"
+      },
+      {
+        "name": "vfs_create"
+      },
+      {
+        "name": "atomic_open"
+      },
+      {
+        "name": "lookup_open"
+      },
+      {
+        "name": "dentry_create"
+      },
+      {
+        "name": "vfs_mknod"
+      },
+      {
+        "name": "vfs_mkdir"
+      },
+      {
+        "name": "vfs_rmdir"
+      },
+      {
+        "name": "vfs_unlink"
+      },
+      {
+        "name": "vfs_symlink"
+      },
+      {
+        "name": "vfs_link"
+      },
+      {
+        "name": "vfs_rename"
+      },
+      {
+        "name": "open_last_lookups"
+      }
+    ]
+  },
+  "image_build": false,
+  "compiler": false,
+  "guest": false,
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "dry_run": false,
+  "status": "projected",
+  "participant_records": [
+    {
+      "path": "fs/dcache.c",
+      "function": "d_add_waiter",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        612,
+        633
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "dentry_unlist",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        654,
+        673
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "shrink_dcache_tree",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        1460,
+        1608
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "do_one_tree",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        1614,
+        1626
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "shrink_dcache_for_umount",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        1626,
+        1666
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "__d_obtain_alias",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        2186,
+        2239
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "__d_drop",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        571,
+        580
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "unlink_secondary_root",
+      "action": "insert",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        647,
+        654
+      ]
+    },
+    {
+      "path": "fs/dcache.c",
+      "function": "__move_to_shrink_list",
+      "action": "insert",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c",
+      "donor_lines": [
+        1029,
+        1059
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "lookup_one_qstr",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        1785,
+        1847
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "rmdir_lock",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        1847,
+        1912
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "lookup_slow",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        1991,
+        2029
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_create",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        4187,
+        4230
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "atomic_open",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        4364,
+        4484
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "lookup_open",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        4484,
+        4681
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "dentry_create",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        5226,
+        5300
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_mknod",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        5301,
+        5356
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_mkdir",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        5440,
+        5509
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_rmdir",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        5556,
+        5617
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_unlink",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        5683,
+        5757
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_symlink",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        5844,
+        5889
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_link",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        5938,
+        6031
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "vfs_rename",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        6121,
+        6347
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "function": "open_last_lookups",
+      "action": "replace",
+      "donor_source": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c",
+      "donor_lines": [
+        4813,
+        4865
+      ]
+    },
+    {
+      "path": "fs/super.c",
+      "fragment": "initialize the new root lock in the existing superblock constructor"
+    },
+    {
+      "path": "include/linux/dcache.h",
+      "fragment": "matching shrink-list helper declaration from pinned dcache header"
+    },
+    {
+      "path": "include/linux/fs/super_types.h",
+      "fragment": "root list and separate root lock as one declared protocol"
+    }
+  ],
+  "restored_inputs": 134,
+  "full_projection": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r2-20261126/ported/stage-110/projection.json",
+  "focused_projection": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r2-20261126/focused/stage-110/projection.json"
+}
