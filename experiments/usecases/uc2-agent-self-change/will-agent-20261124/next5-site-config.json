@@ -1,0 +1,25 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "select_task_rq_fair-original",
+      "baseline": "select_task_rq_fair-original",
+      "family": "wake-placement",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "select_task_rq_fair"
+      ]
+    },
+    {
+      "id": "select_task_rq_fair-sync-stay",
+      "baseline": "select_task_rq_fair-original",
+      "family": "wake-placement",
+      "files": "{tree}/raw/agent-next5-select_task_rq_fair-20261126/package/files.json",
+      "functions": [
+        "select_task_rq_fair"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "method": "existing census-option-reliance-20261122 method: 6144MiB/4vCPU/4 load workers/60 CPU seconds/16MiB log; no producer"
+}

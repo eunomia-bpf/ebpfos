@@ -1,0 +1,63 @@
+{
+  "plan": "VERIFY fifth cohort for case 2: wake placement of the build's own wakeups (sched), a different subsystem from USECASE's writeback/readahead",
+  "stated_utc": "2026-11-26T05:25Z",
+  "stated_before_any_run": "Written before any guest of this set. Does not edit USECASE's next4-cohort-plan.json, its packages or next4-site-config.json.",
+  "why_this_subsystem": {
+    "coordinator_offer": "select_idle_sibling / wake-affine path in kernel/sched/fair.c, or ext4 block allocation for the build's object files (P1 mballoc r4 shape)",
+    "reach_evidence": "raw/usecase-applications/20261124-will-agent-libbpf-profile-r3 recorded 1,244 RIP samples of the libbpf build arm; read through tools/kvm_guest/rip_sampler.executed_definitions, select_task_rq_fair is among its 175 distinct definitions. The same reader on the linux arm (20261124-will-agent-linux-profile-r3, 360 samples, 63 distinct) lists select_task_rq_fair as not executed, so the candidate arm below runs the libbpf workload, whose samples do reach it.",
+    "ext4_rejected": "ext4_mb_normalize_request is absent from every build arm's samples because the build writes into a tmpfs overlay (upperdir=/tmp/compile-upper) over the read-only data disk, so no ext4 allocation runs during the timed window."
+  },
+  "candidate": {
+    "name": "sync-stay",
+    "function": "select_task_rq_fair",
+    "source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/select_task_rq_fair-sync-stay.c",
+    "kernel_source": "kernel/sched/fair.c",
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "recipe": "kernel/sched/.fair.o.cmd",
+    "change": "On a synchronous wake (WF_SYNC, waker not exiting) into a waker CPU that is running at most one task, return the waker's CPU instead of falling through to wake_affine()/select_idle_sibling(). Same-CPU handoff replaces a remote placement.",
+    "invariants": [
+      "only reads state the original reads: this_rq()->nr_running, p->cpus_ptr, current->flags",
+      "adds no call, lock, allocation, field or kernel version change",
+      "returns a CPU from p->cpus_ptr",
+      "WF_CURRENT_CPU early return, EAS path, want_affine, the domain walk, the sd fallback, the non-sync fast path and the WF_TTWU return are the original text"
+    ],
+    "producer": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py --function select_task_rq_fair --source kernel/sched/fair.c --recipe kernel/sched/.fair.o.cmd (the existing producer; one component, no source tree copy)"
+  },
+  "keep_rule_stated_in_advance": {
+    "quoted_from": "next4-cohort-plan.json keep_rule_stated_in_advance, unchanged",
+    "pairs": 5,
+    "arms_per_pair": 1,
+    "integrity_all_zero": ["build_rc", "elf_rc", "pg_amcheck_rc", "before-publication", "published", "before-withdraw", "after-withdraw"],
+    "publication": "candidate publishes with linked_entries == restored_entries and publication_error == 0 and restoration_error == 0 and pipeline_bugs == 0",
+    "speed": "candidate task time lower in 5 of 5 cycles AND median(candidate - control) <= -0.5 % of the control median",
+    "otherwise": "withdraw the candidate and say so; no second run of the same candidate in this set"
+  },
+  "integrity_list": [
+    "build_rc == 0 (make of tools/lib/bpf exited 0)",
+    "elf_rc == 0 (readelf -h on the produced library)",
+    "pg_amcheck_rc == 0 in each of the four byte phases",
+    "four byte phases: before-publication, published, before-withdraw, after-withdraw all rc 0",
+    "http body + redis retained value compared in every phase",
+    "publication: linked_entries == restored_entries, publication_error == 0, restoration_error == 0, pipeline_bugs == 0, refused == 0",
+    "every arm's workload return codes (nginx, redis, database clients and workers) == 0"
+  ],
+  "site_replay": {
+    "config": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-site-config.json",
+    "before_any_guest": "the item 19 replay must record the original and the candidate verdicts before the candidate is measured; a refused candidate is reported, not run"
+  },
+  "scope_fix_dependency": {
+    "defect": "cohorts A/B and VERIFY's first Linux-build set published into case4-database while the build ran in the sibling case4-build, so the rule did not cover the build (run_cnt 0, candidate never ran)",
+    "fixed_by": "experiments/usecases/uc1-specialized/application_cases.py: build group nested inside the published group (case4-<app>/case4-build)",
+    "this_set": "runs with that fix; the arm's own program counters and the site replay are the reach check"
+  },
+  "run_names": [
+    "20261126-verify-libbpf-sched-stay (candidate sync-stay, workload libbpf, five pairs)"
+  ],
+  "workload": {
+    "name": "libbpf",
+    "runner": "experiments/perf/attribution/compilation.py --guest --workload libbpf (make -j4 of tools/lib/bpf, OUTPUT=/build/)",
+    "why": "the arm whose retained samples reach select_task_rq_fair; the linux (tools/lib/api) build does not",
+    "control_reference": "experiments/final-real-applications/agent-workloads-20261123 and the W2 cohort's upstream arms use the same command"
+  },
+  "one_run": "One cohort for this candidate. Host contention is recorded, never a reason to repeat. A named runner defect (as the scope defect above) is the only reason for a second run, and it is stated before that run."
+}
