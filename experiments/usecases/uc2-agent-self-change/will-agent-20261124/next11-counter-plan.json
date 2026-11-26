@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "1884 actual originaladmission verified/siteaccepted;1885 actualnewpackageentryshellproof0;one original build witness next,no Ccandidate",
+  "status": "originalcounter1884 admitted;one buildhardwarewitness1888 submitted,no Ccandidate yet",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -290,5 +290,19 @@
     "queue_note": "same host-only1885 ID explicitly started after actual source review/prior27.7MiB reference;no guest guard bypass/group/other job change",
     "run": "20261126-counter-original-libbpf-entry-witness-r2-r2",
     "result": "next11-counter/repaired-entry-preparation-1885/result.json"
-  }
+  },
+  "original_witness": {
+    "job": 1888,
+    "trial": "1795715824292532050",
+    "request": "/workspaces/store/queue/job-1888/trials/1795715824292532050/request.json",
+    "run": "20261126-counter-original-libbpf-entry-witness-r2-r2",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-original-libbpf-entry-witness-r2-r2",
+    "status": "submitted;requested same jobID start,no entry/result yet",
+    "available_gib_before_submit": 21,
+    "quiet_lock": "absent",
+    "source_commit": "a98aa23888",
+    "dry_run": "complete0;1884 actualoriginalverified0/siteaccepted;1885 actualexplicitpackage/singlepublisher/scope/observer proof",
+    "queue_note": "Started same queued1888 byID with21GiB available/frozen2GiBguest,keeping existing memoryguard/AS12GiB;no group/otherjob/settings change or repeat"
+  },
+  "candidate_sequence_note": "Actual original build-make armed-address entry is required before new C. Compilation may proceed once that finite entry exists while original service completion is still recorded;no added full-original-service gate. Ordinary/site report precedes new candidate execution;full candidate diagnostic0 precedes one timing cohort."
 }
