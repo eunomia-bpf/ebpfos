@@ -1,0 +1,33 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1767,
+  "returncode": 0,
+  "checks": {
+    "launch.sh": {
+      "image_link_calls": 1,
+      "hold_calls": 0,
+      "shell_syntax_returncode": 0
+    },
+    "scoped-services.sh": {
+      "image_link_calls": 0,
+      "hold_calls": 1,
+      "shell_syntax_returncode": 0
+    },
+    "case4-hold.sh": {
+      "image_link_calls": 0,
+      "hold_calls": 0,
+      "shell_syntax_returncode": 0
+    }
+  },
+  "full_build_path": "/sys/fs/cgroup/case4-build/case4-build",
+  "observer_target": "actual loader publication.stdout JIT metadata:avg_vruntime",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "host preparation only,no execution claim"
+}

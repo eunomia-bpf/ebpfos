@@ -109,3 +109,16 @@ All debugger-paused rates/times are diagnostic only. No timing cohort is
 submitted by this functional plan;missing/negative reach remains explicit.
 The original keep rule is unchanged. See next5-avg-vruntime-witness-plan.json,
 stated before the diagnostic guest and its script preparation.
+
+Side-service p99 and host context are retained per arm in windows.csv;the
+mixed runner histories preclude pooling them into a candidate-effect claim.
+For the only uniformly generated pair4,nginx p99 is202.05/493.26ms,
+PostgreSQL125.082/111.861ms,and Redis GET2.847/2.783ms (control/candidate
+labels). Its host load1 maxima6.47/5.57 and vCPU runqueue wait59.145/68.931ms
+remain part of that observation. Pair1 candidate has host load1 max15.57
+and summed vCPU runqueue wait241860.439ms,versus control7.26/136.944ms;
+its +40.180072104s task delta is not attributed to the version. All eight
+exported arms' individual client and worker status files were read as0,
+including controls with no publication receipt;arms.csv retains those statuses.
+
+1767 actual host preparation finishes0:outer image-link1,inner0,hold1;exact build child path unchanged;all three launch/scoped/hold scripts pass sh -n. The observer reads the candidate address from the actual outer publication stdout. These are host preparation facts,not an execution witness.
