@@ -960,3 +960,21 @@ after the committed16-receipt table and actual dry-run0. Its initial queue
 request matches next-arm-after16-plan.json. It runs only the host report
 and observes the next arm completion;no new guest,compilation or discovery
 is scheduled. The next event remains unobserved.
+
+## Seventeenth completed arm (RQ2)
+
+Collector1857 completes0 at16:27:12Z on6f9fe8087bf1,the third retained
+rb_allocate_cpu_buffer fix. Its normal and trusted load attempts both
+return-2 for missing init_completion.__key;the _printk varargs note is
+also logged. No program loads and no publication is attempted,so no
+publish/detach interval exists for this arm. Service workers,libbpf build
+and database-integrity checks all return0;these baseline results do not
+establish a successful update.
+
+next-arm-after-16 contains17 receipts:7 complete transactions,2 partial,
+8 without runnable binding,within the unchanged79-commit/103-function
+population. The complete new raw directory is retained in live-commits/
+6f9fe808.../record.tar.gz and collector request/receipt/resources beside
+the new table. No guest or load was repeated. The18 production failures
+and all unobserved arms retain their named causes and population rows.
+Image CC/LD/AR0/0/0,no new Source frontend or discovery.
