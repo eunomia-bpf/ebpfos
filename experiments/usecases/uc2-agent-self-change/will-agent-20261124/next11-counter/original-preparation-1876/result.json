@@ -1,0 +1,13 @@
+{
+  "job": 1876,
+  "trial": "1795714868520102391",
+  "returncode": 0,
+  "target": "percpu_counter_add_batch",
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "entries": 1,
+  "method": "rebind retained original IR/object to frozen native;no C compilation",
+  "guest": false,
+  "image_build": false,
+  "candidate_source": false,
+  "limits": "Package preparation only;old census verified is not the new normal/site report,not actual build entry or gain."
+}
