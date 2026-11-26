@@ -1060,6 +1060,10 @@ def switch_workload(a, execute=False):
     out.mkdir(parents=True, exist_ok=True)
     files = application_files(a.applications, tuple(app for app in apps if app!='peer'), 'postgres', postgres_tools=('pg_amcheck',))
     build_disk = getattr(a, 'build_data_disk', None)
+    requested_build_path = getattr(a, 'build_cgroup_path', None)
+    build_path = (str(requested_build_path) if requested_build_path is not None else
+                  '/sys/fs/cgroup/case4-'+a.switch_application+'/case4-build'
+                  if a.switch_package else '/sys/fs/cgroup/case4-build')
     hold_services=bool(build_disk or getattr(a,'container_hook',None))
     if build_disk:
         from experiments.perf.attribution.compilation import DISK_SETUP, stage_files, disk_args
@@ -1286,10 +1290,9 @@ echo "$request_status" > /output/request-choices.rc
     # With a build disk and a package the build runs inside the published
     # group (see the build_disk block below), so the midrun whiteout
     # observation has to name that path too.
-    if getattr(a, 'build_data_disk', None) and a.switch_package:
-        published_group = 'case4-' + a.switch_application
+    if build_disk and (a.switch_package or requested_build_path is not None):
         snapshot = snapshot.replace('@BUILD_GROUP_ENTRY@',
-            'case4-build-in-scope:/sys/fs/cgroup/'+published_group+'/case4-build')
+            'case4-build-path:'+build_path)
     else:
         snapshot = snapshot.replace('@BUILD_GROUP_ENTRY@', '')
     for name, text in [('case4-snapshot.sh', snapshot), ('case4-hold.sh', hold),
@@ -1466,11 +1469,11 @@ exit "$status"
         # for the same file inside one group.
         # A package run publishes into `case4-<application>`, so its build
         # goes one level deeper; a control run keeps the build's own group.
-        build_path = ('/sys/fs/cgroup/case4-'+a.switch_application+'/case4-build'
-                      if package else '/sys/fs/cgroup/case4-build')
+        # New paired cohorts can give both variants the exact same path;
+        # keep existing cohort commands unchanged when it is unspecified.
         script = script.replace(SETUP, SETUP+DISK_SETUP, 1)
         script = script.replace('echo CASE_REALTIME_START > /dev/console',
-            '$bb mkdir -p '+build_path+'\n(\n echo 0 > '+build_path+'/cgroup.procs'+'''
+            '$bb mkdir -p '+shlex.quote(build_path)+'\n(\n echo 0 > '+shlex.quote(build_path+'/cgroup.procs')+'''
  while [ ! -e /output/clients-go ]; do $bb sleep 0.01; done
  $bb cat /proc/uptime > /output/build-start.uptime
  set +e
@@ -2164,6 +2167,8 @@ def argument_parser():
                         'lets a loaded version see a request identity (W2)')
     p.add_argument('--build-data-disk',type=Path,
                    help='installed userland and tracked source data for concurrent guest compilation')
+    p.add_argument('--build-cgroup-path',type=Path,
+                   help='same explicit guest build cgroup for both control and candidate arms')
     p.add_argument('--peer-services',action='store_true',help='trusted peer nginx and PostgreSQL share the peer cgroup')
     p.add_argument('--guest-memory-mib',type=int,default=2048,help='retained experiment plan guest memory')
     p.add_argument('--service-data-disk',type=Path,help='existing ext4 data disk, snapshot writes only')
