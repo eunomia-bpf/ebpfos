@@ -269,11 +269,14 @@
     "job": 1884,
     "trial": "1795715538516672197",
     "request": "/workspaces/store/queue/job-1884/trials/1795715538516672197/request.json",
-    "status": "submitted;no completed result yet",
+    "status": "same queued1884 started byID;result pending",
     "named_process_defect": "shared-original-witness-package-target-clobber",
     "dry_run": "complete0;explicit counter target package;site replay selects1 entry",
     "available_gib_before_submit": 17,
-    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126-r2"
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126-r2",
+    "available_gib_before_start": 24,
+    "quiet_lock_before_start": "absent",
+    "queue_note": "Source/map reviewed explicit target package. Start same1884 at24GiB available;existing6GiBguest memory guard/AS12GiB remain,no queue group/other job change or extra run."
   },
   "repaired_entry_preparation": {
     "job": 1885,
