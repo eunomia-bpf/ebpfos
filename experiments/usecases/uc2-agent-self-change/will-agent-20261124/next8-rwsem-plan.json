@@ -1,0 +1,175 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "linux_arm_actual_workload": {
+    "retained_job": 1448,
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/api",
+      "OUTPUT=/build/linux/",
+      "/build/linux/libapi.a"
+    ],
+    "description": "Existing frozen linux arm: tools/lib/api subtree of the retained Linux source, producing libapi.a. Keep its original command and arguments.",
+    "scope": "Kernel-source tools subtree workload; no kernel image/Native rebuild. Do not infer a larger kernel compilation from the linux label."
+  },
+  "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+  "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
+  "stated_utc": "2026-11-26T15:12:23.193816+00:00",
+  "target": "up_write",
+  "source": "kernel/kernel/locking/rwsem.c",
+  "recipe": "kernel/locking/.rwsem.o.cmd",
+  "first_kept_gain_seconds": null,
+  "status": "original diagnostics planned; no C candidate written",
+  "evidence_before_candidate_source": [
+    {
+      "job": 1448,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448/kernel-profile.csv",
+      "samples": 1,
+      "scope": "all-vCPU mixed BUILD window; not build attribution, absence, frequency or effect"
+    },
+    {
+      "job": 1449,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449/kernel-profile.csv",
+      "samples": 0,
+      "scope": "all-vCPU mixed BUILD window; not build attribution, absence, frequency or effect"
+    },
+    {
+      "item": 6,
+      "application": "nginx",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-nginx-01",
+      "arms": 10,
+      "samples": 4,
+      "scope": "whole service debug sampler context only; not build reach or expected effect"
+    },
+    {
+      "item": 6,
+      "application": "redis",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01",
+      "arms": 10,
+      "samples": 0,
+      "scope": "whole service debug sampler context only; not build reach or expected effect"
+    },
+    {
+      "item": 6,
+      "application": "database",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-database-01",
+      "arms": 10,
+      "samples": 1,
+      "scope": "whole service debug sampler context only; not build reach or expected effect"
+    }
+  ],
+  "original_census": {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z/diagnostics.json",
+    "status": "verified",
+    "load_error": 0
+  },
+  "possible_change_after_positive_entry": "Use the post-decrement return of the same release atomic subtraction to inspect RWSEM_FLAG_WAITERS, retaining rwsem_release, all original debug checks, preempt disable/enable, owner clear and wake. Valid write ownership has bit0 set, so subtracting RWSEM_WRITER_LOCKED=1 cannot change waiter bit1. No new state/check/bounded retry or memory-order relaxation. Candidate C remains unwritten pending actual build-task entry; compiler may emit identical code.",
+  "source_semantics_before_candidate": {
+    "RWSEM_WRITER_LOCKED": "1UL << 0",
+    "RWSEM_FLAG_WAITERS": "1UL << 1",
+    "atomic_operation": "subtract WRITER_LOCKED once with release semantics; inspect same waiter bit in old versus new count while valid writer bit is held",
+    "owner_release_order": "clear owner before release atomic; wake only after atomic if waiter bit set; preemption remains disabled through wake",
+    "limits": "Original reach does not establish waiting contention, postdecrement branch reach, verifier admission, effect size or complete cgroup isolation."
+  },
+  "original_package_preparation_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--run",
+    "20261126-rwsem-original-entry-package",
+    "--jit-witness",
+    "--witness-function",
+    "up_write",
+    "prepare"
+  ],
+  "entry_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build/case4-build",
+    "--build-workload",
+    "linux",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--jit-witness",
+    "--witness-function",
+    "up_write",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+    "--run",
+    "20261126-rwsem-original-linux-entry-witness",
+    "switch-run"
+  ],
+  "entry_preparation_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build/case4-build",
+    "--build-workload",
+    "linux",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--jit-witness",
+    "--witness-function",
+    "up_write",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+    "--run",
+    "20261126-rwsem-original-linux-entry-witness",
+    "switch-prepare"
+  ],
+  "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "sequence": [
+    "keep current original1834 full-build witness unchanged; original preparation scheduled after1834 releases shared package",
+    "rebind retained original up_write IR/object, no C compile",
+    "one original-only ordinary/item19 report before entry execution",
+    "review actual Linux build scope/one publisher and observer lifecycle",
+    "one untimed original build hardware entry witness",
+    "only after actual make/cc1/gcc/sh armed-address entry, write candidate and compile/report before execution"
+  ],
+  "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
+  "original_preparation_dependency": {
+    "job": 1834,
+    "reason": "shared original witness package is still held by the active original filename diagnostic; do not overwrite its inputs during the run",
+    "no_repeated_guest": true
+  }
+}
