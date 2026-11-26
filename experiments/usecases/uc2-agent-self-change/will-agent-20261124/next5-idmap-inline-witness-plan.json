@@ -52,6 +52,7 @@
     "job": "1774",
     "trial": "1795678074720065661",
     "request": "/workspaces/store/queue/job-1774/trials/1795678074720065661/request.json",
-    "run": "20261126-entry-observer-preview/idmap"
+    "run": "20261126-entry-observer-preview/idmap",
+    "status": "complete0; entry armed before build release, single publication/hold"
   }
 }

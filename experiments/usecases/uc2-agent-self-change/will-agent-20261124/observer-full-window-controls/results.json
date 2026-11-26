@@ -1,0 +1,45 @@
+{
+  "source": "e9bf7c1458",
+  "results": [
+    {
+      "label": "idmap",
+      "job": "1774",
+      "returncode": 0,
+      "begin_line": 95,
+      "clients_go_line": 98,
+      "hold_begin_count": 0,
+      "hold_end_present": true
+    },
+    {
+      "label": "async",
+      "job": "1775",
+      "returncode": 0,
+      "begin_line": 95,
+      "clients_go_line": 98,
+      "hold_begin_count": 0,
+      "hold_end_present": true
+    },
+    {
+      "label": "sync",
+      "job": "1776",
+      "returncode": 0,
+      "begin_line": 95,
+      "clients_go_line": 98,
+      "hold_begin_count": 0,
+      "hold_end_present": true
+    },
+    {
+      "label": "timed-control",
+      "job": "1777",
+      "returncode": 0,
+      "changed_generated_shells": []
+    },
+    {
+      "label": "timed-candidate",
+      "job": "1778",
+      "returncode": 0,
+      "changed_generated_shells": []
+    }
+  ],
+  "scope": "host preparations only; no guest/hit or safety proof; non-witness shell bytes unchanged"
+}

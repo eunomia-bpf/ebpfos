@@ -45,7 +45,8 @@
         "job": "1775",
         "trial": "1795678076075407912",
         "request": "/workspaces/store/queue/job-1775/trials/1795678076075407912/request.json",
-        "run": "20261126-entry-observer-preview/async"
+        "run": "20261126-entry-observer-preview/async",
+        "status": "complete0; entry armed before build release, single publication/hold"
       }
     },
     {
@@ -90,7 +91,8 @@
         "job": "1776",
         "trial": "1795678077559572959",
         "request": "/workspaces/store/queue/job-1776/trials/1795678077559572959/request.json",
-        "run": "20261126-entry-observer-preview/sync"
+        "run": "20261126-entry-observer-preview/sync",
+        "status": "complete0; entry armed before build release, single publication/hold"
       }
     }
   ],
