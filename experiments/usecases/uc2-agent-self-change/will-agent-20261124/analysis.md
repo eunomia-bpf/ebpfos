@@ -1076,3 +1076,26 @@ observation names the nested path when the build is nested.
 
 The rerun is `20261126-verify-linux-ra-async-r2`; cohorts A and B are rerun by
 USECASE with this fix, not here.
+
+### The readahead functions do not run in this workload at all
+
+Reach evidence, from the retained samples rather than from the counters above:
+`raw/usecase-applications/20261124-will-agent-linux-profile-r3` profiled the
+Linux build itself (360 RIP samples, 63 distinct functions). Read through
+`tools/kvm_guest/rip_sampler.executed_definitions`, none of
+`page_cache_async_ra`, `page_cache_sync_ra`, `page_cache_ra_order`,
+`filemap_read`, `filemap_get_pages` appears; nor does `select_task_rq_fair` in
+that arm (it does appear in the libbpf arm,
+`20261124-will-agent-libbpf-profile-r3`, 175 distinct).
+
+So a readahead window-ramp version cannot change this workload's task time:
+the build's inputs are small files read through the page cache with no
+sequential stream long enough to reach `page_cache_async_ra`, and the writes
+land in a tmpfs overlay (`upperdir=/tmp/compile-upper` over the read-only data
+disk), so ext4 allocation never runs either. This is a reach limit, not an
+effect size, and it applies to any readahead candidate in this set.
+
+Two candidates are therefore worth distinguishing for the next set:
+`select_task_rq_fair` (wake placement) is reached by the libbpf build arm,
+which is the same shape this runner uses; `ext4_mb_normalize_request`
+(mballoc) is not reached, because the build's writes go to tmpfs.
