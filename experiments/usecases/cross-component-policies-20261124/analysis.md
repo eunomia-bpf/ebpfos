@@ -2018,3 +2018,27 @@ admission result. Full unit metadata,source patch,resource records and raw
 path are retained under source-results/W3-1914. No compiled objects are copied
 into git. Peak process-tree RSS was 2832732160 bytes.
 No guest,image,placement gain or end-to-end W3 execution is claimed.
+
+## W3 source closure: inline policy and one allocation-scope accessor (2026-11-26)
+
+1914 exposed16 undefined references to the newly external policy getter.
+There is no frozen Native tenant_placement_nid target. To remove that added
+call boundary while preserving active-scope selection,the policy getter is
+now always-inline. The original active_memcg body moves unchanged from
+mm/memcontrol.c to include/linux/sched/mm.h beside set_active_memcg and
+int_active_memcg. Its old definition is removed;there is one implementation
+shared by original and policy users. memcontrol.h includes that header.
+
+No branch,scope setter,reference acquisition,cache update,node-validation
+check or policy contract is added. Explicit target,active scope,task-only
+fallback and unscoped-interrupt behavior remain the prior source semantics.
+Original get_mem_cgroup_from_mm is requested alongside reset,page and slab
+roots so its use of the relocated accessor is compiled too. The inline
+policy getter is not counted as a separate emitted root. Plan and dry0 are
+in w3-active-owner-inline-plan.json. No guest or image build is requested.
+
+This is a source call-boundary repair. Actual object symbols will determine
+whether the extra helper imports disappear;it is not a claim of complete
+binding,normal/site admission,layout compatibility or placement. Final
+objcg/reparenting ownership,eligible node authority,population and holders
+remain open under the frozen non-NUMA image.

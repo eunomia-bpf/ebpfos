@@ -1,6 +1,14 @@
 diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
 --- a/include/linux/memcontrol.h
 +++ b/include/linux/memcontrol.h
+@@ -15,6 +15,7 @@
+ #include <linux/hardirq.h>
+ #include <linux/jump_label.h>
+ #include <linux/kernel.h>
++#include <linux/sched/mm.h>
+ #include <linux/page_counter.h>
+ #include <linux/vmpressure.h>
+ #include <linux/eventfd.h>
 @@ -204,6 +204,13 @@
  	/* Private memcg ID. Used to ID objects that outlive the cgroup */
  	struct mem_cgroup_private_id id;
@@ -15,7 +23,7 @@ diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
  	/* Accounted resources */
  	struct page_counter memory;		/* Both v1 & v2 */
  
-@@ -739,6 +745,16 @@
+@@ -739,6 +745,30 @@
  
  struct mem_cgroup *get_mem_cgroup_from_current(void);
  
@@ -27,7 +35,21 @@ diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
 + * case, and the one kmem_cache_zalloc produces) means "no declaration"
 + * instead of pinning every cgroup to node 0.
 + */
-+int tenant_placement_nid(int requested);
++static __always_inline int tenant_placement_nid(int requested)
++{
++	struct mem_cgroup *memcg;
++	int declared;
++
++	if (requested != NUMA_NO_NODE)
++		return requested;
++	rcu_read_lock();
++	memcg = active_memcg();
++	if (!memcg && in_task())
++		memcg = mem_cgroup_from_task(current);
++	declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
++	rcu_read_unlock();
++	return declared ? declared - 1 : NUMA_NO_NODE;
++}
 +
  struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio);
  
@@ -180,30 +202,21 @@ diff --git a/mm/migrate.c b/mm/migrate.c
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -1099,6 +1099,23 @@
+@@ -1090,14 +1090,6 @@
  }
+ EXPORT_SYMBOL(mem_cgroup_from_task);
  
-+/* Follow the allocation scope before the task running on its behalf. */
-+int tenant_placement_nid(int requested)
-+{
-+	struct mem_cgroup *memcg;
-+	int declared;
-+
-+	if (requested != NUMA_NO_NODE)
-+		return requested;
-+	rcu_read_lock();
-+	memcg = active_memcg();
-+	if (!memcg && in_task())
-+		memcg = mem_cgroup_from_task(current);
-+	declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
-+	rcu_read_unlock();
-+	return declared ? declared - 1 : NUMA_NO_NODE;
-+}
-+
+-static __always_inline struct mem_cgroup *active_memcg(void)
+-{
+-	if (!in_task())
+-		return this_cpu_read(int_active_memcg);
+-	else
+-		return current->active_memcg;
+-}
+-
  /**
   * get_mem_cgroup_from_mm: Obtain a reference on given mm_struct's memcg.
   * @mm: mm from which memcg should be extracted. It can be NULL.
-  *
 @@ -4266,6 +4266,7 @@
  {
  	struct mem_cgroup *memcg = mem_cgroup_from_css(css);
@@ -212,3 +225,21 @@ diff --git a/mm/memcontrol.c b/mm/memcontrol.c
  	page_counter_set_max(&memcg->memory, PAGE_COUNTER_MAX);
  	page_counter_set_max(&memcg->swap, PAGE_COUNTER_MAX);
  #ifdef CONFIG_MEMCG_V1
+diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+--- a/include/linux/sched/mm.h
++++ b/include/linux/sched/mm.h
+@@ -473,6 +473,14 @@
+ 
+ #ifdef CONFIG_MEMCG
+ DECLARE_PER_CPU(struct mem_cgroup *, int_active_memcg);
++
++static __always_inline struct mem_cgroup *active_memcg(void)
++{
++	if (!in_task())
++		return this_cpu_read(int_active_memcg);
++	else
++		return current->active_memcg;
++}
+ /**
+  * set_active_memcg - Starts the remote memcg charging scope.
+  * @memcg: memcg to charge.

@@ -205,7 +205,8 @@
   },
   "W3b": {
     "headers": [
-      "include/linux/memcontrol.h"
+      "include/linux/memcontrol.h",
+      "include/linux/sched/mm.h"
     ],
     "units": {
       "mm/vmscan.c": [
@@ -237,7 +238,7 @@
       ],
       "mm/memcontrol.c": [
         "mem_cgroup_css_reset",
-        "tenant_placement_nid"
+        "get_mem_cgroup_from_mm"
       ]
     },
     "projection_only": {
@@ -249,7 +250,7 @@
         "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
       }
     },
-    "note": "Per-cgroup nid+1 declaration for unspecified page/slab allocation; explicit migration target wins, otherwise use the source folio owner declaration and then source node. Reclaim preference remains unimplemented: shrink_node is unchanged after removing the invalid __GFP_THISNODE override. Migration source projection only under frozen non-NUMA/non-MIGRATION config; declaration population/layout lifetime remain open. On default-hierarchy controller reset, clear the nid+1 declaration to zero together with the original essential configurations. This is source reset semantics only; population/installation/lifetime of already-existing memcgs remains unresolved. Bulk slab entry now bypasses shared per-CPU sheaves only for a declared tenant node; its existing slow-path loop receives that node. Undeclared bulk allocation is unchanged. Existing prefilled sheaf reuse, declaration updates during allocation and full owner/population closure remain separate unresolved inputs. Declared-node regular prefill now allocates a fresh sheaf rather than selecting existing PCS/barn contents; common refill_objects prefers the declared node for its first partial lookup and new-slab input, retaining the original remote fallback. Already held objects and node authority/eligibility are not established by source lowering. Allocation ownership correction: tenant_placement_nid is now implemented once next to existing active_memcg in mm/memcontrol.c. An active task/interrupt charging scope wins; task memcg is fallback only in task context. Unscoped interrupt allocation has no inferred tenant. This is allocation-scope selection,not complete objcg charge/reparenting ownership or lifetime proof. The new compiled helper and all callers require joint closure before publication.",
+    "note": "Per-cgroup nid+1 declaration for unspecified page/slab allocation; explicit migration target wins, otherwise use the source folio owner declaration and then source node. Reclaim preference remains unimplemented: shrink_node is unchanged after removing the invalid __GFP_THISNODE override. Migration source projection only under frozen non-NUMA/non-MIGRATION config; declaration population/layout lifetime remain open. On default-hierarchy controller reset, clear the nid+1 declaration to zero together with the original essential configurations. This is source reset semantics only; population/installation/lifetime of already-existing memcgs remains unresolved. Bulk slab entry now bypasses shared per-CPU sheaves only for a declared tenant node; its existing slow-path loop receives that node. Undeclared bulk allocation is unchanged. Existing prefilled sheaf reuse, declaration updates during allocation and full owner/population closure remain separate unresolved inputs. Declared-node regular prefill now allocates a fresh sheaf rather than selecting existing PCS/barn contents; common refill_objects prefers the declared node for its first partial lookup and new-slab input, retaining the original remote fallback. Already held objects and node authority/eligibility are not established by source lowering. Allocation ownership correction: tenant_placement_nid is now implemented once next to existing active_memcg in mm/memcontrol.c. An active task/interrupt charging scope wins; task memcg is fallback only in task context. Unscoped interrupt allocation has no inferred tenant. This is allocation-scope selection,not complete objcg charge/reparenting ownership or lifetime proof. The new compiled helper and all callers require joint closure before publication. Call-boundary repair after1914: tenant_placement_nid is always-inline again with the same active-scope policy. Existing active_memcg definition moves once,unchanged,from memcontrol.c to sched/mm.h beside its setter and per-CPU declaration;both original get_mem_cgroup_from_mm and policy reuse that one body. No new callable policy symbol or Native fallback is intended. Prior1914 is historical out-of-line evidence;actual new objects must establish whether the extra undefined imports disappear.",
     "patches": [
       "tenant-reclaim-migration.patch"
     ],

@@ -494,3 +494,5 @@ USECASE11-26 W3远端charge修正7516bd022c经1914/trial1795724618774991636现�
 USECASE11-26 20:29增量：1860第三对完整返回0，23.356037974→12.742847161秒/差−10.613190813秒；累计6臂3对、2/3更快、中位−0.652358035秒，未给五对保留结论。新候选16标量/build/ELF/validation/byte/pg0，verified1/trusted0、发布恢复1/1错误0；p99ms nginx1220/RedisSET103.231 GET119.615/PG3561.75，nginx错误0；对照58超时及load32.74/31.03照录。完整raw、窗口快照、208臂总表和RQ7已同步，N36/M29/kept0不变；1875/1908无新完整结果，不重跑。
 
 USECASE11-26 20:33增量：1875第二对候选返回113.454756365秒，control未回，累计3臂1对，配对差仍+90.222954256秒/0/1更快，不跨pair比较。新臂16标量/build/ELF/validation/byte/pg0，verified1/trusted0、发布恢复1/1错误0；p99ms nginx1140/RedisSET115.391 GET119.487/PG2368.088，nginx错误0，hostload31.03/vCPU等待9929456.181789ms均保留。完整raw和209臂总表/RQ7已同步；N36/M29/kept0不变，无确认或重跑。
+
+USECASE11-26 W3调用闭包源码：1914外置tenant_placement_nid引入16处无冻结Native身份的UND，现将策略getter always-inline，并把原active_memcg唯一实现原样移至sched/mm.h与setter同处，删除源文件旧定义；原get_mem_cgroup_from_mm同编译验证头文件迁移，归属选择语义不变。w3-active-owner-inline-plan.json含dry0/patch0及原helper正文逐字相同观察，提交后仅运行现有producer三TU；是否消除额外UND看实际对象，尚无绑定/准入/发布/guest结论。

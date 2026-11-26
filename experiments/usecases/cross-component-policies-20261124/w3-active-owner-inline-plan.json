@@ -1,0 +1,105 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T20:37:48.295933+00:00",
+  "named_source_defect": "1914 emitted16 caller objects with UND tenant_placement_nid,whose new global helper has no frozen Native target. Source lowering did not close that new call boundary.",
+  "change": [
+    "Inline the existing active-scope policy getter;preserve explicit requested node and every owner-selection branch.",
+    "Move existing active_memcg unchanged into sched/mm.h beside its setter and per-CPU declaration;remove its source-local definition,so one body serves original and policy callers.",
+    "Compile original get_mem_cgroup_from_mm alongside caller roots to exercise the relocated original helper;do not request the now-inline policy helper as an independent root."
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/memcontrol.c",
+    "--unit",
+    "mm/page_alloc.c",
+    "--unit",
+    "mm/slub.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W3b",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-reclaim-migration.patch"
+      ],
+      "files": [
+        "include/linux/memcontrol.h",
+        "include/linux/sched/mm.h",
+        "mm/migrate.c",
+        "mm/vmscan.c",
+        "mm/page_alloc.c",
+        "mm/slub.c",
+        "mm/memcontrol.c"
+      ],
+      "units": {
+        "mm/memcontrol.c": [
+          "mem_cgroup_css_reset",
+          "get_mem_cgroup_from_mm"
+        ],
+        "mm/page_alloc.c": [
+          "__alloc_frozen_pages_noprof",
+          "alloc_pages_bulk_noprof",
+          "alloc_frozen_pages_nolock_noprof"
+        ],
+        "mm/slub.c": [
+          "__kmalloc_cache_node_noprof",
+          "__kmalloc_cache_noprof",
+          "__kmalloc_node_noprof",
+          "__kmalloc_noprof",
+          "__kmem_cache_alloc_bulk",
+          "alloc_from_pcs",
+          "kmalloc_nolock_noprof",
+          "kmem_cache_alloc_bulk_noprof",
+          "kmem_cache_alloc_lru_noprof",
+          "kmem_cache_alloc_node_noprof",
+          "kmem_cache_alloc_noprof",
+          "kmem_cache_prefill_sheaf",
+          "kmem_cache_refill_sheaf",
+          "kmem_cache_return_sheaf",
+          "slab_alloc_node",
+          "refill_objects"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "mm/migrate.c": {
+          "functions": [
+            "migrate_pages",
+            "alloc_migration_target"
+          ],
+          "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
+        }
+      },
+      "project_only": false
+    }
+  },
+  "status": "source ready;lower after commit",
+  "prior_result": "source-results/W3-1914/result.json",
+  "guest": false,
+  "image_build": false,
+  "publication": false,
+  "limits": "No binding/normal/site/runtime proof follows from inline source. Actual object symbol observations must decide whether new undefined imports disappear;all other imports/layout/population/node authority/final objcg owner/reparenting remain unresolved. Frozen NUMA/MIGRATION unchanged;no placement or timing result.",
+  "focused_source_observations": {
+    "moved_active_memcg_body_byte_identical": true,
+    "old_definition_removed_from_projected_source": true,
+    "patch_apply_check_returncode": 0,
+    "limits": "Source text comparison only;compiler/object output remains pending."
+  }
+}
