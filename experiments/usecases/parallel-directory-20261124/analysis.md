@@ -766,3 +766,16 @@ existing restore_retained helper restores the exact .xz data to its named
 path;the decoded original facts are retained in Git. A corrected invocation
 uses the same original Source and compiler settings,with this named input
 defect removed. No unrelated version or performance rerun is proposed.
+
+Control1803 also yields0 products/all1484 make2 in36.65s. Its restored
+formal fact is now found,but native-pointer-fields was passed relative to
+the repository and emitted verbatim into a make running inside tree/build.
+The file existed at the caller;the generated prerequisite named a different
+location. This second input-path defect still provides no type verdict.
+All failure logs,selection and generated make recipes are retained before
+updating them. Existing runtime/link/source_proposal.py now resolves the
+three optional identity/formal/pointer-field fact paths at its caller
+boundary,so dependencies and actual commands use the same absolute names.
+No compiler comparison,verifier rule,admission or publication changes. The
+same unchanged-code retained-input control exercises this path repair;
+no C frontend or image rebuild is needed.

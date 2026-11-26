@@ -1,0 +1,36 @@
+{
+  "archive": "failed-records.zip",
+  "archive_bytes": 111652562,
+  "parts": [
+    {
+      "name": "part-00",
+      "bytes": 16777216
+    },
+    {
+      "name": "part-01",
+      "bytes": 16777216
+    },
+    {
+      "name": "part-02",
+      "bytes": 16777216
+    },
+    {
+      "name": "part-03",
+      "bytes": 16777216
+    },
+    {
+      "name": "part-04",
+      "bytes": 16777216
+    },
+    {
+      "name": "part-05",
+      "bytes": 16777216
+    },
+    {
+      "name": "part-06",
+      "bytes": 10989266
+    }
+  ],
+  "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/previous-runs/1803-full-failed-records.zip",
+  "reason": "Original107MB archive exceeded GitHub per-file limit; exact bytes retained in ordered16MiB transport parts. Only own unpublished result commit repackaged; published history unchanged."
+}

@@ -865,3 +865,11 @@ no Native or Source recompilation was needed to restore it. When reusing a
 recorded command,read the actual prerequisite representations as well as
 the source inputs. The [control record](../../experiments/usecases/parallel-directory-20261124/closure-port-20261126/native-identity-1802/summary.json)
 keeps this input failure separate from the later type/composition verdict.
+
+The corrected W1 control1803 then exposed a distinct path-base defect:its
+pointer-field fact file existed relative to the repository,but generated
+make interpreted that relative name inside tree/build. Again all1484
+stopped before transformation. The existing source_proposal entry now
+resolves its three optional fact paths once at the caller boundary,for
+both prerequisites and commands. Old failed recipes and logs are archived;
+the same retained-input control exercises the fix without a C frontend.

@@ -1,0 +1,25 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1803,
+  "trial": "1795693212070462644",
+  "queue_returncode": 0,
+  "members": 1484,
+  "products": 0,
+  "member_returncodes": {
+    "2": 1484
+  },
+  "control_verdict": "not evaluated; relative fact input resolved in generated make build directory",
+  "named_defect": "native-pointer-fields is caller-relative but emitted verbatim into make prerequisite/command executed under tree/build. Repository file exists; all1484 fail at missing relative prerequisite.",
+  "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/previous-runs/1795693396686065384.zip",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "new_guest": false,
+  "full_transport": "failed-records.zip.parts/parts.json",
+  "full_raw_archive": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/previous-runs/1803-full-failed-records.zip"
+}

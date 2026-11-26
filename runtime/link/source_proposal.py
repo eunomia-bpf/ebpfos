@@ -64,6 +64,9 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     Without it a change carries no source tags, so its pointers stay nullable; the
     unmodified source (no ``source``) carries its own."""
     tree, out = Path(tree).resolve(), Path(out).resolve()
+    source_identities = Path(source_identities).resolve() if source_identities is not None else None
+    native_formals = Path(native_formals).resolve() if native_formals is not None else None
+    native_pointer_fields = Path(native_pointer_fields).resolve() if native_pointer_fields is not None else None
     if codegen_options is None:
         codegen_options = ('--source-invariants',) if source is None and bitcode is None else ()
     if original and source is not None:

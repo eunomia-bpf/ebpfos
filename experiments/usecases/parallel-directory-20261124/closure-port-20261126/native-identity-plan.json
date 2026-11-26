@@ -94,9 +94,33 @@
       "present": true
     }
   },
-  "corrected_run": "submitted after exact fact restoration and successful dry-run",
+  "corrected_run": "path fix committed before one actual corrected control; no type verdict yet",
   "corrected_submission": {
     "job": "1803",
     "receipt": "/workspaces/store/queue/job-1803/trials/1795693212070462644/receipt.json"
-  }
+  },
+  "second_result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1803,
+    "trial": "1795693212070462644",
+    "queue_returncode": 0,
+    "members": 1484,
+    "products": 0,
+    "member_returncodes": {
+      "2": 1484
+    },
+    "control_verdict": "not evaluated; relative fact input resolved in generated make build directory",
+    "named_defect": "native-pointer-fields is caller-relative but emitted verbatim into make prerequisite/command executed under tree/build. Repository file exists; all1484 fail at missing relative prerequisite.",
+    "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/previous-runs/1795693396686065384.zip",
+    "C_frontends": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "new_guest": false
+  },
+  "path_fix": "Resolve source_identities/native_formals/native_pointer_fields once at existing source_proposal.prepare entry; generated dependencies and commands share caller-absolute paths. No new checks/compilation rules."
 }
