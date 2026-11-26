@@ -240,7 +240,7 @@
       "No added fields, guards, state/lock/clock read, removal of acquisition semantics, cached clock or output approximation."
     ],
     "risks": "May emit identical/larger code or lose ordinary/site admission. Original make entry does not prove inode MG flag or fine-clock branch reach; source FS_MGTIME context is not execution proof. No predicted gain from profile/prefix counts.",
-    "status": "producer1848 submitted;normal/site/execution/timing pending",
+    "status": "compiled different BPF code;normal/site/candidate entry/timing pending",
     "producer": {
       "job": 1848,
       "trial": "1795707837540104633",
@@ -248,7 +248,8 @@
       "source_commit": "9c7ca6591e",
       "available_gib_before_submit": 15,
       "dry_run": "complete0; existing single component producer, no Native/image/guest build",
-      "status": "submitted"
+      "status": "complete0;one bound text target,different BPF code176->168C-baseline",
+      "result": "next9-time/candidate-producer-1848/result.json"
     },
     "site_config": "next9-time-candidate-site-config.json"
   }

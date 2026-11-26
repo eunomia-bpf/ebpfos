@@ -1,0 +1,39 @@
+{
+  "job": 1848,
+  "trial": "1795707837540104633",
+  "source_commit": "9c7ca6591e",
+  "returncode": 0,
+  "target": "current_time",
+  "entries": 1,
+  "text_target": true,
+  "original_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/current_time",
+      "bytes": 176
+    }
+  ],
+  "candidate_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/current_time",
+      "bytes": 168
+    }
+  ],
+  "executable_identical": false,
+  "executable_comparison_basis": "C-recompiled original versus candidate BPF executable code, not native JIT or task time; retained normal baseline inspected separately",
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-queried-xor-20261126/package",
+  "normal_verdict": "pending",
+  "site_verdict": "pending",
+  "published": false,
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Compilation/binding success only; no normal/site admission, candidate entry, optimized branch hit or gain."
+}
