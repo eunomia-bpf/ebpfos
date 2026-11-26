@@ -1045,3 +1045,34 @@ match `pending-versions.json` for every candidate:
 Integrity held in all ten arms of that cohort: `database-integrity.rc` (pg_amcheck)
 is 0 in every control and candidate arm, so withdrawing free_to_pcs on task time
 alone is not masking a correctness regression.
+
+## Scope defect: the build ran outside the published cgroup (VERIFY, 2026-11-26)
+
+Every cohort that combined `--switch-package` with a build disk published the
+version into `/sys/fs/cgroup/case4-<application>` (or into `case4-build`, with
+`--switch-application build`) and then started the build controller inside the
+**sibling** `/sys/fs/cgroup/case4-build`. The rule keys on the cgroup inode
+(`rt_cgroup_rule_program`, `runtime/link/cgroup_rule.c`) and matches with
+`cgroup_is_descendant` (`kernel/kernel/ebpfos/rule_context.c:29`), so a
+sibling group is outside the scope: the version was linked, JIT'd and admitted,
+and never ran. The retained counters say it directly - in
+`raw/usecase-applications/20261126-verify-linux-ra-async/pair-01-upstream/run/program-counts.jsonl`
+`page_cache_async_ra` carries `run_cnt: 0`.
+
+Affected: this case's cohorts A and B, and VERIFY's first Linux-build set
+(20261126-verify-linux-ra-async, job 1740). Each of those "candidate" arms
+measured the same kernel as its control, so their task-time differences carry
+no component effect.
+
+Fix (`experiments/usecases/uc1-specialized/application_cases.py`): with a
+package and a build disk the build's group is nested inside the published
+group (`case4-<application>/case4-build`), which `cgroup_is_descendant`
+matches. The loader still runs in the scoped group while the build runs in the
+nested one, so the two no longer wait on each other inside one group - the
+stall of `run-w2-norecvmsg-five.sh`, where the loader's own child releases
+`clients-go` and the build controller waits for that file in the same group.
+A control arm (no package) keeps the plain `case4-build`. The midrun whiteout
+observation names the nested path when the build is nested.
+
+The rerun is `20261126-verify-linux-ra-async-r2`; cohorts A and B are rerun by
+USECASE with this fix, not here.
