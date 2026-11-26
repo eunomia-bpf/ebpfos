@@ -140,7 +140,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "Candidate entry1895 submitted once;ordinary/site rejection and trusted scope explicit;five-pair runner not yet executed",
+  "status": "Candidate nginx entry positive;trusted-only measurement scope explicit;unique five-pair cohort ready for submission",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -953,5 +953,32 @@
     "dry_run_returncode": 0,
     "available_gib_before_submission": 23,
     "timed": false
+  },
+  "candidate_entry_result": {
+    "research_questions": [
+      "RQ7",
+      "RQ5"
+    ],
+    "original": false,
+    "program_id": 6,
+    "jit_address": "0xffffffffa0000018",
+    "jit_length": 887,
+    "task_comm": "nginx",
+    "task_pid": 152,
+    "task_tgid": 152,
+    "hardware_hit": true,
+    "at_armed_address": true,
+    "remove_reply": "OK",
+    "detach_reply": "OK",
+    "observer_completed": true,
+    "full_guest_complete": false,
+    "service_integrity": "pending;untimed guest finalization separate",
+    "tier": "trusted;ordinary/site rejected",
+    "scope": "positive finite candidate nginx entry;not branch coverage,performance or verified safety",
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 }

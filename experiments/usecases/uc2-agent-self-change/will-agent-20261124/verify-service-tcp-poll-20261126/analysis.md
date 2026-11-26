@@ -113,3 +113,25 @@ Candidate entry,final service checks and restoration are not yet observed.
 The five-pair cohort has not run;no kept gain or verified-safe gain exists.
 Image CC/LD/AR0/0/0. Background collector1890 remains unattended,not a lane
 wait point;its next receipt is consumed alongside primary work.
+
+Candidate1895 now records nginx PID/TGID152 stopped at actual program6
+entry0xffffffffa0000018,length887;hardware hit and exact address equality
+are true,remove/detach repliesOK,no observer error. candidate-entry-1895
+retains this prefix before timing submission. The loaded candidate's887B
+JIT body differs from the original witness898B body;this is code/reach
+context,not a gain. Whole untimed guest finalization remains separate.
+The one declared five-pair service cohort can now proceed as an explicitly
+trusted,unverified measurement with every ordinary/site refusal retained.
+
+The nullable-pointer refusal has an explicit source premise still open:
+include/net/sock.h:2560-2570 says sk_wq_raw is used from contexts knowing it
+is nonnull and stable,and writes socket_wq.flags after the SOCK_FASYNC test.
+sock_init_data at net/core/sock.c:3727-3733 connects an attached socket to
+its embedded wq; sock_graft at include/net/sock.h:2135-2145 updates that
+link under sk_callback_lock. sock_fasync at net/socket.c:1559-1577 sets the
+flag according to the embedded wq.fasync_list while holding the socket lock.
+These source relationships explain a premise not represented by the
+nullable BTF field alone. No captured boundary contract discharges the full
+caller/file/socket lifetime relation,and the finite nginx entry does not
+show this write branch executed. Source context is not a new table entry,
+a normal verifier acceptance or a proof of all asynchronous interleavings.
