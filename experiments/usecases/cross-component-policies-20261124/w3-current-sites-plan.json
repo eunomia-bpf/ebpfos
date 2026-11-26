@@ -102,7 +102,7 @@
       "unavailable": 0
     }
   },
-  "status": "data config and actual dry-run only;not submitted",
+  "status": "host replay inputs prepared;not submitted;no current normal/site verdict",
   "guest": false,
   "publication": false,
   "image_build": false,
@@ -110,5 +110,36 @@
   "site_report": false,
   "schedule": "Only after the existing timed cohorts finish,then recheck quiet.lock and actual memory before any first verify-only guest.",
   "limits": "No current verifier/site verdict. Future replay only attempts normal verification;no program execution,attachment,publication or layout installation. No trusted fallback or new contracts. Preserve refused/missing/open outcomes. No NUMA/MIGRATION or benchmark change;no proof of storage/population/holder/owner/node authority or placement.",
-  "w2_scope_note": "No repeat of1830 CPU ordinary/site requests scheduled:its five refusals remain unresolved. Source-header refresh alone is not an observed verifier bug or authorization to repeat unchanged CPU policy. Completed1926and1929 preparations do not supply new ordinary/site results."
+  "w2_scope_note": "No repeat of1830 CPU ordinary/site requests scheduled:its five refusals remain unresolved. Source-header refresh alone is not an observed verifier bug or authorization to repeat unchanged CPU policy. Completed1926and1929 preparations do not supply new ordinary/site results.",
+  "host_input_preparation": {
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/usecases/cross-component-policies-20261124/w3-current-sites-config.json",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126",
+      "--image",
+      "native",
+      "--prepare-only"
+    ],
+    "returncode": 0,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126/native",
+    "status": "prepared",
+    "guest": false,
+    "source_maps": 54,
+    "selected_rows": 54,
+    "normal_captures": false,
+    "normal_admission": false,
+    "site_report": false,
+    "publication": false,
+    "limits": "Retained object/maps transport only;no guest,verifier outcome or site verdict. No execution/layout/placement claim."
+  }
 }

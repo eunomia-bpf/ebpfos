@@ -2439,3 +2439,11 @@ Rejected/missing/open outcomes must remain;no trusted fallback or contracts
 are introduced. W2 CPU1830 refusals remain unresolved and are not scheduled
 for a repeat merely because their input socket header was refreshed. The
 new W2 preparations are source evidence,not new admission results.
+
+The committed config also completed the existing --prepare-only action0:
+54 retained source maps/54 selected rows were combined with unique loader
+basenames. Every named delivery input exists. Actual replay/origin/files
+records and the command result are retained in source-results/W3-sites-prepared.
+This is host object/map transport only;normal captures are absent,so no
+ordinary acceptance or item19 verdict is implied. No guest ran or was
+submitted. The future first verify-only replay remains after timed cohorts.
