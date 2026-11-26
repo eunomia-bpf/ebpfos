@@ -12,7 +12,7 @@ USECASE11-26：修复后1786/1787/1788完整build入口观察均结束并detachO
 
 USECASE11-26：1786/1787/1788完整见证均0；硬件入口1194/1/3（各make1）、observer关闭/detachOK，build/ELF/三服务client+worker/5个命名字节阶段/final pg_amcheck均0，verified1/trusted0、发布恢复1/1错误0。IDmap nginx另有1请求超时已保留；均为调试诊断、无收益判定。after-withdraw命名快照先于外层实际恢复，不作恢复后字节证明。修复结果见postbuild-client-wait-20261126/repaired-results.*；A/B既有授权计时1792(async)/1793(sync)已各启动唯一一组，五对交替，保持原keep规则/包/负载；无新编译或IDmap计时。
 
-USECASE11-26 10:24指示已执行：IDmap-inline计时重跑1794（trial1795688623630081654、fresh-r3）已与1792/1793并行启动，命名缺陷post-build-client-wait-silent-progress；五对十臂预演0、同作用域/原参数/原1762对象及1763检查报告、无调试器。1786实测1194次入口只作有限reach见证，不估计收益；readahead两组按单次build见证1(async)/3(sync)入口如实报告，全部计时结论待完整五对。
+USECASE11-26 10:24指示已执行：IDmap-inline计时重跑1794（trial1795688623630081654、fresh-r3）已与1792/1793并行启动，命名缺陷post-build-client-wait-silent-progress；五对十臂预演0、同作用域/原参数/原1762对象及1763检查报告、无调试器。1786实测1194次入口只作有限reach见证，不估计收益；readahead两组按单次build见证1(async)/3(sync)入口如实报告，1794现已完整10臂0；4/5候选更快，中位配对差-1.708308873s（控制中位的-2.6096%），pair03 +7.472688362s，按原五对全快规则撤回。完整性0、verified1/trusted0/pubrestore1/1，nginx超时控制8/候选43及候选pair02 PG p99 14224.991ms均保留，报告next5-idmap-inline/cohort-1794；首次保留收益仍无，不补跑。
 
 USECASE11-26：sync RA1793已结束但不完整：8臂成功，最后一对两臂在BIOS后的QMP握手/pin_vcpus超时、未进负载；外层Success不等于10臂成功。记录next4-postdefect-timing-result/1793，未保留、无完整五对时间判定、不补跑。8臂完整性0、候选verified1/trusted0/发布恢复1/1错误0；nginx控制8/候选15次超时均保留。1792现已完整10臂：2/5候选更快、中位配对差+2.066878986s（控制中位的+3.141%），按原规则撤回；全部检查0/发布恢复1/1，nginx超时控制56/候选24保留。报告next4-postdefect-timing-result/1792；1794继续，首次保留收益仍无。
 

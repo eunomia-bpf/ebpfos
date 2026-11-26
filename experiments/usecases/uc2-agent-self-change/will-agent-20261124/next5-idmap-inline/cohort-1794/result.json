@@ -1,0 +1,1407 @@
+{
+  "job": 1794,
+  "trial": "1795688623630081654",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3",
+  "target": "map_id_range_up",
+  "producer": 1762,
+  "site_report": 1763,
+  "checker_verdict": {
+    "normal": "original and candidate verified; load_error0",
+    "site": "candidate OPEN32/0failures; original accepted; report-only"
+  },
+  "execution_witness": {
+    "job": 1786,
+    "entries": 1194,
+    "make_entries": 1,
+    "limits": "one observed build, not each timed arm or effect-size estimate"
+  },
+  "status": "complete:10 successful arms",
+  "pairs": [
+    {
+      "pair": 0,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 86.920778484,
+      "candidate_seconds": 63.244393897,
+      "delta_seconds": -23.676384586999994
+    },
+    {
+      "pair": 1,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 65.46356718,
+      "candidate_seconds": 63.755258307,
+      "delta_seconds": -1.708308873
+    },
+    {
+      "pair": 2,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 85.293995269,
+      "candidate_seconds": 75.343852081,
+      "delta_seconds": -9.950143188000013
+    },
+    {
+      "pair": 3,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 36.811857705,
+      "candidate_seconds": 44.284546067,
+      "delta_seconds": 7.4726883619999995
+    },
+    {
+      "pair": 4,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 29.630323924,
+      "candidate_seconds": 29.441600053,
+      "delta_seconds": -0.18872387100000054
+    }
+  ],
+  "successful_arm_evidence": [
+    {
+      "arm": "pair-00-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 2615.98,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 1080.0,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 983.02,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 95.679,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 945.08,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 187.519,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 46.947213,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 340.808,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1962.27,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-00-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "map_id_range_up",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "map_id_range_up",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "map_id_range_up",
+                  "program_id": 5,
+                  "target_btf_id": 90319,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 90319
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 236055 usec\nstack depth 0\nprocessed 2155 insns (limit 32000000) max_states_per_insn 11 total_states 88 peak_states 328 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "map_id_range_up": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/kernel/user_namespace.c",
+                        "line": 383,
+                        "linkage_name": "",
+                        "name": "map_id_range_up",
+                        "unit": "/ebpfos/source/kernel/user_namespace.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/kernel/user_namespace.c",
+                          "line": 349,
+                          "linkage_name": "",
+                          "name": "map_id_range_up_base",
+                          "unit": "/ebpfos/source/kernel/user_namespace.c"
+                        }
+                      ],
+                      "instructions_without_location": 13,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 3898.1,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 390.85,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1490.0,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 62.655,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1708.91,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 45.759,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 93.776991,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 170.618,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 981.815,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "map_id_range_up",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "map_id_range_up",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "map_id_range_up",
+                  "program_id": 5,
+                  "target_btf_id": 90319,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 90319
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 194125 usec\nstack depth 0\nprocessed 2155 insns (limit 32000000) max_states_per_insn 11 total_states 88 peak_states 328 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "map_id_range_up": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/kernel/user_namespace.c",
+                        "line": 383,
+                        "linkage_name": "",
+                        "name": "map_id_range_up",
+                        "unit": "/ebpfos/source/kernel/user_namespace.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/kernel/user_namespace.c",
+                          "line": 349,
+                          "linkage_name": "",
+                          "name": "map_id_range_up_base",
+                          "unit": "/ebpfos/source/kernel/user_namespace.c"
+                        }
+                      ],
+                      "instructions_without_location": 13,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 4319.09,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 534.28,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1491.43,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 61.055,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1711.59,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 44.959,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 92.817644,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 172.381,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1062.695,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-01-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 2771.33,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 8,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 1190.0,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 8,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1479.6,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 62.079,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1740.56,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 44.927,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 108.694863,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 147.201,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1213.728,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-02-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 3972.76,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 938.04,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1418.54,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 62.239,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1731.83,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 44.927,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 102.511278,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 156.08,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1086.832,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-02-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "map_id_range_up",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "map_id_range_up",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "map_id_range_up",
+                  "program_id": 5,
+                  "target_btf_id": 90319,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 90319
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 298512 usec\nstack depth 0\nprocessed 2155 insns (limit 32000000) max_states_per_insn 11 total_states 88 peak_states 328 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "map_id_range_up": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/kernel/user_namespace.c",
+                        "line": 383,
+                        "linkage_name": "",
+                        "name": "map_id_range_up",
+                        "unit": "/ebpfos/source/kernel/user_namespace.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/kernel/user_namespace.c",
+                          "line": 349,
+                          "linkage_name": "",
+                          "name": "map_id_range_up_base",
+                          "unit": "/ebpfos/source/kernel/user_namespace.c"
+                        }
+                      ],
+                      "instructions_without_location": 13,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 2528.18,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 43,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 288.23,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 43,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1424.62,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 63.167,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 2416.92,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 38.847,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 37.402584,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 427.778,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 14224.991,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-03-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "map_id_range_up",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "map_id_range_up",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "map_id_range_up",
+                  "program_id": 5,
+                  "target_btf_id": 90319,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 90319
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 48157 usec\nstack depth 0\nprocessed 2155 insns (limit 32000000) max_states_per_insn 11 total_states 88 peak_states 328 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "map_id_range_up": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/kernel/user_namespace.c",
+                        "line": 383,
+                        "linkage_name": "",
+                        "name": "map_id_range_up",
+                        "unit": "/ebpfos/source/kernel/user_namespace.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/kernel/user_namespace.c",
+                          "line": 349,
+                          "linkage_name": "",
+                          "name": "map_id_range_up_base",
+                          "unit": "/ebpfos/source/kernel/user_namespace.c"
+                        }
+                      ],
+                      "instructions_without_location": 13,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 5689.62,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 483.86,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 2736.28,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 42.879,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 3886.11,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 23.967,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 178.867615,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 89.452,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 539.904,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-03-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 6987.18,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 79.85,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 2778.98,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 43.327,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 2954.65,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 34.175,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 243.308473,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 65.76,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 302.8,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-04-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 15195.14,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 8.6,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 16487.77,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 16.943,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 34727.05,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 2.751,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 802.72847,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 19.932,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 79.085,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-04-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "map_id_range_up",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "map_id_range_up",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "map_id_range_up",
+                  "program_id": 5,
+                  "target_btf_id": 90319,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 90319
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 12717 usec\nstack depth 0\nprocessed 2155 insns (limit 32000000) max_states_per_insn 11 total_states 88 peak_states 328 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "map_id_range_up": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/kernel/user_namespace.c",
+                        "line": 383,
+                        "linkage_name": "",
+                        "name": "map_id_range_up",
+                        "unit": "/ebpfos/source/kernel/user_namespace.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/kernel/user_namespace.c",
+                          "line": 349,
+                          "linkage_name": "",
+                          "name": "map_id_range_up_base",
+                          "unit": "/ebpfos/source/kernel/user_namespace.c"
+                        }
+                      ],
+                      "instructions_without_location": 13,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 13795.84,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 9.11,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 16554.37,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 16.287,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 25079.63,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 8.271,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 781.50859,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 20.473,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 80.058,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    }
+  ],
+  "nginx_timeouts": {
+    "image": 8,
+    "upstream": 43
+  },
+  "median_control_seconds": 65.46356718,
+  "median_paired_delta_seconds": -1.708308873,
+  "median_paired_delta_percent_of_median_control": -2.6095566535547903,
+  "faster_pairs": 4,
+  "keep_rule": "All5 candidates faster AND median(candidate-control)<=-0.005*median(control), with all required task/integrity/publication checks successful",
+  "decision": "withdraw:4/5 faster, fails all-five-faster condition",
+  "task_time_verdict": "fails original keep rule despite negative median paired delta",
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "All host contention retained without exclusion/repeat. Diagnostic INFO queries present. Named after-withdraw byte snapshot precedes outer restoration, not post-restoration proof. One untimed witness does not count each timing arm. No debugger in timed arms. Candidate pair02 PostgreSQL p99 14224.991ms retained."
+}

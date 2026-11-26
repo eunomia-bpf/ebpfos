@@ -11639,3 +11639,5 @@ USECASE 2026-11-26 13:33UTC: W2源修正：移除tcp_recvmsg_locked从skb聚合m
 USECASE 2026-11-26 13:34UTC: W2 receive ownership源62fb045546已推送；既有producer单root net/ipv4/tcp.c证明1815/trial1795699998335622023已提交，AS12GiB/free22GiB、dry-run0。request在source-results/W2-1815；无guest或新W2包。IDmap1794仍按原十臂计划，无新计时提交。
 
 USECASE 2026-11-26 13:35UTC: W2单root证明1815已rc0，tcp_recvmsg_locked既有producer产物stage compiled/无缺root；接收函数无新增copy，但整份tcp.c仍有独立sendmsg marker hunk、载体headers仍变，未称整文件byte-identical。source-results/W2-1815保留编译/projection/请求/收据。仅source lowering，不是verifier/KVM或历史WARN修复证据。
+
+USECASE 2026-11-26 13:43UTC: IDmap-inline1794完整10臂rc0、5对结束；4/5候选更快，中位配对差-1.708308873s（控制中位65.463567180s的-2.6096%），pair03 +7.472688362s，按原5/5规则撤回、不补跑。task/ELF/三服务clientworker/5命名字节/finalpg_amcheck0，5候选verified1/trusted0/pubrestore1/1错误0；nginx超时控制8/候选43、候选pair02 PG p99 14224.991ms均保留。完整报告next5-idmap-inline/cohort-1794，所有host context保留；首次保留收益仍无。现无USECASE活动计时队列。

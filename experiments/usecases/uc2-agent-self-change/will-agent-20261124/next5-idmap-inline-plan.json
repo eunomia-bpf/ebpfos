@@ -56,7 +56,7 @@
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
-  "status": "full retry submitted; zero registered count will not stop or classify it",
+  "status": "complete10/10; withdraw:4/5 faster, fails original keep rule",
   "producer_command": [
     "python3",
     "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
@@ -247,14 +247,15 @@
       "sh",
       "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
     ],
-    "status": "running;9/10arms all0; no full5pair verdict",
+    "status": "complete10/10; withdraw:4/5 faster, fails original keep rule",
     "run": "20261126-will-next5-idmap-inline-r3",
     "host_address_space_limit_bytes": 12884901888,
     "guest_memory_mib": 2048,
     "vcpus": 4,
     "normal_site_job": 1763,
     "entry_witness_job": 1786,
-    "progress_evidence": "next5-idmap-inline/cohort-1794/windows-through-pair-04-image.csv"
+    "progress_evidence": "next5-idmap-inline/cohort-1794/windows-through-pair-04-image.csv",
+    "result": "next5-idmap-inline/cohort-1794/result.json"
   },
   "postbuild_retry": {
     "authorization": "Coordinator2026-11-26 10:22 and superseding10:24: rerun ID-map inline once now beside1792/1793; do not wait for readahead cohorts.",
