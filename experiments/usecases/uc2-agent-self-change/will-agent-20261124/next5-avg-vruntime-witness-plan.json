@@ -1,0 +1,71 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "stated_utc": "2026-11-26T07:03:36.963470+00:00",
+  "phase": "untimed real-workload execution witness after named runner defect",
+  "named_defect": {
+    "original_job": 1759,
+    "repair": "c6729a4fa5",
+    "mechanism": "early scoped candidate starts both outer and inner image-link sharing receipt files; early controls run hold twice; actual generated arms transitioned during job",
+    "authorization": "operator no second run except a named bug; this is a functional correction diagnostic,not a noise/contention timing repeat"
+  },
+  "normal_and_site": {
+    "job": 1756,
+    "original": "verified",
+    "candidate": "verified",
+    "site": "open20/no failures; no new contract; no recompile"
+  },
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-avg-vruntime-20261126/package",
+  "expected_scope": {
+    "control": "/sys/fs/cgroup/case4-build/case4-build",
+    "candidate": "/sys/fs/cgroup/case4-build/case4-build",
+    "rule_parent": "/sys/fs/cgroup/case4-build",
+    "services": "nginx/Redis/PostgreSQL sibling scopes",
+    "before_measurement": "actual generated scripts of both arms"
+  },
+  "command": [
+    "/usr/bin/python3",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--switch-application",
+    "build",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build/case4-build",
+    "--build-workload",
+    "libbpf",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "switch-run",
+    "--run",
+    "20261126-verify-avg-vruntime-single-publication-witness",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next5-avg-vruntime-20261126/package",
+    "--jit-witness",
+    "--witness-function",
+    "avg_vruntime"
+  ],
+  "one_guest": true,
+  "new_timing_cohorts": 0,
+  "producer": false,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "setup": "same frozen Native c642,2GiB/4vCPU,libbpf build with nginx/Redis/PostgreSQL and unchanged data disk/windows",
+  "observer": "existing JitObservation/--jit-witness uses actual loader JIT address and stopped CPU registers plus task PID/TGID/comm; pauses invalidate all timings",
+  "before_guest": "dry-run plus actual generated candidate script has outer1/inner0,hold1,and exact build path; preserve script/receipt",
+  "outcomes": [
+    "Hardware stop at the actual loaded candidate entry with build task attribution is positive finite execution evidence,not branch coverage or safety proof",
+    "Zero/inconclusive hits remain missing execution evidence,not proof of absence; publish the diagnostic and do not blindly time again",
+    "No new timing cohort is submitted by this plan; a later corrected cohort requires its own concrete named-bug plan and unchanged original keep rule"
+  ]
+}

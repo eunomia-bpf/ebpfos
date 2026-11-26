@@ -98,3 +98,14 @@ and execution evidence is missing independently. First kept gain remains
 unobserved. No timing rerun for noise is made. Raw serials,full guest archives,
 inputs,receipts,counters and scripts stay in cohort-1759. Image CC/LD/AR=0/0/0;
 this analysis compiles and runs no guest. No complete safety proof is claimed.
+
+The named double-publication/double-hold defect is repaired by existing
+c6729a4fa5. Before considering any corrected measurement,a single untimed
+full libbpf build with the same services is planned through the existing
+--jit-witness observer. It uses the unchanged normally verified candidate,
+not a microbenchmark or new producer. Actual loaded JIT entry/task context
+is needed because registered-program run_cnt may omit direct kernel calls.
+All debugger-paused rates/times are diagnostic only. No timing cohort is
+submitted by this functional plan;missing/negative reach remains explicit.
+The original keep rule is unchanged. See next5-avg-vruntime-witness-plan.json,
+stated before the diagnostic guest and its script preparation.
