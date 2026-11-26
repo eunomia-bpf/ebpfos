@@ -1,0 +1,212 @@
+[
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 625,
+    "text": "static inline bool d_add_waiter(struct dentry *dentry, struct completion_list *p)",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 649,
+    "text": "static void unlink_secondary_root(struct dentry *dentry)",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 667,
+    "text": "unlink_secondary_root(dentry); // secondary root goes away",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1042,
+    "text": "* area in which __move_to_shrink_list(@dentry, @list) is called.",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1048,
+    "text": "bool __move_to_shrink_list(struct dentry *dentry, struct list_head *list)",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1066,
+    "text": "__move_to_shrink_list(dentry, list);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1240,
+    "text": "__move_to_shrink_list(dentry, &dispose);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1503,
+    "text": "need_wait = d_add_waiter(d, &wait);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1548,
+    "text": "need_wait = d_add_waiter(child, &wait);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1549,
+    "text": "} else if (!__move_to_shrink_list(child, &dispose))",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1574,
+    "text": "need_wait = d_add_waiter(d, &wait);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1623,
+    "text": "unlink_secondary_root(dentry);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 1655,
+    "text": "bool need_wait = d_add_waiter(dentry, &wait);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/dcache.c",
+    "line": 3587,
+    "text": "unlink_secondary_root(new);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "include/linux/dcache.h",
+    "line": 98,
+    "text": "struct hlist_nulls_node d_hash;\t/* lookup hash list */",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0114-dcache.h"
+  },
+  {
+    "snapshot": "head",
+    "path": "include/linux/dcache.h",
+    "line": 299,
+    "text": "extern bool __move_to_shrink_list(struct dentry *, struct list_head *);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0114-dcache.h"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/namei.c",
+    "line": 2002,
+    "text": "dentry = d_alloc_parallel(dir, name);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c"
+  },
+  {
+    "snapshot": "head",
+    "path": "fs/namei.c",
+    "line": 4532,
+    "text": "dentry = d_alloc_parallel(dir, &nd->last);",
+    "retained_path": "/workspaces/store/trees/edit-loop-native/raw/w1-parallel-directory-head-20261124/stage-110/inputs/0066-namei.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 627,
+    "text": "static inline void d_add_waiter(struct dentry *dentry, struct completion_list *p)",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 1428,
+    "text": "need_wait = d_add_waiter(d, &wait);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 1473,
+    "text": "need_wait = d_add_waiter(child, &wait);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 1474,
+    "text": "} else if (!__move_to_shrink_list(child, &dispose))",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 1499,
+    "text": "need_wait = d_add_waiter(d, &wait);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 1548,
+    "text": "unlink_secondary_root(dentry);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 1567,
+    "text": "dentry = dget(hlist_bl_entry(hlist_bl_first(&sb->s_roots), struct dentry, d_hash));",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 2130,
+    "text": "hlist_bl_add_head(&new->d_hash, &sb->s_roots);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/dcache.c",
+    "line": 3493,
+    "text": "unlink_secondary_root(new);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0032-dcache.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "include/linux/dcache.h",
+    "line": 98,
+    "text": "struct hlist_nulls_node d_hash;\t/* lookup hash list */",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0114-dcache.h"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/namei.c",
+    "line": 1998,
+    "text": "dentry = d_alloc_parallel(dir, name, &wq);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0066-namei.c"
+  },
+  {
+    "snapshot": "resolved",
+    "path": "fs/namei.c",
+    "line": 4514,
+    "text": "dentry = d_alloc_parallel(dir, &nd->last, &wq);",
+    "retained_path": "/var/tmp/uc-w1-resolved/stage-110/inputs/0066-namei.c"
+  }
+]

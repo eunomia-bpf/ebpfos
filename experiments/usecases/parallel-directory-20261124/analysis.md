@@ -435,24 +435,29 @@ the branch's own source calling things it expects its own headers to provide:
 2130: passing 'struct hlist_nulls_node *' to parameter of type 'struct hlist_bl_node *'
 ```
 
-`__move_to_shrink_list` and `unlink_secondary_root` do not exist anywhere in
-this kernel repository's history (`git log --all -S` finds no commit for
-either), so the `dcache.c` that the input set carries (`d92c3d7e9857`, a commit
-that is not in this repository) was written against a `dcache.h` that declared
-them, and that header is not in the input set. The `hlist_bl_node` /
-`hlist_nulls_node` mismatch is the same thing one level down: the overlay's
-`dcache.h` (line 126) declares `struct hlist_node d_sib`, while the .c passes
-it where `hlist_bl_node` is expected.
+Both helper definitions are present in the retained pinned upstream and
+series-base inputs:head fs/dcache.c649 defines static unlink_secondary_root,
+1048 defines bool __move_to_shrink_list,and dcache.h299 declares the latter.
+They are absent from the partially merged resolved input,which retains their
+calls. Searching only the image repository history cannot establish their
+absence from this external branch. The d_add_waiter body is also mixed:head
+returns bool,while the resolved input keeps void with boolean callers.
 
-`fs/namei.c`'s 19 errors are call-arity disagreements of the same kind
-(`expected 3, have 2` ten times, `expected 2, have 3` twice, `expected 5, have
-4` twice), plus two `delegated_inode` pointer-depth mismatches and two
-undeclared labels - a branch .c against a header that is one series step away.
+The hlist diagnostic concerns dentry.d_hash and the root-list operations at
+resolved dcache.c1567/2130:the header supplies hlist_nulls_node d_hash while
+those bodies use hlist_bl operations. The earlier attribution to the
+hlist_node d_sib declaration was inaccurate. Head's secondary-root helper
+operates on d_sib. Restoring matching fields/operations is a shared-protocol
+port,not just a declaration repair.
 
-So the honest statement is: **24 of the 26 units the producer reached pass
-the C frontend with 0 errors**, and the two that do not are units whose own
-branch headers are not in the input set - closing them needs that header, not
-another overlay patch.
+Namei's call arities and missing out/retry labels similarly show mixed
+participant function bodies. Resolving conflict hunks to the series side
+leaves nonconflicting image/base text intact;it does not reconstruct complete
+series-head functions or their dependency closure. The retained counts remain
+24/26 frontend units passing and1021 compiled/254 producer_error/18
+source_missing among1293 selected roots. Closing the last two units needs
+coherent helper,caller,control-flow and shared-list inputs. No successful
+frontend result alone establishes runtime layout/invariant compatibility.
 
 The full frontend census (`producer-final2`, one run of `release_units` over
 the resolved projection, 8 jobs):
@@ -510,9 +515,30 @@ name: `tcp` matches 5, all `/proc` table helpers
 `proc_tcp_available_ulp`) - not the input, recovery or ACK path; `rwsem`
 matches 0.
 
-The image's component set is the loop, the map-create set and the case-study
-entries; `tcp_input.c`, `tcp_recovery.c` and `locking/rwsem.c` are not in it.
-A P2 or P3 policy is therefore a new component version that has to be produced
-(producer), checked (item 19) and put into an image before it can be published
-- a rebuild of the component set, which this frozen image does not have. They
-are recorded as un-started for that reason, not as tried and failed.
+The retained loop package does not include these targets. That alone does
+not establish their absence from the frozen Native kernel or its binding
+surface,and cannot establish that an image rebuild is required. A new
+component version follows the existing producer,standalone item19 report
+and loader route. Target/BTF binding,producer results,normal verdicts and
+shared-layout/contracts must be read for the actual chosen functions.
+P2/P3 remain unstarted in this report,not tried and failed;their runtime
+feasibility is unresolved rather than ruled out by the loop inventory.
+## Retained input closure correction (2026-11-26,RQ2)
+
+input-closure-20261126 retains the actual producer-final2 release-selection,
+26 frontend logs,effective overlays,actual projection,and flat changed-input
+archive. The authoritative projection is projection-resolved.json;the older
+raw stage's frontend logs describe the earlier conflicted run and are not
+substituted for final2. The counts1021/254/18 agree with that retained selection.
+Five gap classes and exact source lines are in dependency-gaps.csv and
+source-lines.json. Upstream helper text is already available locally,so its
+absence in the resolved inputs is a port closure gap rather than a need to
+obtain an unknown header. All earlier raw records remain.
+
+Next use the existing update_stream adapt_source_projection/input-port route
+to restore matching participant implementations and declarations from the
+pinned source while retaining the frozen image ABI. Focused frontend work
+covers the two remaining units;other units and shared layout/provider/
+invariant/migration obligations still need their own evidence. No new
+compiler run,producer,guest,pipeline check,refusal,or kernel/image change is
+made by this diagnosis. Image CC/LD/AR=0/0/0.

@@ -1,0 +1,25 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "source_projection": "/var/tmp/uc-w1-resolved/stage-110/projection-resolved.json",
+  "producer_records": "/var/tmp/uc-w1-resolved/stage-110/producer-final2/release-selection.json",
+  "source_functions": 1293,
+  "retained_stage_counts": {
+    "compiled": 1021,
+    "producer_error": 254,
+    "source_missing": 18
+  },
+  "frontend_logs_retained": 26,
+  "input_archive_members": 134,
+  "gap_classes": 5,
+  "new_compilations": 0,
+  "new_guests": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "result": "retained input semantic closure is incomplete;upstream helper definitions already exist;preserve counts and correct cause",
+  "limits": "source inspection/retained frontend diagnostics only;no new frontend,complete component,verifier,publication or migration result"
+}
