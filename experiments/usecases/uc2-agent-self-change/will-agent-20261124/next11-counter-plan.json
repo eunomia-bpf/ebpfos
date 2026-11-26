@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "explicit counterbinding1883 complete0;repairednormal/site andnewhostentryproof pending",
+  "status": "1883 explicit target-binding0;named-defect originalreport retry1884 andnewhostinputs1885 submitted,no candidate C or witness guest",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -264,5 +264,25 @@
     "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126-r2",
     "--image",
     "native"
-  ]
+  ],
+  "repaired_original_site": {
+    "job": 1884,
+    "trial": "1795715538516672197",
+    "request": "/workspaces/store/queue/job-1884/trials/1795715538516672197/request.json",
+    "status": "submitted;no completed result yet",
+    "named_process_defect": "shared-original-witness-package-target-clobber",
+    "dry_run": "complete0;explicit counter target package;site replay selects1 entry",
+    "available_gib_before_submit": 17,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126-r2"
+  },
+  "repaired_entry_preparation": {
+    "job": 1885,
+    "trial": "1795715539099454500",
+    "request": "/workspaces/store/queue/job-1885/trials/1795715539099454500/request.json",
+    "status": "submitted;no completed result yet",
+    "named_process_defect": "shared-original-witness-package-target-clobber",
+    "dry_run": "complete0;explicit counter target package;site replay selects1 entry",
+    "available_gib_before_submit": 17,
+    "queue_note": "same host-only1885 ID explicitly started after actual source review/prior27.7MiB reference;no guest guard bypass/group/other job change"
+  }
 }
