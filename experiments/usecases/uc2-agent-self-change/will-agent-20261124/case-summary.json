@@ -264,8 +264,48 @@
       "producer": 1863,
       "site_job": 1864,
       "source_reach": "1786 prior-version make12114 entry in unchanged libbpf workload, not new-version execution",
-      "status": "new BPF648B differs from prior1762=632B;ordinary/site pending;not published or timed",
-      "plan": "next10-idmap-count1-plan.json"
+      "status": "verified0/siteOPEN32;new-version entry pending",
+      "plan": "next10-idmap-count1-plan.json",
+      "sites": {
+        "job": 1864,
+        "trial": "1795711369952831415",
+        "returncode": 0,
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-sites-20261126",
+        "versions": [
+          {
+            "id": "map_id_range_up-original",
+            "normal_status": "verified",
+            "load_error": 0,
+            "control_status": "verified",
+            "control_load_error": "0",
+            "log_truncated": false,
+            "site_status": "accepted",
+            "site_failures": 0,
+            "site_pending": 0,
+            "published": false
+          },
+          {
+            "id": "map_id_range_up-single-id",
+            "normal_status": "verified",
+            "load_error": 0,
+            "control_status": "verified",
+            "control_load_error": "0",
+            "log_truncated": false,
+            "site_status": "open",
+            "site_failures": 0,
+            "site_pending": 32,
+            "published": false
+          }
+        ],
+        "decision": "ordinary candidate verified; standalone report OPEN32/0failures retained, next one own candidate build-entry diagnostic",
+        "candidate_published": false,
+        "task_time_delta_seconds": null,
+        "service_p99_ms": null,
+        "candidate_data_integrity": null,
+        "first_kept_gain_seconds": null,
+        "repeat": false,
+        "limits": "Normal admission is not full original-site proof;32 unresolved source/guard/coverage premises retained.1786 was previous-version target entry, not this version or optimized branch. No candidate task-time/service/integrity result."
+      }
     }
   }
 }
