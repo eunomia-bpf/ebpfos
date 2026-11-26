@@ -1,0 +1,10 @@
+{
+  "name": "job-request-missing-cwd",
+  "job": 1912,
+  "trial": "1795724197970605218",
+  "returncode": 1,
+  "compiler_started": false,
+  "worker_log_exists": false,
+  "cause": "tools.jobs.run reads spec['cwd'] before opening worker.log; the submission omitted cwd",
+  "repair": "new request supplies cwd=/workspaces/repository; keep command and all limits unchanged"
+}

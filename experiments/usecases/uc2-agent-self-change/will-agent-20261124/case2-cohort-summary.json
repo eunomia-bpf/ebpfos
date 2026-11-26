@@ -1177,6 +1177,8 @@
   },
   "compiled_proposals_pending_admission": 0,
   "new_proposal_evidence": "next12-counter-two-sided/candidate-producer-1900/result.json",
-  "admitted_proposals_pending_candidate_entry": 1,
-  "new_proposal_admission": "next12-counter-two-sided/sites-1902/result.json"
+  "admitted_proposals_pending_candidate_entry": 0,
+  "new_proposal_admission": "next12-counter-two-sided/sites-1902/result.json",
+  "admitted_entered_proposals_pending_full_diagnostic": 1,
+  "new_proposal_entry": "next12-counter-two-sided/candidate-witness-1908/entry-result.json"
 }

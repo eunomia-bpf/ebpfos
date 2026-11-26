@@ -130,9 +130,27 @@
       "project_only": false
     }
   },
-  "status": "source committed before one focused producer job",
+  "status": "source committed; job1912 failed before command execution because submission omitted required cwd; one corrected submission planned",
   "image_build": false,
   "guest": false,
   "publication": false,
-  "limits": "No socket setter or framing implementation;no normal/site/network runtime,old TCP WARN repair or complete W2 policy claim. Dynamic fields,storage/lifetime/holders and per-byte request ownership remain unresolved."
+  "limits": "No socket setter or framing implementation;no normal/site/network runtime,old TCP WARN repair or complete W2 policy claim. Dynamic fields,storage/lifetime/holders and per-byte request ownership remain unresolved.",
+  "source_commit": "0b2b67b905",
+  "job": {
+    "job": 1912,
+    "trial": "1795724197970605218",
+    "request": "/workspaces/store/queue/job-1912/trials/1795724197970605218/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "memory_reference_gib": 12,
+  "submission_defect": {
+    "name": "job-request-missing-cwd",
+    "job": 1912,
+    "trial": "1795724197970605218",
+    "returncode": 1,
+    "compiler_started": false,
+    "worker_log_exists": false,
+    "cause": "tools.jobs.run reads spec['cwd'] before opening worker.log; the submission omitted cwd",
+    "repair": "new request supplies cwd=/workspaces/repository; keep command and all limits unchanged"
+  }
 }
