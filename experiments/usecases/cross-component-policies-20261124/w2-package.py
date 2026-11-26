@@ -33,7 +33,8 @@ RUNS = {
     # The ordering half: the comparator and the request/bio lease carriers.
     'raw/cross-policy-W2-1626p': ['block/blk-mq-sched.c', 'block/blk-merge.c',
                                    'block/blk-flush.c', 'block/blk-mq.c',
-                                   'block/bio.c', 'block/blk-core.c'],
+                                   'block/bio.c', 'block/blk-core.c',
+                                   'kernel/fork.c'],
     # The explicit setter: without it nothing writes a lease, so the carriers
     # would carry zeros and the arm would measure a no-op.
     'raw/W2-lease-clear-20261126': ['kernel/sys.c'],

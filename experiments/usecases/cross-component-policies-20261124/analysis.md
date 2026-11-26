@@ -2376,3 +2376,20 @@ migration remains configuration-excluded. Header equality and preparation
 are not complete binding/holder/layout/population,node authority or owner
 proofs. No placement observation is possible from distinct NUMA nodes in
 the unchanged frozen configuration. Actual preparation outcome is pending.
+
+## W2 package source selection: task creation (2026-11-26)
+
+The current patch already clears both task lease fields in dup_task_struct
+after arch_dup_task_struct succeeds. The selected-entry transaction omitted
+its entire kernel/fork.c unit,so the source clear path was absent from the
+50-entry1926 preparation. Include this existing unit;its two retained emitted
+roots are dup_task_struct and copy_process. The retained fork C and four
+shared headers are byte-identical to the current source family.
+
+The focused host dry-run selects these two roots;whole selection dry0 now
+names52 entries/13 units. It does not change the completed1926 package or
+assert52 actually bound entries. Existing producer/binder preparation of
+only fork.c is planned in w2-task-init-package-plan.json. This adds no C
+checks,stores,layout mechanism,guest or publication. Actual bindings remain
+pending. Source selection does not establish complete emitted inline/caller
+holders,initialization of existing tasks,ownership or lifetime.

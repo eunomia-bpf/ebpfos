@@ -556,3 +556,5 @@ USECASE11-26 W2当前整组构包1926/trial1795730187049739595完成0：12TU/50 
 USECASE11-26 W3当前源码包准备：复用现有w2-package的policy选择，W2默认/marker保持；W3选1916 memcontrol/1917 page/1923 slab/1919 vmalloc，dry0列4TU/27实际入口，两公共头在四来源逐字同。计划w3-current-package-plan.json；提交后仅已有producer/binder host构包，无loader/发布/guest。静态root缺口/reclaim未改/migration配置排除照录，非布局人口holder/节点归属/准入或NUMA放置证明。
 
 USECASE11-26 W3当前host构包1927/trial1795730665316857731在5cff4f1f17提交后启动（23GiB available/AS12GiB，quiet不存在）。四来源27入口dry0，复用既有producer/binder；尚无构包结果，不加载/发布/guest或normal-site/NUMA实测。请求及资源起点source-results/W3-1927已留，W2构包1926完成0的限制不变。
+
+USECASE11-26 W2构包发现task构造单元遗漏：既有dup_task_struct两清零store未入1926的50入口包，现补选已有fork.c两个emitted roots（含copy_process）。fork C/四公共头与当前来源逐字同；聚焦dry0列2，未来整组dry0列52/13，不修改旧1926或称52已绑定。w2-task-init-package-plan.json提交后只做fork host producer/binder；不新增C/check/guest，已有任务人口/完整inline-holder/布局及normal-site仍open。

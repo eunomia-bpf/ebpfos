@@ -1,0 +1,226 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T22:05:31.835703+00:00",
+  "named_source_defect": "w2-package-omits-task-constructor:existing clearing stores in dup_task_struct were absent from the selected-entry transaction",
+  "change": "Select the existing kernel/fork.c source and compile/bind only its two emitted roots with the existing producer;no new C stores,checks or layout mechanism.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/w2-package.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-task-init-package-20261126",
+    "--unit",
+    "kernel/fork.c"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2",
+      "tree": "/workspaces/store/trees/edit-loop-native",
+      "units": [
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "kernel/fork.c",
+          "functions": [
+            "copy_process",
+            "dup_task_struct"
+          ]
+        }
+      ],
+      "entries": 2,
+      "compile": true,
+      "image_build": false,
+      "original_field_facts": true,
+      "source_identity": "canonical kernel path with the retained projection overlay"
+    }
+  },
+  "whole_selection_dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2",
+      "tree": "/workspaces/store/trees/edit-loop-native",
+      "units": [
+        {
+          "run": "raw/W2-socket-state-source-20261126",
+          "unit": "net/ipv4/tcp_input.c",
+          "functions": [
+            "tcp_data_queue",
+            "tcp_try_coalesce"
+          ]
+        },
+        {
+          "run": "raw/W2-send-copy-source-20261126",
+          "unit": "net/core/skbuff.c",
+          "functions": [
+            "napi_skb_cache_get_bulk",
+            "slab_build_skb",
+            "__build_skb",
+            "build_skb_around",
+            "__alloc_skb",
+            "__copy_skb_header",
+            "skb_morph",
+            "skb_clone",
+            "skb_copy",
+            "skb_split",
+            "skb_shift",
+            "skb_segment_list",
+            "skb_segment"
+          ]
+        },
+        {
+          "run": "raw/W2-send-copy-source-20261126",
+          "unit": "net/ipv4/tcp.c",
+          "functions": [
+            "tcp_sendmsg_locked"
+          ]
+        },
+        {
+          "run": "raw/W2-writeback-initiator-source-20261126",
+          "unit": "fs/fs-writeback.c",
+          "functions": [
+            "wb_workfn",
+            "writeback_inodes_wb",
+            "__writeback_inodes_sb_nr",
+            "sync_inodes_sb",
+            "bdi_split_work_to_wbs",
+            "wb_writeback",
+            "finish_writeback_work"
+          ]
+        },
+        {
+          "run": "raw/W2-cpu-current-headers-20261126",
+          "unit": "kernel/sched/fair.c",
+          "functions": [
+            "pick_next_task_fair",
+            "pick_task_fair",
+            "fair_server_pick_task",
+            "wakeup_preempt_fair",
+            "pick_next_entity"
+          ]
+        },
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "block/blk-mq-sched.c",
+          "functions": [
+            "blk_mq_sched_dispatch_requests",
+            "sched_rq_cmp"
+          ]
+        },
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "block/blk-merge.c",
+          "functions": [
+            "attempt_merge",
+            "bio_attempt_back_merge",
+            "bio_attempt_front_merge"
+          ]
+        },
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "block/blk-flush.c",
+          "functions": [
+            "flush_end_io",
+            "blk_insert_flush",
+            "blk_flush_complete_seq"
+          ]
+        },
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "block/blk-mq.c",
+          "functions": [
+            "blk_rq_init",
+            "blk_mq_rq_ctx_init",
+            "blk_mq_free_request",
+            "__blk_mq_free_request",
+            "blk_update_request",
+            "blk_mq_submit_bio",
+            "blk_steal_bios"
+          ]
+        },
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "block/bio.c",
+          "functions": [
+            "bio_uninit",
+            "bio_init",
+            "bio_reset",
+            "bio_reuse",
+            "__bio_clone"
+          ]
+        },
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "block/blk-core.c",
+          "functions": [
+            "submit_bio"
+          ]
+        },
+        {
+          "run": "raw/cross-policy-W2-1626p",
+          "unit": "kernel/fork.c",
+          "functions": [
+            "copy_process",
+            "dup_task_struct"
+          ]
+        },
+        {
+          "run": "raw/W2-lease-clear-20261126",
+          "unit": "kernel/sys.c",
+          "functions": [
+            "__x64_sys_prctl"
+          ]
+        }
+      ],
+      "entries": 52,
+      "compile": true,
+      "image_build": false,
+      "original_field_facts": true,
+      "source_identity": "canonical kernel path with the retained projection overlay"
+    }
+  },
+  "source_observations": [
+    {
+      "file": "kernel/fork.c",
+      "retained": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2-1626p/projection/new/kernel/fork.c",
+      "current": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/projection/new/kernel/fork.c",
+      "byte_identical": true
+    },
+    {
+      "file": "include/linux/sched.h",
+      "retained": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2-1626p/projection/new/include/linux/sched.h",
+      "current": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/projection/new/include/linux/sched.h",
+      "byte_identical": true
+    },
+    {
+      "file": "include/linux/skbuff.h",
+      "retained": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2-1626p/projection/new/include/linux/skbuff.h",
+      "current": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/projection/new/include/linux/skbuff.h",
+      "byte_identical": true
+    },
+    {
+      "file": "include/linux/blk_types.h",
+      "retained": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2-1626p/projection/new/include/linux/blk_types.h",
+      "current": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/projection/new/include/linux/blk_types.h",
+      "byte_identical": true
+    },
+    {
+      "file": "include/linux/blk-mq.h",
+      "retained": "/workspaces/store/trees/edit-loop-native/raw/cross-policy-W2-1626p/projection/new/include/linux/blk-mq.h",
+      "current": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/projection/new/include/linux/blk-mq.h",
+      "byte_identical": true
+    }
+  ],
+  "status": "planned host preparation;not submitted",
+  "guest": false,
+  "image_build": false,
+  "publication": false,
+  "normal_admission": false,
+  "site_report": false,
+  "limits": "Focused constructor source package only. Prior1926 remains50 entries and unchanged;new whole selection52/13 does not imply52 bound entries. No full caller/inline/holder closure or initialization of existing tasks. No loading,normal/site verdict,deadline result or frozen settings change."
+}
