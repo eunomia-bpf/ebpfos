@@ -1,0 +1,11 @@
+image,cycle,variant,returncode,raw,build_seconds,build_rc,elf_rc,pg_amcheck_rc,before-publication_byte_rc,published_byte_rc,before-withdraw_byte_rc,after-withdraw_byte_rc,host_load1_max,host_vcpu_runqueue_wait_ms
+native,0,image,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-00-image,1.0,0,0,0,0,0,0,0,,
+native,0,upstream,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-00-upstream,1.0,0,0,0,0,0,0,0,,
+native,1,upstream,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-01-upstream,1.0,0,0,0,0,0,0,0,,
+native,1,image,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-01-image,1.0,0,0,0,0,0,0,0,,
+native,2,image,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-02-image,1.0,0,0,0,0,0,0,0,,
+native,2,upstream,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-02-upstream,1.0,0,0,0,0,0,0,0,,
+native,3,upstream,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-03-upstream,1.0,0,0,0,0,0,0,0,,
+native,3,image,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-03-image,1.0,0,0,0,0,0,0,0,,
+native,4,image,0,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-04-image,1.0,0,0,0,0,0,0,0,,
+native,4,upstream,1,/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/raw/usecase-applications/fixture-pair-04-upstream/pair-04-upstream,,,,,,,,,,

@@ -1,0 +1,26 @@
+{
+  "diagnostic": "host mock only; no guest, publication or performance claim",
+  "results": [
+    {
+      "case": "all-success",
+      "status": 0,
+      "attempted": 10,
+      "windows": 10,
+      "pairs": 5
+    },
+    {
+      "case": "pair-04-upstream",
+      "status": 1,
+      "attempted": 10,
+      "windows": 10,
+      "pairs": 5
+    },
+    {
+      "case": "pair-00-image",
+      "status": 1,
+      "attempted": 10,
+      "windows": 10,
+      "pairs": 5
+    }
+  ]
+}

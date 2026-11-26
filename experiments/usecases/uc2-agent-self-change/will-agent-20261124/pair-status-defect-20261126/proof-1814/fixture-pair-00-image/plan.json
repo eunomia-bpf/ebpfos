@@ -1,0 +1,172 @@
+[
+  {
+    "cycle": 0,
+    "variant": "image",
+    "run": "fixture-pair-00-image/pair-00-image",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-00-image"
+    ]
+  },
+  {
+    "cycle": 0,
+    "variant": "upstream",
+    "run": "fixture-pair-00-image/pair-00-upstream",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-00-upstream",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/unused-package"
+    ]
+  },
+  {
+    "cycle": 1,
+    "variant": "upstream",
+    "run": "fixture-pair-00-image/pair-01-upstream",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-01-upstream",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/unused-package"
+    ]
+  },
+  {
+    "cycle": 1,
+    "variant": "image",
+    "run": "fixture-pair-00-image/pair-01-image",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-01-image"
+    ]
+  },
+  {
+    "cycle": 2,
+    "variant": "image",
+    "run": "fixture-pair-00-image/pair-02-image",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-02-image"
+    ]
+  },
+  {
+    "cycle": 2,
+    "variant": "upstream",
+    "run": "fixture-pair-00-image/pair-02-upstream",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-02-upstream",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/unused-package"
+    ]
+  },
+  {
+    "cycle": 3,
+    "variant": "upstream",
+    "run": "fixture-pair-00-image/pair-03-upstream",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-03-upstream",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/unused-package"
+    ]
+  },
+  {
+    "cycle": 3,
+    "variant": "image",
+    "run": "fixture-pair-00-image/pair-03-image",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-03-image"
+    ]
+  },
+  {
+    "cycle": 4,
+    "variant": "image",
+    "run": "fixture-pair-00-image/pair-04-image",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-04-image"
+    ]
+  },
+  {
+    "cycle": 4,
+    "variant": "upstream",
+    "run": "fixture-pair-00-image/pair-04-upstream",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+      "--image",
+      "native",
+      "switch-run",
+      "--run",
+      "fixture-pair-00-image/pair-04-upstream",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2/unused-package"
+    ]
+  }
+]

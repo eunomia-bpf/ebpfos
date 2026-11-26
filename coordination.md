@@ -11630,4 +11630,6 @@ USECASE 2026-11-26 13:29UTC: async1792完整10/10臂0，5对中2对候选更快�
 
 USECASE 2026-11-26 13:31UTC: IDmap1794已9/10臂0（四对及末对控制），新增pair03控制/pair04控制task/ELF/三clientworker/5命名字节/finalpg_amcheck0，原始指标/serial/rcs保留cohort-1794。最后候选尚未完成，不作五对或keep判定；不补跑。
 
-USECASE 2026-11-26 13:35UTC: 修复命名缺陷cohort-summary-success-after-child-failure（1793外层Success但末两臂rc1）：switch_pairs仍完成全部原定臂并写完两表，然后传播已有子进程失败为整体rc1；不改负载/参数，不重跑1793。提交后排队host mock诊断覆盖全成功/末候选失败/首控制失败；该诊断不声称KVM执行。1794已运行进程不受本次源文件修改影响。
+USECASE 2026-11-26 13:30UTC: 修复命名缺陷cohort-summary-success-after-child-failure（1793外层Success但末两臂rc1）：switch_pairs仍完成全部原定臂并写完两表，然后传播已有子进程失败为整体rc1；不改负载/参数，不重跑1793。提交后排队host mock诊断覆盖全成功/末候选失败/首控制失败；该诊断不声称KVM执行。1794已运行进程不受本次源文件修改影响。
+
+USECASE 2026-11-26 13:31UTC: cohort-summary-success-after-child-failure修复4bb8da3558，队列host诊断1814 rc0：全成功返回0、末候选失败/首控制失败均返回1，三例各完整10臂/10行/5对。1813夹具未压缩失败原样保留，c1cff5be0c仅修夹具。报告pair-status-defect-20261126；无KVM或新测量声明，无补跑1793。

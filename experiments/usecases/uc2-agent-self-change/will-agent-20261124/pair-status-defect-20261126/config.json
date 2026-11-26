@@ -2,7 +2,12 @@
   "named_defect": "cohort-summary-success-after-child-failure",
   "trigger": "1793 queue Success despite pair04-image and pair04-upstream returncode1",
   "change": "After writing all windows and pairs, propagate any child returncode failure as cohort rc1; attempt order and all benchmark settings unchanged",
-  "proof": "host diagnostic with all10 success, final candidate failed and first control failed; each must retain10windows/5pairs",
+  "proof": {
+    "job": 1814,
+    "returncode": 0,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
+    "source": "c1cff5be0c"
+  },
   "guest": false,
   "build": false,
   "rerun_existing_cohort": false,

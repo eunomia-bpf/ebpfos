@@ -1,0 +1,6 @@
+image,cycle,image_returncode,upstream_returncode,build_seconds_upstream_over_image,nginx.requests_upstream_over_image,nginx.p99_upstream_over_image,redis.set_upstream_over_image,redis.set.p99_upstream_over_image,redis.get_upstream_over_image,redis.get.p99_upstream_over_image,postgres.transactions_upstream_over_image,postgres.p99_upstream_over_image
+native,0,1,0,,,,,,,,,
+native,1,0,0,1.0,,,,,,,,
+native,2,0,0,1.0,,,,,,,,
+native,3,0,0,1.0,,,,,,,,
+native,4,0,0,1.0,,,,,,,,
