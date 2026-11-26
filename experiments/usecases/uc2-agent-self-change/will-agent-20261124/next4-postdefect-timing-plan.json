@@ -1,0 +1,103 @@
+{
+  "question": "Task time for the two actual entered readahead versions with single publication and matched build scopes",
+  "authorization": "Coordinator07:22: one corrected A/B timing cohort each after positive build entry;07:54 names common post-build wait defect and authorizes repaired entry witnesses",
+  "defects": [
+    "duplicate startup publication52ca6e43eb fixedc6729a4fa5",
+    "post-build-client-wait-silent-progress fixed4eaa343534"
+  ],
+  "pairs": 5,
+  "alternation": "image/upstream then upstream/image",
+  "keep_rule": "All5 candidates faster AND median(candidate-control)<=-0.005*median(control), with all task/ELF/service/worker/bytes/finalpg_amcheck and verified publication/restoration successful; otherwise withdraw or record incomplete without a timing verdict.",
+  "build_path_both_variants": "/sys/fs/cgroup/case4-build/case4-build",
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+  "guest_memory_mib": 2048,
+  "vcpus": 4,
+  "workload": "unchanged libbpfmake-j4 plus same nginx/Redis/PostgreSQL commands/counts/times",
+  "diagnostics": "existing build diagnostic progress counts actual completedSET/GET only; timeout600 unchanged; no debugger in timing arms",
+  "host_contention": "Record; never discard or repeat for host load.",
+  "scope": "Prepare now while repaired witnesses finish services. No timing job submitted in this step; retain all old cohorts and reports.",
+  "plans": [
+    {
+      "label": "async",
+      "target": "page_cache_async_ra",
+      "run": "20261126-will-next4-ra-async-build-r2",
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next4-ra-async-build.sh"
+      ],
+      "producer": 1734,
+      "site_report": 1735,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_async_ra-20261126/package",
+      "entry_witness": {
+        "job": "1787",
+        "trial": "1795680474498015085",
+        "target": "page_cache_async_ra",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-async-entry-witness-r2",
+        "observed_at": "20261126T082321Z",
+        "window": "successful full build; entry observation ended and debugger detached",
+        "hardware_entries": 1,
+        "make_entries": [
+          {
+            "pid": 9726,
+            "tgid": 9726,
+            "address": 18446744072098938900
+          }
+        ],
+        "observer_guest_completed": true,
+        "detach_reply": "OK",
+        "observer_errors": {},
+        "redis_progress_rows": 118,
+        "redis_progress_first": 200032,
+        "redis_progress_last": 668692,
+        "full_guest_status": "still running; service completion/integrity/withdrawal pending",
+        "task_time_verdict": null,
+        "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
+      },
+      "status": "prepared; timing guest not submitted"
+    },
+    {
+      "label": "sync",
+      "target": "page_cache_sync_ra",
+      "run": "20261126-will-next4-ra-sync-build-r2",
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next4-ra-sync-build.sh"
+      ],
+      "producer": 1736,
+      "site_report": 1738,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_sync_ra-20261126/package",
+      "entry_witness": {
+        "job": "1788",
+        "trial": "1795680475214798463",
+        "target": "page_cache_sync_ra",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-sync-entry-witness-r2",
+        "observed_at": "20261126T082321Z",
+        "window": "successful full build; entry observation ended and debugger detached",
+        "hardware_entries": 3,
+        "make_entries": [
+          {
+            "pid": 9782,
+            "tgid": 9782,
+            "address": 18446744072098938904
+          }
+        ],
+        "observer_guest_completed": true,
+        "detach_reply": "OK",
+        "observer_errors": {},
+        "redis_progress_rows": 117,
+        "redis_progress_first": 200000,
+        "redis_progress_last": 662381,
+        "full_guest_status": "still running; service completion/integrity/withdrawal pending",
+        "task_time_verdict": null,
+        "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
+      },
+      "status": "prepared; timing guest not submitted"
+    }
+  ]
+}

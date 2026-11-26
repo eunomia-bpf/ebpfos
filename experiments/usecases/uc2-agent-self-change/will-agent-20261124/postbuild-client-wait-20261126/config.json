@@ -114,7 +114,7 @@
         "job": "1786",
         "trial": "1795680473756811881",
         "request": "/workspaces/store/queue/job-1786/trials/1795680473756811881/request.json",
-        "status": "submitted once under07:54 named defect authorization"
+        "status": "build window closed/detachOK with make entry; full services still pending"
       }
     },
     {
@@ -224,7 +224,7 @@
         "job": "1787",
         "trial": "1795680474498015085",
         "request": "/workspaces/store/queue/job-1787/trials/1795680474498015085/request.json",
-        "status": "submitted once under07:54 named defect authorization"
+        "status": "build window closed/detachOK with make entry; full services still pending"
       }
     },
     {
@@ -334,7 +334,7 @@
         "job": "1788",
         "trial": "1795680475214798463",
         "request": "/workspaces/store/queue/job-1788/trials/1795680475214798463/request.json",
-        "status": "submitted once under07:54 named defect authorization"
+        "status": "build window closed/detachOK with make entry; full services still pending"
       }
     }
   ],

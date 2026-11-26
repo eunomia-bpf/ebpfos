@@ -1,0 +1,25 @@
+{
+  "job": "1788",
+  "trial": "1795680475214798463",
+  "target": "page_cache_sync_ra",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-sync-entry-witness-r2",
+  "observed_at": "20261126T082321Z",
+  "window": "successful full build; entry observation ended and debugger detached",
+  "hardware_entries": 3,
+  "make_entries": [
+    {
+      "pid": 9782,
+      "tgid": 9782,
+      "address": 18446744072098938904
+    }
+  ],
+  "observer_guest_completed": true,
+  "detach_reply": "OK",
+  "observer_errors": {},
+  "redis_progress_rows": 117,
+  "redis_progress_first": 200000,
+  "redis_progress_last": 662381,
+  "full_guest_status": "still running; service completion/integrity/withdrawal pending",
+  "task_time_verdict": null,
+  "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
+}
