@@ -63,5 +63,52 @@
     "LD": 0,
     "AR": 0
   },
-  "decision": "planned,not yet submitted;no gain claimed"
+  "decision": "planned,not yet submitted;no gain claimed",
+  "host_preparation": {
+    "research_questions": [
+      "RQ7",
+      "RQ5"
+    ],
+    "arms": [
+      {
+        "variant": "image",
+        "job": 1769,
+        "returncode": 0,
+        "scripts": [
+          {
+            "script": "launch.sh",
+            "loaders": 0,
+            "hold_calls": 1,
+            "jit_handshake": false,
+            "build_child_move": true
+          }
+        ],
+        "all_generated_shell_syntax_returncode": 0
+      },
+      {
+        "variant": "upstream",
+        "job": 1770,
+        "returncode": 0,
+        "scripts": [
+          {
+            "script": "launch.sh",
+            "loaders": 1,
+            "hold_calls": 0,
+            "jit_handshake": false,
+            "build_child_move": false
+          },
+          {
+            "script": "scoped-services.sh",
+            "loaders": 0,
+            "hold_calls": 1,
+            "jit_handshake": false,
+            "build_child_move": true
+          }
+        ],
+        "all_generated_shell_syntax_returncode": 0
+      }
+    ],
+    "full_build_child": "/sys/fs/cgroup/case4-build/case4-build",
+    "boundary": "host generated scripts only;no guest execution claim"
+  }
 }

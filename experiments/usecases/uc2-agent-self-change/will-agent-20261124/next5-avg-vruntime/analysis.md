@@ -168,3 +168,5 @@ of both actual arms precedes submission;the measurement includes no debugger.
 All ten arms,host contention,errors and missing records are retained. No third
 cohort is planned for noise or a failed keep criterion. This plan precedes any
 corrected-cohort preparation or guest;next5-avg-vruntime-corrected-plan.json.
+
+Corrected-cohort host preparations1769/1770 both finish rc0. Actual control launch has0 loaders/1 hold;candidate launch+scoped-services has1 outer/0 inner loaders and1 hold. Both move the build into identical case4-build/case4-build. All generated shell files pass sh -n;no JIT handshake is present. These facts are preserved with the actual scripts and receipts before any corrected timing submission.
