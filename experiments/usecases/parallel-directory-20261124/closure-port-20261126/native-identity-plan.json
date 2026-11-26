@@ -94,7 +94,7 @@
       "present": true
     }
   },
-  "corrected_run": "path fix committed before one actual corrected control; no type verdict yet",
+  "corrected_run": "submitted on committed caller-path repair; same original Source and fact contents",
   "corrected_submission": {
     "job": "1803",
     "receipt": "/workspaces/store/queue/job-1803/trials/1795693212070462644/receipt.json"
@@ -122,5 +122,20 @@
     },
     "new_guest": false
   },
-  "path_fix": "Resolve source_identities/native_formals/native_pointer_fields once at existing source_proposal.prepare entry; generated dependencies and commands share caller-absolute paths. No new checks/compilation rules."
+  "path_fix": "Resolve source_identities/native_formals/native_pointer_fields once at existing source_proposal.prepare entry; generated dependencies and commands share caller-absolute paths. No new checks/compilation rules.",
+  "path_fix_submission": {
+    "job": "1804",
+    "receipt": "/workspaces/store/queue/job-1804/trials/1795693556945483979/receipt.json"
+  },
+  "path_fix_first_member_observation": {
+    "function": "HAS_UNMAPPED_ID",
+    "proposal": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/native-unit-inputs/0/proposal.json",
+    "native_pointer_fields": "/workspaces/repository/experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json",
+    "native_formals": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+    "last_frontend_event": {
+      "event": "end",
+      "returncode": 0
+    },
+    "scope": "Generated path resolution and first retained-IR preparation only; final control pending"
+  }
 }
