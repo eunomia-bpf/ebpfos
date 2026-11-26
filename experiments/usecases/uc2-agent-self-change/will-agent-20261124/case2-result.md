@@ -692,3 +692,14 @@ complete0/scope and single publisher reviewed; one candidate build hardware
 diagnostic1852 submitted, no publication/entry or service/integrity result
 claimed yet. Original1847 final services/restoration pending. No task-time
 cohort submitted; first kept gain null. Plan: next9-time-plan.json.
+
+1847 original current_time diagnostic is complete0: make9252 actual entry,
+all16 task/ELF/clientworker/5namedbytes/pg/publication rc0, verified1/trusted0,
+pubrestore1/1/errors0/nginxerrors0. Prewarm RCU stall at kernel_init_pages in
+busybox is retained, without candidate attribution or exclusion/repeat.
+Debug p99 nginx310.59/RedisSET57.183GET58.847/PG1842.057ms and build5.246021959s
+are not controls or gains. Candidate1852 is now published verified1 with
+actual make9724 JIT entry; final candidate services/integrity/restoration
+pending. Both timed host preparations1853/1854 complete0, same scope/no
+observer/control0candidate1outer and inner0; no timing submitted or gain.
+Full results and entry evidence are in next9-time.
