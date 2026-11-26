@@ -235,5 +235,30 @@
     "progress_evidence": "next5-idmap-inline/cohort-1773/first-control-result.json",
     "postbuild_defect_evidence": "postbuild-client-wait-20261126/result.json",
     "timing_retry_submitted": false
+  },
+  "postbuild_retry": {
+    "authorization": "Coordinator2026-11-26 10:22 and superseding10:24: rerun ID-map inline once now beside1792/1793; do not wait for readahead cohorts.",
+    "named_defect": "post-build-client-wait-silent-progress",
+    "repair": "4eaa343534, validated complete witnesses1786/1787/1788 atad2e1a2bd9",
+    "prior_failed_cohort": 1773,
+    "entry_witness": {
+      "job": 1786,
+      "hardware_entries": 1194,
+      "make_entries": 1,
+      "result": "postbuild-client-wait-20261126/retry-1786/result.json",
+      "limits": "Finite observed full-build window; not branch coverage or effect-size estimate."
+    },
+    "run": "20261126-will-next5-idmap-inline-r3",
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "sh",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
+    ],
+    "status": "prepared; one full5pair submission now",
+    "unchanged": "Same1762 object/package and1763 ordinary/site report; no compilation/replay/new witness;2GiB4vCPU, matched build cgroup,singlepublisher,5alternatingpairs and originalkeep rule.",
+    "host_policy": "Record per-arm host load/runqueue wait, preserve all arms; no discard/repeat for noise. Parallel with1792/1793 per10:24.",
+    "available_gib_before_submit": 20
   }
 }

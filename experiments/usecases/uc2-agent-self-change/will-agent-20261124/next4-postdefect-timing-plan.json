@@ -229,5 +229,6 @@
   "available_gib_before_submit": 26,
   "witness_validation_commit": "ad2e1a2bd9",
   "no_new_component_or_admission_replay": true,
-  "progress_limit": "First completed control arms only, no candidate pair or gain verdict. All host contention and later arms remain in cohort; no resubmission or changed settings."
+  "progress_limit": "First completed control arms only, no candidate pair or gain verdict. All host contention and later arms remain in cohort; no resubmission or changed settings.",
+  "readahead_entry_context": "Measured task-time cohorts with finite full-build entry witnesses: async1787 one entry, sync1788 three entries (each one make entry). These are observed witness counts, not a measured entry count for every timing arm or an expected-effect estimate."
 }
