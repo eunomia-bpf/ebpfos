@@ -247,7 +247,7 @@
       "sh",
       "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
     ],
-    "status": "running;3pairs/6arms all0; no full5pair verdict",
+    "status": "running;7/10arms all0; no full5pair verdict",
     "run": "20261126-will-next5-idmap-inline-r3",
     "host_address_space_limit_bytes": 12884901888,
     "guest_memory_mib": 2048,

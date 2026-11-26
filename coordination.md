@@ -11623,3 +11623,5 @@ USECASE 2026-11-26 12:58UTC: 1792/1793 each8/10arms(4pairs)all0; newpair03contro
 USECASE 2026-11-26 13:11UTC: 1793 finished incomplete:8arms0,lastpairboth1 before workload atQMP qmp_capabilities/pin_vcpus timeout(BIOSonly). QueueSuccess is not arm success. Report next4-postdefect-timing-result/1793; no5pair verdict/not kept/no rerun. Completedarms checks0/publicationrestore1/1;nginx timeouts control8/candidate15 retained.1792/1794 continue.
 
 USECASE 2026-11-26 13:12UTC: IDmap1794 now6/10arms(3pairs)all0; newcandidate task/ELF/pg_amcheck/bytes0,verified1/trusted0,publishrestore1/1/errors0. Metrics/serial/rcs/CSV retained next5-idmap-inline/cohort-1794/pair-02-upstream. No partialkeep/speedverdict.1792 continues;1793 incomplete final report4dd4a65ec7, no rerun.
+
+USECASE 2026-11-26 13:14UTC: 1792 now9/10arms0(finalcandidatepending);1794 now7/10arms0. Newarms task/ELF/pg_amcheck/bytes0; IDmapcandidateverified1/trusted0,publishrestore1/1/errors0. Rawmetrics/serial/rcs/CSV retained existingprogressdirs.1793 remainsincomplete/report4dd4a65ec7/no rerun. No partialkeep/speedverdict;1792/1794continueunchanged.
