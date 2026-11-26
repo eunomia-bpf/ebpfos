@@ -1617,3 +1617,56 @@ establish a second runtime fault,executed incorrect access or failure of
 the ordinary proof. The existing release_task serial fault remains the
 captured execution evidence. No checker,loader,admission policy,settings,
 pipeline or image changes;the original1903 service cohort continues once.
+
+## Thirty-fifth ended guest: signal publications and faux imports (RQ2,RQ5)
+
+At turn start,two completed guests extend progress-20261126T2026 without
+waiting for batches1822/1823. Existing report1920/trial1795728099834662398
+passes its actual dry-run and exact submitted-request inspection,then
+returns0 under1GiB host address-space limit/reference. Its tables,request,
+receipt and resources are retained in progress-20261126T2121;every field
+of the previous33 completed rows is unchanged. Both complete raw guest
+directories and concise observations.json are in live-commits/<commit>/.
+
+| Commit/functions | Admission/publication | Service observations |
+|---|---|---|
+|a7b01a2dfc6d,faux_bus_init;faux_device_create_with_groups|0 loaded,0 bound;publication not attempted,controller1/package-2|three worker statuses0;initial/final byte checks0;build111.951926144s,ELF/validation/pg_amcheck0;631 pgbench transactions,0 failed;nginx28 timeouts|
+|bfcc8e8d8a49,send_sigio;send_sigurg|both normal-13 then trusted20/17;2 entries published/restored,controller0|three worker statuses0;five named byte phases0;build200.591714774s,ELF/validation/pg_amcheck0;700 pgbench transactions,0 failed;nginx45 timeouts|
+
+The faux version requests one text entry and one table-only body.
+faux_bus_init fails both ordinary and trusted loads with missing kernel
+symbol.str.2.22174,processed0 instructions;the retained copy metadata
+reason also records retired_init_text. faux_device_create_with_groups
+fails in libbpf before a body verdict with kmalloc_caches external-array
+type mismatch,expected BTF359 versus Native9018,and load_error-22.
+Those are type IDs,not array dimensions. verified_error0 in that failed
+preload record is not normal acceptance. Neither failure is an upstream
+bug finding or a successful table binding;there is no switch interval.
+
+Both signal roots reject ordinary verification with R1 invalid memory
+access untrusted_ptr_or_null_ (32/30 processed instructions respectively).
+Trusted retries skip the safety proof and load send_sigio20/send_sigurg17.
+The actual receipt records publication/restoration2/2,operations0,with
+publish529.542565ms and detach0.395309ms. At before-publication and
+published snapshots only Redis remains active;nginx/database are already
+false,and all three are false before withdrawal. Successful worker
+statuses therefore do not establish three simultaneously active service
+clients at publication. Request-level nginx errors remain in the table.
+
+Holder12811 still has FDs for programs17/20 after withdrawal;reported
+JIT12372B,memlock8192B and holder RSS13860864B remain separate. The
+acquisition precedes retirement,but FD retention does not witness entry
+execution,callback closure or physical retirement. The early trusted
+log's no-entry-binding message precedes the later successful rule-binding
+receipt;the latter supplies the observed publication result. Neither
+guest has a dedicated changed-entry execution witness in this cohort.
+
+The snapshot is35 ended guests/31 publication receipts:13 complete
+transactions,2 partial and16 with no runnable binding,plus3 prior OOM
+interruptions and the release_task fault without final export/status.
+The automatic3 service/integrity failures still count recorded statuses,
+not all request errors or the unknown fault guest final status. Population
+79 commits/103 requested functions,61 retained packages and18 production
+failures is unchanged. No new guest,producer,frontend,image build,settings
+or admission changes;CC/LD/AR0/0/0. Original1903 remains one service cohort;
+at turn start it still had1/10 completed arms and0/5 pairs.

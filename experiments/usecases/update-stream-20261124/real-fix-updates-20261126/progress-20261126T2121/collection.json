@@ -1,0 +1,26 @@
+{
+  "question": "Extend the per-version live-update table from newly completed retained guests without waiting for batch completion.",
+  "previous_snapshot": "progress-20261126T2026/commits.csv",
+  "previous_completed_guest_arms": 33,
+  "completed_guest_arms": 35,
+  "new_completed_commits": [
+    "a7b01a2dfc6d18360651d737d5a320b53b6b5697",
+    "bfcc8e8d8a495bb34cae9e620adfb75fb13a3954"
+  ],
+  "previous_completed_row_field_changes": {},
+  "existing_report_dry_run_returncode": 0,
+  "job": "1920",
+  "trial": "1795728099834662398",
+  "actual_request_checked": true,
+  "report_returncode": 0,
+  "host_address_space_limit_bytes": 1073741824,
+  "reference_memory_gib": 1,
+  "new_guests": 0,
+  "new_compilation": 0,
+  "cohort_1903_at_turn_start": {"completed_arms": 1, "complete_pairs": 0},
+  "limits": [
+    "A completed publication transaction is not an entry execution witness or complete composition proof.",
+    "The automatic service/integrity failure counts describe statuses and omit request errors and the release_task guest's unknown final status.",
+    "The original one five-pair service cohort and its keep rule remain unchanged."
+  ]
+}

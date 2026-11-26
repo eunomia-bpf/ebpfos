@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-26 21:21（RQ2/RQ5，item21）：现有report1920 dry0/精确请求核对后rc0，progress-20261126T2121为35结束guest/31收据=13完整、2部分、16无绑定，另3OOM和1个release fault缺最终状态；前33结束行逐字段未变。新bfcc8e8d send_sigio/send_sigurg普通均-13后trusted20/17发布恢复2/2，publish529.542565ms/detach0.395309ms，holder12811撤回后仍持17/20。新a7b01a2d faux_bus_init普通/受信均缺.str.2.22174、processed0；faux_device_create_with_groups外部kmalloc_caches类型-22，0加载/未发布，不作安全验证结论。两guest三worker/构建ELF/字节/pg0，但nginx45/28timeout保留；信号版发布时仅Redis活跃，不称三服务同时活跃或入口执行。完整raw/观察JSON/逐版本表/1920资源已留，无新guest/编译/准入或设置变化，1903原五对本turn开头仍1/10臂0/5对。
+
 VERIFY已发布入口布局的本次保留数据分析完成 2931bb1d80；完整shared_layout证明与item21整体仍未完成，未改变任何加载或准入规则。
 
 VERIFY11-26已发布入口布局（RQ2/RQ5）：从33结束guest快照中选实际publication收据，14版本/16绑定入口（verified4/trusted12）的18个直接完整struct指针参数有3个大小/顶层坐标不同，其余15仅所查坐标一致。futex_pivot_pending两个实际直接读偏移一致；do_kmem_cache_create保留对象per_node[0].node写0xb8对Native0xc0，旧位置属barn；普通通过proc_ns_get_link的返回task/signal访问0x5d0/0x2b0对镜像0x668/0x3d0，不能由入口参数检查推出provider对象表示匹配。完整metadata/逐入口CSV/反汇编及analysis/RQ5已留published-entry-layout-20261126；无resident JIT/入口/完整trace，不称新执行故障或完整layout证明。无新guest/编译/检查/规则变更，1903原五对本turn开头仍1/10臂0/5对。

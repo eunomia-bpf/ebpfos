@@ -1,3 +1,5 @@
+VERIFY11-26 21:21（RQ2/RQ5）：35结束guest/31收据=13完整、2部分、16无绑定，另3OOM及release fault无最终状态；前33行未变。bfcc8e8d信号两入口普通-13后trusted20/17发布恢复2/2（529.542565/0.395309ms），撤回后FD仍17/20；a7b01a2d faux缺.str.2.22174及kmalloc_caches类型-22，0加载/未发布。两guest三worker/构建ELF/字节/pg0但nginx45/28timeout保留；信号版发布快照仅Redis仍活跃，不称三服务同时活跃/入口执行。完整raw/观察JSON及report1920资源进progress-20261126T2121和live-commits，无新guest/编译/参数/规则变化；1903原单组本turn开头仍1/10臂0/5对。
+
 VERIFY11-26已发布入口布局（RQ2/RQ5）：14个收据版本/16绑定入口的18个直接struct指针参数，3个大小/顶层坐标差异。核对实际指令：futex_pivot_pending两个直接字段仍一致；trusted17 do_kmem_cache_create的node存0xb8对Native0xc0，旧位置属barn；verified20 proc_ns_get_link返回task/signal偏移0x5d0/0x2b0对0x668/0x3d0。原普通/受信结果保留，静态对象差异不当作执行错误或新增故障。逐入口metadata/CSV及反汇编入published-entry-layout-20261126，analysis/RQ5已记，无新检查/guest/编译；本turn开头33结束无新增、1903为1/10臂0/5对，原组不变。
 
 VERIFY11-26服务侧case2（RQ7/RQ5）：1903首个control pair-00-image完整0，nginxp991120ms/1566.45req/s/请求错误0，build115.589126724s及ELF/validation/controller/六clientworker/五字节/pg0，无候选发布。cohort-1903保留完整raw/result、plan及runner窗口表，hostload31.03/vCPU wait9719193.158135ms不排除；当前1/10臂、0/5对，candidate臂继续原单组，不报配对/收益、不重跑或调设置。
