@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "original prepared; original normal/site and entry shell preparation next; no new C",
+  "status": "original1838 complete0; original site1839 and actual entry-shell preparation1840 submitted; no new C or hardware entry guest yet",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -192,5 +192,25 @@
     "result": "next8-rwsem/original-preparation-1838/result.json",
     "same_job_force_started": true
   },
-  "original_site_config": "next8-rwsem-original-site-config.json"
+  "original_site_config": "next8-rwsem-original-site-config.json",
+  "original_site": {
+    "job": 1839,
+    "trial": "1795706111902707393",
+    "request": "/workspaces/store/queue/job-1839/trials/1795706111902707393/request.json",
+    "dry_run": "complete0",
+    "status": "submitted",
+    "evidence": "next8-rwsem/original-site-1839",
+    "scope": "one6144MiB4CPU/loadjobs4/60s original-only normal verify-only request; no execution",
+    "available_gib_before_submit": 25,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-original-sites-20261126"
+  },
+  "entry_preparation": {
+    "job": 1840,
+    "trial": "1795706112808662805",
+    "request": "/workspaces/store/queue/job-1840/trials/1795706112808662805/request.json",
+    "dry_run": "complete0",
+    "status": "submitted",
+    "evidence": "next8-rwsem/entry-preparation-1840",
+    "scope": "host script/input preparation only; no guest or source compile"
+  }
 }
