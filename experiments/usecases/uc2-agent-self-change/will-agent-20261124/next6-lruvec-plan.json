@@ -72,7 +72,7 @@
   "scope": "No candidate C source yet, no source compile or timed cohort. Rebind only the retained original IR/object with current image bindings.",
   "witness_rules": "Same libbpfmake-j4 with services,2GiB4vCPU,matched build cgroup; hardware entry observation armed before release, detached after build; verified original only. Registered run_cnt0 not absence. A finite complete window without build-task entry is not a performance verdict.",
   "keep_rule": "For a future admitted candidate only: one five-pair cohort, all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/bytes/pg_amcheck/pubrestore successful; otherwise withdraw/incomplete. No repeat for host contention.",
-  "status": "new candidate source written only after original make entry evidence; all admission and task-time results pending",
+  "status": "candidate compiled1827, normal/site report pending; original1824 full services still pending",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1818,
@@ -204,7 +204,7 @@
     "change": "Inline the existing mod_lruvec_state wrapper at its one call: same node update then existing memcg-disabled branch and mod_memcg_lruvec_state. Preserve RCU interval, untracked-page branch, lruvec derivation and all update order/values.",
     "semantics": "No new state, fields, locks, checks, allocation, ownership inference, changed counter value or Native/compiler/image rebuild. lruvec_pgdat remains the wrapper input, not substituted from a caller assumption.",
     "risks": "May increase code size or change helper inlining/load obligations. Actual root entry does not establish the memcg/wrapper branch is reached. Do not estimate gains from5478 mixed-context hits.",
-    "status": "single component producer1827 submitted; admission and candidate execution pending",
+    "status": "compiled once; original/candidate ordinary and item19 report next; no candidate execution",
     "producer": {
       "job": 1827,
       "trial": "1795702467029835256",
@@ -212,7 +212,8 @@
       "source_commit": "6c2189f61d",
       "dry_run": "complete0; one existing component source producer; no image or guest",
       "available_gib_before_submit": 25,
-      "status": "submitted"
+      "status": "complete0; one bound text target, existing original field facts preserved",
+      "result": "next6-lruvec/candidate-producer-1827/result.json"
     }
   }
 }

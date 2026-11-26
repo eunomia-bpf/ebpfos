@@ -11681,3 +11681,5 @@ USECASE 2026-11-26 14:12UTC: 1824原版hardware entry已实证make PID/TGID15981
 USECASE 2026-11-26 14:13UTC: 在d388aac533原版make实际入口证据之后才写lruvec-inline-state-wrapper C候选：仅在lruvec_stat_mod_folio内展开既有mod_lruvec_state wrapper，保留RCU、无memcg分支、node后memcg更新顺序/原lruvec_pgdat取值。源码/计划/site两版本config（id键）/versions行已备；普通验证/site/候选入口/五对计时全部pending，无收益或wrapper分支命中假设。既有单组件producer接着编译，无Native/镜像/工具更改。
 
 USECASE 2026-11-26 14:14UTC: lruvec-inline候选source6c2189f61d已推送；唯一既有producer1827/trial1795702467029835256已提交，dry-run0/free25GiB/AS12GiB，单mm/memcontrol.c函数，无镜像/Native/工具编译。候选普通验证/site/实际入口/任务时间未测，不从原版make1或5478混合上下文命中估计收益。
+
+USECASE 2026-11-26 14:15UTC: lruvec候选producer1827 rc0，1个text target，原field facts保留；原/候选可执行section字节分别584/2008（只作codegen诊断）。证据next6-lruvec/candidate-producer-1827；普通验证/site/候选执行均pending，不称安全/等价/收益。

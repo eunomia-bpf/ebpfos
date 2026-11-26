@@ -1,0 +1,37 @@
+{
+  "job": 1827,
+  "trial": "1795702467029835256",
+  "source_commit": "6c2189f61d",
+  "returncode": 0,
+  "target": "lruvec_stat_mod_folio",
+  "entries": 1,
+  "text_target": true,
+  "original_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 0
+    },
+    {
+      "name": "component/lruvec_stat_mod_folio",
+      "bytes": 584
+    }
+  ],
+  "candidate_executable_sections": [
+    {
+      "name": ".text",
+      "bytes": 272
+    },
+    {
+      "name": "component/lruvec_stat_mod_folio",
+      "bytes": 1736
+    }
+  ],
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next6-lruvec-inline-20261126/package",
+  "normal_verdict": "pending",
+  "site_verdict": "pending",
+  "published": false,
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Successful existing component compilation/binding only, not normal admission, site correspondence, candidate execution, task gain or original wrapper-branch hit."
+}
