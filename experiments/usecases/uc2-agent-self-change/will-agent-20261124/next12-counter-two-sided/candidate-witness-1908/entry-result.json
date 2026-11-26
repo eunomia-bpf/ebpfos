@@ -12,12 +12,13 @@
   "task_matches_expected_comm": true,
   "remove_reply": "OK",
   "detach_reply": "OK",
-  "full_guest_result": "complete0;result.json",
+  "full_guest_result": 0,
   "qualification": "Untimed hardware entry,stops at first matching make;preceding observer hits are a finite prefix,not full frequency or task-time effect.",
   "prefix_other_task_hits": 4842,
   "prefix_other_task_comms": {
     "busybox": 157,
     "python3.12": 4685
   },
-  "raw_witness": "entry-witness.json.gz"
+  "raw_witness": "entry-witness.json.gz",
+  "full_result": "final/result.json"
 }

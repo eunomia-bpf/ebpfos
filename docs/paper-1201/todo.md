@@ -522,3 +522,5 @@ USECASE11-26 W3 vmalloc源d0ffd0ead1经1919/trial1795726503334471787 producer完
 USECASE11-26 case2总表增量只读VERIFY已提交9cf3aae894：补列服务侧1903首control/0对（nginx1566.45req/s/p991120ms/错误0、host31.03、其他完整性0），纠正“尚无服务计时”旧句；构建N36/M29不变，跨lane总N37/M30=29构建+1服务，保留仍0。服务primary是p99/all5ratio<1+median<=.995，未混入任务耗时；另照录1895 trusted入口完整0但47调试nginx超时，不当timed配对/verified结论。case2-service-cohort-arms.csv单列1行，构建CSV209行不变，原始证据只链接、不改VERIFY目录/作业。RQ7/summary已同步。
 
 USECASE11-26 counter1908完整诊断0已先提交ef9924648d：make22302真实入口、16标量/build/ELF/validation/字节/pg0，verified1/trusted0/发布恢复1/1错误0/nginx错误0；诊断142.093s及p99只作调试数据。24GiB available/AS12GiB下启动唯一五对1921/trial1795728390957559202，沿已准备原命令和all5规则，无确认/重跑/设置变化。构建N36/M30，跨laneN37/M31，kept0；1921无计时结果。
+
+USECASE11-26 1860增量第7臂：第四对候选14.832292803秒，control未回；仍3对2/3更快、中位−0.652358035秒。新臂16标量/build/ELF/validation/字节/pg0、verified1/trusted0/发布恢复1/1错误0、nginx43次超时照录；p99ms nginx1170/Redis123.967和105.151/PG3458.616，host32.11/vCPUwait10037300.890716ms照录。完整raw/窗口/210构建臂+1服务臂总记录已保留，不作跨pair收益；1921唯一counter计时已启动，无重跑。
