@@ -1,0 +1,6 @@
+id,function,native_sections,status,error
+0,bio_uninit,.text.bio_uninit,prepared,
+1,bio_init,.text.bio_init,prepared,
+18,__bio_clone,.text.__bio_clone,prepared,
+2,bio_reset,.text.bio_reset,prepared,
+3,bio_reuse,.text.bio_reuse,prepared,

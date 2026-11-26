@@ -1,0 +1,8 @@
+id,function,native_sections,status,error
+19,blk_rq_init,.text.blk_rq_init,prepared,
+24,blk_mq_rq_ctx_init,.text.blk_mq_rq_ctx_init,prepared,
+25,blk_mq_free_request,.text.blk_mq_free_request,prepared,
+26,__blk_mq_free_request,.text.__blk_mq_free_request,prepared,
+29,blk_update_request,.text.blk_update_request,prepared,
+72,blk_mq_submit_bio,.text.blk_mq_submit_bio,prepared,
+74,blk_steal_bios,.text.blk_steal_bios,prepared,

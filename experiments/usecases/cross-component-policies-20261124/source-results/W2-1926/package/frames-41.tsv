@@ -1,0 +1,7 @@
+__do_trace_block_io_start	0
+__do_trace_block_plug	0
+__do_trace_block_rq_insert	0
+__do_trace_block_rq_requeue	0
+blk_mq_insert_request	16
+blk_mq_submit_bio	120
+blk_mq_try_issue_directly	24

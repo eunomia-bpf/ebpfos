@@ -1,0 +1,242 @@
+{
+  "job": 1926,
+  "trial": "1795730187049739595",
+  "source_commit": "9437cfe6a2",
+  "recorded_utc": "2026-11-26T22:02:05.632833+00:00",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126",
+  "selected_entries": 50,
+  "bound_entries": 50,
+  "image_rows": 50,
+  "units": [
+    {
+      "source": "net/ipv4/tcp_input.c",
+      "source_run": "raw/W2-socket-state-source-20261126",
+      "requested": [
+        "tcp_data_queue",
+        "tcp_try_coalesce"
+      ],
+      "bound": [
+        "tcp_data_queue",
+        "tcp_try_coalesce"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "net/core/skbuff.c",
+      "source_run": "raw/W2-send-copy-source-20261126",
+      "requested": [
+        "napi_skb_cache_get_bulk",
+        "slab_build_skb",
+        "__build_skb",
+        "build_skb_around",
+        "__alloc_skb",
+        "__copy_skb_header",
+        "skb_morph",
+        "skb_clone",
+        "skb_copy",
+        "skb_split",
+        "skb_shift",
+        "skb_segment_list",
+        "skb_segment"
+      ],
+      "bound": [
+        "skb_split",
+        "skb_shift",
+        "build_skb_around",
+        "skb_segment_list",
+        "skb_segment",
+        "__alloc_skb",
+        "napi_skb_cache_get_bulk",
+        "__copy_skb_header",
+        "skb_morph",
+        "slab_build_skb",
+        "skb_clone",
+        "skb_copy",
+        "__build_skb"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "net/ipv4/tcp.c",
+      "source_run": "raw/W2-send-copy-source-20261126",
+      "requested": [
+        "tcp_sendmsg_locked"
+      ],
+      "bound": [
+        "tcp_sendmsg_locked"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "fs/fs-writeback.c",
+      "source_run": "raw/W2-writeback-initiator-source-20261126",
+      "requested": [
+        "wb_workfn",
+        "writeback_inodes_wb",
+        "__writeback_inodes_sb_nr",
+        "sync_inodes_sb",
+        "bdi_split_work_to_wbs",
+        "wb_writeback",
+        "finish_writeback_work"
+      ],
+      "bound": [
+        "wb_workfn",
+        "writeback_inodes_wb",
+        "__writeback_inodes_sb_nr",
+        "sync_inodes_sb",
+        "bdi_split_work_to_wbs",
+        "finish_writeback_work",
+        "wb_writeback"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "kernel/sched/fair.c",
+      "source_run": "raw/W2-cpu-current-headers-20261126",
+      "requested": [
+        "pick_next_task_fair",
+        "pick_task_fair",
+        "fair_server_pick_task",
+        "wakeup_preempt_fair",
+        "pick_next_entity"
+      ],
+      "bound": [
+        "pick_next_task_fair",
+        "pick_task_fair",
+        "fair_server_pick_task",
+        "wakeup_preempt_fair",
+        "pick_next_entity"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "block/blk-mq-sched.c",
+      "source_run": "raw/cross-policy-W2-1626p",
+      "requested": [
+        "blk_mq_sched_dispatch_requests",
+        "sched_rq_cmp"
+      ],
+      "bound": [
+        "blk_mq_sched_dispatch_requests",
+        "sched_rq_cmp"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "block/blk-merge.c",
+      "source_run": "raw/cross-policy-W2-1626p",
+      "requested": [
+        "attempt_merge",
+        "bio_attempt_back_merge",
+        "bio_attempt_front_merge"
+      ],
+      "bound": [
+        "attempt_merge",
+        "bio_attempt_back_merge",
+        "bio_attempt_front_merge"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "block/blk-flush.c",
+      "source_run": "raw/cross-policy-W2-1626p",
+      "requested": [
+        "flush_end_io",
+        "blk_insert_flush",
+        "blk_flush_complete_seq"
+      ],
+      "bound": [
+        "flush_end_io",
+        "blk_insert_flush",
+        "blk_flush_complete_seq"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "block/blk-mq.c",
+      "source_run": "raw/cross-policy-W2-1626p",
+      "requested": [
+        "blk_rq_init",
+        "blk_mq_rq_ctx_init",
+        "blk_mq_free_request",
+        "__blk_mq_free_request",
+        "blk_update_request",
+        "blk_mq_submit_bio",
+        "blk_steal_bios"
+      ],
+      "bound": [
+        "blk_rq_init",
+        "blk_mq_rq_ctx_init",
+        "blk_mq_free_request",
+        "__blk_mq_free_request",
+        "blk_update_request",
+        "blk_mq_submit_bio",
+        "blk_steal_bios"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "block/bio.c",
+      "source_run": "raw/cross-policy-W2-1626p",
+      "requested": [
+        "bio_uninit",
+        "bio_init",
+        "bio_reset",
+        "bio_reuse",
+        "__bio_clone"
+      ],
+      "bound": [
+        "bio_uninit",
+        "bio_init",
+        "__bio_clone",
+        "bio_reset",
+        "bio_reuse"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "block/blk-core.c",
+      "source_run": "raw/cross-policy-W2-1626p",
+      "requested": [
+        "submit_bio"
+      ],
+      "bound": [
+        "submit_bio"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "kernel/sys.c",
+      "source_run": "raw/W2-lease-clear-20261126",
+      "requested": [
+        "__x64_sys_prctl"
+      ],
+      "bound": [
+        "__x64_sys_prctl"
+      ],
+      "direct_call_closure": false
+    }
+  ],
+  "delivery_files": 103,
+  "missing_delivery_files": [],
+  "normal_admission": false,
+  "site_report": false,
+  "publication": false,
+  "guest": false,
+  "image_build": false,
+  "resources": {
+    "budget_bytes": 12884901888,
+    "declared_budget_bytes": 12884901888,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 1830346752,
+    "sampled_tree_pss_peak_bytes": 1332293632,
+    "pss_fallback_processes": 3,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "limits": "Prepared package only;auto tiers are requests,not admission. No complete layout/population/holder closure. Prior1830 site refusals unresolved. No current full normal/site result,policy execution or task-time claim."
+}

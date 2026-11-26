@@ -1,0 +1,5 @@
+__do_trace_writeback_queue_io	0
+move_expired_inodes	48
+wb_io_lists_depopulated	0
+wb_io_lists_populated	0
+writeback_inodes_wb	640

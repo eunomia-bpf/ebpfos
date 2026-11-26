@@ -1,0 +1,4 @@
+id,function,native_sections,status,error
+13,attempt_merge,.text.attempt_merge,prepared,
+16,bio_attempt_back_merge,.text.bio_attempt_back_merge,prepared,
+23,bio_attempt_front_merge,.text.bio_attempt_front_merge,prepared,

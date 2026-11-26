@@ -1,0 +1,6 @@
+__do_trace_block_rq_merge	0
+attempt_merge	0
+blk_account_io_merge_request	0
+blk_rq_set_mixed_merge	0
+ll_merge_requests_fn	40
+req_attempt_discard_merge	0

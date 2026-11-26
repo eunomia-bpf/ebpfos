@@ -150,7 +150,7 @@
       "source_identity": "canonical kernel path with the retained projection overlay"
     }
   },
-  "status": "host preparation submitted;no loader/guest",
+  "status": "host preparation complete0;50 bound entries/12 units;unadmitted and not loaded",
   "normal_admission": false,
   "site_report": false,
   "publication": false,
@@ -163,5 +163,6 @@
     "request": "/workspaces/store/queue/job-1926/trials/1795730187049739595/request.json"
   },
   "source_commit": "9437cfe6a2",
-  "available_gib_before_submit": 23
+  "available_gib_before_submit": 23,
+  "result": "source-results/W2-1926/result.json"
 }

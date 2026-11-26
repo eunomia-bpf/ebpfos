@@ -2343,3 +2343,18 @@ rejection or runtime failure. If a package is produced,it remains unadmitted
 and uninstalled:old1830 site refusals,new field population,shared layouts
 and complete callers/holders are separate unresolved requirements. Current
 normal/site results must not be inferred from old artifacts.
+
+Producer/binder1926/trial1795730187049739595 returned0 on9437cfe6a2.
+The final image table has50 rows across12 translation units;all103 files
+named by files.json exist. Each unit retained direct_call_closure=false.
+The final marker,delivery tables,unit proposal/bound-entry metadata,compiler
+logs and resource records are saved in source-results/W2-1926. The existing
+CSV adds50 prepared-stage rows,not admitted or executed functions.
+
+Peak observed RSS was1830346752 bytes under the declared12GiB budget;
+aggregate_budget_exceeded=false. No loader,publication or guest ran. The
+package requests auto tiers;these are not verifier verdicts. In particular,
+prior1830 CPU site refusals remain unresolved and there is no current full
+normal/site report. A prepared selected-entry transaction does not establish
+complete callers/holders,shared layouts,population,request ownership or an
+end-to-end deadline policy. Timed case2 cohorts continue unchanged.

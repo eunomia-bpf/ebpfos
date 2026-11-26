@@ -1,0 +1,8 @@
+id,function,native_sections,status,error
+108,wb_workfn,.text.wb_workfn,prepared,
+109,writeback_inodes_wb,.text.writeback_inodes_wb,prepared,
+119,__writeback_inodes_sb_nr,.text.__writeback_inodes_sb_nr,prepared,
+122,sync_inodes_sb,.text.sync_inodes_sb,prepared,
+123,bdi_split_work_to_wbs,.text.bdi_split_work_to_wbs,prepared,
+127,finish_writeback_work,.text.finish_writeback_work,prepared,
+128,wb_writeback,.text.wb_writeback,prepared,
