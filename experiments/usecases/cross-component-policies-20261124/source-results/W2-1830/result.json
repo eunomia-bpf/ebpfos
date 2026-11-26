@@ -1,0 +1,166 @@
+{
+  "job": 1830,
+  "trial": "1795703300440967854",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-sites-20261126",
+  "package_job": 1829,
+  "source": "a4d831f396",
+  "rows": [
+    {
+      "id": "pick_next_task_fair-original",
+      "function": "pick_next_task_fair",
+      "normal": "verified",
+      "load_error": 0,
+      "instruction": 40,
+      "cause": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "pick_next_task_fair-request-order",
+      "function": "pick_next_task_fair",
+      "normal": "rejected",
+      "load_error": -13,
+      "instruction": 2767,
+      "cause": "R2 invalid mem access 'mem_or_null'",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 1515,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "pick_task_fair-original",
+      "function": "pick_task_fair",
+      "normal": "verified",
+      "load_error": 0,
+      "instruction": 18,
+      "cause": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "pick_task_fair-request-order",
+      "function": "pick_task_fair",
+      "normal": "rejected",
+      "load_error": -13,
+      "instruction": 23,
+      "cause": "R9 invalid mem access 'rcu_untrusted_ptr_or_null_'",
+      "site": "rejected",
+      "site_failures": 2,
+      "site_pending": 52,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "fair_server_pick_task-original",
+      "function": "fair_server_pick_task",
+      "normal": "verified",
+      "load_error": 0,
+      "instruction": 3,
+      "cause": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "fair_server_pick_task-request-order",
+      "function": "fair_server_pick_task",
+      "normal": "verified",
+      "load_error": 0,
+      "instruction": 2,
+      "cause": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "rejected",
+      "site_failures": 3,
+      "site_pending": 1,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "wakeup_preempt_fair-original",
+      "function": "wakeup_preempt_fair",
+      "normal": "rejected",
+      "load_error": -13,
+      "instruction": 4,
+      "cause": "R9 invalid mem access 'rcu_untrusted_ptr_or_null_'",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 102,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "wakeup_preempt_fair-request-order",
+      "function": "wakeup_preempt_fair",
+      "normal": "rejected",
+      "load_error": -13,
+      "instruction": 4,
+      "cause": "R8 invalid mem access 'rcu_untrusted_ptr_or_null_'",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 180,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "pick_next_entity-original",
+      "function": "pick_next_entity",
+      "normal": "rejected",
+      "load_error": -13,
+      "instruction": 111,
+      "cause": "R7 invalid mem access 'scalar'",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 87,
+      "published": false,
+      "executed": false
+    },
+    {
+      "id": "pick_next_entity-request-order",
+      "function": "pick_next_entity",
+      "normal": "rejected",
+      "load_error": -13,
+      "instruction": 514,
+      "cause": "R1 invalid mem access 'trusted_ptr_or_null_'",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 694,
+      "published": false,
+      "executed": false
+    }
+  ],
+  "ordinary_candidates_verified": 1,
+  "ordinary_candidates_rejected": 4,
+  "original_to_candidate_regressions": [
+    "pick_next_task_fair",
+    "pick_task_fair"
+  ],
+  "site_candidates_accepted": 0,
+  "verified_wrapper_site_failures": [
+    {
+      "kind": "new_relaxation_site",
+      "reason": "original relaxation has no same-source/path/guard site; stock rule is required"
+    },
+    {
+      "kind": "new_relaxation_site",
+      "reason": "original relaxation has no same-source/path/guard site; stock rule is required"
+    },
+    {
+      "kind": "new_relaxation_site",
+      "reason": "original relaxation has no same-source/path/guard site; stock rule is required"
+    }
+  ],
+  "decision": "not runnable as a complete admitted component; no W2 publication/execution",
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Focused normal loads and standalone report only. Rejection is not a source-equivalence refutation. All unresolved premises retained, including verified wrapper correspondence failure. No source guard/verifier/contract permission change. Task-field installation/lifetime and full holder closure are still unresolved independently."
+}

@@ -11695,3 +11695,5 @@ USECASE 2026-11-26 14:26UTC: W2 CPU单元打包确认1829/trial17957031584246596
 USECASE 2026-11-26 14:27UTC: W2 CPU单TU打包确认1829 rc0，五个text targets均bound/tier auto，compile=true/原版事实/逻辑source identity记录与raw齐全，source-results/W2-1829。下一existing ordinary/item19仅verify-only十请求（五original五candidate），w2-cpu-sites-config/plan.json；不发布/不执行W2，即便普通通过也不代替任务字段人口/生命周期或holder闭包。
 
 USECASE 2026-11-26 14:28UTC: W2 CPU普通/item19仅加载诊断1830/trial1795703300440967854已提交一次，dry-run10requests/10source maps/unavailable0、free23GiB/AS12GiB；6144MiB4CPU/loadjobs4/60s未变。不执行函数、不发布rule、不安装字段；结果只回答加载/未决前提，不能升级为完整CPU策略或收益。
+
+USECASE 2026-11-26 14:32UTC: W2 CPU1830十请求完整rc0：candidate ordinary1verified/4rejected，pick_next_task_fair与pick_task_fair从original verified退回pointer_provenance拒绝；wakeup/helper originals也拒绝。site五candidate全rejected；唯一普通verified的fair_server包装器有3个new_relaxation_site对应失败/1未决，不据此称源码语义错误。全部log15/原因/未决/raw在source-results/W2-1830，无W2发布/执行/trusted回退/计时/重跑，未加guard/权限或改verifier。

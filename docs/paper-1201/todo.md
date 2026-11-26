@@ -22,7 +22,7 @@ USECASE11-26 case2下一项：lruvec_stat_mod_folio 原版绑定1818、实际入
 
 USECASE11-26 W2显式clear：0e20f5356d将deadline=0时request id同时清零，保留非零设置及其他prctl行为；1825既有producer单根__x64_sys_prctl compiled/无缺root，证据source-results/W2-1825。只是source lowering，无运行clear/set、任务存储安装或完整生命周期证明。
 
-USECASE11-26 W2 CPU源：a4d831f396在已选leaf CFS内按真实任务自身deadline选择eligible任务，保留group/protected-current/buddy，不改se.deadline/不继承他人lease；1826五个请求fair.c根全部compiled/无缺root，source-results/W2-1826。局部线性扫描成本及跨祖先group优先级未实现/未测，非完整端到端保证，无W2 guest/发布。
+USECASE11-26 W2 CPU源：a4d831f396在已选leaf CFS内按真实任务自身deadline选择eligible任务，保留group/protected-current/buddy，不改se.deadline/不继承他人lease；1826五个请求fair.c根全部compiled/无缺root，source-results/W2-1826。局部线性扫描成本及跨祖先group优先级未实现/未测，非完整端到端保证，无W2 guest/发布。 续：ca4cde66b4修现有打包器去掉旧回写输入、使用新CPU/clear层及canonical source+original事实，实际C前端记录compile=true；1829五text targets打包0。1830十请求普通candidate1verified/4rejected（两根相对original退化），site五根全rejected，完整source-results/W2-1830；不发布/执行W2、不trusted回退或重跑，任务字段安装/生命周期仍未解决。
 
 USECASE11-26 W2 folio等待：移除多余wait_page_queue字段及wake侧回写，任务自己的lease跨等待保留；原migration构造未初始化这些新增字段是source缺陷（冻结关闭MIGRATION，非guest复现）。32ed58401f源码，1821既有producer两根均compiled/无缺root，pagemap.h/filemap.c投影与固定源码逐字节一致；证据source-results/W2-1821。无guest/布局安装，异步folio归属/完整deadline策略仍open。
 

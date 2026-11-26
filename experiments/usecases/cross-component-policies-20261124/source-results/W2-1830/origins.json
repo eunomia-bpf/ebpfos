@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pick_next_task_fair-original",
+    "baseline": "pick_next_task_fair-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "pick_next_task_fair",
+    "function": "pick_next_task_fair",
+    "source_object": "object-0_4687.o",
+    "source_entry": 25944
+  },
+  {
+    "id": "pick_next_task_fair-request-order",
+    "baseline": "pick_next_task_fair-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "pick_next_task_fair",
+    "function": "pick_next_task_fair",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "pick_task_fair-original",
+    "baseline": "pick_task_fair-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 2,
+    "object": "site-input-000004.o",
+    "program": "pick_task_fair",
+    "function": "pick_task_fair",
+    "source_object": "object-0_3787.o",
+    "source_entry": 24978
+  },
+  {
+    "id": "pick_task_fair-request-order",
+    "baseline": "pick_task_fair-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126/package/files.json",
+    "entry": 3,
+    "object": "site-input-000006.o",
+    "program": "pick_task_fair",
+    "function": "pick_task_fair",
+    "source_object": "object-1.o",
+    "source_entry": 1
+  },
+  {
+    "id": "fair_server_pick_task-original",
+    "baseline": "fair_server_pick_task-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 4,
+    "object": "site-input-000008.o",
+    "program": "fair_server_pick_task",
+    "function": "fair_server_pick_task",
+    "source_object": "object-0_10990.o",
+    "source_entry": 1076
+  },
+  {
+    "id": "fair_server_pick_task-request-order",
+    "baseline": "fair_server_pick_task-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126/package/files.json",
+    "entry": 5,
+    "object": "site-input-000010.o",
+    "program": "fair_server_pick_task",
+    "function": "fair_server_pick_task",
+    "source_object": "object-2.o",
+    "source_entry": 2
+  },
+  {
+    "id": "wakeup_preempt_fair-original",
+    "baseline": "wakeup_preempt_fair-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 6,
+    "object": "site-input-000012.o",
+    "program": "wakeup_preempt_fair",
+    "function": "wakeup_preempt_fair",
+    "source_object": "object-0_2887.o",
+    "source_entry": 19958
+  },
+  {
+    "id": "wakeup_preempt_fair-request-order",
+    "baseline": "wakeup_preempt_fair-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126/package/files.json",
+    "entry": 7,
+    "object": "site-input-000014.o",
+    "program": "wakeup_preempt_fair",
+    "function": "wakeup_preempt_fair",
+    "source_object": "object-3.o",
+    "source_entry": 3
+  },
+  {
+    "id": "pick_next_entity-original",
+    "baseline": "pick_next_entity-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 8,
+    "object": "site-input-000016.o",
+    "program": "pick_next_entity",
+    "function": "pick_next_entity",
+    "source_object": "object-0_3789.o",
+    "source_entry": 24980
+  },
+  {
+    "id": "pick_next_entity-request-order",
+    "baseline": "pick_next_entity-original",
+    "family": "W2cpu-eligible-request-order",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126/package/files.json",
+    "entry": 9,
+    "object": "site-input-000018.o",
+    "program": "pick_next_entity",
+    "function": "pick_next_entity",
+    "source_object": "object-4.o",
+    "source_entry": 4
+  }
+]

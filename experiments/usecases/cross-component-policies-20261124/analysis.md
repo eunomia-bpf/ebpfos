@@ -1713,3 +1713,34 @@ The next standalone diagnostic pairs each of these roots with its original
 in w2-cpu-sites-config.json. It performs verify-only loading; task-state
 population, complete holder closure and publication are separate unresolved
 inputs, so a successful load will not trigger W2 execution.
+
+## CPU component normal and site loads (2026-11-26)
+
+Job1830 completed0 with all ten original/candidate verify-only requests.
+No function body was published or executed by the diagnostic. Outcomes:
+
+| Function | Original ordinary | Candidate ordinary | Candidate first cause | Candidate site |
+|---|---|---|---|---|
+| pick_next_task_fair | verified | rejected | -13 at2767: R2 invalid mem access 'mem_or_null' | rejected (1 failures, 1515 pending) |
+| pick_task_fair | verified | rejected | -13 at23: R9 invalid mem access 'rcu_untrusted_ptr_or_null_' | rejected (2 failures, 52 pending) |
+| fair_server_pick_task | verified | verified | none | rejected (3 failures, 1 pending) |
+| wakeup_preempt_fair | rejected | rejected | -13 at4: R8 invalid mem access 'rcu_untrusted_ptr_or_null_' | rejected (1 failures, 180 pending) |
+| pick_next_entity | rejected | rejected | -13 at514: R1 invalid mem access 'trusted_ptr_or_null_' | rejected (1 failures, 694 pending) |
+
+The two pick-task roots lose their original ordinary acceptance. The wakeup
+and selection-helper originals were also rejected, so those are not new
+regressions. The fair-server wrapper alone verifies, but its report finds
+three new_relaxation_site correspondence failures (one load, two call-note
+options) and one pending coverage premise; it grants no replacement premise.
+This report is not proof that the unchanged wrapper source is semantically
+wrong. It also does not show that its Native callee executes the new CPU
+selection implementation when the other bodies are unavailable.
+
+All normal log15, original controls, source/BTF notes, unresolved premises and
+receipts are in source-results/W2-1830; full raw output is at
+`/workspaces/store/trees/edit-loop-native/raw/W2-cpu-sites-20261126`.
+Conclusion: this source proposal compiles and binds, but does not form a
+complete admitted component. No W2 publication, trusted fallback, timing run
+or repeated guest is performed. No new guard, verifier exception or contract
+permission is added. Installed task-field population/lifetime and complete
+holder closure remain separate unsatisfied requirements.
