@@ -46,7 +46,22 @@
         "key": "job-1811",
         "cleanup": true,
         "scratch": "/var/tmp/ebpfos/job-1811"
-      }
+      },
+      "stopped_queue": {
+        "id": 1811,
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1811/trials/1795699564960605671/request.json --home /workspaces/store/queue",
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-11-26T13:26:05.443161731Z",
+            "start": "2026-11-26T13:26:05.665137817Z",
+            "end": "2026-11-26T13:28:41.156205949Z",
+            "result": "Killed"
+          }
+        }
+      },
+      "stop_reason": "Coordinator13:22 instruction received after submission; no fourth discovery variant. Queue kill plus exact own residual process-group kill; partial output retained.",
+      "catalog_generated": false,
+      "residual_process_groups_killed": 2846547
     },
     {
       "partition": 1,
@@ -90,8 +105,24 @@
         "key": "job-1812",
         "cleanup": true,
         "scratch": "/var/tmp/ebpfos/job-1812"
-      }
+      },
+      "stopped_queue": {
+        "id": 1812,
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1812/trials/1795699565843445485/request.json --home /workspaces/store/queue",
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-11-26T13:26:06.325562906Z",
+            "start": "2026-11-26T13:26:06.439791219Z",
+            "end": "2026-11-26T13:28:41.157339454Z",
+            "result": "Killed"
+          }
+        }
+      },
+      "stop_reason": "Coordinator13:22 instruction received after submission; no fourth discovery variant. Queue kill plus exact own residual process-group kill; partial output retained.",
+      "catalog_generated": false,
+      "residual_process_groups_killed": 2846554
     }
   ],
-  "reason": "Read the first two actual output partitions before scheduling the other fourteen, to establish whether partitioning fits the retained host allowance."
+  "reason": "Read the first two actual output partitions before scheduling the other fourteen, to establish whether partitioning fits the retained host allowance.",
+  "status": "stopped by instruction; remaining fourteen not submitted"
 }

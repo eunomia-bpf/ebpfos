@@ -1,0 +1,27 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "input_module": "/workspaces/store/trees/edit-loop-native/inputs/linked-ir.bc",
+  "extra_modules": [
+    "inputs/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
+    "inputs/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+  ],
+  "last_completed_stage": "body-summary",
+  "failing_pool": "emit",
+  "parallel_workers": 16,
+  "scheduled_component_groups": 6195,
+  "exception": "std::bad_alloc",
+  "signal": "SIGABRT",
+  "queue_returncode": 1,
+  "per_process_RLIMIT_AS_bytes": 21474836480,
+  "observational_memory_reference_bytes": 21474836480,
+  "sampled_tree_RSS_peak_bytes": 18927992832,
+  "sampled_tree_RSS_decimal_GB": 18.927992832,
+  "sampled_tree_RSS_GiB": 17.628067016601562,
+  "specific_component_or_record": "not reported by stderr",
+  "failed_allocation_size": "not reported by stderr",
+  "conclusion": "Full-linked-IR output construction fails allocation under the recorded process address-space limit. The exact allocating group, allocation size, and whether RLIMIT_AS alone caused the failure are not recorded. No OOM kill is established.",
+  "source_observation": "minimal_components.h:545-558 retains the vector of constructed component results until all workers finish, and emits/releases them at567-577; memory retention is consistent with growth in this pool, not an identified malformed record.",
+  "next": "Stop discovery variants. Carry the update stream forward with retained1807 root-selected55 groups and1806 packages61/entries81; explicitly retain uncovered caller paths and historical-baseline limits."
+}

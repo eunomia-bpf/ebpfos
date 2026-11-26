@@ -339,5 +339,6 @@
   "guest": false,
   "reason": "The existing group-root selector runs after the unchanged full caller graph and needed-set. Partition only output root names, not IR, provenance inputs, or changed members. Each key belongs to exactly one selector; operations groups may repeat across selectors when their methods span them.",
   "join": "Union components by id, retaining byte equality evidence for duplicate operations groups and identical needed_members/changed_members/inline metadata. No completeness claim before every part has a successful receipt and catalog.",
-  "limits": "No reader rebuild, compiler/JIT/verifier tuning, image change or fresh Source compilation. Two readers share the host; per-process AS limits are not aggregate cgroups. Whole-union output was not obtained; partitioned output is a different representation of the same graph."
+  "limits": "No reader rebuild, compiler/JIT/verifier tuning, image change or fresh Source compilation. Two readers share the host; per-process AS limits are not aggregate cgroups. Whole-union output was not obtained; partitioned output is a different representation of the same graph.",
+  "status": "withdrawn after coordinator13:22 instruction; no further parts to be submitted"
 }

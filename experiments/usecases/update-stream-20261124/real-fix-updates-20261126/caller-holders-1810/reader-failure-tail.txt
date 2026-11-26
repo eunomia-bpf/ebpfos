@@ -1,0 +1,41 @@
+COMPONENT_STAGE copy-functions seconds=1.663582e+01 max_rss_kib=5994456
+COMPONENT_STAGE report-files seconds=9.891200e-05 max_rss_kib=5994456
+COMPONENT_STAGE before-source-static seconds=8.083749e-01 max_rss_kib=6201816
+COMPONENT_STAGE source-static-load seconds=7.698895e+00 max_rss_kib=6454384
+COMPONENT_POOL nodes jobs=16 units=55119 available_mib=20882 worker_mib=192
+COMPONENT_STAGE nodes seconds=4.296602e+00 max_rss_kib=7466736
+COMPONENT_STAGE private-resolve seconds=5.575760e-01 max_rss_kib=8177904
+COMPONENT_POOL private-edges jobs=16 units=55119 available_mib=19213 worker_mib=192
+COMPONENT_STAGE private-collect seconds=1.740625e+01 max_rss_kib=8221936
+COMPONENT_STAGE private-edges seconds=5.622495e-01 max_rss_kib=8533232
+COMPONENT_STAGE tables-start seconds=6.783200e-05 max_rss_kib=8533232
+COMPONENT_POOL tables jobs=16 units=43796 available_mib=18613 worker_mib=192
+COMPONENT_STAGE tables seconds=5.938229e+00 max_rss_kib=8882296
+COMPONENT_STAGE storage-holders seconds=4.554318e-02 max_rss_kib=8882296
+COMPONENT_STAGE incoming seconds=1.555927e-01 max_rss_kib=8882296
+COMPONENT_STAGE incoming-and-storage seconds=6.642107e+00 max_rss_kib=8882296
+COMPONENT_STAGE table-methods seconds=2.111042e-02 max_rss_kib=8882296
+COMPONENT_STAGE needed-set seconds=7.163116e+00 max_rss_kib=9165944
+COMPONENT_STAGE seeds seconds=6.305274e-02 max_rss_kib=9165944
+COMPONENT_STAGE attach-seeds seconds=1.106551e+00 max_rss_kib=9166072
+COMPONENT_STAGE attach-tables seconds=3.871531e-01 max_rss_kib=9166072
+COMPONENT_STAGE groups seconds=4.711073e-03 max_rss_kib=9166072
+COMPONENT_STAGE body-summary seconds=2.205524e-01 max_rss_kib=9166072
+COMPONENT_POOL emit jobs=16 units=6195 available_mib=18234 worker_mib=192
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+Traceback (most recent call last):
+  File "/workspaces/repository/experiments/usecases/component-composition/prepare.py", line 1247, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspaces/repository/experiments/usecases/component-composition/prepare.py", line 1220, in main
+    catalog = Components.discover(listed[0], args.tree/'inputs/native.vmlinux',
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/runtime/link/components.py", line 136, in discover
+    return cls(discover_module(ir))
+               ^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/runtime/link/components.py", line 131, in discover_module
+    subprocess.run(command, stdout=output, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[PosixPath('/workspaces/store/trees/edit-loop-native/compiler/link-units'), PosixPath('/workspaces/store/trees/edit-loop-native/inputs/linked-ir.bc'), PosixPath('/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux'), '--components', '--inline-inputs', '/workspaces/store/trees/edit-loop-native/inputs/link.json', '--component-roots', '/workspaces/repository/experiments/usecases/update-stream-20261124/real-fix-updates-20261126/all-definition-roots.json', '--source-module', '/workspaces/store/trees/edit-loop-native/inputs/native-units/arch/x86/boot/startup/gdt_idt.pi.bc', '--source-module', '/workspaces/store/trees/edit-loop-native/inputs/native-units/arch/x86/boot/startup/map_kernel.pi.bc', '--per-view-change', 'check_mem_reg', '--per-view-change', 'futex_private_hash_put', '--per-view-change', 'futex_hash_allocate', '--per-view-change', 'futex_pivot_pending', '--per-view-change', 'alloc_pid', '--per-view-change', 'setattr_prepare', '--per-view-change', 'rb_allocate_cpu_buffer', '--per-view-change', 'eventfs_iterate', '--per-view-change', 'eventfs_create_dir', '--per-view-change', 'eventfs_create_events_dir', '--per-view-change', 'eventfs_remove_rec', '--per-view-change', 'ring_buffer_subbuf_order_set', '--per-view-change', 'trace_event_update_all', '--per-view-change', '__perf_remove_from_context', '--per-view-change', '__perf_event_disable', '--per-view-change', 'walk_page_range_debug', '--per-view-change', 'vmap_range_noflush', '--per-view-change', 'regex_match_full', '--per-view-change', 'bsp_init_amd', '--per-view-change', 'traceprobe_expand_meta_args', '--per-view-change', 'create_kmalloc_caches', '--per-view-change', 'new_kmalloc_cache', '--per-view-change', 'do_kmem_cache_create', '--per-view-change', 'kmem_cache_init', '--per-view-change', 'filesystems_freeze_callback', '--per-view-change', 'filesystems_thaw_callback', '--per-view-change', 'do_thaw_all_callback', '--per-view-change', 'proc_ns_get_link', '--per-view-change', 'proc_ns_readlink', '--per-view-change', '__trace_probe_log_err', '--per-view-change', '__set_print_fmt', '--per-view-change', 'trace_probe_match_command_args', '--per-view-change', '__ftrace_set_clr_event_nolock', '--per-view-change', 'trace_user_fault_read', '--per-view-change', 'event_enable_trigger_free', '--per-view-change', 'enable_trigger_private_data_free', '--per-view-change', 'rhashtable_walk_start_check', '--per-view-change', 'release_task', '--per-view-change', 'lock_task_sighand', '--per-view-change', '__check_buffer_access', '--per-view-change', 'check_tp_buffer_access', '--per-view-change', 'check_buffer_access', '--per-view-change', 'parse_probe_arg', '--per-view-change', 'bus_add_device', '--per-view-change', 'faux_device_create_with_groups', '--per-view-change', 'faux_bus_init', '--per-view-change', 'send_sigio', '--per-view-change', 'send_sigurg', '--per-view-change', 'rt_mutex_start_proxy_lock', '--per-view-change', 'dentry_create', '--per-view-change', 'zap_other_threads', '--per-view-change', 'serial8250_handle_irq', '--per-view-change', 'try_to_unmap_one', '--per-view-change', 'memfd_add_seals', '--per-view-change', '__get_vm_area_node', '--per-view-change', 'srcu_gp_start_if_needed', '--per-view-change', 'process_srcu', '--per-view-change', 'dma_map_resource', '--per-view-change', 'irq_work_sync', '--per-view-change', 'ns_ioctl', '--per-view-change', 'statmount_mnt_idmap', '--per-view-change', 'flush_rcu_sheaves_on_cache', '--per-view-change', 'rb_iter_reset', '--per-view-change', 'ring_buffer_iter_dropped', '--per-view-change', 'ring_buffer_iter_advance', '--per-view-change', 'post_alloc_hook', '--per-view-change', 'prep_new_page', '--per-view-change', 'vm_normal_page', '--per-view-change', 'internal_create_group', '--per-view-change', 'copy_process', '--per-view-change', '__sched_fork', '--per-view-change', 'get_data', '--per-view-change', 'reserve_mem_release_by_name', '--per-view-change', 'bpf_bprintf_prepare', '--per-view-change', 'map_kptr_match_type', '--after-initmem', '--task-view']' died with <Signals.SIGABRT: 6>.

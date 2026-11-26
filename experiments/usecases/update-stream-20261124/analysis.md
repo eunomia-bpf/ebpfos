@@ -630,3 +630,37 @@ match the committed selectors. All16 CLI dry-runs return0. Prelaunch
 host available memory is20GiB. First read these two actual catalogs before
 submitting the remaining14,so a repeated output allocation failure does
 not consume fourteen more attempts. No current caller union is claimed.
+
+## Discovery route closed after stderr review (RQ2)
+
+Coordinator13:22 directs the update stream to continue from the retained
+discovery rather than a fourth variant. That message arrived after the
+first two partition jobs had started. Jobs1811/1812 were stopped at
+13:28:41Z;the queue kill left their two exact prepare/reader process
+groups alive,so groups2846547/2846554 were also killed. Their partial
+worker/resource/request records remain under caller-output-partitions/
+stopped-1811 and stopped-1812. No catalog was produced;the other14 parts
+are not submitted. The input plan is marked withdrawn;raw inputs remain.
+
+1810 own stderr is retained separately as reader-failure-tail.txt and
+diagnosis.json. It completed body-summary after needed-set,then printed
+`COMPONENT_POOL emit jobs=16 units=6195` and std::bad_alloc/SIGABRT.
+The main module is inputs/linked-ir.bc,plus the two recorded Native
+source modules. It does not name a failing component/record or allocation
+size. RSS peak18927992832B is18.927992832 decimal GB (17.63GiB),not
+1.89GB. The process RLIMIT_AS is21474836480B;the20GiB memory reference
+is observational rather than an RSS/cgroup enforcement. These records
+locate an allocation failure during full-IR component output construction,
+not a malformed identified module/record or a proved OOM kill. Source
+minimal_components.h:545-558 keeps every built group until the pool
+finishes and567-577 emits/releases them;this is consistent with output
+retention growth. The exact failed allocation and sole causal limit are
+not recorded. Earlier1808/1809 stop before copy-functions;the Python
+wrapper line131 is a common subprocess failure site,not their internal
+reader stage. No reader/compiler/JIT/verifier or image is rebuilt.
+
+Continue online preparation with1807 actual55 root-selected groups and
+1806 actual61 packages/81 entries. Uncovered caller/inline holders,
+historical5ee source correspondence to c642,init-only entries and empty
+publication tables remain explicit limitations. Do not count a host
+package or loaded table-only program as a successful live update.
