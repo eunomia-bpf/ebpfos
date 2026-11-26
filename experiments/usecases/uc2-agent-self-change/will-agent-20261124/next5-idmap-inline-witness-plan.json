@@ -39,7 +39,7 @@
   "workload": "Same complete libbpf build with nginx/Redis/PostgreSQL,2GiB4vCPU; one untimed diagnostic only",
   "limits": "Finite observation interval, not exhaustive calls or isolation proof. Entry hits do not prove the optimized one-extent/large-map branch was executed. Debugger task/service metrics are diagnostic only, never a keep/gain result.",
   "repeat": "One untimed hardware witness on unchanged admitted object; coordinator07:22 separately authorizes one full timing retry under the named process defect.",
-  "status": "original1779 positive entry but service-incomplete; authorized once-only retry1786 submitted",
+  "status": "repaired1786 witness complete0; positive make entry, normal restoration; nginx1timeout disclosed, not timing",
   "superseded_preparation_job": {
     "job": "1772",
     "trial": "1795677686343047151",
@@ -98,6 +98,7 @@
     "job": "1786",
     "trial": "1795680473756811881",
     "request": "/workspaces/store/queue/job-1786/trials/1795680473756811881/request.json",
-    "status": "submitted once under07:54 named defect authorization"
-  }
+    "status": "complete0"
+  },
+  "repaired_result": "postbuild-client-wait-20261126/retry-1786/result.json"
 }

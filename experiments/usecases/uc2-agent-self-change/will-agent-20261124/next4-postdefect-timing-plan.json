@@ -56,7 +56,7 @@
         "task_time_verdict": null,
         "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
       },
-      "status": "prepared; timing guest not submitted"
+      "status": "prepared; associated repaired witness complete0; timing submission next"
     },
     {
       "label": "sync",
@@ -97,7 +97,7 @@
         "task_time_verdict": null,
         "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
       },
-      "status": "prepared; timing guest not submitted"
+      "status": "prepared; associated repaired witness complete0; timing submission next"
     }
   ],
   "preparations": [
@@ -208,5 +208,6 @@
   "script_source": "b62683cfc0",
   "dry_run": "both scripts complete0;5pairs/10arms each, identical control commands except run name, same explicit build scope, no debugger",
   "preparation_results": "next4-postdefect-preparation/results.json",
-  "measurement_limits": "Both timing variants retain diagnostic INFO-commandstats progress observations every5s. These extra diagnostic queries are disclosed, not a workload request-count/time change or an uninstrumented measurement; no debugger in timing arms."
+  "measurement_limits": "Both timing variants retain diagnostic INFO-commandstats progress observations every5s. These extra diagnostic queries are disclosed, not a workload request-count/time change or an uninstrumented measurement; no debugger in timing arms.",
+  "completed_witness_results": "postbuild-client-wait-20261126/repaired-results.json"
 }

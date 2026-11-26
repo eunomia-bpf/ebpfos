@@ -1346,3 +1346,16 @@ no timing or full service/integrity success follows. Their raw failed outputs
 are preserved, and one corrected witness each is authorized07:54, not yet run.
 1773 is stopped after both first-pair arms were incomplete and its next arm
 was used for diagnosis; no third timing submission is made.
+
+All three repaired post-build witnesses completed0 on 2026-11-26 08:55-08:56:
+1786 ID-map,1787 async readahead,1788 sync readahead. Each has one make entry,
+clean observer close/detach, build/ELF and all client/worker return codes0,
+five named HTTP/Redis byte phases0, final pg_amcheck0, verified1/trusted0
+and publication/restoration1/1/errors0. SET/GET progress reaches the full
+finite workload; the old600s silent-client failure no longer aborts it.
+ID-map nginx recorded one request timeout despite client rc0; it is retained.
+All p99s and build times are diagnostic only, with no paired comparison or
+kept gain. Full per-job records are postbuild-client-wait-20261126/repaired-results.*.
+The startup child's phase called after-withdraw precedes the outer loader's
+actual restoration; its byte check does not prove post-restoration integrity.
+Normal outer restoration is evidenced separately by the loader receipt.

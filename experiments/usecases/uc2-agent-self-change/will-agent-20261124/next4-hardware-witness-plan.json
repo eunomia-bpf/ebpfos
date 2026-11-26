@@ -36,7 +36,7 @@
       "run": "20261126-will-ra-async-entry-witness",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-async-entry-witness",
       "normal_site_job": 1735,
-      "status": "original positive make entry but service-incomplete; authorized once-only retry submitted",
+      "status": "repaired witness complete0; positive make entry and clean restoration",
       "observer_source": "e9bf7c1458",
       "runtime": "same2GiB4vCPU full libbpf with three services; existingRSP/BTF observer; untimed only",
       "decision": "Positive entry in build context permits one corrected timing cohort under52ca6e43eb/c6729a4fa5. Complete armed no-hit witness records not entered in that observed build; incomplete witness leaves reach unknown.",
@@ -91,8 +91,9 @@
         "job": "1787",
         "trial": "1795680474498015085",
         "request": "/workspaces/store/queue/job-1787/trials/1795680474498015085/request.json",
-        "status": "submitted once under07:54 named defect authorization"
-      }
+        "status": "complete0"
+      },
+      "repaired_result": "postbuild-client-wait-20261126/retry-1787/result.json"
     },
     {
       "label": "sync",
@@ -127,7 +128,7 @@
       "run": "20261126-will-ra-sync-entry-witness",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-sync-entry-witness",
       "normal_site_job": 1738,
-      "status": "original positive make entry but service-incomplete; authorized once-only retry submitted",
+      "status": "repaired witness complete0; positive make entry and clean restoration",
       "observer_source": "e9bf7c1458",
       "runtime": "same2GiB4vCPU full libbpf with three services; existingRSP/BTF observer; untimed only",
       "decision": "Positive entry in build context permits one corrected timing cohort under52ca6e43eb/c6729a4fa5. Complete armed no-hit witness records not entered in that observed build; incomplete witness leaves reach unknown.",
@@ -182,8 +183,9 @@
         "job": "1788",
         "trial": "1795680475214798463",
         "request": "/workspaces/store/queue/job-1788/trials/1795680475214798463/request.json",
-        "status": "submitted once under07:54 named defect authorization"
-      }
+        "status": "complete0"
+      },
+      "repaired_result": "postbuild-client-wait-20261126/retry-1788/result.json"
     }
   ],
   "extra_timing": "none before positive entry witness"

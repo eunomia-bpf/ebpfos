@@ -1,0 +1,209 @@
+{
+  "job": "1786",
+  "trial": "1795680473756811881",
+  "target": "map_id_range_up",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-26T08:07:54.223004987Z",
+      "start": "2026-11-26T08:07:54.470383141Z",
+      "end": "2026-11-26T08:56:34.707758194Z",
+      "result": "Success"
+    }
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-idmap-inline-untimed-witness-r2",
+  "hardware_entries": 1194,
+  "make_entries": [
+    {
+      "pid": 12114,
+      "tgid": 12114,
+      "address": 18446744072098938892
+    }
+  ],
+  "observer_completed": true,
+  "detach_reply": "OK",
+  "returncodes": {
+    "build-controller.rc": 0,
+    "build.done": 0,
+    "launch.rc": 0,
+    "database-integrity.rc": 0,
+    "nginx.client-rc": 0,
+    "nginx.worker-rc": 0,
+    "redis.client-rc": 0,
+    "redis.worker-rc": 0,
+    "database.client-rc": 0,
+    "database.worker-rc": 0,
+    "before-publication.integrity-rc": 0,
+    "published.integrity-rc": 0,
+    "midrun.integrity-rc": 0,
+    "before-withdraw.integrity-rc": 0,
+    "after-withdraw.integrity-rc": 0
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "functions": [
+      {
+        "function": "map_id_range_up",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "map_id_range_up",
+              "object": "object-0.o",
+              "load_error": 0,
+              "program": "map_id_range_up",
+              "program_id": 5,
+              "target_btf_id": 90319,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "kernel_rule",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "verified",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 1024,
+                "attach_btf_id": 90319
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "verification time 355281 usec\nstack depth 0\nprocessed 2155 insns (limit 32000000) max_states_per_insn 11 total_states 88 peak_states 328 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "map_id_range_up": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/kernel/user_namespace.c",
+                    "line": 383,
+                    "linkage_name": "",
+                    "name": "map_id_range_up",
+                    "unit": "/ebpfos/source/kernel/user_namespace.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/kernel/user_namespace.c",
+                      "line": 349,
+                      "linkage_name": "",
+                      "name": "map_id_range_up_base",
+                      "unit": "/ebpfos/source/kernel/user_namespace.c"
+                    }
+                  ],
+                  "instructions_without_location": 13,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "diagnostic_build_seconds": 109.830135787,
+  "application_metrics": {
+    "nginx.requests": {
+      "value": 1570.23,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 1,
+        "http_errors": 0
+      }
+    },
+    "nginx.p99": {
+      "value": 976.29,
+      "unit": "ms",
+      "rate": false,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 1,
+        "http_errors": 0
+      }
+    },
+    "redis.set": {
+      "value": 711.24,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.set.p99": {
+      "value": 195.327,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "redis.get": {
+      "value": 819.68,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.get.p99": {
+      "value": 89.983,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.transactions": {
+      "value": 18.266577,
+      "unit": "transactions/s",
+      "rate": true,
+      "errors": {}
+    },
+    "postgres.latency": {
+      "value": 875.917,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.p99": {
+      "value": 4928.236,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    }
+  },
+  "redis_progress_rows": 497,
+  "redis_progress_first": [
+    "275.68",
+    "200000"
+  ],
+  "redis_progress_last": [
+    "2901.17",
+    "2200004"
+  ],
+  "task_time_change": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Untimed debugger/progress-query diagnostics, no gain comparison. Positive entry does not prove optimized-branch execution, isolation or safety. Named after-withdraw snapshot is inside the startup-loader child before outer restoration; it is not a post-restoration byte check."
+}
