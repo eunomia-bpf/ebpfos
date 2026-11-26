@@ -70,5 +70,12 @@
     "kernel/user_namespace.c",
     "--recipe",
     "kernel/.user_namespace.o.cmd"
-  ]
+  ],
+  "producer": {
+    "job": "1762",
+    "trial": "1795676248267330564",
+    "request": "/workspaces/store/queue/job-1762/trials/1795676248267330564/request.json",
+    "status": "submitted",
+    "source": "c6239b56c0"
+  }
 }
