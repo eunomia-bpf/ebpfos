@@ -1,0 +1,21 @@
+{
+  "image": "inputs/native.vmlinux",
+  "symbols": [
+    {
+      "name": "bsearch",
+      "value": "0xffffffff815de370",
+      "size": 103,
+      "section": 1,
+      "binding": "STB_LOCAL"
+    },
+    {
+      "name": "map_id_range_up",
+      "value": "0xffffffff81303c70",
+      "size": 223,
+      "section": 1,
+      "binding": "STB_LOCAL"
+    }
+  ],
+  "cmp_map_id_present": false,
+  "scope": "complete ELF symbol-table exact-name lookup; not a search for equivalent optimized implementations"
+}

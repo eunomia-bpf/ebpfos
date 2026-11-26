@@ -1,0 +1,37 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1752,
+  "versions": [
+    {
+      "version": "map_id_range_up-original",
+      "normal_verdict": "verified",
+      "site_verdict": "accepted",
+      "load_error": 0,
+      "processed_instructions": 662,
+      "cause": "identical original program and BTF",
+      "published": false
+    },
+    {
+      "version": "map_id_range_up-one-extent",
+      "normal_verdict": "load_infrastructure",
+      "site_verdict": "rejected",
+      "load_error": -2,
+      "processed_instructions": 0,
+      "cause": "ldimm64 failed to find the address for kernel symbol 'cmp_map_id'; frozen Native ELF lacks this exact symbol",
+      "published": false
+    }
+  ],
+  "decision": "unavailable_native_callback_dependency_before_measurement",
+  "publication_guests": 0,
+  "measurement_cohorts": 0,
+  "first_kept_gain_seconds": null,
+  "repeat": "none; no producer/image/compiler change or trusted fallback",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

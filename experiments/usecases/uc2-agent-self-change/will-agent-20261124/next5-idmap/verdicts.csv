@@ -1,0 +1,3 @@
+version,normal_verdict,site_verdict,load_error,processed_instructions,cause,published
+map_id_range_up-original,verified,accepted,0,662,identical original program and BTF,False
+map_id_range_up-one-extent,load_infrastructure,rejected,-2,0,ldimm64 failed to find the address for kernel symbol 'cmp_map_id'; frozen Native ELF lacks this exact symbol,False

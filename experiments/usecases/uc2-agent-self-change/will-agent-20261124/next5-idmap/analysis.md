@@ -31,3 +31,24 @@ Normal/site replay1752 is queued after its real dry-run; no publication or
 measurement guest has run. The temporary original-only scope-fixture
 request remains as unused preparation data because actual production
 finished first; it is never used as a candidate or submitted to a guest.
+
+1752 completes one original/candidate normal verify-only replay. The retained
+original is verified (662 processed instructions); the newly source-produced
+candidate stops at ldimm64 resolution with -ENOENT, before processing any
+instruction: kernel symbol cmp_map_id cannot be found. The frozen Native ELF
+has map_id_range_up and bsearch, but no exact cmp_map_id symbol. The source
+producer's original and changed extraction both list bsearch,cmp_map_id as
+dependencies; the original census object and newly source-produced original
+are different artifacts. The retained original's success therefore does not
+establish that this source-producer route can bind its callback. No claim is
+made about optimized equivalent implementations or the safety of unprocessed
+candidate instructions. The standalone reader labels the candidate rejected
+because its normal control returns -2; this is an unresolved native callback
+dependency, not an instruction-level verifier refutation. Complete normal,
+control, submitted input, BTF and serial records are retained in sites-1752.
+
+Decision: unavailable_native_callback_dependency_before_measurement. No
+publication, no task-time cohort, no trusted fallback and no repeated load.
+The branch is not changed to avoid the refusal. First kept gain remains
+unobserved. Image CC/LD/AR=0/0/0; the only compilation was producer1751's
+single component. Normal/site data do not prove semantic equivalence.
