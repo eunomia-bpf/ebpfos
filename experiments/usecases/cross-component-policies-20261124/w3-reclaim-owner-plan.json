@@ -1,0 +1,47 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "named_source_defects": [
+    "migration passed a concrete folio_nid to a helper that preserves every concrete request, so never consulted the declaration; using current would also attribute the migration worker instead of source folio",
+    "shrink_node changed sc->gfp_mask with __GFP_THISNODE, which does not reorder reclaim and changes allocation flags without restoration in that function"
+  ],
+  "change": [
+    "remove tenant_reclaim_nid and the shrink_node GFP override; keep original reclaim path until a real preference policy exists",
+    "explicit migration nid keeps priority; unspecified target reads source folio memcg declaration under RCU with folio_memcg_check; undeclared or uncharged source keeps folio_nid fallback"
+  ],
+  "semantic_cases": [
+    {
+      "explicit_target": "node X",
+      "source_owner": "any",
+      "result": "node X"
+    },
+    {
+      "explicit_target": "NUMA_NO_NODE",
+      "source_owner": "declared node Y",
+      "result": "node Y"
+    },
+    {
+      "explicit_target": "NUMA_NO_NODE",
+      "source_owner": "undeclared or no memcg",
+      "result": "original folio node"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/vmscan.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126"
+  ],
+  "status": "source correction; compile/projection pending",
+  "limits": "No migration compile recipe in the frozen tree; no NUMA/MIGRATION guest, layout install or placement measurement. Reclaim policy, declaration initialization/population/valid node authority and complete holder closure remain open. Old source/lowering/raw results retained."
+}

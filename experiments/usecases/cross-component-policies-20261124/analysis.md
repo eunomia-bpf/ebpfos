@@ -516,6 +516,27 @@ measurement.
 
 ## Tenant placement across allocation, reclaim and migration (W3), source layer
 
+Source correction, 2026-11-26: the earlier scope claim below is superseded.
+The old migration expression passed a concrete `folio_nid(src)` into a helper
+that immediately returns concrete requests, so the tenant declaration was never
+consulted there. Reading the current worker's declaration would also identify
+the wrong owner. The source now preserves an explicit migration target; only
+an unspecified target reads the source folio's memcg declaration under RCU,
+then falls back to the original folio node. `folio_memcg_check` accepts folios
+without a charged memcg; the folio/objcg stability follows migration's existing
+source isolation, and no reference escapes the RCU section. This is source
+reasoning, not execution evidence or installed memcg field/lifetime proof.
+
+The old `shrink_node` `__GFP_THISNODE` assignment does not reorder reclaim and
+changes allocation flags. It and `tenant_reclaim_nid` are removed. Reclaim is
+now unchanged, and a tenant-aware reclaim preference remains unimplemented.
+Existing allocation preference source is retained; no eligibility, GFP mask,
+nodemask or fallback is changed by this correction. Frozen non-NUMA and absent
+MIGRATION settings still prevent placement runs; migration remains projection
+only. The old lowering records remain historical, not evidence of the corrected
+migration body. See `w3-reclaim-owner-plan.json` for the focused source proof.
+
+
 `tenant-reclaim-migration.patch` adds one declared node per memory cgroup and
 honours it at the boundaries that decide where a tenant's kernel memory lives:
 page allocation (`__alloc_frozen_pages_noprof`, `alloc_pages_bulk_noprof`,

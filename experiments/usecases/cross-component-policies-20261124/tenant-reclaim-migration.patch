@@ -7,7 +7,7 @@ diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
  
 +	/* The node this tenant asked its kernel memory to be placed on, stored
 +	 * as nid + 1 so zero means "not declared" (the original behaviour).
-+	 * It steers allocation, reclaim order and migration target; it never
++	 * It steers allocation and migration target; it never
 +	 * changes eligibility.
 +	 */
 +	int tenant_preferred_nid;
@@ -56,43 +56,6 @@ diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
  static inline struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio)
  {
  	return NULL;
-diff --git a/mm/vmscan.c b/mm/vmscan.c
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -6184,6 +6184,18 @@
- 	} while ((memcg = mem_cgroup_iter(target_memcg, memcg, partial)));
- }
- 
-+/* The tenant's kernel-memory placement target. A cgroup may declare the
-+ * node whose memory it wants back first; scanning preference only, never a
-+ * change to which pages are eligible or how many are freed.
-+ */
-+static int tenant_reclaim_nid(struct scan_control *sc, int fallback)
-+{
-+	struct mem_cgroup *memcg = sc->target_mem_cgroup;
-+	int declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
-+
-+	return declared ? declared - 1 : fallback;
-+}
-+
- static void shrink_node(pg_data_t *pgdat, struct scan_control *sc)
- {
- 	unsigned long nr_reclaimed, nr_scanned, nr_node_reclaimed;
-@@ -6201,6 +6214,14 @@
- 
- 	target_lruvec = mem_cgroup_lruvec(sc->target_mem_cgroup, pgdat);
- 
-+	/* Reclaim's own allocations for this node are drawn from the tenant's
-+	 * declared node, so the memory kswapd needs while returning a tenant's
-+	 * pages lands where the tenant lives. Which pages are eligible, the
-+	 * scan balance and the reclaimed count are the original ones.
-+	 */
-+	if (tenant_reclaim_nid(sc, pgdat->node_id) != pgdat->node_id)
-+		sc->gfp_mask |= __GFP_THISNODE;
-+
- again:
- 	memset(&sc->nr, 0, sizeof(sc->nr));
- 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
@@ -138,17 +101,23 @@ diff --git a/mm/slub.c b/mm/slub.c
 diff --git a/mm/migrate.c b/mm/migrate.c
 --- a/mm/migrate.c
 +++ b/mm/migrate.c
-@@ -2197,7 +2197,12 @@
+@@ -2196,8 +2196,17 @@
+ 	mtc = (struct migration_target_control *)private;
  	gfp_mask = mtc->gfp_mask;
  	nid = mtc->nid;
- 	if (nid == NUMA_NO_NODE)
+-	if (nid == NUMA_NO_NODE)
 -		nid = folio_nid(src);
-+		/* A tenant that declared a placement node migrates onto it, so
-+		 * the copy of a page it owns lands where it lives. An explicit
-+		 * target keeps priority and an undeclared tenant keeps the
-+		 * folio's own node.
-+		 */
-+		nid = tenant_placement_nid(folio_nid(src));
++	if (nid == NUMA_NO_NODE) {
++		struct mem_cgroup *memcg;
++		int declared;
++
++		/* Follow the source folio owner, not the migrating worker. */
++		rcu_read_lock();
++		memcg = folio_memcg_check(src);
++		declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
++		rcu_read_unlock();
++		nid = declared ? declared - 1 : folio_nid(src);
++	}
  
  	if (folio_test_hugetlb(src)) {
  		struct hstate *h = folio_hstate(src);

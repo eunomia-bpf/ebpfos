@@ -240,7 +240,7 @@
         "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
       }
     },
-    "note": "one declared node per cgroup, stored as nid+1 (zero = undeclared), honoured by page allocation, slab allocation, reclaim preference and the migration target; mm/migrate.c is projection-only because the restored build has no migrate.o.cmd",
+    "note": "Per-cgroup nid+1 declaration for unspecified page/slab allocation; explicit migration target wins, otherwise use the source folio owner declaration and then source node. Reclaim preference remains unimplemented: shrink_node is unchanged after removing the invalid __GFP_THISNODE override. Migration source projection only under frozen non-NUMA/non-MIGRATION config; declaration population/layout lifetime remain open.",
     "patches": [
       "tenant-reclaim-migration.patch"
     ]
