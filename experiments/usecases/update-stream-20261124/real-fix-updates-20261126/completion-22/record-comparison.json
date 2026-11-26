@@ -1,0 +1,30 @@
+{
+  "prior_receipts_compared": 18,
+  "fields_compared": [
+    "applied",
+    "bound_text_entries",
+    "restored_text_entries",
+    "linked_operations",
+    "loaded_verified",
+    "loaded_trusted",
+    "publish_pause_ns",
+    "detach_pause_ns",
+    "services_ok",
+    "build_returncode",
+    "database_integrity_returncode"
+  ],
+  "changed_prior_values": [],
+  "completed_missing_receipts": 3,
+  "all_three_controller_137": true,
+  "all_three_service_and_integrity_failures": true,
+  "report_jobs": [
+    1866,
+    1868
+  ],
+  "guest_replays": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

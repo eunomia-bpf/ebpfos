@@ -1008,3 +1008,60 @@ the committed18-receipt table and actual dry-run0. Its exact initial queue
 request matches next-arm-after18-plan.json. The job only reports the next
 completion event;no new guest,Source frontend or discovery is scheduled.
 The next event remains unobserved.
+
+## Completed exports without admission receipts (RQ2, November26)
+
+The previous incremental summaries counted publication receipts but omitted
+completed guests that failed before writing one. Their commit rows existed;
+the headline receipt count was not the completed-guest denominator. The
+report now separates completion, receipt, worker failure and integrity failure.
+It uses the same export-completion condition as the event observer. A serial
+file being exported does not remove an unfinished arm from subsequent events.
+No admission rule or workload setting changed.
+
+The corrected snapshot is real-fix-updates-20261126/completion-22:
+22 completed guests,19 receipts=7 complete publication/restoration,
+2 partial and10 without a runnable binding;3 completed guests have no
+publication receipt. All3 have service and integrity failures. The79-commit/
+103-function denominator still includes18 named production failures. This
+supersedes any reading of the earlier18-receipt snapshot as18 total completed
+guests or as evidence that every completed guest passed its service checks.
+
+| Fix | Requested functions | Observed admission and service result |
+| --- | --- | --- |
+| 3cc26c8907db | walk_page_range_debug; vmap_range_noflush | guest OOM; image-link exits137; normal verdict and trusted retry unobserved |
+| 83c756f3f7a5 | regex_match_full | guest OOM; image-link exits137; normal verdict and trusted retry unobserved |
+| b174d40adda6 | __trace_probe_log_err | guest OOM; image-link exits137; normal verdict and trusted retry unobserved |
+| 4349e4dd25b2 | kmem_cache_init | normal/trusted both-2,missing .str.13716;zero loads,no publication;service/build/integrity checks0 |
+
+Each OOM guest reaches RT_COMPONENT_COMPLETE and exports its results. This
+is interrupted admission,not an unfinished boot or a final verifier refusal.
+Kernel OOM records name python3.12,Redis,PostgreSQL and image-link as victims;
+the allocation stacks include bpf_copy_verifier_state,push_stack and
+ do_check_main. The final unreclaimable slab counts are415359,416809 and
+416331 pages respectively. These snapshots show severe kernel-memory
+pressure during verification;they do not attribute every allocated page to
+one subsystem. nginx worker returns0,Redis/PostgreSQL workers1;initial
+integrity0 becomes after-withdraw1 and pg_amcheck1. libbpf build and ELF checks
+return0. There is no observed successful publication/restoration or switch
+time,and no complete per-program verdict record. A preceding load in the
+two-object package cannot be reconstructed from its loading lines alone.
+
+The guests retain the original2048MiB setting. run-memory records show
+18943/20458/26968MiB host availability before launch and zero launch wait;
+the separate3072MiB guest_mib field is the admission reservation,not QEMU's
+configured RAM. There is no retained holder receipt or holder FD record for
+these arms,so this failure is not evidence of held-version growth or of a
+Linux defect being caught. Memory/budget settings stay frozen;no guest is
+repeated to repair the missing conclusions.
+
+The human-reviewed causes and exact kernel-log line references are in
+completion-22/admission-interruptions.csv;all4 new complete raw directories
+are retained under live-commits/<commit>/record.tar.gz. Collector1862 and
+focused report jobs1866/1868 have their own request/receipt/resource records.
+Both report jobs return0. record-comparison.json confirms that the prior18
+receipts retain every compared binding,restoration,tier,time,service,build
+and integrity value. Older snapshots remain as recorded. No guest replay,
+producer,Source frontend or image build was run:CC/LD/AR0/0/0. Actual entry
+execution,full current caller/ABI/layout/invariant closure and physical
+retirement remain open as before.
