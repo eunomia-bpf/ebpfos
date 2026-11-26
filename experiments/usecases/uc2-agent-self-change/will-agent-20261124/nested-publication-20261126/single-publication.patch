@@ -1,0 +1,19 @@
+--- a/experiments/usecases/uc1-specialized/application_cases.py
++++ b/experiments/usecases/uc1-specialized/application_cases.py
+@@ -1386,9 +1386,14 @@
+         # ran the whole live window twice (probe-r4-defect4: the hold line
+         # appears both inside the image-link command and on its own).
+         # (USECASE, 2026-11-25, runner defect 5.)
+-        hold_inside_loader = bool(package) and not getattr(a,'workload_controller',None)
++        # The startup wrapper below already owns scoped publication. Its
++        # build child runs the hold directly, never a second loader writing
++        # the same publication files. Global switching keeps its inner load.
++        if package and not a.switch_global and not getattr(a,'workload_controller',None):
++            publication = '/bin/busybox sh /case4-hold.sh'
++        hold_inside_loader = bool(package) and a.switch_global and not getattr(a,'workload_controller',None)
+         if build_disk or (a.switch_global and package):
+-            if not hold_inside_loader:
++            if not hold_inside_loader and publication != '/bin/busybox sh /case4-hold.sh':
+                 publication+='\n/bin/busybox sh /case4-hold.sh'
+         else:
+             publication='/bin/busybox sh /case4-snapshot.sh midrun'

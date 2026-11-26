@@ -1,0 +1,48 @@
+{
+  "question": "Does a startup-scoped build run invoke the same package loader twice?",
+  "source_commit": "60551ba6d00e273b61d558dfc70a2c054b24593b",
+  "job": 1742,
+  "trial": "1795669355921370091",
+  "arm": "pair-02-upstream",
+  "outcome": "guest incomplete600s; no final archive",
+  "source_reach": "scope_from_start builds publication as an inner image-link hold, then the startup wrapper invokes image-link around scoped-services.sh",
+  "outer_loader": "launch.sh --cgroup case4-build -- sh /scoped-services.sh",
+  "inner_loader": "scoped-services.sh --cgroup case4-build -- sh /case4-hold.sh",
+  "shared_outputs": [
+    "/output/publication.json",
+    "/output/publication.stdout",
+    "/output/publication.stderr"
+  ],
+  "observed_load_records": [
+    {
+      "function": "page_cache_async_ra",
+      "tier": "verified",
+      "program_id": 5,
+      "reported_bytes": "1030"
+    },
+    {
+      "function": "page_cache_async_ra",
+      "tier": "verified",
+      "program_id": 5,
+      "reported_bytes": "1030"
+    },
+    {
+      "function": "page_cache_async_ra",
+      "tier": "verified",
+      "program_id": 11,
+      "reported_bytes": "1030"
+    },
+    {
+      "function": "page_cache_async_ra",
+      "tier": "verified",
+      "program_id": 11,
+      "reported_bytes": "1030"
+    }
+  ],
+  "control_hold_invocations": 2,
+  "limits": "Duplicate publication/hold is established from retained scripts, not inferred from timeouts. It does not prove the reason for missing Redis completion or console silence. Candidate execution counters and whole-cohort outcomes stay separate.",
+  "repair": "single-publication.patch: startup-scoped non-global child uses hold directly; avoid appending a duplicate hold when control already uses it. Preserve existing global-switch/custom-controller behavior.",
+  "repair_state": "tracked patch only; not applied or run; patched Python syntax passes",
+  "why_deferred": "Existing1742/1743 and the running arithmetic cohort spawn future arms from shared application_cases.py; changing it now would mix runner semantics within their one permitted cohort. Apply after consumers finish, then focused preparations before any new run.",
+  "repeat": "No new cohort or additional repeat requested; readahead reach remains independently absent from retained profiles."
+}

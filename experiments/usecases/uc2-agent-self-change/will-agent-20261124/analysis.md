@@ -1206,3 +1206,21 @@ and target execution counters remain unobserved, not zero or successful.
 No causal component effect, kept gain or Redis deadlock is inferred; the
 control also failed without the candidate. The existing cohort continues,
 with no additional repeat or settings change.
+
+A separate startup-scoped runner defect is established by retained scripts
+(nested-publication-20261126): launch.sh invokes image-link around
+scoped-services.sh, which invokes it again around case4-hold.sh, using the
+same publication JSON/stdout/stderr paths. Async1742 pair02 candidate logs
+verified program IDs5 then11. The control launch invokes the hold twice.
+This proves duplicate publication/observation and overwritten output paths,
+not the cause of the600s silence or a Redis deadlock. That candidate's build
+metrics remain partial; there is no final archive or complete comparison.
+
+The concrete repair is retained as single-publication.patch, not applied to
+the shared runner while1742/1743 and the arithmetic cohort still generate
+future arms. It makes the ordinary startup-scoped child run the hold directly
+and avoids appending a hold already present in the control. Global switching
+and custom controllers retain their existing paths. Patched Python syntax
+passes; actual preparation/guest behavior is untested. Apply after the running
+consumers finish, then verify focused preparations. No new readahead run is
+requested: the workload's independent reach limit is unchanged.
