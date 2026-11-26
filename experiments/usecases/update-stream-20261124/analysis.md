@@ -524,3 +524,13 @@ and retired_after_initmem,not a live root inferred from its ELF symbol.
 The next discovery uses the existing changed-member/per-view path through
 Components.discover,without the group-root filter. No code-generation or
 compiler comparison changes are needed.
+
+The existing preparation CLI now exposes --changed-component-members as
+a thin delegation to Components.discover(after_initmem,task_view,
+changed_members),with the same Native linked inputs and existing reader.
+It passes no --component-roots filter and applies no root-name jq filter
+to the returned caller groups. The prior prefix/root-only modes retain
+their behavior. The75-member union is conservative for selecting required
+caller paths;it is not a per-fix proof of complete provenance or of layout/
+state compatibility. Actual dry-run returns0 before submission. No C++
+reader/compiler rebuild,C frontend,verifier rule or guest is included.

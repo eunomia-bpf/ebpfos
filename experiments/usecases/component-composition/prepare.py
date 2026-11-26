@@ -874,6 +874,8 @@ def main():
     parser.add_argument('--source-prefix', action='append', help='all roots of these subsystems from the restored Source inventory')
     parser.add_argument('--component-roots', type=Path,
         help='explicit producer target/root JSON for the same discovery reader, instead of Source-file prefixes')
+    parser.add_argument('--changed-component-members', type=Path,
+        help='changed member JSON for the existing per-view caller-path discovery, without filtering group roots')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--catalog', type=Path, help='reuse an existing selected compiler catalog')
     parser.add_argument('--discovery-input', type=Path, help='select from retained complete compiler discovery output')
@@ -1118,6 +1120,7 @@ def main():
     if args.dry_run:
         print(json.dumps(dict(tree=str(args.tree), source_prefix=args.source_prefix,
             component_roots=str(args.component_roots) if args.component_roots is not None else None,
+            changed_component_members=str(args.changed_component_members) if args.changed_component_members is not None else None,
             out=str(args.out), compiler='existing component producer only',
             releases=args.releases, implementation='upstream' if args.releases else 'code-generation control',
             catalog=str(args.catalog) if args.catalog else None,
@@ -1205,7 +1208,24 @@ def main():
                               wait_only=True, kernel_revision='c6426300d8')
         if code:
             return code
-    catalog = (Components.open(args.catalog) if args.catalog else
+    if args.changed_component_members is not None:
+        from tools.aot.tree import modules
+        listed = modules(args.tree)
+        folder = args.out/'discovery'
+        folder.mkdir(parents=True, exist_ok=True)
+        changed = list(json.loads(args.changed_component_members.read_text()))
+        catalog = Components.discover(listed[0], args.tree/'inputs/native.vmlinux',
+            work=folder, source_modules=listed[1:], reader=args.reader or args.tree/'compiler/link-units',
+            remarks=['--inline-inputs', str(args.tree/'inputs/link.json')],
+            after_initmem=True, changed_members=changed, task_view=True)
+        catalog.write(folder/'catalog.json')
+        (folder/'selection.json').write_text(json.dumps(dict(
+            changed_component_members=str(args.changed_component_members),
+            changed_members=changed, components=len(catalog.list()),
+            selection='Existing per-view needed caller paths; no group-root name filter',
+            image_build=False, C_frontends=0))+'\n')
+    else:
+        catalog = (Components.open(args.catalog) if args.catalog else
                subsystem_catalog(args.tree, args.source_prefix, args.out/'discovery', args.discovery_input,
                                  reader=args.reader, component_roots=args.component_roots)
                if args.source_prefix or args.component_roots is not None else None)

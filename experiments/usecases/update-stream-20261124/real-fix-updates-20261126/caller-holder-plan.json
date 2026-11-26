@@ -1,0 +1,31 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "reason": "Root-selection1807 has changed_members empty; private targets require actual needed caller paths. Existing Components.discover changed-member mode supplies these without C++ changes.",
+  "command": [
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-holders",
+    "--changed-component-members",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+    "--reader",
+    "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+    "--discover-only"
+  ],
+  "dry_run_returncode": 0,
+  "changed_members": 75,
+  "selection": "Existing per-view caller-path closure union of all75 proposed source targets, not a new admission filter or a per-fix complete-provenance proof",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "memory_reference_gib": 12,
+  "per_process_address_space_limit_bytes": 12884901888
+}
