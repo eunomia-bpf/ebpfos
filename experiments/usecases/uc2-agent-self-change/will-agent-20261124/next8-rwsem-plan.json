@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "original entry positive; candidate compiled1842, normal/site1843 submitted; original final services/restoration pending",
+  "status": "candidate refused1843 before publication; original full services/restoration1841 pending",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -253,7 +253,7 @@
       "Original wrapper helper body expanded without replacing any other kernel function."
     ],
     "risks": "Compiler may emit identical or larger code; ordinary verifier/site correspondence may reject. No expected gain from profile shares or prefix counts; function entry does not prove waiters branch entry.",
-    "status": "compiled different code; normal/site/candidate entry/timing pending",
+    "status": "refused before execution; do not run planned candidate entry/preparation/timing commands",
     "producer": {
       "job": 1842,
       "trial": "1795706650366708935",
@@ -326,15 +326,16 @@
       "20261126-rwsem-postdecrement-linux-entry-witness",
       "switch-prepare"
     ],
-    "conditional_future_steps": "Candidate entry/preparation commands are plans only; do not run if ordinary/site report refuses. If admitted, one own candidate entry witness before a single5pair Linux cohort under unchanged keep rule.",
+    "conditional_future_steps": "WITHDRAWN PLAN: ordinary candidate rejects1843. Do not run candidate entry/preparation or timing commands; no trusted fallback or repeated guest.",
     "sites": {
       "job": 1843,
       "trial": "1795706752314171754",
       "request": "/workspaces/store/queue/job-1843/trials/1795706752314171754/request.json",
-      "status": "submitted",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-candidate-sites-20261126",
-      "available_gib_before_submit": 24,
-      "dry_run": "complete0;normal verify-only original/candidate pair,6144MiB4CPU/loadjobs4/60s unchanged;no execution"
+      "status": "complete0;original verified0/siteaccepted;candidate rejected-13 at59 pointer-bitwise,site rejected91pending",
+      "result": "next8-rwsem/candidate-sites-1843/result.json",
+      "dry_run": "complete0;paired normal verify-only6144MiB4CPU/loadjobs4/60s unchanged",
+      "available_gib_before_submit": 24
     },
     "conditional_timing_command": [
       "prlimit",
@@ -365,6 +366,6 @@
       "5",
       "switch-run"
     ],
-    "conditional_timing_preconditions": "Plan only, not submitted: ordinary admission/report before execution; actual candidate loaded verified and build-task hardware entry before any timed cohort; full candidate diagnostic services/bytes/pg/restoration result retained. Exactly one5pair cohort, unchanged keep rule; no debugger or host-noise exclusion/repeat."
+    "conditional_timing_preconditions": "WITHDRAWN PLAN after1843 ordinary rejection; no cohort submitted"
   }
 }

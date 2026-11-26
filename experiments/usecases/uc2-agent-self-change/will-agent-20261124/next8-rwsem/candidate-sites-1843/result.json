@@ -1,0 +1,39 @@
+{
+  "job": 1843,
+  "trial": "1795706752314171754",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-candidate-sites-20261126",
+  "versions": [
+    {
+      "id": "up_write-original",
+      "normal_status": "verified",
+      "load_error": 0,
+      "instruction": 35,
+      "diagnostic": "verified",
+      "site_status": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false
+    },
+    {
+      "id": "up_write-postdecrement",
+      "normal_status": "rejected",
+      "load_error": -13,
+      "instruction": 59,
+      "diagnostic": "R3 bitwise operator |= on pointer prohibited",
+      "site_status": "rejected",
+      "site_failures": 1,
+      "site_pending": 91,
+      "published": false
+    }
+  ],
+  "decision": "refused before any candidate publication or task-time cohort; no trusted fallback",
+  "candidate_execution_witness_job": null,
+  "measurement_cohorts": 0,
+  "task_time_delta_seconds": null,
+  "service_p99_ms": null,
+  "candidate_data_integrity": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Original1841 actual make entry is original reach only, not candidate execution or waiter branch reach. Candidate ordinary failure and91pending site premises are admission limits, not semantic counterexamples. No new runtime guard/verifier/permission/contract/log-budget change or repeated guest. Compilation comparison1216->1224B is C-baseline versus candidate BPF executable code, not JIT size or retained normal baseline (36submitted instructions versus candidate153)."
+}

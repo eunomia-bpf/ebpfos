@@ -1,0 +1,26 @@
+[
+  {
+    "id": "up_write-original",
+    "baseline": "up_write-original",
+    "family": "build-rwsem-postdecrement",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "up_write",
+    "function": "up_write",
+    "source_object": "object-0_12807.o",
+    "source_entry": 3041
+  },
+  {
+    "id": "up_write-postdecrement",
+    "baseline": "up_write-original",
+    "family": "build-rwsem-postdecrement",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-postdecrement-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "up_write",
+    "function": "up_write",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

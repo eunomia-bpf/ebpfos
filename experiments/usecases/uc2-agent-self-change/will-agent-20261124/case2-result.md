@@ -666,3 +666,12 @@ pubrestore1/1/errors0. Nginx32 request timeouts are retained; debug p99
 nginx203.31/RedisSET62.399GET45.055/PG7208.23ms, debug build10.346144367s,
 no gain or paired-control claim. Candidate1836 remains refused/unexecuted.
 See next7-filename/original-witness-1834/result.json.
+
+up_write post-decrement proposal: original1841 actual make7791 entry was
+committed before source2d9ef12540. Producer1842 compiled different BPF code
+(C-baseline1216B/candidate1224B; not a JIT/running-baseline size comparison).
+1843 original ordinary verified0; candidate rejected-13 at59, R3 bitwise
+operator |= on pointer prohibited; item19 rejected/91pending. No candidate
+publication, entry, timing, p99/integrity comparison or trusted fallback.
+Original1841 final services/restoration pending. See next8-rwsem/analysis.md.
+First kept gain remains null; planned candidate witness/cohort withdrawn.
