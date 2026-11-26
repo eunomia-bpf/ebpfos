@@ -77,5 +77,10 @@
   },
   "component_frontends": 0,
   "guest": false,
-  "limitations": "Baseline holder graph is not proof of changed shared layout, field contracts or old-state acceptance; actual composition follows with retained Source units."
+  "limitations": "Baseline holder graph is not proof of changed shared layout, field contracts or old-state acceptance; actual composition follows with retained Source units.",
+  "submission": {
+    "job": "1800",
+    "receipt": "/workspaces/store/queue/job-1800/trials/1795691306718338870/receipt.json"
+  },
+  "following_composition": "Existing update_stream produce-stage with --component-catalog discovery/catalog.json --reuse-source-units; no recompiled Source or invented entry records"
 }

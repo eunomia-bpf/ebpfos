@@ -215,7 +215,7 @@ def project_stream(tree,plan,out,*,dry_run=False):
 
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                   native_formals=None,native_pointer_fields=None,reuse_source_units=False,
-                  native_unit_library=None):
+                  native_unit_library=None,component_catalog=None):
     """Use the existing Source, composition, emission and target-binding paths."""
     from importlib import import_module
     from runtime.link.components import Components
@@ -229,14 +229,23 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         changed.update(name.rsplit(':',1)[-1]for name in versions[identity].get('functions','').split(';')if name)
     intended=next(r for r in versions.values()if int(r['order'])==number)
     changed.update(name.rsplit(':',1)[-1]for name in intended.get('functions','').split(';')if name)
-    originals=json.loads(entries_path.read_text())
-    all_holders=Components.from_entries(originals)
-    groups=[g for g in all_holders.list()if changed.intersection(g['members'])]
+    if component_catalog is not None:
+        sources=producer.subsystem_sources(tree,['/'+path.lstrip('/')for path in record['source_inputs']])
+        changed.update(name for path,names in sources.items()if path in record['source_inputs']for name in names)
+        all_holders=Components.open(component_catalog)
+        groups=all_holders.list()
+    else:
+        originals=json.loads(entries_path.read_text())
+        all_holders=Components.from_entries(originals)
+        groups=[g for g in all_holders.list()if changed.intersection(g['members'])]
     represented={name for g in groups for name in g['members']}
-    catalog=Components(dict(components=groups,source=str(entries_path),scope=all_holders.catalog['scope']))
+    holder_source=component_catalog if component_catalog is not None else entries_path
+    catalog=Components(dict(components=groups,source=str(holder_source),
+        scope=all_holders.catalog.get('scope','Compiler-discovered selected component catalog')))
     result=dict(research_questions=['RQ2'],stage=number,commit=record['commit'],
         prefix_complete=record.get('candidate_is_complete_prefix',False),
-        intended_projection_status=record['status'],retained_holder_source=str(entries_path),
+        intended_projection_status=record.get('status'),retained_holder_source=str(holder_source),
+        holder_selection='explicit compiler catalog'if component_catalog is not None else'changed members in retained entries',
         selected_components=len(groups),changed_functions=sorted(changed),
         changed_functions_without_retained_holder=sorted(changed-represented),
         native_formals=str(native_formals)if native_formals else None,
@@ -297,7 +306,7 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         producer_failures=len(failures),package=str(emitted/'files.json')if entries else None,
         source_units=str(units),previous_records=str(previous)if previous else None,
         unresolved_runtime_stages=record.get('unresolved_runtime_stages',[]),
-        scope='Actual retained-holder production; prefix gaps and unrepresented holders remain explicit. No verifier verdict or runtime success inferred.')
+        scope='Actual selected-holder production; prefix gaps and unrepresented holders remain explicit. No verifier verdict or runtime success inferred.')
     write_if_changed(projection.parent/'production-result.json',json.dumps(result,indent=2)+'\n')
     return result
 
@@ -318,6 +327,7 @@ def main():
     parser.add_argument('--base-projection',type=Path,help='changed-file snapshot at the series merge base')
     parser.add_argument('--produce-stage',type=int,help='produce an update through the existing shared component pipeline')
     parser.add_argument('--catalog-entries',type=Path,help='retained entries supplying actual holder membership and binding records')
+    parser.add_argument('--component-catalog',type=Path,help='use every holder in an explicit compiler-discovered selection instead of reconstructing holders from entries')
     parser.add_argument('--native-formals',type=Path,help='existing frozen Native unused-formal facts for component Source adaptation')
     parser.add_argument('--native-pointer-fields',type=Path,help='existing frozen Native pointer-field call facts for component Source adaptation')
     parser.add_argument('--reuse-source-units',action='store_true',help='compose retained candidate units again without a Source frontend')
@@ -329,9 +339,10 @@ def main():
         return
     if args.produce_stage is not None:
         print(json.dumps(produce_stage(args.tree.resolve(),args.plan.resolve(),args.out.resolve(),
-            args.produce_stage,args.catalog_entries.resolve(),jobs=args.jobs,dry_run=args.dry_run,
+            args.produce_stage,args.catalog_entries.resolve()if args.catalog_entries else None,jobs=args.jobs,dry_run=args.dry_run,
             native_formals=args.native_formals,native_pointer_fields=args.native_pointer_fields,
-            reuse_source_units=args.reuse_source_units,native_unit_library=args.native_unit_library)))
+            reuse_source_units=args.reuse_source_units,native_unit_library=args.native_unit_library,
+            component_catalog=args.component_catalog)))
         return
     if args.adapt_projection:
         print(json.dumps(adapt_source_projection(args.tree.resolve(),args.adapt_projection.resolve(),
