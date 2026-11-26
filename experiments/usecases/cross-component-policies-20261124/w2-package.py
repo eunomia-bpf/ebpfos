@@ -6,7 +6,7 @@ policy patches this experiment already validated, and the resulting entries are
 bound to the frozen image with the existing binder and packaged by
 `runtime.link.image.prepare`. No new mechanism, no image or kernel build.
 
-usage: package.py --tree T --out DIR [--unit net/ipv4/tcp.c ...]
+usage: w2-package.py --tree T --out DIR [--unit kernel/sched/fair.c ...]
 """
 import argparse
 import json
@@ -17,23 +17,22 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
 
-# Retained lowering runs that carry W2: the block/task/sock layers and the
-# page-cache layer. Each entry names the unit and the run that produced it.
-# The old scheduler bodies copied leases between unrelated tasks. They are
-# omitted: the canonical scheduler preserves each task's existing lease.
+# Retained lowering inputs for the current source layers. The obsolete
+# recvmsg, scheduler-neighbor and folio-wait lease adoption bodies are omitted.
+# CPU selection now has its own source version; the clear setter is current.
 RUNS = {
     'raw/cross-policy-W2receive-1626k': [
-        'net/ipv4/tcp.c', 'net/ipv4/tcp_input.c', 'net/ipv4/tcp_output.c',
+        'net/ipv4/tcp_input.c', 'net/ipv4/tcp_output.c',
         'net/core/sock.c',
     ],
-    'raw/cross-policy-W2cache-1626j': ['mm/filemap.c'],
+    'raw/W2-cpu-request-order-20261126': ['kernel/sched/fair.c'],
     # The ordering half: the comparator and the request/bio lease carriers.
     'raw/cross-policy-W2-1626p': ['block/blk-mq-sched.c', 'block/blk-merge.c',
                                    'block/blk-flush.c', 'block/blk-mq.c',
                                    'block/bio.c', 'block/blk-core.c'],
     # The explicit setter: without it nothing writes a lease, so the carriers
     # would carry zeros and the arm would measure a no-op.
-    'raw/cross-policy-W2setter-1626j': ['kernel/sys.c'],
+    'raw/W2-lease-clear-20261126': ['kernel/sys.c'],
 }
 
 
@@ -71,7 +70,9 @@ def main():
         raise SystemExit('no lowered W2 unit selected')
     record = dict(tree=str(args.tree), units=[dict(run=p['run'], unit=p['unit'],
                     functions=[e['function'] for e in p['entries']]) for p in plan],
-                  entries=total, compile=False, image_build=False)
+                  entries=total, compile=True, image_build=False,
+                  original_field_facts=True,
+                  source_identity='canonical kernel path with the retained projection overlay')
     if args.dry_run:
         print(json.dumps(record))
         return
@@ -92,9 +93,9 @@ def main():
             folder = Path(args.tree) / run / 'units' / unit
             # The proposed contents of this unit are the projection's output
             # for the same file, which the lowering used.
-            source = Path(args.tree) / run / 'projection/new' / unit
-            if not source.is_file():
-                raise SystemExit(f'{unit}: no projected source at {source}')
+            projected_source = Path(args.tree) / run / 'projection/new' / unit
+            if not projected_source.is_file():
+                raise SystemExit(f'{unit}: no projected source at {projected_source}')
             entry_work = Path(args.out) / 'units' / unit.replace('/', '__')
             recipe = Path(unit).parent / ('.' + Path(unit).stem + '.o.cmd')
             functions = [u['function'] for u in
@@ -102,9 +103,13 @@ def main():
             # The unit needs the policy's changed headers as well as its own
             # changed body, so the same overlay the lowering used is passed.
             overlay = Path(args.tree) / run / 'overlay.json'
+            # The overlay supplies changed contents under the original logical
+            # source name, as in the single-function producer. Staging paths
+            # must not become Native literal/import names. Only original
+            # unchecked field facts are carried into the changed body.
             entries = propose(args.tree, recipe, functions, entry_work,
-                              source=Path(source),
-                              overlay=overlay if overlay.is_file() else None)
+                              source=ROOT / 'kernel' / unit,
+                              overlay=overlay, original=True)
             bind(entries, resolver, entry_work / 'bound',
                  codegen=compiler / 'bpf-codegen', bind_pools=True)
             descriptors.extend(json.loads((entry_work / 'bound/entries.json').read_text()))

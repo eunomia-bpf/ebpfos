@@ -1682,3 +1682,25 @@ Source projection and compiler receipts are in source-results/W2-1826. This
 is focused lowering of these roots, not proof of complete holder closure,
 normal verifier admission, installed fields or CPU/request latency. The local
 linear scan cost and missing ancestor-group priority propagation remain limits.
+
+## W2 packaging inputs follow the corrected source (2026-11-26)
+
+The existing package consumer still selected old recvmsg/filemap lease adoption
+objects, the old setter, and no new CPU selection layer. Its default source list
+now omits those obsolete roots and uses the1826 CPU projection and1825 setter
+projection. Retained historical packages and results stay unchanged.
+
+The same consumer passed the projected staging C filename to the producer,
+which is the source-identity class already visible in the historical
+__tcp_transmit_skb literal import failure. It now passes the canonical kernel
+source filename with the existing projection overlay, as the single-function
+producer does. It also uses the existing original=True path so only original
+unchecked field facts are carried into a changed body; no added-field contract
+is granted. The record now says compile=true because this path calls the C
+frontend; it never meant image/Native compilation.
+
+The focused package confirmation selects kernel/sched/fair.c only and is
+specified by w2-cpu-package-plan.json. It is compilation/binding/package work,
+not publication, normal admission, installed task storage or a rerun of any
+historical guest. Actual unavailable imports, non-emitted roots or source
+failures will be retained without altering the frozen tools or permissions.

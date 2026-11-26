@@ -1,0 +1,33 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "question": "Can the current CPU request-order source use the existing component path without reintroducing removed lease adoption or staging source identities?",
+  "named_defects": [
+    "Default package still selected old tcp_recvmsg_locked/filemap adoption and old clear setter after source fixes.",
+    "Source was passed as a staging path; historical W2 __tcp_transmit_skb Native literal import used that staging identity.",
+    "The record claimed compile=false although source_proposal invokes the C frontend."
+  ],
+  "changes": [
+    "Select1826 CPU layer and1825 clear layer; omit obsolete receive/cache roots.",
+    "Use canonical source path with retained overlay and original=True, as the existing single-function proposal path; no new contracts granted.",
+    "Report actual source compilation truthfully."
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/w2-package.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126",
+    "--unit",
+    "kernel/sched/fair.c"
+  ],
+  "scope": "Only kernel/sched/fair.c current source component. Existing producer/binder/package; no guest, publication, layout migration, Native/image or tool build.",
+  "status": "source correction pending focused existing-producer package confirmation",
+  "limits": "A package or normal acceptance does not supply task-field population/lifetime or full holder closure. Old W2 packages and raw failures retained; no historical run replay."
+}
