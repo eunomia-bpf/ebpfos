@@ -1,0 +1,628 @@
+[
+  {
+    "id": 184,
+    "kind": "STRUCT",
+    "name": "mem_cgroup",
+    "size": 1216,
+    "vlen": 22,
+    "members": [
+      {
+        "name": "css",
+        "type_id": 161,
+        "bits_offset": 0
+      },
+      {
+        "name": "id",
+        "type_id": 186,
+        "bits_offset": 1664
+      },
+      {
+        "name": "tenant_preferred_nid",
+        "type_id": 12,
+        "bits_offset": 1728
+      },
+      {
+        "name": "memory",
+        "type_id": 192,
+        "bits_offset": 2048
+      },
+      {
+        "name": "(anon)",
+        "type_id": 198,
+        "bits_offset": 3584
+      },
+      {
+        "name": "memory_peaks",
+        "type_id": 70,
+        "bits_offset": 5120
+      },
+      {
+        "name": "swap_peaks",
+        "type_id": 70,
+        "bits_offset": 5248
+      },
+      {
+        "name": "peaks_lock",
+        "type_id": 17,
+        "bits_offset": 5376
+      },
+      {
+        "name": "high_work",
+        "type_id": 140,
+        "bits_offset": 5440
+      },
+      {
+        "name": "vmpressure",
+        "type_id": 200,
+        "bits_offset": 5696
+      },
+      {
+        "name": "oom_group",
+        "type_id": 127,
+        "bits_offset": 6592
+      },
+      {
+        "name": "swappiness",
+        "type_id": 12,
+        "bits_offset": 6624
+      },
+      {
+        "name": "events_file",
+        "type_id": 202,
+        "bits_offset": 6656
+      },
+      {
+        "name": "events_local_file",
+        "type_id": 202,
+        "bits_offset": 7168
+      },
+      {
+        "name": "swap_events_file",
+        "type_id": 202,
+        "bits_offset": 7680
+      },
+      {
+        "name": "vmstats",
+        "type_id": 216,
+        "bits_offset": 8192
+      },
+      {
+        "name": "memory_events",
+        "type_id": 217,
+        "bits_offset": 8256
+      },
+      {
+        "name": "memory_events_local",
+        "type_id": 217,
+        "bits_offset": 8896
+      },
+      {
+        "name": "socket_pressure",
+        "type_id": 120,
+        "bits_offset": 9536
+      },
+      {
+        "name": "kmemcg_id",
+        "type_id": 12,
+        "bits_offset": 9600
+      },
+      {
+        "name": "vmstats_percpu",
+        "type_id": 218,
+        "bits_offset": 9664
+      },
+      {
+        "name": "nodeinfo",
+        "type_id": 244,
+        "bits_offset": 9728
+      }
+    ],
+    "member_types": {
+      "css": {
+        "id": 161,
+        "kind": "STRUCT",
+        "name": "cgroup_subsys_state",
+        "size": 208,
+        "vlen": 15,
+        "members": [
+          {
+            "name": "cgroup",
+            "type_id": 163,
+            "bits_offset": 0
+          },
+          {
+            "name": "ss",
+            "type_id": 164,
+            "bits_offset": 64
+          },
+          {
+            "name": "refcnt",
+            "type_id": 165,
+            "bits_offset": 128
+          },
+          {
+            "name": "rstat_cpu",
+            "type_id": 168,
+            "bits_offset": 256
+          },
+          {
+            "name": "sibling",
+            "type_id": 70,
+            "bits_offset": 320
+          },
+          {
+            "name": "children",
+            "type_id": 70,
+            "bits_offset": 448
+          },
+          {
+            "name": "id",
+            "type_id": 12,
+            "bits_offset": 576
+          },
+          {
+            "name": "flags",
+            "type_id": 41,
+            "bits_offset": 608
+          },
+          {
+            "name": "serial_nr",
+            "type_id": 120,
+            "bits_offset": 640
+          },
+          {
+            "name": "online_cnt",
+            "type_id": 8,
+            "bits_offset": 704
+          },
+          {
+            "name": "destroy_work",
+            "type_id": 140,
+            "bits_offset": 768
+          },
+          {
+            "name": "destroy_rwork",
+            "type_id": 169,
+            "bits_offset": 1024
+          },
+          {
+            "name": "parent",
+            "type_id": 160,
+            "bits_offset": 1472
+          },
+          {
+            "name": "nr_descendants",
+            "type_id": 12,
+            "bits_offset": 1536
+          },
+          {
+            "name": "rstat_flush_next",
+            "type_id": 160,
+            "bits_offset": 1600
+          }
+        ]
+      },
+      "id": {
+        "id": 186,
+        "kind": "STRUCT",
+        "name": "mem_cgroup_private_id",
+        "size": 8,
+        "vlen": 2,
+        "members": [
+          {
+            "name": "id",
+            "type_id": 12,
+            "bits_offset": 0
+          },
+          {
+            "name": "ref",
+            "type_id": 188,
+            "bits_offset": 32
+          }
+        ]
+      },
+      "tenant_preferred_nid": {
+        "id": 12,
+        "kind": "INT",
+        "name": "int",
+        "size": 4,
+        "bits_offset": 0,
+        "nr_bits": 32,
+        "encoding": "SIGNED"
+      },
+      "memory": {
+        "id": 192,
+        "kind": "STRUCT",
+        "name": "page_counter",
+        "size": 192,
+        "vlen": 19,
+        "members": [
+          {
+            "name": "usage",
+            "type_id": 53,
+            "bits_offset": 0
+          },
+          {
+            "name": "failcnt",
+            "type_id": 44,
+            "bits_offset": 64
+          },
+          {
+            "name": "_pad1_",
+            "type_id": 194,
+            "bits_offset": 512
+          },
+          {
+            "name": "emin",
+            "type_id": 44,
+            "bits_offset": 512
+          },
+          {
+            "name": "min_usage",
+            "type_id": 53,
+            "bits_offset": 576
+          },
+          {
+            "name": "children_min_usage",
+            "type_id": 53,
+            "bits_offset": 640
+          },
+          {
+            "name": "elow",
+            "type_id": 44,
+            "bits_offset": 704
+          },
+          {
+            "name": "low_usage",
+            "type_id": 53,
+            "bits_offset": 768
+          },
+          {
+            "name": "children_low_usage",
+            "type_id": 53,
+            "bits_offset": 832
+          },
+          {
+            "name": "watermark",
+            "type_id": 44,
+            "bits_offset": 896
+          },
+          {
+            "name": "local_watermark",
+            "type_id": 44,
+            "bits_offset": 960
+          },
+          {
+            "name": "_pad2_",
+            "type_id": 194,
+            "bits_offset": 1024
+          },
+          {
+            "name": "protection_support",
+            "type_id": 127,
+            "bits_offset": 1024
+          },
+          {
+            "name": "track_failcnt",
+            "type_id": 127,
+            "bits_offset": 1032
+          },
+          {
+            "name": "min",
+            "type_id": 44,
+            "bits_offset": 1088
+          },
+          {
+            "name": "low",
+            "type_id": 44,
+            "bits_offset": 1152
+          },
+          {
+            "name": "high",
+            "type_id": 44,
+            "bits_offset": 1216
+          },
+          {
+            "name": "max",
+            "type_id": 44,
+            "bits_offset": 1280
+          },
+          {
+            "name": "parent",
+            "type_id": 197,
+            "bits_offset": 1344
+          }
+        ]
+      },
+      "(anon)": {
+        "id": 198,
+        "kind": "UNION",
+        "name": "(anon)",
+        "size": 192,
+        "vlen": 2,
+        "members": [
+          {
+            "name": "swap",
+            "type_id": 192,
+            "bits_offset": 0
+          },
+          {
+            "name": "memsw",
+            "type_id": 192,
+            "bits_offset": 0
+          }
+        ]
+      },
+      "memory_peaks": {
+        "id": 70,
+        "kind": "STRUCT",
+        "name": "list_head",
+        "size": 16,
+        "vlen": 2,
+        "members": [
+          {
+            "name": "next",
+            "type_id": 72,
+            "bits_offset": 0
+          },
+          {
+            "name": "prev",
+            "type_id": 72,
+            "bits_offset": 64
+          }
+        ]
+      },
+      "swap_peaks": {
+        "id": 70,
+        "kind": "STRUCT",
+        "name": "list_head",
+        "size": 16,
+        "vlen": 2,
+        "members": [
+          {
+            "name": "next",
+            "type_id": 72,
+            "bits_offset": 0
+          },
+          {
+            "name": "prev",
+            "type_id": 72,
+            "bits_offset": 64
+          }
+        ]
+      },
+      "peaks_lock": {
+        "id": 17,
+        "kind": "TYPEDEF",
+        "name": "spinlock_t",
+        "type_id": 19
+      },
+      "high_work": {
+        "id": 140,
+        "kind": "STRUCT",
+        "name": "work_struct",
+        "size": 32,
+        "vlen": 3,
+        "members": [
+          {
+            "name": "data",
+            "type_id": 53,
+            "bits_offset": 0
+          },
+          {
+            "name": "entry",
+            "type_id": 70,
+            "bits_offset": 64
+          },
+          {
+            "name": "func",
+            "type_id": 142,
+            "bits_offset": 192
+          }
+        ]
+      },
+      "vmpressure": {
+        "id": 200,
+        "kind": "STRUCT",
+        "name": "vmpressure",
+        "size": 112,
+        "vlen": 8,
+        "members": [
+          {
+            "name": "scanned",
+            "type_id": 44,
+            "bits_offset": 0
+          },
+          {
+            "name": "reclaimed",
+            "type_id": 44,
+            "bits_offset": 64
+          },
+          {
+            "name": "tree_scanned",
+            "type_id": 44,
+            "bits_offset": 128
+          },
+          {
+            "name": "tree_reclaimed",
+            "type_id": 44,
+            "bits_offset": 192
+          },
+          {
+            "name": "sr_lock",
+            "type_id": 17,
+            "bits_offset": 256
+          },
+          {
+            "name": "events",
+            "type_id": 70,
+            "bits_offset": 320
+          },
+          {
+            "name": "events_lock",
+            "type_id": 80,
+            "bits_offset": 448
+          },
+          {
+            "name": "work",
+            "type_id": 140,
+            "bits_offset": 640
+          }
+        ]
+      },
+      "oom_group": {
+        "id": 127,
+        "kind": "TYPEDEF",
+        "name": "bool",
+        "type_id": 128
+      },
+      "swappiness": {
+        "id": 12,
+        "kind": "INT",
+        "name": "int",
+        "size": 4,
+        "bits_offset": 0,
+        "nr_bits": 32,
+        "encoding": "SIGNED"
+      },
+      "events_file": {
+        "id": 202,
+        "kind": "STRUCT",
+        "name": "cgroup_file",
+        "size": 64,
+        "vlen": 4,
+        "members": [
+          {
+            "name": "kn",
+            "type_id": 204,
+            "bits_offset": 0
+          },
+          {
+            "name": "notified_at",
+            "type_id": 44,
+            "bits_offset": 64
+          },
+          {
+            "name": "notify_timer",
+            "type_id": 205,
+            "bits_offset": 128
+          },
+          {
+            "name": "lock",
+            "type_id": 17,
+            "bits_offset": 448
+          }
+        ]
+      },
+      "events_local_file": {
+        "id": 202,
+        "kind": "STRUCT",
+        "name": "cgroup_file",
+        "size": 64,
+        "vlen": 4,
+        "members": [
+          {
+            "name": "kn",
+            "type_id": 204,
+            "bits_offset": 0
+          },
+          {
+            "name": "notified_at",
+            "type_id": 44,
+            "bits_offset": 64
+          },
+          {
+            "name": "notify_timer",
+            "type_id": 205,
+            "bits_offset": 128
+          },
+          {
+            "name": "lock",
+            "type_id": 17,
+            "bits_offset": 448
+          }
+        ]
+      },
+      "swap_events_file": {
+        "id": 202,
+        "kind": "STRUCT",
+        "name": "cgroup_file",
+        "size": 64,
+        "vlen": 4,
+        "members": [
+          {
+            "name": "kn",
+            "type_id": 204,
+            "bits_offset": 0
+          },
+          {
+            "name": "notified_at",
+            "type_id": 44,
+            "bits_offset": 64
+          },
+          {
+            "name": "notify_timer",
+            "type_id": 205,
+            "bits_offset": 128
+          },
+          {
+            "name": "lock",
+            "type_id": 17,
+            "bits_offset": 448
+          }
+        ]
+      },
+      "vmstats": {
+        "id": 216,
+        "kind": "PTR",
+        "name": "(anon)",
+        "type_id": 254
+      },
+      "memory_events": {
+        "id": 217,
+        "kind": "ARRAY",
+        "name": "(anon)",
+        "type_id": 53,
+        "index_type_id": 103,
+        "nr_elems": 10
+      },
+      "memory_events_local": {
+        "id": 217,
+        "kind": "ARRAY",
+        "name": "(anon)",
+        "type_id": 53,
+        "index_type_id": 103,
+        "nr_elems": 10
+      },
+      "socket_pressure": {
+        "id": 120,
+        "kind": "TYPEDEF",
+        "name": "u64",
+        "type_id": 121
+      },
+      "kmemcg_id": {
+        "id": 12,
+        "kind": "INT",
+        "name": "int",
+        "size": 4,
+        "bits_offset": 0,
+        "nr_bits": 32,
+        "encoding": "SIGNED"
+      },
+      "vmstats_percpu": {
+        "id": 218,
+        "kind": "PTR",
+        "name": "(anon)",
+        "type_id": 253
+      },
+      "nodeinfo": {
+        "id": 244,
+        "kind": "ARRAY",
+        "name": "(anon)",
+        "type_id": 219,
+        "index_type_id": 103,
+        "nr_elems": 0
+      }
+    }
+  }
+]

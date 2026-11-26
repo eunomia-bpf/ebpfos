@@ -576,3 +576,5 @@ USECASE11-26 W3报告输入host准备完成：现有--prepare-only实际0，54�
 USECASE11-26 W2单一选中入口事务准备：1926的50与1929的2个bound描述交已有runtime.link.image组包，52对象输入均在、IR条目0，不调用C生产或编译器。w2-selected-transaction-plan及压缩输入已留；仅host元数据装配，旧raw不改，无loader/guest/普通site或完整holder/布局人口归属证明，1830拒绝保持。
 
 USECASE11-26 W2选中事务host元数据装配完成0：52行image表、107交付文件均在，覆盖当前13源码单元的已选入口；完整表/结果留source-results/W2-selected-transaction。仅复用1926/1929对象，无C/IR编译、加载/发布/guest/普通site结论，不增case2 proposal或计时组计数。旧raw保留，完整闭包/布局人口holder/端到端策略及1830拒绝未解决。
+
+USECASE11-26 W3保留布局观察：现有btf_dump并行读1927的27对象，仅2个有exact-named完整mem_cgroup；Native/两记录均1216B，原顶层坐标未见差异。get_mem_cgroup_from_mm列新增signed int4B于216（Native id结束216/memory始256），__alloc_frozen_pages_noprof仍原字段表，余25缺该完整记录。类型/member CSV/逐对象证据留source-results/W3-memcg-layout；不是全调用者扩展schema/递归ABI/人口holder/layout证明，缺BTF字段不等于缺policy读。无新checker/规则/编译/guest/普通site/安装或放置结果。

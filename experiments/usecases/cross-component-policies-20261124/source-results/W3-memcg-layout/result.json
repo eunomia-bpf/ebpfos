@@ -1,0 +1,265 @@
+{
+  "question": "Does the compiled W3 memcg declaration shift existing top-level coordinates relative to the frozen Native image?",
+  "recorded_utc": "2026-11-26T22:17:43.720546+00:00",
+  "package_job": 1927,
+  "native": {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "bytes": 153108960,
+    "mtime_ns": 1795211253000000000,
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  "method": "Existing tools.aot.elf.btf_dump,parallel retained-object reads;compare complete mem_cgroup sizes and original named top-level bit offsets/bitfield sizes. Read-only diagnosis,not a new gate or verifier rule.",
+  "objects": [
+    {
+      "object": "object-0.o",
+      "program": "get_mem_cgroup_from_mm",
+      "target": "get_mem_cgroup_from_mm",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-0.o",
+      "mem_cgroup_types": [
+        {
+          "type_id": 184,
+          "size": 1216,
+          "native_size": 1216,
+          "changed_original_top_level_members": [],
+          "new_members": [
+            "tenant_preferred_nid"
+          ],
+          "declaration": {
+            "name": "tenant_preferred_nid",
+            "type_id": 12,
+            "bits_offset": 1728
+          },
+          "declaration_type": {
+            "id": 12,
+            "kind": "INT",
+            "name": "int",
+            "size": 4,
+            "bits_offset": 0,
+            "nr_bits": 32,
+            "encoding": "SIGNED"
+          }
+        }
+      ]
+    },
+    {
+      "object": "object-1.o",
+      "program": "mem_cgroup_css_reset",
+      "target": "mem_cgroup_css_reset",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-1.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-2.o",
+      "program": "alloc_pages_bulk_noprof",
+      "target": "alloc_pages_bulk_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-2.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-3.o",
+      "program": "__alloc_frozen_pages_noprof",
+      "target": "__alloc_frozen_pages_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-3.o",
+      "mem_cgroup_types": [
+        {
+          "type_id": 765,
+          "size": 1216,
+          "native_size": 1216,
+          "changed_original_top_level_members": [],
+          "new_members": [],
+          "declaration": null,
+          "declaration_type": null
+        }
+      ]
+    },
+    {
+      "object": "object-4.o",
+      "program": "get_free_pages_noprof",
+      "target": "get_free_pages_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-4.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-5.o",
+      "program": "get_zeroed_page_noprof",
+      "target": "get_zeroed_page_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-5.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-6.o",
+      "program": "alloc_frozen_pages_nolock_noprof",
+      "target": "alloc_frozen_pages_nolock_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-6.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-7.o",
+      "program": "slab_alloc_node",
+      "target": "slab_alloc_node",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-7.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-8.o",
+      "program": "kmem_cache_alloc_lru_noprof",
+      "target": "kmem_cache_alloc_lru_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-8.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-9.o",
+      "program": "kmem_cache_alloc_node_noprof",
+      "target": "kmem_cache_alloc_node_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-9.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-10.o",
+      "program": "kmem_cache_prefill_sheaf",
+      "target": "kmem_cache_prefill_sheaf",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-10.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-11.o",
+      "program": "__kmem_cache_alloc_bulk",
+      "target": "__kmem_cache_alloc_bulk",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-11.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-12.o",
+      "program": "kmem_cache_return_sheaf",
+      "target": "kmem_cache_return_sheaf",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-12.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-13.o",
+      "program": "kmem_cache_refill_sheaf",
+      "target": "kmem_cache_refill_sheaf",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-13.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-14.o",
+      "program": "__kmalloc_node_noprof",
+      "target": "__kmalloc_node_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-14.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-15.o",
+      "program": "__kmalloc_noprof",
+      "target": "__kmalloc_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-15.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-16.o",
+      "program": "alloc_from_pcs",
+      "target": "alloc_from_pcs",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-16.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-17.o",
+      "program": "kmalloc_nolock_noprof",
+      "target": "kmalloc_nolock_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-17.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-18.o",
+      "program": "__kmalloc_cache_noprof",
+      "target": "__kmalloc_cache_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-18.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-19.o",
+      "program": "__kmalloc_cache_node_noprof",
+      "target": "__kmalloc_cache_node_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-19.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-20.o",
+      "program": "kmem_cache_alloc_bulk_noprof",
+      "target": "kmem_cache_alloc_bulk_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-20.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-21.o",
+      "program": "kmem_cache_alloc_noprof",
+      "target": "kmem_cache_alloc_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-21.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-22.o",
+      "program": "__vmalloc_node_range_noprof",
+      "target": "__vmalloc_node_range_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-22.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-23.o",
+      "program": "__vmalloc_node_noprof",
+      "target": "__vmalloc_node_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-23.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-24.o",
+      "program": "__vmalloc_noprof",
+      "target": "__vmalloc_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-24.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-25.o",
+      "program": "vmalloc_noprof",
+      "target": "vmalloc_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-25.o",
+      "mem_cgroup_types": []
+    },
+    {
+      "object": "object-26.o",
+      "program": "vmalloc_huge_node_noprof",
+      "target": "vmalloc_huge_node_noprof",
+      "source_object": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126/package/object-26.o",
+      "mem_cgroup_types": []
+    }
+  ],
+  "guest": false,
+  "compile": false,
+  "normal_admission": false,
+  "site_report": false,
+  "publication": false,
+  "limits": [
+    "Equal examined top-level coordinates are not a full recursive type/ABI/alignment/shared_layout proof.",
+    "New member occupies previously unnamed original storage;this does not establish initialized/declared state in existing memcgs,storage ownership,writer authorization or lifetime.",
+    "No normal capture,resident JIT,hardware entry witness,program execution or NUMA placement result.",
+    "No layout installation,migration,new check/gate/contract or frozen input change.",
+    "Only get_mem_cgroup_from_mm retains the added member in exact-named complete BTF;__alloc_frozen_pages_noprof retains an original member table. Remaining25 objects have no exact-named complete record. Missing metadata does not establish absent code accesses or policy reads."
+  ],
+  "summary": {
+    "retained_objects": 27,
+    "objects_with_exact_named_complete_mem_cgroup": 2,
+    "objects_without_exact_named_complete_mem_cgroup": 25,
+    "complete_records_with_new_member": [
+      "get_mem_cgroup_from_mm"
+    ],
+    "complete_records_without_new_member": [
+      "__alloc_frozen_pages_noprof"
+    ],
+    "new_member_byte_offset": 216,
+    "new_member_size": 4,
+    "native_original_id_end_byte": 216,
+    "native_original_memory_start_byte": 256,
+    "original_top_level_member_coordinate_differences": []
+  }
+}

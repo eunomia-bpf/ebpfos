@@ -2467,3 +2467,34 @@ called and no program was loaded. This is one prepared transaction for
 the selected13 source units,not a claim of a fully closed W2 component or
 a verified installation. Previous1926/1929 raw and outcomes are unchanged;
 no new proposal or timed cohort is counted.
+
+## W3 retained memcg representation observation (2026-11-26)
+
+Question: does the new declaration shift the original memcg fields in the
+prepared objects? Existing tools.aot.elf.btf_dump reads the frozen Native
+image and all27 objects from1927 in parallel. Only two objects retain an
+exact-named complete struct mem_cgroup;the other25 provide no such record.
+The retained types/member-type records,per-object inventory and member CSV
+are in source-results/W3-memcg-layout. This is a retained-data observation,
+not an added executable checker,refusal rule or admission result.
+
+| Retained record | Size bytes | New declaration | Original top-level member coordinates |
+|---|---:|---|---|
+| Native image | 1216 | absent | comparison source |
+| get_mem_cgroup_from_mm | 1216 | signed int4B at216 | no observed difference |
+| __alloc_frozen_pages_noprof | 1216 | absent in this BTF record | no observed difference |
+
+The Native id member starts208 and has size8;memory starts256. The added
+4-byte field at216 occupies previously unnamed top-level storage rather
+than shifting those original coordinates in the retained extended record.
+This does not install or initialize a declaration in existing memcgs,or
+prove recursive ABI,alignment,lifetime or full shared_layout. The original
+member table retained by the page-allocation object also prevents treating
+these BTF observations as a uniform extended schema across all callers.
+Absence of the new member or a complete type record is not absence of
+emitted policy reads;earlier source-IR observations remain distinct facts.
+
+No build,normal/site replay,guest,program execution or layout installation
+ran. The field writer,node authority,population,complete holders and final
+owner/placement obligations remain unresolved. Current report inputs and
+all existing timed cohorts remain unchanged.
