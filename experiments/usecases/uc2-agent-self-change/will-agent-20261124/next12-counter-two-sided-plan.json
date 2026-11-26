@@ -265,9 +265,28 @@
     "switch-run"
   ],
   "timing_preparation": {
-    "status": "ten-arm and2 hostpreparation dry-runs0;no timing submission;requires1908 actual-entry/full diagnostic0",
+    "status": "complete0;control0candidate1outer,inner0,onehold,samebuildscope,noobserver;no timing submitted",
     "commands": "next12-counter-two-sided/timing-preparation/commands.json",
     "dry_run": "next12-counter-two-sided/timing-preparation/five-pair-dry-run.json",
-    "keep_rule_unchanged": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load"
+    "keep_rule_unchanged": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+    "jobs": [
+      {
+        "job": 1909,
+        "trial": "1795723306487593587",
+        "request": "/workspaces/store/queue/job-1909/trials/1795723306487593587/request.json",
+        "variant": "image",
+        "run": "20261126-counter-two-sided-libbpf-five-pairs/pair-00-image",
+        "status": "complete0;host input proof,no guest"
+      },
+      {
+        "job": 1910,
+        "trial": "1795723307624117847",
+        "request": "/workspaces/store/queue/job-1910/trials/1795723307624117847/request.json",
+        "variant": "upstream",
+        "run": "20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream",
+        "status": "complete0;host input proof,no guest"
+      }
+    ],
+    "result": "next12-counter-two-sided/timing-preparation/result.json"
   }
 }

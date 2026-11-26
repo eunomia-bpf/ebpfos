@@ -1,0 +1,40 @@
+{
+  "status": "both host-only timing preparations complete0 and manually reviewed",
+  "jobs": [
+    {
+      "job": 1909,
+      "trial": "1795723306487593587",
+      "variant": "image",
+      "returncode": 0,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image",
+      "outer_publishers": 0,
+      "inner_publishers": 0,
+      "hold_calls": 1,
+      "actual_build_scope": "/sys/fs/cgroup/case4-build/case4-build",
+      "hardware_observer": false,
+      "guest": false,
+      "component_compile": false,
+      "image_build": false
+    },
+    {
+      "job": 1910,
+      "trial": "1795723307624117847",
+      "variant": "upstream",
+      "returncode": 0,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream",
+      "outer_publishers": 1,
+      "inner_publishers": 0,
+      "hold_calls": 1,
+      "actual_build_scope": "/sys/fs/cgroup/case4-build/case4-build",
+      "hardware_observer": false,
+      "guest": false,
+      "component_compile": false,
+      "image_build": false
+    }
+  ],
+  "matched_scope": true,
+  "original_alternation": "C/V,V/C,C/V,V/C,C/V from existing switch-pairs driver",
+  "timed_cohort_submitted": false,
+  "first_kept_gain_seconds": null,
+  "limits": "Prepared input/shell syntax only,no guest timing or new candidate full-result claim.1908 own actual entry/full diagnostic0 still required;no debug/profile in prospective timing,no repeat/exclusion/new settings."
+}
