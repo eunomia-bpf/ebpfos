@@ -1,6 +1,6 @@
 {
   "definition": "29 actual timed cohort submissions;includes incomplete,named-defect andrunning;not29 valid completecohorts. Hardware witness/preparation/producer requests excluded. Per-arm load is marker-window maximum,or explicitly partial stream;no contention exclusion.",
-  "build_proposal_records": 35,
+  "build_proposal_records": 36,
   "service_extension_proposals": 1,
   "timed_cohort_submissions": 29,
   "kept_proposals": 0,
@@ -1166,5 +1166,7 @@
       "original_only": true,
       "included_in_timed_cohort_count": false
     }
-  }
+  },
+  "compiled_proposals_pending_admission": 1,
+  "new_proposal_evidence": "next12-counter-two-sided/candidate-producer-1900/result.json"
 }

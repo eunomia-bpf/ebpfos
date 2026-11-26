@@ -435,4 +435,4 @@ USECASE11-26 W3 sheaf源码：常规prefill可直接复用已有PCS/barn对象�
 
 USECASE11-26 19:16 UTC counter原版1888完整0：make22063硬件入口及observer撤除/脱离OK，build/ELF/validation和16个导出标量rc0、五命名字节/finalpg0，verified1/trusted0、发布恢复1/1/errors0、nginx请求错0。调试task138.624377728s，p99 nginx878.82/RedisSET466.431GET129.407/PG9908.623ms，hostload33.13全部保留；完整raw/export/serial/收据在next11-counter/original-witness-1888。只是原版调试诊断，1896/97同代码候选仍未发布/未计时，N35/M29、保留0/首次时间null不变；case2-result/RQ7同步。
 
-USECASE11-26 case2新counter提案：1888原版make22063实际入口和完整诊断0已先留1f778f88a6，旧signfold因560B代码相同关闭。新counter-two-sided-threshold仅将同一abs阈值改写为双边比较，保留S64_MIN/所有s32 batch符号、CAS重试、锁后重读/减回；不调batch/屏障或负载，不估收益。既有producer dry-run0，编译及普通/item19待收；无候选执行/计时。next12-counter-two-sided-plan.json。
+USECASE11-26 case2新counter提案：1888原版make22063实际入口和完整诊断0已先留1f778f88a6，旧signfold因560B代码相同关闭。新counter-two-sided-threshold仅将同一abs阈值改写为双边比较，保留S64_MIN/所有s32 batch符号、CAS重试、锁后重读/减回；不调batch/屏障或负载，不估收益。源ad5aa8372a，1900既有producer0，原C560B/候选480B前后绑定均不同，实际新C-original IR仍abs非poison；仅代码差异不作收益。普通/item19两请求dry-run0、报告待提交；无候选执行/计时。提案N36（含服务扩展37）/M29/kept0，完整编译证据next12-counter-two-sided/candidate-producer-1900。

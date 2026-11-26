@@ -1,0 +1,56 @@
+{
+  "job": 1900,
+  "trial": "1795721154844395643",
+  "returncode": 0,
+  "source_commit": "ad5aa8372a",
+  "target": "percpu_counter_add_batch",
+  "entries": 1,
+  "text_target": true,
+  "objects": {
+    "C_original": "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-20261126/component/original/prepared/1/program.o",
+    "candidate_prebinding": "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-20261126/component/prepared/1/program.o",
+    "candidate_bound": "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-20261126/bound/bound-0.o"
+  },
+  "executable_sections": {
+    "C_original": [
+      {
+        "name": ".text",
+        "bytes": 0
+      },
+      {
+        "name": "component/percpu_counter_add_batch",
+        "bytes": 560
+      }
+    ],
+    "candidate_prebinding": [
+      {
+        "name": ".text",
+        "bytes": 0
+      },
+      {
+        "name": "component/percpu_counter_add_batch",
+        "bytes": 480
+      }
+    ],
+    "candidate_bound": [
+      {
+        "name": ".text",
+        "bytes": 0
+      },
+      {
+        "name": "component/percpu_counter_add_batch",
+        "bytes": 480
+      }
+    ]
+  },
+  "candidate_equals_C_original_prebinding": false,
+  "candidate_bound_equals_C_original": false,
+  "decision": "different executable version;ordinary/site report precedes any execution",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-20261126/package",
+  "normal_verdict": "pending",
+  "site_verdict": "pending",
+  "published": false,
+  "task_time_delta_seconds": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Executable byte difference/smaller BPF is not JIT-size,task-time or safety/equivalence proof. Original entry1888 does not prove candidate execution."
+}
