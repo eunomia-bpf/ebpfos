@@ -1,0 +1,14 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "percpu_counter_add_batch-original-current",
+      "baseline": "percpu_counter_add_batch-original-current",
+      "family": "build-counter-original-entry",
+      "files": "{tree}/inputs/usecases/application-execution-witness/package/files.json",
+      "functions": [
+        "percpu_counter_add_batch"
+      ]
+    }
+  ]
+}
