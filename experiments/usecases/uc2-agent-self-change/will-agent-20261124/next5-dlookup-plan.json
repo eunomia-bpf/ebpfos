@@ -1,0 +1,45 @@
+{
+  "target": "__d_lookup_rcu",
+  "source": "fs/dcache.c",
+  "recipe": "fs/.dcache.o.cmd",
+  "evidence": [
+    {
+      "job": 1448,
+      "raw": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448",
+      "samples": 0,
+      "scope": "all vCPUs in BUILD window; not task-filtered"
+    },
+    {
+      "job": 1449,
+      "raw": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449",
+      "samples": 1,
+      "scope": "all vCPUs in BUILD window; not task-filtered"
+    },
+    {
+      "item": 6,
+      "application": "nginx",
+      "arms": 10,
+      "samples": 24
+    },
+    {
+      "item": 6,
+      "application": "redis",
+      "arms": 10,
+      "samples": 0
+    },
+    {
+      "item": 6,
+      "application": "database",
+      "arms": 10,
+      "samples": 1
+    }
+  ],
+  "callable_native_symbol_present": true,
+  "choice": "Path lookup, separate from VERIFY scheduling. libbpf window contains one actual named sample. Peer service profiles also contain it, so historical PID ownership is unknown; no build-only claim.",
+  "change": "Check the full name hash+length before the parent pointer within the same raw-seqcount protected candidate loop, retaining name compare, unhashed rejection, returned sequence and custom compare path.",
+  "rationale": "The hash bucket may mix names and parents. A full hash+length mismatch can reject a bucket member without reading its parent. This is a local filter order, not a new policy knob or extra check.",
+  "risk": "Both reads remain inside the original seqcount interval; concurrent rename is still validated by the original caller. Workload has only one sample, so no effect size is predicted.",
+  "keep_rule": "Same five-pair single-cohort rule as next5-slab-plan.json; zero execution leaves task effect unmeasured, no repeat unless a named bug; host contention always retained.",
+  "status": "reach recorded before source/producer",
+  "source_build_boundary": "existing producer one component, no image/Native/kernel rebuild"
+}
