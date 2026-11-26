@@ -5,7 +5,7 @@
   "kernel_source": "kernel/user_namespace.c",
   "recipe": "kernel/.user_namespace.o.cmd",
   "definition": "map_id_range_up.c",
-  "prior_definition_commit": "e34a1feea6c343f9e1e748c70b3a1accfe4a2d4c",
+  "prior_definition_commit": "519a86b02d71854b3dc311b996350ae24511b0bc",
   "prior_attempt": "1751/1752 one-extent version never measured: missing Native cmp_map_id callback, no verifier instructions processed",
   "reach": [
     {
@@ -56,5 +56,19 @@
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
-  "status": "reach and rule recorded before new source/producer"
+  "status": "new C version written; producer not submitted",
+  "producer_command": [
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126",
+    "--function",
+    "map_id_range_up",
+    "--source",
+    "kernel/user_namespace.c",
+    "--recipe",
+    "kernel/.user_namespace.o.cmd"
+  ]
 }
