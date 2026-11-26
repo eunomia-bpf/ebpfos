@@ -452,3 +452,5 @@ USECASE11-26 W2发送归属源码：__tcp_transmit_skb初发/重传都合入sock
 USECASE11-26 W2发送归属1680b325f6经1907现有producer确认0：__tcp_transmit_skb compiled/无缺root，tcp_output.c投影与冻结源码逐字节相同，改头文件下编译不作布局/holder等价；packager原命令漏--out的rc2单独保留，补齐参数的主机dry-run0，无producer/guest重跑。完整证据source-results/W2-1907。无普通/site/guest、旧TCP WARN修复或W2完整策略结论。
 
 USECASE11-26 counter双边稿1902准入已完成0：原/候选普通verified/load_error0/control0/log未截断，原版siteaccepted0pending、候选OPEN38/0failures（source/BTF/guard及3项write-set未解决，非完整证明）；完整报告next12-counter-two-sided/sites-1902。1905候选入口实际脚本准备0已留，下一步仅该新版本自己的一次真实libbpf入口诊断；当前候选尚未执行/计时，N36/M29/kept0不变，不重跑旧稿或两现行计时组。
+
+USECASE11-26 counter新稿1908/trial1795722990633660736已在16GiB available/AS12GiB下启动唯一libbpf入口诊断，1902准入完整报告408679edea先提交；原2GiB4CPU/同build子cgroup/1905单发布和观察器关闭修正/内存reserve保留，尚无新候选entry/full结果或计时。另沿1875原十臂命令只换counter包和run名预备同参数五对，dry-run0；未提交计时，仍须1908自身实际入口及完整诊断0，不追加确认/重跑。
