@@ -1,0 +1,111 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "stated_utc": "2026-11-26T16:39:44.782490+00:00",
+  "version": "idmap-single-id-count1",
+  "target": "map_id_range_up",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "source": "kernel/kernel/user_namespace.c",
+  "recipe": "kernel/.user_namespace.o.cmd",
+  "definition": "map_id_range_up.c",
+  "prior_source_commit": "c6239b56c0d3393d5dc076da42ea5e1441402e53",
+  "prior_candidate_package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126/package",
+  "reach_before_new_source": {
+    "retained_profiles_and_item6": [
+      {
+        "job": 1448,
+        "profile": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448/kernel-profile.csv",
+        "samples": 0,
+        "scope": "all guest vCPUs during BUILD window, not PID-specific"
+      },
+      {
+        "job": 1449,
+        "profile": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449/kernel-profile.csv",
+        "samples": 1,
+        "scope": "all guest vCPUs during BUILD window, not PID-specific"
+      },
+      {
+        "item": 6,
+        "application": "nginx",
+        "arms": 10,
+        "samples": 3,
+        "scope": "AOT definition samples; not an effect estimate"
+      },
+      {
+        "item": 6,
+        "application": "redis",
+        "arms": 10,
+        "samples": 0,
+        "scope": "AOT definition samples; not an effect estimate"
+      },
+      {
+        "item": 6,
+        "application": "database",
+        "arms": 10,
+        "samples": 1,
+        "scope": "AOT definition samples; not an effect estimate"
+      }
+    ],
+    "hardware_job": 1786,
+    "hardware_trial": "1795680473756811881",
+    "hardware_result": "postbuild-client-wait-20261126/retry-1786/result.json",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-idmap-inline-untimed-witness-r2",
+    "actual_build_make_entries": [
+      {
+        "pid": 12114,
+        "tgid": 12114,
+        "address": 18446744072098938892
+      }
+    ],
+    "kernel_target": "map_id_range_up",
+    "workload": "same frozen libbpf build with services",
+    "observed_body": "previous inline-search candidate, not Native-original or this new version",
+    "limits": "1194 captured prefix hits include setup/controller and end first expected make12114. Actual target entry selects this reached function; it does not prove count==1/one-extent branch, new version execution, full-build frequency, isolation or expected gain."
+  },
+  "change": "Within the existing one-extent path, test id bounds first. For count==1, id2=id+count-1 equals id for everyu32id, so the second identical bounds test is redundant. For all other counts retain the exact old id2 wrap and bounds. Retain the inline binary-search fallback and base helper unchanged.",
+  "semantic_cases": [
+    {
+      "count": "1",
+      "behavior": "same original id bounds; id2 identical to id, same success translation or -1"
+    },
+    {
+      "count": "all otheru32 including0 and wrap cases",
+      "behavior": "same id/id2 bounds and arithmetic as prior code, no new validity restriction"
+    },
+    {
+      "extents": "not1",
+      "behavior": "same base helper or original inline bsearch pivot/compare algorithm"
+    }
+  ],
+  "preserved": [
+    "one nr_extents read and same smp_rmb before extents",
+    "same lower_first/count reads, returned translation, failure value",
+    "same fallback search, no callback dependency, field/state/layout/atomic or caller-contract change"
+  ],
+  "why_new_version": "Different C predicate flow from measured1794;1794 remains withdrawn and is not rerun. Compare emitted BPF with both prior1762 object and C-original baseline before any execution. If unchanged, record codegen-identical and do not measure as a new optimization.",
+  "producer_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126",
+    "--function",
+    "map_id_range_up",
+    "--source",
+    "kernel/user_namespace.c",
+    "--recipe",
+    "kernel/.user_namespace.o.cmd"
+  ],
+  "before_execution": "New ordinary/item19 report; refusal retained/no trusted fallback; if admitted, own new-version hardware build witness, then at most one5pair cohort under unchanged keep rule. No replay of prior version or prediction from profile shares.",
+  "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+  "parallel_limit": "Current_time cohort1860 runs unchanged; no modification to its package, source, runner or settings. New ID-map targets libbpf; Linux results are not inferred.",
+  "status": "reach evidence recorded and new C proposed; compile/site/execution/timing pending",
+  "first_kept_gain_seconds": null
+}

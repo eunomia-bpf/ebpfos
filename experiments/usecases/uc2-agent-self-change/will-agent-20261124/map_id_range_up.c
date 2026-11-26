@@ -8,12 +8,16 @@ u32 map_id_range_up(struct uid_gid_map *map, u32 id, u32 count)
 	if (extents == 1) {
 		u32 first = map->extent[0].lower_first;
 		u32 last = first + map->extent[0].count - 1;
-		u32 id2 = id + count - 1;
 
-		if (id >= first && id <= last &&
-		    (id2 >= first && id2 <= last))
-			return (id - first) + map->extent[0].first;
-		return (u32)-1;
+		if (id < first || id > last)
+			return (u32)-1;
+		if (count != 1) {
+			u32 id2 = id + count - 1;
+
+			if (id2 < first || id2 > last)
+				return (u32)-1;
+		}
+		return (id - first) + map->extent[0].first;
 	}
 
 	if (extents <= UID_GID_MAP_MAX_BASE_EXTENTS) {
