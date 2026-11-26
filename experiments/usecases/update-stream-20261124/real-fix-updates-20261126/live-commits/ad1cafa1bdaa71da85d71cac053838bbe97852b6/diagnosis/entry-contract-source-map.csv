@@ -1,0 +1,8 @@
+kernel_commit,path,symbol,observed_role
+c6426300d83284b1a41d6fc039ca20944912e017,kernel/bpf/verifier.c,check_native_frames,program BTF stack-args tag supplies native frame metadata
+c6426300d83284b1a41d6fc039ca20944912e017,include/linux/bpf_native_abi.h,bpf_native_func_entry,component plus native-frame tracing replacement form
+c6426300d83284b1a41d6fc039ca20944912e017,kernel/bpf/verifier.c,check_attach_btf_id,native function entry contract comes from program func_info and BTF
+c6426300d83284b1a41d6fc039ca20944912e017,kernel/bpf/btf.c,btf_prepare_func_arg_info,nonnull generic data pointers derive size from program BTF
+c6426300d83284b1a41d6fc039ca20944912e017,kernel/bpf/verifier.c,do_check_common,initializes ordinary argument registers using prepared descriptors
+c6426300d83284b1a41d6fc039ca20944912e017,kernel/ebpfos/function_entries.c,entry_program_address,program address selection does not propagate entry_export boolean
+c6426300d83284b1a41d6fc039ca20944912e017,kernel/ebpfos/function_contract.h,cell_callable_proto,selects function address without structural layout comparison

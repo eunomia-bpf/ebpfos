@@ -1,3 +1,5 @@
+VERIFY11-26入口契约追踪（RQ2/RQ5）：lock_task_sighand的保留对象有两arg:nonnull及bpf:stack-args；c642 native入口通过自身BTF构造tsk2368B/flags8B内存权限。旧sighand读取末端1504在该范围内，不能由此证明当前镜像sighand字段对应。现有发布辅助函数作地址选取、未提供shared_layout证明；不新增检查。对象元数据/源码map及analysis/RQ5已记录，明确不是完整验证轨迹/新运行故障；本turn开头32结束guest无新增，1903仍原唯一测量，无新guest/重编。
+
 VERIFY11-26 20:16（RQ2/RQ5）：非等待快照1911完成0，progress-20261126T2016为32结束guest/28收据=12完整、2部分、14无绑定，另3OOM及1个已归因release_task fault缺最终状态。新fcb813b12e5b的bus_add_device普通/trusted均-2缺.str.21709、processed0，无加载/发布/切换时长；_printk varargs注记原样保留，不计安全验证结论。服务worker/字节/build/ELF/pg0，完整raw/表/job资源已入库。1903原唯一服务五对继续，无新guest或编译，冻结项不改。
 
 VERIFY11-26接续（RQ2/RQ5）：核对ad1cafa1同包普通verified16的lock_task_sighand：对象三处tsk->sighand读0x5d8，Native实际0x670；旧位置为posix_cputimers_work.work.next，CO-RE字段记录0。普通接受记录不证明对象/镜像共享表示相同；无完整resident JIT/入口/验证trace，不推另一个故障、实际执行偏移或普通证明不可靠。diagnosis新增companion表/反汇编/结论，analysis/RQ5已记；31guest计数不变，无新guest/检查/编译。

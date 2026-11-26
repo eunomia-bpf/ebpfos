@@ -1,0 +1,29 @@
+{
+  "research_questions": ["RQ2", "RQ5"],
+  "function": "lock_task_sighand",
+  "source_review_kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "object_function_btf_id": 410,
+  "object_prototype_btf_id": 408,
+  "object_function_linkage": "global",
+  "object_declarations": [
+    {"id": 411, "component_idx": 0, "name": "arg:nonnull"},
+    {"id": 412, "component_idx": 1, "name": "arg:nonnull"},
+    {"id": 416, "component_idx": -1, "name": "bpf:stack-args:0:0:0:8"}
+  ],
+  "arguments": [
+    {"name": "tsk", "pointer_type_id": 1, "pointee_type_id": 2, "pointee": "task_struct", "object_extent_bytes": 2368, "ordinary_global_contract_from_reviewed_source": "nonnull ARG_PTR_TO_MEM"},
+    {"name": "flags", "pointer_type_id": 407, "pointee_type_id": 6, "pointee": "unsigned long", "object_extent_bytes": 8, "ordinary_global_contract_from_reviewed_source": "nonnull ARG_PTR_TO_MEM"}
+  ],
+  "sighand_read": {"retained_offset": 1496, "width": 8, "end": 1504, "inside_declared_task_extent": true, "actual_image_field_offset": 1648},
+  "source_path": [
+    "check_native_frames reads bpf:stack-args from program BTF and initializes native-frame ABI",
+    "bpf_native_func_entry recognizes the component/native-frame tracing replacement form",
+    "check_attach_btf_id uses prog->aux->btf and func_info[0] for that native entry contract when there is no target program",
+    "btf_prepare_func_arg_info starts from prog->aux->btf;these nonnull generic data pointers use btf_resolve_size and ARG_PTR_TO_MEM",
+    "do_check_common initializes the argument registers from those descriptors",
+    "entry_program_address starts with program->bpf_func and calls entry_export without propagating its boolean;the reviewed cell_callable_proto selects an exported program address and contains no structural-layout comparison"
+  ],
+  "conclusion": "A nonnull bounded source-object argument contract and a successful program address selection do not establish the task layout of the current caller. The unchanged shared-representation premise remains separate.",
+  "limits": "This is an object-metadata plus pinned-source path review,not a captured register-by-register verifier trace or resident companion JIT dump. It identifies contract construction and its bounds;it does not attribute every step causing acceptance,prove verifier unsoundness,or establish companion execution. No check is added or connected and no program is loaded.",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}

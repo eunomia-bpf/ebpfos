@@ -1469,3 +1469,46 @@ functions,61 retained packages and18 production failures is unchanged.
 Existing1903 service cohort remains in progress;no second cohort or new
 guest is submitted,and this result is consumed without waiting for either
 real-fix batch or any collector.
+
+## Source entry contract versus image representation (RQ2,RQ5)
+
+Following the companion comparison,the existing source path explains what
+the entry contract describes. No new load or trace is requested. In the
+retained object,lock_task_sighand is global BTF FUNC410/FUNC_PROTO408.
+Its arguments are tsk(type1 pointing to task_struct2,size2368B) and
+flags(type407 pointing to unsigned long6,size8B). DECL_TAG411/412 mark
+each arg:nonnull;tag416 is bpf:stack-args:0:0:0:8. The extracted facts and
+symbol references are in diagnosis/companion-entry-contract.json and
+entry-contract-source-map.csv. The reviewed kernel source is the pinned,
+unmodifiedc6426300d832 tree,not a new build.
+
+check_native_frames consumes that program-BTF stack tag. For the resulting
+native component entry,check_attach_btf_id uses func_info[0] in the
+program's own BTF as the C entry prototype. btf_prepare_func_arg_info also
+starts from prog->aux->btf. These two generic data pointers,with nonnull
+tags but no trusted/untrusted data-pointer tags,receive ARG_PTR_TO_MEM
+descriptors sized by btf_resolve_size in that BTF. do_check_common
+initializes the ordinary argument registers from these descriptors. This
+identifies the source-object precondition;it does not compare the source
+task fields with the image's task fields.
+
+The supplied sighand read is offset1496 plus8 bytes,end1504,inside the
+2368B source extent. A bounded access at that offset is therefore not a
+field-correspondence fact about the current image,whose sighand is1648.
+This observation does not reconstruct every field/pointer operation in
+the successful proof. The full normal-verifier trace is still absent.
+
+The examined publication helpers are also address selection,not this
+missing shared-layout proof:entry_program_address initializes the program
+address and calls entry_export without propagating its boolean;
+cell_callable_proto selects the matching exported program address without
+invoking a structural layout comparison. These are descriptions of the
+current source,not permission to add or restore a check. No pipeline or
+admission rule is changed. The independent shared_layout obligation still
+needs actual representation compatibility or migration/inverse evidence.
+
+This narrows the explanation to contract construction under the retained
+object and pinned source. It remains distinct from a resident companion
+JIT dump,execution witness,full verifier trace or verifier-soundness result.
+The real release_task fault remains the only captured fault in this pair;
+no new guest,compilation or benchmark setting is used.

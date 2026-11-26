@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY11-26入口契约追踪（RQ2/RQ5）：保留lock_task_sighand对象FUNC410/PROTO408、两arg:nonnull及native frame tag已读；固定c642源码check_attach_btf_id/btf_prepare_func_arg_info/do_check_common从程序自身BTF构造tsk2368B、flags8B的非空内存权限，旧sighand读取末端1504仍在声明范围内，但不证明镜像字段对应。现有entry_program_address/cell_callable_proto作地址选取，不提供shared_layout前提；仅记录，不加检查。元数据及源码symbol map、analysis/RQ5已记；没有完整normal trace仍不能复原所有接受步骤或宣称另一运行故障，无新guest/编译/准入改动。
+
 VERIFY第32个guest的保留结果及逐版本表更新完成 f15ede2a53；bus_add_device为加载依赖失败，原始数据/1911回执及限制已记录。
 
 VERIFY11-26 20:16（RQ2/RQ5，item21）：turn开头新到fcb813b12e5b，现有report1911实际dry0/精确请求核对后rc0，progress-20261126T2016为32结束/28收据=12完整、2部分、14无绑定，另3OOM和1个已归因release_task故障无最终状态。新bus_add_device普通/受信均-2缺.str.21709、processed0并保留_printk varargs注记；0加载/未发布/无切换时长，不计安全验证结论。三服务worker/字节/构建ELF/pg0，build87.913263520s、pgbench1102/0失败；完整raw/表/job资源已留，79/103及18生产失败不变，1903仍原唯一服务五对，无新guest/编译/设置变更。
