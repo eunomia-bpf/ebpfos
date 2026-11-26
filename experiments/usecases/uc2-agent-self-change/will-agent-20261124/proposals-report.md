@@ -1,7 +1,7 @@
 # Every proposed kernel-function version in the agent loop (RQ7, RQ5)
 
 The first table below is the historical initial13-version round. The current
-24-row version/set inventory is [versions.csv](versions.csv); the separate five
+25-row version/set inventory is [versions.csv](versions.csv); the separate five
 allocator proposals remain in [pending-versions.json](pending-versions.json).
 Latest1792/1793/1794 outcomes are in [case2-result.md](case2-result.md).
 
@@ -81,3 +81,12 @@ The hardware witnesses are1194/1/3 entries in one full build each, not
 registered-counter absence or per-arm counts. Full checker/publication/task/
 service/integrity outcomes and raw paths stay in versions.csv and the three
 cohort reports; first_kept_gain_seconds remains null.
+
+Lruvec follow-up (2026-11-26): original hardware witness1824 observed make
+entry before the new C version. Producer1827 compiled lruvec-inline-state-wrapper,
+then1828 normally rejected the candidate (-22 offset_bounds at74), with item19
+also rejected and139 unresolved premises retained. The original verified/site
+accepted control remains. Candidate publication, entry witness, task-time change,
+service p99 and integrity are unmeasured; no trusted fallback or timing cohort.
+Full evidence: [next6-lruvec](next6-lruvec/analysis.md). First kept gain remains
+unobserved. Original1824 final service/restoration outcome is pending.

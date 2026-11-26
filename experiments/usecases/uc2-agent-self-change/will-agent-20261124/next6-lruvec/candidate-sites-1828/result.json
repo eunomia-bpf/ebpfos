@@ -1,0 +1,41 @@
+{
+  "job": 1828,
+  "trial": "1795702599835776492",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next6-lruvec-candidate-sites-20261126",
+  "versions": [
+    {
+      "id": "lruvec_stat_mod_folio-original",
+      "normal_status": "verified",
+      "load_error": 0,
+      "error_class": "verified",
+      "instruction": 27,
+      "diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site_status": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false
+    },
+    {
+      "id": "lruvec_stat_mod_folio-inline-wrapper",
+      "normal_status": "rejected",
+      "load_error": -22,
+      "error_class": "offset_bounds",
+      "instruction": 74,
+      "diagnostic": "value -2147483648 makes trusted_ptr_ pointer be out of bounds",
+      "site_status": "rejected",
+      "site_failures": 1,
+      "site_pending": 139,
+      "published": false
+    }
+  ],
+  "decision": "refused before any candidate publication or task-time cohort; no trusted fallback",
+  "candidate_execution_witness_job": null,
+  "measurement_cohorts": 0,
+  "task_time_delta_seconds": null,
+  "service_p99_ms": null,
+  "candidate_data_integrity": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Original1824 make entry is original reach only, not candidate execution or wrapper branch reach. The ordinary rejection is an admission limitation, not a semantic counterexample. All pending site premises remain unresolved; no new verifier/contract/check or source guard added."
+}

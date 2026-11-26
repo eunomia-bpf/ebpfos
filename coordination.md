@@ -11685,3 +11685,5 @@ USECASE 2026-11-26 14:14UTC: lruvec-inline候选source6c2189f61d已推送；唯�
 USECASE 2026-11-26 14:15UTC: lruvec候选producer1827 rc0，1个text target，原field facts保留；原/候选可执行section字节分别584/2008（只作codegen诊断）。证据next6-lruvec/candidate-producer-1827；普通验证/site/候选执行均pending，不称安全/等价/收益。
 
 USECASE 2026-11-26 14:17UTC: lruvec候选唯一ordinary/item19重放1828/trial1795702599835776492已提交（两请求，config用id，6144MiB4CPU/loadjobs4/60s不变；free25GiB/AS12GiB）。只验证不执行，接着collect/review留拒绝或OPEN原因；候选入口脚本可独立prepare，只有ordinary verified才开一次候选untimed见证，不进trusted回退计时。
+
+USECASE 2026-11-26 14:19UTC: lruvec候选1828已收尾：原版ordinary verified/site accepted；候选普通拒绝-22 offset_bounds at74（value -2147483648 makes trusted_ptr_ pointer be out of bounds），site rejected并保留139未决前提。next6-lruvec/analysis.md、candidate-sites-1828及versions.csv完整保留。候选不发布、不做入口/计时、不进trusted回退；任务差/p99/完整性均unmeasured、首次保留收益null，未改verifier/加guard。原版1824三服务/恢复仍待最后输出。

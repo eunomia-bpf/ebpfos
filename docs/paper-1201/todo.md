@@ -18,7 +18,7 @@ USECASE11-26：sync RA1793已结束但不完整：8臂成功，最后一对两�
 
 USECASE11-26 W2源：删除tcp_recvmsg_locked把skb聚合标记覆盖任务显式租约的copy；TCP读/MSG_PEEK不代表应用请求边界，未来包略过此原样root。源62fb045546；单root既有producer证明1815 rc0、tcp_recvmsg_locked compiled/无缺root；整份tcp.c保留独立sendmsg hunk、headers仍变。证据source-results/W2-1815，不声称修复历史TCP WARN或完成请求寿命/存储安装，无新guest。
 
-USECASE11-26 case2下一项：lruvec_stat_mod_folio 原版绑定1818、实际入口脚本准备1820均0；1819原版ordinary verified/load_error0及site原版本体accepted，缺id的报告配置已修并复用同次capture、无guest重跑。一次原版完整build硬件见证1824已提交，先证明build任务实际入口再写候选C；不是新候选/计时收益。W2 folio等待冗余回写源修正32ed58401f，1821两根compiled/源码原样确认已保留。
+USECASE11-26 case2下一项：lruvec_stat_mod_folio 原版绑定1818、实际入口脚本准备1820均0；1819原版ordinary verified/load_error0及site原版本体accepted，缺id的报告配置已修并复用同次capture、无guest重跑。原版完整build硬件见证1824已实证make PID15981入口（观察器完成/detachOK，原版最终服务/恢复仍待收），之后才写lruvec-inline候选，1827编译0；1828普通拒绝-22 offset_bounds at74，site rejected/139未决，不发布/不做候选入口或计时，无trusted回退。报告next6-lruvec/analysis.md；首次保留收益仍无。W2 folio等待冗余回写源修正32ed58401f，1821两根compiled/源码原样确认已保留。
 
 USECASE11-26 W2显式clear：0e20f5356d将deadline=0时request id同时清零，保留非零设置及其他prctl行为；1825既有producer单根__x64_sys_prctl compiled/无缺root，证据source-results/W2-1825。只是source lowering，无运行clear/set、任务存储安装或完整生命周期证明。
 

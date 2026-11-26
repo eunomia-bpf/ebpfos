@@ -1,0 +1,16 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "image": "native",
+  "source_plan": "../next6-lruvec-plan.json",
+  "target": "lruvec_stat_mod_folio",
+  "candidate": "lruvec-inline-state-wrapper",
+  "producer": 1827,
+  "ordinary_site_job": 1828,
+  "original_witness": 1824,
+  "candidate_published": false,
+  "measurement_cohorts": 0
+}

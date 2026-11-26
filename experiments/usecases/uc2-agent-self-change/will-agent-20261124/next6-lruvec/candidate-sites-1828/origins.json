@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lruvec_stat_mod_folio-original",
+    "baseline": "lruvec_stat_mod_folio-original",
+    "family": "build-lruvec-inline-wrapper",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "lruvec_stat_mod_folio",
+    "function": "lruvec_stat_mod_folio",
+    "source_object": "object-0_34219.o",
+    "source_entry": 23706
+  },
+  {
+    "id": "lruvec_stat_mod_folio-inline-wrapper",
+    "baseline": "lruvec_stat_mod_folio-original",
+    "family": "build-lruvec-inline-wrapper",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next6-lruvec-inline-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "lruvec_stat_mod_folio",
+    "function": "lruvec_stat_mod_folio",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]
