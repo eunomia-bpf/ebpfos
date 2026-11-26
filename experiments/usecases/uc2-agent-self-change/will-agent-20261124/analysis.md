@@ -1282,3 +1282,21 @@ equivalent or exercised by this workload. Only positive actual scoped
 execution plus the predeclared task-time/correctness rule can support a
 keep decision. Task delta, service tails/integrity and time to first kept
 gain remain unmeasured at submission.
+
+1766 was stopped after three complete arms (one complete pair and the next
+candidate): both complete candidate programs identify program5 and have
+run_cnt0 while scope_query reaches460. Both nevertheless publish/restore
+one verified entry, all errors0, and pass the complete workload/integrity
+checks. The queued wrapper was stopped and the remaining exact owned
+runner/guest PIDs were terminated; all raw data stays in place and is retained
+in next5-idmap-inline/cohort-1766. No five-pair timing/keep verdict exists.
+
+The decision to stop on zero counter was premature. Newly committed
+VERIFY0e9f1479d7 observes seven real avg_vruntime JIT entry hits while615
+registered observations of that same program remain run_cnt0. Thus the
+registered counter cannot serve as a complete direct-kernel execution
+indicator. This does not prove that the ID-map candidate ran or that its
+optimized branch ran. The stopped1766 is execution-unresolved, not a
+not-reached finding; its timing cohort is not restarted. A single untimed
+full-build RSP witness will address this named interpretation gap with the
+unchanged admitted object; debugger timings will never be used as gains.

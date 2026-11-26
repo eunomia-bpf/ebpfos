@@ -56,7 +56,7 @@
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
-  "status": "one cohort submitted; actual execution/time/services/integrity and keep decision pending",
+  "status": "ordinary verified; runtime execution unresolved; premature zero-counter stop recorded; no timing repeat",
   "producer_command": [
     "python3",
     "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
@@ -190,7 +190,7 @@
       "sh",
       "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
     ],
-    "status": "submitted once",
+    "status": "stopped;3 complete arms/1 complete pair; no keep",
     "normal_site_job": 1763,
     "preparation_jobs": [
       1764,
@@ -204,6 +204,7 @@
       0,
       0
     ],
-    "extra_micro_or_witness_runs": 0
+    "extra_micro_or_witness_runs": 0,
+    "result": "next5-idmap-inline/cohort-1766/result.json"
   }
 }

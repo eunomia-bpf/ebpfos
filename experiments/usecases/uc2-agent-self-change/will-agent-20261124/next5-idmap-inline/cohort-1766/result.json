@@ -1,0 +1,94 @@
+{
+  "job": 1766,
+  "trial": "1795676502724890786",
+  "decision": "stopped_execution_unresolved_no_keep",
+  "finished_arm_rows": 3,
+  "finished_candidate_rows": 2,
+  "complete_pairs": 1,
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "program_counters": [
+    {
+      "arm": "pair-00-upstream",
+      "program_id": 5,
+      "name": "map_id_range_up",
+      "max_run_cnt": 0
+    },
+    {
+      "arm": "pair-00-upstream",
+      "program_id": 6,
+      "name": "scope_query",
+      "max_run_cnt": 460
+    },
+    {
+      "arm": "pair-01-upstream",
+      "program_id": 5,
+      "name": "map_id_range_up",
+      "max_run_cnt": 0
+    },
+    {
+      "arm": "pair-01-upstream",
+      "program_id": 6,
+      "name": "scope_query",
+      "max_run_cnt": 460
+    }
+  ],
+  "statuses": [
+    {
+      "arm": "pair-00-image",
+      "statuses": {
+        "./database.worker-rc": "0",
+        "./database-integrity.rc": "0",
+        "./redis.worker-rc": "0",
+        "./nginx.worker-rc": "0",
+        "./after-withdraw.integrity-rc": "0",
+        "./before-withdraw.integrity-rc": "0",
+        "./redis.client-rc": "0",
+        "./nginx.client-rc": "0",
+        "./database.client-rc": "0",
+        "./midrun.integrity-rc": "0",
+        "./published.integrity-rc": "0",
+        "./before-publication.integrity-rc": "0"
+      }
+    },
+    {
+      "arm": "pair-00-upstream",
+      "statuses": {
+        "./database.worker-rc": "0",
+        "./database-integrity.rc": "0",
+        "./redis.worker-rc": "0",
+        "./nginx.worker-rc": "0",
+        "./after-withdraw.integrity-rc": "0",
+        "./before-withdraw.integrity-rc": "0",
+        "./redis.client-rc": "0",
+        "./nginx.client-rc": "0",
+        "./database.client-rc": "0",
+        "./midrun.integrity-rc": "0",
+        "./published.integrity-rc": "0",
+        "./before-publication.integrity-rc": "0"
+      }
+    },
+    {
+      "arm": "pair-01-upstream",
+      "statuses": {
+        "./database.worker-rc": "0",
+        "./database-integrity.rc": "0",
+        "./redis.worker-rc": "0",
+        "./nginx.worker-rc": "0",
+        "./after-withdraw.integrity-rc": "0",
+        "./before-withdraw.integrity-rc": "0",
+        "./redis.client-rc": "0",
+        "./nginx.client-rc": "0",
+        "./database.client-rc": "0",
+        "./midrun.integrity-rc": "0",
+        "./published.integrity-rc": "0",
+        "./before-publication.integrity-rc": "0"
+      }
+    }
+  ],
+  "initial_stop_reason": "Candidate run_cnt0 while scope_query460 in first completed candidate; stopped further boots to avoid spending more without a positive execution observation.",
+  "correction": "The zero-counter stop was premature. VERIFY0e9f1479d7 records seven actual avg_vruntime hardware entry hits with615 observations of the same program at run_cnt0. Registered counters can omit direct kernel execution; zero does not prove this ID-map candidate was not executed.",
+  "scope": "Both completed candidates publish/restore one verified entry with all errors0 and complete client/worker/bytes/pg_amcheck0; timing values in windows remain diagnostic and are not a5-pair verdict.",
+  "cleanup": "Pueue job killed07:17:44; exact remaining own runner/guest PIDs2554772,2562644,2563438,2563444,2563451 killed and confirmed gone; raw preserved.",
+  "next": "One separately predeclared untimed full-build RSP witness on this unchanged admitted version. Do not restore/resubmit the timing cohort."
+}
