@@ -11,7 +11,7 @@
   "planned_pairs": 5,
   "positive_candidate_counter_observations": 0,
   "exact_id_counter_observations": 284,
-  "decision": "not_measured; no positive candidate execution witness,4 incomplete arms; not kept; no further repeat",
+  "decision": "not_measured; unequal build cgroup placement and4 incomplete arms prevent attribution; actual candidate-entry reach unresolved,not non-execution; not kept; readahead closed",
   "known_scope_bug_fixed_in_generated_scripts": true,
   "no_new_guest": true,
   "image_compilation": {
@@ -30,5 +30,20 @@
     "difference": "candidate build shares a cgroup parent with PostgreSQL; control build is a sibling. Labelled differences conflate placement and candidate,independently of the missing execution witness.",
     "coordinator": "2026-11-26 05:55UTC"
   },
-  "readahead_line": "closed; no further readahead runs"
+  "readahead_line": "closed; no further readahead runs",
+  "execution_reach": {
+    "status": "unresolved: no actual readahead-version entry witness recorded",
+    "counter_observations": 284,
+    "max_observed_run_cnt": 0,
+    "counter_interpretation": "zero counters do not establish non-execution",
+    "counterexample": {
+      "job": 1768,
+      "program": "avg_vruntime",
+      "hardware_entry_hits": 7,
+      "counter_records": 615,
+      "max_run_cnt": 0,
+      "evidence": "../next5-avg-vruntime/witness-1768/summary.json"
+    },
+    "limit": "1768 concerns another version and does not establish that1741 executed"
+  }
 }

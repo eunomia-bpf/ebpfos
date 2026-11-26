@@ -59,10 +59,10 @@
   },
   "named_runner_defect": {
     "stated_utc": "2026-11-26T04:0Z",
-    "defect": "scope did not cover the workload: candidate published into /sys/fs/cgroup/case4-database while the build controller entered the sibling /sys/fs/cgroup/case4-build; the rule matches cgroup descendants, so the candidate never ran (run_cnt 0) and each candidate arm measured the same kernel as its control",
+    "defect": "build scope mismatch: candidate published into /sys/fs/cgroup/case4-database while build enters sibling /sys/fs/cgroup/case4-build; generated paths and descendant rule establish build ineligibility,not zero run_cnt or global version non-execution",
     "affects": "cohorts A and B (USECASE) and VERIFY run 20261126-verify-linux-ra-async",
     "fix": "experiments/usecases/uc1-specialized/application_cases.py: build group nested inside the published group (case4-<app>/case4-build); control arm keeps case4-build; loader stays outside the build group so the clients-go release and the build controller do not wait on each other",
-    "evidence": "program-counts.jsonl: page_cache_async_ra run_cnt 0 in the candidate arm of 20261126-verify-linux-ra-async pair-01",
+    "evidence": "actual launch/scoped-services paths and kernel cgroup_is_descendant rule; run_cnt0 is retained only as a counter observation,not evidence of non-execution",
     "rerun": "20261126-verify-linux-ra-async-r2, one run under this defect"
   },
   "rerun_result": {
@@ -78,7 +78,7 @@
     "planned_pairs": 5,
     "positive_candidate_counter_observations": 0,
     "exact_id_counter_observations": 284,
-    "decision": "not_measured; no positive candidate execution witness,4 incomplete arms; not kept; no further repeat",
+    "decision": "not_measured; unequal build cgroup placement and4 incomplete arms prevent attribution; actual candidate-entry reach unresolved,not non-execution; not kept; readahead closed",
     "known_scope_bug_fixed_in_generated_scripts": true,
     "no_new_guest": true,
     "image_compilation": {
@@ -86,11 +86,34 @@
       "LD": 0,
       "AR": 0
     },
-    "evidence": "linux-rerun-1741",
     "labelled_time_observations": {
       "candidate_label_faster_pairs": 3,
       "median_delta_seconds": -0.4895340380000004,
       "scope": "descriptive labels only; no claimed candidate effect"
-    }
-  }
+    },
+    "named_confound": {
+      "control_build_cgroup": "/sys/fs/cgroup/case4-build",
+      "candidate_build_cgroup": "/sys/fs/cgroup/case4-database/case4-build",
+      "difference": "candidate build shares a cgroup parent with PostgreSQL; control build is a sibling. Labelled differences conflate placement and candidate,independently of the missing execution witness.",
+      "coordinator": "2026-11-26 05:55UTC"
+    },
+    "readahead_line": "closed; no further readahead runs",
+    "execution_reach": {
+      "status": "unresolved: no actual readahead-version entry witness recorded",
+      "counter_observations": 284,
+      "max_observed_run_cnt": 0,
+      "counter_interpretation": "zero counters do not establish non-execution",
+      "counterexample": {
+        "job": 1768,
+        "program": "avg_vruntime",
+        "hardware_entry_hits": 7,
+        "counter_records": 615,
+        "max_run_cnt": 0,
+        "evidence": "../next5-avg-vruntime/witness-1768/summary.json"
+      },
+      "limit": "1768 concerns another version and does not establish that1741 executed"
+    },
+    "evidence": "linux-rerun-1741"
+  },
+  "reach_interpretation": "Use actual candidate entry/address/task witnesses for execution reach. Zero counters or finite no-hit samples do not prove absence; missing witnesses remain unresolved. No new run is authorized by this wording correction."
 }

@@ -1048,21 +1048,21 @@ alone is not masking a correctness regression.
 
 ## Scope defect: the build ran outside the published cgroup (VERIFY, 2026-11-26)
 
-Every cohort that combined `--switch-package` with a build disk published the
-version into `/sys/fs/cgroup/case4-<application>` (or into `case4-build`, with
-`--switch-application build`) and then started the build controller inside the
-**sibling** `/sys/fs/cgroup/case4-build`. The rule keys on the cgroup inode
-(`rt_cgroup_rule_program`, `runtime/link/cgroup_rule.c`) and matches with
-`cgroup_is_descendant` (`kernel/kernel/ebpfos/rule_context.c:29`), so a
-sibling group is outside the scope: the version was linked, JIT'd and admitted,
-and never ran. The retained counters say it directly - in
-`raw/usecase-applications/20261126-verify-linux-ra-async/pair-01-upstream/run/program-counts.jsonl`
-`page_cache_async_ra` carries `run_cnt: 0`.
+The retained readahead cohorts A/B and VERIFY1740 used a candidate rule
+at `/sys/fs/cgroup/case4-database` while the build entered the sibling
+`/sys/fs/cgroup/case4-build`. The generated paths and `cgroup_is_descendant`
+(`kernel/kernel/ebpfos/rule_context.c:29`) establish that the build is outside
+this declared scope. This is a scope-eligibility argument,not an execution
+counter inference;it is not a claim about every build-scope configuration.
 
-Affected: this case's cohorts A and B, and VERIFY's first Linux-build set
-(20261126-verify-linux-ra-async, job 1740). Each of those "candidate" arms
-measured the same kernel as its control, so their task-time differences carry
-no component effect.
+The version was linked,JIT'd and admitted. The retained1740 pair-01 upstream
+`program-counts.jsonl` records page_cache_async_ra run_cnt0,but that does not
+show non-execution. No actual candidate-entry witness was captured. Other
+eligible tasks may execute it,so the entire guest is not established to have
+run identical code to its control. These task-time differences do not
+establish a direct candidate effect on the build.1768 subsequently records
+actual JIT entry hits with zero registered counters;see
+next5-avg-vruntime/witness-1768.
 
 Fix (`experiments/usecases/uc1-specialized/application_cases.py`): with a
 package and a build disk the build's group is nested inside the published
@@ -1095,10 +1095,10 @@ is required (coordinator07:22 correction). Writes use a tmpfs overlay
 files and readahead entry still need actual observation. Earlier categorical
 no-execution conclusions from sampling/counter zeros are superseded.
 
-Two candidates are therefore worth distinguishing for the next set:
-`select_task_rq_fair` (wake placement) is reached by the libbpf build arm,
-which is the same shape this runner uses; `ext4_mb_normalize_request`
-(mballoc) is not reached, because the build's writes go to tmpfs.
+For subsequent selection,the libbpf-window profile has a positive original
+`select_task_rq_fair` sample,not a build-task or changed-version entry witness.
+The tmpfs output path gives no reason to expect ext4 output-allocation work;
+it is not a whole-guest non-execution finding for `ext4_mb_normalize_request`.
 
 ## Fifth candidate: wake placement (RQ7,RQ5), one verify-only replay
 

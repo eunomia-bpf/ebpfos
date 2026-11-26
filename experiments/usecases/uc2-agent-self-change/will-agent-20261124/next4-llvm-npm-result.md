@@ -24,15 +24,17 @@ null result here is weaker evidence than a null result on LLVM would be.
 
 ## Run 20261126-verify-linux-ra-async (job 1740): withdrawn as a measurement
 
-**It measured the same kernel twice.** The candidate was published into
+**Its build was outside the declared candidate scope.** The candidate was published into
 `/sys/fs/cgroup/case4-database` (`pair-*/launch.sh:50`: `--cgroup
 /sys/fs/cgroup/case4-database`) while the build controller entered the
 sibling `/sys/fs/cgroup/case4-build` (`pair-*/scoped-services.sh:71-77`).
 The rule keys on the cgroup inode (`rt_cgroup_rule_program`) and matches
 with `cgroup_is_descendant`, so a sibling group is outside the scope. The
-arm's own program counters say so: in `pair-01-upstream`,
-`program-counts.jsonl` lists `page_cache_async_ra` with `run_cnt: 0` — the
-version was linked, JIT'd and admitted to the verified tier, and never ran.
+build path and the kernel's descendant rule establish this scope mismatch.
+In `pair-01-upstream`, `program-counts.jsonl` also lists `page_cache_async_ra`
+with `run_cnt: 0`; that counter does not establish non-execution. The version
+was linked, JIT'd and admitted, but no actual candidate-entry witness was
+captured. Execution by another eligible task is not ruled out.
 
 | cycle | control s | candidate s | delta s | delta % |
 | ---: | ---: | ---: | ---: | ---: |
@@ -86,23 +88,31 @@ All three complete candidate arms load one verified program,publish and
 restore one entry without errors,and pass byte/ELF/build/pg_amcheck checks.
 Actual publication receipts identify program5; joining that ID to the
 counters gives93,97 and94 observations respectively,with maximum run_cnt0
-in each. This gives no positive execution witness. A zero counter alone
-cannot prove that every direct call was absent; the retained samples also
-have no readahead hit. No candidate effect is established.
+in each. These are counter observations,not an execution verdict. In1768,
+seven T05 hardware-entry hits of the actual changed avg_vruntime program
+coexist with615 observations of that same program's run_cnt0
+([entry evidence](next5-avg-vruntime/witness-1768/summary.json)). Thus1741's
+284 zero observations cannot show non-execution. No actual readahead-version
+entry witness was recorded for1741:its execution reach remains unresolved.
+The finite retained profiles have no sampled readahead hit,which also does
+not prove absence. No candidate effect is established;1768 does not show
+that1741's different candidate ran.
 
 | Cycle | Control seconds | Candidate label seconds | Outcome |
 |---|---:|---:|---|
-|0|3.636573236|3.256105427|complete; no positive candidate counter|
-|1|3.055633579|2.566099541|complete; no positive candidate counter|
-|2|3.097191171|2.582737313|complete; no positive candidate counter|
+|0|3.636573236|3.256105427|complete; actual entry reach unresolved|
+|1|3.055633579|2.566099541|complete; actual entry reach unresolved|
+|2|3.097191171|2.582737313|complete; actual entry reach unresolved|
 |3|missing final arm|missing final arm|both console-idle failures|
 |4|missing final arm|missing final arm|both console-idle failures|
 
 The three complete pair labels have median delta-0.489534038s. That is a
 descriptive workload observation,not a gain attributed to the proposed
 readahead version. The predeclared five-pair integrity/speed rule is not
-satisfied,and execution reach remains unmeasured. Decision: not_measured,
-not kept; no further repeat. Queue return0 comes from the shell runner's
+satisfied. The placement confound documented below independently prevents
+causal attribution,and actual candidate-entry reach remains unresolved.
+Decision:not_measured/not kept;this is not a non-execution finding and
+no further readahead run follows. Queue return0 comes from the shell runner's
 closing echo and the pair driver retaining failures; it does not override
 the four failed arms. Full windows,pairs,counters,scripts,serials,exports
 and receipts are retained in linux-rerun-1741. Image CC/LD/AR0/0/0.
@@ -118,3 +128,14 @@ compare cgroup placement; the deltas-0.380467809/-0.489534038/
 readahead run. Future paired arms will explicitly use the same build
 cgroup path in control and candidate. USECASE1742/1743 use the build
 parent and are a separate cohort; they are not changed by this record.
+
+### Reach interpretation after1768 (coordinator07:22)
+
+Reach claims use actual entry witnesses tied to the loaded program/address
+and observed task. Registered run_cnt values remain raw observations;
+zero is not an absence proof. A missing entry observation is reported as
+unresolved,not as an unexecuted version. Generated scope paths and the
+kernel binding protocol support a separate scope-eligibility argument.
+The1768 observation is finite;it does not establish every call,new-branch
+coverage or other-scope exclusion.1741's numbers,raw evidence,placement
+confound and closed readahead decision are unchanged.
