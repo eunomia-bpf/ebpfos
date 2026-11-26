@@ -2447,3 +2447,15 @@ records and the command result are retained in source-results/W3-sites-prepared.
 This is host object/map transport only;normal captures are absent,so no
 ordinary acceptance or item19 verdict is implied. No guest ran or was
 submitted. The future first verify-only replay remains after timed cohorts.
+
+## W2 selected-entry transaction assembly (2026-11-26)
+
+The50 bound descriptors from1926 and two fork descriptors from1929 are
+inputs to the existing runtime.link.image metadata preparer. All52 object
+inputs exist and no descriptor has IR,so this command does not invoke the
+C producer or trusted compiler. It assembles one selected-entry delivery
+transaction;old preparation outputs and raw records stay unchanged. The
+command and descriptor paths are in w2-selected-transaction-plan.json,with
+the actual input array retained compressed in source-results. No loader,
+guest or admission is requested;full holder/layout/population/ownership
+and unresolved1830 site refusals remain separate.

@@ -1,0 +1,87 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T22:14:36.190434+00:00",
+  "question": "Can the52 already-bound W2 selected entries be delivered as one transaction without recompiling?",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "-m",
+    "runtime.link.image",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-selected-transaction-20261126/entries.json",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-selected-transaction-20261126/package"
+  ],
+  "inputs": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/block__bio.c/bound/entries.json",
+      "entries": 5
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/block__blk-core.c/bound/entries.json",
+      "entries": 1
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/block__blk-flush.c/bound/entries.json",
+      "entries": 3
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/block__blk-merge.c/bound/entries.json",
+      "entries": 3
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/block__blk-mq-sched.c/bound/entries.json",
+      "entries": 2
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/block__blk-mq.c/bound/entries.json",
+      "entries": 7
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/fs__fs-writeback.c/bound/entries.json",
+      "entries": 7
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/kernel__sched__fair.c/bound/entries.json",
+      "entries": 5
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/kernel__sys.c/bound/entries.json",
+      "entries": 1
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/net__core__skbuff.c/bound/entries.json",
+      "entries": 13
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/net__ipv4__tcp.c/bound/entries.json",
+      "entries": 1
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126/units/net__ipv4__tcp_input.c/bound/entries.json",
+      "entries": 2
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/W2-task-init-package-20261126/units/kernel__fork.c/bound/entries.json",
+      "entries": 2
+    }
+  ],
+  "expected_entries": 52,
+  "object_inputs_exist": true,
+  "ir_entries": 0,
+  "source_jobs": [
+    1926,
+    1929
+  ],
+  "status": "planned host metadata assembly;no compile/load",
+  "build": false,
+  "compile": false,
+  "normal_admission": false,
+  "site_report": false,
+  "guest": false,
+  "publication": false,
+  "limits": "Selected-entry assembly only. Reuses prepared objects from1926/1929;old raw/results unchanged. No complete direct-call/inline/holder/layout/population/owner proof;1830 CPU site refusals unresolved. No loading or change to frozen inputs."
+}
