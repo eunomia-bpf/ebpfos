@@ -1170,3 +1170,23 @@ retained beside the incremental tables. No guest replay,producer,frontend
 or image compilation:CC/LD/AR0/0/0. Following the17:42 coordination,the next
 collector runs unattended;its receipt is read at turn start,not used as the
 lane's wait point. Service-side case2 work continues alongside the batches.
+
+## Twenty-sixth completed guest (RQ2)
+
+Collector1887 returns0 and records02d6f022c7ff,__set_print_fmt. Both normal
+and trusted attempts return-2 for missing .str.139.8649;the snprintf varargs
+note is also retained. No program loads or publication attempt occurs,so
+no publish/detach interval exists. Three workers,build/ELF,initial and
+after-withdraw integrity,and database-integrity checks return0;these
+baseline completions do not establish a successful update.
+
+next-arm-after-25 records26 completed guests/23 receipts=10 complete,
+2 partial,11 without runnable binding,plus3 completed OOM admissions with
+unknown final verifier verdicts and service/integrity failures. The full raw
+new guest directory and collector metadata/resources are retained. One
+preceding host collector1886 failed before reading guest inputs because its
+live-plan argument had an incorrect path;its exact failed request/log are
+retained in collector-1886-wrong-plan. The corrected1887 command matches the
+committed plan;neither job runs or repeats a guest. No settings,image or
+producer changes:CC/LD/AR0/0/0. Further collection remains unattended while
+VERIFY's original nginx entry witness runs for the service candidate.
