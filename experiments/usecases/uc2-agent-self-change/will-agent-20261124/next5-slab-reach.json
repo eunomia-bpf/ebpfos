@@ -1,0 +1,57 @@
+{
+  "target": "___slab_alloc",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "evidence": [
+    {
+      "kind": "build_window",
+      "job": 1448,
+      "workload": "linux",
+      "raw": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448",
+      "samples": 2,
+      "total_samples": 360,
+      "interval_seconds": 0.1,
+      "scope": "all guest vCPUs, including concurrent services; not task-filtered"
+    },
+    {
+      "kind": "build_window",
+      "job": 1449,
+      "workload": "libbpf",
+      "raw": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449",
+      "samples": 19,
+      "total_samples": 1244,
+      "interval_seconds": 0.1,
+      "scope": "all guest vCPUs, including concurrent services; not task-filtered"
+    },
+    {
+      "kind": "item6_service",
+      "workload": "nginx",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-nginx-01",
+      "arms": 10,
+      "samples": 0,
+      "arms_hit": 0,
+      "scope": "AOT image time samples; lack of samples is not absence proof"
+    },
+    {
+      "kind": "item6_service",
+      "workload": "redis",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01",
+      "arms": 10,
+      "samples": 0,
+      "arms_hit": 0,
+      "scope": "AOT image time samples; lack of samples is not absence proof"
+    },
+    {
+      "kind": "item6_service",
+      "workload": "database",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-database-01",
+      "arms": 10,
+      "samples": 0,
+      "arms_hit": 0,
+      "scope": "AOT image time samples; lack of samples is not absence proof"
+    }
+  ],
+  "source_call_path": "Build exec/fork/open/read/write allocations reach kmem_cache_alloc* -> __slab_alloc_node -> ___slab_alloc when the existing per-CPU sheaf fast paths cannot supply an object.",
+  "conclusion": "The target is sampled during both retained build windows, strongest in libbpf. It is not the readahead/ext4 write path, and is distinct from VERIFY wake placement.",
+  "limits": "Build profiles sample every vCPU including peer services; no PID/cgroup captured. Service-only samples supply context, not a proof of build-only attribution. No absence claim from zero samples. A candidate arm with zero target run count is not a task-effect measurement.",
+  "stated_before": "Any fifth-cohort USECASE version source or producer run"
+}

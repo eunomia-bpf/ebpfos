@@ -1,0 +1,25 @@
+{
+  "cohort": "USECASE fifth cohort: reached slab allocation slow path",
+  "target": "___slab_alloc",
+  "kernel_source": "mm/slub.c",
+  "recipe": "mm/.slub.o.cmd",
+  "reach": "next5-slab-reach.json; libbpf1449 19 samples, Linux1448 2; mixed vCPU attribution explicitly limited",
+  "candidate": "fresh-slab-first",
+  "change": "Within the original slab slow path try new_slab before get_from_partial. If fresh slab allocation fails, reuse the existing partial-slab lookup before the original node retry/OOM handling. Successful partial objects still go through the original success/tracking path; successful fresh slabs retain original debug and alloc_from_new_slab handling.",
+  "question": "Does avoiding the partial-slab scan on this build allocation slow path reduce the real libbpf task time?",
+  "risk": "Fresh slab preference may increase resident memory and fragmentation or reach reclaim earlier. The single frozen-size cohort records OOM/aborts and service tails; no settings changes or retries for a noisy result.",
+  "keep_rule": {
+    "source": "next4-cohort-plan.json, same one-cohort rule",
+    "pairs": 5,
+    "sign": "candidate faster in all five pairs",
+    "magnitude": "median(candidate-control) <= -0.5% of control median",
+    "integrity": "all build/ELF/pg_amcheck/four byte phases/client/worker statuses0",
+    "publication": "verified candidate linked/restored equal, errors0; actual target run count retained",
+    "otherwise": "withdraw; no second run unless operator agrees or a named defect is found"
+  },
+  "first_kept_gain": "Elapsed coding-loop time from this committed proposal to first kept measured result; task-time delta reported separately. Do not relabel a control median as elapsed time.",
+  "scope": "existing nested build cgroup from eb5c14d948; loader/control outside build child",
+  "frozen": "No image/kernel/Native rebuild, no microbenchmark, no workload/CPU/memory/timing changes, no paper edit, no quiet-host condition",
+  "site_report": "Existing item19 original/candidate report before workload; report verdict retained separately from ordinary verifier admission",
+  "status": "reach and plan recorded; source not written, producer not submitted"
+}
