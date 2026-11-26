@@ -135,3 +135,27 @@ nullable BTF field alone. No captured boundary contract discharges the full
 caller/file/socket lifetime relation,and the finite nginx entry does not
 show this write branch executed. Source context is not a new table entry,
 a normal verifier acceptance or a proof of all asynchronous interleavings.
+
+Original1882 now fully ends0;final/ retains the complete raw directory,
+job request/receipt/resources and result.json. Build142.066397508s and
+build/ELF/validation/controller,all six client/worker statuses,five named
+byte-integrity phases,pg_amcheck and publication return0. Trusted1/verified0,
+linked/restored1/1,publication/restoration errors0. nginx has72 request
+timeouts despite its successful worker status;these remain explicit.
+Diagnostic p99 is nginx1080.0ms,Redis SET135.935/GET148.223ms and
+PostgreSQL4655.555ms. Host load1 max33.13 and vCPU runqueue wait12532001.572039ms
+are context,not exclusions. This untimed entry diagnostic supplies no
+performance comparison or kept gain.
+
+Candidate1895 subsequently ends0 at19:27:39UTC;candidate-entry-1895/final/
+retains its entire raw directory and job resources. Build184.290393908s,
+build/ELF/validation/controller,all six client/worker statuses,five named
+byte-integrity phases,pg_amcheck and publication return0. Trusted1/verified0,
+linked/restored1/1,publication/restoration errors0. nginx has47 request
+timeouts;diagnostic p99 is543.44ms,Redis SET168.703/GET111.551ms and
+PostgreSQL2606.232ms. Host load1 max33.03,vCPU runqueue wait11997795.502423ms.
+These are untimed diagnostics,not a paired performance result;both ordinary
+and site refusals remain recorded. The existing committed runner again
+dry-runs0 with10 alternating arms/5 pairs,no debugger and unchanged
+nginx/build placements. After retaining this result,the single predeclared
+cohort proceeds under its original keep rule,with no noise rerun.

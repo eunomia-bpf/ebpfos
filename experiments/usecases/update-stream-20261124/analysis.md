@@ -1196,3 +1196,31 @@ dry-run0 and exact request verification from the committed26-arm table.
 It observes one next completion and is not a lane wait point. Primary service
 candidate work continues;no new guest,producer or image work is started by
 the collector. Image CC/LD/AR0/0/0.
+
+## Twenty-eighth completed guest snapshot (RQ2)
+
+At the next turn,collector1890's completed receipt returns0 and its table
+next-arm-after-26 adds43a23dfe0024,__ftrace_set_clr_event_nolock. Both attempts
+return-22:libbpf reports kmalloc_caches array type incompatibility between
+the retained object and current kernel. Zero loads and no publication mean
+there is no publish/detach interval. Three workers,build/ELF,initial and
+after-withdraw integrity,and database-integrity checks all return0.
+
+The immediate nonwaiting snapshot1901 also returns0 and retains a further
+completed version4169d9fb92f3,rhashtable_walk_start_check. Normal verification
+returns-13 after5 instructions,R9 invalid mem access ptr_or_null_;the trusted
+retry loads program17 and publishes/restores1 entry. Publish681.875942ms,
+detach0.348798ms;three workers,four integrity phases,build/ELF and pg_amcheck
+all return0. Holder program17 remains held after withdrawal;JIT4096B,
+memlock4096B and acquisition RSS13762560B remain separate observations.
+Neither this FD nor publication establishes code entry or physical retirement.
+
+progress-20261126T1930 has28 completed guests/25 receipts:11 complete
+transactions,2 partial,12 without runnable binding,and3 OOM completions
+with unknown final admission and service/integrity failures. The79 commits,
+103 requested functions,61 retained packages and18 named production failures
+remain the same population. Full raw directories for both new versions,
+collector1890 and snapshot1901 requests,receipts and resources are retained.
+No guest replay,producer,frontend or image compilation:CC/LD/AR0/0/0.
+The next event collector continues unattended from this committed table;
+the service candidate remains primary and collectors are no lane wait point.

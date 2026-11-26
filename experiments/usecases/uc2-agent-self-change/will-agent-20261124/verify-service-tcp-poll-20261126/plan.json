@@ -442,8 +442,8 @@
     "remove_reply": "OK",
     "detach_reply": "OK",
     "observer_completed": true,
-    "full_guest_complete": false,
-    "service_integrity": "pending;guest waiting for Redis client",
+    "full_guest_complete": true,
+    "service_integrity": "original-entry-1882/final/result.json;client/worker and byte checks0,nginx72timeouts retained;untimed",
     "scope": "positive finite original nginx entry,not branch coverage/performance/candidate execution",
     "image_compilation": {
       "CC": 0,
@@ -954,6 +954,8 @@
     "available_gib_before_submission": 23,
     "timed": false
   },
+  "original_entry_final_result": "original-entry-1882/final/result.json",
+  "candidate_entry_final_result": "candidate-entry-1895/final/result.json",
   "candidate_entry_result": {
     "research_questions": [
       "RQ7",
@@ -971,8 +973,8 @@
     "remove_reply": "OK",
     "detach_reply": "OK",
     "observer_completed": true,
-    "full_guest_complete": false,
-    "service_integrity": "pending;untimed guest finalization separate",
+    "full_guest_complete": true,
+    "service_integrity": "final/result.json;client/worker and byte checks0,nginx47timeouts retained;untimed",
     "tier": "trusted;ordinary/site rejected",
     "scope": "positive finite candidate nginx entry;not branch coverage,performance or verified safety",
     "image_compilation": {

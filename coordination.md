@@ -1,3 +1,5 @@
+VERIFY11-26 19:30（RQ2/RQ7/RQ5）：消费后台1890后即时快照1901均0，真实修复流28完成/25收据=11完整、2部分、12无绑定，另3OOM未知及服务完整性失败；43a23dfe因kmalloc_caches类型不匹配未载入，4169d9fb普通-13后trusted17发布恢复1/1（681.875942/0.348798ms）。完整raw/CSV/job资源在real-fix-updates-20261126。服务候选1895正面nginx入口已由b9e49bda02保留，现原版1882/候选1895完整均0/各发布恢复1/1/五命名字节及服务状态0，但nginx72/47timeout保留，不作计时收益。各final/保留全部raw及结果。唯一五对再次预演0，先提交证据再按既定keep规则执行，trusted未验证标记及普通/site拒绝不变。后台collector不作等待点，论文/冻结设置不改，CC/LD/AR0/0/0。
+
 VERIFY fix-after caller模式发现已提交（RQ2）：1808/trial1795697685976616776，经真实dry0，17GiB available下mem参考12GiB/进程AS12GiB。只是同一prepare入口委托已有Components.discover(task_view,changed_members,after_initmem)，75成员不加group-root过滤；没有C++/compiler/verifier/guest改动或C前端。先前1807只读根55组/65entry，其不足和全部raw已在4284b4fb4d记录，不能把空holder当无代码。新caller union结果尚未到，不是按fix独立完备性证明。
 
 VERIFY fix-after Root发现1807（RQ2）：完成0，75root选55组/65entry/964成员，1294inline输入全消费但78owner未解析；完整raw及逐root在holder-discovery-1807。此模式changed_members为空且按group root筛，不证明改动私有/inline函数的全部caller；__sched_fork/check_mem_reg实际private_to_holders，无所选直接holder，不能说无实现。既有Components.discover changed-member/per-view模式可读所需caller路径，后续复用、不改C++/规则。无C前端/镜像编译/guest。
