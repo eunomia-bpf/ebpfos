@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "page_cache_sync_ra-original",
+      "baseline": "page_cache_sync_ra-original",
+      "family": "readahead-ramp",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "page_cache_sync_ra"
+      ]
+    },
+    {
+      "id": "page_cache_sync_ra-candidate",
+      "baseline": "page_cache_sync_ra-original",
+      "family": "readahead-ramp",
+      "files": "{tree}/raw/agent-next4-page_cache_sync_ra-20261126/package/files.json",
+      "functions": [
+        "page_cache_sync_ra"
+      ]
+    }
+  ]
+}
