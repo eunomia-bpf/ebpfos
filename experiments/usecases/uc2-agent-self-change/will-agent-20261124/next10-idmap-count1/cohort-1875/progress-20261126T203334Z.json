@@ -1,0 +1,179 @@
+{
+  "job": 1875,
+  "status": "running;partial returned arms,no full five-pair verdict",
+  "snapshot_utc": "2026-11-26T20:33:34.694474+00:00",
+  "completed_arms": 3,
+  "pairs_complete": 1,
+  "arms": [
+    {
+      "arm": "pair-00-image",
+      "returncode": 0,
+      "build_seconds": 119.531260006,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 763.78,
+        "redis.set.p99": 108.095,
+        "redis.get.p99": 138.879,
+        "postgres.p99": 3430.498
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 24,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 33.13,
+      "host_vcpu_runqueue_wait_ms": 10393747.069788,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-image"
+    },
+    {
+      "arm": "pair-00-upstream",
+      "returncode": 0,
+      "build_seconds": 209.754214262,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 763.51,
+        "redis.set.p99": 193.023,
+        "redis.get.p99": 90.047,
+        "postgres.p99": 3512.19
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 32.74,
+      "host_vcpu_runqueue_wait_ms": 9931395.018352,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-upstream"
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncode": 0,
+      "build_seconds": 113.454756365,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1140.0,
+        "redis.set.p99": 115.391,
+        "redis.get.p99": 119.487,
+        "postgres.p99": 2368.088
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 31.03,
+      "host_vcpu_runqueue_wait_ms": 9929456.181789,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-upstream"
+    }
+  ],
+  "pairs": [
+    {
+      "cycle": 0,
+      "control_seconds": 119.531260006,
+      "candidate_seconds": 209.754214262,
+      "candidate_minus_control_seconds": 90.22295425600001,
+      "candidate_over_control": 1.7548063515056327,
+      "faster": false,
+      "control_nginx_p99_ms": 763.78,
+      "candidate_nginx_p99_ms": 763.51,
+      "control_redis_set_p99_ms": 108.095,
+      "candidate_redis_set_p99_ms": 193.023,
+      "control_redis_get_p99_ms": 138.879,
+      "candidate_redis_get_p99_ms": 90.047,
+      "control_postgres_p99_ms": 3430.498,
+      "candidate_postgres_p99_ms": 3512.19
+    }
+  ],
+  "keep_verdict": "pending full five pairs",
+  "first_kept_gain_seconds": null,
+  "limits": "Every returned arm and service error retained. Instrumented witnesses are separate. After-withdraw named bytes precede actual outer restore;no load-based exclusion or repeat."
+}
