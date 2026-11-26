@@ -42,6 +42,14 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126"
   ],
-  "status": "source correction; compile/projection pending",
-  "limits": "No migration compile recipe in the frozen tree; no NUMA/MIGRATION guest, layout install or placement measurement. Reclaim policy, declaration initialization/population/valid node authority and complete holder closure remain open. Old source/lowering/raw results retained."
+  "status": "source correction submitted to existing producer",
+  "limits": "No migration compile recipe in the frozen tree; no NUMA/MIGRATION guest, layout install or placement measurement. Reclaim policy, declaration initialization/population/valid node authority and complete holder closure remain open. Old source/lowering/raw results retained.",
+  "source_commit": "210270b656",
+  "job": {
+    "job": 1837,
+    "trial": "1795705452671025569",
+    "request": "/workspaces/store/queue/job-1837/trials/1795705452671025569/request.json"
+  },
+  "available_gib_before_submit": 20,
+  "dry_run": "complete0; one unchanged vmscan TU; migration projection only"
 }
