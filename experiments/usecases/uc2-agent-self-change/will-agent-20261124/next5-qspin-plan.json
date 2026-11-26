@@ -85,5 +85,11 @@
     "/workspaces/store/trees/edit-loop-native/raw/agent-next5-qspin-sites-20261126",
     "--image",
     "native"
-  ]
+  ],
+  "site_job": {
+    "job": "1750",
+    "trial": "1795672518727910230",
+    "request": "/workspaces/store/queue/job-1750/trials/1795672518727910230/request.json",
+    "status": "submitted"
+  }
 }
