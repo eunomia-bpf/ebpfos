@@ -1,0 +1,12 @@
+{
+  "job": 1838,
+  "trial": "1795705975164416468",
+  "returncode": 0,
+  "target": "up_write",
+  "source": "retained original IR/object",
+  "c_compilation": false,
+  "image_build": false,
+  "guest": false,
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "limits": "Original operation rebind/package only; normal/site report and actual build entry remain pending. One shared package updated after previous guest consumed its inputs; previous1834 guest remains unchanged."
+}

@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "original package preparation may proceed while1834 completes clients; no new C or new guest",
+  "status": "original prepared; original normal/site and entry shell preparation next; no new C",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -186,6 +186,11 @@
     "dependency": 1834,
     "available_gib_before_submit": 24,
     "dry_run": "complete0; existing prepare action, no guest/image/C compilation",
-    "status": "same queued1838 to be started after input-consumption review; no duplicate job or repeated guest"
-  }
+    "status": "complete0;original retained IR/object rebind/package, no C compile",
+    "available_gib_before_start": 25,
+    "evidence": "next8-rwsem/original-preparation-1838",
+    "result": "next8-rwsem/original-preparation-1838/result.json",
+    "same_job_force_started": true
+  },
+  "original_site_config": "next8-rwsem-original-site-config.json"
 }
