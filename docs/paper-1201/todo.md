@@ -520,3 +520,5 @@ USECASE11-26 W3 vmalloc源码：默认bulk包装也会先具体化node；在共�
 USECASE11-26 W3 vmalloc源d0ffd0ead1经1919/trial1795726503334471787 producer完成0：5导出入口compiled、vm_area_alloc_pages/__vmalloc_area_node两内部根未独立产出；实际__vmalloc_node_range source.bc保留memcg新增member2的volatile i32读取及nid解码，非仅debug名称。完整IR/实际对象符号/资源及7项CSV在source-results/W3-1919。direct_call_closure=false照录，不将内联IR观察当入口/完整闭包；AS12GiB/available23GiB/RSS1015177216B，无normal/site/guest/镜像/放置结论。
 
 USECASE11-26 case2总表增量只读VERIFY已提交9cf3aae894：补列服务侧1903首control/0对（nginx1566.45req/s/p991120ms/错误0、host31.03、其他完整性0），纠正“尚无服务计时”旧句；构建N36/M29不变，跨lane总N37/M30=29构建+1服务，保留仍0。服务primary是p99/all5ratio<1+median<=.995，未混入任务耗时；另照录1895 trusted入口完整0但47调试nginx超时，不当timed配对/verified结论。case2-service-cohort-arms.csv单列1行，构建CSV209行不变，原始证据只链接、不改VERIFY目录/作业。RQ7/summary已同步。
+
+USECASE11-26 counter1908完整诊断0已先提交ef9924648d：make22302真实入口、16标量/build/ELF/validation/字节/pg0，verified1/trusted0/发布恢复1/1错误0/nginx错误0；诊断142.093s及p99只作调试数据。24GiB available/AS12GiB下启动唯一五对1921/trial1795728390957559202，沿已准备原命令和all5规则，无确认/重跑/设置变化。构建N36/M30，跨laneN37/M31，kept0；1921无计时结果。

@@ -1,8 +1,8 @@
 {
-  "definition": "29 actual BUILD timed-cohort submissions,including incomplete,named-defect and running;not29 valid completecohorts. Separate service extension adds1 submission,total30 across both lanes. Hardware witness/preparation/producer requests excluded;no contention exclusion.",
+  "definition": "30 actual BUILD timed-cohort submissions,including incomplete,named-defect and running;not30 valid completecohorts. Separate service extension adds1 submission,total31 across both lanes. Witness/preparation/producer requests excluded;no contention exclusion.",
   "build_proposal_records": 36,
   "service_extension_proposals": 1,
-  "timed_cohort_submissions": 29,
+  "timed_cohort_submissions": 30,
   "kept_proposals": 0,
   "first_kept_gain_seconds": null,
   "not_entered_by_bounded_hardware_witness": 0,
@@ -1160,6 +1160,24 @@
       "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T203334Z.csv",
       "control_median_seconds": 119.531260006,
       "control_median_source": "complete paired cycles only;not an interim keep verdict"
+    },
+    {
+      "job": 1921,
+      "trial": "1795728390957559202",
+      "run": "20261126-counter-two-sided-libbpf-five-pairs",
+      "queue_state": "Running",
+      "returned_rows": 0,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [],
+      "candidate_hostload": [],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
+      "windows_source": null
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
@@ -1182,7 +1200,7 @@
   "admitted_entered_proposals_pending_full_diagnostic": 0,
   "new_proposal_entry": "next12-counter-two-sided/candidate-witness-1908/entry-result.json",
   "service_timed_cohort_submissions": 1,
-  "all_timed_cohort_submissions": 30,
+  "all_timed_cohort_submissions": 31,
   "service_cohorts": [
     {
       "job": 1903,
@@ -1271,5 +1289,5 @@
     }
   ],
   "admitted_proposals_ready_for_timing": 1,
-  "new_proposal_full_diagnostic": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/candidate-witness-1908/result.json"
+  "new_proposal_full_diagnostic": "next12-counter-two-sided/candidate-witness-1908/result.json"
 }
