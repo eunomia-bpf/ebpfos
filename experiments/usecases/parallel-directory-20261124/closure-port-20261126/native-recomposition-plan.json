@@ -2338,5 +2338,55 @@
   "per_process_address_space_limit_bytes": 12884901888,
   "estimated_additional_bytes": 8589934592,
   "estimate_basis": "96 groups only, full872 previously50MB stored objects, retain composed IR and diagnostics",
-  "limits": "Native ABI pool does not compose the unchanged syscall table: entry_program_address mismatch persists. All1293 proposed rows including45 missing placeholders override providers, so two old proposed roots available in the original pool remain absent in the candidate. No new complete W1 or shared-migration claim."
+  "limits": "Native ABI pool does not compose the unchanged syscall table: entry_program_address mismatch persists. All1293 proposed rows including45 missing placeholders override providers, so two old proposed roots available in the original pool remain absent in the candidate. No new complete W1 or shared-migration claim.",
+  "submission": {
+    "job": "1805",
+    "receipt": "/workspaces/store/queue/job-1805/trials/1795695164199053618/receipt.json"
+  },
+  "result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1805,
+    "trial": "1795695164199053618",
+    "queue_returncode": 0,
+    "selected_components": 96,
+    "emitted_components": 0,
+    "emitted_entries": 0,
+    "producer_failures": 96,
+    "same_first_termination_diagnostic": 96,
+    "failure_counts": {
+      "source_function_type_mismatch": 60,
+      "data_type_mismatch": 29,
+      "ABI_mismatch": 6,
+      "duplicate_symbol": 1
+    },
+    "native_backend_exceptions": 0,
+    "memory": {
+      "budget_bytes": 12884901888,
+      "declared_budget_bytes": 12884901888,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 1031016448,
+      "sampled_tree_pss_peak_bytes": 898294784,
+      "pss_fallback_processes": 1,
+      "aggregate_budget_exceeded": false,
+      "event": "end"
+    },
+    "C_frontends": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "new_guest": false,
+    "limits": "Focused subset only;1484-member unchanged Native ABI pool does not recover these96 failures. Original full1801 remains495 emitted/377failed.532 unchanged provider files and45 proposed roots remain absent; changed shared-layout/migration/field/state obligations remain open. No further identical recomposition without changed inputs.",
+    "candidate_overlay_correspondence": {
+      "proposed_rows": 1293,
+      "unchanged_selected_unit_paths": 1293,
+      "source_missing_placeholders_preserved": 45
+    }
+  }
 }

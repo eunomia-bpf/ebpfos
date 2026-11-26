@@ -815,3 +815,37 @@ The532 missing unchanged files and281 first-missing-input groups are not
 replayed. A new first diagnostic may appear after a type mismatch is closed.
 The result will describe this96-group subset;the original495 success rows
 are not silently assumed to pass with another provider pool.
+
+## Focused Native-provider recomposition1805 (RQ2)
+
+The96-group focused job completes in44.56s,queue0,but all96 fail
+composition and0 entries are emitted. Every group's first terminating
+diagnostic is identical to its1801 diagnostic:60 __SCT__WARN_trap source
+types,24 nop_mnt_idmap data types,5 init_user_ns data types,6 ABI attributes
+and1 duplicate d_scan_positives. The existing Native ABI pool therefore
+does not recover this subset. The original full selection remains the
+reported495 emitted/377 failures;results from different provider pools are
+not added into a new full count. All1293 proposed unit selections,including
+45 missing placeholders,continue to override the original provider pool.
+No Source/C frontend,normal verifier or guest ran. Complete first-cause
+correspondence and raw diagnostics are in native-recomposition-1805.
+Sampled RSS1031016448B/PSS898294784B,one PSS fallback,12GiB observation
+reference not exceeded;per-process AS12GiB,image CC/LD/AR0/0/0.
+
+The unchanged1804 control's entry_program_address failure is now localized
+further without compiling:its definition and two original callers all use
+fastcc void(ptr,i1,ptr,ptr),but the callers declare parameter2 zeroext and
+the definition omits that attribute. Exact declarations/definition are in
+type-diagnosis/entry-program-address-unchanged.json. This is the same
+ABI-attribute pattern observed in the6 W1 cases,not a claim that any
+frozen comparison has been repaired or that register behavior was measured.
+
+This closes this host recomposition attempt. W1 has a complete26-frontend
+Source result with45 explicit absent roots,and an actual872-group producer
+result with377 explicit first failures. The532 unchanged provider files
+remain requested for restoration. The new root/hash/rename layouts require
+existing-object migration/inverse and shared-state/field contracts;none
+is inferred from Source or emission. There is no whole W1 runtime result.
+Another identical provider-pool replay would add no evidence;remaining
+work requires restored inputs,a concrete producer-input change,or an
+upstream candidate whose layout/protocol fits the frozen image.

@@ -1,0 +1,29 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "basis": "Actual1804 unchanged Native ABI output for function_entries.c members; read-only llvm-dis",
+  "observations": [
+    {
+      "function": "bpf_entry_program_address",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/native-unit-inputs/626/compiled/0/lowered.bc",
+      "entry_program_address_headers": [
+        "declare !dbg !22166 !ebpfos.source.value-abi !22169 dso_local fastcc void @entry_program_address(ptr nocapture noundef readonly, i1 noundef zeroext, ptr nocapture noundef readonly \"ebpfos.required.memory.extent\"=\"96\", ptr nocapture noundef writeonly \"ebpfos.required.memory.extent\"=\"8\") unnamed_addr #2 align 16"
+      ]
+    },
+    {
+      "function": "bpf_method_program_address",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/native-unit-inputs/644/compiled/0/lowered.bc",
+      "entry_program_address_headers": [
+        "declare !dbg !25702 !ebpfos.source.value-abi !25705 dso_local fastcc void @entry_program_address(ptr nocapture noundef readonly, i1 noundef zeroext, ptr nocapture noundef readonly \"ebpfos.required.memory.extent\"=\"96\", ptr nocapture noundef writeonly \"ebpfos.required.memory.extent\"=\"8\") unnamed_addr #4 align 16"
+      ]
+    },
+    {
+      "function": "entry_program_address",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/native-unit-inputs/762/compiled/0/lowered.bc",
+      "entry_program_address_headers": [
+        "define dso_local fastcc void @entry_program_address(ptr nocapture noundef readonly \"ebpfos.btf.pointee\"=\"type:[10,\\22\\22,false,[1,\\22char\\22]]\" \"ebpfos.inferred.memory.contract\" %0, i1 noundef %1, ptr nocapture noundef readonly \"ebpfos.btf.pointee\"=\"type:[4,\\22bpf_prog\\22,true,96,[\\22pages\\22,0,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22jited\\22,16777232,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22jit_requested\\22,16777233,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22gpl_compatible\\22,16777234,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22cb_access\\22,16777235,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22dst_needed\\22,16777236,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22blinding_requested\\22,16777237,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22blinded\\22,16777238,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22is_func\\22,16777239,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22kprobe_override\\22,16777240,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22has_callchain_buf\\22,16777241,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22enforce_expected_attach_type\\22,16777242,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22call_get_stack\\22,16777243,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22call_get_func_ip\\22,16777244,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22call_session_cookie\\22,16777245,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22tstamp_type_access\\22,16777246,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22sleepable\\22,16777247,[8,\\22u16\\22,false,[8,\\22__u16\\22,false,[1,\\22unsigned short\\22]]]],[\\22type\\22,32,[6,\\22bpf_prog_type\\22]],[\\22expected_attach_type\\22,64,[6,\\22bpf_attach_type\\22]],[\\22len\\22,96,[8,\\22u32\\22,false,[8,\\22__u32\\22,false,[1,\\22unsigned int\\22]]]],[\\22jited_len\\22,128,[8,\\22u32\\22,false,[8,\\22__u32\\22,false,[1,\\22unsigned int\\22]]]],[\\22\\22,160,[5,\\22\\22,false,32,[\\22digest\\22,0,[3,\\22\\22,false,[32,[1,\\22int\\22],[8,\\22u8\\22,false,[8,\\22__u8\\22,false,[1,\\22unsigned char\\22]]]]]],[\\22tag\\22,0,[3,\\22\\22,false,[8,[1,\\22int\\22],[8,\\22u8\\22,false,[8,\\22__u8\\22,false,[1,\\22unsigned char\\22]]]]]]]],[\\22stats\\22,448,[2,\\22\\22,false,[18,\\22percpu\\22,false,[4,\\22bpf_prog_stats\\22]]]],[\\22active\\22,512,[2,\\22\\22,false,[18,\\22percpu\\22,false,[8,\\22u8\\22,false,[8,\\22__u8\\22,false,[1,\\22unsigned char\\22]]]]]],[\\22bpf_func\\22,576,[2,\\22\\22,false,[13,\\22\\22,false,[1,\\22unsigned int\\22],[2,\\22\\22,false,[10,\\22\\22,false,[0]]],[2,\\22\\22,false,[10,\\22\\22,false,[4,\\22bpf_insn\\22]]]]]],[\\22aux\\22,640,[2,\\22\\22,false,[4,\\22bpf_prog_aux\\22]]],[\\22orig_prog\\22,704,[2,\\22\\22,false,[4,\\22sock_fprog_kern\\22]]],[\\22\\22,768,[5,\\22\\22,false,0,[\\22\\22,0,[4,\\22\\22,false,0,[\\22__empty_insns\\22,0,[4,\\22\\22,false,0]],[\\22insns\\22,0,[3,\\22\\22,false,[0,[1,\\22int\\22],[4,\\22sock_filter\\22]]]]]],[\\22\\22,0,[4,\\22\\22,false,0,[\\22__empty_insnsi\\22,0,[4,\\22\\22,false,0]],[\\22insnsi\\22,0,[3,\\22\\22,false,[0,[1,\\22int\\22],[4,\\22bpf_insn\\22]]]]]]]]]\" \"ebpfos.inferred.memory.contract\" \"ebpfos.inferred.read.object\" \"ebpfos.required.memory.extent\"=\"96\" \"ebpfos.typed.object\" %2, ptr nocapture noundef writeonly \"ebpfos.btf.pointee\"=\"type:[1,\\22unsigned long\\22,false,8,64]\" \"ebpfos.inferred.memory.contract\" \"ebpfos.required.memory.extent\"=\"8\" %3) unnamed_addr #0 align 16 !dbg !411 !ebpfos.source.scopes !3089 !ebpfos.source.value-abi !3091 !ebpfos.source.value-abi !3091 !ebpfos.source.value-abi !3091 {"
+      ]
+    }
+  ]
+}
