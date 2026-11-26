@@ -1622,3 +1622,20 @@ missing root. Projected include/linux/pagemap.h and mm/filemap.c are each
 byte-identical to the pinned source. The other W2 carrier headers still differ;
 this is not an unchanged full layout or runtime policy claim. Source receipts,
 normalization and compiler logs remain in source-results/W2-1821.
+
+## W2 source correction: clearing the explicit task lease (2026-11-26)
+
+The setter documents deadline arg2=0 as clearing the lease, but previously
+stored arg3 as the task request id even then. This could leave a nonzero stale
+identity in the empty-lease state. The proposed source now clears both fields
+when arg2 is zero; a nonzero deadline still stores the caller's arg3 unchanged.
+The existing arg4/arg5 validation and all other prctl cases remain unchanged.
+This normalizes the state transition, adding no new validation or runtime
+safety gate. Empty constructors and block aggregate recomputation already
+clear both fields.
+
+The focused existing-producer confirmation uses the __x64_sys_prctl root in
+kernel/sys.c only (w2-lease-clear-plan.json). It is a source diagnostic, not
+installed task storage or an executed request lifecycle. An application still
+must declare the boundary at which it clears or replaces its lease; no expiry,
+implicit network boundary or worker ownership is inferred by this correction.

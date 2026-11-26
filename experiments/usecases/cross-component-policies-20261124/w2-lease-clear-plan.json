@@ -1,0 +1,26 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "question": "Make the explicit task lease clear operation clear its identity as well as its deadline.",
+  "named_source_defect": "The declared arg2=0 clear stored arg3 unchanged, leaving nonzero request identity in a no-deadline state; canonical empty constructors/recomputation clear both.",
+  "change": "Set request id to zero when deadline is zero, otherwise preserve arg3. Preserve arg4/arg5 validation and every other prctl case.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2setter",
+    "--unit",
+    "kernel/sys.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-lease-clear-20261126"
+  ],
+  "scope": "Existing producer kernel/sys.c root __x64_sys_prctl only; source lowering, no guest/package/layout/image/Native build.",
+  "status": "source correction pending focused producer confirmation",
+  "limits": "No installed task-storage or request-end boundary proof. Application still must explicitly clear or replace its request lease. No claim about historical W2 guest failures."
+}

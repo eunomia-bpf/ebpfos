@@ -22,12 +22,12 @@ diff --git a/kernel/sys.c b/kernel/sys.c
 +	case PR_SET_APPLICATION_REQUEST:
 +		/* The application declares which request this task is serving.
 +		 * arg2 is the monotonic deadline in nanoseconds, 0 to clear;
-+		 * arg3 is the application's own request identity.
++		 * arg3 is the request identity, ignored when arg2 clears the lease.
 +		 */
 +		if (arg4 || arg5)
 +			return -EINVAL;
 +		me->task_lease_deadline_ns = arg2;
-+		me->task_lease_request_id = arg3;
++		me->task_lease_request_id = arg2 ? arg3 : 0;
 +		break;
  	case PR_GET_AUXV:
  		if (arg4 || arg5)
