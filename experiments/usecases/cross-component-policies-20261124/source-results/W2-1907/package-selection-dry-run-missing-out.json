@@ -1,0 +1,5 @@
+{
+  "returncode": 2,
+  "stdout": "",
+  "stderr": "usage: w2-package.py [-h] --tree TREE --out OUT [--unit UNIT] [--dry-run]\nw2-package.py: error: the following arguments are required: --out\n"
+}

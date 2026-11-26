@@ -1,0 +1,22 @@
+{
+  "job": 1907,
+  "trial": "1795722498365852568",
+  "source_commit": "1680b325f6",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-transmit-ownership-20261126",
+  "returncode": 0,
+  "source": "net/ipv4/tcp_output.c",
+  "source_byte_identical_to_frozen_kernel": true,
+  "compiled_functions": [
+    "__tcp_transmit_skb"
+  ],
+  "requested_not_emitted": [],
+  "sampled_tree_rss_peak_bytes": 354516992,
+  "normal_admission": false,
+  "site_report": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "package_dry_run": 0,
+  "package_dry_run_history": "First host-only parser call missed required--out/rc2;retained separately,corrected command0;no producer/guest retry",
+  "limits": "Configured source lowering only,no installed fields,header/holder equivalence,network behavior,end-to-end deadline or repair of old TCP WARNs established."
+}

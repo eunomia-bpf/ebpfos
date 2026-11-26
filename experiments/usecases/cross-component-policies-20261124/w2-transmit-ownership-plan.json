@@ -46,7 +46,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W2-transmit-ownership-20261126"
   ],
-  "status": "source written;existing single-unit producer pending",
+  "status": "complete0;__tcp_transmit_skb compiled/no missing root;projected tcp_output.c byte-identical to frozen source",
   "image_build": false,
   "guest": false,
   "publication": false,
@@ -128,5 +128,15 @@
       }
     },
     "project_only": false
-  }
+  },
+  "source_commit": "1680b325f6",
+  "job": {
+    "job": 1907,
+    "trial": "1795722498365852568",
+    "request": "/workspaces/store/queue/job-1907/trials/1795722498365852568/request.json"
+  },
+  "available_gib_before_submit": 24,
+  "result": "source-results/W2-1907/result.json",
+  "sampled_tree_rss_peak_bytes": 354516992,
+  "package_selection_dry_run": "focused remaining receive unit0;initial missing--out parser failure retained,no producer or guest retry"
 }

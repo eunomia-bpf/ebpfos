@@ -1,0 +1,2 @@
+function,stage,error,object_raw
+__tcp_transmit_skb,compiled,,/workspaces/store/trees/edit-loop-native/raw/W2-transmit-ownership-20261126/units/net/ipv4/tcp_output.c/compiled/53/program.o

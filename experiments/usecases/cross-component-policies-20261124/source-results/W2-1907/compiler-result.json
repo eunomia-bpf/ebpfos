@@ -1,0 +1,19 @@
+{
+  "source": "net/ipv4/tcp_output.c",
+  "functions": [
+    "__tcp_transmit_skb"
+  ],
+  "recipe": "net/ipv4/.tcp_output.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "53",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-transmit-ownership-20261126/units/net/ipv4/tcp_output.c/compiled/53/program.o",
+      "error": "",
+      "function": "__tcp_transmit_skb",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-transmit-ownership-20261126/units/net/ipv4/tcp_output.c/compiled/53/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": []
+}

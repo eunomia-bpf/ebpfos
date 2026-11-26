@@ -1887,3 +1887,47 @@ verdict. Reclaim preference and asynchronous owner attribution remain open.
 Conclusion: the two additional source bypasses are corrected and15 caller
 roots compile;this does not complete installed W3 placement or establish a
 performance result.
+
+
+## W2 source correction: transmission cannot retag queued bytes (2026-11-26)
+
+Question:can an skb keep its existing request aggregate across a later send
+or retransmission when its socket serves another request? The old
+__tcp_transmit_skb hunk inherited the socket's current lease into a queued skb.
+For an skb carrying deadline100/idA and a later socket lease50/idB,the earliest
+merge overwrote the old aggregate with50/idB. Transmission does not establish
+ownership of those already queued bytes. The native function's comment
+explicitly covers both initial transmission and possible later retransmissions.
+
+Source1680b325f6 removes that adoption. Positive payload acceptance still
+adds the explicit task aggregate;common header copy/clone/split/shift metadata
+paths remain. The future W2 packager omits the obsolete tcp_output adoption
+body. Source-identical C with changed headers still needs full layout/holder
+closure;the unit remains requested as a lowering diagnostic. No native
+sequence,lock,checksum or callback ordering is changed in its source.
+
+Setup:frozen kernel c6426300d83284b1a41d6fc039ca20944912e017;existing W2receive
+projection and only net/ipv4/tcp_output.c producer;AS12GiB,24GiB available.
+1907/trial1795722498365852568 ran committed source after dry-run0.
+[Full retained evidence](source-results/W2-1907/result.json) includes frontend/
+lower logs,normalized patch,projected C,compiler result,request,receipt and
+memory record. Focused existing package selection for the remaining receive
+unit dry-ran0;an initial host-only parser failure missing required--out is
+retained separately. No producer or guest was repeated.
+
+| Observation | Result |
+|---|---|
+| Queue/producer return code | 0 |
+| Requested __tcp_transmit_skb | compiled;none missing |
+| Projected tcp_output.c vs frozen source | byte-identical |
+| Header projection | policy headers,not installed layout |
+| Focused package selector dry-run | 0 after correcting parser argument |
+| Normal/site,guest,publication,network behavior | not run |
+
+Limits:scalar urgency aggregation is not byte-range/request identity. Socket
+declaration/update,stream mixing,lifetime,existing/dynamic field storage and
+shared holders remain unresolved. Old packages and TCP sequence WARNs remain
+historical evidence;this does not establish their repair or solve literal
+binding. C equality and lowering do not prove ABI/behavioral equivalence.
+Conclusion:one unsupported cross-request retagging step is removed;W2 remains
+incomplete as an installed end-to-end deadline policy.
