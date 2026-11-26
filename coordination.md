@@ -11647,3 +11647,5 @@ USECASE 2026-11-26 13:44UTC: case2汇总已对齐1792/1793/1794最终结果，�
 USECASE 2026-11-26 13:44UTC: lruvec原版绑定准备1818/trial1795700612364084979 rc0（复用原版IR/object，仅既有KOperation重绑定，无C编译）。下一步一次原版ordinary/item19报告，config next6-lruvec-original-site-config.json；尚未写候选C，未声称build进入该函数。
 
 USECASE 2026-11-26 13:45UTC: 原版lruvec单请求ordinary/item19报告1819/trial1795700692864903200已提交，原6144MiB/4CPU/4loadjobs/60s，AS12GiB/free15GiB，预演0；无C编译/发布。准备原版完整build入口脚本与此独立进行，尚不执行guest；待报告及生成hold核对后仅做一次untimed witness。
+
+USECASE 2026-11-26 13:47UTC: lruvec原版入口准备1820/trial1795700744850707309 rc0；实际shell单outer发布/child无nestedloader，build同case4-build/case4-build，JIT_BEGIN握手先于clients-go、build0后先DONE/CLOSE再等client。脚本/manifest证据next6-lruvec/entry-preparation-1820，尚无候选C或新计时。1819原版ordinary/site报告完成后只提交一次原版untimed build入口诊断。

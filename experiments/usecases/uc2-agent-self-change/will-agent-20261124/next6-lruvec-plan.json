@@ -152,5 +152,12 @@
     "20261126-lruvec-original-entry-witness",
     "switch-run"
   ],
-  "entry_execution_condition": "Inspect original normal/site report and actual prepared hold; run exactly one untimed full-build witness, then use actual task comm/PID evidence before writing any candidate C version."
+  "entry_execution_condition": "Inspect original normal/site report and actual prepared hold; run exactly one untimed full-build witness, then use actual task comm/PID evidence before writing any candidate C version.",
+  "entry_preparation": {
+    "job": 1820,
+    "trial": "1795700744850707309",
+    "request": "/workspaces/store/queue/job-1820/trials/1795700744850707309/request.json",
+    "status": "complete0; generated hold reviewed: single publisher, matched scope, entry armed before build; detach before client wait",
+    "evidence": "next6-lruvec/entry-preparation-1820/result.json"
+  }
 }

@@ -1,0 +1,16 @@
+{
+  "job": 1820,
+  "trial": "1795700744850707309",
+  "returncode": 0,
+  "guest": false,
+  "preparation_only": true,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-lruvec-original-entry-witness",
+  "script_review": {
+    "publisher": "single outer image-link in launch.sh; no nested image-link in child/hold",
+    "scope": "/sys/fs/cgroup/case4-build; build /sys/fs/cgroup/case4-build/case4-build",
+    "entry_window": "JIT_BEGIN handshake before clients-go releases build; JIT_DONE/CLOSE after build-controller.rc/build.done0, before wait-client",
+    "progress": "existing diagnostic Redis progress; unchanged counts/600s timeout",
+    "restoration_limit": "after-withdraw snapshot is within child before actual outer restoration"
+  },
+  "execution": "pending original normal/site result; no build-task reach claim"
+}
