@@ -29,5 +29,32 @@
   "next": "Read package results and producer failures, current Native target/frame/type and item19 reports before scheduling actual online phase; all missing roots remain in denominator",
   "estimated_additional_bytes": 134217728,
   "memory_reference_gib": 4,
-  "per_process_address_space_limit_bytes": 8589934592
+  "per_process_address_space_limit_bytes": 8589934592,
+  "submission": {
+    "job": "1806",
+    "receipt": "/workspaces/store/queue/job-1806/trials/1795696324274768830/receipt.json"
+  },
+  "result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1806,
+    "trial": "1795696324274768830",
+    "queue_returncode": 0,
+    "requested_function_pairs": 103,
+    "fix_commits": 79,
+    "commits_packaged": 61,
+    "commits_without_entry": 18,
+    "preparation_failures": 0,
+    "entries": 81,
+    "functions_without_entries": 22,
+    "C_frontends": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "new_guest": false,
+    "limits": "Host packaging only. Source projection records have historical5ee baseline; c642 holder/binding/layout and actual loaded-code reach not established. Four exact Native target symbols are init-only at their recorded sections; no post-boot publication claimed."
+  }
 }

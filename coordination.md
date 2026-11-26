@@ -1,3 +1,5 @@
+VERIFY item21 fix-after host包1806（RQ2）：完成0，79提交中61包/81entries、18提交无entry，103函数中22缺、0包装错误；原数据全保留在real-fix-updates-20261126/package-1806。当前Native ELF81精确target均有符号，但4.init.text，符号存在不是启动后存活/历史ABI兼容/所有inline holders证明。继续既有reader当前holder/inline闭包，然后才准备live材料；不重复已跑上游14。无C前端/镜像编译/guest。
+
 VERIFY item21后半段推进（RQ2）：核对到上游14候选USECASE已跑，不重复。真实fix-after在线流尚缺；本机103对retained输入81fixed半边有load plan/22缺，原projection含5ee基线。existing packages.py增--real-fix-inputs仅从producer new观察与真实entry maps并行准备，保留103分母/缺record/历史基线；不编译/恢复/加载/改镜像，已dry0。Host计划与输入在update-stream-20261124/real-fix-updates-20261126；先产物后读current Native绑定/字段和item19报告，未给在线/安全结论。
 
 VERIFY W1 focused1805已闭合（RQ2）：96旧类型/ABI/重复失败组复用Native ABI pool后仍0产物/96逐组完全同首诊断，完整记录在native-recomposition-1805；原全量仍495/377，不叠加不同pool数字。原代码1804的entry_program_address也具体为fastcc void四参、两caller bool zeroext/definition无该属性，原IR已归档，不改冻结比较。此次host路线关闭，不再相同pool重放；532原unit恢复仍缺，W1新布局迁移/共享状态/字段契约open，无整包runtime。接既有item21进展，不等缺档。CC/LD/AR0/0/0、无C前端/普通验证/guest。

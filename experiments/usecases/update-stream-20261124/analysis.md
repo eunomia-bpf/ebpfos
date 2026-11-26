@@ -479,3 +479,20 @@ projection,normal load,publication or image build is included. Historical
 producer observations stay with the plan. Actual dry-run returns0.
 Results and later live schedules belong to real-fix-updates-20261126;this
 host step alone gives no online acceptance or safety result.
+
+Packaging1806 finishes queue0 in0.69s:61 commits have prepared packages
+with81 entries,18 commits have no retained post-fix entry,and0 package
+preparations fail. The103 requested functions still include22 without an
+entry. This is host packaging,not61 live updates or81 admitted programs.
+All actual entry maps and package metadata,per-commit/per-function CSVs
+and job receipts are retained in real-fix-updates-20261126/package-1806.
+Image CC/LD/AR0/0/0,C frontends0,no guest.
+
+Read-only observations of the current Native ELF find all81 exact target
+symbol spellings. Four are in .init.text:create_kmalloc_caches,
+new_kmalloc_cache,kmem_cache_init and faux_bus_init. An ELF symbol does
+not establish that its code is live after boot,that its ABI/layout matches
+the historical object,or that all inlined holders are updated. The next
+step reads current compiler holder/inline closure for these actual target
+roots with the existing discovery reader before selecting live publication
+material;it changes no image or admission rule.
