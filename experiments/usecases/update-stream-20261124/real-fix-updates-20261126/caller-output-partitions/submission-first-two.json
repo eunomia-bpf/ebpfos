@@ -1,0 +1,97 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "plan": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/plan.json",
+  "records": [
+    {
+      "partition": 0,
+      "job": "1811",
+      "receipt": "/workspaces/store/queue/job-1811/trials/1795699564960605671/receipt.json",
+      "queue_at_submission": {
+        "id": 1811,
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1811/trials/1795699564960605671/request.json --home /workspaces/store/queue",
+        "status": {
+          "Running": {
+            "enqueued_at": "2026-11-26T13:26:05.443161731Z",
+            "start": "2026-11-26T13:26:05.665137817Z"
+          }
+        }
+      },
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "python3",
+          "experiments/usecases/component-composition/prepare.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-00",
+          "--changed-component-members",
+          "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+          "--reader",
+          "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+          "--discover-only",
+          "--component-roots",
+          "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-00.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "VERIFY",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 12.0,
+        "task": "1811",
+        "key": "job-1811",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-1811"
+      }
+    },
+    {
+      "partition": 1,
+      "job": "1812",
+      "receipt": "/workspaces/store/queue/job-1812/trials/1795699565843445485/receipt.json",
+      "queue_at_submission": {
+        "id": 1812,
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1812/trials/1795699565843445485/request.json --home /workspaces/store/queue",
+        "status": {
+          "Running": {
+            "enqueued_at": "2026-11-26T13:26:06.325562906Z",
+            "start": "2026-11-26T13:26:06.439791219Z"
+          }
+        }
+      },
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "python3",
+          "experiments/usecases/component-composition/prepare.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-01",
+          "--changed-component-members",
+          "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+          "--reader",
+          "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+          "--discover-only",
+          "--component-roots",
+          "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-01.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "VERIFY",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 12.0,
+        "task": "1812",
+        "key": "job-1812",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-1812"
+      }
+    }
+  ],
+  "reason": "Read the first two actual output partitions before scheduling the other fourteen, to establish whether partitioning fits the retained host allowance."
+}

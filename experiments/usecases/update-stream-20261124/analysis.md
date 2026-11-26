@@ -623,3 +623,10 @@ This is partitioned output,not16 independent semantic measurements or
 16 different versions. Until every catalog is collected,the current
 caller union remains unobserved. The preparation wrapper only corrects
 its selection-description record to name the optional output filter.
+
+The first two output partitions are queued as1811/trial1795699564960605671
+and1812/trial1795699565843445485;their exact queue commands/requests
+match the committed selectors. All16 CLI dry-runs return0. Prelaunch
+host available memory is20GiB. First read these two actual catalogs before
+submitting the remaining14,so a repeated output allocation failure does
+not consume fourteen more attempts. No current caller union is claimed.
