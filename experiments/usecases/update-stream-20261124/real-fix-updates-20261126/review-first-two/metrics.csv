@@ -1,0 +1,19 @@
+commit,metric,value,unit,rate,errors
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,nginx.requests,5740.35,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,nginx.p99,153.48,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.set,3028.41,requests/s,True,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.set.p99,39.551,ms,False,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.get,3321.22,requests/s,True,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.get.p99,23.887,ms,False,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,postgres.transactions,206.512851,transactions/s,True,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,postgres.latency,77.477,ms,False,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,postgres.p99,417.628,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,nginx.requests,7979.24,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,nginx.p99,50.4,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.set,2776.19,requests/s,True,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.set.p99,40.959,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.get,4060.24,requests/s,True,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.get.p99,23.935,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,postgres.transactions,207.273798,transactions/s,True,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,postgres.latency,77.193,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,postgres.p99,359.658,ms,False,{}

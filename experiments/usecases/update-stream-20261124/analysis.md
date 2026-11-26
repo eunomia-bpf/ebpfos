@@ -737,3 +737,17 @@ that observed lifecycle,not withdrawal during every measured client window.
 Historical source correspondence/full caller and composition obligations stay
 open. The same report helper now supports the full retained population with
 unrun/missing rows and explicit bound-versus-loaded counts. CC/LD/AR0/0/0.
+
+The actual report returns0 with79 commit rows/103 function rows/18 metric
+rows:2 receipts,1 runnable publication,1 no-binding load-failure receipt,
+18 missing packages. Both database-integrity return codes are0.
+All remaining59 complete switch-prepare invocations return0 in two
+independent batches (30/29),with shell syntax retained. These are
+preparations,not guest executions. The two upcoming queue jobs each run
+one independent guest per commit and continue across candidate failures;
+at most2 own guests run concurrently. The existing shell retains each
+runner rc and returns nonzero at the end if any candidate failed. No
+dependency on a successful candidate can prevent later candidates from
+running. The first2 are excluded from these batches. Complete59
+preparation logs and commands remain in live-remaining-*. The report
+labels prepared paths without transaction records unobserved,not failed.

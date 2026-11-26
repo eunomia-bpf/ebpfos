@@ -167,7 +167,8 @@ def real_fixes(tree, plan_path, destination):
         elif read(out, 'run-serial.log'):
             row.update(run_status='guest_without_publication_receipt', cause='Missing run/publication.json')
         else:
-            row['cause'] = 'First online transaction not yet observed'
+            row.update(run_status='transaction_unobserved', applied='unobserved', rollback='', linked='', restored='',
+                       cause='First online transaction not yet observed')
         log = read(raw, 'publication.stdout') or ''
         for operation, name in [('publish', 'publish_pause_ns'), ('detach', 'detach_pause_ns')]:
             row[name] = control(log, operation)
