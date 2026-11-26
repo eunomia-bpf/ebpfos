@@ -4,7 +4,7 @@
   "stated_before_any_run": "This file is written and committed before any producer, site report or guest of this cohort. No number below is observed yet.",
   "why_a_fourth_cohort": "Cohorts 1-3 aimed at functions the build workload barely samples (alloc_from_pcs/kmem_cache_free: 3 samples each of 1244). Their task time could not move by construction. This cohort picks functions the same profile reaches, so a null result is informative rather than expected.",
   "operator_rules_applied": [
-    "one run per cohort: '以后不允许继续要求 安静主机计时. 跑完一遍不允许跑第二遍, 除非我同意或者有 bug.' Host contention and noisy medians are not bugs.",
+    "one run per cohort: '\u4ee5\u540e\u4e0d\u5141\u8bb8\u7ee7\u7eed\u8981\u6c42 \u5b89\u9759\u4e3b\u673a\u8ba1\u65f6. \u8dd1\u5b8c\u4e00\u904d\u4e0d\u5141\u8bb8\u8dd1\u7b2c\u4e8c\u904d, \u9664\u975e\u6211\u540c\u610f\u6216\u8005\u6709 bug.' Host contention and noisy medians are not bugs.",
     "one component per candidate, built by the existing producer; no image rebuild, no new worktree, no kernel change",
     "raw data kept; commit each step; results go to the experiment dir and docs/paper-1201/todo.md"
   ],
@@ -60,5 +60,6 @@
     "one cohort: application_cases.py --switch-pairs 5 --switch-application database --scope-from-start --load-verified-tiers --build-workload libbpf --build-data-disk <workload-data.ext4> switch-run",
     "record task time, per-arm service p99, integrity, host load; keep/withdraw by the rule above"
   ],
-  "not_claimed": "No producer run, site verdict, guest or number exists for either candidate at the time this file is written."
+  "not_claimed": "No producer run, site verdict, guest or number exists for either candidate at the time this file is written.",
+  "correction_20261126_0722": "The original stated reach rationale was an assumption, not demonstrated by1448/1449 samples. Missing samples and zero registered counters do not prove no execution. Actual A/B hardware entry witnesses are required; stop classification is duplicate publication defect, reach unknown until witnessed. Original task-time/integrity keep thresholds are unchanged."
 }

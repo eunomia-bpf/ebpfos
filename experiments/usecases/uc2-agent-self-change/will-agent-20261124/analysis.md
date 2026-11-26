@@ -1309,3 +1309,25 @@ A/B1742/1743 are instead stopped under duplicate startup publication,
 reach unknown; a hardware entry witness precedes any further corrected run.
 All later reach claims use entry witnesses, not registered counts. Original
 speed/integrity criteria are unchanged.
+
+Full retry1773/trial1795677924468502015 is submitted once under the07:22
+process-defect correction, with a fresh run name and the unchanged admitted
+ID-map object/5-pair workload. The original1766 first pair and three complete
+arms remain recorded. Registered count0 will neither stop nor classify it.
+
+For meaningful negative entry observations, e9bf7c1458 moves the existing
+startup hardware handshake before clients-go releases the waiting build,
+only when jit_witness is enabled. End observation remains in the hold
+after build/services. Queued preparations1774/1775/1776 pass0 and their
+actual scripts arm before release, with one outer publication. Timed
+control/candidate preparations1777/1778 pass0 and every generated shell
+is byte-identical to its pre-observer-change counterpart. No timing settings,
+body checks or fixed gate were added. Evidence: observer-full-window-controls.
+
+One untimed full-build witness each is submitted:1779 IDmap,1780 async
+readahead,1781 sync readahead. Same objects, no producer/ordinary replay,
+2GiB/4CPU and original full libbpf/services. All stopped task context and
+hardware hits are retained; debugger times are diagnostic. Only witnessed
+positive A/B entry permits the one repaired cohort each authorized07:22;
+a complete armed no-hit build is reported with its finite observation
+boundary. Incomplete/failed observation remains unknown.

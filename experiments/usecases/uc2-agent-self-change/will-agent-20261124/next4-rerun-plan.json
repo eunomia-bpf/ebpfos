@@ -4,7 +4,7 @@
   "stated_before_any_run": "Written and committed before the two rerun cohorts are submitted. No number below is observed yet.",
   "defect_this_rerun_answers": "Cohorts 1737 (A) and 1739 (B) ran with --switch-application database: the rule published into /sys/fs/cgroup/case4-database while the build controller joined the sibling /sys/fs/cgroup/case4-build. ebpfos_rule_resolve applies a rule only when its scope is an ancestor of the calling task's cgroup (kernel/ebpfos/kernel_rule.c:139-141, cgroup_is_descendant in kernel/ebpfos/rule_context.c:29), so the build executed the image version in both arms of every pair. Observed inside the arms: the candidate program's run_cnt is 0 for the whole boot, while the resolve program scope_query ran 5650 (A, pair 0) and 5603 (B, pair 0). Recorded in commit 2b3e527847. Both cohorts are 'not_measured', not withdrawn.",
   "runner_fix": "eb5c14d948 (VERIFY): with a package and a build disk the build group is nested inside the published group, case4-<application>/case4-build, so a scoped rule matches the build too; the loader still runs outside it, so clients-go and the build controller do not wait on each other in one group. A control arm keeps the plain case4-build.",
-  "why_a_rerun_is_not_a_second_run": "The operator's rule ('跑完一遍不允许跑第二遍, 除非我同意或者有 bug') allows a repeat when the run had a bug. A/B had a named runner bug that made the candidate arm measure the control version; these two cohorts are that repeat, run once each. Nothing else about them changes, and neither cohort is repeated again.",
+  "why_a_rerun_is_not_a_second_run": "The operator's rule ('\u8dd1\u5b8c\u4e00\u904d\u4e0d\u5141\u8bb8\u8dd1\u7b2c\u4e8c\u904d, \u9664\u975e\u6211\u540c\u610f\u6216\u8005\u6709 bug') allows a repeat when the run had a bug. A/B had a named runner bug that made the candidate arm measure the control version; these two cohorts are that repeat, run once each. Nothing else about them changes, and neither cohort is repeated again.",
   "unchanged_from_next4-cohort-plan": {
     "keep_rule": "5 of 5 pairs faster, median delta <= -0.5 % of the control median, all integrities 0, candidate publishes linked_entries == restored_entries with publication_error 0; otherwise withdrawn (or not_measured again if the candidate is still out of scope)",
     "pairs": 5,
@@ -16,11 +16,13 @@
     "workload": "libbpf: make -j4 of tools/lib/bpf inside the guest build cgroup, 5 alternating pairs",
     "host_contention_policy": "load1 and runqueue wait recorded per boot and reported; never grounds to discard a boot or to run again"
   },
-  "scope_evidence_required_after_each_cohort": "Before any pair time is used, the candidate program's run_cnt in a candidate arm must be > 0 (program-counts.jsonl.gz), or the JIT witness must show a hit. run_cnt 0 means the candidate did not run and the cohort is not_measured again.",
+  "scope_evidence_required_after_each_cohort": "Coordinator07:22: hardware entry witnesses establish observed execution. Registered run_cnt is diagnostic and zero does not establish absence or authorize stopping. No pipeline gate is added.",
   "cohort_application": "build",
   "submission": [
     "cohort A rerun: experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next4-ra-async-build.sh",
     "cohort B rerun: experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next4-ra-sync-build.sh"
   ],
-  "not_claimed": "No pair time, service median, run_cnt or verdict exists for either rerun at the time this file is written."
+  "not_claimed": "No pair time, service median, run_cnt or verdict exists for either rerun at the time this file is written.",
+  "superseded_scope_evidence_rule": "Before any pair time is used, the candidate program's run_cnt in a candidate arm must be > 0 (program-counts.jsonl.gz), or the JIT witness must show a hit. run_cnt 0 means the candidate did not run and the cohort is not_measured again.",
+  "correction_0722": "A/B stopped under duplicate startup publication52ca6e43eb, fixedc6729a4fa5; reach unknown. Full-build hardware witnesses1779(IDmap)/1780(async)/1781(sync) are untimed. Positive A/B entry permits one corrected timing cohort each; a completed armed no-hit witness records not entered in that observed build."
 }

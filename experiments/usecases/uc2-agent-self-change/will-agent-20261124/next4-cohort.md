@@ -153,8 +153,8 @@ rule does not cover silently yields a clean, plausible, publication-error-0
 cohort that measures nothing — the candidates' own `run_cnt` (0) and the
 resolve program's count (5650 for a build that resolves far more often) are what
 distinguish it from a real measurement. The rerun with `--switch-application
-build` is the first cohort of this campaign in which the build's own task runs a
-candidate.
+build` is a cohort with the build inside the selected scope; actual candidate entry
+still requires the hardware witness, not a zero/nonzero registered count.
 
 `first_kept_gain_seconds` stays null: no candidate has been measured against
 the workload yet in this cohort.
