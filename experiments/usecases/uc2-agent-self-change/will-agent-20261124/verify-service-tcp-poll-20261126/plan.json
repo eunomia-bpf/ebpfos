@@ -140,7 +140,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "One C proposal written after original nginx entry;existing single-component producer next;no candidate execution or timing",
+  "status": "Producer1889 complete;paired ordinary/site replay next,no candidate publication or timing",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -453,5 +453,76 @@
   },
   "candidate": "tcp-poll-established-likely",
   "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/tcp_poll.c",
-  "candidate_source_written_after_entry_commit": "fafb063730"
+  "candidate_source_written_after_entry_commit": "fafb063730",
+  "producer_submission": {
+    "job": 1889,
+    "trial": "/workspaces/store/queue/job-1889/trials/1795716010770991161",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-20261126",
+        "--function",
+        "tcp_poll",
+        "--source",
+        "net/ipv4/tcp.c",
+        "--recipe",
+        "net/ipv4/.tcp.o.cmd"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "1889",
+      "key": "job-1889",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-1889"
+    },
+    "queue_at_submission": {
+      "id": 1889,
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1889/trials/1795716010770991161/request.json --home /workspaces/store/queue",
+      "status": {
+        "Queued": {
+          "enqueued_at": "2026-11-26T18:00:11.230845447Z"
+        }
+      }
+    },
+    "dry_run_returncode": 0,
+    "available_gib_before_submission": 17
+  },
+  "producer_result": {
+    "job": 1889,
+    "returncode": 0,
+    "entries": 1,
+    "original_executable_bytes": 1432,
+    "candidate_executable_bytes": 1432,
+    "executable_changed": true,
+    "comparison": "same producer unbound original/candidate executable bytes before target rebinding",
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  "candidate_site_command": [
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "replay",
+    "--config",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/candidate-sites-config.json",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "aot",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-candidate-sites-20261126"
+  ]
 }

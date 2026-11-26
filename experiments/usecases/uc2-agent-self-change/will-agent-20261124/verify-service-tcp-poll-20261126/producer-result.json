@@ -1,0 +1,14 @@
+{
+  "job": 1889,
+  "returncode": 0,
+  "entries": 1,
+  "original_executable_bytes": 1432,
+  "candidate_executable_bytes": 1432,
+  "executable_changed": true,
+  "comparison": "same producer unbound original/candidate executable bytes before target rebinding",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

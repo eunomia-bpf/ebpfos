@@ -53,3 +53,21 @@ whole guest is still waiting for Redis,so final service/integrity outcomes
 remain pending. This is finite original nginx reach,not candidate execution,
 optimized-branch coverage or a timing result. Source proposal may now proceed;
 the current original admission rejection stays explicit.
+
+After committing the positive original nginx entry,C proposal553d63040c
+(and unchanged source-comment context b2ec22a3f8) adds only the explicit
+likely TCP_ESTABLISHED disjunct. It is true exactly where the original
+connected-state predicate is already true;other states evaluate the original
+condition. The fastopen pointer read still occurs only for TCP_SYN_RECV.
+All other statements,reads,writes,barriers,calls and returns are retained.
+No contract,new safety check or field authority is introduced.
+
+Existing single-component producer1889 completes0 with1 entry. Its original
+and candidate unbound tcp_poll bodies are both1432B but have different
+executable instruction records;instruction-differences.csv retains them.
+This is a distinct emitted version,not a measured improvement or correctness
+proof. Full producer/source overlay/IR/object/BTF outputs are retained in
+producer-1889/record.tar.gz. The next paired log15 replay includes the exact
+retained original and this candidate in one guest;no candidate has yet been
+published,timed or kept. Image CC/LD/AR0/0/0;the explicitly requested component
+frontend is separate from image compilation.

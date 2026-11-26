@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_poll-original",
+      "baseline": "tcp_poll-original",
+      "family": "nginx-service-tcp-poll",
+      "files": "{tree}/raw/verify-service-tcp-poll-original-sites-20261126/aot/inputs/plan-000/files.json",
+      "functions": [
+        "tcp_poll"
+      ]
+    },
+    {
+      "id": "tcp_poll-established-likely",
+      "baseline": "tcp_poll-original",
+      "family": "nginx-service-tcp-poll",
+      "files": "{tree}/raw/verify-service-tcp-poll-20261126/package/files.json",
+      "functions": [
+        "tcp_poll"
+      ]
+    }
+  ]
+}
