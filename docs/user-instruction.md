@@ -2220,3 +2220,10 @@ Recorded 2026-11-26 about 03:25 UTC:
 > 我们最优先做啥? 两个lane 是啥? 所有3个实验都不允许 assistant 的 lane, 需要的话你自己前台做
 
 Applied: eBPFOS runs no assistant lane. VERIFY and USECASE run `agent-loop.sh <lane> omp` (local-large) until the assistant accounts return, KOPS is stopped, and no assistant process runs on will; the phobos-vt AUDIT loop (`assistant -p`) has been stopped since 2026-11-21 and phobos-vt is offline. Work that needs assistant is done by the coordinator in its own foreground session. The rule was passed to the ModelOS and kprog coordinators.
+
+
+2026-11-25（operator，适用于所有 Workspace）：
+
+> 你写进这个 workspace, 也不允许对外透露, 因为我们是保密的, 如果需要的话就说用本地模型开发, 不允许透露是什么模型
+
+> 本地也得说, 任何情况下都要遵守用什么开发属于保密信息。对外一律不说用了哪个 AI、模型、agent 或工具，Slack、邮件、PR、issue、文档、提交和通话都一样
