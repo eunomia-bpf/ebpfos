@@ -1557,3 +1557,27 @@ requested root missing. Their projected C files are byte-identical to the
 pinned kernel files; the receive-layer projection still supplies its carrier
 headers. This confirms source removal and existing lowering only. Evidence is
 in `source-results/W2-1782`; no W2 runtime result is added.
+
+## W2 source correction: a TCP read is not a request boundary (2026-11-26)
+
+The receive source overwrote the current task's explicit lease whenever its
+current skb had a nonzero aggregate deadline. TCP reads can span segments and
+application requests, and MSG_PEEK traverses the same copy path without consuming
+the bytes. Coalescing retains only one earliest aggregate marker; it does not
+identify the request whose bytes the application is processing. Nor did the
+copy clear or restore the task lease at a defined request boundary. Consequently
+an old or different socket marker could replace the explicit application lease.
+
+Remove that implicit skb-to-task copy, as with unrelated scheduler neighbors.
+The task's explicit lease remains the source for its subsequent work. Future
+packages omit the now-unchanged tcp_recvmsg_locked root as well as the two
+unchanged scheduler roots; all historical packages and outcomes stay retained.
+Socket/skb aggregation alone is not complete receive-to-response attribution.
+Application request lifetime, stream attribution and installed carrier storage
+remain open; this correction adds no new hook, storage design or runtime check.
+
+The focused producer proof is specified in w2-receive-ownership-plan.json and
+lowers one original tcp.c root with the existing carrier header projection.
+It is a source diagnostic, with no new guest or performance claim. In particular,
+removing this source copy does not establish the cause or repair of the earlier
+compiled TCP sequence WARN, which remains an observed historical failure.

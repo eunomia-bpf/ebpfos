@@ -11633,3 +11633,5 @@ USECASE 2026-11-26 13:31UTC: IDmap1794已9/10臂0（四对及末对控制），�
 USECASE 2026-11-26 13:30UTC: 修复命名缺陷cohort-summary-success-after-child-failure（1793外层Success但末两臂rc1）：switch_pairs仍完成全部原定臂并写完两表，然后传播已有子进程失败为整体rc1；不改负载/参数，不重跑1793。提交后排队host mock诊断覆盖全成功/末候选失败/首控制失败；该诊断不声称KVM执行。1794已运行进程不受本次源文件修改影响。
 
 USECASE 2026-11-26 13:31UTC: cohort-summary-success-after-child-failure修复4bb8da3558，队列host诊断1814 rc0：全成功返回0、末候选失败/首控制失败均返回1，三例各完整10臂/10行/5对。1813夹具未压缩失败原样保留，c1cff5be0c仅修夹具。报告pair-status-defect-20261126；无KVM或新测量声明，无补跑1793。
+
+USECASE 2026-11-26 13:33UTC: W2源修正：移除tcp_recvmsg_locked从skb聚合marker覆盖当前任务显式租约的copy；TCP/MSG_PEEK不标识应用请求边界，coalesced skb的一项最早deadline不够归属字节或定义任务租约寿命。未来包略过此原样root，旧包/历史TCP WARN不改、不声称修复。w2-receive-ownership-plan.json单root既有producer证明待提交后排队，free22GiB；无guest/镜像/参数更改。

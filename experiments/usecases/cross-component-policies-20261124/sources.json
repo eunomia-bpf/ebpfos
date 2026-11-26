@@ -196,7 +196,8 @@
     },
     "result": "source-results-W2receive-1618.json",
     "task_side_contract": "The task lease lives in a task-owned object (the epoch adapter payload); task_struct carries one pointer in the frozen image tail padding. All task-side reads/writes go through the adapter, so no struct field offsets move and the task side needs no epoch. skb/bio/request/wait-entry fields stay inline in their own types, which do not shift task_struct.",
-    "scheduler_note": "Scheduler roots now compile unchanged: a task retains its own lease over sleep and scheduling; waker and previous-task leases are not request ownership. No deadline dispatch policy is implemented."
+    "scheduler_note": "Scheduler roots now compile unchanged: a task retains its own lease over sleep and scheduling; waker and previous-task leases are not request ownership. No deadline dispatch policy is implemented.",
+    "receive_note": "tcp_recvmsg_locked now compiles unchanged: reading a TCP skb does not identify an application request or authorize overwriting the reader's explicit task lease. Stream/coalescing attribution and request lifetime remain open. Future packages omit this unchanged root, alongside the two scheduler roots; retained packages are unchanged."
   },
   "W3b": {
     "headers": [

@@ -1,0 +1,24 @@
+{
+  "question": "Remove implicit skb-to-task request adoption at TCP read; lower unchanged tcp_recvmsg_locked with the current carrier header projection.",
+  "named_source_defect": "A TCP skb can aggregate multiple requests; recvmsg (including MSG_PEEK) does not establish application request ownership or lifetime, and overwrote an explicitly installed task lease.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2receive",
+    "--unit",
+    "net/ipv4/tcp.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-receive-ownership-20261126"
+  ],
+  "status": "source correction committed before queued producer proof",
+  "available_gib_before_submit": 22,
+  "memory_reference_gib": 12,
+  "scope": "One existing component-producer root; no guest, package, normal load, image or Native build.",
+  "limits": "No claim to fix the historical compiled TCP WARN; no per-byte identity, application lease lifetime, installed storage or end-to-end deadline policy."
+}

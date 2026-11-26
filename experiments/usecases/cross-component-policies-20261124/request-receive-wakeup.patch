@@ -26,29 +26,6 @@ diff --git a/net/core/sock.c b/net/core/sock.c
  	skb_queue_head_init(&sk->sk_receive_queue);
  	skb_queue_head_init(&sk->sk_write_queue);
  	skb_queue_head_init(&sk->sk_error_queue);
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -2871,6 +2871,19 @@
- 
- 		last_copied_dmabuf = !skb_frags_readable(skb);
- 
-+		/* Received bytes carry the lease the receiving socket had, or
-+		 * the one an absorbing queue segment retained. A read makes it
-+		 * the reading task's lease, so the block and page-cache work
-+		 * that follows carries the same request identity. The skb is
-+		 * shared, so it is read here and never rewritten.
-+		 */
-+		if (skb->application_request_deadline_ns) {
-+			current->task_lease_deadline_ns =
-+				skb->application_request_deadline_ns;
-+			current->task_lease_request_id =
-+				skb->application_request_id;
-+		}
-+
- 		WRITE_ONCE(*seq, *seq + used);
- 		copied += used;
- 		len -= used;
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
