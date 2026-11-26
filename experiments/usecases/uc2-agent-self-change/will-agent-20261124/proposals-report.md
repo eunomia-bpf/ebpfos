@@ -100,3 +100,10 @@ capture is incomplete-28/truncated, terminal cause unknown. Item19 rejected
 control/2pending. No candidate publication, timing, p99/integrity comparison
 or trusted fallback. Original final services/restoration remain pending.
 See next7-filename/analysis.md. First kept gain remains null.
+
+1834 original filename diagnostic is now complete0: actual make7858 entry,
+all16 task/ELF/clientworker/5namedbytes/pg/publication rc0, verified1/trusted0,
+pubrestore1/1/errors0. Nginx32 request timeouts are retained; debug p99
+nginx203.31/RedisSET62.399GET45.055/PG7208.23ms, debug build10.346144367s,
+no gain or paired-control claim. Candidate1836 remains refused/unexecuted.
+See next7-filename/original-witness-1834/result.json.

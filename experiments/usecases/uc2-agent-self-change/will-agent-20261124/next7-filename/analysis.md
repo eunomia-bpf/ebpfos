@@ -12,9 +12,8 @@ None establishes build attribution, absence, frequency or expected effect.
 Before writing candidate C, original diagnostic1834 hit the actual loaded JIT
 entry in Linux make PID/TGID7858. Its379-hit prefix includes make1, busybox10
 and Python368; capture stops at first expected make, so it is not a full-build
-count. Arm/remove/detach were OK and the build observer completed. Final
-services, integrity and loader restoration remain pending in that original
-run; entry evidence was committed ed122366b9 before candidate06c8bedfd0.
+count. Arm/remove/detach were OK and the build observer completed. The final original-only run completed0; services, integrity and restoration
+results are below. Entry evidence was committed ed122366b9 before candidate06c8bedfd0.
 
 Candidate filename_lookup.c moves the success/audit branch ahead of errno
 retry tests. It preserves IS_ERR handling, a single ECHILD retry followed by
@@ -46,3 +45,23 @@ Conclusion: refused before measurement. No candidate publication, candidate
 entry witness, task-time cohort, service p99 or candidate integrity result
 exists. No trusted fallback is used. Time to first kept gain remains null.
 Original debug observations cannot supply a candidate comparison.
+
+## Completed original diagnostic1834
+
+The retained original entry witness completed0. All16 build/ELF/controller,
+three client/worker, five named byte, final pg_amcheck and publication return
+codes are0. The original loaded verified1/trusted0 and publication/restoration
+are1/1, with both errors0 and no pipeline bug. The make entry is PID/TGID7858
+at the armed loaded-JIT address; arm/remove/detach were OK.
+
+Debug service p99s are nginx203.31ms, Redis SET62.399ms/GET45.055ms and
+PostgreSQL7208.23ms. Nginx also reports32 request timeouts; client rc0 does
+not imply every request succeeded. Debug build wall10.346144367s is not a
+paired control, speed gain or candidate result. Full results/receipts are
+in original-witness-1834; all raw output stays at the plan's raw path.
+The after-withdraw byte snapshot still precedes outer actual restoration,
+so restoration1/1 does not supply postrestore byte evidence.
+
+This closes the original reach diagnostic. Candidate1836 remains refused,
+unpublished and unexecuted, with no task-time/p99/integrity comparison or
+first kept gain. Neither the candidate report nor this witness is repeated.

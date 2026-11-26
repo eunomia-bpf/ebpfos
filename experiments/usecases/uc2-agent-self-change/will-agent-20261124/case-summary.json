@@ -183,7 +183,7 @@
     ],
     "first_kept_gain_seconds": null,
     "loop_complete": false,
-    "open": "No kept gain. Linux tools/lib/api subtree still lacks a successful matched candidate timing cohort. Filename candidate refused1836; original final services/restoration1834 pending. Next original up_write prepared1838/verified1839/shell-reviewed1840, single build-entry witness1841 submitted; no new C before actual make entry.",
+    "open": "No kept gain. Linux tools/lib/api still lacks a valid matched candidate timing cohort. Filename candidate refused1836, original witness1834 complete0. Original up_write entry witness1841 running; no new C before actual build entry.",
     "inventory": "versions.csv (26 version/set rows) plus pending-versions.json (5 allocator proposals); earlier counts are historical, not official coverage numbers.",
     "reach_correction": "Registered program run_cnt0 is not absence for direct kernel calls. Hardware witnesses1786/1787/1788 positive1194/1/3 in one build each.",
     "integrity_limit": "Named after-withdraw byte snapshot precedes actual outer restoration.",
@@ -204,7 +204,8 @@
       "original_build_entry_job": 1834,
       "candidate_published": false,
       "decision": "refused:normal control-13;verbose incomplete-28/truncated;item19 rejected2pending",
-      "result": "next7-filename/candidate-sites-1836/result.json"
+      "result": "next7-filename/candidate-sites-1836/result.json",
+      "original_witness_status": "1834 complete0; actual make entry,all16rc0/pubrestore1/1/errors0;nginx32timeouts retained"
     },
     "up_write_next": {
       "plan": "next8-rwsem-plan.json",
