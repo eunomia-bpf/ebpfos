@@ -1,0 +1,23 @@
+{
+  "job": 1743,
+  "trial": "1795669356621199647",
+  "decision": "stopped_not_reached_no_task_time_verdict",
+  "stopped_by": "coordinator by job id and exact runner/guest PIDs; operator message06:42 reports stop06:41",
+  "queue_status": {
+    "Done": {
+      "enqueued_at": "2026-11-26T05:02:37.081366586Z",
+      "start": "2026-11-26T05:47:59.146365745Z",
+      "end": "2026-11-26T06:40:42.359902976Z",
+      "result": "Killed"
+    }
+  },
+  "queue_returncode": 1,
+  "finished_arm_rows": 4,
+  "successful_arm_rows": 0,
+  "failed_arm_rows": 4,
+  "observed_counters": [],
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "limits": "A: two complete candidate arms observe target run_cnt0 despite resolver activity. B: no complete arm. Both retain startup nested-publication defect and incomplete boots. No component speedup/slowdown claim; raw task values remain diagnostic. Not another resubmission opportunity.",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build"
+}

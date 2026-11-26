@@ -1,0 +1,5 @@
+image,cycle,variant,returncode,raw
+native,0,image,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build/pair-00-image
+native,0,upstream,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build/pair-00-upstream
+native,1,upstream,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build/pair-01-upstream
+native,1,image,1,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build/pair-01-image

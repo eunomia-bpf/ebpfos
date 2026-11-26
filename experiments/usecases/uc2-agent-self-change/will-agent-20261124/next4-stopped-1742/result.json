@@ -1,0 +1,72 @@
+{
+  "job": 1742,
+  "trial": "1795669355921370091",
+  "decision": "stopped_not_reached_no_task_time_verdict",
+  "stopped_by": "coordinator by job id and exact runner/guest PIDs; operator message06:42 reports stop06:41",
+  "queue_status": {
+    "Done": {
+      "enqueued_at": "2026-11-26T05:02:36.342523438Z",
+      "start": "2026-11-26T05:02:36.350180376Z",
+      "end": "2026-11-26T06:40:42.361291475Z",
+      "result": "Killed"
+    }
+  },
+  "queue_returncode": 1,
+  "finished_arm_rows": 8,
+  "successful_arm_rows": 5,
+  "failed_arm_rows": 3,
+  "observed_counters": [
+    {
+      "arm": "pair-00-upstream",
+      "program_id": "5",
+      "name": "page_cache_asyn",
+      "max_run_cnt": 0
+    },
+    {
+      "arm": "pair-00-upstream",
+      "program_id": "6",
+      "name": "scope_query",
+      "max_run_cnt": 22723
+    },
+    {
+      "arm": "pair-00-upstream",
+      "program_id": "11",
+      "name": "page_cache_asyn",
+      "max_run_cnt": 0
+    },
+    {
+      "arm": "pair-00-upstream",
+      "program_id": "12",
+      "name": "scope_query",
+      "max_run_cnt": 22260
+    },
+    {
+      "arm": "pair-01-upstream",
+      "program_id": "5",
+      "name": "page_cache_asyn",
+      "max_run_cnt": 0
+    },
+    {
+      "arm": "pair-01-upstream",
+      "program_id": "6",
+      "name": "scope_query",
+      "max_run_cnt": 22223
+    },
+    {
+      "arm": "pair-01-upstream",
+      "program_id": "11",
+      "name": "page_cache_asyn",
+      "max_run_cnt": 0
+    },
+    {
+      "arm": "pair-01-upstream",
+      "program_id": "12",
+      "name": "scope_query",
+      "max_run_cnt": 21798
+    }
+  ],
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "limits": "A: two complete candidate arms observe target run_cnt0 despite resolver activity. B: no complete arm. Both retain startup nested-publication defect and incomplete boots. No component speedup/slowdown claim; raw task values remain diagnostic. Not another resubmission opportunity.",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build"
+}

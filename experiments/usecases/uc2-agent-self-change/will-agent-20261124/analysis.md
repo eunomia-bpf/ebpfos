@@ -1224,3 +1224,11 @@ and custom controllers retain their existing paths. Patched Python syntax
 passes; actual preparation/guest behavior is untested. Apply after the running
 consumers finish, then verify focused preparations. No new readahead run is
 requested: the workload's independent reach limit is unchanged.
+
+Coordinator stopped1742/1743 by job ID and exact runner/guest PIDs at06:41
+(reported06:42; queue end06:40:42). Final stopped records are
+next4-stopped-1742 and next4-stopped-1743. A's two completed candidates have
+zero target counter despite22723/22223 resolver calls; B has no complete
+arm. Decision: stopped/not reached, no task-time verdict and no resubmission.
+Diagnostic timings are preserved without computing a component effect.
+This supersedes earlier "continue until complete" progress, not its raw data.
