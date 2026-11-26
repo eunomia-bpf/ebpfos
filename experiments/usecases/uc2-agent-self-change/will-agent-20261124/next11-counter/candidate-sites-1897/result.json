@@ -1,0 +1,40 @@
+{
+  "job": 1897,
+  "trial": "1795717590841038198",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-candidate-sites-20261126",
+  "versions": [
+    {
+      "id": "percpu_counter_add_batch-original",
+      "normal_status": "verified",
+      "load_error": 0,
+      "control_status": "verified",
+      "control_load_error": "0",
+      "log_truncated": false,
+      "site_status": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false
+    },
+    {
+      "id": "percpu_counter_add_batch-signfold",
+      "normal_status": "verified",
+      "load_error": 0,
+      "control_status": "verified",
+      "control_load_error": "0",
+      "log_truncated": false,
+      "site_status": "open",
+      "site_failures": 0,
+      "site_pending": 36,
+      "published": false
+    }
+  ],
+  "decision": "discard_codegen_identical;normal verified,siteOPEN36/0failures retained;no candidate publication,witness or timing",
+  "candidate_published": false,
+  "task_time_delta_seconds": null,
+  "service_p99_ms": null,
+  "candidate_data_integrity": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Codegen identity is not source/site proof.36 unresolved premises remain,not a refusal or full proof. No executed candidate task/service/integrity data;original1888 entry proves target execution only. No substitute debugger or control timing for a candidate gain."
+}

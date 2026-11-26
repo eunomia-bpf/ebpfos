@@ -1,0 +1,26 @@
+[
+  {
+    "id": "percpu_counter_add_batch-original",
+    "baseline": "percpu_counter_add_batch-original",
+    "family": "build-counter-signfold",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "percpu_counter_add_batch",
+    "function": "percpu_counter_add_batch",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  },
+  {
+    "id": "percpu_counter_add_batch-signfold",
+    "baseline": "percpu_counter_add_batch-original",
+    "family": "build-counter-signfold",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-signfold-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "percpu_counter_add_batch",
+    "function": "percpu_counter_add_batch",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "original1888 entry observed/full completion pending;candidate1896 codegen-identical;report-only admission next",
+  "status": "signfold proposal finished without runtime because generated code identical;original1888 full services pending",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -339,7 +339,7 @@
       "Frozen HAVE_CMPXCHG_LOCAL branch only;other preprocessor definition untouched by existing source splice."
     ],
     "limits": "No new contract/check/threshold/barrier/state,not compiler/ABI proof. LLVM may canonicalize this idiom to identical BPF;compare executable bytes with C-original before any performance run. No expected gain from samples/prefix;original full diagnostic still pending.",
-    "status": "codegen-identical;ordinary/site report pending;no candidate execution or timing",
+    "status": "finished discarded_codegen_identical;ordinaryverified/siteOPEN36;notpublished/unmeasured",
     "producer": {
       "job": 1896,
       "trial": "1795717467969037142",
@@ -357,10 +357,11 @@
       "trial": "1795717590841038198",
       "request": "/workspaces/store/queue/job-1897/trials/1795717590841038198/request.json",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-candidate-sites-20261126",
-      "status": "submitted;report-only,no candidate execution planned",
+      "status": "complete0;both normalverified0;originalsiteaccepted,candidateOPEN36/0failures",
       "available_gib_before_submit": 21,
       "dry_run": "complete0;2 paired original/candidate normal verify-only requests;6144MiB4CPU/loadjobs4/60s unchanged",
-      "queue_note": "same queued1897 startedbyID at21GiB/quietabsent,existingmemoryguard and12GiBAS intact,no group/other job/setting change or repeat"
+      "queue_note": "same queued1897 startedbyID at21GiB/quietabsent,existingmemoryguard and12GiBAS intact,no group/other job/setting change or repeat",
+      "result": "next11-counter/candidate-sites-1897/result.json"
     }
   }
 }

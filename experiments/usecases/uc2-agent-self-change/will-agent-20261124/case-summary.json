@@ -422,10 +422,12 @@
       "source_commit": "c180162313",
       "producer": 1896,
       "entry_before_source": "1888 actualmake22063",
-      "normal_site": "pending",
+      "normal_site": "1897 bothordinaryverified0;candidateOPEN36/0failures",
       "decision": "codegen-identical560B;no publication/witness/timing",
       "result": "next11-counter/candidate-producer-1896/result.json",
-      "first_kept_gain_seconds": null
+      "first_kept_gain_seconds": null,
+      "site_result": "next11-counter/candidate-sites-1897/result.json",
+      "status": "proposal finished;no runtime,task delta/p99/integrity unmeasured"
     }
   }
 }

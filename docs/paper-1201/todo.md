@@ -96,6 +96,8 @@ USECASE11-26 counter1896编译0：C-original、候选prebinding及bound可执行
 
 USECASE11-26 counter代码生成相同的提案仅报告1897已提交并启动同一ID，原/候选两普通verify-only请求及item19，free21GiB/quiet absent/AS12GiB，原6GiB4CPU/loadjobs4/60s及guard不变。候选仍不执行/不计时；任务时间变化未测，不能把相同代码称优化收益。
 
+USECASE11-26 counter提案收尾：1897原/候选普通均verified0/control0；原版site accepted、候选OPEN36/0failures，未称完整证明或checker拒绝。1896与C-original前后绑定字节完全相同560B，故未发布/不做候选入口或计时；task delta/候选p99/完整性未测，first gain null。完整PoC报告next11-counter/analysis.md；1888原版完整服务继续保留、无重跑。
+
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。
