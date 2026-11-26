@@ -574,3 +574,5 @@ USECASE11-26 W3当前准入报告输入已备：1927的27 root与原版成54请�
 USECASE11-26 W3报告输入host准备完成：现有--prepare-only实际0，54原有source maps/54选行已组合，unique loader basename/命名文件均在，replay/origins/files及结果留source-results/W3-sites-prepared。无guest提交或运行，无normal captures/普通site verdict/发布/布局放置；仍仅准备后续首次verify-only输入。
 
 USECASE11-26 W2单一选中入口事务准备：1926的50与1929的2个bound描述交已有runtime.link.image组包，52对象输入均在、IR条目0，不调用C生产或编译器。w2-selected-transaction-plan及压缩输入已留；仅host元数据装配，旧raw不改，无loader/guest/普通site或完整holder/布局人口归属证明，1830拒绝保持。
+
+USECASE11-26 W2选中事务host元数据装配完成0：52行image表、107交付文件均在，覆盖当前13源码单元的已选入口；完整表/结果留source-results/W2-selected-transaction。仅复用1926/1929对象，无C/IR编译、加载/发布/guest/普通site结论，不增case2 proposal或计时组计数。旧raw保留，完整闭包/布局人口holder/端到端策略及1830拒绝未解决。

@@ -76,12 +76,13 @@
     1926,
     1929
   ],
-  "status": "planned host metadata assembly;no compile/load",
+  "status": "host metadata assembly complete0;52-entry selected transaction;unadmitted/not loaded",
   "build": false,
   "compile": false,
   "normal_admission": false,
   "site_report": false,
   "guest": false,
   "publication": false,
-  "limits": "Selected-entry assembly only. Reuses prepared objects from1926/1929;old raw/results unchanged. No complete direct-call/inline/holder/layout/population/owner proof;1830 CPU site refusals unresolved. No loading or change to frozen inputs."
+  "limits": "Selected-entry assembly only. Reuses prepared objects from1926/1929;old raw/results unchanged. No complete direct-call/inline/holder/layout/population/owner proof;1830 CPU site refusals unresolved. No loading or change to frozen inputs.",
+  "result": "source-results/W2-selected-transaction/result.json"
 }

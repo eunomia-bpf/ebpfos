@@ -2459,3 +2459,11 @@ command and descriptor paths are in w2-selected-transaction-plan.json,with
 the actual input array retained compressed in source-results. No loader,
 guest or admission is requested;full holder/layout/population/ownership
 and unresolved1830 site refusals remain separate.
+
+The committed metadata command completed0:the final image table has52
+rows and all107 delivery files exist. The complete tables and result are
+retained in source-results/W2-selected-transaction. No C/IR compiler was
+called and no program was loaded. This is one prepared transaction for
+the selected13 source units,not a claim of a fully closed W2 component or
+a verified installation. Previous1926/1929 raw and outcomes are unchanged;
+no new proposal or timed cohort is counted.

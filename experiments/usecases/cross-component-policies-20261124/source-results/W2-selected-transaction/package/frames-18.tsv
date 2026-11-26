@@ -1,0 +1,4 @@
+__do_trace_block_rq_complete	0
+__do_trace_block_rq_error	0
+blk_print_req_error	32
+blk_update_request	24
