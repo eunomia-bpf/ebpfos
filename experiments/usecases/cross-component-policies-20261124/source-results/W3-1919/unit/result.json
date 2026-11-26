@@ -1,0 +1,60 @@
+{
+  "source": "mm/vmalloc.c",
+  "functions": [
+    "vm_area_alloc_pages",
+    "__vmalloc_area_node",
+    "__vmalloc_node_range_noprof",
+    "__vmalloc_node_noprof",
+    "__vmalloc_noprof",
+    "vmalloc_noprof",
+    "vmalloc_huge_node_noprof"
+  ],
+  "recipe": "mm/.vmalloc.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "60",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/60/program.o",
+      "error": "",
+      "function": "__vmalloc_node_range_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/60/lowered.bc"
+    },
+    {
+      "id": "61",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/61/program.o",
+      "error": "",
+      "function": "__vmalloc_node_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/61/lowered.bc"
+    },
+    {
+      "id": "62",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/62/program.o",
+      "error": "",
+      "function": "__vmalloc_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/62/lowered.bc"
+    },
+    {
+      "id": "64",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/64/program.o",
+      "error": "",
+      "function": "vmalloc_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/64/lowered.bc"
+    },
+    {
+      "id": "65",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/65/program.o",
+      "error": "",
+      "function": "vmalloc_huge_node_noprof",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/units/mm/vmalloc.c/compiled/65/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": [
+    "__vmalloc_area_node",
+    "vm_area_alloc_pages"
+  ]
+}

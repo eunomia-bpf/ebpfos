@@ -87,9 +87,18 @@
       "project_only": false
     }
   },
-  "status": "source ready;compile after commit",
+  "status": "producer0;five exported roots compiled;two internal roots not independently emitted;actual exported-root source IR contains policy load",
   "guest": false,
   "publication": false,
   "image_build": false,
-  "limits": "New backing-page preference only,not strict residency,node authority,page-table/metadata placement,all kernel memory or migration of existing regions. Source declaration may change across separate reads;no policy transaction or final charge-owner proof. Frozen NUMA/config/layout/normal/site/binding remain unchanged and unresolved. Actual missing/static roots or backend failures must be retained."
+  "limits": "New backing-page preference only,not strict residency,node authority,page-table/metadata placement,all kernel memory or migration of existing regions. Source declaration may change across separate reads;no policy transaction or final charge-owner proof. Frozen NUMA/config/layout/normal/site/binding remain unchanged and unresolved. Actual missing/static roots or backend failures must be retained.",
+  "source_commit": "d0ffd0ead1",
+  "job": {
+    "job": 1919,
+    "trial": "1795726503334471787",
+    "request": "/workspaces/store/queue/job-1919/trials/1795726503334471787/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "result": "source-results/W3-1919/result.json",
+  "sampled_tree_rss_peak_bytes": 1015177216
 }

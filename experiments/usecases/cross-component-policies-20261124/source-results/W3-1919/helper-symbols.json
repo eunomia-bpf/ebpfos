@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "function": "__vmalloc_node_range_noprof",
+      "selected_helper_symbols": []
+    },
+    {
+      "function": "__vmalloc_node_noprof",
+      "selected_helper_symbols": []
+    },
+    {
+      "function": "__vmalloc_noprof",
+      "selected_helper_symbols": []
+    },
+    {
+      "function": "vmalloc_noprof",
+      "selected_helper_symbols": []
+    },
+    {
+      "function": "vmalloc_huge_node_noprof",
+      "selected_helper_symbols": []
+    }
+  ],
+  "limits": "Selected helper symbol observations only,not all imports/full call closure."
+}

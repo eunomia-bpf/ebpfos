@@ -1,0 +1,282 @@
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index cb1461ead..5bf1b30ae 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -15,6 +15,7 @@
+ #include <linux/hardirq.h>
+ #include <linux/jump_label.h>
+ #include <linux/kernel.h>
++#include <linux/sched/mm.h>
+ #include <linux/page_counter.h>
+ #include <linux/vmpressure.h>
+ #include <linux/eventfd.h>
+@@ -204,6 +205,13 @@ struct mem_cgroup {
+ 	/* Private memcg ID. Used to ID objects that outlive the cgroup */
+ 	struct mem_cgroup_private_id id;
+ 
++	/* The node this tenant asked its kernel memory to be placed on, stored
++	 * as nid + 1 so zero means "not declared" (the original behaviour).
++	 * It steers allocation and migration target; it never
++	 * changes eligibility.
++	 */
++	int tenant_preferred_nid;
++
+ 	/* Accounted resources */
+ 	struct page_counter memory;		/* Both v1 & v2 */
+ 
+@@ -739,6 +747,30 @@ struct mem_cgroup *get_mem_cgroup_from_mm(struct mm_struct *mm);
+ 
+ struct mem_cgroup *get_mem_cgroup_from_current(void);
+ 
++/* The tenant's declared kernel-memory placement node, or NUMA_NO_NODE.
++ * An explicitly requested node always wins. Only the node a caller has not
++ * chosen is redirected, so node-specific allocations keep their target.
++ *
++ * The declaration is stored as nid + 1, so a zero-filled memcg (the common
++ * case, and the one kmem_cache_zalloc produces) means "no declaration"
++ * instead of pinning every cgroup to node 0.
++ */
++static __always_inline int tenant_placement_nid(int requested)
++{
++	struct mem_cgroup *memcg;
++	int declared;
++
++	if (requested != NUMA_NO_NODE)
++		return requested;
++	rcu_read_lock();
++	memcg = active_memcg();
++	if (!memcg && in_task())
++		memcg = mem_cgroup_from_task(current);
++	declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
++	rcu_read_unlock();
++	return declared ? declared - 1 : NUMA_NO_NODE;
++}
++
+ struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio);
+ 
+ struct lruvec *folio_lruvec_lock(struct folio *folio);
+@@ -1192,6 +1224,11 @@ static inline struct mem_cgroup *get_mem_cgroup_from_current(void)
+ 	return NULL;
+ }
+ 
++static inline int tenant_placement_nid(int requested)
++{
++	return requested;
++}
++
+ static inline struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio)
+ {
+ 	return NULL;
+diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+index 95d0040df..d6f5e520b 100644
+--- a/include/linux/sched/mm.h
++++ b/include/linux/sched/mm.h
+@@ -473,6 +473,14 @@ static inline void memalloc_pin_restore(unsigned int flags)
+ 
+ #ifdef CONFIG_MEMCG
+ DECLARE_PER_CPU(struct mem_cgroup *, int_active_memcg);
++
++static __always_inline struct mem_cgroup *active_memcg(void)
++{
++	if (!in_task())
++		return this_cpu_read(int_active_memcg);
++	else
++		return current->active_memcg;
++}
+ /**
+  * set_active_memcg - Starts the remote memcg charging scope.
+  * @memcg: memcg to charge.
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 1a4fd2504..4746d5225 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1090,14 +1090,6 @@ struct mem_cgroup *mem_cgroup_from_task(struct task_struct *p)
+ }
+ EXPORT_SYMBOL(mem_cgroup_from_task);
+ 
+-static __always_inline struct mem_cgroup *active_memcg(void)
+-{
+-	if (!in_task())
+-		return this_cpu_read(int_active_memcg);
+-	else
+-		return current->active_memcg;
+-}
+-
+ /**
+  * get_mem_cgroup_from_mm: Obtain a reference on given mm_struct's memcg.
+  * @mm: mm from which memcg should be extracted. It can be NULL.
+@@ -4258,6 +4250,7 @@ static void mem_cgroup_css_reset(struct cgroup_subsys_state *css)
+ {
+ 	struct mem_cgroup *memcg = mem_cgroup_from_css(css);
+ 
++	WRITE_ONCE(memcg->tenant_preferred_nid, 0);
+ 	page_counter_set_max(&memcg->memory, PAGE_COUNTER_MAX);
+ 	page_counter_set_max(&memcg->swap, PAGE_COUNTER_MAX);
+ #ifdef CONFIG_MEMCG_V1
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 8a64291ab..e475e04a2 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2196,8 +2196,17 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
+ 	mtc = (struct migration_target_control *)private;
+ 	gfp_mask = mtc->gfp_mask;
+ 	nid = mtc->nid;
+-	if (nid == NUMA_NO_NODE)
+-		nid = folio_nid(src);
++	if (nid == NUMA_NO_NODE) {
++		struct mem_cgroup *memcg;
++		int declared;
++
++		/* Follow the source folio owner, not the migrating worker. */
++		rcu_read_lock();
++		memcg = folio_memcg_check(src);
++		declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
++		rcu_read_unlock();
++		nid = declared ? declared - 1 : folio_nid(src);
++	}
+ 
+ 	if (folio_test_hugetlb(src)) {
+ 		struct hstate *h = folio_hstate(src);
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index d49c25417..775e5eca2 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -5048,6 +5048,8 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+ 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
+ 	int nr_populated = 0, nr_account = 0;
+ 
++	preferred_nid = tenant_placement_nid(preferred_nid);
++
+ 	/*
+ 	 * Skip populated array elements to determine if any pages need
+ 	 * to be allocated before disabling IRQs.
+@@ -5190,6 +5192,8 @@ struct page *__alloc_frozen_pages_noprof(gfp_t gfp, unsigned int order,
+ 	gfp_t alloc_gfp; /* The gfp_t that was actually used for allocation */
+ 	struct alloc_context ac = { };
+ 
++	preferred_nid = tenant_placement_nid(preferred_nid);
++
+ 	/*
+ 	 * There are several places where we assume that the order value is sane
+ 	 * so bail out early if the request is out of bound.
+@@ -5276,8 +5280,15 @@ EXPORT_SYMBOL(__folio_alloc_noprof);
+ unsigned long get_free_pages_noprof(gfp_t gfp_mask, unsigned int order)
+ {
+ 	struct page *page;
++	int node = tenant_placement_nid(NUMA_NO_NODE);
+ 
+-	page = alloc_pages_noprof(gfp_mask & ~__GFP_HIGHMEM, order);
++	/* This API has no caller-specified node; keep the original policy when
++	 * the allocation scope has no declaration.
++	 */
++	if (node == NUMA_NO_NODE)
++		page = alloc_pages_noprof(gfp_mask & ~__GFP_HIGHMEM, order);
++	else
++		page = alloc_pages_node_noprof(node, gfp_mask & ~__GFP_HIGHMEM, order);
+ 	if (!page)
+ 		return 0;
+ 	return (unsigned long) page_address(page);
+@@ -7718,6 +7729,8 @@ struct page *alloc_frozen_pages_nolock_noprof(gfp_t gfp_flags, int nid, unsigned
+ 	struct alloc_context ac = { };
+ 	struct page *page;
+ 
++	nid = tenant_placement_nid(nid);
++
+ 	VM_WARN_ON_ONCE(gfp_flags & ~__GFP_ACCOUNT);
+ 	/*
+ 	 * In PREEMPT_RT spin_trylock() will call raw_spin_lock() which is
+diff --git a/mm/slub.c b/mm/slub.c
+index b2fdb10b6..0e7e9c76f 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -4848,6 +4848,8 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s, struct list
+ 	void *object;
+ 	bool init = false;
+ 
++	node = tenant_placement_nid(node);
++
+ 	s = slab_pre_alloc_hook(s, gfpflags);
+ 	if (unlikely(!s))
+ 		return NULL;
+@@ -5000,6 +5002,10 @@ kmem_cache_prefill_sheaf(struct kmem_cache *s, gfp_t gfp, unsigned int size)
+ 		return sheaf;
+ 	}
+ 
++	/* A declared preference must not inherit objects from shared pools. */
++	if (tenant_placement_nid(NUMA_NO_NODE) != NUMA_NO_NODE)
++		goto alloc_sheaf;
++
+ 	local_lock(&s->cpu_sheaves->lock);
+ 	pcs = this_cpu_ptr(s->cpu_sheaves);
+ 
+@@ -5022,6 +5028,7 @@ kmem_cache_prefill_sheaf(struct kmem_cache *s, gfp_t gfp, unsigned int size)
+ 	local_unlock(&s->cpu_sheaves->lock);
+ 
+ 
++alloc_sheaf:
+ 	if (!sheaf)
+ 		sheaf = alloc_empty_sheaf(s, gfp);
+ 
+@@ -7224,12 +7231,17 @@ refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
+ 	       unsigned int max)
+ {
+ 	int local_node = numa_mem_id();
++	int preferred_node;
+ 	unsigned int refilled;
+ 	struct slab *slab;
+ 
+ 	if (WARN_ON_ONCE(!gfpflags_allow_spinning(gfp)))
+ 		return 0;
+ 
++	preferred_node = tenant_placement_nid(NUMA_NO_NODE);
++	if (preferred_node != NUMA_NO_NODE)
++		local_node = preferred_node;
++
+ 	refilled = __refill_objects_node(s, p, gfp, min, max,
+ 					 get_node(s, local_node),
+ 					 /* allow_spin = */ true);
+@@ -7268,11 +7280,13 @@ int __kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags, size_t size,
+ 			    void **p)
+ {
+ 	int i;
++	int node = tenant_placement_nid(NUMA_NO_NODE);
+ 
+-	if (IS_ENABLED(CONFIG_SLUB_TINY) || kmem_cache_debug(s)) {
++	if (node != NUMA_NO_NODE || IS_ENABLED(CONFIG_SLUB_TINY) ||
++	    kmem_cache_debug(s)) {
+ 		for (i = 0; i < size; i++) {
+ 
+-			p[i] = ___slab_alloc(s, flags, NUMA_NO_NODE, _RET_IP_,
++			p[i] = ___slab_alloc(s, flags, node, _RET_IP_,
+ 					     s->object_size);
+ 			if (unlikely(!p[i]))
+ 				goto error;
+@@ -7325,7 +7339,13 @@ int kmem_cache_alloc_bulk_noprof(struct kmem_cache *s, gfp_t flags, size_t size,
+ 		size--;
+ 	}
+ 
+-	i = alloc_from_pcs_bulk(s, flags, size, p);
++	/* Shared per-CPU sheaves do not carry this tenant's node choice.
++	 * Let the existing slow path allocate at the declared node instead.
++	 */
++	if (tenant_placement_nid(NUMA_NO_NODE) == NUMA_NO_NODE)
++		i = alloc_from_pcs_bulk(s, flags, size, p);
++	else
++		i = 0;
+ 
+ 	if (i < size) {
+ 		/*
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index bb6ae08d1..515fb1acf 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -3640,6 +3640,9 @@ vm_area_alloc_pages(gfp_t gfp, int nid,
+ 	unsigned int large_order = ilog2(nr_remaining);
+ 	gfp_t large_gfp = vmalloc_gfp_adjust(gfp, large_order) & ~__GFP_DIRECT_RECLAIM;
+ 
++	/* Resolve an unspecified backing-page node before default normalization. */
++	nid = tenant_placement_nid(nid);
++
+ 	large_order = min(max_attempt_order, large_order);
+ 
+ 	/*

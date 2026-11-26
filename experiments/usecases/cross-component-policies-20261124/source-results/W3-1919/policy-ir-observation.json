@@ -1,0 +1,15 @@
+{
+  "root": "__vmalloc_node_range_noprof",
+  "stage": "actual producer source.bc LLVM IR (pre-BPF lowering)",
+  "type_prefix": "%struct.mem_cgroup = type { %struct.cgroup_subsys_state, %struct.mem_cgroup_private_id, i32, [36 x i8], %struct.page_counter, %union.anon.114, %struct.list_head, %struct.list_head, %struct.spinlock, %struct.work_struct, %struct.vmpressure, i8, i32, %struct.cgroup_file, %struct.cgroup_file, %struct.c",
+  "instructions": [
+    "  %123 = phi ptr [ %120, %117 ], [ %111, %110 ]",
+    "  %124 = getelementptr inbounds %struct.mem_cgroup, ptr %123, i64 0, i32 2, !dbg !4118",
+    "  %125 = load volatile i32, ptr %124, align 8, !dbg !4118",
+    "  %126 = add i32 %125, -1, !dbg !4120"
+  ],
+  "field": "new tenant_preferred_nid at member2,after css/private id",
+  "debug_metadata": "tenant_preferred_nid member and inline tenant_placement_nid/active_memcg scopes present",
+  "direct_call_closure": false,
+  "limits": "Actual IR instruction read,not merely debug strings. No runtime entry,normal proof,Native-layout equality,full transitive closure or placement evidence."
+}

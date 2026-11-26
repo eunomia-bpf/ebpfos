@@ -2187,3 +2187,25 @@ failures will be reported as such. No new hook,check,gate or image/guest.
 This is backing-page preference,not strict residency,complete metadata or
 page-table placement,final charge ownership or a policy transaction. Node
 authority,population/layout/holders,normal/site and binding remain open.
+
+Actual producer1919/trial1795726503334471787 returned0 on committed
+d0ffd0ead1 (23GiB available before submission,AS12GiB).
+
+| Requested roots | Actual result |
+|---|---|
+| __vmalloc_node_range_noprof,__vmalloc_node_noprof,__vmalloc_noprof,vmalloc_noprof,vmalloc_huge_node_noprof | five emitted compiled export roots |
+| vm_area_alloc_pages,__vmalloc_area_node | not independently emitted |
+
+The actual __vmalloc_node_range_noprof source.bc contains a typed GEP to
+mem_cgroup member2 followed by volatile i32 load and nid-minus-one decode,
+not only a debug-name occurrence. Its complete compressed LLVM IR and the
+selected instructions/type correspondence are retained under
+source-results/W3-1919. The producer reports direct_call_closure=false;
+this source-level inline policy observation is not a full closure or entry
+claim. Actual object symbol tables are also retained;the four selected
+helper names have no symbol import in the emitted objects,which alone
+would not demonstrate policy execution. Peak process-tree RSS was
+1015177216 bytes. No normal/site,binding,layout,guest or placement
+result is established. Current node/declaration/population/holder authority
+and final charge ownership remain open;existing areas and supplied-page
+vmap are outside this source change.

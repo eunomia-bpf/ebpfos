@@ -1,0 +1,27 @@
+{
+  "job": 1919,
+  "trial": "1795726503334471787",
+  "source_commit": "d0ffd0ead1",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126",
+  "returncode": 0,
+  "compiled_functions": [
+    "__vmalloc_node_range_noprof",
+    "__vmalloc_node_noprof",
+    "__vmalloc_noprof",
+    "vmalloc_noprof",
+    "vmalloc_huge_node_noprof"
+  ],
+  "requested_not_emitted": [
+    "__vmalloc_area_node",
+    "vm_area_alloc_pages"
+  ],
+  "actual_policy_ir": "policy-ir-observation.json",
+  "sampled_tree_rss_peak_bytes": 1015177216,
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Five actual compiled export roots;two internal roots not independently emitted. Existing producer direct_call_closure=false;extra helper symbols absent does not establish all import/typed/layout closure. New backing pages only,not vmap of supplied pages or existing area migration,page-table/metadata placement,node eligibility,final owner or all kernel memory."
+}

@@ -512,3 +512,5 @@ USECASE11-26 W2显式cgroup flush源码：当前cgroup_writeback_by_id补丁引�
 USECASE11-26 W2 initiator1918/trial1795726164855504968完成0但不验证改动函数：冻结CONFIG_BLK_CGROUP关，CGROUP_WRITEBACK依赖MEMCG&&BLK_CGROUP，故cgroup_writeback_by_id整段被配置排除；另7根compiled、4静态根未独立产出，12项逐条CSV/配置门/完整证据在source-results/W2-1918。AS12GiB/available23GiB/RSS2126401536B；未强制宏/改配置/重跑，源码修正仍未编译验证，无normal/site/guest/收益结论。
 
 USECASE11-26 W3 vmalloc源码：默认bulk包装也会先具体化node；在共用vm_area_alloc_pages一次调用现有inline helper，覆盖新backing page的高阶/bulk/逐页回退，显式node和未声明仍走原逻辑，flags/order/retry/cleanup/accounting不变。w3-vmalloc-source-plan.json dry0/patch0，提交后仅编译现有vmalloc TU七请求root；已有映射/vmap提供页不迁移，不宣称页表/metadata/全部内核内存放置或节点authority，无新guest/镜像。
+
+USECASE11-26 W3 vmalloc源d0ffd0ead1经1919/trial1795726503334471787 producer完成0：5导出入口compiled、vm_area_alloc_pages/__vmalloc_area_node两内部根未独立产出；实际__vmalloc_node_range source.bc保留memcg新增member2的volatile i32读取及nid解码，非仅debug名称。完整IR/实际对象符号/资源及7项CSV在source-results/W3-1919。direct_call_closure=false照录，不将内联IR观察当入口/完整闭包；AS12GiB/available23GiB/RSS1015177216B，无normal/site/guest/镜像/放置结论。
