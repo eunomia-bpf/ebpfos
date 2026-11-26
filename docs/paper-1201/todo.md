@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY 19:58两步保留数据归因均完成并推送：第1步完成 0318893560；第2步完成 2b0a1c8e4c。更新流analysis及RQ5均已记录具名原因与证据边界，未新跑guest或改变镜像/规则。
+
 VERIFY11-26，19:58指示：第1步完成 0318893560。第2步三次OOM已归因（RQ2/RQ5）：保留串口与Native反汇编精确对齐bpf_copy_verifier_state+0x1ae（walk_page_range_debug、__trace_probe_log_err的128B栈槽状态数组复制）和+0x15f（regex_match_full的1856B函数帧分配）。2GiB guest不可回收slab达1661436/1667236/1665324KiB，加载器anon RSS仅2124/1360/1380KiB，死后slab回约11MiB；是普通验证状态复制耗尽guest内核slab，不是trusted执行、构建OOM或宿主预约3072MiB。三目标仍无最终verdict，vmap sibling已有普通/受信-2缺.str另列；逐版本CSV/serial/meminfo/native-disassembly/limits在memory-exhaustion-20261126，analysis及RQ5已记，未改任何参数/规则/镜像、未新跑guest。
 
 VERIFY11-26，19:58指示第1步（RQ2/RQ5）：ad1cafa1故障已用保留对象/当前镜像BTF及native反汇编归因。JIT+0x5f的movq0x68(%rdi),%r13来自exit.c:261的p->real_cred->ucounts；前一条取task+0x590，但本镜像real_cred为0x610，cred.ucounts为0x70（对象0x68）。task+0x590实际是CPU timer队列rb_node，读0后访问0x68。对象core_relo_len0，两条load无ELF relocation，JIT保持旧偏移；具名原因是历史布局对象接入当前镜像，不是后修复源码的sighand改动或JIT位移编码错误。普通-13后trusted19确实执行且崩溃，不能计verified准入。完整disassembly/字段表/结论在live-commits/ad1cafa1.../diagnosis，RQ5已记，下一步三次内存耗尽归因；无新guest/编译/规则改动。
