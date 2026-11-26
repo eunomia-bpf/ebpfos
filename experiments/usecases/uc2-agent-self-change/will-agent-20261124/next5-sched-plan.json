@@ -52,7 +52,14 @@
   ],
   "site_replay": {
     "config": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-site-config.json",
-    "before_any_guest": "the item 19 replay must record the original and the candidate verdicts before the candidate is measured; a refused candidate is reported, not run"
+    "before_any_guest": "the item 19 replay must record the original and the candidate verdicts before the candidate is measured; a refused candidate is reported, not run",
+    "job": 1744,
+    "receipt": "/workspaces/store/queue/job-1744/trials/1795671386977598289/receipt.json",
+    "normal_original": "rejected/-13 at instruction51: R1 rcu_ptr_or_null_cpumask dereference",
+    "normal_candidate": "rejected/-13 at instruction48: R1 trusted_ptr_or_null_task_struct field load",
+    "site_original": "rejected",
+    "site_candidate": "rejected",
+    "reported_at": "next5-sched/verdicts.csv"
   },
   "scope_fix_dependency": {
     "defect": "cohorts A/B and VERIFY's first Linux-build set published into case4-database while the build ran in the sibling case4-build, so the rule did not cover the build (run_cnt 0, candidate never ran)",
@@ -83,5 +90,15 @@
     "table": "next5-sched/reach.csv"
   },
   "reach_after_run": "Task-time differences count as a candidate observation only when the actual candidate has positive runtime counter or a JIT hit. Missing/zero counter keeps reach unmeasured; no extra run to overcome sampling/noise. A whole-guest counter does not identify the build task or prove sibling isolation.",
-  "runner_exit": "exec the shared runner so queue returncode is its actual exit, rather than an echo status; no previous cohort used this fifth-cohort runner."
+  "runner_exit": "exec the shared runner so queue returncode is its actual exit, rather than an echo status; no previous cohort used this fifth-cohort runner.",
+  "decision": {
+    "status": "refused_before_measurement",
+    "published": false,
+    "measurement_cohorts": 0,
+    "reason": "candidate normal/site verifier rejected; predeclared plan does not run refused versions",
+    "task_time_change": null,
+    "services_p99": null,
+    "first_kept_gain": null,
+    "no_trusted_fallback_experiment": true
+  }
 }
