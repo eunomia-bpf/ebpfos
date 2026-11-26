@@ -204,6 +204,15 @@
     "change": "Inline the existing mod_lruvec_state wrapper at its one call: same node update then existing memcg-disabled branch and mod_memcg_lruvec_state. Preserve RCU interval, untracked-page branch, lruvec derivation and all update order/values.",
     "semantics": "No new state, fields, locks, checks, allocation, ownership inference, changed counter value or Native/compiler/image rebuild. lruvec_pgdat remains the wrapper input, not substituted from a caller assumption.",
     "risks": "May increase code size or change helper inlining/load obligations. Actual root entry does not establish the memcg/wrapper branch is reached. Do not estimate gains from5478 mixed-context hits.",
-    "status": "source proposed; producer/normal/site/candidate execution/timing all pending"
+    "status": "single component producer1827 submitted; admission and candidate execution pending",
+    "producer": {
+      "job": 1827,
+      "trial": "1795702467029835256",
+      "request": "/workspaces/store/queue/job-1827/trials/1795702467029835256/request.json",
+      "source_commit": "6c2189f61d",
+      "dry_run": "complete0; one existing component source producer; no image or guest",
+      "available_gib_before_submit": 25,
+      "status": "submitted"
+    }
   }
 }
