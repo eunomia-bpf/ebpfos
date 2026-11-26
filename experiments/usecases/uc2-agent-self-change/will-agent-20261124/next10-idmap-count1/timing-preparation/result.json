@@ -1,0 +1,35 @@
+{
+  "status": "both host-only preparations complete0 and actual scripts reviewed",
+  "jobs": [
+    {
+      "job": 1871,
+      "trial": "1795712166091196529",
+      "variant": "image",
+      "returncode": 0,
+      "outer_publishers": 0,
+      "inner_publishers": 0,
+      "body_file": "launch.sh",
+      "build_scope": "/sys/fs/cgroup/case4-build/case4-build",
+      "hold_calls": 1,
+      "observer": false,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-image",
+      "guest": false
+    },
+    {
+      "job": 1872,
+      "trial": "1795712166645722906",
+      "variant": "upstream",
+      "returncode": 0,
+      "outer_publishers": 1,
+      "inner_publishers": 0,
+      "body_file": "scoped-services.sh",
+      "build_scope": "/sys/fs/cgroup/case4-build/case4-build",
+      "hold_calls": 1,
+      "observer": false,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-upstream",
+      "guest": false
+    }
+  ],
+  "cohort_submitted": false,
+  "limits": "Host preparation only; candidate1867 full diagnostic/entry still required before timing.1864 siteOPEN32 is not full proof. No timing result or gain follows."
+}
