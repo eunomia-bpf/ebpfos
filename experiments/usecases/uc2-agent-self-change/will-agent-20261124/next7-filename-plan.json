@@ -247,6 +247,16 @@
       "status": "complete0",
       "evidence": "next7-filename/candidate-producer-1835",
       "result": "next7-filename/candidate-producer-1835/result.json"
+    },
+    "sites": {
+      "job": 1836,
+      "trial": "1795705319480608156",
+      "request": "/workspaces/store/queue/job-1836/trials/1795705319480608156/request.json",
+      "status": "submitted",
+      "config": "next7-filename-candidate-site-config.json",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-candidate-sites-20261126",
+      "available_gib_before_submit": 22,
+      "dry_run": "complete0;6144MiB4CPU/loadjobs4/60s normal verify-only pair; no execution/publication"
     }
   }
 }
