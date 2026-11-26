@@ -880,8 +880,8 @@ completion and writes completion-event.json beside the next table.
 
 This is workspace result collection,not a runtime probe,publication condition
 or verifier. No image,component,loader or queue setting changes. With host
-preparation finished,the model can stop until an individual arm completes,
-instead of waiting for the30-fix batch. Actual next-event collection is still
+preparation finished,collection resumes at individual-arm completion,
+independently of the30-fix batch. Actual next-event collection is still
 to be observed;the existing application windows remain unchanged.
 
 ## Incremental table through14 receipts (RQ2)
