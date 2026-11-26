@@ -40,6 +40,20 @@
   "rationale": "The hash bucket may mix names and parents. A full hash+length mismatch can reject a bucket member without reading its parent. This is a local filter order, not a new policy knob or extra check.",
   "risk": "Both reads remain inside the original seqcount interval; concurrent rename is still validated by the original caller. Workload has only one sample, so no effect size is predicted.",
   "keep_rule": "Same five-pair single-cohort rule as next5-slab-plan.json; zero execution leaves task effect unmeasured, no repeat unless a named bug; host contention always retained.",
-  "status": "reach recorded before source/producer",
-  "source_build_boundary": "existing producer one component, no image/Native/kernel rebuild"
+  "status": "source written; producer not submitted",
+  "source_build_boundary": "existing producer one component, no image/Native/kernel rebuild",
+  "producer_command": [
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-20261126",
+    "--function",
+    "__d_lookup_rcu",
+    "--source",
+    "fs/dcache.c",
+    "--recipe",
+    "fs/.dcache.o.cmd"
+  ]
 }
