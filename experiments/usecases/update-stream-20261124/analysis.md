@@ -1002,3 +1002,9 @@ The complete new raw directory is retained as live-commits/4c483644.../
 record.tar.gz and the collector metadata/resources accompany the new table.
 No guest,frontend,discovery or image build was started to collect these data.
 Image CC/LD/AR0/0/0. Source-code execution and full composition remain open.
+
+Successor collector1862/trial1795711126058013014 is submitted after
+the committed18-receipt table and actual dry-run0. Its exact initial queue
+request matches next-arm-after18-plan.json. The job only reports the next
+completion event;no new guest,Source frontend or discovery is scheduled.
+The next event remains unobserved.
