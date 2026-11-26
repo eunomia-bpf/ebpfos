@@ -172,3 +172,63 @@ corrected-cohort preparation or guest;next5-avg-vruntime-corrected-plan.json.
 Corrected-cohort host preparations1769/1770 both finish rc0. Actual control launch has0 loaders/1 hold;candidate launch+scoped-services has1 outer/0 inner loaders and1 hold. Both move the build into identical case4-build/case4-build. All generated shell files pass sh -n;no JIT handshake is present. These facts are preserved with the actual scripts and receipts before any corrected timing submission.
 
 The single named-defect corrected timing cohort1771/trial1795677677888174847 is submitted after its real ten-arm dry-run0 and1769/1770 host preparation. It reuses the same candidate and original keep rule;no debugger or new producer/normal load is introduced. Guest2GiB/4CPU,existing workload/windows,process-AS cap12GiB and memory reference12GiB;host available27GiB. Every arm and host-context record is kept. At submission no task-time gain or integrity result is claimed.
+
+## Corrected cohort1771:final result (RQ7,RQ5)
+
+The one authorized correction finishes10:01:14 UTC with queue rc0. Seven
+of ten arms export;three fail with run guest incomplete/console idle600s.
+All10 actual scripts retain the corrected protocol:control loader0/hold1,
+candidate outer1/inner0/hold1,identical full build child path,and no debugger.
+Each control launch,candidate launch and candidate scoped-services script is
+byte-identical across its five cycles. Thus the observed double-publication/
+double-hold defect is absent from these generated arms,despite other shared
+source work during the job. Image/package/workload/windows stay unchanged.
+
+|Cycle|Control s|Candidate s|Delta s|Outcome|
+|---|---:|---:|---:|---|
+|0|31.674674943|32.598985385|0.9243104419999995|complete|
+|1|missing|missing|missing|incomplete pair|
+|2|43.004731834|missing|missing|incomplete pair|
+|3|44.390153965|106.208321137|61.818167171999995|complete|
+|4|44.887350797|83.221835934|38.334485136999994|complete|
+
+The three complete pairs all have longer candidate-labelled task times.
+Median paired delta is+38.334485137s;
+median paired ratio1.854015317. These are
+observations under recorded host contention,not a causal slowdown claim.
+Host load1 maxima for complete pairs0/3/4(control,candidate) are4.98/5.05,
+9.33/22.56 and17.34/17.86. Corresponding summed vCPU runqueue wait is
+67.139/65.802ms,1292228.601/7389968.604ms,and2709465.108/5476271.865ms.
+No arm is dropped or repeated for that contention.
+
+All seven exported arms have build/ELF/validation,pg_amcheck,four byte phases
+and three client/worker status files0. Each of three completed candidate
+receipts reports verified1/trusted0,linked/restored1/1 and0 transaction errors,
+pipeline_bugs and refused. Client status0 does not imply error-free HTTP:
+cycle3 candidate has6 nginx socket timeouts. The failed cycle2 candidate's
+serial prefix also reports7 nginx timeouts. Per-arm service p99 and errors
+remain in windows.csv and the raw metrics/guest archive;they are not hidden
+by the status codes.
+
+Failed arms are cycle1 both labels and cycle2 candidate. Each serial prefix
+records a successful build/ELF and nginx/PostgreSQL client0,but Redis CSV
+remains at its header without Redis completion or final guest export.
+Serial-only build times104.760173628(control1),41.876150407(candidate1),
+and45.343335983(candidate2) stay separate from completed-window metrics.
+Final kernel/process/socket state,Redis wait cause,final integrity statuses,
+and candidate restoration receipts are missing. No particular host or kernel
+cause is inferred from the lack of a fault line in these prefixes.
+
+Actual changed-version entry was independently witnessed in1768(seven T05
+hits including make),not by the counters. The three complete timing candidate
+arms have3637 program5 counter observations,max0;
+these do not prove absence of direct execution. No timing-arm entry or new
+constant-divide branch observation was captured.1768 timings are excluded.
+
+Decision:not kept under the unchanged original rule:only3/5 complete pairs,
+0/3 faster,plus incomplete arms and recorded HTTP timeouts. No corrected
+cohort repetition follows. First kept gain remains unobserved. Standalone
+site OPEN20 is unchanged;this is no complete composition/safety proof.
+All raw inputs/scripts/serials/guest archives/statuses/metrics and exact missing
+records are retained in corrected-cohort/job-1771. No new producer,normal-load
+replay or guest is launched by this analysis. Image CC/LD/AR=0/0/0.

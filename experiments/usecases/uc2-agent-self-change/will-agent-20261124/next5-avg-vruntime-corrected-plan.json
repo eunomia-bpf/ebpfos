@@ -63,7 +63,7 @@
     "LD": 0,
     "AR": 0
   },
-  "decision": "submitted once under named runner-defect correction;no task-time outcome yet",
+  "decision": "not kept;predeclared5complete/all5faster rule fails;3 incomplete arms and recorded HTTP timeouts;no further run",
   "host_preparation": {
     "research_questions": [
       "RQ7",
@@ -140,5 +140,54 @@
       "AR": 0
     },
     "decision": "submitted once under named runner-defect correction;no task-time outcome yet"
+  },
+  "result": {
+    "research_questions": [
+      "RQ7",
+      "RQ5"
+    ],
+    "job": 1771,
+    "queue_returncode": 0,
+    "arm_passes": 7,
+    "arm_failures": 3,
+    "complete_pairs": 3,
+    "planned_pairs": 5,
+    "faster_complete_pairs": 0,
+    "median_complete_pair_delta_seconds": 38.334485136999994,
+    "median_complete_pair_ratio": 1.8540153173744893,
+    "script_equality_across_cycles": {
+      "image/launch.sh": true,
+      "upstream/launch.sh": true,
+      "upstream/scoped-services.sh": true
+    },
+    "scope_and_protocol": "all10 same full build path;control loader0/hold1,candidate outer1/inner0/hold1;no debugger",
+    "candidate_completed_final_receipts": 3,
+    "completed_candidate_tiers": "verified1/trusted0 each",
+    "complete_arm_statuses": "all7 build/ELF/validation/pg_amcheck/fourbyte/client-worker0",
+    "traffic_errors": {
+      "complete_pair03_candidate_nginx_timeouts": 6,
+      "incomplete_pair02_candidate_serial_nginx_timeouts": 7,
+      "limit": "zero client status is not zero network timeouts;incomplete records stay incomplete"
+    },
+    "reach": {
+      "separate_actual_entry_witness": 1768,
+      "hits": 7,
+      "paired_arm_entry_witnesses": "not captured;do not infer non-execution from counters",
+      "counter_observations": 3637,
+      "max_run_cnt": 0,
+      "optimized_branch_witness": "not captured"
+    },
+    "decision": "not kept;predeclared5complete/all5faster rule fails;3 incomplete arms and recorded HTTP timeouts;no further run",
+    "first_kept_gain_seconds": null,
+    "source_producer": 1755,
+    "normal_verification": 1756,
+    "standalone_site": "open20/zero failures,unchanged",
+    "new_producer": false,
+    "new_guests_for_analysis": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 }

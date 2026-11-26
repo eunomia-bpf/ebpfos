@@ -218,5 +218,10 @@
     },
     "new_guests_for_this_analysis": 0
   },
-  "decision": "not_kept; incomplete/mixed runner cohort and no positive execution witness;2/4 completed label pairs faster"
+  "decision": "not_kept; incomplete/mixed runner cohort and no positive execution witness;2/4 completed label pairs faster",
+  "corrected_cohort_result": {
+    "job": 1771,
+    "summary": "next5-avg-vruntime/corrected-cohort/job-1771/summary.json",
+    "decision": "not kept;predeclared5complete/all5faster rule fails;3 incomplete arms and recorded HTTP timeouts;no further run"
+  }
 }

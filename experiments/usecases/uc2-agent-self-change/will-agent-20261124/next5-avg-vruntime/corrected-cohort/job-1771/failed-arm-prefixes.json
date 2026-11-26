@@ -1,0 +1,154 @@
+[
+  {
+    "cycle": "1",
+    "variant": "upstream",
+    "reason": "run guest incomplete;console inactive600s",
+    "prefix_build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 41876150407,
+        "child_user_seconds": 29.956472,
+        "child_system_seconds": 11.797164,
+        "maximum_child_rss_kib": 145264,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "redis_completion_marker": false,
+    "redis_csv_header_present": true,
+    "final_export": false,
+    "normal_load_prefix": [
+      [
+        "verified",
+        "5"
+      ]
+    ],
+    "socket_error_reports": [],
+    "fault_prefix_lines": [],
+    "missing": [
+      "Redis client process/socket state explaining the wait",
+      "final kernel log and guest export",
+      "final integrity/pg_amcheck/client-worker status records",
+      "final publication/restoration receipt for candidate arms"
+    ],
+    "limit": "prefix only;not completed-window metrics or proof of an absent kernel failure"
+  },
+  {
+    "cycle": "1",
+    "variant": "image",
+    "reason": "run guest incomplete;console inactive600s",
+    "prefix_build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 104760173628,
+        "child_user_seconds": 88.670786,
+        "child_system_seconds": 37.682994,
+        "maximum_child_rss_kib": 145100,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "redis_completion_marker": false,
+    "redis_csv_header_present": true,
+    "final_export": false,
+    "normal_load_prefix": [],
+    "socket_error_reports": [],
+    "fault_prefix_lines": [],
+    "missing": [
+      "Redis client process/socket state explaining the wait",
+      "final kernel log and guest export",
+      "final integrity/pg_amcheck/client-worker status records",
+      "final publication/restoration receipt for candidate arms"
+    ],
+    "limit": "prefix only;not completed-window metrics or proof of an absent kernel failure"
+  },
+  {
+    "cycle": "2",
+    "variant": "upstream",
+    "reason": "run guest incomplete;console inactive600s",
+    "prefix_build_records": [
+      {
+        "command": [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot",
+          "/usr/bin/make",
+          "--output-sync=target",
+          "-j4",
+          "-C",
+          "/src/kernel-tools/tools/lib/bpf",
+          "OUTPUT=/build/",
+          "/build/libbpf.so"
+        ],
+        "workload": "libbpf",
+        "lease_ms": null,
+        "lease_result": null,
+        "returncode": 0,
+        "wall_ns": 45343335983,
+        "child_user_seconds": 33.142701,
+        "child_system_seconds": 13.512694,
+        "maximum_child_rss_kib": 145156,
+        "library_bytes": 1975704,
+        "elf_returncode": 0,
+        "validation_returncode": 0
+      }
+    ],
+    "redis_completion_marker": false,
+    "redis_csv_header_present": true,
+    "final_export": false,
+    "normal_load_prefix": [
+      [
+        "verified",
+        "5"
+      ]
+    ],
+    "socket_error_reports": [
+      [
+        "0",
+        "0",
+        "0",
+        "7"
+      ]
+    ],
+    "fault_prefix_lines": [],
+    "missing": [
+      "Redis client process/socket state explaining the wait",
+      "final kernel log and guest export",
+      "final integrity/pg_amcheck/client-worker status records",
+      "final publication/restoration receipt for candidate arms"
+    ],
+    "limit": "prefix only;not completed-window metrics or proof of an absent kernel failure"
+  }
+]
