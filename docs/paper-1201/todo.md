@@ -18,6 +18,8 @@ USECASE11-26：sync RA1793已结束但不完整：8臂成功，最后一对两�
 
 USECASE11-26 W2源：删除tcp_recvmsg_locked把skb聚合标记覆盖任务显式租约的copy；TCP读/MSG_PEEK不代表应用请求边界，未来包略过此原样root。源62fb045546；单root既有producer证明1815 rc0、tcp_recvmsg_locked compiled/无缺root；整份tcp.c保留独立sendmsg hunk、headers仍变。证据source-results/W2-1815，不声称修复历史TCP WARN或完成请求寿命/存储安装，无新guest。
 
+USECASE11-26 case2下一项：lruvec_stat_mod_folio 原版绑定1818、实际入口脚本准备1820均0；1819原版ordinary verified/load_error0及site原版本体accepted，缺id的报告配置已修并复用同次capture、无guest重跑。一次原版完整build硬件见证1824已提交，先证明build任务实际入口再写候选C；不是新候选/计时收益。W2 folio等待冗余回写源修正32ed58401f，1821两根compiled/源码原样确认已保留。
+
 USECASE11-26 W2 folio等待：移除多余wait_page_queue字段及wake侧回写，任务自己的lease跨等待保留；原migration构造未初始化这些新增字段是source缺陷（冻结关闭MIGRATION，非guest复现）。32ed58401f源码，1821既有producer两根均compiled/无缺root，pagemap.h/filemap.c投影与固定源码逐字节一致；证据source-results/W2-1821。无guest/布局安装，异步folio归属/完整deadline策略仍open。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）

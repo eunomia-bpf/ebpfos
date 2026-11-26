@@ -11661,3 +11661,5 @@ USECASE 2026-11-26 13:57UTC: 1821 source确认rc0，两个filemap根compiled且�
 USECASE 2026-11-26 13:58UTC: 1819已完成rc0、lruvec原版ordinary verified/load_error0；collect/review报KeyError id，因为我给请求写了version键而非id。命名missing-request-id-in-report-config，修config并保留原origins/replay，用分开标注数据复用该次完整capture后处理；不再开guest。完成site报告后才提交已准备的一次原版入口见证。
 
 USECASE 2026-11-26 13:59UTC: 原版1819报告完成：ordinary verified/load_error0、site accepted（原版本体自baseline对应，不是新候选证明）。缺id的原origins/replay均保留，分开id annotation复用同次log15/提交buffer生成报告，无guest重跑。完整证据next6-lruvec/original-sites-1819；1820实际hold已确认，接着一次完整build原版hardware-entry witness，尚无新候选C/计时。
+
+USECASE 2026-11-26 13:59UTC: 原版lruvec完整build入口见证1824/trial1795701527688347228已提交一次；1819原版normal verified/site accepted后，1820实际hold单发布/匹配scope/提前设断点，switch-run CLI dry-run0/free26GiB/AS12GiB。2GiB4vCPU/原libbpf及三服务负载，原版包无新C/无编译/无新计时。结果须以硬件入口task comm/PID证明，零registered计数不作未进入结论；不因负载补跑。
