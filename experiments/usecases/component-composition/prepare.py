@@ -1214,9 +1214,12 @@ def main():
         folder = args.out/'discovery'
         folder.mkdir(parents=True, exist_ok=True)
         changed = list(json.loads(args.changed_component_members.read_text()))
+        reader_inputs = ['--inline-inputs', str(args.tree/'inputs/link.json')]
+        if args.component_roots is not None:
+            reader_inputs += ['--component-roots', str(args.component_roots.resolve())]
         catalog = Components.discover(listed[0], args.tree/'inputs/native.vmlinux',
             work=folder, source_modules=listed[1:], reader=args.reader or args.tree/'compiler/link-units',
-            remarks=['--inline-inputs', str(args.tree/'inputs/link.json')],
+            remarks=reader_inputs,
             after_initmem=True, changed_members=changed, task_view=True)
         catalog.write(folder/'catalog.json')
         (folder/'selection.json').write_text(json.dumps(dict(

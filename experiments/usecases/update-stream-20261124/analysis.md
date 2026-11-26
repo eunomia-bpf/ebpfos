@@ -572,3 +572,12 @@ symbol,and non-body Native holders retain their actual definitions;
 operations groups match the actual method definitions. This is a broad
 input selection through an existing reader option,no C++ or algorithm
 change. It does not repair unresolved provenance or supply a safety proof.
+
+The existing preparation wrapper now forwards its optional component-roots
+file alongside changed-component-members to the reader. The caller plan
+uses the complete85536-name list,not the75 changed-root list;group roots
+for unchanged callers therefore stay selected. This only exposes the two
+existing options together. The reader's internal owner graph,algorithm,
+75 changes,task-view mode and20GiB resource allowance stay unchanged.
+A separate raw output preserves both failed attempts,and actual CLI
+dry-run returns0 before the corrected invocation.
