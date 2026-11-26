@@ -156,7 +156,7 @@
     "measurement-1624/",
     "confirmation-1624-plan.json"
   ],
-  "first_kept_gain_seconds_note": "still null: no version has satisfied the two-cohort keep rule; the W2 set is one cohort with 5-of-5 faster build windows",
+  "first_kept_gain_seconds_note": "Still null: no retained gain is established. The current time-queried-xor version has one5pair cohort1860 pending under next9-time-plan.json keep_rule. Historical W2 cohort1701 used sibling case4-database while the build stayed in case4-build and had publication rc1; its build delta is not a scoped-build gain. Debugger/partial task times and control medians are not time to first kept gain.",
   "counts_check": "12 refused + 2 codegen-identical + 6 executed = 20",
   "latest_20261126": {
     "cohorts": [
