@@ -1,0 +1,14 @@
+{
+  "job": 1819,
+  "trial": "1795700692864903200",
+  "returncode": 0,
+  "target": "lruvec_stat_mod_folio",
+  "ordinary_verdict": "verified",
+  "load_error": 0,
+  "site_verdict": "accepted:identical original body baseline",
+  "candidate": false,
+  "executed": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next6-lruvec-original-sites-20261126",
+  "metadata_repair": "id annotation equals original version label; original origins and replay retained; same normal load captures, no guest replay",
+  "limits": "Normal acceptance and original-body site correspondence only. No build-task entry or performance evidence, not a new changed-version proof."
+}

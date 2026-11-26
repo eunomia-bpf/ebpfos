@@ -1,0 +1,15 @@
+[
+  {
+    "version": "lruvec_stat_mod_folio-original-current",
+    "baseline": "lruvec_stat_mod_folio-original-current",
+    "family": "build-lruvec-original-entry",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "lruvec_stat_mod_folio",
+    "function": "lruvec_stat_mod_folio",
+    "source_object": "object-0.o",
+    "source_entry": 0,
+    "id": "lruvec_stat_mod_folio-original-current"
+  }
+]
