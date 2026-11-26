@@ -2512,6 +2512,10 @@ and records projected sources without an available frozen recipe separately;
 its project-only action retains source changes without repeating unchanged lowering;
 its repeatable --unit selection lowers only the changed translation units;
 prepares no layout installation and performs no binding, load or guest run.
+The existing [policy packager](../experiments/usecases/cross-component-policies-20261124/w2-package.py)
+selects retained W2 or W3b source units,then reuses the canonical-source producer,
+frozen-image binder and runtime image preparer. It prepares selected-entry
+packages only;it performs no admission,layout installation,load or guest run.
 
 The retained site transport in `paper-host-analyses-20261122/report.py` copies existing plans, origins, full load logs, submitted buffers/BTF and original object data into a relative Git delivery; the standalone checker keeps ownership of interpretation. `runtime/measure/host_contention.py --guest-jit-details` reads actual program info/JIT arrays and BTF through existing BPF info syscalls. The shared optional `JitObservation.on_hit` callback supports the case1 experiment's untimed transient list corruption and explicit debugger repair; ordinary observations and product loading keep their existing behavior. `tools/aot/prepare.py --requests` exposes its existing data-only loader-map/function selection through the CLI.
 

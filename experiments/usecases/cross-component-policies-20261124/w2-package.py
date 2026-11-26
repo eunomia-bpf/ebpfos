@@ -1,12 +1,12 @@
-"""Build the W2 package: one component version per carrier unit, one package.
+"""Prepare selected W2 or W3 source participants with the existing producer.
 
 Each unit goes through the existing producer (`runtime.link.source_proposal`
 with the tree's own Kbuild recipe), its changed translation unit built from the
-policy patches this experiment already validated, and the resulting entries are
+retained policy patches, and the resulting entries are
 bound to the frozen image with the existing binder and packaged by
 `runtime.link.image.prepare`. No new mechanism, no image or kernel build.
 
-usage: w2-package.py --tree T --out DIR [--unit kernel/sched/fair.c ...]
+usage: w2-package.py --tree T --out DIR [--policy W2|W3b] [--unit UNIT ...]
 """
 import argparse
 import json
@@ -39,6 +39,15 @@ RUNS = {
     'raw/W2-lease-clear-20261126': ['kernel/sys.c'],
 }
 
+# Current W3 source layers share the inline charging-scope accessor. Reclaim
+# has no policy change; migration has no emitted root in the frozen config.
+W3_RUNS = {
+    'raw/W3-active-owner-inline-source-20261126': ['mm/memcontrol.c'],
+    'raw/W3-default-page-source-20261126': ['mm/page_alloc.c'],
+    'raw/W3-nolock-source-20261126': ['mm/slub.c'],
+    'raw/W3-vmalloc-source-20261126': ['mm/vmalloc.c'],
+}
+
 
 def entries_for(tree, unit, run):
     folder = Path(tree) / run / 'units' / unit
@@ -58,21 +67,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--policy', choices=('W2', 'W3b'), default='W2')
     parser.add_argument('--unit', action='append',
-                        help='restrict to these units; default is every W2 unit')
+                        help='restrict to these units; default is every selected policy unit')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    runs = RUNS if args.policy == 'W2' else W3_RUNS
 
     plan = []
-    for run, units in RUNS.items():
+    for run, units in runs.items():
         for unit in units:
             if args.unit and unit not in args.unit:
                 continue
             plan.append(dict(run=run, unit=unit, entries=entries_for(args.tree, unit, run)))
     total = sum(len(p['entries']) for p in plan)
     if not plan or not total:
-        raise SystemExit('no lowered W2 unit selected')
-    record = dict(tree=str(args.tree), units=[dict(run=p['run'], unit=p['unit'],
+        raise SystemExit('no lowered policy unit selected')
+    record = dict(policy=args.policy, tree=str(args.tree), units=[dict(run=p['run'], unit=p['unit'],
                     functions=[e['function'] for e in p['entries']]) for p in plan],
                   entries=total, compile=True, image_build=False,
                   original_field_facts=True,
@@ -90,7 +101,7 @@ def main():
     resolver = TargetBindings(image, census=compiler / 'census-unit',
                               ids=compiler / 'koperation-ids')
     descriptors = []
-    for run, units in RUNS.items():
+    for run, units in runs.items():
         for unit in units:
             if args.unit and unit not in args.unit:
                 continue
@@ -123,7 +134,8 @@ def main():
     target = args.out / 'package'
     package = prepare(descriptors, target, pack_objects=False)
     record['package'] = str(target)
-    (args.out / 'w2-package.json').write_text(json.dumps(record, indent=2) + '\n')
+    marker = 'w2-package.json' if args.policy == 'W2' else 'w3-package.json'
+    (args.out / marker).write_text(json.dumps(record, indent=2) + '\n')
     print(json.dumps(dict(record, package_entries=len(package.get('entries', []))
                           if isinstance(package, dict) else None)))
 

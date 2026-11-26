@@ -1,0 +1,114 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T22:03:39.134993+00:00",
+  "question": "Can the existing producer/binder prepare the current W3 source participants without loading a policy?",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/w2-package.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126",
+    "--policy",
+    "W3b"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W3b",
+      "tree": "/workspaces/store/trees/edit-loop-native",
+      "units": [
+        {
+          "run": "raw/W3-active-owner-inline-source-20261126",
+          "unit": "mm/memcontrol.c",
+          "functions": [
+            "get_mem_cgroup_from_mm",
+            "mem_cgroup_css_reset"
+          ]
+        },
+        {
+          "run": "raw/W3-default-page-source-20261126",
+          "unit": "mm/page_alloc.c",
+          "functions": [
+            "alloc_pages_bulk_noprof",
+            "__alloc_frozen_pages_noprof",
+            "get_free_pages_noprof",
+            "get_zeroed_page_noprof",
+            "alloc_frozen_pages_nolock_noprof"
+          ]
+        },
+        {
+          "run": "raw/W3-nolock-source-20261126",
+          "unit": "mm/slub.c",
+          "functions": [
+            "kmalloc_nolock_noprof",
+            "kmem_cache_alloc_noprof",
+            "slab_alloc_node",
+            "kmem_cache_alloc_lru_noprof",
+            "kmem_cache_alloc_node_noprof",
+            "kmem_cache_prefill_sheaf",
+            "__kmem_cache_alloc_bulk",
+            "kmem_cache_return_sheaf",
+            "kmem_cache_refill_sheaf",
+            "__kmalloc_node_noprof",
+            "__kmalloc_noprof",
+            "alloc_from_pcs",
+            "__kmalloc_cache_noprof",
+            "__kmalloc_cache_node_noprof",
+            "kmem_cache_alloc_bulk_noprof"
+          ]
+        },
+        {
+          "run": "raw/W3-vmalloc-source-20261126",
+          "unit": "mm/vmalloc.c",
+          "functions": [
+            "__vmalloc_node_range_noprof",
+            "__vmalloc_node_noprof",
+            "__vmalloc_noprof",
+            "vmalloc_noprof",
+            "vmalloc_huge_node_noprof"
+          ]
+        }
+      ],
+      "entries": 27,
+      "compile": true,
+      "image_build": false,
+      "original_field_facts": true,
+      "source_identity": "canonical kernel path with the retained projection overlay"
+    }
+  },
+  "header_observations": [
+    {
+      "header": "include/linux/memcontrol.h",
+      "source_inputs": [
+        "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126/projection/new/include/linux/memcontrol.h",
+        "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/projection/new/include/linux/memcontrol.h",
+        "/workspaces/store/trees/edit-loop-native/raw/W3-nolock-source-20261126/projection/new/include/linux/memcontrol.h",
+        "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/include/linux/memcontrol.h"
+      ],
+      "byte_identical": true
+    },
+    {
+      "header": "include/linux/sched/mm.h",
+      "source_inputs": [
+        "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126/projection/new/include/linux/sched/mm.h",
+        "/workspaces/store/trees/edit-loop-native/raw/W3-default-page-source-20261126/projection/new/include/linux/sched/mm.h",
+        "/workspaces/store/trees/edit-loop-native/raw/W3-nolock-source-20261126/projection/new/include/linux/sched/mm.h",
+        "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/include/linux/sched/mm.h"
+      ],
+      "byte_identical": true
+    }
+  ],
+  "status": "planned host preparation;not submitted",
+  "normal_admission": false,
+  "site_report": false,
+  "publication": false,
+  "guest": false,
+  "image_build": false,
+  "limits": "27 emitted roots/four source units only,not complete holders. Static internal helpers absent as independent roots;reclaim unchanged,migration configuration-excluded. Header equality is not BTF/ABI/layout/population/owner or node authority proof. No normal/site result,loading,placement experiment or frozen configuration change."
+}

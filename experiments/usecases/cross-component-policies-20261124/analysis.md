@@ -2358,3 +2358,21 @@ prior1830 CPU site refusals remain unresolved and there is no current full
 normal/site report. A prepared selected-entry transaction does not establish
 complete callers/holders,shared layouts,population,request ownership or an
 end-to-end deadline policy. Timed case2 cohorts continue unchanged.
+
+## W3 current source-package preparation (2026-11-26)
+
+The existing packager now selects a policy with --policy;W2 remains the
+default with its existing marker and source selection. W3b selects the
+current memcontrol,page-allocation,slab and vmalloc source layers already
+compiled by1916/1917/1923/1919. Its host dry-run returns0 for27 emitted
+entries acrossfour units. The two changed shared headers are byte-identical
+across these retained input families. Plan and selected roots are recorded
+in w3-current-package-plan.json.
+
+This step uses the same canonical source/overlay producer and frozen-image
+binder as W2,without a second pipeline,loader or guest. Static internal
+helpers are not independently emitted;reclaim has no policy change and
+migration remains configuration-excluded. Header equality and preparation
+are not complete binding/holder/layout/population,node authority or owner
+proofs. No placement observation is possible from distinct NUMA nodes in
+the unchanged frozen configuration. Actual preparation outcome is pending.
