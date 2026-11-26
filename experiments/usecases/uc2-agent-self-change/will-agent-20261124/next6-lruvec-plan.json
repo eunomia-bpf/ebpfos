@@ -72,7 +72,7 @@
   "scope": "No candidate C source yet, no source compile or timed cohort. Rebind only the retained original IR/object with current image bindings.",
   "witness_rules": "Same libbpfmake-j4 with services,2GiB4vCPU,matched build cgroup; hardware entry observation armed before release, detached after build; verified original only. Registered run_cnt0 not absence. A finite complete window without build-task entry is not a performance verdict.",
   "keep_rule": "For a future admitted candidate only: one five-pair cohort, all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/bytes/pg_amcheck/pubrestore successful; otherwise withdraw/incomplete. No repeat for host contention.",
-  "status": "original build-task entry established before any new candidate C; service completion pending",
+  "status": "new candidate source written only after original make entry evidence; all admission and task-time results pending",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1818,
@@ -175,5 +175,35 @@
     "dry_run": "complete0; actual generated hold reviewed in1820",
     "status": "positive make PID15981 hardware entry; build observer completed/detachedOK; services/restoration pending",
     "build_entry_evidence": "next6-lruvec/original-witness-1824/build-entry-result.json"
+  },
+  "candidate": {
+    "version": "lruvec-inline-state-wrapper",
+    "definition": "lruvec_stat_mod_folio.c",
+    "source": "kernel/mm/memcontrol.c",
+    "recipe": "mm/.memcontrol.o.cmd",
+    "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next6-lruvec-inline-20261126/package",
+    "producer_command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next6-lruvec-inline-20261126",
+      "--function",
+      "lruvec_stat_mod_folio",
+      "--source",
+      "mm/memcontrol.c",
+      "--recipe",
+      "mm/.memcontrol.o.cmd"
+    ],
+    "stated_utc": "2026-11-26T14:13:44.882490+00:00",
+    "entry_evidence_before_source_commit": "d388aac533 / next6-lruvec/original-witness-1824/build-entry-result.json",
+    "change": "Inline the existing mod_lruvec_state wrapper at its one call: same node update then existing memcg-disabled branch and mod_memcg_lruvec_state. Preserve RCU interval, untracked-page branch, lruvec derivation and all update order/values.",
+    "semantics": "No new state, fields, locks, checks, allocation, ownership inference, changed counter value or Native/compiler/image rebuild. lruvec_pgdat remains the wrapper input, not substituted from a caller assumption.",
+    "risks": "May increase code size or change helper inlining/load obligations. Actual root entry does not establish the memcg/wrapper branch is reached. Do not estimate gains from5478 mixed-context hits.",
+    "status": "source proposed; producer/normal/site/candidate execution/timing all pending"
   }
 }

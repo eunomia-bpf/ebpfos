@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "lruvec_stat_mod_folio-original",
+      "baseline": "lruvec_stat_mod_folio-original",
+      "family": "build-lruvec-inline-wrapper",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "lruvec_stat_mod_folio"
+      ]
+    },
+    {
+      "id": "lruvec_stat_mod_folio-inline-wrapper",
+      "baseline": "lruvec_stat_mod_folio-original",
+      "family": "build-lruvec-inline-wrapper",
+      "files": "{tree}/raw/agent-next6-lruvec-inline-20261126/package/files.json",
+      "functions": [
+        "lruvec_stat_mod_folio"
+      ]
+    }
+  ]
+}

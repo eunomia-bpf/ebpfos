@@ -11677,3 +11677,5 @@ USECASE 2026-11-26 14:10UTC: W2 CPU选择源a4d831f396已推送；fair.c既有pr
 USECASE 2026-11-26 14:12UTC: W2 CPU源确认1826 rc0，五个请求fair.c根全部compiled、无缺root，source-results/W2-1826保留projection/compiler/request/receipt。仅降编译，不称全部holder闭包、普通验证通过、存储安装、线性扫描成本或请求延迟。无W2 guest/新计时。
 
 USECASE 2026-11-26 14:12UTC: 1824原版hardware entry已实证make PID/TGID15981命中lruvec_stat_mod_folio的已加载入口；arm/remove/detach OK、build observer completed、无observer错误，三服务/最终恢复仍待收。总5478命中含make1/busybox308/Python5169，是捕获至首个make的窗口、含setup，不能作build频率/效应估计；尚未证明拟内联wrapper分支命中。证据next6-lruvec/original-witness-1824/build-entry-result.json+witness.gz，先于候选C。
+
+USECASE 2026-11-26 14:13UTC: 在d388aac533原版make实际入口证据之后才写lruvec-inline-state-wrapper C候选：仅在lruvec_stat_mod_folio内展开既有mod_lruvec_state wrapper，保留RCU、无memcg分支、node后memcg更新顺序/原lruvec_pgdat取值。源码/计划/site两版本config（id键）/versions行已备；普通验证/site/候选入口/五对计时全部pending，无收益或wrapper分支命中假设。既有单组件producer接着编译，无Native/镜像/工具更改。
