@@ -1,0 +1,22 @@
+{
+  "job": 1773,
+  "trial": "1795677924468502015",
+  "run": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r2",
+  "observed_at": "20261126T074342Z",
+  "cohort_status": "running; original full five pairs retained, no restart",
+  "finished_arm": {
+    "cycle": 0,
+    "variant": "image",
+    "returncode": 1,
+    "build": "completed0; ELF validation0",
+    "nginx_client": "completed0",
+    "postgres_client": "completed0; zero failed transactions",
+    "redis_client": "csv header only; completion absent",
+    "guest": "incomplete after console idle600s",
+    "publication": "control; no candidate",
+    "final_integrity": "not reached; cannot claim service integrity"
+  },
+  "task_time_verdict": null,
+  "first_kept_gain_elapsed": null,
+  "limits": "One failed control arm is not a candidate-effect estimate; no registered-counter absence inference, no repeat for host contention."
+}

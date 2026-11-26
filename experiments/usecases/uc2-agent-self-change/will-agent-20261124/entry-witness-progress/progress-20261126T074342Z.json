@@ -1,0 +1,46 @@
+{
+  "observed_at": "20261126T074342Z",
+  "observations": [
+    {
+      "job": 1779,
+      "run": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-idmap-inline-untimed-witness",
+      "serial_source": "/var/tmp/realtime-ou89ky63/run-guest/serial.log",
+      "retained_serial_prefix": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/entry-witness-progress/1779/serial-prefix-20261126T074342Z.log.gz",
+      "build": "completed0/ELF0 in serial",
+      "nginx_client": "completed0",
+      "postgres_client": "completed0",
+      "redis_client": "completion absent",
+      "hardware_arm": "OK",
+      "final_witness": "pending; no final entry or absence classification",
+      "limits": "A live prefix is incomplete raw evidence; not a complete no-hit witness."
+    },
+    {
+      "job": 1780,
+      "run": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-async-entry-witness",
+      "serial_source": "/var/tmp/realtime-k76fuifv/run-guest/serial.log",
+      "retained_serial_prefix": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/entry-witness-progress/1780/serial-prefix-20261126T074342Z.log.gz",
+      "build": "completed0/ELF0 in serial",
+      "nginx_client": "completed0",
+      "postgres_client": "completed0",
+      "redis_client": "completion absent",
+      "hardware_arm": "OK",
+      "final_witness": "pending; no final entry or absence classification",
+      "limits": "A live prefix is incomplete raw evidence; not a complete no-hit witness."
+    },
+    {
+      "job": 1781,
+      "run": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-sync-entry-witness",
+      "serial_source": "/var/tmp/realtime-9ysrtzv1/run-guest/serial.log",
+      "retained_serial_prefix": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/entry-witness-progress/1781/serial-prefix-20261126T074342Z.log.gz",
+      "build": "completed0/ELF0 in serial",
+      "nginx_client": "completed0",
+      "postgres_client": "completed0",
+      "redis_client": "completion absent",
+      "hardware_arm": "OK",
+      "final_witness": "pending; no final entry or absence classification",
+      "limits": "A live prefix is incomplete raw evidence; not a complete no-hit witness."
+    }
+  ],
+  "task_time_verdict": null,
+  "A_B_timing_submitted": false
+}

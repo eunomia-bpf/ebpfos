@@ -1,0 +1,15 @@
+[
+  {
+    "phase": 0,
+    "participant": "build",
+    "program_id": 5,
+    "address": 18446744072098938908,
+    "length": 850,
+    "identity": "page_cache_sync_ra",
+    "controller_pid": 84,
+    "initial_stop": "T05thread:01;",
+    "begin_host_ns": 10153832611105712,
+    "arm_reply": "OK",
+    "expected_comm": "make"
+  }
+]
