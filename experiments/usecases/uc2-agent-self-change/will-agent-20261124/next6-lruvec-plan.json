@@ -72,6 +72,14 @@
   "scope": "No candidate C source yet, no source compile or timed cohort. Rebind only the retained original IR/object with current image bindings.",
   "witness_rules": "Same libbpfmake-j4 with services,2GiB4vCPU,matched build cgroup; hardware entry observation armed before release, detached after build; verified original only. Registered run_cnt0 not absence. A finite complete window without build-task entry is not a performance verdict.",
   "keep_rule": "For a future admitted candidate only: one five-pair cohort, all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/bytes/pg_amcheck/pubrestore successful; otherwise withdraw/incomplete. No repeat for host contention.",
-  "status": "original-only binding preparation planned; build-task reach unknown",
-  "first_kept_gain_seconds": null
+  "status": "original binding prepared; original normal/site report next, build-task entry still unknown",
+  "first_kept_gain_seconds": null,
+  "original_preparation": {
+    "job": 1818,
+    "trial": "1795700612364084979",
+    "request": "/workspaces/store/queue/job-1818/trials/1795700612364084979/request.json",
+    "status": "complete0; reused current original IR/object and rebound existing KOperations; no C compilation",
+    "evidence": "next6-lruvec/original-preparation-1818"
+  },
+  "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package"
 }

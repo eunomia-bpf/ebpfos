@@ -11643,3 +11643,5 @@ USECASE 2026-11-26 13:35UTC: W2单root证明1815已rc0，tcp_recvmsg_locked既�
 USECASE 2026-11-26 13:38UTC: IDmap-inline1794完整10臂rc0、5对结束；4/5候选更快，中位配对差-1.708308873s（控制中位65.463567180s的-2.6096%），pair03 +7.472688362s，按原5/5规则撤回、不补跑。task/ELF/三服务clientworker/5命名字节/finalpg_amcheck0，5候选verified1/trusted0/pubrestore1/1错误0；nginx超时控制8/候选43、候选pair02 PG p99 14224.991ms均保留。完整报告next5-idmap-inline/cohort-1794，所有host context保留；首次保留收益仍无。现无USECASE活动计时队列。
 
 USECASE 2026-11-26 13:44UTC: case2汇总已对齐1792/1793/1794最终结果，旧Counts/pending明确历史；1701的W2位于database兄弟scope、不能把其build差值当该build执行版本效果，pubrc1也保留。next6改查lruvec_stat_mod_folio：1449采到1、1448为0，item6 nginx/Redis/PG为4/0/2样本，只说明whole-guest窗口，不作build归属/效应估计。原版census verified；先复用既有original-witness绑定路径再做一次完整build硬件入口诊断，尚未写新C版本/无新计时。
+
+USECASE 2026-11-26 13:44UTC: lruvec原版绑定准备1818/trial1795700612364084979 rc0（复用原版IR/object，仅既有KOperation重绑定，无C编译）。下一步一次原版ordinary/item19报告，config next6-lruvec-original-site-config.json；尚未写候选C，未声称build进入该函数。

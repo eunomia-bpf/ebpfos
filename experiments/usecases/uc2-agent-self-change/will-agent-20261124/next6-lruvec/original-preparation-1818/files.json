@@ -1,0 +1,7 @@
+{
+  "object-0.o": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/object-0.o",
+  "frames-0.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/frames-0.tsv",
+  "image.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/image.tsv",
+  "functions.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/functions.tsv",
+  "operations.tsv": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/operations.tsv"
+}
