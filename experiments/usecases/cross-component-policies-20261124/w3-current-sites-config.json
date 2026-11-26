@@ -1,0 +1,491 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "get_mem_cgroup_from_mm-original",
+      "baseline": "get_mem_cgroup_from_mm-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "get_mem_cgroup_from_mm"
+      ]
+    },
+    {
+      "id": "get_mem_cgroup_from_mm-tenant-placement",
+      "baseline": "get_mem_cgroup_from_mm-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "get_mem_cgroup_from_mm"
+      ]
+    },
+    {
+      "id": "mem_cgroup_css_reset-original",
+      "baseline": "mem_cgroup_css_reset-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "mem_cgroup_css_reset"
+      ]
+    },
+    {
+      "id": "mem_cgroup_css_reset-tenant-placement",
+      "baseline": "mem_cgroup_css_reset-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "mem_cgroup_css_reset"
+      ]
+    },
+    {
+      "id": "alloc_pages_bulk_noprof-original",
+      "baseline": "alloc_pages_bulk_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "alloc_pages_bulk_noprof"
+      ]
+    },
+    {
+      "id": "alloc_pages_bulk_noprof-tenant-placement",
+      "baseline": "alloc_pages_bulk_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "alloc_pages_bulk_noprof"
+      ]
+    },
+    {
+      "id": "__alloc_frozen_pages_noprof-original",
+      "baseline": "__alloc_frozen_pages_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__alloc_frozen_pages_noprof"
+      ]
+    },
+    {
+      "id": "__alloc_frozen_pages_noprof-tenant-placement",
+      "baseline": "__alloc_frozen_pages_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__alloc_frozen_pages_noprof"
+      ]
+    },
+    {
+      "id": "get_free_pages_noprof-original",
+      "baseline": "get_free_pages_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "get_free_pages_noprof"
+      ]
+    },
+    {
+      "id": "get_free_pages_noprof-tenant-placement",
+      "baseline": "get_free_pages_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "get_free_pages_noprof"
+      ]
+    },
+    {
+      "id": "get_zeroed_page_noprof-original",
+      "baseline": "get_zeroed_page_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "get_zeroed_page_noprof"
+      ]
+    },
+    {
+      "id": "get_zeroed_page_noprof-tenant-placement",
+      "baseline": "get_zeroed_page_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "get_zeroed_page_noprof"
+      ]
+    },
+    {
+      "id": "alloc_frozen_pages_nolock_noprof-original",
+      "baseline": "alloc_frozen_pages_nolock_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "alloc_frozen_pages_nolock_noprof"
+      ]
+    },
+    {
+      "id": "alloc_frozen_pages_nolock_noprof-tenant-placement",
+      "baseline": "alloc_frozen_pages_nolock_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "alloc_frozen_pages_nolock_noprof"
+      ]
+    },
+    {
+      "id": "slab_alloc_node-original",
+      "baseline": "slab_alloc_node-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "slab_alloc_node"
+      ]
+    },
+    {
+      "id": "slab_alloc_node-tenant-placement",
+      "baseline": "slab_alloc_node-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "slab_alloc_node"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_lru_noprof-original",
+      "baseline": "kmem_cache_alloc_lru_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmem_cache_alloc_lru_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_lru_noprof-tenant-placement",
+      "baseline": "kmem_cache_alloc_lru_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmem_cache_alloc_lru_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_node_noprof-original",
+      "baseline": "kmem_cache_alloc_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmem_cache_alloc_node_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_node_noprof-tenant-placement",
+      "baseline": "kmem_cache_alloc_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmem_cache_alloc_node_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_prefill_sheaf-original",
+      "baseline": "kmem_cache_prefill_sheaf-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmem_cache_prefill_sheaf"
+      ]
+    },
+    {
+      "id": "kmem_cache_prefill_sheaf-tenant-placement",
+      "baseline": "kmem_cache_prefill_sheaf-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmem_cache_prefill_sheaf"
+      ]
+    },
+    {
+      "id": "__kmem_cache_alloc_bulk-original",
+      "baseline": "__kmem_cache_alloc_bulk-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__kmem_cache_alloc_bulk"
+      ]
+    },
+    {
+      "id": "__kmem_cache_alloc_bulk-tenant-placement",
+      "baseline": "__kmem_cache_alloc_bulk-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__kmem_cache_alloc_bulk"
+      ]
+    },
+    {
+      "id": "kmem_cache_return_sheaf-original",
+      "baseline": "kmem_cache_return_sheaf-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmem_cache_return_sheaf"
+      ]
+    },
+    {
+      "id": "kmem_cache_return_sheaf-tenant-placement",
+      "baseline": "kmem_cache_return_sheaf-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmem_cache_return_sheaf"
+      ]
+    },
+    {
+      "id": "kmem_cache_refill_sheaf-original",
+      "baseline": "kmem_cache_refill_sheaf-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmem_cache_refill_sheaf"
+      ]
+    },
+    {
+      "id": "kmem_cache_refill_sheaf-tenant-placement",
+      "baseline": "kmem_cache_refill_sheaf-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmem_cache_refill_sheaf"
+      ]
+    },
+    {
+      "id": "__kmalloc_node_noprof-original",
+      "baseline": "__kmalloc_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__kmalloc_node_noprof"
+      ]
+    },
+    {
+      "id": "__kmalloc_node_noprof-tenant-placement",
+      "baseline": "__kmalloc_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__kmalloc_node_noprof"
+      ]
+    },
+    {
+      "id": "__kmalloc_noprof-original",
+      "baseline": "__kmalloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__kmalloc_noprof"
+      ]
+    },
+    {
+      "id": "__kmalloc_noprof-tenant-placement",
+      "baseline": "__kmalloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__kmalloc_noprof"
+      ]
+    },
+    {
+      "id": "alloc_from_pcs-original",
+      "baseline": "alloc_from_pcs-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "alloc_from_pcs"
+      ]
+    },
+    {
+      "id": "alloc_from_pcs-tenant-placement",
+      "baseline": "alloc_from_pcs-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "alloc_from_pcs"
+      ]
+    },
+    {
+      "id": "kmalloc_nolock_noprof-original",
+      "baseline": "kmalloc_nolock_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmalloc_nolock_noprof"
+      ]
+    },
+    {
+      "id": "kmalloc_nolock_noprof-tenant-placement",
+      "baseline": "kmalloc_nolock_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmalloc_nolock_noprof"
+      ]
+    },
+    {
+      "id": "__kmalloc_cache_noprof-original",
+      "baseline": "__kmalloc_cache_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__kmalloc_cache_noprof"
+      ]
+    },
+    {
+      "id": "__kmalloc_cache_noprof-tenant-placement",
+      "baseline": "__kmalloc_cache_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__kmalloc_cache_noprof"
+      ]
+    },
+    {
+      "id": "__kmalloc_cache_node_noprof-original",
+      "baseline": "__kmalloc_cache_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__kmalloc_cache_node_noprof"
+      ]
+    },
+    {
+      "id": "__kmalloc_cache_node_noprof-tenant-placement",
+      "baseline": "__kmalloc_cache_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__kmalloc_cache_node_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_bulk_noprof-original",
+      "baseline": "kmem_cache_alloc_bulk_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmem_cache_alloc_bulk_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_bulk_noprof-tenant-placement",
+      "baseline": "kmem_cache_alloc_bulk_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmem_cache_alloc_bulk_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_noprof-original",
+      "baseline": "kmem_cache_alloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kmem_cache_alloc_noprof"
+      ]
+    },
+    {
+      "id": "kmem_cache_alloc_noprof-tenant-placement",
+      "baseline": "kmem_cache_alloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "kmem_cache_alloc_noprof"
+      ]
+    },
+    {
+      "id": "__vmalloc_node_range_noprof-original",
+      "baseline": "__vmalloc_node_range_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__vmalloc_node_range_noprof"
+      ]
+    },
+    {
+      "id": "__vmalloc_node_range_noprof-tenant-placement",
+      "baseline": "__vmalloc_node_range_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__vmalloc_node_range_noprof"
+      ]
+    },
+    {
+      "id": "__vmalloc_node_noprof-original",
+      "baseline": "__vmalloc_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__vmalloc_node_noprof"
+      ]
+    },
+    {
+      "id": "__vmalloc_node_noprof-tenant-placement",
+      "baseline": "__vmalloc_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__vmalloc_node_noprof"
+      ]
+    },
+    {
+      "id": "__vmalloc_noprof-original",
+      "baseline": "__vmalloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__vmalloc_noprof"
+      ]
+    },
+    {
+      "id": "__vmalloc_noprof-tenant-placement",
+      "baseline": "__vmalloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "__vmalloc_noprof"
+      ]
+    },
+    {
+      "id": "vmalloc_noprof-original",
+      "baseline": "vmalloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "vmalloc_noprof"
+      ]
+    },
+    {
+      "id": "vmalloc_noprof-tenant-placement",
+      "baseline": "vmalloc_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "vmalloc_noprof"
+      ]
+    },
+    {
+      "id": "vmalloc_huge_node_noprof-original",
+      "baseline": "vmalloc_huge_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "vmalloc_huge_node_noprof"
+      ]
+    },
+    {
+      "id": "vmalloc_huge_node_noprof-tenant-placement",
+      "baseline": "vmalloc_huge_node_noprof-original",
+      "family": "W3-current-source",
+      "files": "{tree}/raw/W3-current-package-20261126/package/files.json",
+      "functions": [
+        "vmalloc_huge_node_noprof"
+      ]
+    }
+  ]
+}

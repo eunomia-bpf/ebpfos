@@ -568,3 +568,5 @@ USECASE11-26 W2任务构造单元聚焦host构包1929/trial1795730761458148061�
 USECASE11-26 W3当前整组构包1927/trial1795730665316857731完成0：4TU/27 bound条目，最终image表27行、57交付文件均在。完整metadata/表/编译日志/资源留source-results/W3-1927，CSV新增27 prepared行；AS12GiB/RSS3783172096B/无超预算。direct_call_closure=false、auto非准入；无normal-site/发布/guest/NUMA放置，布局人口holder/归属节点authority/reclaim仍open。W2 fork1929已在其结束后按精确ID及23GiB available启动，不改其他作业或group。
 
 USECASE11-26 W2 fork单元1929/trial1795730761458148061完成0：copy_process/dup_task_struct两个text target均bound，image表2行/交付7文件均在。metadata/日志/表/资源留source-results/W2-1929及CSV两prepared行；AS12GiB/RSS526749696B/无超预算。无normal-site/loader/发布/guest；只补齐源码选择准备，非已有task人口/寿命/inline-holder/布局证明；旧1926仍50入口，未构成新52入口整组事务。
+
+USECASE11-26 W3当前准入报告输入已备：1927的27 root与原版成54请求，现有item19 replay实际dry0/54 source maps和54选行/1 planned guest/缺输入0。w3-current-sites-config/plan保留；只写配置和dry，无guest提交/普通site结论。首次verify-only待原计时组结束再核内存/quiet，沿用6144MiB4CPU/jobs4/60s，无执行/发布/布局安装。W2 CPU1830五site拒绝保留，header刷新不作重跑理由，未安排其重复报告。

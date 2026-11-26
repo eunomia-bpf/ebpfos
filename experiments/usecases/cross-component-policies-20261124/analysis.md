@@ -2420,3 +2420,22 @@ ran. This closes the observed source selection/preparation omission only;
 existing-task population,lifetime,complete inline/caller/holder and shared
 layout remain open. Old1926 is still its recorded50-entry package;the two
 preparations are not a newly assembled52-entry transaction.
+
+## Current W3 normal/site diagnostic inputs (2026-11-26)
+
+The completed1927 package supplies27 current source roots. A data-only
+config pairs each with the frozen-image original through the existing
+item19 replay path:54 requests. Actual --dry-run returns0 with54 source
+maps/54 selected rows,one planned normal verify-only guest and no missing
+input records. Config and full dry record are in w3-current-sites-config.json
+and w3-current-sites-plan.json. No guest was submitted or run;there is
+still no current normal or site verdict.
+
+A first replay is scheduled only after the existing timed cohorts finish,
+using the existing6144MiB/4CPU/load-jobs4/60s normal verify-only diagnostic
+and unchanged safety/resource settings. It would not execute,attach or
+publish the programs,install layouts,or prove the memory placement policy.
+Rejected/missing/open outcomes must remain;no trusted fallback or contracts
+are introduced. W2 CPU1830 refusals remain unresolved and are not scheduled
+for a repeat merely because their input socket header was refreshed. The
+new W2 preparations are source evidence,not new admission results.
