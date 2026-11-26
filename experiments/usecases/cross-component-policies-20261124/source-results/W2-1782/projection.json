@@ -1,0 +1,41 @@
+{
+  "direction": "forward",
+  "files": [
+    "include/net/sock.h",
+    "include/linux/skbuff.h",
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "include/linux/sched.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c",
+    "block/blk-flush.c",
+    "block/blk-mq-sched.c",
+    "block/blk-core.c",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "fs/fs-writeback.c",
+    "net/ipv4/tcp_input.c",
+    "net/ipv4/tcp.c",
+    "net/ipv4/tcp_output.c",
+    "net/core/sock.c",
+    "kernel/sched/core.c",
+    "kernel/sched/fair.c"
+  ],
+  "attempts": [
+    {
+      "direction": "forward",
+      "returncode": 0,
+      "stdout": "checking file block/bio.c\nchecking file block/blk-core.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file fs/fs-writeback.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\nchecking file include/linux/sched.h\nchecking file include/linux/skbuff.h\nchecking file include/net/sock.h\nchecking file kernel/fork.c\nchecking file net/core/skbuff.c\nchecking file net/core/sock.c\nchecking file net/ipv4/tcp.c\nchecking file net/ipv4/tcp_input.c\nchecking file net/ipv4/tcp_output.c\n",
+      "stderr": ""
+    },
+    {
+      "direction": "forward",
+      "applied": true,
+      "returncode": 0,
+      "stdout": "patching file block/bio.c\npatching file block/blk-core.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file fs/fs-writeback.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\npatching file include/linux/sched.h\npatching file include/linux/skbuff.h\npatching file include/net/sock.h\npatching file kernel/fork.c\npatching file net/core/skbuff.c\npatching file net/core/sock.c\npatching file net/ipv4/tcp.c\npatching file net/ipv4/tcp_input.c\npatching file net/ipv4/tcp_output.c\n",
+      "stderr": ""
+    }
+  ],
+  "status": "projected"
+}

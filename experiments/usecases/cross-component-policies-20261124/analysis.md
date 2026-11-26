@@ -1550,3 +1550,10 @@ The focused source confirmation lowers the now-unchanged scheduler roots using
 the existing producer and the same receive-layer header projection. It does
 not load or publish W2, start a guest, change the image or alter any benchmark.
 The existing W3 NUMA/migration configuration limitations still apply.
+
+Job 1782 (`trials/1795678723572376286`) completed 0. Both
+`try_to_wake_up` and `pick_next_task_fair` emitted compiled objects, with no
+requested root missing. Their projected C files are byte-identical to the
+pinned kernel files; the receive-layer projection still supplies its carrier
+headers. This confirms source removal and existing lowering only. Evidence is
+in `source-results/W2-1782`; no W2 runtime result is added.

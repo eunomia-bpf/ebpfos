@@ -1,0 +1,65 @@
+{
+  "job": 1782,
+  "trial": "1795678723572376286",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-26T07:38:44.008919919Z",
+      "start": "2026-11-26T07:38:44.186362858Z",
+      "end": "2026-11-26T07:38:54.546772292Z",
+      "result": "Success"
+    }
+  },
+  "source_commit": "46b9112b23",
+  "comparison": [
+    {
+      "unit": "kernel/sched/core.c",
+      "source_byte_identical_to_kernel": true,
+      "producer_result": {
+        "source": "kernel/sched/core.c",
+        "functions": [
+          "try_to_wake_up"
+        ],
+        "recipe": "kernel/sched/.core.o.cmd",
+        "status": "lowered",
+        "units": [
+          {
+            "id": "219",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/W2-scheduler-ownership-20261126/units/kernel/sched/core.c/compiled/219/program.o",
+            "error": "",
+            "function": "try_to_wake_up",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-scheduler-ownership-20261126/units/kernel/sched/core.c/compiled/219/lowered.bc"
+          }
+        ],
+        "requested_not_emitted": []
+      }
+    },
+    {
+      "unit": "kernel/sched/fair.c",
+      "source_byte_identical_to_kernel": true,
+      "producer_result": {
+        "source": "kernel/sched/fair.c",
+        "functions": [
+          "pick_next_task_fair"
+        ],
+        "recipe": "kernel/sched/.fair.o.cmd",
+        "status": "lowered",
+        "units": [
+          {
+            "id": "22",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/W2-scheduler-ownership-20261126/units/kernel/sched/fair.c/compiled/22/program.o",
+            "error": "",
+            "function": "pick_next_task_fair",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-scheduler-ownership-20261126/units/kernel/sched/fair.c/compiled/22/lowered.bc"
+          }
+        ],
+        "requested_not_emitted": []
+      }
+    }
+  ],
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Source-only confirmation, no request-aware dispatch or runtime storage installation proof; old packages unchanged."
+}

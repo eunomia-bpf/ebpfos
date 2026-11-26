@@ -22,6 +22,14 @@
   "memory_reference_gib": 12,
   "available_gib_before_submit": 24,
   "scope": "Source-only two existing producer roots in parallel; no guest, package replay, image build or publication.",
-  "status": "committed before submission",
-  "limits": "Not a deadline scheduler, request ownership proof, storage installation or correction of historical guest results."
+  "status": "complete0; both canonical scheduler roots emitted; projected scheduler sources byte-identical to pinned kernel",
+  "limits": "Not a deadline scheduler, request ownership proof, storage installation or correction of historical guest results.",
+  "source_commit": "46b9112b23",
+  "job": {
+    "job": "1782",
+    "request": "/workspaces/store/queue/job-1782/trials/1795678723572376286/request.json",
+    "trial": "1795678723572376286"
+  },
+  "submission_diagnostic": "Initial Python call omitted priority and raised KeyError before queue add; no job or trial was created by that call.",
+  "result": "experiments/usecases/cross-component-policies-20261124/source-results/W2-1782/result.json"
 }
