@@ -1,12 +1,55 @@
 # Case study 2, the agent loop: result (RQ7, RQ5)
 
+## Current result, 2026-11-26
+
+The latest cohorts are complete as attempts: async1792 has ten successful
+arms and is withdrawn (2/5 faster, median paired delta +2.066878986s);
+sync1793 is incomplete (eight successful arms, final two boots failed before
+the workload at QMP negotiation) and is not repeated; ID-map1794 has ten
+successful arms and is withdrawn (4/5 faster, median paired delta -1.708308873s).
+Its pair03 is +7.472688362s, so it fails the predeclared all-five-faster rule.
+There is still no kept gain and no observed time to first kept gain.
+
+The full results, per-arm service p99/errors, byte/integrity return codes and
+publication/restoration receipts are in
+[next4 async1792](next4-postdefect-timing-result/1792/analysis.md),
+[next4 sync1793](next4-postdefect-timing-result/1793/analysis.md), and
+[ID-map1794](next5-idmap-inline/cohort-1794/analysis.md).
+Nginx timeouts are retained: async control56/candidate24, sync8/15 across its
+eight complete arms, and ID-map8/43. Candidate ID-map pair02 PostgreSQL p99
+is14224.991ms. Clientrc0 does not erase those request errors. The named
+after-withdraw byte snapshot precedes outer restoration and does not prove
+post-restoration bytes; actual restoration is a separate loader receipt.
+
+Hardware witnesses1786/1787/1788 observed1194/1/3 actual entries respectively
+in one full build each (make1 each), rather than registered-program counters.
+Direct kernel calls can leave run_cnt0, so earlier zero-based absence claims
+are superseded. Neither sampler shares nor witness counts estimate speedup.
+
+The lower sections retain the earlier rounds and their old keep rules. Their
+counts and pending statuses are historical. The current inventory is
+[versions.csv](versions.csv), plus the five allocator proposal records in
+[pending-versions.json](pending-versions.json). In particular,1701's W2
+component was in sibling case4-database while the build stayed in case4-build;
+its build delta is not evidence that the scoped build executed that component,
+and publicationrc1 is retained. It is not a kept case2 gain. Source-only W2
+corrections do not replace this missing execution evidence.
+
+Case2 remains incomplete as a positive case study. Linux1448 and libbpf1449
+profiles exist, but there is no successful matched candidate timing cohort
+for the Linux subtree. The next original-only diagnostic is specified in
+[next6-lruvec-plan.json](next6-lruvec-plan.json): it must establish build-task
+entry before a new candidate C version is written. No completed cohort is
+repeated or excluded for contention. No paper, benchmark setting or image is
+changed by this reconciliation.
+
 A coding agent worked inside a guest build loop: it read a real build profile,
 wrote new C versions of kernel functions on that profile's hot path, compiled
 each with the existing producer, took each one's item 19 site report before
 running it, published the admitted ones into the build's own cgroup scope, and
 kept or withdrew each by the measurement.
 
-## Counts
+## Earlier-round counts
 
 | Outcome | Count | Versions |
 |---|---:|---|

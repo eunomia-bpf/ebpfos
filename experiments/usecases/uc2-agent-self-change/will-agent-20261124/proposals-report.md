@@ -1,6 +1,11 @@
 # Every proposed kernel-function version in the agent loop (RQ7, RQ5)
 
-One row per version the agent wrote. `normal` is the ordinary verifier verdict of
+The first table below is the historical initial13-version round. The current
+24-row version/set inventory is [versions.csv](versions.csv); the separate five
+allocator proposals remain in [pending-versions.json](pending-versions.json).
+Latest1792/1793/1794 outcomes are in [case2-result.md](case2-result.md).
+
+One row per initial-round version the agent wrote. `normal` is the ordinary verifier verdict of
 the original/candidate pair; `site` is the item 19 verdict, recorded before any
 execution. `ran` names the jobs that executed the version.
 
@@ -66,3 +71,13 @@ original and candidate; site candidate OPEN32/0 reported failures, no new
 contract. Preparations1764/1765 passed on the fixed single-publication
 runner. Only cohort1766 is submitted, actual execution/task/service/integrity
 results and keep decision pending; first kept gain remains unobserved.
+
+Latest ID-map correction (2026-11-26):1766 was stopped on the invalid inference
+from registered run_cnt0;1773 failed under post-build-client-wait-silent-progress.
+The authorized repaired full retry1794 is complete10/10,4/5 faster, median
+paired delta-1.708308873s, withdrawn under the original all-five rule. No retry
+for contention. Readahead1792 is withdrawn;1793 is incomplete, not rerun.
+The hardware witnesses are1194/1/3 entries in one full build each, not
+registered-counter absence or per-arm counts. Full checker/publication/task/
+service/integrity outcomes and raw paths stay in versions.csv and the three
+cohort reports; first_kept_gain_seconds remains null.

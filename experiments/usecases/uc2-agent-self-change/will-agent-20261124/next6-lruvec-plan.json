@@ -1,0 +1,77 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "stated_utc": "2026-11-26T13:43:05.337286+00:00",
+  "target": "lruvec_stat_mod_folio",
+  "evidence_before_candidate_source": [
+    {
+      "job": 1448,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448/kernel-profile.csv",
+      "samples": 0,
+      "scope": "all guest vCPUs during BUILD, including services; no task ownership recorded"
+    },
+    {
+      "job": 1449,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449/kernel-profile.csv",
+      "samples": 1,
+      "scope": "all guest vCPUs during BUILD, including services; no task ownership recorded"
+    },
+    {
+      "item": 6,
+      "application": "nginx",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-nginx-01",
+      "arms": 10,
+      "samples": 4,
+      "scope": "service-only AOT time samples; no expected-effect or absence claim"
+    },
+    {
+      "item": 6,
+      "application": "redis",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01",
+      "arms": 10,
+      "samples": 0,
+      "scope": "service-only AOT time samples; no expected-effect or absence claim"
+    },
+    {
+      "item": 6,
+      "application": "database",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-database-01",
+      "arms": 10,
+      "samples": 2,
+      "scope": "service-only AOT time samples; no expected-effect or absence claim"
+    }
+  ],
+  "retained_original_census": {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z/diagnostics.json",
+    "status": "verified",
+    "load_error": 0
+  },
+  "choice": "Different from VERIFY scheduler placement; folio memory-accounting path is sampled in the retained libbpf BUILD window. It is not yet proven to belong to the build.",
+  "possible_change_after_positive_entry": "Inline the existing mod_lruvec_state wrapper into this function, preserving the original node update, memcg-disabled branch, memcg/lruvec update order and RCU interval. No new state, ownership, batching or accounting policy.",
+  "next": "Prepare only the current original body through the existing original-witness binding path; then one untimed full-build hardware entry observation before writing a candidate C definition.",
+  "prepare_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--run",
+    "20261126-lruvec-original-entry-package",
+    "--jit-witness",
+    "--witness-function",
+    "lruvec_stat_mod_folio",
+    "prepare"
+  ],
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "scope": "No candidate C source yet, no source compile or timed cohort. Rebind only the retained original IR/object with current image bindings.",
+  "witness_rules": "Same libbpfmake-j4 with services,2GiB4vCPU,matched build cgroup; hardware entry observation armed before release, detached after build; verified original only. Registered run_cnt0 not absence. A finite complete window without build-task entry is not a performance verdict.",
+  "keep_rule": "For a future admitted candidate only: one five-pair cohort, all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/bytes/pg_amcheck/pubrestore successful; otherwise withdraw/incomplete. No repeat for host contention.",
+  "status": "original-only binding preparation planned; build-task reach unknown",
+  "first_kept_gain_seconds": null
+}
