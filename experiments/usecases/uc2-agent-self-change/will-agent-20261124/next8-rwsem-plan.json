@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "original diagnostics planned; no C candidate written",
+  "status": "original-only preparation queued after1834; no new C or guest submitted",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -171,5 +171,15 @@
     "job": 1834,
     "reason": "shared original witness package is still held by the active original filename diagnostic; do not overwrite its inputs during the run",
     "no_repeated_guest": true
+  },
+  "original_preparation": {
+    "job": 1838,
+    "trial": "1795705975164416468",
+    "request": "/workspaces/store/queue/job-1838/trials/1795705975164416468/request.json",
+    "source_commit": "fa568de68c",
+    "dependency": 1834,
+    "available_gib_before_submit": 24,
+    "dry_run": "complete0; existing prepare action, no guest/image/C compilation",
+    "status": "queued after1834; inspect actual produced up_write package before original site/entry jobs"
   }
 }
