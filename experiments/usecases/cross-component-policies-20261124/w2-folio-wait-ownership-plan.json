@@ -20,9 +20,16 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W2-folio-wait-ownership-20261126"
   ],
-  "status": "source correction; focused producer confirmation pending",
+  "status": "focused producer proof submitted on committed correction",
   "scope": "Source-only mm/filemap.c roots via existing producer; no new guest/package/layout/image/Native build.",
   "limits": "Not an observed frozen guest migration bug, not async ownership or full request deadline implementation; all old patch revision and compiled measurements remain in git/raw.",
-  "available_gib_before_submit": 16,
-  "memory_reference_gib": 12
+  "available_gib_before_submit": 27,
+  "memory_reference_gib": 12,
+  "source_commit": "32ed58401f",
+  "job": {
+    "job": 1821,
+    "trial": "1795701306301447869",
+    "request": "/workspaces/store/queue/job-1821/trials/1795701306301447869/request.json"
+  },
+  "dry_run": "complete0; one filemap TU, two original roots; no guest or image build"
 }
