@@ -2209,3 +2209,24 @@ would not demonstrate policy execution. Peak process-tree RSS was
 result is established. Current node/declaration/population/holder authority
 and final charge ownership remain open;existing areas and supplied-page
 vmap are outside this source change.
+
+## W2 source state: unused socket declaration (2026-11-26)
+
+After receive/transmit/read socket-adoption removal,the active patches
+contain sk_request_deadline_ns/sk_request_id only at their declarations and
+constructor zero stores. No setter or consumer remains. This state cannot
+provide application framing or request attribution,and retaining it adds a
+direct socket layout edit without implemented behavior. The fields and
+constructor writes are removed;task/send markers and skb coalescing remain.
+
+Future package selection omits the old sk_alloc constructor body and uses
+the new tcp_input source/header projection,so the obsolete receive overlay
+is not reintroduced for that unit. Historical inputs/results remain intact.
+The sock header and constructor C remain diagnostic inputs to the existing
+producer. Source equality will not establish full BTF/layout or holders.
+
+Setup: frozen kernel/config,existing producer,two TUs (sock.c/tcp_input.c),
+no image or guest. Command/dry0 in w2-socket-state-source-plan.json. Full
+W2 ownership,storage/population,task/skb/bio/work fields and normal/site
+admission remain unresolved;no socket interface,network or TCP fault
+repair is claimed.

@@ -8,8 +8,7 @@
     "skb.application_request_{deadline_ns,id} (request-deadline-block.patch)",
     "bio.bi_request_{deadline_ns,id} (request-deadline-block.patch)",
     "request.request_{deadline_ns,id} (request-deadline-block.patch)",
-    "wb_writeback_work.application_request_{deadline_ns,id} (request-deadline-block.patch)",
-    "sock.sk_request_{deadline_ns,id} (request-receive-wakeup.patch)"
+    "wb_writeback_work.application_request_{deadline_ns,id} (request-deadline-block.patch)"
   ],
   "boundaries": [
     "tcp_data_queue: unchanged C; preserve an incoming skb aggregate without adopting current socket state. tcp_try_coalesce: merge only aggregates already attached to the absorbed bytes",
@@ -50,5 +49,5 @@
   "limits": "Source/lowering records are not complete installed end-to-end deadline policy evidence. Historical W2 package publications, trusted bodies, TCP WARNs, incomplete arms and sibling-scope1701 remain recorded in the case2 result; no successful full policy execution is claimed.",
   "lowered_objects": "w2-carrier-objects.json (per-function compiled object and unit, from jobs 1618 and 1625)",
   "carrier_objects_note": "8 of the 10 carriers have a compiled object from this experiment; sk_init_common did not emit as its own entry (static, recorded) and the block-layer carriers were lowered by 1517/1529/1569 with 0 independently emitted entries",
-  "current_source_correction": "2026-11-26: remove unrelated waker/prev adoption, implicit skb-to-task adoption and redundant wait-entry lease snapshot/wake write. Future packages omit the five unchanged scheduler/receive/cache roots. Retained lowering/object tables describe historical versions and must not be reused as current carrier bodies. 2026-11-26 transmit correction removes current socket-to-queued-skb adoption during initial/retransmit;future package selection omits the old transmit body. Source-identical C under changed headers is not layout/holder compatibility. Receive correction removes current socket-to-incoming-skb adoption;future tcp_input packaging uses the corrected source. Unmarked incoming bytes remain undeclared."
+  "current_source_correction": "2026-11-26: remove unrelated waker/prev adoption, implicit skb-to-task adoption and redundant wait-entry lease snapshot/wake write. Future packages omit the five unchanged scheduler/receive/cache roots. Retained lowering/object tables describe historical versions and must not be reused as current carrier bodies. 2026-11-26 transmit correction removes current socket-to-queued-skb adoption during initial/retransmit;future package selection omits the old transmit body. Source-identical C under changed headers is not layout/holder compatibility. Receive correction removes current socket-to-incoming-skb adoption;future tcp_input packaging uses the corrected source. Unmarked incoming bytes remain undeclared. Socket state cleanup:remove unused sk_request deadline/id fields and constructor writes after all socket adoption reads were removed. No socket declaration interface exists;packet framing and per-byte ownership remain open. Future packages omit old sk_alloc constructor body and use new tcp_input header projection."
 }

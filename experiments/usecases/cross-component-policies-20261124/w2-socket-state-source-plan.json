@@ -1,0 +1,115 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T21:37:52.480880+00:00",
+  "source_observation": "Active source patches referenced sk_request_deadline_ns/sk_request_id only in their declarations and sk_init_common zero stores;receive/transmit/read adoption was already removed and no setter exists.",
+  "change": "Remove unused socket fields and their constructor writes;keep incoming-skb coalescing and explicit task/send markers. Use corrected tcp_input projection for future packaging;omit obsolete sk_alloc body. Source sock.h/sock.c should match frozen source.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2receive",
+    "--unit",
+    "net/core/sock.c",
+    "--unit",
+    "net/ipv4/tcp_input.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-socket-state-source-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2receive",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch"
+      ],
+      "files": [
+        "include/net/sock.h",
+        "include/linux/skbuff.h",
+        "include/linux/blk_types.h",
+        "include/linux/blk-mq.h",
+        "include/linux/sched.h",
+        "block/bio.c",
+        "block/blk-mq.c",
+        "block/blk-merge.c",
+        "block/blk-flush.c",
+        "block/blk-mq-sched.c",
+        "block/blk-core.c",
+        "kernel/fork.c",
+        "net/core/skbuff.c",
+        "fs/fs-writeback.c",
+        "net/ipv4/tcp_input.c",
+        "net/ipv4/tcp.c",
+        "net/ipv4/tcp_output.c",
+        "net/core/sock.c",
+        "kernel/sched/core.c",
+        "kernel/sched/fair.c"
+      ],
+      "units": {
+        "net/core/sock.c": [
+          "sk_alloc"
+        ],
+        "net/ipv4/tcp_input.c": [
+          "tcp_try_coalesce",
+          "tcp_data_queue"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "block/bio.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-merge.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-flush.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq-sched.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-core.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "kernel/fork.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "net/core/skbuff.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "fs/fs-writeback.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        }
+      },
+      "project_only": false
+    }
+  },
+  "status": "source ready;compile after commit",
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "No socket request interface/framing/per-byte ownership implemented;removal of unused direct socket fields does not close task/skb/bio/work layout,population,shared holders,normal/site or full W2. No network result or historical TCP WARN repair. Original source equality is not a BTF/ABI or lifetime proof."
+}
