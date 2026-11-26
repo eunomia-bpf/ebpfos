@@ -86,6 +86,7 @@ def one(tree, stage, *, out=None):
     for app in ('nginx', 'database', 'redis'):
         v = read(raw, app+'.worker-rc')
         services[app] = (v or '').strip()
+        row[app+'_worker_returncode'] = services[app]
     if any(services.values()):
         row['services_ok'] = all(v == '0' for v in services.values())
     for phase in ('before-publication', 'published', 'before-withdraw', 'after-withdraw'):
@@ -120,6 +121,13 @@ def completion_jobs(plan_path, plan):
     return json.loads(path.read_text())['records']
 
 
+def arm_completed(out):
+    # execute() writes contention.json after guest export/extraction.
+    # An incomplete guest still retains its final serial/memory files.
+    return (out/'contention.json').is_file() or ((out/'run-memory.json.gz').is_file()
+        and 'RT_COMPONENT_COMPLETE' not in (read(out, 'run-serial.log') or ''))
+
+
 def next_completion(tree, plan_path, since_table, destination):
     """One filesystem event wakes collection; no interval or sleep polling."""
     plan = json.loads(plan_path.read_text())
@@ -133,10 +141,7 @@ def next_completion(tree, plan_path, since_table, destination):
 
     def completed():
         for commit, out in pending:
-            # execute() writes contention.json after guest export/extraction.
-            # An incomplete guest still retains its final serial/memory files.
-            if (out/'contention.json').is_file() or ((out/'run-memory.json.gz').is_file()
-                    and 'RT_COMPONENT_COMPLETE' not in (read(out, 'run-serial.log') or '')):
+            if arm_completed(out):
                 return dict(commit=commit, directory=str(out), event='guest completion records')
         for row in jobs:
             if Path(row['receipt']).is_file():
@@ -203,6 +208,8 @@ def real_fixes(tree, plan_path, destination):
                    table_only_entries=record['table_only_entries'], source_kernel=record['source_kernel'],
                    bound_text_entries=0, restored_text_entries=0, linked_operations=0,
                    loaded_verified=0, loaded_trusted=0, run_status='not_run',
+                   completion_observed=bool(record.get('package')) and arm_completed(out),
+                   publication_controller_returncode=(read(raw, 'publication.rc') or '').strip(),
                    code_execution='unobserved; no entry witness in this cohort', raw=str(out))
         text = read(raw, 'publication.json')
         publication = json.loads(text) if text else None
@@ -254,7 +261,10 @@ def real_fixes(tree, plan_path, destination):
                            production_source_kernel=produced.get('source_kernel'),
                            cause=(produced['status']+'\n'+'\n'.join(details))[:3000])
         elif read(out, 'run-serial.log'):
-            row.update(run_status='guest_without_publication_receipt', cause='Missing run/publication.json')
+            row.update(run_status='guest_without_publication_receipt',
+                       cause='Missing run/publication.json; publication.rc='+
+                           (row['publication_controller_returncode'] or 'unobserved'),
+                       publication_stderr_tail=(read(raw, 'publication.stderr') or '')[-4000:])
         else:
             row.update(run_status='transaction_unobserved', applied='unobserved', rollback='', linked='', restored='',
                        cause='First online transaction not yet observed')
@@ -300,11 +310,11 @@ def real_fixes(tree, plan_path, destination):
                 verified_errors=';'.join(str(load.get('verified_error')) for load in observed),
                 normal_load_results=';'.join('rejected' if load.get('verified_error') else
                     'accepted' if load.get('program_id') and load.get('load_error') == 0
-                        and load.get('execution_tier') == 'verified' else 'unobserved' for load in observed),
+                        and load.get('execution_tier') == 'verified' else 'unobserved' for load in observed) or 'unobserved',
                 trusted_retry_results=';'.join('loaded' if load.get('verified_error')
                     and load.get('program_id') and load.get('load_error') == 0 and load.get('execution_tier') == 'trusted'
                     else 'failed' if load.get('verified_error') and load.get('load_error') else 'unobserved'
-                    for load in observed),
+                    for load in observed) or 'unobserved',
                 tiers=';'.join(str(load.get('tier')) for load in observed),
                 execution_tiers=';'.join(str(load.get('execution_tier', 'unobserved')) for load in observed),
                 program_ids=';'.join(str(load.get('program_id')) for load in observed),
@@ -318,6 +328,13 @@ def real_fixes(tree, plan_path, destination):
     summary = dict(research_questions=['RQ2'], requested_commits=len(commits), requested_function_pairs=len(functions),
         retained_packages=sum(bool(row.get('package')) for row in plan['records']),
         receipts_observed=sum(row['run_status'] == 'receipt_observed' for row in commits),
+        completed_guest_arms=sum(row['completion_observed'] for row in commits),
+        completed_without_publication_receipt=sum(row['completion_observed'] and
+            row['run_status'] == 'guest_without_publication_receipt' for row in commits),
+        completed_service_failures=sum(row['completion_observed'] and row['services_ok'] is False for row in commits),
+        completed_integrity_failures=sum(row['completion_observed'] and any(
+            row.get(key) not in (None, '', '0') for key in ('before-publication', 'published',
+                'before-withdraw', 'after-withdraw', 'database_integrity_returncode')) for row in commits),
         commits_with_runnable_publication=sum(bool(row['bound_text_entries'] or row['linked_operations']) for row in commits),
         complete_publication_transactions=sum(row['applied'] == 'yes' for row in commits),
         partial_publication_transactions=sum(row['applied'] == 'partial' for row in commits),
