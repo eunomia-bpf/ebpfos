@@ -17,12 +17,14 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
 
-# The two lowering runs that carry W2: the block/task/sock layers and the
+# Retained lowering runs that carry W2: the block/task/sock layers and the
 # page-cache layer. Each entry names the unit and the run that produced it.
+# The old scheduler bodies copied leases between unrelated tasks. They are
+# omitted: the canonical scheduler preserves each task's existing lease.
 RUNS = {
     'raw/cross-policy-W2receive-1626k': [
         'net/ipv4/tcp.c', 'net/ipv4/tcp_input.c', 'net/ipv4/tcp_output.c',
-        'net/core/sock.c', 'kernel/sched/core.c', 'kernel/sched/fair.c',
+        'net/core/sock.c',
     ],
     'raw/cross-policy-W2cache-1626j': ['mm/filemap.c'],
     # The ordering half: the comparator and the request/bio lease carriers.

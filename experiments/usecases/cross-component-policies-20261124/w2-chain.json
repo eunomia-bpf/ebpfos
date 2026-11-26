@@ -16,7 +16,7 @@
     "tcp_data_queue, tcp_try_coalesce: receive bytes carry the socket lease",
     "tcp_recvmsg_locked: bytes read become the task lease",
     "__tcp_transmit_skb: transmitted segment keeps the socket lease",
-    "try_to_wake_up, pick_next_task_fair: lease survives sleep and handoff",
+    "try_to_wake_up, pick_next_task_fair: unchanged; the task keeps its own lease, with no cross-task adoption",
     "wake_page_function, folio_wait_bit_common: lease survives a folio wait",
     "submit_bio, blk_mq_bio_to_request, blk_rq_prep_clone, blk_steal_bios: bio and request carry it",
     "attempt_merge, bio_attempt_back_merge, bio_attempt_front_merge: merge keeps the earliest deadline",
@@ -39,11 +39,14 @@
   "not_done": [
     "installed storage for the added fields (layout classifier: epoch)",
     "a published W2 version and a real key-request tail-latency measurement",
-    "combination checking across the two versions on a shared object"
+    "combination checking across the two versions on a shared object",
+    "request-aware scheduler dispatch without adopting unrelated task identity",
+    "an explicit application boundary to clear or replace leases on persistent worker tasks"
   ],
   "rq": "RQ2",
   "evidence": "this file and the .patch files beside it",
   "limits": "Source and lowering only. The W2 policy has never executed; every number attributed to it elsewhere belongs to a different experiment.",
   "lowered_objects": "w2-carrier-objects.json (per-function compiled object and unit, from jobs 1618 and 1625)",
-  "carrier_objects_note": "8 of the 10 carriers have a compiled object from this experiment; sk_init_common did not emit as its own entry (static, recorded) and the block-layer carriers were lowered by 1517/1529/1569 with 0 independently emitted entries"
+  "carrier_objects_note": "8 of the 10 carriers have a compiled object from this experiment; sk_init_common did not emit as its own entry (static, recorded) and the block-layer carriers were lowered by 1517/1529/1569 with 0 independently emitted entries",
+  "current_source_correction": "2026-11-26: remove lease adoption from waker or previous scheduled task. Prior lowering/object tables describe retained historical bodies, not current scheduler policy."
 }

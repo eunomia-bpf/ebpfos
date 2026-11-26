@@ -1,0 +1,27 @@
+{
+  "question": "Remove request-lease adoption from unrelated scheduler neighbors; confirm unchanged scheduler roots lower with current carrier headers.",
+  "named_source_defect": "Waker or previous scheduled task does not identify request ownership; old wakeup copy also preceded target-task synchronization.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2receive",
+    "--unit",
+    "kernel/sched/core.c",
+    "--unit",
+    "kernel/sched/fair.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-scheduler-ownership-20261126"
+  ],
+  "dry_run": "complete0",
+  "memory_reference_gib": 12,
+  "available_gib_before_submit": 24,
+  "scope": "Source-only two existing producer roots in parallel; no guest, package replay, image build or publication.",
+  "status": "committed before submission",
+  "limits": "Not a deadline scheduler, request ownership proof, storage installation or correction of historical guest results."
+}

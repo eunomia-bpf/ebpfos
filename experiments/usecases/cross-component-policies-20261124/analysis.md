@@ -1526,3 +1526,27 @@ takes a source-level result for a measurement.
 `w3-two-node-requirements.json` holds the full list and the configuration
 lines it reads from; the consequence is that **any W3 number under this freeze
 would be the source's intention, not an observation**, so none is claimed.
+
+## W2 source correction: scheduler adjacency is not request ownership (2026-11-26)
+
+The receive-layer source copied `current`'s lease to a different task in
+`try_to_wake_up` and copied `prev`'s lease into the selected task in
+`pick_next_task_fair`. Neither boundary identifies a shared request: a timer,
+lock releaser or unrelated task can wake a sleeper, and consecutive tasks can
+belong to different tenants. The wakeup copy also preceded the target task's
+existing synchronization and did not require a successful wake. A zero lease
+on the recipient does not establish ownership. These are source defects, not
+claims about the cause of an earlier guest failure.
+
+Both source hunks are removed. A task's own lease already remains stored while
+it sleeps or is descheduled. Future packages omit the two retained scheduler
+objects so they do not reintroduce these copies; old packages, logs, compiled
+objects and measurements remain unchanged. Explicit carrier transfers in bios,
+skbs and writeback work remain separate incomplete source work. No scheduling
+priority implementation, per-byte TCP attribution, worker lease lifetime or
+installed side storage follows from this correction.
+
+The focused source confirmation lowers the now-unchanged scheduler roots using
+the existing producer and the same receive-layer header projection. It does
+not load or publish W2, start a guest, change the image or alter any benchmark.
+The existing W3 NUMA/migration configuration limitations still apply.
