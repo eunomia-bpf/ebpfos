@@ -705,3 +705,35 @@ address-space cap and6GiB observational reference. Initial submission
 records are in live-first-two-submission.json. Their actual publication,
 restoration,services and holder observations are not yet read. Image
 CC/LD/AR0/0/0,C frontends0;no fresh discovery or component build.
+
+## First two retained fixed-after transactions (RQ2)
+
+Both guests finish and export their raw records. The table describes these
+two completed first transactions;the remaining59 packaged fixes are unrun,
+and18 fix commits have no retained post-fix package (79 commits/103 requested
+functions stay in the population).
+
+|Job/function|Normal load|Actual publication/withdrawal|Services and build|
+|---|---|---|---|
+|1816/check_mem_reg|-2;varargs bpf_log note and unresolved .str.259.9074;trusted retry also-2|0 loaded,0 bound;publication_attempted=false|All3 workers0,pg_amcheck0,libbpf build/ELF0;before/after integrity0,live phases absent|
+|1817/futex_private_hash_put|-22 invalid func unknown#456;trusted retry loads1|1 trusted text entry published/restored;operations0|All3 workers0,pg_amcheck0,libbpf build/ELF0;all4 integrity phases0|
+
+1817 loader publish interval334699159ns (334.699159ms),detach44521ns
+(0.044521ms). These are its control calls,not an all-CPU pause measurement.
+Program17 remains present after loader exit;holder5050's actual post-withdrawal
+fdinfo contains prog_id17. Its reported JIT4096B and memlock4096B are separate
+fields;holder acquisition RSS13766656B is separate again,not a total kernel
+retention increment. No physical code retirement is claimed. No entry witness
+was collected,so zero run_cnt does not imply nonexecution. The normal refusal
+and trusted publication are separate results.
+
+The first load failure is an actual retained-symbol/constant dependency
+failure,not a discovered Linux defect. No reload,compiler change or image
+rebuild is used to erase it. Complete guest output archives,serial logs,
+configuration,queue receipts and resource records are retained in live-1816
+and live-1817. Services are live at withdrawal but their measured client
+windows have finished by the before-withdraw snapshot;this cohort establishes
+that observed lifecycle,not withdrawal during every measured client window.
+Historical source correspondence/full caller and composition obligations stay
+open. The same report helper now supports the full retained population with
+unrun/missing rows and explicit bound-versus-loaded counts. CC/LD/AR0/0/0.

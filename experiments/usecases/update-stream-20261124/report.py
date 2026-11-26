@@ -32,8 +32,8 @@ def read(path, name):
     return p.read_text()
 
 
-def one(tree, stage):
-    out = tree/'raw/usecase-applications'/f'20261125-will-update-{stage}'
+def one(tree, stage, *, out=None):
+    out = out or tree/'raw/usecase-applications'/f'20261125-will-update-{stage}'
     row = dict(stage=stage, applied='', cause='', rollback='',
                services_ok='', linked='', restored='')
     if not (out/'switch-workload.json').is_file():
@@ -109,11 +109,132 @@ def control(log, operation):
     return ''
 
 
+def real_fixes(tree, plan_path, destination):
+    """Report retained transactions, keeping loaded bodies and bindings separate."""
+    from experiments.perf.attribution.applications import parse
+    from tools.common import write_csv
+    plan = json.loads(plan_path.read_text())
+    commits, functions, metrics = [], [], []
+    for record in plan['records']:
+        commit = record['commit']
+        out = tree/'raw/usecase-applications'/('20261126-will-real-fix-'+commit)
+        raw = out/'run'
+        row = one(tree, commit, out=out)
+        row.pop('stage')
+        row.update(commit=commit, requested_functions=';'.join(p['function'] for p in record['pairs']),
+                   package_entries=record['entries'], text_entry_requests=record['text_entry_requests'],
+                   table_only_entries=record['table_only_entries'], source_kernel=record['source_kernel'],
+                   bound_text_entries=0, restored_text_entries=0, linked_operations=0,
+                   loaded_verified=0, loaded_trusted=0, run_status='not_run',
+                   code_execution='unobserved; no entry witness in this cohort', raw=str(out))
+        text = read(raw, 'publication.json')
+        publication = json.loads(text) if text else None
+        loads = []
+        if publication is not None:
+            by_program = {}
+            for function in publication.get('functions', []):
+                for copy in function.get('copies', []):
+                    if load := copy.get('load'):
+                        key = (load.get('object'), load.get('program'), load.get('target'), load.get('program_id'))
+                        by_program.setdefault(key, load)
+            loads = list(by_program.values())
+            bound = [load for load in loads if load.get('target_binding') is not None
+                     and load['target_binding'].get('error') == 0
+                     and (load.get('publication') or {}).get('published')]
+            row.update(bound_text_entries=len(bound),
+                       restored_text_entries=sum(bool(load['publication'].get('restored')) for load in bound),
+                       linked_operations=publication.get('linked_operations', 0),
+                       loaded_verified=publication.get('loaded_programs', {}).get('verified', 0),
+                       loaded_trusted=publication.get('loaded_programs', {}).get('trusted', 0),
+                       publication_returncode=publication.get('returncode'), run_status='receipt_observed')
+            if row['bound_text_entries'] or row['linked_operations']:
+                row['applied'] = 'yes' if publication.get('returncode') == 0 else 'partial'
+            else:
+                row['applied'] = 'no runnable binding'
+                row['rollback'] = 'no runnable binding to restore'
+            failures = [f"{load.get('target')}: load_error={load.get('load_error')}; "
+                        f"{load.get('native_rejection') or load.get('rejection') or ''}"
+                        for load in loads if load.get('load_error')]
+            failures += [f"{load.get('target')}: target_binding={load['target_binding']}"
+                         for load in loads if (load.get('target_binding') or {}).get('error')]
+            if failures:
+                row['cause'] = '\n'.join(failures)[:3000]
+            elif not (row['bound_text_entries'] or row['linked_operations']):
+                row['cause'] = 'Loaded programs have no observed text or operations binding'
+        elif not record.get('package'):
+            row.update(run_status='no_retained_package', applied='no package',
+                       cause='No retained post-fix entry map for: '+', '.join(record['functions_without_entries']))
+        elif read(out, 'run-serial.log'):
+            row.update(run_status='guest_without_publication_receipt', cause='Missing run/publication.json')
+        else:
+            row['cause'] = 'First online transaction not yet observed'
+        log = read(raw, 'publication.stdout') or ''
+        for operation, name in [('publish', 'publish_pause_ns'), ('detach', 'detach_pause_ns')]:
+            row[name] = control(log, operation)
+        holder_text = read(raw, 'retained-real-fix.json')
+        holder = json.loads(holder_text) if holder_text else {}
+        fdinfo = read(raw, 'real-fix-holder-after-withdraw.fdinfo') or ''
+        row.update(holder_program_ids=';'.join(str(p['program_id']) for p in holder.get('programs', [])),
+                   holder_post_withdraw_fd_program_ids=';'.join(line.split(':', 1)[1].strip()
+                       for line in fdinfo.splitlines() if line.startswith('prog_id:')),
+                   retained_jited_bytes=holder.get('bytes_jited', ''),
+                   retained_memlock_bytes=holder.get('bytes_memlock', ''),
+                   holder_acquisition_rss_bytes=holder.get('holder_rss_bytes', ''),
+                   holder_release=holder.get('release', 'unobserved'))
+        if read(raw, 'nginx.txt') and read(raw, 'redis.csv') and read(raw, 'database.txt'):
+            try:
+                parsed = parse(raw, ('nginx', 'redis', 'database'), 'postgres')
+                metrics.extend(dict(commit=commit, metric=key, **value) for key, value in parsed.items())
+            except (OSError, ValueError, KeyError) as error:
+                row['metrics_error'] = str(error)
+        build_text = read(raw, 'build-metrics.json')
+        if build_text:
+            build = json.loads(build_text)
+            row.update(build_returncode=build.get('returncode'), build_elf_returncode=build.get('elf_returncode'),
+                       build_wall_ns=build.get('wall_ns'))
+        row['database_integrity_returncode'] = (read(raw, 'database-integrity.rc') or '').strip()
+        for pair in record['pairs']:
+            observed = [load for load in loads if load.get('target') == pair['function']]
+            functions.append(dict(pair=pair['pair'], commit=commit, function=pair['function'],
+                run_status=row['run_status'], retained_entry=pair['function'] not in record['functions_without_entries'],
+                observed_copies=len(observed),
+                load_errors=';'.join(str(load.get('load_error')) for load in observed),
+                verified_errors=';'.join(str(load.get('verified_error')) for load in observed),
+                tiers=';'.join(str(load.get('tier')) for load in observed),
+                program_ids=';'.join(str(load.get('program_id')) for load in observed),
+                bound_text_copies=sum(load in bound for load in observed) if publication else 0,
+                reason=row['cause'], code_execution=row['code_execution']))
+        commits.append(row)
+    destination.mkdir(parents=True, exist_ok=True)
+    for name, rows in [('commits', commits), ('functions', functions), ('metrics', metrics)]:
+        fields = list(dict.fromkeys(key for row in rows for key in row))
+        write_csv(destination/(name+'.csv'), rows, fields=fields or ['commit', 'metric', 'value'])
+    summary = dict(research_questions=['RQ2'], requested_commits=len(commits), requested_function_pairs=len(functions),
+        retained_packages=sum(bool(row.get('package')) for row in plan['records']),
+        receipts_observed=sum(row['run_status'] == 'receipt_observed' for row in commits),
+        commits_with_runnable_publication=sum(bool(row['bound_text_entries'] or row['linked_operations']) for row in commits),
+        commits_without_retained_package=sum(row['run_status'] == 'no_retained_package' for row in commits),
+        no_runnable_binding_receipts=sum(row['run_status'] == 'receipt_observed' and not
+            (row['bound_text_entries'] or row['linked_operations']) for row in commits),
+        C_frontends=0, image_compilation=dict(CC=0, LD=0, AR=0),
+        scope='Actual retained transactions only. Unrun and missing packages stay in denominator. Loaded table-only bodies '
+              'are separate from bindings. Current full caller coverage, historical-baseline correspondence and entry execution stay open.')
+    (destination/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--stage', action='append', default=[])
+    parser.add_argument('--real-fix-plan', type=Path)
+    parser.add_argument('--out', type=Path)
     args = parser.parse_args()
+    if args.real_fix_plan is not None:
+        if args.out is None:
+            parser.error('--real-fix-plan requires --out')
+        real_fixes(args.tree, args.real_fix_plan, args.out)
+        return
     stages = args.stage or STAGES
     rows = []
     for s in stages:
