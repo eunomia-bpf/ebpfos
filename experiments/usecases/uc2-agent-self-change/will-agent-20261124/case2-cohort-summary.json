@@ -1133,21 +1133,27 @@
       "trial": "1795714512942670529",
       "run": "20261126-idmap-count1-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 3,
-      "complete_pairs": 1,
-      "faster_pairs": 0,
-      "median_delta_seconds": 90.22295425600001,
-      "median_control_of_paired_seconds": 119.531260006,
+      "returned_rows": 4,
+      "complete_pairs": 2,
+      "faster_pairs": 1,
+      "median_delta_seconds": 26.860855821500003,
+      "median_control_of_paired_seconds": 134.743629492,
       "pairs": [
         {
           "pair": 0,
           "control_seconds": 119.531260006,
           "candidate_seconds": 209.754214262,
           "delta_seconds": 90.22295425600001
+        },
+        {
+          "pair": 1,
+          "control_seconds": 149.955998978,
+          "candidate_seconds": 113.454756365,
+          "delta_seconds": -36.501242613
         }
       ],
       "control_hostload": [
-        33.13,
+        32.11,
         33.13
       ],
       "candidate_hostload": [
@@ -1157,8 +1163,8 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T203334Z.csv",
-      "control_median_seconds": 119.531260006,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T213417Z.csv",
+      "control_median_seconds": 134.743629492,
       "control_median_source": "complete paired cycles only;not an interim keep verdict"
     },
     {
@@ -1181,7 +1187,7 @@
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-26T21:28:21.627934+00:00",
+  "timing_windows_snapshot_utc": "2026-11-26T21:34:17.688786+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
@@ -1288,9 +1294,9 @@
       }
     }
   ],
-  "returned_build_arm_rows": 210,
+  "returned_build_arm_rows": 211,
   "returned_service_arm_rows": 2,
-  "all_returned_arm_rows": 212,
+  "all_returned_arm_rows": 213,
   "service_evidence_recorded_utc": "2026-11-26T21:31:42.804011+00:00",
   "service_untimed_diagnostics": [
     {

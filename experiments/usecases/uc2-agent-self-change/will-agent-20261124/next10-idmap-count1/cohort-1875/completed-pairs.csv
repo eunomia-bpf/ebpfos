@@ -1,2 +1,3 @@
 cycle,control_seconds,candidate_seconds,candidate_minus_control_seconds,candidate_over_control,faster,control_nginx_p99_ms,candidate_nginx_p99_ms,control_redis_set_p99_ms,candidate_redis_set_p99_ms,control_redis_get_p99_ms,candidate_redis_get_p99_ms,control_postgres_p99_ms,candidate_postgres_p99_ms
 0,119.531260006,209.754214262,90.22295425600001,1.7548063515056327,False,763.78,763.51,108.095,193.023,138.879,90.047,3430.498,3512.19
+1,149.955998978,113.454756365,-36.501242613,0.7565869797689448,True,1330.0,1140.0,137.599,115.391,91.519,119.487,5898.556,2368.088

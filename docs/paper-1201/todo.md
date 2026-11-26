@@ -528,3 +528,5 @@ USECASE11-26 case2总表增量只读VERIFY已提交9cf3aae894：补列服务侧1
 USECASE11-26 counter1908完整诊断0已先提交ef9924648d：make22302真实入口、16标量/build/ELF/validation/字节/pg0，verified1/trusted0/发布恢复1/1错误0/nginx错误0；诊断142.093s及p99只作调试数据。24GiB available/AS12GiB下启动唯一五对1921/trial1795728390957559202，沿已准备原命令和all5规则，无确认/重跑/设置变化。构建N36/M30，跨laneN37/M31，kept0；1921无计时结果。
 
 USECASE11-26 1860增量第7臂：第四对候选14.832292803秒，control未回；仍3对2/3更快、中位−0.652358035秒。新臂16标量/build/ELF/validation/字节/pg0、verified1/trusted0/发布恢复1/1错误0、nginx43次超时照录；p99ms nginx1170/Redis123.967和105.151/PG3458.616，host32.11/vCPUwait10037300.890716ms照录。完整raw/窗口/210构建臂+1服务臂总记录已保留，不作跨pair收益；1921唯一counter计时已启动，无重跑。
+
+USECASE11-26 21:34记录1875第二对：149.955998978→113.454756365秒，差−36.501242613秒；累计4臂2对、1/2更快、中位+26.8608558215秒，未给五对结论。新control有60次nginx超时；16标量/build/ELF/validation/字节/pg0不抹掉错误。C/V p99ms nginx1330/1140、RedisSET137.599/115.391 GET91.519/119.487、PG5898.556/2368.088；host32.11/31.03照录，control无候选发布。完整raw/窗口/211构建+2服务臂记录已留，N37/M31/kept0不变，不重跑/排除。
