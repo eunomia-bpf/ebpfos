@@ -78,5 +78,11 @@
     "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-sites-20261126",
     "--image",
     "native"
-  ]
+  ],
+  "site_job": {
+    "job": "1748",
+    "trial": "1795672258066783379",
+    "request": "/workspaces/store/queue/job-1748/trials/1795672258066783379/request.json",
+    "status": "submitted"
+  }
 }
