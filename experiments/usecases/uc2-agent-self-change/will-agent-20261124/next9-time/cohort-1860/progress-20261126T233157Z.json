@@ -1,0 +1,505 @@
+{
+  "job": 1860,
+  "status": "running;partial returned arms,no full five-pair verdict",
+  "snapshot_utc": "2026-11-26T23:31:57.473900+00:00",
+  "completed_arms": 9,
+  "pairs_complete": 4,
+  "arms": [
+    {
+      "arm": "pair-00-image",
+      "returncode": 0,
+      "build_seconds": 8.159192724,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 444.67,
+        "redis.set.p99": 53.983,
+        "redis.get.p99": 42.591,
+        "postgres.p99": 996.45
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 13.98,
+      "host_vcpu_runqueue_wait_ms": 2993551.176532,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-image"
+    },
+    {
+      "arm": "pair-00-upstream",
+      "returncode": 0,
+      "build_seconds": 7.506834689,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 482.27,
+        "redis.set.p99": 68.415,
+        "redis.get.p99": 69.055,
+        "postgres.p99": 931.286
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 22.23,
+      "host_vcpu_runqueue_wait_ms": 5260362.433192,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-upstream"
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncode": 0,
+      "build_seconds": 45.430317962,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 157.27,
+        "redis.set.p99": 58.847,
+        "redis.get.p99": 44.735,
+        "postgres.p99": 15339.329
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 70,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 23.49,
+      "host_vcpu_runqueue_wait_ms": 3679094.697101,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-01-upstream"
+    },
+    {
+      "arm": "pair-01-image",
+      "returncode": 0,
+      "build_seconds": 17.495169493,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 432.05,
+        "redis.set.p99": 104.063,
+        "redis.get.p99": 142.719,
+        "postgres.p99": 5144.393
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 32,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 33.13,
+      "host_vcpu_runqueue_wait_ms": 10066999.119965,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-01-image"
+    },
+    {
+      "arm": "pair-02-image",
+      "returncode": 0,
+      "build_seconds": 23.356037974,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1320.0,
+        "redis.set.p99": 138.751,
+        "redis.get.p99": 93.631,
+        "postgres.p99": 7808.864
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 58,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 32.74,
+      "host_vcpu_runqueue_wait_ms": 9937198.192618,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-02-image"
+    },
+    {
+      "arm": "pair-02-upstream",
+      "returncode": 0,
+      "build_seconds": 12.742847161,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1220.0,
+        "redis.set.p99": 103.231,
+        "redis.get.p99": 119.615,
+        "postgres.p99": 3561.75
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 31.03,
+      "host_vcpu_runqueue_wait_ms": 9662500.725044,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-02-upstream"
+    },
+    {
+      "arm": "pair-03-upstream",
+      "returncode": 0,
+      "build_seconds": 14.832292803,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1170.0,
+        "redis.set.p99": 123.967,
+        "redis.get.p99": 105.151,
+        "postgres.p99": 3458.616
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 43,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 32.11,
+      "host_vcpu_runqueue_wait_ms": 10037300.890716,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-03-upstream"
+    },
+    {
+      "arm": "pair-03-image",
+      "returncode": 0,
+      "build_seconds": 21.810012479,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 857.33,
+        "redis.set.p99": 121.023,
+        "redis.get.p99": 120.511,
+        "postgres.p99": 11060.448
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 42,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 30.08,
+      "host_vcpu_runqueue_wait_ms": 11001950.629817,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-03-image"
+    },
+    {
+      "arm": "pair-04-image",
+      "returncode": 0,
+      "build_seconds": 21.715357869,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1490.0,
+        "redis.set.p99": 123.199,
+        "redis.get.p99": 122.367,
+        "postgres.p99": 5869.717
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 33,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 29.68,
+      "host_vcpu_runqueue_wait_ms": 11056334.012285,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-04-image"
+    }
+  ],
+  "pairs": [
+    {
+      "cycle": 0,
+      "control_seconds": 8.159192724,
+      "candidate_seconds": 7.506834689,
+      "candidate_minus_control_seconds": -0.6523580350000007,
+      "candidate_over_control": 0.9200462524826616,
+      "faster": true,
+      "control_nginx_p99_ms": 444.67,
+      "control_redis_set_p99_ms": 53.983,
+      "control_redis_get_p99_ms": 42.591,
+      "control_postgres_p99_ms": 996.45,
+      "candidate_nginx_p99_ms": 482.27,
+      "candidate_redis_set_p99_ms": 68.415,
+      "candidate_redis_get_p99_ms": 69.055,
+      "candidate_postgres_p99_ms": 931.286
+    },
+    {
+      "cycle": 1,
+      "control_seconds": 17.495169493,
+      "candidate_seconds": 45.430317962,
+      "candidate_minus_control_seconds": 27.935148468999998,
+      "candidate_over_control": 2.5967349433326237,
+      "faster": false,
+      "control_nginx_p99_ms": 432.05,
+      "control_redis_set_p99_ms": 104.063,
+      "control_redis_get_p99_ms": 142.719,
+      "control_postgres_p99_ms": 5144.393,
+      "candidate_nginx_p99_ms": 157.27,
+      "candidate_redis_set_p99_ms": 58.847,
+      "candidate_redis_get_p99_ms": 44.735,
+      "candidate_postgres_p99_ms": 15339.329
+    },
+    {
+      "cycle": 2,
+      "control_seconds": 23.356037974,
+      "candidate_seconds": 12.742847161,
+      "candidate_minus_control_seconds": -10.613190813,
+      "candidate_over_control": 0.5455911304470976,
+      "faster": true,
+      "control_nginx_p99_ms": 1320.0,
+      "control_redis_set_p99_ms": 138.751,
+      "control_redis_get_p99_ms": 93.631,
+      "control_postgres_p99_ms": 7808.864,
+      "candidate_nginx_p99_ms": 1220.0,
+      "candidate_redis_set_p99_ms": 103.231,
+      "candidate_redis_get_p99_ms": 119.615,
+      "candidate_postgres_p99_ms": 3561.75
+    },
+    {
+      "cycle": 3,
+      "control_seconds": 21.810012479,
+      "candidate_seconds": 14.832292803,
+      "candidate_minus_control_seconds": -6.977719676000001,
+      "candidate_over_control": 0.6800680566910005,
+      "faster": true,
+      "control_nginx_p99_ms": 857.33,
+      "control_redis_set_p99_ms": 121.023,
+      "control_redis_get_p99_ms": 120.511,
+      "control_postgres_p99_ms": 11060.448,
+      "candidate_nginx_p99_ms": 1170.0,
+      "candidate_redis_set_p99_ms": 123.967,
+      "candidate_redis_get_p99_ms": 105.151,
+      "candidate_postgres_p99_ms": 3458.616
+    }
+  ],
+  "keep_verdict": "pending full five pairs",
+  "first_kept_gain_seconds": null,
+  "limits": "Every returned arm and service error retained. Instrumented witnesses are separate. After-withdraw named bytes precede actual outer restore;no load-based exclusion or repeat."
+}

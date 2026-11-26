@@ -1088,7 +1088,7 @@
       "trial": "1795710174982655377",
       "run": "20261126-time-queried-xor-linux-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 8,
+      "returned_rows": 9,
       "complete_pairs": 4,
       "faster_pairs": 3,
       "median_delta_seconds": -3.815038855500001,
@@ -1130,7 +1130,7 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next9-time/cohort-1860/windows-20261126T223248Z.csv",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next9-time/cohort-1860/windows-20261126T233157Z.csv",
       "control_median_seconds": 19.652590986,
       "control_median_source": "complete paired cycles only;not an interim keep verdict"
     },
@@ -1198,7 +1198,7 @@
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-26T22:32:48.442844+00:00",
+  "timing_windows_snapshot_utc": "2026-11-26T23:31:57.473900+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
@@ -1383,9 +1383,9 @@
       "last_evidence_commit": "0248dd75b3"
     }
   ],
-  "returned_build_arm_rows": 214,
+  "returned_build_arm_rows": 215,
   "returned_service_arm_rows": 3,
-  "all_returned_arm_rows": 217,
+  "all_returned_arm_rows": 218,
   "service_evidence_recorded_utc": "2026-11-26T23:19:11.579183+00:00",
   "service_untimed_diagnostics": [
     {
