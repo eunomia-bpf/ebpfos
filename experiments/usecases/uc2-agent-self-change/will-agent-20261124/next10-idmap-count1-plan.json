@@ -235,8 +235,25 @@
   ],
   "conditional_timing_preconditions": "Future execution only after1867 actual new-version build entry and full diagnostic0, plus actual timed control/candidate shells reviewed matched-scope/single-publisher/no observer. Ordinary1864 verified/siteOPEN32 retained,not full proof. Exactlyone5pairlibbpfcohort,unchanged keep rule;no guest timing yet.",
   "timing_preparation": {
-    "status": "host-only commands/dryrun ready;not submitted;not execution evidence",
+    "status": "two host-only preparations submitted;not yet reviewed,not timing execution",
     "dry_run": "next10-idmap-count1/timing-preparation/five-pair-dry-run.json",
-    "commands": "next10-idmap-count1/timing-preparation/commands.json"
+    "commands": "next10-idmap-count1/timing-preparation/commands.json",
+    "jobs": [
+      {
+        "job": 1871,
+        "trial": "1795712166091196529",
+        "variant": "image",
+        "request": "/workspaces/store/queue/job-1871/trials/1795712166091196529/request.json",
+        "status": "submitted;no complete proof yet"
+      },
+      {
+        "job": 1872,
+        "trial": "1795712166645722906",
+        "variant": "upstream",
+        "request": "/workspaces/store/queue/job-1872/trials/1795712166645722906/request.json",
+        "status": "submitted;no complete proof yet"
+      }
+    ],
+    "queue_note": "Started the same queued1871/72 explicitly by IDs after host-only switch-prepare source review,prior preparation peak27.7MiB and21GiB available. No guest/group/other job or repeat."
   }
 }
