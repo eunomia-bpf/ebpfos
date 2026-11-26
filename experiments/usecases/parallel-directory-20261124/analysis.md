@@ -666,3 +666,23 @@ definition lists. No C frontend,Source transformation or publication reruns
 were performed for this inspection. The actual compiler discovery1800
 reads all26 original TU roots next;its catalog is not replaced by ext4's
 older saved entries.
+
+## Actual W1 holder discovery1800 (RQ2)
+
+The existing reader finishes in301.23s with queue rc0. The selected frozen
+image graph has872 components(694 function,178 operations),3538 unique
+members and1452 unique entries;the872 groups repeat98913 member instances.
+This is the actual26-TU/1293-original-root selection,not the earlier loop or
+ext4 holder catalog. root-catalog.json.gz retains full discovery metadata,
+including inline gaps and native-range limits. Sampled RSS9228091392B/PSS
+9118921728B;the12GiB observation reference is not an aggregate cgroup cap.
+
+The reused Source/provider index has577 missing files among selected members;
+absent-inputs.csv separates proposed roots from unchanged provider files.
+Exact original unit directories are sent to the coordinator's existing
+units-request.txt service and retained in this result directory. This input
+inventory is a report,not a pre-compiler refusal or replacement with old
+proposed bodies. The committed composition plan invokes the same producer
+with the actual catalog and --reuse-source-units. The actual dry-run returns0;
+4 parallel workers retain each sibling diagnostic. No C frontend,normal
+verifier load,guest or image build is included. Image CC/LD/AR0/0/0.

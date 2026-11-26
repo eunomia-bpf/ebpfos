@@ -1,3 +1,5 @@
+VERIFY W1真实catalog（RQ2）：1800完成0，872组件=694function/178operations，1452入口、3538不同成员、98913成员实例；原始catalog/reader/receipt在parallel-directory-20261124/closure-port-20261126/discovery-1800。577成员输入文件缺失逐名分proposed/unchanged，精确532原unit目录并入coordinator/units-request.txt供既有恢复服务。组合计划真实dry0，同一update_stream --component-catalog --reuse-source-units，4worker，不额外C前端/不新造entry。只取实际compiler诊断，layout/state/migration仍open，无guest/镜像构建。
+
 VERIFY W1闭包发现（RQ2）：1800/trial1795691306718338870已提交既有prepare --discover-only读取26TU/1293原root，真实dry0、进程AS12GiB，非Source/镜像构建。旧ext4 entries不足以给VFS/dcache持有者图，扩展同一update_stream produce-stage接明确compiler catalog；既有entries模式保留、复用同一组合/emission/binding及1799 Source，不虚构entry。先前full1799结果83d5be7a23已推，layout/state/migration仍open。
 
 VERIFY W1全Source确认（RQ2）：1799/trial1795689941392829640完成0，26前端全0；1293原根=1248compiled/0error/45missing，旧1021/254/18，新增227 Source。全日志/逐TU含缺失分母/45逐名清单/收据在parallel-directory-20261124/closure-port-20261126/full-1799；RSS峰10911125504B/PSS5620884480B，16GiB为观测非cgroup。接下来只复用已有Source到现有组件组合读实际闭包，不再全前端重复；共享layout/state/migration仍open，无普通verdict/guest。镜像CC/LD/AR0/0/0。

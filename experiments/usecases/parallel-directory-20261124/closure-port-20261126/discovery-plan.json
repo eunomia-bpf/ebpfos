@@ -82,5 +82,80 @@
     "job": "1800",
     "receipt": "/workspaces/store/queue/job-1800/trials/1795691306718338870/receipt.json"
   },
-  "following_composition": "Existing update_stream produce-stage with --component-catalog discovery/catalog.json --reuse-source-units; no recompiled Source or invented entry records"
+  "following_composition": "Existing update_stream produce-stage with --component-catalog discovery/catalog.json --reuse-source-units; no recompiled Source or invented entry records",
+  "result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1800,
+    "trial": "1795691306718338870",
+    "returncode": 0,
+    "source_roots": 1293,
+    "components": 872,
+    "component_kinds": {
+      "function": 694,
+      "operations": 178
+    },
+    "unique_members": 3538,
+    "summed_member_occurrences": 98913,
+    "unique_entries": 1452,
+    "original_roots_without_retained_holder": [
+      "aa_create_aafs",
+      "alloc_anon_inode",
+      "d_mark_dontcache",
+      "early_proc_mem_force_override",
+      "filp_open",
+      "find_inode_by_ino_rcu",
+      "fsnotify_add_mark",
+      "iget5_locked",
+      "iget_locked",
+      "igrab",
+      "inode_needs_sync",
+      "insert_inode_locked",
+      "kernel_file_open",
+      "kernel_tmpfile_open",
+      "kernfs_find_and_get_ns",
+      "kfree_link",
+      "kill_block_super",
+      "sb_init_dio_done_wq",
+      "set_dhash_entries",
+      "set_ihash_entries",
+      "start_creating_path",
+      "start_renaming_dentry",
+      "tracefs_create_file",
+      "unlock_two_nondirectories",
+      "unregister_sysctl_table",
+      "vfs_get_link",
+      "vfs_readlink"
+    ],
+    "absent_unit_files": 577,
+    "absent_input_kinds": {
+      "unchanged provider file absent": 532,
+      "proposed root absent from Source": 45
+    },
+    "requested_original_unit_directories": 532,
+    "stored_input_bytes": 1065218664,
+    "summed_group_stored_input_bytes": 13352705376,
+    "memory": {
+      "budget_bytes": 12884901888,
+      "declared_budget_bytes": 12884901888,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 9228091392,
+      "sampled_tree_pss_peak_bytes": 9118921728,
+      "pss_fallback_processes": 0,
+      "aggregate_budget_exceeded": false,
+      "event": "end"
+    },
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "component_frontends": 0,
+    "guest": false,
+    "limitations": "Frozen-image root/holder discovery only; changed type/layout/migration compatibility is not established. Missing files are reported, not refused before the compiler."
+  }
 }
