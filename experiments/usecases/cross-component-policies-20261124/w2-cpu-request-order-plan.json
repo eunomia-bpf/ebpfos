@@ -34,11 +34,20 @@
     "wakeup_preempt_fair",
     "fair_server_pick_task"
   ],
-  "status": "source proposal pending existing producer lowering",
+  "status": "focused existing-producer confirmation submitted",
   "limits": [
     "Not a full global EDF scheduler or end-to-end deadline guarantee; preserves group and slice/buddy constraints.",
     "Request id is not used to transfer ownership; application must explicitly set/clear its task lease.",
     "No task field installation/population, complete inlined-holder closure, ordinary verifier load or runtime test supplied.",
     "No guest/package/image/Native build, no workload/setting change."
-  ]
+  ],
+  "source_commit": "a4d831f396",
+  "dry_run": "complete0; one fair.c TU, five requested selection/holder roots",
+  "available_gib_before_submit": 25,
+  "memory_reference_gib": 12,
+  "job": {
+    "job": 1826,
+    "trial": "1795702222124287050",
+    "request": "/workspaces/store/queue/job-1826/trials/1795702222124287050/request.json"
+  }
 }
