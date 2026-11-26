@@ -1,0 +1,2807 @@
+{
+  "job": 1792,
+  "trial": "1795684620308972668",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2",
+  "target": "page_cache_async_ra",
+  "producer": 1734,
+  "site_report": 1735,
+  "checker_verdict": {
+    "normal": "candidate verified (tier auto, text_target); original rejected memory_bounds (R2 ptr_inode invalid negative access off=-656), the same original-side rejection mballoc r3 shows",
+    "site": "open: candidate verified, original rejected; item 19 job 1735, one guest"
+  },
+  "execution_witness": {
+    "job": 1787,
+    "entries": 1,
+    "make_entries": 1,
+    "limits": "one observed build, not each timed arm"
+  },
+  "status": "complete:10 successful arms",
+  "pairs": [
+    {
+      "pair": 0,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 90.083009267,
+      "candidate_seconds": 92.149888253,
+      "delta_seconds": 2.066878986000006
+    },
+    {
+      "pair": 1,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 65.801232691,
+      "candidate_seconds": 84.277723366,
+      "delta_seconds": 18.476490675000008
+    },
+    {
+      "pair": 2,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 64.712306519,
+      "candidate_seconds": 63.426730343,
+      "delta_seconds": -1.2855761759999922
+    },
+    {
+      "pair": 3,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 81.438771216,
+      "candidate_seconds": 98.383663395,
+      "delta_seconds": 16.944892178999993
+    },
+    {
+      "pair": 4,
+      "control_rc": 0,
+      "candidate_rc": 0,
+      "control_seconds": 43.395073306,
+      "candidate_seconds": 36.656505751,
+      "delta_seconds": -6.738567555000003
+    }
+  ],
+  "successful_arm_evidence": [
+    {
+      "arm": "pair-00-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 2700.2,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 1200.0,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1046.89,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 86.015,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1077.94,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 67.839,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 53.463142,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 299.272,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1996.653,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-00-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "page_cache_async_ra",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "page_cache_async_ra",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "page_cache_async_ra",
+                  "program_id": 5,
+                  "target_btf_id": 93887,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 93887
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 103019 usec\nstack depth 24+0\nprocessed 1113 insns (limit 32000000) max_states_per_insn 5 total_states 84 peak_states 82 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "page_cache_async_ra": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/mm/readahead.c",
+                        "line": 644,
+                        "linkage_name": "",
+                        "name": "page_cache_async_ra",
+                        "unit": "/ebpfos/source/mm/readahead.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                          "line": 17,
+                          "linkage_name": "",
+                          "name": "arch_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 72,
+                          "linkage_name": "",
+                          "name": "arch_clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 199,
+                          "linkage_name": "",
+                          "name": "constant_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 218,
+                          "linkage_name": "",
+                          "name": "variable_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 230,
+                          "linkage_name": "",
+                          "name": "arch_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 78,
+                          "linkage_name": "",
+                          "name": "__preempt_count_add",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 93,
+                          "linkage_name": "",
+                          "name": "__preempt_count_dec_and_test",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                          "line": 39,
+                          "linkage_name": "",
+                          "name": "clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                          "line": 139,
+                          "linkage_name": "",
+                          "name": "_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                          "line": 455,
+                          "linkage_name": "",
+                          "name": "raw_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 647,
+                          "linkage_name": "",
+                          "name": "cpumask_test_cpu",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 1229,
+                          "linkage_name": "",
+                          "name": "cpu_online",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/jump_label.h",
+                          "line": 246,
+                          "linkage_name": "",
+                          "name": "static_key_count",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 1725,
+                          "linkage_name": "",
+                          "name": "folio_large_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 2787,
+                          "linkage_name": "",
+                          "name": "folio_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 591,
+                          "linkage_name": "",
+                          "name": "folio_test_writeback",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 598,
+                          "linkage_name": "",
+                          "name": "folio_clear_readahead",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 841,
+                          "linkage_name": "",
+                          "name": "folio_test_head",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 862,
+                          "linkage_name": "",
+                          "name": "folio_test_large",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/pagemap.h",
+                          "line": 1509,
+                          "linkage_name": "",
+                          "name": "readahead_index",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 101,
+                          "linkage_name": "",
+                          "name": "__rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 106,
+                          "linkage_name": "",
+                          "name": "__rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 833,
+                          "linkage_name": "",
+                          "name": "rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 864,
+                          "linkage_name": "",
+                          "name": "rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 380,
+                          "linkage_name": "",
+                          "name": "srcu_read_lock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 527,
+                          "linkage_name": "",
+                          "name": "srcu_read_unlock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_constructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_destructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 638,
+                          "linkage_name": "",
+                          "name": "__class_srcu_fast_notrace_constructor_attrs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 289,
+                          "linkage_name": "",
+                          "name": "__srcu_read_lock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 313,
+                          "linkage_name": "",
+                          "name": "__srcu_read_unlock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "__do_trace_page_cache_async_ra",
+                          "name": "__do_trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "",
+                          "name": "trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 394,
+                          "linkage_name": "",
+                          "name": "get_next_ra_size",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 542,
+                          "linkage_name": "",
+                          "name": "ractl_max_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ],
+                      "instructions_without_location": 6,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    },
+                    "__ebpfos_scalar_computation.page_cache_async_ra": {
+                      "compiler_generated": true,
+                      "definition": null,
+                      "inlined": [],
+                      "instructions_without_location": 0,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": {
+                        "instructions_without_location": 0,
+                        "locations_without_source_scope": 0,
+                        "unavailable": false
+                      },
+                      "source_owners": [
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "page_cache_async_ra",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 2272.07,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 776.42,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1332.26,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 83.775,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1588.83,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 44.991,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 68.620552,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 233.166,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1559.974,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "page_cache_async_ra",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "page_cache_async_ra",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "page_cache_async_ra",
+                  "program_id": 5,
+                  "target_btf_id": 93887,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 93887
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 236646 usec\nstack depth 24+0\nprocessed 1113 insns (limit 32000000) max_states_per_insn 5 total_states 84 peak_states 82 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "page_cache_async_ra": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/mm/readahead.c",
+                        "line": 644,
+                        "linkage_name": "",
+                        "name": "page_cache_async_ra",
+                        "unit": "/ebpfos/source/mm/readahead.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                          "line": 17,
+                          "linkage_name": "",
+                          "name": "arch_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 72,
+                          "linkage_name": "",
+                          "name": "arch_clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 199,
+                          "linkage_name": "",
+                          "name": "constant_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 218,
+                          "linkage_name": "",
+                          "name": "variable_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 230,
+                          "linkage_name": "",
+                          "name": "arch_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 78,
+                          "linkage_name": "",
+                          "name": "__preempt_count_add",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 93,
+                          "linkage_name": "",
+                          "name": "__preempt_count_dec_and_test",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                          "line": 39,
+                          "linkage_name": "",
+                          "name": "clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                          "line": 139,
+                          "linkage_name": "",
+                          "name": "_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                          "line": 455,
+                          "linkage_name": "",
+                          "name": "raw_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 647,
+                          "linkage_name": "",
+                          "name": "cpumask_test_cpu",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 1229,
+                          "linkage_name": "",
+                          "name": "cpu_online",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/jump_label.h",
+                          "line": 246,
+                          "linkage_name": "",
+                          "name": "static_key_count",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 1725,
+                          "linkage_name": "",
+                          "name": "folio_large_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 2787,
+                          "linkage_name": "",
+                          "name": "folio_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 591,
+                          "linkage_name": "",
+                          "name": "folio_test_writeback",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 598,
+                          "linkage_name": "",
+                          "name": "folio_clear_readahead",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 841,
+                          "linkage_name": "",
+                          "name": "folio_test_head",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 862,
+                          "linkage_name": "",
+                          "name": "folio_test_large",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/pagemap.h",
+                          "line": 1509,
+                          "linkage_name": "",
+                          "name": "readahead_index",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 101,
+                          "linkage_name": "",
+                          "name": "__rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 106,
+                          "linkage_name": "",
+                          "name": "__rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 833,
+                          "linkage_name": "",
+                          "name": "rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 864,
+                          "linkage_name": "",
+                          "name": "rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 380,
+                          "linkage_name": "",
+                          "name": "srcu_read_lock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 527,
+                          "linkage_name": "",
+                          "name": "srcu_read_unlock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_constructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_destructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 638,
+                          "linkage_name": "",
+                          "name": "__class_srcu_fast_notrace_constructor_attrs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 289,
+                          "linkage_name": "",
+                          "name": "__srcu_read_lock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 313,
+                          "linkage_name": "",
+                          "name": "__srcu_read_unlock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "__do_trace_page_cache_async_ra",
+                          "name": "__do_trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "",
+                          "name": "trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 394,
+                          "linkage_name": "",
+                          "name": "get_next_ra_size",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 542,
+                          "linkage_name": "",
+                          "name": "ractl_max_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ],
+                      "instructions_without_location": 6,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    },
+                    "__ebpfos_scalar_computation.page_cache_async_ra": {
+                      "compiler_generated": true,
+                      "definition": null,
+                      "inlined": [],
+                      "instructions_without_location": 0,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": {
+                        "instructions_without_location": 0,
+                        "locations_without_source_scope": 0,
+                        "unavailable": false
+                      },
+                      "source_owners": [
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "page_cache_async_ra",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 2802.86,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 8,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 1010.0,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 8,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1054.74,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 83.583,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 869.53,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 186.111,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 76.360414,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 209.533,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 2644.861,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-01-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 2809.64,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 759.99,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1547.06,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 62.975,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1547.56,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 47.871,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 56.980325,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 280.799,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1561.231,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-02-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 3879.69,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 792.43,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1593.55,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 57.823,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1565.55,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 45.119,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 95.876288,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 166.882,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1136.488,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-02-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "page_cache_async_ra",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "page_cache_async_ra",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "page_cache_async_ra",
+                  "program_id": 5,
+                  "target_btf_id": 93887,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 93887
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 92852 usec\nstack depth 24+0\nprocessed 1113 insns (limit 32000000) max_states_per_insn 5 total_states 84 peak_states 82 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "page_cache_async_ra": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/mm/readahead.c",
+                        "line": 644,
+                        "linkage_name": "",
+                        "name": "page_cache_async_ra",
+                        "unit": "/ebpfos/source/mm/readahead.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                          "line": 17,
+                          "linkage_name": "",
+                          "name": "arch_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 72,
+                          "linkage_name": "",
+                          "name": "arch_clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 199,
+                          "linkage_name": "",
+                          "name": "constant_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 218,
+                          "linkage_name": "",
+                          "name": "variable_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 230,
+                          "linkage_name": "",
+                          "name": "arch_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 78,
+                          "linkage_name": "",
+                          "name": "__preempt_count_add",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 93,
+                          "linkage_name": "",
+                          "name": "__preempt_count_dec_and_test",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                          "line": 39,
+                          "linkage_name": "",
+                          "name": "clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                          "line": 139,
+                          "linkage_name": "",
+                          "name": "_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                          "line": 455,
+                          "linkage_name": "",
+                          "name": "raw_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 647,
+                          "linkage_name": "",
+                          "name": "cpumask_test_cpu",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 1229,
+                          "linkage_name": "",
+                          "name": "cpu_online",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/jump_label.h",
+                          "line": 246,
+                          "linkage_name": "",
+                          "name": "static_key_count",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 1725,
+                          "linkage_name": "",
+                          "name": "folio_large_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 2787,
+                          "linkage_name": "",
+                          "name": "folio_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 591,
+                          "linkage_name": "",
+                          "name": "folio_test_writeback",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 598,
+                          "linkage_name": "",
+                          "name": "folio_clear_readahead",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 841,
+                          "linkage_name": "",
+                          "name": "folio_test_head",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 862,
+                          "linkage_name": "",
+                          "name": "folio_test_large",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/pagemap.h",
+                          "line": 1509,
+                          "linkage_name": "",
+                          "name": "readahead_index",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 101,
+                          "linkage_name": "",
+                          "name": "__rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 106,
+                          "linkage_name": "",
+                          "name": "__rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 833,
+                          "linkage_name": "",
+                          "name": "rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 864,
+                          "linkage_name": "",
+                          "name": "rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 380,
+                          "linkage_name": "",
+                          "name": "srcu_read_lock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 527,
+                          "linkage_name": "",
+                          "name": "srcu_read_unlock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_constructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_destructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 638,
+                          "linkage_name": "",
+                          "name": "__class_srcu_fast_notrace_constructor_attrs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 289,
+                          "linkage_name": "",
+                          "name": "__srcu_read_lock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 313,
+                          "linkage_name": "",
+                          "name": "__srcu_read_unlock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "__do_trace_page_cache_async_ra",
+                          "name": "__do_trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "",
+                          "name": "trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 394,
+                          "linkage_name": "",
+                          "name": "get_next_ra_size",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 542,
+                          "linkage_name": "",
+                          "name": "ractl_max_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ],
+                      "instructions_without_location": 6,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    },
+                    "__ebpfos_scalar_computation.page_cache_async_ra": {
+                      "compiler_generated": true,
+                      "definition": null,
+                      "inlined": [],
+                      "instructions_without_location": 0,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": {
+                        "instructions_without_location": 0,
+                        "locations_without_source_scope": 0,
+                        "unavailable": false
+                      },
+                      "source_owners": [
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "page_cache_async_ra",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 3599.17,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 751.34,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1569.35,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 61.023,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1590.94,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 45.023,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 90.396556,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 176.998,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1220.867,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-03-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "page_cache_async_ra",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "page_cache_async_ra",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "page_cache_async_ra",
+                  "program_id": 5,
+                  "target_btf_id": 93887,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 93887
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 59441 usec\nstack depth 24+0\nprocessed 1113 insns (limit 32000000) max_states_per_insn 5 total_states 84 peak_states 82 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "page_cache_async_ra": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/mm/readahead.c",
+                        "line": 644,
+                        "linkage_name": "",
+                        "name": "page_cache_async_ra",
+                        "unit": "/ebpfos/source/mm/readahead.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                          "line": 17,
+                          "linkage_name": "",
+                          "name": "arch_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 72,
+                          "linkage_name": "",
+                          "name": "arch_clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 199,
+                          "linkage_name": "",
+                          "name": "constant_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 218,
+                          "linkage_name": "",
+                          "name": "variable_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 230,
+                          "linkage_name": "",
+                          "name": "arch_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 78,
+                          "linkage_name": "",
+                          "name": "__preempt_count_add",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 93,
+                          "linkage_name": "",
+                          "name": "__preempt_count_dec_and_test",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                          "line": 39,
+                          "linkage_name": "",
+                          "name": "clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                          "line": 139,
+                          "linkage_name": "",
+                          "name": "_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                          "line": 455,
+                          "linkage_name": "",
+                          "name": "raw_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 647,
+                          "linkage_name": "",
+                          "name": "cpumask_test_cpu",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 1229,
+                          "linkage_name": "",
+                          "name": "cpu_online",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/jump_label.h",
+                          "line": 246,
+                          "linkage_name": "",
+                          "name": "static_key_count",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 1725,
+                          "linkage_name": "",
+                          "name": "folio_large_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 2787,
+                          "linkage_name": "",
+                          "name": "folio_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 591,
+                          "linkage_name": "",
+                          "name": "folio_test_writeback",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 598,
+                          "linkage_name": "",
+                          "name": "folio_clear_readahead",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 841,
+                          "linkage_name": "",
+                          "name": "folio_test_head",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 862,
+                          "linkage_name": "",
+                          "name": "folio_test_large",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/pagemap.h",
+                          "line": 1509,
+                          "linkage_name": "",
+                          "name": "readahead_index",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 101,
+                          "linkage_name": "",
+                          "name": "__rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 106,
+                          "linkage_name": "",
+                          "name": "__rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 833,
+                          "linkage_name": "",
+                          "name": "rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 864,
+                          "linkage_name": "",
+                          "name": "rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 380,
+                          "linkage_name": "",
+                          "name": "srcu_read_lock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 527,
+                          "linkage_name": "",
+                          "name": "srcu_read_unlock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_constructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_destructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 638,
+                          "linkage_name": "",
+                          "name": "__class_srcu_fast_notrace_constructor_attrs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 289,
+                          "linkage_name": "",
+                          "name": "__srcu_read_lock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 313,
+                          "linkage_name": "",
+                          "name": "__srcu_read_unlock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "__do_trace_page_cache_async_ra",
+                          "name": "__do_trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "",
+                          "name": "trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 394,
+                          "linkage_name": "",
+                          "name": "get_next_ra_size",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 542,
+                          "linkage_name": "",
+                          "name": "ractl_max_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ],
+                      "instructions_without_location": 6,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    },
+                    "__ebpfos_scalar_computation.page_cache_async_ra": {
+                      "compiler_generated": true,
+                      "definition": null,
+                      "inlined": [],
+                      "instructions_without_location": 0,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": {
+                        "instructions_without_location": 0,
+                        "locations_without_source_scope": 0,
+                        "unavailable": false
+                      },
+                      "source_owners": [
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "page_cache_async_ra",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 4342.47,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 16,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 1360.0,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 16,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1487.54,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 60.159,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1581.86,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 44.959,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 97.471491,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 164.151,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 2228.857,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-03-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 5385.49,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 56,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 479.42,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 56,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 1552.04,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 54.015,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 1554.75,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 45.983,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 101.565455,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 157.534,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 3546.468,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-04-image",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": null,
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 6313.03,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 553.91,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 2808.97,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 39.295,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 3213.08,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 23.983,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 206.605321,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 77.442,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 625.655,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    },
+    {
+      "arm": "pair-04-upstream",
+      "returncodes": {
+        "database.client-rc.gz": 0,
+        "database.worker-rc.gz": 0,
+        "midrun.integrity-rc.gz": 0,
+        "after-withdraw.integrity-rc.gz": 0,
+        "published.integrity-rc.gz": 0,
+        "database-integrity.rc.gz": 0,
+        "redis.worker-rc.gz": 0,
+        "before-withdraw.integrity-rc.gz": 0,
+        "publication.rc.gz": 0,
+        "redis.client-rc.gz": 0,
+        "before-publication.integrity-rc.gz": 0,
+        "nginx.worker-rc.gz": 0,
+        "nginx.client-rc.gz": 0,
+        "launch.rc.gz": 0,
+        "build-controller.rc.gz": 0,
+        "build.done.gz": 0
+      },
+      "publication": {
+        "linked_operations": 0,
+        "restored_operations": 0,
+        "returncode": 0,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "publication_attempted": true,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "functions": [
+          {
+            "function": "page_cache_async_ra",
+            "tier": "verified",
+            "copies": [
+              {
+                "load": {
+                  "target": "page_cache_async_ra",
+                  "object": "object-0.o",
+                  "load_error": 0,
+                  "program": "page_cache_async_ra",
+                  "program_id": 5,
+                  "target_btf_id": 93887,
+                  "target_binding": {
+                    "error": 0
+                  },
+                  "publication": {
+                    "mechanism": "kernel_rule",
+                    "published": true,
+                    "restored": true
+                  },
+                  "tier": "verified",
+                  "execution_tier": "verified",
+                  "context": {
+                    "program_type": 26,
+                    "attach_type": 59,
+                    "flags": 1024,
+                    "attach_btf_id": 93887
+                  },
+                  "verified_error": 0,
+                  "rejection": null,
+                  "verifier_log": "verification time 19432 usec\nstack depth 24+0\nprocessed 1113 insns (limit 32000000) max_states_per_insn 5 total_states 84 peak_states 82 mark_read 0\n",
+                  "native_error": 0,
+                  "native_rejection": null
+                },
+                "scope_record": {
+                  "source_origins": {
+                    "page_cache_async_ra": {
+                      "compiler_generated": false,
+                      "definition": {
+                        "file": "/ebpfos/source/mm/readahead.c",
+                        "line": 644,
+                        "linkage_name": "",
+                        "name": "page_cache_async_ra",
+                        "unit": "/ebpfos/source/mm/readahead.c"
+                      },
+                      "inlined": [
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                          "line": 17,
+                          "linkage_name": "",
+                          "name": "arch_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 72,
+                          "linkage_name": "",
+                          "name": "arch_clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 199,
+                          "linkage_name": "",
+                          "name": "constant_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 218,
+                          "linkage_name": "",
+                          "name": "variable_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 230,
+                          "linkage_name": "",
+                          "name": "arch_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 78,
+                          "linkage_name": "",
+                          "name": "__preempt_count_add",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                          "line": 93,
+                          "linkage_name": "",
+                          "name": "__preempt_count_dec_and_test",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                          "line": 39,
+                          "linkage_name": "",
+                          "name": "clear_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                          "line": 139,
+                          "linkage_name": "",
+                          "name": "_test_bit",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                          "line": 455,
+                          "linkage_name": "",
+                          "name": "raw_atomic_read",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 647,
+                          "linkage_name": "",
+                          "name": "cpumask_test_cpu",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/cpumask.h",
+                          "line": 1229,
+                          "linkage_name": "",
+                          "name": "cpu_online",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/jump_label.h",
+                          "line": 246,
+                          "linkage_name": "",
+                          "name": "static_key_count",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 1725,
+                          "linkage_name": "",
+                          "name": "folio_large_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/mm.h",
+                          "line": 2787,
+                          "linkage_name": "",
+                          "name": "folio_nr_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 591,
+                          "linkage_name": "",
+                          "name": "folio_test_writeback",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 598,
+                          "linkage_name": "",
+                          "name": "folio_clear_readahead",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 841,
+                          "linkage_name": "",
+                          "name": "folio_test_head",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/page-flags.h",
+                          "line": 862,
+                          "linkage_name": "",
+                          "name": "folio_test_large",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/pagemap.h",
+                          "line": 1509,
+                          "linkage_name": "",
+                          "name": "readahead_index",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 101,
+                          "linkage_name": "",
+                          "name": "__rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 106,
+                          "linkage_name": "",
+                          "name": "__rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 833,
+                          "linkage_name": "",
+                          "name": "rcu_read_lock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/rcupdate.h",
+                          "line": 864,
+                          "linkage_name": "",
+                          "name": "rcu_read_unlock",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 380,
+                          "linkage_name": "",
+                          "name": "srcu_read_lock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 527,
+                          "linkage_name": "",
+                          "name": "srcu_read_unlock_fast_notrace",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_constructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 634,
+                          "linkage_name": "",
+                          "name": "class_srcu_fast_notrace_destructor",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcu.h",
+                          "line": 638,
+                          "linkage_name": "",
+                          "name": "__class_srcu_fast_notrace_constructor_attrs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 289,
+                          "linkage_name": "",
+                          "name": "__srcu_read_lock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/linux/srcutree.h",
+                          "line": 313,
+                          "linkage_name": "",
+                          "name": "__srcu_read_unlock_fast",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "__do_trace_page_cache_async_ra",
+                          "name": "__do_trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/include/trace/events/readahead.h",
+                          "line": 123,
+                          "linkage_name": "",
+                          "name": "trace_page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 394,
+                          "linkage_name": "",
+                          "name": "get_next_ra_size",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 542,
+                          "linkage_name": "",
+                          "name": "ractl_max_pages",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ],
+                      "instructions_without_location": 6,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": null,
+                      "source_owners": []
+                    },
+                    "__ebpfos_scalar_computation.page_cache_async_ra": {
+                      "compiler_generated": true,
+                      "definition": null,
+                      "inlined": [],
+                      "instructions_without_location": 0,
+                      "locations_without_source_scope": 0,
+                      "outlined_source_gaps": {
+                        "instructions_without_location": 0,
+                        "locations_without_source_scope": 0,
+                        "unavailable": false
+                      },
+                      "source_owners": [
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/mm/readahead.c",
+                          "line": 644,
+                          "linkage_name": "page_cache_async_ra",
+                          "name": "page_cache_async_ra",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        },
+                        {
+                          "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                          "line": 298,
+                          "linkage_name": "",
+                          "name": "variable_ffs",
+                          "unit": "/ebpfos/source/mm/readahead.c"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "function_counts": {
+          "verified": 1,
+          "trusted": 0,
+          "native": 0
+        },
+        "refused": 0,
+        "pipeline_bugs": 0
+      },
+      "application_metrics": {
+        "nginx.requests": {
+          "value": 7754.33,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 52.47,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 2828.71,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 42.335,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 2840.27,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 34.975,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 263.874998,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 60.635,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 277.059,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      }
+    }
+  ],
+  "nginx_timeouts": {
+    "image": 56,
+    "upstream": 24
+  },
+  "median_control_seconds": 65.801232691,
+  "median_paired_delta_seconds": 2.066878986000006,
+  "median_paired_delta_percent_of_median_control": 3.1410946291933293,
+  "faster_pairs": 2,
+  "keep_rule": "All5 candidates faster AND median(candidate-control)<=-0.005*median(control), with all required task/integrity/publication checks successful",
+  "decision": "withdraw:2/5 faster and median paired delta positive",
+  "task_time_verdict": "fails original keep rule",
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "All host contention retained without exclusion/repeat. Diagnostic INFO queries present. Named after-withdraw byte snapshot precedes outer restoration, not post-restoration proof. One untimed entry witness does not count each timing arm. Timed arms have no debugger."
+}

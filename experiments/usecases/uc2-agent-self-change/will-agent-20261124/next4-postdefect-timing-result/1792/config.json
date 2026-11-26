@@ -1,0 +1,16 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "image": "native",
+  "memory_mib": 2048,
+  "vcpus": 4,
+  "pairs": 5,
+  "build": "libbpfmake-j4",
+  "services": [
+    "nginx",
+    "Redis",
+    "PostgreSQL"
+  ],
+  "source_plan": "../../next4-postdefect-timing-plan.json",
+  "admission_report": 1735
+}

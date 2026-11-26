@@ -14,7 +14,7 @@ USECASE11-26：1786/1787/1788完整见证均0；硬件入口1194/1/3（各make1�
 
 USECASE11-26 10:24指示已执行：IDmap-inline计时重跑1794（trial1795688623630081654、fresh-r3）已与1792/1793并行启动，命名缺陷post-build-client-wait-silent-progress；五对十臂预演0、同作用域/原参数/原1762对象及1763检查报告、无调试器。1786实测1194次入口只作有限reach见证，不估计收益；readahead两组按单次build见证1(async)/3(sync)入口如实报告，全部计时结论待完整五对。
 
-USECASE11-26：sync RA1793已结束但不完整：8臂成功，最后一对两臂在BIOS后的QMP握手/pin_vcpus超时、未进负载；外层Success不等于10臂成功。记录next4-postdefect-timing-result/1793，未保留、无完整五对时间判定、不补跑。8臂完整性0、候选verified1/trusted0/发布恢复1/1错误0；nginx控制8/候选15次超时均保留。1792/1794继续。
+USECASE11-26：sync RA1793已结束但不完整：8臂成功，最后一对两臂在BIOS后的QMP握手/pin_vcpus超时、未进负载；外层Success不等于10臂成功。记录next4-postdefect-timing-result/1793，未保留、无完整五对时间判定、不补跑。8臂完整性0、候选verified1/trusted0/发布恢复1/1错误0；nginx控制8/候选15次超时均保留。1792现已完整10臂：2/5候选更快、中位配对差+2.066878986s（控制中位的+3.141%），按原规则撤回；全部检查0/发布恢复1/1，nginx超时控制56/候选24保留。报告next4-postdefect-timing-result/1792；1794继续，首次保留收益仍无。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 

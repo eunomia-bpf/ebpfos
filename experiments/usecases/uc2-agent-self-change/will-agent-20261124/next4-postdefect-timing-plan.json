@@ -56,15 +56,16 @@
         "task_time_verdict": null,
         "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
       },
-      "status": "running;9/10arms all0; final candidate pending",
+      "status": "finished complete10/10;withdraw:2/5 faster,median paired delta positive",
       "cohort": {
         "job": "1792",
         "trial": "1795684620308972668",
         "request": "/workspaces/store/queue/job-1792/trials/1795684620308972668/request.json",
         "run": "20261126-will-next4-ra-async-build-r2",
-        "status": "submitted once after completed repaired positive entry witness",
+        "status": "finished complete10/10;withdraw:2/5 faster,median paired delta positive",
         "progress_evidence": "next4-postdefect-timing-progress/1792"
-      }
+      },
+      "result": "next4-postdefect-timing-result/1792/result.json"
     },
     {
       "label": "sync",
