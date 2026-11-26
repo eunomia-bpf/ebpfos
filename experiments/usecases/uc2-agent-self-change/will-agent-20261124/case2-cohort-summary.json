@@ -1211,9 +1211,9 @@
       "queue_state": "Running",
       "primary_metric": "nginx.p99_ms",
       "candidate_tier": "trusted unverified;ordinary/site refusals retained",
-      "returned_arms": 1,
-      "complete_pairs": 0,
-      "paired_primary_ratio": null,
+      "returned_arms": 2,
+      "complete_pairs": 1,
+      "paired_primary_ratio": 1.3482142857142858,
       "kept": false,
       "first_kept_gain_seconds": null,
       "control": {
@@ -1248,16 +1248,50 @@
         "first_kept_gain_seconds": null
       },
       "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-image/result.json",
-      "source_commit": "9cf3aae894",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/windows-through-pair-00-image.csv",
+      "source_commit": "60f15448dd",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/windows-through-pair-00-upstream.csv",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-service-tcp-poll-five-pairs",
-      "limits": "One completed control,not a pair or gain. Primary p99 rule is separate from build task-time rule;debug1895 is not a timed arm. Snapshot uses already committed VERIFY evidence without changing its jobs or files."
+      "limits": "First complete pair only;observed p99 and zero-error conditions fail,full5-pair median unknown. Trusted unverified tier and ordinary/site refusals retained;no load exclusion/repeat. Aggregate only reads committed VERIFY evidence.",
+      "full_cohort_primary_median": null,
+      "observed_pair_keep_conditions": "failed: nginx p99 ratio >= 1 and candidate request timeouts > 0",
+      "pair_comparison": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-comparison.json",
+      "candidate": {
+        "arm": "pair-00-upstream",
+        "returncode": 0,
+        "nginx_requests_per_second": 1471.92,
+        "nginx_p99_ms": 1510.0,
+        "nginx_request_errors": {
+          "connect_errors": 0,
+          "read_errors": 0,
+          "write_errors": 0,
+          "timeouts": 16,
+          "http_errors": 0
+        },
+        "redis_set_p99_ms": 142.975,
+        "redis_get_p99_ms": 105.023,
+        "postgres_p99_ms": 4361.368,
+        "background_build_seconds": 154.513719693,
+        "host_load1_max": 32.11,
+        "host_vcpu_runqueue_wait_ms": 10297251.472538,
+        "publication": {
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 1
+          },
+          "linked_entries": 1,
+          "restored_entries": 1,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "pipeline_bugs": 0
+        },
+        "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-upstream/result.json"
+      }
     }
   ],
   "returned_build_arm_rows": 210,
-  "returned_service_arm_rows": 1,
-  "all_returned_arm_rows": 211,
-  "service_evidence_recorded_utc": "2026-11-26T21:01:37.979112+00:00",
+  "returned_service_arm_rows": 2,
+  "all_returned_arm_rows": 212,
+  "service_evidence_recorded_utc": "2026-11-26T21:31:42.804011+00:00",
   "service_untimed_diagnostics": [
     {
       "job": 1895,
