@@ -4,7 +4,7 @@
     {
       "id": "filename_lookup-original-current",
       "baseline": "filename_lookup-original-current",
-      "family": "build-filename-original-linux-entry",
+      "family": "build-filename-original-entry",
       "files": "{tree}/inputs/usecases/application-execution-witness/package/files.json",
       "functions": [
         "filename_lookup"

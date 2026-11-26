@@ -11703,3 +11703,5 @@ USECASE 2026-11-26 14:35UTC: 1824原版完整入口诊断已rc0，make PID15981�
 USECASE 2026-11-26 14:43UTC: case2下一目标filename_lookup（1449 mixed BUILD样本1、1448为0，仅窗口非task归属）；先在已有Linux子树负载上复用原版IR做一次完整入口诊断，正命中后才写候选成功路径控制流版本，next7-filename-plan.json。原census verified；不碰namei-policy其他lane目录/作业，不重跑已完计时，未写新C/未改负载参数。1824已完整关闭，不再等待它。
 
 USECASE 2026-11-26 14:44UTC: filename_lookup原版绑定准备1831/trial1795704265705521396已提交一次，源计划7764a3f395/dry-run0/free25GiB/AS12GiB；只既有original IR/object重绑定，无C候选/Native/镜像编译。Linux子树真实任务入口未测，不从1449混合样本或item6服务样本6/0/0作build归属/收益估计。
+
+USECASE 2026-11-26 14:45UTC: filename原版准备1831 rc0，files/image/functions表与收据保留next7-filename/original-preparation-1831；普通/item19单original配置用id+自身baseline。下一普通报告与Linux入口shell准备可并行，尚无新C或任务reach结论。

@@ -140,7 +140,7 @@
   "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "status": "original package preparation1831 submitted; no candidate C or build-task reach claim",
+  "status": "original bound; ordinary/item19 original report next; Linux build-task entry still unknown",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1831,
@@ -148,6 +148,25 @@
     "request": "/workspaces/store/queue/job-1831/trials/1795704265705521396/request.json",
     "available_gib_before_submit": 25,
     "dry_run": "complete0; reused original component preparation; no C source or image build",
-    "status": "submitted"
+    "status": "complete0; one retained original bound package; no C compilation",
+    "evidence": "next7-filename/original-preparation-1831"
+  },
+  "original_site_config": "next7-filename-original-site-config.json",
+  "linux_arm_actual_workload": {
+    "retained_job": 1448,
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/api",
+      "OUTPUT=/build/linux/",
+      "/build/linux/libapi.a"
+    ],
+    "description": "Existing frozen linux arm: tools/lib/api subtree of the retained Linux source, producing libapi.a. Keep its original command and arguments.",
+    "scope": "Kernel-source tools subtree workload; no kernel image/Native rebuild. Do not infer a larger kernel compilation from the linux label."
   }
 }
