@@ -114,6 +114,11 @@ def real_fixes(tree, plan_path, destination):
     from experiments.perf.attribution.applications import parse
     from tools.common import write_csv
     plan = json.loads(plan_path.read_text())
+    production = {}
+    if plan.get('production_results'):
+        path = Path(plan['production_results'])
+        path = path if path.is_absolute() else plan_path.parent/path
+        production = {row['commit']: row for row in json.loads(path.read_text())['records']}
     commits, functions, metrics = [], [], []
     for record in plan['records']:
         commit = record['commit']
@@ -164,6 +169,18 @@ def real_fixes(tree, plan_path, destination):
         elif not record.get('package'):
             row.update(run_status='no_retained_package', applied='no package',
                        cause='No retained post-fix entry map for: '+', '.join(record['functions_without_entries']))
+            if produced := production.get(commit):
+                details = []
+                for attempt in produced.get('attempts', []):
+                    details.append(attempt['source']+': '+(attempt.get('error') or attempt['status']))
+                    details.extend(item.get('error', '') for item in attempt.get('compilation', [])
+                                   if item.get('error'))
+                if (produced.get('projection') or {}).get('status') == 'patch_did_not_apply':
+                    details.extend(attempt['direction']+': '+attempt.get('stdout', '')+attempt.get('stderr', '')
+                                   for attempt in produced['projection']['attempts'])
+                row.update(production_status=produced['status'],
+                           production_source_kernel=produced.get('source_kernel'),
+                           cause=(produced['status']+'\n'+'\n'.join(details))[:3000])
         elif read(out, 'run-serial.log'):
             row.update(run_status='guest_without_publication_receipt', cause='Missing run/publication.json')
         else:

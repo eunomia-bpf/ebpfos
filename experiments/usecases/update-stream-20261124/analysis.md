@@ -858,3 +858,10 @@ absent verifier error is unobserved normal admission,not acceptance;its
 actual publication.stderr tail is retained beside the errno. Complete
 zero-returncode transactions and partial publications have separate counts.
 These are receipt-reporting fields,not a new checker or publication gate.
+
+The live plan now references the18-commit current-source production
+results explicitly. The same stream report joins each absent-package row
+to its actual projection/recipe/frontend/codegen outcome and records its
+production source kernel separately from historical package provenance.
+This supplies named missing-record causes in the growing table;it neither
+changes the61 live packages nor schedules an unproduced version.
