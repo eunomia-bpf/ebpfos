@@ -932,3 +932,25 @@ after an actual dry-run0 and the committed15-receipt table. Its exact
 initial queue command/request match next-arm-after15-plan.json;the
 next completion record is not yet observed. This continues single-arm
 result delivery without a new guest,compiler invocation or batch wait.
+
+## Sixteenth completed arm (RQ2)
+
+Collector1856 completes0 at16:15:22Z on ebefca49e4c6. The table in
+next-arm-after-15 now has16 receipts:7 complete transactions,2 partial,
+7 with no runnable binding. The new three-entry slab-cache package loads
+and publishes/restores only do_kmem_cache_create,as trusted program17.
+Normal loading returns-13 after options C/D reliance and reciprocal_value.m
+field-width/nullable-pointer diagnostics. create_kmalloc_caches and
+new_kmalloc_cache both fail normal and trusted loads on .str.169.12816,
+with the panic varargs note. Their presence in the package is not counted
+as two extra published entries or an initialization update.
+
+The one actual publish interval is295648492ns (295.648492ms),detach47461ns
+(0.047461ms),operations0. All4 integrity phases,all3 service workers,
+libbpf build and database integrity return0. Holder7409's post-withdrawal
+FD still names program17. Its JIT5456B,memlock8192B and acquisition
+RSS13922304B are separate observations,not summed physical memory.
+No loaded-code entry witness or complete composition proof is claimed.
+Full guest raw data is live-commits/ebefca49.../record.tar.gz;the collector's
+request/receipt/worker/resource records accompany the new table. No new
+guest,compiler invocation or discovery was run to collect this result.
