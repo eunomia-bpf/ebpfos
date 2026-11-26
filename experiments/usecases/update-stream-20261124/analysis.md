@@ -902,3 +902,11 @@ this committed14-receipt table;the output next-arm-after-14 will name the
 individual guest completion event and collect the next growth. Its1GiB host
 address-space/reference applies only to the lightweight report process;it
 runs no guest,Source compiler or discovery and changes no workload setting.
+
+The next-arm collector is submitted as1855/trial1795709049106214089
+after its actual CLI dry-run0. Its source table contains14 observed
+receipts across79 commit rows. The exact initial queue command is recorded
+and initially running. It uses1GiB host per-process address-space/reference,
+no guest,frontend or discovery. The completion event itself remains
+unobserved. The next collection will wake on an individual completed arm
+or a terminal batch receipt,not on1823 alone. No long-batch wait is set.
