@@ -1709,3 +1709,52 @@ not include all request errors or that unknown final status. Population
 1903 remains the one original service cohort,2/10 arms and1/5 pairs at
 turn start;first-pair keep-condition failures remain. No new guest,
 producer,compilation,setting,checker or admission change;CC/LD/AR0/0/0.
+
+## Thirty-eighth ended guest: dentry publication and zap fault (RQ2,RQ5)
+
+Two newly ended guests extend the36-guest snapshot. Existing report1930/
+trial1795731591807127245 passes its actual dry-run and exact request
+inspection and returns0 under1GiB host reference/address-space limit.
+progress-20261126T2219 retains the tables and job resources;every field
+of the previous36 completed rows is unchanged. Both full raw directories
+and observations.json are retained under live-commits/<commit>/.
+
+ee1f40759a50,dentry_create,rejects ordinary verification-13 on R1
+ptr_or_null_ after5 instructions,then loads trusted18. Actual publication/
+restoration is1/1,errors0,operations0,with publish345.734166ms and
+detach0.256457ms. All six client/worker statuses,five named-byte phases,
+build/ELF/validation/controller and pg_amcheck return0;build109.820498698s,
+pgbench1143 transactions/0 failed,and nginx request errors0. At the
+publication snapshot only Redis remains active;before publication nginx
+and Redis are active,database is false. Holder10740 still holds program18
+after withdrawal,JIT4096B/memlock4096B/RSS13770752B separately recorded.
+This receipt is not a dedicated entry witness or complete retirement proof.
+
+dfcd0ba14769,zap_other_threads,has no publication.json,final export or
+final service status. Its serial records normal-13,R8 rcu_ptr_or_null_
+after20 instructions,then trusted17 loaded249B and linked1. The measured
+publication pause is429.774280ms;no restoration/detach is observed.
+After publication there are two distinct NULL-write Oops records at
+generated zap_other_threads+0x29/0xf9,CR2=0x70,RDI=0:cc1 PID12708 and
+bpftool PID12855,both through do_group_exit. Repeated post-Oops RIP dumps
+are not additional faults. The captured preceding load is task+0x5d0;
+the faulting instruction stores zero at pointer+0x70. Object/source/Native
+field attribution is a separate retained-data followthrough.
+
+This is a trusted execution fault,not a verifier OOM or a successful
+complete update. The automatic receipt-derived load/binding defaults0
+are not absence evidence:the serial explicitly records trusted17/linked1.
+Its generic code_execution unobserved field describes a missing dedicated
+entry witness;the actual fault RIP itself proves this body ran. Missing
+final returncodes remain unknown,not service success or a fourth known
+worker failure. Full serial and memory record are preserved.
+
+The snapshot is38 ended guests/33 publication receipts:14 complete,
+2 partial,17 without runnable binding,plus3 prior OOM interruptions and
+TWO execution-fault guests without final export/status (release_task and
+zap_other_threads). Automatic3 service/integrity failure totals count
+recorded statuses,not those unknown final statuses or all request errors.
+79 commits/103 functions,61 packages and18 production failures remain
+fixed. No new guest,producer,compilation,settings,checker or admission
+change;CC/LD/AR0/0/0.1903 still has2/10 arms,1/5 pairs at turn start;
+its original cohort and failed first-pair keep conditions remain unchanged.

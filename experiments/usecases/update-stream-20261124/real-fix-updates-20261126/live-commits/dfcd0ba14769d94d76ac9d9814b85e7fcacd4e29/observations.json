@@ -1,0 +1,61 @@
+{
+  "commit": "dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29",
+  "function": "zap_other_threads",
+  "receipt_available": false,
+  "final_export_available": false,
+  "final_service_status": null,
+  "ordinary_load": {
+    "error": -13,
+    "processed_instructions": 20,
+    "terminal_reason": "R8 invalid mem access 'rcu_ptr_or_null_'",
+    "other_notes": "A/C/D;posix_cputimers timers_active field-view notes retained in serial"
+  },
+  "console_load": {
+    "tier": "trusted",
+    "program_id": 17,
+    "jit_bytes": 249,
+    "jit_address": "ffffffffa0000014",
+    "verified_programs": 0,
+    "trusted_programs": 1,
+    "safety_proof": "skipped"
+  },
+  "console_publication": {
+    "linked": 1,
+    "publish_pause_ns": 429774280,
+    "restoration_observed": false,
+    "detach_pause_ns": null
+  },
+  "runtime_fault": {
+    "distinct_oops_records": 2,
+    "access": "supervisor write;not present",
+    "faulting_symbol": "bpf_prog_76e8c06ea36f72bd_zap_other_threads",
+    "offset": "0x29",
+    "symbol_length": "0xf9",
+    "cr2": "0x70",
+    "first_pid": 12708,
+    "first_comm": "cc1",
+    "second_pid": 12855,
+    "second_comm": "bpftool",
+    "rdi": "0",
+    "preceding_load_bytes": "48 8b bb d0 05 00 00",
+    "faulting_store_bytes": "c7 47 70 00 00 00 00",
+    "stack": [
+      "do_group_exit",
+      "__x64_sys_exit_group",
+      "do_syscall_64"
+    ],
+    "attribution": "Object/source/Native layout diagnosis follows separately;not inferred from symbol spelling alone."
+  },
+  "host_resource": {
+    "free_mib_before": 24439,
+    "configured_ram_mib": 2048,
+    "peak_qemu_rss_kib": 897016
+  },
+  "classification": "trusted execution fault;not a successful complete transaction or a verifier OOM",
+  "limits": [
+    "No publication.json,export completion,restoration or final service verdict.",
+    "Automatic report loaded/bound zero defaults require a receipt;the console directly records trusted17 and linked1.",
+    "Fault RIP is actual code execution;the generic unobserved field concerns a missing dedicated entry witness,not absence of execution.",
+    "Repeated post-Oops RIP dumps are not additional distinct Oops records."
+  ]
+}
