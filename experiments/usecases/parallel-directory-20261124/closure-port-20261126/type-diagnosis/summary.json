@@ -1,0 +1,28 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "basis": "Read-only actual IR in representative failed holders, not current C++ source substituted for the binary that ran",
+  "failure_classes": {
+    "__SCT__WARN_trap_source_type": 60,
+    "nop_mnt_idmap_data_type": 24,
+    "init_user_ns_data_type": 5,
+    "narrow_or_bool_extension_ABI": 6,
+    "d_scan_positives_multiple_definition": 1
+  },
+  "observations": [
+    "__SCT__WARN_trap LLVM declarations are void(ptr,...); Source metadata presence differs and the actual source-type mismatch is not resolved by this signature observation alone",
+    "inode_init_owner/mode_strip_sgid/logfc/__request_module declarations carry parameter zeroext while relevant definitions omit it; this is an observed ABI-attribute mismatch, not an assumed argument-count change",
+    "nop_mnt_idmap is external .ksyms in all inspected sides; one view uses opaque mnt_idmap and another its concrete fields",
+    "init_user_ns external .ksyms uses both named C records and literal initializer-derived views with distinct i32 wrapper type spellings",
+    "d_scan_positives has actual duplicate external definitions in dcache_dir_lseek and dcache_readdir units"
+  ],
+  "next_step": "Existing retained Native ABI identity control, using actual1484-member component with all original source inputs; preserve frozen compiler comparisons",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "C_frontends": 0,
+  "new_guest": false
+}

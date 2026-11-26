@@ -733,3 +733,23 @@ remain explicit,including those only encountered through a larger holder;
 27 original roots have no retained holder in this discovery. The emitted
 subset is not the full W1 version. Shared-layout migration and inverse,
 state acceptance and field/protocol contracts remain open.
+
+Read-only type-diagnosis retains the exact unit signatures and global type
+records behind the remaining non-input failures. The6 ABI failures expose
+parameter zeroext on declarations and its omission on the relevant definitions
+for inode_init_owner,mode_strip_sgid,logfc and __request_module;no argument
+count change is inferred. The inspected nop_mnt_idmap imports are external
+.ksyms declarations with opaque versus concrete mnt_idmap views. init_user_ns
+uses named C records and literal initializer-derived views. __SCT__WARN_trap
+LLVM declarations are void(ptr,...),with differing Source metadata presence;
+that alone does not explain the observed source-type comparison. Actual
+d_scan_positives definitions occur in both dcache_dir_lseek and dcache_readdir
+units. No comparison is relaxed and no alias/contract is granted.
+
+The next committed identity-control plan uses the existing Native ABI retained
+input route on the actual1484-member operations:sys_call_table component.
+Every original source.bc is present,so it is independent of the532 requested
+missing-provider restores. Its unchanged original Source goes through the
+existing all-member adaptation and compose-only path,with no C frontend.
+Its actual result will separate a producer matching limit from any premise
+change the W1 code makes;it cannot discharge W1's new shared layouts.

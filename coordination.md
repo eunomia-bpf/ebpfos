@@ -1,3 +1,5 @@
+VERIFY W1类型/ABI宿主定位（RQ2）：逐实际IR见6类ABI为声明zeroext/定义无该属性；nop_mnt_idmap为.ksyms opaque/具体view，init_user_ns命名/initializer view；WARN_trap LLVM同void(ptr,...)但Source metadata差异，未仅凭同签名判匹配已解决；d_scan_positives在两实际unit外部定义。原始证据在type-diagnosis。下一步既有Native ABI identity control选真实sys_call_table1484成员，1484原source.bc全在本机、真实dry0；不依赖待恢复532目录、不改冻结Cpp比较/不C编译，plan已记录。
+
 VERIFY W1组合结果（RQ2）：1801完成queue0；872=495emitted/377producer failure，526入口=348text+178operations，0backend exception。首终止分228原unit缺文件/53proposed缺根/60__SCT__WARN_trap源类型/29数据类型(24nop_mnt_idmap,5init_user_ns)/6ABI/1d_scan_positives重复；修首错后可能再暴露别错，不冒充可发布。全raw logs/meta/entries+逐组件CSV在closure-port-20261126/composition-1801；532原unit已交恢复服务，45proposed不补旧body，下一步核对类型/ABI差异。Source前端0、镜像CC/LD/AR0/0/0，无普通验证/guest，完整W1和共享迁移义务仍open。
 
 VERIFY W1编码布局（RQ2）：从1799实际__d_alloc/alloc_super对象BTF读出新super_block根head168B/root-lock176B/s_mounts184B，对照Native旧bl-head168B/无lock/s_mounts176B；总大小同1344B不能当布局相同。alloc_super对象同时有新旧同名记录，均保留。Source dentry184B/hash_nulls8B/d_sib144B，对照Native192B/hash_bl8B/d_sib152B。encoded-layout保留两原对象与全字段/差异小表；unchanged-layout分项已反证，迁移inverse/旧状态接受/实际package mapping等缺失使完整义务仍open。1801组合继续，不加gate/不据Source冒充加载，无CC/LD/AR。

@@ -1,0 +1,96 @@
+{
+  "component": "function:audit_filter_inodes",
+  "scope": "Read-only actual unit signatures and source value-ABI type chain; no compiler transformation",
+  "observations": [
+    {
+      "function": "__file_ref_put_badval",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_16792/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "audit_filter_inodes",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/producer/candidate-units/kernel/auditsc.c/compiled/0/lowered.bc",
+      "header": "declare !dbg !26730 !ebpfos.source.value-abi !26734 dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #3",
+      "source_type_metadata": {
+        "!26734": "!{!26732}",
+        "!26732": "!DISubroutineType(types: !26733)",
+        "!26733": "!{null, !6522, null}",
+        "!6522": "!DIDerivedType(tag: DW_TAG_pointer_type, baseType: !6523, size: 64)",
+        "!6523": "distinct !DICompositeType(tag: DW_TAG_structure_type, name: \"bug_entry\", file: !6524, size: 96, elements: !6525, annotations: !57)"
+      }
+    },
+    {
+      "function": "get_task_struct.13517",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37151/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_31059/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.13168",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37161/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.29788",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_36966/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.31540",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37129/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.33173",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37193/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.33550",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37182/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.33653",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37014/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.34071",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37148/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.34685",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37184/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_inc.3830",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_37170/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    },
+    {
+      "function": "refcount_warn_saturate",
+      "unit": "/workspaces/store/trees/edit-loop-native/units/0_2502/lowered.bc",
+      "header": "declare dso_local void @__SCT__WARN_trap(ptr noundef, ...) local_unnamed_addr #2",
+      "source_type_metadata": {}
+    }
+  ]
+}
