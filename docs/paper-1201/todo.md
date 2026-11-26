@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY11-26，19:58指示第1步（RQ2/RQ5）：ad1cafa1故障已用保留对象/当前镜像BTF及native反汇编归因。JIT+0x5f的movq0x68(%rdi),%r13来自exit.c:261的p->real_cred->ucounts；前一条取task+0x590，但本镜像real_cred为0x610，cred.ucounts为0x70（对象0x68）。task+0x590实际是CPU timer队列rb_node，读0后访问0x68。对象core_relo_len0，两条load无ELF relocation，JIT保持旧偏移；具名原因是历史布局对象接入当前镜像，不是后修复源码的sighand改动或JIT位移编码错误。普通-13后trusted19确实执行且崩溃，不能计verified准入。完整disassembly/字段表/结论在live-commits/ad1cafa1.../diagnosis，RQ5已记，下一步三次内存耗尽归因；无新guest/编译/规则改动。
+
 VERIFY11-26 19:38，item21（RQ2）：1906完成0，next-arm-after-30增至31结束guest/27收据；前30版的12完整/2部分/13无绑定及3OOM不变。新增ad1cafa1的release_task/lock_task_sighand仅串口记录verified1/trusted1、发布恢复2/2、publish700.851329ms/detach0.075802ms，无publication.json/完整export/最终服务状态；发布后release_task trusted19在generated-elf+0x5f发生三次NULL Oops（CR2=0x68，首个gcc9832），build2，不计成功或OOM。完整raw及observations.json已留，自动summary的3服务失败不含此缺最终状态，不能当该guest通过。1903唯一服务五对继续，无收益结论；本turn不再追加collector，下一turn开头直接消费新完成目录。冻结项/论文不改，CC/LD/AR0/0/0。
 
 VERIFY11-26 19:34，item21（RQ2）：后台1904立即读到另两已完成guest，next-arm-after-28累计30完成/27收据=12完整、2部分、13无绑定，另3OOM未知且服务完整性失败。159fdc3e的enable_trigger_private_data_free/event_enable_trigger_free均普通verified（程序16/19）发布/恢复2/2，publish732.792248ms/detach0.288146ms、服务/构建/四阶段字节/pg0；314bd592的三个buffer_access根普通/受信均-2缺各自.str，未发布。完整raw/CSV/job资源已留，FD持有不作物理退役或入口证明；79/103及18生产失败不变，CC/LD/AR0/0/0。主任务唯一服务五对1903已实际运行，无计时结果/保留收益，后台收集不作lane等待点。

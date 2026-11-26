@@ -1289,3 +1289,56 @@ cover the earlier recorded statuses;they exclude this missing final status
 and must not be read as its success. No next collector is needed in this
 turn;1903 is the active primary cohort and new real-fix completions will
 be consumed at the next turn start. No replay or image compilation occurs.
+
+## release_task fault attribution from retained data (RQ2,RQ5)
+
+Question: isad1cafa1bdaa's fault in the upstream fix,or in the object/image
+correspondence? No new guest or compilation is used. diagnosis/ beside the
+retained live record holds the full object/native disassemblies,ELF
+relocations,field-layout.csv,the decoded serial machine-code window and
+conclusion.json. The package producer records5ee00a445629 as its source
+kernel;the actual guest boots the retained Native image. Saved size/mtime
+for native.bzImage and native.vmlinux still match those files. The latter's
+own BTF and native release_task instructions independently agree.
+
+At JIT+0x58,the captured bytes48 8b bb 90 05 00 00 mean
+movq0x590(%rbx),%rdi. At+0x5f,4c 8b 6f 68 mean
+movq0x68(%rdi),%r13. RBX holds the task;RDI is0 at the fault,so the
+second instruction accesses0x68 exactly. Retained BPF PCs9/10 contain
+the same two displacements and map to kernel/exit.c:261:
+dec_rlimit_ucounts(task_ucounts(p),UCOUNT_RLIMIT_NPROC,1).
+task_ucounts expands via task_cred_xxx/__task_cred to p->real_cred->ucounts.
+Thus0x68 is the retained struct cred.ucounts field,not sighand or a
+new field introduced by the fix. Both duplicate object type records agree.
+
+| Access | Retained object | Actual Native image |
+|---|---:|---:|
+|task_struct size|2368B|2560B|
+|task_struct.real_cred|0x590|0x610|
+|cred size|136B|144B|
+|cred.ucounts|0x68|0x70|
+
+In the actual image,task+0x590 is instead
+posix_cputimers.bases[0].tqhead.rb_root.rb_root.rb_node. The observed zero
+is therefore read from timer-queue storage,not evidence of a NULL real_cred.
+Even a correct first access would leave the second offset wrong:actual
+cred+0x68 is user_ns,not ucounts. Native release_task reads+0x610 then+0x70.
+The retained .BTF.ext header has core_relo_len0;neither BPF load has an
+ELF relocation. The captured JIT faithfully keeps the old offsets.
+
+Named cause:retained historical-layout object published into the current
+image without field relocation. This is our package/current-image
+correspondence failure,not a JIT displacement-encoding error or the
+post-fix credential expression. The source patch changes the later
+sighand release/acquire protocol;the crashing read precedes that change
+and is unchanged in the retained post-fix source. This result does not
+establish whether that complete upstream fix is safe in a matching image.
+
+For RQ5,the normal load rejects-13 after9 instructions on R6
+trusted_ptr_or_null;that refusal does not itself diagnose the layout gap.
+The subsequent trusted program19 skips the safety proof and executes
+the incompatible offsets. Trusted publication is therefore no layout,
+pointer or composition proof,and this fault is not a verified admission
+of the upstream bug. No admission policy,pipeline,source,image or setting
+is changed;image CC/LD/AR0/0/0. The captured JIT window is sufficient for
+this instruction mapping;no complete resident JIT dump was exported.

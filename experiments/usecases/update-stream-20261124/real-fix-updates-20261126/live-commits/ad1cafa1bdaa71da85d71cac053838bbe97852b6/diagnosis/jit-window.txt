@@ -1,0 +1,27 @@
+Source: ../record.tar.gz:run-serial.log.gz, first Oops Code/RIP/registers.
+The retained package is BPF ELF; no full resident JIT dump was exported.
+llvm-mc --disassemble --triple=x86_64 decodes the captured machine bytes.
+The first byte is +0x35; the marked first byte 4c is +0x5f.
+
+Code: c7 45 f0 00 00 00 00 48 c7 45 e8 00 00 00 00 48 c7 45 e0 00 00 00 00 48 c7 45 d8 00 00 00 00 65 41 ff 06 48 8b bb 90 05 00 00 <4c> 8b 6f 68 65 41 ff 0e 40 0f 94 c7 40 0f b6 ff 81 e7 ff 00 00 00
+
++0x35  c7 45 f0 00 00 00 00       movl $0,-0x10(%rbp)
++0x3c  48 c7 45 e8 00 00 00 00    movq $0,-0x18(%rbp)
++0x44  48 c7 45 e0 00 00 00 00    movq $0,-0x20(%rbp)
++0x4c  48 c7 45 d8 00 00 00 00    movq $0,-0x28(%rbp)
++0x54  65 41 ff 06                incl %gs:(%r14)
++0x58  48 8b bb 90 05 00 00       movq 0x590(%rbx),%rdi
++0x5f  4c 8b 6f 68                movq 0x68(%rdi),%r13   <-- fault
++0x63  65 41 ff 0e                decl %gs:(%r14)
++0x67  40 0f 94 c7                sete %dil
++0x6b  40 0f b6 ff                movzbl %dil,%edi
++0x6f  81 e7 ff 00 00 00          andl $255,%edi
+
+RDI=0; RBX=ffff88801dfa8dc0; CR2=0x68.
+RIP=bpf_prog_e90d672dad65aefe_release_task+0x5f/0x1000.
+BPF PC9/ELF byte0x48: r1=*(u64 *)(r6+0x590).
+BPF PC10/ELF byte0x50: r7=*(u64 *)(r1+0x68).
+Both BPF loads have line info /ebpfos/source/kernel/exit.c:261.
+Native release_task in the actual retained image instead uses:
+  ffffffff8126425e: movq 0x610(%rbx),%rax
+  ffffffff81264265: movq 0x70(%rax),%rdi

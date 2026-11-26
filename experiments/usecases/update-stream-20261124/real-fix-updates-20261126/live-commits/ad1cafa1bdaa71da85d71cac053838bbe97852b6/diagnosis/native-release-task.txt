@@ -1,0 +1,259 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff81264230 <release_task>:
+ffffffff81264230: 55                   	pushq	%rbp
+ffffffff81264231: 41 57                	pushq	%r15
+ffffffff81264233: 41 56                	pushq	%r14
+ffffffff81264235: 41 55                	pushq	%r13
+ffffffff81264237: 41 54                	pushq	%r12
+ffffffff81264239: 53                   	pushq	%rbx
+ffffffff8126423a: 48 83 ec 40          	subq	$0x40, %rsp
+ffffffff8126423e: 48 89 fb             	movq	%rdi, %rbx
+ffffffff81264241: 31 c0                	xorl	%eax, %eax
+ffffffff81264243: 48 89 44 24 38       	movq	%rax, 0x38(%rsp)
+ffffffff81264248: 48 89 44 24 30       	movq	%rax, 0x30(%rsp)
+ffffffff8126424d: 48 89 44 24 28       	movq	%rax, 0x28(%rsp)
+ffffffff81264252: 48 89 44 24 20       	movq	%rax, 0x20(%rsp)
+ffffffff81264257: 65 ff 05 ce 4d 20 01 	incl	%gs:0x1204dce(%rip)
+ffffffff8126425e: 48 8b 83 10 06 00 00 	movq	0x610(%rbx), %rax
+ffffffff81264265: 48 8b 78 70          	movq	0x70(%rax), %rdi
+ffffffff81264269: 65 ff 0d bc 4d 20 01 	decl	%gs:0x1204dbc(%rip)
+ffffffff81264270: 0f 84 f4 03 00 00    	je	0xffffffff8126466a <release_task+0x43a>
+ffffffff81264276: ba 01 00 00 00       	movl	$0x1, %edx
+ffffffff8126427b: 31 f6                	xorl	%esi, %esi
+ffffffff8126427d: e8 2e 55 02 00       	callq	0xffffffff812897b0 <dec_rlimit_ucounts>
+ffffffff81264282: 48 89 df             	movq	%rbx, %rdi
+ffffffff81264285: e8 26 51 25 00       	callq	0xffffffff814b93b0 <pidfs_exit>
+ffffffff8126428a: 48 89 df             	movq	%rbx, %rdi
+ffffffff8126428d: e8 3e b8 09 00       	callq	0xffffffff812ffad0 <cgroup_task_release>
+ffffffff81264292: 4c 8b bb b0 04 00 00 	movq	0x4b0(%rbx), %r15
+ffffffff81264299: 48 c7 c7 c0 87 00 82 	movq	$-0x7dff7840, %rdi      # imm = 0x820087C0
+ffffffff812642a0: e8 1b a6 55 00       	callq	0xffffffff817be8c0 <_raw_write_lock_irq>
+ffffffff812642a5: 48 8d 83 90 04 00 00 	leaq	0x490(%rbx), %rax
+ffffffff812642ac: 48 8b 8b 90 04 00 00 	movq	0x490(%rbx), %rcx
+ffffffff812642b3: 48 39 c1             	cmpq	%rax, %rcx
+ffffffff812642b6: 0f 85 d8 03 00 00    	jne	0xffffffff81264694 <release_task+0x464>
+ffffffff812642bc: 83 7b 30 00          	cmpl	$0x0, 0x30(%rbx)
+ffffffff812642c0: 0f 85 ae 03 00 00    	jne	0xffffffff81264674 <release_task+0x444>
+ffffffff812642c6: 48 8d 83 a0 04 00 00 	leaq	0x4a0(%rbx), %rax
+ffffffff812642cd: 48 8b 8b a0 04 00 00 	movq	0x4a0(%rbx), %rcx
+ffffffff812642d4: 48 39 c1             	cmpq	%rax, %rcx
+ffffffff812642d7: 0f 85 b9 03 00 00    	jne	0xffffffff81264696 <release_task+0x466>
+ffffffff812642dd: 4c 8b ab 68 06 00 00 	movq	0x668(%rbx), %r13
+ffffffff812642e4: 8b ab f0 03 00 00    	movl	0x3f0(%rbx), %ebp
+ffffffff812642ea: 48 8b bb 70 06 00 00 	movq	0x670(%rbx), %rdi
+ffffffff812642f1: 48 89 7c 24 10       	movq	%rdi, 0x10(%rsp)
+ffffffff812642f6: e8 65 a7 55 00       	callq	0xffffffff817bea60 <_raw_spin_lock>
+ffffffff812642fb: 48 8d bb 88 05 00 00 	leaq	0x588(%rbx), %rdi
+ffffffff81264302: e8 69 53 08 00       	callq	0xffffffff812e9670 <cleanup_timers>
+ffffffff81264307: 89 6c 24 04          	movl	%ebp, 0x4(%rsp)
+ffffffff8126430b: 85 ed                	testl	%ebp, %ebp
+ffffffff8126430d: 78 2d                	js	0xffffffff8126433c <release_task+0x10c>
+ffffffff8126430f: 48 8b bb 68 06 00 00 	movq	0x668(%rbx), %rdi
+ffffffff81264316: b8 28 01 00 00       	movl	$0x128, %eax            # imm = 0x128
+ffffffff8126431b: 48 01 c7             	addq	%rax, %rdi
+ffffffff8126431e: e8 4d 53 08 00       	callq	0xffffffff812e9670 <cleanup_timers>
+ffffffff81264323: 49 8b 85 a8 01 00 00 	movq	0x1a8(%r13), %rax
+ffffffff8126432a: 48 89 44 24 08       	movq	%rax, 0x8(%rsp)
+ffffffff8126432f: 49 c7 85 a8 01 00 00 00 00 00 00     	movq	$0x0, 0x1a8(%r13)
+ffffffff8126433a: eb 65                	jmp	0xffffffff812643a1 <release_task+0x171>
+ffffffff8126433c: 41 8b 45 64          	movl	0x64(%r13), %eax
+ffffffff81264340: 85 c0                	testl	%eax, %eax
+ffffffff81264342: 7e 18                	jle	0xffffffff8126435c <release_task+0x12c>
+ffffffff81264344: ff c8                	decl	%eax
+ffffffff81264346: 41 89 45 64          	movl	%eax, 0x64(%r13)
+ffffffff8126434a: 75 10                	jne	0xffffffff8126435c <release_task+0x12c>
+ffffffff8126434c: 49 8b 7d 68          	movq	0x68(%r13), %rdi
+ffffffff81264350: be 03 00 00 00       	movl	$0x3, %esi
+ffffffff81264355: 31 d2                	xorl	%edx, %edx
+ffffffff81264357: e8 a4 ab 02 00       	callq	0xffffffff8128ef00 <try_to_wake_up>
+ffffffff8126435c: 49 39 5d 38          	cmpq	%rbx, 0x38(%r13)
+ffffffff81264360: 75 38                	jne	0xffffffff8126439a <release_task+0x16a>
+ffffffff81264362: 48 8b 83 68 06 00 00 	movq	0x668(%rbx), %rax
+ffffffff81264369: 48 83 c0 10          	addq	$0x10, %rax
+ffffffff8126436d: 48 8b 8b f8 04 00 00 	movq	0x4f8(%rbx), %rcx
+ffffffff81264374: 48 89 4c 24 18       	movq	%rcx, 0x18(%rsp)
+ffffffff81264379: 48 39 c1             	cmpq	%rax, %rcx
+ffffffff8126437c: 74 11                	je	0xffffffff8126438f <release_task+0x15f>
+ffffffff8126437e: 48 8b 44 24 18       	movq	0x18(%rsp), %rax
+ffffffff81264383: 48 c7 c1 08 fb ff ff 	movq	$-0x4f8, %rcx           # imm = 0xFB08
+ffffffff8126438a: 48 01 c8             	addq	%rcx, %rax
+ffffffff8126438d: 75 07                	jne	0xffffffff81264396 <release_task+0x166>
+ffffffff8126438f: 48 8b 83 88 04 00 00 	movq	0x488(%rbx), %rax
+ffffffff81264396: 49 89 45 38          	movq	%rax, 0x38(%r13)
+ffffffff8126439a: 31 c0                	xorl	%eax, %eax
+ffffffff8126439c: 48 89 44 24 08       	movq	%rax, 0x8(%rsp)
+ffffffff812643a1: 4c 8b b3 28 05 00 00 	movq	0x528(%rbx), %r14
+ffffffff812643a8: 4c 8b a3 30 05 00 00 	movq	0x530(%rbx), %r12
+ffffffff812643af: 49 8d ad b4 01 00 00 	leaq	0x1b4(%r13), %rbp
+ffffffff812643b6: 48 89 ef             	movq	%rbp, %rdi
+ffffffff812643b9: e8 a2 a6 55 00       	callq	0xffffffff817bea60 <_raw_spin_lock>
+ffffffff812643be: 41 ff 85 b0 01 00 00 	incl	0x1b0(%r13)
+ffffffff812643c5: 4d 01 b5 b8 01 00 00 	addq	%r14, 0x1b8(%r13)
+ffffffff812643cc: 4d 01 a5 c0 01 00 00 	addq	%r12, 0x1c0(%r13)
+ffffffff812643d3: 48 8b 83 38 05 00 00 	movq	0x538(%rbx), %rax
+ffffffff812643da: 49 01 85 d8 01 00 00 	addq	%rax, 0x1d8(%r13)
+ffffffff812643e1: 48 8b 83 78 05 00 00 	movq	0x578(%rbx), %rax
+ffffffff812643e8: 49 01 85 20 02 00 00 	addq	%rax, 0x220(%r13)
+ffffffff812643ef: 48 8b 83 80 05 00 00 	movq	0x580(%rbx), %rax
+ffffffff812643f6: 49 01 85 28 02 00 00 	addq	%rax, 0x228(%r13)
+ffffffff812643fd: 48 8b 83 58 05 00 00 	movq	0x558(%rbx), %rax
+ffffffff81264404: 49 01 85 00 02 00 00 	addq	%rax, 0x200(%r13)
+ffffffff8126440b: 48 8b 83 60 05 00 00 	movq	0x560(%rbx), %rax
+ffffffff81264412: 49 01 85 08 02 00 00 	addq	%rax, 0x208(%r13)
+ffffffff81264419: 48 8b 83 e8 00 00 00 	movq	0xe8(%rbx), %rax
+ffffffff81264420: 49 01 85 70 02 00 00 	addq	%rax, 0x270(%r13)
+ffffffff81264427: 41 ff 4d 08          	decl	0x8(%r13)
+ffffffff8126442b: 4c 8b b3 b0 04 00 00 	movq	0x4b0(%rbx), %r14
+ffffffff81264432: ff 0d 50 39 26 01    	decl	0x1263950(%rip)         # 0xffffffff824c7d88 <nr_threads>
+ffffffff81264438: 4c 8d 64 24 20       	leaq	0x20(%rsp), %r12
+ffffffff8126443d: 4c 89 e7             	movq	%r12, %rdi
+ffffffff81264440: 48 89 de             	movq	%rbx, %rsi
+ffffffff81264443: 31 d2                	xorl	%edx, %edx
+ffffffff81264445: 31 c9                	xorl	%ecx, %ecx
+ffffffff81264447: e8 74 b8 01 00       	callq	0xffffffff8127fcc0 <__change_pid>
+ffffffff8126444c: 49 83 c6 58          	addq	$0x58, %r14
+ffffffff81264450: 4c 89 f7             	movq	%r14, %rdi
+ffffffff81264453: be 03 00 00 00       	movl	$0x3, %esi
+ffffffff81264458: 31 d2                	xorl	%edx, %edx
+ffffffff8126445a: 31 c9                	xorl	%ecx, %ecx
+ffffffff8126445c: 45 31 c0             	xorl	%r8d, %r8d
+ffffffff8126445f: e8 6c 0c 04 00       	callq	0xffffffff812a50d0 <__wake_up_common_lock>
+ffffffff81264464: 83 7c 24 04 00       	cmpl	$0x0, 0x4(%rsp)
+ffffffff81264469: 49 be 22 01 00 00 00 00 ad de	movabsq	$-0x2152fffffffffede, %r14 # imm = 0xDEAD000000000122
+ffffffff81264473: 0f 88 84 00 00 00    	js	0xffffffff812644fd <release_task+0x2cd>
+ffffffff81264479: 4c 89 e7             	movq	%r12, %rdi
+ffffffff8126447c: 48 89 de             	movq	%rbx, %rsi
+ffffffff8126447f: ba 01 00 00 00       	movl	$0x1, %edx
+ffffffff81264484: 31 c9                	xorl	%ecx, %ecx
+ffffffff81264486: e8 35 b8 01 00       	callq	0xffffffff8127fcc0 <__change_pid>
+ffffffff8126448b: 4c 89 e7             	movq	%r12, %rdi
+ffffffff8126448e: 48 89 de             	movq	%rbx, %rsi
+ffffffff81264491: ba 02 00 00 00       	movl	$0x2, %edx
+ffffffff81264496: 31 c9                	xorl	%ecx, %ecx
+ffffffff81264498: e8 23 b8 01 00       	callq	0xffffffff8127fcc0 <__change_pid>
+ffffffff8126449d: 4c 89 e7             	movq	%r12, %rdi
+ffffffff812644a0: 48 89 de             	movq	%rbx, %rsi
+ffffffff812644a3: ba 03 00 00 00       	movl	$0x3, %edx
+ffffffff812644a8: 31 c9                	xorl	%ecx, %ecx
+ffffffff812644aa: e8 11 b8 01 00       	callq	0xffffffff8127fcc0 <__change_pid>
+ffffffff812644af: 48 8b 83 88 03 00 00 	movq	0x388(%rbx), %rax
+ffffffff812644b6: 48 8b 8b 90 03 00 00 	movq	0x390(%rbx), %rcx
+ffffffff812644bd: 48 89 48 08          	movq	%rcx, 0x8(%rax)
+ffffffff812644c1: 48 89 01             	movq	%rax, (%rcx)
+ffffffff812644c4: 4c 89 b3 90 03 00 00 	movq	%r14, 0x390(%rbx)
+ffffffff812644cb: 48 8d 83 78 04 00 00 	leaq	0x478(%rbx), %rax
+ffffffff812644d2: 48 8b 8b 78 04 00 00 	movq	0x478(%rbx), %rcx
+ffffffff812644d9: 48 8b 93 80 04 00 00 	movq	0x480(%rbx), %rdx
+ffffffff812644e0: 48 89 51 08          	movq	%rdx, 0x8(%rcx)
+ffffffff812644e4: 48 89 0a             	movq	%rcx, (%rdx)
+ffffffff812644e7: 48 89 83 78 04 00 00 	movq	%rax, 0x478(%rbx)
+ffffffff812644ee: 48 89 83 80 04 00 00 	movq	%rax, 0x480(%rbx)
+ffffffff812644f5: 65 48 ff 0d fb 75 20 01      	decq	%gs:0x12075fb(%rip)
+ffffffff812644fd: 48 8b 83 f8 04 00 00 	movq	0x4f8(%rbx), %rax
+ffffffff81264504: 48 8b 8b 00 05 00 00 	movq	0x500(%rbx), %rcx
+ffffffff8126450b: 48 89 48 08          	movq	%rcx, 0x8(%rax)
+ffffffff8126450f: 48 89 01             	movq	%rax, (%rcx)
+ffffffff81264512: 4c 89 b3 00 05 00 00 	movq	%r14, 0x500(%rbx)
+ffffffff81264519: 41 ff 85 b0 01 00 00 	incl	0x1b0(%r13)
+ffffffff81264520: 48 89 ef             	movq	%rbp, %rdi
+ffffffff81264523: e8 48 a4 55 00       	callq	0xffffffff817be970 <_raw_spin_unlock>
+ffffffff81264528: 48 c7 83 70 06 00 00 00 00 00 00     	movq	$0x0, 0x670(%rbx)
+ffffffff81264533: 4c 8b 74 24 10       	movq	0x10(%rsp), %r14
+ffffffff81264538: 4c 89 f7             	movq	%r14, %rdi
+ffffffff8126453b: e8 30 a4 55 00       	callq	0xffffffff817be970 <_raw_spin_unlock>
+ffffffff81264540: 4c 89 f7             	movq	%r14, %rdi
+ffffffff81264543: e8 d8 8e ff ff       	callq	0xffffffff8125d420 <__cleanup_sighand>
+ffffffff81264548: 83 7c 24 04 00       	cmpl	$0x0, 0x4(%rsp)
+ffffffff8126454d: 78 0a                	js	0xffffffff81264559 <release_task+0x329>
+ffffffff8126454f: 48 8b 7c 24 08       	movq	0x8(%rsp), %rdi
+ffffffff81264554: e8 57 a6 3e 00       	callq	0xffffffff8164ebb0 <tty_kref_put>
+ffffffff81264559: 4c 8b a3 88 04 00 00 	movq	0x488(%rbx), %r12
+ffffffff81264560: 49 39 dc             	cmpq	%rbx, %r12
+ffffffff81264563: 74 5b                	je	0xffffffff812645c0 <release_task+0x390>
+ffffffff81264565: 41 8b b4 24 f0 03 00 00      	movl	0x3f0(%r12), %esi
+ffffffff8126456d: 85 f6                	testl	%esi, %esi
+ffffffff8126456f: 78 4f                	js	0xffffffff812645c0 <release_task+0x390>
+ffffffff81264571: 49 8b 84 24 68 06 00 00      	movq	0x668(%r12), %rax
+ffffffff81264579: 48 8d 48 10          	leaq	0x10(%rax), %rcx
+ffffffff8126457d: 49 39 8c 24 f8 04 00 00      	cmpq	%rcx, 0x4f8(%r12)
+ffffffff81264585: 75 39                	jne	0xffffffff812645c0 <release_task+0x390>
+ffffffff81264587: 41 83 bc 24 e8 03 00 00 20   	cmpl	$0x20, 0x3e8(%r12)
+ffffffff81264590: 75 2e                	jne	0xffffffff812645c0 <release_task+0x390>
+ffffffff81264592: f6 40 74 04          	testb	$0x4, 0x74(%rax)
+ffffffff81264596: 74 0b                	je	0xffffffff812645a3 <release_task+0x373>
+ffffffff81264598: 8b 40 60             	movl	0x60(%rax), %eax
+ffffffff8126459b: 41 89 84 24 ec 03 00 00      	movl	%eax, 0x3ec(%r12)
+ffffffff812645a3: 4c 89 e7             	movq	%r12, %rdi
+ffffffff812645a6: e8 05 b0 00 00       	callq	0xffffffff8126f5b0 <do_notify_parent>
+ffffffff812645ab: 84 c0                	testb	%al, %al
+ffffffff812645ad: 74 11                	je	0xffffffff812645c0 <release_task+0x390>
+ffffffff812645af: 41 c7 84 24 e8 03 00 00 10 00 00 00  	movl	$0x10, 0x3e8(%r12)
+ffffffff812645bb: 40 b5 01             	movb	$0x1, %bpl
+ffffffff812645be: eb 02                	jmp	0xffffffff812645c2 <release_task+0x392>
+ffffffff812645c0: 31 ed                	xorl	%ebp, %ebp
+ffffffff812645c2: 48 c7 c7 c0 87 00 82 	movq	$-0x7dff7840, %rdi      # imm = 0x820087C0
+ffffffff812645c9: e8 22 a2 55 00       	callq	0xffffffff817be7f0 <_raw_write_unlock_irq>
+ffffffff812645ce: 49 8d 7f 50          	leaq	0x50(%r15), %rdi
+ffffffff812645d2: 49 83 c7 08          	addq	$0x8, %r15
+ffffffff812645d6: 4c 89 fe             	movq	%r15, %rsi
+ffffffff812645d9: e8 62 c4 27 00       	callq	0xffffffff814e0a40 <proc_invalidate_siblings_dcache>
+ffffffff812645de: 48 8b 83 10 06 00 00 	movq	0x610(%rbx), %rax
+ffffffff812645e5: 48 8b 78 68          	movq	0x68(%rax), %rdi
+ffffffff812645e9: 48 85 ff             	testq	%rdi, %rdi
+ffffffff812645ec: 74 0c                	je	0xffffffff812645fa <release_task+0x3ca>
+ffffffff812645ee: 48 81 c7 00 01 00 00 	addq	$0x100, %rdi            # imm = 0x100
+ffffffff812645f5: e8 b6 15 02 00       	callq	0xffffffff81285bb0 <__ns_ref_active_put>
+ffffffff812645fa: 48 8d bb e8 00 00 00 	leaq	0xe8(%rbx), %rdi
+ffffffff81264601: be 08 00 00 00       	movl	$0x8, %esi
+ffffffff81264606: e8 e5 61 40 00       	callq	0xffffffff8166a7f0 <add_device_randomness>
+ffffffff8126460b: 41 be 03 00 00 00    	movl	$0x3, %r14d
+ffffffff81264611: 4a 8b 7c f4 20       	movq	0x20(%rsp,%r14,8), %rdi
+ffffffff81264616: 48 85 ff             	testq	%rdi, %rdi
+ffffffff81264619: 74 05                	je	0xffffffff81264620 <release_task+0x3f0>
+ffffffff8126461b: e8 e0 af 01 00       	callq	0xffffffff8127f600 <free_pid>
+ffffffff81264620: 49 83 c6 ff          	addq	$-0x1, %r14
+ffffffff81264624: 72 eb                	jb	0xffffffff81264611 <release_task+0x3e1>
+ffffffff81264626: 48 83 bb d8 03 00 00 00      	cmpq	$0x0, 0x3d8(%rbx)
+ffffffff8126462e: 75 51                	jne	0xffffffff81264681 <release_task+0x451>
+ffffffff81264630: 48 8d bb 90 06 00 00 	leaq	0x690(%rbx), %rdi
+ffffffff81264637: e8 e4 a0 00 00       	callq	0xffffffff8126e720 <flush_sigqueue>
+ffffffff8126463c: 83 bb f0 03 00 00 00 	cmpl	$0x0, 0x3f0(%rbx)
+ffffffff81264643: 78 10                	js	0xffffffff81264655 <release_task+0x425>
+ffffffff81264645: 48 8b bb 68 06 00 00 	movq	0x668(%rbx), %rdi
+ffffffff8126464c: 48 83 c7 40          	addq	$0x40, %rdi
+ffffffff81264650: e8 cb a0 00 00       	callq	0xffffffff8126e720 <flush_sigqueue>
+ffffffff81264655: 48 89 df             	movq	%rbx, %rdi
+ffffffff81264658: e8 83 01 00 00       	callq	0xffffffff812647e0 <put_task_struct_rcu_user>
+ffffffff8126465d: 4c 89 e3             	movq	%r12, %rbx
+ffffffff81264660: 40 84 ed             	testb	%bpl, %bpl
+ffffffff81264663: 74 20                	je	0xffffffff81264685 <release_task+0x455>
+ffffffff81264665: e9 d7 fb ff ff       	jmp	0xffffffff81264241 <release_task+0x11>
+ffffffff8126466a: e8 51 da f9 ff       	callq	0xffffffff812020c0 <preempt_schedule_thunk>
+ffffffff8126466f: e9 02 fc ff ff       	jmp	0xffffffff81264276 <release_task+0x46>
+ffffffff81264674: 48 89 df             	movq	%rbx, %rdi
+ffffffff81264677: e8 e4 67 00 00       	callq	0xffffffff8126ae60 <__ptrace_unlink>
+ffffffff8126467c: e9 45 fc ff ff       	jmp	0xffffffff812642c6 <release_task+0x96>
+ffffffff81264681: 0f 0b                	ud2
+ffffffff81264683: eb ab                	jmp	0xffffffff81264630 <release_task+0x400>
+ffffffff81264685: 48 83 c4 40          	addq	$0x40, %rsp
+ffffffff81264689: 5b                   	popq	%rbx
+ffffffff8126468a: 41 5c                	popq	%r12
+ffffffff8126468c: 41 5d                	popq	%r13
+ffffffff8126468e: 41 5e                	popq	%r14
+ffffffff81264690: 41 5f                	popq	%r15
+ffffffff81264692: 5d                   	popq	%rbp
+ffffffff81264693: c3                   	retq
+ffffffff81264694: 0f 0b                	ud2
+ffffffff81264696: 0f 0b                	ud2
+ffffffff81264698: cc                   	int3
+ffffffff81264699: cc                   	int3
+ffffffff8126469a: cc                   	int3
+ffffffff8126469b: cc                   	int3
+ffffffff8126469c: cc                   	int3
+ffffffff8126469d: cc                   	int3
+ffffffff8126469e: cc                   	int3
+ffffffff8126469f: cc                   	int3

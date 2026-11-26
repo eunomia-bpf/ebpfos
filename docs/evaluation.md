@@ -53,6 +53,18 @@ eval.tex 开头只问了两个问题：进程、文件、请求能不能有自�
 
 状态列由 coordinator 按已发布的结果更新（最近一次 2026-11-25 22:04 UTC）。
 
+RQ5 的 trusted 层边界已有实际故障归因：真实更新流 ad1cafa1bdaa 的
+release_task 普通加载拒绝 −13，随后 trusted 程序19发布并执行了旧布局访问。
+保留对象的 `p->real_cred->ucounts` 偏移为 `0x590`、`0x68`，实际 Native
+镜像为 `0x610`、`0x70`；故障指令先从当前任务的 CPU timer 队列根取到0，
+再读 `0+0x68`。对象没有 CO-RE 字段重定位，JIT 保留了对象的旧偏移。
+具名原因是历史布局对象与当前镜像不匹配，发生在补丁改动的 sighand
+协议之前；不归为上游修复源码本身的错误，也不归为 verified 安全准入。
+三次 Oops、反汇编、字段表及限制见
+[更新流分析](../experiments/usecases/update-stream-20261124/analysis.md)。
+这说明 trusted 路径能接入普通验证未接受、且布局不匹配的程序；发布成功不代表
+布局或组合安全。此次只读取保留数据，没有重跑 guest、重编或改变准入规则。
+
 ### 执行过的函数数怎么测（RQ1，第 7 项）
 
 最终 AOT 镜像上按时间采样，不再依赖 bpf_stats（静态 AOT 定义不经过它）。will 上没有 perf 和 tracefs，

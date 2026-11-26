@@ -1,3 +1,5 @@
+VERIFY11-26，19:58指示第1步（RQ2/RQ5）：release_task fault具名为历史布局对象接入当前镜像。保留BPF PC9/10与JIT+0x58/+0x5f均取task+0x590再cred+0x68，源exit.c:261的task_ucounts(p)；本镜像对应0x610/0x70，旧task偏移实际落CPU timer rb_node。BTF、native反汇编、无CO-RE记录及串口机器码彼此对应；故障先于sighand补丁变化，非后修复源码或JIT编码错误。普通-13后trusted19跳过proof并崩溃，是trusted边界证据、非verified准入；完整数据/analysis/RQ5已记。继续第2步OOM归因，不起新guest/重编/改准入。
+
 VERIFY11-26 19:38（RQ2）：后台1906完成0，next-arm-after-30共31结束guest/27收据；12完整/2部分/13无绑定及3OOM不变，新增ad1cafa1无最终receipt/export但串口发布恢复2/2后release_task trusted19三次NULL Oops（JIT+0x5f,CR2=0x68），build2。完整raw/observations.json已留，不计完整成功或OOM；最终服务未知也不被summary旧3失败数覆盖。主任务1903唯一服务五对运行，无性能结论。本turn不再追加observer，下一turn开头消费新目录；冻结项及论文不改、CC/LD/AR0/0/0。
 
 VERIFY11-26 19:34（RQ2/RQ7/RQ5）：099b8e9853已先发布原/候选完整诊断；唯一五对1903/trial1795721517096619265再次dry0、15GiB available/精确request核对后按own id实际启动，trusted未验证、原keep规则/十臂交替/无debugger不变，尚无收益结果。后台1904立即完成0，next-arm-after-28增至30完成/27收据=12完整、2部分、13无绑定，另3OOM未知/服务完整性失败。新增159fdc3e两普通verified入口发布恢复2/2（732.792248/0.288146ms），314bd592三根均缺.str未载入；完整raw/CSV/job资源保留。下一collector从30版表后台接续，不作lane等待点；论文/冻结项不改、CC/LD/AR0/0/0。

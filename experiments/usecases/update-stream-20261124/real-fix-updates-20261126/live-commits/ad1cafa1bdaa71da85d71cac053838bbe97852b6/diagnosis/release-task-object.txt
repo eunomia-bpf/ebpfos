@@ -1,0 +1,419 @@
+
+/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package/object-0.o:	file format elf64-bpf
+
+Disassembly of section component/release_task:
+
+0000000000000000 <release_task>:
+; /ebpfos/source/kernel/exit.c:250
+       0:	bf 16 00 00 00 00 00 00	r6 = r1
+       1:	18 08 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r8 = 0x0 ll
+		0000000000000008:  R_BPF_64_64	__percpu_area
+       3:	07 08 00 00 2c 40 01 00	r8 += 0x1402c
+
+0000000000000020 <LBB0_1>:
+; /ebpfos/source/kernel/exit.c:257
+       4:	7a 0a f0 ff 00 00 00 00	*(u64 *)(r10 - 0x10) = 0x0
+       5:	7a 0a e8 ff 00 00 00 00	*(u64 *)(r10 - 0x18) = 0x0
+       6:	7a 0a e0 ff 00 00 00 00	*(u64 *)(r10 - 0x20) = 0x0
+       7:	7a 0a d8 ff 00 00 00 00	*(u64 *)(r10 - 0x28) = 0x0
+; /ebpfos/source/arch/x86/include/asm/preempt.h:80
+       8:	85 50 00 00 00 00 00 00	call 0x0
+; /ebpfos/source/kernel/exit.c:261
+       9:	79 61 90 05 00 00 00 00	r1 = *(u64 *)(r6 + 0x590)
+      10:	79 17 68 00 00 00 00 00	r7 = *(u64 *)(r1 + 0x68)
+; /ebpfos/source/arch/x86/include/asm/preempt.h:95
+      11:	85 50 00 00 c8 01 00 00	call 0x1c8
+      12:	54 01 00 00 ff 00 00 00	w1 &= 0xff
+; /ebpfos/source/include/linux/rcupdate.h:110
+      13:	16 01 01 00 00 00 00 00	if w1 == 0x0 goto +0x1 <LBB0_3>
+      14:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000070:  R_BPF_64_32	preempt_schedule_thunk
+
+0000000000000078 <LBB0_3>:
+; /ebpfos/source/kernel/exit.c:261
+      15:	bf 71 00 00 00 00 00 00	r1 = r7
+      16:	b4 02 00 00 00 00 00 00	w2 = 0x0
+      17:	b7 03 00 00 01 00 00 00	r3 = 0x1
+      18:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000090:  R_BPF_64_32	dec_rlimit_ucounts
+; /ebpfos/source/kernel/exit.c:263
+      19:	bf 61 00 00 00 00 00 00	r1 = r6
+      20:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000000a0:  R_BPF_64_32	pidfs_exit
+; /ebpfos/source/include/linux/pid.h:218
+      21:	79 67 b0 04 00 00 00 00	r7 = *(u64 *)(r6 + 0x4b0)
+; /ebpfos/source/kernel/exit.c:269
+      22:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+		00000000000000b0:  R_BPF_64_64	tasklist_lock
+      24:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000000c0:  R_BPF_64_32	_raw_write_lock_irq
+; /ebpfos/source/include/linux/list.h:404
+      25:	79 61 90 04 00 00 00 00	r1 = *(u64 *)(r6 + 0x490)
+; /ebpfos/source/include/linux/ptrace.h:229
+      26:	bf 62 00 00 00 00 00 00	r2 = r6
+      27:	07 02 00 00 90 04 00 00	r2 += 0x490
+; /ebpfos/source/include/linux/ptrace.h:229
+      28:	1d 21 02 00 00 00 00 00	if r1 == r2 goto +0x2 <LBB0_5>
+      29:	85 50 00 00 a0 03 00 00	call 0x3a0
+      30:	95 00 00 00 00 00 00 00	exit
+
+00000000000000f8 <LBB0_5>:
+; /ebpfos/source/include/linux/ptrace.h:97
+      31:	61 61 30 00 00 00 00 00	r1 = *(u32 *)(r6 + 0x30)
+      32:	16 01 02 00 00 00 00 00	if w1 == 0x0 goto +0x2 <LBB0_7>
+; /ebpfos/source/include/linux/ptrace.h:98
+      33:	bf 61 00 00 00 00 00 00	r1 = r6
+      34:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000110:  R_BPF_64_32	__ptrace_unlink
+
+0000000000000118 <LBB0_7>:
+; /ebpfos/source/include/linux/list.h:404
+      35:	79 61 a0 04 00 00 00 00	r1 = *(u64 *)(r6 + 0x4a0)
+; /ebpfos/source/include/linux/ptrace.h:231
+      36:	bf 62 00 00 00 00 00 00	r2 = r6
+      37:	07 02 00 00 a0 04 00 00	r2 += 0x4a0
+; /ebpfos/source/include/linux/ptrace.h:231
+      38:	1d 21 02 00 00 00 00 00	if r1 == r2 goto +0x2 <LBB0_9>
+      39:	85 50 00 00 58 05 00 00	call 0x558
+      40:	95 00 00 00 00 00 00 00	exit
+
+0000000000000148 <LBB0_9>:
+      41:	7b 7a d0 ff 00 00 00 00	*(u64 *)(r10 - 0x30) = r7
+; /ebpfos/source/include/linux/sched/signal.h:707
+      42:	61 67 f0 03 00 00 00 00	r7 = *(u32 *)(r6 + 0x3f0)
+; /ebpfos/source/kernel/exit.c:162
+      43:	79 69 d0 05 00 00 00 00	r9 = *(u64 *)(r6 + 0x5d0)
+; /ebpfos/source/kernel/exit.c:168
+      44:	79 61 d8 05 00 00 00 00	r1 = *(u64 *)(r6 + 0x5d8)
+      45:	7b 1a c0 ff 00 00 00 00	*(u64 *)(r10 - 0x40) = r1
+; /ebpfos/source/include/linux/spinlock.h:342
+      46:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000170:  R_BPF_64_32	_raw_spin_lock
+      47:	63 7a ac ff 00 00 00 00	*(u32 *)(r10 - 0x54) = r7
+; /ebpfos/source/kernel/exit.c:178
+      48:	c6 07 ae 00 00 00 00 00	if w7 s< 0x0 goto +0xae <LBB0_11>
+; /ebpfos/source/kernel/exit.c:179
+      49:	79 91 b8 00 00 00 00 00	r1 = *(u64 *)(r9 + 0xb8)
+; /ebpfos/source/kernel/exit.c:180
+      50:	7b 1a b0 ff 00 00 00 00	*(u64 *)(r10 - 0x50) = r1
+      51:	7a 09 b8 00 00 00 00 00	*(u64 *)(r9 + 0xb8) = 0x0
+      52:	79 a3 d0 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x30)
+
+00000000000001a8 <LBB0_20>:
+      53:	7b 8a c8 ff 00 00 00 00	*(u64 *)(r10 - 0x38) = r8
+; /ebpfos/source/include/linux/sched/cputime.h:21
+      54:	79 67 30 05 00 00 00 00	r7 = *(u64 *)(r6 + 0x530)
+; /ebpfos/source/include/linux/sched/cputime.h:20
+      55:	79 68 28 05 00 00 00 00	r8 = *(u64 *)(r6 + 0x528)
+; /ebpfos/source/include/linux/seqlock.h:880
+      56:	bf 91 00 00 00 00 00 00	r1 = r9
+      57:	07 01 00 00 c4 00 00 00	r1 += 0xc4
+      58:	7b 1a b8 ff 00 00 00 00	*(u64 *)(r10 - 0x48) = r1
+; /ebpfos/source/include/linux/spinlock.h:342
+      59:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000001d8:  R_BPF_64_32	_raw_spin_lock
+; /ebpfos/source/include/linux/seqlock.h:432
+      60:	61 91 c0 00 00 00 00 00	r1 = *(u32 *)(r9 + 0xc0)
+      61:	04 01 00 00 01 00 00 00	w1 += 0x1
+      62:	63 19 c0 00 00 00 00 00	*(u32 *)(r9 + 0xc0) = r1
+; /ebpfos/source/kernel/exit.c:201
+      63:	79 91 c8 00 00 00 00 00	r1 = *(u64 *)(r9 + 0xc8)
+      64:	0f 81 00 00 00 00 00 00	r1 += r8
+      65:	7b 19 c8 00 00 00 00 00	*(u64 *)(r9 + 0xc8) = r1
+; /ebpfos/source/kernel/exit.c:202
+      66:	79 91 d0 00 00 00 00 00	r1 = *(u64 *)(r9 + 0xd0)
+      67:	0f 71 00 00 00 00 00 00	r1 += r7
+      68:	7b 19 d0 00 00 00 00 00	*(u64 *)(r9 + 0xd0) = r1
+; /ebpfos/source/kernel/exit.c:203
+      69:	79 91 e8 00 00 00 00 00	r1 = *(u64 *)(r9 + 0xe8)
+; /ebpfos/source/include/linux/sched/cputime.h:27
+      70:	79 62 38 05 00 00 00 00	r2 = *(u64 *)(r6 + 0x538)
+; /ebpfos/source/kernel/exit.c:203
+      71:	0f 21 00 00 00 00 00 00	r1 += r2
+      72:	7b 19 e8 00 00 00 00 00	*(u64 *)(r9 + 0xe8) = r1
+; /ebpfos/source/kernel/exit.c:204
+      73:	79 91 30 01 00 00 00 00	r1 = *(u64 *)(r9 + 0x130)
+      74:	79 62 78 05 00 00 00 00	r2 = *(u64 *)(r6 + 0x578)
+      75:	0f 21 00 00 00 00 00 00	r1 += r2
+      76:	7b 19 30 01 00 00 00 00	*(u64 *)(r9 + 0x130) = r1
+; /ebpfos/source/kernel/exit.c:205
+      77:	79 91 38 01 00 00 00 00	r1 = *(u64 *)(r9 + 0x138)
+      78:	79 62 80 05 00 00 00 00	r2 = *(u64 *)(r6 + 0x580)
+      79:	0f 21 00 00 00 00 00 00	r1 += r2
+      80:	7b 19 38 01 00 00 00 00	*(u64 *)(r9 + 0x138) = r1
+; /ebpfos/source/kernel/exit.c:206
+      81:	79 91 10 01 00 00 00 00	r1 = *(u64 *)(r9 + 0x110)
+      82:	79 62 58 05 00 00 00 00	r2 = *(u64 *)(r6 + 0x558)
+      83:	0f 21 00 00 00 00 00 00	r1 += r2
+      84:	7b 19 10 01 00 00 00 00	*(u64 *)(r9 + 0x110) = r1
+; /ebpfos/source/kernel/exit.c:207
+      85:	79 61 60 05 00 00 00 00	r1 = *(u64 *)(r6 + 0x560)
+      86:	79 92 18 01 00 00 00 00	r2 = *(u64 *)(r9 + 0x118)
+      87:	0f 12 00 00 00 00 00 00	r2 += r1
+      88:	7b 29 18 01 00 00 00 00	*(u64 *)(r9 + 0x118) = r2
+; /ebpfos/source/kernel/exit.c:211
+      89:	79 61 e8 00 00 00 00 00	r1 = *(u64 *)(r6 + 0xe8)
+      90:	79 92 80 01 00 00 00 00	r2 = *(u64 *)(r9 + 0x180)
+      91:	0f 12 00 00 00 00 00 00	r2 += r1
+      92:	7b 29 80 01 00 00 00 00	*(u64 *)(r9 + 0x180) = r2
+; /ebpfos/source/kernel/exit.c:212
+      93:	61 91 08 00 00 00 00 00	r1 = *(u32 *)(r9 + 0x8)
+      94:	04 01 00 00 ff ff ff ff	w1 += -0x1
+      95:	63 19 08 00 00 00 00 00	*(u32 *)(r9 + 0x8) = r1
+      96:	18 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r2 = 0x0 ll
+		0000000000000300:  R_BPF_64_64	nr_threads
+; /ebpfos/source/kernel/exit.c:140
+      98:	61 21 00 00 00 00 00 00	r1 = *(u32 *)(r2 + 0x0)
+      99:	04 01 00 00 ff ff ff ff	w1 += -0x1
+; /ebpfos/source/include/linux/pid.h:218
+     100:	79 67 b0 04 00 00 00 00	r7 = *(u64 *)(r6 + 0x4b0)
+; /ebpfos/source/kernel/exit.c:140
+     101:	63 12 00 00 00 00 00 00	*(u32 *)(r2 + 0x0) = r1
+     102:	bf a1 00 00 00 00 00 00	r1 = r10
+     103:	07 01 00 00 d8 ff ff ff	r1 += -0x28
+; /ebpfos/source/kernel/exit.c:142
+     104:	bf 62 00 00 00 00 00 00	r2 = r6
+     105:	b4 03 00 00 00 00 00 00	w3 = 0x0
+     106:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000350:  R_BPF_64_32	detach_pid
+; /ebpfos/source/kernel/exit.c:143
+     107:	07 07 00 00 58 00 00 00	r7 += 0x58
+     108:	bf 71 00 00 00 00 00 00	r1 = r7
+     109:	b4 02 00 00 03 00 00 00	w2 = 0x3
+     110:	b4 03 00 00 00 00 00 00	w3 = 0x0
+     111:	b7 04 00 00 00 00 00 00	r4 = 0x0
+     112:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000380:  R_BPF_64_32	__wake_up
+     113:	18 08 00 00 22 01 00 00 00 00 00 00 00 00 ad de	r8 = -0x2152fffffffffede ll
+; /ebpfos/source/kernel/exit.c:145
+     115:	61 a1 ac ff 00 00 00 00	r1 = *(u32 *)(r10 - 0x54)
+     116:	c6 01 1f 00 00 00 00 00	if w1 s< 0x0 goto +0x1f <LBB0_22>
+     117:	bf a7 00 00 00 00 00 00	r7 = r10
+; /ebpfos/source/kernel/exit.c:146
+     118:	07 07 00 00 d8 ff ff ff	r7 += -0x28
+     119:	bf 71 00 00 00 00 00 00	r1 = r7
+     120:	bf 62 00 00 00 00 00 00	r2 = r6
+     121:	b4 03 00 00 01 00 00 00	w3 = 0x1
+     122:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000003d0:  R_BPF_64_32	detach_pid
+; /ebpfos/source/kernel/exit.c:147
+     123:	bf 71 00 00 00 00 00 00	r1 = r7
+     124:	bf 62 00 00 00 00 00 00	r2 = r6
+     125:	b4 03 00 00 02 00 00 00	w3 = 0x2
+     126:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000003f0:  R_BPF_64_32	detach_pid
+; /ebpfos/source/kernel/exit.c:148
+     127:	bf 71 00 00 00 00 00 00	r1 = r7
+     128:	bf 62 00 00 00 00 00 00	r2 = r6
+     129:	b4 03 00 00 03 00 00 00	w3 = 0x3
+     130:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000410:  R_BPF_64_32	detach_pid
+; /ebpfos/source/include/linux/list.h:249
+     131:	79 61 88 03 00 00 00 00	r1 = *(u64 *)(r6 + 0x388)
+     132:	79 62 90 03 00 00 00 00	r2 = *(u64 *)(r6 + 0x390)
+; /ebpfos/source/include/linux/list.h:226
+     133:	7b 21 08 00 00 00 00 00	*(u64 *)(r1 + 0x8) = r2
+; /ebpfos/source/include/linux/list.h:227
+     134:	7b 12 00 00 00 00 00 00	*(u64 *)(r2 + 0x0) = r1
+; /ebpfos/source/include/linux/rculist.h:179
+     135:	7b 86 90 03 00 00 00 00	*(u64 *)(r6 + 0x390) = r8
+; /ebpfos/source/include/linux/list.h:249
+     136:	79 61 80 04 00 00 00 00	r1 = *(u64 *)(r6 + 0x480)
+     137:	79 62 78 04 00 00 00 00	r2 = *(u64 *)(r6 + 0x478)
+; /ebpfos/source/include/linux/list.h:226
+     138:	7b 12 08 00 00 00 00 00	*(u64 *)(r2 + 0x8) = r1
+; /ebpfos/source/include/linux/list.h:227
+     139:	7b 21 00 00 00 00 00 00	*(u64 *)(r1 + 0x0) = r2
+; /ebpfos/source/kernel/exit.c:151
+     140:	bf 61 00 00 00 00 00 00	r1 = r6
+     141:	07 01 00 00 78 04 00 00	r1 += 0x478
+; /ebpfos/source/include/linux/list.h:45
+     142:	7b 16 78 04 00 00 00 00	*(u64 *)(r6 + 0x478) = r1
+; /ebpfos/source/include/linux/list.h:46
+     143:	7b 16 80 04 00 00 00 00	*(u64 *)(r6 + 0x480) = r1
+; /ebpfos/source/kernel/exit.c:152
+     144:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+		0000000000000480:  R_BPF_64_64	__percpu_area
+     146:	07 01 00 00 f8 6a 01 00	r1 += 0x16af8
+     147:	85 50 00 00 10 07 00 00	call 0x710
+
+00000000000004a0 <LBB0_22>:
+; /ebpfos/source/include/linux/list.h:249
+     148:	79 61 f8 04 00 00 00 00	r1 = *(u64 *)(r6 + 0x4f8)
+     149:	79 62 00 05 00 00 00 00	r2 = *(u64 *)(r6 + 0x500)
+; /ebpfos/source/include/linux/list.h:226
+     150:	7b 21 08 00 00 00 00 00	*(u64 *)(r1 + 0x8) = r2
+; /ebpfos/source/include/linux/list.h:227
+     151:	7b 12 00 00 00 00 00 00	*(u64 *)(r2 + 0x0) = r1
+; /ebpfos/source/include/linux/rculist.h:179
+     152:	7b 86 00 05 00 00 00 00	*(u64 *)(r6 + 0x500) = r8
+; /ebpfos/source/include/linux/seqlock.h:453
+     153:	61 91 c0 00 00 00 00 00	r1 = *(u32 *)(r9 + 0xc0)
+     154:	04 01 00 00 01 00 00 00	w1 += 0x1
+     155:	63 19 c0 00 00 00 00 00	*(u32 *)(r9 + 0xc0) = r1
+; /ebpfos/source/include/linux/spinlock.h:390
+     156:	79 a1 b8 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x48)
+     157:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000004e8:  R_BPF_64_32	_raw_spin_unlock
+; /ebpfos/source/kernel/exit.c:221
+     158:	7a 06 d8 05 00 00 00 00	*(u64 *)(r6 + 0x5d8) = 0x0
+     159:	79 a7 c0 ff 00 00 00 00	r7 = *(u64 *)(r10 - 0x40)
+; /ebpfos/source/include/linux/spinlock.h:390
+     160:	bf 71 00 00 00 00 00 00	r1 = r7
+     161:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000508:  R_BPF_64_32	_raw_spin_unlock
+; /ebpfos/source/kernel/exit.c:224
+     162:	bf 71 00 00 00 00 00 00	r1 = r7
+     163:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000518:  R_BPF_64_32	__cleanup_sighand
+; /ebpfos/source/kernel/exit.c:225
+     164:	61 a1 ac ff 00 00 00 00	r1 = *(u32 *)(r10 - 0x54)
+     165:	c6 01 02 00 00 00 00 00	if w1 s< 0x0 goto +0x2 <LBB0_24>
+; /ebpfos/source/kernel/exit.c:226
+     166:	79 a1 b0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x50)
+     167:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000538:  R_BPF_64_32	tty_kref_put
+
+0000000000000540 <LBB0_24>:
+     168:	b4 09 00 00 00 00 00 00	w9 = 0x0
+; /ebpfos/source/kernel/exit.c:279
+     169:	79 68 88 04 00 00 00 00	r8 = *(u64 *)(r6 + 0x488)
+; /ebpfos/source/kernel/exit.c:280
+     170:	1d 68 15 00 00 00 00 00	if r8 == r6 goto +0x15 <LBB0_32>
+; /ebpfos/source/include/linux/sched/signal.h:707
+     171:	61 82 f0 03 00 00 00 00	r2 = *(u32 *)(r8 + 0x3f0)
+; /ebpfos/source/include/linux/sched/signal.h:734
+     172:	c6 02 13 00 00 00 00 00	if w2 s< 0x0 goto +0x13 <LBB0_32>
+; /ebpfos/source/include/linux/list.h:385
+     173:	79 83 f8 04 00 00 00 00	r3 = *(u64 *)(r8 + 0x4f8)
+; /ebpfos/source/include/linux/sched/signal.h:735
+     174:	79 81 d0 05 00 00 00 00	r1 = *(u64 *)(r8 + 0x5d0)
+     175:	bf 14 00 00 00 00 00 00	r4 = r1
+     176:	07 04 00 00 10 00 00 00	r4 += 0x10
+; /ebpfos/source/kernel/exit.c:281
+     177:	5d 43 0e 00 00 00 00 00	if r3 != r4 goto +0xe <LBB0_32>
+     178:	61 83 e8 03 00 00 00 00	r3 = *(u32 *)(r8 + 0x3e8)
+; /ebpfos/source/kernel/exit.c:280
+     179:	56 03 0c 00 20 00 00 00	if w3 != 0x20 goto +0xc <LBB0_32>
+; /ebpfos/source/kernel/exit.c:283
+     180:	61 13 74 00 00 00 00 00	r3 = *(u32 *)(r1 + 0x74)
+     181:	54 03 00 00 04 00 00 00	w3 &= 0x4
+     182:	16 03 02 00 00 00 00 00	if w3 == 0x0 goto +0x2 <LBB0_30>
+; /ebpfos/source/kernel/exit.c:284
+     183:	61 11 60 00 00 00 00 00	r1 = *(u32 *)(r1 + 0x60)
+     184:	63 18 ec 03 00 00 00 00	*(u32 *)(r8 + 0x3ec) = r1
+
+00000000000005c8 <LBB0_30>:
+; /ebpfos/source/kernel/exit.c:290
+     185:	bf 81 00 00 00 00 00 00	r1 = r8
+     186:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000005d0:  R_BPF_64_32	do_notify_parent
+     187:	57 00 00 00 01 00 00 00	r0 &= 0x1
+     188:	54 00 00 00 01 00 00 00	w0 &= 0x1
+; /ebpfos/source/kernel/exit.c:291
+     189:	16 00 02 00 00 00 00 00	if w0 == 0x0 goto +0x2 <LBB0_32>
+; /ebpfos/source/kernel/exit.c:292
+     190:	62 08 e8 03 10 00 00 00	*(u32 *)(r8 + 0x3e8) = 0x10
+     191:	b4 09 00 00 01 00 00 00	w9 = 0x1
+
+0000000000000600 <LBB0_32>:
+     192:	bf 67 00 00 00 00 00 00	r7 = r6
+     193:	07 07 00 00 e8 00 00 00	r7 += 0xe8
+; /ebpfos/source/kernel/exit.c:295
+     194:	18 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00	r1 = 0x0 ll
+		0000000000000610:  R_BPF_64_64	tasklist_lock
+     196:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000620:  R_BPF_64_32	_raw_write_unlock_irq
+; /ebpfos/source/kernel/exit.c:297
+     197:	79 a1 d0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x30)
+     198:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000630:  R_BPF_64_32	proc_flush_pid
+; /ebpfos/source/kernel/exit.c:298
+     199:	bf 61 00 00 00 00 00 00	r1 = r6
+     200:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000640:  R_BPF_64_32	exit_cred_namespaces
+; /ebpfos/source/kernel/exit.c:299
+     201:	bf 71 00 00 00 00 00 00	r1 = r7
+     202:	b7 02 00 00 08 00 00 00	r2 = 0x8
+     203:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000658:  R_BPF_64_32	add_device_randomness
+     204:	bf a1 00 00 00 00 00 00	r1 = r10
+     205:	07 01 00 00 d8 ff ff ff	r1 += -0x28
+; /ebpfos/source/kernel/exit.c:301
+     206:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000670:  R_BPF_64_32	free_pids
+; /ebpfos/source/kernel/exit.c:302
+     207:	bf 61 00 00 00 00 00 00	r1 = r6
+     208:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000680:  R_BPF_64_32	release_thread
+; /ebpfos/source/kernel/exit.c:309
+     209:	bf 61 00 00 00 00 00 00	r1 = r6
+     210:	07 01 00 00 f8 05 00 00	r1 += 0x5f8
+; /ebpfos/source/kernel/exit.c:309
+     211:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000698:  R_BPF_64_32	flush_sigqueue
+; /ebpfos/source/include/linux/sched/signal.h:707
+     212:	61 61 f0 03 00 00 00 00	r1 = *(u32 *)(r6 + 0x3f0)
+; /ebpfos/source/kernel/exit.c:310
+     213:	c6 01 03 00 00 00 00 00	if w1 s< 0x0 goto +0x3 <LBB0_34>
+; /ebpfos/source/kernel/exit.c:311
+     214:	79 61 d0 05 00 00 00 00	r1 = *(u64 *)(r6 + 0x5d0)
+     215:	07 01 00 00 40 00 00 00	r1 += 0x40
+     216:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000006c0:  R_BPF_64_32	flush_sigqueue
+
+00000000000006c8 <LBB0_34>:
+; /ebpfos/source/kernel/exit.c:313
+     217:	bf 61 00 00 00 00 00 00	r1 = r6
+     218:	85 10 00 00 ff ff ff ff	call -0x1
+		00000000000006d0:  R_BPF_64_32	put_task_struct_rcu_user
+     219:	bf 86 00 00 00 00 00 00	r6 = r8
+     220:	79 a8 c8 ff 00 00 00 00	r8 = *(u64 *)(r10 - 0x38)
+; /ebpfos/source/kernel/exit.c:316
+     221:	56 09 26 ff 00 00 00 00	if w9 != 0x0 goto -0xda <LBB0_1>
+; /ebpfos/source/kernel/exit.c:318
+     222:	95 00 00 00 00 00 00 00	exit
+
+00000000000006f8 <LBB0_11>:
+; /ebpfos/source/kernel/exit.c:186
+     223:	61 91 64 00 00 00 00 00	r1 = *(u32 *)(r9 + 0x64)
+     224:	c6 01 05 00 01 00 00 00	if w1 s< 0x1 goto +0x5 <LBB0_14>
+     225:	04 01 00 00 ff ff ff ff	w1 += -0x1
+     226:	63 19 64 00 00 00 00 00	*(u32 *)(r9 + 0x64) = r1
+; /ebpfos/source/kernel/exit.c:186
+     227:	56 01 02 00 00 00 00 00	if w1 != 0x0 goto +0x2 <LBB0_14>
+; /ebpfos/source/kernel/exit.c:187
+     228:	79 91 68 00 00 00 00 00	r1 = *(u64 *)(r9 + 0x68)
+     229:	85 10 00 00 ff ff ff ff	call -0x1
+		0000000000000728:  R_BPF_64_32	wake_up_process
+
+0000000000000730 <LBB0_14>:
+     230:	b7 01 00 00 00 00 00 00	r1 = 0x0
+; /ebpfos/source/kernel/exit.c:189
+     231:	7b 1a b0 ff 00 00 00 00	*(u64 *)(r10 - 0x50) = r1
+     232:	79 91 38 00 00 00 00 00	r1 = *(u64 *)(r9 + 0x38)
+     233:	79 a3 d0 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x30)
+; /ebpfos/source/kernel/exit.c:189
+     234:	5d 61 4a ff 00 00 00 00	if r1 != r6 goto -0xb6 <LBB0_20>
+; /ebpfos/source/include/linux/sched/signal.h:721
+     235:	79 61 d0 05 00 00 00 00	r1 = *(u64 *)(r6 + 0x5d0)
+     236:	79 62 f8 04 00 00 00 00	r2 = *(u64 *)(r6 + 0x4f8)
+     237:	7b 2a f8 ff 00 00 00 00	*(u64 *)(r10 - 0x8) = r2
+     238:	07 01 00 00 10 00 00 00	r1 += 0x10
+     239:	5d 12 01 00 00 00 00 00	if r2 != r1 goto +0x1 <LBB0_17>
+     240:	05 00 03 00 00 00 00 00	goto +0x3 <LBB0_18>
+
+0000000000000788 <LBB0_17>:
+; /ebpfos/source/include/linux/sched/signal.h:721
+     241:	79 a1 f8 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x8)
+     242:	07 01 00 00 08 fb ff ff	r1 += -0x4f8
+; /ebpfos/source/include/linux/sched/signal.h:729
+     243:	55 01 01 00 00 00 00 00	if r1 != 0x0 goto +0x1 <LBB0_19>
+
+00000000000007a0 <LBB0_18>:
+     244:	79 61 88 04 00 00 00 00	r1 = *(u64 *)(r6 + 0x488)
+
+00000000000007a8 <LBB0_19>:
+; /ebpfos/source/kernel/exit.c:190
+     245:	7b 19 38 00 00 00 00 00	*(u64 *)(r9 + 0x38) = r1
+     246:	05 00 3e ff 00 00 00 00	goto -0xc2 <LBB0_20>

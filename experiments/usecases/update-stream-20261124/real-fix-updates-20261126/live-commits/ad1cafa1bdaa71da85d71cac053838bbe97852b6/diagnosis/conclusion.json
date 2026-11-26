@@ -1,0 +1,26 @@
+{
+  "research_questions": ["RQ2", "RQ5"],
+  "named_cause": "retained historical-layout object published into current image without field relocation",
+  "classification": "package/current-image layout mismatch, not the post-fix source expression or an incorrectly encoded JIT displacement",
+  "producer_source_kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+  "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package/object-0.o",
+  "source_expression": "dec_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1); task_ucounts expands to p->real_cred->ucounts under the RCU read section",
+  "source_location": "/ebpfos/source/kernel/exit.c:261",
+  "fault_jit_offset": "0x5f",
+  "fault_instruction": "4c 8b 6f 68; movq 0x68(%rdi),%r13",
+  "preceding_instruction": "48 8b bb 90 05 00 00; movq 0x590(%rbx),%rdi",
+  "current_image_actual_first_load_field": "task_struct.posix_cputimers.bases[0].tqhead.rb_root.rb_root.rb_node",
+  "current_image_correct_offsets": {"task_struct.real_cred": 1552, "cred.ucounts": 112},
+  "retained_object_offsets": {"task_struct.real_cred": 1424, "cred.ucounts": 104},
+  "core_relocation_length_bytes": 0,
+  "elf_relocation_at_bpf_pc9_or_pc10": false,
+  "normal_verifier": {"returncode": -13, "reason": "R6 invalid mem access 'trusted_ptr_or_null_'", "processed_instructions": 9},
+  "trusted_execution": "safety proof skipped; serial reports trusted program19 and three faults at this instruction",
+  "saved_and_current_image_metadata": {
+    "native.bzImage": {"bytes": 5006336, "mtime_ns": 1795538530625405583},
+    "native.vmlinux": {"bytes": 153108960, "mtime_ns": 1795211253000000000}
+  },
+  "post_fix_scope": "patch changes the later sighand release/acquire protocol, not the credential read; this fault occurs before those changed instructions",
+  "limits": "No guest replay, full JIT dump, compiler rebuild or complete safety conclusion for the upstream fix. Saved image size/mtime and its native disassembly/BTF agree with the current retained files; these observations are not cryptographic identity.",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}

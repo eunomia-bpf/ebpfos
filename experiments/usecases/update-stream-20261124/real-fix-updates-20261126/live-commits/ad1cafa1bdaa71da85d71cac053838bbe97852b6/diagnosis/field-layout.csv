@@ -1,0 +1,14 @@
+artifact,btf_id,struct,size_bytes,field,offset_bytes,offset_hex
+retained object-0.o,2,task_struct,2368,real_cred,1424,0x590
+retained object-0.o,456,task_struct,2368,real_cred,1424,0x590
+retained object-0.o,158,cred,136,ucounts,104,0x68
+retained object-0.o,595,cred,136,ucounts,104,0x68
+native.vmlinux,105662,task_struct,2560,real_cred,1552,0x610
+native.vmlinux,77580,cred,144,ucounts,112,0x70
+native.vmlinux,77580,cred,144,user_ns,104,0x68
+native.vmlinux,105662,task_struct,2560,posix_cputimers,1416,0x588
+native.vmlinux,97452,posix_cputimers,80,bases,0,0x0
+native.vmlinux,97451,posix_cputimer_base,24,tqhead,8,0x8
+native.vmlinux,106530,timerqueue_head,16,rb_root,0,0x0
+native.vmlinux,99387,rb_root_cached,16,rb_root,0,0x0
+native.vmlinux,99386,rb_root,8,rb_node,0,0x0
