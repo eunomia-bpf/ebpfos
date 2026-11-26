@@ -2261,3 +2261,23 @@ or NMI/RCU context evidence. Full unit/resource metadata,symbol tables and
 all16 requested outcomes are in source-results/W3-1923 and the existing CSV.
 Peak process-tree RSS was 4952829952 bytes. No normal/site,binding,
 layout,guest or placement proof follows;node/owner/population/holders remain open.
+
+## W2 package source selection: send/copy/work participants (2026-11-26)
+
+The existing w2-package RUNS omitted tcp_sendmsg_locked,all skb marker
+constructor/copy/split roots and the writeback work/worker source unit.
+It selected setter/block/CPU/tcp_input only. Those missing units implement
+parts of the source chain already described here,so listing an existing
+policy source was not sufficient to include its body in future preparation.
+
+The existing selection now names the current-header send/copy pair and
+the retained1918 writeback unit. Only the two network units need this
+focused producer step;the work unit already has current-header results
+with its seven actual roots and configuration/static omissions recorded.
+The existing15 network requests are unchanged,no new algorithm or workload
+is introduced. Command and actual dry0 are in w2-send-copy-source-plan.json.
+
+No full package is built,bound or published by this change. The selection
+correction is not full caller/holder closure,layout installation or
+normal/site admission. Historical packages and their failures remain
+unchanged;source metadata and configured omissions must remain explicit.

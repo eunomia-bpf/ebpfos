@@ -1,0 +1,83 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T21:46:45.815259+00:00",
+  "named_source_defect": "w2-package-omits-send-copy-work:RUNS selected setter/block/CPU/tcp_input but no current tcp_sendmsg_locked,skb marker constructors/copy/split holders or writeback worker source units,despite the declared W2 source chain.",
+  "change": "Add current-header send/copy source pair and retained1918 work unit to the existing packager source selection. Preserve original effects and all admission/publication paths;no package built or loaded.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2",
+    "--unit",
+    "net/core/skbuff.c",
+    "--unit",
+    "net/ipv4/tcp.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch"
+      ],
+      "files": [
+        "include/linux/blk_types.h",
+        "include/linux/blk-mq.h",
+        "include/linux/sched.h",
+        "include/linux/skbuff.h",
+        "block/bio.c",
+        "block/blk-mq.c",
+        "block/blk-merge.c",
+        "block/blk-flush.c",
+        "block/blk-mq-sched.c",
+        "kernel/fork.c",
+        "block/blk-core.c",
+        "net/core/skbuff.c",
+        "net/ipv4/tcp.c",
+        "fs/fs-writeback.c"
+      ],
+      "units": {
+        "net/core/skbuff.c": [
+          "__alloc_skb",
+          "__build_skb",
+          "build_skb_around",
+          "slab_build_skb",
+          "napi_skb_cache_get_bulk",
+          "skb_clone",
+          "skb_copy",
+          "pskb_copy",
+          "skb_morph",
+          "__copy_skb_header",
+          "skb_split",
+          "skb_shift",
+          "skb_segment",
+          "skb_segment_list"
+        ],
+        "net/ipv4/tcp.c": [
+          "tcp_sendmsg_locked"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {},
+      "project_only": false
+    }
+  },
+  "status": "source selection committed before producer;current-header lowering pending",
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Input completeness correction only,not all participants or full typed/holder/layout closure. Requested static roots may not emit independently;retain actual outcomes. Historical compiled packages/raw unchanged;no claim that historical W2 WARNs are repaired. No guest,timing repeat or frozen configuration change."
+}

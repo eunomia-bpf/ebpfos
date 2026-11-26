@@ -85,7 +85,8 @@
     },
     "task_side_contract": "Current request-deadline-block.patch reads/writes two inline task_struct fields in the frozen-layout holes; it does not call a task-owned pointer/payload adapter. This source placement preserves retained offsets in the recorded frozen configuration, but existing-task initialization/population, fork/lifetime/ownership, complete holder closure and normal/site admission are separate unresolved inputs. Other dynamic carriers also need storage/lifetime support; no wait-entry fields remain. The optional stopped snapshot adapter is not installed or required by a current layout verdict.",
     "writeback_initiator_note": "cgroup_writeback_by_id now reads the initiating current task explicit request marker instead of an undeclared lease local. It marks this explicit flush work,not ownership of every dirty folio in the cgroup. Work queue and split/worker save/restore remain source proposals;object storage/holders/request lifetime are not installed.",
-    "writeback_initiator_result": "source-results/W2-1918/result.json (changed cgroup function configuration-excluded,not compiler-validated)"
+    "writeback_initiator_result": "source-results/W2-1918/result.json (changed cgroup function configuration-excluded,not compiler-validated)",
+    "package_preparation_note": "Future package selection now includes current send-copy translation units and retained writeback worker/source inputs,previously absent from RUNS. This names compiled participants only;not full holder/caller closure,layout installation,normal/site admission or a complete runnable W2 package. Current-header send/copy lowering is recorded separately from old1553 evidence."
   },
   "W3": {
     "patch": "tenant-placement.patch",

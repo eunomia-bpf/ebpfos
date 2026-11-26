@@ -25,6 +25,10 @@ HERE = Path(__file__).resolve().parent
 RUNS = {
     # Incoming bytes keep their declared aggregate; no current-socket adoption.
     'raw/W2-socket-state-source-20261126': ['net/ipv4/tcp_input.c'],
+    # Explicit send payload and common skb initialization/copy/split holders.
+    'raw/W2-send-copy-source-20261126': ['net/core/skbuff.c', 'net/ipv4/tcp.c'],
+    # Queued work and worker borrow/restore use the current source family.
+    'raw/W2-writeback-initiator-source-20261126': ['fs/fs-writeback.c'],
     'raw/W2-cpu-request-order-20261126': ['kernel/sched/fair.c'],
     # The ordering half: the comparator and the request/bio lease carriers.
     'raw/cross-policy-W2-1626p': ['block/blk-mq-sched.c', 'block/blk-merge.c',

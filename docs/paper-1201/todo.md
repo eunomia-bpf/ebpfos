@@ -538,3 +538,5 @@ USECASE11-26 W2闲置socket状态9d78120a29经1922/trial1795729097193653795 prod
 USECASE11-26 W3 nolock源码：kmalloc_nolock按原trylock协议绕过regular slab_alloc_node，原偏好赋值未覆盖。现原early-return后/retry前仅用既有inline helper解析node一次，cache/direct slow及原一次bucket retry共用；不调用regular hooks/加flags/check/lock。w3-nolock-source-plan.json dry0/patch0，提交后现有producer仅slub；NMI/RCU/节点authority/布局/准入及放置仍未证明。实验旧“一个对象常数0即可证明全局helper消失/仅配置阻塞”推断已纠正，未改镜像或基准。
 
 USECASE11-26 W3 nolock7f18ebb5ff经1923/trial1795729351479360070 producer完成0：15根实际compiled含kmalloc_nolock，static refill_objects未独立产出；实际root source.bc/指令观察及完整metadata/符号/资源/16请求CSV留source-results/W3-1923。AS12GiB/available23GiB/RSS4952829952B；不将源码IR当NMI/RCU/准入/布局/holder或放置证明，无新guest/镜像/基准设置变化。
+
+USECASE11-26 W2 source选择缺口：现有w2-package RUNS遗漏已声明的send/共用skb marker构造复制拆分/writeback work-worker单元；现补当前send-copy来源及已有1918 work来源。w2-send-copy-source-plan.json dry0，提交后只用现有producer编译当前headers下net/skbuff+tcp两TU原15请求，非历史guest或计时重跑。仅输入选择补全，不当完整caller/holder/布局/准入/可运行整包证明；不加载/发布，不改已保留旧包。
