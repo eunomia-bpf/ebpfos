@@ -1,0 +1,44 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "question": "Consume each task own explicit deadline at the CPU selection boundary without copying ownership from another task or overwriting EEVDF virtual deadlines.",
+  "source": "request-deadline-scheduler.patch",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2cpu",
+    "--unit",
+    "kernel/sched/fair.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-request-order-20261126"
+  ],
+  "semantics": [
+    "Run ordinary EEVDF selection and delayed dequeue first. Group-entity selections unchanged; no ancestor group deadline aggregation.",
+    "Preserve selected protected current and selected next-buddy decisions.",
+    "Within a selected leaf queue, consider current plus tree entries that are on-rq, not delayed, leaf tasks and EEVDF-eligible.",
+    "Earliest nonzero task lease deadline wins; equal deadlines keep the existing best; no marked task leaves original choice unchanged.",
+    "No updates to task lease, sched_entity deadline/vruntime, runqueue tree, locks, refcounts, wake placement or budgets."
+  ],
+  "cost": "Linear scan of one local CFS tree while existing rq lock is held; no new index/allocation/lock. Cost and latency unmeasured.",
+  "roots": [
+    "pick_next_entity",
+    "pick_task_fair",
+    "pick_next_task_fair",
+    "wakeup_preempt_fair",
+    "fair_server_pick_task"
+  ],
+  "status": "source proposal pending existing producer lowering",
+  "limits": [
+    "Not a full global EDF scheduler or end-to-end deadline guarantee; preserves group and slice/buddy constraints.",
+    "Request id is not used to transfer ownership; application must explicitly set/clear its task lease.",
+    "No task field installation/population, complete inlined-holder closure, ordinary verifier load or runtime test supplied.",
+    "No guest/package/image/Native build, no workload/setting change."
+  ]
+}

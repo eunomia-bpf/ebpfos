@@ -1645,3 +1645,32 @@ emitted __x64_sys_prctl with no requested root missing. Compiler/projection
 logs and receipts are in source-results/W2-1825. This confirms lowering of the
 source transition only; it is not an executed clear/set or storage-lifetime
 test and introduces no new W2 performance result.
+
+## W2 CPU source: request ordering within a selected leaf queue (2026-11-26)
+
+request-deadline-scheduler.patch consumes the owning task's explicit deadline
+at pick_next_entity, shared by scheduling and wake-preemption selection. It
+first keeps ordinary EEVDF selection and delayed dequeue. A selected group
+entity, protected current slice or chosen next buddy is retained. Otherwise,
+current and tree entries compete only when on-rq, not delayed, leaf tasks and
+EEVDF-eligible. The earliest nonzero application deadline wins; ties retain
+the existing best. If none is marked, the original choice remains unchanged.
+
+The patch never repurposes sched_entity.deadline: application deadlines are
+absolute monotonic values read from each task's own source lease fields. No
+lease is copied to another task. Existing rq locking, group/bandwidth choice,
+virtual-time state, runqueue tree and object references remain unchanged.
+It introduces no storage, allocation, wake placement hook or safety gate.
+
+This is a deliberately limited CPU boundary, not global EDF, a complete
+hierarchical deadline scheduler or an end-to-end guarantee. Ineligible tasks
+and protected/buddy/group constraints can delay a leased task. The local tree
+scan is linear under the existing rq lock and its cost is unmeasured. Installed
+lease storage and complete inlined-holder closure remain unresolved; the
+listed roots are lowering diagnostics, not a complete publication set.
+
+The existing prepare.py source path gains only a W2cpu selection; it lowers
+the same fair.c translation unit through the existing producer. The requested
+roots cover the selection helper and its direct scheduling/wakeup/server
+holders, with any non-emitted roots recorded explicitly. No guest, package,
+ordinary verifier admission, image build or benchmark change is made here.

@@ -534,5 +534,88 @@
     "result": "source-results/W2-1821/result.json",
     "note": "Source correction2026-11-26: folio_wait_bit_common and wake_page_function stay unchanged; a task keeps its own explicit lease while waiting. No added wait_page_queue fields or wake-side task-lease write. Async folio ownership is not implemented.",
     "task_side_contract": "This source step adds no wait-entry storage and makes no task-layout installation claim. Other layers still project task fields; their frozen-image placement/ownership is a separate unresolved input."
+  },
+  "W2cpu": {
+    "headers": [
+      "include/net/sock.h",
+      "include/linux/skbuff.h",
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h"
+    ],
+    "patches": [
+      "request-deadline-block.patch",
+      "request-receive-wakeup.patch",
+      "request-deadline-scheduler.patch"
+    ],
+    "units": {
+      "kernel/sched/fair.c": [
+        "pick_next_entity",
+        "pick_task_fair",
+        "pick_next_task_fair",
+        "wakeup_preempt_fair",
+        "fair_server_pick_task"
+      ]
+    },
+    "projection_only": {
+      "block/bio.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-mq.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-merge.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-flush.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-mq-sched.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-core.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "kernel/fork.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "net/core/skbuff.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "fs/fs-writeback.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "net/ipv4/tcp_input.c": {
+        "functions": [],
+        "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+      },
+      "net/ipv4/tcp.c": {
+        "functions": [],
+        "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+      },
+      "net/ipv4/tcp_output.c": {
+        "functions": [],
+        "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+      },
+      "net/core/sock.c": {
+        "functions": [],
+        "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+      },
+      "kernel/sched/core.c": {
+        "functions": [],
+        "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+      }
+    },
+    "note": "Earliest nonzero explicit task deadline among eligible leaf entities in an already selected CFS runqueue, retaining protected current/buddy decisions and all group selection. Complete holder/publication discovery remains required; this is source lowering only.",
+    "task_side_contract": "Consumes task_lease_deadline_ns from the existing source proposal. No new fields or lease adoption. Installed task field population/lifetime is not supplied by this source step."
   }
 }

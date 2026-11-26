@@ -1,0 +1,56 @@
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -5774,10 +5774,32 @@
+  * 3) pick the "last" process, for cache locality
+  * 4) do not run the "skip" process, if something else is available
+  */
++/* Request priority is local to an already selected leaf CFS runqueue.
++ * Eligibility, group selection and the original protected/buddy choice stay
++ * with EEVDF; absolute application time never replaces se->deadline.
++ */
++static inline struct sched_entity *
++pick_application_request(struct cfs_rq *cfs_rq, struct sched_entity *best,
++                         struct sched_entity *candidate)
++{
++	u64 deadline, best_deadline;
++
++	if (!candidate || !candidate->on_rq || candidate->sched_delayed ||
++	    !entity_is_task(candidate) || !entity_eligible(cfs_rq, candidate))
++		return best;
++
++	deadline = READ_ONCE(task_of(candidate)->task_lease_deadline_ns);
++	best_deadline = READ_ONCE(task_of(best)->task_lease_deadline_ns);
++	if (deadline && (!best_deadline || deadline < best_deadline))
++		return candidate;
++	return best;
++}
++
+ static struct sched_entity *
+ pick_next_entity(struct rq *rq, struct cfs_rq *cfs_rq, bool protect)
+ {
+ 	struct sched_entity *se;
++	struct rb_node *node;
+ 
+ 	se = pick_eevdf(cfs_rq, protect);
+ 	if (se->sched_delayed) {
+@@ -5787,6 +5809,19 @@
+ 		 */
+ 		return NULL;
+ 	}
++
++	/* Group entities keep their original hierarchy/bandwidth selection.
++	 * Also retain EEVDF's protected current slice and chosen next buddy.
++	 */
++	if (!entity_is_task(se) ||
++	    (protect && se == cfs_rq->curr && protect_slice(se)) ||
++	    (protect && sched_feat(PICK_BUDDY) && se == cfs_rq->next))
++		return se;
++
++	se = pick_application_request(cfs_rq, se, cfs_rq->curr);
++	for (node = rb_first_cached(&cfs_rq->tasks_timeline); node;
++	     node = rb_next(node))
++		se = pick_application_request(cfs_rq, se, __node_2_se(node));
+ 	return se;
+ }
+ 
