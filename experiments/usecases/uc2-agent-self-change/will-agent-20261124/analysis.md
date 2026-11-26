@@ -1149,3 +1149,10 @@ return. Producer1747 completed0, text_target=true, with differing emitted
 instructions. Site replay is prepared; no candidate measurement exists.
 Native/image CC/LD/AR0/0/0; two component frontends are recorded separately.
 The one-run rule and all frozen workloads remain unchanged.
+
+Path lookup replay1748 completed0 and refused both roots: original -22
+("R1 must be referenced or trusted", PC5), candidate -13 ("R1 invalid mem
+access untrusted_ptr_or_null_", PC19). The report is rejected as well. The
+single-cohort runner was prepared and syntax/CLI previewed only, never
+submitted; no trusted fallback, task-time delta or service impact is claimed.
+Raw guest and verifier records are in next5-dlookup-sites-1748.

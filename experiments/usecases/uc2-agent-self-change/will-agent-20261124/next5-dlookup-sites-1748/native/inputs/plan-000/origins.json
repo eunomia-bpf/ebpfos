@@ -1,0 +1,26 @@
+[
+  {
+    "id": "__d_lookup_rcu-original",
+    "baseline": "__d_lookup_rcu-original",
+    "family": "build-dentry-filter-order",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "__d_lookup_rcu",
+    "function": "__d_lookup_rcu",
+    "source_object": "object-0_16784.o",
+    "source_entry": 7351
+  },
+  {
+    "id": "__d_lookup_rcu-candidate",
+    "baseline": "__d_lookup_rcu-original",
+    "family": "build-dentry-filter-order",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "__d_lookup_rcu",
+    "function": "__d_lookup_rcu",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

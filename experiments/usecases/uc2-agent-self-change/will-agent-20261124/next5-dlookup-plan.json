@@ -40,7 +40,7 @@
   "rationale": "The hash bucket may mix names and parents. A full hash+length mismatch can reject a bucket member without reading its parent. This is a local filter order, not a new policy knob or extra check.",
   "risk": "Both reads remain inside the original seqcount interval; concurrent rename is still validated by the original caller. Workload has only one sample, so no effect size is predicted.",
   "keep_rule": "Same five-pair single-cohort rule as next5-slab-plan.json; zero execution leaves task effect unmeasured, no repeat unless a named bug; host contention always retained.",
-  "status": "producer0; text_target true; emitted instructions differ; site prepared",
+  "status": "refused_before_measurement",
   "source_build_boundary": "existing producer one component, no image/Native/kernel rebuild",
   "producer_command": [
     "python3",
@@ -83,9 +83,23 @@
     "job": "1748",
     "trial": "1795672258066783379",
     "request": "/workspaces/store/queue/job-1748/trials/1795672258066783379/request.json",
-    "status": "submitted"
+    "status": "complete0; ordinary original/candidate rejected; report rejected",
+    "diagnostics": [
+      {
+        "status": "rejected",
+        "load_error": -22,
+        "first_diagnostic": "R1 must be referenced or trusted",
+        "instruction": 5
+      },
+      {
+        "status": "rejected",
+        "load_error": -13,
+        "first_diagnostic": "R1 invalid mem access 'untrusted_ptr_or_null_'",
+        "instruction": 19
+      }
+    ]
   },
   "cohort_runner": "run-next5-dlookup.sh",
   "cohort_preview": "next5-dlookup-cohort-preview.json",
-  "cohort_status": "prepared; not submitted; awaiting site verdict"
+  "cohort_status": "prepared only; not submitted because candidate ordinary verifier refused"
 }
