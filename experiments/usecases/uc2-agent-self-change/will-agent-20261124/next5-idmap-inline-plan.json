@@ -96,5 +96,11 @@
     "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-sites-20261126",
     "--image",
     "native"
-  ]
+  ],
+  "site_job": {
+    "job": "1763",
+    "trial": "1795676346211666244",
+    "request": "/workspaces/store/queue/job-1763/trials/1795676346211666244/request.json",
+    "status": "submitted"
+  }
 }
