@@ -11,7 +11,7 @@
       ]
     },
     {
-      "id": "map_id_range_up-candidate",
+      "id": "map_id_range_up-inline-search",
       "baseline": "map_id_range_up-original",
       "family": "build-idmap-inline-search",
       "files": "{tree}/raw/agent-next5-idmap-inline-20261126/package/files.json",

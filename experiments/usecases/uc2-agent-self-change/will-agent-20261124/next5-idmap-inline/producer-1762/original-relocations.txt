@@ -1,0 +1,43 @@
+
+/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/component/original/prepared/6/program.o:	file format elf64-bpf
+
+RELOCATION RECORDS FOR [component/map_id_range_up]:
+OFFSET           TYPE                     VALUE
+00000000000000e8 R_BPF_64_64              __ebpfos_native_address_636D705F6D61705F6964
+00000000000000f8 R_BPF_64_32              bsearch
+
+RELOCATION RECORDS FOR [.stack_sizes]:
+OFFSET           TYPE                     VALUE
+0000000000000000 R_BPF_64_ABS64           component/map_id_range_up
+
+RELOCATION RECORDS FOR [.BTF]:
+OFFSET           TYPE                     VALUE
+0000000000000344 R_BPF_64_ABS32           bsearch
+0000000000000350 R_BPF_64_ABS32           __ebpfos_native_address_636D705F6D61705F6964
+
+RELOCATION RECORDS FOR [.BTF.ext]:
+OFFSET           TYPE                     VALUE
+000000000000002c R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000040 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000050 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000060 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000070 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000080 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000090 R_BPF_64_NODYLD32        component/map_id_range_up
+00000000000000a0 R_BPF_64_NODYLD32        component/map_id_range_up
+00000000000000b0 R_BPF_64_NODYLD32        component/map_id_range_up
+00000000000000c0 R_BPF_64_NODYLD32        component/map_id_range_up
+00000000000000d0 R_BPF_64_NODYLD32        component/map_id_range_up
+00000000000000e0 R_BPF_64_NODYLD32        component/map_id_range_up
+00000000000000f0 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000100 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000110 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000120 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000130 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000140 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000150 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000160 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000170 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000180 R_BPF_64_NODYLD32        component/map_id_range_up
+0000000000000190 R_BPF_64_NODYLD32        component/map_id_range_up
+00000000000001a0 R_BPF_64_NODYLD32        component/map_id_range_up

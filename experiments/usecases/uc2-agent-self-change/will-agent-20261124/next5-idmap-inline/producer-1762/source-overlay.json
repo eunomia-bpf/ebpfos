@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/kernel/user_namespace.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/user_namespace.c",
+      "use-external-name": false
+    }
+  ]
+}

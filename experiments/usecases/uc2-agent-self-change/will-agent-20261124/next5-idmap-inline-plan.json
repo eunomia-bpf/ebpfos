@@ -56,7 +56,7 @@
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
-  "status": "new C version written; producer not submitted",
+  "status": "compiled; ordinary/site admission pending",
   "producer_command": [
     "python3",
     "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
@@ -75,9 +75,26 @@
     "job": "1762",
     "trial": "1795676248267330564",
     "request": "/workspaces/store/queue/job-1762/trials/1795676248267330564/request.json",
-    "status": "submitted",
-    "source": "c6239b56c0"
+    "status": "complete0",
+    "source": "c6239b56c0",
+    "entries": 1,
+    "text_target": true,
+    "emitted_identical": false
   },
   "cohort_runner": "run-next5-idmap-inline.sh",
-  "cohort_status": "prepared only; not submitted before ordinary/site report"
+  "cohort_status": "prepared only; not submitted before ordinary/site report",
+  "site_command": [
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "replay",
+    "--config",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline-site-config.json",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-sites-20261126",
+    "--image",
+    "native"
+  ]
 }

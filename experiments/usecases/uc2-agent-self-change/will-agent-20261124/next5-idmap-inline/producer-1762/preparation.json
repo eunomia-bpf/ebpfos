@@ -1,0 +1,55 @@
+{
+  "target": "map_id_range_up",
+  "source": "/workspaces/repository/kernel/kernel/user_namespace.c",
+  "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/map_id_range_up.c",
+  "recipe": "kernel/.user_namespace.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/user_namespace.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/bound/bound-0.o",
+      "program": "map_id_range_up",
+      "target": "map_id_range_up",
+      "tier": "auto",
+      "source_sections": [
+        ".text.map_id_range_up"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "map_id_range_up": {
+          "source_origins": {
+            "map_id_range_up": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/kernel/user_namespace.c",
+                "line": 383,
+                "linkage_name": "",
+                "name": "map_id_range_up",
+                "unit": "/ebpfos/source/kernel/user_namespace.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/kernel/user_namespace.c",
+                  "line": 349,
+                  "linkage_name": "",
+                  "name": "map_id_range_up_base",
+                  "unit": "/ebpfos/source/kernel/user_namespace.c"
+                }
+              ],
+              "instructions_without_location": 13,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}
