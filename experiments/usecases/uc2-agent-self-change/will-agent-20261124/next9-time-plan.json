@@ -371,9 +371,26 @@
       "dry_run": "complete0;1851 actual candidate package/single publisher/build scope/observer reviewed; unchanged2GiB4CPU/Linux workload/services"
     },
     "timing_preparation": {
-      "status": "five-pair dry-run0;actual control/candidate shell preparation planned only, no guest",
+      "status": "both actual first-pair host shells complete0/reviewed;control0candidate1outer,inner0,matched scope/no observer",
       "dry_run": "next9-time/timing-preparation/five-pair-dry-run.json",
-      "commands": "next9-time/timing-preparation/commands.json"
+      "commands": "next9-time/timing-preparation/commands.json",
+      "result": "next9-time/timing-preparation/result.json",
+      "jobs": [
+        {
+          "job": 1853,
+          "trial": "1795708752193920809",
+          "variant": "image",
+          "request": "/workspaces/store/queue/job-1853/trials/1795708752193920809/request.json",
+          "status": "submitted"
+        },
+        {
+          "job": 1854,
+          "trial": "1795708753017541008",
+          "variant": "upstream",
+          "request": "/workspaces/store/queue/job-1854/trials/1795708753017541008/request.json",
+          "status": "submitted"
+        }
+      ]
     }
   }
 }

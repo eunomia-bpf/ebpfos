@@ -1,0 +1,21 @@
+{
+  "host_preparations": [
+    {
+      "job": 1853,
+      "trial": "1795708752193920809",
+      "variant": "image",
+      "request": "/workspaces/store/queue/job-1853/trials/1795708752193920809/request.json",
+      "status": "submitted"
+    },
+    {
+      "job": 1854,
+      "trial": "1795708753017541008",
+      "variant": "upstream",
+      "request": "/workspaces/store/queue/job-1854/trials/1795708753017541008/request.json",
+      "status": "submitted"
+    }
+  ],
+  "guest": false,
+  "timing_submitted": false,
+  "limits": "Generated control/candidate host shells only, not task-time/service/integrity or candidate hardware entry. Timing still requires candidate1852 full diagnostic and actual entry; siteOPEN8 remains."
+}
