@@ -1974,3 +1974,30 @@ changes that required wrapper field only; no compiler or guest retry occurred.
 This completes the focused source correction and compilation diagnostic.
 The ownership/framing, dynamic fields and full installed-policy limits above
 remain unresolved; no network effect or kept case2 gain is inferred.
+
+## W3 source correction: remote charging scope (2026-11-26)
+
+Question: whose declaration steers a worker allocating under an existing
+set_active_memcg(B) scope? The old helper always read the worker task's
+memcg A, so it selected A even though the kernel explicitly selected B as
+the charging scope. In interrupt context it similarly inferred the interrupted
+task's tenant, ignoring int_active_memcg. Frozen source references are
+mm/memcontrol.c:1093 (active_memcg),:2961 (current_obj_cgroup) and
+include/linux/sched/mm.h:477 (scope and caller-held reference).
+
+The proposed getter now lives beside and reuses active_memcg. An explicit
+node keeps priority. Otherwise an active scope wins, including a scope whose
+declaration is zero; only task context with no active scope falls back to the
+current task memcg. An unscoped interrupt keeps NUMA_NO_NODE. The existing
+RCU read section and scalar READ_ONCE remain. No scope setter/ref operation
+or charge-cache update is added. The disabled-MEMCG identity stub remains.
+
+Setup: frozen c6426300d kernel and existing component producer; changed
+memcontrol helper plus allocator/slab callers are lowered together, no image
+or guest. w3-active-owner-plan.json records concrete cases and command.
+A declaration is a preference,not proof of final objcg charge owner after
+reparenting or a transaction across concurrent reads. Existing memcg
+population/lifetime,valid eligible node authority,unaccounted/asynchronous
+ownership,full compiled closure and reclaim policy remain unresolved.
+The new out-of-line helper has no frozen Native identity: source compilation
+will not establish that its callers can be bound or jointly published.

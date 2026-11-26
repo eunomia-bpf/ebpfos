@@ -15,7 +15,7 @@ diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
  	/* Accounted resources */
  	struct page_counter memory;		/* Both v1 & v2 */
  
-@@ -739,6 +745,28 @@
+@@ -739,6 +745,16 @@
  
  struct mem_cgroup *get_mem_cgroup_from_current(void);
  
@@ -27,19 +27,7 @@ diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
 + * case, and the one kmem_cache_zalloc produces) means "no declaration"
 + * instead of pinning every cgroup to node 0.
 + */
-+static inline int tenant_placement_nid(int requested)
-+{
-+	struct mem_cgroup *memcg;
-+	int declared;
-+
-+	if (requested != NUMA_NO_NODE)
-+		return requested;
-+	rcu_read_lock();
-+	memcg = mem_cgroup_from_task(current);
-+	declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
-+	rcu_read_unlock();
-+	return declared ? declared - 1 : NUMA_NO_NODE;
-+}
++int tenant_placement_nid(int requested);
 +
  struct mem_cgroup *get_mem_cgroup_from_folio(struct folio *folio);
  
@@ -192,6 +180,30 @@ diff --git a/mm/migrate.c b/mm/migrate.c
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
+@@ -1099,6 +1099,23 @@
+ }
+ 
++/* Follow the allocation scope before the task running on its behalf. */
++int tenant_placement_nid(int requested)
++{
++	struct mem_cgroup *memcg;
++	int declared;
++
++	if (requested != NUMA_NO_NODE)
++		return requested;
++	rcu_read_lock();
++	memcg = active_memcg();
++	if (!memcg && in_task())
++		memcg = mem_cgroup_from_task(current);
++	declared = memcg ? READ_ONCE(memcg->tenant_preferred_nid) : 0;
++	rcu_read_unlock();
++	return declared ? declared - 1 : NUMA_NO_NODE;
++}
++
+ /**
+  * get_mem_cgroup_from_mm: Obtain a reference on given mm_struct's memcg.
+  * @mm: mm from which memcg should be extracted. It can be NULL.
+  *
 @@ -4266,6 +4266,7 @@
  {
  	struct mem_cgroup *memcg = mem_cgroup_from_css(css);

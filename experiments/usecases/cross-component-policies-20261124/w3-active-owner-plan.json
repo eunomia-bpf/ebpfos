@@ -1,0 +1,157 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T20:22:55.816946+00:00",
+  "named_source_defect": "tenant_placement_nid ignored active_memcg charging scopes and inferred current task ownership even in interrupt context. A worker in cgroup A allocating within set_active_memcg(B) incorrectly selected A declaration.",
+  "change": [
+    "Move the existing policy getter from inline header definition into mm/memcontrol.c beside active_memcg,using that existing context selector rather than duplicating task/interrupt scope logic.",
+    "Explicit requested node still wins;otherwise active charging scope wins,then current task memcg only in task context;unscoped interrupt keeps NUMA_NO_NODE.",
+    "Retain RCU for task-css traversal and READ_ONCE for the scalar declaration. No new ref acquisition,scope mutation,node validation,admission gate,configuration or guest changes."
+  ],
+  "cases": [
+    {
+      "requested": "explicit X",
+      "scope": "any",
+      "result": "X"
+    },
+    {
+      "requested": "unspecified",
+      "task": "A",
+      "active_scope": "B",
+      "result": "B declaration,even if undeclared;no fallback to A"
+    },
+    {
+      "requested": "unspecified",
+      "task": "A",
+      "active_scope": null,
+      "context": "task",
+      "result": "A declaration"
+    },
+    {
+      "requested": "unspecified",
+      "task": "interrupted A",
+      "active_scope": null,
+      "context": "interrupt",
+      "result": "NUMA_NO_NODE"
+    },
+    {
+      "requested": "unspecified",
+      "task": "interrupted A",
+      "active_scope": "B",
+      "context": "interrupt",
+      "result": "B declaration"
+    },
+    {
+      "config": "MEMCG disabled",
+      "result": "existing identity stub"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/memcontrol.c",
+    "--unit",
+    "mm/page_alloc.c",
+    "--unit",
+    "mm/slub.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126"
+  ],
+  "status": "source prepared;patch/dry-run0;component lowering after commit",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "limits": "Frozen NUMA/MIGRATION off;source lowering cannot establish placement. Scope declaration can differ from eventual objcg parent after reparenting,unaccounted allocations and asynchronous ownership remain unresolved. Declaration writer/valid populated eligible node,existing object population/layout/holder closure are open. Newly out-of-line helper has no frozen Native identity and needs joint compiled call closure before any runtime use. No new callable is loaded here.",
+  "dry_run": {
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/cross-component-policies-20261124/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--policy",
+      "W3b",
+      "--unit",
+      "mm/memcontrol.c",
+      "--unit",
+      "mm/page_alloc.c",
+      "--unit",
+      "mm/slub.c",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-source-20261126",
+      "--dry-run"
+    ],
+    "returncode": 0,
+    "record": {
+      "policy": "W3b",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-reclaim-migration.patch"
+      ],
+      "files": [
+        "include/linux/memcontrol.h",
+        "mm/migrate.c",
+        "mm/vmscan.c",
+        "mm/page_alloc.c",
+        "mm/slub.c",
+        "mm/memcontrol.c"
+      ],
+      "units": {
+        "mm/memcontrol.c": [
+          "mem_cgroup_css_reset",
+          "tenant_placement_nid"
+        ],
+        "mm/page_alloc.c": [
+          "__alloc_frozen_pages_noprof",
+          "alloc_pages_bulk_noprof",
+          "alloc_frozen_pages_nolock_noprof"
+        ],
+        "mm/slub.c": [
+          "__kmalloc_cache_node_noprof",
+          "__kmalloc_cache_noprof",
+          "__kmalloc_node_noprof",
+          "__kmalloc_noprof",
+          "__kmem_cache_alloc_bulk",
+          "alloc_from_pcs",
+          "kmalloc_nolock_noprof",
+          "kmem_cache_alloc_bulk_noprof",
+          "kmem_cache_alloc_lru_noprof",
+          "kmem_cache_alloc_node_noprof",
+          "kmem_cache_alloc_noprof",
+          "kmem_cache_prefill_sheaf",
+          "kmem_cache_refill_sheaf",
+          "kmem_cache_return_sheaf",
+          "slab_alloc_node",
+          "refill_objects"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "mm/migrate.c": {
+          "functions": [
+            "migrate_pages",
+            "alloc_migration_target"
+          ],
+          "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
+        }
+      },
+      "project_only": false
+    },
+    "stderr": ""
+  },
+  "patch_application": "git -C kernel apply --check:0"
+}

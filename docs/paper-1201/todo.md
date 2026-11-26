@@ -474,3 +474,5 @@ USECASE11-26 W2接收入队归属源码：移除tcp_data_queue把当前socket租
 USECASE11-26 counter1908硬件入口已命中候选JIT入口：make PID/TGID22302，hardware_hit/at_armed_address均true；next12-counter-two-sided/candidate-witness-1908保留完整压缩观察记录及有限前缀限定，完整guest尚未返回，不作频率/性能结论、不提交计时。W2接收入队源码0b2b67b905后1912因提交漏cwd在producer启动前失败（无worker.log），原请求/收据保留source-results/W2-1912；只修请求必需cwd，原编译命令/限额不变。
 
 USECASE11-26 W2接收入队归属0b2b67b905经1913/trial1795724300746987792现有producer完成0：tcp_try_coalesce/tcp_data_queue双root均产出、无缺失，整个tcp_input投影只余coalesce后6行，tcp_data_queue C不变。完整request/收据/编译日志/投影差异source-results/W2-1913；1912漏cwd的启动前失败原样保留，无compiler/guest重跑。无新guest/镜像/普通site/网络或保留收益结论。
+
+USECASE11-26 W3远端charge归属源码：原helper固定读current任务memcg，set_active_memcg(B)下A worker会错选A；现复用原active_memcg选择器，显式node优先，再active scope，只有task上下文无scope才退到任务memcg，无scope中断不猜归属。helper移到memcontrol.c唯一实现；w3-active-owner-plan.json列六类具体情形，补丁/dry0，提交后只编译现有producer的memcontrol/page_alloc/slub。新helper无冻结Native身份，联合compiled调用闭包/最终objcg重归属/节点authority/布局人口仍未解决；无guest或放置结论。
