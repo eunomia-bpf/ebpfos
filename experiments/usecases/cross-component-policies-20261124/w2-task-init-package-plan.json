@@ -230,5 +230,7 @@
     "request": "/workspaces/store/queue/job-1929/trials/1795730761458148061/request.json"
   },
   "available_gib_before_submit": 23,
-  "result": "source-results/W2-1929/result.json"
+  "result": "source-results/W2-1929/result.json",
+  "start_note": "Started exact1929 after W3 package1927 completed0;available23GiB,AS12GiB,quiet absent. No other job/group change or duplicate submission.",
+  "available_gib_before_start": 23
 }
