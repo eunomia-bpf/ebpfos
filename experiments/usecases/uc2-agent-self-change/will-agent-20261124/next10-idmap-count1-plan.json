@@ -187,5 +187,12 @@
     "--run",
     "20261126-idmap-count1-libbpf-entry-witness",
     "switch-prepare"
-  ]
+  ],
+  "entry_preparation": {
+    "job": 1865,
+    "trial": "1795711654636939939",
+    "request": "/workspaces/store/queue/job-1865/trials/1795711654636939939/request.json",
+    "status": "complete0;actual single publisher,build scope and observer lifecycle reviewed",
+    "result": "next10-idmap-count1/candidate-entry-preparation/result.json"
+  }
 }

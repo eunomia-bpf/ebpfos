@@ -1,0 +1,17 @@
+{
+  "job": 1865,
+  "trial": "1795711654636939939",
+  "returncode": 0,
+  "guest": false,
+  "target": "map_id_range_up",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126/package",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-entry-witness",
+  "review": {
+    "publisher": "one outer image-link;child direct hold,no second publication",
+    "scope": "/sys/fs/cgroup/case4-build/case4-build",
+    "observer_lifecycle": "BEGIN before clients-go;DONE/CLOSE after build-controller/build.done0 before client wait",
+    "normal_load_mode": true,
+    "workload": "unchanged frozen libbpf build with nginx/Redis/PostgreSQL"
+  },
+  "limits": "Host actual input review only; normal1864 verified and siteOPEN32 remain separate, no new candidate execution/branch/gain claim"
+}
