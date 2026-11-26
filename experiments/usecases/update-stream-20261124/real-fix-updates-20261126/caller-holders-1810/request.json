@@ -1,0 +1,29 @@
+{
+  "command": [
+    "prlimit",
+    "--as=21474836480",
+    "--",
+    "python3",
+    "experiments/usecases/component-composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-holders-compact",
+    "--changed-component-members",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+    "--reader",
+    "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+    "--discover-only",
+    "--component-roots",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/all-definition-roots.json"
+  ],
+  "cwd": "/workspaces/repository",
+  "lane": "VERIFY",
+  "group": "heavy",
+  "priority": 0,
+  "memory_gib": 20.0,
+  "task": "1810",
+  "key": "job-1810",
+  "cleanup": true,
+  "scratch": "/var/tmp/ebpfos/job-1810"
+}

@@ -1,0 +1,22 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": "1810",
+  "trial": "/workspaces/store/queue/job-1810/trials/1795698750392296509",
+  "receipt": "/workspaces/store/queue/job-1810/trials/1795698750392296509/receipt.json",
+  "status_at_submission": "Running",
+  "start": "2026-11-26T13:12:30.971919446Z",
+  "plan": "../compact-caller-holder-plan.json",
+  "dry_run_returncode": 0,
+  "available_host_memory_gib_before_submission": 24,
+  "changed_members": 75,
+  "exhaustive_selection_keys": 85536,
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "result": "pending; no closure or admission claim"
+}

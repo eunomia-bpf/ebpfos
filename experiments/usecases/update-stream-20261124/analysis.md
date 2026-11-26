@@ -581,3 +581,12 @@ existing options together. The reader's internal owner graph,algorithm,
 75 changes,task-view mode and20GiB resource allowance stay unchanged.
 A separate raw output preserves both failed attempts,and actual CLI
 dry-run returns0 before the corrected invocation.
+
+The compact-input caller job1810/trial1795698750392296509 started at
+2026-11-26T13:12:30.972Z after a real CLI dry-run0. Host available memory
+was24GiB;the reader retains the20GiB per-process address-space limit and
+observational memory reference. Initial queue command and exact request
+match the committed plan. The two failed attempts remain preserved.
+The result is pending;no current caller union or online outcome is claimed.
+Request and submission are in real-fix-updates-20261126/caller-holders-1810.
+Image CC/LD/AR0/0/0,C frontends0,no guest (RQ2).
