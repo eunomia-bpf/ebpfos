@@ -1,0 +1,88 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff814ecd60 <proc_ns_get_link>:
+ffffffff814ecd60:      	testq	%rdi, %rdi
+ffffffff814ecd63:      	je	0xffffffff814ecdf7 <proc_ns_get_link+0x97>
+ffffffff814ecd69:      	pushq	%rbp
+ffffffff814ecd6a:      	pushq	%r14
+ffffffff814ecd6c:      	pushq	%rbx
+ffffffff814ecd6d:      	subq	$0x10, %rsp
+ffffffff814ecd71:      	movq	-0x8(%rsi), %r14
+ffffffff814ecd75:      	movq	-0x48(%rsi), %rdi
+ffffffff814ecd79:      	xorl	%esi, %esi
+ffffffff814ecd7b:      	callq	0xffffffff8127f0c0 <get_pid_task>
+ffffffff814ecd80:      	testq	%rax, %rax
+ffffffff814ecd83:      	je	0xffffffff814ecdff <proc_ns_get_link+0x9f>
+ffffffff814ecd85:      	movq	%rax, %rbx
+ffffffff814ecd88:      	xorl	%eax, %eax
+ffffffff814ecd8a:      	movq	%rax, 0x8(%rsp)
+ffffffff814ecd8f:      	movq	%rax, (%rsp)
+ffffffff814ecd93:      	movl	$0x3d0, %edi    # imm = 0x3D0
+ffffffff814ecd98:      	addq	0x668(%rbx), %rdi
+ffffffff814ecd9f:      	callq	0xffffffff817bbb60 <down_read_killable>
+ffffffff814ecda4:      	movl	%eax, %ebp
+ffffffff814ecda6:      	testl	%eax, %eax
+ffffffff814ecda8:      	jne	0xffffffff814ece1e <proc_ns_get_link+0xbe>
+ffffffff814ecdaa:      	movq	%rbx, %rdi
+ffffffff814ecdad:      	movl	$0x9, %esi
+ffffffff814ecdb2:      	callq	0xffffffff8126af60 <ptrace_may_access>
+ffffffff814ecdb7:      	movl	$0xfffffff3, %ebp # imm = 0xFFFFFFF3
+ffffffff814ecdbc:      	testb	%al, %al
+ffffffff814ecdbe:      	je	0xffffffff814ece0d <proc_ns_get_link+0xad>
+ffffffff814ecdc0:      	movq	%rbx, %rdi
+ffffffff814ecdc3:      	callq	*0x10(%r14)
+ffffffff814ecdc7:      	testq	%rax, %rax
+ffffffff814ecdca:      	je	0xffffffff814ece08 <proc_ns_get_link+0xa8>
+ffffffff814ecdcc:      	movq	%rax, %rdi
+ffffffff814ecdcf:      	addq	$0x48, %rdi
+ffffffff814ecdd3:      	movq	0xfda59e(%rip), %rsi # 0xffffffff824c7378 <nsfs_mnt>
+ffffffff814ecdda:      	movq	%rsp, %rcx
+ffffffff814ecddd:      	movq	%rax, %rdx
+ffffffff814ecde0:      	callq	0xffffffff814a72e0 <path_from_stashed>
+ffffffff814ecde5:      	movl	%eax, %ebp
+ffffffff814ecde7:      	testl	%eax, %eax
+ffffffff814ecde9:      	jne	0xffffffff814ece0d <proc_ns_get_link+0xad>
+ffffffff814ecdeb:      	movq	%rsp, %rdi
+ffffffff814ecdee:      	callq	0xffffffff814863d0 <nd_jump_link>
+ffffffff814ecdf3:      	movl	%eax, %ebp
+ffffffff814ecdf5:      	jmp	0xffffffff814ece0d <proc_ns_get_link+0xad>
+ffffffff814ecdf7:      	movq	$-0xa, %rax
+ffffffff814ecdfe:      	retq
+ffffffff814ecdff:      	movq	$-0xd, %rax
+ffffffff814ece06:      	jmp	0xffffffff814ece4a <proc_ns_get_link+0xea>
+ffffffff814ece08:      	movl	$0xfffffffe, %ebp # imm = 0xFFFFFFFE
+ffffffff814ece0d:      	movl	$0x3d0, %edi    # imm = 0x3D0
+ffffffff814ece12:      	addq	0x668(%rbx), %rdi
+ffffffff814ece19:      	callq	0xffffffff812ab750 <up_read>
+ffffffff814ece1e:      	movl	$0xffffffff, %eax # imm = 0xFFFFFFFF
+ffffffff814ece23:      	lock
+ffffffff814ece24:      	xaddl	%eax, 0x28(%rbx)
+ffffffff814ece28:      	cmpl	$0x1, %eax
+ffffffff814ece2b:      	jne	0xffffffff814ece45 <proc_ns_get_link+0xe5>
+ffffffff814ece2d:      	addq	$0x890, %rbx    # imm = 0x890
+ffffffff814ece34:      	movq	%rbx, %rdi
+ffffffff814ece37:      	movq	$-0x7eda3800, %rsi # imm = 0x8125C800
+ffffffff814ece3e:      	callq	0xffffffff812c7090 <call_rcu>
+ffffffff814ece43:      	jmp	0xffffffff814ece47 <proc_ns_get_link+0xe7>
+ffffffff814ece45:      	jl	0xffffffff814ece53 <proc_ns_get_link+0xf3>
+ffffffff814ece47:      	movslq	%ebp, %rax
+ffffffff814ece4a:      	addq	$0x10, %rsp
+ffffffff814ece4e:      	popq	%rbx
+ffffffff814ece4f:      	popq	%r14
+ffffffff814ece51:      	popq	%rbp
+ffffffff814ece52:      	retq
+ffffffff814ece53:      	movl	$0xc0000000, 0x28(%rbx) # imm = 0xC0000000
+ffffffff814ece5a:      	leaq	0xc4969b(%rip), %rdi # 0xffffffff821364fc <__start___bug_table+0xd17c>
+ffffffff814ece61:      	callq	0xffffffff817bf448 <__SCT__WARN_trap>
+ffffffff814ece66:      	jmp	0xffffffff814ece47 <proc_ns_get_link+0xe7>
+ffffffff814ece68:      	int3
+ffffffff814ece69:      	int3
+ffffffff814ece6a:      	int3
+ffffffff814ece6b:      	int3
+ffffffff814ece6c:      	int3
+ffffffff814ece6d:      	int3
+ffffffff814ece6e:      	int3
+ffffffff814ece6f:      	int3

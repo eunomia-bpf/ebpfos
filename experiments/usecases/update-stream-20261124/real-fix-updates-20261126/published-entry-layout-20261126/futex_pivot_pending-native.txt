@@ -1,0 +1,33 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff812f0200 <futex_pivot_pending>:
+ffffffff812f0200:      	incl	%gs:0x1178e25(%rip)
+ffffffff812f0207:      	cmpq	$0x0, 0xe8(%rdi)
+ffffffff812f020f:      	je	0xffffffff812f021f <futex_pivot_pending+0x1f>
+ffffffff812f0211:      	movq	0xe0(%rdi), %rdi
+ffffffff812f0218:      	callq	0xffffffff812eee80 <futex_ref_is_dead>
+ffffffff812f021d:      	jmp	0xffffffff812f0221 <futex_pivot_pending+0x21>
+ffffffff812f021f:      	movb	$0x1, %al
+ffffffff812f0221:      	decl	%gs:0x1178e04(%rip)
+ffffffff812f0228:      	je	0xffffffff812f022b <futex_pivot_pending+0x2b>
+ffffffff812f022a:      	retq
+ffffffff812f022b:      	callq	0xffffffff812020c0 <preempt_schedule_thunk>
+ffffffff812f0230:      	retq
+ffffffff812f0231:      	int3
+ffffffff812f0232:      	int3
+ffffffff812f0233:      	int3
+ffffffff812f0234:      	int3
+ffffffff812f0235:      	int3
+ffffffff812f0236:      	int3
+ffffffff812f0237:      	int3
+ffffffff812f0238:      	int3
+ffffffff812f0239:      	int3
+ffffffff812f023a:      	int3
+ffffffff812f023b:      	int3
+ffffffff812f023c:      	int3
+ffffffff812f023d:      	int3
+ffffffff812f023e:      	int3
+ffffffff812f023f:      	int3

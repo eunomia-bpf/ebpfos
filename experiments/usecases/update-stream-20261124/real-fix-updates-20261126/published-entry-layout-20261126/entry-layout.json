@@ -1,0 +1,4322 @@
+[
+  {
+    "commit": "12cd315a7b6a7d7db3f69d98bfe3909275e9451d",
+    "function": "futex_private_hash_put",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 17,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-12cd315a7b6a7d7db3f69d98bfe3909275e9451d/run/publication.json.gz",
+    "recorded_verifier_error": -22,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/12cd315a7b6a7d7db3f69d98bfe3909275e9451d/package/object-0.o",
+    "object_function": {
+      "id": 52,
+      "kind": "FUNC",
+      "name": "futex_private_hash_put",
+      "type_id": 51,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 85144,
+      "kind": "FUNC",
+      "name": "futex_private_hash_put",
+      "type_id": 17784,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 51,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "fph",
+          "type_id": 1
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 17784,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "fph",
+          "type_id": 1346
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "fph",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "fph",
+          "type_id": 1346
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "futex_private_hash",
+          "size": 64,
+          "vlen": 6,
+          "members": [
+            {
+              "name": "state",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "hash_mask",
+              "type_id": 5,
+              "bits_offset": 32
+            },
+            {
+              "name": "rcu",
+              "type_id": 6,
+              "bits_offset": 64
+            },
+            {
+              "name": "mm",
+              "type_id": 11,
+              "bits_offset": 192
+            },
+            {
+              "name": "custom",
+              "type_id": 12,
+              "bits_offset": 256
+            },
+            {
+              "name": "queues",
+              "type_id": 49,
+              "bits_offset": 512
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 85141,
+          "kind": "STRUCT",
+          "name": "futex_private_hash",
+          "size": 64,
+          "vlen": 6,
+          "members": [
+            {
+              "name": "state",
+              "type_id": 87244,
+              "bits_offset": 0
+            },
+            {
+              "name": "hash_mask",
+              "type_id": 110862,
+              "bits_offset": 32
+            },
+            {
+              "name": "rcu",
+              "type_id": 75709,
+              "bits_offset": 64
+            },
+            {
+              "name": "mm",
+              "type_id": 6,
+              "bits_offset": 192
+            },
+            {
+              "name": "custom",
+              "type_id": 64061,
+              "bits_offset": 256
+            },
+            {
+              "name": "queues",
+              "type_id": 6171,
+              "bits_offset": 512
+            }
+          ]
+        },
+        "coordinate_difference": false
+      }
+    ]
+  },
+  {
+    "commit": "36e6dc9f9caeb5885a51b102187b51af1d0de19d",
+    "function": "futex_hash_allocate",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 18,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-36e6dc9f9caeb5885a51b102187b51af1d0de19d/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/36e6dc9f9caeb5885a51b102187b51af1d0de19d/package/object-0.o",
+    "object_function": {
+      "id": 4,
+      "kind": "FUNC",
+      "name": "futex_hash_allocate",
+      "type_id": 2,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 85125,
+      "kind": "FUNC",
+      "name": "futex_hash_allocate",
+      "type_id": 24746,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 2,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 3,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "hash_slots",
+          "type_id": 1
+        },
+        {
+          "name": "flags",
+          "type_id": 1
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 24746,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 87244,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "hash_slots",
+          "type_id": 110862
+        },
+        {
+          "name": "flags",
+          "type_id": 110862
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "hash_slots",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "hash_slots",
+          "type_id": 110862
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "flags",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "flags",
+          "type_id": 110862
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      }
+    ]
+  },
+  {
+    "commit": "ff252ed45c8263525f2f54d81c5fa6d547fba344",
+    "function": "futex_hash_allocate",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 18,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-ff252ed45c8263525f2f54d81c5fa6d547fba344/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ff252ed45c8263525f2f54d81c5fa6d547fba344/package/object-0.o",
+    "object_function": {
+      "id": 4,
+      "kind": "FUNC",
+      "name": "futex_hash_allocate",
+      "type_id": 2,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 85125,
+      "kind": "FUNC",
+      "name": "futex_hash_allocate",
+      "type_id": 24746,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 2,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 3,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "hash_slots",
+          "type_id": 1
+        },
+        {
+          "name": "flags",
+          "type_id": 1
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 24746,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 87244,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "hash_slots",
+          "type_id": 110862
+        },
+        {
+          "name": "flags",
+          "type_id": 110862
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "hash_slots",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "hash_slots",
+          "type_id": 110862
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "flags",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "flags",
+          "type_id": 110862
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      }
+    ]
+  },
+  {
+    "commit": "19b4be0717fa83265d66aea836b7022d898422cf",
+    "function": "futex_pivot_pending",
+    "object": "object-0.o",
+    "tier": "verified",
+    "program_id": 16,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf/run/publication.json.gz",
+    "recorded_verifier_error": 0,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/19b4be0717fa83265d66aea836b7022d898422cf/package/object-0.o",
+    "object_function": {
+      "id": 143,
+      "kind": "FUNC",
+      "name": "futex_pivot_pending",
+      "type_id": 142,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 85140,
+      "kind": "FUNC",
+      "name": "futex_pivot_pending",
+      "type_id": 18165,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 142,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 123,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "mm",
+          "type_id": 1
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 18165,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 64061,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "mm",
+          "type_id": 252
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "mm",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "mm",
+          "type_id": 252
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "mm_struct",
+          "size": 1216,
+          "vlen": 2,
+          "members": [
+            {
+              "name": "(anon)",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "flexible_array",
+              "type_id": 141,
+              "bits_offset": 9728
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 91056,
+          "kind": "STRUCT",
+          "name": "mm_struct",
+          "size": 1280,
+          "vlen": 2,
+          "members": [
+            {
+              "name": "(anon)",
+              "type_id": 255,
+              "bits_offset": 0
+            },
+            {
+              "name": "flexible_array",
+              "type_id": 789,
+              "bits_offset": 10240
+            }
+          ]
+        },
+        "coordinate_difference": true
+      }
+    ]
+  },
+  {
+    "commit": "2d2b2ed7bdcc6df4942292318c5455b5e94ba525",
+    "function": "setattr_prepare",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 17,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-2d2b2ed7bdcc6df4942292318c5455b5e94ba525/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/2d2b2ed7bdcc6df4942292318c5455b5e94ba525/package/object-0.o",
+    "object_function": {
+      "id": 153,
+      "kind": "FUNC",
+      "name": "setattr_prepare",
+      "type_id": 152,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 103273,
+      "kind": "FUNC",
+      "name": "setattr_prepare",
+      "type_id": 20320,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 152,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 28,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "idmap",
+          "type_id": 1
+        },
+        {
+          "name": "dentry",
+          "type_id": 29
+        },
+        {
+          "name": "attr",
+          "type_id": 119
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 20320,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 87244,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "idmap",
+          "type_id": 1560
+        },
+        {
+          "name": "dentry",
+          "type_id": 128
+        },
+        {
+          "name": "attr",
+          "type_id": 1615
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "idmap",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "idmap",
+          "type_id": 1560
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "mnt_idmap",
+          "size": 136,
+          "vlen": 3,
+          "members": [
+            {
+              "name": "uid_map",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "gid_map",
+              "type_id": 4,
+              "bits_offset": 512
+            },
+            {
+              "name": "count",
+              "type_id": 20,
+              "bits_offset": 1024
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 91146,
+          "kind": "STRUCT",
+          "name": "mnt_idmap",
+          "size": 136,
+          "vlen": 3,
+          "members": [
+            {
+              "name": "uid_map",
+              "type_id": 110524,
+              "bits_offset": 0
+            },
+            {
+              "name": "gid_map",
+              "type_id": 110524,
+              "bits_offset": 512
+            },
+            {
+              "name": "count",
+              "type_id": 100017,
+              "bits_offset": 1024
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "dentry",
+          "type_id": 29
+        },
+        "native_parameter": {
+          "name": "dentry",
+          "type_id": 128
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 30,
+          "kind": "STRUCT",
+          "name": "dentry",
+          "size": 192,
+          "vlen": 16,
+          "members": [
+            {
+              "name": "d_flags",
+              "type_id": 14,
+              "bits_offset": 0
+            },
+            {
+              "name": "d_seq",
+              "type_id": 32,
+              "bits_offset": 32
+            },
+            {
+              "name": "d_hash",
+              "type_id": 40,
+              "bits_offset": 64
+            },
+            {
+              "name": "d_parent",
+              "type_id": 29,
+              "bits_offset": 192
+            },
+            {
+              "name": "(anon)",
+              "type_id": 44,
+              "bits_offset": 256
+            },
+            {
+              "name": "d_inode",
+              "type_id": 59,
+              "bits_offset": 384
+            },
+            {
+              "name": "d_shortname",
+              "type_id": 60,
+              "bits_offset": 448
+            },
+            {
+              "name": "d_op",
+              "type_id": 65,
+              "bits_offset": 768
+            },
+            {
+              "name": "d_sb",
+              "type_id": 67,
+              "bits_offset": 832
+            },
+            {
+              "name": "d_time",
+              "type_id": 63,
+              "bits_offset": 896
+            },
+            {
+              "name": "d_fsdata",
+              "type_id": 68,
+              "bits_offset": 960
+            },
+            {
+              "name": "d_lockref",
+              "type_id": 69,
+              "bits_offset": 1024
+            },
+            {
+              "name": "(anon)",
+              "type_id": 98,
+              "bits_offset": 1088
+            },
+            {
+              "name": "d_sib",
+              "type_id": 105,
+              "bits_offset": 1216
+            },
+            {
+              "name": "d_children",
+              "type_id": 109,
+              "bits_offset": 1344
+            },
+            {
+              "name": "(anon)",
+              "type_id": 111,
+              "bits_offset": 1408
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 77992,
+          "kind": "STRUCT",
+          "name": "dentry",
+          "size": 192,
+          "vlen": 16,
+          "members": [
+            {
+              "name": "d_flags",
+              "type_id": 110862,
+              "bits_offset": 0
+            },
+            {
+              "name": "d_seq",
+              "type_id": 102935,
+              "bits_offset": 32
+            },
+            {
+              "name": "d_hash",
+              "type_id": 85930,
+              "bits_offset": 64
+            },
+            {
+              "name": "d_parent",
+              "type_id": 128,
+              "bits_offset": 192
+            },
+            {
+              "name": "(anon)",
+              "type_id": 129,
+              "bits_offset": 256
+            },
+            {
+              "name": "d_inode",
+              "type_id": 116,
+              "bits_offset": 384
+            },
+            {
+              "name": "d_shortname",
+              "type_id": 103591,
+              "bits_offset": 448
+            },
+            {
+              "name": "d_op",
+              "type_id": 141,
+              "bits_offset": 768
+            },
+            {
+              "name": "d_sb",
+              "type_id": 168,
+              "bits_offset": 832
+            },
+            {
+              "name": "d_time",
+              "type_id": 110863,
+              "bits_offset": 896
+            },
+            {
+              "name": "d_fsdata",
+              "type_id": 6,
+              "bits_offset": 960
+            },
+            {
+              "name": "d_lockref",
+              "type_id": 89960,
+              "bits_offset": 1024
+            },
+            {
+              "name": "(anon)",
+              "type_id": 130,
+              "bits_offset": 1088
+            },
+            {
+              "name": "d_sib",
+              "type_id": 85932,
+              "bits_offset": 1216
+            },
+            {
+              "name": "d_children",
+              "type_id": 85931,
+              "bits_offset": 1344
+            },
+            {
+              "name": "(anon)",
+              "type_id": 131,
+              "bits_offset": 1408
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 2,
+        "object_parameter": {
+          "name": "attr",
+          "type_id": 119
+        },
+        "native_parameter": {
+          "name": "attr",
+          "type_id": 1615
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 120,
+          "kind": "STRUCT",
+          "name": "iattr",
+          "size": 80,
+          "vlen": 9,
+          "members": [
+            {
+              "name": "ia_valid",
+              "type_id": 14,
+              "bits_offset": 0
+            },
+            {
+              "name": "ia_mode",
+              "type_id": 122,
+              "bits_offset": 32
+            },
+            {
+              "name": "(anon)",
+              "type_id": 123,
+              "bits_offset": 64
+            },
+            {
+              "name": "(anon)",
+              "type_id": 133,
+              "bits_offset": 96
+            },
+            {
+              "name": "ia_size",
+              "type_id": 143,
+              "bits_offset": 128
+            },
+            {
+              "name": "ia_atime",
+              "type_id": 146,
+              "bits_offset": 192
+            },
+            {
+              "name": "ia_mtime",
+              "type_id": 146,
+              "bits_offset": 320
+            },
+            {
+              "name": "ia_ctime",
+              "type_id": 146,
+              "bits_offset": 448
+            },
+            {
+              "name": "ia_file",
+              "type_id": 151,
+              "bits_offset": 576
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 86275,
+          "kind": "STRUCT",
+          "name": "iattr",
+          "size": 80,
+          "vlen": 9,
+          "members": [
+            {
+              "name": "ia_valid",
+              "type_id": 110862,
+              "bits_offset": 0
+            },
+            {
+              "name": "ia_mode",
+              "type_id": 110549,
+              "bits_offset": 32
+            },
+            {
+              "name": "(anon)",
+              "type_id": 1616,
+              "bits_offset": 64
+            },
+            {
+              "name": "(anon)",
+              "type_id": 1617,
+              "bits_offset": 96
+            },
+            {
+              "name": "ia_size",
+              "type_id": 89999,
+              "bits_offset": 128
+            },
+            {
+              "name": "ia_atime",
+              "type_id": 106542,
+              "bits_offset": 192
+            },
+            {
+              "name": "ia_mtime",
+              "type_id": 106542,
+              "bits_offset": 320
+            },
+            {
+              "name": "ia_ctime",
+              "type_id": 106542,
+              "bits_offset": 448
+            },
+            {
+              "name": "ia_file",
+              "type_id": 186,
+              "bits_offset": 576
+            }
+          ]
+        },
+        "coordinate_difference": false
+      }
+    ]
+  },
+  {
+    "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+    "function": "eventfs_remove_rec",
+    "object": "object-3.o",
+    "tier": "trusted",
+    "program_id": 18,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-004f7232e49730448f91665e76bdd7dff8e0c638/run/publication.json.gz",
+    "recorded_verifier_error": -22,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/004f7232e49730448f91665e76bdd7dff8e0c638/package/object-3.o",
+    "object_function": {
+      "id": 48,
+      "kind": "FUNC",
+      "name": "eventfs_remove_rec",
+      "type_id": 47,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 82426,
+      "kind": "FUNC",
+      "name": "eventfs_remove_rec",
+      "type_id": 23746,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 47,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "ei",
+          "type_id": 1
+        },
+        {
+          "name": "level",
+          "type_id": 23
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 23746,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "ei",
+          "type_id": 6648
+        },
+        {
+          "name": "level",
+          "type_id": 87244
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "ei",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "ei",
+          "type_id": 6648
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "eventfs_inode",
+          "size": 88,
+          "vlen": 12,
+          "members": [
+            {
+              "name": "(anon)",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "children",
+              "type_id": 6,
+              "bits_offset": 128
+            },
+            {
+              "name": "entries",
+              "type_id": 14,
+              "bits_offset": 256
+            },
+            {
+              "name": "name",
+              "type_id": 16,
+              "bits_offset": 320
+            },
+            {
+              "name": "entry_attrs",
+              "type_id": 19,
+              "bits_offset": 384
+            },
+            {
+              "name": "data",
+              "type_id": 20,
+              "bits_offset": 448
+            },
+            {
+              "name": "attr",
+              "type_id": 21,
+              "bits_offset": 512
+            },
+            {
+              "name": "kref",
+              "type_id": 37,
+              "bits_offset": 608
+            },
+            {
+              "name": "is_freed",
+              "type_id": 30,
+              "bits_offset": 640,
+              "bitfield_size": 1
+            },
+            {
+              "name": "is_events",
+              "type_id": 30,
+              "bits_offset": 641,
+              "bitfield_size": 1
+            },
+            {
+              "name": "nr_entries",
+              "type_id": 30,
+              "bits_offset": 642,
+              "bitfield_size": 30
+            },
+            {
+              "name": "ino",
+              "type_id": 30,
+              "bits_offset": 672
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 82417,
+          "kind": "STRUCT",
+          "name": "eventfs_inode",
+          "size": 88,
+          "vlen": 12,
+          "members": [
+            {
+              "name": "(anon)",
+              "type_id": 796,
+              "bits_offset": 0
+            },
+            {
+              "name": "children",
+              "type_id": 89776,
+              "bits_offset": 128
+            },
+            {
+              "name": "entries",
+              "type_id": 11125,
+              "bits_offset": 256
+            },
+            {
+              "name": "name",
+              "type_id": 19,
+              "bits_offset": 320
+            },
+            {
+              "name": "entry_attrs",
+              "type_id": 11127,
+              "bits_offset": 384
+            },
+            {
+              "name": "data",
+              "type_id": 6,
+              "bits_offset": 448
+            },
+            {
+              "name": "attr",
+              "type_id": 82406,
+              "bits_offset": 512
+            },
+            {
+              "name": "kref",
+              "type_id": 89313,
+              "bits_offset": 608
+            },
+            {
+              "name": "is_freed",
+              "type_id": 110862,
+              "bits_offset": 640,
+              "bitfield_size": 1
+            },
+            {
+              "name": "is_events",
+              "type_id": 110862,
+              "bits_offset": 641,
+              "bitfield_size": 1
+            },
+            {
+              "name": "nr_entries",
+              "type_id": 110862,
+              "bits_offset": 642,
+              "bitfield_size": 30
+            },
+            {
+              "name": "ino",
+              "type_id": 110862,
+              "bits_offset": 672
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "level",
+          "type_id": 23
+        },
+        "native_parameter": {
+          "name": "level",
+          "type_id": 87244
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      }
+    ]
+  },
+  {
+    "commit": "74bb1eaf72d185a78c879eb2678ea500f82f46a8",
+    "function": "eventfs_remove_rec",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 18,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-74bb1eaf72d185a78c879eb2678ea500f82f46a8/run/publication.json.gz",
+    "recorded_verifier_error": -22,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/74bb1eaf72d185a78c879eb2678ea500f82f46a8/package/object-0.o",
+    "object_function": {
+      "id": 48,
+      "kind": "FUNC",
+      "name": "eventfs_remove_rec",
+      "type_id": 47,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 82426,
+      "kind": "FUNC",
+      "name": "eventfs_remove_rec",
+      "type_id": 23746,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 47,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "ei",
+          "type_id": 1
+        },
+        {
+          "name": "level",
+          "type_id": 23
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 23746,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "ei",
+          "type_id": 6648
+        },
+        {
+          "name": "level",
+          "type_id": 87244
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "ei",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "ei",
+          "type_id": 6648
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "eventfs_inode",
+          "size": 88,
+          "vlen": 12,
+          "members": [
+            {
+              "name": "(anon)",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "children",
+              "type_id": 6,
+              "bits_offset": 128
+            },
+            {
+              "name": "entries",
+              "type_id": 14,
+              "bits_offset": 256
+            },
+            {
+              "name": "name",
+              "type_id": 16,
+              "bits_offset": 320
+            },
+            {
+              "name": "entry_attrs",
+              "type_id": 19,
+              "bits_offset": 384
+            },
+            {
+              "name": "data",
+              "type_id": 20,
+              "bits_offset": 448
+            },
+            {
+              "name": "attr",
+              "type_id": 21,
+              "bits_offset": 512
+            },
+            {
+              "name": "kref",
+              "type_id": 37,
+              "bits_offset": 608
+            },
+            {
+              "name": "is_freed",
+              "type_id": 30,
+              "bits_offset": 640,
+              "bitfield_size": 1
+            },
+            {
+              "name": "is_events",
+              "type_id": 30,
+              "bits_offset": 641,
+              "bitfield_size": 1
+            },
+            {
+              "name": "nr_entries",
+              "type_id": 30,
+              "bits_offset": 642,
+              "bitfield_size": 30
+            },
+            {
+              "name": "ino",
+              "type_id": 30,
+              "bits_offset": 672
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 82417,
+          "kind": "STRUCT",
+          "name": "eventfs_inode",
+          "size": 88,
+          "vlen": 12,
+          "members": [
+            {
+              "name": "(anon)",
+              "type_id": 796,
+              "bits_offset": 0
+            },
+            {
+              "name": "children",
+              "type_id": 89776,
+              "bits_offset": 128
+            },
+            {
+              "name": "entries",
+              "type_id": 11125,
+              "bits_offset": 256
+            },
+            {
+              "name": "name",
+              "type_id": 19,
+              "bits_offset": 320
+            },
+            {
+              "name": "entry_attrs",
+              "type_id": 11127,
+              "bits_offset": 384
+            },
+            {
+              "name": "data",
+              "type_id": 6,
+              "bits_offset": 448
+            },
+            {
+              "name": "attr",
+              "type_id": 82406,
+              "bits_offset": 512
+            },
+            {
+              "name": "kref",
+              "type_id": 89313,
+              "bits_offset": 608
+            },
+            {
+              "name": "is_freed",
+              "type_id": 110862,
+              "bits_offset": 640,
+              "bitfield_size": 1
+            },
+            {
+              "name": "is_events",
+              "type_id": 110862,
+              "bits_offset": 641,
+              "bitfield_size": 1
+            },
+            {
+              "name": "nr_entries",
+              "type_id": 110862,
+              "bits_offset": 642,
+              "bitfield_size": 30
+            },
+            {
+              "name": "ino",
+              "type_id": 110862,
+              "bits_offset": 672
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "level",
+          "type_id": 23
+        },
+        "native_parameter": {
+          "name": "level",
+          "type_id": 87244
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      }
+    ]
+  },
+  {
+    "commit": "7568e9e717e7540bd05bcc007f5d76fcaff3cdff",
+    "function": "ring_buffer_subbuf_order_set",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 18,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-7568e9e717e7540bd05bcc007f5d76fcaff3cdff/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/7568e9e717e7540bd05bcc007f5d76fcaff3cdff/package/object-0.o",
+    "object_function": {
+      "id": 107,
+      "kind": "FUNC",
+      "name": "ring_buffer_subbuf_order_set",
+      "type_id": 106,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 101067,
+      "kind": "FUNC",
+      "name": "ring_buffer_subbuf_order_set",
+      "type_id": 29025,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 106,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 5,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "buffer",
+          "type_id": 1
+        },
+        {
+          "name": "order",
+          "type_id": 5
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 29025,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 87244,
+      "vlen": 2,
+      "params": [
+        {
+          "name": "buffer",
+          "type_id": 6603
+        },
+        {
+          "name": "order",
+          "type_id": 87244
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "buffer",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "buffer",
+          "type_id": 6603
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "trace_buffer",
+          "size": 256,
+          "vlen": 20,
+          "members": [
+            {
+              "name": "flags",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "cpus",
+              "type_id": 5,
+              "bits_offset": 32
+            },
+            {
+              "name": "record_disabled",
+              "type_id": 6,
+              "bits_offset": 64
+            },
+            {
+              "name": "resizing",
+              "type_id": 6,
+              "bits_offset": 96
+            },
+            {
+              "name": "cpumask",
+              "type_id": 10,
+              "bits_offset": 128
+            },
+            {
+              "name": "reader_lock_key",
+              "type_id": 17,
+              "bits_offset": 192
+            },
+            {
+              "name": "mutex",
+              "type_id": 18,
+              "bits_offset": 256
+            },
+            {
+              "name": "buffers",
+              "type_id": 53,
+              "bits_offset": 448
+            },
+            {
+              "name": "remote",
+              "type_id": 55,
+              "bits_offset": 512
+            },
+            {
+              "name": "node",
+              "type_id": 56,
+              "bits_offset": 576
+            },
+            {
+              "name": "clock",
+              "type_id": 60,
+              "bits_offset": 704
+            },
+            {
+              "name": "irq_work",
+              "type_id": 65,
+              "bits_offset": 768
+            },
+            {
+              "name": "time_stamp_abs",
+              "type_id": 95,
+              "bits_offset": 1472
+            },
+            {
+              "name": "range_addr_start",
+              "type_id": 13,
+              "bits_offset": 1536
+            },
+            {
+              "name": "range_addr_end",
+              "type_id": 13,
+              "bits_offset": 1600
+            },
+            {
+              "name": "flush_nb",
+              "type_id": 97,
+              "bits_offset": 1664
+            },
+            {
+              "name": "meta",
+              "type_id": 105,
+              "bits_offset": 1856
+            },
+            {
+              "name": "subbuf_size",
+              "type_id": 4,
+              "bits_offset": 1920
+            },
+            {
+              "name": "subbuf_order",
+              "type_id": 4,
+              "bits_offset": 1952
+            },
+            {
+              "name": "max_data_size",
+              "type_id": 4,
+              "bits_offset": 1984
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 106745,
+          "kind": "STRUCT",
+          "name": "trace_buffer",
+          "size": 256,
+          "vlen": 20,
+          "members": [
+            {
+              "name": "flags",
+              "type_id": 110862,
+              "bits_offset": 0
+            },
+            {
+              "name": "cpus",
+              "type_id": 87244,
+              "bits_offset": 32
+            },
+            {
+              "name": "record_disabled",
+              "type_id": 62922,
+              "bits_offset": 64
+            },
+            {
+              "name": "resizing",
+              "type_id": 62922,
+              "bits_offset": 96
+            },
+            {
+              "name": "cpumask",
+              "type_id": 77502,
+              "bits_offset": 128
+            },
+            {
+              "name": "reader_lock_key",
+              "type_id": 2380,
+              "bits_offset": 192
+            },
+            {
+              "name": "mutex",
+              "type_id": 91664,
+              "bits_offset": 256
+            },
+            {
+              "name": "buffers",
+              "type_id": 6604,
+              "bits_offset": 448
+            },
+            {
+              "name": "remote",
+              "type_id": 6614,
+              "bits_offset": 512
+            },
+            {
+              "name": "node",
+              "type_id": 85932,
+              "bits_offset": 576
+            },
+            {
+              "name": "clock",
+              "type_id": 1284,
+              "bits_offset": 704
+            },
+            {
+              "name": "irq_work",
+              "type_id": 99370,
+              "bits_offset": 768
+            },
+            {
+              "name": "time_stamp_abs",
+              "type_id": 64061,
+              "bits_offset": 1472
+            },
+            {
+              "name": "range_addr_start",
+              "type_id": 110863,
+              "bits_offset": 1536
+            },
+            {
+              "name": "range_addr_end",
+              "type_id": 110863,
+              "bits_offset": 1600
+            },
+            {
+              "name": "flush_nb",
+              "type_id": 93010,
+              "bits_offset": 1664
+            },
+            {
+              "name": "meta",
+              "type_id": 6618,
+              "bits_offset": 1856
+            },
+            {
+              "name": "subbuf_size",
+              "type_id": 110862,
+              "bits_offset": 1920
+            },
+            {
+              "name": "subbuf_order",
+              "type_id": 110862,
+              "bits_offset": 1952
+            },
+            {
+              "name": "max_data_size",
+              "type_id": 110862,
+              "bits_offset": 1984
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "order",
+          "type_id": 5
+        },
+        "native_parameter": {
+          "name": "order",
+          "type_id": 87244
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      }
+    ]
+  },
+  {
+    "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+    "function": "do_kmem_cache_create",
+    "object": "object-2.o",
+    "tier": "trusted",
+    "program_id": 17,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-ebefca49e4c69df24ba9307bfe0806230301d5c6/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ebefca49e4c69df24ba9307bfe0806230301d5c6/package/object-2.o",
+    "object_function": {
+      "id": 57,
+      "kind": "FUNC",
+      "name": "do_kmem_cache_create",
+      "type_id": 56,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 79299,
+      "kind": "FUNC",
+      "name": "do_kmem_cache_create",
+      "type_id": 23277,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 56,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 18,
+      "vlen": 5,
+      "params": [
+        {
+          "name": "s",
+          "type_id": 1
+        },
+        {
+          "name": "name",
+          "type_id": 22
+        },
+        {
+          "name": "size",
+          "type_id": 6
+        },
+        {
+          "name": "args",
+          "type_id": 51
+        },
+        {
+          "name": "flags",
+          "type_id": 5
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 23277,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 87244,
+      "vlen": 5,
+      "params": [
+        {
+          "name": "s",
+          "type_id": 336
+        },
+        {
+          "name": "name",
+          "type_id": 19
+        },
+        {
+          "name": "size",
+          "type_id": 110862
+        },
+        {
+          "name": "args",
+          "type_id": 9055
+        },
+        {
+          "name": "flags",
+          "type_id": 104187
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "s",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "s",
+          "type_id": 336
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "kmem_cache",
+          "size": 192,
+          "vlen": 20,
+          "members": [
+            {
+              "name": "cpu_sheaves",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "flags",
+              "type_id": 5,
+              "bits_offset": 64
+            },
+            {
+              "name": "min_partial",
+              "type_id": 7,
+              "bits_offset": 128
+            },
+            {
+              "name": "size",
+              "type_id": 6,
+              "bits_offset": 192
+            },
+            {
+              "name": "object_size",
+              "type_id": 6,
+              "bits_offset": 224
+            },
+            {
+              "name": "reciprocal_size",
+              "type_id": 8,
+              "bits_offset": 256
+            },
+            {
+              "name": "offset",
+              "type_id": 6,
+              "bits_offset": 320
+            },
+            {
+              "name": "sheaf_capacity",
+              "type_id": 6,
+              "bits_offset": 352
+            },
+            {
+              "name": "oo",
+              "type_id": 15,
+              "bits_offset": 384
+            },
+            {
+              "name": "min",
+              "type_id": 15,
+              "bits_offset": 416
+            },
+            {
+              "name": "allocflags",
+              "type_id": 17,
+              "bits_offset": 448
+            },
+            {
+              "name": "refcount",
+              "type_id": 18,
+              "bits_offset": 480
+            },
+            {
+              "name": "ctor",
+              "type_id": 19,
+              "bits_offset": 512
+            },
+            {
+              "name": "inuse",
+              "type_id": 6,
+              "bits_offset": 576
+            },
+            {
+              "name": "align",
+              "type_id": 6,
+              "bits_offset": 608
+            },
+            {
+              "name": "red_left_pad",
+              "type_id": 6,
+              "bits_offset": 640
+            },
+            {
+              "name": "name",
+              "type_id": 22,
+              "bits_offset": 704
+            },
+            {
+              "name": "list",
+              "type_id": 25,
+              "bits_offset": 768
+            },
+            {
+              "name": "kobj",
+              "type_id": 28,
+              "bits_offset": 896
+            },
+            {
+              "name": "per_node",
+              "type_id": 49,
+              "bits_offset": 1408
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 89118,
+          "kind": "STRUCT",
+          "name": "kmem_cache",
+          "size": 200,
+          "vlen": 22,
+          "members": [
+            {
+              "name": "cpu_sheaves",
+              "type_id": 8206,
+              "bits_offset": 0
+            },
+            {
+              "name": "flags",
+              "type_id": 104187,
+              "bits_offset": 64
+            },
+            {
+              "name": "min_partial",
+              "type_id": 110863,
+              "bits_offset": 128
+            },
+            {
+              "name": "size",
+              "type_id": 110862,
+              "bits_offset": 192
+            },
+            {
+              "name": "object_size",
+              "type_id": 110862,
+              "bits_offset": 224
+            },
+            {
+              "name": "reciprocal_size",
+              "type_id": 99954,
+              "bits_offset": 256
+            },
+            {
+              "name": "offset",
+              "type_id": 110862,
+              "bits_offset": 320
+            },
+            {
+              "name": "sheaf_capacity",
+              "type_id": 110862,
+              "bits_offset": 352
+            },
+            {
+              "name": "oo",
+              "type_id": 89144,
+              "bits_offset": 384
+            },
+            {
+              "name": "min",
+              "type_id": 89144,
+              "bits_offset": 416
+            },
+            {
+              "name": "allocflags",
+              "type_id": 85665,
+              "bits_offset": 448
+            },
+            {
+              "name": "refcount",
+              "type_id": 87244,
+              "bits_offset": 480
+            },
+            {
+              "name": "ctor",
+              "type_id": 272,
+              "bits_offset": 512
+            },
+            {
+              "name": "inuse",
+              "type_id": 110862,
+              "bits_offset": 576
+            },
+            {
+              "name": "align",
+              "type_id": 110862,
+              "bits_offset": 608
+            },
+            {
+              "name": "red_left_pad",
+              "type_id": 110862,
+              "bits_offset": 640
+            },
+            {
+              "name": "name",
+              "type_id": 19,
+              "bits_offset": 704
+            },
+            {
+              "name": "list",
+              "type_id": 89776,
+              "bits_offset": 768
+            },
+            {
+              "name": "kobj",
+              "type_id": 89212,
+              "bits_offset": 896
+            },
+            {
+              "name": "useroffset",
+              "type_id": 110862,
+              "bits_offset": 1408
+            },
+            {
+              "name": "usersize",
+              "type_id": 110862,
+              "bits_offset": 1440
+            },
+            {
+              "name": "per_node",
+              "type_id": 8207,
+              "bits_offset": 1472
+            }
+          ]
+        },
+        "coordinate_difference": true
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "name",
+          "type_id": 22
+        },
+        "native_parameter": {
+          "name": "name",
+          "type_id": 19
+        },
+        "inspected": false,
+        "reason": "pointer target is not a complete struct on both sides",
+        "object_pointee": {
+          "id": 24,
+          "kind": "INT",
+          "name": "char",
+          "size": 1,
+          "bits_offset": 0,
+          "nr_bits": 8,
+          "encoding": "(none)"
+        },
+        "native_pointee": {
+          "id": 76108,
+          "kind": "INT",
+          "name": "char",
+          "size": 1,
+          "bits_offset": 0,
+          "nr_bits": 8,
+          "encoding": "(none)"
+        }
+      },
+      {
+        "index": 2,
+        "object_parameter": {
+          "name": "size",
+          "type_id": 6
+        },
+        "native_parameter": {
+          "name": "size",
+          "type_id": 110862
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      },
+      {
+        "index": 3,
+        "object_parameter": {
+          "name": "args",
+          "type_id": 51
+        },
+        "native_parameter": {
+          "name": "args",
+          "type_id": 9055
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 52,
+          "kind": "STRUCT",
+          "name": "kmem_cache_args",
+          "size": 40,
+          "vlen": 7,
+          "members": [
+            {
+              "name": "align",
+              "type_id": 6,
+              "bits_offset": 0
+            },
+            {
+              "name": "useroffset",
+              "type_id": 6,
+              "bits_offset": 32
+            },
+            {
+              "name": "usersize",
+              "type_id": 6,
+              "bits_offset": 64
+            },
+            {
+              "name": "freeptr_offset",
+              "type_id": 6,
+              "bits_offset": 96
+            },
+            {
+              "name": "use_freeptr_offset",
+              "type_id": 54,
+              "bits_offset": 128
+            },
+            {
+              "name": "ctor",
+              "type_id": 19,
+              "bits_offset": 192
+            },
+            {
+              "name": "sheaf_capacity",
+              "type_id": 6,
+              "bits_offset": 256
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 89125,
+          "kind": "STRUCT",
+          "name": "kmem_cache_args",
+          "size": 40,
+          "vlen": 7,
+          "members": [
+            {
+              "name": "align",
+              "type_id": 110862,
+              "bits_offset": 0
+            },
+            {
+              "name": "useroffset",
+              "type_id": 110862,
+              "bits_offset": 32
+            },
+            {
+              "name": "usersize",
+              "type_id": 110862,
+              "bits_offset": 64
+            },
+            {
+              "name": "freeptr_offset",
+              "type_id": 110862,
+              "bits_offset": 96
+            },
+            {
+              "name": "use_freeptr_offset",
+              "type_id": 64061,
+              "bits_offset": 128
+            },
+            {
+              "name": "ctor",
+              "type_id": 272,
+              "bits_offset": 192
+            },
+            {
+              "name": "sheaf_capacity",
+              "type_id": 110862,
+              "bits_offset": 256
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 4,
+        "object_parameter": {
+          "name": "flags",
+          "type_id": 5
+        },
+        "native_parameter": {
+          "name": "flags",
+          "type_id": 104187
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      }
+    ]
+  },
+  {
+    "commit": "21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b",
+    "function": "proc_ns_get_link",
+    "object": "object-0.o",
+    "tier": "verified",
+    "program_id": 20,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/run/publication.json.gz",
+    "recorded_verifier_error": 0,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/package/object-0.o",
+    "object_function": {
+      "id": 188,
+      "kind": "FUNC",
+      "name": "proc_ns_get_link",
+      "type_id": 186,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 98398,
+      "kind": "FUNC",
+      "name": "proc_ns_get_link",
+      "type_id": 20733,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 186,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 187,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "dentry",
+          "type_id": 1
+        },
+        {
+          "name": "inode",
+          "type_id": 34
+        },
+        {
+          "name": "ebpfos_memory_arg3",
+          "type_id": 44
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 20733,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 19,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "dentry",
+          "type_id": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 116
+        },
+        {
+          "name": "done",
+          "type_id": 1591
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "dentry",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "dentry",
+          "type_id": 128
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "dentry",
+          "size": 192,
+          "vlen": 16,
+          "members": [
+            {
+              "name": "d_flags",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "d_seq",
+              "type_id": 5,
+              "bits_offset": 32
+            },
+            {
+              "name": "d_hash",
+              "type_id": 13,
+              "bits_offset": 64
+            },
+            {
+              "name": "d_parent",
+              "type_id": 1,
+              "bits_offset": 192
+            },
+            {
+              "name": "(anon)",
+              "type_id": 17,
+              "bits_offset": 256
+            },
+            {
+              "name": "d_inode",
+              "type_id": 34,
+              "bits_offset": 384
+            },
+            {
+              "name": "d_shortname",
+              "type_id": 35,
+              "bits_offset": 448
+            },
+            {
+              "name": "d_op",
+              "type_id": 41,
+              "bits_offset": 768
+            },
+            {
+              "name": "d_sb",
+              "type_id": 43,
+              "bits_offset": 832
+            },
+            {
+              "name": "d_time",
+              "type_id": 39,
+              "bits_offset": 896
+            },
+            {
+              "name": "d_fsdata",
+              "type_id": 44,
+              "bits_offset": 960
+            },
+            {
+              "name": "d_lockref",
+              "type_id": 45,
+              "bits_offset": 1024
+            },
+            {
+              "name": "(anon)",
+              "type_id": 79,
+              "bits_offset": 1088
+            },
+            {
+              "name": "d_sib",
+              "type_id": 86,
+              "bits_offset": 1216
+            },
+            {
+              "name": "d_children",
+              "type_id": 90,
+              "bits_offset": 1344
+            },
+            {
+              "name": "(anon)",
+              "type_id": 92,
+              "bits_offset": 1408
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 77992,
+          "kind": "STRUCT",
+          "name": "dentry",
+          "size": 192,
+          "vlen": 16,
+          "members": [
+            {
+              "name": "d_flags",
+              "type_id": 110862,
+              "bits_offset": 0
+            },
+            {
+              "name": "d_seq",
+              "type_id": 102935,
+              "bits_offset": 32
+            },
+            {
+              "name": "d_hash",
+              "type_id": 85930,
+              "bits_offset": 64
+            },
+            {
+              "name": "d_parent",
+              "type_id": 128,
+              "bits_offset": 192
+            },
+            {
+              "name": "(anon)",
+              "type_id": 129,
+              "bits_offset": 256
+            },
+            {
+              "name": "d_inode",
+              "type_id": 116,
+              "bits_offset": 384
+            },
+            {
+              "name": "d_shortname",
+              "type_id": 103591,
+              "bits_offset": 448
+            },
+            {
+              "name": "d_op",
+              "type_id": 141,
+              "bits_offset": 768
+            },
+            {
+              "name": "d_sb",
+              "type_id": 168,
+              "bits_offset": 832
+            },
+            {
+              "name": "d_time",
+              "type_id": 110863,
+              "bits_offset": 896
+            },
+            {
+              "name": "d_fsdata",
+              "type_id": 6,
+              "bits_offset": 960
+            },
+            {
+              "name": "d_lockref",
+              "type_id": 89960,
+              "bits_offset": 1024
+            },
+            {
+              "name": "(anon)",
+              "type_id": 130,
+              "bits_offset": 1088
+            },
+            {
+              "name": "d_sib",
+              "type_id": 85932,
+              "bits_offset": 1216
+            },
+            {
+              "name": "d_children",
+              "type_id": 85931,
+              "bits_offset": 1344
+            },
+            {
+              "name": "(anon)",
+              "type_id": 131,
+              "bits_offset": 1408
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "inode",
+          "type_id": 34
+        },
+        "native_parameter": {
+          "name": "inode",
+          "type_id": 116
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 101,
+          "kind": "STRUCT",
+          "name": "inode",
+          "size": 512,
+          "vlen": 46,
+          "members": [
+            {
+              "name": "i_mode",
+              "type_id": 103,
+              "bits_offset": 0
+            },
+            {
+              "name": "i_opflags",
+              "type_id": 78,
+              "bits_offset": 16
+            },
+            {
+              "name": "i_flags",
+              "type_id": 4,
+              "bits_offset": 32
+            },
+            {
+              "name": "i_uid",
+              "type_id": 104,
+              "bits_offset": 64
+            },
+            {
+              "name": "i_gid",
+              "type_id": 110,
+              "bits_offset": 96
+            },
+            {
+              "name": "i_op",
+              "type_id": 116,
+              "bits_offset": 128
+            },
+            {
+              "name": "i_sb",
+              "type_id": 43,
+              "bits_offset": 192
+            },
+            {
+              "name": "i_mapping",
+              "type_id": 118,
+              "bits_offset": 256
+            },
+            {
+              "name": "i_ino",
+              "type_id": 27,
+              "bits_offset": 320
+            },
+            {
+              "name": "(anon)",
+              "type_id": 119,
+              "bits_offset": 384
+            },
+            {
+              "name": "i_rdev",
+              "type_id": 122,
+              "bits_offset": 416
+            },
+            {
+              "name": "i_size",
+              "type_id": 124,
+              "bits_offset": 448
+            },
+            {
+              "name": "i_atime_sec",
+              "type_id": 127,
+              "bits_offset": 512
+            },
+            {
+              "name": "i_mtime_sec",
+              "type_id": 127,
+              "bits_offset": 576
+            },
+            {
+              "name": "i_ctime_sec",
+              "type_id": 127,
+              "bits_offset": 640
+            },
+            {
+              "name": "i_atime_nsec",
+              "type_id": 25,
+              "bits_offset": 704
+            },
+            {
+              "name": "i_mtime_nsec",
+              "type_id": 25,
+              "bits_offset": 736
+            },
+            {
+              "name": "i_ctime_nsec",
+              "type_id": 25,
+              "bits_offset": 768
+            },
+            {
+              "name": "i_generation",
+              "type_id": 25,
+              "bits_offset": 800
+            },
+            {
+              "name": "i_lock",
+              "type_id": 51,
+              "bits_offset": 832
+            },
+            {
+              "name": "i_bytes",
+              "type_id": 78,
+              "bits_offset": 864
+            },
+            {
+              "name": "i_blkbits",
+              "type_id": 72,
+              "bits_offset": 880
+            },
+            {
+              "name": "i_write_hint",
+              "type_id": 129,
+              "bits_offset": 888
+            },
+            {
+              "name": "i_blocks",
+              "type_id": 130,
+              "bits_offset": 896
+            },
+            {
+              "name": "i_state",
+              "type_id": 131,
+              "bits_offset": 960
+            },
+            {
+              "name": "i_rwsem",
+              "type_id": 134,
+              "bits_offset": 1024
+            },
+            {
+              "name": "dirtied_when",
+              "type_id": 39,
+              "bits_offset": 1280
+            },
+            {
+              "name": "dirtied_time_when",
+              "type_id": 39,
+              "bits_offset": 1344
+            },
+            {
+              "name": "i_hash",
+              "type_id": 86,
+              "bits_offset": 1408
+            },
+            {
+              "name": "i_io_list",
+              "type_id": 81,
+              "bits_offset": 1536
+            },
+            {
+              "name": "i_lru",
+              "type_id": 81,
+              "bits_offset": 1664
+            },
+            {
+              "name": "i_sb_list",
+              "type_id": 81,
+              "bits_offset": 1792
+            },
+            {
+              "name": "i_wb_list",
+              "type_id": 81,
+              "bits_offset": 1920
+            },
+            {
+              "name": "(anon)",
+              "type_id": 149,
+              "bits_offset": 2048
+            },
+            {
+              "name": "i_version",
+              "type_id": 138,
+              "bits_offset": 2176
+            },
+            {
+              "name": "i_sequence",
+              "type_id": 138,
+              "bits_offset": 2240
+            },
+            {
+              "name": "i_count",
+              "type_id": 65,
+              "bits_offset": 2304
+            },
+            {
+              "name": "i_dio_count",
+              "type_id": 65,
+              "bits_offset": 2336
+            },
+            {
+              "name": "i_writecount",
+              "type_id": 65,
+              "bits_offset": 2368
+            },
+            {
+              "name": "(anon)",
+              "type_id": 151,
+              "bits_offset": 2432
+            },
+            {
+              "name": "i_flctx",
+              "type_id": 157,
+              "bits_offset": 2496
+            },
+            {
+              "name": "i_data",
+              "type_id": 159,
+              "bits_offset": 2560
+            },
+            {
+              "name": "(anon)",
+              "type_id": 174,
+              "bits_offset": 3776
+            },
+            {
+              "name": "(anon)",
+              "type_id": 176,
+              "bits_offset": 3904
+            },
+            {
+              "name": "i_private",
+              "type_id": 44,
+              "bits_offset": 3968
+            },
+            {
+              "name": "ebpfos_operations",
+              "type_id": 184,
+              "bits_offset": 4032
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 87095,
+          "kind": "STRUCT",
+          "name": "inode",
+          "size": 536,
+          "vlen": 50,
+          "members": [
+            {
+              "name": "i_mode",
+              "type_id": 110549,
+              "bits_offset": 0
+            },
+            {
+              "name": "i_opflags",
+              "type_id": 110865,
+              "bits_offset": 16
+            },
+            {
+              "name": "i_flags",
+              "type_id": 110862,
+              "bits_offset": 32
+            },
+            {
+              "name": "i_uid",
+              "type_id": 89520,
+              "bits_offset": 64
+            },
+            {
+              "name": "i_gid",
+              "type_id": 89032,
+              "bits_offset": 96
+            },
+            {
+              "name": "i_op",
+              "type_id": 124,
+              "bits_offset": 128
+            },
+            {
+              "name": "i_sb",
+              "type_id": 168,
+              "bits_offset": 192
+            },
+            {
+              "name": "i_mapping",
+              "type_id": 115,
+              "bits_offset": 256
+            },
+            {
+              "name": "i_security",
+              "type_id": 6,
+              "bits_offset": 320
+            },
+            {
+              "name": "i_ino",
+              "type_id": 110264,
+              "bits_offset": 384
+            },
+            {
+              "name": "(anon)",
+              "type_id": 117,
+              "bits_offset": 448
+            },
+            {
+              "name": "i_rdev",
+              "type_id": 78519,
+              "bits_offset": 480
+            },
+            {
+              "name": "i_size",
+              "type_id": 89999,
+              "bits_offset": 512
+            },
+            {
+              "name": "i_atime_sec",
+              "type_id": 106448,
+              "bits_offset": 576
+            },
+            {
+              "name": "i_mtime_sec",
+              "type_id": 106448,
+              "bits_offset": 640
+            },
+            {
+              "name": "i_ctime_sec",
+              "type_id": 106448,
+              "bits_offset": 704
+            },
+            {
+              "name": "i_atime_nsec",
+              "type_id": 110262,
+              "bits_offset": 768
+            },
+            {
+              "name": "i_mtime_nsec",
+              "type_id": 110262,
+              "bits_offset": 800
+            },
+            {
+              "name": "i_ctime_nsec",
+              "type_id": 110262,
+              "bits_offset": 832
+            },
+            {
+              "name": "i_generation",
+              "type_id": 110262,
+              "bits_offset": 864
+            },
+            {
+              "name": "i_lock",
+              "type_id": 104696,
+              "bits_offset": 896
+            },
+            {
+              "name": "i_bytes",
+              "type_id": 110865,
+              "bits_offset": 928
+            },
+            {
+              "name": "i_blkbits",
+              "type_id": 110267,
+              "bits_offset": 944
+            },
+            {
+              "name": "i_write_hint",
+              "type_id": 101603,
+              "bits_offset": 952
+            },
+            {
+              "name": "i_blocks",
+              "type_id": 63977,
+              "bits_offset": 960
+            },
+            {
+              "name": "i_state",
+              "type_id": 87137,
+              "bits_offset": 1024
+            },
+            {
+              "name": "i_rwsem",
+              "type_id": 101604,
+              "bits_offset": 1088
+            },
+            {
+              "name": "dirtied_when",
+              "type_id": 110863,
+              "bits_offset": 1344
+            },
+            {
+              "name": "dirtied_time_when",
+              "type_id": 110863,
+              "bits_offset": 1408
+            },
+            {
+              "name": "i_hash",
+              "type_id": 85932,
+              "bits_offset": 1472
+            },
+            {
+              "name": "i_io_list",
+              "type_id": 89776,
+              "bits_offset": 1600
+            },
+            {
+              "name": "i_lru",
+              "type_id": 89776,
+              "bits_offset": 1728
+            },
+            {
+              "name": "i_sb_list",
+              "type_id": 89776,
+              "bits_offset": 1856
+            },
+            {
+              "name": "i_wb_list",
+              "type_id": 89776,
+              "bits_offset": 1984
+            },
+            {
+              "name": "(anon)",
+              "type_id": 118,
+              "bits_offset": 2112
+            },
+            {
+              "name": "i_version",
+              "type_id": 62909,
+              "bits_offset": 2240
+            },
+            {
+              "name": "i_sequence",
+              "type_id": 62909,
+              "bits_offset": 2304
+            },
+            {
+              "name": "i_count",
+              "type_id": 62922,
+              "bits_offset": 2368
+            },
+            {
+              "name": "i_dio_count",
+              "type_id": 62922,
+              "bits_offset": 2400
+            },
+            {
+              "name": "i_writecount",
+              "type_id": 62922,
+              "bits_offset": 2432
+            },
+            {
+              "name": "i_readcount",
+              "type_id": 62922,
+              "bits_offset": 2464
+            },
+            {
+              "name": "(anon)",
+              "type_id": 119,
+              "bits_offset": 2496
+            },
+            {
+              "name": "i_flctx",
+              "type_id": 1644,
+              "bits_offset": 2560
+            },
+            {
+              "name": "i_data",
+              "type_id": 61913,
+              "bits_offset": 2624
+            },
+            {
+              "name": "(anon)",
+              "type_id": 120,
+              "bits_offset": 3840
+            },
+            {
+              "name": "(anon)",
+              "type_id": 121,
+              "bits_offset": 3968
+            },
+            {
+              "name": "i_fsnotify_mask",
+              "type_id": 58661,
+              "bits_offset": 4032
+            },
+            {
+              "name": "i_fsnotify_marks",
+              "type_id": 1646,
+              "bits_offset": 4096
+            },
+            {
+              "name": "i_private",
+              "type_id": 6,
+              "bits_offset": 4160
+            },
+            {
+              "name": "ebpfos_operations",
+              "type_id": 1647,
+              "bits_offset": 4224
+            }
+          ]
+        },
+        "coordinate_difference": true
+      },
+      {
+        "index": 2,
+        "object_parameter": {
+          "name": "ebpfos_memory_arg3",
+          "type_id": 44
+        },
+        "native_parameter": {
+          "name": "done",
+          "type_id": 1591
+        },
+        "inspected": false,
+        "reason": "pointer target is not a complete struct on both sides",
+        "object_pointee": {
+          "id": 0,
+          "kind": "VOID"
+        },
+        "native_pointee": {
+          "id": 77965,
+          "kind": "STRUCT",
+          "name": "delayed_call",
+          "size": 16,
+          "vlen": 2,
+          "members": [
+            {
+              "name": "fn",
+              "type_id": 272,
+              "bits_offset": 0
+            },
+            {
+              "name": "arg",
+              "type_id": 6,
+              "bits_offset": 64
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "commit": "21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b",
+    "function": "proc_ns_readlink",
+    "object": "object-1.o",
+    "tier": "trusted",
+    "program_id": 18,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/package/object-1.o",
+    "object_function": {
+      "id": 105,
+      "kind": "FUNC",
+      "name": "proc_ns_readlink",
+      "type_id": 104,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 98402,
+      "kind": "FUNC",
+      "name": "proc_ns_readlink",
+      "type_id": 20740,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 104,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 69,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "dentry",
+          "type_id": 1
+        },
+        {
+          "name": "buffer",
+          "type_id": 102
+        },
+        {
+          "name": "buflen",
+          "type_id": 69
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 20740,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 87244,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "dentry",
+          "type_id": 128
+        },
+        {
+          "name": "buffer",
+          "type_id": 196
+        },
+        {
+          "name": "buflen",
+          "type_id": 87244
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "dentry",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "dentry",
+          "type_id": 128
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "dentry",
+          "size": 192,
+          "vlen": 16,
+          "members": [
+            {
+              "name": "d_flags",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "d_seq",
+              "type_id": 5,
+              "bits_offset": 32
+            },
+            {
+              "name": "d_hash",
+              "type_id": 13,
+              "bits_offset": 64
+            },
+            {
+              "name": "d_parent",
+              "type_id": 1,
+              "bits_offset": 192
+            },
+            {
+              "name": "(anon)",
+              "type_id": 17,
+              "bits_offset": 256
+            },
+            {
+              "name": "d_inode",
+              "type_id": 34,
+              "bits_offset": 384
+            },
+            {
+              "name": "d_shortname",
+              "type_id": 35,
+              "bits_offset": 448
+            },
+            {
+              "name": "d_op",
+              "type_id": 41,
+              "bits_offset": 768
+            },
+            {
+              "name": "d_sb",
+              "type_id": 43,
+              "bits_offset": 832
+            },
+            {
+              "name": "d_time",
+              "type_id": 39,
+              "bits_offset": 896
+            },
+            {
+              "name": "d_fsdata",
+              "type_id": 44,
+              "bits_offset": 960
+            },
+            {
+              "name": "d_lockref",
+              "type_id": 45,
+              "bits_offset": 1024
+            },
+            {
+              "name": "(anon)",
+              "type_id": 79,
+              "bits_offset": 1088
+            },
+            {
+              "name": "d_sib",
+              "type_id": 86,
+              "bits_offset": 1216
+            },
+            {
+              "name": "d_children",
+              "type_id": 90,
+              "bits_offset": 1344
+            },
+            {
+              "name": "(anon)",
+              "type_id": 92,
+              "bits_offset": 1408
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 77992,
+          "kind": "STRUCT",
+          "name": "dentry",
+          "size": 192,
+          "vlen": 16,
+          "members": [
+            {
+              "name": "d_flags",
+              "type_id": 110862,
+              "bits_offset": 0
+            },
+            {
+              "name": "d_seq",
+              "type_id": 102935,
+              "bits_offset": 32
+            },
+            {
+              "name": "d_hash",
+              "type_id": 85930,
+              "bits_offset": 64
+            },
+            {
+              "name": "d_parent",
+              "type_id": 128,
+              "bits_offset": 192
+            },
+            {
+              "name": "(anon)",
+              "type_id": 129,
+              "bits_offset": 256
+            },
+            {
+              "name": "d_inode",
+              "type_id": 116,
+              "bits_offset": 384
+            },
+            {
+              "name": "d_shortname",
+              "type_id": 103591,
+              "bits_offset": 448
+            },
+            {
+              "name": "d_op",
+              "type_id": 141,
+              "bits_offset": 768
+            },
+            {
+              "name": "d_sb",
+              "type_id": 168,
+              "bits_offset": 832
+            },
+            {
+              "name": "d_time",
+              "type_id": 110863,
+              "bits_offset": 896
+            },
+            {
+              "name": "d_fsdata",
+              "type_id": 6,
+              "bits_offset": 960
+            },
+            {
+              "name": "d_lockref",
+              "type_id": 89960,
+              "bits_offset": 1024
+            },
+            {
+              "name": "(anon)",
+              "type_id": 130,
+              "bits_offset": 1088
+            },
+            {
+              "name": "d_sib",
+              "type_id": 85932,
+              "bits_offset": 1216
+            },
+            {
+              "name": "d_children",
+              "type_id": 85931,
+              "bits_offset": 1344
+            },
+            {
+              "name": "(anon)",
+              "type_id": 131,
+              "bits_offset": 1408
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "buffer",
+          "type_id": 102
+        },
+        "native_parameter": {
+          "name": "buffer",
+          "type_id": 196
+        },
+        "inspected": false,
+        "reason": "pointer target is not a complete struct on both sides",
+        "object_pointee": {
+          "id": 103,
+          "kind": "INT",
+          "name": "char",
+          "size": 1,
+          "bits_offset": 0,
+          "nr_bits": 8,
+          "encoding": "(none)"
+        },
+        "native_pointee": {
+          "id": 76108,
+          "kind": "INT",
+          "name": "char",
+          "size": 1,
+          "bits_offset": 0,
+          "nr_bits": 8,
+          "encoding": "(none)"
+        }
+      },
+      {
+        "index": 2,
+        "object_parameter": {
+          "name": "buflen",
+          "type_id": 69
+        },
+        "native_parameter": {
+          "name": "buflen",
+          "type_id": 87244
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      }
+    ]
+  },
+  {
+    "commit": "1ddf73ad334f2030a19052c1bbfc393eeca93749",
+    "function": "trace_probe_match_command_args",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 17,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-1ddf73ad334f2030a19052c1bbfc393eeca93749/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/1ddf73ad334f2030a19052c1bbfc393eeca93749/package/object-0.o",
+    "object_function": {
+      "id": 30,
+      "kind": "FUNC",
+      "name": "trace_probe_match_command_args",
+      "type_id": 29,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 108936,
+      "kind": "FUNC",
+      "name": "trace_probe_match_command_args",
+      "type_id": 30651,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 29,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 17,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "tp",
+          "type_id": 1
+        },
+        {
+          "name": "argc",
+          "type_id": 27
+        },
+        {
+          "name": "argv",
+          "type_id": 28
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 30651,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 64061,
+      "vlen": 3,
+      "params": [
+        {
+          "name": "tp",
+          "type_id": 7060
+        },
+        {
+          "name": "argc",
+          "type_id": 87244
+        },
+        {
+          "name": "argv",
+          "type_id": 1111
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "tp",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "tp",
+          "type_id": 7060
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "trace_probe",
+          "size": 48,
+          "vlen": 6,
+          "members": [
+            {
+              "name": "list",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "event",
+              "type_id": 7,
+              "bits_offset": 128
+            },
+            {
+              "name": "size",
+              "type_id": 8,
+              "bits_offset": 192
+            },
+            {
+              "name": "nr_args",
+              "type_id": 12,
+              "bits_offset": 256
+            },
+            {
+              "name": "entry_arg",
+              "type_id": 13,
+              "bits_offset": 320
+            },
+            {
+              "name": "args",
+              "type_id": 25,
+              "bits_offset": 384
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 108920,
+          "kind": "STRUCT",
+          "name": "trace_probe",
+          "size": 48,
+          "vlen": 6,
+          "members": [
+            {
+              "name": "list",
+              "type_id": 89776,
+              "bits_offset": 0
+            },
+            {
+              "name": "event",
+              "type_id": 7048,
+              "bits_offset": 128
+            },
+            {
+              "name": "size",
+              "type_id": 104800,
+              "bits_offset": 192
+            },
+            {
+              "name": "nr_args",
+              "type_id": 110862,
+              "bits_offset": 256
+            },
+            {
+              "name": "entry_arg",
+              "type_id": 7050,
+              "bits_offset": 320
+            },
+            {
+              "name": "args",
+              "type_id": 7055,
+              "bits_offset": 384
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "argc",
+          "type_id": 27
+        },
+        "native_parameter": {
+          "name": "argc",
+          "type_id": 87244
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      },
+      {
+        "index": 2,
+        "object_parameter": {
+          "name": "argv",
+          "type_id": 28
+        },
+        "native_parameter": {
+          "name": "argv",
+          "type_id": 1111
+        },
+        "inspected": false,
+        "reason": "pointer target is not a complete struct on both sides",
+        "object_pointee": {
+          "id": 19,
+          "kind": "PTR",
+          "name": "(anon)",
+          "type_id": 20
+        },
+        "native_pointee": {
+          "id": 19,
+          "kind": "PTR",
+          "name": "(anon)",
+          "type_id": 20
+        }
+      }
+    ]
+  },
+  {
+    "commit": "57027f36023190c727527668932f439bcc2ceb62",
+    "function": "trace_user_fault_read",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 18,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-57027f36023190c727527668932f439bcc2ceb62/run/publication.json.gz",
+    "recorded_verifier_error": -22,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/57027f36023190c727527668932f439bcc2ceb62/package/object-0.o",
+    "object_function": {
+      "id": 21,
+      "kind": "FUNC",
+      "name": "trace_user_fault_read",
+      "type_id": 19,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 109544,
+      "kind": "FUNC",
+      "name": "trace_user_fault_read",
+      "type_id": 30677,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 19,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 20,
+      "vlen": 5,
+      "params": [
+        {
+          "name": "tinfo",
+          "type_id": 1
+        },
+        {
+          "name": "ptr",
+          "type_id": 11
+        },
+        {
+          "name": "size",
+          "type_id": 5
+        },
+        {
+          "name": "copy_func",
+          "type_id": 14
+        },
+        {
+          "name": "data",
+          "type_id": 18
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 30677,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 84,
+      "vlen": 5,
+      "params": [
+        {
+          "name": "tinfo",
+          "type_id": 6679
+        },
+        {
+          "name": "ptr",
+          "type_id": 200
+        },
+        {
+          "name": "size",
+          "type_id": 103856
+        },
+        {
+          "name": "copy_func",
+          "type_id": 109536
+        },
+        {
+          "name": "data",
+          "type_id": 6
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "tinfo",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "tinfo",
+          "type_id": 6679
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "trace_user_buf_info",
+          "size": 24,
+          "vlen": 3,
+          "members": [
+            {
+              "name": "tbuf",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "size",
+              "type_id": 5,
+              "bits_offset": 64
+            },
+            {
+              "name": "ref",
+              "type_id": 9,
+              "bits_offset": 128
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 109537,
+          "kind": "STRUCT",
+          "name": "trace_user_buf_info",
+          "size": 24,
+          "vlen": 3,
+          "members": [
+            {
+              "name": "tbuf",
+              "type_id": 6680,
+              "bits_offset": 0
+            },
+            {
+              "name": "size",
+              "type_id": 103856,
+              "bits_offset": 64
+            },
+            {
+              "name": "ref",
+              "type_id": 87244,
+              "bits_offset": 128
+            }
+          ]
+        },
+        "coordinate_difference": false
+      },
+      {
+        "index": 1,
+        "object_parameter": {
+          "name": "ptr",
+          "type_id": 11
+        },
+        "native_parameter": {
+          "name": "ptr",
+          "type_id": 200
+        },
+        "inspected": false,
+        "reason": "pointer target is not a complete struct on both sides",
+        "object_pointee": {
+          "id": 13,
+          "kind": "INT",
+          "name": "char",
+          "size": 1,
+          "bits_offset": 0,
+          "nr_bits": 8,
+          "encoding": "(none)"
+        },
+        "native_pointee": {
+          "id": 76108,
+          "kind": "INT",
+          "name": "char",
+          "size": 1,
+          "bits_offset": 0,
+          "nr_bits": 8,
+          "encoding": "(none)"
+        }
+      },
+      {
+        "index": 2,
+        "object_parameter": {
+          "name": "size",
+          "type_id": 5
+        },
+        "native_parameter": {
+          "name": "size",
+          "type_id": 103856
+        },
+        "inspected": false,
+        "reason": "not a direct struct pointer on both sides"
+      },
+      {
+        "index": 3,
+        "object_parameter": {
+          "name": "copy_func",
+          "type_id": 14
+        },
+        "native_parameter": {
+          "name": "copy_func",
+          "type_id": 109536
+        },
+        "inspected": false,
+        "reason": "pointer target is not a complete struct on both sides",
+        "object_pointee": {
+          "id": 16,
+          "kind": "FUNC_PROTO",
+          "name": "(anon)",
+          "ret_type_id": 9,
+          "vlen": 4,
+          "params": [
+            {
+              "name": "(anon)",
+              "type_id": 17
+            },
+            {
+              "name": "(anon)",
+              "type_id": 11
+            },
+            {
+              "name": "(anon)",
+              "type_id": 5
+            },
+            {
+              "name": "(anon)",
+              "type_id": 18
+            }
+          ]
+        },
+        "native_pointee": {
+          "id": 6726,
+          "kind": "FUNC_PROTO",
+          "name": "(anon)",
+          "ret_type_id": 87244,
+          "vlen": 4,
+          "params": [
+            {
+              "name": "(anon)",
+              "type_id": 84
+            },
+            {
+              "name": "(anon)",
+              "type_id": 200
+            },
+            {
+              "name": "(anon)",
+              "type_id": 103856
+            },
+            {
+              "name": "(anon)",
+              "type_id": 6
+            }
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "object_parameter": {
+          "name": "data",
+          "type_id": 18
+        },
+        "native_parameter": {
+          "name": "data",
+          "type_id": 6
+        },
+        "inspected": false,
+        "reason": "pointer target is not a complete struct on both sides",
+        "object_pointee": {
+          "id": 0,
+          "kind": "VOID"
+        },
+        "native_pointee": {
+          "id": 0,
+          "kind": "VOID"
+        }
+      }
+    ]
+  },
+  {
+    "commit": "159fdc3e01dca5fdbc412fcd8b239895733a270d",
+    "function": "enable_trigger_private_data_free",
+    "object": "object-1.o",
+    "tier": "verified",
+    "program_id": 16,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-159fdc3e01dca5fdbc412fcd8b239895733a270d/run/publication.json.gz",
+    "recorded_verifier_error": 0,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/159fdc3e01dca5fdbc412fcd8b239895733a270d/package/object-1.o",
+    "object_function": {
+      "id": 22,
+      "kind": "FUNC",
+      "name": "enable_trigger_private_data_free",
+      "type_id": 21,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 80835,
+      "kind": "FUNC",
+      "name": "enable_trigger_private_data_free",
+      "type_id": 22868,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 21,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "data",
+          "type_id": 1
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 22868,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "data",
+          "type_id": 6801
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "data",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "data",
+          "type_id": 6801
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "event_trigger_data",
+          "size": 120,
+          "vlen": 15,
+          "members": [
+            {
+              "name": "count",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "ref",
+              "type_id": 5,
+              "bits_offset": 64
+            },
+            {
+              "name": "flags",
+              "type_id": 5,
+              "bits_offset": 96
+            },
+            {
+              "name": "cmd_ops",
+              "type_id": 6,
+              "bits_offset": 128
+            },
+            {
+              "name": "filter",
+              "type_id": 7,
+              "bits_offset": 192
+            },
+            {
+              "name": "filter_str",
+              "type_id": 8,
+              "bits_offset": 256
+            },
+            {
+              "name": "private_data",
+              "type_id": 10,
+              "bits_offset": 320
+            },
+            {
+              "name": "paused",
+              "type_id": 11,
+              "bits_offset": 384
+            },
+            {
+              "name": "paused_tmp",
+              "type_id": 11,
+              "bits_offset": 392
+            },
+            {
+              "name": "list",
+              "type_id": 13,
+              "bits_offset": 448
+            },
+            {
+              "name": "name",
+              "type_id": 8,
+              "bits_offset": 576
+            },
+            {
+              "name": "named_list",
+              "type_id": 13,
+              "bits_offset": 640
+            },
+            {
+              "name": "named_data",
+              "type_id": 1,
+              "bits_offset": 768
+            },
+            {
+              "name": "llist",
+              "type_id": 16,
+              "bits_offset": 832
+            },
+            {
+              "name": "private_data_free",
+              "type_id": 19,
+              "bits_offset": 896
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 82308,
+          "kind": "STRUCT",
+          "name": "event_trigger_data",
+          "size": 120,
+          "vlen": 15,
+          "members": [
+            {
+              "name": "count",
+              "type_id": 110863,
+              "bits_offset": 0
+            },
+            {
+              "name": "ref",
+              "type_id": 87244,
+              "bits_offset": 64
+            },
+            {
+              "name": "flags",
+              "type_id": 87244,
+              "bits_offset": 96
+            },
+            {
+              "name": "cmd_ops",
+              "type_id": 6802,
+              "bits_offset": 128
+            },
+            {
+              "name": "filter",
+              "type_id": 1882,
+              "bits_offset": 192
+            },
+            {
+              "name": "filter_str",
+              "type_id": 84,
+              "bits_offset": 256
+            },
+            {
+              "name": "private_data",
+              "type_id": 6,
+              "bits_offset": 320
+            },
+            {
+              "name": "paused",
+              "type_id": 64061,
+              "bits_offset": 384
+            },
+            {
+              "name": "paused_tmp",
+              "type_id": 64061,
+              "bits_offset": 392
+            },
+            {
+              "name": "list",
+              "type_id": 89776,
+              "bits_offset": 448
+            },
+            {
+              "name": "name",
+              "type_id": 84,
+              "bits_offset": 576
+            },
+            {
+              "name": "named_list",
+              "type_id": 89776,
+              "bits_offset": 640
+            },
+            {
+              "name": "named_data",
+              "type_id": 6801,
+              "bits_offset": 768
+            },
+            {
+              "name": "llist",
+              "type_id": 89813,
+              "bits_offset": 832
+            },
+            {
+              "name": "private_data_free",
+              "type_id": 6817,
+              "bits_offset": 896
+            }
+          ]
+        },
+        "coordinate_difference": false
+      }
+    ]
+  },
+  {
+    "commit": "159fdc3e01dca5fdbc412fcd8b239895733a270d",
+    "function": "event_enable_trigger_free",
+    "object": "object-0.o",
+    "tier": "verified",
+    "program_id": 19,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-159fdc3e01dca5fdbc412fcd8b239895733a270d/run/publication.json.gz",
+    "recorded_verifier_error": 0,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/159fdc3e01dca5fdbc412fcd8b239895733a270d/package/object-0.o",
+    "object_function": {
+      "id": 22,
+      "kind": "FUNC",
+      "name": "event_enable_trigger_free",
+      "type_id": 21,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 81839,
+      "kind": "FUNC",
+      "name": "event_enable_trigger_free",
+      "type_id": 22868,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 21,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "data",
+          "type_id": 1
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 22868,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 0,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "data",
+          "type_id": 6801
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "data",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "data",
+          "type_id": 6801
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "event_trigger_data",
+          "size": 120,
+          "vlen": 15,
+          "members": [
+            {
+              "name": "count",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "ref",
+              "type_id": 5,
+              "bits_offset": 64
+            },
+            {
+              "name": "flags",
+              "type_id": 5,
+              "bits_offset": 96
+            },
+            {
+              "name": "cmd_ops",
+              "type_id": 6,
+              "bits_offset": 128
+            },
+            {
+              "name": "filter",
+              "type_id": 7,
+              "bits_offset": 192
+            },
+            {
+              "name": "filter_str",
+              "type_id": 8,
+              "bits_offset": 256
+            },
+            {
+              "name": "private_data",
+              "type_id": 10,
+              "bits_offset": 320
+            },
+            {
+              "name": "paused",
+              "type_id": 11,
+              "bits_offset": 384
+            },
+            {
+              "name": "paused_tmp",
+              "type_id": 11,
+              "bits_offset": 392
+            },
+            {
+              "name": "list",
+              "type_id": 13,
+              "bits_offset": 448
+            },
+            {
+              "name": "name",
+              "type_id": 8,
+              "bits_offset": 576
+            },
+            {
+              "name": "named_list",
+              "type_id": 13,
+              "bits_offset": 640
+            },
+            {
+              "name": "named_data",
+              "type_id": 1,
+              "bits_offset": 768
+            },
+            {
+              "name": "llist",
+              "type_id": 16,
+              "bits_offset": 832
+            },
+            {
+              "name": "private_data_free",
+              "type_id": 19,
+              "bits_offset": 896
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 82308,
+          "kind": "STRUCT",
+          "name": "event_trigger_data",
+          "size": 120,
+          "vlen": 15,
+          "members": [
+            {
+              "name": "count",
+              "type_id": 110863,
+              "bits_offset": 0
+            },
+            {
+              "name": "ref",
+              "type_id": 87244,
+              "bits_offset": 64
+            },
+            {
+              "name": "flags",
+              "type_id": 87244,
+              "bits_offset": 96
+            },
+            {
+              "name": "cmd_ops",
+              "type_id": 6802,
+              "bits_offset": 128
+            },
+            {
+              "name": "filter",
+              "type_id": 1882,
+              "bits_offset": 192
+            },
+            {
+              "name": "filter_str",
+              "type_id": 84,
+              "bits_offset": 256
+            },
+            {
+              "name": "private_data",
+              "type_id": 6,
+              "bits_offset": 320
+            },
+            {
+              "name": "paused",
+              "type_id": 64061,
+              "bits_offset": 384
+            },
+            {
+              "name": "paused_tmp",
+              "type_id": 64061,
+              "bits_offset": 392
+            },
+            {
+              "name": "list",
+              "type_id": 89776,
+              "bits_offset": 448
+            },
+            {
+              "name": "name",
+              "type_id": 84,
+              "bits_offset": 576
+            },
+            {
+              "name": "named_list",
+              "type_id": 89776,
+              "bits_offset": 640
+            },
+            {
+              "name": "named_data",
+              "type_id": 6801,
+              "bits_offset": 768
+            },
+            {
+              "name": "llist",
+              "type_id": 89813,
+              "bits_offset": 832
+            },
+            {
+              "name": "private_data_free",
+              "type_id": 6817,
+              "bits_offset": 896
+            }
+          ]
+        },
+        "coordinate_difference": false
+      }
+    ]
+  },
+  {
+    "commit": "4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3",
+    "function": "rhashtable_walk_start_check",
+    "object": "object-0.o",
+    "tier": "trusted",
+    "program_id": 17,
+    "receipt": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3/run/publication.json.gz",
+    "recorded_verifier_error": -13,
+    "object_path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3/package/object-0.o",
+    "object_function": {
+      "id": 18,
+      "kind": "FUNC",
+      "name": "rhashtable_walk_start_check",
+      "type_id": 16,
+      "linkage": "global"
+    },
+    "native_function": {
+      "id": 100966,
+      "kind": "FUNC",
+      "name": "rhashtable_walk_start_check",
+      "type_id": 28979,
+      "linkage": "static"
+    },
+    "object_prototype": {
+      "id": 16,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 17,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "iter",
+          "type_id": 1
+        }
+      ]
+    },
+    "native_prototype": {
+      "id": 28979,
+      "kind": "FUNC_PROTO",
+      "name": "(anon)",
+      "ret_type_id": 87244,
+      "vlen": 1,
+      "params": [
+        {
+          "name": "iter",
+          "type_id": 12281
+        }
+      ]
+    },
+    "core_relo_len": 0,
+    "arguments": [
+      {
+        "index": 0,
+        "object_parameter": {
+          "name": "iter",
+          "type_id": 1
+        },
+        "native_parameter": {
+          "name": "iter",
+          "type_id": 12281
+        },
+        "inspected": true,
+        "object_struct": {
+          "id": 2,
+          "kind": "STRUCT",
+          "name": "rhashtable_iter",
+          "size": 64,
+          "vlen": 7,
+          "members": [
+            {
+              "name": "ht",
+              "type_id": 4,
+              "bits_offset": 0
+            },
+            {
+              "name": "p",
+              "type_id": 5,
+              "bits_offset": 64
+            },
+            {
+              "name": "list",
+              "type_id": 6,
+              "bits_offset": 128
+            },
+            {
+              "name": "walker",
+              "type_id": 7,
+              "bits_offset": 192
+            },
+            {
+              "name": "slot",
+              "type_id": 13,
+              "bits_offset": 384
+            },
+            {
+              "name": "skip",
+              "type_id": 13,
+              "bits_offset": 416
+            },
+            {
+              "name": "end_of_table",
+              "type_id": 14,
+              "bits_offset": 448
+            }
+          ]
+        },
+        "native_struct": {
+          "id": 100958,
+          "kind": "STRUCT",
+          "name": "rhashtable_iter",
+          "size": 64,
+          "vlen": 7,
+          "members": [
+            {
+              "name": "ht",
+              "type_id": 437,
+              "bits_offset": 0
+            },
+            {
+              "name": "p",
+              "type_id": 8087,
+              "bits_offset": 64
+            },
+            {
+              "name": "list",
+              "type_id": 8096,
+              "bits_offset": 128
+            },
+            {
+              "name": "walker",
+              "type_id": 100968,
+              "bits_offset": 192
+            },
+            {
+              "name": "slot",
+              "type_id": 110862,
+              "bits_offset": 384
+            },
+            {
+              "name": "skip",
+              "type_id": 110862,
+              "bits_offset": 416
+            },
+            {
+              "name": "end_of_table",
+              "type_id": 64061,
+              "bits_offset": 448
+            }
+          ]
+        },
+        "coordinate_difference": false
+      }
+    ]
+  }
+]

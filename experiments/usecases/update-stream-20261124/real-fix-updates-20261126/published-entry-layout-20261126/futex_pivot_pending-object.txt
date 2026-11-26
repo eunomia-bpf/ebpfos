@@ -1,0 +1,59 @@
+
+/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/19b4be0717fa83265d66aea836b7022d898422cf/package/object-0.o:	file format elf64-bpf
+
+Disassembly of section component/futex_pivot_pending:
+
+0000000000000000 <futex_pivot_pending>:
+; /ebpfos/source/arch/x86/include/asm/preempt.h:80
+       0:	r7 = 0x0 ll
+		0000000000000000:  R_BPF_64_64	__percpu_area
+       2:	r7 += 0x1402c
+       3:	call 0x0
+       4:	w6 = 0x1
+; /ebpfos/source/kernel/futex/core.c:1751
+       5:	r2 = *(u64 *)(r1 + 0xe8)
+       6:	if r2 == 0x0 goto +0x11 <LBB0_6>
+; /ebpfos/source/kernel/futex/core.c:1754
+       7:	r2 = *(u64 *)(r1 + 0xe0)
+; /ebpfos/source/kernel/futex/core.c:1712
+       8:	r1 = *(u64 *)(r2 + 0x18)
+; /ebpfos/source/arch/x86/include/asm/preempt.h:80
+       9:	call 0x1c8
+      10:	w6 = 0x0
+; /ebpfos/source/kernel/futex/core.c:1716
+      11:	r2 = *(u32 *)(r2 + 0x0)
+      12:	if w2 == 0x0 goto +0x4 <LBB0_4>
+; /ebpfos/source/arch/x86/include/asm/atomic64_64.h:15
+      13:	r1 = *(u64 *)(r1 + 0x108)
+      14:	w6 = 0x1
+; /ebpfos/source/kernel/futex/core.c:1719
+      15:	if r1 == 0x0 goto +0x1 <LBB0_4>
+      16:	w6 = 0x0
+
+0000000000000088 <LBB0_4>:
+; /ebpfos/source/arch/x86/include/asm/preempt.h:95
+      17:	r1 = 0x0 ll
+		0000000000000088:  R_BPF_64_64	__percpu_area
+      19:	r1 += 0x1402c
+      20:	call 0x390
+      21:	w2 &= 0xff
+; /ebpfos/source/include/linux/rcupdate.h:110
+      22:	if w2 == 0x0 goto +0x1 <LBB0_6>
+      23:	call -0x1
+		00000000000000b8:  R_BPF_64_32	preempt_schedule_thunk
+
+00000000000000c0 <LBB0_6>:
+; /ebpfos/source/arch/x86/include/asm/preempt.h:95
+      24:	call 0x568
+      25:	w1 &= 0xff
+; /ebpfos/source/include/linux/rcupdate.h:110
+      26:	if w1 == 0x0 goto +0x1 <LBB0_8>
+      27:	call -0x1
+		00000000000000d8:  R_BPF_64_32	preempt_schedule_thunk
+
+00000000000000e0 <LBB0_8>:
+; /ebpfos/source/kernel/futex/core.c:1756
+      28:	r6 &= 0x1
+      29:	w6 &= 0x1
+      30:	w0 = w6
+      31:	exit

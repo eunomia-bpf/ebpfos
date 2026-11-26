@@ -1562,3 +1562,58 @@ statuses;it omits that unknown final status and request-level timeouts.
 production failures remain the denominator. No guest,producer,frontend or
 image build is repeated or started;CC/LD/AR0/0/0.1903 remains the original
 single service cohort and supplied no completed arm at turn start.
+
+## Published entry layouts and emitted field coordinates (RQ2,RQ5)
+
+The retained-data followthrough covers the publication receipts in
+progress-20261126T2026:14 versions with16 actually bound entry records,
+4 recorded verified and12 trusted. The separate release_task fault has no
+publication.json and remains in its own diagnosis. At this turn's start,
+33 guests were ended with no newly completed guest;1903 had1/10 completed
+arms and0/5 pairs. No new guest or compilation is used for this analysis.
+
+Existing tools.aot.elf.btf_dump reads each supplied object and the retained
+Native vmlinux. Parallel object inspection compares18 direct complete
+struct-pointer argument instances by declared size and ordered top-level
+member name/bit offset/bitfield size. Three instances differ;15 have no
+difference in those examined coordinates. This is a limited observation,
+not15 layout discharges:opaque/forward/scalar arguments,alignment,nested
+types,provider returns and shared-type closure are outside that slice.
+All14 saved inputs.json records give the same Native bzImage/vmlinux
+size and mtime as the retained files. All16 selected objects have zero
+BTF.ext CO-RE length. Full entry/prototype/root-member metadata,selection,
+per-entry CSV,input excerpts and three object/Native disassemblies are in
+real-fix-updates-20261126/published-entry-layout-20261126/.
+
+| Published entry | Tier/program | Direct argument size,object→Native | Emitted-field finding |
+|---|---|---|---|
+|futex_pivot_pending,19b4be0717fa|verified16|mm_struct1216→1280B|PC5/7 read futex_phash_new/futex_phash at0xe8/0xe0,matching Native;size difference alone does not establish a changed used offset|
+|do_kmem_cache_create,ebefca49e4c6|trusted17|kmem_cache192→200B|PC294 stores s->per_node[0].node at0xb8;Native81465014 stores at0xc0|
+|proc_ns_get_link,21231d8c6ca4|verified20|inode512→536B|inode-relative ns_ops/pid reads remain-0x8/-0x48,but returned task/signal accesses differ|
+
+For do_kmem_cache_create,the source line is slub.c7667,inlined
+init_kmem_cache_nodes. Both BTFs give per_node one16B element,with barn
+at0 and node at8. The array starts at0xb0 in the object and0xb8 in
+Native;the object's node store therefore addresses Native's barn slot.
+The actual receipt records a partial version:only this entry published
+and restored;the other two roots had missing imports. This statement is
+about the supplied object's store,not an observed execution of that store.
+
+For proc_ns_get_link,source namespaces.c58/72 takes
+&task->signal->exec_update_lock after get_pid_task returns the task.
+Object PCs11/34 load task+0x5d0 and PCs12/35 add0x2b0;Native uses
+task+0x668 and adds0x3d0. The object BTF declares task size2368B and
+signal at0x5d0,but signal_struct itself is FWD763;the0x2b0 expression
+comes from emitted instructions/source,not a complete object signal BTF.
+Native BTF independently places that lock at0x3d0. The conditional
+put_task_struct path also forms task->rcu at0x7a8 versus Native0x890.
+Thus direct argument inspection alone would miss a returned provider
+object's representation;the ordinary accepted receipt does not discharge
+that separate shared_layout premise.
+
+Neither entry has a retained full resident JIT dump,dedicated entry
+witness or full verifier trace here. These static mismatches do not
+establish a second runtime fault,executed incorrect access or failure of
+the ordinary proof. The existing release_task serial fault remains the
+captured execution evidence. No checker,loader,admission policy,settings,
+pipeline or image changes;the original1903 service cohort continues once.

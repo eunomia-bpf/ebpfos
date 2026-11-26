@@ -1,0 +1,862 @@
+
+/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ebefca49e4c69df24ba9307bfe0806230301d5c6/package/object-2.o:	file format elf64-bpf
+
+Disassembly of section component/do_kmem_cache_create:
+
+0000000000000000 <do_kmem_cache_create>:
+; /ebpfos/source/mm/slub.c:8538
+       0:	*(u64 *)(r1 + 0x58) = r2
+; /ebpfos/source/mm/slub.c:8539
+       1:	*(u32 *)(r1 + 0x1c) = r3
+       2:	*(u32 *)(r1 + 0x18) = r3
+; /ebpfos/source/mm/slub.c:8541
+       3:	*(u32 *)(r1 + 0x8) = r5
+; /ebpfos/source/mm/slub.c:8545
+       4:	r8 = *(u32 *)(r4 + 0x0)
+       5:	*(u32 *)(r1 + 0x4c) = r8
+; /ebpfos/source/mm/slub.c:8546
+       6:	r0 = *(u64 *)(r4 + 0x18)
+; /ebpfos/source/mm/slub.c:7751
+       7:	w2 = w3
+       8:	w2 += 0x7
+       9:	w2 &= -0x8
+; /ebpfos/source/mm/slub.c:7779
+      10:	*(u32 *)(r1 + 0x48) = r2
+      11:	*(u64 *)(r10 - 0x8) = r1
+; /ebpfos/source/mm/slub.c:8546
+      12:	*(u64 *)(r1 + 0x40) = r0
+; /ebpfos/source/mm/slub.c:7781
+      13:	w6 = w5
+      14:	w6 &= 0x200
+; /ebpfos/source/mm/slub.c:7781
+      15:	if w6 == 0x0 goto +0x6 <LBB0_3>
+      16:	w7 = w5
+      17:	w7 &= 0x4
+; /ebpfos/source/mm/slub.c:7781
+      18:	if w7 != 0x0 goto +0xc <LBB0_8>
+      19:	r7 = *(u8 *)(r4 + 0x10)
+      20:	if w7 != 0x0 goto +0x4 <LBB0_4>
+      21:	goto +0x9 <LBB0_8>
+
+00000000000000b0 <LBB0_3>:
+; /ebpfos/source/mm/slub.c:7782
+      22:	w7 = w5
+      23:	w7 &= 0x4
+; /ebpfos/source/mm/slub.c:7782
+      24:	if w7 != 0x0 goto +0x6 <LBB0_8>
+
+00000000000000c8 <LBB0_4>:
+; /ebpfos/source/mm/slub.c:7783
+      25:	if r0 == 0x0 goto +0x2 <LBB0_6>
+      26:	r7 = *(u8 *)(r4 + 0x10)
+      27:	if w7 == 0x0 goto +0x3 <LBB0_8>
+
+00000000000000e0 <LBB0_6>:
+; /ebpfos/source/mm/slub.c:7784
+      28:	if w3 > 0x7 goto +0x6 <LBB0_9>
+      29:	w5 &= 0x2
+      30:	if w5 == 0x0 goto +0x4 <LBB0_9>
+
+00000000000000f8 <LBB0_8>:
+      31:	r6 = *(u64 *)(r10 - 0x8)
+; /ebpfos/source/mm/slub.c:7802
+      32:	*(u32 *)(r6 + 0x28) = r2
+; /ebpfos/source/mm/slub.c:7803
+      33:	w2 += 0x8
+      34:	goto +0xa <LBB0_15>
+
+0000000000000118 <LBB0_9>:
+; /ebpfos/source/mm/slub.c:7804
+      35:	if w6 != 0x0 goto +0x1 <LBB0_11>
+      36:	if r0 == 0x0 goto +0x4 <LBB0_13>
+
+0000000000000128 <LBB0_11>:
+; /ebpfos/source/mm/slub.c:7805
+      37:	r5 = *(u8 *)(r4 + 0x10)
+; /ebpfos/source/mm/slub.c:7804
+      38:	if w5 == 0x0 goto +0x2 <LBB0_13>
+; /ebpfos/source/mm/slub.c:7806
+      39:	r3 = *(u32 *)(r4 + 0xc)
+      40:	goto +0x2 <LBB0_14>
+
+0000000000000148 <LBB0_13>:
+; /ebpfos/source/mm/slub.c:7813
+      41:	w3 >>= 0x1
+      42:	w3 &= 0x7ffffff8
+
+0000000000000158 <LBB0_14>:
+      43:	r6 = *(u64 *)(r10 - 0x8)
+      44:	*(u32 *)(r6 + 0x28) = r3
+
+0000000000000168 <LBB0_15>:
+; /ebpfos/source/mm/slub.c:7853
+      45:	w7 = w8
+      46:	w7 += w2
+      47:	w7 += -0x1
+      48:	w8 = -w8
+      49:	w7 &= w8
+; /ebpfos/source/mm/slub.c:7861
+      50:	*(u32 *)(r6 + 0x18) = r7
+; /ebpfos/source/mm/slub.c:7862
+      51:	w1 = w7
+      52:	call -0x1
+		00000000000001a0:  R_BPF_64_32	reciprocal_value
+      53:	*(u64 *)(r6 + 0x20) = r0
+; /ebpfos/source/mm/slub.c:7444
+      54:	r1 = 0x0 ll
+		00000000000001b0:  R_BPF_64_64	slub_min_objects
+      56:	r1 = *(u32 *)(r1 + 0x0)
+; /ebpfos/source/mm/slub.c:7445
+      57:	if w1 != 0x0 goto +0x4a <LBB0_38>
+; /ebpfos/source/include/linux/bitmap.h:476
+      58:	r1 = 0x0 ll
+		00000000000001d0:  R_BPF_64_64	__cpu_present_mask
+      60:	r1 = *(u64 *)(r1 + 0x0)
+; /ebpfos/source/include/linux/bitmap.h:476
+      61:	r2 = r1
+      62:	r2 &= 0xff
+; /ebpfos/source/arch/x86/include/asm/arch_hweight.h:48
+      63:	r1 >>= 0x1
+      64:	r1 &= 0x55
+      65:	r2 -= r1
+      66:	r3 = 0x3333333333333333 ll
+      68:	r1 = r2
+      69:	r1 &= r3
+      70:	r2 >>= 0x2
+      71:	r2 &= r3
+      72:	r1 += r2
+      73:	r2 = r1
+      74:	r2 >>= 0x4
+      75:	r1 += r2
+      76:	r2 = 0xf0f0f0f0f0f0f0f ll
+      78:	r1 &= r2
+      79:	r2 = 0x101010101010101 ll
+      81:	r1 *= r2
+      82:	r2 = 0x0 ll
+		0000000000000290:  R_BPF_64_64	nr_cpu_ids
+      84:	r2 = *(u32 *)(r2 + 0x0)
+      85:	r1 >>= 0x38
+; /ebpfos/source/mm/slub.c:7456
+      86:	if w1 < 0x2 goto +0x1 <LBB0_18>
+      87:	w2 = w1
+
+00000000000002c0 <LBB0_18>:
+      88:	w1 = w2
+; /ebpfos/source/arch/x86/include/asm/bitops.h:369
+      89:	if w2 < 0x10000 goto +0x2 <LBB0_20>
+      90:	w1 = w2
+      91:	w1 >>= 0x10
+
+00000000000002e0 <LBB0_20>:
+      92:	w5 = w1
+      93:	if w1 < 0x100 goto +0x2 <LBB0_22>
+      94:	w5 = w1
+      95:	w5 >>= 0x8
+
+0000000000000300 <LBB0_22>:
+      96:	w4 = w5
+      97:	if w5 < 0x10 goto +0x2 <LBB0_24>
+      98:	w4 = w5
+      99:	w4 >>= 0x4
+
+0000000000000320 <LBB0_24>:
+     100:	w6 = w4
+     101:	if w4 < 0x4 goto +0x2 <LBB0_26>
+     102:	w6 = w4
+     103:	w6 >>= 0x2
+
+0000000000000340 <LBB0_26>:
+     104:	w3 = 0x1
+     105:	w0 = 0x1
+     106:	if w4 > 0x3 goto +0x1 <LBB0_28>
+     107:	w0 = 0x0
+
+0000000000000360 <LBB0_28>:
+     108:	w4 = 0x1
+     109:	if w6 > 0x1 goto +0x1 <LBB0_30>
+     110:	w4 = 0x0
+
+0000000000000378 <LBB0_30>:
+     111:	w6 = 0x1
+     112:	if w5 > 0xf goto +0x1 <LBB0_32>
+     113:	w6 = 0x0
+
+0000000000000390 <LBB0_32>:
+     114:	w5 = 0x1
+     115:	if w1 > 0xff goto +0x1 <LBB0_34>
+     116:	w5 = 0x0
+
+00000000000003a8 <LBB0_34>:
+     117:	if w2 > 0xffff goto +0x1 <LBB0_36>
+     118:	w3 = 0x0
+
+00000000000003b8 <LBB0_36>:
+     119:	w1 = 0x4
+; /ebpfos/source/mm/slub.c:7458
+     120:	if w2 == 0x0 goto +0xb <LBB0_38>
+     121:	w0 <<= 0x1
+     122:	w5 <<= 0x3
+     123:	w5 |= w0
+     124:	w6 <<= 0x2
+     125:	w3 <<= 0x4
+     126:	w3 |= w6
+     127:	w3 |= w5
+     128:	w3 |= w4
+     129:	w3 <<= 0x2
+     130:	w3 += 0x8
+     131:	w1 = w3
+
+0000000000000420 <LBB0_38>:
+; /ebpfos/source/mm/slub.c:7461
+     132:	r2 = 0x0 ll
+		0000000000000420:  R_BPF_64_64	slub_max_order
+     134:	r8 = *(u32 *)(r2 + 0x0)
+     135:	w6 = 0x1000
+; /ebpfos/source/mm/slub.c:581
+     136:	w2 = 0x1000
+     137:	w2 <<= w8
+; /ebpfos/source/mm/slub.c:581
+     138:	w2 /= w7
+; /ebpfos/source/mm/slub.c:7461
+     139:	if w2 > 0x1 goto +0x1 <LBB0_40>
+     140:	w2 = 0x1
+
+0000000000000468 <LBB0_40>:
+; /ebpfos/source/mm/slub.c:7462
+     141:	if w1 < w2 goto +0x1 <LBB0_42>
+     142:	w1 = w2
+
+0000000000000478 <LBB0_42>:
+; /ebpfos/source/mm/slub.c:7464
+     143:	w1 *= w7
+     144:	r2 = 0x0 ll
+		0000000000000480:  R_BPF_64_64	slub_min_order
+     146:	r9 = *(u32 *)(r2 + 0x0)
+; /ebpfos/source/arch/x86/include/asm/bitops.h:411
+     147:	call -0x1
+		0000000000000498:  R_BPF_64_32	__ebpfos_scalar_computation.do_kmem_cache_create.6
+; /ebpfos/source/mm/slub.c:7464
+     148:	if w9 > w0 goto +0x1 <LBB0_44>
+     149:	w9 = w0
+
+00000000000004b0 <LBB0_44>:
+; /ebpfos/source/mm/slub.c:581
+     150:	w6 <<= w9
+     151:	w6 /= w7
+; /ebpfos/source/mm/slub.c:7466
+     152:	if w6 > 0x7fff goto +0x1a <LBB0_55>
+     153:	w2 = 0x10
+
+00000000000004d0 <LBB0_46>:
+     154:	w1 = w2
+; /ebpfos/source/mm/slub.c:7423
+     155:	if w9 > w8 goto +0xa <LBB0_51>
+     156:	w0 = w9
+
+00000000000004e8 <LBB0_48>:
+; /ebpfos/source/mm/slub.c:7425
+     157:	w2 = 0x1000
+     158:	w2 <<= w0
+; /ebpfos/source/mm/slub.c:7430
+     159:	w3 = w2
+     160:	w3 /= w1
+; /ebpfos/source/mm/slub.c:7428
+     161:	w2 %= w7
+     162:	if w2 <= w3 goto +0x2 <LBB0_50>
+; /ebpfos/source/mm/slub.c:7423
+     163:	w0 += 0x1
+     164:	if w0 <= w8 goto -0x8 <LBB0_48>
+
+0000000000000528 <LBB0_50>:
+; /ebpfos/source/mm/slub.c:7487
+     165:	if w0 <= w8 goto +0x18 <LBB0_58>
+
+0000000000000530 <LBB0_51>:
+; /ebpfos/source/mm/slub.c:7484
+     166:	w2 = w1
+     167:	w2 >>= 0x1
+; /ebpfos/source/mm/slub.c:7484
+     168:	if w1 > 0x3 goto -0xf <LBB0_46>
+; /ebpfos/source/arch/x86/include/asm/bitops.h:408
+     169:	w1 = w7
+     170:	call -0x1
+		0000000000000550:  R_BPF_64_32	__ebpfos_scalar_computation.do_kmem_cache_create.4
+     171:	w1 = w0
+     172:	w0 = 0x0
+; /ebpfos/source/arch/x86/include/asm/bitops.h:411
+     173:	if w7 < 0x1001 goto +0x2 <LBB0_54>
+     174:	w1 += 0x1
+     175:	w0 = w1
+
+0000000000000580 <LBB0_54>:
+     176:	w8 = -0x16
+     177:	if w0 < 0xb goto +0xe <LBB0_59>
+     178:	goto +0x7 <LBB0_56>
+
+0000000000000598 <LBB0_55>:
+; /ebpfos/source/mm/slub.c:7467
+     179:	w9 = w7
+     180:	w9 *= 0x7fff
+; /ebpfos/source/arch/x86/include/asm/bitops.h:408
+     181:	w1 = w9
+     182:	call -0x1
+		00000000000005b0:  R_BPF_64_32	__ebpfos_scalar_computation.do_kmem_cache_create.5
+     183:	w8 = -0x16
+; /ebpfos/source/mm/slub.c:7467
+     184:	if w9 < 0x1001 goto +0x1 <LBB0_56>
+     185:	goto +0x6 <LBB0_59>
+
+00000000000005d0 <LBB0_56>:
+; /ebpfos/source/mm/slub.c:8627
+     186:	r1 = *(u64 *)(r10 - 0x8)
+     187:	call -0x1
+		00000000000005d8:  R_BPF_64_32	__kmem_cache_release
+
+00000000000005e0 <LBB0_57>:
+; /ebpfos/source/mm/slub.c:8628
+     188:	w0 = w8
+     189:	exit
+
+00000000000005f0 <LBB0_58>:
+     190:	w8 = -0x16
+; /ebpfos/source/mm/slub.c:7865
+     191:	if w0 s< 0x0 goto -0x6 <LBB0_56>
+
+0000000000000600 <LBB0_59>:
+     192:	r9 = *(u64 *)(r10 - 0x8)
+; /ebpfos/source/mm/slub.c:7870
+     193:	r4 = *(u32 *)(r9 + 0x8)
+     194:	w2 = w4
+     195:	w2 &= 0x20
+     196:	w1 = 0x40000
+; /ebpfos/source/mm/slub.c:7870
+     197:	if w2 == 0x0 goto +0x1 <LBB0_61>
+     198:	w1 = 0x40001
+
+0000000000000638 <LBB0_61>:
+; /ebpfos/source/mm/slub.c:7873
+     199:	w2 = w4
+     200:	w2 >>= 0x4
+     201:	w2 &= 0x4
+     202:	w1 |= w2
+     203:	*(u32 *)(r9 + 0x38) = r1
+     204:	*(u32 *)(r10 - 0x10) = r4
+; /ebpfos/source/mm/slab.h:402
+     205:	w1 = w4
+     206:	w1 &= 0x8
+; /ebpfos/source/mm/slub.c:7883
+     207:	if w1 != 0x0 goto +0x1 <LBB0_63>
+; /ebpfos/source/mm/slub.c:7884
+     208:	*(u32 *)(r9 + 0x2c) = 0x0
+
+0000000000000688 <LBB0_63>:
+     209:	w8 = 0x1000
+; /ebpfos/source/mm/slub.c:581
+     210:	w6 = 0x1000
+     211:	w6 <<= w0
+; /ebpfos/source/mm/slub.c:581
+     212:	w6 /= w7
+; /ebpfos/source/mm/slub.c:588
+     213:	w0 <<= 0x10
+     214:	w1 = w6
+     215:	w1 += w0
+; /ebpfos/source/mm/slub.c:7889
+     216:	*(u32 *)(r9 + 0x30) = r1
+; /ebpfos/source/mm/slub.c:581
+     217:	w1 = w7
+     218:	call -0x1
+		00000000000006d0:  R_BPF_64_32	__ebpfos_scalar_shift_count.do_kmem_cache_create
+     219:	w8 <<= w0
+; /ebpfos/source/mm/slub.c:581
+     220:	w8 /= w7
+; /ebpfos/source/mm/slub.c:588
+     221:	w0 <<= 0x10
+     222:	w8 += w0
+; /ebpfos/source/mm/slub.c:7890
+     223:	*(u32 *)(r9 + 0x34) = r8
+; /ebpfos/source/mm/slub.c:601
+     224:	w6 &= 0xffff
+     225:	w8 = -0x16
+; /ebpfos/source/mm/slub.c:8552
+     226:	if w6 == 0x0 goto -0x29 <LBB0_56>
+; /ebpfos/source/arch/x86/include/asm/bitops.h:202
+     227:	r1 = 0x0 ll
+		0000000000000718:  R_BPF_64_64	boot_cpu_data
+     229:	r1 = *(u64 *)(r1 + 0x40)
+     230:	r3 = *(u32 *)(r10 - 0x10)
+     231:	w2 = w3
+     232:	w2 &= 0x481
+     233:	r6 = *(u64 *)(r10 - 0x8)
+; /ebpfos/source/mm/slub.c:8568
+     234:	if w2 != 0x0 goto +0x4 <LBB0_67>
+     235:	r1 &= 0x2000
+     236:	if r1 == 0x0 goto +0x2 <LBB0_67>
+; /ebpfos/source/mm/slub.c:8570
+     237:	w3 |= 0x8000
+     238:	*(u32 *)(r6 + 0x8) = r3
+
+0000000000000778 <LBB0_67>:
+; /ebpfos/source/mm/slub.c:8578
+     239:	r8 = *(u32 *)(r6 + 0x18)
+     240:	w1 = w8
+     241:	call -0x1
+		0000000000000788:  R_BPF_64_32	__ebpfos_scalar_computation.do_kmem_cache_create.3
+     242:	w9 = w0
+     243:	w1 = w8
+     244:	call -0x1
+		00000000000007a0:  R_BPF_64_32	__ebpfos_scalar_computation.do_kmem_cache_create.2
+     245:	w7 = w0
+     246:	w7 -= w9
+     247:	w7 >>= 0x1
+     248:	w7 ^= w9
+     249:	w7 -= w9
+     250:	w1 = w8
+     251:	call -0x1
+		00000000000007d8:  R_BPF_64_32	__ebpfos_scalar_computation.do_kmem_cache_create.1
+     252:	if w0 < 0x3 goto +0x1 <LBB0_69>
+     253:	w7 = 0x0
+
+00000000000007f0 <LBB0_69>:
+     254:	r1 = (s32)r7
+; /ebpfos/source/mm/slub.c:8579
+     255:	*(u64 *)(r6 + 0x10) = r1
+; /ebpfos/source/mm/slub.c:8581
+     256:	r1 = 0x20
+     257:	r2 = 0x8
+     258:	w3 = 0x0
+     259:	w4 = 0xcc0
+     260:	call -0x1
+		0000000000000820:  R_BPF_64_32	pcpu_alloc_noprof
+; /ebpfos/source/mm/slub.c:8581
+     261:	*(u64 *)(r6 + 0x0) = r0
+     262:	w8 = -0xc
+; /ebpfos/source/mm/slub.c:8582
+     263:	if r0 == 0x0 goto -0x4e <LBB0_56>
+; /ebpfos/source/include/linux/bitmap.h:458
+     264:	r1 = 0x0 ll
+		0000000000000840:  R_BPF_64_64	slab_nodes
+     266:	r1 = *(u64 *)(r1 + 0x0)
+; /ebpfos/source/include/linux/bitmap.h:458
+     267:	r1 &= 0x1
+     268:	r6 = *(u64 *)(r10 - 0x8)
+; /ebpfos/source/mm/slub.c:7653
+     269:	if r1 == 0x0 goto +0xb7 <LBB0_112>
+     270:	r1 = 0x0 ll
+		0000000000000870:  R_BPF_64_64	kmem_cache_node
+     272:	r7 = *(u64 *)(r1 + 0x0)
+; /ebpfos/source/mm/slub.c:8592
+     273:	r1 = 0x0 ll
+		0000000000000888:  R_BPF_64_64	slab_state
+     275:	r1 = *(u32 *)(r1 + 0x0)
+; /ebpfos/source/mm/slub.c:7656
+     276:	if w1 != 0x0 goto +0x4 <LBB0_75>
+; /ebpfos/source/mm/slub.c:7587
+     277:	r1 = *(u32 *)(r7 + 0x18)
+     278:	if w1 > 0x1f goto +0x11 <LBB0_77>
+     279:	call 0x0
+     280:	goto +0x90 <LBB0_74>
+
+00000000000008c8 <LBB0_75>:
+; /ebpfos/source/mm/slub.c:7661
+     281:	r1 = r7
+     282:	w2 = 0xcc0
+     283:	w3 = 0x0
+     284:	call -0x1
+		00000000000008e0:  R_BPF_64_32	kmem_cache_alloc_node_noprof
+     285:	w8 = -0x16
+; /ebpfos/source/mm/slub.c:7663
+     286:	if r0 == 0x0 goto -0x65 <LBB0_56>
+; /ebpfos/source/mm/slub.c:7505
+     287:	r1 = r0
+     288:	r1 += 0x10
+; /ebpfos/source/include/linux/list.h:45
+     289:	*(u64 *)(r0 + 0x10) = r1
+; /ebpfos/source/include/linux/list.h:46
+     290:	*(u64 *)(r0 + 0x18) = r1
+; /ebpfos/source/mm/slub.c:7504
+     291:	*(u32 *)(r0 + 0x0) = 0x0
+; /ebpfos/source/mm/slub.c:7503
+     292:	*(u64 *)(r0 + 0x8) = 0x0
+     293:	r6 = *(u64 *)(r10 - 0x8)
+; /ebpfos/source/mm/slub.c:7667
+     294:	*(u64 *)(r6 + 0xb8) = r0
+     295:	goto +0x9d <LBB0_112>
+
+0000000000000940 <LBB0_77>:
+; /ebpfos/source/mm/slub.c:3418
+     296:	r8 = *(u32 *)(r7 + 0x30)
+     297:	w6 = w8
+     298:	w6 >>= 0x10
+; /ebpfos/source/mm/slub.c:3426
+     299:	r2 = *(u32 *)(r7 + 0x38)
+; /ebpfos/source/mm/slub.c:3424
+     300:	r1 = 0x0 ll
+		0000000000000960:  R_BPF_64_64	gfp_allowed_mask
+     302:	r9 = *(u32 *)(r1 + 0x0)
+; /ebpfos/source/mm/slub.c:3424
+     303:	w9 &= 0x2800
+; /ebpfos/source/mm/slub.c:3426
+     304:	w9 |= w2
+; /ebpfos/source/mm/slub.c:3432
+     305:	w1 = w9
+     306:	w1 &= -0x1a001
+     307:	w1 |= 0x12000
+; /ebpfos/source/mm/slub.c:3433
+     308:	w3 = w2
+     309:	w3 &= 0x400
+; /ebpfos/source/mm/slub.c:3433
+     310:	if w3 == 0x0 goto +0x6 <LBB0_80>
+     311:	r3 = *(u32 *)(r7 + 0x34)
+; /ebpfos/source/mm/slub.c:596
+     312:	w3 >>= 0x10
+; /ebpfos/source/mm/slub.c:3433
+     313:	if w6 <= w3 goto +0x3 <LBB0_80>
+; /ebpfos/source/mm/slub.c:3434
+     314:	w2 &= -0x9ac01
+     315:	w2 |= 0x92000
+     316:	w1 = w2
+
+00000000000009e8 <LBB0_80>:
+; /ebpfos/source/mm/slub.c:3251
+     317:	w2 = w6
+     318:	w3 = 0x0
+     319:	r4 = 0x0
+     320:	call -0x1
+		0000000000000a00:  R_BPF_64_32	__alloc_frozen_pages_noprof
+; /ebpfos/source/mm/slub.c:3253
+     321:	if r0 == 0x0 goto +0x13 <LBB0_90>
+; /ebpfos/source/include/linux/page-flags.h:1040
+     322:	r1 = *(u32 *)(r0 + 0x30)
+     323:	w1 &= -0x1000000
+     324:	if w1 == -0xb000000 goto +0x1 <LBB0_83>
+     325:	*(u32 *)(r0 + 0x30) = -0xb000000
+
+0000000000000a30 <LBB0_83>:
+; /ebpfos/source/include/linux/page-flags.h:226
+     326:	r1 = *(u64 *)(r0 + 0x8)
+; /ebpfos/source/include/linux/page-flags.h:231
+     327:	r2 = r1
+     328:	r2 &= 0x1
+; /ebpfos/source/include/linux/page-flags.h:231
+     329:	if r2 == 0x0 goto +0x2 <LBB0_85>
+     330:	r0 = r1
+     331:	r0 += -0x1
+
+0000000000000a60 <LBB0_85>:
+; /ebpfos/source/mm/slab.h:135
+     332:	r3 = *(u32 *)(r0 + 0x30)
+     333:	w3 &= -0x1000000
+     334:	r2 = r0
+; /ebpfos/source/mm/slab.h:135
+     335:	if w3 == -0xb000000 goto +0x1 <LBB0_87>
+     336:	r2 = 0x0
+
+0000000000000a88 <LBB0_87>:
+; /ebpfos/source/include/linux/mm.h:3038
+     337:	r1 &= 0x2
+; /ebpfos/source/mm/slub.c:3258
+     338:	if r1 == 0x0 goto +0x1 <LBB0_89>
+; /ebpfos/source/arch/x86/include/asm/bitops.h:55
+     339:	call 0x1b8
+
+0000000000000aa0 <LBB0_89>:
+; /ebpfos/source/mm/slub.c:3441
+     340:	if r2 != 0x0 goto +0x1c <LBB0_100>
+
+0000000000000aa8 <LBB0_90>:
+; /ebpfos/source/mm/slub.c:3442
+     341:	r8 = *(u32 *)(r7 + 0x34)
+; /ebpfos/source/mm/slub.c:596
+     342:	w6 = w8
+     343:	w6 >>= 0x10
+; /ebpfos/source/mm/slub.c:3251
+     344:	w1 = w9
+     345:	w2 = w6
+     346:	w3 = 0x0
+     347:	r4 = 0x0
+     348:	call -0x1
+		0000000000000ae0:  R_BPF_64_32	__alloc_frozen_pages_noprof
+; /ebpfos/source/mm/slub.c:3253
+     349:	if r0 == 0x0 goto +0x4a <LBB0_108>
+; /ebpfos/source/include/linux/page-flags.h:1040
+     350:	r1 = *(u32 *)(r0 + 0x30)
+     351:	w1 &= -0x1000000
+     352:	if w1 == -0xb000000 goto +0x1 <LBB0_93>
+     353:	*(u32 *)(r0 + 0x30) = -0xb000000
+
+0000000000000b10 <LBB0_93>:
+; /ebpfos/source/include/linux/page-flags.h:226
+     354:	r1 = *(u64 *)(r0 + 0x8)
+; /ebpfos/source/include/linux/page-flags.h:231
+     355:	r2 = r1
+     356:	r2 &= 0x1
+; /ebpfos/source/include/linux/page-flags.h:231
+     357:	if r2 == 0x0 goto +0x2 <LBB0_95>
+     358:	r0 = r1
+     359:	r0 += -0x1
+
+0000000000000b40 <LBB0_95>:
+; /ebpfos/source/mm/slab.h:135
+     360:	r3 = *(u32 *)(r0 + 0x30)
+     361:	w3 &= -0x1000000
+     362:	r2 = r0
+; /ebpfos/source/mm/slab.h:135
+     363:	if w3 == -0xb000000 goto +0x1 <LBB0_97>
+     364:	r2 = 0x0
+
+0000000000000b68 <LBB0_97>:
+; /ebpfos/source/include/linux/mm.h:3038
+     365:	r1 &= 0x2
+; /ebpfos/source/mm/slub.c:3258
+     366:	if r1 == 0x0 goto +0x1 <LBB0_99>
+; /ebpfos/source/arch/x86/include/asm/bitops.h:55
+     367:	call 0x380
+
+0000000000000b80 <LBB0_99>:
+; /ebpfos/source/mm/slub.c:3449
+     368:	if r2 == 0x0 goto +0x37 <LBB0_108>
+
+0000000000000b88 <LBB0_100>:
+; /ebpfos/source/mm/slub.c:3454
+     369:	*(u64 *)(r10 - 0x10) = r0
+     370:	w8 <<= 0x10
+     371:	w8 &= 0x7fff0000
+; /ebpfos/source/mm/slub.c:3456
+     372:	*(u32 *)(r0 + 0x28) = r8
+     373:	r3 = 0x1000
+; /ebpfos/source/mm/slub.c:3397
+     374:	r3 <<= r6
+; /ebpfos/source/mm/slub.c:3458
+     375:	*(u64 *)(r0 + 0x8) = r7
+; /ebpfos/source/include/linux/mm.h:3012
+     376:	r1 = 0x0 ll
+		0000000000000bc0:  R_BPF_64_64	page_offset_base
+     378:	r6 = *(u64 *)(r1 + 0x0)
+     379:	r1 = 0x0 ll
+		0000000000000bd8:  R_BPF_64_64	vmemmap_base
+     381:	r8 = *(u64 *)(r1 + 0x0)
+; /ebpfos/source/mm/slub.c:3396
+     382:	r1 = 0x0 ll
+		0000000000000bf0:  R_BPF_64_64	contig_page_data
+     384:	w2 = 0x6
+     385:	call -0x1
+		0000000000000c08:  R_BPF_64_32	mod_node_page_state
+     386:	r4 = *(u64 *)(r10 - 0x10)
+; /ebpfos/source/include/linux/mm.h:3012
+     387:	r9 = r4
+     388:	r9 -= r8
+     389:	r9 <<= 0x6
+     390:	r9 += r6
+; /ebpfos/source/mm/slub.c:2713
+     391:	r2 = *(u64 *)(r7 + 0x40)
+     392:	if r2 == 0x0 goto +0x3 <LBB0_102>
+; /ebpfos/source/mm/slub.c:2715
+     393:	r1 = r9
+     394:	callx r2
+     395:	r4 = *(u64 *)(r10 - 0x10)
+
+0000000000000c60 <LBB0_102>:
+; /ebpfos/source/mm/slub.c:3478
+     396:	*(u64 *)(r4 + 0x20) = r9
+; /ebpfos/source/mm/slub.c:3479
+     397:	r1 = *(u32 *)(r4 + 0x28)
+     398:	w1 &= 0x7ffe0000
+     399:	if w1 == 0x0 goto +0x13 <LBB0_107>
+     400:	w8 = 0x0
+     401:	r6 = r9
+
+0000000000000c90 <LBB0_104>:
+; /ebpfos/source/mm/slub.c:3480
+     402:	r1 = *(u32 *)(r7 + 0x18)
+     403:	r9 += r1
+; /ebpfos/source/mm/slub.c:2713
+     404:	r2 = *(u64 *)(r7 + 0x40)
+     405:	if r2 == 0x0 goto +0x3 <LBB0_106>
+; /ebpfos/source/mm/slub.c:2715
+     406:	r1 = r9
+     407:	callx r2
+     408:	r4 = *(u64 *)(r10 - 0x10)
+
+0000000000000cc8 <LBB0_106>:
+; /ebpfos/source/mm/slub.c:543
+     409:	r1 = *(u32 *)(r7 + 0x28)
+     410:	r1 += r6
+; /ebpfos/source/mm/slub.c:550
+     411:	*(u64 *)(r1 + 0x0) = r9
+; /ebpfos/source/mm/slub.c:3479
+     412:	w8 += 0x1
+     413:	r1 = *(u32 *)(r4 + 0x28)
+     414:	w1 >>= 0x10
+     415:	w1 &= 0x7fff
+; /ebpfos/source/mm/slub.c:3479
+     416:	w1 += -0x1
+     417:	r6 = r9
+; /ebpfos/source/mm/slub.c:3479
+     418:	if w8 s< w1 goto -0x11 <LBB0_104>
+
+0000000000000d18 <LBB0_107>:
+; /ebpfos/source/mm/slub.c:543
+     419:	r1 = *(u32 *)(r7 + 0x28)
+     420:	r9 += r1
+; /ebpfos/source/mm/slub.c:550
+     421:	*(u64 *)(r9 + 0x0) = 0x0
+     422:	r6 = *(u64 *)(r10 - 0x8)
+; /ebpfos/source/mm/slub.c:7591
+     423:	if r4 != 0x0 goto +0x3 <LBB0_109>
+
+0000000000000d40 <LBB0_108>:
+     424:	call 0x548
+
+0000000000000d48 <LBB0_74>:
+     425:	w0 = 0x0
+     426:	exit
+
+0000000000000d58 <LBB0_109>:
+; /ebpfos/source/mm/slub.c:7597
+     427:	r1 = *(u64 *)(r4 + 0x20)
+; /ebpfos/source/mm/slub.c:7598
+     428:	if r1 != 0x0 goto +0x2 <LBB0_111>
+     429:	call 0x700
+     430:	goto -0x6 <LBB0_74>
+
+0000000000000d78 <LBB0_111>:
+; /ebpfos/source/mm/slub.c:7603
+     431:	r2 = 0x0 ll
+		0000000000000d78:  R_BPF_64_64	kmem_cache_node
+     433:	r2 = *(u64 *)(r2 + 0x0)
+; /ebpfos/source/mm/slub.c:536
+     434:	r3 = *(u32 *)(r2 + 0x28)
+     435:	r3 += r1
+; /ebpfos/source/mm/slub.c:537
+     436:	r3 = *(u64 *)(r3 + 0x0)
+; /ebpfos/source/mm/slub.c:7603
+     437:	*(u64 *)(r4 + 0x20) = r3
+; /ebpfos/source/mm/slub.c:7604
+     438:	*(u16 *)(r4 + 0x28) = 0x1
+; /ebpfos/source/mm/slub.c:7605
+     439:	*(u64 *)(r2 + 0xb8) = r1
+; /ebpfos/source/mm/slub.c:7505
+     440:	r2 = r1
+     441:	r2 += 0x10
+; /ebpfos/source/include/linux/list.h:45
+     442:	*(u64 *)(r1 + 0x10) = r2
+; /ebpfos/source/include/linux/list.h:46
+     443:	*(u64 *)(r1 + 0x18) = r2
+     444:	r3 = r4
+     445:	r3 += 0x10
+     446:	*(u64 *)(r1 + 0x18) = r3
+; /ebpfos/source/mm/slub.c:7504
+     447:	*(u32 *)(r1 + 0x0) = 0x0
+; /ebpfos/source/mm/slub.c:3578
+     448:	*(u64 *)(r1 + 0x8) = 0x1
+     449:	*(u64 *)(r4 + 0x18) = r2
+     450:	*(u64 *)(r4 + 0x10) = r2
+     451:	*(u64 *)(r1 + 0x10) = r3
+; /ebpfos/source/arch/x86/include/asm/bitops.h:55
+     452:	call 0x8b8
+
+0000000000000e28 <LBB0_112>:
+     453:	r9 = 0x0
+     454:	r7 = 0x1
+; /ebpfos/source/include/linux/find.h:67
+     455:	r1 = 0x0 ll
+		0000000000000e38:  R_BPF_64_64	__cpu_possible_mask
+     457:	r2 = *(u64 *)(r1 + 0x0)
+     458:	goto +0x7 <LBB0_114>
+
+0000000000000e58 <LBB0_113>:
+     459:	*(u64 *)(r8 + 0x8) = r0
+     460:	w8 = 0x0
+; /ebpfos/source/mm/slub.c:7534
+     461:	r9 += 0x1
+; /ebpfos/source/include/linux/find.h:64
+     462:	r1 = r9
+     463:	r1 |= r7
+     464:	r7 += 0x1
+     465:	if r1 > 0x7 goto -0x116 <LBB0_57>
+
+0000000000000e90 <LBB0_114>:
+; /ebpfos/source/include/linux/find.h:67
+     466:	r3 = -0x1
+     467:	r3 <<= r9
+     468:	w3 &= w2
+     469:	w8 = 0x0
+; /ebpfos/source/include/linux/find.h:67
+     470:	r3 &= 0xff
+; /ebpfos/source/include/linux/find.h:68
+     471:	if r3 == 0x0 goto -0x11c <LBB0_57>
+; /ebpfos/source/mm/slub.c:8532
+     472:	r1 = r3
+     473:	r1 >>= 0x4
+     474:	r5 = r3
+     475:	r5 &= 0xf
+     476:	if r5 == 0x0 goto +0x1 <LBB0_117>
+     477:	r1 = r3
+
+0000000000000ef0 <LBB0_117>:
+     478:	w4 = 0x1
+     479:	if r5 == 0x0 goto +0x1 <LBB0_119>
+     480:	w4 = 0x0
+
+0000000000000f08 <LBB0_119>:
+     481:	r4 <<= 0x2
+     482:	r5 = r1
+     483:	r5 &= 0x3
+     484:	r3 = r4
+     485:	r3 |= 0x2
+     486:	if r5 == 0x0 goto +0x1 <LBB0_121>
+     487:	r3 = r4
+
+0000000000000f40 <LBB0_121>:
+     488:	r9 = r1
+     489:	r9 >>= 0x2
+     490:	if r5 == 0x0 goto +0x1 <LBB0_123>
+     491:	r9 = r1
+
+0000000000000f60 <LBB0_123>:
+     492:	r9 &= 0x1
+     493:	r9 |= r3
+     494:	r9 ^= 0x1
+; /ebpfos/source/mm/slub.c:7537
+     495:	r1 = r9
+     496:	r1 <<= 0x3
+     497:	r3 = 0x0 ll
+		0000000000000f88:  R_BPF_64_64	__per_cpu_offset
+     499:	r3 += r1
+     500:	r8 = *(u64 *)(r3 + 0x0)
+     501:	r1 = *(u64 *)(r6 + 0x0)
+     502:	r8 += r1
+     503:	r0 = 0x0 ll
+		0000000000000fb8:  R_BPF_64_64	init_percpu_sheaves.bootstrap_sheaf
+; /ebpfos/source/mm/slub.c:7559
+     505:	r1 = *(u32 *)(r6 + 0x2c)
+     506:	if w1 == 0x0 goto -0x30 <LBB0_113>
+; /ebpfos/source/mm/slub.c:2737
+     507:	r2 = *(u32 *)(r6 + 0x8)
+; /ebpfos/source/include/linux/overflow.h:334
+     508:	r1 <<= 0x3
+; /ebpfos/source/include/linux/overflow.h:353
+     509:	r1 += 0x20
+; /ebpfos/source/mm/slub.c:2737
+     510:	w2 <<= 0x15
+     511:	w2 &= 0x1000000
+; /ebpfos/source/include/linux/slab.h:1203
+     512:	w2 |= 0xdc0
+; /ebpfos/source/include/linux/slab.h:969
+     513:	call -0x1
+		0000000000001008:  R_BPF_64_32	__kmalloc_noprof
+; /ebpfos/source/mm/slub.c:2743
+     514:	if r0 == 0x0 goto +0x5 <LBB0_126>
+; /ebpfos/source/include/linux/find.h:67
+     515:	r1 = 0x0 ll
+		0000000000001018:  R_BPF_64_64	__cpu_possible_mask
+     517:	r2 = *(u64 *)(r1 + 0x0)
+; /ebpfos/source/mm/slub.c:2746
+     518:	*(u64 *)(r0 + 0x10) = r6
+     519:	goto -0x3d <LBB0_113>
+
+0000000000001040 <LBB0_126>:
+; /ebpfos/source/mm/slub.c:7562
+     520:	*(u64 *)(r8 + 0x8) = 0x0
+     521:	w8 = -0xc
+     522:	goto -0x151 <LBB0_56>

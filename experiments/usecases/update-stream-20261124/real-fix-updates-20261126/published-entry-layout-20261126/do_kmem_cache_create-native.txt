@@ -1,0 +1,374 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff81464ca0 <do_kmem_cache_create>:
+ffffffff81464ca0:      	pushq	%rbp
+ffffffff81464ca1:      	pushq	%r15
+ffffffff81464ca3:      	pushq	%r14
+ffffffff81464ca5:      	pushq	%r13
+ffffffff81464ca7:      	pushq	%r12
+ffffffff81464ca9:      	pushq	%rbx
+ffffffff81464caa:      	movq	%rdi, %rbx
+ffffffff81464cad:      	movq	%rsi, 0x58(%rdi)
+ffffffff81464cb1:      	movl	%edx, 0x1c(%rdi)
+ffffffff81464cb4:      	movl	%edx, 0x18(%rdi)
+ffffffff81464cb7:      	movl	%r8d, 0x8(%rdi)
+ffffffff81464cbb:      	movl	(%rcx), %eax
+ffffffff81464cbd:      	movl	%eax, 0x4c(%rdi)
+ffffffff81464cc0:      	movq	0x18(%rcx), %rdi
+ffffffff81464cc4:      	movq	%rdi, 0x40(%rbx)
+ffffffff81464cc8:      	movl	0x4(%rcx), %esi
+ffffffff81464ccb:      	movl	%esi, 0xb0(%rbx)
+ffffffff81464cd1:      	movl	0x8(%rcx), %esi
+ffffffff81464cd4:      	movl	%esi, 0xb4(%rbx)
+ffffffff81464cda:      	leal	0x7(%rdx), %esi
+ffffffff81464cdd:      	andl	$-0x8, %esi
+ffffffff81464ce0:      	movl	%esi, 0x48(%rbx)
+ffffffff81464ce3:      	btl	$0x9, %r8d
+ffffffff81464ce8:      	jae	0xffffffff81464cf8 <do_kmem_cache_create+0x58>
+ffffffff81464cea:      	testb	$0x4, %r8b
+ffffffff81464cee:      	jne	0xffffffff81464d1f <do_kmem_cache_create+0x7f>
+ffffffff81464cf0:      	cmpb	$0x0, 0x10(%rcx)
+ffffffff81464cf4:      	jne	0xffffffff81464cfe <do_kmem_cache_create+0x5e>
+ffffffff81464cf6:      	jmp	0xffffffff81464d1f <do_kmem_cache_create+0x7f>
+ffffffff81464cf8:      	testb	$0x4, %r8b
+ffffffff81464cfc:      	jne	0xffffffff81464d1f <do_kmem_cache_create+0x7f>
+ffffffff81464cfe:      	testq	%rdi, %rdi
+ffffffff81464d01:      	je	0xffffffff81464d09 <do_kmem_cache_create+0x69>
+ffffffff81464d03:      	cmpb	$0x0, 0x10(%rcx)
+ffffffff81464d07:      	je	0xffffffff81464d1f <do_kmem_cache_create+0x7f>
+ffffffff81464d09:      	cmpl	$0x7, %edx
+ffffffff81464d0c:      	ja	0xffffffff81465020 <do_kmem_cache_create+0x380>
+ffffffff81464d12:      	movl	%r8d, %r9d
+ffffffff81464d15:      	andl	$0x2, %r9d
+ffffffff81464d19:      	je	0xffffffff81465020 <do_kmem_cache_create+0x380>
+ffffffff81464d1f:      	movl	%esi, 0x28(%rbx)
+ffffffff81464d22:      	addl	$0x8, %esi
+ffffffff81464d25:      	leal	(%rax,%rsi), %r10d
+ffffffff81464d29:      	decl	%r10d
+ffffffff81464d2c:      	negl	%eax
+ffffffff81464d2e:      	movb	$0x1, %dl
+ffffffff81464d30:      	cmpb	$0x0, 0x105cfad(%rip) # 0xffffffff824c1ce4 <slab_nomerge>
+ffffffff81464d37:      	jne	0xffffffff81464d50 <do_kmem_cache_create+0xb0>
+ffffffff81464d39:      	cmpq	$0x0, 0x18(%rcx)
+ffffffff81464d3e:      	jne	0xffffffff81464d50 <do_kmem_cache_create+0xb0>
+ffffffff81464d40:      	cmpl	$0x0, 0x8(%rcx)
+ffffffff81464d44:      	jne	0xffffffff81464d50 <do_kmem_cache_create+0xb0>
+ffffffff81464d46:      	testl	$0x41e87, %r8d  # imm = 0x41E87
+ffffffff81464d4d:      	setne	%dl
+ffffffff81464d50:      	andl	%eax, %r10d
+ffffffff81464d53:      	testb	%dl, %dl
+ffffffff81464d55:      	je	0xffffffff81464d6c <do_kmem_cache_create+0xcc>
+ffffffff81464d57:      	movl	%r10d, %eax
+ffffffff81464d5a:      	subl	%esi, %eax
+ffffffff81464d5c:      	cmpl	$0x8, %eax
+ffffffff81464d5f:      	jb	0xffffffff81464d6c <do_kmem_cache_create+0xcc>
+ffffffff81464d61:      	orl	$0x40000, %r8d  # imm = 0x40000
+ffffffff81464d68:      	movl	%r8d, 0x8(%rbx)
+ffffffff81464d6c:      	leal	-0x1(%r10), %eax
+ffffffff81464d70:      	movl	$0xffffffff, %esi # imm = 0xFFFFFFFF
+ffffffff81464d75:      	bsrl	%eax, %esi
+ffffffff81464d78:      	leal	0x1(%rsi), %ecx
+ffffffff81464d7b:      	testl	%ecx, %ecx
+ffffffff81464d7d:      	movl	$0x1, %edi
+ffffffff81464d82:      	cmovlel	%ecx, %edi
+ffffffff81464d85:      	movl	$0x1, %eax
+ffffffff81464d8a:      	shlq	%cl, %rax
+ffffffff81464d8d:      	movl	%r10d, 0x18(%rbx)
+ffffffff81464d91:      	movl	%r10d, %r11d
+ffffffff81464d94:      	subl	%r10d, %eax
+ffffffff81464d97:      	shlq	$0x20, %rax
+ffffffff81464d9b:      	xorl	%ecx, %ecx
+ffffffff81464d9d:      	xorl	%edx, %edx
+ffffffff81464d9f:      	divq	%r11
+ffffffff81464da2:      	incl	%eax
+ffffffff81464da4:      	testl	%esi, %esi
+ffffffff81464da6:      	cmovlel	%ecx, %esi
+ffffffff81464da9:      	movl	$0xff, %ecx
+ffffffff81464dae:      	andl	%ecx, %esi
+ffffffff81464db0:      	shlq	$0x28, %rsi
+ffffffff81464db4:      	andl	%ecx, %edi
+ffffffff81464db6:      	shlq	$0x20, %rdi
+ffffffff81464dba:      	orq	%rsi, %rdi
+ffffffff81464dbd:      	orq	%rdi, %rax
+ffffffff81464dc0:      	movq	%rax, 0x20(%rbx)
+ffffffff81464dc4:      	movl	0x105eb12(%rip), %edi # 0xffffffff824c38dc <slub_min_objects>
+ffffffff81464dca:      	testl	%edi, %edi
+ffffffff81464dcc:      	jne	0xffffffff81464df4 <do_kmem_cache_create+0x154>
+ffffffff81464dce:      	movzbl	0xcc13a3(%rip), %edi # 0xffffffff82126178 <__cpu_present_mask>
+ffffffff81464dd5:      	callq	0xffffffff81206c00 <__sw_hweight64>
+ffffffff81464dda:      	cmpl	$0x2, %eax
+ffffffff81464ddd:      	jae	0xffffffff81464de5 <do_kmem_cache_create+0x145>
+ffffffff81464ddf:      	movl	0xcc3f6b(%rip), %eax # 0xffffffff82128d50 <nr_cpu_ids>
+ffffffff81464de5:      	movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF
+ffffffff81464dea:      	bsrl	%eax, %ecx
+ffffffff81464ded:      	leal	0x8(,%rcx,4), %edi
+ffffffff81464df4:      	movl	0xc614d6(%rip), %esi # 0xffffffff820c62d0 <slub_max_order>
+ffffffff81464dfa:      	movl	$0x1000, %eax   # imm = 0x1000
+ffffffff81464dff:      	movl	%esi, %ecx
+ffffffff81464e01:      	shll	%cl, %eax
+ffffffff81464e03:      	movl	0x105eacf(%rip), %ecx # 0xffffffff824c38d8 <slub_min_order>
+ffffffff81464e09:      	xorl	%edx, %edx
+ffffffff81464e0b:      	divl	%r10d
+ffffffff81464e0e:      	cmpl	$0x1, %eax
+ffffffff81464e11:      	adcl	$0x0, %eax
+ffffffff81464e14:      	cmpl	%eax, %edi
+ffffffff81464e16:      	cmovbl	%edi, %eax
+ffffffff81464e19:      	movl	$0x1000, %edx   # imm = 0x1000
+ffffffff81464e1e:      	imull	%r10d, %eax
+ffffffff81464e22:      	decq	%rax
+ffffffff81464e25:      	shrq	$0xc, %rax
+ffffffff81464e29:      	movl	$0xffffffff, %edi # imm = 0xFFFFFFFF
+ffffffff81464e2e:      	bsrq	%rax, %rdi
+ffffffff81464e32:      	incl	%edi
+ffffffff81464e34:      	cmpl	%edi, %ecx
+ffffffff81464e36:      	cmoval	%ecx, %edi
+ffffffff81464e39:      	movl	%edi, %ecx
+ffffffff81464e3b:      	shll	%cl, %edx
+ffffffff81464e3d:      	movl	%edx, %eax
+ffffffff81464e3f:      	xorl	%edx, %edx
+ffffffff81464e41:      	divl	%r10d
+ffffffff81464e44:      	cmpl	$0x7fff, %eax   # imm = 0x7FFF
+ffffffff81464e49:      	jbe	0xffffffff81464e73 <do_kmem_cache_create+0x1d3>
+ffffffff81464e4b:      	movl	%r10d, %eax
+ffffffff81464e4e:      	shll	$0xf, %eax
+ffffffff81464e51:      	subl	%r10d, %eax
+ffffffff81464e54:      	decq	%rax
+ffffffff81464e57:      	shrq	$0xc, %rax
+ffffffff81464e5b:      	movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF
+ffffffff81464e60:      	bsrq	%rax, %rcx
+ffffffff81464e64:      	testl	%ecx, %ecx
+ffffffff81464e66:      	jns	0xffffffff81464ed5 <do_kmem_cache_create+0x235>
+ffffffff81464e68:      	movl	$0xffffffea, %r14d # imm = 0xFFFFFFEA
+ffffffff81464e6e:      	jmp	0xffffffff81465177 <do_kmem_cache_create+0x4d7>
+ffffffff81464e73:      	movl	$0x10, %ebp
+ffffffff81464e78:      	cmpl	%esi, %edi
+ffffffff81464e7a:      	ja	0xffffffff81464ea8 <do_kmem_cache_create+0x208>
+ffffffff81464e7c:      	movl	%edi, %ecx
+ffffffff81464e7e:      	movl	$0x1000, %r8d   # imm = 0x1000
+ffffffff81464e84:      	shll	%cl, %r8d
+ffffffff81464e87:      	movl	%r8d, %eax
+ffffffff81464e8a:      	xorl	%edx, %edx
+ffffffff81464e8c:      	divl	%r10d
+ffffffff81464e8f:      	movl	%edx, %r9d
+ffffffff81464e92:      	movl	%r8d, %eax
+ffffffff81464e95:      	xorl	%edx, %edx
+ffffffff81464e97:      	divl	%ebp
+ffffffff81464e99:      	cmpl	%eax, %r9d
+ffffffff81464e9c:      	jbe	0xffffffff81464ea4 <do_kmem_cache_create+0x204>
+ffffffff81464e9e:      	incl	%ecx
+ffffffff81464ea0:      	cmpl	%esi, %ecx
+ffffffff81464ea2:      	jbe	0xffffffff81464e7e <do_kmem_cache_create+0x1de>
+ffffffff81464ea4:      	cmpl	%esi, %ecx
+ffffffff81464ea6:      	jbe	0xffffffff81464e64 <do_kmem_cache_create+0x1c4>
+ffffffff81464ea8:      	movl	%ebp, %eax
+ffffffff81464eaa:      	shrl	%eax
+ffffffff81464eac:      	cmpl	$0x3, %ebp
+ffffffff81464eaf:      	movl	%eax, %ebp
+ffffffff81464eb1:      	ja	0xffffffff81464e78 <do_kmem_cache_create+0x1d8>
+ffffffff81464eb3:      	leaq	-0x1(%r11), %rax
+ffffffff81464eb7:      	shrq	$0xc, %rax
+ffffffff81464ebb:      	movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF
+ffffffff81464ec0:      	bsrq	%rax, %rcx
+ffffffff81464ec4:      	incl	%ecx
+ffffffff81464ec6:      	movl	$0xffffffea, %r14d # imm = 0xFFFFFFEA
+ffffffff81464ecc:      	cmpl	$0xb, %ecx
+ffffffff81464ecf:      	jae	0xffffffff81465177 <do_kmem_cache_create+0x4d7>
+ffffffff81464ed5:      	movl	0x8(%rbx), %r8d
+ffffffff81464ed9:      	movl	%r8d, %eax
+ffffffff81464edc:      	andl	$0x20, %eax
+ffffffff81464edf:      	cmpl	$0x1, %eax
+ffffffff81464ee2:      	movl	$0x40001, %eax  # imm = 0x40001
+ffffffff81464ee7:      	sbbl	$0x0, %eax
+ffffffff81464eea:      	movl	%r8d, %edx
+ffffffff81464eed:      	shrl	$0x4, %edx
+ffffffff81464ef0:      	andl	$0x4, %edx
+ffffffff81464ef3:      	orl	%eax, %edx
+ffffffff81464ef5:      	movl	%edx, 0x38(%rbx)
+ffffffff81464ef8:      	testb	$0x8, %r8b
+ffffffff81464efc:      	jne	0xffffffff81464f05 <do_kmem_cache_create+0x265>
+ffffffff81464efe:      	movl	$0x0, 0x2c(%rbx)
+ffffffff81464f05:      	movl	%ecx, %r9d
+ffffffff81464f08:      	shll	$0x10, %r9d
+ffffffff81464f0c:      	movl	$0x1000, %edi   # imm = 0x1000
+ffffffff81464f11:      	movl	$0x1000, %eax   # imm = 0x1000
+ffffffff81464f16:      	shll	%cl, %eax
+ffffffff81464f18:      	xorl	%edx, %edx
+ffffffff81464f1a:      	divl	%r10d
+ffffffff81464f1d:      	movl	%eax, %esi
+ffffffff81464f1f:      	addl	%eax, %r9d
+ffffffff81464f22:      	movl	%r9d, 0x30(%rbx)
+ffffffff81464f26:      	decq	%r11
+ffffffff81464f29:      	shrq	$0xc, %r11
+ffffffff81464f2d:      	movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF
+ffffffff81464f32:      	bsrq	%r11, %rcx
+ffffffff81464f36:      	incl	%ecx
+ffffffff81464f38:      	movl	%ecx, %r9d
+ffffffff81464f3b:      	shll	$0x10, %r9d
+ffffffff81464f3f:      	shll	%cl, %edi
+ffffffff81464f41:      	movl	%edi, %eax
+ffffffff81464f43:      	xorl	%edx, %edx
+ffffffff81464f45:      	divl	%r10d
+ffffffff81464f48:      	addl	%r9d, %eax
+ffffffff81464f4b:      	movl	%eax, 0x34(%rbx)
+ffffffff81464f4e:      	movl	$0xffffffea, %r14d # imm = 0xFFFFFFEA
+ffffffff81464f54:      	testw	%si, %si
+ffffffff81464f57:      	je	0xffffffff81465177 <do_kmem_cache_create+0x4d7>
+ffffffff81464f5d:      	movq	0xcc3e5c(%rip), %rax # 0xffffffff82128dc0 <boot_cpu_data+0x40>
+ffffffff81464f64:      	btl	$0xd, %eax
+ffffffff81464f68:      	jae	0xffffffff81464f7f <do_kmem_cache_create+0x2df>
+ffffffff81464f6a:      	movl	%r8d, %eax
+ffffffff81464f6d:      	andl	$0x481, %eax    # imm = 0x481
+ffffffff81464f72:      	jne	0xffffffff81464f7f <do_kmem_cache_create+0x2df>
+ffffffff81464f74:      	orl	$0x10000, %r8d  # imm = 0x10000
+ffffffff81464f7b:      	movl	%r8d, 0x8(%rbx)
+ffffffff81464f7f:      	movl	0x18(%rbx), %eax
+ffffffff81464f82:      	movl	$0xffffffff, %ecx # imm = 0xFFFFFFFF
+ffffffff81464f87:      	bsrl	%eax, %ecx
+ffffffff81464f8a:      	movl	%ecx, %eax
+ffffffff81464f8c:      	shrl	$0x1f, %eax
+ffffffff81464f8f:      	addl	%ecx, %eax
+ffffffff81464f91:      	sarl	%eax
+ffffffff81464f93:      	incl	%ecx
+ffffffff81464f95:      	xorl	%edx, %edx
+ffffffff81464f97:      	cmpl	$0x3, %ecx
+ffffffff81464f9a:      	cmovael	%edx, %eax
+ffffffff81464f9d:      	cltq
+ffffffff81464f9f:      	movq	%rax, 0x10(%rbx)
+ffffffff81464fa3:      	movl	$0x20, %edi
+ffffffff81464fa8:      	movl	$0x8, %esi
+ffffffff81464fad:      	xorl	%edx, %edx
+ffffffff81464faf:      	movl	$0xcc0, %ecx    # imm = 0xCC0
+ffffffff81464fb4:      	callq	0xffffffff81427730 <pcpu_alloc_noprof>
+ffffffff81464fb9:      	movq	%rax, (%rbx)
+ffffffff81464fbc:      	testq	%rax, %rax
+ffffffff81464fbf:      	je	0xffffffff81465171 <do_kmem_cache_create+0x4d1>
+ffffffff81464fc5:      	testb	$0x1, 0x105e924(%rip) # 0xffffffff824c38f0 <slab_nodes>
+ffffffff81464fcc:      	je	0xffffffff814650cb <do_kmem_cache_create+0x42b>
+ffffffff81464fd2:      	cmpl	$0x0, 0x105e927(%rip) # 0xffffffff824c3900 <slab_state>
+ffffffff81464fd9:      	movq	0x105e900(%rip), %rdi # 0xffffffff824c38e0 <kmem_cache_node>
+ffffffff81464fe0:      	je	0xffffffff8146504a <do_kmem_cache_create+0x3aa>
+ffffffff81464fe2:      	movl	$0xcc0, %esi    # imm = 0xCC0
+ffffffff81464fe7:      	xorl	%edx, %edx
+ffffffff81464fe9:      	callq	0xffffffff81462ce0 <kmem_cache_alloc_node_noprof>
+ffffffff81464fee:      	testq	%rax, %rax
+ffffffff81464ff1:      	je	0xffffffff81465177 <do_kmem_cache_create+0x4d7>
+ffffffff81464ff7:      	movq	$0x0, 0x8(%rax)
+ffffffff81464fff:      	movl	$0x0, (%rax)
+ffffffff81465005:      	movq	%rax, %rcx
+ffffffff81465008:      	addq	$0x10, %rcx
+ffffffff8146500c:      	movq	%rcx, 0x10(%rax)
+ffffffff81465010:      	movq	%rcx, 0x18(%rax)
+ffffffff81465014:      	movq	%rax, 0xc0(%rbx)
+ffffffff8146501b:      	jmp	0xffffffff814650cb <do_kmem_cache_create+0x42b>
+ffffffff81465020:      	btl	$0x9, %r8d
+ffffffff81465025:      	jb	0xffffffff8146502c <do_kmem_cache_create+0x38c>
+ffffffff81465027:      	testq	%rdi, %rdi
+ffffffff8146502a:      	je	0xffffffff8146503d <do_kmem_cache_create+0x39d>
+ffffffff8146502c:      	cmpb	$0x0, 0x10(%rcx)
+ffffffff81465030:      	je	0xffffffff8146503d <do_kmem_cache_create+0x39d>
+ffffffff81465032:      	movl	0xc(%rcx), %edx
+ffffffff81465035:      	movl	%edx, 0x28(%rbx)
+ffffffff81465038:      	jmp	0xffffffff81464d25 <do_kmem_cache_create+0x85>
+ffffffff8146503d:      	shrl	%edx
+ffffffff8146503f:      	andl	$-0x8, %edx
+ffffffff81465042:      	movl	%edx, 0x28(%rbx)
+ffffffff81465045:      	jmp	0xffffffff81464d25 <do_kmem_cache_create+0x85>
+ffffffff8146504a:      	cmpl	$0x1f, 0x18(%rdi)
+ffffffff8146504e:      	jbe	0xffffffff8146518d <do_kmem_cache_create+0x4ed>
+ffffffff81465054:      	movl	$0x2800, %esi   # imm = 0x2800
+ffffffff81465059:      	xorl	%edx, %edx
+ffffffff8146505b:      	callq	0xffffffff81462040 <new_slab>
+ffffffff81465060:      	testq	%rax, %rax
+ffffffff81465063:      	je	0xffffffff8146518f <do_kmem_cache_create+0x4ef>
+ffffffff81465069:      	movq	0x20(%rax), %rcx
+ffffffff8146506d:      	testq	%rcx, %rcx
+ffffffff81465070:      	je	0xffffffff81465191 <do_kmem_cache_create+0x4f1>
+ffffffff81465076:      	movq	0x105e863(%rip), %rdx # 0xffffffff824c38e0 <kmem_cache_node>
+ffffffff8146507d:      	movl	0x28(%rdx), %esi
+ffffffff81465080:      	movq	(%rsi,%rcx), %rsi
+ffffffff81465084:      	movq	%rsi, 0x20(%rax)
+ffffffff81465088:      	movw	$0x1, 0x28(%rax)
+ffffffff8146508e:      	movq	%rcx, 0xc0(%rdx)
+ffffffff81465095:      	movl	$0x0, (%rcx)
+ffffffff8146509b:      	leaq	0x10(%rcx), %rdx
+ffffffff8146509f:      	movq	%rdx, 0x10(%rcx)
+ffffffff814650a3:      	movq	%rdx, 0x18(%rcx)
+ffffffff814650a7:      	movq	$0x1, 0x8(%rcx)
+ffffffff814650af:      	movq	%rax, %rsi
+ffffffff814650b2:      	addq	$0x10, %rsi
+ffffffff814650b6:      	movq	%rsi, 0x18(%rcx)
+ffffffff814650ba:      	movq	%rdx, 0x10(%rax)
+ffffffff814650be:      	movq	%rdx, 0x18(%rax)
+ffffffff814650c2:      	movq	%rsi, 0x10(%rcx)
+ffffffff814650c6:      	lock
+ffffffff814650c7:      	orb	$0x2, 0x1(%rax)
+ffffffff814650cb:      	movq	0x623e26(%rip), %rdx # 0xffffffff81a88ef8 <__cpu_possible_mask>
+ffffffff814650d2:      	xorl	%r14d, %r14d
+ffffffff814650d5:      	xorl	%r15d, %r15d
+ffffffff814650d8:      	movq	$-0x1, %rax
+ffffffff814650df:      	movl	%r15d, %ecx
+ffffffff814650e2:      	shlq	%cl, %rax
+ffffffff814650e5:      	movl	%edx, %ecx
+ffffffff814650e7:      	andl	%eax, %ecx
+ffffffff814650e9:      	movzbl	%cl, %eax
+ffffffff814650ec:      	testl	%eax, %eax
+ffffffff814650ee:      	je	0xffffffff8146517f <do_kmem_cache_create+0x4df>
+ffffffff814650f4:      	tzcntq	%rax, %r15
+ffffffff814650f9:      	testl	$0xfffffff8, %r15d # imm = 0xFFFFFFF8
+ffffffff81465100:      	jne	0xffffffff8146517f <do_kmem_cache_create+0x4df>
+ffffffff81465102:      	movq	(%rbx), %r12
+ffffffff81465105:      	movl	%r15d, %eax
+ffffffff81465108:      	andl	$0x7, %eax
+ffffffff8146510b:      	movq	-0x7e577100(,%rax,8), %r13
+ffffffff81465113:      	movl	0x2c(%rbx), %eax
+ffffffff81465116:      	testq	%rax, %rax
+ffffffff81465119:      	je	0xffffffff81465149 <do_kmem_cache_create+0x4a9>
+ffffffff8146511b:      	movl	0x8(%rbx), %esi
+ffffffff8146511e:      	andl	$0x8, %esi
+ffffffff81465121:      	shll	$0x15, %esi
+ffffffff81465124:      	orl	$0xdc0, %esi    # imm = 0xDC0
+ffffffff8146512a:      	leaq	0x20(,%rax,8), %rdi
+ffffffff81465132:      	callq	0xffffffff814630b0 <__kmalloc_noprof>
+ffffffff81465137:      	testq	%rax, %rax
+ffffffff8146513a:      	je	0xffffffff81465168 <do_kmem_cache_create+0x4c8>
+ffffffff8146513c:      	movq	0x623db5(%rip), %rdx # 0xffffffff81a88ef8 <__cpu_possible_mask>
+ffffffff81465143:      	movq	%rbx, 0x10(%rax)
+ffffffff81465147:      	jmp	0xffffffff81465150 <do_kmem_cache_create+0x4b0>
+ffffffff81465149:      	movq	$-0x7db3c6f8, %rax # imm = 0x824C3908
+ffffffff81465150:      	movq	%rax, 0x8(%r12,%r13)
+ffffffff81465155:      	incl	%r15d
+ffffffff81465158:      	andl	$0xf, %r15d
+ffffffff8146515c:      	cmpl	$0x7, %r15d
+ffffffff81465160:      	jbe	0xffffffff814650d8 <do_kmem_cache_create+0x438>
+ffffffff81465166:      	jmp	0xffffffff8146517f <do_kmem_cache_create+0x4df>
+ffffffff81465168:      	movq	$0x0, 0x8(%r12,%r13)
+ffffffff81465171:      	movl	$0xfffffff4, %r14d # imm = 0xFFFFFFF4
+ffffffff81465177:      	movq	%rbx, %rdi
+ffffffff8146517a:      	callq	0xffffffff81464560 <__kmem_cache_release>
+ffffffff8146517f:      	movl	%r14d, %eax
+ffffffff81465182:      	popq	%rbx
+ffffffff81465183:      	popq	%r12
+ffffffff81465185:      	popq	%r13
+ffffffff81465187:      	popq	%r14
+ffffffff81465189:      	popq	%r15
+ffffffff8146518b:      	popq	%rbp
+ffffffff8146518c:      	retq
+ffffffff8146518d:      	ud2
+ffffffff8146518f:      	ud2
+ffffffff81465191:      	ud2
+ffffffff81465193:      	int3
+ffffffff81465194:      	int3
+ffffffff81465195:      	int3
+ffffffff81465196:      	int3
+ffffffff81465197:      	int3
+ffffffff81465198:      	int3
+ffffffff81465199:      	int3
+ffffffff8146519a:      	int3
+ffffffff8146519b:      	int3
+ffffffff8146519c:      	int3
+ffffffff8146519d:      	int3
+ffffffff8146519e:      	int3
+ffffffff8146519f:      	int3

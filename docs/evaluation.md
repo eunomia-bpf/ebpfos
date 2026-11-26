@@ -89,6 +89,16 @@ walk_page_range_debug 与 __trace_probe_log_err 的分配栈对应
 选择程序地址，也不提供该共享布局前提。该结论来自对象元数据和 c642 源码，
 完整运行时验证轨迹仍缺失，未新增任何检查或加载。
 
+对已有发布收据的布局核对覆盖14个版本、16个已绑定入口（普通通过4、trusted12）。
+18个直接完整结构指针参数中，3个的大小或顶层字段坐标不同；其余15个只表示
+所查坐标一致，不是共享类型闭包已证明。`futex_pivot_pending` 的 mm 大小虽变，
+实际两个直接字段偏移仍一致；`do_kmem_cache_create` 的保留对象则在 `0xb8`
+写 per_node[0].node，镜像对应 `0xc0`，旧位置属于 barn。普通通过的
+`proc_ns_get_link` 对 get_pid_task 返回对象也使用旧 task/signal 偏移
+`0x5d0/0x2b0`，镜像是 `0x668/0x3d0`。这补充了 provider 返回对象的
+表示前提；没有完整 resident JIT、入口见证和验证轨迹，不推断这些访问实际执行
+或新增运行故障。对象/镜像元数据、逐入口表和反汇编见上述更新流分析。
+
 ### 执行过的函数数怎么测（RQ1，第 7 项）
 
 最终 AOT 镜像上按时间采样，不再依赖 bpf_stats（静态 AOT 定义不经过它）。will 上没有 perf 和 tracefs，

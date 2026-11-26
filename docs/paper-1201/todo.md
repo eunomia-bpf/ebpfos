@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-26已发布入口布局（RQ2/RQ5）：从33结束guest快照中选实际publication收据，14版本/16绑定入口（verified4/trusted12）的18个直接完整struct指针参数有3个大小/顶层坐标不同，其余15仅所查坐标一致。futex_pivot_pending两个实际直接读偏移一致；do_kmem_cache_create保留对象per_node[0].node写0xb8对Native0xc0，旧位置属barn；普通通过proc_ns_get_link的返回task/signal访问0x5d0/0x2b0对镜像0x668/0x3d0，不能由入口参数检查推出provider对象表示匹配。完整metadata/逐入口CSV/反汇编及analysis/RQ5已留published-entry-layout-20261126；无resident JIT/入口/完整trace，不称新执行故障或完整layout证明。无新guest/编译/检查/规则变更，1903原五对本turn开头仍1/10臂0/5对。
+
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
 VERIFY 1903首个控制臂的原始数据与结果保存完成 9cf3aae894；整个五对测量仍在运行，未作保留判断。

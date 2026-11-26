@@ -1,0 +1,17 @@
+commit,function,object,tier,program_id,direct_struct_arguments,coordinate_differences,object_struct_sizes,native_struct_sizes,core_relo_len
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,object-0.o,trusted,17,1,0,futex_private_hash:64,futex_private_hash:64,0
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,object-0.o,trusted,18,0,0,,,0
+ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,object-0.o,trusted,18,0,0,,,0
+19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,object-0.o,verified,16,1,1,mm_struct:1216,mm_struct:1280,0
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,object-0.o,trusted,17,3,0,mnt_idmap:136;dentry:192;iattr:80,mnt_idmap:136;dentry:192;iattr:80,0
+004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_remove_rec,object-3.o,trusted,18,1,0,eventfs_inode:88,eventfs_inode:88,0
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,object-0.o,trusted,18,1,0,eventfs_inode:88,eventfs_inode:88,0
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,object-0.o,trusted,18,1,0,trace_buffer:256,trace_buffer:256,0
+ebefca49e4c69df24ba9307bfe0806230301d5c6,do_kmem_cache_create,object-2.o,trusted,17,2,1,kmem_cache:192;kmem_cache_args:40,kmem_cache:200;kmem_cache_args:40,0
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link,object-0.o,verified,20,2,1,dentry:192;inode:512,dentry:192;inode:536,0
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_readlink,object-1.o,trusted,18,1,0,dentry:192,dentry:192,0
+1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,object-0.o,trusted,17,1,0,trace_probe:48,trace_probe:48,0
+57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,object-0.o,trusted,18,1,0,trace_user_buf_info:24,trace_user_buf_info:24,0
+159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free,object-1.o,verified,16,1,0,event_trigger_data:120,event_trigger_data:120,0
+159fdc3e01dca5fdbc412fcd8b239895733a270d,event_enable_trigger_free,object-0.o,verified,19,1,0,event_trigger_data:120,event_trigger_data:120,0
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,object-0.o,trusted,17,1,0,rhashtable_iter:64,rhashtable_iter:64,0

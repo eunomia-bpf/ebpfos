@@ -1,0 +1,2490 @@
+[
+  {
+    "label": "proc_ns_get_link_object",
+    "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/package/object-0.o",
+    "types": [
+      {
+        "id": 270,
+        "kind": "STRUCT",
+        "name": "task_struct",
+        "size": 2368,
+        "vlen": 172,
+        "members": [
+          {
+            "name": "thread_info",
+            "type_id": 272,
+            "bits_offset": 0
+          },
+          {
+            "name": "__state",
+            "type_id": 4,
+            "bits_offset": 192
+          },
+          {
+            "name": "saved_state",
+            "type_id": 4,
+            "bits_offset": 224
+          },
+          {
+            "name": "stack",
+            "type_id": 276,
+            "bits_offset": 256
+          },
+          {
+            "name": "usage",
+            "type_id": 199,
+            "bits_offset": 320
+          },
+          {
+            "name": "flags",
+            "type_id": 4,
+            "bits_offset": 352
+          },
+          {
+            "name": "ptrace",
+            "type_id": 4,
+            "bits_offset": 384
+          },
+          {
+            "name": "on_cpu",
+            "type_id": 69,
+            "bits_offset": 416
+          },
+          {
+            "name": "wake_entry",
+            "type_id": 277,
+            "bits_offset": 448
+          },
+          {
+            "name": "wakee_flips",
+            "type_id": 4,
+            "bits_offset": 576
+          },
+          {
+            "name": "wakee_flip_decay_ts",
+            "type_id": 39,
+            "bits_offset": 640
+          },
+          {
+            "name": "last_wakee",
+            "type_id": 269,
+            "bits_offset": 704
+          },
+          {
+            "name": "recent_used_cpu",
+            "type_id": 69,
+            "bits_offset": 768
+          },
+          {
+            "name": "wake_cpu",
+            "type_id": 69,
+            "bits_offset": 800
+          },
+          {
+            "name": "on_rq",
+            "type_id": 69,
+            "bits_offset": 832
+          },
+          {
+            "name": "prio",
+            "type_id": 69,
+            "bits_offset": 864
+          },
+          {
+            "name": "static_prio",
+            "type_id": 69,
+            "bits_offset": 896
+          },
+          {
+            "name": "normal_prio",
+            "type_id": 69,
+            "bits_offset": 928
+          },
+          {
+            "name": "rt_priority",
+            "type_id": 4,
+            "bits_offset": 960
+          },
+          {
+            "name": "se",
+            "type_id": 284,
+            "bits_offset": 1024
+          },
+          {
+            "name": "rt",
+            "type_id": 295,
+            "bits_offset": 3072
+          },
+          {
+            "name": "dl",
+            "type_id": 298,
+            "bits_offset": 3456
+          },
+          {
+            "name": "dl_server",
+            "type_id": 317,
+            "bits_offset": 5632
+          },
+          {
+            "name": "sched_class",
+            "type_id": 323,
+            "bits_offset": 5696
+          },
+          {
+            "name": "stats",
+            "type_id": 325,
+            "bits_offset": 6144
+          },
+          {
+            "name": "policy",
+            "type_id": 4,
+            "bits_offset": 6144
+          },
+          {
+            "name": "max_allowed_capacity",
+            "type_id": 39,
+            "bits_offset": 6208
+          },
+          {
+            "name": "nr_cpus_allowed",
+            "type_id": 69,
+            "bits_offset": 6272
+          },
+          {
+            "name": "cpus_ptr",
+            "type_id": 327,
+            "bits_offset": 6336
+          },
+          {
+            "name": "user_cpus_ptr",
+            "type_id": 330,
+            "bits_offset": 6400
+          },
+          {
+            "name": "cpus_mask",
+            "type_id": 329,
+            "bits_offset": 6464
+          },
+          {
+            "name": "migration_pending",
+            "type_id": 276,
+            "bits_offset": 6528
+          },
+          {
+            "name": "migration_disabled",
+            "type_id": 78,
+            "bits_offset": 6592
+          },
+          {
+            "name": "migration_flags",
+            "type_id": 78,
+            "bits_offset": 6608
+          },
+          {
+            "name": "rcu_tasks_nvcsw",
+            "type_id": 39,
+            "bits_offset": 6656
+          },
+          {
+            "name": "rcu_tasks_holdout",
+            "type_id": 223,
+            "bits_offset": 6720
+          },
+          {
+            "name": "rcu_tasks_idx",
+            "type_id": 223,
+            "bits_offset": 6728
+          },
+          {
+            "name": "rcu_tasks_idle_cpu",
+            "type_id": 69,
+            "bits_offset": 6752
+          },
+          {
+            "name": "rcu_tasks_holdout_list",
+            "type_id": 247,
+            "bits_offset": 6784
+          },
+          {
+            "name": "rcu_tasks_exit_cpu",
+            "type_id": 69,
+            "bits_offset": 6912
+          },
+          {
+            "name": "rcu_tasks_exit_list",
+            "type_id": 247,
+            "bits_offset": 6976
+          },
+          {
+            "name": "trc_reader_nesting",
+            "type_id": 69,
+            "bits_offset": 7104
+          },
+          {
+            "name": "trc_reader_scp",
+            "type_id": 334,
+            "bits_offset": 7168
+          },
+          {
+            "name": "sched_info",
+            "type_id": 335,
+            "bits_offset": 7232
+          },
+          {
+            "name": "tasks",
+            "type_id": 247,
+            "bits_offset": 7232
+          },
+          {
+            "name": "pushable_tasks",
+            "type_id": 337,
+            "bits_offset": 7360
+          },
+          {
+            "name": "pushable_dl_tasks",
+            "type_id": 288,
+            "bits_offset": 7680
+          },
+          {
+            "name": "mm",
+            "type_id": 339,
+            "bits_offset": 7872
+          },
+          {
+            "name": "active_mm",
+            "type_id": 339,
+            "bits_offset": 7936
+          },
+          {
+            "name": "exit_state",
+            "type_id": 69,
+            "bits_offset": 8000
+          },
+          {
+            "name": "exit_code",
+            "type_id": 69,
+            "bits_offset": 8032
+          },
+          {
+            "name": "exit_signal",
+            "type_id": 69,
+            "bits_offset": 8064
+          },
+          {
+            "name": "pdeath_signal",
+            "type_id": 69,
+            "bits_offset": 8096
+          },
+          {
+            "name": "jobctl",
+            "type_id": 39,
+            "bits_offset": 8128
+          },
+          {
+            "name": "personality",
+            "type_id": 4,
+            "bits_offset": 8192
+          },
+          {
+            "name": "sched_reset_on_fork",
+            "type_id": 4,
+            "bits_offset": 8224,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_contributes_to_load",
+            "type_id": 4,
+            "bits_offset": 8225,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_migrated",
+            "type_id": 4,
+            "bits_offset": 8226,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_task_hot",
+            "type_id": 4,
+            "bits_offset": 8227,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_remote_wakeup",
+            "type_id": 4,
+            "bits_offset": 8256,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_rt_mutex",
+            "type_id": 4,
+            "bits_offset": 8257,
+            "bitfield_size": 1
+          },
+          {
+            "name": "user_dumpable",
+            "type_id": 4,
+            "bits_offset": 8258,
+            "bitfield_size": 1
+          },
+          {
+            "name": "in_execve",
+            "type_id": 4,
+            "bits_offset": 8259,
+            "bitfield_size": 1
+          },
+          {
+            "name": "in_iowait",
+            "type_id": 4,
+            "bits_offset": 8260,
+            "bitfield_size": 1
+          },
+          {
+            "name": "restore_sigmask",
+            "type_id": 4,
+            "bits_offset": 8261,
+            "bitfield_size": 1
+          },
+          {
+            "name": "in_nf_duplicate",
+            "type_id": 4,
+            "bits_offset": 8262,
+            "bitfield_size": 1
+          },
+          {
+            "name": "atomic_flags",
+            "type_id": 39,
+            "bits_offset": 8320
+          },
+          {
+            "name": "restart_block",
+            "type_id": 340,
+            "bits_offset": 8384
+          },
+          {
+            "name": "pid",
+            "type_id": 367,
+            "bits_offset": 8832
+          },
+          {
+            "name": "tgid",
+            "type_id": 367,
+            "bits_offset": 8864
+          },
+          {
+            "name": "real_parent",
+            "type_id": 369,
+            "bits_offset": 8896
+          },
+          {
+            "name": "parent",
+            "type_id": 369,
+            "bits_offset": 8960
+          },
+          {
+            "name": "children",
+            "type_id": 247,
+            "bits_offset": 9024
+          },
+          {
+            "name": "sibling",
+            "type_id": 247,
+            "bits_offset": 9152
+          },
+          {
+            "name": "group_leader",
+            "type_id": 269,
+            "bits_offset": 9280
+          },
+          {
+            "name": "ptraced",
+            "type_id": 247,
+            "bits_offset": 9344
+          },
+          {
+            "name": "ptrace_entry",
+            "type_id": 247,
+            "bits_offset": 9472
+          },
+          {
+            "name": "thread_pid",
+            "type_id": 196,
+            "bits_offset": 9600
+          },
+          {
+            "name": "pid_links",
+            "type_id": 373,
+            "bits_offset": 9664
+          },
+          {
+            "name": "thread_node",
+            "type_id": 247,
+            "bits_offset": 10176
+          },
+          {
+            "name": "vfork_done",
+            "type_id": 374,
+            "bits_offset": 10304
+          },
+          {
+            "name": "set_child_tid",
+            "type_id": 376,
+            "bits_offset": 10368
+          },
+          {
+            "name": "clear_child_tid",
+            "type_id": 376,
+            "bits_offset": 10432
+          },
+          {
+            "name": "worker_private",
+            "type_id": 276,
+            "bits_offset": 10496
+          },
+          {
+            "name": "utime",
+            "type_id": 232,
+            "bits_offset": 10560
+          },
+          {
+            "name": "stime",
+            "type_id": 232,
+            "bits_offset": 10624
+          },
+          {
+            "name": "gtime",
+            "type_id": 232,
+            "bits_offset": 10688
+          },
+          {
+            "name": "prev_cputime",
+            "type_id": 377,
+            "bits_offset": 10752
+          },
+          {
+            "name": "nvcsw",
+            "type_id": 39,
+            "bits_offset": 10944
+          },
+          {
+            "name": "nivcsw",
+            "type_id": 39,
+            "bits_offset": 11008
+          },
+          {
+            "name": "start_time",
+            "type_id": 232,
+            "bits_offset": 11072
+          },
+          {
+            "name": "start_boottime",
+            "type_id": 232,
+            "bits_offset": 11136
+          },
+          {
+            "name": "min_flt",
+            "type_id": 39,
+            "bits_offset": 11200
+          },
+          {
+            "name": "maj_flt",
+            "type_id": 39,
+            "bits_offset": 11264
+          },
+          {
+            "name": "posix_cputimers",
+            "type_id": 381,
+            "bits_offset": 11328
+          },
+          {
+            "name": "ptracer_cred",
+            "type_id": 384,
+            "bits_offset": 11328
+          },
+          {
+            "name": "real_cred",
+            "type_id": 384,
+            "bits_offset": 11392
+          },
+          {
+            "name": "cred",
+            "type_id": 384,
+            "bits_offset": 11456
+          },
+          {
+            "name": "comm",
+            "type_id": 417,
+            "bits_offset": 11520
+          },
+          {
+            "name": "nameidata",
+            "type_id": 418,
+            "bits_offset": 11648
+          },
+          {
+            "name": "fs",
+            "type_id": 419,
+            "bits_offset": 11712
+          },
+          {
+            "name": "files",
+            "type_id": 420,
+            "bits_offset": 11776
+          },
+          {
+            "name": "nsproxy",
+            "type_id": 421,
+            "bits_offset": 11840
+          },
+          {
+            "name": "signal",
+            "type_id": 422,
+            "bits_offset": 11904
+          },
+          {
+            "name": "sighand",
+            "type_id": 423,
+            "bits_offset": 11968
+          },
+          {
+            "name": "blocked",
+            "type_id": 424,
+            "bits_offset": 12032
+          },
+          {
+            "name": "real_blocked",
+            "type_id": 424,
+            "bits_offset": 12096
+          },
+          {
+            "name": "saved_sigmask",
+            "type_id": 424,
+            "bits_offset": 12160
+          },
+          {
+            "name": "pending",
+            "type_id": 428,
+            "bits_offset": 12224
+          },
+          {
+            "name": "sas_ss_sp",
+            "type_id": 39,
+            "bits_offset": 12416
+          },
+          {
+            "name": "sas_ss_size",
+            "type_id": 430,
+            "bits_offset": 12480
+          },
+          {
+            "name": "sas_ss_flags",
+            "type_id": 4,
+            "bits_offset": 12544
+          },
+          {
+            "name": "task_works",
+            "type_id": 252,
+            "bits_offset": 12608
+          },
+          {
+            "name": "seccomp",
+            "type_id": 433,
+            "bits_offset": 12672
+          },
+          {
+            "name": "syscall_dispatch",
+            "type_id": 435,
+            "bits_offset": 12672
+          },
+          {
+            "name": "parent_exec_id",
+            "type_id": 232,
+            "bits_offset": 12928
+          },
+          {
+            "name": "self_exec_id",
+            "type_id": 232,
+            "bits_offset": 12992
+          },
+          {
+            "name": "alloc_lock",
+            "type_id": 207,
+            "bits_offset": 13056
+          },
+          {
+            "name": "pi_lock",
+            "type_id": 379,
+            "bits_offset": 13088
+          },
+          {
+            "name": "wake_q",
+            "type_id": 439,
+            "bits_offset": 13120
+          },
+          {
+            "name": "pi_waiters",
+            "type_id": 442,
+            "bits_offset": 13184
+          },
+          {
+            "name": "pi_top_task",
+            "type_id": 269,
+            "bits_offset": 13312
+          },
+          {
+            "name": "pi_blocked_on",
+            "type_id": 446,
+            "bits_offset": 13376
+          },
+          {
+            "name": "blocked_on",
+            "type_id": 447,
+            "bits_offset": 13440
+          },
+          {
+            "name": "blocked_lock",
+            "type_id": 379,
+            "bits_offset": 13504
+          },
+          {
+            "name": "journal_info",
+            "type_id": 276,
+            "bits_offset": 13568
+          },
+          {
+            "name": "bio_list",
+            "type_id": 448,
+            "bits_offset": 13632
+          },
+          {
+            "name": "plug",
+            "type_id": 449,
+            "bits_offset": 13696
+          },
+          {
+            "name": "reclaim_state",
+            "type_id": 450,
+            "bits_offset": 13760
+          },
+          {
+            "name": "io_context",
+            "type_id": 451,
+            "bits_offset": 13824
+          },
+          {
+            "name": "ptrace_message",
+            "type_id": 39,
+            "bits_offset": 13888
+          },
+          {
+            "name": "last_siginfo",
+            "type_id": 452,
+            "bits_offset": 13952
+          },
+          {
+            "name": "ioac",
+            "type_id": 454,
+            "bits_offset": 14016
+          },
+          {
+            "name": "robust_list",
+            "type_id": 456,
+            "bits_offset": 14016
+          },
+          {
+            "name": "pi_state_list",
+            "type_id": 247,
+            "bits_offset": 14080
+          },
+          {
+            "name": "pi_state_cache",
+            "type_id": 457,
+            "bits_offset": 14208
+          },
+          {
+            "name": "futex_exit_mutex",
+            "type_id": 458,
+            "bits_offset": 14272
+          },
+          {
+            "name": "futex_state",
+            "type_id": 4,
+            "bits_offset": 14464
+          },
+          {
+            "name": "perf_recursion",
+            "type_id": 463,
+            "bits_offset": 14496
+          },
+          {
+            "name": "perf_event_ctxp",
+            "type_id": 464,
+            "bits_offset": 14528
+          },
+          {
+            "name": "perf_event_mutex",
+            "type_id": 458,
+            "bits_offset": 14592
+          },
+          {
+            "name": "perf_event_list",
+            "type_id": 247,
+            "bits_offset": 14784
+          },
+          {
+            "name": "perf_ctx_data",
+            "type_id": 465,
+            "bits_offset": 14912
+          },
+          {
+            "name": "rseq",
+            "type_id": 466,
+            "bits_offset": 14976
+          },
+          {
+            "name": "mm_cid",
+            "type_id": 468,
+            "bits_offset": 14976
+          },
+          {
+            "name": "tlb_ubc",
+            "type_id": 470,
+            "bits_offset": 14976
+          },
+          {
+            "name": "splice_pipe",
+            "type_id": 474,
+            "bits_offset": 15168
+          },
+          {
+            "name": "task_frag",
+            "type_id": 475,
+            "bits_offset": 15232
+          },
+          {
+            "name": "nr_dirtied",
+            "type_id": 69,
+            "bits_offset": 15360
+          },
+          {
+            "name": "nr_dirtied_pause",
+            "type_id": 69,
+            "bits_offset": 15392
+          },
+          {
+            "name": "dirty_paused_when",
+            "type_id": 39,
+            "bits_offset": 15424
+          },
+          {
+            "name": "timer_slack_ns",
+            "type_id": 232,
+            "bits_offset": 15488
+          },
+          {
+            "name": "default_timer_slack_ns",
+            "type_id": 232,
+            "bits_offset": 15552
+          },
+          {
+            "name": "trace_recursion",
+            "type_id": 39,
+            "bits_offset": 15616
+          },
+          {
+            "name": "kmap_ctrl",
+            "type_id": 478,
+            "bits_offset": 15680
+          },
+          {
+            "name": "rcu",
+            "type_id": 250,
+            "bits_offset": 15680
+          },
+          {
+            "name": "rcu_users",
+            "type_id": 199,
+            "bits_offset": 15808
+          },
+          {
+            "name": "pagefault_disabled",
+            "type_id": 69,
+            "bits_offset": 15840
+          },
+          {
+            "name": "oom_reaper_list",
+            "type_id": 269,
+            "bits_offset": 15872
+          },
+          {
+            "name": "oom_reaper_timer",
+            "type_id": 480,
+            "bits_offset": 15936
+          },
+          {
+            "name": "stack_refcount",
+            "type_id": 199,
+            "bits_offset": 16256
+          },
+          {
+            "name": "bpf_storage",
+            "type_id": 485,
+            "bits_offset": 16320
+          },
+          {
+            "name": "bpf_ctx",
+            "type_id": 486,
+            "bits_offset": 16384
+          },
+          {
+            "name": "bpf_net_context",
+            "type_id": 487,
+            "bits_offset": 16448
+          },
+          {
+            "name": "kretprobe_instances",
+            "type_id": 488,
+            "bits_offset": 16512
+          },
+          {
+            "name": "rethooks",
+            "type_id": 488,
+            "bits_offset": 16576
+          },
+          {
+            "name": "l1d_flush_kill",
+            "type_id": 250,
+            "bits_offset": 16640
+          },
+          {
+            "name": "unwind_info",
+            "type_id": 490,
+            "bits_offset": 16768
+          },
+          {
+            "name": "thread",
+            "type_id": 497,
+            "bits_offset": 17088
+          },
+          {
+            "name": "ebpfos_syscalls",
+            "type_id": 618,
+            "bits_offset": 18304
+          },
+          {
+            "name": "ebpfos_task_rule",
+            "type_id": 624,
+            "bits_offset": 18368
+          },
+          {
+            "name": "ebpfos_task_rule_pending",
+            "type_id": 267,
+            "bits_offset": 18432
+          }
+        ]
+      },
+      {
+        "id": 422,
+        "kind": "PTR",
+        "name": "(anon)",
+        "type_id": 763
+      },
+      {
+        "id": 763,
+        "kind": "FWD",
+        "name": "signal_struct",
+        "fwd_kind": "struct"
+      }
+    ]
+  },
+  {
+    "label": "do_kmem_cache_create_object",
+    "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ebefca49e4c69df24ba9307bfe0806230301d5c6/package/object-2.o",
+    "types": [
+      {
+        "id": 2,
+        "kind": "STRUCT",
+        "name": "kmem_cache",
+        "size": 192,
+        "vlen": 20,
+        "members": [
+          {
+            "name": "cpu_sheaves",
+            "type_id": 4,
+            "bits_offset": 0
+          },
+          {
+            "name": "flags",
+            "type_id": 5,
+            "bits_offset": 64
+          },
+          {
+            "name": "min_partial",
+            "type_id": 7,
+            "bits_offset": 128
+          },
+          {
+            "name": "size",
+            "type_id": 6,
+            "bits_offset": 192
+          },
+          {
+            "name": "object_size",
+            "type_id": 6,
+            "bits_offset": 224
+          },
+          {
+            "name": "reciprocal_size",
+            "type_id": 8,
+            "bits_offset": 256
+          },
+          {
+            "name": "offset",
+            "type_id": 6,
+            "bits_offset": 320
+          },
+          {
+            "name": "sheaf_capacity",
+            "type_id": 6,
+            "bits_offset": 352
+          },
+          {
+            "name": "oo",
+            "type_id": 15,
+            "bits_offset": 384
+          },
+          {
+            "name": "min",
+            "type_id": 15,
+            "bits_offset": 416
+          },
+          {
+            "name": "allocflags",
+            "type_id": 17,
+            "bits_offset": 448
+          },
+          {
+            "name": "refcount",
+            "type_id": 18,
+            "bits_offset": 480
+          },
+          {
+            "name": "ctor",
+            "type_id": 19,
+            "bits_offset": 512
+          },
+          {
+            "name": "inuse",
+            "type_id": 6,
+            "bits_offset": 576
+          },
+          {
+            "name": "align",
+            "type_id": 6,
+            "bits_offset": 608
+          },
+          {
+            "name": "red_left_pad",
+            "type_id": 6,
+            "bits_offset": 640
+          },
+          {
+            "name": "name",
+            "type_id": 22,
+            "bits_offset": 704
+          },
+          {
+            "name": "list",
+            "type_id": 25,
+            "bits_offset": 768
+          },
+          {
+            "name": "kobj",
+            "type_id": 28,
+            "bits_offset": 896
+          },
+          {
+            "name": "per_node",
+            "type_id": 49,
+            "bits_offset": 1408
+          }
+        ]
+      },
+      {
+        "id": 49,
+        "kind": "ARRAY",
+        "name": "(anon)",
+        "type_id": 45,
+        "index_type_id": 50,
+        "nr_elems": 1
+      },
+      {
+        "id": 45,
+        "kind": "STRUCT",
+        "name": "kmem_cache_per_node_ptrs",
+        "size": 16,
+        "vlen": 2,
+        "members": [
+          {
+            "name": "barn",
+            "type_id": 47,
+            "bits_offset": 0
+          },
+          {
+            "name": "node",
+            "type_id": 48,
+            "bits_offset": 64
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "native",
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "types": [
+      {
+        "id": 105662,
+        "kind": "STRUCT",
+        "name": "task_struct",
+        "size": 2560,
+        "vlen": 187,
+        "members": [
+          {
+            "name": "thread_info",
+            "type_id": 106341,
+            "bits_offset": 0
+          },
+          {
+            "name": "__state",
+            "type_id": 110862,
+            "bits_offset": 192
+          },
+          {
+            "name": "saved_state",
+            "type_id": 110862,
+            "bits_offset": 224
+          },
+          {
+            "name": "stack",
+            "type_id": 6,
+            "bits_offset": 256
+          },
+          {
+            "name": "usage",
+            "type_id": 100017,
+            "bits_offset": 320
+          },
+          {
+            "name": "flags",
+            "type_id": 110862,
+            "bits_offset": 352
+          },
+          {
+            "name": "ptrace",
+            "type_id": 110862,
+            "bits_offset": 384
+          },
+          {
+            "name": "on_cpu",
+            "type_id": 87244,
+            "bits_offset": 416
+          },
+          {
+            "name": "wake_entry",
+            "type_id": 51921,
+            "bits_offset": 448
+          },
+          {
+            "name": "wakee_flips",
+            "type_id": 110862,
+            "bits_offset": 576
+          },
+          {
+            "name": "wakee_flip_decay_ts",
+            "type_id": 110863,
+            "bits_offset": 640
+          },
+          {
+            "name": "last_wakee",
+            "type_id": 264,
+            "bits_offset": 704
+          },
+          {
+            "name": "recent_used_cpu",
+            "type_id": 87244,
+            "bits_offset": 768
+          },
+          {
+            "name": "wake_cpu",
+            "type_id": 87244,
+            "bits_offset": 800
+          },
+          {
+            "name": "on_rq",
+            "type_id": 87244,
+            "bits_offset": 832
+          },
+          {
+            "name": "prio",
+            "type_id": 87244,
+            "bits_offset": 864
+          },
+          {
+            "name": "static_prio",
+            "type_id": 87244,
+            "bits_offset": 896
+          },
+          {
+            "name": "normal_prio",
+            "type_id": 87244,
+            "bits_offset": 928
+          },
+          {
+            "name": "rt_priority",
+            "type_id": 110862,
+            "bits_offset": 960
+          },
+          {
+            "name": "se",
+            "type_id": 101838,
+            "bits_offset": 1024
+          },
+          {
+            "name": "rt",
+            "type_id": 101869,
+            "bits_offset": 3072
+          },
+          {
+            "name": "dl",
+            "type_id": 101821,
+            "bits_offset": 3456
+          },
+          {
+            "name": "dl_server",
+            "type_id": 281,
+            "bits_offset": 5632
+          },
+          {
+            "name": "sched_class",
+            "type_id": 283,
+            "bits_offset": 5696
+          },
+          {
+            "name": "stats",
+            "type_id": 101889,
+            "bits_offset": 6144
+          },
+          {
+            "name": "policy",
+            "type_id": 110862,
+            "bits_offset": 6144
+          },
+          {
+            "name": "max_allowed_capacity",
+            "type_id": 110863,
+            "bits_offset": 6208
+          },
+          {
+            "name": "nr_cpus_allowed",
+            "type_id": 87244,
+            "bits_offset": 6272
+          },
+          {
+            "name": "cpus_ptr",
+            "type_id": 285,
+            "bits_offset": 6336
+          },
+          {
+            "name": "user_cpus_ptr",
+            "type_id": 288,
+            "bits_offset": 6400
+          },
+          {
+            "name": "cpus_mask",
+            "type_id": 77501,
+            "bits_offset": 6464
+          },
+          {
+            "name": "migration_pending",
+            "type_id": 6,
+            "bits_offset": 6528
+          },
+          {
+            "name": "migration_disabled",
+            "type_id": 110865,
+            "bits_offset": 6592
+          },
+          {
+            "name": "migration_flags",
+            "type_id": 110865,
+            "bits_offset": 6608
+          },
+          {
+            "name": "rcu_tasks_nvcsw",
+            "type_id": 110863,
+            "bits_offset": 6656
+          },
+          {
+            "name": "rcu_tasks_holdout",
+            "type_id": 110267,
+            "bits_offset": 6720
+          },
+          {
+            "name": "rcu_tasks_idx",
+            "type_id": 110267,
+            "bits_offset": 6728
+          },
+          {
+            "name": "rcu_tasks_idle_cpu",
+            "type_id": 87244,
+            "bits_offset": 6752
+          },
+          {
+            "name": "rcu_tasks_holdout_list",
+            "type_id": 89776,
+            "bits_offset": 6784
+          },
+          {
+            "name": "rcu_tasks_exit_cpu",
+            "type_id": 87244,
+            "bits_offset": 6912
+          },
+          {
+            "name": "rcu_tasks_exit_list",
+            "type_id": 89776,
+            "bits_offset": 6976
+          },
+          {
+            "name": "trc_reader_nesting",
+            "type_id": 87244,
+            "bits_offset": 7104
+          },
+          {
+            "name": "trc_reader_scp",
+            "type_id": 289,
+            "bits_offset": 7168
+          },
+          {
+            "name": "sched_info",
+            "type_id": 101846,
+            "bits_offset": 7232
+          },
+          {
+            "name": "tasks",
+            "type_id": 89776,
+            "bits_offset": 7232
+          },
+          {
+            "name": "pushable_tasks",
+            "type_id": 97147,
+            "bits_offset": 7360
+          },
+          {
+            "name": "pushable_dl_tasks",
+            "type_id": 99379,
+            "bits_offset": 7680
+          },
+          {
+            "name": "mm",
+            "type_id": 252,
+            "bits_offset": 7872
+          },
+          {
+            "name": "active_mm",
+            "type_id": 252,
+            "bits_offset": 7936
+          },
+          {
+            "name": "exit_state",
+            "type_id": 87244,
+            "bits_offset": 8000
+          },
+          {
+            "name": "exit_code",
+            "type_id": 87244,
+            "bits_offset": 8032
+          },
+          {
+            "name": "exit_signal",
+            "type_id": 87244,
+            "bits_offset": 8064
+          },
+          {
+            "name": "pdeath_signal",
+            "type_id": 87244,
+            "bits_offset": 8096
+          },
+          {
+            "name": "jobctl",
+            "type_id": 110863,
+            "bits_offset": 8128
+          },
+          {
+            "name": "personality",
+            "type_id": 110862,
+            "bits_offset": 8192
+          },
+          {
+            "name": "sched_reset_on_fork",
+            "type_id": 110862,
+            "bits_offset": 8224,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_contributes_to_load",
+            "type_id": 110862,
+            "bits_offset": 8225,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_migrated",
+            "type_id": 110862,
+            "bits_offset": 8226,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_task_hot",
+            "type_id": 110862,
+            "bits_offset": 8227,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_remote_wakeup",
+            "type_id": 110862,
+            "bits_offset": 8256,
+            "bitfield_size": 1
+          },
+          {
+            "name": "sched_rt_mutex",
+            "type_id": 110862,
+            "bits_offset": 8257,
+            "bitfield_size": 1
+          },
+          {
+            "name": "user_dumpable",
+            "type_id": 110862,
+            "bits_offset": 8258,
+            "bitfield_size": 1
+          },
+          {
+            "name": "in_execve",
+            "type_id": 110862,
+            "bits_offset": 8259,
+            "bitfield_size": 1
+          },
+          {
+            "name": "in_iowait",
+            "type_id": 110862,
+            "bits_offset": 8260,
+            "bitfield_size": 1
+          },
+          {
+            "name": "restore_sigmask",
+            "type_id": 110862,
+            "bits_offset": 8261,
+            "bitfield_size": 1
+          },
+          {
+            "name": "no_cgroup_migration",
+            "type_id": 110862,
+            "bits_offset": 8262,
+            "bitfield_size": 1
+          },
+          {
+            "name": "frozen",
+            "type_id": 110862,
+            "bits_offset": 8263,
+            "bitfield_size": 1
+          },
+          {
+            "name": "in_eventfd",
+            "type_id": 110862,
+            "bits_offset": 8264,
+            "bitfield_size": 1
+          },
+          {
+            "name": "in_nf_duplicate",
+            "type_id": 110862,
+            "bits_offset": 8265,
+            "bitfield_size": 1
+          },
+          {
+            "name": "atomic_flags",
+            "type_id": 110863,
+            "bits_offset": 8320
+          },
+          {
+            "name": "restart_block",
+            "type_id": 100862,
+            "bits_offset": 8384
+          },
+          {
+            "name": "pid",
+            "type_id": 96864,
+            "bits_offset": 8832
+          },
+          {
+            "name": "tgid",
+            "type_id": 96864,
+            "bits_offset": 8864
+          },
+          {
+            "name": "real_parent",
+            "type_id": 261,
+            "bits_offset": 8896
+          },
+          {
+            "name": "parent",
+            "type_id": 261,
+            "bits_offset": 8960
+          },
+          {
+            "name": "children",
+            "type_id": 89776,
+            "bits_offset": 9024
+          },
+          {
+            "name": "sibling",
+            "type_id": 89776,
+            "bits_offset": 9152
+          },
+          {
+            "name": "group_leader",
+            "type_id": 264,
+            "bits_offset": 9280
+          },
+          {
+            "name": "ptraced",
+            "type_id": 89776,
+            "bits_offset": 9344
+          },
+          {
+            "name": "ptrace_entry",
+            "type_id": 89776,
+            "bits_offset": 9472
+          },
+          {
+            "name": "thread_pid",
+            "type_id": 302,
+            "bits_offset": 9600
+          },
+          {
+            "name": "pid_links",
+            "type_id": 946,
+            "bits_offset": 9664
+          },
+          {
+            "name": "thread_node",
+            "type_id": 89776,
+            "bits_offset": 10176
+          },
+          {
+            "name": "vfork_done",
+            "type_id": 323,
+            "bits_offset": 10304
+          },
+          {
+            "name": "set_child_tid",
+            "type_id": 947,
+            "bits_offset": 10368
+          },
+          {
+            "name": "clear_child_tid",
+            "type_id": 947,
+            "bits_offset": 10432
+          },
+          {
+            "name": "worker_private",
+            "type_id": 6,
+            "bits_offset": 10496
+          },
+          {
+            "name": "utime",
+            "type_id": 110264,
+            "bits_offset": 10560
+          },
+          {
+            "name": "stime",
+            "type_id": 110264,
+            "bits_offset": 10624
+          },
+          {
+            "name": "gtime",
+            "type_id": 110264,
+            "bits_offset": 10688
+          },
+          {
+            "name": "prev_cputime",
+            "type_id": 97623,
+            "bits_offset": 10752
+          },
+          {
+            "name": "nvcsw",
+            "type_id": 110863,
+            "bits_offset": 10944
+          },
+          {
+            "name": "nivcsw",
+            "type_id": 110863,
+            "bits_offset": 11008
+          },
+          {
+            "name": "start_time",
+            "type_id": 110264,
+            "bits_offset": 11072
+          },
+          {
+            "name": "start_boottime",
+            "type_id": 110264,
+            "bits_offset": 11136
+          },
+          {
+            "name": "min_flt",
+            "type_id": 110863,
+            "bits_offset": 11200
+          },
+          {
+            "name": "maj_flt",
+            "type_id": 110863,
+            "bits_offset": 11264
+          },
+          {
+            "name": "posix_cputimers",
+            "type_id": 97452,
+            "bits_offset": 11328
+          },
+          {
+            "name": "posix_cputimers_work",
+            "type_id": 97455,
+            "bits_offset": 11968
+          },
+          {
+            "name": "ptracer_cred",
+            "type_id": 949,
+            "bits_offset": 12352
+          },
+          {
+            "name": "real_cred",
+            "type_id": 949,
+            "bits_offset": 12416
+          },
+          {
+            "name": "cred",
+            "type_id": 949,
+            "bits_offset": 12480
+          },
+          {
+            "name": "comm",
+            "type_id": 588,
+            "bits_offset": 12544
+          },
+          {
+            "name": "nameidata",
+            "type_id": 950,
+            "bits_offset": 12672
+          },
+          {
+            "name": "sysvsem",
+            "type_id": 105512,
+            "bits_offset": 12736
+          },
+          {
+            "name": "sysvshm",
+            "type_id": 105513,
+            "bits_offset": 12800
+          },
+          {
+            "name": "fs",
+            "type_id": 933,
+            "bits_offset": 12928
+          },
+          {
+            "name": "files",
+            "type_id": 952,
+            "bits_offset": 12992
+          },
+          {
+            "name": "nsproxy",
+            "type_id": 355,
+            "bits_offset": 13056
+          },
+          {
+            "name": "signal",
+            "type_id": 953,
+            "bits_offset": 13120
+          },
+          {
+            "name": "sighand",
+            "type_id": 962,
+            "bits_offset": 13184
+          },
+          {
+            "name": "blocked",
+            "type_id": 103743,
+            "bits_offset": 13248
+          },
+          {
+            "name": "real_blocked",
+            "type_id": 103743,
+            "bits_offset": 13312
+          },
+          {
+            "name": "saved_sigmask",
+            "type_id": 103743,
+            "bits_offset": 13376
+          },
+          {
+            "name": "pending",
+            "type_id": 103738,
+            "bits_offset": 13440
+          },
+          {
+            "name": "sas_ss_sp",
+            "type_id": 110863,
+            "bits_offset": 13632
+          },
+          {
+            "name": "sas_ss_size",
+            "type_id": 103856,
+            "bits_offset": 13696
+          },
+          {
+            "name": "sas_ss_flags",
+            "type_id": 110862,
+            "bits_offset": 13760
+          },
+          {
+            "name": "task_works",
+            "type_id": 234,
+            "bits_offset": 13824
+          },
+          {
+            "name": "audit_context",
+            "type_id": 968,
+            "bits_offset": 13888
+          },
+          {
+            "name": "loginuid",
+            "type_id": 89520,
+            "bits_offset": 13952
+          },
+          {
+            "name": "sessionid",
+            "type_id": 110862,
+            "bits_offset": 13984
+          },
+          {
+            "name": "seccomp",
+            "type_id": 101959,
+            "bits_offset": 14016
+          },
+          {
+            "name": "syscall_dispatch",
+            "type_id": 105277,
+            "bits_offset": 14144
+          },
+          {
+            "name": "parent_exec_id",
+            "type_id": 110264,
+            "bits_offset": 14400
+          },
+          {
+            "name": "self_exec_id",
+            "type_id": 110264,
+            "bits_offset": 14464
+          },
+          {
+            "name": "alloc_lock",
+            "type_id": 104696,
+            "bits_offset": 14528
+          },
+          {
+            "name": "pi_lock",
+            "type_id": 99329,
+            "bits_offset": 14560
+          },
+          {
+            "name": "wake_q",
+            "type_id": 112275,
+            "bits_offset": 14592
+          },
+          {
+            "name": "pi_waiters",
+            "type_id": 99387,
+            "bits_offset": 14656
+          },
+          {
+            "name": "pi_top_task",
+            "type_id": 264,
+            "bits_offset": 14784
+          },
+          {
+            "name": "pi_blocked_on",
+            "type_id": 971,
+            "bits_offset": 14848
+          },
+          {
+            "name": "blocked_on",
+            "type_id": 972,
+            "bits_offset": 14912
+          },
+          {
+            "name": "blocked_lock",
+            "type_id": 99329,
+            "bits_offset": 14976
+          },
+          {
+            "name": "journal_info",
+            "type_id": 6,
+            "bits_offset": 15040
+          },
+          {
+            "name": "bio_list",
+            "type_id": 973,
+            "bits_offset": 15104
+          },
+          {
+            "name": "plug",
+            "type_id": 1189,
+            "bits_offset": 15168
+          },
+          {
+            "name": "reclaim_state",
+            "type_id": 1190,
+            "bits_offset": 15232
+          },
+          {
+            "name": "io_context",
+            "type_id": 1191,
+            "bits_offset": 15296
+          },
+          {
+            "name": "ptrace_message",
+            "type_id": 110863,
+            "bits_offset": 15360
+          },
+          {
+            "name": "last_siginfo",
+            "type_id": 1192,
+            "bits_offset": 15424
+          },
+          {
+            "name": "ioac",
+            "type_id": 105628,
+            "bits_offset": 15488
+          },
+          {
+            "name": "cgroups",
+            "type_id": 1207,
+            "bits_offset": 15488
+          },
+          {
+            "name": "cg_list",
+            "type_id": 89776,
+            "bits_offset": 15552
+          },
+          {
+            "name": "robust_list",
+            "type_id": 1208,
+            "bits_offset": 15680
+          },
+          {
+            "name": "pi_state_list",
+            "type_id": 89776,
+            "bits_offset": 15744
+          },
+          {
+            "name": "pi_state_cache",
+            "type_id": 1209,
+            "bits_offset": 15872
+          },
+          {
+            "name": "futex_exit_mutex",
+            "type_id": 91664,
+            "bits_offset": 15936
+          },
+          {
+            "name": "futex_state",
+            "type_id": 110862,
+            "bits_offset": 16128
+          },
+          {
+            "name": "perf_recursion",
+            "type_id": 1210,
+            "bits_offset": 16160
+          },
+          {
+            "name": "perf_event_ctxp",
+            "type_id": 1211,
+            "bits_offset": 16192
+          },
+          {
+            "name": "perf_event_mutex",
+            "type_id": 91664,
+            "bits_offset": 16256
+          },
+          {
+            "name": "perf_event_list",
+            "type_id": 89776,
+            "bits_offset": 16448
+          },
+          {
+            "name": "perf_ctx_data",
+            "type_id": 1213,
+            "bits_offset": 16576
+          },
+          {
+            "name": "rseq",
+            "type_id": 101180,
+            "bits_offset": 16640
+          },
+          {
+            "name": "mm_cid",
+            "type_id": 101855,
+            "bits_offset": 16640
+          },
+          {
+            "name": "tlb_ubc",
+            "type_id": 106593,
+            "bits_offset": 16640
+          },
+          {
+            "name": "splice_pipe",
+            "type_id": 1214,
+            "bits_offset": 16832
+          },
+          {
+            "name": "task_frag",
+            "type_id": 93913,
+            "bits_offset": 16896
+          },
+          {
+            "name": "nr_dirtied",
+            "type_id": 87244,
+            "bits_offset": 17024
+          },
+          {
+            "name": "nr_dirtied_pause",
+            "type_id": 87244,
+            "bits_offset": 17056
+          },
+          {
+            "name": "dirty_paused_when",
+            "type_id": 110863,
+            "bits_offset": 17088
+          },
+          {
+            "name": "timer_slack_ns",
+            "type_id": 110264,
+            "bits_offset": 17152
+          },
+          {
+            "name": "default_timer_slack_ns",
+            "type_id": 110264,
+            "bits_offset": 17216
+          },
+          {
+            "name": "trace_recursion",
+            "type_id": 110863,
+            "bits_offset": 17280
+          },
+          {
+            "name": "memcg_nr_pages_over_high",
+            "type_id": 110862,
+            "bits_offset": 17344
+          },
+          {
+            "name": "active_memcg",
+            "type_id": 797,
+            "bits_offset": 17408
+          },
+          {
+            "name": "objcg",
+            "type_id": 795,
+            "bits_offset": 17472
+          },
+          {
+            "name": "kmap_ctrl",
+            "type_id": 89115,
+            "bits_offset": 17536
+          },
+          {
+            "name": "rcu",
+            "type_id": 75709,
+            "bits_offset": 17536
+          },
+          {
+            "name": "rcu_users",
+            "type_id": 100017,
+            "bits_offset": 17664
+          },
+          {
+            "name": "pagefault_disabled",
+            "type_id": 87244,
+            "bits_offset": 17696
+          },
+          {
+            "name": "oom_reaper_list",
+            "type_id": 264,
+            "bits_offset": 17728
+          },
+          {
+            "name": "oom_reaper_timer",
+            "type_id": 106496,
+            "bits_offset": 17792
+          },
+          {
+            "name": "stack_refcount",
+            "type_id": 100017,
+            "bits_offset": 18112
+          },
+          {
+            "name": "security",
+            "type_id": 6,
+            "bits_offset": 18176
+          },
+          {
+            "name": "bpf_storage",
+            "type_id": 668,
+            "bits_offset": 18240
+          },
+          {
+            "name": "bpf_ctx",
+            "type_id": 1215,
+            "bits_offset": 18304
+          },
+          {
+            "name": "bpf_net_context",
+            "type_id": 1216,
+            "bits_offset": 18368
+          },
+          {
+            "name": "kretprobe_instances",
+            "type_id": 89812,
+            "bits_offset": 18432
+          },
+          {
+            "name": "rethooks",
+            "type_id": 89812,
+            "bits_offset": 18496
+          },
+          {
+            "name": "l1d_flush_kill",
+            "type_id": 75709,
+            "bits_offset": 18560
+          },
+          {
+            "name": "unwind_info",
+            "type_id": 110916,
+            "bits_offset": 18688
+          },
+          {
+            "name": "thread",
+            "type_id": 106347,
+            "bits_offset": 19008
+          },
+          {
+            "name": "ebpfos_syscalls",
+            "type_id": 1338,
+            "bits_offset": 20224
+          },
+          {
+            "name": "ebpfos_task_rule",
+            "type_id": 1344,
+            "bits_offset": 20288
+          },
+          {
+            "name": "ebpfos_task_rule_pending",
+            "type_id": 64061,
+            "bits_offset": 20352
+          }
+        ]
+      },
+      {
+        "id": 103725,
+        "kind": "STRUCT",
+        "name": "signal_struct",
+        "size": 1008,
+        "vlen": 65,
+        "members": [
+          {
+            "name": "sigcnt",
+            "type_id": 100017,
+            "bits_offset": 0
+          },
+          {
+            "name": "live",
+            "type_id": 62922,
+            "bits_offset": 32
+          },
+          {
+            "name": "nr_threads",
+            "type_id": 87244,
+            "bits_offset": 64
+          },
+          {
+            "name": "quick_threads",
+            "type_id": 87244,
+            "bits_offset": 96
+          },
+          {
+            "name": "thread_head",
+            "type_id": 89776,
+            "bits_offset": 128
+          },
+          {
+            "name": "wait_chldexit",
+            "type_id": 112259,
+            "bits_offset": 256
+          },
+          {
+            "name": "curr_target",
+            "type_id": 264,
+            "bits_offset": 448
+          },
+          {
+            "name": "shared_pending",
+            "type_id": 103738,
+            "bits_offset": 512
+          },
+          {
+            "name": "multiprocess",
+            "type_id": 85931,
+            "bits_offset": 704
+          },
+          {
+            "name": "group_exit_code",
+            "type_id": 87244,
+            "bits_offset": 768
+          },
+          {
+            "name": "notify_count",
+            "type_id": 87244,
+            "bits_offset": 800
+          },
+          {
+            "name": "group_exec_task",
+            "type_id": 264,
+            "bits_offset": 832
+          },
+          {
+            "name": "group_stop_count",
+            "type_id": 87244,
+            "bits_offset": 896
+          },
+          {
+            "name": "flags",
+            "type_id": 110862,
+            "bits_offset": 928
+          },
+          {
+            "name": "core_state",
+            "type_id": 955,
+            "bits_offset": 960
+          },
+          {
+            "name": "is_child_subreaper",
+            "type_id": 110862,
+            "bits_offset": 1024,
+            "bitfield_size": 1
+          },
+          {
+            "name": "has_child_subreaper",
+            "type_id": 110862,
+            "bits_offset": 1025,
+            "bitfield_size": 1
+          },
+          {
+            "name": "autoreap",
+            "type_id": 110862,
+            "bits_offset": 1026,
+            "bitfield_size": 1
+          },
+          {
+            "name": "timer_create_restore_ids",
+            "type_id": 110862,
+            "bits_offset": 1027,
+            "bitfield_size": 1
+          },
+          {
+            "name": "next_posix_timer_id",
+            "type_id": 62922,
+            "bits_offset": 1056
+          },
+          {
+            "name": "posix_timers",
+            "type_id": 85931,
+            "bits_offset": 1088
+          },
+          {
+            "name": "ignored_posix_timers",
+            "type_id": 85931,
+            "bits_offset": 1152
+          },
+          {
+            "name": "real_timer",
+            "type_id": 86027,
+            "bits_offset": 1216
+          },
+          {
+            "name": "it_real_incr",
+            "type_id": 89514,
+            "bits_offset": 1856
+          },
+          {
+            "name": "it",
+            "type_id": 957,
+            "bits_offset": 1920
+          },
+          {
+            "name": "cputimer",
+            "type_id": 106339,
+            "bits_offset": 2176
+          },
+          {
+            "name": "posix_cputimers",
+            "type_id": 97452,
+            "bits_offset": 2368
+          },
+          {
+            "name": "pids",
+            "type_id": 958,
+            "bits_offset": 3008
+          },
+          {
+            "name": "tty_old_pgrp",
+            "type_id": 302,
+            "bits_offset": 3264
+          },
+          {
+            "name": "leader",
+            "type_id": 87244,
+            "bits_offset": 3328
+          },
+          {
+            "name": "tty",
+            "type_id": 959,
+            "bits_offset": 3392
+          },
+          {
+            "name": "stats_lock",
+            "type_id": 102938,
+            "bits_offset": 3456
+          },
+          {
+            "name": "utime",
+            "type_id": 110264,
+            "bits_offset": 3520
+          },
+          {
+            "name": "stime",
+            "type_id": 110264,
+            "bits_offset": 3584
+          },
+          {
+            "name": "cutime",
+            "type_id": 110264,
+            "bits_offset": 3648
+          },
+          {
+            "name": "cstime",
+            "type_id": 110264,
+            "bits_offset": 3712
+          },
+          {
+            "name": "gtime",
+            "type_id": 110264,
+            "bits_offset": 3776
+          },
+          {
+            "name": "cgtime",
+            "type_id": 110264,
+            "bits_offset": 3840
+          },
+          {
+            "name": "prev_cputime",
+            "type_id": 97623,
+            "bits_offset": 3904
+          },
+          {
+            "name": "nvcsw",
+            "type_id": 110863,
+            "bits_offset": 4096
+          },
+          {
+            "name": "nivcsw",
+            "type_id": 110863,
+            "bits_offset": 4160
+          },
+          {
+            "name": "cnvcsw",
+            "type_id": 110863,
+            "bits_offset": 4224
+          },
+          {
+            "name": "cnivcsw",
+            "type_id": 110863,
+            "bits_offset": 4288
+          },
+          {
+            "name": "min_flt",
+            "type_id": 110863,
+            "bits_offset": 4352
+          },
+          {
+            "name": "maj_flt",
+            "type_id": 110863,
+            "bits_offset": 4416
+          },
+          {
+            "name": "cmin_flt",
+            "type_id": 110863,
+            "bits_offset": 4480
+          },
+          {
+            "name": "cmaj_flt",
+            "type_id": 110863,
+            "bits_offset": 4544
+          },
+          {
+            "name": "inblock",
+            "type_id": 110863,
+            "bits_offset": 4608
+          },
+          {
+            "name": "oublock",
+            "type_id": 110863,
+            "bits_offset": 4672
+          },
+          {
+            "name": "cinblock",
+            "type_id": 110863,
+            "bits_offset": 4736
+          },
+          {
+            "name": "coublock",
+            "type_id": 110863,
+            "bits_offset": 4800
+          },
+          {
+            "name": "maxrss",
+            "type_id": 110863,
+            "bits_offset": 4864
+          },
+          {
+            "name": "cmaxrss",
+            "type_id": 110863,
+            "bits_offset": 4928
+          },
+          {
+            "name": "ioac",
+            "type_id": 105628,
+            "bits_offset": 4992
+          },
+          {
+            "name": "sum_sched_runtime",
+            "type_id": 110864,
+            "bits_offset": 4992
+          },
+          {
+            "name": "rlim",
+            "type_id": 960,
+            "bits_offset": 5056
+          },
+          {
+            "name": "audit_tty",
+            "type_id": 110862,
+            "bits_offset": 7104
+          },
+          {
+            "name": "tty_audit_buf",
+            "type_id": 961,
+            "bits_offset": 7168
+          },
+          {
+            "name": "cgroup_threadgroup_rwsem",
+            "type_id": 101604,
+            "bits_offset": 7232
+          },
+          {
+            "name": "oom_flag_origin",
+            "type_id": 64061,
+            "bits_offset": 7488
+          },
+          {
+            "name": "oom_score_adj",
+            "type_id": 103590,
+            "bits_offset": 7504
+          },
+          {
+            "name": "oom_score_adj_min",
+            "type_id": 103590,
+            "bits_offset": 7520
+          },
+          {
+            "name": "oom_mm",
+            "type_id": 252,
+            "bits_offset": 7552
+          },
+          {
+            "name": "cred_guard_mutex",
+            "type_id": 91664,
+            "bits_offset": 7616
+          },
+          {
+            "name": "exec_update_lock",
+            "type_id": 101604,
+            "bits_offset": 7808
+          }
+        ]
+      },
+      {
+        "id": 89118,
+        "kind": "STRUCT",
+        "name": "kmem_cache",
+        "size": 200,
+        "vlen": 22,
+        "members": [
+          {
+            "name": "cpu_sheaves",
+            "type_id": 8206,
+            "bits_offset": 0
+          },
+          {
+            "name": "flags",
+            "type_id": 104187,
+            "bits_offset": 64
+          },
+          {
+            "name": "min_partial",
+            "type_id": 110863,
+            "bits_offset": 128
+          },
+          {
+            "name": "size",
+            "type_id": 110862,
+            "bits_offset": 192
+          },
+          {
+            "name": "object_size",
+            "type_id": 110862,
+            "bits_offset": 224
+          },
+          {
+            "name": "reciprocal_size",
+            "type_id": 99954,
+            "bits_offset": 256
+          },
+          {
+            "name": "offset",
+            "type_id": 110862,
+            "bits_offset": 320
+          },
+          {
+            "name": "sheaf_capacity",
+            "type_id": 110862,
+            "bits_offset": 352
+          },
+          {
+            "name": "oo",
+            "type_id": 89144,
+            "bits_offset": 384
+          },
+          {
+            "name": "min",
+            "type_id": 89144,
+            "bits_offset": 416
+          },
+          {
+            "name": "allocflags",
+            "type_id": 85665,
+            "bits_offset": 448
+          },
+          {
+            "name": "refcount",
+            "type_id": 87244,
+            "bits_offset": 480
+          },
+          {
+            "name": "ctor",
+            "type_id": 272,
+            "bits_offset": 512
+          },
+          {
+            "name": "inuse",
+            "type_id": 110862,
+            "bits_offset": 576
+          },
+          {
+            "name": "align",
+            "type_id": 110862,
+            "bits_offset": 608
+          },
+          {
+            "name": "red_left_pad",
+            "type_id": 110862,
+            "bits_offset": 640
+          },
+          {
+            "name": "name",
+            "type_id": 19,
+            "bits_offset": 704
+          },
+          {
+            "name": "list",
+            "type_id": 89776,
+            "bits_offset": 768
+          },
+          {
+            "name": "kobj",
+            "type_id": 89212,
+            "bits_offset": 896
+          },
+          {
+            "name": "useroffset",
+            "type_id": 110862,
+            "bits_offset": 1408
+          },
+          {
+            "name": "usersize",
+            "type_id": 110862,
+            "bits_offset": 1440
+          },
+          {
+            "name": "per_node",
+            "type_id": 8207,
+            "bits_offset": 1472
+          }
+        ]
+      },
+      {
+        "id": 8207,
+        "kind": "ARRAY",
+        "name": "(anon)",
+        "type_id": 89145,
+        "index_type_id": 87244,
+        "nr_elems": 1
+      },
+      {
+        "id": 89145,
+        "kind": "STRUCT",
+        "name": "kmem_cache_per_node_ptrs",
+        "size": 16,
+        "vlen": 2,
+        "members": [
+          {
+            "name": "barn",
+            "type_id": 8208,
+            "bits_offset": 0
+          },
+          {
+            "name": "node",
+            "type_id": 8209,
+            "bits_offset": 64
+          }
+        ]
+      }
+    ]
+  }
+]

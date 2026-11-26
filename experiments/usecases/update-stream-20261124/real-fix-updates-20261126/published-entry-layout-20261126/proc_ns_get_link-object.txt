@@ -1,0 +1,100 @@
+
+/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/package/object-0.o:	file format elf64-bpf
+
+Disassembly of section component/proc_ns_get_link:
+
+0000000000000000 <proc_ns_get_link>:
+; /ebpfos/source/fs/proc/namespaces.c:42
+       0:	r0 = -0xa
+; /ebpfos/source/fs/proc/namespaces.c:51
+       1:	if r1 == 0x0 goto +0x33 <LBB0_12>
+       2:	r8 = *(u64 *)(r2 - 0x8)
+; /ebpfos/source/fs/proc/internal.h:144
+       3:	r1 = *(u64 *)(r2 - 0x48)
+; /ebpfos/source/fs/proc/internal.h:149
+       4:	w2 = 0x0
+       5:	call -0x1
+		0000000000000028:  R_BPF_64_32	get_pid_task
+       6:	r6 = r0
+       7:	r0 = -0xd
+; /ebpfos/source/fs/proc/namespaces.c:55
+       8:	if r6 == 0x0 goto +0x2c <LBB0_12>
+; /ebpfos/source/fs/proc/namespaces.c:48
+       9:	*(u64 *)(r10 - 0x8) = 0x0
+      10:	*(u64 *)(r10 - 0x10) = 0x0
+; /ebpfos/source/fs/proc/namespaces.c:58
+      11:	r1 = *(u64 *)(r6 + 0x5d0)
+      12:	r1 += 0x2b0
+      13:	call -0x1
+		0000000000000068:  R_BPF_64_32	down_read_killable
+      14:	w7 = w0
+; /ebpfos/source/fs/proc/namespaces.c:59
+      15:	if w7 != 0x0 goto +0x15 <LBB0_7>
+; /ebpfos/source/fs/proc/namespaces.c:63
+      16:	r1 = r6
+      17:	w2 = 0x9
+      18:	call -0x1
+		0000000000000090:  R_BPF_64_32	ptrace_may_access
+      19:	r0 &= 0x1
+      20:	w7 = -0xd
+      21:	w0 &= 0x1
+; /ebpfos/source/fs/proc/namespaces.c:63
+      22:	if w0 == 0x0 goto +0xb <LBB0_6>
+      23:	r1 = r10
+; /ebpfos/source/fs/proc/namespaces.c:66
+      24:	r1 += -0x10
+      25:	r2 = r6
+      26:	r3 = r8
+      27:	call -0x1
+		00000000000000d8:  R_BPF_64_32	ns_get_path
+      28:	w7 = w0
+; /ebpfos/source/fs/proc/namespaces.c:67
+      29:	if w7 != 0x0 goto +0x4 <LBB0_6>
+      30:	r1 = r10
+; /ebpfos/source/fs/proc/namespaces.c:70
+      31:	r1 += -0x10
+      32:	call -0x1
+		0000000000000100:  R_BPF_64_32	nd_jump_link
+      33:	w7 = w0
+
+0000000000000110 <LBB0_6>:
+; /ebpfos/source/fs/proc/namespaces.c:72
+      34:	r1 = *(u64 *)(r6 + 0x5d0)
+      35:	r1 += 0x2b0
+      36:	call -0x1
+		0000000000000120:  R_BPF_64_32	up_read
+
+0000000000000128 <LBB0_7>:
+      37:	w1 = -0x1
+; /ebpfos/source/arch/x86/include/asm/atomic.h:93
+      38:	lock *(u32 *)(r6 + 0x28) += r1
+; /ebpfos/source/include/linux/refcount.h:394
+      39:	if w1 == 0x1 goto +0x6 <LBB0_10>
+; /ebpfos/source/include/linux/refcount.h:399
+      40:	if w1 s> 0x0 goto +0xa <LBB0_11>
+; /ebpfos/source/include/linux/sched/task.h:130
+      41:	r6 += 0x28
+; /ebpfos/source/include/linux/refcount.h:400
+      42:	r1 = r6
+      43:	w2 = 0x3
+      44:	call -0x1
+		0000000000000160:  R_BPF_64_32	refcount_warn_saturate
+      45:	goto +0x5 <LBB0_11>
+
+0000000000000170 <LBB0_10>:
+; /ebpfos/source/include/linux/sched/task.h:159
+      46:	r6 += 0x7a8
+      47:	r1 = r6
+      48:	r2 = 0x0 ll
+		0000000000000180:  R_BPF_64_64	__ebpfos_native_address_5F5F7075745F7461736B5F7374727563745F7263755F6362
+      50:	call -0x1
+		0000000000000190:  R_BPF_64_32	call_rcu
+
+0000000000000198 <LBB0_11>:
+; /ebpfos/source/fs/proc/namespaces.c:75
+      51:	w1 = w7
+      52:	r0 = (s32)r1
+
+00000000000001a8 <LBB0_12>:
+; /ebpfos/source/fs/proc/namespaces.c:76
+      53:	exit

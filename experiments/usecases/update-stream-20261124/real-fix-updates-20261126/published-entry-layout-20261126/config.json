@@ -1,0 +1,36 @@
+{
+  "question": "Which directly declared struct-pointer entry layouts in recorded publications differ from the retained Native image, and do emitted accesses use changed coordinates?",
+  "snapshot": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/progress-20261126T2026/commits.csv",
+  "selection": "completed snapshot rows with publication.json functions[].copies[].load.target_binding.error == 0 and load.publication.published == true",
+  "scope": {
+    "receipt_bearing_versions": 14,
+    "bound_entry_records": 16,
+    "verified_entries": 4,
+    "trusted_entries": 12,
+    "direct_complete_struct_pointer_argument_instances": 18,
+    "instances_with_size_or_top_level_coordinate_difference": 3,
+    "instances_without_observed_coordinate_difference": 15
+  },
+  "method": "Existing tools.aot.elf.btf_dump reads object and Native BTF; compare each direct struct-pointer argument's declared size and ordered top-level member name, bit offset and bitfield size. Object reads run in parallel. llvm-objdump reads the three differing roots and Native bodies. This is retained-data diagnosis, not an added executable checker.",
+  "native": {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "bytes": 153108960,
+    "mtime_ns": 1795211253000000000,
+    "source_git": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  "core_relocation": "All 16 selected objects have BTF.ext core_relo_len == 0. This is an object fact, not a complete resident instruction image.",
+  "premise": "shared_layout; dependency/provider representation for returned objects",
+  "limits": [
+    "Not a complete shared-type, migration, effects, alignment or recursive type closure analysis.",
+    "Scalar, opaque, void, forward-declared and other arguments remain outside this direct complete-struct slice.",
+    "No new guest, execution witness, resident JIT dump or full verifier trace. Ordinary acceptance and publication remain historical receipt facts.",
+    "Equal examined coordinates do not discharge shared_layout; a different type size alone does not prove an executed incorrect field access.",
+    "The release_task fault pair lacks publication.json and remains in its separately retained diagnosis; it is not silently added to this receipt-selected population."
+  ],
+  "actions": {
+    "new_guest": 0,
+    "compilation": 0,
+    "code_or_gate_change": 0,
+    "cohort_1903": "original one five-pair cohort retained unchanged"
+  }
+}
