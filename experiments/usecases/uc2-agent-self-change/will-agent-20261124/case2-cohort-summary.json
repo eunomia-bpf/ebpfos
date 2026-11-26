@@ -1,0 +1,1159 @@
+{
+  "definition": "29 actual timed cohort submissions;includes incomplete,named-defect andrunning;not29 valid completecohorts. Hardware witness/preparation/producer requests excluded. Per-arm load is marker-window maximum,or explicitly partial stream;no contention exclusion.",
+  "build_proposal_records": 35,
+  "service_extension_proposals": 1,
+  "timed_cohort_submissions": 29,
+  "kept_proposals": 0,
+  "first_kept_gain_seconds": null,
+  "not_entered_by_bounded_hardware_witness": 0,
+  "cohorts": [
+    {
+      "job": 1516,
+      "trial": "1795557787618107989",
+      "run": "20261124-will-agent-atime-measure",
+      "queue_state": "Ended",
+      "returned_rows": 2,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        20.0,
+        20.0
+      ],
+      "candidate_hostload": [
+        20.42,
+        20.42
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1516/windows.csv"
+    },
+    {
+      "job": 1527,
+      "trial": "1795561533120813401",
+      "run": "20261124-will-agent-stat-measure-exits",
+      "queue_state": "Ended",
+      "returned_rows": 2,
+      "complete_pairs": 1,
+      "faster_pairs": 0,
+      "median_delta_seconds": 1.1179215410000012,
+      "median_control_of_paired_seconds": 28.537634144,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 28.537634144,
+          "candidate_seconds": 29.655555685,
+          "delta_seconds": 1.1179215410000012
+        }
+      ],
+      "control_hostload": [
+        5.27,
+        5.27
+      ],
+      "candidate_hostload": [
+        10.39,
+        10.39
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1527/windows.csv"
+    },
+    {
+      "job": 1533,
+      "trial": "1795562021083460600",
+      "run": "20261124-will-agent-clockevents-measure-exits",
+      "queue_state": "Ended",
+      "returned_rows": 2,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        23.96,
+        23.96
+      ],
+      "candidate_hostload": [
+        31.03,
+        31.03
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-clockevents-measure-exits",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1533/windows.csv"
+    },
+    {
+      "job": 1578,
+      "trial": "1795565262528161329",
+      "run": "20261124-will-agent-atime-measure-exits",
+      "queue_state": "Ended",
+      "returned_rows": 2,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        28.38,
+        28.38
+      ],
+      "candidate_hostload": [
+        16.49,
+        16.49
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure-exits",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1578/windows.csv"
+    },
+    {
+      "job": 1612,
+      "trial": "1795570127390847362",
+      "run": "20261125-will-agent-atime-complete-comparison",
+      "queue_state": "Ended",
+      "returned_rows": 2,
+      "complete_pairs": 1,
+      "faster_pairs": 0,
+      "median_delta_seconds": 2.975450025999997,
+      "median_control_of_paired_seconds": 30.273491911,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 30.273491911,
+          "candidate_seconds": 33.248941937,
+          "delta_seconds": 2.975450025999997
+        }
+      ],
+      "control_hostload": [
+        7.1,
+        7.1
+      ],
+      "candidate_hostload": [
+        6.65,
+        6.65
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1612/windows.csv"
+    },
+    {
+      "job": 1614,
+      "trial": "1795571274900692929",
+      "run": "20261125-will-agent-atime-five-pairs",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 2,
+      "median_delta_seconds": 0.07493619099999904,
+      "median_control_of_paired_seconds": 32.506996704,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 34.094465998,
+          "candidate_seconds": 31.930423339,
+          "delta_seconds": -2.164042658999996
+        },
+        {
+          "pair": 1,
+          "control_seconds": 32.339534592,
+          "candidate_seconds": 31.917391654,
+          "delta_seconds": -0.42214293800000036
+        },
+        {
+          "pair": 2,
+          "control_seconds": 31.443671283,
+          "candidate_seconds": 32.286288563,
+          "delta_seconds": 0.8426172799999989
+        },
+        {
+          "pair": 3,
+          "control_seconds": 34.329763497,
+          "candidate_seconds": 34.404699688,
+          "delta_seconds": 0.07493619099999904
+        },
+        {
+          "pair": 4,
+          "control_seconds": 32.506996704,
+          "candidate_seconds": 33.564033456,
+          "delta_seconds": 1.0570367519999948
+        }
+      ],
+      "control_hostload": [
+        4.5,
+        5.6
+      ],
+      "candidate_hostload": [
+        4.42,
+        7.57
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1614/windows.csv"
+    },
+    {
+      "job": 1623,
+      "trial": "1795575999273886476",
+      "run": "20261125-will-agent-stat-five-pairs",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 3,
+      "median_delta_seconds": -0.31088133600000134,
+      "median_control_of_paired_seconds": 33.52985201,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 35.791222656,
+          "candidate_seconds": 33.494873346,
+          "delta_seconds": -2.2963493100000036
+        },
+        {
+          "pair": 1,
+          "control_seconds": 35.457275175,
+          "candidate_seconds": 32.010605544,
+          "delta_seconds": -3.446669630999999
+        },
+        {
+          "pair": 2,
+          "control_seconds": 32.159982442,
+          "candidate_seconds": 31.849101106,
+          "delta_seconds": -0.31088133600000134
+        },
+        {
+          "pair": 3,
+          "control_seconds": 31.87362735,
+          "candidate_seconds": 34.491490075,
+          "delta_seconds": 2.617862725000002
+        },
+        {
+          "pair": 4,
+          "control_seconds": 33.52985201,
+          "candidate_seconds": 34.628800425,
+          "delta_seconds": 1.0989484150000024
+        }
+      ],
+      "control_hostload": [
+        3.89,
+        8.41
+      ],
+      "candidate_hostload": [
+        4.95,
+        6.74
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1623/windows.csv"
+    },
+    {
+      "job": 1624,
+      "trial": "1795577239239999159",
+      "run": "20261125-will-agent-stat-confirm-pairs",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 2,
+      "median_delta_seconds": 0.3032924940000008,
+      "median_control_of_paired_seconds": 32.268080636,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 32.268080636,
+          "candidate_seconds": 34.322930471,
+          "delta_seconds": 2.054849834999999
+        },
+        {
+          "pair": 1,
+          "control_seconds": 33.353429994,
+          "candidate_seconds": 31.434906427,
+          "delta_seconds": -1.9185235670000012
+        },
+        {
+          "pair": 2,
+          "control_seconds": 31.669827194,
+          "candidate_seconds": 31.973119688,
+          "delta_seconds": 0.3032924940000008
+        },
+        {
+          "pair": 3,
+          "control_seconds": 30.285615345,
+          "candidate_seconds": 33.247673984,
+          "delta_seconds": 2.962058639000002
+        },
+        {
+          "pair": 4,
+          "control_seconds": 34.240761786,
+          "candidate_seconds": 29.407674836,
+          "delta_seconds": -4.833086949999998
+        }
+      ],
+      "control_hostload": [
+        5.03,
+        7.11
+      ],
+      "candidate_hostload": [
+        4.54,
+        6.52
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1624/windows.csv"
+    },
+    {
+      "job": 1638,
+      "trial": "1795582120902564555",
+      "run": "20261125-will-agent-freetopcs-five",
+      "queue_state": "Ended",
+      "returned_rows": 2,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        9.76,
+        9.76
+      ],
+      "candidate_hostload": [
+        10.25,
+        10.25
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five/windows.csv"
+    },
+    {
+      "job": 1647,
+      "trial": "1795585467181423925",
+      "run": "20261125-will-agent-freetopcs-five-r2",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 2,
+      "median_delta_seconds": 0.46469676499999935,
+      "median_control_of_paired_seconds": 31.728522794,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 46.963113822,
+          "candidate_seconds": 31.996066045,
+          "delta_seconds": -14.967047776999998
+        },
+        {
+          "pair": 1,
+          "control_seconds": 27.127841511,
+          "candidate_seconds": 27.720420777,
+          "delta_seconds": 0.5925792660000013
+        },
+        {
+          "pair": 2,
+          "control_seconds": 30.522933252,
+          "candidate_seconds": 32.053648225,
+          "delta_seconds": 1.530714973000002
+        },
+        {
+          "pair": 3,
+          "control_seconds": 32.418672171,
+          "candidate_seconds": 32.883368936,
+          "delta_seconds": 0.46469676499999935
+        },
+        {
+          "pair": 4,
+          "control_seconds": 31.728522794,
+          "candidate_seconds": 30.706607267,
+          "delta_seconds": -1.0219155270000009
+        }
+      ],
+      "control_hostload": [
+        7.31,
+        16.83
+      ],
+      "candidate_hostload": [
+        8.76,
+        15.35
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/windows.csv"
+    },
+    {
+      "job": 1654,
+      "trial": "1795599978646222575",
+      "run": "20261125-will-w2-lease-five-pairs",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        4.56,
+        11.79
+      ],
+      "candidate_hostload": [
+        5.46,
+        11.44
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-lease-five-pairs",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-lease-five-pairs/windows.csv"
+    },
+    {
+      "job": 1683,
+      "trial": "1795616446560427591",
+      "run": "20261125-will-w2-publish-five",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        5.12,
+        9.6
+      ],
+      "candidate_hostload": [
+        6.54,
+        13.43
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-publish-five",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-publish-five/windows.csv"
+    },
+    {
+      "job": 1686,
+      "trial": "1795620892354482399",
+      "run": "20261125-will-w2-norecvmsg-five",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        4.19,
+        13.98
+      ],
+      "candidate_hostload": [
+        5.18,
+        16.24
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-five",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-five/windows.csv"
+    },
+    {
+      "job": 1701,
+      "trial": "1795627569666668033",
+      "run": "20261125-will-w2-norecvmsg-dbslot",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 4,
+      "median_delta_seconds": -1.4741562510000001,
+      "median_control_of_paired_seconds": 32.658696278,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 36.023319123,
+          "candidate_seconds": 28.610814342,
+          "delta_seconds": -7.412504780999999
+        },
+        {
+          "pair": 1,
+          "control_seconds": 34.65477478,
+          "candidate_seconds": 34.456502959,
+          "delta_seconds": -0.19827182099999874
+        },
+        {
+          "pair": 2,
+          "control_seconds": 32.197358969,
+          "candidate_seconds": 30.396360053,
+          "delta_seconds": -1.800998916000001
+        },
+        {
+          "pair": 3,
+          "control_seconds": 29.669454092,
+          "candidate_seconds": 30.007157624,
+          "delta_seconds": 0.3377035320000026
+        },
+        {
+          "pair": 4,
+          "control_seconds": 32.658696278,
+          "candidate_seconds": 31.184540027,
+          "delta_seconds": -1.4741562510000001
+        }
+      ],
+      "control_hostload": [
+        5.92,
+        7.65
+      ],
+      "candidate_hostload": [
+        4.76,
+        6.93
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/windows.csv",
+      "historical_uptime_record": "Prior report:5/5faster,median -1.42s from controller uptime table. Current build-metrics wall_ns is a distinct window;scope invalid for all scoped-build gain claims."
+    },
+    {
+      "job": 1737,
+      "trial": "1795655234268191000",
+      "run": "20261126-will-next4-ra-async",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 3,
+      "median_delta_seconds": -1.7328685590000035,
+      "median_control_of_paired_seconds": 32.339031433,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 31.213308375,
+          "candidate_seconds": 29.449375252,
+          "delta_seconds": -1.763933123000001
+        },
+        {
+          "pair": 1,
+          "control_seconds": 32.339031433,
+          "candidate_seconds": 30.606162874,
+          "delta_seconds": -1.7328685590000035
+        },
+        {
+          "pair": 2,
+          "control_seconds": 32.966264638,
+          "candidate_seconds": 34.591605933,
+          "delta_seconds": 1.6253412949999984
+        },
+        {
+          "pair": 3,
+          "control_seconds": 33.555384918,
+          "candidate_seconds": 31.492246387,
+          "delta_seconds": -2.063138531
+        },
+        {
+          "pair": 4,
+          "control_seconds": 31.569684569,
+          "candidate_seconds": 31.625956226,
+          "delta_seconds": 0.05627165699999992
+        }
+      ],
+      "control_hostload": [
+        3.7,
+        6.11
+      ],
+      "candidate_hostload": [
+        4.49,
+        5.58
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/windows.csv"
+    },
+    {
+      "job": 1739,
+      "trial": "1795656513333026125",
+      "run": "20261126-will-next4-ra-sync",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 2,
+      "median_delta_seconds": 1.2662625360000028,
+      "median_control_of_paired_seconds": 43.8874651,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 31.050286519,
+          "candidate_seconds": 32.316549055,
+          "delta_seconds": 1.2662625360000028
+        },
+        {
+          "pair": 1,
+          "control_seconds": 33.629145034,
+          "candidate_seconds": 30.110900922,
+          "delta_seconds": -3.518244111999998
+        },
+        {
+          "pair": 2,
+          "control_seconds": 47.291709911,
+          "candidate_seconds": 45.847253037,
+          "delta_seconds": -1.4444568739999966
+        },
+        {
+          "pair": 3,
+          "control_seconds": 43.8874651,
+          "candidate_seconds": 47.456954788,
+          "delta_seconds": 3.5694896879999973
+        },
+        {
+          "pair": 4,
+          "control_seconds": 45.38723005,
+          "candidate_seconds": 46.686668478,
+          "delta_seconds": 1.299438428000002
+        }
+      ],
+      "control_hostload": [
+        4.05,
+        9.19
+      ],
+      "candidate_hostload": [
+        4.15,
+        11.72
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/windows.csv"
+    },
+    {
+      "job": 1740,
+      "trial": "1795656934069137006",
+      "run": "20261126-verify-linux-ra-async",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 4,
+      "faster_pairs": 1,
+      "median_delta_seconds": 0.12722058299999994,
+      "median_control_of_paired_seconds": 4.795435556,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 4.699114895,
+          "candidate_seconds": 5.591590916,
+          "delta_seconds": 0.8924760210000002
+        },
+        {
+          "pair": 1,
+          "control_seconds": 4.891756217,
+          "candidate_seconds": 4.923315627,
+          "delta_seconds": 0.03155940999999984
+        },
+        {
+          "pair": 3,
+          "control_seconds": 5.962458447,
+          "candidate_seconds": 1.346966254,
+          "delta_seconds": -4.615492193000001
+        },
+        {
+          "pair": 4,
+          "control_seconds": 2.443306709,
+          "candidate_seconds": 2.666188465,
+          "delta_seconds": 0.22288175600000004
+        }
+      ],
+      "control_hostload": [
+        5.49,
+        9.19
+      ],
+      "candidate_hostload": [
+        6.29,
+        11.72
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/windows.csv"
+    },
+    {
+      "job": 1741,
+      "trial": "1795668665957498208",
+      "run": "20261126-verify-linux-ra-async-r2",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 3,
+      "faster_pairs": 3,
+      "median_delta_seconds": -0.4895340380000004,
+      "median_control_of_paired_seconds": 3.097191171,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 3.636573236,
+          "candidate_seconds": 3.256105427,
+          "delta_seconds": -0.38046780899999977
+        },
+        {
+          "pair": 1,
+          "control_seconds": 3.055633579,
+          "candidate_seconds": 2.566099541,
+          "delta_seconds": -0.4895340380000004
+        },
+        {
+          "pair": 2,
+          "control_seconds": 3.097191171,
+          "candidate_seconds": 2.582737313,
+          "delta_seconds": -0.514453858
+        }
+      ],
+      "control_hostload": [
+        4.25,
+        20.07
+      ],
+      "candidate_hostload": [
+        4.49,
+        11.57
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-rerun-1741/windows.csv"
+    },
+    {
+      "job": 1742,
+      "trial": "1795669355921370091",
+      "run": "20261126-will-next4-ra-async-build",
+      "queue_state": "Ended",
+      "returned_rows": 8,
+      "complete_pairs": 2,
+      "faster_pairs": 1,
+      "median_delta_seconds": 0.7678149495,
+      "median_control_of_paired_seconds": 43.479276002,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 46.756070974,
+          "candidate_seconds": 44.977479605,
+          "delta_seconds": -1.7785913689999973
+        },
+        {
+          "pair": 1,
+          "control_seconds": 40.20248103,
+          "candidate_seconds": 43.516702298,
+          "delta_seconds": 3.314221267999997
+        }
+      ],
+      "control_hostload": [
+        11.33,
+        18.41
+      ],
+      "candidate_hostload": [
+        11.82,
+        20.07
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1742/windows.csv"
+    },
+    {
+      "job": 1743,
+      "trial": "1795669356621199647",
+      "run": "20261126-will-next4-ra-sync-build",
+      "queue_state": "Ended",
+      "returned_rows": 4,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        17.43,
+        18.41
+      ],
+      "candidate_hostload": [
+        12.04,
+        14.06
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1743/windows.csv"
+    },
+    {
+      "job": 1759,
+      "trial": "1795673351624331489",
+      "run": "20261126-verify-libbpf-avg-vruntime-nice0-divide",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 4,
+      "faster_pairs": 2,
+      "median_delta_seconds": -0.4159056175,
+      "median_control_of_paired_seconds": 39.625352413499996,
+      "pairs": [
+        {
+          "pair": 1,
+          "control_seconds": 39.523059984,
+          "candidate_seconds": 79.703132088,
+          "delta_seconds": 40.180072104000004
+        },
+        {
+          "pair": 2,
+          "control_seconds": 46.579580301,
+          "candidate_seconds": 44.247069546,
+          "delta_seconds": -2.3325107550000013
+        },
+        {
+          "pair": 3,
+          "control_seconds": 39.727644843,
+          "candidate_seconds": 33.02677823,
+          "delta_seconds": -6.700866613000002
+        },
+        {
+          "pair": 4,
+          "control_seconds": 30.298937835,
+          "candidate_seconds": 31.799637355,
+          "delta_seconds": 1.5006995200000013
+        }
+      ],
+      "control_hostload": [
+        6.47,
+        14.06
+      ],
+      "candidate_hostload": [
+        5.57,
+        17.43
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/cohort-1759/windows.csv"
+    },
+    {
+      "job": 1766,
+      "trial": "1795676502724890786",
+      "run": "20261126-will-next5-idmap-inline",
+      "queue_state": "Ended",
+      "returned_rows": 3,
+      "complete_pairs": 1,
+      "faster_pairs": 0,
+      "median_delta_seconds": 2.3139441380000036,
+      "median_control_of_paired_seconds": 31.551494182,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 31.551494182,
+          "candidate_seconds": 33.86543832,
+          "delta_seconds": 2.3139441380000036
+        }
+      ],
+      "control_hostload": [
+        4.32,
+        4.32
+      ],
+      "candidate_hostload": [
+        9.68,
+        10.08
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1766/windows.csv"
+    },
+    {
+      "job": 1771,
+      "trial": "1795677677888174847",
+      "run": "20261126-verify-libbpf-avg-vruntime-r2-single-publication",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 3,
+      "faster_pairs": 0,
+      "median_delta_seconds": 38.334485136999994,
+      "median_control_of_paired_seconds": 44.390153965,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 31.674674943,
+          "candidate_seconds": 32.598985385,
+          "delta_seconds": 0.9243104419999995
+        },
+        {
+          "pair": 3,
+          "control_seconds": 44.390153965,
+          "candidate_seconds": 106.208321137,
+          "delta_seconds": 61.818167171999995
+        },
+        {
+          "pair": 4,
+          "control_seconds": 44.887350797,
+          "candidate_seconds": 83.221835934,
+          "delta_seconds": 38.334485136999994
+        }
+      ],
+      "control_hostload": [
+        4.98,
+        22.25
+      ],
+      "candidate_hostload": [
+        5.05,
+        22.56
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/corrected-cohort/job-1771/windows.csv"
+    },
+    {
+      "job": 1773,
+      "trial": "1795677924468502015",
+      "run": "20261126-will-next5-idmap-inline-r2",
+      "queue_state": "Ended",
+      "returned_rows": 3,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        22.4,
+        22.4
+      ],
+      "candidate_hostload": [
+        9.58,
+        22.2
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r2",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1773/windows-at-stop.csv",
+      "stop_note": "Frozen windows-at-stop.csv has no complete pair. Later files in current raw root are not evidence for this stopped trial. Host samples bounded by selected receipt start/end."
+    },
+    {
+      "job": 1792,
+      "trial": "1795684620308972668",
+      "run": "20261126-will-next4-ra-async-build-r2",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 2,
+      "median_delta_seconds": 2.066878986000006,
+      "median_control_of_paired_seconds": 65.801232691,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 90.083009267,
+          "candidate_seconds": 92.149888253,
+          "delta_seconds": 2.066878986000006
+        },
+        {
+          "pair": 1,
+          "control_seconds": 65.801232691,
+          "candidate_seconds": 84.277723366,
+          "delta_seconds": 18.476490675000008
+        },
+        {
+          "pair": 2,
+          "control_seconds": 64.712306519,
+          "candidate_seconds": 63.426730343,
+          "delta_seconds": -1.2855761759999922
+        },
+        {
+          "pair": 3,
+          "control_seconds": 81.438771216,
+          "candidate_seconds": 98.383663395,
+          "delta_seconds": 16.944892178999993
+        },
+        {
+          "pair": 4,
+          "control_seconds": 43.395073306,
+          "candidate_seconds": 36.656505751,
+          "delta_seconds": -6.738567555000003
+        }
+      ],
+      "control_hostload": [
+        17.37,
+        23.16
+      ],
+      "candidate_hostload": [
+        16.05,
+        112.9
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/windows.csv"
+    },
+    {
+      "job": 1793,
+      "trial": "1795684621023646528",
+      "run": "20261126-will-next4-ra-sync-build-r2",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 4,
+      "faster_pairs": 1,
+      "median_delta_seconds": 5.4737252290000065,
+      "median_control_of_paired_seconds": 64.3471181865,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 85.520867993,
+          "candidate_seconds": 87.887479436,
+          "delta_seconds": 2.3666114430000107
+        },
+        {
+          "pair": 1,
+          "control_seconds": 56.759404815,
+          "candidate_seconds": 76.480432365,
+          "delta_seconds": 19.721027549999995
+        },
+        {
+          "pair": 2,
+          "control_seconds": 58.677037961,
+          "candidate_seconds": 67.257876976,
+          "delta_seconds": 8.580839015000002
+        },
+        {
+          "pair": 3,
+          "control_seconds": 70.017198412,
+          "candidate_seconds": 57.988908768,
+          "delta_seconds": -12.028289643999997
+        }
+      ],
+      "control_hostload": [
+        17.37,
+        23.16
+      ],
+      "candidate_hostload": [
+        16.05,
+        112.9
+      ],
+      "partial_hostdata": true,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1793/windows.csv"
+    },
+    {
+      "job": 1794,
+      "trial": "1795688623630081654",
+      "run": "20261126-will-next5-idmap-inline-r3",
+      "queue_state": "Ended",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 4,
+      "median_delta_seconds": -1.708308873,
+      "median_control_of_paired_seconds": 65.46356718,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 86.920778484,
+          "candidate_seconds": 63.244393897,
+          "delta_seconds": -23.676384586999994
+        },
+        {
+          "pair": 1,
+          "control_seconds": 65.46356718,
+          "candidate_seconds": 63.755258307,
+          "delta_seconds": -1.708308873
+        },
+        {
+          "pair": 2,
+          "control_seconds": 85.293995269,
+          "candidate_seconds": 75.343852081,
+          "delta_seconds": -9.950143188000013
+        },
+        {
+          "pair": 3,
+          "control_seconds": 36.811857705,
+          "candidate_seconds": 44.284546067,
+          "delta_seconds": 7.4726883619999995
+        },
+        {
+          "pair": 4,
+          "control_seconds": 29.630323924,
+          "candidate_seconds": 29.441600053,
+          "delta_seconds": -0.18872387100000054
+        }
+      ],
+      "control_hostload": [
+        11.6,
+        112.9
+      ],
+      "candidate_hostload": [
+        13.22,
+        23.16
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1794/windows.csv"
+    },
+    {
+      "job": 1860,
+      "trial": "1795710174982655377",
+      "run": "20261126-time-queried-xor-linux-five-pairs",
+      "queue_state": "Running",
+      "returned_rows": 4,
+      "complete_pairs": 2,
+      "faster_pairs": 1,
+      "median_delta_seconds": 13.641395217,
+      "median_control_of_paired_seconds": 12.8271811085,
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 8.159192724,
+          "candidate_seconds": 7.506834689,
+          "delta_seconds": -0.6523580350000007
+        },
+        {
+          "pair": 1,
+          "control_seconds": 17.495169493,
+          "candidate_seconds": 45.430317962,
+          "delta_seconds": 27.935148468999998
+        }
+      ],
+      "control_hostload": [
+        13.98,
+        33.13
+      ],
+      "candidate_hostload": [
+        22.23,
+        23.49
+      ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [
+        {
+          "arm": "pair-02-image",
+          "load1_max": 32.74,
+          "scope": "partial_live_stream;not a completed arm"
+        }
+      ],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/windows.csv"
+    },
+    {
+      "job": 1875,
+      "trial": "1795714512942670529",
+      "run": "20261126-idmap-count1-libbpf-five-pairs",
+      "queue_state": "Running",
+      "returned_rows": 1,
+      "complete_pairs": 0,
+      "faster_pairs": 0,
+      "median_delta_seconds": null,
+      "median_control_of_paired_seconds": null,
+      "pairs": [],
+      "control_hostload": [
+        33.13,
+        33.13
+      ],
+      "candidate_hostload": null,
+      "partial_hostdata": false,
+      "live_unreturned_host": [
+        {
+          "arm": "pair-00-upstream",
+          "load1_max": 32.74,
+          "scope": "partial_live_stream;not a completed arm"
+        }
+      ],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/windows.csv"
+    }
+  ],
+  "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
+  "timing_windows_snapshot_utc": "2026-11-26T18:56:59.719539+00:00"
+}
