@@ -1065,3 +1065,12 @@ and integrity value. Older snapshots remain as recorded. No guest replay,
 producer,Source frontend or image build was run:CC/LD/AR0/0/0. Actual entry
 execution,full current caller/ABI/layout/invariant closure and physical
 retirement remain open as before.
+
+After committing the corrected22-arm table,the successor1869/
+trial1795711934406755944 is submitted with actual dry-run0 and its initial
+queue command/request verified. It uses completion_observed rather than
+the existence of a serial file to select the next event,so an unfinished
+export remains eligible. This1GiB host-only collection creates no new
+guest,Source output or discovery. Thirty-nine retained package arms remain
+outside this completed snapshot;the18 named production failures stay in
+the79-commit/103-function population. Image CC/LD/AR0/0/0.
