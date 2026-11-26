@@ -1,0 +1,135 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T21:52:16.608037+00:00",
+  "named_source_defect": "w2-cpu-stale-socket-header:current RUNS CPU source used an overlay whose include/net/sock.h still adds two retired request fields;other selected source families use the restored socket definition.",
+  "observations": "sched.h/skbuff.h/blk_types.h/blk-mq.h compare byte-identical among selected sources and current W2 send-copy projection. The concrete differing sock.h hunk declares sk_request_deadline_ns/sk_request_id after sk_user_data,already removed from current patch.",
+  "change": "Compile only the CPU unit with current tracked patches/headers;future package selection uses this result. Scheduler policy C,compiler flags,settings and roots unchanged. Historical1830 site refusals and all raw packages retained.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2cpu",
+    "--unit",
+    "kernel/sched/fair.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2cpu",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch",
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-scheduler.patch"
+      ],
+      "files": [
+        "include/net/sock.h",
+        "include/linux/skbuff.h",
+        "include/linux/blk_types.h",
+        "include/linux/blk-mq.h",
+        "include/linux/sched.h",
+        "block/bio.c",
+        "block/blk-mq.c",
+        "block/blk-merge.c",
+        "block/blk-flush.c",
+        "block/blk-mq-sched.c",
+        "block/blk-core.c",
+        "kernel/fork.c",
+        "net/core/skbuff.c",
+        "fs/fs-writeback.c",
+        "net/ipv4/tcp_input.c",
+        "net/ipv4/tcp.c",
+        "net/ipv4/tcp_output.c",
+        "net/core/sock.c",
+        "kernel/sched/core.c",
+        "kernel/sched/fair.c"
+      ],
+      "units": {
+        "kernel/sched/fair.c": [
+          "pick_next_entity",
+          "pick_task_fair",
+          "pick_next_task_fair",
+          "wakeup_preempt_fair",
+          "fair_server_pick_task"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "block/bio.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-merge.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-flush.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq-sched.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-core.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "kernel/fork.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "net/core/skbuff.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "fs/fs-writeback.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "net/ipv4/tcp_input.c": {
+          "functions": [],
+          "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+        },
+        "net/ipv4/tcp.c": {
+          "functions": [],
+          "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+        },
+        "net/ipv4/tcp_output.c": {
+          "functions": [],
+          "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+        },
+        "net/core/sock.c": {
+          "functions": [],
+          "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+        },
+        "kernel/sched/core.c": {
+          "functions": [],
+          "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+        }
+      },
+      "project_only": false
+    }
+  },
+  "status": "source input refresh ready;compile after commit",
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Header source consistency only,not BTF/ABI/binding/caller-holder or normal/site proof. Do not promote old normal/site results to this artifact. No admission retuning/replay,guest or timing repeat;prior CPU site failures remain unresolved."
+}

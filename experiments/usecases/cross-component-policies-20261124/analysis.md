@@ -2296,3 +2296,19 @@ Participant inclusion does not establish compatible source-layer headers,
 complete caller/holder or normal/site/layout/population closure. Earlier
 packages and network failures remain unchanged;no safety or deadline gain
 is claimed.
+
+## W2 package inputs: retained CPU socket header (2026-11-26)
+
+The selected sources had identical sched.h,skbuff.h,blk_types.h and
+blk-mq.h contents. The retained CPU overlay alone still declared the two
+retired socket fields after sk_user_data in include/net/sock.h. Other
+selected source families used the restored socket header. This source
+difference does not by itself establish an emitted ABI error in scheduler
+code,but it prevents describing these inputs as one current header family.
+
+Only the existing W2cpu scheduler unit is refreshed through the producer,
+using the current tracked patches and original flags/five roots. Its
+policy C is unchanged;future RUNS selects the refreshed path. Command
+and dry0 are in w2-cpu-input-refresh-plan.json. Prior1830 site refusals
+and raw artifacts remain;this step neither repeats their admission nor
+turns compilation into a new safety result. No guest or settings change.

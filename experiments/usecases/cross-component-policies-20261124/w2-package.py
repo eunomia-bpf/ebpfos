@@ -29,7 +29,7 @@ RUNS = {
     'raw/W2-send-copy-source-20261126': ['net/core/skbuff.c', 'net/ipv4/tcp.c'],
     # Queued work and worker borrow/restore use the current source family.
     'raw/W2-writeback-initiator-source-20261126': ['fs/fs-writeback.c'],
-    'raw/W2-cpu-request-order-20261126': ['kernel/sched/fair.c'],
+    'raw/W2-cpu-current-headers-20261126': ['kernel/sched/fair.c'],
     # The ordering half: the comparator and the request/bio lease carriers.
     'raw/cross-policy-W2-1626p': ['block/blk-mq-sched.c', 'block/blk-merge.c',
                                    'block/blk-flush.c', 'block/blk-mq.c',
