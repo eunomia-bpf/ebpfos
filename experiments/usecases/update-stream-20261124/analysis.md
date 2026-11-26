@@ -1758,3 +1758,56 @@ recorded statuses,not those unknown final statuses or all request errors.
 fixed. No new guest,producer,compilation,settings,checker or admission
 change;CC/LD/AR0/0/0.1903 still has2/10 arms,1/5 pairs at turn start;
 its original cohort and failed first-pair keep conditions remain unchanged.
+
+## Fortieth ended guest: IRQ and unmap versions (RQ2,RQ5)
+
+Two newly ended guests extend the38-guest snapshot. The existing report
+passes its dry-run;job1931/trial1795735342690824778 returns0 after exact
+request inspection,with1GiB host reference and1073741824B address-space
+limit. progress-20261126T2340 retains its tables,request,receipt,worker and
+memory records. This directory is an output label;the actual job runs at
+23:22 UTC on2026-11-26. Every field of the previous38 completed rows stays
+unchanged. Both full raw directories and observations.json are retained
+under live-commits/<commit>/.
+
+| Changed version | Ordinary result | Loaded program | Entry publication/restoration | Publish/detach ms | nginx timeouts | Background build seconds |
+|---|---|---|---|---|---:|---:|
+|dd3dba6c2270 serial8250_handle_irq|verified,87 instructions|verified16|1/1,errors0|238.911603 /0.365629|32|178.383243429|
+|f611db9b771b try_to_unmap_one|rejected-22,6 instructions|trusted18|1/1,errors0|602.524896 /0.630913|48|177.228323570|
+
+The serial8250_handle_irq ordinary verdict records62924us,stack depth0,
+and9 total/peak states. Its actual target binding reports error0 and
+kernel_rule publication/restoration true. The try_to_unmap_one ordinary
+diagnostic is arithmetic between a trusted_ptr_or_null_ pointer and a
+register with unbounded minimum;the subsequent trusted log explicitly
+skips the safety proof. That log's earlier no-entry-binding message is a
+load-stage observation;the later actual kernel_rule receipt records the
+successful binding. Neither version has a dedicated entry execution
+witness or complete composition/retirement proof in this cohort.
+
+Both versions have operations0,pipeline_bugs0,all six client/worker
+statuses0,five named byte-integrity phases0,build/ELF/validation/controller/
+launch0 and pg_amcheck0. pgbench processes313/596 transactions,each with0
+failed. nginx has32/48 timeouts,with connect/read/write/HTTP errors0;
+successful worker exits do not remove these request errors. At both
+before-publication and published snapshots only Redis remains active;
+before and after withdrawal all clients have finished. These observations
+do not establish simultaneous three-service execution at publication.
+
+Holder12753 still holds program16 after withdrawal;its reported JIT293B,
+memlock4096B and acquisition RSS13766656B remain separate. Holder12900
+still holds program18,reported JIT4286B,memlock8192B and RSS13918208B.
+Held program FDs do not prove physical retirement or callback draining;
+run_cnt0 is not an absence-of-execution proof. Both exports return0 with
+guest completion markers,elapsed3786.00869544968/3747.095455110073s.
+These are retained service observations,not paired performance gains.
+
+The snapshot is40 ended guests/35 publication receipts:16 complete,
+2 partial,17 without runnable binding,plus3 prior OOM interruptions and
+2 execution-fault guests lacking final status. Automatic3 service and3
+integrity failures count recorded statuses,not all request errors or
+those unknown final statuses. The population remains79 commits/103
+functions,61 packages and18 production failures.1903 remains3/10 arms,
+1/5 pairs at turn start;its single original cohort continues. No new
+guest,producer,compilation,settings,checker or admission change occurs
+in this collection step;image CC/LD/AR0/0/0.

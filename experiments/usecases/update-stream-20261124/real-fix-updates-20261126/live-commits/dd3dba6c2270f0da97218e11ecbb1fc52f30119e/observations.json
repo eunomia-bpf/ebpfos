@@ -1,0 +1,176 @@
+{
+  "commit": "dd3dba6c2270f0da97218e11ecbb1fc52f30119e",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "load": {
+    "target": "serial8250_handle_irq",
+    "object": "object-0.o",
+    "load_error": 0,
+    "program": "serial8250_handle_irq",
+    "program_id": 16,
+    "target_btf_id": 102977,
+    "target_binding": {
+      "error": 0
+    },
+    "publication": {
+      "mechanism": "kernel_rule",
+      "published": true,
+      "restored": true
+    },
+    "tier": "verified",
+    "execution_tier": "verified",
+    "context": {
+      "program_type": 26,
+      "attach_type": 59,
+      "flags": 1024,
+      "attach_btf_id": 102977
+    },
+    "verified_error": 0,
+    "rejection": null,
+    "verifier_log": "verification time 62924 usec\nstack depth 0\nprocessed 87 insns (limit 32000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0\n",
+    "native_error": 0,
+    "native_rejection": null
+  },
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": 0,
+    "midrun": 0,
+    "before-withdraw": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 178383243429,
+    "child_user_seconds": 127.596908,
+    "child_system_seconds": 83.069149,
+    "maximum_child_rss_kib": 145040,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 0,
+  "publication_ns": 238911603,
+  "detach_ns": 365629,
+  "active_clients": {
+    "before-publication": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "published": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "before-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 32,
+    "http_errors": 0
+  },
+  "holder": {
+    "version": "real-fix/dd3dba6c2270f0da97218e11ecbb1fc52f30119e",
+    "policy": "whole loaded version; stored-address census incomplete",
+    "programs": [
+      {
+        "program_id": 16,
+        "program": "serial8250_handle_irq",
+        "bytes_jited": 293,
+        "bytes_memlock": 4096,
+        "map_ids": []
+      }
+    ],
+    "bytes_jited": 293,
+    "bytes_memlock": 4096,
+    "memory_complete": true,
+    "released_programs": 0,
+    "stored_address_selection": null,
+    "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+    "holder_pid": 12753,
+    "held_program_refs": [
+      {
+        "provider": "bpf_prog:16",
+        "version": "real-fix/dd3dba6c2270f0da97218e11ecbb1fc52f30119e",
+        "kind": "program_fd",
+        "program_id": 16,
+        "fdinfo_program_id": 16,
+        "holder_pid": 12753,
+        "fd": 3,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      }
+    ],
+    "acquired_ns": 435697868703,
+    "release": "guest shutdown; no object teardown claimed",
+    "holder_rss_bytes": 13766656
+  },
+  "holder_post_withdraw_fdinfo": "/proc/12753/fdinfo/0\npos:\t0\nflags:\t02\nmnt_id:\t2\nino:\t1096\n/proc/12753/fdinfo/1\npos:\t455\nflags:\t0100001\nmnt_id:\t2\nino:\t3082\n/proc/12753/fdinfo/2\npos:\t354\nflags:\t0100001\nmnt_id:\t2\nino:\t3083\n/proc/12753/fdinfo/3\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t12\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\t7e3170bdc6b146d5\nmemlock:\t4096\nprog_id:\t16\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t87\n",
+  "export": {
+    "elapsed_seconds": 3786.00869544968,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "limits": [
+    "No dedicated entry witness, full resident JIT, complete composition proof or physical retirement evidence.",
+    "Only Redis client remains active at both before-publication and published snapshots.",
+    "Successful worker returncodes do not remove nginx request timeouts."
+  ]
+}
