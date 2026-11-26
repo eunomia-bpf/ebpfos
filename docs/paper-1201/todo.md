@@ -434,3 +434,5 @@ USECASE11-26 W3批量slab源码：发现bulk入口直接消费per-CPU sheaf，fa
 USECASE11-26 W3 sheaf源码：常规prefill可直接复用已有PCS/barn对象，公共refill_objects也绕过bulk修正、固定先取本地节点。现有patch改为声明节点时走原fresh-sheaf路径，公共refill以声明节点作为首个partial及new_slab输入；未声明、远端fallback、GFP/min/max/部分填充与清理保持原流程。源c24d0c47b2，dry-run0/patch applies；1899既有producer结束0，15个调用者根compiled，静态refill_objects未独立输出，缺口及完整日志投影在source-results/W3-1899。仅源码lowering；有效且eligible的节点声明/人口/已持有sheaf归属仍未解决，不加验证或布局安装，不称严格驻留/NUMA效果。w3-sheaf-placement-plan.json。
 
 USECASE11-26 19:16 UTC counter原版1888完整0：make22063硬件入口及observer撤除/脱离OK，build/ELF/validation和16个导出标量rc0、五命名字节/finalpg0，verified1/trusted0、发布恢复1/1/errors0、nginx请求错0。调试task138.624377728s，p99 nginx878.82/RedisSET466.431GET129.407/PG9908.623ms，hostload33.13全部保留；完整raw/export/serial/收据在next11-counter/original-witness-1888。只是原版调试诊断，1896/97同代码候选仍未发布/未计时，N35/M29、保留0/首次时间null不变；case2-result/RQ7同步。
+
+USECASE11-26 case2新counter提案：1888原版make22063实际入口和完整诊断0已先留1f778f88a6，旧signfold因560B代码相同关闭。新counter-two-sided-threshold仅将同一abs阈值改写为双边比较，保留S64_MIN/所有s32 batch符号、CAS重试、锁后重读/减回；不调batch/屏障或负载，不估收益。既有producer dry-run0，编译及普通/item19待收；无候选执行/计时。next12-counter-two-sided-plan.json。

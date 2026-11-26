@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "percpu_counter_add_batch-original",
+      "baseline": "percpu_counter_add_batch-original",
+      "family": "build-counter-two-sided",
+      "files": "{tree}/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package/files.json",
+      "functions": [
+        "percpu_counter_add_batch"
+      ]
+    },
+    {
+      "id": "percpu_counter_add_batch-two-sided",
+      "baseline": "percpu_counter_add_batch-original",
+      "family": "build-counter-two-sided",
+      "files": "{tree}/raw/agent-next12-counter-two-sided-20261126/package/files.json",
+      "functions": [
+        "percpu_counter_add_batch"
+      ]
+    }
+  ]
+}

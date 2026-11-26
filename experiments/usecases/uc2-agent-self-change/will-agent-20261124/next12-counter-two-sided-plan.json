@@ -1,0 +1,101 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "stated_utc": "2026-11-26T19:25:14.753247+00:00",
+  "version": "counter-two-sided-threshold",
+  "target": "percpu_counter_add_batch",
+  "definition": "percpu_counter_add_batch.c",
+  "source": "kernel/lib/percpu_counter.c",
+  "recipe": "lib/.percpu_counter.o.cmd",
+  "original_entry_evidence": "next11-counter/original-witness-1888/build-entry-result.json",
+  "original_full_result": "next11-counter/original-witness-1888/result.json",
+  "evidence_before_source_commit": "1f778f88a6;original make22063 at armed JIT entry and full diagnostic0",
+  "prior_version": "counter-signfold-abs was closed as codegen-identical560B,not rerun or reused as a gain",
+  "change": "Replace the existing signed absolute-value threshold predicate with equivalent two-sided signed bounds;preserve exceptional retained S64_MIN behavior,the per-attempt sum,CAS retry and original IRQ-locked re-read/subtract path.",
+  "semantic_cases": [
+    "For next != S64_MIN and batch>0,abs(next)>=batch iff next>=batch or next<=-(s64)batch.",
+    "For batch<=0,the two bounds cover every next except S64_MIN;the retained abs(next) is nonnegative for all other next,so the original predicate is also true.",
+    "For S64_MIN,the retained nonpoisoning abs bit pattern is S64_MIN,less than every s32 batch;the new existing-threshold expression is false too. This is threshold equivalence,not input validation or a new caller contract.",
+    "Negate batch only after promoting s32 to s64,so batch=S32_MIN negates to2147483648 without s32 overflow.",
+    "Each failed local CAS updates count and recomputes next;slow-path count is re-read after acquiring the original IRQ-safe lock,not cached across it.",
+    "Original current configured HAVE_CMPXCHG_LOCAL definition only;fallback preprocessor definition stays unchanged."
+  ],
+  "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+  "producer_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-20261126",
+    "--function",
+    "percpu_counter_add_batch",
+    "--source",
+    "lib/percpu_counter.c",
+    "--recipe",
+    "lib/.percpu_counter.o.cmd"
+  ],
+  "status": "new C proposal;producer dry-run/compile pending;not published or measured",
+  "site_report": "pending;must precede any candidate execution",
+  "first_kept_gain_seconds": null,
+  "limits": "No batch/threshold/barrier/contract/CPU/benchmark tuning,no image/Native change,no estimated gain from prefix counts. Original1888 is function reach,not reach of an optimized comparison branch or candidate entry. New candidate needs its own actual-entry witness if admitted/different code. No repeat of the old identical implementation or any timed cohort. Exact retained integer/abs semantics remain explicit source premises;not a full proof.",
+  "dry_run": {
+    "target": "percpu_counter_add_batch",
+    "source": "/workspaces/repository/kernel/lib/percpu_counter.c",
+    "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/percpu_counter_add_batch.c",
+    "recipe": "lib/.percpu_counter.o.cmd",
+    "image_build": false,
+    "guest": false,
+    "publication": false,
+    "site_review": "pending",
+    "original_field_facts": true
+  },
+  "retained_integer_semantics": {
+    "evidence": "next11-counter/source-semantics/facts.json",
+    "retained_ir": "next11-counter/source-semantics/retained-function.ll.gz",
+    "note": "Historical retained IR records nonpoisoning/wrapping abs despite the original source comment calling signed-minimum abs undefined. This proposal preserves that captured behavior and the signed batch comparison without a new caller assumption. Its own producer still compiles C-original alongside the candidate."
+  },
+  "profile_reach_before_source": [
+    {
+      "job": 1448,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448/kernel-profile.csv",
+      "samples": 0,
+      "scope": "mixed all-vCPU BUILD window;not attribution to build task,absence,frequency or expected effect"
+    },
+    {
+      "job": 1449,
+      "path": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449/kernel-profile.csv",
+      "samples": 2,
+      "scope": "mixed all-vCPU BUILD window;not attribution to build task,absence,frequency or expected effect"
+    },
+    {
+      "item": 6,
+      "application": "nginx",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-nginx-01",
+      "arms": 10,
+      "samples": 16,
+      "scope": "retained whole-service stop-all-vCPU sampler;not build-task reach or effect estimate"
+    },
+    {
+      "item": 6,
+      "application": "redis",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01",
+      "arms": 10,
+      "samples": 5,
+      "scope": "retained whole-service stop-all-vCPU sampler;not build-task reach or effect estimate"
+    },
+    {
+      "item": 6,
+      "application": "database",
+      "root": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-database-01",
+      "arms": 10,
+      "samples": 0,
+      "scope": "retained whole-service stop-all-vCPU sampler;not build-task reach or effect estimate"
+    }
+  ]
+}
