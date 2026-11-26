@@ -1,0 +1,991 @@
+{
+  "prepend": {
+    "source": "fs/d_path.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0031-0031-d_path.c",
+    "lines": [
+      {
+        "line": 13,
+        "text": "static bool prepend_char(struct prepend_buffer *p, unsigned char c)"
+      },
+      {
+        "line": 27,
+        "text": " * The source of the prepend data can be an optimistic load"
+      },
+      {
+        "line": 37,
+        "text": "static bool prepend_copy(void *dst, const void *src, int len)"
+      },
+      {
+        "line": 46,
+        "text": "static bool prepend_str(struct prepend_buffer *p, const char *str, int len)"
+      },
+      {
+        "line": 50,
+        "text": "\t * the existing content.  If so we use prepend_copy() to a temp"
+      },
+      {
+        "line": 51,
+        "text": "\t * buffer and compare that to the prepend_buffer."
+      },
+      {
+        "line": 61,
+        "text": "\t\tif (!prepend_copy(b, str+start, clen)) {"
+      },
+      {
+        "line": 75,
+        "text": "\treturn prepend_copy(p->buf + start, str + start, len - start);"
+      },
+      {
+        "line": 78,
+        "text": "bool d_prepend(struct prepend_buffer *p, const char *str, int namelen)"
+      },
+      {
+        "line": 89,
+        "text": "\t\tprepend_str(p, str, p->len);"
+      },
+      {
+        "line": 97,
+        "text": "\treturn prepend_str(p, str, namelen);"
+      },
+      {
+        "line": 99,
+        "text": "EXPORT_SYMBOL(d_prepend);"
+      },
+      {
+        "line": 102,
+        "text": " * d_prepend_name - prepend a pathname in front of current buffer pointer"
+      },
+      {
+        "line": 103,
+        "text": " * @p: prepend buffer which contains buffer pointer and allocated length"
+      },
+      {
+        "line": 110,
+        "text": " * carefully when doing the prepend_copy(). It also prepends \"/\" at"
+      },
+      {
+        "line": 121,
+        "text": "bool d_prepend_name(struct prepend_buffer *p, const struct dentry *d)"
+      },
+      {
+        "line": 127,
+        "text": "\t\treturn d_prepend(p, dname, dlen) && prepend_char(p, '/');"
+      },
+      {
+        "line": 133,
+        "text": "\t\tret = d_prepend(p, ss.name.name, ss.name.len) &&"
+      },
+      {
+        "line": 134,
+        "text": "\t\t\tprepend_char(p, '/');"
+      },
+      {
+        "line": 139,
+        "text": "EXPORT_SYMBOL(d_prepend_name);"
+      },
+      {
+        "line": 141,
+        "text": "static int __prepend_path(const struct dentry *dentry, const struct mount *mnt,"
+      },
+      {
+        "line": 142,
+        "text": "\t\t\t  const struct path *root, struct prepend_buffer *p)"
+      },
+      {
+        "line": 176,
+        "text": "\t\tif (!d_prepend_name(p, dentry))"
+      },
+      {
+        "line": 184,
+        "text": " * prepend_path - Prepend path string to a buffer"
+      },
+      {
+        "line": 187,
+        "text": " * @p: prepend buffer which contains buffer pointer and allocated length"
+      },
+      {
+        "line": 199,
+        "text": "static int prepend_path(const struct path *path,"
+      },
+      {
+        "line": 201,
+        "text": "\t\t\tstruct prepend_buffer *p)"
+      },
+      {
+        "line": 203,
+        "text": "\tstruct prepend_buffer b = *p;"
+      },
+      {
+        "line": 213,
+        "text": "\t\td_prepend_restart(&b, p->buf, p->len, path->dentry);"
+      },
+      {
+        "line": 214,
+        "text": "\t\terror = __prepend_path(path->dentry, real_mount(path->mnt),"
+      },
+      {
+        "line": 218,
+        "text": "\t} while (!d_prepend_done(&b));"
+      },
+      {
+        "line": 224,
+        "text": "\t\tprepend_char(&b, '/');"
+      },
+      {
+        "line": 252,
+        "text": "\tprepend_char(&b, 0);"
+      },
+      {
+        "line": 253,
+        "text": "\tif (unlikely(prepend_path(path, root, &b) > 0))"
+      },
+      {
+        "line": 264,
+        "text": "\tprepend_char(&b, 0);"
+      },
+      {
+        "line": 265,
+        "text": "\tif (unlikely(prepend_path(path, &root, &b) > 1))"
+      },
+      {
+        "line": 319,
+        "text": "\t\td_prepend(&b, \" (deleted)\", 11);"
+      },
+      {
+        "line": 321,
+        "text": "\t\tprepend_char(&b, 0);"
+      },
+      {
+        "line": 322,
+        "text": "\tprepend_path(path, &root, &b);"
+      },
+      {
+        "line": 354,
+        "text": "\td_prepend(&b, \" (deleted)\", 11);"
+      },
+      {
+        "line": 355,
+        "text": "\td_prepend(&b, dentry->d_name.name, dentry->d_name.len);"
+      },
+      {
+        "line": 356,
+        "text": "\tprepend_char(&b, '/');"
+      },
+      {
+        "line": 363,
+        "text": "static char *__dentry_path(const struct dentry *d, struct prepend_buffer *p)"
+      },
+      {
+        "line": 366,
+        "text": "\tstruct prepend_buffer b = *p;"
+      },
+      {
+        "line": 370,
+        "text": "\t\td_prepend_restart(&b, p->buf, p->len, d);"
+      },
+      {
+        "line": 375,
+        "text": "\t\t\tif (!d_prepend_name(&b, dentry))"
+      },
+      {
+        "line": 381,
+        "text": "\t\t\tprepend_char(&b, '/');"
+      },
+      {
+        "line": 382,
+        "text": "\t} while (!d_prepend_done(&b));"
+      },
+      {
+        "line": 391,
+        "text": "\tprepend_char(&b, 0);"
+      },
+      {
+        "line": 401,
+        "text": "\t\td_prepend(&b, \"//deleted\", 10);"
+      },
+      {
+        "line": 403,
+        "text": "\t\tprepend_char(&b, 0);"
+      },
+      {
+        "line": 456,
+        "text": "\t\tprepend_char(&b, 0);"
+      },
+      {
+        "line": 457,
+        "text": "\t\tif (unlikely(prepend_path(&pwd, &root, &b) > 0))"
+      },
+      {
+        "line": 458,
+        "text": "\t\t\td_prepend(&b, \"(unreachable)\", 13);"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "prepend_path",
+      "prepend_str"
+    ]
+  },
+  "prepend_name": {
+    "source": "fs/d_path.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0031-0031-d_path.c",
+    "lines": [
+      {
+        "line": 102,
+        "text": " * d_prepend_name - prepend a pathname in front of current buffer pointer"
+      },
+      {
+        "line": 121,
+        "text": "bool d_prepend_name(struct prepend_buffer *p, const struct dentry *d)"
+      },
+      {
+        "line": 139,
+        "text": "EXPORT_SYMBOL(d_prepend_name);"
+      },
+      {
+        "line": 176,
+        "text": "\t\tif (!d_prepend_name(p, dentry))"
+      },
+      {
+        "line": 375,
+        "text": "\t\t\tif (!d_prepend_name(&b, dentry))"
+      }
+    ],
+    "matching_emitted_definitions": []
+  },
+  "__d_add": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [
+      {
+        "line": 3132,
+        "text": "static inline void __d_add(struct dentry *dentry, struct inode *inode,"
+      },
+      {
+        "line": 3580,
+        "text": "\t__d_add(dentry, inode, ops);"
+      },
+      {
+        "line": 3592,
+        "text": " * place of the given dentry and return it, else simply __d_add the inode"
+      }
+    ],
+    "matching_emitted_definitions": []
+  },
+  "__d_lookup_rcu_op_compare": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__d_lookup_unhash": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__d_lookup_unhash_wake": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__initstub__kmod_dcache__462_250_init_fs_dcache_sysctls5": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "d_add": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [
+      {
+        "line": 627,
+        "text": "static inline bool d_add_waiter(struct dentry *dentry, struct completion_list *p)"
+      },
+      {
+        "line": 1475,
+        "text": "\t\t\tneed_wait = d_add_waiter(d, &wait);"
+      },
+      {
+        "line": 1520,
+        "text": "\t\t\t\t\tneed_wait = d_add_waiter(child, &wait);"
+      },
+      {
+        "line": 1546,
+        "text": "\t\t\tneed_wait = d_add_waiter(d, &wait);"
+      },
+      {
+        "line": 1627,
+        "text": "\t\t\tbool need_wait = d_add_waiter(dentry, &wait);"
+      },
+      {
+        "line": 2261,
+        "text": " * d_add_ci - lookup or allocate new dentry with case-exact name"
+      },
+      {
+        "line": 2276,
+        "text": "struct dentry *d_add_ci(struct dentry *dentry, struct inode *inode,"
+      },
+      {
+        "line": 2317,
+        "text": "EXPORT_SYMBOL(d_add_ci);"
+      },
+      {
+        "line": 3132,
+        "text": "static inline void __d_add(struct dentry *dentry, struct inode *inode,"
+      },
+      {
+        "line": 3580,
+        "text": "\t__d_add(dentry, inode, ops);"
+      },
+      {
+        "line": 3592,
+        "text": " * place of the given dentry and return it, else simply __d_add the inode"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "d_add_ci",
+      "d_add_waiter"
+    ]
+  },
+  "d_hash_and_lookup": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "d_rehash": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [
+      {
+        "line": 1857,
+        "text": "static void __d_rehash(struct dentry *entry);"
+      },
+      {
+        "line": 1907,
+        "text": "\t__d_rehash(new);"
+      },
+      {
+        "line": 2665,
+        "text": "static void __d_rehash(struct dentry *entry)"
+      },
+      {
+        "line": 2965,
+        "text": "\t__d_rehash(new);"
+      },
+      {
+        "line": 3141,
+        "text": "\t\t__d_rehash(dentry);"
+      },
+      {
+        "line": 3160,
+        "text": "\t\t__d_rehash(dentry);"
+      },
+      {
+        "line": 3301,
+        "text": "\t\t__d_rehash(target);"
+      },
+      {
+        "line": 3318,
+        "text": "\t__d_rehash(dentry);"
+      },
+      {
+        "line": 3384,
+        "text": "\t\t__d_rehash(target);"
+      },
+      {
+        "line": 3387,
+        "text": "\t__d_rehash(dentry);"
+      }
+    ],
+    "matching_emitted_definitions": []
+  },
+  "d_walk": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "find_submount": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "path_check_mount": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "select_collect": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [
+      {
+        "line": 497,
+        "text": " * pair when moving from LRU to shrink list in select_collect()."
+      }
+    ],
+    "matching_emitted_definitions": []
+  },
+  "select_collect2": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "select_collect_umount": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "umount_check": {
+    "source": "fs/dcache.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0000-dcache.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "ext4_lookup": {
+    "source": "fs/ext4/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0041-0041-namei.c",
+    "lines": [
+      {
+        "line": 1689,
+        "text": "static struct buffer_head *ext4_lookup_entry(struct inode *dir,"
+      },
+      {
+        "line": 1760,
+        "text": "static struct dentry *ext4_lookup(struct inode *dir, struct dentry *dentry, unsigned int flags)"
+      },
+      {
+        "line": 1769,
+        "text": "\tbh = ext4_lookup_entry(dir, dentry, &de);"
+      },
+      {
+        "line": 3213,
+        "text": "\t * negative dentries at ext4_lookup(), when it is better"
+      },
+      {
+        "line": 3324,
+        "text": "\t * negative dentries at ext4_lookup(), when it is  better"
+      },
+      {
+        "line": 4222,
+        "text": "WRAP_DIR_LOOKUP(ext4_lookup)"
+      },
+      {
+        "line": 4225,
+        "text": "\t.lookup\t\t= ext4_lookup_unlocked,"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "ext4_lookup_unlocked"
+    ]
+  },
+  "__initstub__kmod_inode__704_215_init_fs_inode_sysctlsearly": {
+    "source": "fs/inode.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0057-0057-inode.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "kernfs_iop_lookup": {
+    "source": "fs/kernfs/dir.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0063-0063-dir.c",
+    "lines": [
+      {
+        "line": 1248,
+        "text": "static struct dentry *kernfs_iop_lookup(struct inode *dir,"
+      },
+      {
+        "line": 1279,
+        "text": "\t * The negative dentry can be created in kernfs_iop_lookup()"
+      },
+      {
+        "line": 1360,
+        "text": "WRAP_DIR_LOOKUP(kernfs_iop_lookup)"
+      },
+      {
+        "line": 1362,
+        "text": "\t.lookup\t\t= kernfs_iop_lookup_unlocked,"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "kernfs_iop_lookup_unlocked"
+    ]
+  },
+  "empty_dir_lookup": {
+    "source": "fs/libfs.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0064-0064-libfs.c",
+    "lines": [
+      {
+        "line": 1654,
+        "text": "static struct dentry *empty_dir_lookup(struct inode *dir, struct dentry *dentry, unsigned int flags)"
+      },
+      {
+        "line": 1670,
+        "text": "WRAP_DIR_LOOKUP(empty_dir_lookup)"
+      },
+      {
+        "line": 1672,
+        "text": "\t.lookup\t\t= empty_dir_lookup_unlocked,"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "empty_dir_lookup_unlocked"
+    ]
+  },
+  "find_positive_dentry": {
+    "source": "fs/libfs.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0064-0064-libfs.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "offset_dir_lookup": {
+    "source": "fs/libfs.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0064-0064-libfs.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "scan_positives": {
+    "source": "fs/libfs.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0064-0064-libfs.c",
+    "lines": [
+      {
+        "line": 102,
+        "text": " * d_scan_positives - return next positive dentry after skipping some."
+      },
+      {
+        "line": 121,
+        "text": "struct dentry *d_scan_positives(struct dentry *dentry,"
+      },
+      {
+        "line": 142,
+        "text": "EXPORT_SYMBOL(d_scan_positives);"
+      },
+      {
+        "line": 165,
+        "text": "\t\t\tto = d_scan_positives(dentry, to, offset - 3);"
+      },
+      {
+        "line": 200,
+        "text": "\twhile ((next = d_scan_positives(dentry, next, 0)) != NULL) {"
+      }
+    ],
+    "matching_emitted_definitions": []
+  },
+  "__initstub__kmod_namei__532_1249_init_fs_namei_sysctls5": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__lookup_slow": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__start_dirop": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "lock_rename_child": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "lock_two_directories": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "lookup_noperm": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [
+      {
+        "line": 3104,
+        "text": "\td = lookup_noperm_unlocked(&last, parent_path.dentry);"
+      },
+      {
+        "line": 3172,
+        "text": "int lookup_noperm_common(struct qstr *qname, struct dentry *base)"
+      },
+      {
+        "line": 3205,
+        "text": "\terr = lookup_noperm_common(qname, base);"
+      },
+      {
+        "line": 3212,
+        "text": " * try_lookup_noperm - filesystem helper to lookup single pathname component"
+      },
+      {
+        "line": 3232,
+        "text": "struct dentry *try_lookup_noperm(struct qstr *name, struct dentry *base)"
+      },
+      {
+        "line": 3236,
+        "text": "\terr = lookup_noperm_common(name, base);"
+      },
+      {
+        "line": 3242,
+        "text": "EXPORT_SYMBOL(try_lookup_noperm);"
+      },
+      {
+        "line": 3256,
+        "text": " *\t    - same errors as try_lookup_noperm() or"
+      },
+      {
+        "line": 3316,
+        "text": " * lookup_noperm_unlocked - filesystem helper to lookup single pathname component"
+      },
+      {
+        "line": 3326,
+        "text": " * Unlike try_lookup_noperm() it *does* revalidate the dentry if it already"
+      },
+      {
+        "line": 3331,
+        "text": " *\t   - same errors as try_lookup_noperm()"
+      },
+      {
+        "line": 3333,
+        "text": "struct dentry *lookup_noperm_unlocked(struct qstr *name, struct dentry *base)"
+      },
+      {
+        "line": 3338,
+        "text": "\terr = lookup_noperm_common(name, base);"
+      },
+      {
+        "line": 3347,
+        "text": "EXPORT_SYMBOL(lookup_noperm_unlocked);"
+      },
+      {
+        "line": 3350,
+        "text": " * Like lookup_noperm_unlocked(), except that it yields ERR_PTR(-ENOENT)"
+      },
+      {
+        "line": 3353,
+        "text": " * _can_ become positive at any time, so callers of lookup_noperm_unlocked()"
+      },
+      {
+        "line": 3359,
+        "text": " *\t   - same errors as try_lookup_noperm()"
+      },
+      {
+        "line": 3361,
+        "text": "struct dentry *lookup_noperm_positive_unlocked(struct qstr *name,"
+      },
+      {
+        "line": 3366,
+        "text": "\tret = lookup_noperm_unlocked(name, base);"
+      },
+      {
+        "line": 3373,
+        "text": "EXPORT_SYMBOL(lookup_noperm_positive_unlocked);"
+      },
+      {
+        "line": 3450,
+        "text": "\tint err = lookup_noperm_common(name, parent);"
+      },
+      {
+        "line": 3475,
+        "text": "\tint err = lookup_noperm_common(name, parent);"
+      },
+      {
+        "line": 3569,
+        "text": "\tchild = try_lookup_noperm(&QSTR(\"ptr\"), parent);"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "lookup_noperm_common",
+      "lookup_noperm_positive_unlocked",
+      "lookup_noperm_unlocked"
+    ]
+  },
+  "lookup_one": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [
+      {
+        "line": 1791,
+        "text": "static struct dentry *lookup_one_qstr(const struct qstr *name,"
+      },
+      {
+        "line": 3015,
+        "text": "\t\tdentry = lookup_one_qstr(name, parent, lookup_flags);"
+      },
+      {
+        "line": 3201,
+        "text": "static int lookup_one_common(struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3245,
+        "text": " * lookup_one_unlocked - lookup single pathname component"
+      },
+      {
+        "line": 3261,
+        "text": "struct dentry *lookup_one_unlocked(struct mnt_idmap *idmap, struct qstr *name,"
+      },
+      {
+        "line": 3267,
+        "text": "\terr = lookup_one_common(idmap, name, base);"
+      },
+      {
+        "line": 3276,
+        "text": "EXPORT_SYMBOL(lookup_one_unlocked);"
+      },
+      {
+        "line": 3279,
+        "text": " * lookup_one_positive_unlocked - lookup single pathname component"
+      },
+      {
+        "line": 3288,
+        "text": " * time, so callers of lookup_one_unlocked() need to be very careful; pinned"
+      },
+      {
+        "line": 3299,
+        "text": " *\t   - same errors as lookup_one_unlocked()."
+      },
+      {
+        "line": 3301,
+        "text": "struct dentry *lookup_one_positive_unlocked(struct mnt_idmap *idmap,"
+      },
+      {
+        "line": 3305,
+        "text": "\tstruct dentry *ret = lookup_one_unlocked(idmap, name, base);"
+      },
+      {
+        "line": 3313,
+        "text": "EXPORT_SYMBOL(lookup_one_positive_unlocked);"
+      },
+      {
+        "line": 3397,
+        "text": "\tint err = lookup_one_common(idmap, name, parent);"
+      },
+      {
+        "line": 3427,
+        "text": "\tint err = lookup_one_common(idmap, name, parent);"
+      },
+      {
+        "line": 3897,
+        "text": "\td1 = lookup_one_qstr(old_last, rd->old_parent,"
+      },
+      {
+        "line": 3912,
+        "text": "\td2 = lookup_one_qstr(new_last, rd->new_parent,"
+      },
+      {
+        "line": 3979,
+        "text": "\terr = lookup_one_common(rd->mnt_idmap, old_last, rd->old_parent);"
+      },
+      {
+        "line": 3982,
+        "text": "\terr = lookup_one_common(rd->mnt_idmap, new_last, rd->new_parent);"
+      },
+      {
+        "line": 4006,
+        "text": "\td2 = lookup_one_qstr(new_last, rd->new_parent,"
+      },
+      {
+        "line": 4078,
+        "text": "\terr = lookup_one_common(rd->mnt_idmap, new_last, rd->new_parent);"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "lookup_one_common",
+      "lookup_one_positive_unlocked",
+      "lookup_one_qstr",
+      "lookup_one_unlocked"
+    ]
+  },
+  "lookup_one_positive_killable": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "lookup_one_qstr_excl": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "set_root.16514": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [
+      {
+        "line": 1100,
+        "text": "static int set_root(struct nameidata *nd)"
+      },
+      {
+        "line": 1137,
+        "text": "\t\tint error = set_root(nd);"
+      },
+      {
+        "line": 2311,
+        "text": "\t\t\terror = ERR_PTR(set_root(nd));"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "set_root"
+    ]
+  },
+  "start_creating_killable": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "start_removing_killable": {
+    "source": "fs/namei.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/input-port/new/0001-namei.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__initstub__kmod_fsnotify__393_728_fsnotify_init1": {
+    "source": "fs/notify/fsnotify.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0078-0078-fsnotify.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__initstub__kmod_ramfs__465_329_init_ramfs_fs5": {
+    "source": "fs/ramfs/inode.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0097-0097-inode.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "__initstub__kmod_tracefs__462_809_tracefs_init1": {
+    "source": "fs/tracefs/inode.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0104-0104-inode.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "init_once.22116": {
+    "source": "fs/tracefs/inode.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0104-0104-inode.c",
+    "lines": [
+      {
+        "line": 776,
+        "text": "static void init_once(void *foo)"
+      },
+      {
+        "line": 780,
+        "text": "\t/* inode_init_once() calls memset() on the vfs_inode portion */"
+      },
+      {
+        "line": 781,
+        "text": "\tinode_init_once(&ti->vfs_inode);"
+      },
+      {
+        "line": 795,
+        "text": "\t\t\t\t\t\t init_once);"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "init_once"
+    ]
+  },
+  "__initstub__kmod_inode__699_1106_bpf_init5": {
+    "source": "kernel/bpf/inode.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0125-0125-inode.c",
+    "lines": [],
+    "matching_emitted_definitions": []
+  },
+  "p_next.22892": {
+    "source": "security/apparmor/apparmorfs.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0128-0128-apparmorfs.c",
+    "lines": [
+      {
+        "line": 2337,
+        "text": " * p_next - read the next profile entry"
+      },
+      {
+        "line": 2346,
+        "text": "static void *p_next(struct seq_file *f, void *p, loff_t *pos)"
+      },
+      {
+        "line": 2360,
+        "text": " * Release all locking done by p_start/p_next on namespace tree"
+      },
+      {
+        "line": 2396,
+        "text": "\t.next = p_next,"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "p_next"
+    ]
+  },
+  "p_start.22890": {
+    "source": "security/apparmor/apparmorfs.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0128-0128-apparmorfs.c",
+    "lines": [
+      {
+        "line": 2310,
+        "text": " * p_start - start a depth first traversal of profile tree"
+      },
+      {
+        "line": 2318,
+        "text": "static void *p_start(struct seq_file *f, loff_t *pos)"
+      },
+      {
+        "line": 2360,
+        "text": " * Release all locking done by p_start/p_next on namespace tree"
+      },
+      {
+        "line": 2395,
+        "text": "\t.start = p_start,"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "p_start"
+    ]
+  },
+  "p_stop.22891": {
+    "source": "security/apparmor/apparmorfs.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0128-0128-apparmorfs.c",
+    "lines": [
+      {
+        "line": 2356,
+        "text": " * p_stop - stop depth first traversal"
+      },
+      {
+        "line": 2362,
+        "text": "static void p_stop(struct seq_file *f, void *p)"
+      },
+      {
+        "line": 2397,
+        "text": "\t.stop = p_stop,"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "p_stop"
+    ]
+  },
+  "remove_one.22762": {
+    "source": "security/inode.c",
+    "actual_source": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/retained/inputs/0129-0129-inode.c",
+    "lines": [
+      {
+        "line": 277,
+        "text": "static void remove_one(struct dentry *victim)"
+      },
+      {
+        "line": 305,
+        "text": "\tsimple_recursive_removal(dentry, remove_one);"
+      }
+    ],
+    "matching_emitted_definitions": [
+      "remove_one"
+    ]
+  }
+}

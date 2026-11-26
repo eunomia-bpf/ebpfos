@@ -649,3 +649,20 @@ producer to obtain actual dependency/type diagnostics. No further full
 frontend confirmation is needed. Source success does not establish the
 new shared layouts,old-object acceptance,field authority or migration
 inverse against the frozen Native BTF. Those premises remain open.
+
+Read-only inspection of retained final Source IR and candidate C separates
+the45 missing-root observations:7 generated init stubs,6 original names
+whose unsuffixed definition exists in the final TU,4 C bodies without a
+separate exact IR definition,and28 with no same-named definition found in
+the candidate C file or final TU. The latter28 still need header/macro and
+replacement-protocol correspondence;this is not an upstream absence claim.
+For the4 present C bodies,__d_add is static inline;ext4_lookup,
+kernfs_iop_lookup and empty_dir_lookup are wrapped by WRAP_DIR_LOOKUP and
+the operations tables select their _unlocked entries. The6 emitted names
+are set_root,init_once,p_next,p_start,p_stop and remove_one. These are
+observations,not six granted aliases or four discharged entry obligations.
+All45 remain open in missing-review.csv,with exact source lines and emitted
+definition lists. No C frontend,Source transformation or publication reruns
+were performed for this inspection. The actual compiler discovery1800
+reads all26 original TU roots next;its catalog is not replaced by ext4's
+older saved entries.
