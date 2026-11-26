@@ -40,7 +40,7 @@
     "--recipe",
     "lib/.percpu_counter.o.cmd"
   ],
-  "status": "different code compiled;1902ordinary/site replay in progress;candidate entry host preparation dry-run0,no candidate execution",
+  "status": "ordinary verified/siteOPEN38;own actual candidate entry/full diagnostic next,no candidate runtime or timing",
   "site_report": "pending;must precede any candidate execution",
   "first_kept_gain_seconds": null,
   "limits": "No batch/threshold/barrier/contract/CPU/benchmark tuning,no image/Native change,no estimated gain from prefix counts. Original1888 is function reach,not reach of an optimized comparison branch or candidate entry. New candidate needs its own actual-entry witness if admitted/different code. No repeat of the old identical implementation or any timed cohort. Exact retained integer/abs semantics remain explicit source premises;not a full proof.",
@@ -148,11 +148,12 @@
       "native"
     ],
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-sites-20261126",
-    "status": "pending existing guest-memory admission;no normal/site verdict,no candidate execution",
+    "status": "complete0;original/candidate ordinary verified0;original siteaccepted,candidateOPEN38/0failures",
     "available_gib_before_submit": 16,
     "dry_run": "0;2 original/candidate requests;6144MiB4CPU/loadjobs4/60s unchanged",
     "source_result_commit": "cd8c14709e",
-    "pending_observation": "next12-counter-two-sided/sites-1902/pending-observation.json"
+    "pending_observation": "next12-counter-two-sided/sites-1902/pending-observation.json",
+    "result": "next12-counter-two-sided/sites-1902/result.json"
   },
   "candidate_entry_preparation_command": [
     "prlimit",

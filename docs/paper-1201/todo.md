@@ -450,3 +450,5 @@ USECASE11-26 19:37 case2结果续：1860五臂/两对，新增pair02 control23.3
 USECASE11-26 W2发送归属源码：__tcp_transmit_skb初发/重传都合入socket当前lease，会将已排队skb旧字节的聚合标记改成后来更早deadline的请求；移除该写入，保留正payload接受时的task→skb及通用clone/header-copy/分段标记传递。未来打包器去掉旧tcp_output采用体，仍保留该TU作为改头文件下的源码lowering诊断；不把C原样当布局/holder等价。既有producer dry-run0，源码编译待收；无新TCP guest/运行结论，不称修复历史WARN。w2-transmit-ownership-plan.json。
 
 USECASE11-26 W2发送归属1680b325f6经1907现有producer确认0：__tcp_transmit_skb compiled/无缺root，tcp_output.c投影与冻结源码逐字节相同，改头文件下编译不作布局/holder等价；packager原命令漏--out的rc2单独保留，补齐参数的主机dry-run0，无producer/guest重跑。完整证据source-results/W2-1907。无普通/site/guest、旧TCP WARN修复或W2完整策略结论。
+
+USECASE11-26 counter双边稿1902准入已完成0：原/候选普通verified/load_error0/control0/log未截断，原版siteaccepted0pending、候选OPEN38/0failures（source/BTF/guard及3项write-set未解决，非完整证明）；完整报告next12-counter-two-sided/sites-1902。1905候选入口实际脚本准备0已留，下一步仅该新版本自己的一次真实libbpf入口诊断；当前候选尚未执行/计时，N36/M29/kept0不变，不重跑旧稿或两现行计时组。

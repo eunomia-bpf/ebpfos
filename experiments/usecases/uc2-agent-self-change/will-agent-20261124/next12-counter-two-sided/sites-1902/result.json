@@ -1,0 +1,46 @@
+{
+  "job": 1902,
+  "trial": "1795721363218828048",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-sites-20261126",
+  "versions": [
+    {
+      "id": "percpu_counter_add_batch-original",
+      "normal_status": "verified",
+      "load_error": 0,
+      "control_status": "verified",
+      "control_load_error": "0",
+      "log_truncated": false,
+      "site_status": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "pending_categories": {},
+      "published": false
+    },
+    {
+      "id": "percpu_counter_add_batch-two-sided",
+      "normal_status": "verified",
+      "load_error": 0,
+      "control_status": "verified",
+      "control_load_error": "0",
+      "log_truncated": false,
+      "site_status": "open",
+      "site_failures": 0,
+      "site_pending": 38,
+      "pending_categories": {
+        "site": 5,
+        "write_set": 3,
+        "coverage": 30
+      },
+      "published": false
+    }
+  ],
+  "decision": "normal verified;siteOPEN38/0failures permits own untimed entry diagnostic under existing loop rule,not full proof",
+  "candidate_published": false,
+  "task_time_delta_seconds": null,
+  "service_p99_ms": null,
+  "candidate_data_integrity": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Ordinary/site report only,no candidate execution. Source/BTF/guard correspondence and3 write-set premises remain unresolved;not semantic equivalence,lifetime,isolation or task-time proof. Candidate requires its own hardware entry/full diagnostic before a unique five-pair cohort."
+}
