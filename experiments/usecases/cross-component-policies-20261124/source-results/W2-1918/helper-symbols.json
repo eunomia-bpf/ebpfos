@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "function": "wb_workfn",
+      "helper_symbols": []
+    },
+    {
+      "function": "writeback_inodes_wb",
+      "helper_symbols": []
+    },
+    {
+      "function": "__writeback_inodes_sb_nr",
+      "helper_symbols": []
+    },
+    {
+      "function": "sync_inodes_sb",
+      "helper_symbols": []
+    },
+    {
+      "function": "bdi_split_work_to_wbs",
+      "helper_symbols": []
+    },
+    {
+      "function": "wb_writeback",
+      "helper_symbols": []
+    },
+    {
+      "function": "finish_writeback_work",
+      "helper_symbols": []
+    }
+  ],
+  "limits": "Only emitted objects;not proof of the excluded changed function or full call closure."
+}

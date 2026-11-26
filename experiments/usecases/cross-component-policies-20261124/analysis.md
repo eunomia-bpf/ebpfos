@@ -2139,3 +2139,26 @@ w2-writeback-initiator-source-plan.json;actual emitted/omitted roots will be
 recorded after the committed source is compiled. No image or guest.
 Task/work storage and population,lifetime,per-folio attribution,application
 request boundaries,full holders and normal/site/binding remain unresolved.
+
+Actual producer1918/trial1795726164855504968 returned0 on committed
+d944d5e4a3 (23GiB available,AS12GiB);this does NOT validate the changed
+cgroup initiator. fs/fs-writeback.c:230-1264 gates that definition on
+CONFIG_CGROUP_WRITEBACK. The frozen config has CONFIG_MEMCG=y but
+CONFIG_BLK_CGROUP off;init/Kconfig:1127 makes CGROUP_WRITEBACK depend on
+both,so the target body is excluded. No configuration or macro is forced.
+
+| Requested roots | Actual result |
+|---|---|
+| cgroup_writeback_by_id (changed body) | configuration-excluded;not compiled |
+| wb_workfn,writeback_inodes_wb,__writeback_inodes_sb_nr,sync_inodes_sb,bdi_split_work_to_wbs,wb_writeback,finish_writeback_work | seven emitted roots compiled |
+| wb_check_background_flush,wb_check_old_data_flush,wb_check_start_all,wb_do_writeback | static roots not independently emitted |
+
+The seven outputs are configured producer diagnostics,not twelve successful
+root compilations or evidence for the excluded edit. Full metadata,actual
+symbol tables,config/source observations and resource logs are retained
+under source-results/W2-1918;all twelve requested outcomes enter the existing
+source-results.csv. Peak process-tree RSS was
+2126401536 bytes. The undeclared-local correction remains source-only;
+no normal/site,binding,guest,deadline effect or historical fault repair is
+established. The work marker represents explicit flush urgency,not the
+original request identity of every dirty folio.

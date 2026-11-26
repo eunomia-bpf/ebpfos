@@ -1,0 +1,24 @@
+{
+  "kernel_commit": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "files": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/kernel.config",
+      "selected_lines": [
+        "CONFIG_MEMCG=y",
+        "# CONFIG_BLK_CGROUP is not set"
+      ],
+      "cgroup_writeback_enabled": false
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+      "selected_lines": [
+        "CONFIG_MEMCG=y",
+        "# CONFIG_BLK_CGROUP is not set"
+      ],
+      "cgroup_writeback_enabled": false
+    }
+  ],
+  "source_gate": "fs/fs-writeback.c:230-1264 CONFIG_CGROUP_WRITEBACK",
+  "kconfig": "init/Kconfig:1127 depends on MEMCG && BLK_CGROUP",
+  "limits": "Pinned config/source observation;does not compile the excluded target or validate that changed body. Other missing roots are separate non-emission records."
+}

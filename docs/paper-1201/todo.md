@@ -508,3 +508,5 @@ USECASE11-26 W3默认页路由源码：gfp.h默认/node/bulk包装在底层helpe
 USECASE11-26 W3默认页路由1d8cc75d93经1917/trial1795725895048717350 producer完成0：get_free_pages/get_zeroed_page及三个底层根均compiled，无缺root；零页包装C逐字未变，五对象无新增策略/helper UND。AS12GiB/available17GiB/RSS1584918528B，完整metadata/符号/资源及逐函数CSV在source-results/W3-1917。仅这两个默认API源码路由修正；其他默认/pagecache/页表入口及owner/nodeauthority/人口/holder/准入未闭合，无guest/镜像/放置或计时结论。
 
 USECASE11-26 W2显式cgroup flush源码：当前cgroup_writeback_by_id补丁引用未声明lease局部量，现用成功分配work时发起task已有显式deadline/id，经现有helper写入；仅flush work紧急度，不冒充全部dirty folio原归属。队列/ref/completion/failure及worker借用恢复不变；w2-writeback-initiator-source-plan.json dry0，提交后只编译现有fs-writeback单TU/12请求root，无此前compiler/guest失败或重跑声称，无新guest/镜像/准入结论。
+
+USECASE11-26 W2 initiator1918/trial1795726164855504968完成0但不验证改动函数：冻结CONFIG_BLK_CGROUP关，CGROUP_WRITEBACK依赖MEMCG&&BLK_CGROUP，故cgroup_writeback_by_id整段被配置排除；另7根compiled、4静态根未独立产出，12项逐条CSV/配置门/完整证据在source-results/W2-1918。AS12GiB/available23GiB/RSS2126401536B；未强制宏/改配置/重跑，源码修正仍未编译验证，无normal/site/guest/收益结论。

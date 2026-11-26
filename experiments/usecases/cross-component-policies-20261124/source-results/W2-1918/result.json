@@ -1,0 +1,35 @@
+{
+  "job": 1918,
+  "trial": "1795726164855504968",
+  "source_commit": "d944d5e4a3",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-writeback-initiator-source-20261126",
+  "returncode": 0,
+  "compiled_functions": [
+    "wb_workfn",
+    "writeback_inodes_wb",
+    "__writeback_inodes_sb_nr",
+    "sync_inodes_sb",
+    "bdi_split_work_to_wbs",
+    "wb_writeback",
+    "finish_writeback_work"
+  ],
+  "requested_not_emitted": [
+    "cgroup_writeback_by_id",
+    "wb_check_background_flush",
+    "wb_check_old_data_flush",
+    "wb_check_start_all",
+    "wb_do_writeback"
+  ],
+  "changed_function": "cgroup_writeback_by_id",
+  "changed_function_compiled": false,
+  "changed_function_status": "configuration_excluded",
+  "configuration_observations": "configuration-observations.json",
+  "sampled_tree_rss_peak_bytes": 2126401536,
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Producer0 covers7 other emitted roots only;it does not validate the changed cgroup flush body. Four other static roots not independently emitted. The undefined local source correction remains source-only,not a compiler result or runtime fix. No configuration forced/retry. Work urgency is not all dirty folio ownership;storage/population/holders/request lifetime/full policy remain open."
+}
