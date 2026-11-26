@@ -1,0 +1,928 @@
+{
+  "target": "___slab_alloc",
+  "source": "/workspaces/repository/kernel/mm/slub.c",
+  "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/___slab_alloc.c",
+  "recipe": "mm/.slub.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126/slub.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126/bound/bound-0.o",
+      "program": "___slab_alloc",
+      "target": "___slab_alloc",
+      "tier": "auto",
+      "source_sections": [
+        ".text.___slab_alloc"
+      ],
+      "text_target": false,
+      "scope_records": {
+        "___slab_alloc": {
+          "source_origins": {
+            "___slab_alloc": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/mm/slub.c",
+                "line": 4378,
+                "linkage_name": "",
+                "name": "___slab_alloc",
+                "unit": "/ebpfos/source/mm/slub.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "arch_atomic_read",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 52,
+                  "linkage_name": "",
+                  "name": "arch_set_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "native_save_fl",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 35,
+                  "linkage_name": "",
+                  "name": "native_irq_disable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 40,
+                  "linkage_name": "",
+                  "name": "native_irq_enable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 107,
+                  "linkage_name": "",
+                  "name": "arch_local_save_flags",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 112,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_disable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 117,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_enable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 125,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_save",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 144,
+                  "linkage_name": "",
+                  "name": "arch_irqs_disabled_flags",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 156,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_restore",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 26,
+                  "linkage_name": "",
+                  "name": "set_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 455,
+                  "linkage_name": "",
+                  "name": "raw_atomic_read",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/gfp.h",
+                  "line": 47,
+                  "linkage_name": "",
+                  "name": "gfpflags_allow_spinning",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/jump_label.h",
+                  "line": 246,
+                  "linkage_name": "",
+                  "name": "static_key_count",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 154,
+                  "linkage_name": "",
+                  "name": "__list_add",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 175,
+                  "linkage_name": "",
+                  "name": "list_add",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/memcontrol.h",
+                  "line": 1744,
+                  "linkage_name": "",
+                  "name": "memcg_kmem_online",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1719,
+                  "linkage_name": "",
+                  "name": "folio_large_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1761,
+                  "linkage_name": "",
+                  "name": "folio_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3010,
+                  "linkage_name": "",
+                  "name": "lowmem_page_address",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3021,
+                  "linkage_name": "",
+                  "name": "folio_address",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3031,
+                  "linkage_name": "",
+                  "name": "page_is_pfmemalloc",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 224,
+                  "linkage_name": "",
+                  "name": "_compound_head",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 841,
+                  "linkage_name": "",
+                  "name": "folio_test_head",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 862,
+                  "linkage_name": "",
+                  "name": "folio_test_large",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 1040,
+                  "linkage_name": "",
+                  "name": "PageSlab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 1040,
+                  "linkage_name": "",
+                  "name": "__SetPageSlab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 405,
+                  "linkage_name": "",
+                  "name": "spin_unlock_irqrestore",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 423,
+                  "linkage_name": "",
+                  "name": "_spin_trylock_irqsave",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock_api_smp.h",
+                  "line": 108,
+                  "linkage_name": "",
+                  "name": "_raw_spin_trylock_irqsave",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/internal.h",
+                  "line": 934,
+                  "linkage_name": "",
+                  "name": "alloc_frozen_pages_noprof",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 132,
+                  "linkage_name": "",
+                  "name": "page_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 151,
+                  "linkage_name": "",
+                  "name": "slab_address",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 171,
+                  "linkage_name": "",
+                  "name": "slab_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 176,
+                  "linkage_name": "",
+                  "name": "slab_size",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 558,
+                  "linkage_name": "",
+                  "name": "slab_obj_exts",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 587,
+                  "linkage_name": "",
+                  "name": "slab_set_stride",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 441,
+                  "linkage_name": "",
+                  "name": "get_node",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 504,
+                  "linkage_name": "",
+                  "name": "freelist_ptr_encode",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 517,
+                  "linkage_name": "",
+                  "name": "freelist_ptr_decode",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 530,
+                  "linkage_name": "",
+                  "name": "get_freepointer",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 541,
+                  "linkage_name": "",
+                  "name": "set_freepointer",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 556,
+                  "linkage_name": "",
+                  "name": "freeptr_outside_object",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 565,
+                  "linkage_name": "",
+                  "name": "get_info_end",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 594,
+                  "linkage_name": "",
+                  "name": "oo_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 613,
+                  "linkage_name": "",
+                  "name": "slab_set_pfmemalloc",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 777,
+                  "linkage_name": "",
+                  "name": "need_slab_obj_exts",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 791,
+                  "linkage_name": "",
+                  "name": "obj_exts_size_in_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 796,
+                  "linkage_name": "",
+                  "name": "obj_exts_offset_in_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 806,
+                  "linkage_name": "",
+                  "name": "obj_exts_fit_within_slab_leftover",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 872,
+                  "linkage_name": "",
+                  "name": "obj_exts_offset_in_object",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 2104,
+                  "linkage_name": "",
+                  "name": "init_slab_obj_exts",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 2239,
+                  "linkage_name": "",
+                  "name": "alloc_slab_obj_exts_early",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 2709,
+                  "linkage_name": "",
+                  "name": "setup_object",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3237,
+                  "linkage_name": "",
+                  "name": "alloc_slab_page",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3388,
+                  "linkage_name": "",
+                  "name": "account_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3414,
+                  "linkage_name": "",
+                  "name": "allocate_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3491,
+                  "linkage_name": "new_slab",
+                  "name": "new_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3519,
+                  "linkage_name": "",
+                  "name": "free_new_slab_nolock",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3562,
+                  "linkage_name": "",
+                  "name": "slab_set_node_partial",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3576,
+                  "linkage_name": "",
+                  "name": "__add_partial",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3586,
+                  "linkage_name": "",
+                  "name": "add_partial",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3646,
+                  "linkage_name": "",
+                  "name": "alloc_single_from_new_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                }
+              ],
+              "instructions_without_location": 52,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            },
+            "get_from_partial": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/mm/slub.c",
+                "line": 3888,
+                "linkage_name": "",
+                "name": "get_from_partial",
+                "unit": "/ebpfos/source/mm/slub.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 72,
+                  "linkage_name": "",
+                  "name": "arch_clear_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "native_save_fl",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 35,
+                  "linkage_name": "",
+                  "name": "native_irq_disable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 40,
+                  "linkage_name": "",
+                  "name": "native_irq_enable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 107,
+                  "linkage_name": "",
+                  "name": "arch_local_save_flags",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 112,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_disable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 117,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_enable",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 125,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_save",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 144,
+                  "linkage_name": "",
+                  "name": "arch_irqs_disabled_flags",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/irqflags.h",
+                  "line": 156,
+                  "linkage_name": "",
+                  "name": "arch_local_irq_restore",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 39,
+                  "linkage_name": "",
+                  "name": "clear_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/gfp.h",
+                  "line": 47,
+                  "linkage_name": "",
+                  "name": "gfpflags_allow_spinning",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 224,
+                  "linkage_name": "",
+                  "name": "__list_del",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 244,
+                  "linkage_name": "",
+                  "name": "__list_del_entry",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 258,
+                  "linkage_name": "",
+                  "name": "list_del",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 393,
+                  "linkage_name": "",
+                  "name": "list_is_head",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 405,
+                  "linkage_name": "",
+                  "name": "spin_unlock_irqrestore",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 423,
+                  "linkage_name": "",
+                  "name": "_spin_trylock_irqsave",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock_api_smp.h",
+                  "line": 108,
+                  "linkage_name": "",
+                  "name": "_raw_spin_trylock_irqsave",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 441,
+                  "linkage_name": "",
+                  "name": "get_node",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 517,
+                  "linkage_name": "",
+                  "name": "freelist_ptr_decode",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 530,
+                  "linkage_name": "",
+                  "name": "get_freepointer",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 608,
+                  "linkage_name": "",
+                  "name": "slab_test_pfmemalloc",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3567,
+                  "linkage_name": "",
+                  "name": "slab_clear_node_partial",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3593,
+                  "linkage_name": "",
+                  "name": "remove_partial",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3608,
+                  "linkage_name": "",
+                  "name": "alloc_single_from_partial",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3751,
+                  "linkage_name": "",
+                  "name": "get_from_partial_node",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 4271,
+                  "linkage_name": "",
+                  "name": "pfmemalloc_match",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                }
+              ],
+              "instructions_without_location": 3,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            },
+            "__free_slab": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/mm/slub.c",
+                "line": 3502,
+                "linkage_name": "",
+                "name": "__free_slab",
+                "unit": "/ebpfos/source/mm/slub.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 92,
+                  "linkage_name": "",
+                  "name": "arch___clear_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                  "line": 20,
+                  "linkage_name": "",
+                  "name": "get_current",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 42,
+                  "linkage_name": "",
+                  "name": "___clear_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1719,
+                  "linkage_name": "",
+                  "name": "folio_large_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1743,
+                  "linkage_name": "",
+                  "name": "compound_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1761,
+                  "linkage_name": "",
+                  "name": "folio_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3010,
+                  "linkage_name": "",
+                  "name": "lowmem_page_address",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3021,
+                  "linkage_name": "",
+                  "name": "folio_address",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 841,
+                  "linkage_name": "",
+                  "name": "folio_test_head",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 862,
+                  "linkage_name": "",
+                  "name": "folio_test_large",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 1040,
+                  "linkage_name": "",
+                  "name": "__ClearPageSlab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/swap.h",
+                  "line": 168,
+                  "linkage_name": "",
+                  "name": "mm_account_reclaimed_pages",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 151,
+                  "linkage_name": "",
+                  "name": "slab_address",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 171,
+                  "linkage_name": "",
+                  "name": "slab_order",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 176,
+                  "linkage_name": "",
+                  "name": "slab_size",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slab.h",
+                  "line": 558,
+                  "linkage_name": "",
+                  "name": "slab_obj_exts",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 618,
+                  "linkage_name": "",
+                  "name": "__slab_clear_pfmemalloc",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 815,
+                  "linkage_name": "",
+                  "name": "obj_exts_in_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 2207,
+                  "linkage_name": "",
+                  "name": "free_slab_obj_exts",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/slub.c",
+                  "line": 3400,
+                  "linkage_name": "",
+                  "name": "unaccount_slab",
+                  "unit": "/ebpfos/source/mm/slub.c"
+                }
+              ],
+              "instructions_without_location": 1,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      },
+      "constant_pool": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126/bound/constants-0.o"
+    }
+  ]
+}

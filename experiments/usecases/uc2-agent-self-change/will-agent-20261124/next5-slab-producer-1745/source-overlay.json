@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/slub.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126/slub.c",
+      "use-external-name": false
+    }
+  ]
+}

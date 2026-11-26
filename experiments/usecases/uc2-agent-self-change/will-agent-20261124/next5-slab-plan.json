@@ -21,7 +21,7 @@
   "scope": "existing nested build cgroup from eb5c14d948; loader/control outside build child",
   "frozen": "No image/kernel/Native rebuild, no microbenchmark, no workload/CPU/memory/timing changes, no paper edit, no quiet-host condition",
   "site_report": "Existing item19 original/candidate report before workload; report verdict retained separately from ordinary verifier admission",
-  "status": "source written after reach61d74435e7; producer pending",
+  "status": "compiled but no text binding on frozen base; item19 report pending; no performance run",
   "definition": "___slab_alloc.c",
   "keep_rule_stated_before_any_run": {
     "pairs": 5,
@@ -41,5 +41,16 @@
     "mm/slub.c",
     "--recipe",
     "mm/.slub.o.cmd"
-  ]
+  ],
+  "producer": {
+    "job": "1745",
+    "trial": "1795671943218579917",
+    "request": "/workspaces/store/queue/job-1745/trials/1795671943218579917/request.json",
+    "status": "complete",
+    "returncode": 0,
+    "entries": 1,
+    "text_target": false,
+    "callable_native_symbol_present": false
+  },
+  "source_build_boundary": "No Native/image CC/LD/AR, one component frontend through existing producer"
 }
