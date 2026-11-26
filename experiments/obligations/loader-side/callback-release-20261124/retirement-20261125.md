@@ -206,6 +206,19 @@ flag was wired through. The Redis arm's 9,406 samples in no text symbol are
 the redis-server user-space loop, which is why its definition count is the
 lowest of the three server workloads per sample.
 
+The three application arms' own `cycle*/aot/executed-counts.csv` agree with
+this reader: union 495 / 254 / 200, and 614 distinct definitions across the
+three, and the ROS 2 arm adds 1 more (`pollwake`) for 615 of the 31,692.
+
+Sampling bias, stated beside the number: one round stops every vCPU to read
+its registers, so a vCPU blocked on a spinlock is sampled in the waiting
+state and the lock's own slow path is over-represented. In nginx cycle 1
+`queued_spin_lock_slowpath` is 378 of the 712 in-definition samples (53.1%,
+29.6% of all 1,276) and `default_idle` 47; the same run's 178 distinct
+definitions are therefore not a frequency profile. That costs nothing for the
+count, which is a set, but no per-function weight from this sampler is
+reported.
+
 Union with job 2303's 996 start addresses: 1,286 distinct entries, 1,165 of
 them among the image's 31,692 definitions, i.e. 3.68% of the 31,691 that run
 from boot. Lower bound: 30 s per workload.
