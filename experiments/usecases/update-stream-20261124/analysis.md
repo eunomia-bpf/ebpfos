@@ -954,3 +954,9 @@ No loaded-code entry witness or complete composition proof is claimed.
 Full guest raw data is live-commits/ebefca49.../record.tar.gz;the collector's
 request/receipt/worker/resource records accompany the new table. No new
 guest,compiler invocation or discovery was run to collect this result.
+
+The next one-shot collection1857/trial1795709905254704472 is submitted
+after the committed16-receipt table and actual dry-run0. Its initial queue
+request matches next-arm-after16-plan.json. It runs only the host report
+and observes the next arm completion;no new guest,compilation or discovery
+is scheduled. The next event remains unobserved.
