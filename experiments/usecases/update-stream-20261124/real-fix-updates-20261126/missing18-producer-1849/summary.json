@@ -1,0 +1,22 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1849,
+  "requested_commits": 18,
+  "requested_functions": 22,
+  "packaged_commits": 0,
+  "configured_recipe_absent_commits": 14,
+  "patch_context_failure_commits": 2,
+  "absent_configured_body_commits": 1,
+  "codegen_failure_commits": 1,
+  "component_frontend_outputs": 2,
+  "native_text_symbols_present": 3,
+  "native_text_symbols_absent": 19,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "limits": "No compiler/config/image change or frontend-command substitution. No new package can yet join the live stream. All18 remain explicit unproduced rows, not verifier refusals."
+}

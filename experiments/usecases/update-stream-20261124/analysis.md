@@ -819,3 +819,34 @@ match the18-commit plan. Host available25GiB,per-process AS12GiB and
 8GiB observational reference;two host producer workers. The actual per
 commit results/frontend outputs remain unobserved. Both online guest
 batches continue unchanged;no waiting for their final queue receipts.
+
+## Missing18 producer outcome1849 (RQ2)
+
+The host job completes0 in4.66s and records all18 commits/22 functions.
+It produces0 packages:14 commits fail on absent configured .o.cmd recipes,
+2 fail both directions of zero-fuzz patch projection,1 has no selected body
+in configured Source,and1 reaches a BPF code-generation failure. These are
+per-commit production outcomes;queue success means collection completed.
+There are2 successful C frontend IR outputs and0 image CC/LD/AR.
+
+The absent-body case is pagemap_scan_pte_hole:the definition at task_mmu.c:2960
+is inside CONFIG_PROC_PAGE_MONITOR (860-3202),disabled in the frozen .config;
+llvm-nm on the actual produced Source IR confirms no such definition.
+arena_alloc_pages reaches codegen and fails on __compiletime_assert_612,
+with the min(page_cnt,...) signedness dontcall-error diagnostic retained.
+No compiler lowering or kernel configuration is altered to bypass it.
+ftrace_free_mem and adjust_ptr_min_max_vals/adjust_reg_min_max_vals have
+zero-fuzz context failures;no historical whole-file substitution is made.
+The14 recipe failures name their exact build/.o.cmd paths in commits.csv.
+
+The Native ELF contains3 of the22 exact requested function symbols (both
+adjust_* verifier roots and arena_alloc_pages);19 are absent. That is an
+ELF observation,not an execution claim. The16 commits without Native target
+symbols include the missing-recipe/disabled-body cases and ftrace_free_mem.
+No absent recipe is reconstructed by changing config or borrowing another
+file's compiler command. No produced package can join the live stream yet;
+all18 remain named unavailable-production rows. Complete projection data,
+C frontend/extractor/lowering logs and IR,queue/resource records,and22-row
+function reasons are retained in missing18-producer-1849. The frozen Native,
+image,61 live packages and paper are unchanged. The growing live table is
+reported independently as each completed guest export becomes available.
