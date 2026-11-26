@@ -169,6 +169,11 @@ def real_fixes(tree, plan_path, destination):
         else:
             row.update(run_status='transaction_unobserved', applied='unobserved', rollback='', linked='', restored='',
                        cause='First online transaction not yet observed')
+        if any(load.get('load_error') and not (load.get('native_rejection') or load.get('rejection'))
+               for load in loads):
+            # libbpf can fail before a verifier verdict exists. Retain its
+            # actual diagnostic rather than reading verified_error=0 as proof.
+            row['publication_stderr_tail'] = (read(raw, 'publication.stderr') or '')[-4000:]
         log = read(raw, 'publication.stdout') or ''
         for operation, name in [('publish', 'publish_pause_ns'), ('detach', 'detach_pause_ns')]:
             row[name] = control(log, operation)
@@ -201,7 +206,15 @@ def real_fixes(tree, plan_path, destination):
                 observed_copies=len(observed),
                 load_errors=';'.join(str(load.get('load_error')) for load in observed),
                 verified_errors=';'.join(str(load.get('verified_error')) for load in observed),
+                normal_load_results=';'.join('rejected' if load.get('verified_error') else
+                    'accepted' if load.get('program_id') and load.get('load_error') == 0
+                        and load.get('execution_tier') == 'verified' else 'unobserved' for load in observed),
+                trusted_retry_results=';'.join('loaded' if load.get('verified_error')
+                    and load.get('program_id') and load.get('load_error') == 0 and load.get('execution_tier') == 'trusted'
+                    else 'failed' if load.get('verified_error') and load.get('load_error') else 'unobserved'
+                    for load in observed),
                 tiers=';'.join(str(load.get('tier')) for load in observed),
+                execution_tiers=';'.join(str(load.get('execution_tier', 'unobserved')) for load in observed),
                 program_ids=';'.join(str(load.get('program_id')) for load in observed),
                 bound_text_copies=sum(load in bound for load in observed) if publication else 0,
                 reason=row['cause'], code_execution=row['code_execution']))
@@ -214,6 +227,8 @@ def real_fixes(tree, plan_path, destination):
         retained_packages=sum(bool(row.get('package')) for row in plan['records']),
         receipts_observed=sum(row['run_status'] == 'receipt_observed' for row in commits),
         commits_with_runnable_publication=sum(bool(row['bound_text_entries'] or row['linked_operations']) for row in commits),
+        complete_publication_transactions=sum(row['applied'] == 'yes' for row in commits),
+        partial_publication_transactions=sum(row['applied'] == 'partial' for row in commits),
         commits_without_retained_package=sum(row['run_status'] == 'no_retained_package' for row in commits),
         no_runnable_binding_receipts=sum(row['run_status'] == 'receipt_observed' and not
             (row['bound_text_entries'] or row['linked_operations']) for row in commits),

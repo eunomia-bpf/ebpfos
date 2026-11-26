@@ -850,3 +850,11 @@ C frontend/extractor/lowering logs and IR,queue/resource records,and22-row
 function reasons are retained in missing18-producer-1849. The frozen Native,
 image,61 live packages and paper are unchanged. The growing live table is
 reported independently as each completed guest export becomes available.
+
+The stream report now renders normal-load acceptance/refusal and trusted
+retry as separate per-function observations,using actual execution_tier
+and recorded verified_error/load_error. A libbpf failure with zero or
+absent verifier error is unobserved normal admission,not acceptance;its
+actual publication.stderr tail is retained beside the errno. Complete
+zero-returncode transactions and partial publications have separate counts.
+These are receipt-reporting fields,not a new checker or publication gate.
