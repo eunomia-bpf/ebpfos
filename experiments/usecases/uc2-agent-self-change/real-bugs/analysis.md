@@ -694,3 +694,35 @@ CC/LD/AR, omits native/input/image/exporter builds and does not read the
 current image's constant pools. It needs no01 inputs. Host1941 passes the
 existing node in3.85s, including combined-map aliases and preserved object
 bytes. The44 missing slots remain in the requested206-slot denominator.
+
+## One reason for each undetermined pair, 2026-11-26
+
+Question: for the 103 retained real-fix pairs, where the analysis said only
+that defect attribution is "not established", which single reason does the
+retained data settle on? This is a reading of existing inputs, not a new job:
+`current-pairs.csv` (outcomes), `inputs/real-fixes/<commit>/current-admission/result.json`
+(the verifier's own text per side), the tree's definition census
+(`inputs/inventory/{0,1,2}/functions.tsv`, 31,692 names), the image manifest
+(`inputs/export/manifest.json`), and the 996-entry executed set of job 2303.
+
+[fix-pair-reasons-20261126.csv](fix-pair-reasons-20261126.csv) has one row per
+pair with its class, the census/manifest/executed membership of its function,
+both verdicts and the quoted evidence. Ninety-seven distinct functions carry
+the 103 pairs; 19 of those functions are not definitions of this image at all.
+
+| Reason | Pairs | What the data shows |
+| --- | ---: | --- |
+| a. Not in the image's definition census | 19 | No object of the image carries the function, so no version of it could load. Names include `hid_set_field`, the five `ftrace_*` helpers, `byd_disconnect`, `vcs_write`, `mbox_controller_register`, `cppc_set_perf`. |
+| b. Same program-entry refusal, function never reached | 58 | Both bodies refuse with identical text; the function is outside the measured executed set, so the changed statement is not what the verifier stopped on. |
+| c. Different refusals, each naming a missing input | 4 | `futex_hash_allocate` (old `ldimm64 ... woken_wake_bit_function` vs new `bpf_unspec#0`), `futex_pivot_pending` (option C vs helper), `trace_probe_match_command_args` (`snprintf` varargs vs a 48-byte access at offset 72), `bus_add_device` (option A vs `_printk` varargs). Each refusal names an import or an option, not the fixed statement. |
+| d. Same refusal in a reached function | 4 | `release_task` (`bpf_unspec#0`), `prep_new_page` (trusted-pointer math), `vm_normal_page` (`_printk` varargs), `copy_process` (missing `copy_signal.__key`). These are in the 996-entry executed set, so the verifier did stop on them, on the same limit in both directions. |
+| e. No load verdict retained | 11 | Three `replay_failed` (guest failure after both sides packaged), eight with no normal-load record for the target (`rb_allocate_cpu_buffer` three times, `adjust_ptr_min_max_vals`, `adjust_reg_min_max_vals`, `create_kmalloc_caches`, `new_kmalloc_cache`, `arena_alloc_pages`). |
+| f. Both admitted | 5 | `faux_bus_init`, `dma_map_resource`, `ring_buffer_iter_dropped`, `get_data`, `__sched_fork`: normal verification treats both versions alike, so it has no signal to catch a logic defect. `__sched_fork` is also the bit-precise review's one observed-zero pair (its two halves are structurally identical). |
+| g. Asymmetric admission | 2 | `enable_trigger_private_data_free` / `event_enable_trigger_free` (`159fdc3e01dc`): the change moves which root loses typing, not evidence about the lifetime defect. |
+
+All 103 pairs carry one class: a 19, b 58, c 4, d 4, e 11, f 5, g 2. The
+per-class pair lists are in the CSV, one row per pair with its quoted
+evidence. Limit: a class says why the retained evidence does not decide a
+pair, not that the verifier cannot in principle. Nothing here was re-run; the
+two `replay_failed` pairs and the eight packaged-without-a-target pairs would
+need their retained guest transcripts read, which this table does not do.
