@@ -82,7 +82,7 @@
     "emitted_identical": false
   },
   "cohort_runner": "run-next5-idmap-inline.sh",
-  "cohort_status": "prepared only; not submitted before ordinary/site report",
+  "cohort_status": "actual control/candidate preparations0; identical build paths/workloads; one outer publication and one hold; ready for single cohort",
   "site_command": [
     "python3",
     "-m",
