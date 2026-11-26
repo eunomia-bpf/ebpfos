@@ -1,0 +1,343 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "records": [
+    {
+      "partition": 0,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-00.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-00",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-00.json"
+      ]
+    },
+    {
+      "partition": 1,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-01.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-01",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-01.json"
+      ]
+    },
+    {
+      "partition": 2,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-02.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-02",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-02.json"
+      ]
+    },
+    {
+      "partition": 3,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-03.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-03",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-03.json"
+      ]
+    },
+    {
+      "partition": 4,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-04.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-04",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-04.json"
+      ]
+    },
+    {
+      "partition": 5,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-05.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-05",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-05.json"
+      ]
+    },
+    {
+      "partition": 6,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-06.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-06",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-06.json"
+      ]
+    },
+    {
+      "partition": 7,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-07.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-07",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-07.json"
+      ]
+    },
+    {
+      "partition": 8,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-08.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-08",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-08.json"
+      ]
+    },
+    {
+      "partition": 9,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-09.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-09",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-09.json"
+      ]
+    },
+    {
+      "partition": 10,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-10.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-10",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-10.json"
+      ]
+    },
+    {
+      "partition": 11,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-11.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-11",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-11.json"
+      ]
+    },
+    {
+      "partition": 12,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-12.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-12",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-12.json"
+      ]
+    },
+    {
+      "partition": 13,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-13.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-13",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-13.json"
+      ]
+    },
+    {
+      "partition": 14,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-14.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-14",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-14.json"
+      ]
+    },
+    {
+      "partition": 15,
+      "keys": 5346,
+      "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-15.json",
+      "command": [
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/current-caller-partitions/part-15",
+        "--changed-component-members",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/component-roots.json",
+        "--reader",
+        "/workspaces/store/trees/edit-loop-native/compiler/link-units",
+        "--discover-only",
+        "--component-roots",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-15.json"
+      ]
+    }
+  ],
+  "partition_count": 16,
+  "total_keys": 85536,
+  "all_changed_members_per_partition": 75,
+  "own_parallel_jobs": 2,
+  "per_process_address_space_limit_bytes": 12884901888,
+  "memory_reference_gib": 12,
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "reason": "The existing group-root selector runs after the unchanged full caller graph and needed-set. Partition only output root names, not IR, provenance inputs, or changed members. Each key belongs to exactly one selector; operations groups may repeat across selectors when their methods span them.",
+  "join": "Union components by id, retaining byte equality evidence for duplicate operations groups and identical needed_members/changed_members/inline metadata. No completeness claim before every part has a successful receipt and catalog.",
+  "limits": "No reader rebuild, compiler/JIT/verifier tuning, image change or fresh Source compilation. Two readers share the host; per-process AS limits are not aggregate cgroups. Whole-union output was not obtained; partitioned output is a different representation of the same graph."
+}

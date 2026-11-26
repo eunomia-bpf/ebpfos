@@ -606,3 +606,20 @@ The61 historical packages/81 entries remain host preparations;the current
 per-view caller union and online outcomes are unobserved. Next use the
 retained per-entry observations to name each missing input and distinguish
 post-boot bindings from init-only text. Image CC/LD/AR0/0/0,C frontends0.
+
+## Partition existing output selectors (RQ2)
+
+The failure occurs after needed-set succeeds,while the existing pool keeps
+all6195 constructed overlapping components at once. The existing
+component-roots selector is applied only after that graph and group
+construction. Partitioning the complete85536-key selector into16
+round-robin parts limits output retention without changing any input
+IR,inline records,all75 changes,or the graph/closure algorithm. No reader
+rebuild is involved. All keys occur once;operations groups whose methods
+span parts can repeat and will retain equality observations in the join.
+Sixteen real CLI dry-runs precede submission,with at most2 own readers
+active and12GiB per-process address-space limits/reference per reader.
+This is partitioned output,not16 independent semantic measurements or
+16 different versions. Until every catalog is collected,the current
+caller union remains unobserved. The preparation wrapper only corrects
+its selection-description record to name the optional output filter.

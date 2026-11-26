@@ -1225,7 +1225,8 @@ def main():
         (folder/'selection.json').write_text(json.dumps(dict(
             changed_component_members=str(args.changed_component_members),
             changed_members=changed, components=len(catalog.list()),
-            selection='Existing per-view needed caller paths; no group-root name filter',
+            component_roots=str(args.component_roots) if args.component_roots is not None else None,
+            selection='Existing per-view needed caller paths; optional root selector limits output groups after closure',
             image_build=False, C_frontends=0))+'\n')
     else:
         catalog = (Components.open(args.catalog) if args.catalog else
