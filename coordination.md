@@ -11701,3 +11701,5 @@ USECASE 2026-11-26 14:32UTC: W2 CPU1830十请求完整rc0：candidate ordinary1v
 USECASE 2026-11-26 14:35UTC: 1824原版完整入口诊断已rc0，make PID15981实际命中；arm/remove/detach OK。build/ELF/三clientworker/5命名字节/finalpg_amcheck0，verified1/trusted0/pubrestore1/1、publication/restoration/pipeline errors0。nginx请求错误0；诊断p99 nginx816.17/Redis SET335.615 GET44.927/PG2675.071ms，debug build62.457911665s不作性能结果。next6-lruvec/original-witness-1824/result.json全证据；after-withdraw仍先于实际恢复。候选1828拒绝/未执行、首收益null，不补见证，当前无USECASE活动job。
 
 USECASE 2026-11-26 14:43UTC: case2下一目标filename_lookup（1449 mixed BUILD样本1、1448为0，仅窗口非task归属）；先在已有Linux子树负载上复用原版IR做一次完整入口诊断，正命中后才写候选成功路径控制流版本，next7-filename-plan.json。原census verified；不碰namei-policy其他lane目录/作业，不重跑已完计时，未写新C/未改负载参数。1824已完整关闭，不再等待它。
+
+USECASE 2026-11-26 14:44UTC: filename_lookup原版绑定准备1831/trial1795704265705521396已提交一次，源计划7764a3f395/dry-run0/free25GiB/AS12GiB；只既有original IR/object重绑定，无C候选/Native/镜像编译。Linux子树真实任务入口未测，不从1449混合样本或item6服务样本6/0/0作build归属/收益估计。

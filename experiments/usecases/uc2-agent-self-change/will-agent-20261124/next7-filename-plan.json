@@ -140,6 +140,14 @@
   "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "status": "original-only preparation planned; no new C candidate or timing",
-  "first_kept_gain_seconds": null
+  "status": "original package preparation1831 submitted; no candidate C or build-task reach claim",
+  "first_kept_gain_seconds": null,
+  "original_preparation": {
+    "job": 1831,
+    "trial": "1795704265705521396",
+    "request": "/workspaces/store/queue/job-1831/trials/1795704265705521396/request.json",
+    "available_gib_before_submit": 25,
+    "dry_run": "complete0; reused original component preparation; no C source or image build",
+    "status": "submitted"
+  }
 }
