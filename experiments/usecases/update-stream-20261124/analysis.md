@@ -1140,3 +1140,10 @@ live-commits/21231d8c.../record.tar.gz,and the collector request/receipt/
 resources accompany the table. No guest replay,producer,Source frontend
 or image compilation:CC/LD/AR0/0/0. The committed successor plan continues
 host-only collection from these24 completed arms.
+
+The24-arm snapshot and full raw records are pushed. Successor1874/
+trial1795713762050965085 is submitted after actual dry-run0;its initial
+queue command/request matches next-arm-after24-plan.json. It observes
+one next completion after24 arms with the host-only reporter,no new guest,
+producer or discovery. Thirty-seven retained package arms remain outside
+this snapshot. Image CC/LD/AR0/0/0.
