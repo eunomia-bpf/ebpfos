@@ -107,5 +107,19 @@
     ]
   },
   "cohort_runner": "run-next5-qspin.sh",
-  "cohort_status": "prepared only; never submitted; no trusted fallback measurement"
+  "cohort_status": "prepared only; never submitted; no trusted fallback measurement",
+  "sampling_limit": {
+    "source_commit": "13c03d9411",
+    "source_report": "experiments/obligations/loader-side/callback-release-20261124/retirement-20261125.md",
+    "mechanism": "Each item6 round stops every vCPU to read registers. A vCPU spinning while another stopped vCPU holds the lock is over-represented.",
+    "example": {
+      "workload": "nginx",
+      "cycle": 1,
+      "queued_spin_lock_slowpath_samples": 378,
+      "all_samples": 1276,
+      "in_definition_samples": 712
+    },
+    "interpretation": "Observed samples support reach only. They are neither CPU-time fractions nor a basis for expected task-time effect, predicted speedup or an Amdahl bound.",
+    "decision": "The existing keep_rule uses measured build task time, integrity and publication/restoration only. No sample-share threshold or weight is used."
+  }
 }

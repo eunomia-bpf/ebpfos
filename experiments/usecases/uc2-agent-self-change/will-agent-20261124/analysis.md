@@ -1183,6 +1183,12 @@ in next5-qspin-sites-1750. No trusted fallback or workload run was submitted.
 Its 37/35 observed samples in Linux1448/libbpf1449 establish mixed-window
 reach, not task attribution or an unbiased hotness ranking: the existing
 item6 sampler can overrepresent spin waits when it stops every vCPU.
+VERIFY13c03d9411 records the concrete nginx cycle1 example:378 lock samples
+out of1276 total (712 within definition extents). These are reach observations,
+not CPU-time fractions, predicted speedups or an Amdahl bound. The predeclared
+keep rule remains based on measured build task time, integrity and publication/
+restoration; no sample-share weight enters it. This refused candidate has no
+performance measurement.
 
 Permitted reruns1742/1743 continue. The historical prefix retained under
 next4-rerun-prefix-20261126 has four completed A arms. The two completed
