@@ -751,3 +751,15 @@ dependency on a successful candidate can prevent later candidates from
 running. The first2 are excluded from these batches. Complete59
 preparation logs and commands remain in live-remaining-*. The report
 labels prepared paths without transaction records unobserved,not failed.
+
+The remaining59 first transactions are submitted as two independent queue
+batches:1822/trial1795701435858585369 (30 guests) and1823/trial
+1795701436655049401 (29 guests). Initial queue commands and exact trial
+requests match the committed batch plan. Both are initially running.
+Host available memory before launch is27GiB;the original2GiB/4vCPU
+guest settings and8GiB per-process address-space cap/6GiB observation
+reference per outer job remain unchanged. Only2 own guests can execute
+at a time. No discovery,producer or binary build is part of either
+command. Their actual per-version outcomes remain unobserved. Each
+batch continues after a candidate fails and retains the original runner
+status;its final queue status does not replace per-version receipts.
