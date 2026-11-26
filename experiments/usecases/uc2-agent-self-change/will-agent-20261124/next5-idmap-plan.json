@@ -1,0 +1,67 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "stated_utc": "2026-11-26T05:58:10.340561+00:00",
+  "stated_before_any_run": "New ID-mapping candidate; no producer/site replay/publication/task-time run has started at this commit",
+  "target": "map_id_range_up",
+  "candidate": "idmap-one-extent",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "source": "kernel/user_namespace.c",
+  "recipe": "kernel/.user_namespace.o.cmd",
+  "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/map_id_range_up.c",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-map-id-one-extent-20261126/package",
+  "reach": {
+    "research_questions": [
+      "RQ7",
+      "RQ5"
+    ],
+    "target": "map_id_range_up",
+    "profile": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-libbpf-profile-r3",
+    "samples": 1,
+    "total_samples": 1244,
+    "census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z/diagnostics.json",
+    "retained_original_status": "verified",
+    "retained_original_load_error": 0,
+    "scope": "whole-guest vCPU samples during BUILD window,not build-task attribution or candidate execution; zero/no-hit observations do not prove absence"
+  },
+  "change": "For nr_extents==1,read extent0 and use the exact original unsigned id/id2 range predicates directly; preserve smp_rmb after nr_extents and all other paths. No new state/write/lock/allocation. This is a scalar fast path,not a verifier/runtime safety check.",
+  "semantics": [
+    "Both id2=id+count-1 and last=lower_first+extent_count-1 use original u32 wraparound,including count0 and boundary cases",
+    "Successful translation remains id-lower_first+first",
+    "Zero,2..5 and larger extent counts retain original base/binary-search helpers",
+    "The original publication barrier and extent immutability assumptions remain required; no new boundary contract is granted"
+  ],
+  "keep_rule": {
+    "reference": "next5-sched-plan.json predeclared rule,unchanged",
+    "pairs": 5,
+    "all_five_faster": true,
+    "median_delta_threshold": "median(candidate-control) <= -0.005 * median(control)",
+    "integrity": "all ten arms build_rc0/elf_rc0/pg_amcheck_rc0/four byte phases0/service client+worker statuses0; each candidate publication/restoration errors0,pipeline_bugs0,refused0,linked entries==restored entries",
+    "reach": "Positive actual candidate program counter or JIT hit required before attributing label deltas; missing reach means not_measured,not a kept gain",
+    "otherwise": "withdraw or not_measured with named cause; no second cohort for noise/contention"
+  },
+  "scope": {
+    "option": "--build-cgroup-path /sys/fs/cgroup/case4-build/case4-build",
+    "control": "/sys/fs/cgroup/case4-build/case4-build",
+    "candidate": "/sys/fs/cgroup/case4-build/case4-build",
+    "rule_parent": "/sys/fs/cgroup/case4-build",
+    "services": "sibling nginx/redis/database cgroups in both arms",
+    "fix": "eb5c14d948 + 1d30230ab3 explicit equal-path input",
+    "before_measurement": "Read generated scripts of both actual variants; preserve any discrepancy as named defect"
+  },
+  "workload": "unchanged libbpf tools/lib/bpf build plus nginx/Redis/PostgreSQL;2GiB4vCPU,original windows and five alternating boot pairs",
+  "sequence": [
+    "Single existing prepare.py source producer and record code difference",
+    "One original/candidate normal verify-only log15 site replay plus standalone review",
+    "If candidate normally refused,report it and run no cohort; keep open site premises explicit without new grants",
+    "One cohort only after admission and input/scope previews; retain every arm and host contention"
+  ],
+  "one_run": "Operator no second run unless permission or named bug; no quiet-host requirement; no micro/paper/image rebuild",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

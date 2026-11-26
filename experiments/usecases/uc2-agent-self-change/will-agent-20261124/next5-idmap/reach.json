@@ -1,0 +1,14 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "target": "map_id_range_up",
+  "profile": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-libbpf-profile-r3",
+  "samples": 1,
+  "total_samples": 1244,
+  "census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-post1100-20261121T153927Z/diagnostics.json",
+  "retained_original_status": "verified",
+  "retained_original_load_error": 0,
+  "scope": "whole-guest vCPU samples during BUILD window,not build-task attribution or candidate execution; zero/no-hit observations do not prove absence"
+}

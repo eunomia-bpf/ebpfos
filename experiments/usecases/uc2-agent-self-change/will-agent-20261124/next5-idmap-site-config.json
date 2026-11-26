@@ -1,0 +1,24 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "map_id_range_up-original",
+      "baseline": "map_id_range_up-original",
+      "family": "idmap-one-extent",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "map_id_range_up"
+      ]
+    },
+    {
+      "id": "map_id_range_up-one-extent",
+      "baseline": "map_id_range_up-original",
+      "family": "idmap-one-extent",
+      "files": "{tree}/raw/agent-next5-map-id-one-extent-20261126/package/files.json",
+      "functions": [
+        "map_id_range_up"
+      ]
+    }
+  ],
+  "log_level": 15
+}
