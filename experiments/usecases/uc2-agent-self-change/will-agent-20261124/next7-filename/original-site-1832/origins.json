@@ -1,0 +1,14 @@
+[
+  {
+    "id": "filename_lookup-original-current",
+    "baseline": "filename_lookup-original-current",
+    "family": "build-filename-original-entry",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "filename_lookup",
+    "function": "filename_lookup",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

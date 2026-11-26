@@ -1,0 +1,14 @@
+{
+  "job": 1832,
+  "trial": "1795704388512284788",
+  "returncode": 0,
+  "target": "filename_lookup",
+  "original": true,
+  "normal": "verified",
+  "load_error": 0,
+  "site": "accepted:identical original baseline",
+  "published": false,
+  "executed": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-original-sites-20261126",
+  "limits": "Normal original-body loading only, not Linux build-task entry or new candidate equivalence/performance."
+}

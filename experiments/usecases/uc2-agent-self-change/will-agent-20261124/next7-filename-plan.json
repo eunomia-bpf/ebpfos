@@ -140,7 +140,7 @@
   "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "status": "original ordinary/site1832 and Linux entry-script preparation1833 submitted; no candidate C or executed reach claim",
+  "status": "original admission and Linux entry scripts confirmed; one original full-build witness ready, no C candidate",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1831,
@@ -174,18 +174,20 @@
     "trial": "1795704388512284788",
     "request": "/workspaces/store/queue/job-1832/trials/1795704388512284788/request.json",
     "dry_run": "complete0",
-    "status": "submitted; no function execution",
+    "status": "complete0;original verified/load_error0;site accepted identical baseline",
     "evidence": "next7-filename/original-site-1832",
     "available_gib_before_submit": 25,
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-original-sites-20261126",
-    "scope": "one original-only normal/item19 request,6144MiB4CPU/loadjobs4/60s unchanged"
+    "scope": "one original-only normal/item19 request,6144MiB4CPU/loadjobs4/60s unchanged",
+    "result": "next7-filename/original-site-1832/result.json"
   },
   "entry_preparation": {
     "job": 1833,
     "trial": "1795704413454655589",
     "request": "/workspaces/store/queue/job-1833/trials/1795704413454655589/request.json",
     "dry_run": "complete0",
-    "status": "submitted; no function execution",
-    "evidence": "next7-filename/entry-preparation-1833"
+    "status": "complete0;actual generated hold reviewed;single publisher/scope/early entry/detach sequence preserved",
+    "evidence": "next7-filename/entry-preparation-1833",
+    "result": "next7-filename/entry-preparation-1833/result.json"
   }
 }

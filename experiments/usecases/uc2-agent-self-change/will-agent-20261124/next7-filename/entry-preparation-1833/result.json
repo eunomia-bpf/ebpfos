@@ -1,0 +1,16 @@
+{
+  "job": 1833,
+  "trial": "1795704413454655589",
+  "returncode": 0,
+  "guest": false,
+  "run": "20261126-filename-original-linux-entry-witness",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-filename-original-linux-entry-witness",
+  "review": {
+    "publisher": "one outer image-link, child runs hold directly",
+    "scope": "/sys/fs/cgroup/case4-build/case4-build",
+    "observation": "BEGIN handshake before clients-go; DONE/CLOSE after build-controller/build.done0 before clients wait",
+    "workload": "compile-workload.py --guest --workload linux; same retained tools/lib/api -j4 command",
+    "integrity_limit": "after-withdraw snapshot before outer actual restoration"
+  },
+  "limits": "Prepared shell only, no entry observation or task-time evidence."
+}

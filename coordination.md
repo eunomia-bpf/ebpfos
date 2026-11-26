@@ -11707,3 +11707,5 @@ USECASE 2026-11-26 14:44UTC: filename_lookup原版绑定准备1831/trial17957042
 USECASE 2026-11-26 14:45UTC: filename原版准备1831 rc0，files/image/functions表与收据保留next7-filename/original-preparation-1831；普通/item19单original配置用id+自身baseline。下一普通报告与Linux入口shell准备可并行，尚无新C或任务reach结论。
 
 USECASE 2026-11-26 14:47UTC: filename原版ordinary/item19报告1832/trial1795704388512284788与Linux入口脚本准备1833/trial1795704413454655589已分别提交，dry-run0；报告6144MiB4CPU/loadjobs4/60s不变、free25GiB/AS12GiB。入口实际任务沿1448命令tools/lib/api/libapi.a、-j4/2GiB4CPU，同build cgroup；两步均不执行新候选，待原版报告与实际hold确认后才跑一次入口guest。
+
+USECASE 2026-11-26 14:49UTC: filename原版1832完整verified/load_error0、site原版本体accepted；1833实际hold准备0、单outer发布/匹配build scope、BEGIN先于clients-go、build0后DONE/CLOSE再等client。确切run为20261126-filename-original-linux-entry-witness（按plan取名，不猜路径）；原负载tools/lib/api -j4，候选C尚未写。原版一次入口guest可执行，证据next7-filename。
