@@ -1,0 +1,22 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "obligation": "shared type layout unchanged or migration with inverse",
+  "unchanged_layout_part": "refuted by encoded offsets/types",
+  "full_obligation": "open",
+  "missing_records": [
+    "Composed candidate package BTF/relocations and exact pointer access/mapping",
+    "Migration and saved inverse for existing superblocks/dentries, including pending name lookups and rename holders",
+    "Old-version acceptance of every shared state the new root/hash/rename paths can write",
+    "Image boundary contracts and per-field write authority for these protocol changes"
+  ],
+  "scope": "Pre-composition Source objects only; one alloc_super object contains both old and new named super_block records. Keep both; same name or same total1344B is not equal layout.",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "component_frontends": 0,
+  "new_guest": false
+}

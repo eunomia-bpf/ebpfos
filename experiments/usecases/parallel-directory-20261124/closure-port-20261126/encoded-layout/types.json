@@ -1,0 +1,3418 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "basis": "Actual BTF in frozen Native and retained1799 Source objects; not a composed or loaded package",
+  "observations": [
+    {
+      "input": "native",
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "type_id": 77992,
+      "type": "dentry",
+      "bytes": 192,
+      "members": [
+        {
+          "name": "d_flags",
+          "type_id": 110862,
+          "offset_bits": 0,
+          "type_record": [
+            110862,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "d_seq",
+          "type_id": 102935,
+          "offset_bits": 32,
+          "type_record": [
+            102935,
+            "seqcount_spinlock_t",
+            8,
+            102934
+          ]
+        },
+        {
+          "name": "d_hash",
+          "type_id": 85930,
+          "offset_bits": 64,
+          "type_record": [
+            85930,
+            "hlist_bl_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "d_parent",
+          "type_id": 128,
+          "offset_bits": 192,
+          "type_record": [
+            128,
+            "",
+            2,
+            77992
+          ]
+        },
+        {
+          "name": "",
+          "type_id": 129,
+          "offset_bits": 256,
+          "type_record": [
+            129,
+            "",
+            5,
+            16
+          ],
+          "anonymous_members": [
+            {
+              "name": "__d_name",
+              "type_id": 98986,
+              "offset_bits": 0,
+              "type_record": [
+                98986,
+                "qstr",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "d_name",
+              "type_id": 138,
+              "offset_bits": 0,
+              "type_record": [
+                138,
+                "",
+                10,
+                98986
+              ]
+            }
+          ]
+        },
+        {
+          "name": "d_inode",
+          "type_id": 116,
+          "offset_bits": 384,
+          "type_record": [
+            116,
+            "",
+            2,
+            87095
+          ]
+        },
+        {
+          "name": "d_shortname",
+          "type_id": 103591,
+          "offset_bits": 448,
+          "type_record": [
+            103591,
+            "shortname_store",
+            5,
+            40
+          ]
+        },
+        {
+          "name": "d_op",
+          "type_id": 141,
+          "offset_bits": 768,
+          "type_record": [
+            141,
+            "",
+            2,
+            142
+          ]
+        },
+        {
+          "name": "d_sb",
+          "type_id": 168,
+          "offset_bits": 832,
+          "type_record": [
+            168,
+            "",
+            2,
+            105111
+          ]
+        },
+        {
+          "name": "d_time",
+          "type_id": 110863,
+          "offset_bits": 896,
+          "type_record": [
+            110863,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "d_fsdata",
+          "type_id": 6,
+          "offset_bits": 960,
+          "type_record": [
+            6,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "d_lockref",
+          "type_id": 89960,
+          "offset_bits": 1024,
+          "type_record": [
+            89960,
+            "lockref",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "",
+          "type_id": 130,
+          "offset_bits": 1088,
+          "type_record": [
+            130,
+            "",
+            5,
+            16
+          ],
+          "anonymous_members": [
+            {
+              "name": "d_lru",
+              "type_id": 89776,
+              "offset_bits": 0,
+              "type_record": [
+                89776,
+                "list_head",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "d_wait",
+              "type_id": 657,
+              "offset_bits": 0,
+              "type_record": [
+                657,
+                "",
+                2,
+                112259
+              ]
+            }
+          ]
+        },
+        {
+          "name": "d_sib",
+          "type_id": 85932,
+          "offset_bits": 1216,
+          "type_record": [
+            85932,
+            "hlist_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "d_children",
+          "type_id": 85931,
+          "offset_bits": 1344,
+          "type_record": [
+            85931,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "",
+          "type_id": 131,
+          "offset_bits": 1408,
+          "type_record": [
+            131,
+            "",
+            5,
+            16
+          ],
+          "anonymous_members": [
+            {
+              "name": "d_alias",
+              "type_id": 85932,
+              "offset_bits": 0,
+              "type_record": [
+                85932,
+                "hlist_node",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "d_in_lookup_hash",
+              "type_id": 85930,
+              "offset_bits": 0,
+              "type_record": [
+                85930,
+                "hlist_bl_node",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "d_rcu",
+              "type_id": 75709,
+              "offset_bits": 0,
+              "type_record": [
+                75709,
+                "callback_head",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "waiters",
+              "type_id": 1588,
+              "offset_bits": 0,
+              "type_record": [
+                1588,
+                "",
+                2,
+                76675
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "native",
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "type_id": 105111,
+      "type": "super_block",
+      "bytes": 1344,
+      "members": [
+        {
+          "name": "s_list",
+          "type_id": 89776,
+          "offset_bits": 0,
+          "type_record": [
+            89776,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_dev",
+          "type_id": 78519,
+          "offset_bits": 128,
+          "type_record": [
+            78519,
+            "dev_t",
+            8,
+            54636
+          ]
+        },
+        {
+          "name": "s_blocksize_bits",
+          "type_id": 110861,
+          "offset_bits": 160,
+          "type_record": [
+            110861,
+            "unsigned char",
+            1,
+            1
+          ]
+        },
+        {
+          "name": "s_blocksize",
+          "type_id": 110863,
+          "offset_bits": 192,
+          "type_record": [
+            110863,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_maxbytes",
+          "type_id": 89999,
+          "offset_bits": 256,
+          "type_record": [
+            89999,
+            "loff_t",
+            8,
+            54645
+          ]
+        },
+        {
+          "name": "s_type",
+          "type_id": 169,
+          "offset_bits": 320,
+          "type_record": [
+            169,
+            "",
+            2,
+            83890
+          ]
+        },
+        {
+          "name": "s_op",
+          "type_id": 1473,
+          "offset_bits": 384,
+          "type_record": [
+            1473,
+            "",
+            2,
+            1474
+          ]
+        },
+        {
+          "name": "dq_op",
+          "type_id": 1507,
+          "offset_bits": 448,
+          "type_record": [
+            1507,
+            "",
+            2,
+            1508
+          ]
+        },
+        {
+          "name": "s_qcop",
+          "type_id": 1529,
+          "offset_bits": 512,
+          "type_record": [
+            1529,
+            "",
+            2,
+            1530
+          ]
+        },
+        {
+          "name": "s_export_op",
+          "type_id": 1548,
+          "offset_bits": 576,
+          "type_record": [
+            1548,
+            "",
+            2,
+            1549
+          ]
+        },
+        {
+          "name": "s_flags",
+          "type_id": 110863,
+          "offset_bits": 640,
+          "type_record": [
+            110863,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_iflags",
+          "type_id": 110863,
+          "offset_bits": 704,
+          "type_record": [
+            110863,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_magic",
+          "type_id": 110863,
+          "offset_bits": 768,
+          "type_record": [
+            110863,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_root",
+          "type_id": 128,
+          "offset_bits": 832,
+          "type_record": [
+            128,
+            "",
+            2,
+            77992
+          ]
+        },
+        {
+          "name": "s_umount",
+          "type_id": 101604,
+          "offset_bits": 896,
+          "type_record": [
+            101604,
+            "rw_semaphore",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_count",
+          "type_id": 87244,
+          "offset_bits": 1152,
+          "type_record": [
+            87244,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_active",
+          "type_id": 62922,
+          "offset_bits": 1184,
+          "type_record": [
+            62922,
+            "atomic_t",
+            8,
+            56
+          ]
+        },
+        {
+          "name": "s_security",
+          "type_id": 6,
+          "offset_bits": 1216,
+          "type_record": [
+            6,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_xattr",
+          "type_id": 1550,
+          "offset_bits": 1280,
+          "type_record": [
+            1550,
+            "",
+            2,
+            1551
+          ]
+        },
+        {
+          "name": "s_roots",
+          "type_id": 85929,
+          "offset_bits": 1344,
+          "type_record": [
+            85929,
+            "hlist_bl_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_mounts",
+          "type_id": 1561,
+          "offset_bits": 1408,
+          "type_record": [
+            1561,
+            "",
+            2,
+            91316
+          ]
+        },
+        {
+          "name": "s_bdev",
+          "type_id": 976,
+          "offset_bits": 1472,
+          "type_record": [
+            976,
+            "",
+            2,
+            64019
+          ]
+        },
+        {
+          "name": "s_bdev_file",
+          "type_id": 186,
+          "offset_bits": 1536,
+          "type_record": [
+            186,
+            "",
+            2,
+            83841
+          ]
+        },
+        {
+          "name": "s_bdi",
+          "type_id": 1035,
+          "offset_bits": 1600,
+          "type_record": [
+            1035,
+            "",
+            2,
+            63261
+          ]
+        },
+        {
+          "name": "s_mtd",
+          "type_id": 1562,
+          "offset_bits": 1664,
+          "type_record": [
+            1562,
+            "",
+            2,
+            91630
+          ]
+        },
+        {
+          "name": "s_instances",
+          "type_id": 85932,
+          "offset_bits": 1728,
+          "type_record": [
+            85932,
+            "hlist_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_quota_types",
+          "type_id": 110862,
+          "offset_bits": 1856,
+          "type_record": [
+            110862,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_dquot",
+          "type_id": 99171,
+          "offset_bits": 1920,
+          "type_record": [
+            99171,
+            "quota_info",
+            4,
+            304
+          ]
+        },
+        {
+          "name": "s_writers",
+          "type_id": 101721,
+          "offset_bits": 4352,
+          "type_record": [
+            101721,
+            "sb_writers",
+            4,
+            312
+          ]
+        },
+        {
+          "name": "s_fs_info",
+          "type_id": 6,
+          "offset_bits": 6848,
+          "type_record": [
+            6,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_time_gran",
+          "type_id": 110262,
+          "offset_bits": 6912,
+          "type_record": [
+            110262,
+            "u32",
+            8,
+            58661
+          ]
+        },
+        {
+          "name": "s_time_min",
+          "type_id": 106448,
+          "offset_bits": 6976,
+          "type_record": [
+            106448,
+            "time64_t",
+            8,
+            56110
+          ]
+        },
+        {
+          "name": "s_time_max",
+          "type_id": 106448,
+          "offset_bits": 7040,
+          "type_record": [
+            106448,
+            "time64_t",
+            8,
+            56110
+          ]
+        },
+        {
+          "name": "s_fsnotify_mask",
+          "type_id": 110262,
+          "offset_bits": 7104,
+          "type_record": [
+            110262,
+            "u32",
+            8,
+            58661
+          ]
+        },
+        {
+          "name": "s_fsnotify_info",
+          "type_id": 1570,
+          "offset_bits": 7168,
+          "type_record": [
+            1570,
+            "",
+            2,
+            85008
+          ]
+        },
+        {
+          "name": "s_id",
+          "type_id": 978,
+          "offset_bits": 7232,
+          "type_record": [
+            978,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_uuid",
+          "type_id": 111293,
+          "offset_bits": 7488,
+          "type_record": [
+            111293,
+            "uuid_t",
+            8,
+            1571
+          ]
+        },
+        {
+          "name": "s_uuid_len",
+          "type_id": 110267,
+          "offset_bits": 7616,
+          "type_record": [
+            110267,
+            "u8",
+            8,
+            58663
+          ]
+        },
+        {
+          "name": "s_sysfs_name",
+          "type_id": 1174,
+          "offset_bits": 7624,
+          "type_record": [
+            1174,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_max_links",
+          "type_id": 110862,
+          "offset_bits": 7936,
+          "type_record": [
+            110862,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_d_flags",
+          "type_id": 110862,
+          "offset_bits": 7968,
+          "type_record": [
+            110862,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_vfs_rename_mutex",
+          "type_id": 91664,
+          "offset_bits": 8000,
+          "type_record": [
+            91664,
+            "mutex",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_subtype",
+          "type_id": 19,
+          "offset_bits": 8192,
+          "type_record": [
+            19,
+            "",
+            2,
+            20
+          ]
+        },
+        {
+          "name": "__s_d_op",
+          "type_id": 141,
+          "offset_bits": 8256,
+          "type_record": [
+            141,
+            "",
+            2,
+            142
+          ]
+        },
+        {
+          "name": "s_shrink",
+          "type_id": 1572,
+          "offset_bits": 8320,
+          "type_record": [
+            1572,
+            "",
+            2,
+            103687
+          ]
+        },
+        {
+          "name": "s_remove_count",
+          "type_id": 62913,
+          "offset_bits": 8384,
+          "type_record": [
+            62913,
+            "atomic_long_t",
+            8,
+            62909
+          ]
+        },
+        {
+          "name": "s_readonly_remount",
+          "type_id": 87244,
+          "offset_bits": 8448,
+          "type_record": [
+            87244,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_wb_err",
+          "type_id": 80986,
+          "offset_bits": 8480,
+          "type_record": [
+            80986,
+            "errseq_t",
+            8,
+            110262
+          ]
+        },
+        {
+          "name": "s_dio_done_wq",
+          "type_id": 453,
+          "offset_bits": 8512,
+          "type_record": [
+            453,
+            "",
+            2,
+            112469
+          ]
+        },
+        {
+          "name": "s_pins",
+          "type_id": 85931,
+          "offset_bits": 8576,
+          "type_record": [
+            85931,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_user_ns",
+          "type_id": 337,
+          "offset_bits": 8640,
+          "type_record": [
+            337,
+            "",
+            2,
+            111210
+          ]
+        },
+        {
+          "name": "s_dentry_lru",
+          "type_id": 89777,
+          "offset_bits": 8704,
+          "type_record": [
+            89777,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "s_inode_lru",
+          "type_id": 89777,
+          "offset_bits": 9088,
+          "type_record": [
+            89777,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "rcu",
+          "type_id": 75709,
+          "offset_bits": 9472,
+          "type_record": [
+            75709,
+            "callback_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "destroy_work",
+          "type_id": 112438,
+          "offset_bits": 9600,
+          "type_record": [
+            112438,
+            "work_struct",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_sync_lock",
+          "type_id": 91664,
+          "offset_bits": 9856,
+          "type_record": [
+            91664,
+            "mutex",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_stack_depth",
+          "type_id": 87244,
+          "offset_bits": 10048,
+          "type_record": [
+            87244,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_inode_list_lock",
+          "type_id": 104696,
+          "offset_bits": 10240,
+          "type_record": [
+            104696,
+            "spinlock_t",
+            8,
+            104695
+          ]
+        },
+        {
+          "name": "s_inodes",
+          "type_id": 89776,
+          "offset_bits": 10304,
+          "type_record": [
+            89776,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_inode_wblist_lock",
+          "type_id": 104696,
+          "offset_bits": 10432,
+          "type_record": [
+            104696,
+            "spinlock_t",
+            8,
+            104695
+          ]
+        },
+        {
+          "name": "s_inodes_wb",
+          "type_id": 89776,
+          "offset_bits": 10496,
+          "type_record": [
+            89776,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_min_writeback_pages",
+          "type_id": 90018,
+          "offset_bits": 10624,
+          "type_record": [
+            90018,
+            "long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_pending_errors",
+          "type_id": 100017,
+          "offset_bits": 10688,
+          "type_record": [
+            100017,
+            "refcount_t",
+            8,
+            100014
+          ]
+        }
+      ]
+    },
+    {
+      "input": "source-__d_alloc",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/producer/candidate-units/fs/dcache.c/compiled/43/program.o",
+      "type_id": 2,
+      "type": "super_block",
+      "bytes": 1344,
+      "members": [
+        {
+          "name": "s_list",
+          "type_id": 4,
+          "offset_bits": 0,
+          "type_record": [
+            4,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_dev",
+          "type_id": 7,
+          "offset_bits": 128,
+          "type_record": [
+            7,
+            "dev_t",
+            8,
+            8
+          ]
+        },
+        {
+          "name": "s_blocksize_bits",
+          "type_id": 12,
+          "offset_bits": 160,
+          "type_record": [
+            12,
+            "unsigned char",
+            1,
+            1
+          ]
+        },
+        {
+          "name": "s_blocksize",
+          "type_id": 13,
+          "offset_bits": 192,
+          "type_record": [
+            13,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_maxbytes",
+          "type_id": 14,
+          "offset_bits": 256,
+          "type_record": [
+            14,
+            "loff_t",
+            8,
+            15
+          ]
+        },
+        {
+          "name": "s_type",
+          "type_id": 17,
+          "offset_bits": 320,
+          "type_record": [
+            17,
+            "",
+            2,
+            398
+          ]
+        },
+        {
+          "name": "s_op",
+          "type_id": 18,
+          "offset_bits": 384,
+          "type_record": [
+            18,
+            "",
+            2,
+            19
+          ]
+        },
+        {
+          "name": "dq_op",
+          "type_id": 20,
+          "offset_bits": 448,
+          "type_record": [
+            20,
+            "",
+            2,
+            21
+          ]
+        },
+        {
+          "name": "s_qcop",
+          "type_id": 22,
+          "offset_bits": 512,
+          "type_record": [
+            22,
+            "",
+            2,
+            23
+          ]
+        },
+        {
+          "name": "s_export_op",
+          "type_id": 24,
+          "offset_bits": 576,
+          "type_record": [
+            24,
+            "",
+            2,
+            25
+          ]
+        },
+        {
+          "name": "s_flags",
+          "type_id": 13,
+          "offset_bits": 640,
+          "type_record": [
+            13,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_iflags",
+          "type_id": 13,
+          "offset_bits": 704,
+          "type_record": [
+            13,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_magic",
+          "type_id": 13,
+          "offset_bits": 768,
+          "type_record": [
+            13,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_root",
+          "type_id": 27,
+          "offset_bits": 832,
+          "type_record": [
+            27,
+            "",
+            2,
+            394
+          ]
+        },
+        {
+          "name": "s_umount",
+          "type_id": 28,
+          "offset_bits": 896,
+          "type_record": [
+            28,
+            "rw_semaphore",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_count",
+          "type_id": 44,
+          "offset_bits": 1152,
+          "type_record": [
+            44,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_active",
+          "type_id": 40,
+          "offset_bits": 1184,
+          "type_record": [
+            40,
+            "atomic_t",
+            8,
+            42
+          ]
+        },
+        {
+          "name": "s_security",
+          "type_id": 66,
+          "offset_bits": 1216,
+          "type_record": [
+            66,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_xattr",
+          "type_id": 67,
+          "offset_bits": 1280,
+          "type_record": [
+            67,
+            "",
+            2,
+            68
+          ]
+        },
+        {
+          "name": "s_roots",
+          "type_id": 72,
+          "offset_bits": 1344,
+          "type_record": [
+            72,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_roots_lock",
+          "type_id": 75,
+          "offset_bits": 1408,
+          "type_record": [
+            75,
+            "spinlock_t",
+            8,
+            77
+          ]
+        },
+        {
+          "name": "s_mounts",
+          "type_id": 81,
+          "offset_bits": 1472,
+          "type_record": [
+            81,
+            "",
+            2,
+            393
+          ]
+        },
+        {
+          "name": "s_bdev",
+          "type_id": 82,
+          "offset_bits": 1536,
+          "type_record": [
+            82,
+            "",
+            2,
+            392
+          ]
+        },
+        {
+          "name": "s_bdev_file",
+          "type_id": 83,
+          "offset_bits": 1600,
+          "type_record": [
+            83,
+            "",
+            2,
+            391
+          ]
+        },
+        {
+          "name": "s_bdi",
+          "type_id": 84,
+          "offset_bits": 1664,
+          "type_record": [
+            84,
+            "",
+            2,
+            390
+          ]
+        },
+        {
+          "name": "s_mtd",
+          "type_id": 85,
+          "offset_bits": 1728,
+          "type_record": [
+            85,
+            "",
+            2,
+            86
+          ]
+        },
+        {
+          "name": "s_instances",
+          "type_id": 87,
+          "offset_bits": 1792,
+          "type_record": [
+            87,
+            "hlist_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_quota_types",
+          "type_id": 11,
+          "offset_bits": 1920,
+          "type_record": [
+            11,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_dquot",
+          "type_id": 90,
+          "offset_bits": 1984,
+          "type_record": [
+            90,
+            "quota_info",
+            4,
+            304
+          ]
+        },
+        {
+          "name": "s_writers",
+          "type_id": 197,
+          "offset_bits": 4416,
+          "type_record": [
+            197,
+            "sb_writers",
+            4,
+            312
+          ]
+        },
+        {
+          "name": "s_fs_info",
+          "type_id": 66,
+          "offset_bits": 6912,
+          "type_record": [
+            66,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_time_gran",
+          "type_id": 9,
+          "offset_bits": 6976,
+          "type_record": [
+            9,
+            "u32",
+            8,
+            10
+          ]
+        },
+        {
+          "name": "s_time_min",
+          "type_id": 117,
+          "offset_bits": 7040,
+          "type_record": [
+            117,
+            "time64_t",
+            8,
+            37
+          ]
+        },
+        {
+          "name": "s_time_max",
+          "type_id": 117,
+          "offset_bits": 7104,
+          "type_record": [
+            117,
+            "time64_t",
+            8,
+            37
+          ]
+        },
+        {
+          "name": "s_fsnotify_mask",
+          "type_id": 9,
+          "offset_bits": 7168,
+          "type_record": [
+            9,
+            "u32",
+            8,
+            10
+          ]
+        },
+        {
+          "name": "s_fsnotify_info",
+          "type_id": 215,
+          "offset_bits": 7232,
+          "type_record": [
+            215,
+            "",
+            2,
+            384
+          ]
+        },
+        {
+          "name": "s_id",
+          "type_id": 216,
+          "offset_bits": 7296,
+          "type_record": [
+            216,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_uuid",
+          "type_id": 217,
+          "offset_bits": 7552,
+          "type_record": [
+            217,
+            "uuid_t",
+            8,
+            219
+          ]
+        },
+        {
+          "name": "s_uuid_len",
+          "type_id": 57,
+          "offset_bits": 7680,
+          "type_record": [
+            57,
+            "u8",
+            8,
+            58
+          ]
+        },
+        {
+          "name": "s_sysfs_name",
+          "type_id": 222,
+          "offset_bits": 7688,
+          "type_record": [
+            222,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_max_links",
+          "type_id": 11,
+          "offset_bits": 8000,
+          "type_record": [
+            11,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_d_flags",
+          "type_id": 11,
+          "offset_bits": 8032,
+          "type_record": [
+            11,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_vfs_rename_wq",
+          "type_id": 207,
+          "offset_bits": 8064,
+          "type_record": [
+            207,
+            "wait_queue_head",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_rename_lock",
+          "type_id": 223,
+          "offset_bits": 8256,
+          "type_record": [
+            223,
+            "seqlock_t",
+            8,
+            225
+          ]
+        },
+        {
+          "name": "s_subtype",
+          "type_id": 235,
+          "offset_bits": 8320,
+          "type_record": [
+            235,
+            "",
+            2,
+            236
+          ]
+        },
+        {
+          "name": "__s_d_op",
+          "type_id": 237,
+          "offset_bits": 8384,
+          "type_record": [
+            237,
+            "",
+            2,
+            238
+          ]
+        },
+        {
+          "name": "s_shrink",
+          "type_id": 239,
+          "offset_bits": 8448,
+          "type_record": [
+            239,
+            "",
+            2,
+            377
+          ]
+        },
+        {
+          "name": "s_remove_count",
+          "type_id": 30,
+          "offset_bits": 8512,
+          "type_record": [
+            30,
+            "atomic_long_t",
+            8,
+            32
+          ]
+        },
+        {
+          "name": "s_readonly_remount",
+          "type_id": 44,
+          "offset_bits": 8576,
+          "type_record": [
+            44,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_wb_err",
+          "type_id": 152,
+          "offset_bits": 8608,
+          "type_record": [
+            152,
+            "errseq_t",
+            8,
+            9
+          ]
+        },
+        {
+          "name": "s_dio_done_wq",
+          "type_id": 240,
+          "offset_bits": 8640,
+          "type_record": [
+            240,
+            "",
+            2,
+            241
+          ]
+        },
+        {
+          "name": "s_pins",
+          "type_id": 72,
+          "offset_bits": 8704,
+          "type_record": [
+            72,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_user_ns",
+          "type_id": 242,
+          "offset_bits": 8768,
+          "type_record": [
+            242,
+            "",
+            2,
+            376
+          ]
+        },
+        {
+          "name": "s_dentry_lru",
+          "type_id": 243,
+          "offset_bits": 8832,
+          "type_record": [
+            243,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "s_inode_lru",
+          "type_id": 243,
+          "offset_bits": 9216,
+          "type_record": [
+            243,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "rcu",
+          "type_id": 125,
+          "offset_bits": 9600,
+          "type_record": [
+            125,
+            "callback_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "destroy_work",
+          "type_id": 248,
+          "offset_bits": 9728,
+          "type_record": [
+            248,
+            "work_struct",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_sync_lock",
+          "type_id": 254,
+          "offset_bits": 9984,
+          "type_record": [
+            254,
+            "mutex",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_stack_depth",
+          "type_id": 44,
+          "offset_bits": 10176,
+          "type_record": [
+            44,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_inode_list_lock",
+          "type_id": 75,
+          "offset_bits": 10240,
+          "type_record": [
+            75,
+            "spinlock_t",
+            8,
+            77
+          ]
+        },
+        {
+          "name": "s_inodes",
+          "type_id": 4,
+          "offset_bits": 10304,
+          "type_record": [
+            4,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_inode_wblist_lock",
+          "type_id": 75,
+          "offset_bits": 10432,
+          "type_record": [
+            75,
+            "spinlock_t",
+            8,
+            77
+          ]
+        },
+        {
+          "name": "s_inodes_wb",
+          "type_id": 4,
+          "offset_bits": 10496,
+          "type_record": [
+            4,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_min_writeback_pages",
+          "type_id": 258,
+          "offset_bits": 10624,
+          "type_record": [
+            258,
+            "long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_pending_errors",
+          "type_id": 259,
+          "offset_bits": 10688,
+          "type_record": [
+            259,
+            "refcount_t",
+            8,
+            261
+          ]
+        }
+      ]
+    },
+    {
+      "input": "source-alloc_super",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/producer/candidate-units/fs/super.c/compiled/10/program.o",
+      "type_id": 77,
+      "type": "super_block",
+      "bytes": 1344,
+      "members": [
+        {
+          "name": "s_list",
+          "type_id": 79,
+          "offset_bits": 0,
+          "type_record": [
+            79,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_dev",
+          "type_id": 82,
+          "offset_bits": 128,
+          "type_record": [
+            82,
+            "dev_t",
+            8,
+            83
+          ]
+        },
+        {
+          "name": "s_blocksize_bits",
+          "type_id": 45,
+          "offset_bits": 160,
+          "type_record": [
+            45,
+            "unsigned char",
+            1,
+            1
+          ]
+        },
+        {
+          "name": "s_blocksize",
+          "type_id": 86,
+          "offset_bits": 192,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_maxbytes",
+          "type_id": 87,
+          "offset_bits": 256,
+          "type_record": [
+            87,
+            "loff_t",
+            8,
+            88
+          ]
+        },
+        {
+          "name": "s_type",
+          "type_id": 1,
+          "offset_bits": 320,
+          "type_record": [
+            1,
+            "",
+            2,
+            2
+          ]
+        },
+        {
+          "name": "s_op",
+          "type_id": 89,
+          "offset_bits": 384,
+          "type_record": [
+            89,
+            "",
+            2,
+            90
+          ]
+        },
+        {
+          "name": "dq_op",
+          "type_id": 91,
+          "offset_bits": 448,
+          "type_record": [
+            91,
+            "",
+            2,
+            92
+          ]
+        },
+        {
+          "name": "s_qcop",
+          "type_id": 93,
+          "offset_bits": 512,
+          "type_record": [
+            93,
+            "",
+            2,
+            94
+          ]
+        },
+        {
+          "name": "s_export_op",
+          "type_id": 95,
+          "offset_bits": 576,
+          "type_record": [
+            95,
+            "",
+            2,
+            96
+          ]
+        },
+        {
+          "name": "s_flags",
+          "type_id": 86,
+          "offset_bits": 640,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_iflags",
+          "type_id": 86,
+          "offset_bits": 704,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_magic",
+          "type_id": 86,
+          "offset_bits": 768,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_root",
+          "type_id": 56,
+          "offset_bits": 832,
+          "type_record": [
+            56,
+            "",
+            2,
+            755
+          ]
+        },
+        {
+          "name": "s_umount",
+          "type_id": 98,
+          "offset_bits": 896,
+          "type_record": [
+            98,
+            "rw_semaphore",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_count",
+          "type_id": 7,
+          "offset_bits": 1152,
+          "type_record": [
+            7,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_active",
+          "type_id": 37,
+          "offset_bits": 1184,
+          "type_record": [
+            37,
+            "atomic_t",
+            8,
+            39
+          ]
+        },
+        {
+          "name": "s_security",
+          "type_id": 55,
+          "offset_bits": 1216,
+          "type_record": [
+            55,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_xattr",
+          "type_id": 102,
+          "offset_bits": 1280,
+          "type_record": [
+            102,
+            "",
+            2,
+            103
+          ]
+        },
+        {
+          "name": "s_roots",
+          "type_id": 107,
+          "offset_bits": 1344,
+          "type_record": [
+            107,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_roots_lock",
+          "type_id": 110,
+          "offset_bits": 1408,
+          "type_record": [
+            110,
+            "spinlock_t",
+            8,
+            112
+          ]
+        },
+        {
+          "name": "s_mounts",
+          "type_id": 116,
+          "offset_bits": 1472,
+          "type_record": [
+            116,
+            "",
+            2,
+            117
+          ]
+        },
+        {
+          "name": "s_bdev",
+          "type_id": 118,
+          "offset_bits": 1536,
+          "type_record": [
+            118,
+            "",
+            2,
+            855
+          ]
+        },
+        {
+          "name": "s_bdev_file",
+          "type_id": 119,
+          "offset_bits": 1600,
+          "type_record": [
+            119,
+            "",
+            2,
+            953
+          ]
+        },
+        {
+          "name": "s_bdi",
+          "type_id": 120,
+          "offset_bits": 1664,
+          "type_record": [
+            120,
+            "",
+            2,
+            698
+          ]
+        },
+        {
+          "name": "s_mtd",
+          "type_id": 121,
+          "offset_bits": 1728,
+          "type_record": [
+            121,
+            "",
+            2,
+            122
+          ]
+        },
+        {
+          "name": "s_instances",
+          "type_id": 123,
+          "offset_bits": 1792,
+          "type_record": [
+            123,
+            "hlist_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_quota_types",
+          "type_id": 66,
+          "offset_bits": 1920,
+          "type_record": [
+            66,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_dquot",
+          "type_id": 126,
+          "offset_bits": 1984,
+          "type_record": [
+            126,
+            "quota_info",
+            4,
+            304
+          ]
+        },
+        {
+          "name": "s_writers",
+          "type_id": 232,
+          "offset_bits": 4416,
+          "type_record": [
+            232,
+            "sb_writers",
+            4,
+            312
+          ]
+        },
+        {
+          "name": "s_fs_info",
+          "type_id": 55,
+          "offset_bits": 6912,
+          "type_record": [
+            55,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_time_gran",
+          "type_id": 84,
+          "offset_bits": 6976,
+          "type_record": [
+            84,
+            "u32",
+            8,
+            85
+          ]
+        },
+        {
+          "name": "s_time_min",
+          "type_id": 153,
+          "offset_bits": 7040,
+          "type_record": [
+            153,
+            "time64_t",
+            8,
+            25
+          ]
+        },
+        {
+          "name": "s_time_max",
+          "type_id": 153,
+          "offset_bits": 7104,
+          "type_record": [
+            153,
+            "time64_t",
+            8,
+            25
+          ]
+        },
+        {
+          "name": "s_fsnotify_mask",
+          "type_id": 84,
+          "offset_bits": 7168,
+          "type_record": [
+            84,
+            "u32",
+            8,
+            85
+          ]
+        },
+        {
+          "name": "s_fsnotify_info",
+          "type_id": 250,
+          "offset_bits": 7232,
+          "type_record": [
+            250,
+            "",
+            2,
+            963
+          ]
+        },
+        {
+          "name": "s_id",
+          "type_id": 251,
+          "offset_bits": 7296,
+          "type_record": [
+            251,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_uuid",
+          "type_id": 252,
+          "offset_bits": 7552,
+          "type_record": [
+            252,
+            "uuid_t",
+            8,
+            254
+          ]
+        },
+        {
+          "name": "s_uuid_len",
+          "type_id": 43,
+          "offset_bits": 7680,
+          "type_record": [
+            43,
+            "u8",
+            8,
+            44
+          ]
+        },
+        {
+          "name": "s_sysfs_name",
+          "type_id": 257,
+          "offset_bits": 7688,
+          "type_record": [
+            257,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_max_links",
+          "type_id": 66,
+          "offset_bits": 8000,
+          "type_record": [
+            66,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_d_flags",
+          "type_id": 66,
+          "offset_bits": 8032,
+          "type_record": [
+            66,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_vfs_rename_wq",
+          "type_id": 242,
+          "offset_bits": 8064,
+          "type_record": [
+            242,
+            "wait_queue_head",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_rename_lock",
+          "type_id": 258,
+          "offset_bits": 8256,
+          "type_record": [
+            258,
+            "seqlock_t",
+            8,
+            260
+          ]
+        },
+        {
+          "name": "s_subtype",
+          "type_id": 4,
+          "offset_bits": 8320,
+          "type_record": [
+            4,
+            "",
+            2,
+            5
+          ]
+        },
+        {
+          "name": "__s_d_op",
+          "type_id": 270,
+          "offset_bits": 8384,
+          "type_record": [
+            270,
+            "",
+            2,
+            271
+          ]
+        },
+        {
+          "name": "s_shrink",
+          "type_id": 272,
+          "offset_bits": 8448,
+          "type_record": [
+            272,
+            "",
+            2,
+            655
+          ]
+        },
+        {
+          "name": "s_remove_count",
+          "type_id": 18,
+          "offset_bits": 8512,
+          "type_record": [
+            18,
+            "atomic_long_t",
+            8,
+            20
+          ]
+        },
+        {
+          "name": "s_readonly_remount",
+          "type_id": 7,
+          "offset_bits": 8576,
+          "type_record": [
+            7,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_wb_err",
+          "type_id": 188,
+          "offset_bits": 8608,
+          "type_record": [
+            188,
+            "errseq_t",
+            8,
+            84
+          ]
+        },
+        {
+          "name": "s_dio_done_wq",
+          "type_id": 273,
+          "offset_bits": 8640,
+          "type_record": [
+            273,
+            "",
+            2,
+            274
+          ]
+        },
+        {
+          "name": "s_pins",
+          "type_id": 107,
+          "offset_bits": 8704,
+          "type_record": [
+            107,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_user_ns",
+          "type_id": 57,
+          "offset_bits": 8768,
+          "type_record": [
+            57,
+            "",
+            2,
+            293
+          ]
+        },
+        {
+          "name": "s_dentry_lru",
+          "type_id": 275,
+          "offset_bits": 8832,
+          "type_record": [
+            275,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "s_inode_lru",
+          "type_id": 275,
+          "offset_bits": 9216,
+          "type_record": [
+            275,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "rcu",
+          "type_id": 161,
+          "offset_bits": 9600,
+          "type_record": [
+            161,
+            "callback_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "destroy_work",
+          "type_id": 278,
+          "offset_bits": 9728,
+          "type_record": [
+            278,
+            "work_struct",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_sync_lock",
+          "type_id": 16,
+          "offset_bits": 9984,
+          "type_record": [
+            16,
+            "mutex",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_stack_depth",
+          "type_id": 7,
+          "offset_bits": 10176,
+          "type_record": [
+            7,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_inode_list_lock",
+          "type_id": 110,
+          "offset_bits": 10240,
+          "type_record": [
+            110,
+            "spinlock_t",
+            8,
+            112
+          ]
+        },
+        {
+          "name": "s_inodes",
+          "type_id": 79,
+          "offset_bits": 10304,
+          "type_record": [
+            79,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_inode_wblist_lock",
+          "type_id": 110,
+          "offset_bits": 10432,
+          "type_record": [
+            110,
+            "spinlock_t",
+            8,
+            112
+          ]
+        },
+        {
+          "name": "s_inodes_wb",
+          "type_id": 79,
+          "offset_bits": 10496,
+          "type_record": [
+            79,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_min_writeback_pages",
+          "type_id": 284,
+          "offset_bits": 10624,
+          "type_record": [
+            284,
+            "long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_pending_errors",
+          "type_id": 285,
+          "offset_bits": 10688,
+          "type_record": [
+            285,
+            "refcount_t",
+            8,
+            287
+          ]
+        }
+      ]
+    },
+    {
+      "input": "source-alloc_super",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/producer/candidate-units/fs/super.c/compiled/10/program.o",
+      "type_id": 463,
+      "type": "super_block",
+      "bytes": 1344,
+      "members": [
+        {
+          "name": "s_list",
+          "type_id": 389,
+          "offset_bits": 0,
+          "type_record": [
+            389,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_dev",
+          "type_id": 465,
+          "offset_bits": 128,
+          "type_record": [
+            465,
+            "dev_t",
+            8,
+            466
+          ]
+        },
+        {
+          "name": "s_blocksize_bits",
+          "type_id": 379,
+          "offset_bits": 160,
+          "type_record": [
+            379,
+            "unsigned char",
+            1,
+            1
+          ]
+        },
+        {
+          "name": "s_blocksize",
+          "type_id": 86,
+          "offset_bits": 192,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_maxbytes",
+          "type_id": 467,
+          "offset_bits": 256,
+          "type_record": [
+            467,
+            "loff_t",
+            8,
+            468
+          ]
+        },
+        {
+          "name": "s_type",
+          "type_id": 469,
+          "offset_bits": 320,
+          "type_record": [
+            469,
+            "",
+            2,
+            2
+          ]
+        },
+        {
+          "name": "s_op",
+          "type_id": 470,
+          "offset_bits": 384,
+          "type_record": [
+            470,
+            "",
+            2,
+            471
+          ]
+        },
+        {
+          "name": "dq_op",
+          "type_id": 472,
+          "offset_bits": 448,
+          "type_record": [
+            472,
+            "",
+            2,
+            473
+          ]
+        },
+        {
+          "name": "s_qcop",
+          "type_id": 474,
+          "offset_bits": 512,
+          "type_record": [
+            474,
+            "",
+            2,
+            475
+          ]
+        },
+        {
+          "name": "s_export_op",
+          "type_id": 476,
+          "offset_bits": 576,
+          "type_record": [
+            476,
+            "",
+            2,
+            477
+          ]
+        },
+        {
+          "name": "s_flags",
+          "type_id": 86,
+          "offset_bits": 640,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_iflags",
+          "type_id": 86,
+          "offset_bits": 704,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_magic",
+          "type_id": 86,
+          "offset_bits": 768,
+          "type_record": [
+            86,
+            "unsigned long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_root",
+          "type_id": 478,
+          "offset_bits": 832,
+          "type_record": [
+            478,
+            "",
+            2,
+            755
+          ]
+        },
+        {
+          "name": "s_umount",
+          "type_id": 424,
+          "offset_bits": 896,
+          "type_record": [
+            424,
+            "rw_semaphore",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_count",
+          "type_id": 7,
+          "offset_bits": 1152,
+          "type_record": [
+            7,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_active",
+          "type_id": 405,
+          "offset_bits": 1184,
+          "type_record": [
+            405,
+            "atomic_t",
+            8,
+            407
+          ]
+        },
+        {
+          "name": "s_security",
+          "type_id": 385,
+          "offset_bits": 1216,
+          "type_record": [
+            385,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_xattr",
+          "type_id": 479,
+          "offset_bits": 1280,
+          "type_record": [
+            479,
+            "",
+            2,
+            480
+          ]
+        },
+        {
+          "name": "s_roots",
+          "type_id": 483,
+          "offset_bits": 1344,
+          "type_record": [
+            483,
+            "hlist_bl_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_mounts",
+          "type_id": 486,
+          "offset_bits": 1408,
+          "type_record": [
+            486,
+            "",
+            2,
+            989
+          ]
+        },
+        {
+          "name": "s_bdev",
+          "type_id": 487,
+          "offset_bits": 1472,
+          "type_record": [
+            487,
+            "",
+            2,
+            855
+          ]
+        },
+        {
+          "name": "s_bdev_file",
+          "type_id": 488,
+          "offset_bits": 1536,
+          "type_record": [
+            488,
+            "",
+            2,
+            1009
+          ]
+        },
+        {
+          "name": "s_bdi",
+          "type_id": 489,
+          "offset_bits": 1600,
+          "type_record": [
+            489,
+            "",
+            2,
+            698
+          ]
+        },
+        {
+          "name": "s_mtd",
+          "type_id": 490,
+          "offset_bits": 1664,
+          "type_record": [
+            490,
+            "",
+            2,
+            491
+          ]
+        },
+        {
+          "name": "s_instances",
+          "type_id": 492,
+          "offset_bits": 1728,
+          "type_record": [
+            492,
+            "hlist_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_quota_types",
+          "type_id": 66,
+          "offset_bits": 1856,
+          "type_record": [
+            66,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_dquot",
+          "type_id": 496,
+          "offset_bits": 1920,
+          "type_record": [
+            496,
+            "quota_info",
+            4,
+            304
+          ]
+        },
+        {
+          "name": "s_writers",
+          "type_id": 606,
+          "offset_bits": 4352,
+          "type_record": [
+            606,
+            "sb_writers",
+            4,
+            312
+          ]
+        },
+        {
+          "name": "s_fs_info",
+          "type_id": 385,
+          "offset_bits": 6848,
+          "type_record": [
+            385,
+            "",
+            2,
+            0
+          ]
+        },
+        {
+          "name": "s_time_gran",
+          "type_id": 375,
+          "offset_bits": 6912,
+          "type_record": [
+            375,
+            "u32",
+            8,
+            376
+          ]
+        },
+        {
+          "name": "s_time_min",
+          "type_id": 521,
+          "offset_bits": 6976,
+          "type_record": [
+            521,
+            "time64_t",
+            8,
+            433
+          ]
+        },
+        {
+          "name": "s_time_max",
+          "type_id": 521,
+          "offset_bits": 7040,
+          "type_record": [
+            521,
+            "time64_t",
+            8,
+            433
+          ]
+        },
+        {
+          "name": "s_fsnotify_mask",
+          "type_id": 375,
+          "offset_bits": 7104,
+          "type_record": [
+            375,
+            "u32",
+            8,
+            376
+          ]
+        },
+        {
+          "name": "s_fsnotify_info",
+          "type_id": 621,
+          "offset_bits": 7168,
+          "type_record": [
+            621,
+            "",
+            2,
+            987
+          ]
+        },
+        {
+          "name": "s_id",
+          "type_id": 622,
+          "offset_bits": 7232,
+          "type_record": [
+            622,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_uuid",
+          "type_id": 623,
+          "offset_bits": 7488,
+          "type_record": [
+            623,
+            "uuid_t",
+            8,
+            625
+          ]
+        },
+        {
+          "name": "s_uuid_len",
+          "type_id": 377,
+          "offset_bits": 7616,
+          "type_record": [
+            377,
+            "u8",
+            8,
+            378
+          ]
+        },
+        {
+          "name": "s_sysfs_name",
+          "type_id": 628,
+          "offset_bits": 7624,
+          "type_record": [
+            628,
+            "",
+            3,
+            0
+          ]
+        },
+        {
+          "name": "s_max_links",
+          "type_id": 66,
+          "offset_bits": 7936,
+          "type_record": [
+            66,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_d_flags",
+          "type_id": 66,
+          "offset_bits": 7968,
+          "type_record": [
+            66,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_vfs_rename_mutex",
+          "type_id": 587,
+          "offset_bits": 8000,
+          "type_record": [
+            587,
+            "mutex",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_subtype",
+          "type_id": 386,
+          "offset_bits": 8192,
+          "type_record": [
+            386,
+            "",
+            2,
+            387
+          ]
+        },
+        {
+          "name": "__s_d_op",
+          "type_id": 629,
+          "offset_bits": 8256,
+          "type_record": [
+            629,
+            "",
+            2,
+            630
+          ]
+        },
+        {
+          "name": "s_shrink",
+          "type_id": 631,
+          "offset_bits": 8320,
+          "type_record": [
+            631,
+            "",
+            2,
+            655
+          ]
+        },
+        {
+          "name": "s_remove_count",
+          "type_id": 426,
+          "offset_bits": 8384,
+          "type_record": [
+            426,
+            "atomic_long_t",
+            8,
+            428
+          ]
+        },
+        {
+          "name": "s_readonly_remount",
+          "type_id": 7,
+          "offset_bits": 8448,
+          "type_record": [
+            7,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_wb_err",
+          "type_id": 560,
+          "offset_bits": 8480,
+          "type_record": [
+            560,
+            "errseq_t",
+            8,
+            375
+          ]
+        },
+        {
+          "name": "s_dio_done_wq",
+          "type_id": 632,
+          "offset_bits": 8512,
+          "type_record": [
+            632,
+            "",
+            2,
+            1003
+          ]
+        },
+        {
+          "name": "s_pins",
+          "type_id": 535,
+          "offset_bits": 8576,
+          "type_record": [
+            535,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "s_user_ns",
+          "type_id": 633,
+          "offset_bits": 8640,
+          "type_record": [
+            633,
+            "",
+            2,
+            293
+          ]
+        },
+        {
+          "name": "s_dentry_lru",
+          "type_id": 634,
+          "offset_bits": 8704,
+          "type_record": [
+            634,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "s_inode_lru",
+          "type_id": 634,
+          "offset_bits": 9088,
+          "type_record": [
+            634,
+            "list_lru",
+            4,
+            48
+          ]
+        },
+        {
+          "name": "rcu",
+          "type_id": 537,
+          "offset_bits": 9472,
+          "type_record": [
+            537,
+            "callback_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "destroy_work",
+          "type_id": 638,
+          "offset_bits": 9600,
+          "type_record": [
+            638,
+            "work_struct",
+            4,
+            32
+          ]
+        },
+        {
+          "name": "s_sync_lock",
+          "type_id": 587,
+          "offset_bits": 9856,
+          "type_record": [
+            587,
+            "mutex",
+            4,
+            24
+          ]
+        },
+        {
+          "name": "s_stack_depth",
+          "type_id": 7,
+          "offset_bits": 10048,
+          "type_record": [
+            7,
+            "int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "s_inode_list_lock",
+          "type_id": 522,
+          "offset_bits": 10240,
+          "type_record": [
+            522,
+            "spinlock_t",
+            8,
+            524
+          ]
+        },
+        {
+          "name": "s_inodes",
+          "type_id": 389,
+          "offset_bits": 10304,
+          "type_record": [
+            389,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_inode_wblist_lock",
+          "type_id": 522,
+          "offset_bits": 10432,
+          "type_record": [
+            522,
+            "spinlock_t",
+            8,
+            524
+          ]
+        },
+        {
+          "name": "s_inodes_wb",
+          "type_id": 389,
+          "offset_bits": 10496,
+          "type_record": [
+            389,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "s_min_writeback_pages",
+          "type_id": 284,
+          "offset_bits": 10624,
+          "type_record": [
+            284,
+            "long",
+            1,
+            8
+          ]
+        },
+        {
+          "name": "s_pending_errors",
+          "type_id": 401,
+          "offset_bits": 10688,
+          "type_record": [
+            401,
+            "refcount_t",
+            8,
+            403
+          ]
+        }
+      ]
+    },
+    {
+      "input": "source-alloc_super",
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/producer/candidate-units/fs/super.c/compiled/10/program.o",
+      "type_id": 755,
+      "type": "dentry",
+      "bytes": 184,
+      "members": [
+        {
+          "name": "d_flags",
+          "type_id": 66,
+          "offset_bits": 0,
+          "type_record": [
+            66,
+            "unsigned int",
+            1,
+            4
+          ]
+        },
+        {
+          "name": "d_seq",
+          "type_id": 262,
+          "offset_bits": 32,
+          "type_record": [
+            262,
+            "seqcount_spinlock_t",
+            8,
+            264
+          ]
+        },
+        {
+          "name": "d_hash",
+          "type_id": 757,
+          "offset_bits": 64,
+          "type_record": [
+            757,
+            "hlist_nulls_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "d_parent",
+          "type_id": 56,
+          "offset_bits": 192,
+          "type_record": [
+            56,
+            "",
+            2,
+            755
+          ]
+        },
+        {
+          "name": "",
+          "type_id": 761,
+          "offset_bits": 256,
+          "type_record": [
+            761,
+            "",
+            5,
+            16
+          ],
+          "anonymous_members": [
+            {
+              "name": "__d_name",
+              "type_id": 763,
+              "offset_bits": 0,
+              "type_record": [
+                763,
+                "qstr",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "d_name",
+              "type_id": 771,
+              "offset_bits": 0,
+              "type_record": [
+                771,
+                "",
+                10,
+                763
+              ]
+            }
+          ]
+        },
+        {
+          "name": "d_inode",
+          "type_id": 128,
+          "offset_bits": 384,
+          "type_record": [
+            128,
+            "",
+            2,
+            129
+          ]
+        },
+        {
+          "name": "d_shortname",
+          "type_id": 772,
+          "offset_bits": 448,
+          "type_record": [
+            772,
+            "shortname_store",
+            5,
+            40
+          ]
+        },
+        {
+          "name": "d_op",
+          "type_id": 270,
+          "offset_bits": 768,
+          "type_record": [
+            270,
+            "",
+            2,
+            271
+          ]
+        },
+        {
+          "name": "d_sb",
+          "type_id": 76,
+          "offset_bits": 832,
+          "type_record": [
+            76,
+            "",
+            2,
+            77
+          ]
+        },
+        {
+          "name": "",
+          "type_id": 821,
+          "offset_bits": 896,
+          "type_record": [
+            821,
+            "",
+            5,
+            8
+          ],
+          "anonymous_members": [
+            {
+              "name": "d_time",
+              "type_id": 86,
+              "offset_bits": 0,
+              "type_record": [
+                86,
+                "unsigned long",
+                1,
+                8
+              ]
+            },
+            {
+              "name": "d_version",
+              "type_id": 147,
+              "offset_bits": 0,
+              "type_record": [
+                147,
+                "u64",
+                8,
+                148
+              ]
+            },
+            {
+              "name": "d_fsdata",
+              "type_id": 55,
+              "offset_bits": 0,
+              "type_record": [
+                55,
+                "",
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "d_lockref",
+          "type_id": 823,
+          "offset_bits": 960,
+          "type_record": [
+            823,
+            "lockref",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "lock_map",
+          "type_id": 829,
+          "offset_bits": 1024,
+          "type_record": [
+            829,
+            "lockdep_map",
+            4,
+            0
+          ]
+        },
+        {
+          "name": "d_lru",
+          "type_id": 79,
+          "offset_bits": 1024,
+          "type_record": [
+            79,
+            "list_head",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "d_sib",
+          "type_id": 123,
+          "offset_bits": 1152,
+          "type_record": [
+            123,
+            "hlist_node",
+            4,
+            16
+          ]
+        },
+        {
+          "name": "d_children",
+          "type_id": 107,
+          "offset_bits": 1280,
+          "type_record": [
+            107,
+            "hlist_head",
+            4,
+            8
+          ]
+        },
+        {
+          "name": "",
+          "type_id": 831,
+          "offset_bits": 1344,
+          "type_record": [
+            831,
+            "",
+            5,
+            16
+          ],
+          "anonymous_members": [
+            {
+              "name": "d_alias",
+              "type_id": 123,
+              "offset_bits": 0,
+              "type_record": [
+                123,
+                "hlist_node",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "d_rcu",
+              "type_id": 161,
+              "offset_bits": 0,
+              "type_record": [
+                161,
+                "callback_head",
+                4,
+                16
+              ]
+            },
+            {
+              "name": "waiters",
+              "type_id": 833,
+              "offset_bits": 0,
+              "type_record": [
+                833,
+                "",
+                2,
+                834
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

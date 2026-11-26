@@ -1,0 +1,8 @@
+type,field,frozen_Native,Source_BTF,observation
+super_block,s_roots,hlist_bl_head@168B,hlist_head@168B,Source changed root-list representation
+super_block,s_roots_lock,absent,176B,Source adds a shared lock field
+super_block,s_mounts,176B,184B,Source shifts existing field by8B
+super_block,s_vfs_rename_mutex,1000B,absent; s_vfs_rename_wq1008B and s_rename_lock1032B,Source changes shared rename protocol
+dentry,size,192B,184B,Encoded Source struct size differs
+dentry,d_hash,hlist_bl_node@8B,hlist_nulls_node@8B,Source changes hash-node protocol
+dentry,d_sib,152B,144B,Source shifts existing field by8B

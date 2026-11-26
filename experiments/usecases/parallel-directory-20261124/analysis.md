@@ -686,3 +686,27 @@ proposed bodies. The committed composition plan invokes the same producer
 with the actual catalog and --reuse-source-units. The actual dry-run returns0;
 4 parallel workers retain each sibling diagnostic. No C frontend,normal
 verifier load,guest or image build is included. Image CC/LD/AR0/0/0.
+
+## Encoded Source layout evidence (RQ2)
+
+Read-only BTF decoding of the actual1799 Source objects now replaces the
+previous source-text-only layout uncertainty. __d_alloc's object encodes
+super_block.s_roots as hlist_head at168B,s_roots_lock at176B and s_mounts
+at184B. The frozen Native has hlist_bl_head at168B,no s_roots_lock,and
+s_mounts at176B. Both total sizes are1344B;equal total size does not make
+the layouts equal. alloc_super's object contains both new(type77)and old
+(type463)super_block records,so a first same-name match would hide this
+difference. It also encodes dentry size184B,d_hash hlist_nulls_node at8B
+and d_sib at144B,against Native192B,hlist_bl_node at8B and d_sib at152B.
+The new superblock rename waitqueue/lock replace the old rename mutex too.
+All relevant full/anonymous member records and original two Source objects
+are retained in encoded-layout. These are pre-composition objects,not a
+loaded version;no dynamic access or relocation outcome is inferred.
+
+The unchanged-layout alternative is contradicted by these encoded records.
+The full shared-layout obligation remains open:the candidate package and
+actual access mappings,existing-object migration with saved inverse,old
+state acceptance and field/operation contracts have not been supplied.
+Source generation and actual holder discovery do not discharge them. No
+new frontend,compiler rule,verifier load,guest or image build was needed
+for this inspection;image CC/LD/AR0/0/0.
