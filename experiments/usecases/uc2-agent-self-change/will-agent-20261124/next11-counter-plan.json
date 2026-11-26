@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "1883 explicit target-binding0;named-defect originalreport retry1884 andnewhostinputs1885 submitted,no candidate C or witness guest",
+  "status": "explicit original binding1883 andnewhostinputs1885 complete0;ordinary/site retry1884 pending;no witness guest/Ccandidate",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -279,10 +279,12 @@
     "job": 1885,
     "trial": "1795715539099454500",
     "request": "/workspaces/store/queue/job-1885/trials/1795715539099454500/request.json",
-    "status": "submitted;no completed result yet",
+    "status": "complete0;actual explicit package/singlepublisher/buildscope/observer reviewed",
     "named_process_defect": "shared-original-witness-package-target-clobber",
     "dry_run": "complete0;explicit counter target package;site replay selects1 entry",
     "available_gib_before_submit": 17,
-    "queue_note": "same host-only1885 ID explicitly started after actual source review/prior27.7MiB reference;no guest guard bypass/group/other job change"
+    "queue_note": "same host-only1885 ID explicitly started after actual source review/prior27.7MiB reference;no guest guard bypass/group/other job change",
+    "run": "20261126-counter-original-libbpf-entry-witness-r2-r2",
+    "result": "next11-counter/repaired-entry-preparation-1885/result.json"
   }
 }

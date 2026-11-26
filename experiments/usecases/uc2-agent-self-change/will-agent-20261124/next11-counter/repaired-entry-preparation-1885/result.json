@@ -1,0 +1,15 @@
+{
+  "job": 1885,
+  "trial": "1795715539099454500",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-original-libbpf-entry-witness-r2-r2",
+  "run": "20261126-counter-original-libbpf-entry-witness-r2-r2",
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
+  "guest": false,
+  "review": {
+    "publisher": "one outer,zero inner,one hold",
+    "scope": "/sys/fs/cgroup/case4-build/case4-build",
+    "observer": "counter BEGIN before clients-go;DONE/CLOSE before client wait"
+  },
+  "limits": "Host actual input proof only;1884 ordinary/site pending,no original hardware build entry or candidate C/gain. Prior1877 default-input proof not used for new package."
+}
