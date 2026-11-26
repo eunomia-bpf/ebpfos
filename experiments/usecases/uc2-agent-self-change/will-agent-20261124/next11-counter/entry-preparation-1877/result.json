@@ -1,0 +1,17 @@
+{
+  "job": 1877,
+  "trial": "1795714952625853428",
+  "returncode": 0,
+  "guest": false,
+  "target": "percpu_counter_add_batch",
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-original-libbpf-entry-witness",
+  "review": {
+    "publisher": "one outer image-link;child direct hold,no second publication",
+    "scope": "/sys/fs/cgroup/case4-build/case4-build",
+    "observer_lifecycle": "BEGIN beforeclients-go;DONE/CLOSE afterbuild.done/controller0 beforeclientwait",
+    "normal_load_mode": true,
+    "workload": "unchanged frozen libbpf with nginx/Redis/PostgreSQL"
+  },
+  "limits": "Actual host script preparation only;ordinary/site1878 still pending,no actual original build entry,new candidate C or gain."
+}

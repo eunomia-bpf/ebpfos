@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "original bind1876 complete0;ordinary/site1878 andhostentryprep1877 submitted;no new C or witness/timing guest",
+  "status": "original bind1876 andhostentryprep1877 complete0;ordinary/site1878 queued,no actual witness or Ccandidate",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -172,10 +172,11 @@
     "job": 1877,
     "trial": "1795714952625853428",
     "request": "/workspaces/store/queue/job-1877/trials/1795714952625853428/request.json",
-    "status": "submitted;no completed result yet",
+    "status": "complete0;actual singlepublisher/matchedbuildscope/observer lifecycle reviewed",
     "dry_run": "complete0;original-only unchanged path",
     "available_gib_before_submit": 15,
-    "queue_note": "If queued,started same1877 ID after host-only source review and prior27.7MiB preparation peak;no guest/group/other job or repeat."
+    "queue_note": "If queued,started same1877 ID after host-only source review and prior27.7MiB preparation peak;no guest/group/other job or repeat.",
+    "result": "next11-counter/entry-preparation-1877/result.json"
   },
   "original_site": {
     "job": 1878,
