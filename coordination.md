@@ -1,3 +1,5 @@
+VERIFY fix-after Root发现1807（RQ2）：完成0，75root选55组/65entry/964成员，1294inline输入全消费但78owner未解析；完整raw及逐root在holder-discovery-1807。此模式changed_members为空且按group root筛，不证明改动私有/inline函数的全部caller；__sched_fork/check_mem_reg实际private_to_holders，无所选直接holder，不能说无实现。既有Components.discover changed-member/per-view模式可读所需caller路径，后续复用、不改C++/规则。无C前端/镜像编译/guest。
+
 VERIFY item21当前holder发现已提交（RQ2）：1807/trial1795697042065031820，现有prepare --component-roots接75个不同实际target，同一reader/inline输入/after-initmem路线；提交前dry0、available25GiB，mem参考12GiB/进程AS12GiB。仅宿主发现，无C前端/编译器重建/镜像构建/guest。61后修复包已在8ef50cf3d5归档，81entries/22函数缺，历史5ee投影/4个init符号记录仍保留；不当作当前c642绑定/完整holder覆盖或live结果。
 
 VERIFY item21 fix-after host包1806（RQ2）：完成0，79提交中61包/81entries、18提交无entry，103函数中22缺、0包装错误；原数据全保留在real-fix-updates-20261126/package-1806。当前Native ELF81精确target均有符号，但4.init.text，符号存在不是启动后存活/历史ABI兼容/所有inline holders证明。继续既有reader当前holder/inline闭包，然后才准备live材料；不重复已跑上游14。无C前端/镜像编译/guest。

@@ -1,0 +1,55 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1807,
+  "trial": "1795697042065031820",
+  "queue_returncode": 0,
+  "requested_roots": 75,
+  "components": 55,
+  "component_kinds": {
+    "function": 49,
+    "operations": 6
+  },
+  "unique_members": 964,
+  "unique_entries": 65,
+  "entry_kinds": {
+    "call_sites": 46,
+    "missing_entry": 25,
+    "discarded_text": 4
+  },
+  "requested_roots_without_selected_holder": 18,
+  "private_to_holders": 4,
+  "boot_only": 4,
+  "inline_record_failures": 78,
+  "inline_input_coverage": {
+    "consumed_pairs": 1294,
+    "expected_frontend": 1293,
+    "expected_lto": 1,
+    "gaps": [],
+    "observed_frontend": 1293,
+    "observed_lto": 1,
+    "producer": "/workspaces/store/trees/edit-loop-native/inputs/link.json"
+  },
+  "memory": {
+    "budget_bytes": 12884901888,
+    "declared_budget_bytes": 12884901888,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 9115234304,
+    "sampled_tree_pss_peak_bytes": 9006146560,
+    "pss_fallback_processes": 1,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "new_guest": false,
+  "limits": "Root-name selection is not complete changed-member caller/inline ownership. Reader changed_members is empty. In particular private_to_holders targets require existing change-driven discovery rather than treating empty root selection as absence."
+}

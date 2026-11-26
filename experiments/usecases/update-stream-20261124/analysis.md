@@ -505,3 +505,22 @@ path are reused. Prefix-based callers keep their existing selection.
 The actual CLI dry-run returns0. No new image,compiler binary,verifier
 rule or publication check is introduced;this produces the current closure
 records needed to interpret historical root-only packages.
+
+## Current root selection1807 (RQ2)
+
+The actual reader completes in281.57s,queue0:75 requested root names
+select55 groups(49 function,6 operations),964 unique members and65
+unique entries. Full reader metadata,selection,root-by-root table and job
+evidence are retained in holder-discovery-1807. All1294 expected inline
+inputs are consumed;78 inline owner records remain unresolved. Source
+frontends0,image CC/LD/AR0/0/0,no guest.
+
+This invocation has changed_members empty and filters group roots by the
+requested names. It therefore does not establish all caller holders of a
+changed private or inlined source function. For example __sched_fork and
+check_mem_reg have actual call_sites entries marked private_to_holders,
+but no selected direct holder. faux_bus_init is explicitly discarded_text
+and retired_after_initmem,not a live root inferred from its ELF symbol.
+The next discovery uses the existing changed-member/per-view path through
+Components.discover,without the group-root filter. No code-generation or
+compiler comparison changes are needed.
