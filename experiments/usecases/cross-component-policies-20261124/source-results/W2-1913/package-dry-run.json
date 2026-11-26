@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/w2-package.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-receive-enqueue-package-preparation-20261126",
+    "--unit",
+    "net/ipv4/tcp_input.c",
+    "--dry-run"
+  ],
+  "returncode": 0,
+  "stdout": "{\"tree\": \"/workspaces/store/trees/edit-loop-native\", \"units\": [{\"run\": \"raw/W2-receive-enqueue-ownership-20261126\", \"unit\": \"net/ipv4/tcp_input.c\", \"functions\": [\"tcp_data_queue\", \"tcp_try_coalesce\"]}], \"entries\": 2, \"compile\": true, \"image_build\": false, \"original_field_facts\": true, \"source_identity\": \"canonical kernel path with the retained projection overlay\"}\n",
+  "stderr": ""
+}

@@ -472,3 +472,5 @@ USECASE11-26 counter新稿1908/trial1795722990633660736已在16GiB available/AS1
 USECASE11-26 W2接收入队归属源码：移除tcp_data_queue把当前socket租约推给到达字节的猜测；100/idA与socket50/idB原会改成50/idB，未标记字节也被误归属。保留成功coalesce后已有skb聚合传播；后续包仅选新tcp_input源，旧证据保留。w2-receive-enqueue-ownership-plan.json含具体用例及现有producer单TU双root dry0，源码先提交；无新guest/镜像/普通site/TCP效果结论。
 
 USECASE11-26 counter1908硬件入口已命中候选JIT入口：make PID/TGID22302，hardware_hit/at_armed_address均true；next12-counter-two-sided/candidate-witness-1908保留完整压缩观察记录及有限前缀限定，完整guest尚未返回，不作频率/性能结论、不提交计时。W2接收入队源码0b2b67b905后1912因提交漏cwd在producer启动前失败（无worker.log），原请求/收据保留source-results/W2-1912；只修请求必需cwd，原编译命令/限额不变。
+
+USECASE11-26 W2接收入队归属0b2b67b905经1913/trial1795724300746987792现有producer完成0：tcp_try_coalesce/tcp_data_queue双root均产出、无缺失，整个tcp_input投影只余coalesce后6行，tcp_data_queue C不变。完整request/收据/编译日志/投影差异source-results/W2-1913；1912漏cwd的启动前失败原样保留，无compiler/guest重跑。无新guest/镜像/普通site/网络或保留收益结论。

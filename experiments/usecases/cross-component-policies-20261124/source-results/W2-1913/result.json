@@ -1,0 +1,22 @@
+{
+  "job": 1913,
+  "trial": "1795724300746987792",
+  "source_commit": "0b2b67b905",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-receive-enqueue-ownership-20261126",
+  "returncode": 0,
+  "source": "net/ipv4/tcp_input.c",
+  "compiled_functions": [
+    "tcp_data_queue",
+    "tcp_try_coalesce"
+  ],
+  "requested_not_emitted": [],
+  "source_delta": "Only six added lines after successful skb_try_coalesce;tcp_data_queue C unchanged",
+  "sampled_tree_rss_peak_bytes": 472395776,
+  "normal_admission": false,
+  "site_report": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "prior_request_failure": "W2-1912:missing cwd;producer never started;corrected request retained here",
+  "limits": "Source lowering only,changed headers require layout/holder closure;no network or task-time result,per-byte attribution,request framing or installed W2 policy."
+}

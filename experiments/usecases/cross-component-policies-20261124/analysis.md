@@ -1955,3 +1955,22 @@ the producer dry-run returns0. Compilation is pending the source commit.
 No network result, TCP WARN repair, layout/holder compatibility, socket
 declaration/framing or complete end-to-end deadline policy is established.
 A scalar aggregate still cannot express all request identities in mixed bytes.
+
+Producer result for the receive-enqueue correction: job1913/trial1795724300746987792
+completed0, tcp_try_coalesce and tcp_data_queue both emitted, no missing
+root. The entire tcp_input source delta is the six retained lines after
+successful skb_try_coalesce; tcp_data_queue C remains frozen. Peak sampled
+process-tree RSS was 472395776 bytes. Full metadata, logs, projection
+and exact source diff are in source-results/W2-1913. Job1912 failed before
+producer execution because its request omitted cwd; that original request
+and failure receipt remain in source-results/W2-1912. The corrected request
+changes that required wrapper field only; no compiler or guest retry occurred.
+
+| Requested root | Existing producer | Runtime/admission |
+| --- | --- | --- |
+| tcp_try_coalesce | emitted | not attempted |
+| tcp_data_queue | emitted, C unchanged | not attempted |
+
+This completes the focused source correction and compilation diagnostic.
+The ownership/framing, dynamic fields and full installed-policy limits above
+remain unresolved; no network effect or kept case2 gain is inferred.
