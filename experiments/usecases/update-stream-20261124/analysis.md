@@ -910,3 +910,19 @@ and initially running. It uses1GiB host per-process address-space/reference,
 no guest,frontend or discovery. The completion event itself remains
 unobserved. The next collection will wake on an individual completed arm
 or a terminal batch receipt,not on1823 alone. No long-batch wait is set.
+
+## Next completion event observed (RQ2)
+
+Collector1855 runs16:04:09.870-16:06:09.682Z and completes0 on the
+bsp_init_amd guest completion files. Its event record and table are in
+next-arm-after-14:15 receipts,7 complete transactions,1 partial and7
+without runnable binding. The new882af7b84f97 arm fails normal and trusted
+loads on .str.2.2185 (also the _printk varargs note);no publication occurs.
+All15 service/build/database-integrity results are0. The full new raw
+directory is retained in live-commits/882af7.../record.tar.gz.
+
+This observes actual per-arm event delivery and a growing table while1822/
+1823 remain independent long batches. No sleep polling,new guest or replay
+was used by the collector. Its original request,receipt,worker and resources
+are retained beside the table. The next collection is prepared against this
+committed15-receipt table and will retain the next completed-arm event.

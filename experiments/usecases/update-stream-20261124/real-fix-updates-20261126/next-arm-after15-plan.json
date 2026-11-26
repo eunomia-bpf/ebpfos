@@ -1,0 +1,27 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "command": [
+    "python3",
+    "experiments/usecases/update-stream-20261124/report.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--real-fix-plan",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/live-plan.json",
+    "--next-since",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-14/commits.csv",
+    "--out",
+    "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/next-arm-after-15"
+  ],
+  "source_completed_rows": 15,
+  "memory_reference_gib": 1,
+  "per_process_address_space_limit_bytes": 1073741824,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "scope": "One next completed-arm event after the15-receipt table; no new guest or discovery"
+}
