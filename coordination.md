@@ -1,3 +1,5 @@
+VERIFY fix-after caller模式发现已提交（RQ2）：1808/trial1795697685976616776，经真实dry0，17GiB available下mem参考12GiB/进程AS12GiB。只是同一prepare入口委托已有Components.discover(task_view,changed_members,after_initmem)，75成员不加group-root过滤；没有C++/compiler/verifier/guest改动或C前端。先前1807只读根55组/65entry，其不足和全部raw已在4284b4fb4d记录，不能把空holder当无代码。新caller union结果尚未到，不是按fix独立完备性证明。
+
 VERIFY fix-after Root发现1807（RQ2）：完成0，75root选55组/65entry/964成员，1294inline输入全消费但78owner未解析；完整raw及逐root在holder-discovery-1807。此模式changed_members为空且按group root筛，不证明改动私有/inline函数的全部caller；__sched_fork/check_mem_reg实际private_to_holders，无所选直接holder，不能说无实现。既有Components.discover changed-member/per-view模式可读所需caller路径，后续复用、不改C++/规则。无C前端/镜像编译/guest。
 
 VERIFY item21当前holder发现已提交（RQ2）：1807/trial1795697042065031820，现有prepare --component-roots接75个不同实际target，同一reader/inline输入/after-initmem路线；提交前dry0、available25GiB，mem参考12GiB/进程AS12GiB。仅宿主发现，无C前端/编译器重建/镜像构建/guest。61后修复包已在8ef50cf3d5归档，81entries/22函数缺，历史5ee投影/4个init符号记录仍保留；不当作当前c642绑定/完整holder覆盖或live结果。

@@ -27,5 +27,9 @@
   },
   "guest": false,
   "memory_reference_gib": 12,
-  "per_process_address_space_limit_bytes": 12884901888
+  "per_process_address_space_limit_bytes": 12884901888,
+  "submission": {
+    "job": "1808",
+    "receipt": "/workspaces/store/queue/job-1808/trials/1795697685976616776/receipt.json"
+  }
 }
