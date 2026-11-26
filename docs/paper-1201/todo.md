@@ -10,7 +10,7 @@ USECASE11-26 08:05：1779/1780/1781均在build/ELF0后等Redis客户端完成，
 
 USECASE11-26：修复后1786/1787/1788完整build入口观察均结束并detachOK、无observer错误，实际入口1194/1/3（各make1）；Redis SET/GET计数持续增加，完整服务/撤回尚在运行。A/B既有授权的修复计时组已备fresh-r2脚本、两臂同build路径；next4-postdefect-timing-plan.json，尚未提交计时guest。
 
-USECASE11-26：1786/1787/1788完整见证均0；硬件入口1194/1/3（各make1）、observer关闭/detachOK，build/ELF/三服务client+worker/5个命名字节阶段/final pg_amcheck均0，verified1/trusted0、发布恢复1/1错误0。IDmap nginx另有1请求超时已保留；均为调试诊断、无收益判定。after-withdraw命名快照先于外层实际恢复，不作恢复后字节证明。修复结果见postbuild-client-wait-20261126/repaired-results.*；A/B既有授权计时准备已齐。
+USECASE11-26：1786/1787/1788完整见证均0；硬件入口1194/1/3（各make1）、observer关闭/detachOK，build/ELF/三服务client+worker/5个命名字节阶段/final pg_amcheck均0，verified1/trusted0、发布恢复1/1错误0。IDmap nginx另有1请求超时已保留；均为调试诊断、无收益判定。after-withdraw命名快照先于外层实际恢复，不作恢复后字节证明。修复结果见postbuild-client-wait-20261126/repaired-results.*；A/B既有授权计时1792(async)/1793(sync)已各启动唯一一组，五对交替，保持原keep规则/包/负载；无新编译或IDmap计时。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
