@@ -1,0 +1,23 @@
+{
+  "research_questions": ["RQ2"],
+  "commit": "ad1cafa1bdaa71da85d71cac053838bbe97852b6",
+  "source": "record.tar.gz:run-serial.log.gz",
+  "publication_receipt": "absent",
+  "console_linked_entries": 2,
+  "console_restored_entries": 2,
+  "console_verified_programs": 1,
+  "console_trusted_programs": 1,
+  "console_trusted_function": "release_task",
+  "console_trusted_program_id": 19,
+  "console_publish_ns": 700851329,
+  "console_detach_ns": 75802,
+  "observed_oops_count": 3,
+  "observed_fault_address": "0x68",
+  "observed_fault_location": "bpf_prog_e90d672dad65aefe_release_task+0x5f/0x1000 [generated-elf]",
+  "observed_fault_task": "gcc PID9832 (first Oops)",
+  "build_returncode_from_console": 2,
+  "full_guest_export": "absent",
+  "final_service_integrity": "unknown",
+  "classification": "Observed runtime fault and failed build;not a complete successful publication transaction. Serial fault RIP identifies execution inside release_task,while the generic table's unobserved code_execution column denotes absence of an entry witness.",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}

@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY11-26 19:38，item21（RQ2）：1906完成0，next-arm-after-30增至31结束guest/27收据；前30版的12完整/2部分/13无绑定及3OOM不变。新增ad1cafa1的release_task/lock_task_sighand仅串口记录verified1/trusted1、发布恢复2/2、publish700.851329ms/detach0.075802ms，无publication.json/完整export/最终服务状态；发布后release_task trusted19在generated-elf+0x5f发生三次NULL Oops（CR2=0x68，首个gcc9832），build2，不计成功或OOM。完整raw及observations.json已留，自动summary的3服务失败不含此缺最终状态，不能当该guest通过。1903唯一服务五对继续，无收益结论；本turn不再追加collector，下一turn开头直接消费新完成目录。冻结项/论文不改，CC/LD/AR0/0/0。
+
 VERIFY11-26 19:34，item21（RQ2）：后台1904立即读到另两已完成guest，next-arm-after-28累计30完成/27收据=12完整、2部分、13无绑定，另3OOM未知且服务完整性失败。159fdc3e的enable_trigger_private_data_free/event_enable_trigger_free均普通verified（程序16/19）发布/恢复2/2，publish732.792248ms/detach0.288146ms、服务/构建/四阶段字节/pg0；314bd592的三个buffer_access根普通/受信均-2缺各自.str，未发布。完整raw/CSV/job资源已留，FD持有不作物理退役或入口证明；79/103及18生产失败不变，CC/LD/AR0/0/0。主任务唯一服务五对1903已实际运行，无计时结果/保留收益，后台收集不作lane等待点。
 
 VERIFY11-26 19:30，item21（RQ2）：先读后台1890完成收据，再用现有report作一次不等待的当前快照1901，两者0；progress-20261126T1930为28完成guest/25收据=11完整发布恢复、2部分、12无绑定，另3次OOM验证未知且服务完整性失败。新增43a23dfe的__ftrace_set_clr_event_nolock普通/受信均-22，kmalloc_caches数组类型不匹配、0加载/未发布；4169d9fb的rhashtable_walk_start_check普通-13（R9 ptr_or_null）后trusted17发布/恢复1，publish681.875942ms/detach0.348798ms，服务/构建/四阶段字节/pg_amcheck均0，撤回后FD仍17。完整raw及job资源已留，非入口执行/物理退役/完整组合证明；79提交/103函数及18生产失败口径不变，CC/LD/AR0/0/0。本次增量完成 099b8e9853；后继collector1904已dry0/精确请求核对后后台提交，不作lane等待点。

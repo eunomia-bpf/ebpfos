@@ -1261,3 +1261,31 @@ Successor1906/trial1795721713054469416 is submitted after actual dry-run0
 and exact request verification,1GiB reference/address limit,unattended.
 Its next result is consumed at the next turn start alongside service1903;
 no collector becomes the lane's wait point.
+
+## Thirty-first completed guest: runtime fault (RQ2)
+
+Collector1906 returns0 and next-arm-after-30 addsad1cafa1bdaa,the
+release_task/lock_task_sighand package. This guest ended without the final
+publication.json,export or service/integrity records. Its retained serial
+does record verified1/trusted1,release_task trusted program19,linked2 and
+restored2,publish700.851329ms and detach0.075802ms. These console facts are
+separate from the12 complete transactions with retained receipts.
+
+After publication,three NULL-pointer Oops records name the generated
+release_task body+0x5f/0x1000,CR2=0x68. The first occurs in gcc PID9832,
+with RDI0 and wait_consider_task on the stack. The console build result
+is2;final service outcomes are absent. This is a runtime fault and failed
+build,not another successful update or another inferred OOM. Its RIP is
+evidence of execution at the faulting instruction;the generic CSV's
+unobserved code_execution field means no dedicated entry witness was
+recorded. No root cause or complete historical/current layout compatibility
+is inferred from this trace. Full raw and observations.json are retained.
+
+The final snapshot has31 ended guests/27 publication receipts:12 complete,
+2 partial,13 without runnable binding,3 OOM completions with unknown final
+admission/service failures,and this additional incomplete guest with the
+observed runtime fault. The automatic summary's3 service/integrity failures
+cover the earlier recorded statuses;they exclude this missing final status
+and must not be read as its success. No next collector is needed in this
+turn;1903 is the active primary cohort and new real-fix completions will
+be consumed at the next turn start. No replay or image compilation occurs.
