@@ -20,6 +20,8 @@ USECASE11-26 W2源：删除tcp_recvmsg_locked把skb聚合标记覆盖任务显�
 
 USECASE11-26 case2下一项：lruvec_stat_mod_folio 原版绑定1818、实际入口脚本准备1820均0；1819原版ordinary verified/load_error0及site原版本体accepted，缺id的报告配置已修并复用同次capture、无guest重跑。原版完整build硬件见证1824已实证make PID15981入口（观察器完成/detachOK，原版最终build/ELF/三服务clientworker/5命名字节/pg0，verified1/pubrestore1/1/errors0；仅debug诊断），之后才写lruvec-inline候选，1827编译0；1828普通拒绝-22 offset_bounds at74，site rejected/139未决，不发布/不做候选入口或计时，无trusted回退。报告next6-lruvec/analysis.md；首次保留收益仍无。W2 folio等待冗余回写源修正32ed58401f，1821两根compiled/源码原样确认已保留。
 
+USECASE11-26 case2 filename_lookup：新目标先保留1448/1449及item6采样界限，原版准备1831/ordinary-site1832/入口shell1833均0，verified/site原版accepted；一次原版Linux入口见证1834已提交。沿1448真实命令tools/lib/api/libapi.a -j4（Linux源树tools子树），2GiB4CPU/原服务参数，不把linux标签扩大为其他编译负载。未写候选C/未计时，先取实际build任务入口；next7-filename-plan.json。
+
 USECASE11-26 W2显式clear：0e20f5356d将deadline=0时request id同时清零，保留非零设置及其他prctl行为；1825既有producer单根__x64_sys_prctl compiled/无缺root，证据source-results/W2-1825。只是source lowering，无运行clear/set、任务存储安装或完整生命周期证明。
 
 USECASE11-26 W2 CPU源：a4d831f396在已选leaf CFS内按真实任务自身deadline选择eligible任务，保留group/protected-current/buddy，不改se.deadline/不继承他人lease；1826五个请求fair.c根全部compiled/无缺root，source-results/W2-1826。局部线性扫描成本及跨祖先group优先级未实现/未测，非完整端到端保证，无W2 guest/发布。 续：ca4cde66b4修现有打包器去掉旧回写输入、使用新CPU/clear层及canonical source+original事实，实际C前端记录compile=true；1829五text targets打包0。1830十请求普通candidate1verified/4rejected（两根相对original退化），site五根全rejected，完整source-results/W2-1830；不发布/执行W2、不trusted回退或重跑，任务字段安装/生命周期仍未解决。

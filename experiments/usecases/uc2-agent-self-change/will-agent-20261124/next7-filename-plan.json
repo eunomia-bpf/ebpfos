@@ -140,7 +140,7 @@
   "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "status": "original admission and Linux entry scripts confirmed; one original full-build witness ready, no C candidate",
+  "status": "original verified/site accepted; one Linux build-task entry witness1834 submitted; no candidate source",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1831,
@@ -189,5 +189,15 @@
     "status": "complete0;actual generated hold reviewed;single publisher/scope/early entry/detach sequence preserved",
     "evidence": "next7-filename/entry-preparation-1833",
     "result": "next7-filename/entry-preparation-1833/result.json"
+  },
+  "original_witness": {
+    "job": 1834,
+    "trial": "1795704604109830446",
+    "request": "/workspaces/store/queue/job-1834/trials/1795704604109830446/request.json",
+    "run": "20261126-filename-original-linux-entry-witness",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-filename-original-linux-entry-witness",
+    "available_gib_before_submit": 21,
+    "dry_run": "complete0; actual1833 hold reviewed",
+    "status": "submitted once; original only, Linux tools/lib/api workload, no candidate C or timing verdict"
   }
 }

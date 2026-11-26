@@ -11709,3 +11709,5 @@ USECASE 2026-11-26 14:45UTC: filename原版准备1831 rc0，files/image/function
 USECASE 2026-11-26 14:47UTC: filename原版ordinary/item19报告1832/trial1795704388512284788与Linux入口脚本准备1833/trial1795704413454655589已分别提交，dry-run0；报告6144MiB4CPU/loadjobs4/60s不变、free25GiB/AS12GiB。入口实际任务沿1448命令tools/lib/api/libapi.a、-j4/2GiB4CPU，同build cgroup；两步均不执行新候选，待原版报告与实际hold确认后才跑一次入口guest。
 
 USECASE 2026-11-26 14:49UTC: filename原版1832完整verified/load_error0、site原版本体accepted；1833实际hold准备0、单outer发布/匹配build scope、BEGIN先于clients-go、build0后DONE/CLOSE再等client。确切run为20261126-filename-original-linux-entry-witness（按plan取名，不猜路径）；原负载tools/lib/api -j4，候选C尚未写。原版一次入口guest可执行，证据next7-filename。
+
+USECASE 2026-11-26 14:51UTC: filename_lookup原版Linux入口见证1834/trial1795704604109830446已提交一次；1832普通verified/site原版accepted、1833实际hold确认后dry-run0/free21GiB/AS12GiB。2GiB4CPU/原tools/lib/api/libapi.a -j4及三服务，同case4-build/case4-build；未写候选C，无新计时。必须用真实make/编译任务入口，不读零registered计数推断未执行，也不因主机负载补跑。
