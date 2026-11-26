@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "current_time-original",
+      "baseline": "current_time-original",
+      "family": "build-time-queried-xor",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "current_time"
+      ]
+    },
+    {
+      "id": "current_time-queried-xor",
+      "baseline": "current_time-original",
+      "family": "build-time-queried-xor",
+      "files": "{tree}/raw/agent-next9-time-queried-xor-20261126/package/files.json",
+      "functions": [
+        "current_time"
+      ]
+    }
+  ]
+}

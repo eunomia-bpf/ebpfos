@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "positive original build entry;candidate C not yet written",
+  "status": "positive original make entry committed;candidate C proposed;original final services/restoration pending",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -205,5 +205,41 @@
     "available_gib_before_submit": 18,
     "dry_run": "complete0;actual1846 scope/publisher/observer reviewed;unchanged2GiB4CPU/Linux tools/lib/api and services",
     "build_entry_evidence": "next9-time/original-witness-1847/build-entry-result.json"
+  },
+  "candidate": {
+    "version": "time-queried-xor",
+    "definition": "current_time.c",
+    "source": "kernel/fs/inode.c",
+    "recipe": "fs/.inode.o.cmd",
+    "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-queried-xor-20261126/package",
+    "producer_command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-queried-xor-20261126",
+      "--function",
+      "current_time",
+      "--source",
+      "fs/inode.c",
+      "--recipe",
+      "fs/.inode.o.cmd"
+    ],
+    "stated_utc": "2026-11-26T15:43:39.329641+00:00",
+    "entry_evidence_before_source_commit": "18ecccfd84 / next9-time/original-witness-1847/build-entry-result.json",
+    "change": "Combine the existing queried-bit and equal-nanoseconds predicates into one XOR equality using the same acquire-loaded cns and normalized coarse-clock result.",
+    "semantics": [
+      "Same initial coarse/floor clock helper call and non-MG path.",
+      "Same single smp_load_acquire of inode i_ctime_nsec, only after is_mgtime.",
+      "Existing clock helper returns normalized0<=nsec<1e9<2^31; I_CTIME_QUERIED is bit31. For every32-bit cns, XOR equality is exactly queried bit set and low31 bits equal to that nsec. This is the existing internal clock result invariant, not a new caller contract/check.",
+      "Same fine-clock call iff the original pair of conditions holds; same timestamp_truncate and result.",
+      "No added fields, guards, state/lock/clock read, removal of acquisition semantics, cached clock or output approximation."
+    ],
+    "risks": "May emit identical/larger code or lose ordinary/site admission. Original make entry does not prove inode MG flag or fine-clock branch reach; source FS_MGTIME context is not execution proof. No predicted gain from profile/prefix counts.",
+    "status": "source proposed after original hardware build entry; producer/admission/execution/timing pending"
   }
 }
