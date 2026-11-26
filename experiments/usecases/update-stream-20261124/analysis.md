@@ -926,3 +926,9 @@ This observes actual per-arm event delivery and a growing table while1822/
 was used by the collector. Its original request,receipt,worker and resources
 are retained beside the table. The next collection is prepared against this
 committed15-receipt table and will retain the next completed-arm event.
+
+The successor collector1856/trial1795709309124524145 is submitted
+after an actual dry-run0 and the committed15-receipt table. Its exact
+initial queue command/request match next-arm-after15-plan.json;the
+next completion record is not yet observed. This continues single-arm
+result delivery without a new guest,compiler invocation or batch wait.
