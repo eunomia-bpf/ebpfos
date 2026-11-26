@@ -187,5 +187,10 @@
     "available_gib_before_submit": 15,
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126",
     "queue_note": "Started same queued1878 once by ID after MemAvailable24GiB/quiet.lockabsent,12GiBAS and frozen6GiBguest known. Existing guest memory reserve remains in force;no group/other job/setting change or repeat."
+  },
+  "source_semantics_before_candidate": {
+    "evidence": "next11-counter/source-semantics/facts.json",
+    "retained_ir": "next11-counter/source-semantics/retained-function.ll.gz",
+    "note": "Original source documents abs(signed minimum) as undefined;retained actual IR explicitly uses nonpoisoning/wrapping abs. Candidate idea preserves this retained behavior and signed batch comparison;new baseline still required. No new C written."
   }
 }

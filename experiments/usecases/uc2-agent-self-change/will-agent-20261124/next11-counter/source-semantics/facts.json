@@ -1,0 +1,13 @@
+{
+  "input": "/workspaces/store/trees/edit-loop-native/inputs/prepared/0_13310/load.bc",
+  "disassembler": "llvm-dis-18",
+  "returncode": 0,
+  "frontend_selected_flags": [
+    "-Os",
+    "-fno-strict-overflow"
+  ],
+  "source_abs": "kernel/include/linux/math.h __abs_choose_expr signed conditional negation;documentation does not define signed minimum",
+  "retained_ir": "two llvm.abs.i64 calls have is_int_min_poison=false;corresponding sum additions have no nsw flag;comparison is signed slt against extended batch",
+  "candidate_semantics_if_ever_written": "u64 sign=0-(u64)(sum<0);s64 mag=(s64)(((u64)sum^sign)-sign) reproduces this retained abs for every64bit pattern including S64_MIN;final compare must stay signed,not unsigned. New C-original baseline IR must also be retained,not assumed from this file.",
+  "limits": "Existing IR disassembly only,no new C/component/image compilation,entry execution or performance. LLVM may recognize the same idiom and emit identical code;stop if identical,no timing as a new optimization."
+}
