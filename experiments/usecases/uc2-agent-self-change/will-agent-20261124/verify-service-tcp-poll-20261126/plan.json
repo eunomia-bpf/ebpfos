@@ -626,5 +626,36 @@
     },
     "dry_run_returncode": 0
   },
-  "prospective_timing_runner": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/run-five-pairs.sh"
+  "prospective_timing_runner": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/run-five-pairs.sh",
+  "candidate_timing_preparation_command": [
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "aot",
+    "--switch-application",
+    "nginx",
+    "--scope-from-start",
+    "--load-verified-tiers",
+    "--build-cgroup-path",
+    "/sys/fs/cgroup/case4-build",
+    "--build-workload",
+    "libbpf",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--switch-diagnostic",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-20261126/package",
+    "--run",
+    "20261126-verify-service-tcp-poll-candidate-preview",
+    "switch-prepare"
+  ],
+  "cohort_dry_run": {
+    "returncode": 0,
+    "pairs": 5,
+    "arms": 10,
+    "guest": false,
+    "image_build": false
+  }
 }
