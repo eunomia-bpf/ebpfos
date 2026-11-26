@@ -118,5 +118,7 @@
     "request": "/workspaces/store/queue/job-1927/trials/1795730665316857731/request.json"
   },
   "available_gib_before_submit": 23,
-  "result": "source-results/W3-1927/result.json"
+  "result": "source-results/W3-1927/result.json",
+  "start_note": "Started same1927 by exact request after finding heavy group occupied by long timed cohorts;host-only,AS12GiB,23GiB available,quiet absent. No other jobs/groups changed.1929 not started concurrently.",
+  "available_gib_before_start": 23
 }
