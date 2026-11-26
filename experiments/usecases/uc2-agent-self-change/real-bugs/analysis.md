@@ -720,9 +720,34 @@ the 103 pairs; 19 of those functions are not definitions of this image at all.
 | f. Both admitted | 5 | `faux_bus_init`, `dma_map_resource`, `ring_buffer_iter_dropped`, `get_data`, `__sched_fork`: normal verification treats both versions alike, so it has no signal to catch a logic defect. `__sched_fork` is also the bit-precise review's one observed-zero pair (its two halves are structurally identical). |
 | g. Asymmetric admission | 2 | `enable_trigger_private_data_free` / `event_enable_trigger_free` (`159fdc3e01dc`): the change moves which root loses typing, not evidence about the lifetime defect. |
 
-All 103 pairs carry one class: a 19, b 58, c 4, d 4, e 11, f 5, g 2. The
-per-class pair lists are in the CSV, one row per pair with its quoted
-evidence. Limit: a class says why the retained evidence does not decide a
+All 103 pairs carry one class: a 19, b 58, c 4, d 4, e 11, f 5, g 2. Pair
+96 (`__sched_fork`) is the only one whose bit-precise review found zero
+change; it is class f here too. The class a and e pair numbers are in the
+CSV, and the ten most common functions of each class follow:
+
+- a: `hid_set_field`, `ftrace_free_mem`, `update_ftrace_direct_{mod,del}`,
+  `ftrace_find_rec_direct`, `byd_disconnect`, `hprobe_expire`,
+  `pagemap_scan_pte_hole`, `cppc_{allow_fast_switch,set_perf}`, then
+  `ftrace_graph_{release,write}`, `ftrace_regex_{release,write}`,
+  `eprobe_dyn_event_match`, `vcs_write`, `hwp_get_cpu_scaling`,
+  `hid_report_raw_event`, `mbox_controller_register`.
+- b: 58 pairs on the same text in both directions, and the text names the
+  limit: a verifier scope option 16, a C variadic helper the backend cannot
+  lower (the printk family) 14, one invalid-memory-access class 12, the
+  unknown helper `bpf_unspec#0` 5, a self-recursive call 4, nullable-pointer
+  arithmetic 3, one missing per-callsite key symbol, and three single
+  occurrences (`ptr_inode` negative access, a `trusted_ptr_` add, an
+  `atomic.h` line). No pair's difference reaches the fixed statement.
+- c: `futex_hash_allocate`, `futex_pivot_pending`,
+  `trace_probe_match_command_args`, `bus_add_device`.
+- d: `release_task`, `prep_new_page`, `vm_normal_page`, `copy_process`.
+- e: `rb_allocate_cpu_buffer` (three pairs), `adjust_ptr_min_max_vals`,
+  `adjust_reg_min_max_vals`, `create_kmalloc_caches`, `new_kmalloc_cache`,
+  `__check_buffer_access`, `check_buffer_access`, `check_tp_buffer_access`,
+  `arena_alloc_pages`.
+- f: `faux_bus_init`, `dma_map_resource`, `ring_buffer_iter_dropped`,
+  `__sched_fork`, `get_data`.
+- g: `enable_trigger_private_data_free`, `event_enable_trigger_free`. Limit: a class says why the retained evidence does not decide a
 pair, not that the verifier cannot in principle. Nothing here was re-run; the
 two `replay_failed` pairs and the eight packaged-without-a-target pairs would
 need their retained guest transcripts read, which this table does not do.
