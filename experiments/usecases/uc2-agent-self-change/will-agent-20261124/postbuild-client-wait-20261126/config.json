@@ -72,7 +72,44 @@
         "--switch-package",
         "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package"
       ],
-      "status": "one repeat authorized07:54 under named post-build client-wait defect; not submitted"
+      "status": "one repeat authorized07:54 under named post-build client-wait defect; not submitted",
+      "preparation": {
+        "job": "1783",
+        "request": "/workspaces/store/queue/job-1783/trials/1795680395633610534/request.json",
+        "trial": "1795680395633610534",
+        "run": "20261126-postbuild-repair-preview/idmap-inline-untimed-witness",
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "/usr/bin/python3",
+          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--image",
+          "native",
+          "--switch-application",
+          "build",
+          "--scope-from-start",
+          "--load-verified-tiers",
+          "--build-cgroup-path",
+          "/sys/fs/cgroup/case4-build/case4-build",
+          "--build-workload",
+          "libbpf",
+          "--build-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--switch-diagnostic",
+          "--jit-witness",
+          "--witness-function",
+          "map_id_range_up",
+          "switch-prepare",
+          "--run",
+          "20261126-postbuild-repair-preview/idmap-inline-untimed-witness",
+          "--switch-package",
+          "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package"
+        ],
+        "status": "complete0; generated shell syntax and phase order valid"
+      }
     },
     {
       "old_job": 1780,
@@ -139,7 +176,44 @@
         "--switch-package",
         "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_async_ra-20261126/package"
       ],
-      "status": "one repeat authorized07:54 under named post-build client-wait defect; not submitted"
+      "status": "one repeat authorized07:54 under named post-build client-wait defect; not submitted",
+      "preparation": {
+        "job": "1784",
+        "request": "/workspaces/store/queue/job-1784/trials/1795680396355083748/request.json",
+        "trial": "1795680396355083748",
+        "run": "20261126-postbuild-repair-preview/ra-async-entry-witness",
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "/usr/bin/python3",
+          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--image",
+          "native",
+          "--switch-application",
+          "build",
+          "--scope-from-start",
+          "--load-verified-tiers",
+          "--build-cgroup-path",
+          "/sys/fs/cgroup/case4-build/case4-build",
+          "--build-workload",
+          "libbpf",
+          "--build-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--switch-diagnostic",
+          "--jit-witness",
+          "--witness-function",
+          "page_cache_async_ra",
+          "switch-prepare",
+          "--run",
+          "20261126-postbuild-repair-preview/ra-async-entry-witness",
+          "--switch-package",
+          "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_async_ra-20261126/package"
+        ],
+        "status": "complete0; generated shell syntax and phase order valid"
+      }
     },
     {
       "old_job": 1781,
@@ -206,7 +280,47 @@
         "--switch-package",
         "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_sync_ra-20261126/package"
       ],
-      "status": "one repeat authorized07:54 under named post-build client-wait defect; not submitted"
+      "status": "one repeat authorized07:54 under named post-build client-wait defect; not submitted",
+      "preparation": {
+        "job": "1785",
+        "request": "/workspaces/store/queue/job-1785/trials/1795680397261023717/request.json",
+        "trial": "1795680397261023717",
+        "run": "20261126-postbuild-repair-preview/ra-sync-entry-witness",
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "/usr/bin/python3",
+          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--image",
+          "native",
+          "--switch-application",
+          "build",
+          "--scope-from-start",
+          "--load-verified-tiers",
+          "--build-cgroup-path",
+          "/sys/fs/cgroup/case4-build/case4-build",
+          "--build-workload",
+          "libbpf",
+          "--build-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--switch-diagnostic",
+          "--jit-witness",
+          "--witness-function",
+          "page_cache_sync_ra",
+          "switch-prepare",
+          "--run",
+          "20261126-postbuild-repair-preview/ra-sync-entry-witness",
+          "--switch-package",
+          "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_sync_ra-20261126/package"
+        ],
+        "status": "complete0; generated shell syntax and phase order valid"
+      }
     }
-  ]
+  ],
+  "repair_source": "4eaa343534",
+  "available_gib_before_witness_submit": 26,
+  "preparation_result": "preparation-results.json"
 }

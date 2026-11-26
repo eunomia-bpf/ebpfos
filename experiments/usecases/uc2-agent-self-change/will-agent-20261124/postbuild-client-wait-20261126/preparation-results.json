@@ -1,0 +1,47 @@
+[
+  {
+    "job": "1783",
+    "old_job": 1779,
+    "preparation_status": "complete0",
+    "begin_before_clients_go": true,
+    "end_after_build_done": true,
+    "detach_before_service_wait": true,
+    "outer_publisher_count": 1,
+    "hold_count": 1,
+    "timed_redis_command_byte_identical": true,
+    "progress_is_set_get_only": true,
+    "progress_only_on_counter_change": true,
+    "watchdog_seconds": 600,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-postbuild-repair-preview/idmap-inline-untimed-witness"
+  },
+  {
+    "job": "1784",
+    "old_job": 1780,
+    "preparation_status": "complete0",
+    "begin_before_clients_go": true,
+    "end_after_build_done": true,
+    "detach_before_service_wait": true,
+    "outer_publisher_count": 1,
+    "hold_count": 1,
+    "timed_redis_command_byte_identical": true,
+    "progress_is_set_get_only": true,
+    "progress_only_on_counter_change": true,
+    "watchdog_seconds": 600,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-postbuild-repair-preview/ra-async-entry-witness"
+  },
+  {
+    "job": "1785",
+    "old_job": 1781,
+    "preparation_status": "complete0",
+    "begin_before_clients_go": true,
+    "end_after_build_done": true,
+    "detach_before_service_wait": true,
+    "outer_publisher_count": 1,
+    "hold_count": 1,
+    "timed_redis_command_byte_identical": true,
+    "progress_is_set_get_only": true,
+    "progress_only_on_counter_change": true,
+    "watchdog_seconds": 600,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-postbuild-repair-preview/ra-sync-entry-witness"
+  }
+]
