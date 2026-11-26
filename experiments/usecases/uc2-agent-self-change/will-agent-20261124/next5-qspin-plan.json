@@ -1,0 +1,52 @@
+{
+  "target": "queued_spin_lock_slowpath",
+  "kernel_source": "kernel/locking/qspinlock.c",
+  "recipe": "kernel/locking/.qspinlock.o.cmd",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "reach": [
+    {
+      "job": 1448,
+      "raw": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-profile-1448",
+      "samples": 37,
+      "scope": "every vCPU during BUILD window; no task attribution"
+    },
+    {
+      "job": 1449,
+      "raw": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/libbpf-profile-1449",
+      "samples": 35,
+      "scope": "every vCPU during BUILD window; no task attribution"
+    },
+    {
+      "item": 6,
+      "application": "nginx",
+      "arms": 10,
+      "samples": 4480,
+      "scope": "time samples of AOT image definitions"
+    },
+    {
+      "item": 6,
+      "application": "redis",
+      "arms": 10,
+      "samples": 534,
+      "scope": "time samples of AOT image definitions"
+    },
+    {
+      "item": 6,
+      "application": "database",
+      "arms": 10,
+      "samples": 30,
+      "scope": "time samples of AOT image definitions"
+    }
+  ],
+  "callable_native_symbol_present": true,
+  "candidate": "pending-handoff-queue-early",
+  "change": "In this one compiled version the existing bounded pending-handoff observation permits one retry before entering the original MCS queue, instead of the image x86 bound512. Original acquire/release operations, queue node lifetime and all queue/trylock paths retained; no image/header constant is edited.",
+  "question": "Does earlier entry into the original queue reduce build task time when the pending holder is delayed?",
+  "risk": "May queue unnecessarily when the handoff would finish shortly; QMP stop-all sampling can overrepresent spin waits. This is not an estimated fraction of build CPU time.",
+  "attribution": "Profiles prove guest execution during the build window, not PID ownership; the compiled scoped version needs its own execution observation. This lock path is distinct from VERIFY wake placement.",
+  "configuration": "CONFIG_HYPERVISOR_GUEST unset; native queued slowpath and pending wait compiled, no paravirt alternative assumption",
+  "keep_rule": "One five-pair cohort, unchanged workloads. All task/ELF/byte/pg_amcheck and client/worker checks0; publication/restoration0; actual target execution observed; faster in all5 pairs and median delta<=-0.5% control median; otherwise withdraw. No repeat for noise; no new pipeline gate.",
+  "status": "reach and rule recorded before source/producer",
+  "site_report": "item19 original/candidate replay before any workload; preserve rejection with reason; no trusted fallback run",
+  "frozen": "No kernel/image/Native/tool rebuild, no workload setting change, no micro, no paper edit"
+}
