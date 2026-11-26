@@ -1110,3 +1110,33 @@ queue command/request matches next-arm-after23-plan.json. It observes the
 next completed export after23 arms,no new guest or compilation. Thirty-eight
 retained package arms remain outside this snapshot;18 named production
 failures remain in the full population. Image CC/LD/AR0/0/0.
+
+## Twenty-fourth completed guest (RQ2)
+
+Collector1873 completes0 at17:21:18Z on21231d8c6ca4. proc_ns_get_link
+passes normal verification as program20 (70 processed instructions).
+proc_ns_readlink returns-13:its log includes optionsA/C/D,an access beyond
+posix_cputimers.timers_active,and the terminal invalid stack read R1 off0
+size1. Its actual trusted retry loads program18. These are the recorded
+verdicts;the field-view diagnostic does not close the historical5ee/current
+c642 correspondence question or establish detection of the upstream defect.
+
+Both programs have target_binding.error0 and published/restored true:
+2 entries published,2 restored,1 verified and1 trusted. Publish258.272115ms,
+detach0.148113ms. All3 worker return codes,4 integrity phases,libbpf build/
+ELF and database-integrity checks are0;pgbench1414 transactions,0 failures.
+Holder8149 has actual post-withdraw FDs for18 and20. JIT704B,memlock8192B
+and holder acquisition RSS13840384B are separate memory observations.
+Entry execution and physical retirement remain unobserved;run_cnt0 gives
+no reach conclusion. Current full caller/ABI/layout/invariant obligations
+stay open;these are two-entry transaction results with held references.
+
+next-arm-after-23 contains24 completed guests/21 receipts=9 complete,
+2 partial,10 without runnable binding,plus3 completed OOM admissions with
+unknown final verifier verdicts and service/integrity failures. Population
+79 commits/103 functions,61 retained packages and18 named production failures
+stays unchanged. The complete new raw directory is retained under
+live-commits/21231d8c.../record.tar.gz,and the collector request/receipt/
+resources accompany the table. No guest replay,producer,Source frontend
+or image compilation:CC/LD/AR0/0/0. The committed successor plan continues
+host-only collection from these24 completed arms.
