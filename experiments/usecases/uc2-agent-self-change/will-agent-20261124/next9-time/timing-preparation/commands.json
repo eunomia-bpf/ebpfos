@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "image",
+    "run": "20261126-time-queried-xor-linux-five-pairs/pair-00-image",
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--image",
+      "native",
+      "--switch-application",
+      "build",
+      "--scope-from-start",
+      "--load-verified-tiers",
+      "--build-cgroup-path",
+      "/sys/fs/cgroup/case4-build/case4-build",
+      "--build-workload",
+      "linux",
+      "--build-data-disk",
+      "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+      "--switch-diagnostic",
+      "switch-prepare",
+      "--run",
+      "20261126-time-queried-xor-linux-five-pairs/pair-00-image"
+    ]
+  },
+  {
+    "variant": "upstream",
+    "run": "20261126-time-queried-xor-linux-five-pairs/pair-00-upstream",
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--image",
+      "native",
+      "--switch-application",
+      "build",
+      "--scope-from-start",
+      "--load-verified-tiers",
+      "--build-cgroup-path",
+      "/sys/fs/cgroup/case4-build/case4-build",
+      "--build-workload",
+      "linux",
+      "--build-data-disk",
+      "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+      "--switch-diagnostic",
+      "switch-prepare",
+      "--run",
+      "20261126-time-queried-xor-linux-five-pairs/pair-00-upstream",
+      "--switch-package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-queried-xor-20261126/package"
+    ]
+  }
+]

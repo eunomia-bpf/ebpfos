@@ -369,6 +369,11 @@
       "status": "submitted; actual candidate publication/entry/services/integrity/restoration unobserved so far",
       "available_gib_before_submit": 24,
       "dry_run": "complete0;1851 actual candidate package/single publisher/build scope/observer reviewed; unchanged2GiB4CPU/Linux workload/services"
+    },
+    "timing_preparation": {
+      "status": "five-pair dry-run0;actual control/candidate shell preparation planned only, no guest",
+      "dry_run": "next9-time/timing-preparation/five-pair-dry-run.json",
+      "commands": "next9-time/timing-preparation/commands.json"
     }
   }
 }
