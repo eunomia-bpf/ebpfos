@@ -1,0 +1,67 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1756,
+  "verdicts": [
+    {
+      "version": "avg_vruntime-original",
+      "normal_verdict": "verified",
+      "site_verdict": "accepted",
+      "load_error": 0,
+      "pending": 0,
+      "failures": 0,
+      "emitted_notes": 0,
+      "published": false,
+      "image_CC": 0,
+      "image_LD": 0,
+      "image_AR": 0
+    },
+    {
+      "version": "avg_vruntime-nice0-divide",
+      "normal_verdict": "verified",
+      "site_verdict": "open",
+      "load_error": 0,
+      "pending": 20,
+      "failures": 0,
+      "emitted_notes": 0,
+      "published": false,
+      "image_CC": 0,
+      "image_LD": 0,
+      "image_AR": 0
+    }
+  ],
+  "site_pending": {
+    "write_set": 2,
+    "coverage": 18
+  },
+  "shared_writes": [
+    "argument1.cfs_rq.sum_w_vruntime +32..40",
+    "argument1.cfs_rq.zero_vruntime +48..56"
+  ],
+  "explanation": "Two existing update_zero_vruntime stores keep original source expressions; standalone stored-value/source-path analysis remains unresolved and is not promoted to safety proof",
+  "scope_previews": [
+    {
+      "variant": "image",
+      "job": 1757,
+      "build_cgroup_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "shell_syntax_returncode": 0,
+      "guest": false
+    },
+    {
+      "variant": "upstream",
+      "job": 1758,
+      "build_cgroup_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "shell_syntax_returncode": 0,
+      "guest": false
+    }
+  ],
+  "decision": "normally_verified_with_open_standalone_premises; one predeclared cohort may run",
+  "publication": false,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

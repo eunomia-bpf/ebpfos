@@ -25,3 +25,26 @@ cgroup path,case4-build/case4-build. No image/kernel/Native rebuild,micro,
 noise rerun,trusted fallback or paper edit. Image CC/LD/AR=0/0/0.
 
 1755 completes the single source-producer invocation rc0:one entry,original executable520B,candidate560B,executable_changed=True. Source production is separate from normal admission and execution. Image CC/LD/AR=0/0/0.
+
+1756 finishes one normal verify-only replay rc0. Both original and candidate
+are verified by the frozen verifier and its unchanged ordinary control
+(load_error0;179/173 processed instructions). Standalone original-site review
+accepts the identical original; candidate is OPEN with zero failures and20
+pending rows:two stored-value/guard rows for existing cfs_rq.sum_w_vruntime
+(+32,8B) and zero_vruntime (+48,8B) stores,and18 memory-source/path coverage
+rows across original and candidate. Source inspection leaves both original
+update expressions intact,with an equal denominator on the new branch; this
+does not discharge the report's machine-value provenance gaps. No boundary
+contract,verifier grant or integration is added. A normal verified verdict
+and an open standalone premise report are reported separately.
+
+1757/1758 host preparations finish rc0. Read actual control launch.sh and
+candidate scoped-services.sh:both mkdir and move the build to the exact
+same /sys/fs/cgroup/case4-build/case4-build path. All generated shell files
+pass sh -n. The actual ten-arm dry-run retains that explicit option in both
+variants. These are host preparation results,not guest scope evidence.
+The candidate is now eligible for the one predeclared five-pair task cohort
+in the verified tier. No trusted fallback is requested. Any missing positive
+execution witness or incomplete arm precludes a kept-gain claim. Counters
+of zero alone will not be interpreted as proof of absence. No extra micro
+or diagnostic/timing repetition is introduced to obtain a favorable result.

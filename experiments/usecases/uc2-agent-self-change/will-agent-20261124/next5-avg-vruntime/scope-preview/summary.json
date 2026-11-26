@@ -1,0 +1,24 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "arms": [
+    {
+      "variant": "image",
+      "job": 1757,
+      "build_cgroup_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "shell_syntax_returncode": 0,
+      "guest": false
+    },
+    {
+      "variant": "upstream",
+      "job": 1758,
+      "build_cgroup_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "shell_syntax_returncode": 0,
+      "guest": false
+    }
+  ],
+  "equal_full_path": true,
+  "boundary": "host script preparation,not guest isolation proof"
+}
