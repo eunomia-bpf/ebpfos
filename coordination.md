@@ -11611,3 +11611,5 @@ USECASE 2026-11-26 11:52UTC: 1792/1793 each5/10arms and1794 3/10arms, allcomplet
 USECASE 2026-11-26 12:14UTC: 1792/1793 each6/10arms(3pairs),1794 fourarms(2pairs), allcompleted0. Newtask/ELF/pg_amcheck/recordedbytes0; RAcandidates verified1/trusted0,publishrestore1/1/errors0. Metrics/serial/rcs/CSV retained existingprogressdirs. All5pair cohortscontinue, no partialkeep/speedverdict or hostnoise exclusion/repeat.
 
 USECASE 2026-11-26 12:36UTC: 1792/1793 each7/10arms all0; newpair03candidate task/ELF/pg_amcheck/bytes0,verified1/trusted0,publishrestore1/1/errors0. Rawmetrics/serial/rcs/CSV retained next4-postdefect-timing-progress.1794 remains4/10all0. Alloriginal5pair cohortscontinue, no partialkeep/speedverdict or repeat.
+
+USECASE 2026-11-26 12:47UTC: IDmap1794 now5/10arms all0; newpair02control task/ELF/pg_amcheck/bytes0. Rawmetrics/serial/rcs/CSV retained next5-idmap-inline/cohort-1794/pair-02-image.1792/1793 remain7/10all0. All5pair cohortscontinue unchanged; no partialkeep/speedverdict or newrun.
