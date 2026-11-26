@@ -1,0 +1,38 @@
+{
+  "source": "c6729a4fa5",
+  "host_preparation_only": true,
+  "guest_runs": 0,
+  "image_CC_LD_AR": [
+    0,
+    0,
+    0
+  ],
+  "component_compiles": 0,
+  "results": [
+    {
+      "arm": "control",
+      "job": "1760",
+      "returncode": 0,
+      "launch_loader_calls": 0,
+      "inner_loader_calls": 0,
+      "hold_calls": 1,
+      "build_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "build_group_present": true,
+      "shell_syntax": "passed by existing generator",
+      "scope_child_moves_controller": null
+    },
+    {
+      "arm": "candidate",
+      "job": "1761",
+      "returncode": 0,
+      "launch_loader_calls": 1,
+      "inner_loader_calls": 0,
+      "hold_calls": 1,
+      "build_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "build_group_present": true,
+      "shell_syntax": "passed by existing generator",
+      "scope_child_moves_controller": true
+    }
+  ],
+  "limits": "Generated scripts prove the requested call structure and shell syntax only; no runtime completion or timeout repair claim."
+}

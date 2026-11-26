@@ -1232,3 +1232,13 @@ zero target counter despite22723/22223 resolver calls; B has no complete
 arm. Decision: stopped/not reached, no task-time verdict and no resubmission.
 Diagnostic timings are preserved without computing a component effect.
 This supersedes earlier "continue until complete" progress, not its raw data.
+
+Coordinator06:42 explicitly requested the runner repair after stopping A/B.
+Applied c6729a4fa5 removes the extra loader from ordinary startup-scoped
+children and the duplicate control hold. Queued preparations1760/1761 both
+returned0. Actual generated control/candidate scripts each run the hold once,
+both builds use case4-build/case4-build, and the candidate has one outer
+loader and zero inner loaders. Shell syntax passes. Evidence is
+nested-publication-20261126/fixed-preview. This is host preparation only,
+not a claim of guest completion or proof that the earlier silence is fixed.
+Native/image CC/LD/AR0/0/0, component compiles0, extra guests0.

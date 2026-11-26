@@ -42,7 +42,7 @@
   "control_hold_invocations": 2,
   "limits": "Duplicate publication/hold is established from retained scripts, not inferred from timeouts. It does not prove the reason for missing Redis completion or console silence. Candidate execution counters and whole-cohort outcomes stay separate.",
   "repair": "single-publication.patch: startup-scoped non-global child uses hold directly; avoid appending a duplicate hold when control already uses it. Preserve existing global-switch/custom-controller behavior.",
-  "repair_state": "tracked patch only; not applied or run; patched Python syntax passes",
+  "repair_state": "applied c6729a4fa5 under coordinator06:42 instruction; actual queued host preparations1760/1761 passed0",
   "why_deferred": "Existing1742/1743 and the running arithmetic cohort spawn future arms from shared application_cases.py; changing it now would mix runner semantics within their one permitted cohort. Apply after consumers finish, then focused preparations before any new run.",
   "repeat": "No new cohort or additional repeat requested; readahead reach remains independently absent from retained profiles.",
   "host_diagnostic": {
@@ -58,5 +58,7 @@
     "trial": "1795673351624331489",
     "state": "Running",
     "request": "/workspaces/store/queue/job-1759/trials/1795673351624331489/request.json"
-  }
+  },
+  "repair_evidence": "fixed-preview/result.json",
+  "runtime_proof": "unmeasured; no extra readahead cohort"
 }
