@@ -214,12 +214,32 @@
       ],
       "extra_micro_or_witness_runs": 0,
       "result": "next5-idmap-inline/cohort-1766/result.json"
+    },
+    {
+      "job": "1773",
+      "trial": "1795677924468502015",
+      "request": "/workspaces/store/queue/job-1773/trials/1795677924468502015/request.json",
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
+      ],
+      "status": "stopped under post-build-client-wait-silent-progress; two incomplete arms and one partial diagnostic arm; no timing verdict",
+      "run": "20261126-will-next5-idmap-inline-r2",
+      "host_address_space_limit_bytes": 12884901888,
+      "guest_memory_mib": 2048,
+      "vcpus": 4,
+      "progress_evidence": "next5-idmap-inline/cohort-1773/first-control-result.json",
+      "postbuild_defect_evidence": "postbuild-client-wait-20261126/result.json",
+      "timing_retry_submitted": false
     }
   ],
   "cohort": {
-    "job": "1773",
-    "trial": "1795677924468502015",
-    "request": "/workspaces/store/queue/job-1773/trials/1795677924468502015/request.json",
+    "job": "1794",
+    "trial": "1795688623630081654",
+    "request": "/workspaces/store/queue/job-1794/trials/1795688623630081654/request.json",
     "command": [
       "prlimit",
       "--as=12884901888",
@@ -227,14 +247,13 @@
       "sh",
       "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
     ],
-    "status": "stopped under post-build-client-wait-silent-progress; two incomplete arms and one partial diagnostic arm; no timing verdict",
-    "run": "20261126-will-next5-idmap-inline-r2",
+    "status": "submitted once under named post-build-client-wait-silent-progress",
+    "run": "20261126-will-next5-idmap-inline-r3",
     "host_address_space_limit_bytes": 12884901888,
     "guest_memory_mib": 2048,
     "vcpus": 4,
-    "progress_evidence": "next5-idmap-inline/cohort-1773/first-control-result.json",
-    "postbuild_defect_evidence": "postbuild-client-wait-20261126/result.json",
-    "timing_retry_submitted": false
+    "normal_site_job": 1763,
+    "entry_witness_job": 1786
   },
   "postbuild_retry": {
     "authorization": "Coordinator2026-11-26 10:22 and superseding10:24: rerun ID-map inline once now beside1792/1793; do not wait for readahead cohorts.",
@@ -256,9 +275,17 @@
       "sh",
       "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
     ],
-    "status": "prepared; one full5pair submission now",
+    "status": "submitted once under10:24 authorization",
     "unchanged": "Same1762 object/package and1763 ordinary/site report; no compilation/replay/new witness;2GiB4vCPU, matched build cgroup,singlepublisher,5alternatingpairs and originalkeep rule.",
     "host_policy": "Record per-arm host load/runqueue wait, preserve all arms; no discard/repeat for noise. Parallel with1792/1793 per10:24.",
-    "available_gib_before_submit": 20
+    "available_gib_before_submit": 20,
+    "job": "1794",
+    "trial": "1795688623630081654",
+    "request": "/workspaces/store/queue/job-1794/trials/1795688623630081654/request.json",
+    "dry_run": {
+      "status": "complete0;5pairs10arms/matchedscope/no debugger",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3-preview"
+    },
+    "source_commit": "2ba4f4e3d3"
   }
 }
