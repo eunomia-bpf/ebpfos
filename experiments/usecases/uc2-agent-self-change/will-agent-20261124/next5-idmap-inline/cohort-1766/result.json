@@ -1,7 +1,7 @@
 {
   "job": 1766,
   "trial": "1795676502724890786",
-  "decision": "stopped_execution_unresolved_no_keep",
+  "decision": "stopped_named_process_defect_invalid_counter_criterion",
   "finished_arm_rows": 3,
   "finished_candidate_rows": 2,
   "complete_pairs": 1,
@@ -90,5 +90,11 @@
   "correction": "The zero-counter stop was premature. VERIFY0e9f1479d7 records seven actual avg_vruntime hardware entry hits with615 observations of the same program at run_cnt0. Registered counters can omit direct kernel execution; zero does not prove this ID-map candidate was not executed.",
   "scope": "Both completed candidates publish/restore one verified entry with all errors0 and complete client/worker/bytes/pg_amcheck0; timing values in windows remain diagnostic and are not a5-pair verdict.",
   "cleanup": "Pueue job killed07:17:44; exact remaining own runner/guest PIDs2554772,2562644,2563438,2563444,2563451 killed and confirmed gone; raw preserved.",
-  "next": "One separately predeclared untimed full-build RSP witness on this unchanged admitted version. Do not restore/resubmit the timing cohort."
+  "next": "Coordinator07:22 authorizes full retry once as1773;1766 itself remains stopped, its first complete pair/all raw retained. Entry witness1779 is independent and untimed.",
+  "authorized_full_retry": {
+    "job": 1773,
+    "trial": "1795677924468502015",
+    "run": "20261126-will-next5-idmap-inline-r2",
+    "reason": "named process defect: premature stop on invalid zero registered counter interpretation"
+  }
 }
