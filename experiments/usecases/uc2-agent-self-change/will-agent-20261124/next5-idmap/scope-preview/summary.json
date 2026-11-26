@@ -1,0 +1,39 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "rows": [
+    {
+      "variant": "image",
+      "job": 1753,
+      "script": "launch.sh",
+      "build_cgroup_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "mkdir_present": true,
+      "build_move_present": true,
+      "shell_syntax_returncode": 0,
+      "guest_executed": false,
+      "image_CC": 0,
+      "image_LD": 0,
+      "image_AR": 0
+    },
+    {
+      "variant": "upstream",
+      "job": 1754,
+      "script": "scoped-services.sh",
+      "build_cgroup_path": "/sys/fs/cgroup/case4-build/case4-build",
+      "mkdir_present": true,
+      "build_move_present": true,
+      "shell_syntax_returncode": 0,
+      "guest_executed": false,
+      "image_CC": 0,
+      "image_LD": 0,
+      "image_AR": 0
+    }
+  ],
+  "equal_full_path": true,
+  "boundary": "host generated scripts and shell syntax only; no guest execution or scope isolation proof",
+  "candidate_rule_parent": "/sys/fs/cgroup/case4-build",
+  "controller": "/sys/fs/cgroup/case4-controller",
+  "services": "nginx/redis/database remain sibling cgroups"
+}

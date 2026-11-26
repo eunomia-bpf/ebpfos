@@ -1,0 +1,3 @@
+variant,job,script,build_cgroup_path,mkdir_present,build_move_present,shell_syntax_returncode,guest_executed,image_CC,image_LD,image_AR
+image,1753,launch.sh,/sys/fs/cgroup/case4-build/case4-build,True,True,0,False,0,0,0
+upstream,1754,scoped-services.sh,/sys/fs/cgroup/case4-build/case4-build,True,True,0,False,0,0,0

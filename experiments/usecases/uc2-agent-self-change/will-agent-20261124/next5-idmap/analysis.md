@@ -52,3 +52,14 @@ publication, no task-time cohort, no trusted fallback and no repeated load.
 The branch is not changed to avoid the refusal. First kept gain remains
 unobserved. Image CC/LD/AR=0/0/0; the only compilation was producer1751's
 single component. Normal/site data do not prove semantic equivalence.
+
+Focused host checks1753/1754 both finish rc0 using the actual two variant
+commands from the ten-arm dry-run. The generated control launch.sh and
+candidate scoped-services.sh both mkdir and move the build into exactly
+/sys/fs/cgroup/case4-build/case4-build. Candidate rule parent is
+/sys/fs/cgroup/case4-build; its controller moves into case4-controller and
+service groups remain siblings. All generated shell files pass sh -n. This
+validates the opt-in equal-path preparation in1d30230ab3; it is not a guest
+scope proof and does not authorize this unavailable candidate to run. No
+guest/compiler is invoked by these host preparations. scope-preview keeps
+the actual scripts and job receipts. The dry-run's ten arms remain unrun.
