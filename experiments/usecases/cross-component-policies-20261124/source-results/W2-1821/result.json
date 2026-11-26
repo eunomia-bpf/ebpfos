@@ -1,0 +1,25 @@
+{
+  "job": 1821,
+  "trial": "1795701306301447869",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-folio-wait-ownership-20261126",
+  "source_commit": "32ed58401f",
+  "functions": [
+    {
+      "function": "folio_wait_bit_common",
+      "stage": "compiled"
+    },
+    {
+      "function": "wake_page_function",
+      "stage": "compiled"
+    }
+  ],
+  "requested_not_emitted": [],
+  "projected_original_bytes": [
+    "include/linux/pagemap.h",
+    "mm/filemap.c"
+  ],
+  "guest": false,
+  "publication": false,
+  "limits": "Source lowering only, not a KVM ownership test, installed layout or full deadline policy."
+}

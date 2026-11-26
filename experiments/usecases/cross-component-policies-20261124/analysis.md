@@ -1615,3 +1615,10 @@ The focused source proof is specified by w2-folio-wait-ownership-plan.json and
 uses the existing producer for mm/filemap.c only. It adds no guest, hook,
 runtime check, side table or new storage design. Installed task/carrier state,
 async folio identity and the full deadline scheduler remain unresolved.
+
+Job1821 (`trials/1795701306301447869`) completed0. Both requested roots,
+folio_wait_bit_common and wake_page_function, emitted compiled objects with no
+missing root. Projected include/linux/pagemap.h and mm/filemap.c are each
+byte-identical to the pinned source. The other W2 carrier headers still differ;
+this is not an unchanged full layout or runtime policy claim. Source receipts,
+normalization and compiler logs remain in source-results/W2-1821.

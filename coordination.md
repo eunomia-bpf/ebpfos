@@ -11655,3 +11655,5 @@ USECASE 2026-11-26T13:51UTC: 1819尚未启动QEMU，已保留具体staging comma
 USECASE 2026-11-26 13:55UTC: W2继续源码：删除冗余wait_page_queue租约字段及wake_page_function回写（request-pagecache.patch）；同步任务自身lease本来跨等待保留，且migration构造路径原未初始化新增字段。CONFIG_MIGRATION冻结关闭，故只是source缺陷、非声称guest已复现。后续包移除旧两个cache根，已有raw/object不动；单mm/filemap.c既有producer证明计划w2-folio-wait-ownership-plan.json，无guest/布局/镜像变更。1819仍待原内存准入，未放宽设置。
 
 USECASE 2026-11-26 13:55UTC: W2 folio-wait源修正32ed58401f已推送；单TU既有producer证明1821/trial1795701306301447869提交，dry-run0/free27GiB/AS12GiB。该时刻内存已自然释放；1819可按原准入自动继续，不改其设置/不补交。W2无新guest/发布。
+
+USECASE 2026-11-26 13:57UTC: 1821 source确认rc0，两个filemap根compiled且无缺root，pagemap.h/filemap.c均与固定源码byte-identical；source-results/W2-1821保留完整证据。仅source lowering，其他W2字段/安装/异步归属仍open，无W2 guest。

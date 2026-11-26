@@ -530,7 +530,7 @@
         "reason": "another layer of the same policy"
       }
     },
-    "result": "source-results/W2-folio-wait-ownership/result.json (pending focused producer confirmation)",
+    "result": "source-results/W2-1821/result.json",
     "note": "Source correction2026-11-26: folio_wait_bit_common and wake_page_function stay unchanged; a task keeps its own explicit lease while waiting. No added wait_page_queue fields or wake-side task-lease write. Async folio ownership is not implemented.",
     "task_side_contract": "This source step adds no wait-entry storage and makes no task-layout installation claim. Other layers still project task fields; their frozen-image placement/ownership is a separate unresolved input."
   }

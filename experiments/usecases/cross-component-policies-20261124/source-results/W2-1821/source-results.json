@@ -1,0 +1,198 @@
+{
+  "policy": "W2cache",
+  "patch": [
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch"
+  ],
+  "files": [
+    "include/linux/pagemap.h",
+    "block/bio.c",
+    "block/blk-core.c",
+    "block/blk-flush.c",
+    "block/blk-merge.c",
+    "block/blk-mq-sched.c",
+    "block/blk-mq.c",
+    "fs/fs-writeback.c",
+    "include/linux/blk-mq.h",
+    "include/linux/blk_types.h",
+    "include/linux/sched.h",
+    "include/linux/skbuff.h",
+    "include/net/sock.h",
+    "kernel/fork.c",
+    "kernel/sched/core.c",
+    "kernel/sched/fair.c",
+    "net/core/skbuff.c",
+    "net/core/sock.c",
+    "net/ipv4/tcp.c",
+    "net/ipv4/tcp_input.c",
+    "net/ipv4/tcp_output.c",
+    "mm/filemap.c"
+  ],
+  "units": {
+    "mm/filemap.c": [
+      "wake_page_function",
+      "folio_wait_bit_common"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "block/bio.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "block/blk-core.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "block/blk-flush.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "block/blk-merge.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "block/blk-mq-sched.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "block/blk-mq.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "fs/fs-writeback.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "include/linux/blk-mq.h": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "include/linux/blk_types.h": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "include/linux/sched.h": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "include/linux/skbuff.h": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "include/net/sock.h": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "kernel/fork.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "kernel/sched/core.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "kernel/sched/fair.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "net/core/skbuff.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "net/core/sock.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "net/ipv4/tcp.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "net/ipv4/tcp_input.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    },
+    "net/ipv4/tcp_output.c": {
+      "functions": [],
+      "reason": "another layer of the same policy"
+    }
+  },
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/linux/pagemap.h",
+      "block/bio.c",
+      "block/blk-core.c",
+      "block/blk-flush.c",
+      "block/blk-merge.c",
+      "block/blk-mq-sched.c",
+      "block/blk-mq.c",
+      "fs/fs-writeback.c",
+      "include/linux/blk-mq.h",
+      "include/linux/blk_types.h",
+      "include/linux/sched.h",
+      "include/linux/skbuff.h",
+      "include/net/sock.h",
+      "kernel/fork.c",
+      "kernel/sched/core.c",
+      "kernel/sched/fair.c",
+      "net/core/skbuff.c",
+      "net/core/sock.c",
+      "net/ipv4/tcp.c",
+      "net/ipv4/tcp_input.c",
+      "net/ipv4/tcp_output.c",
+      "mm/filemap.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-core.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file fs/fs-writeback.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\nchecking file include/linux/sched.h\nchecking file include/linux/skbuff.h\nchecking file include/net/sock.h\nchecking file kernel/fork.c\nchecking file net/core/skbuff.c\nchecking file net/core/sock.c\nchecking file net/ipv4/tcp.c\nchecking file net/ipv4/tcp_input.c\nchecking file net/ipv4/tcp_output.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-core.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file fs/fs-writeback.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\npatching file include/linux/sched.h\npatching file include/linux/skbuff.h\npatching file include/net/sock.h\npatching file kernel/fork.c\npatching file net/core/skbuff.c\npatching file net/core/sock.c\npatching file net/ipv4/tcp.c\npatching file net/ipv4/tcp_input.c\npatching file net/ipv4/tcp_output.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "mm/filemap.c",
+      "functions": [
+        "wake_page_function",
+        "folio_wait_bit_common"
+      ],
+      "recipe": "mm/.filemap.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "59",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-folio-wait-ownership-20261126/units/mm/filemap.c/compiled/59/program.o",
+          "error": "",
+          "function": "folio_wait_bit_common",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-folio-wait-ownership-20261126/units/mm/filemap.c/compiled/59/lowered.bc"
+        },
+        {
+          "id": "128",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-folio-wait-ownership-20261126/units/mm/filemap.c/compiled/128/program.o",
+          "error": "",
+          "function": "wake_page_function",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-folio-wait-ownership-20261126/units/mm/filemap.c/compiled/128/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    }
+  ]
+}
