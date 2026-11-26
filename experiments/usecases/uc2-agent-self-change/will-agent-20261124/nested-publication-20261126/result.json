@@ -44,5 +44,19 @@
   "repair": "single-publication.patch: startup-scoped non-global child uses hold directly; avoid appending a duplicate hold when control already uses it. Preserve existing global-switch/custom-controller behavior.",
   "repair_state": "tracked patch only; not applied or run; patched Python syntax passes",
   "why_deferred": "Existing1742/1743 and the running arithmetic cohort spawn future arms from shared application_cases.py; changing it now would mix runner semantics within their one permitted cohort. Apply after consumers finish, then focused preparations before any new run.",
-  "repeat": "No new cohort or additional repeat requested; readahead reach remains independently absent from retained profiles."
+  "repeat": "No new cohort or additional repeat requested; readahead reach remains independently absent from retained profiles.",
+  "host_diagnostic": {
+    "git_apply_check_returncode": 0,
+    "patch_context_matches": 1,
+    "patched_python_syntax": "passed in memory",
+    "shared_source_unchanged": true,
+    "guest_runs": 0,
+    "focused_preparation": "pending until patch applied after current consumers"
+  },
+  "other_consumer": {
+    "job": 1759,
+    "trial": "1795673351624331489",
+    "state": "Running",
+    "request": "/workspaces/store/queue/job-1759/trials/1795673351624331489/request.json"
+  }
 }
