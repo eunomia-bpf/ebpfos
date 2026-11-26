@@ -9,7 +9,7 @@ W2,bio,block/blk-core.c,submit_bio_noacct,bio and block cgroup,transfer urgency 
 W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while bios merge or split [no lease change needed: blk_mq_bio_to_request copies the bio lease and attempt_merge keeps the earliest],no_change_needed,-
 W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,retain originating request ownership after worker handoff,source_patch,request-deadline-block.patch
 W2,send,net/ipv4/tcp.c,tcp_sendmsg_locked,sock and sk_buff,complete the matching request without changing SO_TXTIME semantics,source_patch,request-deadline-block.patch
-W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,preserve identity across clone and retransmission,source_patch,request-receive-wakeup.patch
+W2,transmit,net/ipv4/tcp_output.c,__tcp_transmit_skb,sock and sk_buff,unchanged C egress:preserve queued skb aggregate through existing marker clone/header-copy;do not adopt a later socket lease;complete header/holder/byte ownership unresolved,source_unchanged,request-deadline-block.patch (skb marker copy);request-receive-wakeup.patch (transmit adoption removed)
 W2,bio-init,block/bio.c,bio_init,bio,clear value-only request marker on original initialization,source_patch,request-deadline-block.patch
 W2,bio-reset,block/bio.c,bio_reset,bio,explicitly clear side-layout marker after original memset,source_patch,request-deadline-block.patch
 W2,bio-uninit,block/bio.c,bio_uninit,bio,clear value marker after auxiliary cleanup; side allocation lifetime remains separate,source_patch,request-deadline-block.patch

@@ -446,3 +446,5 @@ USECASE11-26 19:16 UTC counter原版1888完整0：make22063硬件入口及observ
 USECASE11-26 case2新counter提案：1888原版make22063实际入口和完整诊断0已先留1f778f88a6，旧signfold因560B代码相同关闭。新counter-two-sided-threshold仅将同一abs阈值改写为双边比较，保留S64_MIN/所有s32 batch符号、CAS重试、锁后重读/减回；不调batch/屏障或负载，不估收益。源ad5aa8372a，1900既有producer0，原C560B/候选480B前后绑定均不同，实际新C-original IR仍abs非poison；仅代码差异不作收益。普通/item19两请求dry-run0、报告待提交；无候选执行/计时。提案N36（含服务扩展37）/M29/kept0，完整编译证据next12-counter-two-sided/candidate-producer-1900。
 
 USECASE11-26 19:37 case2结果续：1860五臂/两对，新增pair02 control23.356037974s、58次nginx超时/PG p997808.864ms保留；1875首对119.531260006→209.754214262s（+90.222954256s，0/1快），两臂相关16rc0、候选verified1/trusted0、pubrestore1/1/errors0。完整原始输出/207臂表和RQ7同步，不作完整五对结论/不剔除重跑。新counter双边稿1900原560B/候选480B、1905实际入口脚本单发布/同build子cgroup/观察器关闭顺序0；1902普通/item19尚在既有guest内存余量阶段，无候选执行或判定，不绕过reserve。N36构建（含独立服务37）/M29/kept0。
+
+USECASE11-26 W2发送归属源码：__tcp_transmit_skb初发/重传都合入socket当前lease，会将已排队skb旧字节的聚合标记改成后来更早deadline的请求；移除该写入，保留正payload接受时的task→skb及通用clone/header-copy/分段标记传递。未来打包器去掉旧tcp_output采用体，仍保留该TU作为改头文件下的源码lowering诊断；不把C原样当布局/holder等价。既有producer dry-run0，源码编译待收；无新TCP guest/运行结论，不称修复历史WARN。w2-transmit-ownership-plan.json。

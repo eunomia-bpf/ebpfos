@@ -18,11 +18,13 @@ sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
 
 # Retained lowering inputs for the current source layers. The obsolete
-# recvmsg, scheduler-neighbor and folio-wait lease adoption bodies are omitted.
+# recvmsg, scheduler-neighbor, folio-wait and transmit-time lease adoption
+# bodies are omitted. Same-source bodies still need header/holder closure;
+# omission here is not a compatibility or installation proof.
 # CPU selection now has its own source version; the clear setter is current.
 RUNS = {
     'raw/cross-policy-W2receive-1626k': [
-        'net/ipv4/tcp_input.c', 'net/ipv4/tcp_output.c',
+        'net/ipv4/tcp_input.c',
         'net/core/sock.c',
     ],
     'raw/W2-cpu-request-order-20261126': ['kernel/sched/fair.c'],

@@ -1,0 +1,132 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T19:47:07.002821+00:00",
+  "question": "Can retransmission preserve the request aggregate already attached to queued bytes when the socket later serves another request?",
+  "named_source_defect": "__tcp_transmit_skb executes for initial and retransmit paths and merged current sk_request_deadline_ns/id into an already-queued skb. A later socket lease with an earlier deadline rewrites the old bytes aggregate;this is not ownership transfer.",
+  "change": [
+    "Remove transmit-time skb_inherit_application_request entirely;__tcp_transmit_skb C source stays original.",
+    "Keep tcp_sendmsg_locked tagging only after positive payload acceptance and common skb marker copy/clone/split/shift paths.",
+    "Future W2 package selection omits the obsolete retained tcp_output adoption body;unchanged C with changed headers still requires full layout/holder closure."
+  ],
+  "cases": [
+    {
+      "queued_skb": "deadline100,idA",
+      "later_socket": "deadline50,idB",
+      "old_transmit_result": "50,idB",
+      "new_transmit_result": "100,idA"
+    },
+    {
+      "queued_skb": "undeclared0",
+      "later_socket": "any",
+      "new_transmit_result": "remains undeclared;no guessed request"
+    },
+    {
+      "positive_payload_acceptance": "explicit current task lease",
+      "behavior": "existing send source aggregate unchanged"
+    },
+    {
+      "clone": "queued skb",
+      "behavior": "existing marker header-copy path retained;no current socket read at transmit"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2receive",
+    "--unit",
+    "net/ipv4/tcp_output.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-transmit-ownership-20261126"
+  ],
+  "status": "source written;existing single-unit producer pending",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "limits": "No assertion that historical TCP WARNs are fixed,no TCP runtime or performance result. Scalar skb aggregate is not per-byte/request ownership. Socket setter/population,lifetime and dynamic fields,shared object holders/complete version publication remain unresolved. No source lowering is installed end-to-end policy proof.",
+  "dry_run": {
+    "policy": "W2receive",
+    "patch": [
+      "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+      "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch"
+    ],
+    "files": [
+      "include/net/sock.h",
+      "include/linux/skbuff.h",
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h",
+      "block/bio.c",
+      "block/blk-mq.c",
+      "block/blk-merge.c",
+      "block/blk-flush.c",
+      "block/blk-mq-sched.c",
+      "block/blk-core.c",
+      "kernel/fork.c",
+      "net/core/skbuff.c",
+      "fs/fs-writeback.c",
+      "net/ipv4/tcp_input.c",
+      "net/ipv4/tcp.c",
+      "net/ipv4/tcp_output.c",
+      "net/core/sock.c",
+      "kernel/sched/core.c",
+      "kernel/sched/fair.c"
+    ],
+    "units": {
+      "net/ipv4/tcp_output.c": [
+        "__tcp_transmit_skb"
+      ]
+    },
+    "lower_only": true,
+    "layout_install": false,
+    "publication": false,
+    "image_build": false,
+    "guest": false,
+    "projection_only": {
+      "block/bio.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-mq.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-merge.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-flush.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-mq-sched.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "block/blk-core.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "kernel/fork.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "net/core/skbuff.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      },
+      "fs/fs-writeback.c": {
+        "functions": [],
+        "reason": "declared by the block layer patch only; not lowered in this layer"
+      }
+    },
+    "project_only": false
+  }
+}

@@ -62,19 +62,3 @@ diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
  	if (TCP_SKB_CB(skb)->seq == tp->rcv_nxt) {
  		if (tcp_receive_window(tp) == 0) {
  			/* Some stacks are known to send bare FIN packets
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -1542,6 +1542,12 @@
- 	int err;
- 
- 	BUG_ON(!skb || !tcp_skb_pcount(skb));
-+	/* The transmitted segment carries the sending socket's current
-+	 * request lease, so a retransmission or a TSO split keeps the same
-+	 * request identity as the original send. */
-+	skb_inherit_application_request(skb, READ_ONCE(sk->sk_request_deadline_ns),
-+					sk->sk_request_id);
-+
- 	tp = tcp_sk(sk);
- 	prior_wstamp = tp->tcp_wstamp_ns;
- 	tp->tcp_wstamp_ns = max(tp->tcp_wstamp_ns, tp->tcp_clock_cache);
