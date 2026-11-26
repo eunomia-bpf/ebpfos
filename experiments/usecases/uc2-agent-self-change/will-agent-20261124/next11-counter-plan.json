@@ -351,6 +351,16 @@
       "queue_note": "Same queued host-only1896 startedbyID after source review/existingcomponent producer memory reference/22GiB available,no guest guard/group/otherjob change or repeat",
       "result": "next11-counter/candidate-producer-1896/result.json"
     },
-    "performance_decision": "discard identical generated implementation;do not create hardware witness or timing group for this source version"
+    "performance_decision": "discard identical generated implementation;do not create hardware witness or timing group for this source version",
+    "sites": {
+      "job": 1897,
+      "trial": "1795717590841038198",
+      "request": "/workspaces/store/queue/job-1897/trials/1795717590841038198/request.json",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-candidate-sites-20261126",
+      "status": "submitted;report-only,no candidate execution planned",
+      "available_gib_before_submit": 21,
+      "dry_run": "complete0;2 paired original/candidate normal verify-only requests;6144MiB4CPU/loadjobs4/60s unchanged",
+      "queue_note": "same queued1897 startedbyID at21GiB/quietabsent,existingmemoryguard and12GiBAS intact,no group/other job/setting change or repeat"
+    }
   }
 }
