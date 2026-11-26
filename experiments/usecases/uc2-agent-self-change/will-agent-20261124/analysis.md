@@ -1174,3 +1174,19 @@ fallback, actual candidate execution, task-time change, service tail or
 integrity outcome is claimed for any of these three refused versions.
 Their kernel/image/Native and verifier remain unchanged; each component
 frontend is separate work. No second measurement run was requested.
+
+Fifth-cohort qspin proposal1749 compiled one bindable component with
+differing instructions. Replay1750 rejected both original and candidate
+(-22): "value -34359738368 makes ptr_ pointer be out of bounds", at PCs58
+and52. The item19 report is rejected; its raw logs and guest archives are
+in next5-qspin-sites-1750. No trusted fallback or workload run was submitted.
+Its 37/35 observed samples in Linux1448/libbpf1449 establish mixed-window
+reach, not task attribution or an unbiased hotness ranking: the existing
+item6 sampler can overrepresent spin waits when it stops every vCPU.
+
+Permitted reruns1742/1743 continue. The historical prefix retained under
+next4-rerun-prefix-20261126 has four completed A arms. The two completed
+candidate arms observe page_cache_asyn run_cnt0, while scope_query reaches
+22723/22223. B began05:47:59 and has no completed arm at this observation.
+These are partial counter observations, not finished task-effect results.
+No extra repeat, setting change or source build is requested for A/B.

@@ -1,0 +1,34 @@
+{
+  "status": "historical prefix; neither cohort complete",
+  "job1742": {
+    "trial": "1795669355921370091",
+    "state": "Running",
+    "completed_arms": 4,
+    "completed_candidate_counts": [
+      {
+        "cycle": 0,
+        "max_program_run_counts": {
+          "page_cache_asyn": 0,
+          "scope_query": 22723
+        },
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build/pair-00-upstream/run/program-counts.jsonl.gz"
+      },
+      {
+        "cycle": 1,
+        "max_program_run_counts": {
+          "page_cache_asyn": 0,
+          "scope_query": 22223
+        },
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build/pair-01-upstream/run/program-counts.jsonl.gz"
+      }
+    ]
+  },
+  "job1743": {
+    "trial": "1795669356621199647",
+    "state": "Running",
+    "started_utc": "2026-11-26T05:47:59Z",
+    "completed_arms": 0
+  },
+  "interpretation": "The first two completed A candidate arms still observe target run_cnt0 despite scope resolution activity; this supports the retained profile reach limit. No task-effect/keep conclusion from an incomplete cohort; both permitted reruns continue, no further repeat.",
+  "scope_fix": "eb5c14d948; no new source or producer replay for A/B"
+}
