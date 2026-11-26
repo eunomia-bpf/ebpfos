@@ -1,10 +1,10 @@
 policy,stage,source,function,shared_state,source_requirement,execution_status,patch_layer
 W2,receive,net/ipv4/tcp_input.c,tcp_data_queue,sock and sk_buff,retain the explicit request identity across receive and stream reassembly,source_patch,request-receive-wakeup.patch
-W2,read,net/ipv4/tcp.c,tcp_recvmsg,task_struct and sock,associate the server's explicit request lease with the received bytes,source_patch,request-receive-wakeup.patch
+W2,read,net/ipv4/tcp.c,tcp_recvmsg_locked,task_struct and sock,retain the task explicit lease; a TCP read is not an application request boundary,no_change_needed,-
 W2,wakeup,kernel/sched/core.c,try_to_wake_up,task_struct and rq,retain the waking task own lease; no lease is inherited from an unrelated waker,no_change_needed,-
 W2,dispatch,kernel/sched/fair.c,pick_next_task_fair,rq and sched_entity,retain each task own lease across scheduling; request-aware dispatch remains unimplemented,no_change_needed,-
-W2,fault,mm/memory.c,handle_mm_fault,vm_area_struct and folio,preserve request identity for faulted file-backed data,source_patch,request-pagecache.patch
-W2,cache-wait,mm/filemap.c,folio_wait_bit_common,folio and wait queue,preserve urgency and existing wait reference protocol,source_patch,request-pagecache.patch
+W2,fault,mm/memory.c,handle_mm_fault,vm_area_struct and folio,task-owned lease persists through synchronous faults; asynchronous folio/request ownership remains open,ownership_unimplemented,-
+W2,cache-wait,mm/filemap.c,folio_wait_bit_common,folio and wait queue,task keeps its own lease across wait; no wait-entry snapshot or wake-side task write,no_change_needed,-
 W2,bio,block/blk-core.c,submit_bio_noacct,bio and block cgroup,transfer urgency to asynchronous IO rather than current worker identity [no lease change needed: submit_bio attaches the task lease one level up; submit_bio_noacct only routes],no_change_needed,-
 W2,block,block/blk-mq.c,blk_mq_submit_bio,bio and request,retain deadline while bios merge or split [no lease change needed: blk_mq_bio_to_request copies the bio lease and attempt_merge keeps the earliest],no_change_needed,-
 W2,writeback,fs/fs-writeback.c,wb_writeback,bdi_writeback and writeback work,retain originating request ownership after worker handoff,source_patch,request-deadline-block.patch

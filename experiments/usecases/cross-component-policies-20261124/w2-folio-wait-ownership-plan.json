@@ -1,0 +1,28 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "question": "Remove redundant folio wait lease snapshots and wake-side task writes while preserving original wait/lock/refcount protocol.",
+  "named_source_defect": "A synchronous waiter already owns its task lease; wake-side restoration is unnecessary. Added wait-entry fields are initialized in folio_wait_bit_common only, while softleaf_entry_wait_on_locked also uses wake_page_function without initializing them (CONFIG_MIGRATION path, disabled in frozen image).",
+  "change": "Remove request-pagecache.patch, remove it from active source layers, retain unmodified pagemap.h/filemap.c roots; future packages omit the two obsolete cache carrier bodies.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2cache",
+    "--unit",
+    "mm/filemap.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-folio-wait-ownership-20261126"
+  ],
+  "status": "source correction; focused producer confirmation pending",
+  "scope": "Source-only mm/filemap.c roots via existing producer; no new guest/package/layout/image/Native build.",
+  "limits": "Not an observed frozen guest migration bug, not async ownership or full request deadline implementation; all old patch revision and compiled measurements remain in git/raw.",
+  "available_gib_before_submit": 16,
+  "memory_reference_gib": 12
+}

@@ -1588,3 +1588,30 @@ projection has no receive copy; tcp.c still has the separate sendmsg marker
 hunk, so the entire C file is not byte-identical to the kernel file. Carrier
 headers also remain changed. Compiler logs and source/result receipts are in
 source-results/W2-1815. No ordinary verifier load or KVM test was performed.
+
+## W2 source correction: folio waits retain task ownership (2026-11-26)
+
+The removed request-pagecache.patch copied the current task lease into extra
+wait_page_queue fields, then wrote the snapshot into the waiting task from
+wake_page_function when its deadline was zero. A synchronous waiter retains
+its own task fields while asleep; this needs no added wait-entry storage or
+wake-side write. It also does not establish ownership for a different task or
+for shared/asynchronous folios.
+
+The extra fields were initialized only in folio_wait_bit_common. The same
+wake_page_function is used by softleaf_entry_wait_on_locked, whose stack wait
+entry did not initialize them. That is a source completeness defect under
+CONFIG_MIGRATION, not a reproduced frozen-image fault (migration is disabled).
+Remove the redundant fields and both cache modifications, keeping the original
+lock, release/acquire flags, bit handoff, list removal and reference protocol.
+
+The active W2cache projection now contains original pagemap.h and filemap.c;
+future packages omit both obsolete cache bodies alongside the three earlier
+unchanged scheduler/receive roots. Historical patches are preserved in git,
+and old objects, layouts and raw run outcomes remain untouched. No claim is
+made about the earlier TCP WARN or an implemented async request policy.
+
+The focused source proof is specified by w2-folio-wait-ownership-plan.json and
+uses the existing producer for mm/filemap.c only. It adds no guest, hook,
+runtime check, side table or new storage design. Installed task/carrier state,
+async folio identity and the full deadline scheduler remain unresolved.

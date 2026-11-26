@@ -11651,3 +11651,5 @@ USECASE 2026-11-26 13:45UTC: 原版lruvec单请求ordinary/item19报告1819/tria
 USECASE 2026-11-26 13:47UTC: lruvec原版入口准备1820/trial1795700744850707309 rc0；实际shell单outer发布/child无nestedloader，build同case4-build/case4-build，JIT_BEGIN握手先于clients-go、build0后先DONE/CLOSE再等client。脚本/manifest证据next6-lruvec/entry-preparation-1820，尚无候选C或新计时。1819原版ordinary/site报告完成后只提交一次原版untimed build入口诊断。
 
 USECASE 2026-11-26T13:51UTC: 1819尚未启动QEMU，已保留具体staging command（6144MiB/4CPU，13:44:54生成、无serial）和进程树无QEMU证据；现有guest准入要求19456MiB可用，实际16734MiB，Python在此前等待。不是ordinary拒绝/guest超时，无候选C，无新计时，未改内存/超时/预留，不补交。1820原版入口脚本已准备，1819有真实报告后再执行一次。
+
+USECASE 2026-11-26 13:55UTC: W2继续源码：删除冗余wait_page_queue租约字段及wake_page_function回写（request-pagecache.patch）；同步任务自身lease本来跨等待保留，且migration构造路径原未初始化新增字段。CONFIG_MIGRATION冻结关闭，故只是source缺陷、非声称guest已复现。后续包移除旧两个cache根，已有raw/object不动；单mm/filemap.c既有producer证明计划w2-folio-wait-ownership-plan.json，无guest/布局/镜像变更。1819仍待原内存准入，未放宽设置。

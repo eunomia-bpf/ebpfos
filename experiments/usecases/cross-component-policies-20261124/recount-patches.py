@@ -24,7 +24,6 @@ PATCHES = [
     'request-deadline-block.patch',
     'request-receive-wakeup.patch',
     'request-lease-setter.patch',
-    'request-pagecache.patch',
 ]
 HUNK = re.compile(r'@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(.*)')
 
