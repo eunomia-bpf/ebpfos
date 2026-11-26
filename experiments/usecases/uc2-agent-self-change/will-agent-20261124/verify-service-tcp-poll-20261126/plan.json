@@ -140,7 +140,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "Original entry witness1882 running;original current rebound is ordinary/site rejected,unlike historical census;no C candidate or timing cohort yet",
+  "status": "Original nginx entry positive,retained before candidate C;original current normal/site rejection preserved;one candidate source/producer next",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -423,5 +423,32 @@
     "image_CC": 0,
     "image_LD": 0,
     "image_AR": 0
+  },
+  "original_entry_result": {
+    "research_questions": [
+      "RQ7",
+      "RQ5"
+    ],
+    "original": true,
+    "candidate_C_written": false,
+    "program_id": 6,
+    "jit_address": "0xffffffffa0000028",
+    "jit_length": 898,
+    "task_comm": "nginx",
+    "task_pid": 150,
+    "task_tgid": 150,
+    "hardware_hit": true,
+    "at_armed_address": true,
+    "remove_reply": "OK",
+    "detach_reply": "OK",
+    "observer_completed": true,
+    "full_guest_complete": false,
+    "service_integrity": "pending;guest waiting for Redis client",
+    "scope": "positive finite original nginx entry,not branch coverage/performance/candidate execution",
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
   }
 }

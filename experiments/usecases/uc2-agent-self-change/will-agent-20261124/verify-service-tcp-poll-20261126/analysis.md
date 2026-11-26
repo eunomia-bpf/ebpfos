@@ -42,3 +42,14 @@ is retained as the selection rationale,not silently relabelled. No verifier,
 boundary contract or image change is made to bypass it. Candidate creation
 still requires actual nginx entry;its own ordinary/site result will be
 reported separately. No five-pair cohort or kept gain has run.
+
+The1882 observer now records an actual nginx task PID/TGID150 stopped at
+the original loaded tcp_poll program6 JIT entry0xffffffffa0000028,length898.
+Hardware entry hit and address equality are true;remove and detach replies
+areOK,no observer error. original-entry-1882 retains the complete observed
+row/register schema and serial prefix before any C candidate is written.
+The observer's guest_completed flag denotes its handshake completion;the
+whole guest is still waiting for Redis,so final service/integrity outcomes
+remain pending. This is finite original nginx reach,not candidate execution,
+optimized-branch coverage or a timing result. Source proposal may now proceed;
+the current original admission rejection stays explicit.
