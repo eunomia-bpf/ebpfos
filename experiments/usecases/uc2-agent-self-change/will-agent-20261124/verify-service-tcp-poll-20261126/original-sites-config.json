@@ -1,0 +1,14 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_poll-original",
+      "baseline": "tcp_poll-original",
+      "family": "nginx-service-tcp-poll",
+      "files": "{tree}/inputs/usecases/application-execution-witness/package/files.json",
+      "functions": [
+        "tcp_poll"
+      ]
+    }
+  ]
+}
