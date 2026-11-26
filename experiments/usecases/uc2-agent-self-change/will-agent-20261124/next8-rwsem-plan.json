@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "original-only preparation queued after1834; no new C or guest submitted",
+  "status": "original package preparation may proceed while1834 completes clients; no new C or new guest",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -159,7 +159,7 @@
   ],
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "sequence": [
-    "keep current original1834 full-build witness unchanged; original preparation scheduled after1834 releases shared package",
+    "1834 guest has consumed its package; source review shows no host package read during remaining client wait/summary; update one shared original package in place now",
     "rebind retained original up_write IR/object, no C compile",
     "one original-only ordinary/item19 report before entry execution",
     "review actual Linux build scope/one publisher and observer lifecycle",
@@ -170,7 +170,13 @@
   "original_preparation_dependency": {
     "job": 1834,
     "reason": "shared original witness package is still held by the active original filename diagnostic; do not overwrite its inputs during the run",
-    "no_repeated_guest": true
+    "no_repeated_guest": true,
+    "status": "historical unnecessary whole-run dependency; original guest has consumed package; same queued job may start now",
+    "source_evidence": [
+      "application_cases.switch_workload constructs files before boot; realtime.run.execute passes them once to tools.kvm_guest.guest before guest starts",
+      "1834 actual loaded-JIT entry and completed build observer establish that guest already consumed its original package",
+      "application_cases.summarize_switch_workload reads raw publication/metrics/rc files and uses switch_package only as a boolean; no final host package read"
+    ]
   },
   "original_preparation": {
     "job": 1838,
@@ -180,6 +186,6 @@
     "dependency": 1834,
     "available_gib_before_submit": 24,
     "dry_run": "complete0; existing prepare action, no guest/image/C compilation",
-    "status": "queued after1834; inspect actual produced up_write package before original site/entry jobs"
+    "status": "same queued1838 to be started after input-consumption review; no duplicate job or repeated guest"
   }
 }
