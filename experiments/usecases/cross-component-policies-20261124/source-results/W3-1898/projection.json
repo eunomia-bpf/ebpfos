@@ -1,0 +1,27 @@
+{
+  "direction": "forward",
+  "files": [
+    "include/linux/memcontrol.h",
+    "mm/migrate.c",
+    "mm/vmscan.c",
+    "mm/page_alloc.c",
+    "mm/slub.c",
+    "mm/memcontrol.c"
+  ],
+  "attempts": [
+    {
+      "direction": "forward",
+      "returncode": 0,
+      "stdout": "checking file include/linux/memcontrol.h\nchecking file mm/memcontrol.c\nchecking file mm/migrate.c\nchecking file mm/page_alloc.c\nchecking file mm/slub.c\n",
+      "stderr": ""
+    },
+    {
+      "direction": "forward",
+      "applied": true,
+      "returncode": 0,
+      "stdout": "patching file include/linux/memcontrol.h\npatching file mm/memcontrol.c\npatching file mm/migrate.c\npatching file mm/page_alloc.c\npatching file mm/slub.c\n",
+      "stderr": ""
+    }
+  ],
+  "status": "projected"
+}

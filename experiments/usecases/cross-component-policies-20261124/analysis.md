@@ -1782,3 +1782,55 @@ complete admitted component. No W2 publication, trusted fallback, timing run
 or repeated guest is performed. No new guard, verifier exception or contract
 permission is added. Installed task-field population/lifetime and complete
 holder closure remain separate unsatisfied requirements.
+
+
+## W3 source correction: bulk slab allocation bypassed the declaration (2026-11-26)
+
+Question: does the declared tenant node reach batch allocation, as well as
+single-object slab_alloc_node? It did not. kmem_cache_alloc_bulk_noprof
+consumed arbitrary local objects from alloc_from_pcs_bulk, and its fallback
+__kmem_cache_alloc_bulk used refill_objects or passed NUMA_NO_NODE to
+___slab_alloc. Neither traversed the existing tenant lookup at slab_alloc_node.
+This corrects the earlier source-complete/full-family description: a lookup
+at the single-object anchor is insufficient for bulk or already-held sheaves.
+
+Source06cc4eb047 extends the existing tenant-reclaim-migration.patch. An
+undeclared tenant keeps the original bulk cache/fallback selection. A declared
+tenant skips the shared per-CPU bulk cache and uses the existing per-object
+slow branch with its preferred node, original GFP flags and original failure
+cleanup. Outer KFENCE, object initialization/accounting and all-or-nothing
+failure paths stay in place. This adds no node validation, eligibility
+restriction, __GFP_THISNODE override, storage field or kernel/image edit.
+The existing original branch is reused; no parallel allocator is introduced.
+
+Setup: frozen kernel c6426300d83284b1a41d6fc039ca20944912e017 and existing
+producer, W3b projection plus only mm/slub.c lowering, AS12GiB,23GiB available
+before submission.1898/trial1795720142719283124 ran the committed source
+through prepare.py and runtime.link.source_proposal.prepare(lower_only=True).
+There was no guest or image build. Patch application and dry-run were0 before
+submission. The complete retained frontend/lower logs, normalized patch,
+projected inputs, function results, request, queue receipt and memory record
+are in [source-results/W3-1898](source-results/W3-1898/result.json).
+
+| Observation | Result |
+|---|---|
+| Queue/producer return code | 0 |
+| Configured mm/slub.c frontend and lowering | successful |
+| Requested roots | all15 compiled,none missing (source diagnostics,not whole-image coverage) |
+| Bulk roots | kmem_cache_alloc_bulk_noprof and __kmem_cache_alloc_bulk compiled |
+| Original single-object/sheaf roots | retained in the same15-root producer result |
+| Normal verifier/site admission | not run |
+| Guest/publication/layout/NUMA placement | not run |
+
+Limits: the frozen configuration has no NUMA placement experiment. Compilation
+does not establish that new memcg fields are installed or populated, that a
+declaration names a valid/allowed node, or complete tenant ownership/lifetime.
+The cache and fallback lookups may observe distinct concurrent declarations;
+no atomic policy update is claimed. Existing prefilled/held sheaves can still
+supply previously placed objects, and asynchronous owner attribution is not
+closed. Routing a declared bulk request through the existing object loop can
+cost throughput; no performance result is claimed. Reclaim preference remains
+unimplemented. The earlier literal-node family and all raw results remain
+historical evidence, not a second installed policy. Conclusion: one concrete
+bulk source bypass is corrected and lowers with the existing producer; W3 is
+still source-only and incomplete as an installed end-to-end placement policy.

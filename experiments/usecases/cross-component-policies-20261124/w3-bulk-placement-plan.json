@@ -46,7 +46,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126"
   ],
-  "status": "source ready; dry-run0 and patch applies; existing producer submission follows source commit",
+  "status": "complete0;all15 requested roots compiled including both bulk roots;no requested root missing",
   "image_build": false,
   "guest": false,
   "publication": false,
@@ -99,5 +99,15 @@
     },
     "project_only": false
   },
-  "patch_application": "git -C kernel apply --check:0; corrected hunk counts with existing recount helper"
+  "patch_application": "git -C kernel apply --check:0; corrected hunk counts with existing recount helper",
+  "source_commit": "06cc4eb047",
+  "job": {
+    "job": 1898,
+    "trial": "1795720142719283124",
+    "request": "/workspaces/store/queue/job-1898/trials/1795720142719283124/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "queue_note": "Same queued ID started explicitly after source-path review confirmed host-only lower_only,AS12GiB and23GiB available;no group or other-job change. No guest,image build,admission or publication.",
+  "result": "source-results/W3-1898/result.json",
+  "sampled_tree_rss_peak_bytes": 4236525568
 }

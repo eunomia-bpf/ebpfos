@@ -1,0 +1,16 @@
+function,stage,error,object_raw
+kmalloc_nolock_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/3/program.o
+kmem_cache_alloc_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/9/program.o
+slab_alloc_node,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/10/program.o
+kmem_cache_alloc_lru_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/11/program.o
+kmem_cache_alloc_node_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/13/program.o
+kmem_cache_prefill_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/14/program.o
+__kmem_cache_alloc_bulk,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/15/program.o
+kmem_cache_return_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/17/program.o
+kmem_cache_refill_sheaf,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/20/program.o
+__kmalloc_node_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/27/program.o
+__kmalloc_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/28/program.o
+alloc_from_pcs,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/29/program.o
+__kmalloc_cache_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/31/program.o
+__kmalloc_cache_node_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/32/program.o
+kmem_cache_alloc_bulk_noprof,compiled,,/workspaces/store/trees/edit-loop-native/raw/W3-bulk-placement-source-20261126/units/mm/slub.c/compiled/51/program.o
