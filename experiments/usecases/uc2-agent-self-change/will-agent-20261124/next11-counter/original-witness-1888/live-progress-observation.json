@@ -1,0 +1,24 @@
+{
+  "job": 1888,
+  "run": "20261126-counter-original-libbpf-entry-witness-r2-r2",
+  "observed_utc": "20261126T183113Z",
+  "source": "/var/tmp/realtime-5vt0o6re/run-guest/serial.log",
+  "retained": "live-progress-20261126T183113Z.log.gz",
+  "tail": [
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 698253",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 701152",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 703929",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 706754",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 709362",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 712113",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 714878",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 717631",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 720666",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 723266",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 725826",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 728604",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 731493",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 734253"
+  ],
+  "limits": "Read-only live serial snapshot;monotone Redis SET/GET counter progress,not completed benchmark request total/throughput or full diagnostic/timing verdict. No restart/exclusion/settings change."
+}

@@ -1,0 +1,24 @@
+{
+  "job": 1860,
+  "run": "20261126-time-queried-xor-linux-five-pairs/pair-01-image",
+  "observed_utc": "20261126T183113Z",
+  "source": "/var/tmp/realtime-1y6rv5z8/run-guest/serial.log",
+  "retained": "live-progress-20261126T183113Z.log.gz",
+  "tail": [
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2021127",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2023764",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2026455",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2029117",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2031701",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2034436",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2037015",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2039201",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2041958",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2044387",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2047095",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2049895",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2052527",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2055312"
+  ],
+  "limits": "Read-only live serial snapshot;monotone Redis SET/GET counter progress,not completed benchmark request total/throughput or full diagnostic/timing verdict. No restart/exclusion/settings change."
+}

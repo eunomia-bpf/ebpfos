@@ -1,0 +1,24 @@
+{
+  "job": 1875,
+  "run": "20261126-idmap-count1-libbpf-five-pairs/pair-00-image",
+  "observed_utc": "20261126T183113Z",
+  "source": "/var/tmp/realtime-c5hvpksz/run-guest/serial.log",
+  "retained": "live-progress-20261126T183113Z.log.gz",
+  "tail": [
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1973745",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1976088",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1978542",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1981040",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1983624",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1986161",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1988712",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1991461",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1994443",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1996862",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 1999332",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2002094",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2004597",
+    "COMPONENT_CLIENT_PROGRESS redis set_get_calls 2007066"
+  ],
+  "limits": "Read-only live serial snapshot;monotone Redis SET/GET counter progress,not completed benchmark request total/throughput or full diagnostic/timing verdict. No restart/exclusion/settings change."
+}
