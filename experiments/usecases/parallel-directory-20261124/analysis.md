@@ -562,3 +562,15 @@ proposal preparation,outside admission/publication;it adds no compiler,
 verifier or runtime rule. Source bodies and declaration fragments come from
 the already-retained pinned branch. New compiler/guest/image runs at this
 plan's commit are0;image CC/LD/AR=0/0/0.
+
+1795 completes only input preparation rc0:134 flat inputs restored,the
+existing adapter projects a five-file patch(189 insertions/81 deletions),
+with26 selected definitions and3 declaration/constructor fragments. No
+compiler or guest runs. Source review before the frontend excludes ancestor
+RCU ownership changes in dput_to_list/d_prune_aliases and the unrelated
+alias helper choice in d_splice_alias_ops;the image's fast_dput/dput path
+stays coherent. It also adds the full open_last_lookups caller,paired with
+lookup_open's changed signature and moved lock/write/delegation ownership.
+This prevents a compile-only arity repair from leaving caller/callee locking
+mixed. The original1795 projection and patch remain as preparation evidence;
+the reviewed plan produces a separate input variant before any frontend.

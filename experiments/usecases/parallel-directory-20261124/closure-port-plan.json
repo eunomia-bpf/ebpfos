@@ -17,12 +17,6 @@
         "name": "dentry_unlist"
       },
       {
-        "name": "dput_to_list"
-      },
-      {
-        "name": "d_prune_aliases"
-      },
-      {
         "name": "shrink_dcache_tree"
       },
       {
@@ -36,9 +30,6 @@
       },
       {
         "name": "__d_drop"
-      },
-      {
-        "name": "d_splice_alias_ops"
       },
       {
         "name": "unlink_secondary_root",
@@ -92,6 +83,9 @@
       },
       {
         "name": "vfs_rename"
+      },
+      {
+        "name": "open_last_lookups"
       }
     ]
   },
@@ -128,5 +122,23 @@
     "CC": 0,
     "LD": 0,
     "AR": 0
+  },
+  "source_review": {
+    "preparation_job": 1795,
+    "status": "projected;superseded before any C frontend",
+    "retained_input_count": 134,
+    "original_patch": {
+      "files": 5,
+      "insertions": 189,
+      "deletions": 81
+    },
+    "excluded_definitions": [
+      "dput_to_list",
+      "d_prune_aliases",
+      "d_splice_alias_ops"
+    ],
+    "reason": "Preserve image-specific RCU ownership in dput_to_list/fast_dput/dput and alias choice in d_splice_alias_ops;these ancestor-only changes are not required to close the observed W1 failures",
+    "added_definition": "open_last_lookups",
+    "caller_reason": "lookup_open new signature moves parent locking/write/delegation ownership inside the callee;its complete caller must change as a pair"
   }
 }
