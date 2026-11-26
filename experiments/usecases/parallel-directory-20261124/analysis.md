@@ -625,3 +625,27 @@ result,component composition,normal load or guest is claimed at this point.
 Image CC/LD/AR=0/0/0;component frontends ran only in the focused producer.
 
 The one full confirmation1799/trial1795689941392829640 is submitted after its real dry-run0:26 TUs/1293 original roots,8workers,the same final reviewed input proposal. Host available25GiB at submission;memory reference16GiB is observational and each process has12GiB address-space cap. No full Source outcome is recorded in this submission. This job performs no component composition,normal verifier replay,guest or image build;all image CC/LD/AR remain0/0/0.
+
+## Full Source confirmation1799 (2026-11-26,RQ2)
+
+The same reviewed input port completes the single full confirmation in361.28s.
+All26 C frontends return0. Of1293 original roots,1248 produce Source,45 are
+source_missing and0 are producer_error. The prior same-population result was
+1021/18/254 respectively:227 more roots now produce Source and all254
+frontend-error rows are closed. The45 absent exact roots remain in
+closure-port-20261126/full-1799/missing.csv;none is filled with an old body
+or removed from the denominator. units.csv accounts for every original root,
+including missing ones,per translation unit. Full frontend/lowering logs,
+selection,proposal/effective overlays and queue receipts are retained.
+
+Observed tree RSS peaks at10911125504B and sampled PSS at5620884480B;
+seven processes use the observer's fallback. The16GiB reference was not
+exceeded;this is observation,not an aggregate cgroup limit. Each process
+had a separate12GiB address-space cap. Component C frontends26;image
+CC/LD/AR0/0/0. No new normal verifier load,component composition or guest.
+
+The next step reuses these exact Source units with the existing component
+producer to obtain actual dependency/type diagnostics. No further full
+frontend confirmation is needed. Source success does not establish the
+new shared layouts,old-object acceptance,field authority or migration
+inverse against the frozen Native BTF. Those premises remain open.

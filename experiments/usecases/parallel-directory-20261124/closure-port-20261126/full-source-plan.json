@@ -62,17 +62,17 @@
     "units": [
       {
         "source": "fs/dcache.c",
-        "selected": 86,
+        "selected": 101,
         "compiled": 86,
         "producer_error": 0,
-        "source_missing": 0
+        "source_missing": 15
       },
       {
         "source": "fs/namei.c",
-        "selected": 141,
+        "selected": 153,
         "compiled": 141,
         "producer_error": 0,
-        "source_missing": 0
+        "source_missing": 12
       },
       {
         "source": "fs/super.c",
@@ -112,7 +112,52 @@
     "LD": 0,
     "AR": 0
   },
-  "result": "full confirmation submitted;no complete source result recorded yet",
+  "result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1799,
+    "trial": "1795689941392829640",
+    "returncode": 0,
+    "selected_roots": 1293,
+    "counts": {
+      "compiled": 1248,
+      "source_missing": 45
+    },
+    "translation_units": 26,
+    "frontend_returncodes": {
+      "0": 26
+    },
+    "old_same_population": {
+      "compiled": 1021,
+      "producer_error": 254,
+      "source_missing": 18
+    },
+    "compiled_delta": 227,
+    "memory": {
+      "budget_bytes": 17179869184,
+      "declared_budget_bytes": 17179869184,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 10911125504,
+      "sampled_tree_pss_peak_bytes": 5620884480,
+      "pss_fallback_processes": 7,
+      "aggregate_budget_exceeded": false,
+      "event": "end"
+    },
+    "component_frontends": 26,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "composition": false,
+    "normal_verification": false,
+    "guest": false,
+    "limits": "Source only. All45 missing roots remain explicit; dependency/type/layout/state contracts and migration inverse remain open. No guest publication from these results."
+  },
   "submission": {
     "job": 1799,
     "trial": "1795689941392829640",
