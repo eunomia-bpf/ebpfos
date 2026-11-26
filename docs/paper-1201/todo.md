@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY 1903首对原始结果及保留条件判定的增量保存完成 60f15448dd；2/10臂、1/5对，无保留收益，整组仍继续。
+
 VERIFY11-26服务侧case2（RQ7/RQ5）：1903首个候选pair-00-upstream完整0，现2/10臂、1/5对。nginx p99控制1120→候选1510ms，比值1.3482142857142858，候选16timeout（控制0），首对已违反原all5<1及零请求错误条件，无保留收益；完整五对median仍未出。候选trusted1/verified0、发布恢复1/1/errors0，六clientworker/五字节/构建ELFvalidation/pg均0；hostload31.03/32.11原样保留，不排除或重跑。完整raw/result、两臂window和配对/进度JSON已留，原测量继续pair-01-upstream，普通/site拒绝及trusted未验证标记不变。真实修复流本turn开头仍35结束，无新增guest/编译/规则或设置变化。
 
 VERIFY第34/35个完成guest的逐版本结果、完整raw及限制更新完成 f5773465c8；真实修复流整体和1903五对仍未完成。
