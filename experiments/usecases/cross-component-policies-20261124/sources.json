@@ -228,7 +228,8 @@
         "kmem_cache_prefill_sheaf",
         "kmem_cache_refill_sheaf",
         "kmem_cache_return_sheaf",
-        "slab_alloc_node"
+        "slab_alloc_node",
+        "refill_objects"
       ],
       "mm/memcontrol.c": [
         "mem_cgroup_css_reset"
@@ -243,7 +244,7 @@
         "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
       }
     },
-    "note": "Per-cgroup nid+1 declaration for unspecified page/slab allocation; explicit migration target wins, otherwise use the source folio owner declaration and then source node. Reclaim preference remains unimplemented: shrink_node is unchanged after removing the invalid __GFP_THISNODE override. Migration source projection only under frozen non-NUMA/non-MIGRATION config; declaration population/layout lifetime remain open. On default-hierarchy controller reset, clear the nid+1 declaration to zero together with the original essential configurations. This is source reset semantics only; population/installation/lifetime of already-existing memcgs remains unresolved. Bulk slab entry now bypasses shared per-CPU sheaves only for a declared tenant node; its existing slow-path loop receives that node. Undeclared bulk allocation is unchanged. Existing prefilled sheaf reuse, declaration updates during allocation and full owner/population closure remain separate unresolved inputs.",
+    "note": "Per-cgroup nid+1 declaration for unspecified page/slab allocation; explicit migration target wins, otherwise use the source folio owner declaration and then source node. Reclaim preference remains unimplemented: shrink_node is unchanged after removing the invalid __GFP_THISNODE override. Migration source projection only under frozen non-NUMA/non-MIGRATION config; declaration population/layout lifetime remain open. On default-hierarchy controller reset, clear the nid+1 declaration to zero together with the original essential configurations. This is source reset semantics only; population/installation/lifetime of already-existing memcgs remains unresolved. Bulk slab entry now bypasses shared per-CPU sheaves only for a declared tenant node; its existing slow-path loop receives that node. Undeclared bulk allocation is unchanged. Existing prefilled sheaf reuse, declaration updates during allocation and full owner/population closure remain separate unresolved inputs. Declared-node regular prefill now allocates a fresh sheaf rather than selecting existing PCS/barn contents; common refill_objects prefers the declared node for its first partial lookup and new-slab input, retaining the original remote fallback. Already held objects and node authority/eligibility are not established by source lowering.",
     "patches": [
       "tenant-reclaim-migration.patch"
     ],

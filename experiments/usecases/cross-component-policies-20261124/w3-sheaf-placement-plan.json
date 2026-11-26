@@ -1,0 +1,111 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T19:15:10.061507+00:00",
+  "question": "Does the existing per-tenant placement source reach regular sheaf prefill and the shared object-refill path?",
+  "named_source_defects": [
+    "Regular kmem_cache_prefill_sheaf reuses populated PCS/barn sheaves without consulting the declaration.",
+    "refill_sheaf calls refill_objects directly;the bulk source correction does not cover this path,whose partial lookup and new_slab input remain fixed to numa_mem_id."
+  ],
+  "source": "tenant-reclaim-migration.patch",
+  "change": [
+    "For a declared tenant,regular prefill takes the existing fresh alloc_empty_sheaf path;undeclared and oversize/zero-size paths retain original selection.",
+    "In common refill_objects,after the unchanged original spinning-flags rejection,choose the declared node in place of local_node for the first partial-node lookup and new_slab call. Leave min/max accounting,partial ownership,remote fallback,GFP,cleanup and return behavior intact.",
+    "No per-object node validation,new field,eligibility filter,__GFP_THISNODE,retag/move of existing objects,private allocator or kernel/image change."
+  ],
+  "cases": [
+    {
+      "declaration": "undeclared0",
+      "prefill": "original PCS/barn/fresh fallback",
+      "refill": "original local node"
+    },
+    {
+      "declaration": "valid eligible node N encoded N+1",
+      "prefill": "fresh sheaf",
+      "refill": "first partial lookup and new_slab prefer N;original any-node fallback remains"
+    },
+    {
+      "size": "0 or oversize",
+      "behavior": "original early return or existing bulk path"
+    },
+    {
+      "held_sheaf": "already sufficient",
+      "behavior": "original refill early return;does not relocate existing objects"
+    },
+    {
+      "fill": "partial allocation/failure",
+      "behavior": "original filled count,sheaf size increment,pfmemalloc retry and cleanup"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/slub.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-sheaf-placement-source-20261126"
+  ],
+  "status": "source ready;dry-run0 and patch applies;existing producer follows source commit",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "limits": "Frozen CONFIG_NUMA is off;source lowering cannot establish NUMA behavior,ordinary/site admission,layout installation or node eligibility. A declared node must correspond to a populated eligible cache node;that writer/authority premise remains unresolved,not supplied by a new check or verifier contract. Shared prefilled objects already held by callers are not moved or reattributed;return pools and concurrent independent declaration reads remain original behavior. No strict node residency,isolation,atomic policy transaction,full W3 or reclaim preference is claimed.",
+  "dry_run": {
+    "policy": "W3b",
+    "patch": [
+      "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-reclaim-migration.patch"
+    ],
+    "files": [
+      "include/linux/memcontrol.h",
+      "mm/migrate.c",
+      "mm/vmscan.c",
+      "mm/page_alloc.c",
+      "mm/slub.c",
+      "mm/memcontrol.c"
+    ],
+    "units": {
+      "mm/slub.c": [
+        "__kmalloc_cache_node_noprof",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "__kmem_cache_alloc_bulk",
+        "alloc_from_pcs",
+        "kmalloc_nolock_noprof",
+        "kmem_cache_alloc_bulk_noprof",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_alloc_noprof",
+        "kmem_cache_prefill_sheaf",
+        "kmem_cache_refill_sheaf",
+        "kmem_cache_return_sheaf",
+        "slab_alloc_node",
+        "refill_objects"
+      ]
+    },
+    "lower_only": true,
+    "layout_install": false,
+    "publication": false,
+    "image_build": false,
+    "guest": false,
+    "projection_only": {
+      "mm/migrate.c": {
+        "functions": [
+          "migrate_pages",
+          "alloc_migration_target"
+        ],
+        "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
+      }
+    },
+    "project_only": false
+  },
+  "patch_application": "git -C kernel apply --check:0"
+}

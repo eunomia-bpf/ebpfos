@@ -98,6 +98,42 @@ diff --git a/mm/slub.c b/mm/slub.c
  	s = slab_pre_alloc_hook(s, gfpflags);
  	if (unlikely(!s))
  		return NULL;
+@@ -5000,6 +5002,10 @@
+ 		return sheaf;
+ 	}
+ 
++	/* A declared preference must not inherit objects from shared pools. */
++	if (tenant_placement_nid(NUMA_NO_NODE) != NUMA_NO_NODE)
++		goto alloc_sheaf;
++
+ 	local_lock(&s->cpu_sheaves->lock);
+ 	pcs = this_cpu_ptr(s->cpu_sheaves);
+ 
+@@ -5022,7 +5029,8 @@
+ 	local_unlock(&s->cpu_sheaves->lock);
+ 
+ 
++alloc_sheaf:
+ 	if (!sheaf)
+ 		sheaf = alloc_empty_sheaf(s, gfp);
+ 
+ 	if (sheaf) {
+@@ -7226,10 +7234,15 @@
+ 	int local_node = numa_mem_id();
++	int preferred_node;
+ 	unsigned int refilled;
+ 	struct slab *slab;
+ 
+ 	if (WARN_ON_ONCE(!gfpflags_allow_spinning(gfp)))
+ 		return 0;
+ 
++	preferred_node = tenant_placement_nid(NUMA_NO_NODE);
++	if (preferred_node != NUMA_NO_NODE)
++		local_node = preferred_node;
++
+ 	refilled = __refill_objects_node(s, p, gfp, min, max,
+ 					 get_node(s, local_node),
+ 					 /* allow_spin = */ true);
 @@ -7267,12 +7269,14 @@
  int __kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags, size_t size,
  			    void **p)
