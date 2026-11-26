@@ -1,0 +1,37 @@
+{
+  "job": 1841,
+  "trial": "1795706236399902798",
+  "status": "positive original make entry; build observer completed and detached; final services/restoration pending",
+  "target": "up_write",
+  "workload": "existing Linux tools/lib/api libapi.a -j4",
+  "original": true,
+  "entry_hits_before_first_expected_make": 723,
+  "task_comm_counts": {
+    "make": 1,
+    "busybox": 135,
+    "python3.12": 587
+  },
+  "build_make_entries": [
+    {
+      "task_comm": "make",
+      "task_pid": 7791,
+      "task_tgid": 7791,
+      "rip": 18446744072098938900,
+      "address": 18446744072098938900,
+      "hardware_hit": true,
+      "at_armed_address": true
+    }
+  ],
+  "observer": [
+    {
+      "guest_completed": true,
+      "arm_reply": "OK",
+      "remove_reply": "OK",
+      "detach_reply": "OK",
+      "observer_error": null
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-rwsem-original-linux-entry-witness",
+  "limits": "Prefix includes setup/controller and stops at first expected make; not full-build calls, waiter branch hit, candidate execution, isolated scope proof or gain. Original final service/integrity/restoration still pending.",
+  "first_kept_gain_seconds": null
+}
