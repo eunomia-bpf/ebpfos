@@ -1,0 +1,64 @@
+{
+  "source": "c6729a4fa5",
+  "question": "Actual generated control/candidate scripts after the single-publication repair; host preparation only, zero guests",
+  "jobs": [
+    {
+      "arm": "control",
+      "job": "1760",
+      "trial": "1795675848833272047",
+      "request": "/workspaces/store/queue/job-1760/trials/1795675848833272047/request.json",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "native",
+        "--run",
+        "20261126-single-startup-publication-preview/control",
+        "--switch-application",
+        "build",
+        "--scope-from-start",
+        "--load-verified-tiers",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build/case4-build",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-diagnostic",
+        "switch-prepare"
+      ]
+    },
+    {
+      "arm": "candidate",
+      "job": "1761",
+      "trial": "1795675850285199262",
+      "request": "/workspaces/store/queue/job-1761/trials/1795675850285199262/request.json",
+      "command": [
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "native",
+        "--run",
+        "20261126-single-startup-publication-preview/candidate",
+        "--switch-application",
+        "build",
+        "--scope-from-start",
+        "--load-verified-tiers",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build/case4-build",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-diagnostic",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/raw/agent-atime_needs_update-20261124/package",
+        "switch-prepare"
+      ]
+    }
+  ]
+}
