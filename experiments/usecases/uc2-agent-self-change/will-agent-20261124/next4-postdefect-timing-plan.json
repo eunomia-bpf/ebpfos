@@ -105,15 +105,16 @@
         "task_time_verdict": null,
         "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
       },
-      "status": "running;4pairs/8arms all0; final pair pending, no full5pair verdict",
+      "status": "finished incomplete:8success/2startup failures;not kept,no full5pair verdict",
       "cohort": {
         "job": "1793",
         "trial": "1795684621023646528",
         "request": "/workspaces/store/queue/job-1793/trials/1795684621023646528/request.json",
         "run": "20261126-will-next4-ra-sync-build-r2",
-        "status": "submitted once after completed repaired positive entry witness",
+        "status": "finished incomplete:8success/2startup failures;not kept,no full5pair verdict",
         "progress_evidence": "next4-postdefect-timing-progress/1793"
-      }
+      },
+      "result": "next4-postdefect-timing-result/1793/result.json"
     }
   ],
   "preparations": [
