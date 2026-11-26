@@ -1,0 +1,2 @@
+__vmalloc_noprof	0
+vmalloc_fix_flags	8

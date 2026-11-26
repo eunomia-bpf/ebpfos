@@ -1,0 +1,13 @@
+__alloc_frozen_pages_noprof	224
+__alloc_pages_cpuset_fallback	0
+__alloc_pages_slowpath	256
+__do_trace_reclaim_retry_zone	40
+__get_pfnblock_flags_mask	0
+__move_freepages_block	32
+__set_pfnblock_flags_mask	0
+free_pcppages_bulk	112
+get_page_from_freelist	312
+move_freepages_block	0
+page_bad_reason	0
+reserve_highatomic_pageblock	8
+unreserve_highatomic_pageblock	48

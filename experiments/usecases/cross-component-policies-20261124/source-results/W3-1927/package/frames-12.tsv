@@ -1,0 +1,3 @@
+free_slab	0
+free_to_partial_list	16
+kmem_cache_return_sheaf	168

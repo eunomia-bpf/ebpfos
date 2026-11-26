@@ -1,0 +1,27 @@
+object-0.o	get_mem_cgroup_from_mm	get_mem_cgroup_from_mm	auto	frames-0.tsv
+object-1.o	mem_cgroup_css_reset	mem_cgroup_css_reset	auto	frames-1.tsv
+object-2.o	alloc_pages_bulk_noprof	alloc_pages_bulk_noprof	auto	frames-2.tsv
+object-3.o	__alloc_frozen_pages_noprof	__alloc_frozen_pages_noprof	auto	frames-3.tsv
+object-4.o	get_free_pages_noprof	get_free_pages_noprof	auto	frames-4.tsv
+object-5.o	get_zeroed_page_noprof	get_zeroed_page_noprof	auto	frames-5.tsv
+object-6.o	alloc_frozen_pages_nolock_noprof	alloc_frozen_pages_nolock_noprof	auto	frames-6.tsv
+object-7.o	slab_alloc_node	slab_alloc_node	auto	frames-7.tsv	0	table
+object-8.o	kmem_cache_alloc_lru_noprof	kmem_cache_alloc_lru_noprof	auto	frames-8.tsv
+object-9.o	kmem_cache_alloc_node_noprof	kmem_cache_alloc_node_noprof	auto	frames-9.tsv
+object-10.o	kmem_cache_prefill_sheaf	kmem_cache_prefill_sheaf	auto	frames-10.tsv
+object-11.o	__kmem_cache_alloc_bulk	__kmem_cache_alloc_bulk	auto	frames-11.tsv
+object-12.o	kmem_cache_return_sheaf	kmem_cache_return_sheaf	auto	frames-12.tsv
+object-13.o	kmem_cache_refill_sheaf	kmem_cache_refill_sheaf	auto	frames-13.tsv
+object-14.o	__kmalloc_node_noprof	__kmalloc_node_noprof	auto	frames-14.tsv
+object-15.o	__kmalloc_noprof	__kmalloc_noprof	auto	frames-15.tsv
+object-16.o	alloc_from_pcs	alloc_from_pcs	auto	frames-16.tsv	0	table
+object-17.o	kmalloc_nolock_noprof	kmalloc_nolock_noprof	auto	frames-17.tsv
+object-18.o	__kmalloc_cache_noprof	__kmalloc_cache_noprof	auto	frames-18.tsv
+object-19.o	__kmalloc_cache_node_noprof	__kmalloc_cache_node_noprof	auto	frames-19.tsv
+object-20.o	kmem_cache_alloc_bulk_noprof	kmem_cache_alloc_bulk_noprof	auto	frames-20.tsv
+object-21.o	kmem_cache_alloc_noprof	kmem_cache_alloc_noprof	auto	frames-21.tsv
+object-22.o	__vmalloc_node_range_noprof	__vmalloc_node_range_noprof	auto	frames-22.tsv
+object-23.o	__vmalloc_node_noprof	__vmalloc_node_noprof	auto	frames-23.tsv
+object-24.o	__vmalloc_noprof	__vmalloc_noprof	auto	frames-24.tsv
+object-25.o	vmalloc_noprof	vmalloc_noprof	auto	frames-25.tsv
+object-26.o	vmalloc_huge_node_noprof	vmalloc_huge_node_noprof	auto	frames-26.tsv

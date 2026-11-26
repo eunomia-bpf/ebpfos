@@ -1,0 +1,11 @@
+__do_trace_mm_page_alloc	0
+__do_trace_mm_page_alloc_extfrag	0
+__do_trace_mm_page_free	0
+__free_frozen_pages	88
+__get_pfnblock_flags_mask	0
+alloc_frozen_pages_nolock_noprof	240
+bad_page	0
+free_page_is_bad	0
+free_tail_page_prepare	0
+page_bad_reason	0
+set_pageblock_migratetype	0

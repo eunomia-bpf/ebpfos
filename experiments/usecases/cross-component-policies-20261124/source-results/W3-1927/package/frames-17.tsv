@@ -1,0 +1,5 @@
+__ebpfos_scalar_computation.kmalloc_nolock_noprof	0
+__free_slab	0
+free_to_partial_list	8
+kmalloc_nolock_noprof	96
+memcg_alloc_abort_single	0

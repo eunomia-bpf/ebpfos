@@ -1,0 +1,6 @@
+id,function,native_sections,status,error
+42,alloc_pages_bulk_noprof,.text.alloc_pages_bulk_noprof,prepared,
+46,__alloc_frozen_pages_noprof,.text.__alloc_frozen_pages_noprof,prepared,
+50,get_free_pages_noprof,.text.get_free_pages_noprof,prepared,
+51,get_zeroed_page_noprof,.text.get_zeroed_page_noprof,prepared,
+87,alloc_frozen_pages_nolock_noprof,.text.alloc_frozen_pages_nolock_noprof,prepared,

@@ -1,0 +1,4 @@
+__free_slab	0
+free_to_partial_list	8
+memcg_alloc_abort_single	0
+slab_alloc_node	80

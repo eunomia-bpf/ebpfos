@@ -1,0 +1,3 @@
+__free_slab	0
+__kmem_cache_alloc_bulk	120
+free_to_partial_list	16

@@ -1,0 +1,3 @@
+__do_trace_kmalloc	8
+__free_slab	0
+__kmalloc_cache_noprof	80

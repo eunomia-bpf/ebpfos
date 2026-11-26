@@ -104,7 +104,7 @@
       "byte_identical": true
     }
   ],
-  "status": "host preparation submitted;no loader/guest",
+  "status": "host preparation complete0;27 bound entries/four units;unadmitted and not loaded",
   "normal_admission": false,
   "site_report": false,
   "publication": false,

@@ -1,0 +1,4 @@
+__rmqueue_pcplist	152
+alloc_pages_bulk_noprof	64
+prep_new_page	0
+set_pageblock_migratetype	0

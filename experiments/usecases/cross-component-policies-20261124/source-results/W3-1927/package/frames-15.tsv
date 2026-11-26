@@ -1,0 +1,7 @@
+__do_trace_kmalloc	8
+__ebpfos_scalar_computation.__ebpfos_scalar_shift_count.__kmalloc_noprof	0
+__ebpfos_scalar_shift_count.__kmalloc_noprof	0
+__free_slab	0
+__kmalloc_noprof	80
+free_to_partial_list	8
+memcg_alloc_abort_single	0

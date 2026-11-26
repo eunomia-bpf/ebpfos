@@ -2393,3 +2393,18 @@ only fork.c is planned in w2-task-init-package-plan.json. This adds no C
 checks,stores,layout mechanism,guest or publication. Actual bindings remain
 pending. Source selection does not establish complete emitted inline/caller
 holders,initialization of existing tasks,ownership or lifetime.
+
+W3 producer/binder1927/trial1795730665316857731 completed0 on5cff4f1f17.
+The final image table has27 rows acrossfour units and all57 delivery files
+exist. Allfour proposals retain direct_call_closure=false. Unit metadata,
+bound entries,compiler logs,delivery tables and actual resource/queue
+records are retained in source-results/W3-1927;the CSV adds27 prepared-stage
+rows. Peak observed RSS was3783172096 bytes under AS12GiB,with no recorded
+aggregate budget excess. The same queued job was started once by exact ID
+after checking23GiB available;no foreign task/group was changed.
+
+No loader,normal/site report,publication or guest ran. Auto tier requests
+are not verifier verdicts. This closes only selected-source preparation;
+full layout/population/holder and final allocation ownership,node authority,
+reclaim and migration remain open. Frozen NUMA/MIGRATION settings and
+existing component failures are unchanged. No placement result is claimed.

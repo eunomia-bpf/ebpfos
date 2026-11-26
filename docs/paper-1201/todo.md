@@ -564,3 +564,5 @@ USECASE11-26 W3当前host构包1927/trial1795730665316857731在5cff4f1f17提交�
 USECASE11-26 W2构包发现task构造单元遗漏：既有dup_task_struct两清零store未入1926的50入口包，现补选已有fork.c两个emitted roots（含copy_process）。fork C/四公共头与当前来源逐字同；聚焦dry0列2，未来整组dry0列52/13，不修改旧1926或称52已绑定。w2-task-init-package-plan.json提交后只做fork host producer/binder；不新增C/check/guest，已有任务人口/完整inline-holder/布局及normal-site仍open。
 
 USECASE11-26 W2任务构造单元聚焦host构包1929/trial1795730761458148061已按997ff98a9c提交，available23GiB/AS12GiB，quiet不存在。仅已有fork.c两根producer/binder，尚无结果/加载/发布/guest；请求和内存起点在source-results/W2-1929，未重跑旧整包或计时组。
+
+USECASE11-26 W3当前整组构包1927/trial1795730665316857731完成0：4TU/27 bound条目，最终image表27行、57交付文件均在。完整metadata/表/编译日志/资源留source-results/W3-1927，CSV新增27 prepared行；AS12GiB/RSS3783172096B/无超预算。direct_call_closure=false、auto非准入；无normal-site/发布/guest/NUMA放置，布局人口holder/归属节点authority/reclaim仍open。W2 fork1929已在其结束后按精确ID及23GiB available启动，不改其他作业或group。

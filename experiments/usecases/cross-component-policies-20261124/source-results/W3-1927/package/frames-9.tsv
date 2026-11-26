@@ -1,0 +1,3 @@
+__do_trace_kmem_cache_alloc	0
+__free_slab	0
+kmem_cache_alloc_node_noprof	80

@@ -1,0 +1,2 @@
+vmalloc_fix_flags	8
+vmalloc_huge_node_noprof	32

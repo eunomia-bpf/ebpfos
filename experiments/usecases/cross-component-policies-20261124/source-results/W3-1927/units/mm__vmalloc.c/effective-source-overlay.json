@@ -1,0 +1,53 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/include/linux/memcontrol.h",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/include/linux/memcontrol.h",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/include/linux/sched/mm.h",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/include/linux/sched/mm.h",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/migrate.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/mm/migrate.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/vmscan.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/mm/vmscan.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/page_alloc.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/mm/page_alloc.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/slub.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/mm/slub.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/memcontrol.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/mm/memcontrol.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/mm/vmalloc.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W3-vmalloc-source-20261126/projection/new/mm/vmalloc.c",
+      "use-external-name": false
+    }
+  ]
+}

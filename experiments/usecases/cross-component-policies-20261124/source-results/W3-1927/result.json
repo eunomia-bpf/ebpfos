@@ -1,0 +1,124 @@
+{
+  "job": 1927,
+  "trial": "1795730665316857731",
+  "source_commit": "5cff4f1f17",
+  "recorded_utc": "2026-11-26T22:09:41.666257+00:00",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-current-package-20261126",
+  "selected_entries": 27,
+  "bound_entries": 27,
+  "image_rows": 27,
+  "units": [
+    {
+      "source": "mm/memcontrol.c",
+      "source_run": "raw/W3-active-owner-inline-source-20261126",
+      "requested": [
+        "get_mem_cgroup_from_mm",
+        "mem_cgroup_css_reset"
+      ],
+      "bound": [
+        "get_mem_cgroup_from_mm",
+        "mem_cgroup_css_reset"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "mm/page_alloc.c",
+      "source_run": "raw/W3-default-page-source-20261126",
+      "requested": [
+        "alloc_pages_bulk_noprof",
+        "__alloc_frozen_pages_noprof",
+        "get_free_pages_noprof",
+        "get_zeroed_page_noprof",
+        "alloc_frozen_pages_nolock_noprof"
+      ],
+      "bound": [
+        "alloc_pages_bulk_noprof",
+        "__alloc_frozen_pages_noprof",
+        "get_free_pages_noprof",
+        "get_zeroed_page_noprof",
+        "alloc_frozen_pages_nolock_noprof"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "mm/slub.c",
+      "source_run": "raw/W3-nolock-source-20261126",
+      "requested": [
+        "kmalloc_nolock_noprof",
+        "kmem_cache_alloc_noprof",
+        "slab_alloc_node",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_prefill_sheaf",
+        "__kmem_cache_alloc_bulk",
+        "kmem_cache_return_sheaf",
+        "kmem_cache_refill_sheaf",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "alloc_from_pcs",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_cache_node_noprof",
+        "kmem_cache_alloc_bulk_noprof"
+      ],
+      "bound": [
+        "slab_alloc_node",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_prefill_sheaf",
+        "__kmem_cache_alloc_bulk",
+        "kmem_cache_return_sheaf",
+        "kmem_cache_refill_sheaf",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "alloc_from_pcs",
+        "kmalloc_nolock_noprof",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_cache_node_noprof",
+        "kmem_cache_alloc_bulk_noprof",
+        "kmem_cache_alloc_noprof"
+      ],
+      "direct_call_closure": false
+    },
+    {
+      "source": "mm/vmalloc.c",
+      "source_run": "raw/W3-vmalloc-source-20261126",
+      "requested": [
+        "__vmalloc_node_range_noprof",
+        "__vmalloc_node_noprof",
+        "__vmalloc_noprof",
+        "vmalloc_noprof",
+        "vmalloc_huge_node_noprof"
+      ],
+      "bound": [
+        "__vmalloc_node_range_noprof",
+        "__vmalloc_node_noprof",
+        "__vmalloc_noprof",
+        "vmalloc_noprof",
+        "vmalloc_huge_node_noprof"
+      ],
+      "direct_call_closure": false
+    }
+  ],
+  "delivery_files": 57,
+  "missing_delivery_files": [],
+  "normal_admission": false,
+  "site_report": false,
+  "publication": false,
+  "guest": false,
+  "image_build": false,
+  "resources": {
+    "budget_bytes": 12884901888,
+    "declared_budget_bytes": 12884901888,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 3783172096,
+    "sampled_tree_pss_peak_bytes": 2410160128,
+    "pss_fallback_processes": 2,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "limits": "Prepared selected-entry package only;auto tiers are requests,not admission. No complete layout/population/owner/node authority/holder closure. Frozen non-NUMA/non-MIGRATION configuration;reclaim unchanged. No placement experiment or runtime effect."
+}
