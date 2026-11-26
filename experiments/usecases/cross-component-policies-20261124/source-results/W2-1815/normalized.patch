@@ -1,0 +1,666 @@
+diff --git a/block/bio.c b/block/bio.c
+index 5f10900b3..ea7d2016d 100644
+--- a/block/bio.c
++++ b/block/bio.c
+@@ -189,6 +189,8 @@ void bio_uninit(struct bio *bio)
+ 		bio_integrity_free(bio);
+ 
+ 	bio_crypt_free_ctx(bio);
++	bio->bi_request_deadline_ns = 0;
++	bio->bi_request_id = 0;
+ }
+ EXPORT_SYMBOL(bio_uninit);
+ 
+@@ -222,6 +224,8 @@ void bio_init(struct bio *bio, struct block_device *bdev, struct bio_vec *table,
+ 	bio->bi_opf = opf;
+ 	bio->bi_flags = 0;
+ 	bio->bi_ioprio = 0;
++	bio->bi_request_deadline_ns = 0;
++	bio->bi_request_id = 0;
+ 	bio->bi_write_hint = 0;
+ 	bio->bi_write_stream = 0;
+ 	bio->bi_status = 0;
+@@ -277,6 +281,8 @@ void bio_reset(struct bio *bio, struct block_device *bdev, blk_opf_t opf)
+ 
+ 	bio_uninit(bio);
+ 	memset(bio, 0, BIO_RESET_BYTES);
++	bio->bi_request_deadline_ns = 0;
++	bio->bi_request_id = 0;
+ 	atomic_set(&bio->__bi_remaining, 1);
+ 	bio->bi_io_vec = bv;
+ 	bio->bi_bdev = bdev;
+@@ -306,12 +312,16 @@ void bio_reuse(struct bio *bio, blk_opf_t opf)
+ 	unsigned short vcnt = bio->bi_vcnt, i;
+ 	bio_end_io_t *end_io = bio->bi_end_io;
+ 	void *private = bio->bi_private;
++	u64 deadline_ns = bio->bi_request_deadline_ns;
++	u64 request_id = bio->bi_request_id;
+ 
+ 	WARN_ON_ONCE(bio_flagged(bio, BIO_CLONED));
+ 	WARN_ON_ONCE(bio_integrity(bio));
+ 	WARN_ON_ONCE(bio_has_crypt_ctx(bio));
+ 
+ 	bio_reset(bio, bio->bi_bdev, opf);
++	bio->bi_request_deadline_ns = deadline_ns;
++	bio->bi_request_id = request_id;
+ 	for (i = 0; i < vcnt; i++)
+ 		bio->bi_iter.bi_size += bio->bi_io_vec[i].bv_len;
+ 	bio->bi_vcnt = vcnt;
+@@ -849,6 +859,8 @@ static int __bio_clone(struct bio *bio, struct bio *bio_src, gfp_t gfp)
+ {
+ 	bio_set_flag(bio, BIO_CLONED);
+ 	bio->bi_ioprio = bio_src->bi_ioprio;
++	bio->bi_request_deadline_ns = bio_src->bi_request_deadline_ns;
++	bio->bi_request_id = bio_src->bi_request_id;
+ 	bio->bi_write_hint = bio_src->bi_write_hint;
+ 	bio->bi_write_stream = bio_src->bi_write_stream;
+ 	bio->bi_iter = bio_src->bi_iter;
+diff --git a/block/blk-core.c b/block/blk-core.c
+index 17450058e..e481c197f 100644
+--- a/block/blk-core.c
++++ b/block/blk-core.c
+@@ -915,6 +915,12 @@ static void bio_set_ioprio(struct bio *bio)
+  */
+ void submit_bio(struct bio *bio)
+ {
++	/* Keep an already attributed bio's owner across worker handoffs. */
++	if (!bio->bi_request_deadline_ns) {
++		bio->bi_request_deadline_ns = current->task_lease_deadline_ns;
++		bio->bi_request_id = current->task_lease_request_id;
++	}
++
+ 	if (bio_op(bio) == REQ_OP_READ) {
+ 		task_io_account_read(bio->bi_iter.bi_size);
+ 		count_vm_events(PGPGIN, bio_sectors(bio));
+diff --git a/block/blk-flush.c b/block/blk-flush.c
+index 403a46c86..af9d13f99 100644
+--- a/block/blk-flush.c
++++ b/block/blk-flush.c
+@@ -280,6 +280,7 @@ static void blk_kick_flush(struct request_queue *q, struct blk_flush_queue *fq,
+ 	struct request *first_rq =
+ 		list_first_entry(pending, struct request, queuelist);
+ 	struct request *flush_rq = fq->flush_rq;
++	struct request *rq;
+ 
+ 	/* C1 described at the top of this file */
+ 	if (fq->flush_pending_idx != fq->flush_running_idx || list_empty(pending))
+@@ -298,6 +299,9 @@ static void blk_kick_flush(struct request_queue *q, struct blk_flush_queue *fq,
+ 	fq->flush_pending_idx ^= 1;
+ 
+ 	blk_rq_init(q, flush_rq);
++	list_for_each_entry(rq, pending, queuelist)
++		blk_rq_inherit_request_deadline(flush_rq, rq->request_deadline_ns,
++				rq->request_id);
+ 
+ 	/*
+ 	 * In case of none scheduler, borrow tag from the first request
+diff --git a/block/blk-merge.c b/block/blk-merge.c
+index fcf09325b..5b1c61906 100644
+--- a/block/blk-merge.c
++++ b/block/blk-merge.c
+@@ -833,6 +833,8 @@ static struct request *attempt_merge(struct request_queue *q,
+ 	 */
+ 	if (next->start_time_ns < req->start_time_ns)
+ 		req->start_time_ns = next->start_time_ns;
++	blk_rq_inherit_request_deadline(req, next->request_deadline_ns,
++			next->request_id);
+ 
+ 	req->phys_gap_bit = bio_seg_gap(req->q, req->biotail, next->bio,
+ 					min_not_zero(next->phys_gap_bit,
+@@ -965,6 +967,8 @@ enum bio_merge_status bio_attempt_back_merge(struct request *req,
+ 	req->biotail->bi_next = bio;
+ 	req->biotail = bio;
+ 	req->__data_len += bio->bi_iter.bi_size;
++	blk_rq_inherit_request_deadline(req, bio->bi_request_deadline_ns,
++			bio->bi_request_id);
+ 
+ 	bio_crypt_free_ctx(bio);
+ 
+@@ -1003,6 +1007,8 @@ static enum bio_merge_status bio_attempt_front_merge(struct request *req,
+ 
+ 	req->__sector = bio->bi_iter.bi_sector;
+ 	req->__data_len += bio->bi_iter.bi_size;
++	blk_rq_inherit_request_deadline(req, bio->bi_request_deadline_ns,
++			bio->bi_request_id);
+ 
+ 	bio_crypt_do_front_merge(req, bio);
+ 
+diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
+index 0a00f5a76..9234a0d63 100644
+--- a/block/blk-mq-sched.c
++++ b/block/blk-mq-sched.c
+@@ -50,7 +50,13 @@ static int sched_rq_cmp(void *priv, const struct list_head *a,
+ 	struct request *rqa = container_of(a, struct request, queuelist);
+ 	struct request *rqb = container_of(b, struct request, queuelist);
+ 
+-	return rqa->mq_hctx > rqb->mq_hctx;
++	if (rqa->mq_hctx != rqb->mq_hctx)
++		return rqa->mq_hctx > rqb->mq_hctx;
++	if (!rqa->request_deadline_ns)
++		return !!rqb->request_deadline_ns;
++	if (!rqb->request_deadline_ns)
++		return 0;
++	return rqa->request_deadline_ns > rqb->request_deadline_ns;
+ }
+ 
+ static bool blk_mq_dispatch_hctx_list(struct list_head *rq_list)
+@@ -165,6 +171,7 @@ static int __blk_mq_do_dispatch_sched(struct blk_mq_hw_ctx *hctx)
+ 			dispatched |= blk_mq_dispatch_hctx_list(&rq_list);
+ 		} while (!list_empty(&rq_list));
+ 	} else {
++		list_sort(NULL, &rq_list, sched_rq_cmp);
+ 		dispatched = blk_mq_dispatch_rq_list(hctx, &rq_list, false);
+ 	}
+ 
+@@ -310,6 +317,7 @@ static int __blk_mq_sched_dispatch_requests(struct blk_mq_hw_ctx *hctx)
+ 	if (need_dispatch)
+ 		return blk_mq_do_dispatch_ctx(hctx);
+ 	blk_mq_flush_busy_ctxs(hctx, &rq_list);
++	list_sort(NULL, &rq_list, sched_rq_cmp);
+ 	blk_mq_dispatch_rq_list(hctx, &rq_list, true);
+ 	return 0;
+ }
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index a24175441..25354ce9e 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -373,6 +373,7 @@ void blk_mq_wake_waiters(struct request_queue *q)
+ void blk_rq_init(struct request_queue *q, struct request *rq)
+ {
+ 	memset(rq, 0, sizeof(*rq));
++	blk_rq_clear_request_deadline(rq);
+ 
+ 	INIT_LIST_HEAD(&rq->queuelist);
+ 	rq->q = q;
+@@ -432,6 +433,7 @@ static struct request *blk_mq_rq_ctx_init(struct blk_mq_alloc_data *data,
+ 		rq->internal_tag = BLK_MQ_NO_TAG;
+ 	}
+ 	rq->timeout = 0;
++	blk_rq_clear_request_deadline(rq);
+ 
+ 	rq->part = NULL;
+ 	rq->io_start_time_ns = 0;
+@@ -805,6 +807,7 @@ static void __blk_mq_free_request(struct request *rq)
+ 
+ 	blk_crypto_free_request(rq);
+ 	blk_pm_mark_last_busy(rq);
++	blk_rq_clear_request_deadline(rq);
+ 	rq->mq_hctx = NULL;
+ 
+ 	if (rq->tag != BLK_MQ_NO_TAG) {
+@@ -960,8 +963,11 @@ bool blk_update_request(struct request *req, blk_status_t error,
+ 
+ 	trace_block_rq_complete(req, error, nr_bytes);
+ 
+-	if (!req->bio)
++	if (!req->bio) {
++		if (!is_flush)
++			blk_rq_recompute_request_deadline(req);
+ 		return false;
++	}
+ 
+ 	if (blk_integrity_rq(req) && req_op(req) == REQ_OP_READ &&
+ 	    error == BLK_STS_OK)
+@@ -1023,6 +1029,10 @@ bool blk_update_request(struct request *req, blk_status_t error,
+ 			break;
+ 	}
+ 
++	/* Flush sequencing still owns its saved bio until final completion. */
++	if (!is_flush)
++		blk_rq_recompute_request_deadline(req);
++
+ 	/*
+ 	 * completely done
+ 	 */
+@@ -2691,6 +2701,8 @@ static void blk_mq_bio_to_request(struct request *rq, struct bio *bio,
+ 		rq->cmd_flags |= REQ_FAILFAST_MASK;
+ 
+ 	rq->bio = rq->biotail = bio;
++	rq->request_deadline_ns = bio->bi_request_deadline_ns;
++	rq->request_id = bio->bi_request_id;
+ 	rq->__sector = bio->bi_iter.bi_sector;
+ 	rq->__data_len = bio->bi_iter.bi_size;
+ 	rq->phys_gap_bit = bio->bi_bvec_gap_bit;
+@@ -3400,6 +3412,8 @@ int blk_rq_prep_clone(struct request *rq, struct request *rq_src,
+ 	/* Copy attributes of the original request to the clone request. */
+ 	rq->__sector = blk_rq_pos(rq_src);
+ 	rq->__data_len = blk_rq_bytes(rq_src);
++	rq->request_deadline_ns = rq_src->request_deadline_ns;
++	rq->request_id = rq_src->request_id;
+ 	if (rq_src->rq_flags & RQF_SPECIAL_PAYLOAD) {
+ 		rq->rq_flags |= RQF_SPECIAL_PAYLOAD;
+ 		rq->special_vec = rq_src->special_vec;
+@@ -3458,6 +3472,7 @@ void blk_steal_bios(struct bio_list *list, struct request *rq)
+ 	}
+ 
+ 	rq->__data_len = 0;
++	blk_rq_recompute_request_deadline(rq);
+ }
+ EXPORT_SYMBOL_GPL(blk_steal_bios);
+ 
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index 325a30cc3..fd1b97edf 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -49,8 +49,17 @@ struct wb_writeback_work {
+ 
+ 	struct list_head list;		/* pending work list */
+ 	struct wb_completion *done;	/* set if the caller waits */
++	u64 application_request_deadline_ns;
++	u64 application_request_id;
+ };
+ 
++static inline void wb_work_set_request(struct wb_writeback_work *work,
++		u64 deadline_ns, u64 request_id)
++{
++	work->application_request_deadline_ns = deadline_ns;
++	work->application_request_id = request_id;
++}
++
+ /*
+  * If an inode is constantly having its pages dirtied, but then the
+  * updates stop dirtytime_expire_interval seconds in the past, it's
+@@ -166,6 +175,7 @@ static void finish_writeback_work(struct wb_writeback_work *work)
+ {
+ 	struct wb_completion *done = work->done;
+ 
++	wb_work_set_request(work, 0, 0);
+ 	if (work->auto_free)
+ 		kfree(work);
+ 	if (done) {
+@@ -1099,6 +1109,8 @@ static void bdi_split_work_to_wbs(struct backing_dev_info *bdi,
+ 		work = kmalloc_obj(*work, GFP_ATOMIC);
+ 		if (work) {
+ 			*work = *base_work;
++			wb_work_set_request(work, base_work->application_request_deadline_ns,
++					base_work->application_request_id);
+ 			work->nr_pages = nr_pages;
+ 			work->auto_free = 1;
+ 			wb_queue_work(wb, work);
+@@ -1118,6 +1130,8 @@ static void bdi_split_work_to_wbs(struct backing_dev_info *bdi,
+ 		/* alloc failed, execute synchronously using on-stack fallback */
+ 		work = &fallback_work;
+ 		*work = *base_work;
++		wb_work_set_request(work, base_work->application_request_deadline_ns,
++				base_work->application_request_id);
+ 		work->nr_pages = nr_pages;
+ 		work->auto_free = 0;
+ 		work->done = &fallback_work_done;
+@@ -1196,6 +1210,7 @@ int cgroup_writeback_by_id(u64 bdi_id, int memcg_id,
+ 	/* issue the writeback work */
+ 	work = kzalloc_obj(*work, GFP_NOWAIT);
+ 	if (work) {
++		wb_work_set_request(work, lease.deadline_ns, lease.request_id);
+ 		work->nr_pages = dirty;
+ 		work->sync_mode = WB_SYNC_NONE;
+ 		work->range_cyclic = 1;
+@@ -2175,6 +2190,8 @@ static long writeback_inodes_wb(struct bdi_writeback *wb, long nr_pages,
+ 		.range_cyclic	= 1,
+ 		.reason		= reason,
+ 	};
++	wb_work_set_request(&work, current->task_lease_deadline_ns,
++			    current->task_lease_request_id);
+ 	struct blk_plug plug;
+ 
+ 	blk_start_plug(&plug);
+@@ -2212,7 +2229,11 @@ static long wb_writeback(struct bdi_writeback *wb,
+ 	long progress;
+ 	struct blk_plug plug;
+ 	bool queued = false;
++	u64 saved_deadline_ns = current->task_lease_deadline_ns;
++	u64 saved_request_id = current->task_lease_request_id;
+ 
++	current->task_lease_deadline_ns = work->application_request_deadline_ns;
++	current->task_lease_request_id = work->application_request_id;
+ 	blk_start_plug(&plug);
+ 	for (;;) {
+ 		/*
+@@ -2299,6 +2320,8 @@ static long wb_writeback(struct bdi_writeback *wb,
+ 		inode_sleep_on_writeback(inode);
+ 	}
+ 	blk_finish_plug(&plug);
++	current->task_lease_deadline_ns = saved_deadline_ns;
++	current->task_lease_request_id = saved_request_id;
+ 
+ 	return nr_pages - work->nr_pages;
+ }
+@@ -2331,6 +2354,7 @@ static long wb_check_background_flush(struct bdi_writeback *wb)
+ 			.range_cyclic	= 1,
+ 			.reason		= WB_REASON_BACKGROUND,
+ 		};
++		wb_work_set_request(&work, 0, 0);
+ 
+ 		return wb_writeback(wb, &work);
+ 	}
+@@ -2365,6 +2389,7 @@ static long wb_check_old_data_flush(struct bdi_writeback *wb)
+ 			.range_cyclic	= 1,
+ 			.reason		= WB_REASON_PERIODIC,
+ 		};
++		wb_work_set_request(&work, 0, 0);
+ 
+ 		return wb_writeback(wb, &work);
+ 	}
+@@ -2387,6 +2412,7 @@ static long wb_check_start_all(struct bdi_writeback *wb)
+ 			.range_cyclic	= 1,
+ 			.reason		= wb->start_all_reason,
+ 		};
++		wb_work_set_request(&work, 0, 0);
+ 
+ 		nr_pages = wb_writeback(wb, &work);
+ 	}
+@@ -2860,6 +2886,8 @@ static void __writeback_inodes_sb_nr(struct super_block *sb, unsigned long nr,
+ 		.nr_pages		= nr,
+ 		.reason			= reason,
+ 	};
++	wb_work_set_request(&work, current->task_lease_deadline_ns,
++			    current->task_lease_request_id);
+ 
+ 	if (!bdi_has_dirty_io(bdi) || bdi == &noop_backing_dev_info)
+ 		return;
+@@ -2939,6 +2967,8 @@ void sync_inodes_sb(struct super_block *sb)
+ 		.reason		= WB_REASON_SYNC,
+ 		.for_sync	= 1,
+ 	};
++	wb_work_set_request(&work, current->task_lease_deadline_ns,
++			    current->task_lease_request_id);
+ 
+ 	/*
+ 	 * Can't skip on !bdi_has_dirty() because we should wait for !dirty
+diff --git a/include/linux/blk-mq.h b/include/linux/blk-mq.h
+index 18a2388ba..9a2c32c65 100644
+--- a/include/linux/blk-mq.h
++++ b/include/linux/blk-mq.h
+@@ -216,8 +216,60 @@ struct request {
+ 	 */
+ 	rq_end_io_fn *end_io;
+ 	void *end_io_data;
++
++	/* Added at the end, so no retained member of the request moves. */
++	u64 request_deadline_ns;
++	u64 request_id;
+ };
+ 
++/* A request carries the lease of the bios that built it: the earliest
++ * deadline wins, and a request without one takes the incoming lease.
++ */
++static inline void blk_rq_inherit_request_deadline(struct request *rq,
++		u64 deadline_ns, u64 request_id)
++{
++	if (deadline_ns && (!rq->request_deadline_ns ||
++			   deadline_ns < rq->request_deadline_ns)) {
++		rq->request_deadline_ns = deadline_ns;
++		rq->request_id = request_id;
++	}
++}
++
++static inline void blk_rq_clear_request_deadline(struct request *rq)
++{
++	rq->request_deadline_ns = 0;
++	rq->request_id = 0;
++}
++
++static inline u64 blk_rq_request_deadline(const struct request *rq)
++{
++	return rq->request_deadline_ns;
++}
++
++/* After a bio completes or a request is split, the request's lease is the
++ * earliest deadline still carried by the bios it holds; when the last leased
++ * bio goes, the request keeps none. Reading the bios back is what makes the
++ * value correct rather than merely inherited.
++ */
++static inline void blk_rq_recompute_request_deadline(struct request *rq)
++{
++	struct bio *bio;
++	u64 deadline_ns = 0, request_id = 0;
++
++	/* The request's bios are a list through bio->bi_next; walking it here
++	 * avoids depending on a macro defined further down this header. */
++	for (bio = rq->bio; bio; bio = bio->bi_next) {
++		if (!bio->bi_request_deadline_ns)
++			continue;
++		if (!deadline_ns || bio->bi_request_deadline_ns < deadline_ns) {
++			deadline_ns = bio->bi_request_deadline_ns;
++			request_id = bio->bi_request_id;
++		}
++	}
++	rq->request_deadline_ns = deadline_ns;
++	rq->request_id = deadline_ns ? request_id : 0;
++}
++
+ /*
+  * Returns a mask with all bits starting at req->phys_gap_bit set to 1.
+  */
+diff --git a/include/linux/blk_types.h b/include/linux/blk_types.h
+index 8808ee76e..0fbf12eed 100644
+--- a/include/linux/blk_types.h
++++ b/include/linux/blk_types.h
+@@ -284,6 +284,12 @@ struct bio {
+ 	atomic_t		__bi_cnt;	/* pin count */
+ 
+ 	struct bio_set		*bi_pool;
++
++	/* Added at the end: bio grows 96 -> 112 bytes and no retained member
++	 * moves; BIO_RESET_BYTES stays offsetof(bi_max_vecs), as before.
++	 */
++	u64			bi_request_deadline_ns;
++	u64			bi_request_id;
+ };
+ 
+ #define BIO_RESET_BYTES		offsetof(struct bio, bi_max_vecs)
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 67827f695..afb9d1a31 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -906,6 +906,10 @@ struct task_struct {
+ 	struct uclamp_se		uclamp[UCLAMP_CNT];
+ #endif
+ 
++	/* Serves the request lease; an exact fit for the 8-byte hole the
++	 * frozen image has here, so no retained field moves. */
++	u64				task_lease_deadline_ns;
++
+ 	struct sched_statistics         stats;
+ 
+ #ifdef CONFIG_PREEMPT_NOTIFIERS
+@@ -1660,6 +1664,9 @@ struct task_struct {
+ 	bool ebpfos_task_rule_pending;
+ #endif
+ 	randomized_struct_fields_end
++	/* An exact fit for the 8 bytes of tail padding the frozen image has
++	 * after ebpfos_task_rule_pending. */
++	u64				task_lease_request_id;
+ } __attribute__ ((aligned (64)));
+ 
+ #ifdef CONFIG_SCHED_PROXY_EXEC
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 3f06254ab..706efb5cd 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -1102,8 +1102,28 @@ struct sk_buff {
+ 	/* only usable after checking ->active_extensions != 0 */
+ 	struct skb_ext		*extensions;
+ #endif
++
++	/* Added at the end: sk_buff grows 208 -> 224 bytes and no retained
++	 * member moves. Every offsetof() this header exports names an earlier
++	 * member, so all of them keep their values.
++	 */
++	u64			application_request_deadline_ns;
++	u64			application_request_id;
+ };
+ 
++/* A piece inherits the earliest deadline its bytes carry; a piece without a
++ * lease takes the source's. Here because every skb split point calls it.
++ */
++static inline void skb_inherit_application_request(struct sk_buff *skb,
++		u64 deadline_ns, u64 request_id)
++{
++	if (deadline_ns && (!skb->application_request_deadline_ns ||
++			   deadline_ns < skb->application_request_deadline_ns)) {
++		skb->application_request_deadline_ns = deadline_ns;
++		skb->application_request_id = request_id;
++	}
++}
++
+ /* if you move pkt_type around you also must adapt those constants */
+ #ifdef __BIG_ENDIAN_BITFIELD
+ #define PKT_TYPE_MAX	(7 << 5)
+diff --git a/include/net/sock.h b/include/net/sock.h
+index 95e157eee..46ceb5184 100644
+--- a/include/net/sock.h
++++ b/include/net/sock.h
+@@ -573,6 +573,12 @@ struct sock {
+ 	u8			sk_bpf_cb_flags;
+ 
+ 	void			*sk_user_data;
++	/* Explicit application request lease for the request this socket is
++	 * currently serving. Zero deadline means no lease. The application
++	 * sets it; no in-kernel guess is made from packet or wakeup identity.
++	 */
++	u64			sk_request_deadline_ns;
++	u64			sk_request_id;
+ #ifdef CONFIG_SECURITY
+ 	void			*sk_security;
+ #endif
+diff --git a/kernel/fork.c b/kernel/fork.c
+index c795c3614..268c64155 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -925,6 +925,10 @@ static struct task_struct *dup_task_struct(struct task_struct *orig, int node)
+ 	if (err)
+ 		goto free_tsk;
+ 
++	/* A new task does not inherit the parent's active request lease. */
++	tsk->task_lease_deadline_ns = 0;
++	tsk->task_lease_request_id = 0;
++
+ 	err = alloc_thread_stack_node(tsk, node);
+ 	if (err)
+ 		goto free_tsk;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index a5cdcc0fc..d25705821 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -323,6 +323,8 @@ static inline void skbuff_clear(struct sk_buff *skb)
+ 	memset(skb, 0, 128);
+ 	barrier();
+ 	memset((void *)skb + 128, 0, offsetof(struct sk_buff, tail) - 128);
++	skb->application_request_deadline_ns = 0;
++	skb->application_request_id = 0;
+ }
+ 
+ /**
+@@ -1553,6 +1555,8 @@ EXPORT_SYMBOL(napi_consume_skb);
+ static void __copy_skb_header(struct sk_buff *new, const struct sk_buff *old)
+ {
+ 	new->tstamp		= old->tstamp;
++	new->application_request_deadline_ns = old->application_request_deadline_ns;
++	new->application_request_id = old->application_request_id;
+ 	/* We do not copy old->sk */
+ 	new->dev		= old->dev;
+ 	memcpy(new->cb, old->cb, sizeof(old->cb));
+@@ -4230,6 +4234,9 @@ void skb_split(struct sk_buff *skb, struct sk_buff *skb1, const u32 len)
+ 	int pos = skb_headlen(skb);
+ 	const int zc_flags = SKBFL_SHARED_FRAG | SKBFL_PURE_ZEROCOPY;
+ 
++	/* Both pieces keep the conservative aggregate lease of their bytes. */
++	skb1->application_request_deadline_ns = skb->application_request_deadline_ns;
++	skb1->application_request_id = skb->application_request_id;
+ 	skb_zcopy_downgrade_managed(skb);
+ 
+ 	skb_shinfo(skb1)->flags |= skb_shinfo(skb)->flags & zc_flags;
+@@ -4383,6 +4390,10 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+ 
+ 	skb_len_add(skb, -shiftlen);
+ 	skb_len_add(tgt, shiftlen);
++	if (shiftlen)
++		skb_inherit_application_request(tgt,
++			skb->application_request_deadline_ns,
++			skb->application_request_id);
+ 
+ 	return shiftlen;
+ }
+diff --git a/net/core/sock.c b/net/core/sock.c
+index 5714436b0..5ad12804e 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2444,6 +2444,8 @@ EXPORT_SYMBOL(sk_free);
+ 
+ static void sk_init_common(struct sock *sk)
+ {
++	sk->sk_request_deadline_ns = 0;
++	sk->sk_request_id = 0;
+ 	skb_queue_head_init(&sk->sk_receive_queue);
+ 	skb_queue_head_init(&sk->sk_write_queue);
+ 	skb_queue_head_init(&sk->sk_error_queue);
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 389a7cc17..dcb055311 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -1374,6 +1374,11 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+ 		if (!copied)
+ 			TCP_SKB_CB(skb)->tcp_flags &= ~TCPHDR_PSH;
+ 
++		if (copy)
++			skb_inherit_application_request(skb,
++				current->task_lease_deadline_ns,
++				current->task_lease_request_id);
++
+ 		WRITE_ONCE(tp->write_seq, tp->write_seq + copy);
+ 		TCP_SKB_CB(skb)->end_seq += copy;
+ 		tcp_skb_pcount_set(skb, 0);
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index eed808c2a..93ce76ea2 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -5257,6 +5257,12 @@ static bool tcp_try_coalesce(struct sock *sk,
+ 	if (!skb_try_coalesce(to, from, fragstolen, &delta))
+ 		return false;
+ 
++	/* The queue now owns the absorbed segment's bytes, so its lease must
++	 * follow them. Earliest nonzero deadline wins; identity follows it.
++	 */
++	skb_inherit_application_request(to, from->application_request_deadline_ns,
++					from->application_request_id);
++
+ 	atomic_add(delta, &sk->sk_rmem_alloc);
+ 	sk_mem_charge(sk, delta);
+ 	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPRCVCOALESCE);
+@@ -5626,10 +5632,19 @@ static void tcp_data_queue(struct sock *sk, struct sk_buff *skb)
+ 	reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	tp->rx_opt.dsack = 0;
+ 
++	/* Attach the socket's explicit lease to bytes entering the receive
++	 * queue, so a later recvmsg and the wakeup it schedules carry the
++	 * request identity the application set on its socket. A segment that
++	 * already carries a lease keeps its own.
++	 */
++	skb_inherit_application_request(skb, READ_ONCE(sk->sk_request_deadline_ns),
++					sk->sk_request_id);
++
+ 	/*  Queue data for delivery to the user.
+ 	 *  Packets in sequence go to the receive queue.
+ 	 *  Out of sequence packets to the out_of_order_queue.
+ 	 */
++
+ 	if (TCP_SKB_CB(skb)->seq == tp->rcv_nxt) {
+ 		if (tcp_receive_window(tp) == 0) {
+ 			/* Some stacks are known to send bare FIN packets
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index a88c7eb72..6a2f8f5cc 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -1542,6 +1542,12 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
+ 	int err;
+ 
+ 	BUG_ON(!skb || !tcp_skb_pcount(skb));
++	/* The transmitted segment carries the sending socket's current
++	 * request lease, so a retransmission or a TSO split keeps the same
++	 * request identity as the original send. */
++	skb_inherit_application_request(skb, READ_ONCE(sk->sk_request_deadline_ns),
++					sk->sk_request_id);
++
+ 	tp = tcp_sk(sk);
+ 	prior_wstamp = tp->tcp_wstamp_ns;
+ 	tp->tcp_wstamp_ns = max(tp->tcp_wstamp_ns, tp->tcp_clock_cache);

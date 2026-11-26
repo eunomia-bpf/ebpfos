@@ -1,0 +1,140 @@
+{
+  "policy": "W2receive",
+  "patch": [
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch"
+  ],
+  "files": [
+    "include/net/sock.h",
+    "include/linux/skbuff.h",
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "include/linux/sched.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c",
+    "block/blk-flush.c",
+    "block/blk-mq-sched.c",
+    "block/blk-core.c",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "fs/fs-writeback.c",
+    "net/ipv4/tcp_input.c",
+    "net/ipv4/tcp.c",
+    "net/ipv4/tcp_output.c",
+    "net/core/sock.c",
+    "kernel/sched/core.c",
+    "kernel/sched/fair.c"
+  ],
+  "units": {
+    "net/ipv4/tcp.c": [
+      "tcp_recvmsg_locked"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "block/bio.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-mq.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-merge.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-flush.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-mq-sched.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-core.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "kernel/fork.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "net/core/skbuff.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "fs/fs-writeback.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    }
+  },
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/net/sock.h",
+      "include/linux/skbuff.h",
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h",
+      "block/bio.c",
+      "block/blk-mq.c",
+      "block/blk-merge.c",
+      "block/blk-flush.c",
+      "block/blk-mq-sched.c",
+      "block/blk-core.c",
+      "kernel/fork.c",
+      "net/core/skbuff.c",
+      "fs/fs-writeback.c",
+      "net/ipv4/tcp_input.c",
+      "net/ipv4/tcp.c",
+      "net/ipv4/tcp_output.c",
+      "net/core/sock.c",
+      "kernel/sched/core.c",
+      "kernel/sched/fair.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-core.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file fs/fs-writeback.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\nchecking file include/linux/sched.h\nchecking file include/linux/skbuff.h\nchecking file include/net/sock.h\nchecking file kernel/fork.c\nchecking file net/core/skbuff.c\nchecking file net/core/sock.c\nchecking file net/ipv4/tcp.c\nchecking file net/ipv4/tcp_input.c\nchecking file net/ipv4/tcp_output.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-core.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file fs/fs-writeback.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\npatching file include/linux/sched.h\npatching file include/linux/skbuff.h\npatching file include/net/sock.h\npatching file kernel/fork.c\npatching file net/core/skbuff.c\npatching file net/core/sock.c\npatching file net/ipv4/tcp.c\npatching file net/ipv4/tcp_input.c\npatching file net/ipv4/tcp_output.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "net/ipv4/tcp.c",
+      "functions": [
+        "tcp_recvmsg_locked"
+      ],
+      "recipe": "net/ipv4/.tcp.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "42",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-receive-ownership-20261126/units/net/ipv4/tcp.c/compiled/42/program.o",
+          "error": "",
+          "function": "tcp_recvmsg_locked",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-receive-ownership-20261126/units/net/ipv4/tcp.c/compiled/42/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    }
+  ]
+}

@@ -1581,3 +1581,10 @@ lowers one original tcp.c root with the existing carrier header projection.
 It is a source diagnostic, with no new guest or performance claim. In particular,
 removing this source copy does not establish the cause or repair of the earlier
 compiled TCP sequence WARN, which remains an observed historical failure.
+
+Job1815 (`trials/1795699998335622023`) completed0: the existing producer
+emitted tcp_recvmsg_locked with no requested root missing. The normalized
+projection has no receive copy; tcp.c still has the separate sendmsg marker
+hunk, so the entire C file is not byte-identical to the kernel file. Carrier
+headers also remain changed. Compiler logs and source/result receipts are in
+source-results/W2-1815. No ordinary verifier load or KVM test was performed.

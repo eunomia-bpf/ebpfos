@@ -1,0 +1,13 @@
+{
+  "job": 1815,
+  "trial": "1795699998335622023",
+  "returncode": 0,
+  "root": "tcp_recvmsg_locked",
+  "stage": "compiled",
+  "requested_not_emitted": [],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-receive-ownership-20261126",
+  "source_commit": "62fb045546",
+  "guest": false,
+  "publication": false,
+  "limits": "The receive function source has no added copy; tcp.c still contains the independent tcp_sendmsg_locked marker hunk. Carrier headers differ. Source lowering is not verifier, runtime or historical WARN repair evidence."
+}

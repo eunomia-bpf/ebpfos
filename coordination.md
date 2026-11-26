@@ -11637,3 +11637,5 @@ USECASE 2026-11-26 13:31UTC: cohort-summary-success-after-child-failure修复4bb
 USECASE 2026-11-26 13:33UTC: W2源修正：移除tcp_recvmsg_locked从skb聚合marker覆盖当前任务显式租约的copy；TCP/MSG_PEEK不标识应用请求边界，coalesced skb的一项最早deadline不够归属字节或定义任务租约寿命。未来包略过此原样root，旧包/历史TCP WARN不改、不声称修复。w2-receive-ownership-plan.json单root既有producer证明待提交后排队，free22GiB；无guest/镜像/参数更改。
 
 USECASE 2026-11-26 13:34UTC: W2 receive ownership源62fb045546已推送；既有producer单root net/ipv4/tcp.c证明1815/trial1795699998335622023已提交，AS12GiB/free22GiB、dry-run0。request在source-results/W2-1815；无guest或新W2包。IDmap1794仍按原十臂计划，无新计时提交。
+
+USECASE 2026-11-26 13:35UTC: W2单root证明1815已rc0，tcp_recvmsg_locked既有producer产物stage compiled/无缺root；接收函数无新增copy，但整份tcp.c仍有独立sendmsg marker hunk、载体headers仍变，未称整文件byte-identical。source-results/W2-1815保留编译/projection/请求/收据。仅source lowering，不是verifier/KVM或历史WARN修复证据。

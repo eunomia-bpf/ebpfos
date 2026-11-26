@@ -16,7 +16,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W2-receive-ownership-20261126"
   ],
-  "status": "producer proof submitted after source commit; no runtime verdict",
+  "status": "complete0; tcp_recvmsg_locked emitted compiled; no missing root",
   "available_gib_before_submit": 22,
   "memory_reference_gib": 12,
   "scope": "One existing component-producer root; no guest, package, normal load, image or Native build.",
@@ -27,5 +27,6 @@
     "job": 1815,
     "trial": "1795699998335622023",
     "request": "/workspaces/store/queue/job-1815/trials/1795699998335622023/request.json"
-  }
+  },
+  "result": "source-results/W2-1815/result.json"
 }
