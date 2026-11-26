@@ -23,3 +23,5 @@ executable must differ; an optimized-away source change is not measured as
 a candidate. Control and candidate explicitly use the same full build
 cgroup path,case4-build/case4-build. No image/kernel/Native rebuild,micro,
 noise rerun,trusted fallback or paper edit. Image CC/LD/AR=0/0/0.
+
+1755 completes the single source-producer invocation rc0:one entry,original executable520B,candidate560B,executable_changed=True. Source production is separate from normal admission and execution. Image CC/LD/AR=0/0/0.

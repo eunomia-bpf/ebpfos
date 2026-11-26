@@ -1,0 +1,17 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1755,
+  "entries": 1,
+  "original_executable_bytes": 520,
+  "candidate_executable_bytes": 560,
+  "executable_changed": true,
+  "normal_verdict": "unmeasured",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
