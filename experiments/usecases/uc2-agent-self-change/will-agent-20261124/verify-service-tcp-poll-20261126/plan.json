@@ -524,5 +524,107 @@
     "aot",
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-candidate-sites-20261126"
-  ]
+  ],
+  "candidate_site_submission": {
+    "job": 1891,
+    "trial": "/workspaces/store/queue/job-1891/trials/1795716161479451087",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.sites",
+        "replay",
+        "--config",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/candidate-sites-config.json",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "aot",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/verify-service-tcp-poll-candidate-sites-20261126"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "1891",
+      "key": "job-1891",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-1891"
+    },
+    "queue_at_submission": {
+      "id": 1891,
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1891/trials/1795716161479451087/request.json --home /workspaces/store/queue",
+      "status": {
+        "Queued": {
+          "enqueued_at": "2026-11-26T18:02:41.958774080Z"
+        }
+      }
+    },
+    "dry_run_returncode": 0,
+    "available_gib_before_submission": 16,
+    "guest_memory_mib": 6144,
+    "cpus": 4,
+    "load_workers": 4,
+    "load_cpu_seconds": 60,
+    "log_level": 15
+  },
+  "control_timing_preparation_submission": {
+    "job": 1892,
+    "trial": "/workspaces/store/queue/job-1892/trials/1795716180637777939",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "aot",
+        "--switch-application",
+        "nginx",
+        "--scope-from-start",
+        "--load-verified-tiers",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-diagnostic",
+        "--run",
+        "20261126-verify-service-tcp-poll-control-preview",
+        "switch-prepare"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 1.0,
+      "task": "1892",
+      "key": "job-1892",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-1892"
+    },
+    "queue_at_submission": {
+      "id": 1892,
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1892/trials/1795716180637777939/request.json --home /workspaces/store/queue",
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-26T18:03:01.149587742Z",
+          "start": "2026-11-26T18:03:01.250104028Z",
+          "end": "2026-11-26T18:03:02.229423633Z",
+          "result": "Success"
+        }
+      }
+    },
+    "dry_run_returncode": 0
+  },
+  "prospective_timing_runner": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/run-five-pairs.sh"
 }

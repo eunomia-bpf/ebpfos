@@ -1190,3 +1190,9 @@ retained in collector-1886-wrong-plan. The corrected1887 command matches the
 committed plan;neither job runs or repeats a guest. No settings,image or
 producer changes:CC/LD/AR0/0/0. Further collection remains unattended while
 VERIFY's original nginx entry witness runs for the service candidate.
+
+Unattended successor1890/trial1795716025793807603 is submitted after actual
+dry-run0 and exact request verification from the committed26-arm table.
+It observes one next completion and is not a lane wait point. Primary service
+candidate work continues;no new guest,producer or image work is started by
+the collector. Image CC/LD/AR0/0/0.

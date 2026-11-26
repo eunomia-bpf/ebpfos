@@ -71,3 +71,11 @@ producer-1889/record.tar.gz. The next paired log15 replay includes the exact
 retained original and this candidate in one guest;no candidate has yet been
 published,timed or kept. Image CC/LD/AR0/0/0;the explicitly requested component
 frontend is separate from image compilation.
+
+Paired ordinary log15 replay1891 is submitted after actual dry-run0,request
+verification and16GiB host availability. It uses the unchanged6144MiB/4vCPU/
+4load-worker/60CPU-second site method,2 exact objects and no publication.
+Its actual verdicts are pending. Control timing-script preparation1892 is
+also submitted after dry-run0. The committed prospective five-pair runner
+uses the same nginx and sibling build placements;it has not been executed
+for timing. Collector1890 remains unattended in parallel with this work.
