@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "___slab_alloc-original",
+      "baseline": "___slab_alloc-original",
+      "family": "build-slab-fresh-first",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "___slab_alloc"
+      ]
+    },
+    {
+      "id": "___slab_alloc-candidate",
+      "baseline": "___slab_alloc-original",
+      "family": "build-slab-fresh-first",
+      "files": "{tree}/raw/agent-next5-slab-fresh-first-20261126/package/files.json",
+      "functions": [
+        "___slab_alloc"
+      ]
+    }
+  ]
+}

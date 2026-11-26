@@ -21,5 +21,25 @@
   "scope": "existing nested build cgroup from eb5c14d948; loader/control outside build child",
   "frozen": "No image/kernel/Native rebuild, no microbenchmark, no workload/CPU/memory/timing changes, no paper edit, no quiet-host condition",
   "site_report": "Existing item19 original/candidate report before workload; report verdict retained separately from ordinary verifier admission",
-  "status": "reach and plan recorded; source not written, producer not submitted"
+  "status": "source written after reach61d74435e7; producer pending",
+  "definition": "___slab_alloc.c",
+  "keep_rule_stated_before_any_run": {
+    "pairs": 5,
+    "rule": "All arms build/ELF/pg_amcheck/four phase bytes/client+worker status0; candidate publishes/restores without errors, at least one actual target execution observed; faster in all5 pairs and median(candidate-control)<=-0.5% of control median; otherwise withdraw. One cohort only; named bug is the only repeat basis. No new pipeline gate.",
+    "host_load": "record and report, never discard/repeat for noise"
+  },
+  "producer_command": [
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126",
+    "--function",
+    "___slab_alloc",
+    "--source",
+    "mm/slub.c",
+    "--recipe",
+    "mm/.slub.o.cmd"
+  ]
 }
