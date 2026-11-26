@@ -1,0 +1,664 @@
+{
+  "question": "Observe existing failed-cohort post-build wait; stack words are candidates, not an unwind",
+  "source_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "seconds": 0.1432687994092703,
+  "rows": [
+    {
+      "task": "0xffffffff8210a080",
+      "pid": 0,
+      "comm": "swapper/0",
+      "state": 0,
+      "parent": "0xffffffff8210a080"
+    },
+    {
+      "task": "0xffff888000248000",
+      "pid": 1,
+      "comm": "init",
+      "state": 1,
+      "parent": "0xffffffff8210a080"
+    },
+    {
+      "task": "0xffff888000248dc0",
+      "pid": 2,
+      "comm": "kthreadd",
+      "state": 1,
+      "parent": "0xffffffff8210a080"
+    },
+    {
+      "task": "0xffff888000250000",
+      "pid": 3,
+      "comm": "pool_workqueue_",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000250dc0",
+      "pid": 4,
+      "comm": "kworker/R-rcu_g",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000254000",
+      "pid": 5,
+      "comm": "kworker/R-sync_",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000254dc0",
+      "pid": 6,
+      "comm": "kworker/R-slub_",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000256000",
+      "pid": 7,
+      "comm": "kworker/R-netns",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000256dc0",
+      "pid": 8,
+      "comm": "kworker/0:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800025a000",
+      "pid": 9,
+      "comm": "kworker/0:0H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800025adc0",
+      "pid": 10,
+      "comm": "kworker/0:1",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000260000",
+      "pid": 11,
+      "comm": "kworker/u16:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000260dc0",
+      "pid": 12,
+      "comm": "kworker/R-mm_pe",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000262000",
+      "pid": 13,
+      "comm": "ksoftirqd/0",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000262dc0",
+      "pid": 14,
+      "comm": "rcu_sched",
+      "state": 512,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002da000",
+      "pid": 15,
+      "comm": "rcu_exp_par_gp_",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002dadc0",
+      "pid": 16,
+      "comm": "rcu_exp_gp_kthr",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002de000",
+      "pid": 17,
+      "comm": "migration/0",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002dedc0",
+      "pid": 18,
+      "comm": "kprobe-optimize",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002e6dc0",
+      "pid": 19,
+      "comm": "cpuhp/0",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002ea000",
+      "pid": 20,
+      "comm": "cpuhp/1",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002eadc0",
+      "pid": 21,
+      "comm": "migration/1",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002ec000",
+      "pid": 22,
+      "comm": "ksoftirqd/1",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002ecdc0",
+      "pid": 23,
+      "comm": "kworker/1:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002f2000",
+      "pid": 24,
+      "comm": "kworker/1:0H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002f2dc0",
+      "pid": 25,
+      "comm": "cpuhp/2",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002f8000",
+      "pid": 26,
+      "comm": "migration/2",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002f8dc0",
+      "pid": 27,
+      "comm": "ksoftirqd/2",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002fa000",
+      "pid": 28,
+      "comm": "kworker/2:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002fadc0",
+      "pid": 29,
+      "comm": "kworker/2:0H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002fe000",
+      "pid": 30,
+      "comm": "cpuhp/3",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880002fedc0",
+      "pid": 31,
+      "comm": "migration/3",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000304000",
+      "pid": 32,
+      "comm": "ksoftirqd/3",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000304dc0",
+      "pid": 33,
+      "comm": "kworker/3:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000306000",
+      "pid": 34,
+      "comm": "kworker/3:0H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000306dc0",
+      "pid": 35,
+      "comm": "kworker/u17:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800030c000",
+      "pid": 36,
+      "comm": "kworker/u18:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800030cdc0",
+      "pid": 37,
+      "comm": "kworker/u19:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000312000",
+      "pid": 38,
+      "comm": "kworker/u20:0",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000312dc0",
+      "pid": 39,
+      "comm": "kdevtmpfs",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000394000",
+      "pid": 40,
+      "comm": "kworker/R-inet_",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000394dc0",
+      "pid": 41,
+      "comm": "rcu_tasks_kthre",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003a8000",
+      "pid": 42,
+      "comm": "kauditd",
+      "state": 8193,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003a8dc0",
+      "pid": 43,
+      "comm": "oom_reaper",
+      "state": 8193,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003b0000",
+      "pid": 44,
+      "comm": "kworker/u17:1",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003b0dc0",
+      "pid": 45,
+      "comm": "kworker/R-write",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003b6000",
+      "pid": 46,
+      "comm": "kworker/R-kbloc",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003b6dc0",
+      "pid": 47,
+      "comm": "irq/9-acpi",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003bc000",
+      "pid": 48,
+      "comm": "kworker/u18:1",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff8880003bcdc0",
+      "pid": 49,
+      "comm": "kworker/1:1",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800060c000",
+      "pid": 50,
+      "comm": "kswapd0",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800060cdc0",
+      "pid": 51,
+      "comm": "kworker/2:1",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800060e000",
+      "pid": 52,
+      "comm": "kworker/3:1",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88800060edc0",
+      "pid": 53,
+      "comm": "kworker/u20:1",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000612000",
+      "pid": 54,
+      "comm": "kworker/1:1H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000e30dc0",
+      "pid": 64,
+      "comm": "init",
+      "state": 1,
+      "parent": "0xffff888000248000"
+    },
+    {
+      "task": "0xffff888000612dc0",
+      "pid": 67,
+      "comm": "python3.12",
+      "state": 0,
+      "parent": "0xffff888000e30dc0",
+      "saved_sp": "0xffff888000853e48",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x18"
+      ]
+    },
+    {
+      "task": "0xffff888000e34dc0",
+      "pid": 81,
+      "comm": "busybox",
+      "state": 8193,
+      "parent": "0xffff888000e30dc0",
+      "saved_sp": "0xffff88807e827d38",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x20",
+        "clock_realtime+0x0"
+      ]
+    },
+    {
+      "task": "0xffff88800061e000",
+      "pid": 82,
+      "comm": "image-link",
+      "state": 1,
+      "parent": "0xffff888000e30dc0"
+    },
+    {
+      "task": "0xffff88800061edc0",
+      "pid": 83,
+      "comm": "busybox",
+      "state": 1,
+      "parent": "0xffff88800061e000",
+      "saved_sp": "0xffff88807e823cc8",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x18"
+      ]
+    },
+    {
+      "task": "0xffff888000e38000",
+      "pid": 86,
+      "comm": "busybox",
+      "state": 8193,
+      "parent": "0xffff88800061edc0",
+      "saved_sp": "0xffff88807e803d38",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x20",
+        "clock_realtime+0x0"
+      ]
+    },
+    {
+      "task": "0xffff888000636000",
+      "pid": 96,
+      "comm": "jbd2/vda-8",
+      "state": 1,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888000636dc0",
+      "pid": 97,
+      "comm": "kworker/R-ext4-",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88807e26e000",
+      "pid": 106,
+      "comm": "busybox",
+      "state": 1,
+      "parent": "0xffff88800061edc0",
+      "saved_sp": "0xffff88807e223cc8",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x20"
+      ]
+    },
+    {
+      "task": "0xffff88807e8fadc0",
+      "pid": 109,
+      "comm": "busybox",
+      "state": 1,
+      "parent": "0xffff88800061edc0",
+      "saved_sp": "0xffff88807e22be20",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x18"
+      ]
+    },
+    {
+      "task": "0xffff88807e8f6dc0",
+      "pid": 114,
+      "comm": "busybox",
+      "state": 1,
+      "parent": "0xffff88800061edc0",
+      "saved_sp": "0xffff88807e32bcc8",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x10"
+      ]
+    },
+    {
+      "task": "0xffff888000e38dc0",
+      "pid": 142,
+      "comm": "nginx",
+      "state": 1,
+      "parent": "0xffff888000248000"
+    },
+    {
+      "task": "0xffff888000e5c000",
+      "pid": 143,
+      "comm": "redis-server",
+      "state": 0,
+      "parent": "0xffff888000248000",
+      "saved_sp": "0xffff88807e837e48",
+      "stack_text_candidates": []
+    },
+    {
+      "task": "0xffff88807e304dc0",
+      "pid": 148,
+      "comm": "nginx",
+      "state": 1,
+      "parent": "0xffff888000e38dc0"
+    },
+    {
+      "task": "0xffff88807e27e000",
+      "pid": 149,
+      "comm": "nginx",
+      "state": 1,
+      "parent": "0xffff888000e38dc0"
+    },
+    {
+      "task": "0xffff8880065ecdc0",
+      "pid": 150,
+      "comm": "nginx",
+      "state": 1,
+      "parent": "0xffff888000e38dc0"
+    },
+    {
+      "task": "0xffff88807e28e000",
+      "pid": 151,
+      "comm": "nginx",
+      "state": 1,
+      "parent": "0xffff888000e38dc0"
+    },
+    {
+      "task": "0xffff88807e6acdc0",
+      "pid": 292,
+      "comm": "kworker/0:1H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff88807e6ac000",
+      "pid": 366,
+      "comm": "postgres",
+      "state": 1,
+      "parent": "0xffff888000248000"
+    },
+    {
+      "task": "0xffff88807e274dc0",
+      "pid": 376,
+      "comm": "postgres",
+      "state": 1,
+      "parent": "0xffff88807e6ac000"
+    },
+    {
+      "task": "0xffff88807e278000",
+      "pid": 377,
+      "comm": "postgres",
+      "state": 1,
+      "parent": "0xffff88807e6ac000"
+    },
+    {
+      "task": "0xffff88800cd3cdc0",
+      "pid": 381,
+      "comm": "postgres",
+      "state": 1,
+      "parent": "0xffff88807e6ac000"
+    },
+    {
+      "task": "0xffff888000e34000",
+      "pid": 382,
+      "comm": "postgres",
+      "state": 1,
+      "parent": "0xffff88807e6ac000"
+    },
+    {
+      "task": "0xffff88800cd3e000",
+      "pid": 383,
+      "comm": "postgres",
+      "state": 1,
+      "parent": "0xffff88807e6ac000"
+    },
+    {
+      "task": "0xffff88807e304000",
+      "pid": 3508,
+      "comm": "redis-benchmark",
+      "state": 8193,
+      "parent": "0xffff88807e8fadc0",
+      "saved_sp": "0xffff88807e9cfc40",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x10"
+      ]
+    },
+    {
+      "task": "0xffff88807e968dc0",
+      "pid": 4151,
+      "comm": "kworker/3:1H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888012ab6dc0",
+      "pid": 4557,
+      "comm": "kworker/2:1H",
+      "state": 1026,
+      "parent": "0xffff888000248dc0"
+    },
+    {
+      "task": "0xffff888012abc000",
+      "pid": 4806,
+      "comm": "busybox",
+      "state": 1,
+      "parent": "0xffff88800061edc0",
+      "saved_sp": "0xffff888018213cc8",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x8"
+      ]
+    },
+    {
+      "task": "0xffff88800ccacdc0",
+      "pid": 11012,
+      "comm": "busybox",
+      "state": 8193,
+      "parent": "0xffff88807e8f6dc0",
+      "saved_sp": "0xffff88800cf17d38",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x10",
+        "clock_realtime+0x0"
+      ]
+    },
+    {
+      "task": "0xffff88807e968000",
+      "pid": 11013,
+      "comm": "busybox",
+      "state": 8193,
+      "parent": "0xffff888012abc000",
+      "saved_sp": "0xffff88800fcf3d38",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x10",
+        "clock_realtime+0x0"
+      ]
+    },
+    {
+      "task": "0xffff888012abcdc0",
+      "pid": 11014,
+      "comm": "busybox",
+      "state": 8193,
+      "parent": "0xffff88807e26e000",
+      "saved_sp": "0xffff888018833d38",
+      "stack_text_candidates": [
+        "cpu_bit_bitmap+0x20",
+        "clock_realtime+0x0"
+      ]
+    }
+  ]
+}

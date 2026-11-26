@@ -227,11 +227,13 @@
       "sh",
       "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
     ],
-    "status": "running; first control arm incomplete; no timing verdict or restart",
+    "status": "stopped under post-build-client-wait-silent-progress; two incomplete arms and one partial diagnostic arm; no timing verdict",
     "run": "20261126-will-next5-idmap-inline-r2",
     "host_address_space_limit_bytes": 12884901888,
     "guest_memory_mib": 2048,
     "vcpus": 4,
-    "progress_evidence": "next5-idmap-inline/cohort-1773/first-control-result.json"
+    "progress_evidence": "next5-idmap-inline/cohort-1773/first-control-result.json",
+    "postbuild_defect_evidence": "postbuild-client-wait-20261126/result.json",
+    "timing_retry_submitted": false
   }
 }

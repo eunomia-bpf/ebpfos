@@ -39,7 +39,7 @@
   "workload": "Same complete libbpf build with nginx/Redis/PostgreSQL,2GiB4vCPU; one untimed diagnostic only",
   "limits": "Finite observation interval, not exhaustive calls or isolation proof. Entry hits do not prove the optimized one-extent/large-map branch was executed. Debugger task/service metrics are diagnostic only, never a keep/gain result.",
   "repeat": "One untimed hardware witness on unchanged admitted object; coordinator07:22 separately authorizes one full timing retry under the named process defect.",
-  "status": "one hardware entry witness submitted",
+  "status": "1779 failed after successful build; positive entry survives later service wait failure",
   "superseded_preparation_job": {
     "job": "1772",
     "trial": "1795677686343047151",
@@ -89,6 +89,9 @@
       "--switch-package",
       "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package"
     ],
-    "status": "submitted once; untimed full build; no entry result yet"
-  }
+    "status": "failed1;1195 hardware entries including make1; no final service integrity"
+  },
+  "result": "postbuild-client-wait-20261126/1779",
+  "postbuild_defect": "post-build-client-wait-silent-progress",
+  "authorized_once_more": "postbuild-client-wait-20261126/config.json"
 }

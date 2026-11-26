@@ -1112,6 +1112,31 @@ set -e
 echo "$client_status" > /output/{app}.client-rc
 $bb cat /proc/uptime > /output/{app}.client-end
 '''
+        if build_disk and a.switch_diagnostic and app == 'redis':
+            # CSV suppresses Redis's periodic throughput output. Waiting for
+            # a million-request client can therefore exceed the console-idle
+            # allowance even while requests complete. Report SET/GET counters
+            # only when they advance; INFO itself never advances these values.
+            # This is a diagnostic, not a change to the benchmark or timeout.
+            progress = '''(
+ previous=
+ while [ ! -e /output/redis.client-rc ]; do
+  completed=$(redis-cli -h 127.0.0.1 -p 6379 INFO commandstats 2>>/output/redis-progress.stderr |
+   $bb awk -F '[:,=]' '/^cmdstat_(set|get):/ { count += $3; seen=1 } END { if (seen) printf "%.0f", count }')
+  if [ -n "$completed" ] && [ "$completed" != "$previous" ]; then
+   $bb printf 'COMPONENT_CLIENT_PROGRESS redis set_get_calls %s\\n' "$completed" > /dev/console
+   $bb printf '%s %s\\n' "$($bb cut -d ' ' -f 1 /proc/uptime)" "$completed" >> /output/redis-progress.tsv
+   previous=$completed
+  fi
+  $bb sleep 5
+ done
+) &
+redis_progress=$!
+'''
+            phase = phase.replace('set +e\nwait "$client"\n',
+                                  progress+'set +e\nwait "$client"\n', 1)
+            phase += ('kill "$redis_progress" 2>/dev/null || :\n'
+                      'wait "$redis_progress" 2>/dev/null || :\n')
         if getattr(a,'repeat_clients',False):
             again=command.replace('/output/','/output/window-$iteration/')
             phase+='''iteration=1
@@ -1287,6 +1312,23 @@ echo "$request_status" > /output/request-choices.rc
         # before the serial handshake arms that address.
         if a.witness_type_id is not None:hold=hold.replace(query,query+begin,1)+JIT_END
         else:hold=hold.replace('set -eu\n','set -eu\n'+begin,1)+JIT_END
+        if build_disk:
+            # The entry window is the full build, not the subsequent silent
+            # Redis completion wait. Close it while the guest is alive even
+            # if a later service fails; keep that service failure separately.
+            build_done = '[ "$(/bin/busybox cat /output/build.done)" = 0 ]\n'
+            hold = hold.removesuffix(JIT_END).replace(build_done,build_done+JIT_END,1)
+    if build_disk and a.switch_diagnostic:
+        hold = hold.replace('while [ ! -e /output/build-controller.rc ];',
+            'echo COMPONENT_PHASE wait-build > /dev/console\n'
+            'while [ ! -e /output/build-controller.rc ];',1)
+        hold = hold.replace('for app in nginx redis database; do\n',
+            'echo COMPONENT_PHASE build-complete > /dev/console\n'
+            'for app in nginx redis database; do\n'
+            ' echo COMPONENT_PHASE wait-client "$app" > /dev/console\n',1)
+        hold = hold.replace('/bin/busybox sh /case4-snapshot.sh before-withdraw\n',
+            'echo COMPONENT_PHASE clients-complete > /dev/console\n'
+            '/bin/busybox sh /case4-snapshot.sh before-withdraw\n',1)
     # With a build disk and a package the build runs inside the published
     # group (see the build_disk block below), so the midrun whiteout
     # observation has to name that path too.

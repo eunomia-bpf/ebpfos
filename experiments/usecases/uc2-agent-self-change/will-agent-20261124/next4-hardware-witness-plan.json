@@ -36,7 +36,7 @@
       "run": "20261126-will-ra-async-entry-witness",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-async-entry-witness",
       "normal_site_job": 1735,
-      "status": "one hardware entry witness submitted",
+      "status": "failed1 after successful build; positive make entry retained",
       "observer_source": "e9bf7c1458",
       "runtime": "same2GiB4vCPU full libbpf with three services; existingRSP/BTF observer; untimed only",
       "decision": "Positive entry in build context permits one corrected timing cohort under52ca6e43eb/c6729a4fa5. Complete armed no-hit witness records not entered in that observed build; incomplete witness leaves reach unknown.",
@@ -82,8 +82,11 @@
           "--switch-package",
           "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_async_ra-20261126/package"
         ],
-        "status": "submitted once; untimed full build; no entry result yet"
-      }
+        "status": "failed1 in post-build Redis completion wait; positive make entry, no final service integrity"
+      },
+      "result": "postbuild-client-wait-20261126/1780",
+      "postbuild_defect": "post-build-client-wait-silent-progress",
+      "authorized_once_more": "postbuild-client-wait-20261126/config.json"
     },
     {
       "label": "sync",
@@ -118,7 +121,7 @@
       "run": "20261126-will-ra-sync-entry-witness",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-sync-entry-witness",
       "normal_site_job": 1738,
-      "status": "one hardware entry witness submitted",
+      "status": "failed1 after successful build; positive make entry retained",
       "observer_source": "e9bf7c1458",
       "runtime": "same2GiB4vCPU full libbpf with three services; existingRSP/BTF observer; untimed only",
       "decision": "Positive entry in build context permits one corrected timing cohort under52ca6e43eb/c6729a4fa5. Complete armed no-hit witness records not entered in that observed build; incomplete witness leaves reach unknown.",
@@ -164,8 +167,11 @@
           "--switch-package",
           "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_sync_ra-20261126/package"
         ],
-        "status": "submitted once; untimed full build; no entry result yet"
-      }
+        "status": "failed1 in post-build Redis completion wait; positive make entry, no final service integrity"
+      },
+      "result": "postbuild-client-wait-20261126/1781",
+      "postbuild_defect": "post-build-client-wait-silent-progress",
+      "authorized_once_more": "postbuild-client-wait-20261126/config.json"
     }
   ],
   "extra_timing": "none before positive entry witness"

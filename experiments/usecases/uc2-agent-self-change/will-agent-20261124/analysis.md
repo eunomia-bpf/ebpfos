@@ -1331,3 +1331,18 @@ hardware hits are retained; debugger times are diagnostic. Only witnessed
 positive A/B entry permits the one repaired cohort each authorized07:22;
 a complete armed no-hit build is reported with its finite observation
 boundary. Incomplete/failed observation remains unknown.
+
+The 07:54 named post-build defect is now `post-build-client-wait-silent-progress`
+(`postbuild-client-wait-20261126/result.json`). The hold waits for
+`redis.client-rc` before withdrawal and the observer END. In the existing
+1773 guest Redis completed 405,058 more commands between two read-only
+observations despite silent CSV output. CSV suppresses throughput updates;
+console silence alone is not a deadlock. The diagnostic repair reports only
+advancing SET/GET completion counts, retaining600s and every workload setting.
+The entry window ends just after the full build, so later service failure no
+longer prevents its handshake. Old witnesses actually recorded positive make
+entries:1779 map_id_range_up1195 total/1make,1780 async1/1make,1781 sync3/1make;
+no timing or full service/integrity success follows. Their raw failed outputs
+are preserved, and one corrected witness each is authorized07:54, not yet run.
+1773 is stopped after both first-pair arms were incomplete and its next arm
+was used for diagnosis; no third timing submission is made.

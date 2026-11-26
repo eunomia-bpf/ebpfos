@@ -1,0 +1,88 @@
+{
+  "named_defect": "post-build-client-wait-silent-progress",
+  "coordinator": "2026-11-26 07:54UTC",
+  "observed_wait": "case4-hold.sh waits for redis.client-rc after successful build, before before-withdraw, publication return/withdraw, after-withdraw and JIT_END",
+  "live_evidence": {
+    "run": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r2/pair-01-upstream",
+    "first": {
+      "commands": 1069306,
+      "input_bytes": 294389431,
+      "output_bytes": 21681925
+    },
+    "second": {
+      "commands": 1474364,
+      "input_bytes": 343477651,
+      "output_bytes": 94763228
+    },
+    "commands_advanced": 405058,
+    "observation": "Read actual Redis server stats via ELF symbol/DWARF offsets and guest page tables; no injected guest query or guessed stack unwind.",
+    "probe_limit": "Task stack symbol candidates in first observation used an erroneous ELF field filter and do not identify wait functions; rely on task parentage/child sleeps, generated scripts and actual counters."
+  },
+  "cause": "CSV mode suppresses periodic throughput, and benchmark results are buffered; console silence does not establish service inactivity. Existing600s console watchdog can terminate an advancing finite client while hold waits for it.",
+  "fix": "Report actual SET/GET completion changes in existing build diagnostics; INFO probes do not increase these counters. No output when counters unchanged. Keep timeout and workload settings. End build entry window immediately after successful build before service completion wait.",
+  "old_witnesses": [
+    {
+      "job": 1779,
+      "trial": "1795678189364766403",
+      "target": "map_id_range_up",
+      "verifier": "verified1/trusted0",
+      "hardware_entries": 1195,
+      "make_entries": 1,
+      "make_pids": "12605",
+      "guest_returncode": 1,
+      "reach": "positive make entry; later service completion failed",
+      "build_returncode": 0,
+      "postbuild_wait": "hold waiting Redis client-rc before before-withdraw/JIT_END",
+      "timing_verdict": "none",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-idmap-inline-untimed-witness"
+    },
+    {
+      "job": 1780,
+      "trial": "1795678190697127278",
+      "target": "page_cache_async_ra",
+      "verifier": "verified1/trusted0",
+      "hardware_entries": 1,
+      "make_entries": 1,
+      "make_pids": "9650",
+      "guest_returncode": 1,
+      "reach": "positive make entry; later service completion failed",
+      "build_returncode": 0,
+      "postbuild_wait": "hold waiting Redis client-rc before before-withdraw/JIT_END",
+      "timing_verdict": "none",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-async-entry-witness"
+    },
+    {
+      "job": 1781,
+      "trial": "1795678191989763085",
+      "target": "page_cache_sync_ra",
+      "verifier": "verified1/trusted0",
+      "hardware_entries": 3,
+      "make_entries": 1,
+      "make_pids": "9601",
+      "guest_returncode": 1,
+      "reach": "positive make entry; later service completion failed",
+      "build_returncode": 0,
+      "postbuild_wait": "hold waiting Redis client-rc before before-withdraw/JIT_END",
+      "timing_verdict": "none",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-ra-sync-entry-witness"
+    }
+  ],
+  "cohort1773": {
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-26T07:25:24.948128248Z",
+        "start": "2026-11-26T07:25:25.068371444Z",
+        "end": "2026-11-26T08:03:25.425849830Z",
+        "result": "Killed"
+      }
+    },
+    "decision": "stopped under this named defect after two incomplete arms; third arm diagnostic/partial; no task-time keep verdict; no timing resubmission in this step",
+    "exact_owned_pids_killed": [
+      2585967,
+      2586761,
+      2586762,
+      2586768
+    ]
+  },
+  "limits": "Live command progress is demonstrated in1773, not reconstructed for the dead guests. Positive entry records survive their later failure; incomplete service/integrity records are not success. No actual repeated-witness outcome yet."
+}

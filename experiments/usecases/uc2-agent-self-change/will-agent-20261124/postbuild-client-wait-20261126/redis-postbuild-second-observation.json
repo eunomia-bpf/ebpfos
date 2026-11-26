@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-11-26T08:02:37.376586+00:00",
+  "run": "pair-01-upstream",
+  "redis_task": "0xffff888000e5c000",
+  "counters": {
+    "commands": 1474364,
+    "input_bytes": 343477651,
+    "output_bytes": 94763228
+  }
+}
