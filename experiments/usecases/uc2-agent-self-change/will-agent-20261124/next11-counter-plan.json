@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "1878 targetclobber defect retained;explicit target binding repair before one normal/site retry;no Ccandidate",
+  "status": "shared-original-witness-package-target-clobber fixed in source;explicit original rebind/report/new hostinput proof pending",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -97,7 +97,7 @@
     "--switch-package",
     "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
     "--run",
-    "20261126-counter-original-libbpf-entry-witness-r2",
+    "20261126-counter-original-libbpf-entry-witness-r2-r2",
     "switch-run"
   ],
   "entry_preparation_command": [
@@ -127,7 +127,7 @@
     "--switch-package",
     "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
     "--run",
-    "20261126-counter-original-libbpf-entry-witness-r2",
+    "20261126-counter-original-libbpf-entry-witness-r2-r2",
     "switch-prepare"
   ],
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
@@ -213,5 +213,30 @@
     "--switch-package",
     "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
     "prepare"
+  ],
+  "original_site_history": [
+    {
+      "job": 1878,
+      "trial": "1795714953140589750",
+      "request": "/workspaces/store/queue/job-1878/trials/1795714953140589750/request.json",
+      "status": "ended outer0/inner1,0selected entries,no counter admission;shared-original-witness-package-target-clobber",
+      "dry_run": "complete0;original-only unchanged path",
+      "available_gib_before_submit": 15,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126",
+      "queue_note": "Started same queued1878 once by ID after MemAvailable24GiB/quiet.lockabsent,12GiBAS and frozen6GiBguest known. Existing guest memory reserve remains in force;no group/other job/setting change or repeat.",
+      "result": "next11-counter/original-site-1878/result.json"
+    }
+  ],
+  "entry_preparation_history": [
+    {
+      "job": 1877,
+      "trial": "1795714952625853428",
+      "request": "/workspaces/store/queue/job-1877/trials/1795714952625853428/request.json",
+      "status": "complete0;actual singlepublisher/matchedbuildscope/observer lifecycle reviewed",
+      "dry_run": "complete0;original-only unchanged path",
+      "available_gib_before_submit": 15,
+      "queue_note": "If queued,started same1877 ID after host-only source review and prior27.7MiB preparation peak;no guest/group/other job or repeat.",
+      "result": "next11-counter/entry-preparation-1877/result.json"
+    }
   ]
 }
