@@ -1,0 +1,17 @@
+{
+  "job": 1851,
+  "trial": "1795708450410832555",
+  "returncode": 0,
+  "guest": false,
+  "target": "current_time",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-queried-xor-20261126/package",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-entry-witness",
+  "review": {
+    "publisher": "one outer image-link;child direct hold, no second publication",
+    "scope": "/sys/fs/cgroup/case4-build/case4-build",
+    "observer_lifecycle": "BEGIN before clients-go,DONE/CLOSE after build-controller/build.done0 before client wait",
+    "normal_load_mode": true,
+    "workload": "same frozen Linux tools/lib/api libapi.a -j4 with nginx/Redis/PostgreSQL"
+  },
+  "limits": "Host actual input review only; normal1850 verified/siteOPEN8 are separate, no candidate execution or gain claim"
+}
