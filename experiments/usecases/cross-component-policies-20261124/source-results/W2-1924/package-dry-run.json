@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/w2-package.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-package-preparation-20261126",
+    "--unit",
+    "net/core/skbuff.c",
+    "--unit",
+    "net/ipv4/tcp.c",
+    "--unit",
+    "fs/fs-writeback.c",
+    "--dry-run"
+  ],
+  "returncode": 0,
+  "stdout": "{\"tree\": \"/workspaces/store/trees/edit-loop-native\", \"units\": [{\"run\": \"raw/W2-send-copy-source-20261126\", \"unit\": \"net/core/skbuff.c\", \"functions\": [\"napi_skb_cache_get_bulk\", \"slab_build_skb\", \"__build_skb\", \"build_skb_around\", \"__alloc_skb\", \"__copy_skb_header\", \"skb_morph\", \"skb_clone\", \"skb_copy\", \"skb_split\", \"skb_shift\", \"skb_segment_list\", \"skb_segment\"]}, {\"run\": \"raw/W2-send-copy-source-20261126\", \"unit\": \"net/ipv4/tcp.c\", \"functions\": [\"tcp_sendmsg_locked\"]}, {\"run\": \"raw/W2-writeback-initiator-source-20261126\", \"unit\": \"fs/fs-writeback.c\", \"functions\": [\"wb_workfn\", \"writeback_inodes_wb\", \"__writeback_inodes_sb_nr\", \"sync_inodes_sb\", \"bdi_split_work_to_wbs\", \"wb_writeback\", \"finish_writeback_work\"]}], \"entries\": 21, \"compile\": true, \"image_build\": false, \"original_field_facts\": true, \"source_identity\": \"canonical kernel path with the retained projection overlay\"}\n",
+  "stderr": ""
+}

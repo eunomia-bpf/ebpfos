@@ -1,0 +1,49 @@
+{
+  "job": 1924,
+  "trial": "1795729619480161499",
+  "source_commit": "134b828e6c",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126",
+  "returncode": 0,
+  "units": [
+    {
+      "source": "net/core/skbuff.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "napi_skb_cache_get_bulk",
+        "slab_build_skb",
+        "__build_skb",
+        "build_skb_around",
+        "__alloc_skb",
+        "__copy_skb_header",
+        "skb_morph",
+        "skb_clone",
+        "skb_copy",
+        "skb_split",
+        "skb_shift",
+        "skb_segment_list",
+        "skb_segment"
+      ],
+      "requested_not_emitted": [
+        "pskb_copy"
+      ]
+    },
+    {
+      "source": "net/ipv4/tcp.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "tcp_sendmsg_locked"
+      ],
+      "requested_not_emitted": []
+    }
+  ],
+  "selected_send_copy_work_entries": 21,
+  "package_dry_run": 0,
+  "sampled_tree_rss_peak_bytes": 1779167232,
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Fourteen actual emitted network roots;pskb_copy not independently emitted. Dry-run selects these plus7 prior configured work roots,not12 work roots or a complete ready policy. Static/configuration omissions retained;different source-layer headers/full caller-holder closure/layout/population/normal/site remain unresolved. No full package built or loaded,old packages changed,network/timing rerun or historical fault repair."
+}

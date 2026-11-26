@@ -1,0 +1,19 @@
+{
+  "source": "net/ipv4/tcp.c",
+  "functions": [
+    "tcp_sendmsg_locked"
+  ],
+  "recipe": "net/ipv4/.tcp.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "22",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/units/net/ipv4/tcp.c/compiled/22/program.o",
+      "error": "",
+      "function": "tcp_sendmsg_locked",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/units/net/ipv4/tcp.c/compiled/22/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": []
+}

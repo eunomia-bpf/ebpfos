@@ -2281,3 +2281,18 @@ No full package is built,bound or published by this change. The selection
 correction is not full caller/holder closure,layout installation or
 normal/site admission. Historical packages and their failures remain
 unchanged;source metadata and configured omissions must remain explicit.
+
+Actual producer1924/trial1795729619480161499 returned0 on134b828e6c
+(23GiB available,AS12GiB). net/core/skbuff.c emitted13 requested roots;
+pskb_copy was not independently emitted. net/ipv4/tcp.c emitted its
+tcp_sendmsg_locked root. All15 outcomes enter the existing CSV. A host-only
+package dry-run of these two units plus the retained work unit returns0
+and selects14 network+7 work entries,not all12 requested work roots.
+
+The exact chosen source runs and roots,complete unit metadata,resource
+logs and raw path are retained under source-results/W2-1924. Peak RSS was
+1779167232 bytes. No full package is compiled,bound or published here.
+Participant inclusion does not establish compatible source-layer headers,
+complete caller/holder or normal/site/layout/population closure. Earlier
+packages and network failures remain unchanged;no safety or deadline gain
+is claimed.

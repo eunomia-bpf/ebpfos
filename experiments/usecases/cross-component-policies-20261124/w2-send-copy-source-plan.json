@@ -75,9 +75,18 @@
       "project_only": false
     }
   },
-  "status": "source selection committed before producer;current-header lowering pending",
+  "status": "producer0;14 emitted network roots,pskb_copy not independent;host dry0 selects14 network+7 work entries only",
   "guest": false,
   "publication": false,
   "image_build": false,
-  "limits": "Input completeness correction only,not all participants or full typed/holder/layout closure. Requested static roots may not emit independently;retain actual outcomes. Historical compiled packages/raw unchanged;no claim that historical W2 WARNs are repaired. No guest,timing repeat or frozen configuration change."
+  "limits": "Input completeness correction only,not all participants or full typed/holder/layout closure. Requested static roots may not emit independently;retain actual outcomes. Historical compiled packages/raw unchanged;no claim that historical W2 WARNs are repaired. No guest,timing repeat or frozen configuration change.",
+  "source_commit": "134b828e6c",
+  "job": {
+    "job": 1924,
+    "trial": "1795729619480161499",
+    "request": "/workspaces/store/queue/job-1924/trials/1795729619480161499/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "result": "source-results/W2-1924/result.json",
+  "sampled_tree_rss_peak_bytes": 1779167232
 }

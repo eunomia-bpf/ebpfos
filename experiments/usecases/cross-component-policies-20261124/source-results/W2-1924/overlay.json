@@ -1,0 +1,89 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/include/linux/blk_types.h",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/include/linux/blk_types.h",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/include/linux/blk-mq.h",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/include/linux/blk-mq.h",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/include/linux/sched.h",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/include/linux/sched.h",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/include/linux/skbuff.h",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/include/linux/skbuff.h",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/block/bio.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/block/bio.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/block/blk-mq.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/block/blk-mq.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/block/blk-merge.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/block/blk-merge.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/block/blk-flush.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/block/blk-flush.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/block/blk-mq-sched.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/block/blk-mq-sched.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/kernel/fork.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/kernel/fork.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/block/blk-core.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/block/blk-core.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/net/core/skbuff.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/net/core/skbuff.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/net/ipv4/tcp.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/net/ipv4/tcp.c",
+      "use-external-name": false
+    },
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/fs/fs-writeback.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/W2-send-copy-source-20261126/projection/new/fs/fs-writeback.c",
+      "use-external-name": false
+    }
+  ]
+}
