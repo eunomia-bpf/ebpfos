@@ -1,0 +1,37 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "question": "Correct the current W2 source catalogue and compile the optional task snapshot without a retired missing offset macro.",
+  "named_source_defect": "task_lease_epoch.c no longer includes task-lease.h but its active branch still called ____task_lease_offsets; only that retired header defined the macro. The header numeric deadline offset760 also disagreed with the recorded current source placement720.",
+  "change": "Use standard offsetof on the proposed fields, remove the unused retired header; no runtime protocol change. Correct pointer/epoch and installable-storage descriptions without rewriting historical classifier results.",
+  "commands": [
+    {
+      "case": "frozen-stub",
+      "argv": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/cross-component-policies-20261124/task-lease-epoch/syntax-check.sh",
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/task-lease-epoch/task_lease_epoch.c"
+      ]
+    },
+    {
+      "case": "active-snapshot-syntax-only",
+      "argv": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/cross-component-policies-20261124/task-lease-epoch/syntax-check.sh",
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/task-lease-epoch/task_lease_epoch.c",
+        "-DCONFIG_LINK_MIGRATION=1",
+        "-ivfsoverlay",
+        "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-request-order-20261126/overlay.json"
+      ]
+    }
+  ],
+  "status": "source committed before focused syntax proof; no runtime installation",
+  "limits": "Existing syntax-check front-end only, not BPF production/admission or execution. -D selects a syntax-only branch and reads an existing component projection; frozen kernel.config/image/Native remain untouched. Source population/idle-task coverage/stopped transaction/lifetime/holder closure remain open."
+}

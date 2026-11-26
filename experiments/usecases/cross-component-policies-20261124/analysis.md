@@ -883,6 +883,23 @@ Evidence: `raw/cross-policy-W3b-1626x/source-results.json` and each unit's
 
 ## Retired: the pointer design and its side storage
 
+2026-11-26 source-catalog correction: sources.json and w2-storage-needs.json
+still described the retired task-owned pointer route and called dynamic skb
+side storage installable. The active patch uses direct task fields in the
+recorded holes. The catalogue now states source placement separately from
+existing population, physical lifetime, complete holders and admission; no
+current dynamic carrier is promoted to installed storage. Wait-entry fields
+were already removed in32ed58401f, and the source catalogue reflects that.
+The earlier classifier JSON remains an unchanged historical source pair.
+
+The optional task snapshot had an undefined retired offset macro in its
+CONFIG_LINK_MIGRATION branch. It now uses standard offsetof on the proposed
+fields; the unused header with a stale numeric offset is removed. This changes
+only compile-time range declarations, not snapshot enumeration/locking or
+any running policy. See w2-task-snapshot-source-plan.json for focused syntax
+evidence; no image, frozen configuration or runtime layout is changed.
+
+
 The first design kept a task's lease in a `kzalloc`ed object and reached it
 through a pointer in `task_struct`, with a bio's lease in an xarray keyed by
 the bio pointer. Both existed only because the fields could not be placed

@@ -1,43 +1,61 @@
 {
-  "summary": "which storage each W2 carrier needs, and its present state",
+  "summary": "Current W2 source declarations and unresolved storage/lifetime; older pointer/epoch classifier records remain historical",
+  "source": "request-deadline-block.patch and active sources.json layers",
+  "historical_classifiers": [
+    "layout-verdict-task-1624.json describes the earlier enlarged task layout, not the current two-hole placement",
+    "layout-classes-w2.json is a saved earlier source pair, not a current installation verdict"
+  ],
   "classes": [
     {
       "type": "task_struct",
-      "strategy": "epoch",
-      "adapter": "task_lease_epoch.c",
-      "state": "adapter written, hooks written, config absent"
+      "strategy": "two direct inline fields in the recorded frozen-layout holes",
+      "adapter": "optional task_lease_epoch.c stopped-value snapshot, not a task-owned pointer/payload access path",
+      "state": "source only; no installed population/lifetime proof",
+      "limits": "Current source fork constructor clears new fields; does not by itself initialize all existing tasks or close all holders. No mandatory CONFIG_LINK_MIGRATION claim for this inline source choice."
     },
     {
       "type": "sk_buff",
-      "strategy": "side",
-      "adapter": "none needed: existing side-fields pass",
-      "state": "installable, not installed"
+      "strategy": "added inline source fields; current dynamic storage strategy unresolved",
+      "adapter": "no installed dynamic-owner adapter established",
+      "state": "source lowering is not installability",
+      "limits": "Existing static side-fields pass does not supply all dynamic instances, reuse, aliases, segmentation ownership or physical lifetime."
     },
     {
       "type": "bio",
-      "strategy": "epoch",
-      "adapter": "bio_lease_epoch.c",
-      "state": "adapter written, hooks written, config absent"
+      "strategy": "added inline source fields; current storage/owner extent and lifetime unresolved",
+      "adapter": "bio_lease_epoch.c is a retained earlier pointer-table proposal, not called by current source carriers",
+      "state": "source only; no installed population or cleanup",
+      "limits": "Borrowed/embedded and allocator-front-pad instances, clone/reset/uninit and physical lifetime still require closure."
     },
     {
       "type": "request",
-      "strategy": "unknown: request is declared in block/blk-mq.h and not present in the sched TU",
-      "adapter": "none",
-      "state": "classification pending a TU that declares it"
+      "strategy": "added inline source fields; current dynamic layout/population unresolved",
+      "adapter": "none installed",
+      "state": "source only",
+      "limits": "Reused driver/scheduler tags and separate flush allocations; logical tag return differs from SRCU-delayed physical free."
     },
     {
       "type": "wait_page_queue",
-      "strategy": "unchanged: the lease fields were added to the struct, not to the mapped object",
-      "adapter": "inline struct fields",
-      "state": "compiled into mm/filemap.c entries"
+      "strategy": "unchanged after32ed58401f",
+      "adapter": "none; redundant snapshot fields and wake-side task write removed",
+      "state": "filemap/pagemap source byte-identical in1821",
+      "limits": "A task retains its own lease over synchronous wait; asynchronous folio/request ownership remains open."
     },
     {
       "type": "sock",
-      "strategy": "epoch or unchanged: one socket object per connection, no per-object population problem",
-      "adapter": "inline struct fields",
-      "state": "not classified (sock is in net/core/sock.c, whose TU was not in the classifier pair)"
+      "strategy": "added inline aggregate source fields; current dynamic layout/population unresolved",
+      "adapter": "none installed",
+      "state": "source only",
+      "limits": "One object per connection does not remove existing-population, allocation/reuse/clone/free/alias or stream-request ownership obligations."
+    },
+    {
+      "type": "wb_writeback_work",
+      "strategy": "added inline fields in heap and stack work source",
+      "adapter": "none installed",
+      "state": "source only",
+      "limits": "Queued lists omit already-dequeued worker-local work; clone/fallback stack and heap lifetime need original-owner support."
     }
   ],
-  "gap": "task and bio need CONFIG_LINK_MIGRATION plus the two hook call sites; sk_buff needs only the existing side pass; request and sock need a classifier run on a TU that declares them",
-  "limits": "Source and classifier reading; nothing installed."
+  "gap": "Installed storage/population/lifetime and complete holder closure are not established. Current CPU policy also lacks whole-component normal/site admission (1830); no W2 execution follows from syntax or source lowering. Frozen settings remain unchanged.",
+  "limits": "Source/catalog correction only, no new layout classifier, image, publication or runtime result."
 }

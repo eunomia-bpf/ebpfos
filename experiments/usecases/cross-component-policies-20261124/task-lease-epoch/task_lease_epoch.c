@@ -20,6 +20,7 @@
 #include <linux/sched.h>
 #include <linux/sched/task.h>
 #include <linux/slab.h>
+#include <linux/stddef.h>
 #include <linux/export.h>
 #include <linux/sched/signal.h>
 #include <linux/btf.h>
@@ -41,8 +42,8 @@
  * hole before sched_statistics, the identity in the tail padding.
  */
 static const struct rt_epoch_range task_lease_added[] = {
-	{ ____task_lease_offsets(deadline_ns), sizeof(u64) },
-	{ ____task_lease_offsets(request_id), sizeof(u64) },
+	{ offsetof(struct task_struct, task_lease_deadline_ns), sizeof(u64) },
+	{ offsetof(struct task_struct, task_lease_request_id), sizeof(u64) },
 };
 
 /* One record per stopped task, by identity: the task pointer is the record

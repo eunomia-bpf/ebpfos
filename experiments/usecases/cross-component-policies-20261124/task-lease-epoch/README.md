@@ -1,5 +1,28 @@
 # Task-lease epoch adapter (W2)
 
+Current status, 2026-11-26: the active request-deadline source directly reads
+and writes task_lease_deadline_ns and task_lease_request_id in the two
+recorded frozen-layout holes. It has no task-owned pointer/payload access
+path. The current task_lease_epoch.c is only an optional stopped-value
+snapshot of those inline fields, not an allocator or birth/free-hook layer.
+No snapshot is installed, and population, ownership and lifetime remain
+unproved. CONFIG_LINK_MIGRATION is absent; this does not make an epoch a
+mandatory storage choice for the current inline source.
+
+The snapshot still referenced ____task_lease_offsets from a retired header
+that it no longer included. Its active branch now uses standard offsetof
+against the actual proposed task_struct; the unused header with a stale
+numeric deadline offset is removed. This is a compile-time source repair,
+not new runtime validation or an image/configuration change. Active-branch
+and frozen-stub syntax evidence will be recorded in the source plan.
+
+The records below describe earlier pointer/bio-table proposals and their
+then-current syntax runs. They are historical, not a current installation or
+compatibility verdict; raw results and earlier source revisions remain.
+
+## Historical pointer and table adapter records
+
+
 The layout verdict (`layout-classes-w2.json`) says `task_struct` needs the
 epoch strategy: its added fields are not installable by CO-RE offsets or static
 side storage, and the static `init_task` object is refused by `side-fields`.
