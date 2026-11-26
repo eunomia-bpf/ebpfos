@@ -226,3 +226,29 @@ remaining arms are retained under the same plan. No cohort is repeated,
 no setting or keep rule is changed,and no new guest is submitted by this
 collection step. The real-fix snapshot remains35 ended guests,unchanged
 at turn start. Image CC/LD/AR0/0/0.
+
+The third completed arm,pair-01-upstream,returns0 with a guest completion
+marker. Its complete raw directory and result are retained in
+cohort-1903/pair-01-upstream;the original three-row window table and progress
+snapshot are saved separately. nginx records774.50requests/s,p99438.72ms
+and32 timeouts;connect/read/write/HTTP errors are0. Redis SET/GET p99 are
+143.231/122.751ms and PostgreSQL p99 is13051.03ms. Background libbpf build
+takes141.591194418s. Build/ELF/validation,launch/controller,six client/worker
+statuses,five byte-integrity phases and pg_amcheck all return0;these statuses
+do not erase request timeouts.
+
+The trusted/unverified tcp_poll program6 is published/restored1/1 with
+errors0,operations0 and pipeline_bugs0. Publication takes105895036ns and
+detach60611ns. Ordinary-13 and the prior site refusal remain recorded.
+All three clients started;only Redis remains active at midrun,and all have
+finished after withdrawal. The QEMU command has no debugger. Host load1
+max30.25 and vCPU runqueue wait11423415.795762ms remain in the record.
+
+There are3/10 arms and1/5 complete pairs;pair-01-image is still running.
+The new candidate has no completed paired control,so no second ratio or
+five-pair median is reported. The first pair's keep-condition failures
+remain recorded. Final application of the original rule follows completion
+of this one cohort. No replay,exclusion,setting change,new guest or image
+compile occurs in this collection step. Real-fix batches1822/1823 still
+have38 ended guests,exactly matching progress-20261126T2219;no new arm is
+added to that table. Image CC/LD/AR0/0/0.
