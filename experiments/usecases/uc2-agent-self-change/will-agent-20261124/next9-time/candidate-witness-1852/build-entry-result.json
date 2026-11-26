@@ -1,0 +1,49 @@
+{
+  "job": 1852,
+  "trial": "1795708522151300285",
+  "status": "candidate published verified and actual make entry; build observer complete/detached; final services/integrity/restoration pending",
+  "target": "current_time",
+  "version": "time-queried-xor",
+  "original": false,
+  "published": true,
+  "publication_prefix": [
+    "loaded\tcurrent_time\tverified\t5\t117",
+    "jit\tcurrent_time\t5\tffffffffa000001c\t117\tbtf_function\t0",
+    "functions\tverified\t1\ttrusted\t0\tnative\t0\tpipeline_bugs\t0\trefused\t0",
+    "control_at_ns\tpublish\t26322059735\t26443164519",
+    "linked\t1"
+  ],
+  "publication_prefix_limits": "Repeated tail diagnostics can print the same loader lines more than once; these are unique observed lines, not a second publication or final receipt. Actual1851 shell has one outer publisher. Final restoration/error counts remain pending.",
+  "entry_hits_before_first_expected_make": 433,
+  "task_comm_counts": {
+    "make": 1,
+    "busybox": 40,
+    "python3.12": 392
+  },
+  "build_make_entries": [
+    {
+      "task_comm": "make",
+      "task_pid": 9724,
+      "task_tgid": 9724,
+      "rip": 18446744072098938908,
+      "address": 18446744072098938908,
+      "hardware_hit": true,
+      "at_armed_address": true
+    }
+  ],
+  "observer": [
+    {
+      "guest_completed": true,
+      "arm_reply": "OK",
+      "remove_reply": "OK",
+      "detach_reply": "OK",
+      "observer_error": null
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-entry-witness",
+  "normal_site_report": "next9-time/candidate-sites-1850/result.json",
+  "site_pending": 8,
+  "limits": "Actual candidate entry, not full-build frequency, optimized branch/inode-flag hit, full isolation, paired task time or gain. Debugger wall times are not controls. Final services/integrity/restoration pending.",
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null
+}
