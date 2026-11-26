@@ -1,0 +1,15 @@
+{
+  "job": 1846,
+  "trial": "1795707274015056613",
+  "returncode": 0,
+  "guest": false,
+  "target": "current_time",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-original-linux-entry-witness",
+  "review": {
+    "publisher": "one outer image-link, child direct hold",
+    "scope": "/sys/fs/cgroup/case4-build/case4-build",
+    "observer_lifecycle": "BEGIN before clients-go; DONE/CLOSE after build-controller.rc/build.done0 before client wait",
+    "workload": "same frozen Linux tools/lib/api libapi.a -j4 and nginx/Redis/PostgreSQL"
+  },
+  "limits": "Actual generated host inputs reviewed only; no function execution/branch reach/timing"
+}

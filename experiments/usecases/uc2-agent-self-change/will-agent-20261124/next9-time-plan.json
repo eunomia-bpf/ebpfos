@@ -190,7 +190,8 @@
     "job": 1846,
     "trial": "1795707274015056613",
     "request": "/workspaces/store/queue/job-1846/trials/1795707274015056613/request.json",
-    "status": "submitted",
-    "dry_run": "complete0;original-only existing path,no C/image build"
+    "status": "complete0;actual single publisher/build scope/observer reviewed",
+    "dry_run": "complete0;original-only existing path,no C/image build",
+    "result": "next9-time/entry-preparation-1846/result.json"
   }
 }
