@@ -40,7 +40,7 @@
   "rationale": "The hash bucket may mix names and parents. A full hash+length mismatch can reject a bucket member without reading its parent. This is a local filter order, not a new policy knob or extra check.",
   "risk": "Both reads remain inside the original seqcount interval; concurrent rename is still validated by the original caller. Workload has only one sample, so no effect size is predicted.",
   "keep_rule": "Same five-pair single-cohort rule as next5-slab-plan.json; zero execution leaves task effect unmeasured, no repeat unless a named bug; host contention always retained.",
-  "status": "source written; producer not submitted",
+  "status": "producer0; text_target true; emitted instructions differ; site prepared",
   "source_build_boundary": "existing producer one component, no image/Native/kernel rebuild",
   "producer_command": [
     "python3",
@@ -60,6 +60,23 @@
     "job": "1747",
     "trial": "1795672115720491288",
     "request": "/workspaces/store/queue/job-1747/trials/1795672115720491288/request.json",
-    "status": "submitted"
-  }
+    "status": "complete0",
+    "text_target": true,
+    "entries": 1,
+    "instruction_disassembly_identical": false
+  },
+  "site_command": [
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "replay",
+    "--config",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-dlookup-site-config.json",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-sites-20261126",
+    "--image",
+    "native"
+  ]
 }

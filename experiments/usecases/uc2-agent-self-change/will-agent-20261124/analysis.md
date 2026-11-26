@@ -1120,3 +1120,32 @@ setup independently rules out ext4 allocation for those output writes; it
 does not prove every possible kernel execution path absent. Fifth-cohort
 selection rests on a positive wake-placement sample,and actual candidate
 reach remains unmeasured because normal verification refused it.
+
+## Fifth-cohort reach and first proposal (2026-11-26)
+
+The retained build-window profiles contain ___slab_alloc at19 samples in
+1449/libbpf and2 in1448/Linux. Item6 service-only retained samples contain
+none of this target (10 AOT arms each for nginx, Redis and PostgreSQL).
+These are mixed-vCPU build-window observations, not historical PID proof;
+zero samples in a service is not proof of absence. next5-slab-reach.json
+records the exact sources and limits before source or producer work.
+
+Fresh-slab-first1745 compiled one component, but the existing producer
+reports text_target=false and the frozen native callable list omits the
+private root. Item19 guest1746 then normally rejected both original and
+candidate (-13): R1 scalar and R8 untrusted-pointer access respectively.
+The report also leaves231/354 sites pending; these are not grants. The
+proposal is refused and unpublished, no task/service/integrity change is
+measured. Independent of admission, its missing text binding would not
+support a scoped task-effect claim. No trusted fallback run was submitted.
+
+The next reached root is __d_lookup_rcu (one sample in libbpf1449; none in
+Linux1448). Item6 also reaches it in nginx/PostgreSQL, so the old profile
+does not distinguish which task supplied that single hit. Its native
+callable entry exists. Plan8e85cdbc22 precedes source/build; the candidate
+swaps full hash+length and parent comparisons after the same raw seqcount
+read, retaining custom compare, string compare, unhashed check and sequence
+return. Producer1747 completed0, text_target=true, with differing emitted
+instructions. Site replay is prepared; no candidate measurement exists.
+Native/image CC/LD/AR0/0/0; two component frontends are recorded separately.
+The one-run rule and all frozen workloads remain unchanged.

@@ -1,0 +1,11 @@
+{
+  "version": 0,
+  "roots": [
+    {
+      "type": "file",
+      "name": "/workspaces/repository/kernel/fs/dcache.c",
+      "external-contents": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-20261126/dcache.c",
+      "use-external-name": false
+    }
+  ]
+}

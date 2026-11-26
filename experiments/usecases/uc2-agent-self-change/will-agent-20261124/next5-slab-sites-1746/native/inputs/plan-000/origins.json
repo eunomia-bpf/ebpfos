@@ -1,0 +1,26 @@
+[
+  {
+    "id": "___slab_alloc-original",
+    "baseline": "___slab_alloc-original",
+    "family": "build-slab-fresh-first",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "___slab_alloc",
+    "function": "___slab_alloc",
+    "source_object": "object-0_4152.o",
+    "source_entry": 25371
+  },
+  {
+    "id": "___slab_alloc-candidate",
+    "baseline": "___slab_alloc-original",
+    "family": "build-slab-fresh-first",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-slab-fresh-first-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "___slab_alloc",
+    "function": "___slab_alloc",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

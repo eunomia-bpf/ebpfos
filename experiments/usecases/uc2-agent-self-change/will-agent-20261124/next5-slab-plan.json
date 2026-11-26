@@ -21,7 +21,7 @@
   "scope": "existing nested build cgroup from eb5c14d948; loader/control outside build child",
   "frozen": "No image/kernel/Native rebuild, no microbenchmark, no workload/CPU/memory/timing changes, no paper edit, no quiet-host condition",
   "site_report": "Existing item19 original/candidate report before workload; report verdict retained separately from ordinary verifier admission",
-  "status": "compiled but no text binding on frozen base; item19 report pending; no performance run",
+  "status": "refused: ordinary verifier rejects; independent no-text-binding limit; not published or measured",
   "definition": "___slab_alloc.c",
   "keep_rule_stated_before_any_run": {
     "pairs": 5,
@@ -71,6 +71,10 @@
       "--image",
       "native"
     ],
-    "status": "submitted"
+    "status": "complete0; original and candidate ordinary rejected (-13); report rejected",
+    "original_diagnostic": "R1 invalid mem access 'scalar'",
+    "candidate_diagnostic": "R8 invalid mem access 'untrusted_ptr_or_null_'",
+    "original_pending": 231,
+    "candidate_pending": 354
   }
 }

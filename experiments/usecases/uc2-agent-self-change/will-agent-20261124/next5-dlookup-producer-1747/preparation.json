@@ -1,0 +1,139 @@
+{
+  "target": "__d_lookup_rcu",
+  "source": "/workspaces/repository/kernel/fs/dcache.c",
+  "definition": "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/__d_lookup_rcu.c",
+  "recipe": "fs/.dcache.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-20261126/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-20261126/dcache.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-20261126/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-next5-dlookup-20261126/bound/bound-0.o",
+      "program": "__d_lookup_rcu",
+      "target": "__d_lookup_rcu",
+      "tier": "auto",
+      "source_sections": [
+        ".text.__d_lookup_rcu"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "__d_lookup_rcu": {
+          "source_origins": {
+            "__d_lookup_rcu": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/fs/dcache.c",
+                "line": 2375,
+                "linkage_name": "",
+                "name": "__d_lookup_rcu",
+                "unit": "/ebpfos/source/fs/dcache.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                  "line": 11,
+                  "linkage_name": "",
+                  "name": "native_pause",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                  "line": 16,
+                  "linkage_name": "",
+                  "name": "cpu_relax",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/word-at-a-time.h",
+                  "line": 70,
+                  "linkage_name": "",
+                  "name": "load_unaligned_zeropad",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/dcache.c",
+                  "line": 121,
+                  "linkage_name": "",
+                  "name": "d_hash",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/dcache.c",
+                  "line": 269,
+                  "linkage_name": "",
+                  "name": "dentry_string_cmp",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/dcache.c",
+                  "line": 306,
+                  "linkage_name": "",
+                  "name": "dentry_cmp",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/fs/dcache.c",
+                  "line": 2312,
+                  "linkage_name": "__d_lookup_rcu_op_compare",
+                  "name": "__d_lookup_rcu_op_compare",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/rwonce.h",
+                  "line": 83,
+                  "linkage_name": "",
+                  "name": "read_word_at_a_time",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/dcache.h",
+                  "line": 377,
+                  "linkage_name": "",
+                  "name": "d_unhashed",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list_bl.h",
+                  "line": 52,
+                  "linkage_name": "",
+                  "name": "hlist_bl_unhashed",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/seqlock.h",
+                  "line": 228,
+                  "linkage_name": "",
+                  "name": "__seqprop_spinlock_sequence",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/seqlock.h",
+                  "line": 389,
+                  "linkage_name": "",
+                  "name": "do___read_seqcount_retry",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/seqlock.h",
+                  "line": 409,
+                  "linkage_name": "",
+                  "name": "do_read_seqcount_retry",
+                  "unit": "/ebpfos/source/fs/dcache.c"
+                }
+              ],
+              "instructions_without_location": 20,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}
