@@ -9,8 +9,11 @@ usage: report.py --tree T [--stage stage-12 ...]
 """
 import argparse
 import csv
+import ctypes
 import gzip
 import json
+import os
+import struct
 import sys
 from pathlib import Path
 
@@ -109,11 +112,80 @@ def control(log, operation):
     return ''
 
 
+def completion_jobs(plan_path, plan):
+    if not plan.get('completion_jobs'):
+        return []
+    path = Path(plan['completion_jobs'])
+    path = path if path.is_absolute() else plan_path.parent/path
+    return json.loads(path.read_text())['records']
+
+
+def next_completion(tree, plan_path, since_table, destination):
+    """One filesystem event wakes collection; no interval or sleep polling."""
+    plan = json.loads(plan_path.read_text())
+    observed = {row['commit'] for row in csv.DictReader(since_table.open())
+                if row['run_status'] not in ('transaction_unobserved', 'not_run', 'no_retained_package')}
+    pending = [(row['commit'], tree/'raw/usecase-applications'/('20261126-will-real-fix-'+row['commit']))
+               for row in plan['records'] if row.get('package') and row['commit'] not in observed]
+    jobs = [row for row in completion_jobs(plan_path, plan) if set(row['commits'])-observed]
+    if not pending:
+        return None
+
+    def completed():
+        for commit, out in pending:
+            # execute() writes contention.json after guest export/extraction.
+            # An incomplete guest still retains its final serial/memory files.
+            if (out/'contention.json').is_file() or ((out/'run-memory.json.gz').is_file()
+                    and 'RT_COMPONENT_COMPLETE' not in (read(out, 'run-serial.log') or '')):
+                return dict(commit=commit, directory=str(out), event='guest completion records')
+        for row in jobs:
+            if Path(row['receipt']).is_file():
+                return dict(job=row['job'], receipt=row['receipt'], event='batch completion receipt')
+        return None
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.inotify_init1.argtypes = [ctypes.c_int]
+    libc.inotify_init1.restype = ctypes.c_int
+    libc.inotify_add_watch.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_uint32]
+    libc.inotify_add_watch.restype = ctypes.c_int
+    fd = libc.inotify_init1(os.O_CLOEXEC)
+    if fd < 0:
+        raise OSError(ctypes.get_errno(), 'inotify_init1')
+    try:
+        paths = {out for _, out in pending} | {Path(row['receipt']).parent for row in jobs}
+        for path in paths:
+            if libc.inotify_add_watch(fd, os.fsencode(path), 0x00000008 | 0x00000080) < 0:
+                raise OSError(ctypes.get_errno(), 'inotify_add_watch', str(path))
+        # Recheck after registration so an export during setup is not lost.
+        event = completed()
+        while event is None:
+            payload = os.read(fd, 65536)
+            offset, relevant = 0, False
+            while offset < len(payload):
+                _, mask, _, length = struct.unpack_from('iIII', payload, offset)
+                name = payload[offset+16:offset+16+length].split(b'\0', 1)[0]
+                relevant |= bool(mask & 0x00004000) or name in (
+                    b'contention.json', b'run-memory.json.gz', b'receipt.json')
+                offset += 16+length
+            if relevant:
+                event = completed()
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination/'completion-event.json').write_text(json.dumps(event, indent=2)+'\n')
+        return event
+    finally:
+        os.close(fd)
+
+
 def real_fixes(tree, plan_path, destination):
     """Report retained transactions, keeping loaded bodies and bindings separate."""
     from experiments.perf.attribution.applications import parse
     from tools.common import write_csv
     plan = json.loads(plan_path.read_text())
+    ended_jobs = {}
+    for job in completion_jobs(plan_path, plan):
+        path = Path(job['receipt'])
+        if path.is_file():
+            ended_jobs.update((commit, str(path)) for commit in job['commits'])
     production = {}
     if plan.get('production_results'):
         path = Path(plan['production_results'])
@@ -186,6 +258,9 @@ def real_fixes(tree, plan_path, destination):
         else:
             row.update(run_status='transaction_unobserved', applied='unobserved', rollback='', linked='', restored='',
                        cause='First online transaction not yet observed')
+            if commit in ended_jobs:
+                row.update(run_status='batch_finished_without_export',
+                           cause='No arm completion export; batch has ended: '+ended_jobs[commit])
         if any(load.get('load_error') and not (load.get('native_rejection') or load.get('rejection'))
                for load in loads):
             # libbpf can fail before a verifier verdict exists. Retain its
@@ -262,10 +337,14 @@ def main():
     parser.add_argument('--stage', action='append', default=[])
     parser.add_argument('--real-fix-plan', type=Path)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--next-since', type=Path,
+                        help='collect on the next guest completion event beyond this committed commit table')
     args = parser.parse_args()
     if args.real_fix_plan is not None:
         if args.out is None:
             parser.error('--real-fix-plan requires --out')
+        if args.next_since is not None:
+            next_completion(args.tree, args.real_fix_plan, args.next_since, args.out)
         real_fixes(args.tree, args.real_fix_plan, args.out)
         return
     stages = args.stage or STAGES

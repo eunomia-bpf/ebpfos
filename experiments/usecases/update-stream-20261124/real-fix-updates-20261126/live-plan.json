@@ -2436,5 +2436,6 @@
     "AR": 0
   },
   "guest_runs": "not yet submitted",
-  "production_results": "missing18-producer-1849/results.json"
+  "production_results": "missing18-producer-1849/results.json",
+  "completion_jobs": "live-remaining-submission.json"
 }

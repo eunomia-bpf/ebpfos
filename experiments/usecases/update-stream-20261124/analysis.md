@@ -865,3 +865,21 @@ to its actual projection/recipe/frontend/codegen outcome and records its
 production source kernel separately from historical package provenance.
 This supplies named missing-record causes in the growing table;it neither
 changes the61 live packages nor schedules an unproduced version.
+
+## Per-arm completion collection (RQ2)
+
+The same report command can collect the next growth beyond a committed
+commit table with --next-since. A one-shot host job observes inotify close/
+rename events on the already prepared arm directories and the two recorded
+batch receipt directories. contention.json is written after guest export
+and extraction;an incomplete guest retains its final serial/memory evidence.
+A terminal batch receipt also exposes arms with no export as named missing
+records. Registration is followed by a rescan to retain setup races;there is
+no sleep or interval polling. The host job closes its descriptor after one
+completion and writes completion-event.json beside the next table.
+
+This is workspace result collection,not a runtime probe,publication condition
+or verifier. No image,component,loader or queue setting changes. With host
+preparation finished,the model can stop until an individual arm completes,
+instead of waiting for the30-fix batch. Actual next-event collection is still
+to be observed;the existing application windows remain unchanged.
