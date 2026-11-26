@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-26 23:37服务侧case2（RQ7/RQ5）：1903第四臂pair-01-image完整0，现4/10臂2/5对；第二对nginx p99控制1420→候选438.72ms，比值0.30895774647887325，timeout控制62/候选32，host29.68/30.25原样保留。首对比值失败和零请求错误条件失败保持，无保留收益，五对median仍未出。新控制六clientworker/五字节/buildELFvalidation/pg0、build122.563285292s，无候选发布；完整raw/result/四臂window/配对和progress已留，原组继续pair-02-image。1822/1823仍40结束，与progressT2340一致；无新guest/编译/准入或设置变化，普通/site拒绝及trusted未验证标记保持。
+
 VERIFY第39/40个结束guest的原始数据、逐版本表及边界说明更新完成 df062bf4c7；40结束/35收据，真实修复流整体仍未完成。
 
 VERIFY11-26 23:22（RQ2/RQ5，item21）：report1931实际dry0/请求核对后rc0，progress-20261126T2340为40结束/35收据=16完整、2部分、17无绑定，另3OOM及2执行故障缺最终状态，前38行逐字段未变（目录为输出名，实际时间见收据）。dd3dba6c serial8250_handle_irq普通verified16（87insns）发布恢复1/1、238.911603/0.365629ms；f611db9b try_to_unmap_one普通-22（nullable指针与无界最小值算术）后trusted18发布恢复1/1、602.524896/0.630913ms。两guest六clientworker/五字节/buildELFvalidation/pg0，但nginx32/48timeout保留；build178.383243429/177.228323570s、pgbench313/596且失败0。发布前及发布时仅Redis活跃，不作入口执行或完整退役证明。完整raw/观察JSON/逐版本表/1931资源已留，无新guest/编译/准入或设置变化；1903仍3/10臂1/5对。

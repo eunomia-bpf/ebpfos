@@ -252,3 +252,43 @@ of this one cohort. No replay,exclusion,setting change,new guest or image
 compile occurs in this collection step. Real-fix batches1822/1823 still
 have38 ended guests,exactly matching progress-20261126T2219;no new arm is
 added to that table. Image CC/LD/AR0/0/0.
+
+The fourth completed arm,pair-01-image,returns0 with a guest completion
+marker and no debugger. Its complete raw directory,result,the original
+four-row window table and pair-01-comparison.json are retained alongside
+progress-through-pair-01-image.json. This completes the second matched
+pair in the original alternating order:candidate first,then control.
+
+| Second pair measurement | Control | Candidate |
+|---|---:|---:|
+|nginx requests/s|949.74|774.50|
+|nginx p99 ms|1420|438.72|
+|nginx request timeouts|62|32|
+|Redis SET/GET p99 ms|137.727 /121.023|143.231 /122.751|
+|PostgreSQL p99 ms|4784.743|13051.03|
+|background libbpf build seconds|122.563285292|141.591194418|
+|host load1 maximum|29.68|30.25|
+|aggregate vCPU runqueue wait ms|11354765.768245|11423415.795762|
+
+The second pair's candidate/control nginx p99 ratio is0.30895774647887325,
+delta-981.28ms. Both arms have request timeouts;connect/read/write/HTTP
+errors are0. This pair satisfies the ratio-below1 condition and fails the
+zero-request-errors condition. It does not reverse the first pair's ratio
+failure or support a kept gain. The full five-pair median and final cohort
+report remain pending;host contention stays in the evidence,with no causal
+attribution of these differences to the changed body.
+
+The new control's build/ELF/validation,launch/controller,six client/worker
+statuses,five byte-integrity phases and pg_amcheck return0. It has no
+changed-version publication;pgbench processes459 transactions with0 failed.
+All clients started;only Redis remains active at midrun and all clients
+finish before the after-withdraw snapshot. The candidate's retained
+trusted1/verified0 publication/restoration1/1,ordinary-13 and prior site
+refusal remain separate from the observed service metrics.
+
+There are4/10 completed arms and2/5 complete pairs;pair-02-image is active.
+The original single cohort continues,and its predeclared keep rule will
+be applied once at completion. No new guest,compile,setting,admission
+change,replay or exclusion occurs in this collection step. Real-fix
+batches1822/1823 still have40 ended guests,exactly matching progressT2340;
+no new row is added there. Image CC/LD/AR0/0/0.
