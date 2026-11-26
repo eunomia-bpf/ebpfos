@@ -1,0 +1,65 @@
+{
+  "records": [
+    {
+      "function": "kmalloc_nolock_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "kmem_cache_alloc_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "slab_alloc_node",
+      "helper_symbols": []
+    },
+    {
+      "function": "kmem_cache_alloc_lru_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "kmem_cache_alloc_node_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "kmem_cache_prefill_sheaf",
+      "helper_symbols": []
+    },
+    {
+      "function": "__kmem_cache_alloc_bulk",
+      "helper_symbols": []
+    },
+    {
+      "function": "kmem_cache_return_sheaf",
+      "helper_symbols": []
+    },
+    {
+      "function": "kmem_cache_refill_sheaf",
+      "helper_symbols": []
+    },
+    {
+      "function": "__kmalloc_node_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "__kmalloc_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "alloc_from_pcs",
+      "helper_symbols": []
+    },
+    {
+      "function": "__kmalloc_cache_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "__kmalloc_cache_node_noprof",
+      "helper_symbols": []
+    },
+    {
+      "function": "kmem_cache_alloc_bulk_noprof",
+      "helper_symbols": []
+    }
+  ],
+  "limits": "Selected symbols only,not complete import/type closure."
+}

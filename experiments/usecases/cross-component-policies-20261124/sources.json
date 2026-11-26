@@ -274,7 +274,8 @@
     "active_owner_result": "source-results/W3-1914/result.json",
     "active_owner_inline_result": "source-results/W3-1916/result.json",
     "default_page_result": "source-results/W3-1917/result.json",
-    "vmalloc_result": "source-results/W3-1919/result.json"
+    "vmalloc_result": "source-results/W3-1919/result.json",
+    "nolock_result": "source-results/W3-1923/result.json"
   },
   "W2setter": {
     "patches": [

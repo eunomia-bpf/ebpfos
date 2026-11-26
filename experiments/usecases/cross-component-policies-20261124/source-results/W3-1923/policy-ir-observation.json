@@ -1,0 +1,14 @@
+{
+  "root": "kmalloc_nolock_noprof",
+  "stage": "actual producer source.bc LLVM IR before BPF lowering",
+  "memcg_member2_instructions": [
+    [
+      "  %34 = phi ptr [ %31, %28 ], [ %22, %21 ]",
+      "  %35 = getelementptr inbounds %struct.mem_cgroup, ptr %34, i64 0, i32 2, !dbg !3327",
+      "  %36 = load volatile i32, ptr %35, align 8, !dbg !3327",
+      "  %37 = add i32 %36, -1, !dbg !3329"
+    ]
+  ],
+  "policy_read_in_retained_window": true,
+  "limits": "Instruction/source observation only;no NMI/RCU/context safety,normal admission,entry,full typed/import/layout closure or distinct NUMA placement result."
+}

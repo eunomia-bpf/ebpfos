@@ -2250,3 +2250,14 @@ unchanged. Dry0/patch0 and concrete cases are in w3-nolock-source-plan.json.
 No guest/image. Source compilation cannot prove NMI/RCU compatibility or
 valid node authority;normal/site/layout/population/holders and observable
 placement remain unresolved.
+
+Actual producer1923/trial1795729351479360070 returned0 on7f18ebb5ff
+(23GiB available,AS12GiB). Fifteen requested roots emitted compiled
+objects,including kmalloc_nolock_noprof;static refill_objects was not
+independently emitted. Actual kmalloc_nolock source.bc and selected
+mem_cgroup member2 instruction windows are retained,with policy volatile
+read present=True. This is pre-BPF source IR,not runtime
+or NMI/RCU context evidence. Full unit/resource metadata,symbol tables and
+all16 requested outcomes are in source-results/W3-1923 and the existing CSV.
+Peak process-tree RSS was 4952829952 bytes. No normal/site,binding,
+layout,guest or placement proof follows;node/owner/population/holders remain open.

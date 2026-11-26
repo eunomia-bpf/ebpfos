@@ -536,3 +536,5 @@ USECASE11-26 W2 socket状态源码：active补丁中sk_request两个字段只剩
 USECASE11-26 W2闲置socket状态9d78120a29经1922/trial1795729097193653795 producer完成0：sk_alloc/tcp_try_coalesce/tcp_data_queue三根均compiled无缺；sock.h/sock.c投影与冻结源码逐字相同，tcp_input只余既有coalesce传播。packager dry0确认选当前1922 overlay，旧构造body已不选。完整证据source-results/W2-1922/CSV，AS12GiB/available17GiB/RSS707461120B；非完整BTF/ABI/holder或W2策略证明，无新guest/normal/site/网络结果。
 
 USECASE11-26 W3 nolock源码：kmalloc_nolock按原trylock协议绕过regular slab_alloc_node，原偏好赋值未覆盖。现原early-return后/retry前仅用既有inline helper解析node一次，cache/direct slow及原一次bucket retry共用；不调用regular hooks/加flags/check/lock。w3-nolock-source-plan.json dry0/patch0，提交后现有producer仅slub；NMI/RCU/节点authority/布局/准入及放置仍未证明。实验旧“一个对象常数0即可证明全局helper消失/仅配置阻塞”推断已纠正，未改镜像或基准。
+
+USECASE11-26 W3 nolock7f18ebb5ff经1923/trial1795729351479360070 producer完成0：15根实际compiled含kmalloc_nolock，static refill_objects未独立产出；实际root source.bc/指令观察及完整metadata/符号/资源/16请求CSV留source-results/W3-1923。AS12GiB/available23GiB/RSS4952829952B；不将源码IR当NMI/RCU/准入/布局/holder或放置证明，无新guest/镜像/基准设置变化。

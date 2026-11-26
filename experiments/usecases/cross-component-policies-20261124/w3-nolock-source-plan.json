@@ -98,9 +98,18 @@
       "project_only": false
     }
   },
-  "status": "source ready;compile after commit",
+  "status": "producer0;15 emitted roots,static refill_objects not independently emitted;actual kmalloc_nolock IR retained",
   "guest": false,
   "image_build": false,
   "publication": false,
-  "limits": "Source placement only;no proof of NMI/RCU/context compatibility,node authority,layout/population/holders or normal/site admission. NUMA-off cache handling does not demonstrate distinct node placement. No new check or forced config,guest or benchmark tuning."
+  "limits": "Source placement only;no proof of NMI/RCU/context compatibility,node authority,layout/population/holders or normal/site admission. NUMA-off cache handling does not demonstrate distinct node placement. No new check or forced config,guest or benchmark tuning.",
+  "source_commit": "7f18ebb5ff",
+  "job": {
+    "job": 1923,
+    "trial": "1795729351479360070",
+    "request": "/workspaces/store/queue/job-1923/trials/1795729351479360070/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "result": "source-results/W3-1923/result.json",
+  "sampled_tree_rss_peak_bytes": 4952829952
 }
