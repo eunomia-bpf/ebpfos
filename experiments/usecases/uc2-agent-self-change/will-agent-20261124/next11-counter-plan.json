@@ -238,5 +238,13 @@
       "queue_note": "If queued,started same1877 ID after host-only source review and prior27.7MiB preparation peak;no guest/group/other job or repeat.",
       "result": "next11-counter/entry-preparation-1877/result.json"
     }
-  ]
+  ],
+  "repaired_original_preparation": {
+    "job": 1883,
+    "trial": "1795715449521922098",
+    "request": "/workspaces/store/queue/job-1883/trials/1795715449521922098/request.json",
+    "status": "submitted;target-specific retained original binding,not compiledcandidate",
+    "named_process_defect": "shared-original-witness-package-target-clobber",
+    "queue_note": "same queued host-only1883 started byID after370MB original-binding reference/source review;no guest memory-guard bypass/group/other job change"
+  }
 }
