@@ -46,5 +46,53 @@
   "per_process_address_space_limit_bytes": 12884901888,
   "host_available_gib": 20,
   "estimated_additional_bytes": 17179869184,
-  "estimate_basis": "1484 retained original per-root Source inputs; Native ABI adaptation through existing passes, bounded parallel4; no C frontend or image output"
+  "estimate_basis": "1484 retained original per-root Source inputs; Native ABI adaptation through existing passes, bounded parallel4; no C frontend or image output",
+  "submission": {
+    "job": "1802",
+    "receipt": "/workspaces/store/queue/job-1802/trials/1795693071268281784/receipt.json"
+  },
+  "first_result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1802,
+    "trial": "1795693071268281784",
+    "queue_returncode": 0,
+    "members": 1484,
+    "products": 0,
+    "member_returncodes": {
+      "2": 1484
+    },
+    "control_verdict": "not evaluated; input preparation failed",
+    "named_defect": "Native ABI fact file retained as native-unused-formals.json.xz; invocation named missing .json. All1484 stopped at make dependency, before Source transformation or composition proof.",
+    "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/previous-runs/1795693172607033685.zip",
+    "C_frontends": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "new_guest": false
+  },
+  "correction_reason": "Native ABI fact file retained as native-unused-formals.json.xz; invocation named missing .json. All1484 stopped at make dependency, before Source transformation or composition proof.",
+  "corrected_dry_run_returncode": 0,
+  "corrected_inputs": {
+    "--catalog": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/discovery/discovery/catalog.json",
+      "present": true
+    },
+    "--source-units": {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/prepared/source-providers.json",
+      "present": true
+    },
+    "--native-formals": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+      "present": true
+    },
+    "--native-pointer-fields": {
+      "path": "experiments/final-real-applications/ext4-runtime-20261123/native-writer-abi-20261123/native-pointer-layouts.json",
+      "present": true
+    }
+  },
+  "corrected_run": "planned; exact retained fact restored after original failure records archived"
 }

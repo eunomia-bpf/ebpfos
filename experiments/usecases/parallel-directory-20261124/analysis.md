@@ -753,3 +753,16 @@ missing-provider restores. Its unchanged original Source goes through the
 existing all-member adaptation and compose-only path,with no C frontend.
 Its actual result will separate a producer matching limit from any premise
 change the W1 code makes;it cannot discharge W1's new shared layouts.
+
+Identity-control1802 finishes queue0 in25.00s,but all1484 members return2
+before Source transformation:make cannot find native-unused-formals.json
+because the closed record was retained as .json.xz. This is an invocation
+input defect,not a type verdict or1484 code failures. The submission did
+not check this fact-file representation before starting;the actual logs
+and every sibling result are retained in native-identity-1802. No C frontend
+or image build ran. Before correcting the run,all overwritten diagnostics
+are archived through the existing preserve_producer_records helper. The
+existing restore_retained helper restores the exact .xz data to its named
+path;the decoded original facts are retained in Git. A corrected invocation
+uses the same original Source and compiler settings,with this named input
+defect removed. No unrelated version or performance rerun is proposed.

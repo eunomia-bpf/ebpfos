@@ -1,0 +1,23 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1802,
+  "trial": "1795693071268281784",
+  "queue_returncode": 0,
+  "members": 1484,
+  "products": 0,
+  "member_returncodes": {
+    "2": 1484
+  },
+  "control_verdict": "not evaluated; input preparation failed",
+  "named_defect": "Native ABI fact file retained as native-unused-formals.json.xz; invocation named missing .json. All1484 stopped at make dependency, before Source transformation or composition proof.",
+  "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/previous-runs/1795693172607033685.zip",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "new_guest": false
+}
