@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "actual original build entry saved before writing candidate C;full original services pending",
+  "status": "actualoriginalmake22063 entry saved;newsignfoldC proposed;producerpending",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -305,5 +305,40 @@
     "queue_note": "Started same queued1888 byID with21GiB available/frozen2GiBguest,keeping existing memoryguard/AS12GiB;no group/otherjob/settings change or repeat",
     "build_entry_evidence": "next11-counter/original-witness-1888/build-entry-result.json"
   },
-  "candidate_sequence_note": "Actual original build-make armed-address entry is required before new C. Compilation may proceed once that finite entry exists while original service completion is still recorded;no added full-original-service gate. Ordinary/site report precedes new candidate execution;full candidate diagnostic0 precedes one timing cohort."
+  "candidate_sequence_note": "Actual original build-make armed-address entry is required before new C. Compilation may proceed once that finite entry exists while original service completion is still recorded;no added full-original-service gate. Ordinary/site report precedes new candidate execution;full candidate diagnostic0 precedes one timing cohort.",
+  "candidate": {
+    "version": "counter-signfold-abs",
+    "definition": "percpu_counter_add_batch.c",
+    "source": "kernel/lib/percpu_counter.c",
+    "recipe": "lib/.percpu_counter.o.cmd",
+    "entry_before_source_commit": "7a1add7cee / next11-counter/original-witness-1888/build-entry-result.json",
+    "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-signfold-20261126/package",
+    "producer_command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-signfold-20261126",
+      "--function",
+      "percpu_counter_add_batch",
+      "--source",
+      "lib/percpu_counter.c",
+      "--recipe",
+      "lib/.percpu_counter.o.cmd"
+    ],
+    "change": "Compute per-attempt next once;express nonpoisoning signed abs via unsigned xor/subtract sign mask,then retain original signed comparison and original slow-path/read/CAS behavior.",
+    "semantic_cases": [
+      "For next>=0 sign0,magnitude=next;for next<0 signallones,unsigned two-complement negation returns original abs bits.",
+      "S64_MIN folds to same S64_MIN bit pattern and keeps signed comparison,not an unsigned magnitude comparison. No batch>0 assumption;zero/negative batches preserved.",
+      "Failed local cmpxchg still updates count for the next attempt;next recomputed from that count.",
+      "Slow path retains IRQ-safe lock,perCPU re-read,count+amount update and subtract(count),not a cached pre-lock sum.",
+      "Frozen HAVE_CMPXCHG_LOCAL branch only;other preprocessor definition untouched by existing source splice."
+    ],
+    "limits": "No new contract/check/threshold/barrier/state,not compiler/ABI proof. LLVM may canonicalize this idiom to identical BPF;compare executable bytes with C-original before any performance run. No expected gain from samples/prefix;original full diagnostic still pending.",
+    "status": "new C proposed afteractualoriginalmakeentry;compile/admission/execution/timing pending"
+  }
 }
