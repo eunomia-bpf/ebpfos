@@ -56,7 +56,7 @@
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
-  "status": "compiled; ordinary/site admission pending",
+  "status": "ordinary verified; site OPEN32 report-only; no complete proof; workload preparation next",
   "producer_command": [
     "python3",
     "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
@@ -101,6 +101,22 @@
     "job": "1763",
     "trial": "1795676346211666244",
     "request": "/workspaces/store/queue/job-1763/trials/1795676346211666244/request.json",
-    "status": "submitted"
+    "status": "complete0; ordinary original/candidate verified; original site accepted, candidate OPEN32/0failures",
+    "versions": [
+      {
+        "id": "map_id_range_up-original",
+        "normal_verdict": "verified",
+        "site_verdict": "accepted",
+        "failures": 0,
+        "pending": 0
+      },
+      {
+        "id": "map_id_range_up-inline-search",
+        "normal_verdict": "verified",
+        "site_verdict": "open",
+        "failures": 0,
+        "pending": 32
+      }
+    ]
   }
 }

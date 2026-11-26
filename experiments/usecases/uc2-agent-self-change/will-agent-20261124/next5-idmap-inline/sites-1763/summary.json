@@ -1,0 +1,16 @@
+[
+  {
+    "id": "map_id_range_up-original",
+    "normal_verdict": "verified",
+    "site_verdict": "accepted",
+    "failures": 0,
+    "pending": 0
+  },
+  {
+    "id": "map_id_range_up-inline-search",
+    "normal_verdict": "verified",
+    "site_verdict": "open",
+    "failures": 0,
+    "pending": 32
+  }
+]
