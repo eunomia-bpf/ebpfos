@@ -16,9 +16,16 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W2-receive-ownership-20261126"
   ],
-  "status": "source correction committed before queued producer proof",
+  "status": "producer proof submitted after source commit; no runtime verdict",
   "available_gib_before_submit": 22,
   "memory_reference_gib": 12,
   "scope": "One existing component-producer root; no guest, package, normal load, image or Native build.",
-  "limits": "No claim to fix the historical compiled TCP WARN; no per-byte identity, application lease lifetime, installed storage or end-to-end deadline policy."
+  "limits": "No claim to fix the historical compiled TCP WARN; no per-byte identity, application lease lifetime, installed storage or end-to-end deadline policy.",
+  "source_commit": "62fb045546",
+  "dry_run": "complete0; one tcp.c root; no guest or image build",
+  "job": {
+    "job": 1815,
+    "trial": "1795699998335622023",
+    "request": "/workspaces/store/queue/job-1815/trials/1795699998335622023/request.json"
+  }
 }
