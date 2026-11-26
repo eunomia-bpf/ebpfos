@@ -551,3 +551,24 @@ memory reference to20GiB,keeping all75 members,reader binary and parallel
 settings unchanged. This fixes an underestimated experiment resource
 allowance;no benchmark/verifier/compiler budget,image,or guest changes.
 The complete corrected catalog remains to be read.
+
+The20GiB caller attempt1809 also aborts at the same boundary with
+std::bad_alloc,after253.27s,without generating a catalog. Sampled RSS
+20589068288B/PSS20584785920B;the observation reference is not exceeded
+and no OOM kill is inferred. Full records are in caller-holders-1809.
+Increasing the allowance is not pursued again. Source frontends0,image
+CC/LD/AR0/0/0,no guest.
+
+The next code block in the existing reader expands every copied source
+function's complete Native-owner records into a second JSON structure.
+Its existing component-roots mode already uses compact function/file rows
+while retaining full internal functionOwners. That mode completed1807.
+To use that representation without losing required caller groups,the
+input selector will contain every defined symbol from the exact reader
+IR modules plus every physical Native function name. Actual llvm-nm
+readouts and85536 union keys are retained in all-definition-evidence.json
+and all-definition-roots.json. Every LLVM-body group has its defined
+symbol,and non-body Native holders retain their actual definitions;
+operations groups match the actual method definitions. This is a broad
+input selection through an existing reader option,no C++ or algorithm
+change. It does not repair unresolved provenance or supply a safety proof.

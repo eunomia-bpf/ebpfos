@@ -1,0 +1,34 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1809,
+  "trial": "1795698036317379286",
+  "queue_returncode": 1,
+  "reader_signal": "SIGABRT6",
+  "reader_diagnostic": "std::bad_alloc",
+  "catalog_generated": false,
+  "changed_members": 75,
+  "memory": {
+    "budget_bytes": 21474836480,
+    "declared_budget_bytes": 21474836480,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 1,
+    "sampled_tree_rss_peak_bytes": 20589068288,
+    "sampled_tree_pss_peak_bytes": 20584785920,
+    "pss_fallback_processes": 0,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "per_process_address_space_limit_bytes": 21474836480,
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "new_guest": false,
+  "limits": "Second allocation failure at the same reported stage boundary. No closure or admission result. Stop increasing host memory; use existing compact reader record representation with exhaustive definition selectors."
+}
