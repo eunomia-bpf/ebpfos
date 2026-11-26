@@ -1,0 +1,15 @@
+{
+  "job": 1840,
+  "trial": "1795706112808662805",
+  "returncode": 0,
+  "guest": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-rwsem-original-linux-entry-witness",
+  "review": {
+    "publisher": "one outer image-link; child direct hold, no second image-link",
+    "scope": "/sys/fs/cgroup/case4-build/case4-build",
+    "observer_lifecycle": "BEGIN before clients-go; DONE/CLOSE after build-controller.rc and build.done0 before client completion wait",
+    "root": "up_write",
+    "workload": "unchanged Linux tools/lib/api libapi.a -j4",
+    "limits": "host generated-input review only; no guest execution or reach claim"
+  }
+}

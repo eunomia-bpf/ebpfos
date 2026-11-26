@@ -197,20 +197,15 @@
     "job": 1839,
     "trial": "1795706111902707393",
     "request": "/workspaces/store/queue/job-1839/trials/1795706111902707393/request.json",
-    "dry_run": "complete0",
-    "status": "submitted",
-    "evidence": "next8-rwsem/original-site-1839",
-    "scope": "one6144MiB4CPU/loadjobs4/60s original-only normal verify-only request; no execution",
-    "available_gib_before_submit": 25,
-    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-original-sites-20261126"
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-original-sites-20261126",
+    "dry_run": "complete0;single original request,6144MiB4CPU/loadjobs4/60s unchanged",
+    "status": "submitted"
   },
   "entry_preparation": {
     "job": 1840,
     "trial": "1795706112808662805",
     "request": "/workspaces/store/queue/job-1840/trials/1795706112808662805/request.json",
-    "dry_run": "complete0",
-    "status": "submitted",
-    "evidence": "next8-rwsem/entry-preparation-1840",
-    "scope": "host script/input preparation only; no guest or source compile"
+    "status": "complete0;actual generated shell/scope/single publisher/observer reviewed",
+    "result": "next8-rwsem/entry-preparation-1840/result.json"
   }
 }
