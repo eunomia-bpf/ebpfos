@@ -145,6 +145,15 @@ diff --git a/mm/slub.c b/mm/slub.c
  		sheaf = alloc_empty_sheaf(s, gfp);
  
  	if (sheaf) {
+@@ -5320,6 +5320,8 @@
+ 	if (!IS_ENABLED(CONFIG_SMP) && in_nmi())
+ 		return NULL;
+ 
++	node = tenant_placement_nid(node);
++
+ retry:
+ 	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
+ 		return NULL;
 @@ -7226,10 +7234,15 @@
  	int local_node = numa_mem_id();
 +	int preferred_node;

@@ -1197,29 +1197,15 @@ remains valid as a second point, but `W3b` is the one that matches the todo's
 description: slab, page cache, network buffers, page tables, plus reclaim and
 migration, all placed by one per-cgroup declaration.
 
-The frozen image still limits what a run can observe — `# CONFIG_NUMA is not
-set` — so the declaration can be installed and read, and the node it returns
-is the single online node.
-
-### Why the W3b lookup folds away in this image, exactly
-
-`kmem_cache_alloc_node`'s W3b body does call the policy:
-
-```c
-node = tenant_placement_nid(node);
-```
-
-but the callers pass `NUMA_NO_NODE`
-(`slub.c:4881`, `4893`), and with `CONFIG_NUMA` off `NUMA_NO_NODE` is `-1`,
-which in the emitted call becomes a literal `0` — the single online node. So
-the whole `mem_cgroup_from_task` walk is provably dead in this image and the
-lowered code calls `alloc_frozen_pages_nolock_noprof(..., i32 noundef 0, ...)`
-with no reference to `tenant_placement_nid` at all.
-
-That is the frozen image, not a defect in the source: the declaration is
-present, readable and correct, and its effect is a no-op because there is one
-node. A two-node image would make the same code select a node; images are
-frozen, so W3 is recorded as source-complete and run-blocked on configuration.
+The frozen image has no distinct second-node placement observation. Earlier
+claims here that a declaration is installed/correct,all reads fold away or
+all overrides are a harmless no-op were unsupported. A constant0 operand in
+one retained object does not establish global deadness or source completion.
+The later1919 actual exported-root IR contains the policy field read;other
+source paths consult it outside CONFIG_NUMA. Valid node authority and
+storage/holder closure remain open;no W3 installation has been established.
+The prior object observation remains historical evidence,not a proof that
+configuration is the only remaining requirement.
 
 ### The build really is inside the scope the version is published into
 
@@ -2244,3 +2230,23 @@ source-results/W2-1922;three actual outcomes enter source-results.csv.
 Peak process-tree RSS was 707461120 bytes. Source equality does not prove
 Native BTF/ABI or task/skb/bio/work holder compatibility. No full package,
 normal/site report,guest or network effect is established.
+
+## W3 source routing: no-lock kmalloc bypass (2026-11-26)
+
+Pinned slub.c:5298 kmalloc_nolock_noprof intentionally avoids regular
+slab_alloc_node:the comment at:5345 excludes slab_pre_alloc_hook,fault
+injection and KFENCE for trylock compatibility. It uses alloc_from_pcs,
+then direct __slab_alloc_node,and can retry once in the next bucket. The
+existing W3 regular-wrapper assignment therefore does not cover it.
+
+One call to the shared inline preference helper is added after the original
+early context/zero-size returns,before retry. The two allocation branches
+and optional bucket retry receive the same chosen node. Explicit nodes
+and undeclared scope retain the old value. No regular allocation hook,
+GFP bit,validation,lock or retry is added.
+
+Setup: frozen kernel/config,existing producer,mm/slub.c requested roots
+unchanged. Dry0/patch0 and concrete cases are in w3-nolock-source-plan.json.
+No guest/image. Source compilation cannot prove NMI/RCU compatibility or
+valid node authority;normal/site/layout/population/holders and observable
+placement remain unresolved.

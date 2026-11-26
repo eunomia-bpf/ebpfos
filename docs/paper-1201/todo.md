@@ -534,3 +534,5 @@ USECASE11-26 21:34记录1875第二对：149.955998978→113.454756365秒，差�
 USECASE11-26 W2 socket状态源码：active补丁中sk_request两个字段只剩声明/构造清零，无setter或consumer；删除该闲置状态及旧sk_alloc包选择，tcp_input改用新header投影，保留现有skb合并及task/send标记。w2-socket-state-source-plan.json dry0，提交后现有producer编译sock/tcp_input两TU；不声称完整布局/holder/归属或网络结果，不新增guest。
 
 USECASE11-26 W2闲置socket状态9d78120a29经1922/trial1795729097193653795 producer完成0：sk_alloc/tcp_try_coalesce/tcp_data_queue三根均compiled无缺；sock.h/sock.c投影与冻结源码逐字相同，tcp_input只余既有coalesce传播。packager dry0确认选当前1922 overlay，旧构造body已不选。完整证据source-results/W2-1922/CSV，AS12GiB/available17GiB/RSS707461120B；非完整BTF/ABI/holder或W2策略证明，无新guest/normal/site/网络结果。
+
+USECASE11-26 W3 nolock源码：kmalloc_nolock按原trylock协议绕过regular slab_alloc_node，原偏好赋值未覆盖。现原early-return后/retry前仅用既有inline helper解析node一次，cache/direct slow及原一次bucket retry共用；不调用regular hooks/加flags/check/lock。w3-nolock-source-plan.json dry0/patch0，提交后现有producer仅slub；NMI/RCU/节点authority/布局/准入及放置仍未证明。实验旧“一个对象常数0即可证明全局helper消失/仅配置阻塞”推断已纠正，未改镜像或基准。

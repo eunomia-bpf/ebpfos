@@ -1,0 +1,106 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-26T21:42:07.120479+00:00",
+  "named_source_gap": "kmalloc_nolock_noprof bypasses regular slab_alloc_node by design,using alloc_from_pcs then direct __slab_alloc_node;the existing preference assignment only in the regular wrapper did not cover this path.",
+  "change": "After original early returns,before retry,resolve node once through existing inline tenant_placement_nid;existing cache/slow/retry paths share the chosen node. No new regular allocation hooks,flags,validation or locks.",
+  "cases": [
+    {
+      "requested_node": "explicit N",
+      "result": "preserved N"
+    },
+    {
+      "requested_node": "unspecified",
+      "scope": "undeclared",
+      "result": "original unspecified node"
+    },
+    {
+      "requested_node": "unspecified",
+      "scope": "declared eligible N",
+      "result": "cache and direct slow allocation receive N"
+    },
+    {
+      "request": "zero size or existing early context rejection",
+      "result": "original early return before policy read"
+    },
+    {
+      "allocation": "retry to next bucket",
+      "result": "original one retry,unchanged flags;selected node reused"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/slub.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-nolock-source-20261126"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W3b",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-reclaim-migration.patch"
+      ],
+      "files": [
+        "include/linux/memcontrol.h",
+        "include/linux/sched/mm.h",
+        "mm/migrate.c",
+        "mm/vmscan.c",
+        "mm/page_alloc.c",
+        "mm/slub.c",
+        "mm/memcontrol.c",
+        "mm/vmalloc.c"
+      ],
+      "units": {
+        "mm/slub.c": [
+          "__kmalloc_cache_node_noprof",
+          "__kmalloc_cache_noprof",
+          "__kmalloc_node_noprof",
+          "__kmalloc_noprof",
+          "__kmem_cache_alloc_bulk",
+          "alloc_from_pcs",
+          "kmalloc_nolock_noprof",
+          "kmem_cache_alloc_bulk_noprof",
+          "kmem_cache_alloc_lru_noprof",
+          "kmem_cache_alloc_node_noprof",
+          "kmem_cache_alloc_noprof",
+          "kmem_cache_prefill_sheaf",
+          "kmem_cache_refill_sheaf",
+          "kmem_cache_return_sheaf",
+          "slab_alloc_node",
+          "refill_objects"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "mm/migrate.c": {
+          "functions": [
+            "migrate_pages",
+            "alloc_migration_target"
+          ],
+          "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
+        }
+      },
+      "project_only": false
+    }
+  },
+  "status": "source ready;compile after commit",
+  "guest": false,
+  "image_build": false,
+  "publication": false,
+  "limits": "Source placement only;no proof of NMI/RCU/context compatibility,node authority,layout/population/holders or normal/site admission. NUMA-off cache handling does not demonstrate distinct node placement. No new check or forced config,guest or benchmark tuning."
+}
