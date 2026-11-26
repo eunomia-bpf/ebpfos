@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "original1838 complete0; original site1839 and actual entry-shell preparation1840 submitted; no new C or hardware entry guest yet",
+  "status": "original verified/site accepted; actual entry shell reviewed; ready for one original Linux hardware build witness; no candidate C",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -199,7 +199,8 @@
     "request": "/workspaces/store/queue/job-1839/trials/1795706111902707393/request.json",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-original-sites-20261126",
     "dry_run": "complete0;single original request,6144MiB4CPU/loadjobs4/60s unchanged",
-    "status": "submitted"
+    "status": "complete0; original verified/load_error0; site accepted identical original",
+    "result": "next8-rwsem/original-site-1839/result.json"
   },
   "entry_preparation": {
     "job": 1840,

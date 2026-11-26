@@ -1,0 +1,2 @@
+job,trial,returncode,target,original_only,normal_status,load_error,site_status,site_failures,site_pending,published,raw,limits
+1839,1795706111902707393,0,up_write,True,verified,0,accepted,0,0,False,/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-original-sites-20261126,Ordinary normal verify-only load and reflexive original-site report; no function execution/build attribution/task timing.

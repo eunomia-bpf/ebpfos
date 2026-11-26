@@ -1,0 +1,15 @@
+{
+  "job": 1839,
+  "trial": "1795706111902707393",
+  "returncode": 0,
+  "target": "up_write",
+  "original_only": true,
+  "normal_status": "verified",
+  "load_error": 0,
+  "site_status": "accepted",
+  "site_failures": 0,
+  "site_pending": 0,
+  "published": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-original-sites-20261126",
+  "limits": "Ordinary normal verify-only load and reflexive original-site report; no function execution/build attribution/task timing."
+}
