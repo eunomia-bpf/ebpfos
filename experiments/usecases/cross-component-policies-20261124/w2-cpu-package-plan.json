@@ -28,6 +28,15 @@
     "kernel/sched/fair.c"
   ],
   "scope": "Only kernel/sched/fair.c current source component. Existing producer/binder/package; no guest, publication, layout migration, Native/image or tool build.",
-  "status": "source correction pending focused existing-producer package confirmation",
-  "limits": "A package or normal acceptance does not supply task-field population/lifetime or full holder closure. Old W2 packages and raw failures retained; no historical run replay."
+  "status": "focused one-unit existing-producer package confirmation submitted",
+  "limits": "A package or normal acceptance does not supply task-field population/lifetime or full holder closure. Old W2 packages and raw failures retained; no historical run replay.",
+  "source_commit": "ca4cde66b4",
+  "available_gib_before_submit": 24,
+  "memory_reference_gib": 12,
+  "dry_run": "complete0; current five fair.c roots, compile true/original facts/canonical source overlay; no guest/image",
+  "job": {
+    "job": 1829,
+    "trial": "1795703158424659654",
+    "request": "/workspaces/store/queue/job-1829/trials/1795703158424659654/request.json"
+  }
 }

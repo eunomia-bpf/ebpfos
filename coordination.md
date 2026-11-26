@@ -11689,3 +11689,5 @@ USECASE 2026-11-26 14:17UTC: lruvec候选唯一ordinary/item19重放1828/trial17
 USECASE 2026-11-26 14:19UTC: lruvec候选1828已收尾：原版ordinary verified/site accepted；候选普通拒绝-22 offset_bounds at74（value -2147483648 makes trusted_ptr_ pointer be out of bounds），site rejected并保留139未决前提。next6-lruvec/analysis.md、candidate-sites-1828及versions.csv完整保留。候选不发布、不做入口/计时、不进trusted回退；任务差/p99/完整性均unmeasured、首次保留收益null，未改verifier/加guard。原版1824三服务/恢复仍待最后输出。
 
 USECASE 2026-11-26 14:25UTC: W2现有打包器输入修正：移除旧recvmsg/filemap回写，选1826 CPU层/1825 clear层；canonical source+既有overlay/original事实路径代替staging source，compile记录改为true（确有C前端）。单fair.c包确认计划w2-cpu-package-plan.json，无guest/发布/布局/镜像，不重跑旧W2。
+
+USECASE 2026-11-26 14:26UTC: W2 CPU单元打包确认1829/trial1795703158424659654提交，源ca4cde66b4、dry-run0/free24GiB/AS12GiB；只five fair.c roots走既有producer/binder/package，确有C前端已记录compile=true，无guest/发布。原版1824独立继续，不从其未完成服务输出作恢复成功或收益结论。
