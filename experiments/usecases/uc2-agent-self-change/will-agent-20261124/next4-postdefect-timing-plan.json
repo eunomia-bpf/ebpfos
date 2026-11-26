@@ -56,13 +56,14 @@
         "task_time_verdict": null,
         "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
       },
-      "status": "timing cohort submitted once",
+      "status": "running; pair00-image complete0, candidate pending, no pair or cohort verdict",
       "cohort": {
         "job": "1792",
         "trial": "1795684620308972668",
         "request": "/workspaces/store/queue/job-1792/trials/1795684620308972668/request.json",
         "run": "20261126-will-next4-ra-async-build-r2",
-        "status": "submitted once after completed repaired positive entry witness"
+        "status": "submitted once after completed repaired positive entry witness",
+        "progress_evidence": "next4-postdefect-timing-progress/1792"
       }
     },
     {
@@ -104,13 +105,14 @@
         "task_time_verdict": null,
         "limits": "Positive entry is not branch coverage, full isolation or safety proof; diagnostic pause/progress-query metrics are not performance comparisons."
       },
-      "status": "timing cohort submitted once",
+      "status": "running; pair00-image complete0, candidate pending, no pair or cohort verdict",
       "cohort": {
         "job": "1793",
         "trial": "1795684621023646528",
         "request": "/workspaces/store/queue/job-1793/trials/1795684621023646528/request.json",
         "run": "20261126-will-next4-ra-sync-build-r2",
-        "status": "submitted once after completed repaired positive entry witness"
+        "status": "submitted once after completed repaired positive entry witness",
+        "progress_evidence": "next4-postdefect-timing-progress/1793"
       }
     }
   ],
@@ -226,5 +228,6 @@
   "completed_witness_results": "postbuild-client-wait-20261126/repaired-results.json",
   "available_gib_before_submit": 26,
   "witness_validation_commit": "ad2e1a2bd9",
-  "no_new_component_or_admission_replay": true
+  "no_new_component_or_admission_replay": true,
+  "progress_limit": "First completed control arms only, no candidate pair or gain verdict. All host contention and later arms remain in cohort; no resubmission or changed settings."
 }
