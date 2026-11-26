@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "up_write-original",
+      "baseline": "up_write-original",
+      "family": "build-rwsem-postdecrement",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "up_write"
+      ]
+    },
+    {
+      "id": "up_write-postdecrement",
+      "baseline": "up_write-original",
+      "family": "build-rwsem-postdecrement",
+      "files": "{tree}/raw/agent-next8-rwsem-postdecrement-20261126/package/files.json",
+      "functions": [
+        "up_write"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@
   "source": "kernel/kernel/locking/rwsem.c",
   "recipe": "kernel/locking/.rwsem.o.cmd",
   "first_kept_gain_seconds": null,
-  "status": "positive original build entry; candidate C not yet written",
+  "status": "positive original make entry committed; candidate source proposed; original final services/restoration pending",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -218,5 +218,41 @@
     "available_gib_before_submit": 23,
     "dry_run": "complete0; actual1840 inputs reviewed; unchanged2GiB4CPU/Linux tools/lib/api and same services/counts; no C/image build",
     "build_entry_evidence": "next8-rwsem/original-witness-1841/build-entry-result.json"
+  },
+  "candidate": {
+    "version": "rwsem-postdecrement-waiters",
+    "definition": "up_write.c",
+    "source": "kernel/kernel/locking/rwsem.c",
+    "recipe": "kernel/locking/.rwsem.o.cmd",
+    "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-postdecrement-20261126/package",
+    "producer_command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-next8-rwsem-postdecrement-20261126",
+      "--function",
+      "up_write",
+      "--source",
+      "kernel/locking/rwsem.c",
+      "--recipe",
+      "kernel/locking/.rwsem.o.cmd"
+    ],
+    "stated_utc": "2026-11-26T15:23:43.930095+00:00",
+    "entry_evidence_before_source_commit": "f0f4e63ac7 / next8-rwsem/original-witness-1841/build-entry-result.json",
+    "change": "Expand existing __up_write at the wrapper and use the same release atomic subtraction new-count return, rather than old-count fetch-add return, to test the unchanged waiter bit.",
+    "semantics": [
+      "rwsem_release precedes the same original DEBUG_RWSEMS checks.",
+      "Original preemption-disable, owner clear, one release atomic and wake/preemption-enable order retained.",
+      "A valid held write lock has WRITER_LOCKED bit0=1. Decrement1 changes only bit0, so WAITERS bit1 is the same in old and new returned count, including other lock flags.",
+      "Explicit release memory order and one atomic read-modify-write preserved; no independent count load, new check/guard/state, waiter criterion, wake skipping or caller-contract change.",
+      "Original wrapper helper body expanded without replacing any other kernel function."
+    ],
+    "risks": "Compiler may emit identical or larger code; ordinary verifier/site correspondence may reject. No expected gain from profile shares or prefix counts; function entry does not prove waiters branch entry.",
+    "status": "source proposed after positive original entry; producer/admission/candidate execution/timing pending"
   }
 }
