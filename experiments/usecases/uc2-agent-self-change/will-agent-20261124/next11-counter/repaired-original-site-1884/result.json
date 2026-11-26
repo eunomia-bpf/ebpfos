@@ -1,0 +1,21 @@
+{
+  "job": 1884,
+  "trial": "1795715538516672197",
+  "returncode": 0,
+  "selected_entries": 1,
+  "normal_status": "verified",
+  "load_error": 0,
+  "control_status": "verified",
+  "control_load_error": "0",
+  "log_truncated": false,
+  "site_status": "accepted",
+  "site_failures": 0,
+  "site_pending": 0,
+  "named_process_defect": "shared-original-witness-package-target-clobber",
+  "repair_verdict": "actual explicit counter input selected/loaded1;default tcp_poll unchanged,prior empty1878 retained",
+  "guest": true,
+  "program_execution": false,
+  "candidate_written": false,
+  "first_kept_gain_seconds": null,
+  "limits": "Normal verify-only plus identical-original site self-comparison,not actual counter entry,source optimization,full isolation or gain. No additional retry."
+}
