@@ -1,0 +1,33 @@
+{
+  "job": 1826,
+  "trial": "1795702222124287050",
+  "returncode": 0,
+  "source_commit": "a4d831f396",
+  "functions": [
+    {
+      "function": "pick_next_task_fair",
+      "stage": "compiled"
+    },
+    {
+      "function": "pick_task_fair",
+      "stage": "compiled"
+    },
+    {
+      "function": "fair_server_pick_task",
+      "stage": "compiled"
+    },
+    {
+      "function": "wakeup_preempt_fair",
+      "stage": "compiled"
+    },
+    {
+      "function": "pick_next_entity",
+      "stage": "compiled"
+    }
+  ],
+  "requested_not_emitted": [],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-request-order-20261126",
+  "guest": false,
+  "publication": false,
+  "limits": "Five requested roots lowered, not complete holder discovery or ordinary verifier acceptance. No installed task storage, timing, linear-scan cost or complete deadline policy claim."
+}

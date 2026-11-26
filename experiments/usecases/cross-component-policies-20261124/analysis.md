@@ -1674,3 +1674,11 @@ the same fair.c translation unit through the existing producer. The requested
 roots cover the selection helper and its direct scheduling/wakeup/server
 holders, with any non-emitted roots recorded explicitly. No guest, package,
 ordinary verifier admission, image build or benchmark change is made here.
+
+Job1826 (`trials/1795702222124287050`) completed0. All five requested roots
+(pick_next_entity, pick_task_fair, pick_next_task_fair, wakeup_preempt_fair and
+fair_server_pick_task) emitted compiled objects, with no requested root missing.
+Source projection and compiler receipts are in source-results/W2-1826. This
+is focused lowering of these roots, not proof of complete holder closure,
+normal verifier admission, installed fields or CPU/request latency. The local
+linear scan cost and missing ancestor-group priority propagation remain limits.

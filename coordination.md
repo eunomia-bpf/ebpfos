@@ -11673,3 +11673,5 @@ USECASE 2026-11-26 14:04UTC: W2显式clear证明1825 rc0，__x64_sys_prctl compi
 USECASE 2026-11-26 14:09UTC: W2补CPU消费边界源request-deadline-scheduler.patch：在既有EEVDF选择后，同一已选leaf CFS队列的eligible/on-rq非delayed任务按自身显式非零deadline择最早；group/protected-current/next-buddy选择保留，不写se.deadline、不转移lease、不改placement。局部线性扫描成本未测，非全局EDF/层级deadline或完整端到端保证。既有prepare.py仅增W2cpu选择，fair.c roots降编译待确认；无guest/发布/镜像/参数变更。1824仍按原版完整入口窗口运行。
 
 USECASE 2026-11-26 14:10UTC: W2 CPU选择源a4d831f396已推送；fair.c既有producer五个请求根证明1826/trial1795702222124287050已提交，dry-run0/free25GiB/AS12GiB。缺失/未独立输出根照实记录，不把source编译作完整holder闭包或运行结果。无W2 guest/包/参数更改。
+
+USECASE 2026-11-26 14:12UTC: W2 CPU源确认1826 rc0，五个请求fair.c根全部compiled、无缺root，source-results/W2-1826保留projection/compiler/request/receipt。仅降编译，不称全部holder闭包、普通验证通过、存储安装、线性扫描成本或请求延迟。无W2 guest/新计时。

@@ -34,7 +34,7 @@
     "wakeup_preempt_fair",
     "fair_server_pick_task"
   ],
-  "status": "focused existing-producer confirmation submitted",
+  "status": "complete0; all five requested fair.c roots compiled, no requested root missing",
   "limits": [
     "Not a full global EDF scheduler or end-to-end deadline guarantee; preserves group and slice/buddy constraints.",
     "Request id is not used to transfer ownership; application must explicitly set/clear its task lease.",
@@ -49,5 +49,6 @@
     "job": 1826,
     "trial": "1795702222124287050",
     "request": "/workspaces/store/queue/job-1826/trials/1795702222124287050/request.json"
-  }
+  },
+  "result": "source-results/W2-1826/result.json"
 }
