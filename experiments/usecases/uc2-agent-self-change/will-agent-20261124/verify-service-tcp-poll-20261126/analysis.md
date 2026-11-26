@@ -185,3 +185,44 @@ remain context,without exclusion or replay. Only1 of10 arms and0 of5
 pairs have completed;pair-00-upstream is in progress. No candidate/control
 ratio,median,keep or verified-safe gain is claimed. The single cohort and
 original service keep rule remain unchanged. Image CC/LD/AR0/0/0.
+
+The first candidate timing arm,pair-00-upstream,now ends0 with the guest
+completion marker and no debugger. Its complete raw directory and result
+are retained in cohort-1903/pair-00-upstream;the runner's emitted two-arm
+window table is saved separately,alongside pair-00-comparison.json and
+progress-through-pair-00-upstream.json. The first control remains intact.
+
+| First pair measurement | Control | Candidate |
+|---|---:|---:|
+|nginx requests/s|1566.45|1471.92|
+|nginx p99 ms|1120|1510|
+|nginx request timeouts|0|16|
+|Redis SET/GET p99 ms|107.839 / 121.983|142.975 / 105.023|
+|PostgreSQL p99 ms|3360.893|4361.368|
+|background libbpf build seconds|115.589126724|154.513719693|
+|host load1 maximum|31.03|32.11|
+|aggregate vCPU runqueue wait ms|9719193.158135|10297251.472538|
+
+The primary nginx candidate/control p99 ratio is1.3482142857142858,
+a390ms increase. This observed pair fails the predeclared ratio-below1
+condition;its16 nginx timeouts also fail the zero-request-errors condition.
+Connect/read/write/HTTP errors remain0. The five-pair median is not yet
+available. The all-five keep rule cannot be satisfied by this first pair;
+there is no kept gain. This does not attribute the regression or timeouts
+causally to the changed body. Host contention is retained,not excluded.
+
+Candidate build/ELF/validation,launch/controller,all six client/worker
+statuses,five named byte-integrity phases and pg_amcheck return0.
+Trusted1/verified0 program6 is published and restored1/1,with publication/
+restoration errors0,operations0 and pipeline_bugs0. Ordinary-13 and the
+prior site refusal remain recorded;the timing result is trusted/unverified.
+The scope observation records all three clients started;at midrun only
+Redis is still active,and after withdrawal all are false. Successful
+worker statuses do not erase request-level errors or prove full safety.
+
+There are now2/10 completed arms and1/5 complete pairs. The original
+runner is proceeding to pair-01-upstream in its alternating order;the
+remaining arms are retained under the same plan. No cohort is repeated,
+no setting or keep rule is changed,and no new guest is submitted by this
+collection step. The real-fix snapshot remains35 ended guests,unchanged
+at turn start. Image CC/LD/AR0/0/0.

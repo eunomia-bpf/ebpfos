@@ -1,0 +1,23 @@
+{
+  "job": 1903,
+  "cycle": 0,
+  "primary_metric": "nginx.p99_ms;lower is better",
+  "control": "pair-00-image/result.json",
+  "candidate": "pair-00-upstream/result.json",
+  "control_p99_ms": 1120,
+  "candidate_p99_ms": 1510,
+  "candidate_over_control": 1.3482142857142858,
+  "delta_ms": 390,
+  "delta_percent": 34.821428571428584,
+  "ratio_below_one": false,
+  "control_nginx_timeouts": 0,
+  "candidate_nginx_timeouts": 16,
+  "zero_nginx_errors_condition": false,
+  "observed_pair_keep_conditions": "failed: nginx p99 ratio >= 1 and candidate request timeouts > 0",
+  "complete_pairs": 1,
+  "planned_pairs": 5,
+  "full_cohort_median": null,
+  "full_cohort_status": "running;all original arms retained;no noise repeat",
+  "gain_kept": false,
+  "measurement_tier": "trusted unverified"
+}
