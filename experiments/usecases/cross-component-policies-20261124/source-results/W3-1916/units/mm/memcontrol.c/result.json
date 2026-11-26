@@ -1,0 +1,28 @@
+{
+  "source": "mm/memcontrol.c",
+  "functions": [
+    "mem_cgroup_css_reset",
+    "get_mem_cgroup_from_mm"
+  ],
+  "recipe": "mm/.memcontrol.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "40",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126/units/mm/memcontrol.c/compiled/40/program.o",
+      "error": "",
+      "function": "get_mem_cgroup_from_mm",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126/units/mm/memcontrol.c/compiled/40/lowered.bc"
+    },
+    {
+      "id": "92",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126/units/mm/memcontrol.c/compiled/92/program.o",
+      "error": "",
+      "function": "mem_cgroup_css_reset",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126/units/mm/memcontrol.c/compiled/92/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": []
+}

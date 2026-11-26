@@ -2042,3 +2042,22 @@ whether the extra helper imports disappear;it is not a claim of complete
 binding,normal/site admission,layout compatibility or placement. Final
 objcg/reparenting ownership,eligible node authority,population and holders
 remain open under the frozen non-NUMA image.
+
+Producer1916/trial1795725508934535256 completed0 with the committed926deebec8
+source (21GiB available before submission,AS12GiB unchanged).
+
+| Source unit | Actual emitted roots | Independent-root omission |
+|---|---|---|
+| mm/memcontrol.c | get_mem_cgroup_from_mm,mem_cgroup_css_reset | none |
+| mm/page_alloc.c | three requested roots | none |
+| mm/slub.c | fifteen emitted roots | static refill_objects |
+
+System readelf on all20 emitted objects finds no undefined
+tenant_placement_nid or active_memcg symbol. The16 added policy-helper imports
+seen in1914 are absent in this revision. Exact observations and compressed
+complete symbol tables are under source-results/W3-1916;the raw producer
+outputs remain in the recorded store path. Peak process-tree RSS was
+4032909312 bytes. This closes that added source call boundary only;other imports
+and complete typed/binding/layout/holder closure remain unverified.
+The original charging-scope accessor body was moved byte-identically,not
+reimplemented. No normal/site report,guest,image or placement result exists.

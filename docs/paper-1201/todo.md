@@ -496,3 +496,5 @@ USECASE11-26 20:29增量：1860第三对完整返回0，23.356037974→12.742847
 USECASE11-26 20:33增量：1875第二对候选返回113.454756365秒，control未回，累计3臂1对，配对差仍+90.222954256秒/0/1更快，不跨pair比较。新臂16标量/build/ELF/validation/byte/pg0，verified1/trusted0、发布恢复1/1错误0；p99ms nginx1140/RedisSET115.391 GET119.487/PG2368.088，nginx错误0，hostload31.03/vCPU等待9929456.181789ms均保留。完整raw和209臂总表/RQ7已同步；N36/M29/kept0不变，无确认或重跑。
 
 USECASE11-26 W3调用闭包源码：1914外置tenant_placement_nid引入16处无冻结Native身份的UND，现将策略getter always-inline，并把原active_memcg唯一实现原样移至sched/mm.h与setter同处，删除源文件旧定义；原get_mem_cgroup_from_mm同编译验证头文件迁移，归属选择语义不变。w3-active-owner-inline-plan.json含dry0/patch0及原helper正文逐字相同观察，提交后仅运行现有producer三TU；是否消除额外UND看实际对象，尚无绑定/准入/发布/guest结论。
+
+USECASE11-26 W3内联闭包源码926deebec8经1916/trial1795725508934535256 producer完成0：原get_mem_cgroup_from_mm/reset及page/slab共20对象实际产出，static refill_objects仍未独立产出；全部对象readelf未发现tenant_placement_nid/active_memcg未定义符号，1914新增16处helper UND已消除。AS12GiB/available21GiB/RSS4032909312B，完整符号表/资源/source-results.csv及结果在source-results/W3-1916。仅消除此新增调用边界，其他imports/类型/布局/人口/holder/最终owner/节点authority未闭合；无normal/site/guest/镜像/放置结论。

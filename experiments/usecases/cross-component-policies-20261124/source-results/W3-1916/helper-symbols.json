@@ -1,0 +1,126 @@
+{
+  "records": [
+    {
+      "function": "get_mem_cgroup_from_mm",
+      "source": "mm/memcontrol.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "mem_cgroup_css_reset",
+      "source": "mm/memcontrol.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "alloc_pages_bulk_noprof",
+      "source": "mm/page_alloc.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "__alloc_frozen_pages_noprof",
+      "source": "mm/page_alloc.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "alloc_frozen_pages_nolock_noprof",
+      "source": "mm/page_alloc.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmalloc_nolock_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmem_cache_alloc_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "slab_alloc_node",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmem_cache_alloc_lru_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmem_cache_alloc_node_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmem_cache_prefill_sheaf",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "__kmem_cache_alloc_bulk",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmem_cache_return_sheaf",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmem_cache_refill_sheaf",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "__kmalloc_node_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "__kmalloc_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "alloc_from_pcs",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "__kmalloc_cache_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "__kmalloc_cache_node_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    },
+    {
+      "function": "kmem_cache_alloc_bulk_noprof",
+      "source": "mm/slub.c",
+      "helper_symbol_rows": [],
+      "extra_helper_undefined": false
+    }
+  ],
+  "extra_helper_undefined_objects": [],
+  "limits": "Absence of the two new undefined helper imports removes only this added call boundary;other imports/typed contracts/full call closure/layout/population/owner and node eligibility remain unresolved. No placement or runtime proof;static refill_objects not independently emitted."
+}

@@ -1,0 +1,62 @@
+{
+  "job": 1916,
+  "trial": "1795725508934535256",
+  "source_commit": "926deebec8",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-active-owner-inline-source-20261126",
+  "returncode": 0,
+  "units": [
+    {
+      "source": "mm/memcontrol.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "get_mem_cgroup_from_mm",
+        "mem_cgroup_css_reset"
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "mm/page_alloc.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "alloc_pages_bulk_noprof",
+        "__alloc_frozen_pages_noprof",
+        "alloc_frozen_pages_nolock_noprof"
+      ],
+      "requested_not_emitted": []
+    },
+    {
+      "source": "mm/slub.c",
+      "status": "lowered",
+      "compiled_functions": [
+        "kmalloc_nolock_noprof",
+        "kmem_cache_alloc_noprof",
+        "slab_alloc_node",
+        "kmem_cache_alloc_lru_noprof",
+        "kmem_cache_alloc_node_noprof",
+        "kmem_cache_prefill_sheaf",
+        "__kmem_cache_alloc_bulk",
+        "kmem_cache_return_sheaf",
+        "kmem_cache_refill_sheaf",
+        "__kmalloc_node_noprof",
+        "__kmalloc_noprof",
+        "alloc_from_pcs",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_cache_node_noprof",
+        "kmem_cache_alloc_bulk_noprof"
+      ],
+      "requested_not_emitted": [
+        "refill_objects"
+      ]
+    }
+  ],
+  "sampled_tree_rss_peak_bytes": 4032909312,
+  "extra_helper_undefined_objects": [],
+  "method": "system readelf --wide --syms on every actual emitted object;exact helper symbol names only;full symbol tables retained compressed",
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Absence of the two new undefined helper imports removes only this added call boundary;other imports/typed contracts/full call closure/layout/population/owner and node eligibility remain unresolved. No placement or runtime proof;static refill_objects not independently emitted."
+}
