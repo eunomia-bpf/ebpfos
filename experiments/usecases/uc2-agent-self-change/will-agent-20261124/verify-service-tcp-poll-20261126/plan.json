@@ -23,7 +23,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "proposal_after_positive_original_entry": "Make TCP_ESTABLISHED an explicit likely fast case of the connected-state condition; otherwise evaluate the unchanged original TCP_SYN_SENT/TCP_SYN_RECV/fastopen condition. The disjunction is exactly redundant for every int state and preserves fastopen pointer read only for SYN_RECV. Preserve every poll wait, memory read/write, barrier, flag, call and return path. No source written yet.",
+  "proposal_after_positive_original_entry": "Make TCP_ESTABLISHED an explicit likely fast case of the connected-state condition; otherwise evaluate the unchanged original TCP_SYN_SENT/TCP_SYN_RECV/fastopen condition. The disjunction is exactly redundant for every int state and preserves fastopen pointer read only for SYN_RECV. Preserve every poll wait, memory read/write, barrier, flag, call and return path. Source now written only after committed positive original nginx entry.",
   "keep_rule": {
     "pairs": 5,
     "one_timing_cohort_only": true,
@@ -140,7 +140,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "Original nginx entry positive,retained before candidate C;original current normal/site rejection preserved;one candidate source/producer next",
+  "status": "One C proposal written after original nginx entry;existing single-component producer next;no candidate execution or timing",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -450,5 +450,8 @@
       "LD": 0,
       "AR": 0
     }
-  }
+  },
+  "candidate": "tcp-poll-established-likely",
+  "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/tcp_poll.c",
+  "candidate_source_written_after_entry_commit": "fafb063730"
 }
