@@ -63,7 +63,7 @@
     "LD": 0,
     "AR": 0
   },
-  "decision": "planned,not yet submitted;no gain claimed",
+  "decision": "submitted once under named runner-defect correction;no task-time outcome yet",
   "host_preparation": {
     "research_questions": [
       "RQ7",
@@ -110,5 +110,35 @@
     ],
     "full_build_child": "/sys/fs/cgroup/case4-build/case4-build",
     "boundary": "host generated scripts only;no guest execution claim"
+  },
+  "submission": {
+    "job": 1771,
+    "trial": "1795677677888174847",
+    "receipt": "/workspaces/store/queue/job-1771/trials/1795677677888174847/receipt.json",
+    "dry_run_returncode": 0,
+    "host_preparation_jobs": [
+      1769,
+      1770
+    ],
+    "memory_reference_gib": 12,
+    "per_process_address_space_limit_bytes": 12884901888,
+    "guest_memory_mib": 2048,
+    "cpus": 4,
+    "pairs": 5,
+    "arms": 10,
+    "quiet_required": false,
+    "debugger": false,
+    "observed_status": {
+      "Running": {
+        "enqueued_at": "2026-11-26T07:21:18.307297086Z",
+        "start": "2026-11-26T07:21:18.593744493Z"
+      }
+    },
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "decision": "submitted once under named runner-defect correction;no task-time outcome yet"
   }
 }

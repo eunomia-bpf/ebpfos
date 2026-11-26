@@ -170,3 +170,5 @@ cohort is planned for noise or a failed keep criterion. This plan precedes any
 corrected-cohort preparation or guest;next5-avg-vruntime-corrected-plan.json.
 
 Corrected-cohort host preparations1769/1770 both finish rc0. Actual control launch has0 loaders/1 hold;candidate launch+scoped-services has1 outer/0 inner loaders and1 hold. Both move the build into identical case4-build/case4-build. All generated shell files pass sh -n;no JIT handshake is present. These facts are preserved with the actual scripts and receipts before any corrected timing submission.
+
+The single named-defect corrected timing cohort1771/trial1795677677888174847 is submitted after its real ten-arm dry-run0 and1769/1770 host preparation. It reuses the same candidate and original keep rule;no debugger or new producer/normal load is introduced. Guest2GiB/4CPU,existing workload/windows,process-AS cap12GiB and memory reference12GiB;host available27GiB. Every arm and host-context record is kept. At submission no task-time gain or integrity result is claimed.
