@@ -40,7 +40,7 @@
     "--recipe",
     "lib/.percpu_counter.o.cmd"
   ],
-  "status": "candidate actual make entry witnessed;full diagnostic pending;timing not submitted",
+  "status": "own candidate entry/full0;unique prepared timing cohort ready,not yet submitted",
   "site_report": "pending;must precede any candidate execution",
   "first_kept_gain_seconds": null,
   "limits": "No batch/threshold/barrier/contract/CPU/benchmark tuning,no image/Native change,no estimated gain from prefix counts. Original1888 is function reach,not reach of an optimized comparison branch or candidate entry. New candidate needs its own actual-entry witness if admitted/different code. No repeat of the old identical implementation or any timed cohort. Exact retained integer/abs semantics remain explicit source premises;not a full proof.",
@@ -229,14 +229,14 @@
     "trial": "1795722990633660736",
     "request": "/workspaces/store/queue/job-1908/trials/1795722990633660736/request.json",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-entry-witness",
-    "status": "actual candidate make22302 hardware entry proven;full diagnostic pending;no timed submission",
+    "status": "actual make22302 hardware entry and full candidate diagnostic0",
     "source_result_commit": "408679edea",
     "available_gib_before_submit": 16,
     "dry_run": "0;exact1905 candidate package,single publisher/same build child,observer close before clients wait",
     "result_folder": "next12-counter-two-sided/candidate-witness-1908",
     "actual_entry": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/candidate-witness-1908/entry-result.json",
     "actual_make_entry": true,
-    "full_result": "pending"
+    "full_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/candidate-witness-1908/result.json"
   },
   "conditional_timing_command": [
     "prlimit",

@@ -1,0 +1,81 @@
+{
+  "job": 1908,
+  "trial": "1795722990633660736",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-entry-witness",
+  "returncode": 0,
+  "timed_cohort": false,
+  "original_only": false,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 142093119914,
+    "child_user_seconds": 122.638607,
+    "child_system_seconds": 59.592364,
+    "maximum_child_rss_kib": 145200,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "return_codes": {
+    "database.client-rc": "0",
+    "database.worker-rc": "0",
+    "midrun.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "redis.client-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "nginx.worker-rc": "0",
+    "nginx.client-rc": "0",
+    "launch.rc": "0",
+    "build-controller.rc": "0",
+    "bpf-stats-enable.rc": "0"
+  },
+  "whiteout_rc": "case4-build 0\ncase4-database 0\ncase4-build-path 0",
+  "service_p99_ms": {
+    "nginx.p99": 779.52,
+    "redis.set.p99": 428.543,
+    "redis.get.p99": 121.983,
+    "postgres.p99": 6146.642
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "publication": {
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "pipeline_bugs": 0
+  },
+  "hardware_entry": "../entry-result.json",
+  "host_load1_max": 32.11,
+  "host_vcpu_runqueue_wait_ms": 11512368.396575,
+  "first_kept_gain_seconds": null,
+  "limits": "Instrumented candidate diagnostic,not a matched pair or gain. Hardware make entry positive;finite prefix not frequency. Named after-withdraw byte phase precedes actual outer restoration;binding restoration not physical retirement. Site OPEN38 remains unresolved."
+}
