@@ -1,0 +1,79 @@
+{
+  "job": 1867,
+  "trial": "1795711709291591233",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-entry-witness",
+  "status": "complete0;actual new-version build entry and full diagnostic success",
+  "build_entry": {
+    "identity": "map_id_range_up",
+    "program_id": 5,
+    "address": 18446744072098938904,
+    "length": 356,
+    "hardware_hit": true,
+    "at_armed_address": true,
+    "inside_jit": true,
+    "task_comm": "make",
+    "task_pid": 10898,
+    "task_tgid": 10898,
+    "arm_reply": "OK",
+    "remove_reply": "OK",
+    "guest_completed": true,
+    "detach_reply": "OK"
+  },
+  "captured_prefix_hits": 1189,
+  "other_task_prefix_by_comm": {
+    "busybox": 19,
+    "python3.12": 1169
+  },
+  "return_codes": {
+    "database.client-rc": "0",
+    "database.worker-rc": "0",
+    "midrun.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "redis.client-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "nginx.worker-rc": "0",
+    "nginx.client-rc": "0",
+    "launch.rc": "0",
+    "build-controller.rc": "0",
+    "bpf-stats-enable.rc": "0",
+    "whiteout.rc": "case4-build 0\ncase4-database 0\ncase4-build-path 0"
+  },
+  "publication": {
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "pipeline_bugs": 0
+  },
+  "debug_build_seconds": 93.284347778,
+  "debug_service_p99_ms": {
+    "nginx.p99": 556.09,
+    "redis.set.p99": 161.535,
+    "redis.get.p99": 68.991,
+    "postgres.p99": 2097.627
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "host_load1_max": 23.49,
+  "host_vcpu_runqueue_wait_ms": 5738113.747631,
+  "task_time_delta_seconds": null,
+  "first_kept_gain_seconds": null,
+  "limits": "One untimed hardware diagnostic,not a control/candidate timing comparison or gain. Prefix includes setup/controller and stops first expected make,not count1/one-extent branch,whole-build frequency or complete scope isolation. Normal1864 verified/siteOPEN32,0failures retained,not full source proof. Named after-withdraw bytes precede actual outer restore,not postrestore byte proof. Loader receipt reports binding restoration,not physical retirement."
+}

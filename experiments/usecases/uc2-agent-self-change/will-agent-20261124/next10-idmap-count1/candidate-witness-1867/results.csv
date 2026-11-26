@@ -1,0 +1,2 @@
+job,returncode,debug_build_seconds,nginx_p99_ms,redis_set_p99_ms,redis_get_p99_ms,postgres_p99_ms,integrity,normal_tier,publication,task_delta,first_kept_gain_seconds,raw
+1867,0,93.284347778,556.09,161.535,68.991,2097.627,all related task/ELF/clientworker/5namedbytes/pg/publication checks0;after-withdraw-before-restore limit,verified1/trusted0,1/1/errors0,unmeasured;debug only,null,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-entry-witness

@@ -66,6 +66,8 @@ USECASE11-26 case2真实入口：1867新ID-map count1版本make PID/TGID10898在
 
 USECASE11-26 case2 current_time1860首对两臂0：task8.159192724→7.506834689s（差-0.652358035s），候选verified1/trusted0/pubrestore1/1/errors0；构建/ELF/服务clientworker/五命名字节/finalpg相关检查0、nginx请求错0。p99 nginx444.67→482.27、RedisSET53.983→68.415/GET42.591→69.055、PG996.45→931.286ms；hostload max13.98→22.23全部保留。仅1/5完整配对，未保留收益、不剔除/重跑，报告next9-time/cohort-1860。1867仍未给出完整诊断，不提前提交ID-map计时。
 
+USECASE11-26 case2 ID-map新版本1867完整0：make10898硬件JIT入口，observer arm/remove/detachOK；build/ELF/服务clientworker/五命名字节/finalpg/pub及launch相关检查0，verified1/trusted0、发布恢复1/1/errors0、nginx请求错0。调试build93.284347778s、p99 nginx556.09/RedisSET161.535GET68.991/PG2097.627ms均非配对基线或收益；hostload23.49保留。完整证据next10-idmap-count1/candidate-witness-1867；OPEN32及快照先于实际恢复的限制保留。1871/72计时shell准备已实证，下一步仅交唯一五对，无重跑/调优。
+
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。

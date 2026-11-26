@@ -371,6 +371,19 @@
       "data_integrity": null,
       "first_kept_gain_seconds": null,
       "limits": "Hardware prefix includes setup/controller and stops at first expected make10898. It proves execution of this new version,not count==1/one-extent branch,whole-build frequency,complete scope isolation,task gain or full service/restoration success. guest_completed means observer release lifecycle,not final job verdict. Normal1864 verified/siteOPEN32 retained;do not time until full diagnostic0."
+    },
+    "idmap_count1_witness_1867": {
+      "status": "complete0;actual make10898 entry/full related checks0/verified1trusted0/pubrestore1/1errors0",
+      "result": "next10-idmap-count1/candidate-witness-1867/result.json",
+      "debug_build_seconds": 93.284347778,
+      "debug_service_p99_ms": {
+        "nginx.p99": 556.09,
+        "redis.set.p99": 161.535,
+        "redis.get.p99": 68.991,
+        "postgres.p99": 2097.627
+      },
+      "task_time_gain": "unmeasured;not a paired control",
+      "first_kept_gain_seconds": null
     }
   }
 }
