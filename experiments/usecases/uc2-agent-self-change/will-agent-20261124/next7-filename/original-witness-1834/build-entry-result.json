@@ -1,0 +1,37 @@
+{
+  "job": 1834,
+  "trial": "1795704604109830446",
+  "status": "positive original make entry; observer build window completed/detached; final services/restoration pending",
+  "target": "filename_lookup",
+  "workload": "existing Linux tools/lib/api libapi.a -j4",
+  "original": true,
+  "entry_hits_before_first_expected_make": 379,
+  "task_comm_counts": {
+    "make": 1,
+    "busybox": 10,
+    "python3.12": 368
+  },
+  "build_make_entries": [
+    {
+      "task_comm": "make",
+      "task_pid": 7858,
+      "task_tgid": 7858,
+      "rip": 18446744072098938912,
+      "address": 18446744072098938912,
+      "hardware_hit": true,
+      "at_armed_address": true
+    }
+  ],
+  "observer": [
+    {
+      "guest_completed": true,
+      "arm_reply": "OK",
+      "remove_reply": "OK",
+      "detach_reply": "OK",
+      "observer_error": null
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-filename-original-linux-entry-witness",
+  "limits": "Captured prefix includes controller/setup, ends at first expected make. Not full-build frequency, candidate execution, optimized success-branch hit, complete service/restoration or performance result.",
+  "first_kept_gain_seconds": null
+}

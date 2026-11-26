@@ -1,0 +1,17 @@
+{
+  "workloads": {
+    "nginx": "wrk --latency -t4 -c32 -d30s http://127.0.0.1:8080/ > /output/nginx.txt 2>&1",
+    "redis": "redis-benchmark -h 127.0.0.1 -p 6379 --threads 4 --seed 42 -t set,get -n 1000000 -c 32 -r 100000 -d 256 --csv > /output/redis.csv 2>/output/redis.stderr",
+    "database": "pgbench --random-seed=42 -n -M prepared -c16 -j4 -T30 -r -l --log-prefix=/tmp/pgbench -h /tmp/pg/socket -U postgres postgres > /output/database.txt 2>/output/database.stderr"
+  },
+  "workload_parameters": "existing 5-second warmups, 30-second wrk/pgbench, one million requests per Redis SET/GET test",
+  "publication": "server scope held before workload startup",
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "load_verified_tiers": true,
+  "diagnostic": true,
+  "loader_capture": false,
+  "preloaded": false,
+  "activation": "scope publication before server creation",
+  "scope_limit": "Server scopes and application completion are observed; file/request choices are unmeasured",
+  "integrity": "standard application errors, sampled HTTP response bytes and a retained Redis value across phases, plus pg_amcheck; not every benchmark response is byte-validated"
+}
