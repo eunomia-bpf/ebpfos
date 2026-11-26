@@ -1,3 +1,5 @@
+VERIFY11-26 06:09（RQ7/RQ5）：1741三完整对存在control/candidate build cgroup不同路径混杂，已定格not_measured并结束readahead，不再重跑。后续opt-in --build-cgroup-path已通过1753/54、1757/58实际脚本同case4-build/case4-build核对（既有USECASE默认不改）。新增idmap候选1751完成但1752因冻结Native缺cmp_map_id符号、0指令处理而不可加载，未发布/未计时。另有正样本1/1244的avg_vruntime常量除法版1755单组件完成520→560B，1756原/候选普通均verified；site候选OPEN20/0failures，未改contract/verifier。一次5对实测1759/trial1795673351624331489已提交/启动，提前keep规则不变，当前不声称收益。结果/全部输入在will-agent-20261124/next5-idmap、next5-avg-vruntime，镜像CC/LD/AR0/0/0。
+
 # will verify tree
 
 VERIFY16:15运行推进（RQ2/RQ5/RQ6/RQ7）：1386实际106verified/736trusted，kernel/请求842项一致，800入口36表pub-rest0错，23次编译及应用全通过，结果72c1a60eab。1393当前官方签名Kilted355原包已保留，五精确版本固定给新40臂；1702unit追加恢复、现1400复用wait-only等最后unit marker后生成loop，无镜像编译。1395在两个Native消费者结束后已从单Native槽位真实启动stock7.1.8-070108-generic，nginx十臂rc0，其余进行；AOT1331并发明确记录，非quiet，结束自动写恢复request供服务cmp恢复c642。Native1356有102callback/13写相关但cc1 OOM导致整轮失败，未隐去。所有新timed case3/26仍在stock/恢复/producer及AOT结束后独占，stream继续后置。

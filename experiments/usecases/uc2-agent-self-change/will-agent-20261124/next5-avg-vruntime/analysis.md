@@ -48,3 +48,11 @@ in the verified tier. No trusted fallback is requested. Any missing positive
 execution witness or incomplete arm precludes a kept-gain claim. Counters
 of zero alone will not be interpreted as proof of absence. No extra micro
 or diagnostic/timing repetition is introduced to obtain a favorable result.
+
+The single five-pair cohort is submitted as1759/trial1795673351624331489
+after both host scope checks and the real ten-arm dry-run. Every arm retains
+its result; no quiet lock is taken. Guest remains2GiB/4vCPU with the existing
+workloads/windows. The process address-space cap is12GiB (job memory reference
+also12GiB); host MemAvailable26GiB at submission. No additional diagnostic,
+micro or repeated timing cohort is submitted. Execution/integrity/task-time
+results are not yet available in this submission record. No gain is claimed.
