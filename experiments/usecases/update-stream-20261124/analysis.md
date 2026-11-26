@@ -1255,3 +1255,9 @@ No publish/detach interval exists. Three workers,build/ELF,initial and
 after-withdraw integrity and pg_amcheck return0. No guest replay,producer,
 frontend or image compilation is involved:CC/LD/AR0/0/0. Next collection
 continues unattended from the committed30-guest table while1903 measures.
+
+The30-guest snapshot and service submission are published in3b6c5f315b.
+Successor1906/trial1795721713054469416 is submitted after actual dry-run0
+and exact request verification,1GiB reference/address limit,unattended.
+Its next result is consumed at the next turn start alongside service1903;
+no collector becomes the lane's wait point.
