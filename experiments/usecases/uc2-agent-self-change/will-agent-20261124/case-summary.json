@@ -183,7 +183,7 @@
     ],
     "first_kept_gain_seconds": null,
     "loop_complete": false,
-    "open": "No kept gain; Linux tools/lib/api lacks a successful matched candidate timing cohort. Current_time original1847 complete0; candidate1852 published verified/actual make9724 entry, final services/integrity/restoration pending. Timed shell preparations1853/1854 complete0, no timing submitted.",
+    "open": "No kept gain yet. Current_time candidate1852 full0/verified1pubrestore1/1/all16checks0. Only5pairLinuxcohort1860 submitted;no timing verdict yet. Item19 OPEN8 remains.",
     "inventory": "versions.csv (28 version/set rows) plus pending-versions.json (5 allocator proposals); prior counts historical, not official coverage numbers.",
     "reach_correction": "Registered program run_cnt0 is not absence for direct kernel calls. Hardware witnesses1786/1787/1788 positive1194/1/3 in one build each.",
     "integrity_limit": "Named after-withdraw byte snapshot precedes actual outer restoration.",
@@ -248,12 +248,15 @@
       "timing_submitted": false,
       "first_kept_gain_seconds": null,
       "candidate_published": true,
-      "entry_status": "actual make9724 at candidateJIT;observer complete/detached;final diagnostic pending",
+      "entry_status": "complete0;actual make9724/all16rc0/verified1pubrestore1/1/errors0/nginxerrors0",
       "timed_host_preparations": [
         1853,
         1854
       ],
-      "entry_evidence": "next9-time/candidate-witness-1852/build-entry-result.json"
+      "entry_evidence": "next9-time/candidate-witness-1852/build-entry-result.json",
+      "cohort_job": 1860,
+      "cohort_result": "pending",
+      "diagnostic_result": "next9-time/candidate-witness-1852/result.json"
     }
   }
 }
