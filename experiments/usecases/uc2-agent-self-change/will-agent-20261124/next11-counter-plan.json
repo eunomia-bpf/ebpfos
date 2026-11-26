@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "original bind1876 andhostentryprep1877 complete0;ordinary/site1878 queued,no actual witness or Ccandidate",
+  "status": "1878 targetclobber defect retained;explicit target binding repair before one normal/site retry;no Ccandidate",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -95,9 +95,9 @@
     "--witness-function",
     "percpu_counter_add_batch",
     "--switch-package",
-    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
     "--run",
-    "20261126-counter-original-libbpf-entry-witness",
+    "20261126-counter-original-libbpf-entry-witness-r2",
     "switch-run"
   ],
   "entry_preparation_command": [
@@ -125,12 +125,12 @@
     "--witness-function",
     "percpu_counter_add_batch",
     "--switch-package",
-    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
     "--run",
-    "20261126-counter-original-libbpf-entry-witness",
+    "20261126-counter-original-libbpf-entry-witness-r2",
     "switch-prepare"
   ],
-  "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
   "candidate_idea_after_actual_entry": "Express the existing signed abs(sum) as unsigned xor/subtract sign-mask magnitude while retaining the signed comparison,including original wrapping S64_MIN behavior and nonpositive batch cases. Cache only per-attempt sum. Preserve local cmpxchg retry/count update,slow-path IRQ-safe lock/re-read/subtract and batch parameter. No changed threshold,caller contract,barrier or exclusion. Candidate not yet written; compare actual BPF against recompiled baseline and stop if identical.",
   "limits": "Profiles select a possible target only. Need actual build make hardware entry of original before C;ordinary/site report before execution. No gain estimate from sample share. Frozen HAVE_CMPXCHG_LOCAL source branch;no kernel/config/image/Native build.",
   "sequence": [
@@ -182,15 +182,36 @@
     "job": 1878,
     "trial": "1795714953140589750",
     "request": "/workspaces/store/queue/job-1878/trials/1795714953140589750/request.json",
-    "status": "submitted;no completed result yet",
+    "status": "ended outer0/inner1,0selected entries,no counter admission;shared-original-witness-package-target-clobber",
     "dry_run": "complete0;original-only unchanged path",
     "available_gib_before_submit": 15,
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-original-sites-20261126",
-    "queue_note": "Started same queued1878 once by ID after MemAvailable24GiB/quiet.lockabsent,12GiBAS and frozen6GiBguest known. Existing guest memory reserve remains in force;no group/other job/setting change or repeat."
+    "queue_note": "Started same queued1878 once by ID after MemAvailable24GiB/quiet.lockabsent,12GiBAS and frozen6GiBguest known. Existing guest memory reserve remains in force;no group/other job/setting change or repeat.",
+    "result": "next11-counter/original-site-1878/result.json"
   },
   "source_semantics_before_candidate": {
     "evidence": "next11-counter/source-semantics/facts.json",
     "retained_ir": "next11-counter/source-semantics/retained-function.ll.gz",
     "note": "Original source documents abs(signed minimum) as undefined;retained actual IR explicitly uses nonpoisoning/wrapping abs. Candidate idea preserves this retained behavior and signed batch comparison;new baseline still required. No new C written."
-  }
+  },
+  "named_process_defect": "shared-original-witness-package-target-clobber",
+  "repaired_original_package_preparation_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc1-specialized/application_cases.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--run",
+    "20261126-counter-original-entry-package",
+    "--jit-witness",
+    "--witness-function",
+    "percpu_counter_add_batch",
+    "--switch-package",
+    "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/percpu_counter_add_batch/package",
+    "prepare"
+  ]
 }

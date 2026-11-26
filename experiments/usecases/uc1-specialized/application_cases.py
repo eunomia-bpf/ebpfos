@@ -401,7 +401,7 @@ def policy_source(original, sync_only=False):
 
 
 def prepare_policy(tree, run, image, sync_only=False, jit_witness=False,
-                   witness_function='filemap_fault'):
+                   witness_function='filemap_fault', witness_package=None):
     """Compile a policy candidate and its original using the shared proposal path."""
     from tools.aot.outputs import write_if_changed
     from runtime.link.source_proposal import prepare as compile_proposal
@@ -413,7 +413,8 @@ def prepare_policy(tree, run, image, sync_only=False, jit_witness=False,
         from tools.aot.frames import frames
         entries = json.loads((tree/'inputs/prepared/entries.json').read_text())
         original = [entry for entry in entries if entry['target'] == witness_function]
-        work = tree/'inputs/usecases/application-execution-witness'
+        work = (Path(witness_package).parent if witness_package is not None else
+                tree/'inputs/usecases/application-execution-witness')
         raw = tree/'raw/usecase-applications'/run
         work.mkdir(parents=True, exist_ok=True)
         def rebind(item):
@@ -2213,7 +2214,7 @@ def argument_parser():
     p.add_argument('--switch-catalog', type=Path,
                    help='current discovery catalog for operations component preparation')
     p.add_argument('--switch-package', type=Path,
-                   help='existing prepared package for the mid-run loader; omit for a co-run control')
+                   help='existing loader package; with --jit-witness prepare, its parent is the original binding work directory')
     p.add_argument('--switch-global', action='store_true',
                    help='publish the package globally after service warmups; start timed clients and compilation while live')
     p.add_argument('--switch-pairs',type=int,default=0,
@@ -2344,7 +2345,8 @@ def main():
     if a.jit_witness:
         a.policy = 'original'
     if a.action == 'prepare':
-        prepare_policy(a.tree, a.run, a.image, a.sync_only, a.jit_witness, a.witness_function)
+        prepare_policy(a.tree, a.run, a.image, a.sync_only, a.jit_witness,
+                       a.witness_function, a.switch_package)
         return
     if a.action == 'witness':
         if a.jit_witness:

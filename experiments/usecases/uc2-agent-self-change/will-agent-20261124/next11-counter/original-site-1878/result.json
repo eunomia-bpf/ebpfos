@@ -1,0 +1,15 @@
+{
+  "job": 1878,
+  "trial": "1795714953140589750",
+  "outer_returncode": 0,
+  "inner_returncode": 1,
+  "selected_entries": 0,
+  "ordinary_status": "not attempted for counter",
+  "site_status": "no program result",
+  "named_process_defect": "shared-original-witness-package-target-clobber",
+  "evidence": "Dryrun retained1counter entry;at execution default package image.tsv had been rebound to tcp_poll;filter selected0,origins empty,load worker missingobjects.csv. Actual outer replay0 is not admission success.",
+  "fix": "Existing original prepare accepts existing --switch-package parent as binding work;explicit target input avoids default mutable package without changing default consumers or compiling an image.",
+  "witness_submitted": false,
+  "candidate_written": false,
+  "first_kept_gain_seconds": null
+}

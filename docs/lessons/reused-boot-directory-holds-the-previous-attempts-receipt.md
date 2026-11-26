@@ -35,3 +35,13 @@ says.
 PERF hit the same thing independently (jobs 957/958) and noted it in
 `experiments/perf/attribution/analysis.md`: "The old packed export record in that
 reused directory describes the previous 17:17 boot, not this attempt."
+
+On November26, queued original-witness report1878 selected zero counter entries
+although its dry-run selected one: another target rebound the shared default
+original package to tcp_poll before the queued report read it. The outer replay
+returned0 but its inner load returned1 with empty origins, so this was no
+ordinary/site verdict. Original preparation now accepts the existing explicit
+--switch-package parent as its binding work, leaving the default consumers
+unchanged. The counter target uses one stable input package under its own
+target name; no kernel/image/source copy or new call-path check is involved.
+Evidence is next11-counter/original-site-1878 in the case2 experiment directory.
