@@ -1,0 +1,22 @@
+{
+  "source_stage": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110",
+  "diagnostic_stage": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-recomposition/stage-110",
+  "files": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-recomposition/stage-110/projection.json",
+      "retains": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/projection.json",
+      "representation": "same immutable file inode"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-recomposition/stage-110/producer/candidate-units.tsv",
+      "retains": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/producer/candidate-units.tsv",
+      "representation": "same immutable file inode"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-recomposition/stage-110/producer/release-selection.json",
+      "retains": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/ported/stage-110/producer/release-selection.json",
+      "representation": "same immutable file inode"
+    }
+  ],
+  "purpose": "Reuse canonical1799 Source units and projection; only metadata/index links, no source copy or second build tree; full1801 runtime objects remain untouched"
+}

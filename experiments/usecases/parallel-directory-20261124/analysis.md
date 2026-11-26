@@ -802,3 +802,16 @@ failures,while every proposed row(including all45 missing placeholders)
 continues to override that pool. This is a focused recomposition,not a
 second full frontend run. The532 requested original provider files are
 still absent at this observation and are kept separate.
+
+The focused recomposition plan selects exactly the96 previous type/ABI/
+duplicate-symbol failures and uses the actual1804 Native ABI pool. Its
+metadata/index hard links reference the single1799 Source products;no C
+source or compiler/build tree is copied. New diagnostic output is separate
+from the full1801 raw runtime package,which stays unchanged. Actual dry-run
+selects96. The pool contains old original units for two previously missing
+proposed roots;the existing producer's full1293-row candidate overlay
+keeps both missing placeholders. They are not restored with old bodies.
+The532 missing unchanged files and281 first-missing-input groups are not
+replayed. A new first diagnostic may appear after a type mismatch is closed.
+The result will describe this96-group subset;the original495 success rows
+are not silently assumed to pass with another provider pool.

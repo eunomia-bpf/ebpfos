@@ -1,3 +1,5 @@
+VERIFY W1 focused recomposition已计划（RQ2）：只选1801的96类型/ABI/重复失败组，既有update_stream --native-unit-library复用1804实际pool；已dry0选96。新diagnostic stage只hardlink既有projection/Source索引/selection，所有实际IR仍引用1799单份产品，1801完整raw包不覆盖。所有1293proposed行含45placeholder保持覆盖，pool里两旧root也不补；532原provider仍缺，281首缺输入组不重跑。无C前端/镜像构建/guest，Native原syscall ABI限制和W1迁移仍open。
+
 VERIFY W1原代码对照1804（RQ2）：1484 retained Source成员准备全0/1484产物，路径修复实际验证；最终原sys_call_table组合仍entry_program_address ABI不匹配，故有独立于W1变更的producer/ABI界面限制，但不据此解释所有错误。全记录+逐成员CSV在native-identity-1804；下一步只对原96个类型/ABI/重复symbol失败组复用该Native ABI pool，所有1293候选行含45missing保持覆盖，无C前端/镜像编译/guest。532原provider文件现仍缺，handoff不变。
 
 VERIFY W1路径修复实际验证开始（RQ2）：75e427a075已推，只规范optional facts路径；1804/trial1795693556945483979实际Running，首成员HAS_UNMAPPED_ID生成pointer/formal绝对路径、frontend end0，1484完整control待结果。1803原111652562B归档被GitHub单文件上限拒绝后，仅重打包当时唯一未发布自有commit，7片≤16MiB拼接逐字节一致，完整原档留store；无已发布历史改写/无force push。镜像CC/LD/AR0/0/0、无新C前端/guest。
