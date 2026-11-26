@@ -46,7 +46,21 @@
   "attribution": "Profiles prove guest execution during the build window, not PID ownership; the compiled scoped version needs its own execution observation. This lock path is distinct from VERIFY wake placement.",
   "configuration": "CONFIG_HYPERVISOR_GUEST unset; native queued slowpath and pending wait compiled, no paravirt alternative assumption",
   "keep_rule": "One five-pair cohort, unchanged workloads. All task/ELF/byte/pg_amcheck and client/worker checks0; publication/restoration0; actual target execution observed; faster in all5 pairs and median delta<=-0.5% control median; otherwise withdraw. No repeat for noise; no new pipeline gate.",
-  "status": "reach and rule recorded before source/producer",
+  "status": "source written after reach260ba97f52; producer pending",
   "site_report": "item19 original/candidate replay before any workload; preserve rejection with reason; no trusted fallback run",
-  "frozen": "No kernel/image/Native/tool rebuild, no workload setting change, no micro, no paper edit"
+  "frozen": "No kernel/image/Native/tool rebuild, no workload setting change, no micro, no paper edit",
+  "producer_command": [
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-next5-qspin-20261126",
+    "--function",
+    "queued_spin_lock_slowpath",
+    "--source",
+    "kernel/locking/qspinlock.c",
+    "--recipe",
+    "kernel/locking/.qspinlock.o.cmd"
+  ]
 }

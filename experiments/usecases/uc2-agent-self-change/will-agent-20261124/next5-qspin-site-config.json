@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "queued_spin_lock_slowpath-original",
+      "baseline": "queued_spin_lock_slowpath-original",
+      "family": "build-qspin-pending",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "queued_spin_lock_slowpath"
+      ]
+    },
+    {
+      "id": "queued_spin_lock_slowpath-candidate",
+      "baseline": "queued_spin_lock_slowpath-original",
+      "family": "build-qspin-pending",
+      "files": "{tree}/raw/agent-next5-qspin-20261126/package/files.json",
+      "functions": [
+        "queued_spin_lock_slowpath"
+      ]
+    }
+  ]
+}
