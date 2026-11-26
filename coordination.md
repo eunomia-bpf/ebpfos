@@ -1,3 +1,5 @@
+VERIFY W1原代码对照1804（RQ2）：1484 retained Source成员准备全0/1484产物，路径修复实际验证；最终原sys_call_table组合仍entry_program_address ABI不匹配，故有独立于W1变更的producer/ABI界面限制，但不据此解释所有错误。全记录+逐成员CSV在native-identity-1804；下一步只对原96个类型/ABI/重复symbol失败组复用该Native ABI pool，所有1293候选行含45missing保持覆盖，无C前端/镜像编译/guest。532原provider文件现仍缺，handoff不变。
+
 VERIFY W1路径修复实际验证开始（RQ2）：75e427a075已推，只规范optional facts路径；1804/trial1795693556945483979实际Running，首成员HAS_UNMAPPED_ID生成pointer/formal绝对路径、frontend end0，1484完整control待结果。1803原111652562B归档被GitHub单文件上限拒绝后，仅重打包当时唯一未发布自有commit，7片≤16MiB拼接逐字节一致，完整原档留store；无已发布历史改写/无force push。镜像CC/LD/AR0/0/0、无新C前端/guest。
 
 VERIFY W1第二输入缺陷及修复（RQ2）：1803仍1484 make2/产品0，已恢复formal fact被读到，但native-pointer-fields相对repo路径在tree/build被make解释，尚无类型结论。原始生成recipes/所有失败日志完整归档。修同一runtime/link/source_proposal入口：3可选事实路径在caller处resolve，依赖和命令一致，不改任何compiler比较/规则/调用路径；随后同一保留IR对照验证，不C编译/镜像重建。

@@ -1,0 +1,14 @@
+{
+  "archive_bytes": 21315631,
+  "parts": [
+    {
+      "name": "part-00",
+      "bytes": 16777216
+    },
+    {
+      "name": "part-01",
+      "bytes": 4538415
+    }
+  ],
+  "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/previous-runs/1804-completed-records.zip"
+}

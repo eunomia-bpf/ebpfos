@@ -137,5 +137,44 @@
       "returncode": 0
     },
     "scope": "Generated path resolution and first retained-IR preparation only; final control pending"
+  },
+  "result": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "job": 1804,
+    "trial": "1795693556945483979",
+    "queue_returncode": 0,
+    "retained_Source_members": 1484,
+    "products": 1484,
+    "member_returncodes": {
+      "0": 1484
+    },
+    "composition": false,
+    "first_composition_diagnostic": "component unit ABI mismatch: entry_program_address",
+    "input_path_fix": "validated by all1484 successful retained-IR preparations",
+    "source": "Original unchanged Native inputs, not W1 changed bodies",
+    "provider_pool": "/workspaces/store/trees/edit-loop-native/raw/w1-closure-port-r3-20261126/native-identity-control/native-unit-inputs/units.tsv",
+    "memory": {
+      "budget_bytes": 12884901888,
+      "declared_budget_bytes": 12884901888,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 1442693120,
+      "sampled_tree_pss_peak_bytes": 1432765440,
+      "pss_fallback_processes": 3,
+      "aggregate_budget_exceeded": false,
+      "event": "end"
+    },
+    "C_frontends": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "new_guest": false,
+    "limits": "First original-code composition mismatch shows a producer/ABI boundary limitation without W1 changes. It does not classify every W1 type error or discharge its layout/migration/state obligations."
   }
 }

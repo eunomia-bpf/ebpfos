@@ -779,3 +779,26 @@ boundary,so dependencies and actual commands use the same absolute names.
 No compiler comparison,verifier rule,admission or publication changes. The
 same unchanged-code retained-input control exercises this path repair;
 no C frontend or image rebuild is needed.
+
+## Corrected retained-input control1804 (RQ2)
+
+The corrected job completes in1266.58s with all1484 original retained
+Source members returning0 and1484 products. No C frontend ran. This
+validates the fact-path repair through the real producer. Final composition
+of the original operations:sys_call_table still stops at an ABI mismatch
+for entry_program_address;no composed control or normal verdict is claimed.
+The mismatch occurs with unchanged original code,so this production path
+has a boundary/representation limitation independent of W1. It does not
+explain every other W1 mismatch or establish the new branch's contracts.
+
+All member results,unit index,complete metadata/log records and queue
+evidence are retained in native-identity-1804. Original generated recipes
+and IR remain in the canonical raw producer pool;the completed metadata
+archive records every diagnostic. RSS1442693120B/PSS1432765440B,three PSS
+fallbacks,12GiB observation reference not exceeded,per-process AS12GiB.
+Image CC/LD/AR0/0/0,no guest. The resulting Native ABI pool can now be
+supplied to the existing W1 producer for its96 previous type/ABI/duplicate
+failures,while every proposed row(including all45 missing placeholders)
+continues to override that pool. This is a focused recomposition,not a
+second full frontend run. The532 requested original provider files are
+still absent at this observation and are kept separate.
