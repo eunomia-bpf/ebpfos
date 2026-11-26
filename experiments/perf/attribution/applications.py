@@ -461,7 +461,8 @@ def count_executed(tree, out, image, rips, sampler):
                   population='tree definition census', population_definitions=len(definitions),
                   distinct_definitions_observed=observed['distinct'],
                   samples_in_definitions=observed['samples_in_definitions'],
-                  samples_unnamed=observed['samples_unnamed'],
+                  samples_in_image_text_outside_census=observed['samples_in_other_text'],
+                  samples_in_no_text_symbol=observed['samples_unnamed'],
                   window=sampler.get('window'), scope=sampler.get('scope'), sampler=sampler,
                   bias=('time-based QMP sampling of every vCPU through `info registers -a`; '
                         'each round stops all vCPUs, so an idle vCPU is sampled too. It is '

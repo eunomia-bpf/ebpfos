@@ -175,4 +175,5 @@ def executed_definitions(rips, vmlinux=None, kallsyms=None, definitions=None):
     selected = named if definitions is None else {n:c for n,c in named.items() if n in definitions}
     return dict(counts=selected, distinct=len(selected),
                 samples_in_definitions=sum(selected.values()),
+                samples_in_other_text=sum(c for n,c in named.items() if n not in selected),
                 samples_unnamed=sum(c for n,c in counts.items() if n.startswith('0x')))
