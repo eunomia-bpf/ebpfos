@@ -29,5 +29,9 @@
   "memory_reference_gib": 12,
   "per_process_address_space_limit_bytes": 12884901888,
   "estimated_additional_bytes": 536870912,
-  "limits": "Compiler discovery only, not a load/admission or shared-layout verdict. Boot-only and missing/inline records remain explicit. Existing prefix-based discovery path unchanged."
+  "limits": "Compiler discovery only, not a load/admission or shared-layout verdict. Boot-only and missing/inline records remain explicit. Existing prefix-based discovery path unchanged.",
+  "submission": {
+    "job": "1807",
+    "receipt": "/workspaces/store/queue/job-1807/trials/1795697042065031820/receipt.json"
+  }
 }

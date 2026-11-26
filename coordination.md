@@ -1,3 +1,5 @@
+VERIFY item21当前holder发现已提交（RQ2）：1807/trial1795697042065031820，现有prepare --component-roots接75个不同实际target，同一reader/inline输入/after-initmem路线；提交前dry0、available25GiB，mem参考12GiB/进程AS12GiB。仅宿主发现，无C前端/编译器重建/镜像构建/guest。61后修复包已在8ef50cf3d5归档，81entries/22函数缺，历史5ee投影/4个init符号记录仍保留；不当作当前c642绑定/完整holder覆盖或live结果。
+
 VERIFY item21 fix-after host包1806（RQ2）：完成0，79提交中61包/81entries、18提交无entry，103函数中22缺、0包装错误；原数据全保留在real-fix-updates-20261126/package-1806。当前Native ELF81精确target均有符号，但4.init.text，符号存在不是启动后存活/历史ABI兼容/所有inline holders证明。继续既有reader当前holder/inline闭包，然后才准备live材料；不重复已跑上游14。无C前端/镜像编译/guest。
 
 VERIFY item21后半段推进（RQ2）：核对到上游14候选USECASE已跑，不重复。真实fix-after在线流尚缺；本机103对retained输入81fixed半边有load plan/22缺，原projection含5ee基线。existing packages.py增--real-fix-inputs仅从producer new观察与真实entry maps并行准备，保留103分母/缺record/历史基线；不编译/恢复/加载/改镜像，已dry0。Host计划与输入在update-stream-20261124/real-fix-updates-20261126；先产物后读current Native绑定/字段和item19报告，未给在线/安全结论。
