@@ -1,3 +1,5 @@
+VERIFY11-26，19:58指示第2步（RQ2/RQ5）：第1步0318893560已推。三OOM已定位普通verifier state cloning：walk_page_range_debug/__trace_probe_log_err在bpf_copy_verifier_state+0x1ae复制128B栈槽状态数组，regex_match_full在+0x15f分配1856B函数帧；Native机器码/行号与串口调用栈对应。不可回收slab峰1661436/1667236/1665324KiB，加载器用户态anon RSS仅约1–2MiB，死后slab回约11MiB。三目标最终判定缺失，vmap sibling原有缺符号-2单列；非trusted执行/应用构建OOM，不能推永久泄漏或把全部slab逐字节归属。完整数据/analysis/RQ5已记；无新guest、重编、参数或规则改动。
+
 VERIFY11-26，19:58指示第1步（RQ2/RQ5）：release_task fault具名为历史布局对象接入当前镜像。保留BPF PC9/10与JIT+0x58/+0x5f均取task+0x590再cred+0x68，源exit.c:261的task_ucounts(p)；本镜像对应0x610/0x70，旧task偏移实际落CPU timer rb_node。BTF、native反汇编、无CO-RE记录及串口机器码彼此对应；故障先于sighand补丁变化，非后修复源码或JIT编码错误。普通-13后trusted19跳过proof并崩溃，是trusted边界证据、非verified准入；完整数据/analysis/RQ5已记。继续第2步OOM归因，不起新guest/重编/改准入。
 
 VERIFY11-26 19:38（RQ2）：后台1906完成0，next-arm-after-30共31结束guest/27收据；12完整/2部分/13无绑定及3OOM不变，新增ad1cafa1无最终receipt/export但串口发布恢复2/2后release_task trusted19三次NULL Oops（JIT+0x5f,CR2=0x68），build2。完整raw/observations.json已留，不计完整成功或OOM；最终服务未知也不被summary旧3失败数覆盖。主任务1903唯一服务五对运行，无性能结论。本turn不再追加observer，下一turn开头消费新目录；冻结项及论文不改、CC/LD/AR0/0/0。

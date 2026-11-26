@@ -1,0 +1,675 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+7EFCAD30+7EF0AD30 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM...
+c[?7l[2JCASE_APPLICATIONS_START
+COMPONENT_PHASE setup
+tail: can't open '/output/build-controller.stdout': No such file or directory
+tail: can't open '/output/build-controller.stderr': No such file or directory
+tail: can't open '/output/build-controller.rc': No such file or directory
+tail: can't open '/output/build.done': No such file or directory
+tail: can't open '/output/build-metrics.json': No such file or directory
+tail: can't open '/output/nginx.txt': No such file or directory
+tail: can't open '/output/redis.csv': No such file or directory
+tail: can't open '/output/database.txt': No such file or directory
+tail: can't open '/output/database.stderr': No such file or directory
+tail: can't open '/output/nginx.client-rc': No such file or directory
+tail: can't open '/output/nginx.worker-rc': No such file or directory
+tail: can't open '/output/redis.client-rc': No such file or directory
+tail: can't open '/output/redis.worker-rc': No such file or directory
+tail: can't open '/output/database.client-rc': No such file or directory
+tail: can't open '/output/database.worker-rc': No such file or directory
+==> /output/controller.stderr <==
+
+==> /output/publication.stdout <==
+
+==> /output/publication.stderr <==
+
+==> /output/nginx.worker.stderr <==
+
+==> /output/redis.worker.stderr <==
+
+==> /output/database.worker.stderr <==
+COMPONENT_PHASE data-mount
+EXT4-fs (vda): mounted filesystem 4d03eae9-5d15-46a9-9439-f0d346b8ec92 ro with ordered data mode. Quota mode: disabled.
+overlayfs: failed to set xattr on upper
+overlayfs: ...falling back to uuid=null.
+COMPONENT_PHASE data-ready
+COMPONENT_PHASE warm-ready 1
+CASE_REALTIME_START
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 200032
+tail: /output/build-controller.stdout has appeared; following end of new file
+tail: /output/build-controller.stderr has appeared; following end of new file
+tail: /output/nginx.txt has appeared; following end of new file
+tail: /output/redis.csv has appeared; following end of new file
+
+==> /output/redis.csv <==
+"test","rps","avg_latency_ms","min_latency_ms","p50_latency_ms","p95_latency_ms","p99_latency_ms","max_latency_ms"
+tail: /output/database.txt has appeared; following end of new file
+
+==> /output/database.txt <==
+pgbench (16.4)
+tail: /output/database.stderr has appeared; following end of new file
+
+==> /output/database.stderr <==
+pgbench: setting random seed to 42
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 202508
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 206350
+rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+rcu: 	1-...0: (1 GPs behind) idle=e394/1/0x4000000000000000 softirq=42660/42661 fqs=2337
+rcu: 	(detected by 0, t=21007 jiffies, g=63465, q=111159 ncpus=4)
+Sending NMI from CPU 0 to CPUs 1:
+NMI backtrace for cpu 1
+CPU: 1 UID: 0 PID: 7066 Comm: busybox Not tainted 7.1.8+ #1 PREEMPTLAZY 
+RIP: 0010:memcpy_orig+0x29/0x110
+Code: 00 48 89 f8 48 83 fa 20 72 7e 40 38 fe 7c 35 48 83 ea 20 48 83 ea 20 4c 8b 06 4c 8b 4e 08 4c 8b 56 10 4c 8b 5e 18 48 8d 76 20 <4c> 89 07 4c 89 4f 08 4c 89 57 10 4c 89 5f 18 48 8d 7f 20 73 d4 83
+RSP: 0000:ffff888013a97dd0 EFLAGS: 00000206
+RAX: ffff88801e600000 RBX: 0000000000019f20 RCX: ffffea0000000000
+RDX: 0000000000000fc0 RSI: ffff888019f20020 RDI: ffff88801e600000
+RBP: ffffea000067c800 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000000 R12: ffff888013a97e68
+R13: ffffea0000798000 R14: 000000000060cfd0 R15: 000ffffffffff000
+FS:  0000000020a413c0(0000) GS:ffff8880f5c2b000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000000000060cfd0 CR3: 000000007b977000 CR4: 00000000003506b0
+Call Trace:
+ <TASK>
+ handle_mm_fault+0x1d34/0x1d50
+ ? ebpfos_ptview_bind+0x50c/0x610
+ do_user_addr_fault+0x27f/0x4f0
+ exc_page_fault+0x58/0x80
+ asm_exc_page_fault+0x22/0x30
+RIP: 0033:0x4bde50
+Code: 75 d8 4c 89 ef e8 50 6d f6 ff 48 8b 80 88 00 00 00 48 c7 00 00 00 00 00 48 c7 40 08 00 00 00 00 eb b8 0f 1f 84 00 00 00 00 00 <48> 83 05 78 f1 14 00 04 48 8b 05 a9 d2 14 00 66 0f ef c0 48 c7 05
+RSP: 002b:00007ffe7de6e8d0 EFLAGS: 00010246
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: 00000000004e59e1
+RDX: 0000000000000000 RSI: 0000000000000018 RDI: 0000000020a416a0
+RBP: 00007ffe7de6e9d0 R08: 0000000000000000 R09: 0000000020a44d00
+R10: 0000000020a41690 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+INFO: NMI handler (nmi_cpu_backtrace_handler) took too long to run: 6.708 msecs
+rcu: rcu_sched kthread starved for 3393 jiffies! g63465 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=3
+rcu: 	Unless rcu_sched kthread gets sufficient CPU time, OOM is now expected behavior.
+rcu: RCU grace-period kthread stack dump:
+task:rcu_sched       state:R  running task     stack:0     pid:14    tgid:14    ppid:2      task_flags:0x208040 flags:0x00080000
+Call Trace:
+ <TASK>
+ __schedule+0x654/0x710
+ ? finish_task_switch+0x160/0x2a0
+ preempt_schedule_irq+0x2c/0x50
+ irqentry_exit+0x69/0x180
+ asm_sysvec_apic_timer_interrupt+0x16/0x20
+RIP: 0010:_raw_spin_unlock_irqrestore+0x11/0x20
+Code: b9 ff 00 00 00 31 c0 f0 0f b1 0f 0f 85 88 04 00 00 c3 cc cc cc cc cc cc cc c6 07 00 0f ba e6 09 73 01 fb 65 ff 0d fb a6 ca 00 <74> 01 c3 e8 87 37 a4 ff c3 cc cc cc cc cc cc c6 07 00 fb 65 ff 0d
+RSP: 0018:ffff8880002d3e58 EFLAGS: 00000287
+RAX: 0000000000000040 RBX: 0000000000000002 RCX: 0000000000000002
+RDX: 0000000000000040 RSI: 0000000000000246 RDI: ffffffff8209a680
+RBP: ffff8880780a59c0 R08: 0000005a5e9ebdb6 R09: 00000000002332fe
+R10: 0000000000020ce0 R11: 00000028899d5d2e R12: ffff888000262dc0
+R13: 0000000000000040 R14: ffffffff8209a680 R15: ffffffff8209a6f8
+ rcu_gp_fqs_loop+0x421/0x560
+ ? rcu_gp_slow+0x50/0x50
+ ? rcu_stall_count_show+0x20/0x20
+ rcu_gp_kthread+0x81/0xf0
+ kthread+0xfe/0x140
+ ? kthread_affine_node+0xf0/0xf0
+ ret_from_fork+0x90/0x200
+ ? kthread_affine_node+0xf0/0xf0
+ ret_from_fork_asm+0x11/0x20
+ </TASK>
+rcu: Stack dump where RCU GP kthread last ran:
+Sending NMI from CPU 0 to CPUs 3:
+NMI backtrace for cpu 3
+CPU: 3 UID: 0 PID: 149 Comm: io_thd_3 Not tainted 7.1.8+ #1 PREEMPTLAZY 
+RIP: 0033:0x440385
+Code: 00 48 81 c5 40 ea 69 00 48 8d 04 d0 48 89 44 24 08 0f 1f 40 00 b8 40 42 0f 00 eb 0e 66 0f 1f 84 00 00 00 00 00 83 e8 01 74 09 <48> 8b 55 00 48 85 d2 74 f2 48 8b 45 00 48 85 c0 0f 84 d5 00 00 00
+RSP: 002b:00007faa17c19e70 EFLAGS: 00000216
+RAX: 0000000000093e9f RBX: 000000000069d6b8 RCX: 0000000000000081
+RDX: 0000000000000000 RSI: 0000000000000080 RDI: 000000000069d6b8
+RBP: 000000000069eb00 R08: 0000000000000015 R09: 00007faa161ca560
+R10: 0000000000000000 R11: 0000000000000246 R12: ffffffffffffffff
+R13: 0000000000000003 R14: 00007faa18875948 R15: 0000000000000000
+FS:  00007faa17c19f38 GS:  0000000000000000
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 207856
+COMPONENT_PHASE before-publication
+
+==> /output/database.txt <==
+transaction type: <builtin: TPC-B (sort of)>
+scaling factor: 1
+query mode: prepared
+number of clients: 16
+number of threads: 4
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 1350
+number of failed transactions: 0 (0.000%)
+latency average = 467.804 ms
+initial connection time = 844.558 ms
+tps = 34.202363 (without initial connection time)
+statement latencies in milliseconds and failures:
+         0.005           0  \set aid random(1, 100000 * :scale)
+         0.001           0  \set bid random(1, 1 * :scale)
+         0.012           0  \set tid random(1, 10 * :scale)
+         0.001           0  \set delta random(-5000, 5000)
+        28.161           0  BEGIN;
+        14.972           0  UPDATE pgbench_accounts SET abalance = abalance + :delta WHERE aid = :aid;
+         5.054           0  SELECT abalance FROM pgbench_accounts WHERE aid = :aid;
+       248.186           0  UPDATE pgbench_tellers SET tbalance = tbalance + :delta WHERE tid = :tid;
+       138.485           0  UPDATE pgbench_branches SET bbalance = bbalance + :delta WHERE bid = :bid;
+        22.676           0  INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
+         4.817           0  END;
+tail: /output/database.client-rc has appeared; following end of new file
+
+==> /output/database.client-rc <==
+0
+
+==> /output/nginx.txt <==
+Running 30s test @ http://127.0.0.1:8080/
+  4 threads and 32 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    45.88ms  149.97ms   1.79s    94.57%
+    Req/Sec     0.99k   791.27     4.67k    79.39%
+  Latency Distribution
+     50%    8.89ms
+     75%   22.55ms
+     90%   60.56ms
+     99%  827.91ms
+  107911 requests in 30.09s, 446.23MB read
+  Socket errors: connect 0, read 0, write 0, timeout 6
+Requests/sec:   3586.01
+Transfer/sec:     14.83MB
+tail: /output/nginx.client-rc has appeared; following end of new file
+
+==> /output/nginx.client-rc <==
+0
+
+==> /output/publication.stdout <==
+loading	object-0.o
+
+==> /output/publication.stderr <==
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(7) .stack_sizes
+libbpf: elf: skipping relo section(8) .rel.stack_sizes for section(7) .stack_sizes
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 212129
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 214506
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 217069
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 219959
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 223174
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 226099
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 229724
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 232003
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 235406
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 238688
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 242862
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 247023
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 251230
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 255815
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 260328
+tail: /output/build-controller.rc has appeared; following end of new file
+
+==> /output/build-controller.rc <==
+0
+tail: /output/build.done has appeared; following end of new file
+
+==> /output/build.done <==
+0
+tail: /output/build-metrics.json has appeared; following end of new file
+
+==> /output/build-metrics.json <==
+{
+  "command": [
+    "/bin/busybox",
+    "chroot",
+    "/guestroot",
+    "/usr/bin/make",
+    "--output-sync=target",
+    "-j4",
+    "-C",
+    "/src/kernel-tools/tools/lib/bpf",
+    "OUTPUT=/build/",
+    "/build/libbpf.so"
+  ],
+  "workload": "libbpf",
+  "lease_ms": null,
+  "lease_result": null,
+  "returncode": 0,
+  "wall_ns": 123485408552,
+  "child_user_seconds": 68.157635,
+  "child_system_seconds": 60.869754,
+  "maximum_child_rss_kib": 145056,
+  "library_bytes": 1975704,
+  "elf_returncode": 0,
+  "validation_returncode": 0
+}
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 264754
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 270056
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 274800
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 280252
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 285572
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 290483
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 294946
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 299969
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 305121
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 308118
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 313640
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 318510
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 324034
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 328631
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 333984
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 339471
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 344914
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 349145
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 354392
+COMPONENT_CLIENT_PROGRESS redis set_get_calls 359839
+busybox invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 1 UID: 0 PID: 12471 Comm: busybox Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ dump_header+0x5a/0x150
+ oom_kill_process+0x129/0x1f0
+ out_of_memory+0x1e0/0x2c0
+ __alloc_pages_slowpath+0x5f8/0x860
+ __alloc_frozen_pages_noprof+0x1c0/0x210
+ handle_mm_fault+0xe30/0x1d50
+ do_user_addr_fault+0x1c4/0x4f0
+ exc_page_fault+0x58/0x80
+ asm_exc_page_fault+0x22/0x30
+RIP: 0010:__put_user_4+0xd/0x20
+Code: 01 ca c3 66 2e 0f 1f 84 00 00 00 00 00 0f 01 cb 66 89 01 31 c9 0f 01 ca c3 0f 1f 40 00 48 89 cb 48 c1 fb 3f 48 09 d9 0f 01 cb <89> 01 31 c9 0f 01 ca c3 66 2e 0f 1f 84 00 00 00 00 00 90 0f 01 cb
+RSP: 0018:ffff88801ad03f18 EFLAGS: 00050206
+RAX: 00000000000030b7 RBX: 0000000000000000 RCX: 000000000518b690
+RDX: ffffffff820cf700 RSI: 0000000000000000 RDI: ffff88807bb2a4b0
+RBP: ffff88801ad03f28 R08: 0000000000000000 R09: ffff888011effe70
+R10: 0000000000200b00 R11: 0000000000000001 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+ schedule_tail+0x47/0x70
+ ret_from_fork+0x13/0x200
+ ret_from_fork_asm+0x11/0x20
+ </TASK>
+Mem-Info:
+active_anon:16117 inactive_anon:31995 isolated_anon:0
+ active_file:76 inactive_file:62 isolated_file:0
+ unevictable:63273 dirty:0 writeback:0
+ slab_reclaimable:0 slab_unreclaimable:392975
+ mapped:8766 shmem:28328 pagetables:493
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:3379 free_pcp:0 free_cma:0
+Node 0 active_anon:64468kB inactive_anon:128972kB active_file:304kB inactive_file:0kB unevictable:253092kB isolated(anon):0kB isolated(file):0kB mapped:35064kB dirty:0kB writeback:0kB shmem:113312kB kernel_stack:1584kB pagetables:1972kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+DMA32 free:9512kB boost:14184kB min:19760kB low:21700kB high:23640kB reserved_highatomic:0KB free_highatomic:0KB active_anon:64468kB inactive_anon:129840kB active_file:304kB inactive_file:0kB unevictable:253092kB writepending:0kB zspages:0kB present:2096620kB managed:2039824kB mlocked:0kB bounce:0kB free_pcp:1992kB local_pcp:252kB free_cma:0kB
+lowmem_reserve[]: 0 0 0
+DMA32: 1125*4kB (UM) 15*8kB (M) 39*16kB (M) 27*32kB (M) 20*64kB (M) 6*128kB (M) 1*256kB (M) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 8412kB
+91678 total pagecache pages
+524155 pages RAM
+0 pages HighMem/MovableOnly
+14199 pages reserved
+Memory cgroup min protection 0kB -- low protection 0kB
+Tasks state (memory values in pages):
+[  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[     64]     0    64      634      421       64      357         0    45056        0             0 init
+[     67]     0    67    11854    10721     8894     1827         0   139264        0             0 python3.12
+[     71]     0    71      601      385       14      371         0    40960        0             0 busybox
+[     93]     0    93      601      451       16      435         0    45056        0             0 busybox
+[     99]     0    99      601      451       16      435         0    45056        0             0 busybox
+[    101]     0   101      601      451       16      435         0    45056        0             0 busybox
+[    131]     0   131      325      170       60      110         0    40960        0             0 nginx
+[    132]     0   132      435      354      171      182         1    40960        0             0 nginx
+[    133]     0   133      435      354      171      182         1    40960        0             0 nginx
+[    134]     0   134      435      354      171      182         1    40960        0             0 nginx
+[    135]     0   135      435      354      171      182         1    40960        0             0 nginx
+[    136]     0   136    12900     9372     8874      498         0   122880        0             0 redis-server
+[    233]  1000   233    39759     4449      151     1609      2689    98304        0             0 postgres
+[    236]  1000   236    39792     2726      173      757      1796   110592        0             0 postgres
+[    237]  1000   237    39797     1316      163      613       540    90112        0             0 postgres
+[    239]  1000   239    39759     1889      161      629      1099    81920        0             0 postgres
+[    240]  1000   240    40158     1548      233     1049       266    94208        0             0 postgres
+[    241]  1000   241    40154     1339      220      949       170    81920        0             0 postgres
+[   6054]     0  6054     1045      627      531       96         0    49152        0             0 redis-benchmark
+[   6055]     0  6055      601      272       18      254         0    45056        0             0 busybox
+[   7287]     0  7287      601      401       14      387         0    45056        0             0 busybox
+[   7351]     0  7351     4307      749      340      409         0    65536        0             0 image-link
+[  12413]     0 12413      601      374       12      362         0    45056        0             0 busybox
+[  12471]     0 12471      601       22       16        6         0    45056        0             0 busybox
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=python3.12,pid=67,uid=0
+Out of memory: Killed process 67 (python3.12) total-vm:47416kB, anon-rss:35576kB, file-rss:7308kB, shmem-rss:0kB, UID:0 pgtables:136kB oom_score_adj:0
+python3.12: page allocation failure: order:0, mode:0x40cc0(GFP_KERNEL|__GFP_COMP), nodemask=(null)
+CPU: 2 UID: 0 PID: 67 Comm: python3.12 Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ warn_alloc+0xdf/0x150
+ __alloc_pages_slowpath+0x81c/0x860
+ __alloc_frozen_pages_noprof+0x1c0/0x210
+ new_slab+0xfd/0x380
+ ___slab_alloc+0x183/0x2d0
+ slab_alloc_node+0x32/0xd0
+ kmem_cache_alloc_noprof+0x18/0x50
+ do_getname+0x29/0xe0
+ vfs_fstatat+0x20/0x80
+ __x64_sys_newfstatat+0x40/0x70
+ do_syscall_64+0xb7/0x2d0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+RIP: 0033:0x7f729e89c3ee
+Code: 0f 1f 40 00 48 8b 15 29 ba 0e 00 f7 d8 64 89 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 41 89 ca b8 06 01 00 00 0f 05 <3d> 00 f0 ff ff 77 0b 31 c0 c3 0f 1f 84 00 00 00 00 00 48 8b 15 f1
+RSP: 002b:00007ffc93c03368 EFLAGS: 00000246 ORIG_RAX: 0000000000000106
+RAX: ffffffffffffffda RBX: 0000000000ba6748 RCX: 00007f729e89c3ee
+RDX: 00007ffc93c03400 RSI: 00007f729cedffd0 RDI: 00000000ffffff9c
+RBP: 00007ffc93c034c0 R08: 00000000ffffff9c R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007f729e201610
+R13: 00007ffc93c03400 R14: 00000000ffffffff R15: 0000000000000000
+ </TASK>
+Mem-Info:
+active_anon:16116 inactive_anon:32246 isolated_anon:0
+ active_file:45 inactive_file:0 isolated_file:7
+ unevictable:63273 dirty:0 writeback:0
+ slab_reclaimable:0 slab_unreclaimable:393176
+ mapped:8782 shmem:28328 pagetables:504
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:2128 free_pcp:979 free_cma:0
+Node 0 active_anon:64464kB inactive_anon:128984kB active_file:180kB inactive_file:0kB unevictable:253092kB isolated(anon):0kB isolated(file):28kB mapped:35128kB dirty:0kB writeback:0kB shmem:113312kB kernel_stack:1584kB pagetables:2016kB sec_pagetables:0kB all_unreclaimable? yes Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+DMA32 free:8412kB boost:14184kB min:19760kB low:21700kB high:23640kB reserved_highatomic:0KB free_highatomic:0KB active_anon:64464kB inactive_anon:128900kB active_file:132kB inactive_file:0kB unevictable:253092kB writepending:0kB zspages:0kB present:2096620kB managed:2039824kB mlocked:0kB bounce:0kB free_pcp:3916kB local_pcp:552kB free_cma:0kB
+lowmem_reserve[]: 0 0 0
+DMA32: 1125*4kB (UM) 15*8kB (M) 39*16kB (M) 27*32kB (M) 20*64kB (M) 6*128kB (M) 1*256kB (M) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 8412kB
+91641 total pagecache pages
+524155 pages RAM
+0 pages HighMem/MovableOnly
+14199 pages reserved
+Memory cgroup min protection 0kB -- low protection 0kB
+busybox invoked oom-killer: gfp_mask=0x440dc0(GFP_KERNEL_ACCOUNT|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 3 UID: 0 PID: 12488 Comm: busybox Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ dump_header+0x5a/0x150
+ oom_kill_process+0x129/0x1f0
+ out_of_memory+0x1e0/0x2c0
+ __alloc_pages_slowpath+0x5f8/0x860
+ __alloc_frozen_pages_noprof+0x1c0/0x210
+ __pmd_alloc+0x30/0x1e0
+ move_page_tables+0x47f/0x4b0
+ ? vma_expand+0x11e/0x1a0
+ relocate_vma_down+0x181/0x250
+ setup_arg_pages+0x256/0x3e0
+ load_elf_binary+0x284/0xb80
+ ? __kernel_read+0x149/0x210
+ bprm_execve+0x26a/0x430
+ do_execveat_common+0x153/0x190
+ __x64_sys_execve+0x36/0x50
+ do_syscall_64+0xb7/0x2d0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+RIP: 0033:0x4bd3eb
+Code: Unable to access opcode bytes at 0x4bd3c1.
+RSP: 002b:00007ffd1af4d208 EFLAGS: 00000206 ORIG_RAX: 000000000000003b
+RAX: ffffffffffffffda RBX: 000000000518ce48 RCX: 00000000004bd3eb
+RDX: 000000000518efd8 RSI: 000000000518efb8 RDI: 000000000518ce48
+RBP: 00007ffd1af4d260 R08: 00007ffd1af4d110 R09: 000000000060b140
+R10: 0000000000000008 R11: 0000000000000206 R12: 000000000518efd8
+R13: ffffffffffffffff R14: 000000000518efb8 R15: 00000000ffffffff
+ </TASK>
+Mem-Info:
+active_anon:16115 inactive_anon:23339 isolated_anon:0
+ active_file:25 inactive_file:0 isolated_file:0
+ unevictable:63273 dirty:0 writeback:0
+ slab_reclaimable:0 slab_unreclaimable:398731
+ mapped:7488 shmem:28328 pagetables:447
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:4938 free_pcp:1459 free_cma:0
+Node 0 active_anon:64460kB inactive_anon:93356kB active_file:148kB inactive_file:20kB unevictable:253092kB isolated(anon):0kB isolated(file):0kB mapped:29952kB dirty:0kB writeback:0kB shmem:113312kB kernel_stack:1552kB pagetables:1788kB sec_pagetables:0kB all_unreclaimable? yes Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+DMA32 free:19752kB boost:14184kB min:19760kB low:21700kB high:23640kB reserved_highatomic:0KB free_highatomic:0KB active_anon:64460kB inactive_anon:93356kB active_file:148kB inactive_file:20kB unevictable:253092kB writepending:0kB zspages:0kB present:2096620kB managed:2039824kB mlocked:0kB bounce:0kB free_pcp:5836kB local_pcp:1092kB free_cma:0kB
+lowmem_reserve[]: 0 0 0
+DMA32: 1808*4kB (UM) 79*8kB (M) 75*16kB (M) 54*32kB (M) 40*64kB (M) 20*128kB (M) 13*256kB (M) 1*512kB (M) 0*1024kB 0*2048kB 0*4096kB = 19752kB
+91641 total pagecache pages
+524155 pages RAM
+0 pages HighMem/MovableOnly
+14199 pages reserved
+Memory cgroup min protection 0kB -- low protection 0kB
+Tasks state (memory values in pages):
+[  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[     64]     0    64      634      421       64      357         0    45056        0             0 init
+[     71]     0    71      601      385       14      371         0    40960        0             0 busybox
+[     93]     0    93      601      451       16      435         0    45056        0             0 busybox
+[     99]     0    99      601      451       16      435         0    45056        0             0 busybox
+[    101]     0   101      601      451       16      435         0    45056        0             0 busybox
+[    131]     0   131      325      170       60      110         0    40960        0             0 nginx
+[    132]     0   132      435      354      171      182         1    40960        0             0 nginx
+[    133]     0   133      435      354      171      182         1    40960        0             0 nginx
+[    134]     0   134      435      354      171      182         1    40960        0             0 nginx
+[    135]     0   135      435      354      171      182         1    40960        0             0 nginx
+[    136]     0   136    12921     9391     8893      498         0   122880        0             0 redis-server
+[    233]  1000   233    39759     4449      151     1609      2689    98304        0             0 postgres
+[    236]  1000   236    39792     2742      173      757      1812   110592        0             0 postgres
+[    237]  1000   237    39797     1316      163      613       540    90112        0             0 postgres
+[    239]  1000   239    39759     1889      161      629      1099    81920        0             0 postgres
+[    240]  1000   240    40158     1548      233     1049       266    94208        0             0 postgres
+[    241]  1000   241    40154     1339      220      949       170    81920        0             0 postgres
+[   6054]     0  6054     1045      627      531       96         0    49152        0             0 redis-benchmark
+[   6055]     0  6055      601      272       18      254         0    45056        0             0 busybox
+[   7287]     0  7287      601      401       14      387         0    45056        0             0 busybox
+[   7351]     0  7351     4307      749      340      409         0    65536        0             0 image-link
+[  12413]     0 12413      601      374       12      362         0    45056        0             0 busybox
+[  12488]     0 12488        1        1        1        0         0    12288        0             0 busybox
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=redis-server,pid=136,uid=0
+Out of memory: Killed process 136 (redis-server) total-vm:51684kB, anon-rss:35572kB, file-rss:1992kB, shmem-rss:0kB, UID:0 pgtables:120kB oom_score_adj:0
+tail: /output/redis.client-rc has appeared; following end of new file
+
+==> /output/redis.client-rc <==
+1
+image-link invoked oom-killer: gfp_mask=0x40cc0(GFP_KERNEL|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 1 UID: 0 PID: 7351 Comm: image-link Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ dump_header+0x5a/0x150
+ oom_kill_process+0x129/0x1f0
+ out_of_memory+0x1e0/0x2c0
+ __alloc_pages_slowpath+0x5f8/0x860
+ __alloc_frozen_pages_noprof+0x1c0/0x210
+ new_slab+0xfd/0x380
+ ___slab_alloc+0x183/0x2d0
+ slab_alloc_node+0x32/0xd0
+ __kmalloc_cache_noprof+0x1d/0x60
+ bpf_copy_verifier_state+0x15f/0x1f0
+ push_stack+0x7b/0xf0
+ do_check_insn+0x257f/0x2e00
+ do_check_common+0x1787/0x1b40
+ do_check_main+0x11/0x70
+ bpf_check+0x1176/0x11e0
+ bpf_prog_load+0x880/0x910
+ __sys_bpf+0x238/0x350
+ __x64_sys_bpf+0x13/0x20
+ do_syscall_64+0xb7/0x2d0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+RIP: 0033:0x57708d
+Code: b3 66 2e 0f 1f 84 00 00 00 00 00 66 90 f3 0f 1e fa 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 c0 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffdcbde07e8 EFLAGS: 00000206 ORIG_RAX: 0000000000000141
+RAX: ffffffffffffffda RBX: 000000003cc7ada0 RCX: 000000000057708d
+RDX: 00000000000000d4 RSI: 00007ffdcbde08f0 RDI: 0000000000000005
+RBP: 00007ffdcbde0800 R08: 00007ffdcbde0a50 R09: 00007ffdcbde08f0
+R10: 000000000000002b R11: 0000000000000206 R12: 0000000000000001
+R13: 0000000000000000 R14: 000000003cc7acf0 R15: 000000003cc7ac10
+ </TASK>
+Mem-Info:
+active_anon:16115 inactive_anon:13977 isolated_anon:0
+ active_file:50 inactive_file:0 isolated_file:0
+ unevictable:63273 dirty:0 writeback:0
+ slab_reclaimable:0 slab_unreclaimable:408228
+ mapped:6899 shmem:28328 pagetables:447
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:4923 free_pcp:1604 free_cma:0
+Node 0 active_anon:64460kB inactive_anon:55908kB active_file:196kB inactive_file:0kB unevictable:253092kB isolated(anon):0kB isolated(file):0kB mapped:27596kB dirty:0kB writeback:0kB shmem:113312kB kernel_stack:1360kB pagetables:1788kB sec_pagetables:0kB all_unreclaimable? yes Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+DMA32 free:19692kB boost:14184kB min:19760kB low:21700kB high:23640kB reserved_highatomic:0KB free_highatomic:0KB active_anon:64460kB inactive_anon:55908kB active_file:180kB inactive_file:0kB unevictable:253092kB writepending:0kB zspages:0kB present:2096620kB managed:2039824kB mlocked:0kB bounce:0kB free_pcp:6416kB local_pcp:1892kB free_cma:0kB
+lowmem_reserve[]: 0 0 0
+DMA32: 2388*4kB (UM) 204*8kB (UM) 86*16kB (UM) 62*32kB (UM) 21*64kB (UM) 11*128kB (UM) 3*256kB (M) 3*512kB (M) 0*1024kB 0*2048kB 0*4096kB = 19600kB
+91641 total pagecache pages
+524155 pages RAM
+0 pages HighMem/MovableOnly
+14199 pages reserved
+Memory cgroup min protection 0kB -- low protection 0kB
+Tasks state (memory values in pages):
+[  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[     64]     0    64      634      421       64      357         0    45056        0             0 init
+[     71]     0    71      601      385       14      371         0    40960        0             0 busybox
+[     93]     0    93      601      451       16      435         0    45056        0             0 busybox
+[     99]     0    99      601      467       16      451         0    45056        0             0 busybox
+[    101]     0   101      601      451       16      435         0    45056        0             0 busybox
+[    131]     0   131      325      170       60      110         0    40960        0             0 nginx
+[    132]     0   132      435      354      171      182         1    40960        0             0 nginx
+[    133]     0   133      435      354      171      182         1    40960        0             0 nginx
+[    134]     0   134      435      354      171      182         1    40960        0             0 nginx
+[    135]     0   135      435      354      171      182         1    40960        0             0 nginx
+[    233]  1000   233    39759     4449      151     1609      2689    98304        0             0 postgres
+[    236]  1000   236    39792     2758      173      757      1828   110592        0             0 postgres
+[    237]  1000   237    39797     1316      163      613       540    90112        0             0 postgres
+[    239]  1000   239    39759     1889      161      629      1099    81920        0             0 postgres
+[    240]  1000   240    40158     1548      233     1049       266    94208        0             0 postgres
+[    241]  1000   241    40154     1339      220      949       170    81920        0             0 postgres
+[   7287]     0  7287      601      401       14      387         0    45056        0             0 busybox
+[   7351]     0  7351     4307      749      340      409         0    65536        0             0 image-link
+[  12413]     0 12413      601      374       12      362         0    45056        0             0 busybox
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=postgres,pid=233,uid=1000
+Out of memory: Killed process 233 (postgres) total-vm:159036kB, anon-rss:604kB, file-rss:6436kB, shmem-rss:10756kB, UID:1000 pgtables:96kB oom_score_adj:0
+busybox invoked oom-killer: gfp_mask=0x40cc0(GFP_KERNEL|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 3 UID: 0 PID: 93 Comm: busybox Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ dump_header+0x5a/0x150
+ oom_kill_process+0x129/0x1f0
+ out_of_memory+0x1e0/0x2c0
+ __alloc_pages_slowpath+0x5f8/0x860
+ __alloc_frozen_pages_noprof+0x1c0/0x210
+ new_slab+0xfd/0x380
+ ___slab_alloc+0x183/0x2d0
+ slab_alloc_node+0x32/0xd0
+ kmem_cache_alloc_noprof+0x18/0x50
+ do_getname+0x29/0xe0
+ vfs_fstatat+0x20/0x80
+ __x64_sys_newfstatat+0x40/0x70
+ do_syscall_64+0xb7/0x2d0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+RIP: 0033:0x462abe
+Code: 0f 1f 40 00 48 c7 c2 e0 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 41 89 ca b8 06 01 00 00 0f 05 <3d> 00 f0 ff ff 77 0b 31 c0 c3 0f 1f 84 00 00 00 00 00 48 c7 c2 e0
+RSP: 002b:00007ffd1af4cec8 EFLAGS: 00000246 ORIG_RAX: 0000000000000106
+RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 0000000000462abe
+RDX: 00007ffd1af4cee8 RSI: 000000000518efa8 RDI: 00000000ffffff9c
+RBP: 00007ffd1af4cfa0 R08: 0000000000000001 R09: 0000000000000007
+R10: 0000000000000000 R11: 0000000000000246 R12: 000000000518f400
+R13: 000000000518f008 R14: 00000000005ca692 R15: 0000000000000000
+ </TASK>
+Mem-Info:
+active_anon:10162 inactive_anon:11653 isolated_anon:0
+ active_file:39 inactive_file:18 isolated_file:0
+ unevictable:63276 dirty:0 writeback:0
+ slab_reclaimable:0 slab_unreclaimable:410967
+ mapped:1072 shmem:20733 pagetables:434
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:10253 free_pcp:1633 free_cma:0
+Node 0 active_anon:40648kB inactive_anon:46612kB active_file:156kB inactive_file:72kB unevictable:253104kB isolated(anon):0kB isolated(file):0kB mapped:4288kB dirty:0kB writeback:0kB shmem:82932kB kernel_stack:1248kB pagetables:1984kB sec_pagetables:0kB all_unreclaimable? yes Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+DMA32 free:35904kB boost:14184kB min:19760kB low:21700kB high:23640kB reserved_highatomic:0KB free_highatomic:0KB active_anon:40648kB inactive_anon:46612kB active_file:156kB inactive_file:72kB unevictable:253104kB writepending:0kB zspages:0kB present:2096620kB managed:2039824kB mlocked:0kB bounce:0kB free_pcp:6508kB local_pcp:896kB free_cma:0kB
+lowmem_reserve[]: 0 0 0
+DMA32: 2076*4kB (UM) 364*8kB (M) 184*16kB (M) 100*32kB (UM) 60*64kB (UM) 30*128kB (UM) 20*256kB (UM) 4*512kB (M) 0*1024kB 0*2048kB 0*4096kB = 32208kB
+84049 total pagecache pages
+524155 pages RAM
+0 pages HighMem/MovableOnly
+14199 pages reserved
+Memory cgroup min protection 0kB -- low protection 0kB
+Tasks state (memory values in pages):
+[  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[     64]     0    64      634      421       64      357         0    45056        0             0 init
+[     71]     0    71      601      385       14      371         0    40960        0             0 busybox
+[     93]     0    93      601      451       16      435         0    45056        0             0 busybox
+[     99]     0    99      601      467       16      451         0    45056        0             0 busybox
+[    101]     0   101      601      451       16      435         0    45056        0             0 busybox
+[    131]     0   131      325      170       60      110         0    40960        0             0 nginx
+[    132]     0   132      435      354      171      182         1    40960        0             0 nginx
+[    133]     0   133      435      354      171      182         1    40960        0             0 nginx
+[    134]     0   134      435      354      171      182         1    40960        0             0 nginx
+[    135]     0   135      435      354      171      182         1    40960        0             0 nginx
+[   7287]     0  7287      601      401       14      387         0    45056        0             0 busybox
+[   7351]     0  7351     4307      749      340      409         0    65536        0             0 image-link
+[  12524]     0 12524      601      375       13      362         0    40960        0             0 busybox
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=postgres,pid=236,uid=1000
+Out of memory: OOM victim 236 (postgres) is already exiting. Skip killing the task
+busybox invoked oom-killer: gfp_mask=0x40cc0(GFP_KERNEL|__GFP_COMP), order=0, oom_score_adj=0
+CPU: 3 UID: 0 PID: 93 Comm: busybox Not tainted 7.1.8+ #1 PREEMPTLAZY 
+Call Trace:
+ <TASK>
+ dump_header+0x5a/0x150
+ oom_kill_process+0x129/0x1f0
+ out_of_memory+0x1e0/0x2c0
+ __alloc_pages_slowpath+0x5f8/0x860
+ __alloc_frozen_pages_noprof+0x1c0/0x210
+ new_slab+0xfd/0x380
+ ___slab_alloc+0x183/0x2d0
+ slab_alloc_node+0x32/0xd0
+ kmem_cache_alloc_noprof+0x18/0x50
+ do_getname+0x29/0xe0
+ vfs_fstatat+0x20/0x80
+ __x64_sys_newfstatat+0x40/0x70
+ do_syscall_64+0xb7/0x2d0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+RIP: 0033:0x462abe
+Code: 0f 1f 40 00 48 c7 c2 e0 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 0f 1f 44 00 00 f3 0f 1e fa 41 89 ca b8 06 01 00 00 0f 05 <3d> 00 f0 ff ff 77 0b 31 c0 c3 0f 1f 84 00 00 00 00 00 48 c7 c2 e0
+RSP: 002b:00007ffd1af4cec8 EFLAGS: 00000246 ORIG_RAX: 0000000000000106
+RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 0000000000462abe
+RDX: 00007ffd1af4cee8 RSI: 000000000518efa8 RDI: 00000000ffffff9c
+RBP: 00007ffd1af4cfa0 R08: 0000000000000001 R09: 0000000000000007
+R10: 0000000000000000 R11: 0000000000000246 R12: 000000000518f400
+R13: 000000000518f008 R14: 00000000005ca692 R15: 0000000000000000
+ </TASK>
+Mem-Info:
+active_anon:10162 inactive_anon:11653 isolated_anon:0
+ active_file:56 inactive_file:10 isolated_file:0
+ unevictable:63276 dirty:0 writeback:0
+ slab_reclaimable:0 slab_unreclaimable:416809
+ mapped:1072 shmem:20733 pagetables:403
+ sec_pagetables:0 bounce:0
+ kernel_misc_reclaimable:0
+ free:4917 free_pcp:1348 free_cma:0
+Node 0 active_anon:40648kB inactive_anon:46612kB active_file:336kB inactive_file:16kB unevictable:253104kB isolated(anon):0kB isolated(file):0kB mapped:4288kB dirty:0kB writeback:0kB shmem:82932kB kernel_stack:1216kB pagetables:1240kB sec_pagetables:0kB all_unreclaimable? yes Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+DMA32 free:19668kB boost:14184kB min:19760kB low:21700kB high:23640kB reserved_highatomic:0KB free_highatomic:0KB active_anon:40648kB inactive_anon:46612kB active_file:164kB inactive_file:0kB unevictable:253104kB writepending:0kB zspages:0kB present:2096620kB managed:2039824kB mlocked:0kB bounce:0kB free_pcp:5880kB local_pcp:908kB free_cma:0kB
+lowmem_reserve[]: 0 0 0
+DMA32: 1880*4kB (UM) 225*8kB (M) 114*16kB (UM) 54*32kB (UM) 27*64kB (UM) 13*128kB (UM) 5*256kB (M) 4*512kB (UM) 0*1024kB 0*2048kB 0*4096kB = 19592kB
+84049 total pagecache pages
+524155 pages RAM
+0 pages HighMem/MovableOnly
+14199 pages reserved
+Memory cgroup min protection 0kB -- low protection 0kB
+Tasks state (memory values in pages):
+[  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[     64]     0    64      634      421       64      357         0    45056        0             0 init
+[     71]     0    71      601      385       14      371         0    40960        0             0 busybox
+[     93]     0    93      601      451       16      435         0    45056        0             0 busybox
+[     99]     0    99      601      467       16      451         0    45056        0             0 busybox
+[    101]     0   101      601      451       16      435         0    45056        0             0 busybox
+[    131]     0   131      325      170       60      110         0    40960        0             0 nginx
+[    132]     0   132      435      354      171      182         1    40960        0             0 nginx
+[    133]     0   133      435      354      171      182         1    40960        0             0 nginx
+[    134]     0   134      435      354      171      182         1    40960        0             0 nginx
+[    135]     0   135      435      354      171      182         1    40960        0             0 nginx
+[   7287]     0  7287      601      401       14      387         0    45056        0             0 busybox
+[   7351]     0  7351     4307      749      340      409         0    65536        0             0 image-link
+oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=image-link,pid=7351,uid=0
+Out of memory: Killed process 7351 (image-link) total-vm:17228kB, anon-rss:1360kB, file-rss:1636kB, shmem-rss:0kB, UID:0 pgtables:64kB oom_score_adj:0
+oom_reaper: reaped process 7351 (image-link), now anon-rss:0kB, file-rss:0kB, shmem-rss:0kB
+
+==> /output/publication.stderr <==
+Killed
+COMPONENT_PHASE publication-return 137
+CASE_REALTIME_END
+RAM export open: No such file or directory
+RT_VIRTIO_BEGIN 42195
+RT_VIRTIO_END
+RT_RAM_OK
+WK_HOST_EXPORT_COMPAT (archive framing on host; not UART data)
+RT_COMPONENT_RESULTS_BEGIN
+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
+RT_COMPONENT_RESULTS_END
+RT_COMPONENT_COMPLETE

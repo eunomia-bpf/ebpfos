@@ -1,0 +1,178 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff81358240 <bpf_copy_verifier_state>:
+; bpf_copy_verifier_state():
+; /ebpfos/source/kernel/bpf/verifier.c:1639
+ffffffff81358240: 55                   	pushq	%rbp
+ffffffff81358241: 41 57                	pushq	%r15
+ffffffff81358243: 41 56                	pushq	%r14
+ffffffff81358245: 41 55                	pushq	%r13
+ffffffff81358247: 41 54                	pushq	%r12
+ffffffff81358249: 53                   	pushq	%rbx
+ffffffff8135824a: 48 89 f3             	movq	%rsi, %rbx
+ffffffff8135824d: 49 89 fe             	movq	%rdi, %r14
+; /ebpfos/source/kernel/bpf/verifier.c:1643
+ffffffff81358250: 48 8b bf 90 00 00 00 	movq	0x90(%rdi), %rdi
+ffffffff81358257: 48 8b b6 90 00 00 00 	movq	0x90(%rsi), %rsi
+; /ebpfos/source/kernel/bpf/verifier.c:1644
+ffffffff8135825e: 8b 93 98 00 00 00    	movl	0x98(%rbx), %edx
+; /ebpfos/source/kernel/bpf/verifier.c:1643
+ffffffff81358264: b9 20 00 00 00       	movl	$0x20, %ecx
+ffffffff81358269: e8 c2 01 00 00       	callq	0xffffffff81358430 <copy_array>
+ffffffff8135826e: 49 89 86 90 00 00 00 	movq	%rax, 0x90(%r14)
+ffffffff81358275: bd f4 ff ff ff       	movl	$0xfffffff4, %ebp       # imm = 0xFFFFFFF4
+; /ebpfos/source/kernel/bpf/verifier.c:1646
+ffffffff8135827a: 48 85 c0             	testq	%rax, %rax
+ffffffff8135827d: 0f 84 95 01 00 00    	je	0xffffffff81358418 <bpf_copy_verifier_state+0x1d8>
+; /ebpfos/source/kernel/bpf/verifier.c:1648
+ffffffff81358283: 8b 83 98 00 00 00    	movl	0x98(%rbx), %eax
+ffffffff81358289: 41 89 86 98 00 00 00 	movl	%eax, 0x98(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1653
+ffffffff81358290: 44 8b 7b 58          	movl	0x58(%rbx), %r15d
+ffffffff81358294: 41 ff c7             	incl	%r15d
+ffffffff81358297: 45 3b 7e 58          	cmpl	0x58(%r14), %r15d
+ffffffff8135829b: 77 16                	ja	0xffffffff813582b3 <bpf_copy_verifier_state+0x73>
+; /ebpfos/source/kernel/bpf/verifier.c:1654
+ffffffff8135829d: 4d 63 ff             	movslq	%r15d, %r15
+ffffffff813582a0: 4b 8b 3c fe          	movq	(%r14,%r15,8), %rdi
+ffffffff813582a4: e8 77 ff ff ff       	callq	0xffffffff81358220 <free_func_state>
+; /ebpfos/source/kernel/bpf/verifier.c:1655
+ffffffff813582a9: 4b c7 04 fe 00 00 00 00      	movq	$0x0, (%r14,%r15,8)
+ffffffff813582b1: eb e1                	jmp	0xffffffff81358294 <bpf_copy_verifier_state+0x54>
+; /ebpfos/source/kernel/bpf/verifier.c:1372
+ffffffff813582b3: 49 8b 7e 48          	movq	0x48(%r14), %rdi
+ffffffff813582b7: 48 8b 73 48          	movq	0x48(%rbx), %rsi
+ffffffff813582bb: 8b 53 5c             	movl	0x5c(%rbx), %edx
+ffffffff813582be: b9 18 00 00 00       	movl	$0x18, %ecx
+ffffffff813582c3: e8 68 01 00 00       	callq	0xffffffff81358430 <copy_array>
+ffffffff813582c8: 49 89 46 48          	movq	%rax, 0x48(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1374
+ffffffff813582cc: 48 85 c0             	testq	%rax, %rax
+ffffffff813582cf: 0f 84 43 01 00 00    	je	0xffffffff81358418 <bpf_copy_verifier_state+0x1d8>
+; /ebpfos/source/kernel/bpf/verifier.c:1377
+ffffffff813582d5: 8b 43 5c             	movl	0x5c(%rbx), %eax
+ffffffff813582d8: 41 89 46 5c          	movl	%eax, 0x5c(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1378
+ffffffff813582dc: 8b 43 60             	movl	0x60(%rbx), %eax
+ffffffff813582df: 41 89 46 60          	movl	%eax, 0x60(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1379
+ffffffff813582e3: 8b 43 64             	movl	0x64(%rbx), %eax
+ffffffff813582e6: 41 89 46 64          	movl	%eax, 0x64(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1380
+ffffffff813582ea: 8b 43 78             	movl	0x78(%rbx), %eax
+ffffffff813582ed: 41 89 46 78          	movl	%eax, 0x78(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1381
+ffffffff813582f1: 8b 43 68             	movl	0x68(%rbx), %eax
+ffffffff813582f4: 41 89 46 68          	movl	%eax, 0x68(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1382
+ffffffff813582f8: 8b 43 6c             	movl	0x6c(%rbx), %eax
+ffffffff813582fb: 41 89 46 6c          	movl	%eax, 0x6c(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1383
+ffffffff813582ff: 48 8b 43 70          	movq	0x70(%rbx), %rax
+ffffffff81358303: 49 89 46 70          	movq	%rax, 0x70(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1660
+ffffffff81358307: 8a 43 7c             	movb	0x7c(%rbx), %al
+ffffffff8135830a: 41 88 46 7c          	movb	%al, 0x7c(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1661
+ffffffff8135830e: 8a 43 7d             	movb	0x7d(%rbx), %al
+ffffffff81358311: 41 88 46 7d          	movb	%al, 0x7d(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1662
+ffffffff81358315: 8b 43 58             	movl	0x58(%rbx), %eax
+ffffffff81358318: 41 89 46 58          	movl	%eax, 0x58(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1663
+ffffffff8135831c: 8b 43 50             	movl	0x50(%rbx), %eax
+ffffffff8135831f: 41 89 46 50          	movl	%eax, 0x50(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1664
+ffffffff81358323: 48 8b 43 40          	movq	0x40(%rbx), %rax
+ffffffff81358327: 49 89 46 40          	movq	%rax, 0x40(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1665
+ffffffff8135832b: 8b 83 80 00 00 00    	movl	0x80(%rbx), %eax
+ffffffff81358331: 41 89 86 80 00 00 00 	movl	%eax, 0x80(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1666
+ffffffff81358338: 8b 83 84 00 00 00    	movl	0x84(%rbx), %eax
+ffffffff8135833e: 41 89 86 84 00 00 00 	movl	%eax, 0x84(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1667
+ffffffff81358345: 8b 83 9c 00 00 00    	movl	0x9c(%rbx), %eax
+ffffffff8135834b: 41 89 86 9c 00 00 00 	movl	%eax, 0x9c(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1668
+ffffffff81358352: 8b 83 a0 00 00 00    	movl	0xa0(%rbx), %eax
+ffffffff81358358: 41 89 86 a0 00 00 00 	movl	%eax, 0xa0(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1669
+ffffffff8135835f: 8b 83 a4 00 00 00    	movl	0xa4(%rbx), %eax
+ffffffff81358365: 41 89 86 a4 00 00 00 	movl	%eax, 0xa4(%r14)
+; /ebpfos/source/kernel/bpf/verifier.c:1670
+ffffffff8135836c: 48 8b 83 88 00 00 00 	movq	0x88(%rbx), %rax
+ffffffff81358373: 49 89 86 88 00 00 00 	movq	%rax, 0x88(%r14)
+ffffffff8135837a: 45 31 ed             	xorl	%r13d, %r13d
+; /ebpfos/source/kernel/bpf/verifier.c:1672
+ffffffff8135837d: 4d 63 e5             	movslq	%r13d, %r12
+ffffffff81358380: 4f 8b 3c e6          	movq	(%r14,%r12,8), %r15
+; /ebpfos/source/kernel/bpf/verifier.c:1673
+ffffffff81358384: 4d 85 ff             	testq	%r15, %r15
+ffffffff81358387: 75 22                	jne	0xffffffff813583ab <bpf_copy_verifier_state+0x16b>
+; /ebpfos/source/include/linux/slab.h:966
+ffffffff81358389: 48 8b 3d d8 0a 73 00 	movq	0x730ad8(%rip), %rdi    # 0xffffffff81a88e68 <kmalloc_caches+0xc8>
+; /ebpfos/source/include/linux/slab.h:965
+ffffffff81358390: ba 40 07 00 00       	movl	$0x740, %edx            # imm = 0x740
+ffffffff81358395: be c0 0d 40 00       	movl	$0x400dc0, %esi         # imm = 0x400DC0
+ffffffff8135839a: e8 a1 ae 10 00       	callq	0xffffffff81463240 <__kmalloc_cache_noprof>
+; /ebpfos/source/kernel/bpf/verifier.c:1675
+ffffffff8135839f: 48 85 c0             	testq	%rax, %rax
+ffffffff813583a2: 74 74                	je	0xffffffff81358418 <bpf_copy_verifier_state+0x1d8>
+ffffffff813583a4: 49 89 c7             	movq	%rax, %r15
+; /ebpfos/source/kernel/bpf/verifier.c:1677
+ffffffff813583a7: 4b 89 04 e6          	movq	%rax, (%r14,%r12,8)
+; /ebpfos/source/kernel/bpf/verifier.c:1679
+ffffffff813583ab: 4e 8b 24 e3          	movq	(%rbx,%r12,8), %r12
+; /ebpfos/source/kernel/bpf/verifier.c:1633
+ffffffff813583af: ba 30 07 00 00       	movl	$0x730, %edx            # imm = 0x730
+ffffffff813583b4: 4c 89 ff             	movq	%r15, %rdi
+ffffffff813583b7: 4c 89 e6             	movq	%r12, %rsi
+ffffffff813583ba: e8 d1 c5 45 00       	callq	0xffffffff817b4990 <memcpy>
+; /ebpfos/source/kernel/bpf/verifier.c:1389
+ffffffff813583bf: 41 8b 84 24 38 07 00 00      	movl	0x738(%r12), %eax
+ffffffff813583c7: 8d 48 07             	leal	0x7(%rax), %ecx
+ffffffff813583ca: 85 c0                	testl	%eax, %eax
+ffffffff813583cc: 0f 49 c8             	cmovnsl	%eax, %ecx
+ffffffff813583cf: c1 f9 03             	sarl	$0x3, %ecx
+ffffffff813583d2: 48 63 d1             	movslq	%ecx, %rdx
+; /ebpfos/source/kernel/bpf/verifier.c:1391
+ffffffff813583d5: 49 8b bf 30 07 00 00 	movq	0x730(%r15), %rdi
+ffffffff813583dc: 49 8b b4 24 30 07 00 00      	movq	0x730(%r12), %rsi
+ffffffff813583e4: b9 80 00 00 00       	movl	$0x80, %ecx
+ffffffff813583e9: e8 42 00 00 00       	callq	0xffffffff81358430 <copy_array>
+ffffffff813583ee: 49 89 87 30 07 00 00 	movq	%rax, 0x730(%r15)
+; /ebpfos/source/kernel/bpf/verifier.c:1393
+ffffffff813583f5: 48 85 c0             	testq	%rax, %rax
+ffffffff813583f8: 74 1e                	je	0xffffffff81358418 <bpf_copy_verifier_state+0x1d8>
+; /ebpfos/source/kernel/bpf/verifier.c:1396
+ffffffff813583fa: 41 8b 84 24 38 07 00 00      	movl	0x738(%r12), %eax
+ffffffff81358402: 41 89 87 38 07 00 00 	movl	%eax, 0x738(%r15)
+; /ebpfos/source/kernel/bpf/verifier.c:1671
+ffffffff81358409: 41 ff c5             	incl	%r13d
+ffffffff8135840c: 44 3b 6b 58          	cmpl	0x58(%rbx), %r13d
+ffffffff81358410: 0f 86 67 ff ff ff    	jbe	0xffffffff8135837d <bpf_copy_verifier_state+0x13d>
+ffffffff81358416: 31 ed                	xorl	%ebp, %ebp
+; /ebpfos/source/kernel/bpf/verifier.c:1684
+ffffffff81358418: 89 e8                	movl	%ebp, %eax
+ffffffff8135841a: 5b                   	popq	%rbx
+ffffffff8135841b: 41 5c                	popq	%r12
+ffffffff8135841d: 41 5d                	popq	%r13
+ffffffff8135841f: 41 5e                	popq	%r14
+ffffffff81358421: 41 5f                	popq	%r15
+ffffffff81358423: 5d                   	popq	%rbp
+ffffffff81358424: c3                   	retq
+ffffffff81358425: cc                   	int3
+ffffffff81358426: cc                   	int3
+ffffffff81358427: cc                   	int3
+ffffffff81358428: cc                   	int3
+ffffffff81358429: cc                   	int3
+ffffffff8135842a: cc                   	int3
+ffffffff8135842b: cc                   	int3
+ffffffff8135842c: cc                   	int3
+ffffffff8135842d: cc                   	int3
+ffffffff8135842e: cc                   	int3
+ffffffff8135842f: cc                   	int3

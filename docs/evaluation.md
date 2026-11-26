@@ -65,6 +65,17 @@ release_task 普通加载拒绝 −13，随后 trusted 程序19发布并执行�
 这说明 trusted 路径能接入普通验证未接受、且布局不匹配的程序；发布成功不代表
 布局或组合安全。此次只读取保留数据，没有重跑 guest、重编或改变准入规则。
 
+RQ5 的三次无最终判定 OOM 已定位到普通 verifier 的状态复制：
+walk_page_range_debug 与 __trace_probe_log_err 的分配栈对应
+`bpf_func_state.stack` 的128字节栈槽状态数组；regex_match_full 对应1856字节
+`bpf_func_state` 帧。不可回收 slab 从12–14MiB涨至约1622/1628/1626MiB，
+占2GiB guest 可用总内存的约81.4–81.7%，加载器被杀后降回约11MiB。
+这是验证期间的内核内存耗尽，已连带杀掉服务与加载器；不计为验证接受、
+拒绝或 trusted 执行。两对象版本的 vmap_range_noflush 另有已记录的缺符号 −2，
+不抹去该结果。保留分配栈和 Native 反汇编能识别失败的分配对象，
+但没有逐 cache/逐 state 记录来归属全部 slab 或证明永久泄漏。
+逐版本表及原始记录见同一[更新流分析](../experiments/usecases/update-stream-20261124/analysis.md)。
+
 ### 执行过的函数数怎么测（RQ1，第 7 项）
 
 最终 AOT 镜像上按时间采样，不再依赖 bpf_stats（静态 AOT 定义不经过它）。will 上没有 perf 和 tracefs，

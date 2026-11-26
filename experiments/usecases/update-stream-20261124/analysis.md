@@ -1029,7 +1029,7 @@ guests or as evidence that every completed guest passed its service checks.
 
 | Fix | Requested functions | Observed admission and service result |
 | --- | --- | --- |
-| 3cc26c8907db | walk_page_range_debug; vmap_range_noflush | guest OOM; image-link exits137; normal verdict and trusted retry unobserved |
+| 3cc26c8907db | walk_page_range_debug; vmap_range_noflush | guest OOM; image-link exits137; walk_page_range_debug final verdict unobserved; sibling vmap_range_noflush normal/trusted both-2,missing .str.27.13351 |
 | 83c756f3f7a5 | regex_match_full | guest OOM; image-link exits137; normal verdict and trusted retry unobserved |
 | b174d40adda6 | __trace_probe_log_err | guest OOM; image-link exits137; normal verdict and trusted retry unobserved |
 | 4349e4dd25b2 | kmem_cache_init | normal/trusted both-2,missing .str.13716;zero loads,no publication;service/build/integrity checks0 |
@@ -1044,8 +1044,9 @@ pressure during verification;they do not attribute every allocated page to
 one subsystem. nginx worker returns0,Redis/PostgreSQL workers1;initial
 integrity0 becomes after-withdraw1 and pg_amcheck1. libbpf build and ELF checks
 return0. There is no observed successful publication/restoration or switch
-time,and no complete per-program verdict record. A preceding load in the
-two-object package cannot be reconstructed from its loading lines alone.
+time,and no complete per-program verdict record. Subsequent allocation
+attribution below separates the pending walk_page_range_debug proof from
+the sibling vmap_range_noflush missing-symbol results recorded before OOM.
 
 The guests retain the original2048MiB setting. run-memory records show
 18943/20458/26968MiB host availability before launch and zero launch wait;
@@ -1342,3 +1343,66 @@ pointer or composition proof,and this fault is not a verified admission
 of the upstream bug. No admission policy,pipeline,source,image or setting
 is changed;image CC/LD/AR0/0/0. The captured JIT window is sufficient for
 this instruction mapping;no complete resident JIT dump was exported.
+
+## Three guest memory exhaustions attributed (RQ2,RQ5)
+
+Question:what consumed memory before these guests could report a verdict?
+Only their retained serial,meminfo,run-memory/export records and the same
+Native vmlinux are read. memory-exhaustion-20261126/ holds exact decompressed
+serial/meminfo extracts,Native verifier-state-copy disassembly,versions.csv
+and conclusion.json. The original raw archives remain unchanged.
+
+All three fail during ordinary verification,not during execution of a
+trusted body. Their allocation chain includes bpf_prog_load,bpf_check,
+do_check_main,do_check_common and bpf_copy_verifier_state. The exact return
+offset in the saved Native executable identifies the failed object:
+
+| Version / pending function | Allocation in the recorded verifier stack | Before / maximum / after slab KiB |
+|---|---|---:|
+|3cc26c8907db / walk_page_range_debug|copy_stack_state: bpf_func_state.stack array|14280 / 1661436 / 11412|
+|83c756f3f7a5 / regex_match_full|new bpf_func_state frame|12392 / 1667236 / 11392|
+|b174d40adda6 / __trace_probe_log_err|copy_stack_state: bpf_func_state.stack array|14496 / 1665324 / 11652|
+
+For3cc26c8907db,the first image-link OOM stack(serial222--259) passes
+through bpf_is_state_visited;later attempts(308--346,393--431,481--519)
+pass through push_stack. b174d40adda6's image-link stack(405--440) also
+passes through push_stack. Their bpf_copy_verifier_state+0x1ae is the
+return from call0xffffffff813583e9 to copy_array;the retained debug line
+is verifier.c:1391,inlined copy_stack_state. It copies src->allocated_stack/8
+elements of struct bpf_stack_state(each128B) into dst->stack,via krealloc
+and new_slab. These are verifier representations of BPF stack slots,
+not the guest's live kernel call stack.
+
+For83c756f3f7a5,the image-link OOM stack(serial465--497) passes through
+push_stack and bpf_copy_verifier_state+0x15f. Native call0xffffffff8135839a
+returns to0xffffffff8135839f at that offset;it allocates0x740=1856B for
+dst_state->frame[i](verifier.c:1674,kzalloc of bpf_func_state). Its earlier
+busybox page-fault/exec allocations and later stat allocations also hit
+global OOM,but those trigger sites are not evidence that busybox caused
+the dominant kernel-memory growth.
+
+Named cause:ordinary verifier state cloning exhausts unreclaimable guest
+kernel slab before verdict. The three maximum slab_unreclaimable values
+are415359/416809/416331 pages,or1661436/1667236/1665324KiB:about81.4--81.7%
+of guest MemTotal2039824KiB. Slab starts at12--14MiB and returns near11MiB
+after the loader is killed. OOM victims include python3.12,Redis,PostgreSQL
+and image-link;the latter's anonymous RSS at death is only2124/1360/1380KiB.
+The growth is in guest kernel memory during proof-state cloning,not the
+loader's userspace heap,held JIT versions or an observed application build
+OOM. The records show no swap and QEMU-m2048. The3072MiB run-memory field
+is a host reservation;it does not enlarge the frozen2GiB guest. Host free
+memory before launch is18943/20458/26968MiB;this is not a claim about host
+availability at the later fault.
+
+The absent final decisions remain absent.3cc26c8907db's sibling
+vmap_range_noflush is a separate observed normal/trusted-2 for missing
+.str.27.13351(serial80--104);walk_page_range_debug's proof is unfinished.
+regex_match_full and __trace_probe_log_err also have no final verdict or
+trusted execution. All three image-link controllers end137 and service
+failures remain recorded. An exported completed guest is not a completed
+admission. There is no per-cache slab census or per-state population log,
+so this does not attribute every slab byte,establish a persistent leak,
+or name the exact branch/loop responsible for the number of cloned states.
+For RQ5,the observed consequence is loss of service availability during
+verification itself,before a decision. No new guest,resource adjustment,
+budget,compiler,verifier rule or pipeline change is made;CC/LD/AR0/0/0.

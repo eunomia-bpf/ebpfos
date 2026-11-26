@@ -1,0 +1,39 @@
+{
+  "research_questions": ["RQ2", "RQ5"],
+  "named_cause": "ordinary verifier state cloning exhausts unreclaimable guest kernel slab before verdict",
+  "evidence": {
+    "normal_proof_call_chain": "bpf_prog_load -> bpf_check -> do_check_main -> do_check_common -> push_stack or bpf_is_state_visited -> bpf_copy_verifier_state -> slab allocation",
+    "guest_total_KiB": 2039824,
+    "configured_guest_MiB": 2048,
+    "swap_KiB": 0,
+    "peak_slab_unreclaimable_KiB": [1661436, 1667236, 1665324],
+    "source_order": ["3cc26c8907db", "83c756f3f7a5", "b174d40adda6"],
+    "image_link_anonymous_RSS_KiB_at_kill": [2124, 1360, 1380],
+    "post_loader_slab_KiB": [11412, 11392, 11652],
+    "publication_returncode": 137,
+    "victims_in_each_guest": ["python3.12", "redis-server", "postgres", "image-link"]
+  },
+  "allocations": {
+    "bpf_copy_verifier_state+0x1ae": {
+      "native_return_address": "0xffffffff813583ee",
+      "native_call_address": "0xffffffff813583e9",
+      "source": "kernel/bpf/verifier.c:1391, inlined copy_stack_state via copy_func_state",
+      "destination": "bpf_func_state.stack",
+      "allocation": "src->allocated_stack / 8 elements of struct bpf_stack_state,128 bytes per element; copy_array -> krealloc -> new_slab",
+      "guests": ["3cc26c8907db", "b174d40adda6"]
+    },
+    "bpf_copy_verifier_state+0x15f": {
+      "native_return_address": "0xffffffff8135839f",
+      "native_call_address": "0xffffffff8135839a",
+      "source": "kernel/bpf/verifier.c:1674",
+      "destination": "dst_state->frame[i]",
+      "allocation": "kzalloc of struct bpf_func_state,1856 bytes (0x740), through __kmalloc_cache_noprof",
+      "guests": ["83c756f3f7a5"]
+    }
+  },
+  "source_btf_sizes": {"bpf_func_state": 1856, "bpf_stack_state": 128},
+  "verdict_scope": "No final ordinary verdict or trusted admission for the three pending functions. In the two-object 3cc26c8907db package,vmap_range_noflush separately records both normal and trusted -2 for missing .str.27.13351 before the OOM.",
+  "reservation_scope": "run-memory guest_mib3072 is a host admission reservation; configured_ram_mib2048 and retained QEMU -m2048 are the guest capacity. Host free memory is recorded only before launch.",
+  "limits": "The exact failed allocation path is identified from retained serial and the retained Native disassembly. No slab-cache census or state-count log attributes every slab page to those objects; no persistent leak, exact path explosion, verifier acceptance/refusal or trusted execution is inferred. Slab falls near baseline after loader death. No new guest,measurement or budget change.",
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}
