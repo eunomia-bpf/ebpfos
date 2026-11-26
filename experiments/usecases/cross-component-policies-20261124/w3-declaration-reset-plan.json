@@ -34,7 +34,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W3-declaration-reset-source-20261126"
   ],
-  "status": "focused source job1870 submitted;no result yet",
+  "status": "complete0;mem_cgroup_css_reset compiled,no requested root missing",
   "guest": false,
   "publication": false,
   "image_build": false,
@@ -47,5 +47,7 @@
   },
   "available_gib_before_submit": 24,
   "dry_run": "complete0;only mem_cgroup_css_reset in mm/memcontrol.c;no guest/image build",
-  "queue_note": "Started same queued1870 by ID after actual source-path review:host-only lower_only,AS12GiB,24GiB available,prior same-path W3-1837 sampled peak495079424B;new TU peak still unknown. No guest submission,group/other job change or repeat."
+  "queue_note": "Started same queued1870 by ID after actual source-path review:host-only lower_only,AS12GiB,24GiB available,prior same-path W3-1837 sampled peak495079424B;new TU peak still unknown. No guest submission,group/other job change or repeat.",
+  "result": "source-results/W3-1870/result.json",
+  "sampled_tree_rss_peak_bytes": 224899072
 }

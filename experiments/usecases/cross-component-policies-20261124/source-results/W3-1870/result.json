@@ -1,0 +1,20 @@
+{
+  "job": 1870,
+  "trial": "1795712025162257720",
+  "returncode": 0,
+  "source_commit": "7f6fe380a9",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-declaration-reset-source-20261126",
+  "functions": [
+    {
+      "function": "mem_cgroup_css_reset",
+      "stage": "compiled"
+    }
+  ],
+  "requested_not_emitted": [],
+  "new_memcg_initialization": "existing kmem_cache_zalloc default0 only; no proof for pre-existing objects",
+  "reset_source": "exactly WRITE_ONCE tenant_preferred_nid=0 before unchanged original resets",
+  "sampled_tree_rss_peak_bytes": 224899072,
+  "guest": false,
+  "publication": false,
+  "limits": "Component source lowering only. No normal/site admission, runtime reset, field installation/pre-existing object population, holder closure, NUMA placement or reclaim preference. Frozen NUMA/MIGRATION/COMPACTION unchanged."
+}

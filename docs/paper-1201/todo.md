@@ -58,7 +58,7 @@ USECASE 2026-11-26 16:46 UTC: next10 single-ID version producer1863 and ordinary
 
 USECASE 2026-11-26 16:50 UTC: new ID-map version ordinary/site1864 verified/OPEN32 (0failures), actual host prep1865 reviewed single publisher/matched scope/observer detach before client wait; one new-version libbpf entry witness1867 submitted at25GiB available,AS12GiB. Current_time cohort1860 first control completes8.159192724s,all16 relevant rc0/nginxerrors0; raw and per-arm load/p99 retained,0complete pairs, no task-time or keep verdict. No change/repeat of1860.
 
-USECASE11-26 W3源码生命周期：7f6fe380a9在已有mem_cgroup_css_reset中将新增节点声明归零，避免控制器禁用/保留memcg再用时继承旧声明；原有counter reset不变。单根现有producer1870已dry-run0后提交，尚无编译/安装/放置结果；冻结NUMA/MIGRATION、声明人口和回收策略限制保留。1860/1867继续，不追加计时或见证。
+USECASE11-26 W3源码生命周期：7f6fe380a9在已有mem_cgroup_css_reset中将新增节点声明归零，避免控制器禁用/保留memcg再用时继承旧声明；原有counter reset不变。单根现有producer1870已结束0，mem_cgroup_css_reset compiled/无缺root，完整投影与日志在source-results/W3-1870；仅source lowering，无普通准入/运行reset/字段安装/放置结果；冻结NUMA/MIGRATION、声明人口和回收策略限制保留。1860/1867继续，不追加计时或见证。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
