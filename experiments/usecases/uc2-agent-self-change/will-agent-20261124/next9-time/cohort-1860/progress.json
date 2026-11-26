@@ -1,9 +1,9 @@
 {
   "job": 1860,
   "status": "running;partial returned arms,no full five-pair verdict",
-  "snapshot_utc": "2026-11-26T21:28:21.627934+00:00",
-  "completed_arms": 7,
-  "pairs_complete": 3,
+  "snapshot_utc": "2026-11-26T22:32:48.442844+00:00",
+  "completed_arms": 8,
+  "pairs_complete": 4,
   "arms": [
     {
       "arm": "pair-00-image",
@@ -345,6 +345,49 @@
       "host_load1_max": 32.11,
       "host_vcpu_runqueue_wait_ms": 10037300.890716,
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-03-upstream"
+    },
+    {
+      "arm": "pair-03-image",
+      "returncode": 0,
+      "build_seconds": 21.810012479,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 857.33,
+        "redis.set.p99": 121.023,
+        "redis.get.p99": 120.511,
+        "postgres.p99": 11060.448
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 42,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 30.08,
+      "host_vcpu_runqueue_wait_ms": 11001950.629817,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-03-image"
     }
   ],
   "pairs": [
@@ -356,12 +399,12 @@
       "candidate_over_control": 0.9200462524826616,
       "faster": true,
       "control_nginx_p99_ms": 444.67,
-      "candidate_nginx_p99_ms": 482.27,
       "control_redis_set_p99_ms": 53.983,
-      "candidate_redis_set_p99_ms": 68.415,
       "control_redis_get_p99_ms": 42.591,
-      "candidate_redis_get_p99_ms": 69.055,
       "control_postgres_p99_ms": 996.45,
+      "candidate_nginx_p99_ms": 482.27,
+      "candidate_redis_set_p99_ms": 68.415,
+      "candidate_redis_get_p99_ms": 69.055,
       "candidate_postgres_p99_ms": 931.286
     },
     {
@@ -372,12 +415,12 @@
       "candidate_over_control": 2.5967349433326237,
       "faster": false,
       "control_nginx_p99_ms": 432.05,
-      "candidate_nginx_p99_ms": 157.27,
       "control_redis_set_p99_ms": 104.063,
-      "candidate_redis_set_p99_ms": 58.847,
       "control_redis_get_p99_ms": 142.719,
-      "candidate_redis_get_p99_ms": 44.735,
       "control_postgres_p99_ms": 5144.393,
+      "candidate_nginx_p99_ms": 157.27,
+      "candidate_redis_set_p99_ms": 58.847,
+      "candidate_redis_get_p99_ms": 44.735,
       "candidate_postgres_p99_ms": 15339.329
     },
     {
@@ -388,13 +431,29 @@
       "candidate_over_control": 0.5455911304470976,
       "faster": true,
       "control_nginx_p99_ms": 1320.0,
-      "candidate_nginx_p99_ms": 1220.0,
       "control_redis_set_p99_ms": 138.751,
-      "candidate_redis_set_p99_ms": 103.231,
       "control_redis_get_p99_ms": 93.631,
-      "candidate_redis_get_p99_ms": 119.615,
       "control_postgres_p99_ms": 7808.864,
+      "candidate_nginx_p99_ms": 1220.0,
+      "candidate_redis_set_p99_ms": 103.231,
+      "candidate_redis_get_p99_ms": 119.615,
       "candidate_postgres_p99_ms": 3561.75
+    },
+    {
+      "cycle": 3,
+      "control_seconds": 21.810012479,
+      "candidate_seconds": 14.832292803,
+      "candidate_minus_control_seconds": -6.977719676000001,
+      "candidate_over_control": 0.6800680566910005,
+      "faster": true,
+      "control_nginx_p99_ms": 857.33,
+      "control_redis_set_p99_ms": 121.023,
+      "control_redis_get_p99_ms": 120.511,
+      "control_postgres_p99_ms": 11060.448,
+      "candidate_nginx_p99_ms": 1170.0,
+      "candidate_redis_set_p99_ms": 123.967,
+      "candidate_redis_get_p99_ms": 105.151,
+      "candidate_postgres_p99_ms": 3458.616
     }
   ],
   "keep_verdict": "pending full five pairs",

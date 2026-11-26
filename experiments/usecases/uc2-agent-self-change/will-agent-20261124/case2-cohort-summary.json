@@ -1088,11 +1088,11 @@
       "trial": "1795710174982655377",
       "run": "20261126-time-queried-xor-linux-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 7,
-      "complete_pairs": 3,
-      "faster_pairs": 2,
-      "median_delta_seconds": -0.6523580350000007,
-      "median_control_of_paired_seconds": 17.495169493,
+      "returned_rows": 8,
+      "complete_pairs": 4,
+      "faster_pairs": 3,
+      "median_delta_seconds": -3.815038855500001,
+      "median_control_of_paired_seconds": 19.652590986,
       "pairs": [
         {
           "pair": 0,
@@ -1111,6 +1111,12 @@
           "control_seconds": 23.356037974,
           "candidate_seconds": 12.742847161,
           "delta_seconds": -10.613190813
+        },
+        {
+          "pair": 3,
+          "control_seconds": 21.810012479,
+          "candidate_seconds": 14.832292803,
+          "delta_seconds": -6.977719676000001
         }
       ],
       "control_hostload": [
@@ -1124,8 +1130,8 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next9-time/cohort-1860/windows-20261126T212821Z.csv",
-      "control_median_seconds": 17.495169493,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next9-time/cohort-1860/windows-20261126T223248Z.csv",
+      "control_median_seconds": 19.652590986,
       "control_median_source": "complete paired cycles only;not an interim keep verdict"
     },
     {
@@ -1133,7 +1139,7 @@
       "trial": "1795714512942670529",
       "run": "20261126-idmap-count1-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 4,
+      "returned_rows": 5,
       "complete_pairs": 2,
       "faster_pairs": 1,
       "median_delta_seconds": 26.860855821500003,
@@ -1153,7 +1159,7 @@
         }
       ],
       "control_hostload": [
-        32.11,
+        30.25,
         33.13
       ],
       "candidate_hostload": [
@@ -1163,7 +1169,7 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T213417Z.csv",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T223248Z.csv",
       "control_median_seconds": 134.743629492,
       "control_median_source": "complete paired cycles only;not an interim keep verdict"
     },
@@ -1172,22 +1178,27 @@
       "trial": "1795728390957559202",
       "run": "20261126-counter-two-sided-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 0,
+      "returned_rows": 1,
       "complete_pairs": 0,
       "faster_pairs": 0,
       "median_delta_seconds": null,
       "median_control_of_paired_seconds": null,
       "pairs": [],
-      "control_hostload": [],
+      "control_hostload": [
+        30.25,
+        30.25
+      ],
       "candidate_hostload": [],
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-      "windows_source": null
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261126T223248Z.csv",
+      "control_median_seconds": null,
+      "control_median_source": "complete paired cycles only;not an interim keep verdict"
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-26T21:34:17.688786+00:00",
+  "timing_windows_snapshot_utc": "2026-11-26T22:32:48.442844+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
@@ -1294,9 +1305,9 @@
       }
     }
   ],
-  "returned_build_arm_rows": 211,
+  "returned_build_arm_rows": 214,
   "returned_service_arm_rows": 2,
-  "all_returned_arm_rows": 213,
+  "all_returned_arm_rows": 216,
   "service_evidence_recorded_utc": "2026-11-26T21:31:42.804011+00:00",
   "service_untimed_diagnostics": [
     {
@@ -1328,6 +1339,6 @@
       "limits": "Instrumented candidate entry/full diagnostic,not a matched service or build gain."
     }
   ],
-  "admitted_proposals_ready_for_timing": 1,
+  "admitted_proposals_ready_for_timing": 0,
   "new_proposal_full_diagnostic": "next12-counter-two-sided/candidate-witness-1908/result.json"
 }

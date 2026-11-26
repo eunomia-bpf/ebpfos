@@ -1,8 +1,8 @@
 {
   "job": 1875,
   "status": "running;partial returned arms,no full five-pair verdict",
-  "snapshot_utc": "2026-11-26T21:34:17.688786+00:00",
-  "completed_arms": 4,
+  "snapshot_utc": "2026-11-26T22:32:48.442844+00:00",
+  "completed_arms": 5,
   "pairs_complete": 2,
   "arms": [
     {
@@ -196,6 +196,49 @@
       "host_load1_max": 32.11,
       "host_vcpu_runqueue_wait_ms": 9824188.930255,
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-image"
+    },
+    {
+      "arm": "pair-02-image",
+      "returncode": 0,
+      "build_seconds": 180.974299511,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1490.0,
+        "redis.set.p99": 143.743,
+        "redis.get.p99": 121.023,
+        "postgres.p99": 4429.636
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 24,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 30.25,
+      "host_vcpu_runqueue_wait_ms": 11228140.6237,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-image"
     }
   ],
   "pairs": [
@@ -207,12 +250,12 @@
       "candidate_over_control": 1.7548063515056327,
       "faster": false,
       "control_nginx_p99_ms": 763.78,
-      "candidate_nginx_p99_ms": 763.51,
       "control_redis_set_p99_ms": 108.095,
-      "candidate_redis_set_p99_ms": 193.023,
       "control_redis_get_p99_ms": 138.879,
-      "candidate_redis_get_p99_ms": 90.047,
       "control_postgres_p99_ms": 3430.498,
+      "candidate_nginx_p99_ms": 763.51,
+      "candidate_redis_set_p99_ms": 193.023,
+      "candidate_redis_get_p99_ms": 90.047,
       "candidate_postgres_p99_ms": 3512.19
     },
     {
@@ -223,12 +266,12 @@
       "candidate_over_control": 0.7565869797689448,
       "faster": true,
       "control_nginx_p99_ms": 1330.0,
-      "candidate_nginx_p99_ms": 1140.0,
       "control_redis_set_p99_ms": 137.599,
-      "candidate_redis_set_p99_ms": 115.391,
       "control_redis_get_p99_ms": 91.519,
-      "candidate_redis_get_p99_ms": 119.487,
       "control_postgres_p99_ms": 5898.556,
+      "candidate_nginx_p99_ms": 1140.0,
+      "candidate_redis_set_p99_ms": 115.391,
+      "candidate_redis_get_p99_ms": 119.487,
       "candidate_postgres_p99_ms": 2368.088
     }
   ],

@@ -580,3 +580,5 @@ USECASE11-26 W2单一选中入口事务准备：1926的50与1929的2个bound描�
 USECASE11-26 W2选中事务host元数据装配完成0：52行image表、107交付文件均在，覆盖当前13源码单元的已选入口；完整表/结果留source-results/W2-selected-transaction。仅复用1926/1929对象，无C/IR编译、加载/发布/guest/普通site结论，不增case2 proposal或计时组计数。旧raw保留，完整闭包/布局人口holder/端到端策略及1830拒绝未解决。
 
 USECASE11-26 W3保留布局观察：现有btf_dump并行读1927的27对象，仅2个有exact-named完整mem_cgroup；Native/两记录均1216B，原顶层坐标未见差异。get_mem_cgroup_from_mm列新增signed int4B于216（Native id结束216/memory始256），__alloc_frozen_pages_noprof仍原字段表，余25缺该完整记录。类型/member CSV/逐对象证据留source-results/W3-memcg-layout；不是全调用者扩展schema/递归ABI/人口holder/layout证明，缺BTF字段不等于缺policy读。无新checker/规则/编译/guest/普通site/安装或放置结果。
+
+USECASE11-26 22:32 case2三新控制臂已留完整raw/window/progress：1860第四对C21.810012479→V14.832292803秒（−6.977719676），现8臂4对/3更快/中位−3.8150388555秒，C42/V43 nginx超时和host30.08/32.11照录。1875新增C180.974299511秒/24超时、host30.25，现5臂2对/中位+26.8608558215不变；1921首C156.472772183秒/78超时、host30.25，无候选/配对。三臂16rc/buildELFvalidation/字节PG0且无发布，p99/完整原始输出已记；构建214臂+服务2=216，N/M36/30及跨lane37/31/kept0不变，无全五对收益、排除或重跑。case2决定记录/RQ7已更新，并纠正RQ7仍把已提交1903首对写成仅control的旧进度。

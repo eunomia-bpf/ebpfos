@@ -1,0 +1,56 @@
+{
+  "job": 1921,
+  "arms": [
+    {
+      "arm": "pair-00-image",
+      "returncode": 0,
+      "build_seconds": 156.472772183,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1380.0,
+        "redis.set.p99": 138.239,
+        "redis.get.p99": 122.879,
+        "postgres.p99": 3751.487
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 78,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 30.25,
+      "host_vcpu_runqueue_wait_ms": 11267328.608787,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image"
+    }
+  ],
+  "first_kept_gain_seconds": null,
+  "limits": "Every returned arm/service error retained;after-withdraw named bytes precede actual outer restore;no load exclusion or repeat.",
+  "status": "running;partial returned arms,no full five-pair verdict",
+  "snapshot_utc": "2026-11-26T22:32:48.442844+00:00",
+  "completed_arms": 1,
+  "pairs_complete": 0,
+  "pairs": [],
+  "keep_verdict": "pending full five pairs"
+}
