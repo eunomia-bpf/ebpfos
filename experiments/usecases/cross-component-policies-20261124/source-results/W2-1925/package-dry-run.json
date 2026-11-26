@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/w2-package.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-header-package-preparation-20261126",
+    "--unit",
+    "kernel/sched/fair.c",
+    "--dry-run"
+  ],
+  "returncode": 0,
+  "stdout": "{\"tree\": \"/workspaces/store/trees/edit-loop-native\", \"units\": [{\"run\": \"raw/W2-cpu-current-headers-20261126\", \"unit\": \"kernel/sched/fair.c\", \"functions\": [\"pick_next_task_fair\", \"pick_task_fair\", \"fair_server_pick_task\", \"wakeup_preempt_fair\", \"pick_next_entity\"]}], \"entries\": 5, \"compile\": true, \"image_build\": false, \"original_field_facts\": true, \"source_identity\": \"canonical kernel path with the retained projection overlay\"}\n",
+  "stderr": ""
+}

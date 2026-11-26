@@ -651,6 +651,7 @@
     },
     "note": "Earliest nonzero explicit task deadline among eligible leaf entities in an already selected CFS runqueue, retaining protected current/buddy decisions and all group selection. Complete holder/publication discovery remains required; this is source lowering only.",
     "task_side_contract": "Consumes task_lease_deadline_ns from the existing source proposal. No new fields or lease adoption. Installed task field population/lifetime is not supplied by this source step.",
-    "input_refresh_note": "Future package CPU selection refreshed after socket-state removal;old CPU overlay still contained retired socket fields. Scheduler C and five requested roots unchanged;1830 site refusals retained as historical,not current admission proof."
+    "input_refresh_note": "Future package CPU selection refreshed after socket-state removal;old CPU overlay still contained retired socket fields. Scheduler C and five requested roots unchanged;1830 site refusals retained as historical,not current admission proof.",
+    "input_refresh_result": "source-results/W2-1925/result.json"
   }
 }

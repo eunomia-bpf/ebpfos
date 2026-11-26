@@ -544,3 +544,5 @@ USECASE11-26 W2 source选择缺口：现有w2-package RUNS遗漏已声明的send
 USECASE11-26 W2 send-copy134b828e6c经1924/trial1795729619480161499 producer完成0：skbuff13根+tcp_sendmsg_locked1根实际compiled，pskb_copy未独立产出；三单元host package dry0选择14网络+7既有work条目，不冒充12个work根/完整协议。完整15项CSV/源选择/metadata/资源在source-results/W2-1924，AS12GiB/available23GiB/RSS1779167232B；未构造/绑定/发布整包，跨源headers/完整caller-holder/布局/普通site仍open，无新guest或计时重跑。
 
 USECASE11-26 W2输入缺口：RUNS保留CPU overlay仍给sock.h加已移除的两个字段，其他来源已恢复；sched/skbuff/blk_types/blk-mq四个公共头逐字同。仅刷新W2cpu fair单元到当前补丁/headers（策略C/5请求root/flags不变）并改未来source选择，w2-cpu-input-refresh-plan.json dry0。不是已观察ABI故障或准入重跑；1830五个site拒绝保留，无新guest/设置/安全或性能结论。
+
+USECASE11-26 W2 CPU输入刷新b86790603e经1925/trial1795729951747655521 producer完成0：五根实际compiled无缺，策略C与旧稿逐字未改；新sock.h等同冻结源码，另四公共头等同当前send-copy来源；CPU package dry0选新来源。完整证据source-results/W2-1925/CSV，AS12GiB/available23GiB/RSS1920090112B。仅消除观察到的输入差异；无新normal/site，1830五个site拒绝仍未解决/不重跑，无整包/guest/布局或性能结论。

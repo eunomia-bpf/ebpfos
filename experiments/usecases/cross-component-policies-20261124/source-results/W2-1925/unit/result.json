@@ -1,0 +1,55 @@
+{
+  "source": "kernel/sched/fair.c",
+  "functions": [
+    "pick_next_entity",
+    "pick_task_fair",
+    "pick_next_task_fair",
+    "wakeup_preempt_fair",
+    "fair_server_pick_task"
+  ],
+  "recipe": "kernel/sched/.fair.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "22",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/22/program.o",
+      "error": "",
+      "function": "pick_next_task_fair",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/22/lowered.bc"
+    },
+    {
+      "id": "23",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/23/program.o",
+      "error": "",
+      "function": "pick_task_fair",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/23/lowered.bc"
+    },
+    {
+      "id": "25",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/25/program.o",
+      "error": "",
+      "function": "fair_server_pick_task",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/25/lowered.bc"
+    },
+    {
+      "id": "34",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/34/program.o",
+      "error": "",
+      "function": "wakeup_preempt_fair",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/34/lowered.bc"
+    },
+    {
+      "id": "57",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/57/program.o",
+      "error": "",
+      "function": "pick_next_entity",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/57/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": []
+}

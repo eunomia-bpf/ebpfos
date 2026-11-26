@@ -1,0 +1,201 @@
+{
+  "policy": "W2cpu",
+  "patch": [
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch",
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-scheduler.patch"
+  ],
+  "files": [
+    "include/net/sock.h",
+    "include/linux/skbuff.h",
+    "include/linux/blk_types.h",
+    "include/linux/blk-mq.h",
+    "include/linux/sched.h",
+    "block/bio.c",
+    "block/blk-mq.c",
+    "block/blk-merge.c",
+    "block/blk-flush.c",
+    "block/blk-mq-sched.c",
+    "block/blk-core.c",
+    "kernel/fork.c",
+    "net/core/skbuff.c",
+    "fs/fs-writeback.c",
+    "net/ipv4/tcp_input.c",
+    "net/ipv4/tcp.c",
+    "net/ipv4/tcp_output.c",
+    "net/core/sock.c",
+    "kernel/sched/core.c",
+    "kernel/sched/fair.c"
+  ],
+  "units": {
+    "kernel/sched/fair.c": [
+      "pick_next_entity",
+      "pick_task_fair",
+      "pick_next_task_fair",
+      "wakeup_preempt_fair",
+      "fair_server_pick_task"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "block/bio.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-mq.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-merge.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-flush.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-mq-sched.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "block/blk-core.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "kernel/fork.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "net/core/skbuff.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "fs/fs-writeback.c": {
+      "functions": [],
+      "reason": "declared by the block layer patch only; not lowered in this layer"
+    },
+    "net/ipv4/tcp_input.c": {
+      "functions": [],
+      "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+    },
+    "net/ipv4/tcp.c": {
+      "functions": [],
+      "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+    },
+    "net/ipv4/tcp_output.c": {
+      "functions": [],
+      "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+    },
+    "net/core/sock.c": {
+      "functions": [],
+      "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+    },
+    "kernel/sched/core.c": {
+      "functions": [],
+      "reason": "unchanged roots from the receive layer; not lowered by this CPU selection source step"
+    }
+  },
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/net/sock.h",
+      "include/linux/skbuff.h",
+      "include/linux/blk_types.h",
+      "include/linux/blk-mq.h",
+      "include/linux/sched.h",
+      "block/bio.c",
+      "block/blk-mq.c",
+      "block/blk-merge.c",
+      "block/blk-flush.c",
+      "block/blk-mq-sched.c",
+      "block/blk-core.c",
+      "kernel/fork.c",
+      "net/core/skbuff.c",
+      "fs/fs-writeback.c",
+      "net/ipv4/tcp_input.c",
+      "net/ipv4/tcp.c",
+      "net/ipv4/tcp_output.c",
+      "net/core/sock.c",
+      "kernel/sched/core.c",
+      "kernel/sched/fair.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file block/bio.c\nchecking file block/blk-core.c\nchecking file block/blk-flush.c\nchecking file block/blk-merge.c\nchecking file block/blk-mq-sched.c\nchecking file block/blk-mq.c\nchecking file fs/fs-writeback.c\nchecking file include/linux/blk-mq.h\nchecking file include/linux/blk_types.h\nchecking file include/linux/sched.h\nchecking file include/linux/skbuff.h\nchecking file kernel/fork.c\nchecking file kernel/sched/fair.c\nchecking file net/core/skbuff.c\nchecking file net/ipv4/tcp.c\nchecking file net/ipv4/tcp_input.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file block/bio.c\npatching file block/blk-core.c\npatching file block/blk-flush.c\npatching file block/blk-merge.c\npatching file block/blk-mq-sched.c\npatching file block/blk-mq.c\npatching file fs/fs-writeback.c\npatching file include/linux/blk-mq.h\npatching file include/linux/blk_types.h\npatching file include/linux/sched.h\npatching file include/linux/skbuff.h\npatching file kernel/fork.c\npatching file kernel/sched/fair.c\npatching file net/core/skbuff.c\npatching file net/ipv4/tcp.c\npatching file net/ipv4/tcp_input.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "kernel/sched/fair.c",
+      "functions": [
+        "pick_next_entity",
+        "pick_task_fair",
+        "pick_next_task_fair",
+        "wakeup_preempt_fair",
+        "fair_server_pick_task"
+      ],
+      "recipe": "kernel/sched/.fair.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "22",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/22/program.o",
+          "error": "",
+          "function": "pick_next_task_fair",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/22/lowered.bc"
+        },
+        {
+          "id": "23",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/23/program.o",
+          "error": "",
+          "function": "pick_task_fair",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/23/lowered.bc"
+        },
+        {
+          "id": "25",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/25/program.o",
+          "error": "",
+          "function": "fair_server_pick_task",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/25/lowered.bc"
+        },
+        {
+          "id": "34",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/34/program.o",
+          "error": "",
+          "function": "wakeup_preempt_fair",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/34/lowered.bc"
+        },
+        {
+          "id": "57",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/57/program.o",
+          "error": "",
+          "function": "pick_next_entity",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126/units/kernel/sched/fair.c/compiled/57/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": []
+    }
+  ]
+}

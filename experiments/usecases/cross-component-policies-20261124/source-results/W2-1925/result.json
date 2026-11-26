@@ -1,0 +1,25 @@
+{
+  "job": 1925,
+  "trial": "1795729951747655521",
+  "source_commit": "b86790603e",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-current-headers-20261126",
+  "returncode": 0,
+  "compiled_functions": [
+    "pick_next_task_fair",
+    "pick_task_fair",
+    "fair_server_pick_task",
+    "wakeup_preempt_fair",
+    "pick_next_entity"
+  ],
+  "requested_not_emitted": [],
+  "source_observations": "source-observations.json",
+  "package_dry_run": 0,
+  "sampled_tree_rss_peak_bytes": 1920090112,
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Five actual compiled roots,no missing root;only current source inputs and selection refreshed. No current normal/site result;historical1830 five site refusals remain unresolved and are not replayed. No complete BTF/ABI/layout/population/holder closure,guest or policy benefit."
+}

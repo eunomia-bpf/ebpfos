@@ -2312,3 +2312,18 @@ policy C is unchanged;future RUNS selects the refreshed path. Command
 and dry0 are in w2-cpu-input-refresh-plan.json. Prior1830 site refusals
 and raw artifacts remain;this step neither repeats their admission nor
 turns compilation into a new safety result. No guest or settings change.
+
+Producer1925/trial1795729951747655521 returned0 onb86790603e
+(23GiB available,AS12GiB). Allfive requested CPU roots emitted compiled
+objects with none missing. Scheduler C is byte-identical to the prior
+policy;the projected sock.h now matches frozen source and the other four
+common headers match the current send-copy input. Host package dry0
+selects the five roots from this refreshed source run.
+
+Actual unit/resource records,source observations,dry output and raw path
+are retained in source-results/W2-1925;five actual outcomes enter the
+existing CSV. Peak RSS was 1920090112 bytes. This resolves the observed
+source-input difference only. No new normal/site report exists;the five
+historical1830 site refusals remain unresolved,not passed or replayed.
+No full package,layout,BTF/ABI,caller-holder or runtime policy proof is
+established by source equality or compilation.

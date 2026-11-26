@@ -127,9 +127,18 @@
       "project_only": false
     }
   },
-  "status": "source input refresh ready;compile after commit",
+  "status": "producer0;five emitted roots/no missing;scheduler C unchanged,current headers aligned,package dry0;no new admission",
   "guest": false,
   "publication": false,
   "image_build": false,
-  "limits": "Header source consistency only,not BTF/ABI/binding/caller-holder or normal/site proof. Do not promote old normal/site results to this artifact. No admission retuning/replay,guest or timing repeat;prior CPU site failures remain unresolved."
+  "limits": "Header source consistency only,not BTF/ABI/binding/caller-holder or normal/site proof. Do not promote old normal/site results to this artifact. No admission retuning/replay,guest or timing repeat;prior CPU site failures remain unresolved.",
+  "source_commit": "b86790603e",
+  "job": {
+    "job": 1925,
+    "trial": "1795729951747655521",
+    "request": "/workspaces/store/queue/job-1925/trials/1795729951747655521/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "result": "source-results/W2-1925/result.json",
+  "sampled_tree_rss_peak_bytes": 1920090112
 }

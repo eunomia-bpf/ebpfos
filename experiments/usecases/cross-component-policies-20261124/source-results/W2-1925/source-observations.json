@@ -1,0 +1,11 @@
+{
+  "scheduler_C_byte_identical_to_prior_policy": true,
+  "socket_header_byte_identical_to_frozen_source": true,
+  "current_common_header_source_equality": {
+    "include/linux/sched.h": true,
+    "include/linux/skbuff.h": true,
+    "include/linux/blk_types.h": true,
+    "include/linux/blk-mq.h": true
+  },
+  "limits": "Source equality only;does not prove BTF/ABI/type/binding/caller-holder compatibility or current admission."
+}
