@@ -1,0 +1,24 @@
+{
+  "job": 1926,
+  "trial": "1795730187049739595",
+  "request": "/workspaces/store/queue/job-1926/trials/1795730187049739595/request.json",
+  "source_commit": "9437cfe6a2",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/w2-package.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-current-package-20261126"
+  ],
+  "available_gib_before_submit": 23,
+  "hard_address_space_bytes": 12884901888,
+  "status": "host preparation running;no package completion or admission result yet",
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "The dry plan selected50 emitted participants;actual construction may stop or omit outputs and must be reported from its own receipt. No existing site refusals are cleared by preparation."
+}

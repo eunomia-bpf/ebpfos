@@ -548,3 +548,5 @@ USECASE11-26 W2输入缺口：RUNS保留CPU overlay仍给sock.h加已移除的�
 USECASE11-26 W2 CPU输入刷新b86790603e经1925/trial1795729951747655521 producer完成0：五根实际compiled无缺，策略C与旧稿逐字未改；新sock.h等同冻结源码，另四公共头等同当前send-copy来源；CPU package dry0选新来源。完整证据source-results/W2-1925/CSV，AS12GiB/available23GiB/RSS1920090112B。仅消除观察到的输入差异；无新normal/site，1830五个site拒绝仍未解决/不重跑，无整包/guest/布局或性能结论。
 
 USECASE11-26 W2当前输入整组dry0：12TU/50个实际selected条目，非所有原请求root或完整holder集合。w2-current-package-plan.json提交后仅用已有producer/binder尝试host构包，不加载/发布/跑guest；编译绑定失败单独归类，旧1830 site拒绝、当前normal/site/人口/布局/holder仍未闭合，不冒充安全或完整W2。
+
+USECASE11-26 当前W2整组host构包1926/trial1795730187049739595已在9437cfe6a2提交后启动（23GiB available/AS12GiB，quiet不存在）；整组dry0列12TU/50实际可选条目，现有producer/binder处理中的结果尚未知。请求/资源起点留source-results/W2-1926。仅构包不加载/发布，无新guest/普通site/布局holder或策略结果，1830拒绝保持。
