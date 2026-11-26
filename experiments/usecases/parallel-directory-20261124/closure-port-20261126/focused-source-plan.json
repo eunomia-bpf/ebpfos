@@ -35,5 +35,20 @@
     "AR": 0
   },
   "runtime": "layout/invariant/provider/migration obligations remain open;no guest requested",
-  "result": "not yet submitted"
+  "result": "submitted focused three-TU source lowering;not a full component/runtime result",
+  "submission": {
+    "job": 1798,
+    "trial": "1795689407462077363",
+    "receipt": "/workspaces/store/queue/job-1798/trials/1795689407462077363/receipt.json",
+    "dry_run_returncode": 0,
+    "memory_reference_gib": 12,
+    "per_process_address_space_limit_bytes": 12884901888,
+    "host_available_gib_at_submission": 22,
+    "status": "running;no source result yet",
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  }
 }

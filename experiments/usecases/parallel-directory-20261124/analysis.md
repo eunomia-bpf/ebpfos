@@ -595,3 +595,5 @@ fs/dcache.c101,fs/namei.c153 andfs/super.c68 original roots(322 total),three
 parallel TUs. The focused-source plan precedes submission. No compiler or
 guest has run for this variant yet. Full26-unit confirmation,composition,
 normal verification and publication are separate and unclaimed.
+
+Focused existing producer1798/trial1795689407462077363 is submitted after actual dry-run0 and committed reviewed inputs. It targets only the three changed TUs/322 original roots with3 workers,12GiB process address-space cap and memory reference12GiB;host available22GiB at submission. No source-lowering outcome,composition or runtime result is claimed at submission. Image CC/LD/AR=0/0/0.
