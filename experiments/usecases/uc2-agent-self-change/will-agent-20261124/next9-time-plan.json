@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "original prepared; ordinary/site and actual entry shell next; no new C",
+  "status": "original prepared; original normal/site1845 and actual entry shell1846 submitted; no new C",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -176,5 +176,21 @@
     "dry_run": "complete0;retained original IR/object, no C/image compilation",
     "status": "complete0;retained original bound package, no C compile",
     "result": "next9-time/original-preparation-1844/result.json"
+  },
+  "original_site": {
+    "job": 1845,
+    "trial": "1795707273149182569",
+    "request": "/workspaces/store/queue/job-1845/trials/1795707273149182569/request.json",
+    "status": "submitted",
+    "dry_run": "complete0;original-only existing path,no C/image build",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-original-sites-20261126",
+    "available_gib_before_submit": 19
+  },
+  "entry_preparation": {
+    "job": 1846,
+    "trial": "1795707274015056613",
+    "request": "/workspaces/store/queue/job-1846/trials/1795707274015056613/request.json",
+    "status": "submitted",
+    "dry_run": "complete0;original-only existing path,no C/image build"
   }
 }
