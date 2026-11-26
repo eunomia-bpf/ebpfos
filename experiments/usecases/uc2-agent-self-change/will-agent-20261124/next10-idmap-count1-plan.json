@@ -117,5 +117,14 @@
     "dry_run": "complete0;existing one-component producer,no image/Native build or guest",
     "status": "complete0;new BPF differs from prior1762 and C-original",
     "result": "next10-idmap-count1/candidate-producer-1863/result.json"
+  },
+  "sites": {
+    "job": 1864,
+    "trial": "1795711369952831415",
+    "request": "/workspaces/store/queue/job-1864/trials/1795711369952831415/request.json",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-sites-20261126",
+    "dry_run": "complete0;paired normal verify-only6144MiB4CPU/loadjobs4/60s,no execution",
+    "available_gib_before_submit": 25,
+    "status": "submitted"
   }
 }
