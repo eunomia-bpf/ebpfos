@@ -1,0 +1,241 @@
+{
+  "job": 1852,
+  "trial": "1795708522151300285",
+  "returncode": 0,
+  "status": "complete verified candidate Linux build/services/restoration diagnostic",
+  "target": "current_time",
+  "version": "time-queried-xor",
+  "original": false,
+  "published": true,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-entry-witness",
+  "entry_hits_before_first_expected_make": 433,
+  "task_comm_counts": {
+    "make": 1,
+    "busybox": 40,
+    "python3.12": 392
+  },
+  "build_make_entries": [
+    {
+      "task_comm": "make",
+      "task_pid": 9724,
+      "task_tgid": 9724,
+      "rip": 18446744072098938908,
+      "address": 18446744072098938908,
+      "hardware_hit": true,
+      "at_armed_address": true
+    }
+  ],
+  "observer": [
+    {
+      "guest_completed": true,
+      "arm_reply": "OK",
+      "remove_reply": "OK",
+      "detach_reply": "OK",
+      "observer_error": null
+    }
+  ],
+  "returncodes": {
+    "database.client-rc.gz": 0,
+    "database.worker-rc.gz": 0,
+    "midrun.integrity-rc.gz": 0,
+    "after-withdraw.integrity-rc.gz": 0,
+    "published.integrity-rc.gz": 0,
+    "database-integrity.rc.gz": 0,
+    "redis.worker-rc.gz": 0,
+    "before-withdraw.integrity-rc.gz": 0,
+    "publication.rc.gz": 0,
+    "redis.client-rc.gz": 0,
+    "before-publication.integrity-rc.gz": 0,
+    "nginx.worker-rc.gz": 0,
+    "nginx.client-rc.gz": 0,
+    "launch.rc.gz": 0,
+    "build-controller.rc.gz": 0,
+    "build.done.gz": 0
+  },
+  "build_metrics_diagnostic_only": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/api",
+      "OUTPUT=/build/linux/",
+      "/build/linux/libapi.a"
+    ],
+    "workload": "linux",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 7144190169,
+    "child_user_seconds": 2.1803,
+    "child_system_seconds": 5.156127,
+    "maximum_child_rss_kib": 29184,
+    "library_bytes": 568274,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "application_metrics_diagnostic_only": {
+    "nginx.requests": {
+      "value": 1897.81,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "nginx.p99": {
+      "value": 698.57,
+      "unit": "ms",
+      "rate": false,
+      "errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    "redis.set": {
+      "value": 1481.74,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.set.p99": {
+      "value": 79.999,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "redis.get": {
+      "value": 1634.49,
+      "unit": "requests/s",
+      "rate": true,
+      "errors": {}
+    },
+    "redis.get.p99": {
+      "value": 44.991,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.transactions": {
+      "value": 46.68741,
+      "unit": "transactions/s",
+      "rate": true,
+      "errors": {}
+    },
+    "postgres.latency": {
+      "value": 342.705,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    },
+    "postgres.p99": {
+      "value": 2292.722,
+      "unit": "ms",
+      "rate": false,
+      "errors": {}
+    }
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "functions": [
+      {
+        "function": "current_time",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "current_time",
+              "object": "object-0.o",
+              "load_error": 0,
+              "program": "current_time",
+              "program_id": 5,
+              "target_btf_id": 77732,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "kernel_rule",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "verified",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 1024,
+                "attach_btf_id": 77732
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "verification time 298107 usec\nstack depth 16\nprocessed 31 insns (limit 32000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "current_time": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/inode.c",
+                    "line": 2405,
+                    "linkage_name": "",
+                    "name": "current_time",
+                    "unit": "/ebpfos/source/fs/inode.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/include/linux/fs.h",
+                      "line": 2319,
+                      "linkage_name": "",
+                      "name": "is_mgtime",
+                      "unit": "/ebpfos/source/fs/inode.c"
+                    }
+                  ],
+                  "instructions_without_location": 1,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "site_report": "next9-time/candidate-sites-1850/result.json",
+  "site_pending": 8,
+  "task_time_verdict": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Actual candidate entry/full diagnostic, not optimized MG/fine-clock branch hit, complete isolation, paired task time or gain. Prefix433 includes setup/controller and ends first expected make, not full-build count. Debugger time is not a control/gain. Named after-withdraw bytes precede actual outer restoration, not postrestore byte proof. SiteOPEN8 is not full proof. Full raw archive retained at /workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-entry-witness/run-output.tar.gz"
+}

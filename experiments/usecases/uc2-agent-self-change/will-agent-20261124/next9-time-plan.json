@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "original full diagnostic complete0;candidate1852 actual verified makeentry positive/final diagnostic pending;timed shells reviewed,no cohort submitted",
+  "status": "original/candidate diagnostics complete0;ready for one5pairtiming,no gain verdict",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -241,7 +241,7 @@
       "No added fields, guards, state/lock/clock read, removal of acquisition semantics, cached clock or output approximation."
     ],
     "risks": "May emit identical/larger code or lose ordinary/site admission. Original make entry does not prove inode MG flag or fine-clock branch reach; source FS_MGTIME context is not execution proof. No predicted gain from profile/prefix counts.",
-    "status": "actual verified candidate entry positive;all timed shells reviewed;full diagnostic result needed before one5paircohort",
+    "status": "candidate full diagnostic complete0;preconditions met for exactly one5pair cohort",
     "producer": {
       "job": 1848,
       "trial": "1795707837540104633",
@@ -352,7 +352,7 @@
       "5",
       "switch-run"
     ],
-    "conditional_timing_preconditions": "Plan only, not submitted: one actual candidate hardware build entry and complete diagnostic task/ELF/clientworker/5namedbytes/pg/pubrestore first; preserve OPEN8 report. Exactly one5pair cohort under original all5faster/median threshold rule; no debugger, host-noise exclusions or repeat.",
+    "conditional_timing_preconditions": "Satisfied:1850 ordinaryverified/siteOPEN8,1852 actual candidate makeentry+full diagnostic0,1853/54 actual matched-scope/no-debugger/single-publication host shells0. Exactly one5pair cohort; no repeated run for load.",
     "entry_preparation": {
       "job": 1851,
       "trial": "1795708450410832555",
@@ -367,10 +367,11 @@
       "request": "/workspaces/store/queue/job-1852/trials/1795708522151300285/request.json",
       "run": "20261126-time-queried-xor-linux-entry-witness",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-entry-witness",
-      "status": "candidate published verified1;actual make9724 entry;build observer complete/detached;final services/integrity/restoration pending",
+      "status": "complete0;actual make9724 entry/all16rc0/verified1trusted0/pubrestore1/1/errors0/nginxerrors0",
       "available_gib_before_submit": 24,
       "dry_run": "complete0;1851 actual candidate package/single publisher/build scope/observer reviewed; unchanged2GiB4CPU/Linux workload/services",
-      "build_entry_evidence": "next9-time/candidate-witness-1852/build-entry-result.json"
+      "build_entry_evidence": "next9-time/candidate-witness-1852/build-entry-result.json",
+      "result": "next9-time/candidate-witness-1852/result.json"
     },
     "timing_preparation": {
       "status": "both actual host preparations complete0 and reviewed;control0candidate1outer,inner0,samebuildscope,no observer",
