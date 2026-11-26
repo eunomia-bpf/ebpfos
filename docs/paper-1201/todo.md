@@ -6,7 +6,7 @@ USECASE 11-24 will（RQ7/RQ5/RQ2，23:15）：case2 stat配对1527完整结束�
 
 USECASE11-26 07:40：W2源码删除从waker/prev向另一任务猜测lease归属的两处赋值；后续包移除旧scheduler对象。任务自身lease随睡眠/调度保留；请求感知调度/worker边界仍未实现。现有producer两根源码确认1782已0，投影scheduler C与固定kernel逐字节相同；未跑W2 guest或重建。
 
-USECASE11-26 08:05：1779/1780/1781均在build/ELF0后等Redis客户端完成，未到撤回/after-withdraw/JIT_END即600s串口静默失败；实际硬件正命中分别1195/1/3，均含make1，故不是未进入。命名post-build-client-wait-silent-progress：1773同guest实际Redis命令数约71s增加405058而CSV静默。修复仅诊断路径输出实际SET/GET完成数变化（INFO不自计），600s/请求数/服务参数不变；build见证在build成功后先结束/脱离，再等服务。原三见证按07:54授权各补一次，1773余下臂已停止保留、不补交计时。
+USECASE11-26 08:05：1779/1780/1781均在build/ELF0后等Redis客户端完成，未到撤回/after-withdraw/JIT_END即600s串口静默失败；实际硬件正命中分别1195/1/3，均含make1，故不是未进入。命名post-build-client-wait-silent-progress：1773同guest实际Redis命令数约71s增加405058而CSV静默。修复仅诊断路径输出实际SET/GET完成数变化（INFO不自计），600s/请求数/服务参数不变；build见证在build成功后先结束/脱离，再等服务。原三见证按07:54授权各补一次：1786/1787/1788已启动（主机准备1783–1785均0）；1773余下臂已停止保留、不补交计时。
 
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 

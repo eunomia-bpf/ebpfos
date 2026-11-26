@@ -1,0 +1,28 @@
+{
+  "job_status": {
+    "Done": {
+      "enqueued_at": "2026-11-26T07:25:24.948128248Z",
+      "start": "2026-11-26T07:25:25.068371444Z",
+      "end": "2026-11-26T08:03:25.425849830Z",
+      "result": "Killed"
+    }
+  },
+  "processes": [
+    {
+      "pid": 2585967,
+      "state": "gone"
+    },
+    {
+      "pid": 2586761,
+      "state": "gone"
+    },
+    {
+      "pid": 2586762,
+      "state": "gone"
+    },
+    {
+      "pid": 2586768,
+      "state": "gone"
+    }
+  ]
+}

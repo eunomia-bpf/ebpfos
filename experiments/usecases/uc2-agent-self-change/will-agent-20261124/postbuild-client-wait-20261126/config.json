@@ -109,6 +109,12 @@
           "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package"
         ],
         "status": "complete0; generated shell syntax and phase order valid"
+      },
+      "witness_retry": {
+        "job": "1786",
+        "trial": "1795680473756811881",
+        "request": "/workspaces/store/queue/job-1786/trials/1795680473756811881/request.json",
+        "status": "submitted once under07:54 named defect authorization"
       }
     },
     {
@@ -213,6 +219,12 @@
           "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_async_ra-20261126/package"
         ],
         "status": "complete0; generated shell syntax and phase order valid"
+      },
+      "witness_retry": {
+        "job": "1787",
+        "trial": "1795680474498015085",
+        "request": "/workspaces/store/queue/job-1787/trials/1795680474498015085/request.json",
+        "status": "submitted once under07:54 named defect authorization"
       }
     },
     {
@@ -317,10 +329,17 @@
           "/workspaces/store/trees/edit-loop-native/raw/agent-next4-page_cache_sync_ra-20261126/package"
         ],
         "status": "complete0; generated shell syntax and phase order valid"
+      },
+      "witness_retry": {
+        "job": "1788",
+        "trial": "1795680475214798463",
+        "request": "/workspaces/store/queue/job-1788/trials/1795680475214798463/request.json",
+        "status": "submitted once under07:54 named defect authorization"
       }
     }
   ],
   "repair_source": "4eaa343534",
   "available_gib_before_witness_submit": 26,
-  "preparation_result": "preparation-results.json"
+  "preparation_result": "preparation-results.json",
+  "repeat_policy": "Each of the three entry witnesses once more under post-build-client-wait-silent-progress. No extra timing cohort, recompilation or checker replay."
 }
