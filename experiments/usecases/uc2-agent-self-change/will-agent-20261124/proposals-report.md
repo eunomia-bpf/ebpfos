@@ -57,3 +57,12 @@ controls are in next5-*-plan.json, site evidence and versions.csv. The slab
 root additionally has no text binding on this frozen base. No candidate
 was published or timed, so task/service/integrity deltas and time to first
 kept gain remain unmeasured. Prepared dlookup/qspin cohorts were not run.
+
+New idmap-inline-search proposal: producer1762 completed0 and binds the
+reached map_id_range_up root. It expands the existing large-map comparison
+logic in the C function so missing Native cmp_map_id is not imported; the
+older1751/1752 failure remains separate. Replay1763 normally verified both
+original and candidate; site candidate OPEN32/0 reported failures, no new
+contract. Preparations1764/1765 passed on the fixed single-publication
+runner. Only cohort1766 is submitted, actual execution/task/service/integrity
+results and keep decision pending; first kept gain remains unobserved.

@@ -1242,3 +1242,43 @@ loader and zero inner loaders. Shell syntax passes. Evidence is
 nested-publication-20261126/fixed-preview. This is host preparation only,
 not a claim of guest completion or proof that the earlier silence is fixed.
 Native/image CC/LD/AR0/0/0, component compiles0, extra guests0.
+
+## Reached inline ID-map version after the runner repair
+
+Question: can the single-extent fast path reduce the real build's task time
+while retaining correct range translation, without the missing callback
+that prevented1751/1752 from loading? Reach and rule were recorded in
+next5-idmap-inline-plan.json before source. The retained libbpf1449 window
+has one map_id_range_up sample; Linux1448 has none. Item6 nginx/PG also
+contains it, so no historical task attribution or effect size is inferred.
+
+The new C version retains the one-extent predicate/translation, original
+base search and smp_rmb. Its large-map branch expands __inline_bsearch and
+cmp_map_id with the same pivot, unsigned id2/last computations, match and
+left/right choices. It has no callback address to resolve, no loop cap,
+new shared state, allocation or safety contract. Existing Native map
+immutability/sorted-array assumptions remain required. Producer1762
+completed0 with one bindable entry and differing emitted instructions.
+This replaces the candidate source only; the frozen kernel/Native and
+existing producer/compiler/verifier/JIT are unchanged.
+
+| Step | Job | Observed result |
+|---|---:|---|
+| Existing component production |1762|0; text_target true; emitted code differs|
+| Ordinary load and item19 report |1763|original/candidate verified; candidate OPEN32/0 reported failures|
+| Actual control/candidate preparations |1764/1765|both0; same nested build path, one hold each, candidate outer loader1/inner0|
+| Single alternating5-pair cohort |1766|started07:01:43 UTC; execution and measurements pending|
+
+The workload remains the existing2GiB/4vCPU libbpf make-j4 beside the same
+nginx/Redis/PostgreSQL windows and inputs. The host job carries the existing
+12GiB address-space bound used by the parallel cohort. No extra micro, JIT
+witness or second cohort is introduced. Native/image CC/LD/AR0/0/0; the one
+component frontend and guest userspace build are separate. Full producer,
+site and preparation evidence is in next5-idmap-inline.
+
+OPEN32 is not an acceptance proof of all source obligations. In particular
+normal admission does not prove the manually expanded large-map branch
+equivalent or exercised by this workload. Only positive actual scoped
+execution plus the predeclared task-time/correctness rule can support a
+keep decision. Task delta, service tails/integrity and time to first kept
+gain remain unmeasured at submission.
