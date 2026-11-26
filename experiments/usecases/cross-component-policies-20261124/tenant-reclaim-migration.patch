@@ -121,3 +121,14 @@ diff --git a/mm/migrate.c b/mm/migrate.c
  
  	if (folio_test_hugetlb(src)) {
  		struct hstate *h = folio_hstate(src);
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -4266,6 +4266,7 @@
+ {
+ 	struct mem_cgroup *memcg = mem_cgroup_from_css(css);
+ 
++	WRITE_ONCE(memcg->tenant_preferred_nid, 0);
+ 	page_counter_set_max(&memcg->memory, PAGE_COUNTER_MAX);
+ 	page_counter_set_max(&memcg->swap, PAGE_COUNTER_MAX);
+ #ifdef CONFIG_MEMCG_V1

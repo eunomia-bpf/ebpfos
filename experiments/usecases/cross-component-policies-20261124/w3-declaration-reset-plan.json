@@ -1,0 +1,42 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "named_source_defect": "New memcg node declaration survives mem_cgroup_css_reset although reset must revert a disabled controller to vanilla behavior; re-enabled retained memcg can reuse the stale declaration.",
+  "source": "tenant-reclaim-migration.patch",
+  "change": "Clear tenant_preferred_nid to encoded undeclared0 in the existing controller reset; preserve all existing counter resets, other policy state and allocation/migration paths.",
+  "cases": [
+    {
+      "prior_declaration": "0 undeclared",
+      "after_reset": "0 undeclared"
+    },
+    {
+      "prior_declaration": "nid+1 declared",
+      "after_reset": "0 undeclared"
+    },
+    {
+      "reset": "not called",
+      "behavior": "unchanged"
+    }
+  ],
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W3b",
+    "--unit",
+    "mm/memcontrol.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W3-declaration-reset-source-20261126"
+  ],
+  "status": "source proposed; focused existing producer pending",
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "New memcg is already allocated with kmem_cache_zalloc, but this does not initialize pre-existing installed objects. No new setter/population/layout installation or admission; NUMA/MIGRATION freeze still blocks W3 placement. Reclaim preference remains unimplemented; no performance claim."
+}
