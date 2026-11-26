@@ -109,11 +109,28 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--stage', action='append', default=[])
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--holder-files', type=Path,
+                        help='write the existing version-holder payload map from already packaged real fixes; no packaging or compilation')
     parser.add_argument('--real-fix-inputs', type=Path,
                         help='retained real-fix producer outputs; package recorded post-fix entry maps without compiling')
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.holder_files is not None:
+        from experiments.perf.realtime.run import loop_binding
+        records = json.loads((args.out/'real-fix-packages.json').read_text())['records']
+        package = next(row['package'] for row in records if row.get('package'))
+        binding = loop_binding(dict(loop_package=package, tree=str(args.tree),
+                                    retain_loop_version=True))
+        files = {name: str(path) for name, path in binding['files'].items()
+                 if not name.startswith('rt-version/')}
+        if not args.dry_run:
+            args.holder_files.parent.mkdir(parents=True, exist_ok=True)
+            args.holder_files.write_text(json.dumps(files, indent=2)+'\n')
+        print(json.dumps(dict(holder_files=str(args.holder_files), files=len(files),
+                              C_frontends=0, image_CC=0, image_LD=0, image_AR=0,
+                              guest=False, dry_run=args.dry_run)))
+        return
     if args.real_fix_inputs is not None:
         result = prepare_real_fixes(args.real_fix_inputs.resolve(), args.real_fix_pairs.resolve(),
                                    args.out.resolve(), dry_run=args.dry_run)

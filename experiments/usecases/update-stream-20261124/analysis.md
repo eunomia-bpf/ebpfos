@@ -664,3 +664,27 @@ Continue online preparation with1807 actual55 root-selected groups and
 historical5ee source correspondence to c642,init-only entries and empty
 publication tables remain explicit limitations. Do not count a host
 package or loaded table-only program as a successful live update.
+
+## Retained fixed-after live cohort (RQ2)
+
+The live-plan.json retains all79 fix commits/103 requested functions,
+including18 commits without packages. All61 existing packages/81 entries
+are carried forward without a new discovery or producer invocation. The
+actual image.tsv requests distinguish text entries from table-only rows;
+the latter may load but do not establish a runnable published fix. Mixed
+packages retain their init-only/missing targets. Historical5ee source
+correspondence and uncovered current callers remain open.
+
+The existing run-live-apply shell now accepts --real-fixes and uses the
+application runner controller hook after warmups and client startup. The
+original upstream stage route stays unchanged. Existing auto tier loading
+tries the normal verifier then records its own privileged retry;no new
+refusal or gate is introduced. The controller invokes the already approved
+retained-command holder once for the actual parent loader and keeps all
+loaded program IDs through withdrawal until guest shutdown. This avoids
+claiming physical retirement;post-withdrawal bpftool,FDs and meminfo are
+recorded. The holder is reused from controller.py/loop_binding;no kernel,
+loader,library or component binary is built. packages.py --holder-files
+only writes that existing24-file payload map. Guest execution remains
+unobserved until actual receipts arrive. No identical upstream cohort,
+normal-load census or pre-fix version is rerun/published.
