@@ -12,7 +12,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "original-only preparation planned; no candidate C",
+  "status": "original prepared; ordinary/site and actual entry shell next; no new C",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -166,5 +166,15 @@
     "one untimed original Linux tools/lib/api build entry witness",
     "only after actual build-task armed-address entry, write C and compile/report before candidate execution"
   ],
-  "entry_limits": "Use actual hardware_hit && at_armed_address with comm/pid/tgid and other_task_hits; zero registered run_cnt is not absence. Prefix stops at first expected make and includes setup/controller, not full-build calls or effect. Debugger measurements are not task-time comparison."
+  "entry_limits": "Use actual hardware_hit && at_armed_address with comm/pid/tgid and other_task_hits; zero registered run_cnt is not absence. Prefix stops at first expected make and includes setup/controller, not full-build calls or effect. Debugger measurements are not task-time comparison.",
+  "original_preparation": {
+    "job": 1844,
+    "trial": "1795707208938612847",
+    "request": "/workspaces/store/queue/job-1844/trials/1795707208938612847/request.json",
+    "source_commit": "c939b97573",
+    "available_gib_before_submit": 19,
+    "dry_run": "complete0;retained original IR/object, no C/image compilation",
+    "status": "complete0;retained original bound package, no C compile",
+    "result": "next9-time/original-preparation-1844/result.json"
+  }
 }

@@ -1,0 +1,12 @@
+{
+  "job": 1844,
+  "trial": "1795707208938612847",
+  "returncode": 0,
+  "target": "current_time",
+  "source": "retained original IR/object",
+  "c_compilation": false,
+  "image_build": false,
+  "guest": false,
+  "package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+  "limits": "Original operation rebind/package only; normal/site and actual build entry pending.1841 already consumed its package and remains unchanged."
+}
