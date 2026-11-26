@@ -1,0 +1,26 @@
+[
+  {
+    "id": "filename_lookup-original",
+    "baseline": "filename_lookup-original",
+    "family": "build-filename-success-first",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "filename_lookup",
+    "function": "filename_lookup",
+    "source_object": "object-0_5974.o",
+    "source_entry": 27349
+  },
+  {
+    "id": "filename_lookup-success-first",
+    "baseline": "filename_lookup-original",
+    "family": "build-filename-success-first",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-success-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "filename_lookup",
+    "function": "filename_lookup",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "job": 1836,
+  "trial": "1795705319480608156",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-candidate-sites-20261126",
+  "versions": [
+    {
+      "id": "filename_lookup-original",
+      "normal_status": "verified",
+      "load_error": 0,
+      "control_status": "verified",
+      "control_load_error": "0",
+      "log_truncated": false,
+      "site_status": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false
+    },
+    {
+      "id": "filename_lookup-success-first",
+      "normal_status": "incomplete",
+      "load_error": -28,
+      "control_status": "rejected",
+      "control_load_error": "-13",
+      "log_truncated": true,
+      "site_status": "rejected",
+      "site_failures": 1,
+      "site_pending": 2,
+      "published": false
+    }
+  ],
+  "decision": "refused before candidate publication: unchanged normal exporter rejects -13; verbose -28 truncated is incomplete, no invented terminal diagnostic",
+  "candidate_execution_witness_job": null,
+  "measurement_cohorts": 0,
+  "task_time_delta_seconds": null,
+  "service_p99_ms": null,
+  "candidate_data_integrity": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Source semantics review does not establish verifier admission. Ordinary control rejects; standalone item19 report rejects control and retains two pending premises. No trusted fallback/guard/verifier changes or repeated guest. Producer executable-size comparison was between recompiled original and candidate, not the retained normal baseline: the latter has 158 submitted instructions and candidate7377; never claim a runtime size saving from the producer comparison."
+}

@@ -140,7 +140,7 @@
   "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "status": "original make entry positive; candidate producer complete0; original final services/restoration pending",
+  "status": "candidate refused1836; original make entry positive with final services/restoration pending",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1831,
@@ -236,7 +236,7 @@
       "No putname call, field/state/lock/allocation/new validation, bounded-retry change or caller contract."
     ],
     "risks": "May emit identical or larger code; ordinary/site correspondence may remain unavailable. Original entry does not establish that the success branch dominates. No predicted effect from profile/prefix counts.",
-    "status": "compiled different code; normal/site/candidate entry/timing pending",
+    "status": "refused before candidate publication; no candidate entry/timing/trusted fallback",
     "producer": {
       "job": 1835,
       "trial": "1795705080315400481",
@@ -246,17 +246,19 @@
       "dry_run": "complete0; existing single-function producer; no image/Native/guest build",
       "status": "complete0",
       "evidence": "next7-filename/candidate-producer-1835",
-      "result": "next7-filename/candidate-producer-1835/result.json"
+      "result": "next7-filename/candidate-producer-1835/result.json",
+      "size_comparison_scope": "recompiled original C projection vs candidate; not retained baseline. Retained normal original158insns, candidate7377insns."
     },
     "sites": {
       "job": 1836,
       "trial": "1795705319480608156",
       "request": "/workspaces/store/queue/job-1836/trials/1795705319480608156/request.json",
-      "status": "submitted",
+      "status": "complete0; original verified0; candidate control rejects-13, verbose incomplete-28/truncated; item19 rejected with2pending",
       "config": "next7-filename-candidate-site-config.json",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next7-filename-candidate-sites-20261126",
       "available_gib_before_submit": 22,
-      "dry_run": "complete0;6144MiB4CPU/loadjobs4/60s normal verify-only pair; no execution/publication"
+      "dry_run": "complete0;6144MiB4CPU/loadjobs4/60s normal verify-only pair; no execution/publication",
+      "result": "next7-filename/candidate-sites-1836/result.json"
     }
   }
 }

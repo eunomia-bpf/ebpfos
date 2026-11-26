@@ -34,5 +34,6 @@
   "published": false,
   "task_time_verdict": null,
   "first_kept_gain_seconds": null,
-  "limits": "Existing component compiler/binder success only. Smaller executable code is not task-time gain; ordinary/site/candidate entry still pending."
+  "limits": "Existing component compiler/binder success only. Smaller executable code is not task-time gain; ordinary/site/candidate entry still pending.",
+  "executable_comparison_basis": "C-recompiled original versus candidate from this producer; not retained original ordinary baseline"
 }

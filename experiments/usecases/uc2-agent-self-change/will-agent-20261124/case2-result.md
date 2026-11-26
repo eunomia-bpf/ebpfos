@@ -651,3 +651,11 @@ second cohort, because the operator's one-run rule (2026-11-25 10:10) allows
 a repeat only on his agreement or a named bug, and "the numbers are noisy" is
 not a bug. `case-summary.json` records `first_kept_gain_seconds` as still
 null with that reason.
+
+2026-11-26 filename lookup: original Linux tools/lib/api entry1834 actually
+hit make PID7858 before candidate source06c8bedfd0. Producer1835 compiled
+success-first control flow, then1836 normal control rejected-13; verbose
+capture is incomplete-28/truncated, terminal cause unknown. Item19 rejected
+control/2pending. No candidate publication, timing, p99/integrity comparison
+or trusted fallback. Original final services/restoration remain pending.
+See next7-filename/analysis.md. First kept gain remains null.

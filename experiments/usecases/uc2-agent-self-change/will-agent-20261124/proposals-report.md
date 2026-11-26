@@ -92,3 +92,11 @@ Full evidence: [next6-lruvec](next6-lruvec/analysis.md). First kept gain remains
 unobserved. Original1824 final service/restoration outcome is complete0, with task/ELF/
 clientworker/5namedbytes/pg0 and verified1/pubrestore1/1/errors0. Its debug
 metrics remain diagnostic, never a task-time gain.
+
+2026-11-26 filename lookup: original Linux tools/lib/api entry1834 actually
+hit make PID7858 before candidate source06c8bedfd0. Producer1835 compiled
+success-first control flow, then1836 normal control rejected-13; verbose
+capture is incomplete-28/truncated, terminal cause unknown. Item19 rejected
+control/2pending. No candidate publication, timing, p99/integrity comparison
+or trusted fallback. Original final services/restoration remain pending.
+See next7-filename/analysis.md. First kept gain remains null.
