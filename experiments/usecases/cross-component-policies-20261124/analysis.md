@@ -2327,3 +2327,19 @@ source-input difference only. No new normal/site report exists;the five
 historical1830 site refusals remain unresolved,not passed or replayed.
 No full package,layout,BTF/ABI,caller-holder or runtime policy proof is
 established by source equality or compilation.
+
+## W2 current package construction attempt (2026-11-26)
+
+After adding send/copy/work sources and replacing the stale CPU header
+input,the existing whole-selection dry-run returns0:12 translation units
+and50 actual selected entries. This names emitted participants,not every
+originally requested static/config-disabled root or a complete holder set.
+The next step uses the existing w2-package producer/binder once to construct
+a host-side prepared package from those inputs. Command and actual dry
+record are in w2-current-package-plan.json. No loader or guest is requested.
+
+Any compilation/binding failure is a preparation outcome,not a verifier
+rejection or runtime failure. If a package is produced,it remains unadmitted
+and uninstalled:old1830 site refusals,new field population,shared layouts
+and complete callers/holders are separate unresolved requirements. Current
+normal/site results must not be inferred from old artifacts.

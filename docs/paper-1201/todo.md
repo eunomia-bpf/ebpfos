@@ -546,3 +546,5 @@ USECASE11-26 W2 send-copy134b828e6c经1924/trial1795729619480161499 producer完�
 USECASE11-26 W2输入缺口：RUNS保留CPU overlay仍给sock.h加已移除的两个字段，其他来源已恢复；sched/skbuff/blk_types/blk-mq四个公共头逐字同。仅刷新W2cpu fair单元到当前补丁/headers（策略C/5请求root/flags不变）并改未来source选择，w2-cpu-input-refresh-plan.json dry0。不是已观察ABI故障或准入重跑；1830五个site拒绝保留，无新guest/设置/安全或性能结论。
 
 USECASE11-26 W2 CPU输入刷新b86790603e经1925/trial1795729951747655521 producer完成0：五根实际compiled无缺，策略C与旧稿逐字未改；新sock.h等同冻结源码，另四公共头等同当前send-copy来源；CPU package dry0选新来源。完整证据source-results/W2-1925/CSV，AS12GiB/available23GiB/RSS1920090112B。仅消除观察到的输入差异；无新normal/site，1830五个site拒绝仍未解决/不重跑，无整包/guest/布局或性能结论。
+
+USECASE11-26 W2当前输入整组dry0：12TU/50个实际selected条目，非所有原请求root或完整holder集合。w2-current-package-plan.json提交后仅用已有producer/binder尝试host构包，不加载/发布/跑guest；编译绑定失败单独归类，旧1830 site拒绝、当前normal/site/人口/布局/holder仍未闭合，不冒充安全或完整W2。
