@@ -1,0 +1,26 @@
+[
+  {
+    "id": "current_time-original",
+    "baseline": "current_time-original",
+    "family": "build-time-queried-xor",
+    "files": "/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json",
+    "entry": 0,
+    "object": "site-input-000000.o",
+    "program": "current_time",
+    "function": "current_time",
+    "source_object": "object-0_21286.o",
+    "source_entry": 12205
+  },
+  {
+    "id": "current_time-queried-xor",
+    "baseline": "current_time-original",
+    "family": "build-time-queried-xor",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-queried-xor-20261126/package/files.json",
+    "entry": 1,
+    "object": "site-input-000002.o",
+    "program": "current_time",
+    "function": "current_time",
+    "source_object": "object-0.o",
+    "source_entry": 0
+  }
+]

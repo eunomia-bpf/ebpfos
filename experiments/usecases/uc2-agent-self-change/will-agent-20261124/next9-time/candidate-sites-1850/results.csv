@@ -1,0 +1,3 @@
+id,normal_status,load_error,site_status,site_failures,site_pending,published
+current_time-original,verified,0,accepted,0,0,False
+current_time-queried-xor,verified,0,open,0,8,False

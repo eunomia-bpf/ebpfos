@@ -1,0 +1,34 @@
+{
+  "job": 1850,
+  "trial": "1795708276653070165",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next9-time-candidate-sites-20261126",
+  "versions": [
+    {
+      "id": "current_time-original",
+      "normal_status": "verified",
+      "load_error": 0,
+      "site_status": "accepted",
+      "site_failures": 0,
+      "site_pending": 0,
+      "published": false
+    },
+    {
+      "id": "current_time-queried-xor",
+      "normal_status": "verified",
+      "load_error": 0,
+      "site_status": "open",
+      "site_failures": 0,
+      "site_pending": 8,
+      "published": false
+    }
+  ],
+  "decision": "ordinary candidate verified; standalone site report OPEN8 with0failures retained; one actual candidate build-entry diagnostic next",
+  "candidate_published": false,
+  "task_time_delta_seconds": null,
+  "service_p99_ms": null,
+  "candidate_data_integrity": null,
+  "first_kept_gain_seconds": null,
+  "repeat": false,
+  "limits": "Normal admission is not full original-site proof:8pending premises remain. Original1847 make entry is not candidate/optimized-branch execution. No candidate task-time or service/integrity evidence yet."
+}
