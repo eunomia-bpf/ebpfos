@@ -1,3 +1,5 @@
+VERIFY item21后半段推进（RQ2）：核对到上游14候选USECASE已跑，不重复。真实fix-after在线流尚缺；本机103对retained输入81fixed半边有load plan/22缺，原projection含5ee基线。existing packages.py增--real-fix-inputs仅从producer new观察与真实entry maps并行准备，保留103分母/缺record/历史基线；不编译/恢复/加载/改镜像，已dry0。Host计划与输入在update-stream-20261124/real-fix-updates-20261126；先产物后读current Native绑定/字段和item19报告，未给在线/安全结论。
+
 VERIFY W1 focused1805已闭合（RQ2）：96旧类型/ABI/重复失败组复用Native ABI pool后仍0产物/96逐组完全同首诊断，完整记录在native-recomposition-1805；原全量仍495/377，不叠加不同pool数字。原代码1804的entry_program_address也具体为fastcc void四参、两caller bool zeroext/definition无该属性，原IR已归档，不改冻结比较。此次host路线关闭，不再相同pool重放；532原unit恢复仍缺，W1新布局迁移/共享状态/字段契约open，无整包runtime。接既有item21进展，不等缺档。CC/LD/AR0/0/0、无C前端/普通验证/guest。
 
 VERIFY W1 focused recomposition已计划（RQ2）：只选1801的96类型/ABI/重复失败组，既有update_stream --native-unit-library复用1804实际pool；已dry0选96。新diagnostic stage只hardlink既有projection/Source索引/selection，所有实际IR仍引用1799单份产品，1801完整raw包不覆盖。所有1293proposed行含45placeholder保持覆盖，pool里两旧root也不补；532原provider仍缺，281首缺输入组不重跑。无C前端/镜像构建/guest，Native原syscall ABI限制和W1迁移仍open。

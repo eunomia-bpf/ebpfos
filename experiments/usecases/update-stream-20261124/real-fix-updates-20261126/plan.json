@@ -1,0 +1,33 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "todo": "21 real-fix after versions; upstream14 cohort already run and not repeated",
+  "command": [
+    "python3",
+    "experiments/usecases/update-stream-20261124/packages.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--real-fix-inputs",
+    "/workspaces/store/trees/edit-loop-native/inputs/real-fixes",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126"
+  ],
+  "dry_run_returncode": 0,
+  "requested_pairs": 103,
+  "fix_commits": 79,
+  "entry_maps": 64,
+  "entries": 81,
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "baseline": "Historical projected source kernel kept per producer result; host package preparation does not establish c642 binding/layout correspondence",
+  "next": "Read package results and producer failures, current Native target/frame/type and item19 reports before scheduling actual online phase; all missing roots remain in denominator",
+  "estimated_additional_bytes": 134217728,
+  "memory_reference_gib": 4,
+  "per_process_address_space_limit_bytes": 8589934592
+}

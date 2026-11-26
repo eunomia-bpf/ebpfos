@@ -458,3 +458,24 @@ to three orders of magnitude below it.
 - `stage-01` is the one candidate with nothing to load, and its reason is
   named: all 45 components failed to link on
   `component unit source type mismatch: _raw_spin_lock`.
+
+## Real-fix after-version stream preparation (2026-11-26,RQ2)
+
+The fourteen upstream candidates above already have their own runtime
+cohort;it is not repeated. Item21 also requests the fixed sides of the
+real-bug pairs as online updates. Preparation of that separate population
+starts from the retained103-pair manifest and actual producer entry maps.
+The existing recover.retained_plan finds81 fixed halves with saved load
+plans and22 without them;these are input observations,not live outcomes.
+The recorded projection baseline includes5ee00a445629,so compatibility
+with the current frozen c642 image is not assumed.
+
+The existing packages.py now accepts --real-fix-inputs and uses the same
+runtime.link.image.prepare used for the upstream stream. It reads only
+recorded new/version packaged observation labels and their actual entry
+maps,retains every requested pair and missing function/map/object,and
+packages independent commits in parallel. No C frontend,recovery,source
+projection,normal load,publication or image build is included. Historical
+producer observations stay with the plan. Actual dry-run returns0.
+Results and later live schedules belong to real-fix-updates-20261126;this
+host step alone gives no online acceptance or safety result.
