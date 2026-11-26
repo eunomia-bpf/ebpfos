@@ -11649,3 +11649,5 @@ USECASE 2026-11-26 13:44UTC: lruvec原版绑定准备1818/trial17957006123640849
 USECASE 2026-11-26 13:45UTC: 原版lruvec单请求ordinary/item19报告1819/trial1795700692864903200已提交，原6144MiB/4CPU/4loadjobs/60s，AS12GiB/free15GiB，预演0；无C编译/发布。准备原版完整build入口脚本与此独立进行，尚不执行guest；待报告及生成hold核对后仅做一次untimed witness。
 
 USECASE 2026-11-26 13:47UTC: lruvec原版入口准备1820/trial1795700744850707309 rc0；实际shell单outer发布/child无nestedloader，build同case4-build/case4-build，JIT_BEGIN握手先于clients-go、build0后先DONE/CLOSE再等client。脚本/manifest证据next6-lruvec/entry-preparation-1820，尚无候选C或新计时。1819原版ordinary/site报告完成后只提交一次原版untimed build入口诊断。
+
+USECASE 2026-11-26T13:51UTC: 1819尚未启动QEMU，已保留具体staging command（6144MiB/4CPU，13:44:54生成、无serial）和进程树无QEMU证据；现有guest准入要求19456MiB可用，实际16734MiB，Python在此前等待。不是ordinary拒绝/guest超时，无候选C，无新计时，未改内存/超时/预留，不补交。1820原版入口脚本已准备，1819有真实报告后再执行一次。

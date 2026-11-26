@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-11-26T13:51:24.653209+00:00",
+  "job": 1819,
+  "trial": "1795700692864903200",
+  "state": "prelaunch memory admission wait; no QEMU guest started",
+  "ordinary_verdict": null,
+  "site_verdict": null,
+  "guest_memory_mib": 6144,
+  "guest_overhead_mib": 1024,
+  "existing_reserve_mib": 12288,
+  "required_available_mib": 19456,
+  "available_mib_observed": 16734,
+  "evidence": {
+    "command": "/var/tmp/ebpfos/job-1819/aot-a1-guest-rz3rt04g/capture/run-command.json.gz",
+    "command_mtime": "2026-11-26T13:44:54.658511+00:00",
+    "serial_exists": false,
+    "process_tree": "runner and two Python descendants, all waiting; no QEMU child",
+    "source": "tools/kvm_guest/__init__.py guest memory admission loop"
+  },
+  "limits": "Prelaunch state only, not a verifier rejection, guest timeout or candidate execution. No memory setting/reserve/timeout changed; no resubmission."
+}

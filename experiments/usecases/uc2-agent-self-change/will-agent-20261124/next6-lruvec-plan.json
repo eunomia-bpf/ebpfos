@@ -72,7 +72,7 @@
   "scope": "No candidate C source yet, no source compile or timed cohort. Rebind only the retained original IR/object with current image bindings.",
   "witness_rules": "Same libbpfmake-j4 with services,2GiB4vCPU,matched build cgroup; hardware entry observation armed before release, detached after build; verified original only. Registered run_cnt0 not absence. A finite complete window without build-task entry is not a performance verdict.",
   "keep_rule": "For a future admitted candidate only: one five-pair cohort, all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/bytes/pg_amcheck/pubrestore successful; otherwise withdraw/incomplete. No repeat for host contention.",
-  "status": "original-only normal/site report submitted; entry-preparation can proceed without execution",
+  "status": "original report1819 awaits existing memory admission; prepared entry witness not submitted; no candidate C",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1818,
@@ -90,7 +90,8 @@
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next6-lruvec-original-sites-20261126",
     "dry_run": "complete0; one original-only request;6144MiB/4CPU/loadjobs4/60s unchanged",
     "available_gib_before_submit": 15,
-    "status": "submitted; no candidate source or execution claim"
+    "status": "pending prelaunch memory admission:6144+1024+12288=19456MiB available required; no QEMU yet, no verifier verdict",
+    "prelaunch_evidence": "next6-lruvec/original-sites-1819/prelaunch-memory-wait.json"
   },
   "entry_preparation_command": [
     "prlimit",
