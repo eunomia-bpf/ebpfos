@@ -62,6 +62,8 @@ USECASE11-26 W3源码生命周期：7f6fe380a9在已有mem_cgroup_css_reset中�
 
 USECASE11-26 case2准备：ID-map新版本1867入口诊断继续；并行完成1871/1872两份计时主机准备0，实际脚本原版outer0/候选outer1、inner0、各hold1、同build子cgroup且无debugger，十臂顺序/参数预演0。只准备未提交计时guest，仍须1867真实新版本入口及完整诊断0；OPEN32保留。证据next10-idmap-count1/timing-preparation，未动1860。
 
+USECASE11-26 case2真实入口：1867新ID-map count1版本make PID/TGID10898在已挂载JIT地址正命中，arm/remove/detach均OK；1189前缀含make1、python1169、busybox19，止于首次make，非整场频率/优化分支/收益或完整隔离证明。完整服务/字节/恢复尚待，未提交计时；build-entry-result.json及完整prefix保留在next10-idmap-count1/candidate-witness-1867。
+
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。

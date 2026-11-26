@@ -106,7 +106,7 @@
   "before_execution": "New ordinary/item19 report; refusal retained/no trusted fallback; if admitted, own new-version hardware build witness, then at most one5pair cohort under unchanged keep rule. No replay of prior version or prediction from profile shares.",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
   "parallel_limit": "Current_time cohort1860 runs unchanged; no modification to its package, source, runner or settings. New ID-map targets libbpf; Linux results are not inferred.",
-  "status": "ordinary verified/siteOPEN32;one own new-version build entry witness1867 submitted",
+  "status": "ordinary verified/siteOPEN32;actual candidate build entry observed;full1867 diagnostic pending;host timing preparation complete",
   "first_kept_gain_seconds": null,
   "producer": {
     "job": 1863,
@@ -200,9 +200,10 @@
     "trial": "1795711709291591233",
     "request": "/workspaces/store/queue/job-1867/trials/1795711709291591233/request.json",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-entry-witness",
-    "status": "submitted;no result yet",
+    "status": "actual new-version make10898 armed-address entry/observer detachOK;full diagnostic pending",
     "available_gib_before_submit": 25,
-    "dry_run": "complete0;1865 actual single publisher/build scope/observer reviewed;unchanged2GiB4CPU/libbpf/services;AS12GiB"
+    "dry_run": "complete0;1865 actual single publisher/build scope/observer reviewed;unchanged2GiB4CPU/libbpf/services;AS12GiB",
+    "build_entry_evidence": "next10-idmap-count1/candidate-witness-1867/build-entry-result.json"
   },
   "conditional_timing_command": [
     "prlimit",

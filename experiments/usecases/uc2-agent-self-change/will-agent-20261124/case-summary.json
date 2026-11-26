@@ -322,6 +322,40 @@
       "control_seconds": 8.159192724,
       "result": "next9-time/cohort-1860/progress.json",
       "verdict": "pending"
+    },
+    "idmap_count1_entry_1867": {
+      "job": 1867,
+      "trial": "1795711709291591233",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-entry-witness",
+      "status": "actual new-version build entry observed;full diagnostic still running",
+      "entry": {
+        "identity": "map_id_range_up",
+        "program_id": 5,
+        "address": 18446744072098938904,
+        "length": 356,
+        "hardware_hit": true,
+        "at_armed_address": true,
+        "inside_jit": true,
+        "task_comm": "make",
+        "task_pid": 10898,
+        "task_tgid": 10898,
+        "arm_reply": "OK",
+        "remove_reply": "OK",
+        "guest_completed": true,
+        "detach_reply": "OK"
+      },
+      "other_task_prefix_hits": 1188,
+      "other_task_prefix_by_comm": {
+        "busybox": 19,
+        "python3.12": 1169
+      },
+      "captured_prefix_hits": 1189,
+      "full_diagnostic_returncode": null,
+      "task_time_delta_seconds": null,
+      "service_p99_ms": null,
+      "data_integrity": null,
+      "first_kept_gain_seconds": null,
+      "limits": "Hardware prefix includes setup/controller and stops at first expected make10898. It proves execution of this new version,not count==1/one-extent branch,whole-build frequency,complete scope isolation,task gain or full service/restoration success. guest_completed means observer release lifecycle,not final job verdict. Normal1864 verified/siteOPEN32 retained;do not time until full diagnostic0."
     }
   }
 }
