@@ -20,3 +20,25 @@ libbpf build must use the same sibling /sys/fs/cgroup/case4-build path.
 Actual generated scripts will be inspected. Ordinary and standalone site
 results remain separate;no check is connected to the pipeline. No candidate
 C,publication or timing result exists at this point. Image CC/LD/AR0/0/0.
+
+Original preparation1879 returns0 with no C frontend. Entry preparation1880
+returns0:one outer publication,no inner publication,one hold,nginx scoped to
+case4-nginx and background build to the explicit sibling case4-build. Shell
+syntax passes;the actual JIT handshake names nginx and precedes clients-go.
+The scripts and original package are retained. Original entry guest1882 is
+submitted once after dry-run0;its exact queue request is verified,with19GiB
+host memory available before launch. It is an untimed original diagnostic,
+not a changed-version measurement. No C candidate has been written.
+
+The original current-rebound normal log15 replay1881 completes0 as a job,
+but the actual load rejects-13. At instruction137,the socket_wq pointer
+loaded from sock+224 is still RCU-untrusted-or-null,offset32,when the bitops
+byte access is reached. The standalone original-site report is rejected,
+with1 normal-verifier failure and120 pending source/BTF/guard/coverage rows.
+The raw report,exact captured request,verbose logs and diagnostic are kept in
+original-sites-1881/record.tar.gz. This current result supersedes using the
+older census acceptance as admission evidence for this object. The old row
+is retained as the selection rationale,not silently relabelled. No verifier,
+boundary contract or image change is made to bypass it. Candidate creation
+still requires actual nginx entry;its own ordinary/site result will be
+reported separately. No five-pair cohort or kept gain has run.

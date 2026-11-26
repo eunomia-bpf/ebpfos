@@ -140,7 +140,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "Original rebind1879 complete0;one original-only ordinary/site replay and service entry preparation next;no C candidate",
+  "status": "Original entry witness1882 running;original current rebound is ordinary/site rejected,unlike historical census;no C candidate or timing cohort yet",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -350,5 +350,78 @@
       "LD": 0,
       "AR": 0
     }
+  },
+  "original_entry_submission": {
+    "job": 1882,
+    "trial": "/workspaces/store/queue/job-1882/trials/1795715336752932671",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "aot",
+        "--switch-application",
+        "nginx",
+        "--scope-from-start",
+        "--load-verified-tiers",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build",
+        "--build-workload",
+        "libbpf",
+        "--build-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--switch-diagnostic",
+        "--jit-witness",
+        "--witness-function",
+        "tcp_poll",
+        "--switch-package",
+        "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
+        "--run",
+        "20261126-verify-service-tcp-poll-original-entry",
+        "switch-run"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 6.0,
+      "task": "1882",
+      "key": "job-1882",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-1882"
+    },
+    "queue_at_submission": {
+      "id": 1882,
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1882/trials/1795715336752932671/request.json --home /workspaces/store/queue",
+      "status": {
+        "Queued": {
+          "enqueued_at": "2026-11-26T17:48:57.242205438Z"
+        }
+      }
+    },
+    "dry_run_returncode": 0,
+    "available_gib_before_submission": 19,
+    "timed": false
+  },
+  "original_normal_site_result": {
+    "id": "tcp_poll-original-rebound",
+    "phase": "original_normal_site",
+    "normal_verdict": "rejected",
+    "load_error": -13,
+    "site_verdict": "rejected",
+    "site_pending": 120,
+    "site_failures": 1,
+    "reason": "R1 invalid mem access 'rcu_untrusted_ptr_or_null_' at137;socket_wq pointer read from sock+224,then+32,then byte write path at bitops.h:55",
+    "image": "aot",
+    "job": 1881,
+    "published": false,
+    "image_CC": 0,
+    "image_LD": 0,
+    "image_AR": 0
   }
 }
