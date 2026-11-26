@@ -70,6 +70,12 @@
     "reason": "Reader bad_alloc with12GiB process address-space cap; same data/reader/parallelism and no benchmark setting change",
     "memory_reference_gib": 20,
     "per_process_address_space_limit_bytes": 21474836480,
-    "previous_limit_bytes": 12884901888
+    "previous_limit_bytes": 12884901888,
+    "dry_run_returncode": 0,
+    "host_available_gib_at_submission": 16
+  },
+  "resource_corrected_submission": {
+    "job": "1809",
+    "receipt": "/workspaces/store/queue/job-1809/trials/1795698036317379286/receipt.json"
   }
 }
