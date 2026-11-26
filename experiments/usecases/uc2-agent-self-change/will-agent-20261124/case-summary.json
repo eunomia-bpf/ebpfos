@@ -157,7 +157,7 @@
     "confirmation-1624-plan.json"
   ],
   "first_kept_gain_seconds_note": "Still null: no retained gain is established. The current time-queried-xor version has one5pair cohort1860 pending under next9-time-plan.json keep_rule. Historical W2 cohort1701 used sibling case4-database while the build stayed in case4-build and had publication rc1; its build delta is not a scoped-build gain. Debugger/partial task times and control medians are not time to first kept gain.",
-  "counts_check": "12 refused + 2 codegen-identical + 6 executed = 20",
+  "counts_check": "Inventory only:30 proposed versions in versions.csv plus5 allocator proposals;not the six coverage numbers.",
   "latest_20261126": {
     "cohorts": [
       {
@@ -416,6 +416,15 @@
       "evidence": "next11-counter/original-witness-1888/build-entry-result.json",
       "prefix_hits": 4710,
       "limits": "Retained original hardware JIT entry by expected build make,not a new candidate/count-range branch hit,whole-build call count,effect estimate or complete isolation. Prefix includes setup/controller and ends at first expected make. guest_completed means observer release,not final job. Ordinary1884 verified/site original accepted;full original services/restoration still pending.",
+      "first_kept_gain_seconds": null
+    },
+    "counter_signfold": {
+      "source_commit": "c180162313",
+      "producer": 1896,
+      "entry_before_source": "1888 actualmake22063",
+      "normal_site": "pending",
+      "decision": "codegen-identical560B;no publication/witness/timing",
+      "result": "next11-counter/candidate-producer-1896/result.json",
       "first_kept_gain_seconds": null
     }
   }

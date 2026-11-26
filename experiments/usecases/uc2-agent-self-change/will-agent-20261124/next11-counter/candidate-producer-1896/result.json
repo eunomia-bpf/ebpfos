@@ -1,0 +1,56 @@
+{
+  "job": 1896,
+  "trial": "1795717467969037142",
+  "returncode": 0,
+  "source_commit": "c180162313",
+  "target": "percpu_counter_add_batch",
+  "entries": 1,
+  "text_target": true,
+  "objects": {
+    "C_original": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-signfold-20261126/component/original/prepared/1/program.o",
+    "candidate_prebinding": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-signfold-20261126/component/prepared/1/program.o",
+    "candidate_bound": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-signfold-20261126/bound/bound-0.o"
+  },
+  "executable_sections": {
+    "C_original": [
+      {
+        "name": ".text",
+        "bytes": 0
+      },
+      {
+        "name": "component/percpu_counter_add_batch",
+        "bytes": 560
+      }
+    ],
+    "candidate_prebinding": [
+      {
+        "name": ".text",
+        "bytes": 0
+      },
+      {
+        "name": "component/percpu_counter_add_batch",
+        "bytes": 560
+      }
+    ],
+    "candidate_bound": [
+      {
+        "name": ".text",
+        "bytes": 0
+      },
+      {
+        "name": "component/percpu_counter_add_batch",
+        "bytes": 560
+      }
+    ]
+  },
+  "candidate_equals_C_original_prebinding": true,
+  "candidate_bound_equals_C_original": true,
+  "decision": "discard as codegen-identical;retain normal/site report only,no candidate witness/publication/timing cohort",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next11-counter-signfold-20261126/package",
+  "normal_verdict": "pending",
+  "site_verdict": "pending",
+  "published": false,
+  "task_time_delta_seconds": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Exact executable byte equality includes prebinding and bound comparison;not a source-equivalence proof,task-time or JIT-size result. Original1888 hardware entry was before C. No additional image/native build."
+}

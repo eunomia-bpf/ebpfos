@@ -51,7 +51,7 @@
     "status": "verified",
     "load_error": 0
   },
-  "status": "actualoriginalmake22063 entry saved;newsignfoldC proposed;producerpending",
+  "status": "original1888 entry observed/full completion pending;candidate1896 codegen-identical;report-only admission next",
   "first_kept_gain_seconds": null,
   "original_package_preparation_command": [
     "prlimit",
@@ -339,16 +339,18 @@
       "Frozen HAVE_CMPXCHG_LOCAL branch only;other preprocessor definition untouched by existing source splice."
     ],
     "limits": "No new contract/check/threshold/barrier/state,not compiler/ABI proof. LLVM may canonicalize this idiom to identical BPF;compare executable bytes with C-original before any performance run. No expected gain from samples/prefix;original full diagnostic still pending.",
-    "status": "new C proposed afteractualoriginalmakeentry;compile/admission/execution/timing pending",
+    "status": "codegen-identical;ordinary/site report pending;no candidate execution or timing",
     "producer": {
       "job": 1896,
       "trial": "1795717467969037142",
       "request": "/workspaces/store/queue/job-1896/trials/1795717467969037142/request.json",
       "source_commit": "c180162313",
-      "status": "submitted;no compiler result yet",
+      "status": "complete0;C-original/prebinding/bound candidate executable bytes identical560B",
       "available_gib_before_submit": 22,
       "dry_run": "complete0;existing onecomponent producer,no Native/image or guest build",
-      "queue_note": "Same queued host-only1896 startedbyID after source review/existingcomponent producer memory reference/22GiB available,no guest guard/group/otherjob change or repeat"
-    }
+      "queue_note": "Same queued host-only1896 startedbyID after source review/existingcomponent producer memory reference/22GiB available,no guest guard/group/otherjob change or repeat",
+      "result": "next11-counter/candidate-producer-1896/result.json"
+    },
+    "performance_decision": "discard identical generated implementation;do not create hardware witness or timing group for this source version"
   }
 }
