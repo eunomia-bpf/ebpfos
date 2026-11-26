@@ -1,0 +1,32 @@
+{
+  "research_questions": ["RQ2", "RQ5"],
+  "function": "parse_probe_arg",
+  "entry_kind": "table-only; no requested text binding",
+  "load_failure_stage": "libbpf external-variable BTF resolution",
+  "returncode": -22,
+  "import": "kmalloc_caches",
+  "object_variable": {"id": 207, "kind": "VAR", "name": "kmalloc_caches", "type_id": 206, "linkage": "extern"},
+  "object_type_chain": [
+    {"id": 206, "kind": "ARRAY", "type_id": 202, "index_type_id": 4, "nr_elems": 1},
+    {"id": 202, "kind": "TYPEDEF", "name": "kmem_buckets", "type_id": 205},
+    {"id": 205, "kind": "ARRAY", "type_id": 203, "index_type_id": 4, "nr_elems": 14},
+    {"id": 203, "kind": "PTR", "type_id": 204},
+    {"id": 204, "kind": "FWD", "name": "kmem_cache", "fwd_kind": "struct"}
+  ],
+  "native_variable": {"id": 89103, "kind": "VAR", "name": "kmalloc_caches", "type_id": 9018, "linkage": "global"},
+  "native_type_chain": [
+    {"id": 9018, "kind": "ARRAY", "type_id": 89116, "index_type_id": 87244, "nr_elems": 3},
+    {"id": 89116, "kind": "TYPEDEF", "name": "kmem_buckets", "type_id": 8912},
+    {"id": 8912, "kind": "ARRAY", "type_id": 336, "index_type_id": 87244, "nr_elems": 14},
+    {"id": 336, "kind": "PTR", "type_id": 89118},
+    {"id": 89118, "kind": "STRUCT", "name": "kmem_cache", "size": 200}
+  ],
+  "storage": {"pointer_bytes": 8, "object_dimensions": [1, 14], "native_dimensions": [3, 14], "object_pointer_slots": 14, "native_pointer_slots": 42, "object_bytes": 112, "native_bytes": 336},
+  "native_enum": {"id": 89102, "name": "kmalloc_cache_type", "KMALLOC_NORMAL": 0, "KMALLOC_CGROUP": 1, "KMALLOC_NO_OBJ_EXT": 2, "NR_KMALLOC_TYPES": 3},
+  "diagnostic_numbers": "[206] and [9018] are BTF type IDs,not array dimensions;libbpf.c prints local_type_id and targ_type_id",
+  "source_basis": "include/linux/slab.h defines kmalloc_caches[NR_KMALLOC_TYPES] of kmem_buckets[KMALLOC_SHIFT_HIGH+1];the recorded current config has MEMCG and SLAB_OBJ_EXT enabled. The original producer macro set is not reconstructed from the single array.",
+  "scope": "Real configured provider-storage mismatch,not mere flattened-array spelling or an observed verifier body decision. No normal/trusted verdict or execution is claimed.",
+  "publication": {"attempted": false, "linked_entries": 0, "restored_entries": 0, "verified_loaded": 0, "trusted_loaded": 0},
+  "service_context": {"worker_returncodes": [0, 0, 0], "nginx_timeouts_from_serial": 32, "build_seconds": 97.198991489, "build_returncode": 0, "elf_returncode": 0, "database_integrity_returncode": 0},
+  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+}

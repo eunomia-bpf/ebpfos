@@ -1,3 +1,5 @@
+VERIFY11-26 20:26（RQ2/RQ5）：33结束guest/29收据=12完整、2部分、15无绑定，另3OOM和1个release fault无最终状态。新aac98ec816b0 parse_probe_arg在libbpf外部类型匹配-22：kmalloc_caches实际对象1×14指针/112B，对当前镜像3×14/336B；[206]/[9018]为BTF ID。0加载/未发布，不当verifier拒绝。三worker/字节/buildELF/pg0但nginx32timeout明确保留，raw/import-type.json及1915报告资源已记。1903仍原唯一服务组，无新guest/编译/设置或规则变化。
+
 VERIFY11-26入口契约追踪（RQ2/RQ5）：lock_task_sighand的保留对象有两arg:nonnull及bpf:stack-args；c642 native入口通过自身BTF构造tsk2368B/flags8B内存权限。旧sighand读取末端1504在该范围内，不能由此证明当前镜像sighand字段对应。现有发布辅助函数作地址选取、未提供shared_layout证明；不新增检查。对象元数据/源码map及analysis/RQ5已记录，明确不是完整验证轨迹/新运行故障；本turn开头32结束guest无新增，1903仍原唯一测量，无新guest/重编。
 
 VERIFY11-26 20:16（RQ2/RQ5）：非等待快照1911完成0，progress-20261126T2016为32结束guest/28收据=12完整、2部分、14无绑定，另3OOM及1个已归因release_task fault缺最终状态。新fcb813b12e5b的bus_add_device普通/trusted均-2缺.str.21709、processed0，无加载/发布/切换时长；_printk varargs注记原样保留，不计安全验证结论。服务worker/字节/build/ELF/pg0，完整raw/表/job资源已入库。1903原唯一服务五对继续，无新guest或编译，冻结项不改。

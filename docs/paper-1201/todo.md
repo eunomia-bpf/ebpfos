@@ -2,6 +2,8 @@
 
 两条 lane 在 Workspace 里按这份做，coordinator 的电脑关机也照常产出（集群 CronJob 每 10 分钟把停掉的 lane 拉起来）。每条写明归谁。做完一项，在该项末尾写"完成 <commit>"，结果放 experiments/，数字写进 coordination.md。
 
+VERIFY11-26 20:26（RQ2/RQ5，item21）：1915现有report dry0/精确请求核对后rc0，progress-20261126T2026为33结束/29收据=12完整、2部分、15无绑定，另3OOM及1个release fault无最终状态。新aac98ec816b0的parse_probe_arg为table-only，libbpf解析kmalloc_caches外部类型时-22，0加载/未发布/无verifier结论。BTF核实外层1对3、内层均14，共112对336B；日志[206]/[9018]是类型ID而非长度。三worker/字节/buildELF/pg0，但串口32个nginx timeout保留；build97.198991489s，pgbench1102/0失败。完整raw/表/job资源及import-type.json已留，无新guest/编译/参数或规则变化，1903原组不变。
+
 VERIFY入口参数契约与镜像表示的源码路径分析完成 a9dc793422；保留对象元数据及c642源码map、边界说明已提交，未新跑guest或修改检查。
 
 VERIFY11-26入口契约追踪（RQ2/RQ5）：保留lock_task_sighand对象FUNC410/PROTO408、两arg:nonnull及native frame tag已读；固定c642源码check_attach_btf_id/btf_prepare_func_arg_info/do_check_common从程序自身BTF构造tsk2368B、flags8B的非空内存权限，旧sighand读取末端1504仍在声明范围内，但不证明镜像字段对应。现有entry_program_address/cell_callable_proto作地址选取，不提供shared_layout前提；仅记录，不加检查。元数据及源码symbol map、analysis/RQ5已记；没有完整normal trace仍不能复原所有接受步骤或宣称另一运行故障，无新guest/编译/准入改动。

@@ -1512,3 +1512,53 @@ object and pinned source. It remains distinct from a resident companion
 JIT dump,execution witness,full verifier trace or verifier-soundness result.
 The real release_task fault remains the only captured fault in this pair;
 no new guest,compilation or benchmark setting is used.
+
+## Thirty-third ended guest: configured external storage mismatch (RQ2,RQ5)
+
+At turn start,aac98ec816b0 completes beyond the committed32-guest table.
+Existing report1915/trial1795724796018256091 runs once after actual dry-run0
+and exact request verification,and returns0. progress-20261126T2026 keeps
+the tables and job resources;live-commits/aac98ec816b080cc49c4dd55e8e61ffdfae73aee/
+keeps the complete raw guest directory and import-type.json.
+
+parse_probe_arg requests one table-only body,no text entry. libbpf fails
+to resolve the external kmalloc_caches variable's BTF type and returns-22.
+The controller returns1,publication_attempted is false,and loaded verified/
+trusted,linked/restored entries and operations are all0. There is no
+verifier rejection log,body verdict,publication or switch interval. This
+is a dependency/provider type mismatch,not a body safety finding or a
+successful table binding.
+
+The retained object's BTF and actual Native vmlinux identify the cause:
+
+| kmalloc_caches representation | Object | Native image |
+|---|---:|---:|
+|outer ARRAY count|1|3|
+|inner kmem_buckets ARRAY count|14|14|
+|pointer slots / bytes|14 / 112|42 / 336|
+
+The diagnostic's expected[206] and kernel[9018] numbers are BTF type IDs,
+not dimensions. libbpf's warning explicitly prints local_type_id and
+targ_type_id. Native BTF's kmalloc_cache_type enum has NORMAL0,CGROUP1,
+NO_OBJ_EXT2 and NR_KMALLOC_TYPES3;the recorded image config has MEMCG and
+SLAB_OBJ_EXT enabled. slab.h defines the outer dimension by NR_KMALLOC_TYPES.
+This proves a configured provider-storage mismatch,not simply an array
+flattening difference. It does not reconstruct the original producer's
+complete macro configuration. The existing native-array storage comparator
+also requires equal total elements/size;no loader rule is relaxed.
+
+Three worker statuses,initial/after-withdraw integrity,build/ELF and
+pg_amcheck are0. Build97.198991489s;pgbench1102 transactions,0 failures.
+The serial nevertheless records32 nginx request timeouts,which worker0
+does not erase. No changed body is published,so these are baseline service
+observations,not an update gain or a full request-success claim.
+
+The snapshot is33 ended guests/29 publication receipts:12 complete,
+2 partial,15 without runnable binding,plus3 prior OOM interruptions and
+the separately diagnosed release_task fault without final export/status.
+The automatic service/integrity failure count3 refers to recorded return
+statuses;it omits that unknown final status and request-level timeouts.
+79 commits/103 requested functions,61 retained packages and18 named
+production failures remain the denominator. No guest,producer,frontend or
+image build is repeated or started;CC/LD/AR0/0/0.1903 remains the original
+single service cohort and supplied no completed arm at turn start.
