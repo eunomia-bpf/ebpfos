@@ -11617,3 +11617,5 @@ USECASE 2026-11-26 12:14UTC: 1792/1793 each6/10arms(3pairs),1794 fourarms(2pairs
 USECASE 2026-11-26 12:36UTC: 1792/1793 each7/10arms all0; newpair03candidate task/ELF/pg_amcheck/bytes0,verified1/trusted0,publishrestore1/1/errors0. Rawmetrics/serial/rcs/CSV retained next4-postdefect-timing-progress.1794 remains4/10all0. Alloriginal5pair cohortscontinue, no partialkeep/speedverdict or repeat.
 
 USECASE 2026-11-26 12:47UTC: IDmap1794 now5/10arms all0; newpair02control task/ELF/pg_amcheck/bytes0. Rawmetrics/serial/rcs/CSV retained next5-idmap-inline/cohort-1794/pair-02-image.1792/1793 remain7/10all0. All5pair cohortscontinue unchanged; no partialkeep/speedverdict or newrun.
+
+USECASE 2026-11-26 12:58UTC: 1792/1793 each8/10arms(4pairs)all0; newpair03control task/ELF/pg_amcheck/bytes0. Rawmetrics/serial/rcs/CSV retained next4-postdefect-timing-progress.1794 remains5/10all0. FinalRApair pending; no earlykeep/speedverdict, alloriginalcohortscontinue unchanged.
