@@ -15,17 +15,20 @@
 #
 # The package is the producer's own,
 # raw/agent-next5-select_task_rq_fair-20261126/package, used unchanged. The
-# loader stays in case4-database with --scope-from-start for the reason
+# loader publishes into case4-build with --scope-from-start; its control
+# child moves to case4-controller, while the build enters the nested
+# case4-build/case4-build group. This uses eb5c14d948 without putting the
+# database service inside the experimental scheduler scope. The reason for
+# --scope-from-start is
 # recorded in run-verify-linux-ra-async.sh; the build group is nested inside
 # the published group by application_cases.py, so the rule covers the build's
 # cgroup.
 set -u
 T=/workspaces/store/trees/edit-loop-native
-python3 experiments/usecases/uc1-specialized/application_cases.py \
+exec python3 experiments/usecases/uc1-specialized/application_cases.py \
   --tree "$T" --image native --run 20261126-verify-libbpf-sched-stay \
   --switch-package "$T/raw/agent-next5-select_task_rq_fair-20261126/package" \
-  --switch-application database --scope-from-start --load-verified-tiers \
+  --switch-application build --scope-from-start --load-verified-tiers \
   --build-workload libbpf \
   --build-data-disk "$T/inputs/workloads/compilation/workload-data.ext4" \
-  --switch-pairs 5 --switch-diagnostic switch-run
-echo "verify-libbpf-sched-stay rc=$?"
+  --switch-pairs 5 --switch-diagnostic "$@" switch-run

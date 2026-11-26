@@ -21,13 +21,22 @@
       "returns a CPU from p->cpus_ptr",
       "WF_CURRENT_CPU early return, EAS path, want_affine, the domain walk, the sd fallback, the non-sync fast path and the WF_TTWU return are the original text"
     ],
-    "producer": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py --function select_task_rq_fair --source kernel/sched/fair.c --recipe kernel/sched/.fair.o.cmd (the existing producer; one component, no source tree copy)"
+    "producer": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py --function select_task_rq_fair --source kernel/sched/fair.c --recipe kernel/sched/.fair.o.cmd (the existing producer; one component, no source tree copy)",
+    "path_change": "The new return occurs before the EAS test; matching wakes bypass EAS, the domain walk, wake_affine and select_idle_sibling. All remaining source text is unchanged; ordering/guard preservation at this new site is a separate site-check obligation."
   },
   "keep_rule_stated_in_advance": {
     "quoted_from": "next4-cohort-plan.json keep_rule_stated_in_advance, unchanged",
     "pairs": 5,
     "arms_per_pair": 1,
-    "integrity_all_zero": ["build_rc", "elf_rc", "pg_amcheck_rc", "before-publication", "published", "before-withdraw", "after-withdraw"],
+    "integrity_all_zero": [
+      "build_rc",
+      "elf_rc",
+      "pg_amcheck_rc",
+      "before-publication",
+      "published",
+      "before-withdraw",
+      "after-withdraw"
+    ],
     "publication": "candidate publishes with linked_entries == restored_entries and publication_error == 0 and restoration_error == 0 and pipeline_bugs == 0",
     "speed": "candidate task time lower in 5 of 5 cycles AND median(candidate - control) <= -0.5 % of the control median",
     "otherwise": "withdraw the candidate and say so; no second run of the same candidate in this set"
@@ -48,7 +57,7 @@
   "scope_fix_dependency": {
     "defect": "cohorts A/B and VERIFY's first Linux-build set published into case4-database while the build ran in the sibling case4-build, so the rule did not cover the build (run_cnt 0, candidate never ran)",
     "fixed_by": "experiments/usecases/uc1-specialized/application_cases.py: build group nested inside the published group (case4-<app>/case4-build)",
-    "this_set": "runs with that fix; the arm's own program counters and the site replay are the reach check"
+    "this_set": "--switch-application build --scope-from-start; published /sys/fs/cgroup/case4-build, build child /sys/fs/cgroup/case4-build/case4-build, controller /sys/fs/cgroup/case4-controller; service cgroups stay siblings. Actual loaded program counters and publication receipts read after the cohort."
   },
   "run_names": [
     "20261126-verify-libbpf-sched-stay (candidate sync-stay, workload libbpf, five pairs)"
@@ -59,5 +68,20 @@
     "why": "the arm whose retained samples reach select_task_rq_fair; the linux (tools/lib/api) build does not",
     "control_reference": "experiments/final-real-applications/agent-workloads-20261123 and the W2 cohort's upstream arms use the same command"
   },
-  "one_run": "One cohort for this candidate. Host contention is recorded, never a reason to repeat. A named runner defect (as the scope defect above) is the only reason for a second run, and it is stated before that run."
+  "one_run": "One cohort for this candidate. Host contention is recorded, never a reason to repeat. A named runner defect (as the scope defect above) is the only reason for a second run, and it is stated before that run.",
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "reach_observation": {
+    "function": "select_task_rq_fair",
+    "libbpf_samples": 1,
+    "libbpf_total": 1244,
+    "linux_samples": 0,
+    "linux_total": 360,
+    "scope": "Positive sampled original-function reach only; neither frequency estimate nor proof that the new WF_SYNC branch will execute. Zero sampled hits elsewhere do not prove absence.",
+    "table": "next5-sched/reach.csv"
+  },
+  "reach_after_run": "Task-time differences count as a candidate observation only when the actual candidate has positive runtime counter or a JIT hit. Missing/zero counter keeps reach unmeasured; no extra run to overcome sampling/noise. A whole-guest counter does not identify the build task or prove sibling isolation.",
+  "runner_exit": "exec the shared runner so queue returncode is its actual exit, rather than an echo status; no previous cohort used this fifth-cohort runner."
 }

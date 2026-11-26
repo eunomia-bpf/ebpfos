@@ -1,0 +1,48 @@
+--- frozen/kernel/sched/fair.c:select_task_rq_fair
++++ candidate/select_task_rq_fair-sync-stay.c
+@@ -1,12 +1,21 @@
+ /*
+- * select_task_rq_fair: Select target runqueue for the waking task in domains
+- * that have the relevant SD flag set. In practice, this is SD_BALANCE_WAKE,
+- * SD_BALANCE_FORK, or SD_BALANCE_EXEC.
++ * Wake placement: keep a wakee on the waking CPU when the wake is synchronous
++ * and that CPU is not oversubscribed.
+  *
+- * Balances load by selecting the idlest CPU in the idlest group, or under
+- * certain conditions an idle sibling CPU if the domain has SD_WAKE_AFFINE set.
++ * select_task_rq_fair() reaches its fast path through wake_affine(), which
++ * weighs the waker's CPU against the previous CPU. For a synchronous wake
++ * (WF_SYNC: the waker is about to wait for this wakee, the producer/consumer
++ * pattern a make tree shows everywhere) mainline still lets select_idle_sibling
++ * move the wakee to any idle CPU in the LLC. This version answers earlier: on
++ * a sync wake into an idle-or-single-task waker CPU, the wakee stays on the
++ * waker's CPU and neither wake_affine() nor select_idle_sibling() runs.
+  *
+- * Returns the target CPU number.
++ * Everything else is the original text: the WF_CURRENT_CPU early return, the
++ * EAS path, want_affine computation, the domain walk and its sd fallback, the
++ * non-sync fast path and the WF_TTWU return. The condition reads only state
++ * the original function already reads (this_rq()->nr_running,
++ * p->cpus_ptr), adds no call, lock, allocation or field, and returns a CPU
++ * from p's own affinity mask.
+  */
+ static int
+ select_task_rq_fair(struct task_struct *p, int prev_cpu, int wake_flags)
+@@ -28,6 +37,17 @@
+ 
+ 		if ((wake_flags & WF_CURRENT_CPU) &&
+ 		    cpumask_test_cpu(cpu, p->cpus_ptr))
++			return cpu;
++
++		/*
++		 * The change: a sync wake onto a waker CPU that is running at
++		 * most this task keeps the wakee here. Same-CPU handoff costs
++		 * one context switch; placing it elsewhere costs a cache-cold
++		 * run plus the waker's own wakeup later.
++		 */
++		if (sync && cpu != prev_cpu &&
++		    cpumask_test_cpu(cpu, p->cpus_ptr) &&
++		    this_rq()->nr_running <= 1)
+ 			return cpu;
+ 
+ 		if (!is_rd_overutilized(this_rq()->rd)) {
