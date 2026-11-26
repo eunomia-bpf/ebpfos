@@ -688,3 +688,10 @@ loader,library or component binary is built. packages.py --holder-files
 only writes that existing24-file payload map. Guest execution remains
 unobserved until actual receipts arrive. No identical upstream cohort,
 normal-load census or pre-fix version is rerun/published.
+
+The first two complete switch-prepare commands return0 and shell syntax
+passes for commits b66529dc933e and12cd315a7b6a. Generated launch uses
+workload-controller.sh after client startup;scope-from-start is not used,
+so no outer duplicate preloading hides the actual mid-run transaction.
+The24-file holder payload map and exact preparation manifests are retained
+in real-fix-updates-20261126. No guest has yet executed these two versions.
