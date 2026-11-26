@@ -11657,3 +11657,5 @@ USECASE 2026-11-26 13:55UTC: W2继续源码：删除冗余wait_page_queue租约�
 USECASE 2026-11-26 13:55UTC: W2 folio-wait源修正32ed58401f已推送；单TU既有producer证明1821/trial1795701306301447869提交，dry-run0/free27GiB/AS12GiB。该时刻内存已自然释放；1819可按原准入自动继续，不改其设置/不补交。W2无新guest/发布。
 
 USECASE 2026-11-26 13:57UTC: 1821 source确认rc0，两个filemap根compiled且无缺root，pagemap.h/filemap.c均与固定源码byte-identical；source-results/W2-1821保留完整证据。仅source lowering，其他W2字段/安装/异步归属仍open，无W2 guest。
+
+USECASE 2026-11-26 13:58UTC: 1819已完成rc0、lruvec原版ordinary verified/load_error0；collect/review报KeyError id，因为我给请求写了version键而非id。命名missing-request-id-in-report-config，修config并保留原origins/replay，用分开标注数据复用该次完整capture后处理；不再开guest。完成site报告后才提交已准备的一次原版入口见证。

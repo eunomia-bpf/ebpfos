@@ -1,13 +1,13 @@
 {
   "requests": [
     {
-      "version": "lruvec_stat_mod_folio-original-current",
       "baseline": "lruvec_stat_mod_folio-original-current",
       "family": "build-lruvec-original-entry",
       "files": "{tree}/inputs/usecases/application-execution-witness/package/files.json",
       "functions": [
         "lruvec_stat_mod_folio"
-      ]
+      ],
+      "id": "lruvec_stat_mod_folio-original-current"
     }
   ]
 }
