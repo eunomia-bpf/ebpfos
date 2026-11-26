@@ -84,5 +84,8 @@
     "trial": "1795672258066783379",
     "request": "/workspaces/store/queue/job-1748/trials/1795672258066783379/request.json",
     "status": "submitted"
-  }
+  },
+  "cohort_runner": "run-next5-dlookup.sh",
+  "cohort_preview": "next5-dlookup-cohort-preview.json",
+  "cohort_status": "prepared; not submitted; awaiting site verdict"
 }
