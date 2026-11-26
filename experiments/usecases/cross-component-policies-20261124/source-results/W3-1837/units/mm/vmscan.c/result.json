@@ -1,0 +1,22 @@
+{
+  "source": "mm/vmscan.c",
+  "functions": [
+    "shrink_node",
+    "balance_pgdat"
+  ],
+  "recipe": "mm/.vmscan.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "142",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126/units/mm/vmscan.c/compiled/142/program.o",
+      "error": "",
+      "function": "shrink_node",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126/units/mm/vmscan.c/compiled/142/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": [
+    "balance_pgdat"
+  ]
+}

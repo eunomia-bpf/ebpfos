@@ -30,6 +30,8 @@ USECASE11-26 W2 folio等待：移除多余wait_page_queue字段及wake侧回写�
 
 USECASE11-26 filename续：1834实际Linux tools/lib/api构建make PID7858命中原版JIT入口后，06c8bedfd0提出success-first C，1835现有producer0；1836普通control拒绝-13，verbose日志截断/incomplete-28（终止原因未知），item19拒绝/2未决。未发布候选/未计时/无trusted回退，首个保留收益仍无；next7-filename/analysis.md。1834原版最终服务/恢复待收。
 
+USECASE11-26 W3源修正210270b656：迁移不再将具体folio节点传给会直接返回的helper，未指定目标时改读源folio memcg声明、保持显式目标和未声明fallback；移除shrink_node无效的__GFP_THISNODE覆盖，reclaim偏好仍未实现。1837现有producer0：shrink_node compiled、balance_pgdat未独立输出，vmscan投影逐字节原样；migration因冻结配置/缺recipe仅投影，未编译/运行/布局安装/NUMA实测。证据source-results/W3-1837。
+
 ## 优先级（operator 11-23 11:51："是不是绕圈? 最高优先级的是啥, 从论文整体来看"）
 
 1. 第 1 项的运行时部分：一个真正不同的上游实现整体换上去，应用一直在跑，能回滚，测出差别，两个进程跑不同组合。摘要的核心主张只靠这一个结果。现状：ext4 692/692、virtio-net 59/59 已生成，运行时全局发布卡住（virtio 2204/2206 打出第一个 live 标记后超时）。USECASE 的每一轮先做这件事，先 virtio-net（101 个入口），再 ext4；其他项只在队列有空时跑，不占这一轮的思考。 15:45续：2349 AOT实发/回滚795入口+36操作表，应用/四阶段字节/pg_amcheck全0，libbpf18.602615352s；7个零大小.__key导入ENOENT，整体rc-2，仍partial。2348 Native实际BPF__es_tree_search空指针崩溃；2364保留IR实验表明LLVM argpromotion将root指针改成node值，与Native反汇编一致，2365核对现存post-LTO IR；不重编镜像、不重复已知崩溃输入。2355 scoped只有before捕获后180s静默、无guest导出。 15:53续：2365现存Native post-LTO定义直接确认%.0.val与caller移出的load，2366确认shrinker四个__key只作为__percpu_counter_init_many的readnone第五参，Native实际传nonnull poison。下一步复用现有whole-TU投影，通过现有producer做两根Native focused资格验证后再泛化，绝不据此宣称全包成功。

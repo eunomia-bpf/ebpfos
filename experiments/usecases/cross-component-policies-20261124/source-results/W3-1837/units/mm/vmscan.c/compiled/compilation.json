@@ -1,0 +1,9 @@
+[
+  {
+    "id": "142",
+    "stage": "compiled",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126/units/mm/vmscan.c/compiled/142/program.o",
+    "error": "",
+    "function": "shrink_node"
+  }
+]

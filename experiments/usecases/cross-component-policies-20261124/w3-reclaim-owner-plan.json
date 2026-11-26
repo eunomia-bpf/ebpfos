@@ -42,7 +42,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126"
   ],
-  "status": "source correction submitted to existing producer",
+  "status": "complete0; shrink_node compiled, balance_pgdat not independently emitted; vmscan source byte-identical; migration projection only",
   "limits": "No migration compile recipe in the frozen tree; no NUMA/MIGRATION guest, layout install or placement measurement. Reclaim policy, declaration initialization/population/valid node authority and complete holder closure remain open. Old source/lowering/raw results retained.",
   "source_commit": "210270b656",
   "job": {
@@ -51,5 +51,6 @@
     "request": "/workspaces/store/queue/job-1837/trials/1795705452671025569/request.json"
   },
   "available_gib_before_submit": 20,
-  "dry_run": "complete0; one unchanged vmscan TU; migration projection only"
+  "dry_run": "complete0; one unchanged vmscan TU; migration projection only",
+  "result": "source-results/W3-1837/result.json"
 }

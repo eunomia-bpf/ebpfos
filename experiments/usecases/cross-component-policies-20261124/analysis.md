@@ -534,7 +534,7 @@ Existing allocation preference source is retained; no eligibility, GFP mask,
 nodemask or fallback is changed by this correction. Frozen non-NUMA and absent
 MIGRATION settings still prevent placement runs; migration remains projection
 only. The old lowering records remain historical, not evidence of the corrected
-migration body. See `w3-reclaim-owner-plan.json` for the focused source proof.
+migration body. See `w3-reclaim-owner-plan.json` for the focused source proof. Job1837 completed0: shrink_node compiled; balance_pgdat was requested but not independently emitted. Projected vmscan.c is byte-identical to the pinned source. Corrected migration source was projected only, not compiled or executed. Full records are in source-results/W3-1837.
 
 
 `tenant-reclaim-migration.patch` adds one declared node per memory cgroup and

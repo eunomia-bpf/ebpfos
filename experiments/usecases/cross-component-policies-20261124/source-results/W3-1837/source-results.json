@@ -1,0 +1,84 @@
+{
+  "policy": "W3b",
+  "patch": [
+    "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/tenant-reclaim-migration.patch"
+  ],
+  "files": [
+    "include/linux/memcontrol.h",
+    "mm/migrate.c",
+    "mm/vmscan.c",
+    "mm/page_alloc.c",
+    "mm/slub.c"
+  ],
+  "units": {
+    "mm/vmscan.c": [
+      "shrink_node",
+      "balance_pgdat"
+    ]
+  },
+  "lower_only": true,
+  "layout_install": false,
+  "publication": false,
+  "image_build": false,
+  "guest": false,
+  "projection_only": {
+    "mm/migrate.c": {
+      "functions": [
+        "migrate_pages",
+        "alloc_migration_target"
+      ],
+      "reason": "no build/mm/.migrate.o.cmd in the restored tree, so the migration target function is a source projection only; the reclaim, page-allocation and slab units are lowered"
+    }
+  },
+  "project_only": false,
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "include/linux/memcontrol.h",
+      "mm/migrate.c",
+      "mm/vmscan.c",
+      "mm/page_alloc.c",
+      "mm/slub.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file include/linux/memcontrol.h\nchecking file mm/migrate.c\nchecking file mm/page_alloc.c\nchecking file mm/slub.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file include/linux/memcontrol.h\npatching file mm/migrate.c\npatching file mm/page_alloc.c\npatching file mm/slub.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "records": [
+    {
+      "source": "mm/vmscan.c",
+      "functions": [
+        "shrink_node",
+        "balance_pgdat"
+      ],
+      "recipe": "mm/.vmscan.o.cmd",
+      "status": "lowered",
+      "units": [
+        {
+          "id": "142",
+          "stage": "compiled",
+          "object": "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126/units/mm/vmscan.c/compiled/142/program.o",
+          "error": "",
+          "function": "shrink_node",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126/units/mm/vmscan.c/compiled/142/lowered.bc"
+        }
+      ],
+      "requested_not_emitted": [
+        "balance_pgdat"
+      ]
+    }
+  ]
+}

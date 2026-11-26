@@ -1,0 +1,21 @@
+{
+  "job": 1837,
+  "trial": "1795705452671025569",
+  "returncode": 0,
+  "source_commit": "210270b656",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-reclaim-owner-source-20261126",
+  "functions": [
+    {
+      "function": "shrink_node",
+      "stage": "compiled"
+    }
+  ],
+  "requested_not_emitted": [
+    "balance_pgdat"
+  ],
+  "vmscan_byte_identical_to_pinned": true,
+  "migration_status": "projection only; explicit target preserved, otherwise source folio memcg declaration then source node; no recipe/config for compiling migration",
+  "guest": false,
+  "publication": false,
+  "limits": "Existing component source proof only. balance_pgdat not independently emitted. No migration compile, executable admission, memcg field installation, valid declaration/population, reclaim preference or NUMA measurement. No extra image/build."
+}
