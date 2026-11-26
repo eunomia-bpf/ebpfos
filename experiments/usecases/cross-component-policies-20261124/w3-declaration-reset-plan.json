@@ -34,9 +34,18 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/W3-declaration-reset-source-20261126"
   ],
-  "status": "source proposed; focused existing producer pending",
+  "status": "focused source job1870 submitted;no result yet",
   "guest": false,
   "publication": false,
   "image_build": false,
-  "limits": "New memcg is already allocated with kmem_cache_zalloc, but this does not initialize pre-existing installed objects. No new setter/population/layout installation or admission; NUMA/MIGRATION freeze still blocks W3 placement. Reclaim preference remains unimplemented; no performance claim."
+  "limits": "New memcg is already allocated with kmem_cache_zalloc, but this does not initialize pre-existing installed objects. No new setter/population/layout installation or admission; NUMA/MIGRATION freeze still blocks W3 placement. Reclaim preference remains unimplemented; no performance claim.",
+  "source_commit": "7f6fe380a9",
+  "job": {
+    "job": 1870,
+    "trial": "1795712025162257720",
+    "request": "/workspaces/store/queue/job-1870/trials/1795712025162257720/request.json"
+  },
+  "available_gib_before_submit": 24,
+  "dry_run": "complete0;only mem_cgroup_css_reset in mm/memcontrol.c;no guest/image build",
+  "queue_note": "Started same queued1870 by ID after actual source-path review:host-only lower_only,AS12GiB,24GiB available,prior same-path W3-1837 sampled peak495079424B;new TU peak still unknown. No guest submission,group/other job change or repeat."
 }
