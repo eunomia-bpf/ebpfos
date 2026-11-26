@@ -1,3 +1,5 @@
+VERIFY W1组合已提交（RQ2）：1801/trial1795691757121606391已真实dry0后运行，实际872组件catalog/4worker/复用1799 Source，mem参考16GiB、进程AS12GiB。577缺输入不做预先refuse，直接保留现有compiler逐组件实际诊断；532 unchanged原unit目录已请求恢复，45proposed缺失不补旧body。尚无组合结果/普通verdict/guest；镜像CC/LD/AR0/0/0。
+
 VERIFY W1真实catalog（RQ2）：1800完成0，872组件=694function/178operations，1452入口、3538不同成员、98913成员实例；原始catalog/reader/receipt在parallel-directory-20261124/closure-port-20261126/discovery-1800。577成员输入文件缺失逐名分proposed/unchanged，精确532原unit目录并入coordinator/units-request.txt供既有恢复服务。组合计划真实dry0，同一update_stream --component-catalog --reuse-source-units，4worker，不额外C前端/不新造entry。只取实际compiler诊断，layout/state/migration仍open，无guest/镜像构建。
 
 VERIFY W1闭包发现（RQ2）：1800/trial1795691306718338870已提交既有prepare --discover-only读取26TU/1293原root，真实dry0、进程AS12GiB，非Source/镜像构建。旧ext4 entries不足以给VFS/dcache持有者图，扩展同一update_stream produce-stage接明确compiler catalog；既有entries模式保留、复用同一组合/emission/binding及1799 Source，不虚构entry。先前full1799结果83d5be7a23已推，layout/state/migration仍open。

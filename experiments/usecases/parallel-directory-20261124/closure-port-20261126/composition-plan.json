@@ -1378,5 +1378,9 @@
     "AR": 0
   },
   "guest": false,
-  "contract_status": "Source/composition diagnostics only; shared Native layout/state/migration/ownership open; no guest publication"
+  "contract_status": "Source/composition diagnostics only; shared Native layout/state/migration/ownership open; no guest publication",
+  "submission": {
+    "job": "1801",
+    "receipt": "/workspaces/store/queue/job-1801/trials/1795691757121606391/receipt.json"
+  }
 }
