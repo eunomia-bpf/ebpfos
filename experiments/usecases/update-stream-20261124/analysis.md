@@ -1147,3 +1147,26 @@ queue command/request matches next-arm-after24-plan.json. It observes
 one next completion after24 arms with the host-only reporter,no new guest,
 producer or discovery. Thirty-seven retained package arms remain outside
 this snapshot. Image CC/LD/AR0/0/0.
+
+## Twenty-fifth completed guest (RQ2)
+
+Collector1874 completes0 on57027f360231,trace_user_fault_read. Normal
+verification returns-22 at16 processed instructions:the logged value
+-17179869184 moves a rdonly_mem pointer out of bounds. The actual trusted
+retry loads program18,target_binding.error0,published/restored true:
+1 runnable entry published,1 restored. Publish2377.037310ms,detach0.066021ms.
+All3 workers,4 integrity phases,libbpf build/ELF and pg_amcheck return0;
+pgbench1732 transactions,0 failures. Holder8979 retains actual program18
+post-withdraw FD;JIT4096B,memlock4096B,RSS13770752B are separate observations.
+This does not establish body entry,physical retirement or full historical
+package/current-image caller/ABI/layout/invariant correspondence.
+
+next-arm-after-24 records25 completed guests/22 receipts=10 complete,
+2 partial,10 without runnable binding,and3 completed OOM admissions with
+unknown final verifier verdicts/service and integrity failures. Population
+79 commits/103 functions,61 retained packages and18 named production failures
+stays unchanged. Full new raw directory and collector metadata/resources are
+retained beside the incremental tables. No guest replay,producer,frontend
+or image compilation:CC/LD/AR0/0/0. Following the17:42 coordination,the next
+collector runs unattended;its receipt is read at turn start,not used as the
+lane's wait point. Service-side case2 work continues alongside the batches.
