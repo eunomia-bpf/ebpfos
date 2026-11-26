@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-26 22:04（RQ2/RQ5，item21）：1928实际dry0/精确请求核对后rc0，progress-20261126T2204为36结束/32收据=13完整、2部分、17无绑定，另3OOM及release fault无最终状态；前35行逐字段未变。新增55363fa0的rt_mutex_start_proxy_lock普通/受信均-2缺.str.2.5370、processed0，_printk varargs/旧stack metadata注记原样保留；0加载/未发布/无切换时长，不作代码安全判定。六clientworker/初末字节/buildELFvalidation/pg0，build103.359873354s、pgbench1165/0失败，但nginx6timeout保留。完整162文件raw/观察JSON/逐版本表/1928资源已留，无新guest/编译/准入或设置变化，1903仍2/10臂1/5对，首对保留条件失败不变。
+
 VERIFY 1903首对原始结果及保留条件判定的增量保存完成 60f15448dd；2/10臂、1/5对，无保留收益，整组仍继续。
 
 VERIFY11-26服务侧case2（RQ7/RQ5）：1903首个候选pair-00-upstream完整0，现2/10臂、1/5对。nginx p99控制1120→候选1510ms，比值1.3482142857142858，候选16timeout（控制0），首对已违反原all5<1及零请求错误条件，无保留收益；完整五对median仍未出。候选trusted1/verified0、发布恢复1/1/errors0，六clientworker/五字节/构建ELFvalidation/pg均0；hostload31.03/32.11原样保留，不排除或重跑。完整raw/result、两臂window和配对/进度JSON已留，原测量继续pair-01-upstream，普通/site拒绝及trusted未验证标记不变。真实修复流本turn开头仍35结束，无新增guest/编译/规则或设置变化。

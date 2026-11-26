@@ -1,3 +1,5 @@
+VERIFY11-26 22:04（RQ2/RQ5）：36结束guest/32收据=13完整、2部分、17无绑定，另3OOM和release fault缺最终状态；前35行未变。55363fa0 rt_mutex_start_proxy_lock普通/受信均-2缺.str.2.5370、processed0，0加载/未发布，_printk varargs及stack metadata注记照录，不作代码安全拒绝。六clientworker/初末字节/buildELFvalidation/pg0，build103.359873354s、pgbench1165/0失败但nginx6timeout。完整raw/观察JSON和report1928资源进progress-20261126T2204/live-commits，无新guest/编译/规则或设置变化；1903仍原单组2/10臂1/5对，首对保留条件失败不变。
+
 VERIFY11-26服务侧case2（RQ7/RQ5）：1903首个候选完整0，现2/10臂1/5对；nginx p991120→1510ms，候选/控制1.3482142857142858且16/0timeout，已违反原保留条件，无保留收益，五对median仍未出。候选trusted1/verified0发布恢复1/1/errors0，六clientworker/五字节/buildELFvalidation/pg0；hostload31.03/32.11不排除或重跑。完整raw/result/window/配对JSON保存cohort-1903，原组继续pair-01-upstream，普通/site拒绝照录，无verified安全结论。真实修复流仍35结束无新增，未新起guest/编译或改设置规则。
 
 VERIFY11-26 21:21（RQ2/RQ5）：35结束guest/31收据=13完整、2部分、16无绑定，另3OOM及release fault无最终状态；前33行未变。bfcc8e8d信号两入口普通-13后trusted20/17发布恢复2/2（529.542565/0.395309ms），撤回后FD仍17/20；a7b01a2d faux缺.str.2.22174及kmalloc_caches类型-22，0加载/未发布。两guest三worker/构建ELF/字节/pg0但nginx45/28timeout保留；信号版发布快照仅Redis仍活跃，不称三服务同时活跃/入口执行。完整raw/观察JSON及report1920资源进progress-20261126T2121和live-commits，无新guest/编译/参数/规则变化；1903原单组本turn开头仍1/10臂0/5对。

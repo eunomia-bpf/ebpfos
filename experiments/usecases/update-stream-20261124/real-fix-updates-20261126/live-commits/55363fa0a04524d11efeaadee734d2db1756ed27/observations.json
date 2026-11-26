@@ -1,0 +1,98 @@
+{
+  "commit": "55363fa0a04524d11efeaadee734d2db1756ed27",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-55363fa0a04524d11efeaadee734d2db1756ed27",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": -2,
+    "linked_entries": 0,
+    "restored_entries": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 0
+    },
+    "publication_attempted": false,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 0,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 1
+  },
+  "loads": [
+    {
+      "target": "rt_mutex_start_proxy_lock",
+      "object": "object-0.o",
+      "load_error": -2,
+      "verified_error": -2,
+      "program_id": 0,
+      "execution_tier": null,
+      "rejection": "The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.2.5370'.\nverification time 11134 usec\nstack depth 16+56+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "verifier_log": null,
+      "target_binding": null,
+      "publication": null
+    }
+  ],
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 103359873354,
+    "child_user_seconds": 88.548594,
+    "child_system_seconds": 30.626155,
+    "maximum_child_rss_kib": 145372,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "nginx_socket_error_lines": [
+    "  Socket errors: connect 0, read 0, write 0, timeout 6"
+  ],
+  "database_transaction_lines": [
+    "number of transactions actually processed: 1165",
+    "number of failed transactions: 0 (0.000%)"
+  ],
+  "publication_controller_rc": 1,
+  "launch_rc": 1,
+  "export": {
+    "returncode": 0,
+    "stop_reason": "guest completion marker",
+    "elapsed_seconds": 2954.4954280350357
+  },
+  "limits": [
+    "Both load attempts end -2 with missing .str.2.5370 before body proof;not a safety verdict or trusted execution.",
+    "The _printk varargs and legacy stack metadata notes are retained separately from the terminal missing-symbol error.",
+    "No publication/switch interval/restoration/entry execution is observed;worker success does not erase six nginx timeouts."
+  ]
+}

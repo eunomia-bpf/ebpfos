@@ -1,0 +1,412 @@
+applied,cause,rollback,services_ok,linked,restored,rejected,nginx_worker_returncode,database_worker_returncode,redis_worker_returncode,before-publication,after-withdraw,finished,missing_externs,pgbench_transactions,pgbench_failed,commit,requested_functions,package_entries,text_entry_requests,table_only_entries,source_kernel,bound_text_entries,restored_text_entries,linked_operations,loaded_verified,loaded_trusted,run_status,completion_observed,publication_controller_returncode,code_execution,raw,publication_returncode,publish_pause_ns,detach_pause_ns,holder_program_ids,holder_post_withdraw_fd_program_ids,retained_jited_bytes,retained_memlock_bytes,holder_acquisition_rss_bytes,holder_release,build_returncode,build_elf_returncode,build_wall_ns,database_integrity_returncode,published,before-withdraw,production_status,production_source_kernel,publication_stderr_tail,metrics_error
+no runnable binding,"check_mem_reg: load_error=-2; The function bpf_log with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.259.9074'.
+verification time 5266 usec
+stack depth 136+240+16+96+80+112+0+0+24+80+0+0+80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,check_mem_reg,0,0,0,0,0,yes,,6188,0 (0.000%),b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,check_mem_reg,1,0,1,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,-2,,,,,,,,unobserved,0,0,40850359421,0,,,,,,
+yes,,entry count restored,True,1,1,futex_private_hash_put,0,0,0,0,0,yes,,6196,0 (0.000%),12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-12cd315a7b6a7d7db3f69d98bfe3909275e9451d,0,334699159,44521,17,17,4096,4096,13766656,guest shutdown; no object teardown claimed,0,0,37692140202,0,0,0,,,,
+yes,,entry count restored,True,1,1,futex_hash_allocate,0,0,0,0,0,yes,,6606,0 (0.000%),36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-36e6dc9f9caeb5885a51b102187b51af1d0de19d,0,206103346,59091,18,18,12288,8192,13824000,guest shutdown; no object teardown claimed,0,0,45696011313,0,0,0,,,,
+yes,,entry count restored,True,1,1,futex_hash_allocate,0,0,0,0,0,yes,,6501,0 (0.000%),ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-ff252ed45c8263525f2f54d81c5fa6d547fba344,0,314399022,56381,18,18,12288,8192,13766656,guest shutdown; no object teardown claimed,0,0,47027253705,0,0,0,,,,
+yes,,entry count restored,True,1,1,,0,0,0,0,0,yes,,3235,0 (0.000%),19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,1,0,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-19b4be0717fa83265d66aea836b7022d898422cf,0,69219624,31420,16,16,4096,4096,13824000,guest shutdown; no object teardown claimed,0,0,49962100634,0,0,0,,,,
+no package,"no post-fix entry produced
+drivers/hid/hid-core.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/hid/.hid-core.o.cmd'",,,,,,,,,,,,,,,5215ea00a747eca34cb2f603cfef91fef76c2558,hid_set_field,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-5215ea00a747eca34cb2f603cfef91fef76c2558,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no runnable binding,"alloc_pid: load_error=-2; ldimm64 failed to find the address for kernel symbol 'alloc_pid.__key'.
+verification time 1419 usec
+stack depth 336
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,alloc_pid,0,0,0,0,0,yes,,3805,0 (0.000%),d7c413bd421ce91093ae68adcac223c87937e36b,alloc_pid,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-d7c413bd421ce91093ae68adcac223c87937e36b,-2,,,,,,,,unobserved,0,0,50786871574,0,,,,,,
+no package,"patch did not apply to current source
+reverse: checking file kernel/trace/ftrace.c
+Hunk #1 FAILED at 8282.
+Hunk #2 FAILED at 8293.
+2 out of 2 hunks FAILED
+
+forward: checking file kernel/trace/ftrace.c
+Hunk #1 FAILED at 8282.
+Hunk #2 succeeded at 8277 (offset -15 lines).
+1 out of 2 hunks FAILED
+",,,,,,,,,,,,,,,7e65a89124c1cdce0f4b3195a95cdb6456539955,ftrace_free_mem,0,0,0,,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-7e65a89124c1cdce0f4b3195a95cdb6456539955,,,,,,,,,unobserved,,,,,,,patch did not apply to current source,c6426300d83284b1a41d6fc039ca20944912e017,,
+no package,"no post-fix entry produced
+kernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",,,,,,,,,,,,,,,bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,update_ftrace_direct_mod,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-bd75a42cea7ef4a3ca3e59f200aeae17b8d74478,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no package,"no post-fix entry produced
+kernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",,,,,,,,,,,,,,,35f8e0989985de09b29af407315af2e9cf31dd67,update_ftrace_direct_del,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-35f8e0989985de09b29af407315af2e9cf31dd67,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no package,"no post-fix entry produced
+kernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",,,,,,,,,,,,,,,5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,ftrace_find_rec_direct,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no package,"no post-fix entry produced
+drivers/input/mouse/byd.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/input/mouse/.byd.o.cmd'",,,,,,,,,,,,,,,2e509ef60ee41a2da0deb062c262bb530143fb37,byd_disconnect,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-2e509ef60ee41a2da0deb062c262bb530143fb37,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+yes,,entry count restored,True,1,1,setattr_prepare,0,0,0,0,0,yes,,6849,0 (0.000%),2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-2d2b2ed7bdcc6df4942292318c5455b5e94ba525,0,101132714,47211,17,17,725,4096,13815808,guest shutdown; no object teardown claimed,0,0,41578076765,0,0,0,,,,
+no runnable binding,"rb_allocate_cpu_buffer: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol 'init_completion.__key'.
+verification time 23850 usec
+stack depth 64+0+0+0+0+0+8+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,rb_allocate_cpu_buffer,0,0,0,0,0,yes,,6857,0 (0.000%),3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,-2,,,,,,,,unobserved,0,0,39850173998,0,,,,,,
+no runnable binding,"rb_allocate_cpu_buffer: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol 'init_completion.__key'.
+verification time 6189 usec
+stack depth 64+0+0+0+0+0+8+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,rb_allocate_cpu_buffer,0,0,0,0,0,yes,,7273,0 (0.000%),c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-c4d0c93d246945898d4ee33c42179e083b88ca0e,-2,,,,,,,,unobserved,0,0,36744202596,0,,,,,,
+partial,"eventfs_create_dir: load_error=-22; 
+eventfs_create_events_dir: load_error=-22; 
+eventfs_iterate: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.13.22222'.
+verification time 23148 usec
+stack depth 64
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",incomplete,True,1,1,"eventfs_iterate,eventfs_remove_rec",0,0,0,0,0,yes,,7455,0 (0.000%),004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir;eventfs_create_events_dir;eventfs_iterate;eventfs_remove_rec,4,4,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-004f7232e49730448f91665e76bdd7dff8e0c638,-22,230179813,27870,18,18,278,4096,13819904,guest shutdown; no object teardown claimed,0,0,37116248026,0,0,0,,,"libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: prog 'eventfs_remove_rec': BPF program load failed: -EINVAL
+libbpf: prog 'eventfs_remove_rec': failed to load: -EINVAL
+libbpf: failed to load object 'object-3'
+verified rejection	eventfs_remove_rec	-22
+recursive call from eventfs_remove_rec() to eventfs_remove_rec()
+verification time 26970 usec
+stack depth 0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: extern (var ksym) 'kmalloc_caches': incompatible types, expected [805] array , but kernel has [9018] array 
+pipeline bug: load object-2.o: Invalid argument (-22)
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: extern (var ksym) 'kmalloc_caches': incompatible types, expected [167] array , but kernel has [9018] array 
+pipeline bug: load object-1.o: Invalid argument (-22)
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: prog 'eventfs_iterate': BPF program load failed: -ENOENT
+libbpf: prog 'eventfs_iterate': failed to load: -ENOENT
+libbpf: failed to load object 'object-0'
+verified rejection	eventfs_iterate	-2
+ldimm64 failed to find the address for kernel symbol '.str.13.22222'.
+verification time 23148 usec
+stack depth 64
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: prog 'eventfs_iterate': BPF program load failed: -ENOENT
+libbpf: prog 'eventfs_iterate': failed to load: -ENOENT
+libbpf: failed to load object 'object-0'
+load diagnostic	object-0.o	-2
+ldimm64 failed to find the address for kernel symbol '.str.13.22222'.
+verification time 642 usec
+stack depth 64
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+pipeline bug: load object-0.o: No such file or directory (-2)
+image-link: Invalid argument (-22)
+",
+yes,,entry count restored,True,1,1,eventfs_remove_rec,0,0,0,0,0,yes,,2842,0 (0.000%),74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-74bb1eaf72d185a78c879eb2678ea500f82f46a8,0,284677097,56561,18,18,278,4096,13766656,guest shutdown; no object teardown claimed,0,0,52988617648,0,0,0,,,,
+yes,,entry count restored,True,1,1,ring_buffer_subbuf_order_set,0,0,0,0,0,yes,,3429,0 (0.000%),7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-7568e9e717e7540bd05bcc007f5d76fcaff3cdff,0,157210300,431799,18,18,8611,8192,13910016,guest shutdown; no object teardown claimed,0,0,66995740418,0,0,0,,,,
+no runnable binding,trace_event_update_all: load_error=-22; ,no runnable binding to restore,True,0,0,,0,0,0,0,0,yes,,11137,0 (0.000%),f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-f128740f39ab28d1f4ad5bdd10f3e117eec0c374,-22,,,,,,,,unobserved,0,0,37217752205,0,,,,,"libbpf: elf: skipping unrecognized data section(4) .BPF.native_sections
+libbpf: elf: skipping section(5) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(6) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(9) .stack_sizes
+libbpf: elf: skipping relo section(10) .rel.stack_sizes for section(9) .stack_sizes
+libbpf: elf: skipping unrecognized data section(11) .stack_sizes
+libbpf: elf: skipping relo section(12) .rel.stack_sizes for section(11) .stack_sizes
+libbpf: extern (var ksym) 'kmalloc_caches': incompatible types, expected [173] array , but kernel has [9018] array 
+pipeline bug: load object-0.o: Invalid argument (-22)
+image-link: Invalid argument (-22)
+",
+unobserved,First online transaction not yet observed,,,,,,,,,,,yes,,,,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable;__perf_remove_from_context,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,,,,,,,,,unobserved,,,,,,,,,,
+no publication,Missing run/publication.json; publication.rc=137,,False,,,vmap_range_noflush,0,1,1,0,1,yes,,2579,0 (0.000%),3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug;vmap_range_noflush,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,guest_without_publication_receipt,True,137,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,,,,,,,,,unobserved,0,0,58949866009,1,,,,,"libbpf: elf: skipping unrecognized data section(4) .BPF.native_sections
+libbpf: elf: skipping section(5) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(6) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(10) .stack_sizes
+libbpf: elf: skipping relo section(11) .rel.stack_sizes for section(10) .stack_sizes
+libbpf: elf: skipping unrecognized data section(12) .stack_sizes
+libbpf: elf: skipping relo section(13) .rel.stack_sizes for section(12) .stack_sizes
+libbpf: prog 'vmap_range_noflush': BPF program load failed: -ENOENT
+libbpf: prog 'vmap_range_noflush': failed to load: -ENOENT
+libbpf: failed to load object 'object-1'
+verified rejection	vmap_range_noflush	-2
+ldimm64 failed to find the address for kernel symbol '.str.27.13351'.
+verification time 8234 usec
+stack depth 200+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+libbpf: elf: skipping unrecognized data section(4) .BPF.native_sections
+libbpf: elf: skipping section(5) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(6) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(10) .stack_sizes
+libbpf: elf: skipping relo section(11) .rel.stack_sizes for section(10) .stack_sizes
+libbpf: elf: skipping unrecognized data section(12) .stack_sizes
+libbpf: elf: skipping relo section(13) .rel.stack_sizes for section(12) .stack_sizes
+object-1.o: no legacy compiler stack size for __wk_btf_70666e5f76616c6964; kernel checks BTF frames
+libbpf: prog 'vmap_range_noflush': BPF program load failed: -ENOENT
+libbpf: prog 'vmap_range_noflush': failed to load: -ENOENT
+libbpf: failed to load object 'object-1'
+load diagnostic	object-1.o	-2
+ldimm64 failed to find the address for kernel symbol '.str.27.13351'.
+verification time 1548 usec
+stack depth 200+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+pipeline bug: load object-1.o: No such file or directory (-2)
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(9) .stack_sizes
+libbpf: elf: skipping relo section(10) .rel.stack_sizes for section(9) .stack_sizes
+libbpf: elf: skipping unrecognized data section(11) .stack_sizes
+libbpf: elf: skipping relo section(12) .rel.stack_sizes for section(11) .stack_sizes
+Killed
+",redis benchmark error
+no package,"patch did not apply to current source
+reverse: checking file kernel/bpf/verifier.c
+Hunk #1 FAILED at 13837.
+Hunk #2 FAILED at 13894.
+Hunk #3 FAILED at 15138.
+3 out of 3 hunks FAILED
+
+forward: checking file kernel/bpf/verifier.c
+Hunk #1 FAILED at 13837.
+Hunk #2 succeeded at 19549 (offset 5656 lines).
+Hunk #3 succeeded at 20868 (offset 5731 lines).
+1 out of 3 hunks FAILED
+",,,,,,,,,,,,,,,eaffa1495e4fe6330aeff9f323ea3d48b01f118a,adjust_ptr_min_max_vals;adjust_reg_min_max_vals,0,0,0,,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-eaffa1495e4fe6330aeff9f323ea3d48b01f118a,,,,,,,,,unobserved,,,,,,,patch did not apply to current source,c6426300d83284b1a41d6fc039ca20944912e017,,
+no publication,Missing run/publication.json; publication.rc=137,,False,,,,0,1,1,0,1,yes,,1350,0 (0.000%),83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,guest_without_publication_receipt,True,137,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-83c756f3f7a5b1ef720d710de9dfd035b5caadd3,,,,,,,,,unobserved,0,0,123485408552,1,,,,,"libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(7) .stack_sizes
+libbpf: elf: skipping relo section(8) .rel.stack_sizes for section(7) .stack_sizes
+Killed
+",redis benchmark error
+no package,"no post-fix entry produced
+kernel/events/uprobes.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/events/.uprobes.o.cmd'",,,,,,,,,,,,,,,06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,hprobe_expire,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-06c275a6c0a953ef1d763d11a6891fcc69ae2ac0,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no runnable binding,"bsp_init_amd: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.2.2185'.
+verification time 1100 usec
+stack depth 8
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,bsp_init_amd,0,0,0,0,0,yes,,2794,0 (0.000%),882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,bsp_init_amd,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,-2,,,,,,,,unobserved,0,0,47015793437,0,,,,,,
+no runnable binding,"traceprobe_expand_meta_args: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.12.8622'.
+verification time 750 usec
+stack depth 16
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,traceprobe_expand_meta_args,0,0,0,0,0,yes,,263,0 (0.000%),cad531c857f4886c1871b181085efe6b1b9bc7c1,traceprobe_expand_meta_args,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-cad531c857f4886c1871b181085efe6b1b9bc7c1,-2,,,,,,,,unobserved,0,0,79308305008,0,,,,,,
+no package,"no post-fix entry produced
+fs/proc/task_mmu.c: no emitted entry",,,,,,,,,,,,,,,f7e22bcbec1affd03f136ef681c6678fb15e4378,pagemap_scan_pte_hole,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-f7e22bcbec1affd03f136ef681c6678fb15e4378,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no package,"no post-fix entry produced
+drivers/acpi/cppc_acpi.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/acpi/.cppc_acpi.o.cmd'
+drivers/cpufreq/cppc_cpufreq.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/cpufreq/.cppc_cpufreq.o.cmd'",,,,,,,,,,,,,,,51b4c3743ab223703e68aa6e959195e9e562bebe,cppc_allow_fast_switch,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-51b4c3743ab223703e68aa6e959195e9e562bebe,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no runnable binding,"rb_allocate_cpu_buffer: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol 'init_completion.__key'.
+verification time 33784 usec
+stack depth 64+0+0+0+0+0+8+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,rb_allocate_cpu_buffer,0,0,0,0,0,yes,,3155,0 (0.000%),6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-6f9fe8087bf13c577d63d6553999af34920daccd,-2,,,,,,,,unobserved,0,0,50044325913,0,,,,,,
+no package,"no post-fix entry produced
+drivers/acpi/cppc_acpi.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/acpi/.cppc_acpi.o.cmd'",,,,,,,,,,,,,,,9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,cppc_set_perf,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-9703abd39ef0493a60c4a89c8a4172dcee1d1ae8,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+partial,"create_kmalloc_caches: load_error=-2; The function panic with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.169.12816'.
+verification time 460 usec
+stack depth 0+0+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+new_kmalloc_cache: load_error=-2; The function panic with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.169.12816'.
+verification time 9858 usec
+stack depth 0+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",incomplete,True,1,1,"create_kmalloc_caches,do_kmem_cache_create,new_kmalloc_cache",0,0,0,0,0,yes,,2787,0 (0.000%),ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches;new_kmalloc_cache;do_kmem_cache_create,3,1,2,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-ebefca49e4c69df24ba9307bfe0806230301d5c6,-2,295648492,47461,17,17,5456,8192,13922304,guest shutdown; no object teardown claimed,0,0,56567391782,0,0,0,,,,
+no runnable binding,"kmem_cache_init: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.13716'.
+verification time 16426 usec
+stack depth 0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,kmem_cache_init,0,0,0,0,0,yes,,3391,0 (0.000%),4349e4dd25b2e66cbd59dde429dd83b15131f9d0,kmem_cache_init,1,0,1,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-4349e4dd25b2e66cbd59dde429dd83b15131f9d0,-2,,,,,,,,unobserved,0,0,47010107044,0,,,,,,
+no runnable binding,"do_thaw_all_callback: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.29.13949'.
+verification time 11284 usec
+stack depth 72
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+filesystems_freeze_callback: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.30.13950'.
+verification time 7464 usec
+stack depth 64
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+filesystems_thaw_callback: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.30.13950'.
+verification time 845 usec
+stack depth 72
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,"do_thaw_all_callback,filesystems_freeze_callback,filesystems_thaw_callback",0,0,0,0,0,yes,,2214,0 (0.000%),4c483644d1a7709efe7d1be7dbf88cf4008a7864,do_thaw_all_callback;filesystems_freeze_callback;filesystems_thaw_callback,3,3,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-4c483644d1a7709efe7d1be7dbf88cf4008a7864,-2,,,,,,,,unobserved,0,0,102758003378,0,,,,,,
+yes,,entry count restored,True,2,2,proc_ns_readlink,0,0,0,0,0,yes,,1414,0 (0.000%),21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link;proc_ns_readlink,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,2,2,0,1,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,0,258272115,148113,18;20,18;20,704,8192,13840384,guest shutdown; no object teardown claimed,0,0,84482411902,0,0,0,,,,
+no package,"no post-fix entry produced
+kernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",,,,,,,,,,,,,,,e807c9193d9493c7a0d039158ebb955050a76df1,ftrace_graph_release;ftrace_graph_write;ftrace_regex_release;ftrace_regex_write,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-e807c9193d9493c7a0d039158ebb955050a76df1,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no publication,Missing run/publication.json; publication.rc=137,,False,,,,0,1,1,0,1,yes,,3595,0 (0.000%),b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,guest_without_publication_receipt,True,137,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-b174d40adda6678c52cf5268a7bb0a21967b16a8,,,,,,,,,unobserved,0,0,54532832012,1,,,,,"libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+Killed
+",redis benchmark error
+no runnable binding,"__set_print_fmt: load_error=-2; The function snprintf with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.139.8649'.
+verification time 1262 usec
+stack depth 56
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,__set_print_fmt,0,0,0,0,0,yes,,1054,0 (0.000%),02d6f022c7ff6b6c2444b36a0fcc1728656c6199,__set_print_fmt,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-02d6f022c7ff6b6c2444b36a0fcc1728656c6199,-2,,,,,,,,unobserved,0,0,43589352379,0,,,,,,
+yes,,entry count restored,True,1,1,trace_probe_match_command_args,0,0,0,0,0,yes,,3121,0 (0.000%),1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-1ddf73ad334f2030a19052c1bbfc393eeca93749,0,191141525,35340,17,17,393,4096,13828096,guest shutdown; no object teardown claimed,0,0,55176791350,0,0,0,,,,
+no package,"no post-fix entry produced
+kernel/trace/trace_eprobe.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.trace_eprobe.o.cmd'",,,,,,,,,,,,,,,1e8d254cb586b98177f5dbe8bc1623f1194f1335,eprobe_dyn_event_match,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-1e8d254cb586b98177f5dbe8bc1623f1194f1335,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no runnable binding,__ftrace_set_clr_event_nolock: load_error=-22; ,no runnable binding to restore,True,0,0,,0,0,0,0,0,yes,,2007,0 (0.000%),43a23dfe0024afd3d2b0232e987d0292919a9b24,__ftrace_set_clr_event_nolock,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-43a23dfe0024afd3d2b0232e987d0292919a9b24,-22,,,,,,,,unobserved,0,0,103467095859,0,,,,,"libbpf: elf: skipping unrecognized data section(4) .BPF.native_sections
+libbpf: elf: skipping section(5) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(6) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(10) .stack_sizes
+libbpf: elf: skipping relo section(11) .rel.stack_sizes for section(10) .stack_sizes
+libbpf: elf: skipping unrecognized data section(12) .stack_sizes
+libbpf: elf: skipping relo section(13) .rel.stack_sizes for section(12) .stack_sizes
+libbpf: extern (var ksym) 'kmalloc_caches': incompatible types, expected [189] array , but kernel has [9018] array 
+pipeline bug: load object-0.o: Invalid argument (-22)
+image-link: Invalid argument (-22)
+",
+yes,,entry count restored,True,1,1,trace_user_fault_read,0,0,0,0,0,yes,,1732,0 (0.000%),57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-57027f36023190c727527668932f439bcc2ceb62,0,2377037310,66021,18,18,4096,4096,13770752,guest shutdown; no object teardown claimed,0,0,110005708814,0,0,0,,,,
+yes,,entry count restored,True,2,2,,0,0,0,0,0,yes,,349,0 (0.000%),159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free;event_enable_trigger_free,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,2,2,0,2,0,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-159fdc3e01dca5fdbc412fcd8b239895733a270d,0,732792248,288146,16;19,16;19,153,8192,13844480,guest shutdown; no object teardown claimed,0,0,134747024500,0,0,0,,,,
+yes,,entry count restored,True,1,1,rhashtable_walk_start_check,0,0,0,0,0,yes,,1619,0 (0.000%),4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,1,1,0,0,1,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,0,681875942,348798,17,17,4096,4096,13762560,guest shutdown; no object teardown claimed,0,0,130246062230,0,0,0,,,,
+yes (console),Missing run/publication.json; publication.rc=unobserved,entry count restored,,2,2,release_task,,,,,,no,,2101,0 (0.000%),ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task;lock_task_sighand,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,guest_without_publication_receipt,True,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-ad1cafa1bdaa71da85d71cac053838bbe97852b6,,,,,,,,,unobserved,,,,,,,,,,
+no runnable binding,"__check_buffer_access: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.305.9072'.
+verification time 762 usec
+stack depth 128
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+check_buffer_access: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.329.9070'.
+verification time 22795 usec
+stack depth 8
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+check_tp_buffer_access: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.51.11391'.
+verification time 572 usec
+stack depth 8
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,"__check_buffer_access,check_buffer_access,check_tp_buffer_access",0,0,0,0,0,yes,,358,0 (0.000%),314bd592085c0720ef519f6edbc5f41440ff78d4,__check_buffer_access;check_buffer_access;check_tp_buffer_access,3,2,1,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-314bd592085c0720ef519f6edbc5f41440ff78d4,-2,,,,,,,,unobserved,0,0,138357206026,0,,,,,,
+no runnable binding,parse_probe_arg: load_error=-22; ,no runnable binding to restore,True,0,0,,0,0,0,0,0,yes,,1102,0 (0.000%),aac98ec816b080cc49c4dd55e8e61ffdfae73aee,parse_probe_arg,1,0,1,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-aac98ec816b080cc49c4dd55e8e61ffdfae73aee,-22,,,,,,,,unobserved,0,0,97198991489,0,,,,,"libbpf: elf: skipping unrecognized data section(4) .BPF.native_sections
+libbpf: elf: skipping section(5) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(6) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(9) .stack_sizes
+libbpf: elf: skipping relo section(10) .rel.stack_sizes for section(9) .stack_sizes
+libbpf: elf: skipping unrecognized data section(11) .stack_sizes
+libbpf: elf: skipping relo section(12) .rel.stack_sizes for section(11) .stack_sizes
+libbpf: extern (var ksym) 'kmalloc_caches': incompatible types, expected [206] array , but kernel has [9018] array 
+pipeline bug: load object-0.o: Invalid argument (-22)
+image-link: Invalid argument (-22)
+",
+no package,"no post-fix entry produced
+drivers/tty/vt/vc_screen.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/tty/vt/.vc_screen.o.cmd'",,,,,,,,,,,,,,,74be188eb2dc1c99d63986167b9a67d415fe7326,vcs_write,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-74be188eb2dc1c99d63986167b9a67d415fe7326,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+no runnable binding,"bus_add_device: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.21709'.
+verification time 1226 usec
+stack depth 16
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,bus_add_device,0,0,0,0,0,yes,,1102,0 (0.000%),fcb813b12e5ba8d17d71fd560f724434a7dd85f5,bus_add_device,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-fcb813b12e5ba8d17d71fd560f724434a7dd85f5,-2,,,,,,,,unobserved,0,0,87913263520,0,,,,,,
+no runnable binding,"faux_bus_init: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.2.22174'.
+verification time 731 usec
+stack depth 0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+faux_device_create_with_groups: load_error=-22; ",no runnable binding to restore,True,0,0,faux_bus_init,0,0,0,0,0,yes,,631,0 (0.000%),a7b01a2dfc6d18360651d737d5a320b53b6b5697,faux_bus_init;faux_device_create_with_groups,2,1,1,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-a7b01a2dfc6d18360651d737d5a320b53b6b5697,-2,,,,,,,,unobserved,0,0,111951926144,0,,,,,"libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: prog 'faux_bus_init': BPF program load failed: -ENOENT
+libbpf: prog 'faux_bus_init': failed to load: -ENOENT
+libbpf: failed to load object 'object-1'
+verified rejection	faux_bus_init	-2
+ldimm64 failed to find the address for kernel symbol '.str.2.22174'.
+verification time 731 usec
+stack depth 0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: prog 'faux_bus_init': BPF program load failed: -ENOENT
+libbpf: prog 'faux_bus_init': failed to load: -ENOENT
+libbpf: failed to load object 'object-1'
+load diagnostic	object-1.o	-2
+ldimm64 failed to find the address for kernel symbol '.str.2.22174'.
+verification time 560 usec
+stack depth 0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+pipeline bug: load object-1.o: No such file or directory (-2)
+libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: extern (var ksym) 'kmalloc_caches': incompatible types, expected [359] array , but kernel has [9018] array 
+pipeline bug: load object-0.o: Invalid argument (-22)
+image-link: No such file or directory (-2)
+",
+yes,,entry count restored,True,2,2,"send_sigio,send_sigurg",0,0,0,0,0,yes,,700,0 (0.000%),bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio;send_sigurg,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,2,2,0,0,2,receipt_observed,True,0,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,0,529542565,395309,17;20,17;20,12372,8192,13860864,guest shutdown; no object teardown claimed,0,0,200591714774,0,0,0,,,,
+no runnable binding,"rt_mutex_start_proxy_lock: load_error=-2; The function _printk with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.2.5370'.
+verification time 11134 usec
+stack depth 16+56+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",no runnable binding to restore,True,0,0,rt_mutex_start_proxy_lock,0,0,0,0,0,yes,,1165,0 (0.000%),55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,receipt_observed,True,1,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-55363fa0a04524d11efeaadee734d2db1756ed27,-2,,,,,,,,unobserved,0,0,103359873354,0,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-ee1f40759a50b1800c98c1c369afd5b3e44ad987,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-dd3dba6c2270f0da97218e11ecbb1fc52f30119e,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-f611db9b771b2b6775357555d2517af044fca4f0,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-555702282d4536a865dfffb1cd4f6028f196e7e8,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,__get_vm_area_node,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu;srcu_gp_start_if_needed,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-a4153538fcd2361c4e0039eb103265492d26044e,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-004a777879ff629f6e0ca3d09ad09fa3452bcc4d,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-81b582784518196eff1050212a046bc29d3a05dd,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-cefc3d1c1d828355e8d4f265a3cd902f39a3f610,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,93614949dc86f068e3c32c32cf1ee2a2323177a7,statmount_mnt_idmap,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-93614949dc86f068e3c32c32cf1ee2a2323177a7,,,,,,,,,unobserved,,,,,,,,,,
+no package,"no post-fix entry produced
+drivers/cpufreq/intel_pstate.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/cpufreq/.intel_pstate.o.cmd'",,,,,,,,,,,,,,,1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,hwp_get_cpu_scaling,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-1d1546027b6a4e1eff40f3075e0ce38cb6d2d075,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset;ring_buffer_iter_advance;ring_buffer_iter_dropped,3,3,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-fbbc72db89a5da91ab7872082e05f96be0ecc5d4,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook;prep_new_page,2,2,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,9052ea2ee2233be5d4786b8909151ca2bfbedf99,vm_normal_page,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-9052ea2ee2233be5d4786b8909151ca2bfbedf99,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-708f6926f61f71e09b5e9fd668b9882ccd46e69f,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,661b296ac50b45e8828423208b711f5bdae78570,eventfs_iterate,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-661b296ac50b45e8828423208b711f5bdae78570,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,286d151c45ef2ed40e9e017628d3cb828ba26622,eventfs_create_dir,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-286d151c45ef2ed40e9e017628d3cb828ba26622,,,,,,,,,unobserved,,,,,,,,,,
+no package,"no post-fix entry produced
+drivers/hid/hid-core.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/hid/.hid-core.o.cmd'",,,,,,,,,,,,,,,074d60a49e54cbc2c988046092c5a87e6dcf6e7a,hid_report_raw_event,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-074d60a49e54cbc2c988046092c5a87e6dcf6e7a,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,974ac49a9a068b0591a59f65c63eb06579a13091,copy_process,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-974ac49a9a068b0591a59f65c63eb06579a13091,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,1,0,1,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,,,,,,,,,unobserved,,,,,,,,,,
+no package,"no post-fix entry produced
+drivers/mailbox/mailbox.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/mailbox/.mailbox.o.cmd'",,,,,,,,,,,,,,,37792091ab28ba030fd8d61184c47d4d51294170,mbox_controller_register,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-37792091ab28ba030fd8d61184c47d4d51294170,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,b1f267b2ea79fb31ccd14cf1c723720586004bc1,reserve_mem_release_by_name,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-b1f267b2ea79fb31ccd14cf1c723720586004bc1,,,,,,,,,unobserved,,,,,,,,,,
+no package,"no post-fix entry produced
+kernel/bpf/arena.c: no emitted entry
+SOURCE_INVARIANTS sites=2 arg_nonnull=0
+call to __compiletime_assert_612 marked ""dontcall-error"": min(page_cnt, (1UL << (12 + 1)) / sizeof(struct page *)) signedness error
+retained incomplete BPF output: /workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/missing-components-c642/fb66e20130f95a93ffea1677252526a9e39170b2/component-0/compiled/17/.stage-9izfwctt/program.o.new.pending-86e193
+",,,,,,,,,,,,,,,fb66e20130f95a93ffea1677252526a9e39170b2,arena_alloc_pages,0,0,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,no_retained_package,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-fb66e20130f95a93ffea1677252526a9e39170b2,,,,,,,,,unobserved,,,,,,,no post-fix entry produced,c6426300d83284b1a41d6fc039ca20944912e017,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,a9a532d35ebbdd5e6f604019c48fa007f098df04,bpf_bprintf_prepare,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-a9a532d35ebbdd5e6f604019c48fa007f098df04,,,,,,,,,unobserved,,,,,,,,,,
+unobserved,First online transaction not yet observed,,,,,,,,,,,no,,,,da1d615ce49a47986a8864e2371a26e97861085c,map_kptr_match_type,1,1,0,5ee00a44562907f39c3c8594e86da13a26bca78f,0,0,0,0,0,transaction_unobserved,False,,unobserved; no entry witness in this cohort,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-real-fix-da1d615ce49a47986a8864e2371a26e97861085c,,,,,,,,,unobserved,,,,,,,,,,

@@ -1670,3 +1670,42 @@ not all request errors or the unknown fault guest final status. Population
 failures is unchanged. No new guest,producer,frontend,image build,settings
 or admission changes;CC/LD/AR0/0/0. Original1903 remains one service cohort;
 at turn start it still had1/10 completed arms and0/5 pairs.
+
+## Thirty-sixth ended guest: rt-mutex import failure (RQ2,RQ5)
+
+55363fa0a045 completes beyond the35-guest snapshot. Existing report1928/
+trial1795730688560360396 passes its actual dry-run and exact request
+inspection and returns0 under1GiB host reference/address-space limit.
+progress-20261126T2204 retains the updated tables and job resources;
+every field of the prior35 completed rows is unchanged. The complete
+162-file raw directory and observations.json are retained under
+live-commits/55363fa0a04524d11efeaadee734d2db1756ed27/;archive bytes and
+file count agree with the source directory.
+
+The package requests one text entry,rt_mutex_start_proxy_lock. Ordinary
+and trusted attempts both end-2 on missing kernel symbol.str.2.5370,
+processed0 instructions. Both logs also contain the unsupported _printk
+varargs note;the trusted attempt records missing legacy compiler stack
+metadata for remove_waiter with kernel BTF frame handling. These notes
+are retained alongside the terminal missing-symbol error,not silently
+substituted for it. No program loads,no publication is attempted,and
+linked/restored entries and operations are0;controller/launch1,package-2.
+There is no switch interval,body safety verdict,trusted execution or
+successful update/rollback from this guest.
+
+All six client/worker statuses,initial/final byte-integrity checks,
+build/ELF/validation/controller and pg_amcheck return0. The libbpf build
+takes103.359873354s;pgbench processes1165 transactions with0 failed.
+nginx records6 timeouts despite its successful exit;connect/read/write/
+HTTP errors are0. The export ends0 with the guest completion marker.
+These are retained baseline service measurements,not a changed-body gain.
+
+The snapshot is36 ended guests/32 publication receipts:13 complete
+transactions,2 partial,17 without runnable binding,plus3 prior OOM
+interruptions and the release_task fault without final export/status.
+Automatic3 service/integrity failures describe recorded statuses and do
+not include all request errors or that unknown final status. Population
+79 commits/103 functions,61 packages and18 production failures is fixed.
+1903 remains the one original service cohort,2/10 arms and1/5 pairs at
+turn start;first-pair keep-condition failures remain. No new guest,
+producer,compilation,setting,checker or admission change;CC/LD/AR0/0/0.
