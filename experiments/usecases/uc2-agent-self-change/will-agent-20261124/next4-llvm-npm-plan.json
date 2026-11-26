@@ -43,5 +43,17 @@
     "note": "Both packages come from USECASE's producers and are used unchanged; this set builds nothing.",
     "ra-async-grow-double": "raw/agent-next4-page_cache_async_ra-20261126/package: files.json lists object-0.o, frames-0.tsv, image.tsv, functions.tsv, operations.tsv",
     "ra-sync-contig-double": "raw/agent-next4-page_cache_sync_ra-20261126/package: same five entries"
+  },
+  "task_start": {
+    "utc": "2026-11-26T01:36Z",
+    "job": 1740,
+    "lane": "VERIFY",
+    "run": "20261126-verify-linux-ra-async",
+    "command": "sh experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-verify-linux-ra-async.sh",
+    "pairs": 5,
+    "arms": 10,
+    "workload": "linux (tools/lib/api)",
+    "candidate": "ra-async-grow-double",
+    "note": "submitted once; host load and runqueue wait are recorded per boot and never a reason to repeat"
   }
 }
