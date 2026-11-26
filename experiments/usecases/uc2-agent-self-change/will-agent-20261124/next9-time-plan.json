@@ -391,7 +391,8 @@
           "status": "submitted"
         }
       ],
-      "status_correction": "808da17158 prematurely wrote a completed summary although per-job records correctly said submitted. Corrected immediately before any timing submission; same jobs retained, no guest/proof rerun."
+      "status_correction": "808da17158 prematurely wrote a completed summary although per-job records correctly said submitted. Corrected immediately before any timing submission; same jobs retained, no guest/proof rerun.",
+      "queue_note": "1853/1854 queued behind long heavy guests. Started those same job IDs explicitly after source review confirmed host-only preparation, prior1846 peak27.7MiB and current MemAvailable22GiB; no queue group/other job changes or repeated run."
     }
   }
 }
