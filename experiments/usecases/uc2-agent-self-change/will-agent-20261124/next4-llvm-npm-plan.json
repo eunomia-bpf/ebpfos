@@ -1,59 +1,68 @@
 {
-  "plan": "VERIFY-side second workload set for the fourth agent cohort (case 2)",
-  "stated_utc": "2026-11-26T01:20Z",
-  "stated_before_any_run": "Written before any guest of this set. It does not edit USECASE's cohort A plan or its packages.",
-  "requested_workloads": [
-    {
-      "workload": "llvm",
-      "workload_runner": "experiments/perf/attribution/compilation.py --workload llvm (LLVMCore target of llvm 18.1.8)",
-      "control_reference": "experiments/final-real-applications/agent-workloads-20261123/llvm-native (job 2291, 110.133536 s, host load1 8.83)",
-      "input_on_will": false,
-      "evidence": "The only installed-toolchain data disk on will is /workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4; `debugfs -R 'ls -l src'` lists kernel-tools only. The LLVM source tree /src/llvm and the npm checkout /src/npm were on phobos-vt, which is offline."
-    },
-    {
-      "workload": "npm",
-      "workload_runner": "experiments/perf/attribution/compilation.py --workload npm (npm CLI 9.2.0 upstream tests)",
-      "control_reference": "experiments/final-real-applications/agent-workloads-20261123/npm-native (job 2297, 24.671748 s)",
-      "input_on_will": false,
-      "evidence": "Same disk and the same listing: no /src/npm."
-    },
-    {
-      "workload": "linux",
-      "workload_runner": "experiments/perf/attribution/compilation.py --workload linux (tracked tools/lib/api)",
-      "control_reference": "experiments/final-real-applications/agent-workloads-20261123/linux-native (job 2293, 0.391420 s)",
-      "input_on_will": true,
-      "evidence": "The disk carries src/kernel-tools/tools/lib/{api,bpf,subcmd}; the runner also stages the tracked tools/lib/*.c the build needs."
-    }
-  ],
-  "substitution": "Both requested workloads are absent, so the Linux tools build is the workload of this set, as the assignment allows. It is the smallest of the four; its task time is dominated by the guest's make plus the co-running services, so a null result here is weaker evidence than on LLVM.",
-  "candidates": [
-    "ra-async-grow-double (package raw/agent-next4-page_cache_async_ra-20261126/package)",
-    "ra-sync-contig-double (package raw/agent-next4-page_cache_sync_ra-20261126/package, after the async one is decided)"
-  ],
-  "unchanged_from_usecase_plan": {
-    "keep_rule": "next4-cohort-plan.json keep_rule_stated_in_advance, quoted not edited: 5 pairs, 1 arm per pair, integrity all 0, candidate publishes with linked_entries == restored_entries and publication_error 0, candidate task time lower in 5 of 5 cycles, median(candidate - control) <= -0.5 % of the control median.",
-    "one_run": "One cohort per candidate; host contention and noisy medians are not bugs and never a reason to run again.",
-    "pairing": "Alternating image/upstream boots as switch_pairs already does (next4-cohort-plan.json records same_boot_pairing false); each cycle contributes one control and one candidate in adjacent boots."
+ "plan": "VERIFY-side second workload set for the fourth agent cohort (case 2)",
+ "stated_utc": "2026-11-26T01:20Z",
+ "stated_before_any_run": "Written before any guest of this set. It does not edit USECASE's cohort A plan or its packages.",
+ "requested_workloads": [
+  {
+   "workload": "llvm",
+   "workload_runner": "experiments/perf/attribution/compilation.py --workload llvm (LLVMCore target of llvm 18.1.8)",
+   "control_reference": "experiments/final-real-applications/agent-workloads-20261123/llvm-native (job 2291, 110.133536 s, host load1 8.83)",
+   "input_on_will": false,
+   "evidence": "The only installed-toolchain data disk on will is /workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4; `debugfs -R 'ls -l src'` lists kernel-tools only. The LLVM source tree /src/llvm and the npm checkout /src/npm were on phobos-vt, which is offline."
   },
-  "run_names": [
-    "20261126-verify-linux-ra-async (candidate ra-async-grow-double, workload linux)"
-  ],
-  "not_claimed": "No guest of this set has run at the time this file is written; no number here is observed.",
-  "packages_verified": {
-    "note": "Both packages come from USECASE's producers and are used unchanged; this set builds nothing.",
-    "ra-async-grow-double": "raw/agent-next4-page_cache_async_ra-20261126/package: files.json lists object-0.o, frames-0.tsv, image.tsv, functions.tsv, operations.tsv",
-    "ra-sync-contig-double": "raw/agent-next4-page_cache_sync_ra-20261126/package: same five entries"
+  {
+   "workload": "npm",
+   "workload_runner": "experiments/perf/attribution/compilation.py --workload npm (npm CLI 9.2.0 upstream tests)",
+   "control_reference": "experiments/final-real-applications/agent-workloads-20261123/npm-native (job 2297, 24.671748 s)",
+   "input_on_will": false,
+   "evidence": "Same disk and the same listing: no /src/npm."
   },
-  "task_start": {
-    "utc": "2026-11-26T01:36Z",
-    "job": 1740,
-    "lane": "VERIFY",
-    "run": "20261126-verify-linux-ra-async",
-    "command": "sh experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-verify-linux-ra-async.sh",
-    "pairs": 5,
-    "arms": 10,
-    "workload": "linux (tools/lib/api)",
-    "candidate": "ra-async-grow-double",
-    "note": "submitted once; host load and runqueue wait are recorded per boot and never a reason to repeat"
+  {
+   "workload": "linux",
+   "workload_runner": "experiments/perf/attribution/compilation.py --workload linux (tracked tools/lib/api)",
+   "control_reference": "experiments/final-real-applications/agent-workloads-20261123/linux-native (job 2293, 0.391420 s)",
+   "input_on_will": true,
+   "evidence": "The disk carries src/kernel-tools/tools/lib/{api,bpf,subcmd}; the runner also stages the tracked tools/lib/*.c the build needs."
   }
+ ],
+ "substitution": "Both requested workloads are absent, so the Linux tools build is the workload of this set, as the assignment allows. It is the smallest of the four; its task time is dominated by the guest's make plus the co-running services, so a null result here is weaker evidence than on LLVM.",
+ "candidates": [
+  "ra-async-grow-double (package raw/agent-next4-page_cache_async_ra-20261126/package)",
+  "ra-sync-contig-double (package raw/agent-next4-page_cache_sync_ra-20261126/package, after the async one is decided)"
+ ],
+ "unchanged_from_usecase_plan": {
+  "keep_rule": "next4-cohort-plan.json keep_rule_stated_in_advance, quoted not edited: 5 pairs, 1 arm per pair, integrity all 0, candidate publishes with linked_entries == restored_entries and publication_error 0, candidate task time lower in 5 of 5 cycles, median(candidate - control) <= -0.5 % of the control median.",
+  "one_run": "One cohort per candidate; host contention and noisy medians are not bugs and never a reason to run again.",
+  "pairing": "Alternating image/upstream boots as switch_pairs already does (next4-cohort-plan.json records same_boot_pairing false); each cycle contributes one control and one candidate in adjacent boots."
+ },
+ "run_names": [
+  "20261126-verify-linux-ra-async (candidate ra-async-grow-double, workload linux)",
+  "20261126-verify-linux-ra-async-r2 (candidate ra-async-grow-double, workload linux, rerun under the named scope defect)"
+ ],
+ "not_claimed": "No guest of this set has run at the time this file is written; no number here is observed.",
+ "packages_verified": {
+  "note": "Both packages come from USECASE's producers and are used unchanged; this set builds nothing.",
+  "ra-async-grow-double": "raw/agent-next4-page_cache_async_ra-20261126/package: files.json lists object-0.o, frames-0.tsv, image.tsv, functions.tsv, operations.tsv",
+  "ra-sync-contig-double": "raw/agent-next4-page_cache_sync_ra-20261126/package: same five entries"
+ },
+ "task_start": {
+  "utc": "2026-11-26T01:36Z",
+  "job": 1740,
+  "lane": "VERIFY",
+  "run": "20261126-verify-linux-ra-async",
+  "command": "sh experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-verify-linux-ra-async.sh",
+  "pairs": 5,
+  "arms": 10,
+  "workload": "linux (tools/lib/api)",
+  "candidate": "ra-async-grow-double",
+  "note": "submitted once; host load and runqueue wait are recorded per boot and never a reason to repeat"
+ },
+ "named_runner_defect": {
+  "stated_utc": "2026-11-26T04:0Z",
+  "defect": "scope did not cover the workload: candidate published into /sys/fs/cgroup/case4-database while the build controller entered the sibling /sys/fs/cgroup/case4-build; the rule matches cgroup descendants, so the candidate never ran (run_cnt 0) and each candidate arm measured the same kernel as its control",
+  "affects": "cohorts A and B (USECASE) and VERIFY run 20261126-verify-linux-ra-async",
+  "fix": "experiments/usecases/uc1-specialized/application_cases.py: build group nested inside the published group (case4-<app>/case4-build); control arm keeps case4-build; loader stays outside the build group so the clients-go release and the build controller do not wait on each other",
+  "evidence": "program-counts.jsonl: page_cache_async_ra run_cnt 0 in the candidate arm of 20261126-verify-linux-ra-async pair-01",
+  "rerun": "20261126-verify-linux-ra-async-r2, one run under this defect"
+ }
 }
