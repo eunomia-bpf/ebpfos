@@ -1,6 +1,7 @@
 """Host diagnostic for the cohort summary status; no guest or timing evidence."""
 import argparse
 import csv
+import gzip
 import importlib.util
 import json
 from pathlib import Path
@@ -41,15 +42,16 @@ def main():
             if not rc:
                 raw = args.out/'raw/usecase-applications'/arm
                 (raw/'run').mkdir(parents=True, exist_ok=True)
-                (raw/'switch-metrics.json').write_text(json.dumps(
-                    dict(publication=None, metrics={})))
+                with gzip.open(raw/'switch-metrics.json.gz', 'wt') as stream:
+                    json.dump(dict(publication=None, metrics={}), stream)
                 (raw/'build-metrics.json').write_text(json.dumps(dict(
                     wall_ns=1000000000, returncode=0, elf_returncode=0)))
                 (raw/'contention.json').write_text('{}')
                 for field in ('database-integrity.rc', 'before-publication.integrity-rc',
                               'published.integrity-rc', 'before-withdraw.integrity-rc',
                               'after-withdraw.integrity-rc'):
-                    (raw/'run'/field).write_text('0\n')
+                    with gzip.open(raw/'run'/(field+'.gz'), 'wt') as stream:
+                        stream.write('0\n')
             return subprocess.CompletedProcess(command, rc)
 
         status = 0

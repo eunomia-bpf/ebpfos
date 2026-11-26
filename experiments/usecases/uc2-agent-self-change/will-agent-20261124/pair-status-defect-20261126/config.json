@@ -6,5 +6,11 @@
   "guest": false,
   "build": false,
   "rerun_existing_cohort": false,
-  "out": "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126"
+  "out": "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126",
+  "first_proof": {
+    "job": 1813,
+    "returncode": 1,
+    "reason": "host fixture wrote plain metrics/rc files but existing reader requires gzip; runner failure propagation not yet exercised",
+    "raw": "/workspaces/store/queue/job-1813/trials/1795699801749973392"
+  }
 }
