@@ -56,7 +56,7 @@
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
-  "status": "ordinary verified; site OPEN32 report-only; no complete proof; workload preparation next",
+  "status": "one cohort submitted; actual execution/time/services/integrity and keep decision pending",
   "producer_command": [
     "python3",
     "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
@@ -178,5 +178,32 @@
         "/workspaces/store/trees/edit-loop-native/raw/agent-next5-idmap-inline-20261126/package"
       ]
     }
-  ]
+  ],
+  "cohort": {
+    "job": "1766",
+    "trial": "1795676502724890786",
+    "request": "/workspaces/store/queue/job-1766/trials/1795676502724890786/request.json",
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "sh",
+      "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next5-idmap-inline.sh"
+    ],
+    "status": "submitted once",
+    "normal_site_job": 1763,
+    "preparation_jobs": [
+      1764,
+      1765
+    ],
+    "host_address_space_limit_bytes": 12884901888,
+    "guest_memory_mib": 2048,
+    "vcpus": 4,
+    "Native_image_CC_LD_AR": [
+      0,
+      0,
+      0
+    ],
+    "extra_micro_or_witness_runs": 0
+  }
 }
