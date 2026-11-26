@@ -1,0 +1,51 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": "1849",
+  "trial": "/workspaces/store/queue/job-1849/trials/1795708068719711117",
+  "queue_at_submission": {
+    "id": 1849,
+    "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-1849/trials/1795708068719711117/request.json --home /workspaces/store/queue",
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-26T15:47:49.162357779Z",
+        "start": "2026-11-26T15:47:49.288393579Z",
+        "end": "2026-11-26T15:47:53.948231754Z",
+        "result": "Success"
+      }
+    }
+  },
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/update-stream-20261124/packages.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/missing-components-c642",
+      "--produce-missing-real-fixes",
+      "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/missing18-inputs.json"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "VERIFY",
+    "group": "heavy",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "1849",
+    "key": "job-1849",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-1849"
+  },
+  "available_host_memory_gib": 25,
+  "plan": "missing18-producer-plan.json",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "result": "not yet observed"
+}

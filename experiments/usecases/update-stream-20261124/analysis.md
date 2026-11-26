@@ -812,3 +812,10 @@ inventing a build command or enabling a kernel configuration. New code
 receives no blanket original-source field relaxation;normal admission is
 a later observation. Actual CLI dry-run0 precedes the host job. Image
 CC/LD/AR0/0/0;component frontend outputs are recorded separately.
+
+Missing-component job1849/trial1795708068719711117 is submitted after
+the real dry-run and code commit fdb207b36d. Initial queue command/request
+match the18-commit plan. Host available25GiB,per-process AS12GiB and
+8GiB observational reference;two host producer workers. The actual per
+commit results/frontend outputs remain unobserved. Both online guest
+batches continue unchanged;no waiting for their final queue receipts.
