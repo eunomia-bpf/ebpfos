@@ -410,6 +410,13 @@
       "keep_rule": "all5 faster AND median(candidate-control)<=-0.005*median(control),all task/ELF/clientworker/5namedbytes/finalpg/pubrestore good;otherwise withdraw/incomplete",
       "repeat": false,
       "first_kept_gain_seconds": null
+    },
+    "counter_original_entry_1888": {
+      "status": "actual original make22063 entry/observerdetachOK;full diagnostic pending",
+      "evidence": "next11-counter/original-witness-1888/build-entry-result.json",
+      "prefix_hits": 4710,
+      "limits": "Retained original hardware JIT entry by expected build make,not a new candidate/count-range branch hit,whole-build call count,effect estimate or complete isolation. Prefix includes setup/controller and ends at first expected make. guest_completed means observer release,not final job. Ordinary1884 verified/site original accepted;full original services/restoration still pending.",
+      "first_kept_gain_seconds": null
     }
   }
 }

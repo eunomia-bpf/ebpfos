@@ -1,0 +1,32 @@
+{
+  "job": 1888,
+  "trial": "1795715824292532050",
+  "status": "actual original build make entry;observer detached;full service completion pending",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-original-libbpf-entry-witness-r2-r2",
+  "entry": {
+    "identity": "percpu_counter_add_batch",
+    "program_id": 5,
+    "address": 18446744072098938904,
+    "length": 336,
+    "arm_reply": "OK",
+    "hardware_hit": true,
+    "at_armed_address": true,
+    "inside_jit": true,
+    "task_comm": "make",
+    "task_pid": 22063,
+    "task_tgid": 22063,
+    "remove_reply": "OK",
+    "guest_completed": true,
+    "detach_reply": "OK"
+  },
+  "other_task_prefix_hits": 4709,
+  "other_task_prefix_by_comm": {
+    "busybox": 177,
+    "python3.12": 4532
+  },
+  "captured_prefix_hits": 4710,
+  "full_returncode": null,
+  "task_time_delta_seconds": null,
+  "first_kept_gain_seconds": null,
+  "limits": "Retained original hardware JIT entry by expected build make,not a new candidate/count-range branch hit,whole-build call count,effect estimate or complete isolation. Prefix includes setup/controller and ends at first expected make. guest_completed means observer release,not final job. Ordinary1884 verified/site original accepted;full original services/restoration still pending."
+}
