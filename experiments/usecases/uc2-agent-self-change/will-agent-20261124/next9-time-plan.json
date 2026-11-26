@@ -371,7 +371,7 @@
       "dry_run": "complete0;1851 actual candidate package/single publisher/build scope/observer reviewed; unchanged2GiB4CPU/Linux workload/services"
     },
     "timing_preparation": {
-      "status": "both actual first-pair host shells complete0/reviewed;control0candidate1outer,inner0,matched scope/no observer",
+      "status": "1853/1854 submitted; receipts pending, actual shell review not yet performed",
       "dry_run": "next9-time/timing-preparation/five-pair-dry-run.json",
       "commands": "next9-time/timing-preparation/commands.json",
       "result": "next9-time/timing-preparation/result.json",
@@ -390,7 +390,8 @@
           "request": "/workspaces/store/queue/job-1854/trials/1795708753017541008/request.json",
           "status": "submitted"
         }
-      ]
+      ],
+      "status_correction": "808da17158 prematurely wrote a completed summary although per-job records correctly said submitted. Corrected immediately before any timing submission; same jobs retained, no guest/proof rerun."
     }
   }
 }
