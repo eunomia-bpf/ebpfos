@@ -2408,3 +2408,15 @@ are not verifier verdicts. This closes only selected-source preparation;
 full layout/population/holder and final allocation ownership,node authority,
 reclaim and migration remain open. Frozen NUMA/MIGRATION settings and
 existing component failures are unchanged. No placement result is claimed.
+
+Focused constructor package1929/trial1795730761458148061 returned0 on997ff98a9c.
+copy_process and dup_task_struct both have bound text targets;the final
+image table has2 rows and all7 delivery files exist. Proposal
+direct_call_closure=false is retained. Actual metadata,logs,tables and
+resource records are in source-results/W2-1929;the CSV adds two prepared
+rows. Observed RSS peaked at526749696 bytes under AS12GiB,with no
+aggregate budget excess. No normal/site report,loader,publication or guest
+ran. This closes the observed source selection/preparation omission only;
+existing-task population,lifetime,complete inline/caller/holder and shared
+layout remain open. Old1926 is still its recorded50-entry package;the two
+preparations are not a newly assembled52-entry transaction.

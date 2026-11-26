@@ -1,0 +1,37 @@
+{
+  "job": 1929,
+  "trial": "1795730761458148061",
+  "source_commit": "997ff98a9c",
+  "recorded_utc": "2026-11-26T22:11:19.799768+00:00",
+  "returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-task-init-package-20261126",
+  "selected_entries": 2,
+  "bound_entries": 2,
+  "targets": [
+    "copy_process",
+    "dup_task_struct"
+  ],
+  "image_rows": 2,
+  "delivery_files": 7,
+  "missing_delivery_files": [],
+  "direct_call_closure": false,
+  "normal_admission": false,
+  "site_report": false,
+  "publication": false,
+  "guest": false,
+  "image_build": false,
+  "resources": {
+    "budget_bytes": 12884901888,
+    "declared_budget_bytes": 12884901888,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 526749696,
+    "sampled_tree_pss_peak_bytes": 479985664,
+    "pss_fallback_processes": 1,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "limits": "Prepared fork source participants only;no existing-task population,complete inline/holder/layout proof or normal/site verdict. Old1926 remains50-entry package;future whole-selection52/13 dry count is not a52-entry assembled transaction."
+}

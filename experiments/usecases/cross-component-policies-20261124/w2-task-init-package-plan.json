@@ -216,7 +216,7 @@
       "byte_identical": true
     }
   ],
-  "status": "focused host preparation submitted;no loader/guest",
+  "status": "focused host preparation complete0;copy_process and dup_task_struct bound;not loaded",
   "guest": false,
   "image_build": false,
   "publication": false,
