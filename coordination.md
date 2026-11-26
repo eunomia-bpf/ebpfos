@@ -11715,3 +11715,5 @@ USECASE 2026-11-26 14:51UTC: filename_lookup原版Linux入口见证1834/trial179
 USECASE 2026-11-26 14:55UTC: 1834原版filename_lookup在Linux tools/lib/api构建make PID/TGID7858实际入口命中，arm/remove/detachOK、build observer completed、无错误；最终三服务/恢复仍待收。prefix379命中=make1/busybox10/python368，含setup且止于首make，不作频率/分支收益估计。next7-filename/original-witness-1834/build-entry-result.json+witness.gz已保存，先于候选C。
 
 USECASE 2026-11-26 14:56UTC: ed122366b9实际Linux make入口之后才写filename-success-first C：RCU成功直接到原audit；保留一次ECHILD普通尝试、随后一次ESTALE重验证、原LOOKUP_MOUNTPOINT audit参数和统一restore，不加putname/字段/校验/contract。source/plan/两版site config(id键)/versions行已备，普通验证/site/候选执行/计时全pending，不预测收益。
+
+USECASE 2026-11-26 14:58UTC: filename-success-first source06c8bedfd0后，唯一组件producer1835/trial1795705080315400481已提交，dry-run0/free25GiB/AS12GiB；只fs/namei.c的filename_lookup，原field facts路径，无Native/镜像/工具变更。普通/site/候选入口/任务时间pending，原版1834最终服务继续。

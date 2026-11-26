@@ -140,7 +140,7 @@
   "entry_limits": "Finite hardware entry witness. Count actual armed-address hits with comm/pid/tgid, not registered run_cnt. Setup/service hits are not build frequency; no debugger task-time gain. Non-hit incomplete window unknown.",
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
-  "status": "new C written after original Linux make entry; original final services/restoration still pending",
+  "status": "original Linux make entry positive; candidate source committed, producer pending; original final services/restoration pending",
   "first_kept_gain_seconds": null,
   "original_preparation": {
     "job": 1831,
@@ -236,6 +236,15 @@
       "No putname call, field/state/lock/allocation/new validation, bounded-retry change or caller contract."
     ],
     "risks": "May emit identical or larger code; ordinary/site correspondence may remain unavailable. Original entry does not establish that the success branch dominates. No predicted effect from profile/prefix counts.",
-    "status": "source proposed only; producer/normal/site/candidate execution/timing pending"
+    "status": "producer1835 submitted; normal/site/candidate execution/time pending",
+    "producer": {
+      "job": 1835,
+      "trial": "1795705080315400481",
+      "request": "/workspaces/store/queue/job-1835/trials/1795705080315400481/request.json",
+      "source_commit": "06c8bedfd0",
+      "available_gib_before_submit": 25,
+      "dry_run": "complete0; existing single-function producer; no image/Native/guest build",
+      "status": "submitted"
+    }
   }
 }
