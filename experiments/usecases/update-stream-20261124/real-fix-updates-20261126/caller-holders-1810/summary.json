@@ -1,0 +1,38 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "job": 1810,
+  "trial": "1795698750392296509",
+  "queue_returncode": 1,
+  "reader_signal": "SIGABRT6",
+  "reader_diagnostic": "std::bad_alloc",
+  "catalog_generated": false,
+  "changed_members": 75,
+  "exhaustive_root_keys": 85536,
+  "last_completed_stage": "body-summary",
+  "allocation_failure_stage": "emit",
+  "groups_scheduled": 6195,
+  "memory": {
+    "budget_bytes": 21474836480,
+    "declared_budget_bytes": 21474836480,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 1,
+    "sampled_tree_rss_peak_bytes": 18927992832,
+    "sampled_tree_pss_peak_bytes": 18823185408,
+    "pss_fallback_processes": 0,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "per_process_address_space_limit_bytes": 21474836480,
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "new_guest": false,
+  "limits": "Compact records avoid copy-functions expansion but output construction still exceeds the host address-space limit. No current caller closure or admission result; stop whole-image union reader attempts."
+}

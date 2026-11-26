@@ -590,3 +590,19 @@ match the committed plan. The two failed attempts remain preserved.
 The result is pending;no current caller union or online outcome is claimed.
 Request and submission are in real-fix-updates-20261126/caller-holders-1810.
 Image CC/LD/AR0/0/0,C frontends0,no guest (RQ2).
+
+## Compact caller result1810 (RQ2)
+
+Job1810 completes with returncode1 after474.91s. Compact function rows
+allow copy-functions and needed-set to complete. The16-worker output pool
+then schedules6195 groups and aborts with std::bad_alloc/SIGABRT before
+producing a catalog. Sampled tree RSS peaks at18927992832B/PSS
+18823185408B under the unchanged20GiB per-process address-space limit;
+no OOM kill is inferred. Full resource/worker/receipt records remain in
+real-fix-updates-20261126/caller-holders-1810. This is an output-allocation
+failure,not evidence that a changed version or its providers are missing.
+No whole-image union reader replay or further resource increase is planned.
+The61 historical packages/81 entries remain host preparations;the current
+per-view caller union and online outcomes are unobserved. Next use the
+retained per-entry observations to name each missing input and distinguish
+post-boot bindings from init-only text. Image CC/LD/AR0/0/0,C frontends0.
