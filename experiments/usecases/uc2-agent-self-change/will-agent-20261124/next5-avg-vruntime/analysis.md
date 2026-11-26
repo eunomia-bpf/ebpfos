@@ -122,3 +122,5 @@ exported arms' individual client and worker status files were read as0,
 including controls with no publication receipt;arms.csv retains those statuses.
 
 1767 actual host preparation finishes0:outer image-link1,inner0,hold1;exact build child path unchanged;all three launch/scoped/hold scripts pass sh -n. The observer reads the candidate address from the actual outer publication stdout. These are host preparation facts,not an execution witness.
+
+1768/trial1795676700461637260 is submitted once after real dry-run0 and1767 host preparation. It is the single untimed full-build execution diagnostic under the named c6729a4fa5 runner correction;no new producer,normal-load replay,timing cohort or micro is submitted. Guest2GiB/4CPU and prior full workload/windows remain. At submission no hit or performance result is claimed.

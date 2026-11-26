@@ -100,5 +100,23 @@
       "AR": 0
     },
     "scope": "host preparation only,no execution claim"
+  },
+  "submission": {
+    "job": 1768,
+    "trial": "1795676700461637260",
+    "receipt": "/workspaces/store/queue/job-1768/trials/1795676700461637260/receipt.json",
+    "dry_run_returncode": 0,
+    "memory_reference_gib": 12,
+    "per_process_address_space_limit_bytes": 12884901888,
+    "guest_memory_mib": 2048,
+    "cpus": 4,
+    "timed": false,
+    "new_timing_cohorts": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "decision": "submitted;no execution observation yet"
   }
 }
