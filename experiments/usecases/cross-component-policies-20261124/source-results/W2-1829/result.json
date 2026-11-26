@@ -1,0 +1,56 @@
+{
+  "job": 1829,
+  "trial": "1795703158424659654",
+  "returncode": 0,
+  "source_commit": "ca4cde66b4",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126",
+  "entries": [
+    {
+      "function": "pick_next_task_fair",
+      "tier": "auto",
+      "text_target": true,
+      "bound": true,
+      "ordinary_verdict": "pending",
+      "published": false
+    },
+    {
+      "function": "pick_task_fair",
+      "tier": "auto",
+      "text_target": true,
+      "bound": true,
+      "ordinary_verdict": "pending",
+      "published": false
+    },
+    {
+      "function": "fair_server_pick_task",
+      "tier": "auto",
+      "text_target": true,
+      "bound": true,
+      "ordinary_verdict": "pending",
+      "published": false
+    },
+    {
+      "function": "wakeup_preempt_fair",
+      "tier": "auto",
+      "text_target": true,
+      "bound": true,
+      "ordinary_verdict": "pending",
+      "published": false
+    },
+    {
+      "function": "pick_next_entity",
+      "tier": "auto",
+      "text_target": true,
+      "bound": true,
+      "ordinary_verdict": "pending",
+      "published": false
+    }
+  ],
+  "compile": true,
+  "image_build": false,
+  "original_field_facts": true,
+  "source_identity": "canonical kernel source plus retained overlay",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126/package",
+  "published": false,
+  "limits": "Compile/bind/package only; ordinary/site verdicts, full holder closure and installed task storage/lifetime absent. No runtime policy or old guest replay."
+}

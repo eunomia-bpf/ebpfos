@@ -1,0 +1,6 @@
+function,tier,text_target,bound,ordinary_verdict,published
+pick_next_task_fair,auto,True,True,pending,False
+pick_task_fair,auto,True,True,pending,False
+fair_server_pick_task,auto,True,True,pending,False
+wakeup_preempt_fair,auto,True,True,pending,False
+pick_next_entity,auto,True,True,pending,False

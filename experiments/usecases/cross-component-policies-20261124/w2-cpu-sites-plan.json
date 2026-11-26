@@ -1,0 +1,13 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "question": "What are normal and standalone item19 verdicts for the five CPU request-order roots and their original controls?",
+  "config": "w2-cpu-sites-config.json",
+  "package_job": 1829,
+  "source": "a4d831f396",
+  "scope": "Ten normal verify-only requests in one existing6144MiB4CPU/loadjobs4/60s guest; no function execution, rule publication or layout installation.",
+  "status": "ready for dry-run and submission",
+  "limits": "Even normal acceptance does not install task fields or prove complete holder/ownership closure. No W2 publication planned from this diagnostic. Retain every rejection/unavailable baseline/unresolved premise; no new verifier rule, source guard or trusted run."
+}

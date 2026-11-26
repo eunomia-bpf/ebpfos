@@ -1,0 +1,95 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "pick_next_task_fair-original",
+      "baseline": "pick_next_task_fair-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "pick_next_task_fair"
+      ]
+    },
+    {
+      "id": "pick_next_task_fair-request-order",
+      "baseline": "pick_next_task_fair-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/raw/W2-cpu-package-20261126/package/files.json",
+      "functions": [
+        "pick_next_task_fair"
+      ]
+    },
+    {
+      "id": "pick_task_fair-original",
+      "baseline": "pick_task_fair-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "pick_task_fair"
+      ]
+    },
+    {
+      "id": "pick_task_fair-request-order",
+      "baseline": "pick_task_fair-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/raw/W2-cpu-package-20261126/package/files.json",
+      "functions": [
+        "pick_task_fair"
+      ]
+    },
+    {
+      "id": "fair_server_pick_task-original",
+      "baseline": "fair_server_pick_task-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "fair_server_pick_task"
+      ]
+    },
+    {
+      "id": "fair_server_pick_task-request-order",
+      "baseline": "fair_server_pick_task-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/raw/W2-cpu-package-20261126/package/files.json",
+      "functions": [
+        "fair_server_pick_task"
+      ]
+    },
+    {
+      "id": "wakeup_preempt_fair-original",
+      "baseline": "wakeup_preempt_fair-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "wakeup_preempt_fair"
+      ]
+    },
+    {
+      "id": "wakeup_preempt_fair-request-order",
+      "baseline": "wakeup_preempt_fair-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/raw/W2-cpu-package-20261126/package/files.json",
+      "functions": [
+        "wakeup_preempt_fair"
+      ]
+    },
+    {
+      "id": "pick_next_entity-original",
+      "baseline": "pick_next_entity-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "pick_next_entity"
+      ]
+    },
+    {
+      "id": "pick_next_entity-request-order",
+      "baseline": "pick_next_entity-original",
+      "family": "W2cpu-eligible-request-order",
+      "files": "{tree}/raw/W2-cpu-package-20261126/package/files.json",
+      "functions": [
+        "pick_next_entity"
+      ]
+    }
+  ]
+}

@@ -1704,3 +1704,12 @@ specified by w2-cpu-package-plan.json. It is compilation/binding/package work,
 not publication, normal admission, installed task storage or a rerun of any
 historical guest. Actual unavailable imports, non-emitted roots or source
 failures will be retained without altering the frozen tools or permissions.
+
+Job1829 completed0: the CPU-only package contains five bound text targets,
+all tier auto. The original field-fact path and canonical logical source identity
+were used. Frontend/lowering/binding receipts and the package manifest are in
+source-results/W2-1829. This is not ordinary verifier acceptance or execution.
+The next standalone diagnostic pairs each of these roots with its original
+in w2-cpu-sites-config.json. It performs verify-only loading; task-state
+population, complete holder closure and publication are separate unresolved
+inputs, so a successful load will not trigger W2 execution.

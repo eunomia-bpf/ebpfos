@@ -11691,3 +11691,5 @@ USECASE 2026-11-26 14:19UTC: lruvec候选1828已收尾：原版ordinary verified
 USECASE 2026-11-26 14:25UTC: W2现有打包器输入修正：移除旧recvmsg/filemap回写，选1826 CPU层/1825 clear层；canonical source+既有overlay/original事实路径代替staging source，compile记录改为true（确有C前端）。单fair.c包确认计划w2-cpu-package-plan.json，无guest/发布/布局/镜像，不重跑旧W2。
 
 USECASE 2026-11-26 14:26UTC: W2 CPU单元打包确认1829/trial1795703158424659654提交，源ca4cde66b4、dry-run0/free24GiB/AS12GiB；只five fair.c roots走既有producer/binder/package，确有C前端已记录compile=true，无guest/发布。原版1824独立继续，不从其未完成服务输出作恢复成功或收益结论。
+
+USECASE 2026-11-26 14:27UTC: W2 CPU单TU打包确认1829 rc0，五个text targets均bound/tier auto，compile=true/原版事实/逻辑source identity记录与raw齐全，source-results/W2-1829。下一existing ordinary/item19仅verify-only十请求（五original五candidate），w2-cpu-sites-config/plan.json；不发布/不执行W2，即便普通通过也不代替任务字段人口/生命周期或holder闭包。

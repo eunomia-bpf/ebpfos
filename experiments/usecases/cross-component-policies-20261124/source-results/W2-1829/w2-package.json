@@ -1,0 +1,22 @@
+{
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "units": [
+    {
+      "run": "raw/W2-cpu-request-order-20261126",
+      "unit": "kernel/sched/fair.c",
+      "functions": [
+        "pick_next_task_fair",
+        "pick_task_fair",
+        "fair_server_pick_task",
+        "wakeup_preempt_fair",
+        "pick_next_entity"
+      ]
+    }
+  ],
+  "entries": 5,
+  "compile": true,
+  "image_build": false,
+  "original_field_facts": true,
+  "source_identity": "canonical kernel path with the retained projection overlay",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/W2-cpu-package-20261126/package"
+}
