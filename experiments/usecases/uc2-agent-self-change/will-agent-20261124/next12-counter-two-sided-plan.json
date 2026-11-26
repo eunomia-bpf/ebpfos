@@ -148,10 +148,11 @@
       "native"
     ],
     "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-next12-counter-two-sided-sites-20261126",
-    "status": "submitted ordinary paired verify-only/site replay;no candidate execution",
+    "status": "pending existing guest-memory admission;no normal/site verdict,no candidate execution",
     "available_gib_before_submit": 16,
     "dry_run": "0;2 original/candidate requests;6144MiB4CPU/loadjobs4/60s unchanged",
-    "source_result_commit": "cd8c14709e"
+    "source_result_commit": "cd8c14709e",
+    "pending_observation": "next12-counter-two-sided/sites-1902/pending-observation.json"
   },
   "candidate_entry_preparation_command": [
     "prlimit",
@@ -213,5 +214,13 @@
     "20261126-counter-two-sided-libbpf-entry-witness",
     "switch-run"
   ],
-  "candidate_entry_preparation_dry_run": "next12-counter-two-sided/entry-preparation/dry-run.json"
+  "candidate_entry_preparation_dry_run": "next12-counter-two-sided/entry-preparation/dry-run.json",
+  "candidate_entry_preparation": {
+    "job": 1905,
+    "trial": "1795721581213401516",
+    "request": "/workspaces/store/queue/job-1905/trials/1795721581213401516/request.json",
+    "status": "complete0;single publisher/build scope/observer lifecycle reviewed",
+    "dry_run": "0;exact candidate package,matched build cgroup,observer-only diagnostic",
+    "result": "next12-counter-two-sided/entry-preparation/result.json"
+  }
 }

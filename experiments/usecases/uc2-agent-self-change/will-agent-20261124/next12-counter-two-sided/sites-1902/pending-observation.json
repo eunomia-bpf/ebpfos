@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-11-26T19:40:24.547732+00:00",
+  "job": 1902,
+  "trial": "1795721363218828048",
+  "receipt_present": false,
+  "normal_verifications_present": false,
+  "existing_guest_ram_mib": 6144,
+  "existing_qemu_overhead_mib": 1024,
+  "existing_host_reserve_mib": 12288,
+  "existing_required_available_mib": 19456,
+  "source": "tools/kvm_guest/__init__.py guest memory admission;unchanged",
+  "status": "no normal/site verdict yet;existing memory admission not bypassed",
+  "candidate_execution": false,
+  "retry": false
+}

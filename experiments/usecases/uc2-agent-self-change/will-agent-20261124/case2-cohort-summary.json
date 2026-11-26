@@ -1088,7 +1088,7 @@
       "trial": "1795710174982655377",
       "run": "20261126-time-queried-xor-linux-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 4,
+      "returned_rows": 5,
       "complete_pairs": 2,
       "faster_pairs": 1,
       "median_delta_seconds": 13.641395217,
@@ -1118,44 +1118,52 @@
       "partial_hostdata": false,
       "live_unreturned_host": [
         {
-          "arm": "pair-02-image",
-          "load1_max": 32.74,
+          "arm": "pair-02-upstream",
+          "load1_max": 23.33,
           "scope": "partial_live_stream;not a completed arm"
         }
       ],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next9-time/cohort-1860/windows-20261126T193758Z.csv",
+      "control_median_seconds": 12.8271811085,
+      "control_median_source": "complete paired cycles only;not an interim keep verdict"
     },
     {
       "job": 1875,
       "trial": "1795714512942670529",
       "run": "20261126-idmap-count1-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 1,
-      "complete_pairs": 0,
+      "returned_rows": 2,
+      "complete_pairs": 1,
       "faster_pairs": 0,
-      "median_delta_seconds": null,
+      "median_delta_seconds": 90.22295425600001,
       "median_control_of_paired_seconds": null,
-      "pairs": [],
+      "pairs": [
+        {
+          "pair": 0,
+          "control_seconds": 119.531260006,
+          "candidate_seconds": 209.754214262,
+          "delta_seconds": 90.22295425600001
+        }
+      ],
       "control_hostload": [
         33.13,
         33.13
       ],
-      "candidate_hostload": null,
-      "partial_hostdata": false,
-      "live_unreturned_host": [
-        {
-          "arm": "pair-00-upstream",
-          "load1_max": 32.74,
-          "scope": "partial_live_stream;not a completed arm"
-        }
+      "candidate_hostload": [
+        32.74,
+        32.74
       ],
+      "partial_hostdata": false,
+      "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261126T193758Z.csv",
+      "control_median_seconds": 119.531260006,
+      "control_median_source": "complete paired cycles only;not an interim keep verdict"
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-26T18:56:59.719539+00:00",
+  "timing_windows_snapshot_utc": "2026-11-26T19:37:59.019365+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
