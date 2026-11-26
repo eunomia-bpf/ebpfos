@@ -1,0 +1,39 @@
+{
+  "job": 1922,
+  "trial": "1795729097193653795",
+  "source_commit": "9d78120a29",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-socket-state-source-20261126",
+  "returncode": 0,
+  "units": [
+    {
+      "source": "net/core/sock.c",
+      "status": "lowered",
+      "requested_not_emitted": [],
+      "compiled_functions": [
+        "sk_alloc"
+      ]
+    },
+    {
+      "source": "net/ipv4/tcp_input.c",
+      "status": "lowered",
+      "requested_not_emitted": [],
+      "compiled_functions": [
+        "tcp_data_queue",
+        "tcp_try_coalesce"
+      ]
+    }
+  ],
+  "source_byte_identical": {
+    "include/net/sock.h": true,
+    "net/core/sock.c": true
+  },
+  "sampled_tree_rss_peak_bytes": 707461120,
+  "package_dry_run": 0,
+  "normal_admission": false,
+  "site_report": false,
+  "binding": false,
+  "guest": false,
+  "publication": false,
+  "image_build": false,
+  "limits": "Three emitted roots/no missing roots;direct socket header/constructor source equality only,not BTF/ABI or all holder compatibility. Future package tcp_input uses this new overlay and omits old sk_alloc state body;no full package built or loaded. Existing task/skb/bio/work layouts,initialization/lifetime/ownership and full W2 remain open. No socket interface,network outcome or historical fault repair."
+}

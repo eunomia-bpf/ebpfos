@@ -204,7 +204,8 @@
     "transmit_ownership_result": "source-results/W2-1907/result.json",
     "receive_ownership_note": "tcp_data_queue has unchanged C: incoming bytes are not identified by the current socket lease. An existing skb aggregate remains; an unmarked segment stays undeclared. tcp_try_coalesce merges aggregates already carried by absorbed bytes, not a socket/task marker. Persistent streams, application framing and per-byte identity remain unresolved. Future packaging uses the corrected tcp_input source, never the historical socket-adoption body.",
     "receive_enqueue_ownership_result": "source-results/W2-1913/result.json",
-    "socket_state_note": "After removal of receive/transmit/read socket adoption,the two sk_request fields had no users except initialization. Remove their declaration and writes;include/net/sock.h and net/core/sock.c stay original. These files remain configured diagnostics,not claims that all shared-header/layout/holder changes disappear. Current tcp_input compile uses the corrected header projection;future packages omit the obsolete constructor body."
+    "socket_state_note": "After removal of receive/transmit/read socket adoption,the two sk_request fields had no users except initialization. Remove their declaration and writes;include/net/sock.h and net/core/sock.c stay original. These files remain configured diagnostics,not claims that all shared-header/layout/holder changes disappear. Current tcp_input compile uses the corrected header projection;future packages omit the obsolete constructor body.",
+    "socket_state_result": "source-results/W2-1922/result.json"
   },
   "W3b": {
     "headers": [

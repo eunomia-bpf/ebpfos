@@ -2230,3 +2230,17 @@ no image or guest. Command/dry0 in w2-socket-state-source-plan.json. Full
 W2 ownership,storage/population,task/skb/bio/work fields and normal/site
 admission remain unresolved;no socket interface,network or TCP fault
 repair is claimed.
+
+Producer1922/trial1795729097193653795 returned0 on source9d78120a29
+(17GiB available before submission,AS12GiB). sk_alloc,tcp_try_coalesce and
+tcp_data_queue all emitted compiled objects;no requested root is missing.
+Projected include/net/sock.h and net/core/sock.c are byte-identical to
+frozen source. The tcp_input diff retains only the existing coalescing
+aggregate propagation. Future package dry0 selects that unit from the new
+1922 overlay;the obsolete socket constructor selection is absent.
+
+Full metadata,source diff,resource logs and dry record are in
+source-results/W2-1922;three actual outcomes enter source-results.csv.
+Peak process-tree RSS was 707461120 bytes. Source equality does not prove
+Native BTF/ABI or task/skb/bio/work holder compatibility. No full package,
+normal/site report,guest or network effect is established.

@@ -1,0 +1,15 @@
+--- frozen/tcp_input.c
++++ projected/tcp_input.c
+@@ -5257,6 +5257,12 @@
+ 	if (!skb_try_coalesce(to, from, fragstolen, &delta))
+ 		return false;
+ 
++	/* The queue now owns the absorbed segment's bytes, so its lease must
++	 * follow them. Earliest nonzero deadline wins; identity follows it.
++	 */
++	skb_inherit_application_request(to, from->application_request_deadline_ns,
++					from->application_request_id);
++
+ 	atomic_add(delta, &sk->sk_rmem_alloc);
+ 	sk_mem_charge(sk, delta);
+ 	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPRCVCOALESCE);

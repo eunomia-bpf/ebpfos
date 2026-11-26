@@ -107,9 +107,18 @@
       "project_only": false
     }
   },
-  "status": "source ready;compile after commit",
+  "status": "producer0;3 emitted roots/no missing roots;sock.h and sock.c byte-identical;package dry0 selects current tcp_input overlay",
   "guest": false,
   "publication": false,
   "image_build": false,
-  "limits": "No socket request interface/framing/per-byte ownership implemented;removal of unused direct socket fields does not close task/skb/bio/work layout,population,shared holders,normal/site or full W2. No network result or historical TCP WARN repair. Original source equality is not a BTF/ABI or lifetime proof."
+  "limits": "No socket request interface/framing/per-byte ownership implemented;removal of unused direct socket fields does not close task/skb/bio/work layout,population,shared holders,normal/site or full W2. No network result or historical TCP WARN repair. Original source equality is not a BTF/ABI or lifetime proof.",
+  "source_commit": "9d78120a29",
+  "job": {
+    "job": 1922,
+    "trial": "1795729097193653795",
+    "request": "/workspaces/store/queue/job-1922/trials/1795729097193653795/request.json"
+  },
+  "available_gib_before_submit": 17,
+  "result": "source-results/W2-1922/result.json",
+  "sampled_tree_rss_peak_bytes": 707461120
 }

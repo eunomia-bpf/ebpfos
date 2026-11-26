@@ -1,0 +1,19 @@
+{
+  "source": "net/core/sock.c",
+  "functions": [
+    "sk_alloc"
+  ],
+  "recipe": "net/core/.sock.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "54",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-socket-state-source-20261126/units/net/core/sock.c/compiled/54/program.o",
+      "error": "",
+      "function": "sk_alloc",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-socket-state-source-20261126/units/net/core/sock.c/compiled/54/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": []
+}

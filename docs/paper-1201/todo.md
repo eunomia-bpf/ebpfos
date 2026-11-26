@@ -532,3 +532,5 @@ USECASE11-26 1860增量第7臂：第四对候选14.832292803秒，control未回�
 USECASE11-26 21:34记录1875第二对：149.955998978→113.454756365秒，差−36.501242613秒；累计4臂2对、1/2更快、中位+26.8608558215秒，未给五对结论。新control有60次nginx超时；16标量/build/ELF/validation/字节/pg0不抹掉错误。C/V p99ms nginx1330/1140、RedisSET137.599/115.391 GET91.519/119.487、PG5898.556/2368.088；host32.11/31.03照录，control无候选发布。完整raw/窗口/211构建+2服务臂记录已留，N37/M31/kept0不变，不重跑/排除。
 
 USECASE11-26 W2 socket状态源码：active补丁中sk_request两个字段只剩声明/构造清零，无setter或consumer；删除该闲置状态及旧sk_alloc包选择，tcp_input改用新header投影，保留现有skb合并及task/send标记。w2-socket-state-source-plan.json dry0，提交后现有producer编译sock/tcp_input两TU；不声称完整布局/holder/归属或网络结果，不新增guest。
+
+USECASE11-26 W2闲置socket状态9d78120a29经1922/trial1795729097193653795 producer完成0：sk_alloc/tcp_try_coalesce/tcp_data_queue三根均compiled无缺；sock.h/sock.c投影与冻结源码逐字相同，tcp_input只余既有coalesce传播。packager dry0确认选当前1922 overlay，旧构造body已不选。完整证据source-results/W2-1922/CSV，AS12GiB/available17GiB/RSS707461120B；非完整BTF/ABI/holder或W2策略证明，无新guest/normal/site/网络结果。
