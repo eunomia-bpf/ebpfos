@@ -47,3 +47,13 @@ times come from alternating sequential pairs on a shared host whose arm-level
 spread (sd 1.1-1.8 s) exceeds the paired medians (0.08-0.31 s). Services and
 integrity checks (four byte phases, pg_amcheck) were 0 in every arm of both
 executed versions.
+
+Fifth cohort, USECASE (2026-11-26): target reach was recorded before each
+source/build. Retained mixed-vCPU BUILD windows, not PID attribution, give
+slab slowpath19/2 samples (libbpf/Linux), dentry lookup1/0 and qspin35/37.
+Existing producer jobs1745/1747/1749 completed; item19 jobs1746/1748/1750
+refused all three ordinary candidate bodies. Exact errors and original
+controls are in next5-*-plan.json, site evidence and versions.csv. The slab
+root additionally has no text binding on this frozen base. No candidate
+was published or timed, so task/service/integrity deltas and time to first
+kept gain remain unmeasured. Prepared dlookup/qspin cohorts were not run.

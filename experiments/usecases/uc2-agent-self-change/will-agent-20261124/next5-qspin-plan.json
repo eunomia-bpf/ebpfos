@@ -46,7 +46,7 @@
   "attribution": "Profiles prove guest execution during the build window, not PID ownership; the compiled scoped version needs its own execution observation. This lock path is distinct from VERIFY wake placement.",
   "configuration": "CONFIG_HYPERVISOR_GUEST unset; native queued slowpath and pending wait compiled, no paravirt alternative assumption",
   "keep_rule": "One five-pair cohort, unchanged workloads. All task/ELF/byte/pg_amcheck and client/worker checks0; publication/restoration0; actual target execution observed; faster in all5 pairs and median delta<=-0.5% control median; otherwise withdraw. No repeat for noise; no new pipeline gate.",
-  "status": "compiled; site replay pending",
+  "status": "refused_before_measurement",
   "site_report": "item19 original/candidate replay before any workload; preserve rejection with reason; no trusted fallback run",
   "frozen": "No kernel/image/Native/tool rebuild, no workload setting change, no micro, no paper edit",
   "producer_command": [
@@ -90,8 +90,22 @@
     "job": "1750",
     "trial": "1795672518727910230",
     "request": "/workspaces/store/queue/job-1750/trials/1795672518727910230/request.json",
-    "status": "submitted"
+    "status": "complete0; original and candidate ordinary rejected -22; report rejected",
+    "diagnostics": [
+      {
+        "status": "rejected",
+        "load_error": -22,
+        "first_diagnostic": "value -34359738368 makes ptr_ pointer be out of bounds",
+        "instruction": 58
+      },
+      {
+        "status": "rejected",
+        "load_error": -22,
+        "first_diagnostic": "value -34359738368 makes ptr_ pointer be out of bounds",
+        "instruction": 52
+      }
+    ]
   },
   "cohort_runner": "run-next5-qspin.sh",
-  "cohort_status": "prepared only; not submitted before site verdict"
+  "cohort_status": "prepared only; never submitted; no trusted fallback measurement"
 }

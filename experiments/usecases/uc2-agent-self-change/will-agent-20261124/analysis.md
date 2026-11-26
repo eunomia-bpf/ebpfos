@@ -1156,3 +1156,21 @@ access untrusted_ptr_or_null_", PC19). The report is rejected as well. The
 single-cohort runner was prepared and syntax/CLI previewed only, never
 submitted; no trusted fallback, task-time delta or service impact is claimed.
 Raw guest and verifier records are in next5-dlookup-sites-1748.
+
+The third fifth-cohort proposal uses queued_spin_lock_slowpath: retained
+BUILD-window hits are37 in1448/Linux and35 in1449/libbpf, with its native
+callable entry present. Item6 also observes the slow path during services.
+All-vCPU QMP pauses bias spin-wait locations; these counts prove finite
+window reach, not build PID ownership, branch reach or expected speedup.
+The proposal changes only the original pending-handoff retry count to1;
+the original acquire/release ordering and MCS fallback remain unchanged.
+The base config has no HYPERVISOR_GUEST/paravirt alternative.
+
+Producer1749 completed0 with text_target=true and different emitted
+instructions. Ordinary/site replay1750 refused both roots (-22), value
+-34359738368 makes ptr_ pointer be out of bounds, original PC58/candidate
+PC52. The predeclared cohort was prepared but never submitted. No trusted
+fallback, actual candidate execution, task-time change, service tail or
+integrity outcome is claimed for any of these three refused versions.
+Their kernel/image/Native and verifier remain unchanged; each component
+frontend is separate work. No second measurement run was requested.
