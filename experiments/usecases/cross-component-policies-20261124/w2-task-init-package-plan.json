@@ -216,11 +216,19 @@
       "byte_identical": true
     }
   ],
-  "status": "planned host preparation;not submitted",
+  "status": "focused host preparation submitted;no loader/guest",
   "guest": false,
   "image_build": false,
   "publication": false,
   "normal_admission": false,
   "site_report": false,
-  "limits": "Focused constructor source package only. Prior1926 remains50 entries and unchanged;new whole selection52/13 does not imply52 bound entries. No full caller/inline/holder closure or initialization of existing tasks. No loading,normal/site verdict,deadline result or frozen settings change."
+  "limits": "Focused constructor source package only. Prior1926 remains50 entries and unchanged;new whole selection52/13 does not imply52 bound entries. No full caller/inline/holder closure or initialization of existing tasks. No loading,normal/site verdict,deadline result or frozen settings change.",
+  "source_commit": "997ff98a9c",
+  "job": {
+    "job": 1929,
+    "trial": "1795730761458148061",
+    "request": "/workspaces/store/queue/job-1929/trials/1795730761458148061/request.json"
+  },
+  "available_gib_before_submit": 23,
+  "result": "source-results/W2-1929/result.json"
 }
