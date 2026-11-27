@@ -36,7 +36,7 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-output-iterator-r25",
-  "status": "interrupted log retention prepared;no new component source",
+  "status": "same2079objects;interrupted-history retention submitted",
   "source_commit": "8011f8cb9e",
   "producer_job": "2079",
   "producer_receipt": "/workspaces/store/queue/job-2079/trials/1795797645157293339/receipt.json",
@@ -48,5 +48,8 @@
   "normal_result": "r25-normal-result.json",
   "retained_log_config": "experiments/usecases/uc1-specialized/redis-tcp-20261127/r25-retained-log-config.json",
   "retained_log_named_bug": "2080 private logger buffer lost when verifier child/observer killed by guestOOM",
-  "retained_log_manual_exercise": "forked childSIGKILL9;4096-byte shared log survived;no BPF load"
+  "retained_log_manual_exercise": "forked childSIGKILL9;4096-byte shared log survived;no BPF load",
+  "retained_log_job": "2081",
+  "retained_log_receipt": "/workspaces/store/queue/job-2081/trials/1795798587714462651/receipt.json",
+  "retained_log_driver_commit": "edf812e13b"
 }
