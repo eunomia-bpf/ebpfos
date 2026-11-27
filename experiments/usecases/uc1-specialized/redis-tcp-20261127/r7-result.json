@@ -1,0 +1,97 @@
+{
+  "version": "redis-tcp-cache-preflight-r7",
+  "producer": 1955,
+  "report": 1958,
+  "returncode": 0,
+  "rows": [
+    {
+      "version": "redis-tcp-cache-preflight-r7",
+      "function": "tcp_recvmsg",
+      "producer_job": 1955,
+      "admission_job": 1958,
+      "arm": "candidate",
+      "normal_status": "rejected",
+      "load_error": -13,
+      "missing_symbol": "",
+      "processed_instructions": "348",
+      "site_status": "rejected",
+      "site_reason": "invalid access to memory, mem_size=728 off=1414 size=2",
+      "published": false,
+      "entry_witness": "not attempted",
+      "task_metric": "not measured",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-sites-20261127"
+    },
+    {
+      "version": "redis-tcp-cache-preflight-r7",
+      "function": "tcp_sendmsg",
+      "producer_job": 1955,
+      "admission_job": 1958,
+      "arm": "candidate",
+      "normal_status": "rejected",
+      "load_error": -13,
+      "missing_symbol": "",
+      "processed_instructions": "223",
+      "site_status": "rejected",
+      "site_reason": "R5 unbounded memory access, make sure to bounds check any such access",
+      "published": false,
+      "entry_witness": "not attempted",
+      "task_metric": "not measured",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-sites-20261127"
+    },
+    {
+      "version": "redis-tcp-cache-preflight-r7",
+      "function": "tcp_close",
+      "producer_job": 1955,
+      "admission_job": 1958,
+      "arm": "candidate",
+      "normal_status": "verified",
+      "load_error": 0,
+      "missing_symbol": "",
+      "processed_instructions": "2768",
+      "site_status": "rejected",
+      "site_reason": "new_relaxation_site",
+      "published": false,
+      "entry_witness": "not attempted",
+      "task_metric": "not measured",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-sites-20261127"
+    }
+  ],
+  "diagnostics": [
+    {
+      "function": "tcp_recvmsg",
+      "instruction": 121,
+      "normal_diagnostic": "invalid access to memory, mem_size=728 off=1414 size=2",
+      "site_failure_kinds": [
+        "normal_verifier",
+        "new_shared_write"
+      ],
+      "pending": 367
+    },
+    {
+      "function": "tcp_sendmsg",
+      "instruction": 144,
+      "normal_diagnostic": "R5 unbounded memory access, make sure to bounds check any such access",
+      "site_failure_kinds": [
+        "normal_verifier",
+        "new_relaxation_site"
+      ],
+      "pending": 224
+    },
+    {
+      "function": "tcp_close",
+      "instruction": 135,
+      "normal_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site_failure_kinds": [
+        "new_relaxation_site"
+      ],
+      "pending": 58
+    }
+  ],
+  "ordinary": "tcp_close verified; recv sock-to-tcp_sock extent rejected; send output-buffer offset unbounded",
+  "site": "all three rejected; no grants added",
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-sites-20261127"
+}

@@ -162,10 +162,10 @@
     {
       "version": "preflight-r7",
       "producer": 1955,
-      "report": null,
-      "status": "compiled3; protocol ASan/UBSan diagnostic1957 passed; first ordinary/site ready"
+      "report": 1958,
+      "status": "tcp_close verified; recv sock-to-tcp_sock extent rejected; send output-buffer offset unbounded; all site rejected"
     }
   ],
   "current_version": "preflight-r7",
-  "current_status": "compiled; ordinary/site pending; no publication/entry/cache-hit/Redis measurement"
+  "current_status": "report1958 complete; no published/executed candidate or Redis performance measurement"
 }

@@ -27,7 +27,7 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-preflight-r7",
-  "status": "compiled; first ordinary/site ready",
+  "status": "report complete; recv/send ordinary rejected; close verified; all site rejected; no execution",
   "source_commit": "28e1cce304",
   "producer_job": "1955",
   "producer_request": "/workspaces/store/queue/job-1955/trials/1795752547348993202/request.json",
@@ -37,5 +37,9 @@
   "protocol_run_request": "/workspaces/store/queue/job-1957/trials/1795752574381081013/request.json",
   "producer_returncode": 0,
   "producer_entries": 3,
-  "protocol_returncode": 0
+  "protocol_returncode": 0,
+  "site_job": "1958",
+  "site_request": "/workspaces/store/queue/job-1958/trials/1795752619121672874/request.json",
+  "site_returncode": 0,
+  "protocol_run_returncode": 0
 }

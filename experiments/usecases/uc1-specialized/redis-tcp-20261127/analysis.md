@@ -1,33 +1,20 @@
 # Redis TCP GET component: first production/admission result
 
-Current follow-up: r2 (producer 1940/report 1941) reached ordinary BPF map
-declaration handling but libbpf rejected static map linkage before program
-loading. A standard weak C definition corrected that linkage: r3
-(1942/1943) reached real BPF_PROG_LOAD, then all three candidates rejected
-(-13) on untrusted/scalar pointer access. `sites-1943/` retains actual map IDs
-2,2,7 and zero initial values; that is not a common published allocation.
-These follow-ups mean the first attempt's absent Native globals are no longer
-the sole obstacle. Their complete diagnostics stay distinct from that result.
+Current version r7 (producer 1955/report 1958) fixes the source-observed
+benchmark CONFIG GET preflight defect without changing the workload. The
+protocol ASan/UBSan diagnostic 1957 passed. Ordinary tcp_close verifies;
+tcp_recvmsg rejects a tcp_sock field beyond the 728-byte sock view and
+tcp_sendmsg rejects an unbounded buffered-output offset. All three site
+reports reject, including new shared writes and unmatched relaxation sites.
+No candidate is published or executed, and no Redis gain is claimed.
 
-R4 (1945/1947) compiled all three entries but its SK_STORAGE helper was
-refused in the frozen extension context; receive also failed a nullable access.
-R5 (1950/1951) replaces that storage with ordinary maps and imports the
-unchanged Native receive callee. `tcp_close` now verifies normally (2,768
-processed instructions), but its site comparison rejects two new C/D sites.
-Receive rejects at the original-style `msg_get_inq` footer (70 instructions).
-Send returns -13 after 150 instructions: the full retained diagnostic says
-`misaligned stack access off 0+-133 size 4`; the parser labels the direct log
-incomplete, while the unchanged normal-load control rejects. This is the
-stack copy of `msg_iter`, not a missing helper or map allocation.
-
-All three r5 site reports reject: receive includes new shared writes in a
-private helper; send includes a new relaxation site; close includes changed
-refcount-warning call sites. No grants or verifier changes were added. The
-full logs, submitted inputs, map observations and receipts are in
-`sites-1951/`; `r5-result.json` and `versions.csv` retain the distinct verdicts.
-No candidate is published or executed, no Redis throughput/p99 cohort has
-been submitted, and no gain is claimed. The numbered storage plans describe
-the actual source versions. The results below describe r1 only.
+R1-R5 results remain in their version reports and versions.csv. R5's direct
+send log was classified incomplete, while its retained actual terminal says
+misaligned stack access off 0+-133 size 4; its normal control rejected -13.
+R6 compiled as 1954 but was superseded before admission when the unchanged
+benchmark's startup configuration queries were found to disable the cache.
+The result table below is historical r1 only; r5-result.json and r7-result.json
+record the later actual ordinary and site findings.
 
 Question: can a Redis-cgroup specialization serve small cached GETs after TCP
 and improve the unchanged application workload? The first proposed component
