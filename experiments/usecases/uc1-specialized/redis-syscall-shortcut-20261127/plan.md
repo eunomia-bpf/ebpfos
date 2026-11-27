@@ -57,8 +57,8 @@ workload in both arms. An unchanged peer HTTP service runs outside Redis's
 cgroup through publication/live/restoration;record its PID/cgroup,known
 response bytes/errors and existing scope/publication metadata. Non-socket
 Redis fd activity and bad-fd/zero-length/socket semantics are observed in the
-same real guest,not used to add a verifier gate. Stop Redis before withdrawal
-and retain publication/restoration plus values checked through stock peers.
+same real guest,not used to add a verifier gate. Keep Redis alive through withdrawal and compare the exact 100000-key snapshot
+and binary sentinel again through the restored stock path before shutdown.
 No other disk or kernel is prepared. Paper/story/design/settings unchanged.
 
 Producer2102 lacked net/rps.h declaration;2103 compiles but send trace thunk
@@ -66,3 +66,11 @@ is not Native-callable and its image provider0_25100/lowered.bc is absent.
 Compile the byte-preserved net/socket.c send trace thunk in this component
 through existing support-function;receive remains an actual Native export.
 No compiler/provider-map/export/Native changes. All failed raw is retained.
+
+Runtime preparation uses the existing realtime.execute guest,pinning,host
+contention and export paths. No preflight timing:the next measurement is the
+single ten-arm cohort. Read/write fd observations are finite pre-window client
+operations in the selected cgroup;the benchmark client remains outside it.
+All socket selection predicates preserve stock protocol/ops;callback changes
+are outside this Redis workload,which does not install a ULP. Scope records
+and the outside peer are observed,not claimed as universal isolation proof.
