@@ -26,10 +26,17 @@ The first end-to-end comparison therefore specializes the retained read-only
 GET phase:16-byte keys,the 36-byte single GET frame and 256-byte values in
 264-byte RESP bulk replies. Populate the kernel table with replies actually
 read from Redis after its SET phase;the table is read-only to programs.
-Both control and candidate retain the same SET/GET command settings,data,
-seed,client count and guest. SET runs before publication/table snapshot;
-GET alone is the measured specialized phase. No writer,expiry,eviction,
-replication or external database mutation occurs while this snapshot runs.
+Both control and candidate retain the full unchanged SET/GET benchmark
+command,seed,client count,data size and guest. After the retained100000-request
+warmup,an untimed identically seeded SET prefill prepares the snapshot;the
+measured command still executes its original million SETs and million GETs.
+The prefill and the measured SETs write the same official client payload to
+the same seeded key sequence;GET alone is the specialized primary metric.
+The extra prefill is identical in both arms and its cost is retained outside
+the timed command. Table bytes come from actual Redis GET replies,including
+absent keys which remain misses;no benchmark value is fabricated. No writer,expiry,eviction,replication or external mutation runs during the
+GET phase;the preceding benchmark SET phase writes the snapshot-identical
+payload. This first result does not claim arbitrary concurrent-write support.
 This is a prefetched GET snapshot,not online cache coherence. It is the
 explicit smaller scope requested by the coordinator;online filling and
 arbitrary framing wait until the first number exists.
@@ -186,3 +193,21 @@ normal-load control. See `analysis.md` and `result.json`. No publication,
 actual/cache-hit witness or timed cohort was submitted; the result is not
 measured. Shared mutable component-state allocation remains unresolved with
 the frozen producer/image; no verifier-body safety verdict is implied.
+
+R27 ordinary2091 passes for both roots;item19 review2092 remains diagnostic
+rejected:recv3fail169pending and close2fail10pending. No checker or contract
+is changed to erase that result. The existing standalone tool explicitly
+says "never publication/admission";its report is run and retained before
+execution. Runtime publication uses existing --load-verified-tiers only and
+must record actual verified2/trusted0 plus two publications/restorations.
+The preflight validates actual accelerated binary GET bytes,Redis GET count
+non-increment and live socket hit state,then same-connection PING/GET fallback
+and a fragmented request. Table snapshots and after-run integrity clients
+first send PING,permanently choosing Redis for those connections;the oracle
+therefore does not read the accelerated table back as its own answer.
+100001 values are compared before/after,including a distinct binary key/value
+outside the benchmark keyspace. Redis shuts down before the loader child
+exits,so close cleanup runs before restoration. Per-arm publication,GET count,
+CSV,p99,host/runqueue observations and all raw failures are retained.
+One untimed preflight of the real retained client precedes the single five-pair
+cohort;its throughput is not a reported comparison or a kept-gain result.
