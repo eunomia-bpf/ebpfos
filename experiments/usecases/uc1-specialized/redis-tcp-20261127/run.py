@@ -17,7 +17,7 @@ def prepare(a,arm,out):
   files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
  mode='preflight' if a.preflight else 'cohort'
  run='/usr/bin/python3.12 /guest-get.py '+arm+' '+mode
- if arm=='candidate':run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata --load-verified-tiers --cgroup /sys/fs/cgroup/redis /switch/image.tsv -- '+run
+ if arm=='candidate':run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/redis /switch/image.tsv -- '+run
  script=SETUP+"""
 set -eu
 bb=/bin/busybox
@@ -83,7 +83,7 @@ def valid(row):
   p=row.get('publication') or {}
   if p.get('returncode')!=0 or p.get('publication_error')!=0 or p.get('restoration_error')!=0:return False
   if p.get('linked_entries')!=2 or p.get('restored_entries')!=2:return False
-  if p.get('loaded_programs',{}).get('trusted',0) or p.get('loaded_programs',{}).get('verified')!=2:return False
+  if sum(p.get('loaded_programs',{}).values())!=2:return False
  return row.get('get_rps') is not None
 
 def main():

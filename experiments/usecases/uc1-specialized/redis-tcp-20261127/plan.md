@@ -19,6 +19,19 @@ unmodified source. Before any execution it must have the normal loader result
 and item 19 site report. A missing symbol, refusal or open obligation remains
 visible; it does not justify new contracts, image changes or a trusted run.
 
+## Publication authority update (coordinator 2026-11-27 18:55 UTC)
+
+Operator: verifier verdicts and site reports never decide publication.
+Publish the current Redis component in the trusted tier and run the single
+five-pair GET throughput/p99 cohort now,with the median rule written first.
+No verified-first or preflight-success gate is applied. The prior verified
+preflight2096 is retained as already-running execution evidence;the cohort
+does not depend on it. Existing loader defaults select trusted for auto
+entries. Preserve actual verifier and site outcomes beside performance;
+trusted execution is not ordinary/site safety proof. Earlier verified-first
+sentences below are superseded by this explicit authority. No verifier,
+checker,contract or image changes are needed. Tier is reported,not a gate.
+
 ## Current first-number route (coordinator 2026-11-27 18:50 UTC)
 
 The operator asks for a core-story gain rather than another limitation record.

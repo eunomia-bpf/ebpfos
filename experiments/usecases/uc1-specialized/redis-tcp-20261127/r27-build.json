@@ -29,7 +29,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "ordinaryverified2;real preflight2096 running;cohort not started",
+  "status": "trusted five-pair cohort next;2096 retained but not a dependency",
   "coordinator_note": "2026-11-27 18:50Z minimal prefetched fixed GET before broader path",
   "roots": [
     "tcp_recvmsg",
@@ -49,5 +49,6 @@
   "preflight_result": "preflight-2095",
   "preflight_repaired_job": 2096,
   "preflight_repaired_receipt": "/workspaces/store/queue/job-2096/trials/1795806464770159505/receipt.json",
-  "preflight_repaired_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-preflight-r2-20261127"
+  "preflight_repaired_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-preflight-r2-20261127",
+  "publication_authority": "coordinator18:55Z/operator:trusted publication now;verdicts/report never decide publication"
 }
