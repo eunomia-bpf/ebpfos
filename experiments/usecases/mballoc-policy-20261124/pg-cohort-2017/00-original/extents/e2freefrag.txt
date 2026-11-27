@@ -1,0 +1,25 @@
+Device: /workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-readyfix-20261127/pair-00-original.ext4
+Blocksize: 4096 bytes
+Total blocks: 2097152
+Free blocks: 2038637 (97.2%)
+
+Min. free extent: 4 KB 
+Max. free extent: 1961980 KB
+Avg. free extent: 77200 KB
+Num. free extent: 52
+
+HISTOGRAM OF FREE EXTENT SIZES:
+Extent Size Range :  Free extents   Free Blocks  Percent
+    4K...    8K-  :             5             5    0.00%
+    8K...   16K-  :             7            14    0.00%
+   16K...   32K-  :             6            31    0.00%
+   32K...   64K-  :            10           113    0.01%
+   64K...  128K-  :             1            16    0.00%
+  256K...  512K-  :             6           741    0.04%
+  512K... 1024K-  :             2           346    0.02%
+    1M...    2M-  :             4          1883    0.09%
+    2M...    4M-  :             2          1440    0.07%
+    4M...    8M-  :             1          2014    0.10%
+   64M...  128M-  :             4         97110    4.76%
+  128M...  256M-  :             2        100118    4.91%
+    1G...    2G-  :             2        799783   39.23%

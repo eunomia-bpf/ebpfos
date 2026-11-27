@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 P1原2017结束rc1：四完整臂/两对，scan控制→r4为1882.502→1978.911、1907.081→1837.516ms；TPS390.726374→459.457596、84.583208→271.546134。四heap2685902848B>guestMemTotal2088779776B，完整性/两候选pub-rest1/1错误0；trusted1/verified0。pair02控制在SCAN_DONE/CASE_REALTIME_START后console静默600s终止，无最终raw/scan/TPS，失败保留。只续原五个未启动臂，不重跑已完成或失败计时臂；未作整五对保留判定。四臂完整raw/逐臂与两对CSV已留pg-cohort-2017。
+
 VERIFY 2026-11-27 P1准备超时修复完成 b44de15718；失败2014原始数据保留。续作业2017/trial1795772156260519989已提交并核对真实queue请求，VERIFY/kvm/8GiB参考/12GiB地址上限；十臂prepare0、两臂同一ready事件，原五对参数和保留规则不变。尚无完整配对结果，不作收益判定。
 
 VERIFY 2026-11-27 P1作业2014已结束rc1：首控制臂guest launch124，scale200灌20M行用289.42s后仍在建主键，原warm-ready固定6000×0.05s准备循环提前退出；无scan/TPS/完整配对/发布结果。导出0仅为归档；GFP_ATOMIC order1页分配警告保留，未见OOM-kill，队列peakPSS2264801280B、budget_exceeded=false。14份原始归档/脚本/回执在pg-cohort-failed-2014，原盘保留。具名修复仅本profile改为等待原ready事件，host watchdog及scale/clients/SQL/时长/放置/规则不变，原五对用readyfix路径续跑，尚未提交续作业。

@@ -1,0 +1,91 @@
+{
+  "relation": {
+    "files_over_64k": 59,
+    "extents": 159,
+    "bytes": 3149070248,
+    "max_extents": 59,
+    "top": [
+      {
+        "path": "/policy-rel/data/base/5/16396.1",
+        "size": 1073741824,
+        "extents": 20,
+        "class": "relation"
+      },
+      {
+        "path": "/policy-rel/data/base/5/16396",
+        "size": 1073741824,
+        "extents": 59,
+        "class": "relation"
+      },
+      {
+        "path": "/policy-rel/data/base/5/16396.2",
+        "size": 539287552,
+        "extents": 7,
+        "class": "relation"
+      },
+      {
+        "path": "/policy-rel/data/base/5/16408",
+        "size": 449249280,
+        "extents": 4,
+        "class": "relation"
+      },
+      {
+        "path": "/policy-rel/data/base/1/1255",
+        "size": 802816,
+        "extents": 1,
+        "class": "relation"
+      },
+      {
+        "path": "/policy-rel/data/base/4/1255",
+        "size": 802816,
+        "extents": 1,
+        "class": "relation"
+      }
+    ]
+  },
+  "wal": {
+    "files_over_64k": 64,
+    "extents": 70,
+    "bytes": 1073741824,
+    "max_extents": 2,
+    "top": [
+      {
+        "path": "/policy-wal/pg_wal/000000010000000000000089",
+        "size": 16777216,
+        "extents": 1,
+        "class": "wal"
+      },
+      {
+        "path": "/policy-wal/pg_wal/000000010000000000000090",
+        "size": 16777216,
+        "extents": 1,
+        "class": "wal"
+      },
+      {
+        "path": "/policy-wal/pg_wal/0000000100000000000000C4",
+        "size": 16777216,
+        "extents": 1,
+        "class": "wal"
+      },
+      {
+        "path": "/policy-wal/pg_wal/000000010000000000000094",
+        "size": 16777216,
+        "extents": 1,
+        "class": "wal"
+      },
+      {
+        "path": "/policy-wal/pg_wal/0000000100000000000000A3",
+        "size": 16777216,
+        "extents": 1,
+        "class": "wal"
+      },
+      {
+        "path": "/policy-wal/pg_wal/000000010000000000000086",
+        "size": 16777216,
+        "extents": 2,
+        "class": "wal"
+      }
+    ]
+  },
+  "all_files": 1040
+}

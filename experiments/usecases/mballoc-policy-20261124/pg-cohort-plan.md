@@ -74,3 +74,16 @@ serial-idle watchdog is unchanged. This repairs premature setup termination;
 scale, SQL, cache, clients, duration, placement, policy, keep rule and all
 measurement settings are unchanged. The failed setup consumes no timed pair;
 continue the original five pairs using the readyfix raw names above.
+
+## Continuation after job2017
+
+Pairs00/01 completed. Pair02 original hit host console-idle600s after the
+client-start marker, leaving no final archive or paired observation. Preserve
+that failed attempt; no proven application or observation defect is inferred.
+Run the original five unstarted arms using the same command with argument
+`02-original`, an explicit resume position. No completed/failed timed arm is
+repeated. Interpret all ten planned rows, including failure and missing data.
+Actual r4 startup uses outer database-cgroup binding during initialization
+and scan and an inner global publication during clients; both arms continue
+the same existing path. Final exported receipts do not distinguish all
+nested transactions. Host contention begins at the client marker after scan.

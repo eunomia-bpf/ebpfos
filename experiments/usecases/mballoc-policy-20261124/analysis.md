@@ -472,3 +472,44 @@ Queue-selected command/lane/group are the intended script/VERIFY/kvm, with
 8GiB memory reference and the same 12GiB address-space limit. Results remain
 pending. Job2014's failed setup and disk are retained; no measured arm was
 excluded or repeated and no second performance cohort was introduced.
+
+### Job2017: two pairs retained; remaining arms continue
+
+Job2017 ended rc1 after four complete arms (pairs00/01), then an incomplete
+pair02 original guest. All four complete launches/pg_amcheck/client/worker
+statuses were zero and the two exported candidate receipts each record
+trusted1/verified0, linked/restored1/1 and zero publication/restoration errors.
+
+| pair | original scan ms | r4 scan ms | original TPS | r4 TPS |
+|---|---:|---:|---:|---:|
+| 00 | 1882.502 | 1978.911 | 390.726374 | 459.457596 |
+| 01 | 1907.081 | 1837.516 | 84.583208 | 271.546134 |
+
+All four heap sizes are 2,685,902,848B, above MemTotal2,039,824KiB
+(2,088,779,776B). EXPLAIN records Parallel Seq Scan, two workers plus leader.
+Paired scan benefits (original-r4) are -96.409/+69.565ms; TPS benefits
+(r4-original) are +68.731222/+186.962926. These are two observed pairs,
+not the five-pair keep decision. Host load/runqueue and service tails remain
+in pg-cohort-arms.csv and the full archives under pg-cohort-2017. The host
+recorder's marker window begins after the scan; its values describe the
+client window, not a direct scan-window contention measurement.
+
+Pair02 original printed SCAN_START, SCAN_DONE and CASE_REALTIME_START,
+then the host console-idle watchdog ended it after600s. It has no final guest
+archive, scan output, TPS, integrity or publication status. The exact image,
+disk, scripts and serial are retained; no matching completed exporter receipt
+was found for its disk. This does not establish an application failure cause
+or an observation-tool defect. The failed arm remains explicit in the CSV.
+
+The script can resume after an explicitly named attempted arm. Resume after
+02-original runs only the five unstarted original-plan arms; none of the
+four completed arms or the failed timed arm is repeated. Same workload,
+paths, placement, diagnostic settings and keep rules. The cohort remains
+incomplete for paired judgment unless a valid fifth-pair observation exists.
+
+Actual candidate scripts use an outer database-cgroup publication through
+initialization and scan, then a nested global publication during the client
+window. The final exported1/1 receipt is retained as exported; it does not
+separately reconstruct both nested transactions. Earlier wording that called
+the whole startup globally published was imprecise. No binding mechanism or
+measurement is changed by this clarification.
