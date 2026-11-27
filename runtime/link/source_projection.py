@@ -37,7 +37,7 @@ def project_files(originals, patch, folder, *, directions=('reverse', 'forward')
             publish(original,target)
     attempts,direction=[],None
     for mode in directions:
-        argv=['patch','-p1','--batch','--fuzz=0','--no-backup-if-mismatch',
+        argv=['patch','-p1','--force','--fuzz=0','--no-backup-if-mismatch',
               '--reverse'if mode=='reverse'else'--forward','-i',str(patch)]
         probe=subprocess.run([*argv,'--dry-run'],cwd=baseline,capture_output=True,text=True)
         attempts.append(dict(direction=mode,returncode=probe.returncode,
