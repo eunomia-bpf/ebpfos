@@ -27,3 +27,33 @@ selection awaits its actual hot-function sample distribution.
 The existing37-version registry was read to avoid recycling its candidates;
 notably the prior idmap/count1, current_time and counter changes remain
 separate from this profile-guided full-kernel build loop.
+
+## First profile2049: retained prefix, incomplete collection
+
+The real full Linux build/ELF validation, guest launch/export and all five
+recorded phase integrity checks completed0. The instrumented build took
+426.469895524s; this is not a candidate timing result. BUILD_START/END span
+429.990082876s in host serial-observed monotonic time.
+
+The sampler returned after114.330880845s with3620 captured RIPs, far before
+BUILD_END. It records incomplete_qmp_stream, sampling_valid=false and
+collection_valid=false. The sample_rips wrapper catches transport exceptions
+and this caller did not pass its optional diagnostics dictionary, so the
+underlying exception is unavailable; no specific QMP timeout/disconnection
+cause is invented. The full output/observer data is retained in profile-2049.
+
+The captured prefix has1254 resolved image-kernel samples and2366 user/unknown
+samples. hot-functions.csv gives each resolved symbol's share of all3620 and
+of1254 resolved kernel samples, including idle. The actual observations
+remain useful for exploratory candidate selection; they do not establish a
+complete-build hot-path distribution. No validity flag is relabelled and no
+extra profiling boot is substituted for this prefix.
+
+The prominent task-callable function kernel_init_pages has106 samples
+(2.928177% of all samples,8.452951% of resolved kernel samples). Interrupt/APIC
+functions dominate several higher rows and are not assumed to belong to the
+build's own task scope. Allocation/list paths also appear. Source/contract
+inspection, followed by real scoped candidate execution and paired timing,
+will establish whether selected versions help this build. Prior unroll4
+zeroing was refused; any new zeroing proposal is a distinct implementation,
+not a repetition of that candidate/cohort.
