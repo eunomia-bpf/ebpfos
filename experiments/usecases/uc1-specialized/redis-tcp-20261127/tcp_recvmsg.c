@@ -33,11 +33,15 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 		lock_sock(sk);
 		vector.iov_base = c->peek;
 		vector.iov_len = min_t(size_t, len, RC_FRAME);
+		/* Parse the bounded staging window. Zero padding cannot complete
+		 * a missing RESP2 frame: every bulk argument must end in CRLF.
+		 * The real return value still controls errors and consumption. */
+		memset(c->peek, 0, sizeof(c->peek));
 		iov_iter_kvec(&probe.msg_iter, ITER_DEST, &vector, 1, vector.iov_len);
 		peeked = tcp_recvmsg_locked(sk, &probe, vector.iov_len,
 			MSG_DONTWAIT | MSG_PEEK, &tss, &cmsg_flags);
 		if (peeked <= 0) { ret = peeked; goto done; }
-		frame = rc_command_frame(c->peek, peeked, &command);
+		frame = rc_command_frame(c->peek, vector.iov_len, &command);
 		if (!uc1_redis_disabled && !c->fast_length && !c->pending && !c->input_length &&
 		    !uc1_redis_writers && frame > 0 && rc_classify(&command) == RC_GET &&
 		    command.size[1] <= RC_KEY) {
