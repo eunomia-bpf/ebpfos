@@ -2622,3 +2622,23 @@ No image build,layout install,publication,execution or timing. This package
 is not ordinary/site admission or proof of request framing,per-byte ownership,
 population,holders or retirement. Retained source-results/W2-2024 includes
 request/receipt/resources,producer entries/package table and dry command.
+
+
+W2 first common-coalescer report2025 and review2027 complete0;inner/export/
+launch0. Both original and candidate reject ordinary/site. Original ordinary
+control is-13:R0 invalid mem access scalar,78601instructions;its verbose
+normal result is-28/incomplete with truncated69313864-byte true log size.
+The complete ordinary control still establishes its rejection. Candidate
+ordinary/direct-13:R8 invalid mem access mem_or_null,4instructions;last reached
+PC3 reads from->len (+104) at skbuff.c:6184,before proposed lease transfers.
+This entry-pointer refusal is not a new policy-body integrity failure. Site
+original rejects1/pending3,candidate rejects1/pending167;normal rejection does
+not resolve those outstanding site obligations. No candidate execution,
+publication,layout installation,W2 workload or timing occurred. Frozen chain,
+contracts,guards,budgets and settings are unchanged;no fallback or repeat.
+Fullraw/controls/review/resources and result are in source-results/W2-sites-2025;
+raw tree remains intact. Producer2024's14-root package is a production result,
+not admission of other roots. This first common-coalescer admission step is
+finished;W2 remains blocked by ordinary/site prerequisites and the already
+recorded layout/population/request-lifetime gaps. Redis also remains
+unadmitted after its recorded OOM;W3 NUMA/MIGRATION disabled remains unchanged.
