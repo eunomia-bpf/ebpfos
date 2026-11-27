@@ -246,3 +246,31 @@ Named dropped-diagnostic repair accdb9c6e6 connects existing sample_rips diagnos
 ## Corrective profile2085 complete; priority changed to item12
 
 2085 rc0,build165.390365982s/ELF/validation0. Sampler covers166.90721645578742s and observed BUILD_END,1628rounds/6512RIPs,1595resolved kernel/4917user-or-unknown; sampling_valid/collection_validtrue. Existing diagnostics retained3.781842009s QMP observation and1.25940151s sampler CPU; no transport error this run,so original2049 cause remains unknown. Full raw/profile/hot-function shares retained in profile-2085; whole-vCPU/co-run attribution limit and instrumented-not-effect-estimate scope remain. Original2049 invalid prefix unchanged. Coordinator17:19/17:20Z directs item12 upstream memory-safety before/after fixes now,prior to any further agent-loop version; return to agent loop after it. No new version or timing cohort launched.
+
+## Full-profile next source: zap-present-single-call
+
+The original2085 complete BUILD window is reused without sampling again.
+Native __zap_vma_range occupies4506B;20 sampled RIPs lie in it,16 at+0x498
+(immediately after loading page->compound_head),2 at+0x783,1 at+0x936 and1
+at+0xd0f. addr2line confirms nested zap_present_folio_ptes/zap_present_ptes/
+zap_pte_range for the later offsets; +0x498 has only root/ld-temp metadata,
+so source attribution there also uses the original instruction sequence.
+These are all-vCPU co-run observations,not a count of build-only invocations.
+
+The highest other symbols are not automatically better C targets: APIC IPI
+samples include the ICR wait and post-MMIO sites;206 EOI samples are at+9
+just after its hardware write;119/121 clockevents samples are at+0x63 after
+WRMSR or the shutdown branch. Sampling skid/observation and hardware costs
+remain possible. Old clockevents/slab/qspin/dlookup/PCP versions were read,
+not reproduced. Both new-loop page-zero cohorts already withdrew.
+
+Candidate source only merges the two zap_present_folio_ptes call sites in
+the inline helper, selecting nr=1 or the original folio_pte_batch result.
+Null-page and skipped-folio behavior, all locking/RCU/PTE ordering, dirty/
+accessed/refcount/RSS/flush updates and return counts are preserved. The
+containing root __zap_vma_range is the requested publication entry; changing
+only an unused standalone inline-helper body would not test the hypothesis.
+Reduced duplication/branches may help, but losing constant-one specialization
+may generate identical or slower code. No benefit is claimed from the C diff.
+The existing producer CLI dry0 records the root and mm/.memory.o.cmd recipe;
+actual production, root-body/binding evidence and ordinary/site remain pending.

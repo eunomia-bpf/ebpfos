@@ -77,3 +77,50 @@ anchor to the first kept cohort completion (setup included); if there is no
 kept gain, report the observed elapsed boundary rather than a fabricated time.
 Commit/push each actual step. The existing experiment analysis/versions CSV
 carry the results; paper draft, design and published coverage numbers stay.
+
+## Full-profile continuation: zap-present-single-call
+
+After fixed item12 results292a673a6e/f117ab6c5e, return to this retained RQ7/RQ5
+loop. No repeat of2049/2085 or the two withdrawn clearing cohorts. Profile2085
+is complete:6512 RIPs,1595 resolved kernel. __zap_vma_range has20 samples
+(0.307125% all/1.253918% kernel),16 at Native+0x498 immediately after the
+page->compound_head load in inlined zap_present_ptes. This is co-run evidence,
+not PID attribution or a promise that shortening the body improves build time.
+
+The strongest remaining source-level comparison is this task-context VMA
+cleanup root, above next_uptodate_folio's9 samples. APIC/EOI hot PCs follow
+MMIO/WRMSR and may include observation/interrupt effects; their counts are
+not CPU cost measurements. clockevents/slab/qspin/dlookup/PCP already have
+retained candidates/refusals; kernel clearing already has two complete
+negative cohorts. Repeating those unchanged inputs adds no independent
+answer. No new gate is inferred from that screening.
+
+One candidate replaces only the inline zap_present_ptes C definition in
+mm/memory.c. Keep the null-page path, should_zap_folio, large-folio predicate,
+folio_pte_batch call and all side effects unchanged. Set nr=1, optionally
+assign the original batch count, then use one zap_present_folio_ptes call
+and return nr. For each original branch the callee arguments and ordering
+are identical; no new accesses, checks, granularity, lock or lifetime rule.
+Publish the containing __zap_vma_range root through existing --entry-function,
+so its inlined helper actually changes. The frozen kernel source is not edited.
+
+Hypothesis: joining the duplicate inlined call bodies reduces candidate
+code/branch overhead sufficiently to reduce full build wall time. Countercase:
+constant-nr specialization is beneficial and the merged form is identical or
+slower. Both matter to this mechanism/workload boundary; no thesis rewrite.
+This is supporting application evidence, not a new baseline or safety claim.
+Use the unchanged image __zap_vma_range as the matched control. Upstream Linux
+source is the semantic reference; existing plan's official tinyconfig/make-j4
+vmlinux workload defines build wall seconds. No synthetic metric.
+
+First fresh plan review, then existing single-component producer on
+mm/.memory.o.cmd with --function zap_present_ptes --entry-function
+__zap_vma_range. Actual emitted root must be inspected for the changed inline
+body and binding, then original item19 ordinary/site preflight, not new tests.
+Unchanged codegen or a refusal is retained rather than timed. If admitted,
+one original five-pair cohort uses the same full-Linux path/placement/settings,
+prewritten median(candidate-control build seconds)<0 plus existing integrity
+and publication/restoration pass rule. Keep all service tails/contention and
+failed rows. No threshold, quiet-host, repeated cohort, new check or tuning.
+Actual package/commands/raw IDs will be recorded before their queued stages.
+No produced version, admission, publication or improvement is claimed now.
