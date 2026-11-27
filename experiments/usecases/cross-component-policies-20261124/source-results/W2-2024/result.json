@@ -1,0 +1,28 @@
+{
+  "job": 2024,
+  "source_plan_commit": "343cab10ef",
+  "returncode": 0,
+  "unit": "net/core/skbuff.c",
+  "functions": [
+    "napi_skb_cache_get_bulk",
+    "slab_build_skb",
+    "__build_skb",
+    "build_skb_around",
+    "__alloc_skb",
+    "__copy_skb_header",
+    "skb_morph",
+    "skb_clone",
+    "skb_copy",
+    "skb_split",
+    "skb_shift",
+    "skb_segment_list",
+    "skb_segment",
+    "skb_try_coalesce"
+  ],
+  "package_rows": 14,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W2-common-coalesce-package-20261127",
+  "image_build": false,
+  "publication": false,
+  "ordinary_site": "not attempted;dry2available",
+  "limits": "One component produced/bound;not ordinary/site admission,layout installation,full W2,ownership/lifetime proof,execution or timing."
+}

@@ -2611,3 +2611,14 @@ no producer,binder,package installation or guest is run by that dry-run.
 Conclusion:the source mechanism now follows every skb_try_coalesce success
 that actually transfers bytes. Source compilation does not prove installed
 shared layout,admission,request ownership or an end-to-end deadline policy.
+
+
+W2 common coalescer producer2024 completes0 on existing source46b4ccdd21:
+only net/core/skbuff.c compiled with the canonical overlay and original field
+facts;14 roots bound/packaged,including skb_try_coalesce. The first ordinary/
+item19 dry plan selects only its original and common-coalescer candidate,
+2available/0missing. Existing6144MiB/4CPU/4loadworkers/60CPU/log7 unchanged.
+No image build,layout install,publication,execution or timing. This package
+is not ordinary/site admission or proof of request framing,per-byte ownership,
+population,holders or retirement. Retained source-results/W2-2024 includes
+request/receipt/resources,producer entries/package table and dry command.

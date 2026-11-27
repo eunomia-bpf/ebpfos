@@ -1,0 +1,32 @@
+{
+  "policy": "W2",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "units": [
+    {
+      "run": "raw/W2-coalesce-owner-source-20261127",
+      "unit": "net/core/skbuff.c",
+      "functions": [
+        "napi_skb_cache_get_bulk",
+        "slab_build_skb",
+        "__build_skb",
+        "build_skb_around",
+        "__alloc_skb",
+        "__copy_skb_header",
+        "skb_morph",
+        "skb_clone",
+        "skb_copy",
+        "skb_split",
+        "skb_shift",
+        "skb_segment_list",
+        "skb_segment",
+        "skb_try_coalesce"
+      ]
+    }
+  ],
+  "entries": 14,
+  "compile": true,
+  "image_build": false,
+  "original_field_facts": true,
+  "source_identity": "canonical kernel path with the retained projection overlay",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/W2-common-coalesce-package-20261127/package"
+}
