@@ -2003,3 +2003,49 @@ final outcomes. Population79 commits/103 functions,61 packages and18
 production failures remains fixed.1903 remains5/10 arms,2/5 pairs at
 turn start. No new guest,producer,compile,settings,checker or admission
 change;image CC/LD/AR0/0/0.
+
+## Forty-fifth ended guest: namespace ioctl version (RQ2,RQ5)
+
+cefc3d1c1d82,ns_ioctl,requests one text entry. Ordinary verification
+rejects-13 after51 instructions,R1 untrusted_ptr_or_null_,stack48+0;
+the optionA note remains recorded. The trusted retry skips the safety
+proof and loads program18. The actual kernel_rule receipt reports
+target_binding error0,publication/restoration1/1,errors0,operations0 and
+pipeline_bugs0. The earlier load-stage no-entry-binding log does not
+replace that later binding receipt. The legacy stack metadata note for
+class_fd_prepare_destructor remains in stderr;the kernel checks BTF frames.
+
+| Observation | Result |
+|---|---:|
+|Publish /detach pause ms|454.322000 /0.335718|
+|Background libbpf build seconds|109.757912842|
+|Build /ELF /validation /controller /launch returncodes|all0|
+|Six client/worker /five byte-phase returncodes|all0|
+|pg_amcheck /pgbench failed transactions|0 /0|
+|pgbench processed transactions|883|
+|nginx request timeouts|16|
+
+nginx connect/read/write/HTTP errors are0;worker exits0 do not remove16
+timeouts. Only Redis is active before publication and at the published
+snapshot;all clients finish before withdrawal. Holder10732 FD3 still holds
+program18 after withdrawal,reported JIT4163B,memlock4096B and acquisition
+RSS13844480B separately. Its4096B logged address span is not a complete
+resident JIT capture. No dedicated entry witness,complete composition,
+callback-drain or physical-retirement proof is supplied;run_cnt0 is not
+an absence-of-execution proof. The export returns0 with a completion
+marker after2904.0999158341438s. No paired performance gain is claimed.
+
+Existing report1936/trial1795743885989109248 passes dry-run and exact
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0144 retains tables and job resources;all fields of the
+previous44 completed rows stay unchanged. Full raw and observations.json
+are saved under live-commits/cefc3d1c1d828355e8d4f265a3cd902f39a3f610/.
+The snapshot is45 ended guests/40 publication receipts:20 complete,
+2 partial,18 without runnable binding,plus3 prior OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic3 service/
+3 integrity failures count statuses,not all request errors or unknown
+final outcomes. Population79 commits/103 functions,61 packages and18
+production failures remains fixed.1903 remains6/10 arms,3/5 pairs at
+turn start and uses the corrected median paired-p99-difference rule.
+No new guest,producer,compile,settings,checker or admission change;
+image CC/LD/AR0/0/0.

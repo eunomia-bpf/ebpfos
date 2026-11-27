@@ -62,8 +62,12 @@ VERIFY服务侧case2的1903按operator记录9b2312e512和11-27 01:25指示更正
 trusted未验证版本，普通/site拒绝保持。新候选p991010ms、18timeout，发布恢复1/1；
 原始数据、差值CSV及rule-reassessment-20261127.json已留，无重跑或工作负载变化。
 
-真实修复在线流的新增快照为44个结束guest、39份发布收据：19次完整发布恢复、
+真实修复在线流的新增快照为45个结束guest、40份发布收据：20次完整发布恢复、
 2次部分发布、18份无可运行绑定，另有3次OOM和2个缺最终状态的执行故障。
+新增ns_ioctl普通−13后trusted18发布恢复1/1，publish454.322000ms、
+detach0.335718ms；六clientworker/五字节/构建数据库检查0，nginx仍16次超时。
+发布时仅Redis活跃，撤回后FD仍持18；完整原始记录保留，未取得专门入口执行
+或完整组合/退役证明。
 新增process_srcu/srcu_gp_start_if_needed普通均−13后trusted17/21发布恢复2/2，
 publish201.613346ms、detach0.217185ms；六clientworker/五字节/构建数据库检查0，
 nginx仍36次超时。发布时仅Redis活跃，撤回后FD仍持17/21；完整原始记录保留，
