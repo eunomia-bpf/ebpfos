@@ -172,3 +172,26 @@ a replay of this preflight, a broader correctness test or a new cohort.
 An alternate supported version may be considered on its own source/mechanism
 merit; this record gives no authority to alter verifier rules, grants or the
 frozen image in order to time the rejected package.
+
+
+## folio-single-advance PLAN REVIEW (fresh independent reviewer, 2026-11-27)
+
+Reviewer folio_plan_review read the actual original function and xas_next_entry,
+replacement C, producer dry, complete2085 profile and both retained version
+ledgers. No blocking scientific or executability defect found. First entry
+and each failed iteration still advance exactly once; original continue runs
+the tail advance, candidate continue runs the next head advance. Both return
+immediately on NULL. Retry, reference, locking, reload, flags, unlock and put
+retain their order; no concurrent read is combined. Successful lock/reference
+ownership is unchanged.
+
+This is a new independent entry, but only9/6512 mixed-vCPU samples; no
+build attribution or expected gain follows. Joining inline sites is a concrete
+code-generation hypothesis, though the compiler may already merge them.
+Producer dry names the correct source/recipe/entry; actual production and
+ordinary admission are pending. Matched frozen image/full Linux build,
+placement/scope/services and prewritten five-pair median-difference rule are
+fair. Retain identical/refused code without timing. Source/production/
+admission alone remain dependencies; no extra test, threshold or run needed.
+
+Verdict: proceed with the existing producer and ordinary/site preflight.

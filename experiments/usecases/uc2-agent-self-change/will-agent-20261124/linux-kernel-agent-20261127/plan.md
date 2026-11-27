@@ -124,3 +124,55 @@ and publication/restoration pass rule. Keep all service tails/contention and
 failed rows. No threshold, quiet-host, repeated cohort, new check or tuning.
 Actual package/commands/raw IDs will be recorded before their queued stages.
 No produced version, admission, publication or improvement is claimed now.
+
+
+## Full-profile continuation: folio-single-advance
+
+RQ7: 按作用域的内核能满足真实需求吗？ RQ5: 哪些版本能安全放进来？准入漏掉什么？
+Reuse complete2085: next_uptodate_folio has9/6512 samples (0.138206% all,
+0.564263% resolved kernel); Native has this independent515B text entry at
+0xffffffff81406660. Samples include all four vCPUs and service peers; they
+do not establish build-only cost. Prior versions.csv has no candidate for
+this function. This is the next untried task-context file-fault path after
+__zap_vma_range's ordinary refusal, preferable to repeating known unsupported
+roots or the two completed negative zeroing cohorts. APIC hardware hot PCs
+do not identify a removable C computation. No external baseline is needed:
+the unchanged frozen image is current practice and the matched control.
+
+The candidate puts xas_next_entry at one loop head instead of one initial
+call and one tail call, retaining one null exit. Each failed iteration,
+including every continue, obtains exactly one next entry; a null return exits
+without any folio access. xas_retry, xa_is_value, folio_try_get, the locked/
+reload/uptodate/readahead predicates, trylock, mapping and i_size checks,
+unlock and put retain their exact order. Successful return retains the same
+reference and lock. The unchanged upstream iterator in xarray.h has an inline
+fast path and slow xas_find fallback; joining its call sites may reduce BPF
+body duplication. It may instead compile identically or be slower; no memory
+read is hoisted, cached or combined, and no new check is added.
+
+Tested hypothesis: this equivalent traversal restructuring lowers full Linux
+build wall seconds after ordinary admission and build-cgroup publication.
+Positive result adds scoped RQ7 evidence; complete negative result bounds this
+transformation/workload; refusal or identical code leaves performance
+inconclusive and informs source selection. Role: supporting application
+evidence; source/producer/preflight alone are dependencies, not gain results.
+The original producer, item19, workload and five-pair decision in this plan
+apply unchanged. Keep iff median(candidate-control build seconds)<0 and
+existing integrity/publication/restoration pass. Preserve all failures,
+service tails and host contention. No timing if code is identical or refused;
+no repeated cohort, trusted fallback, image build, new check or paper edit.
+
+Command from repository root (queue --heavy --lane VERIFY,8GiB reference,
+12GiB AS) after fresh plan review:
+python3 experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py
+ --tree /workspaces/store/trees/edit-loop-native
+ --function next_uptodate_folio --source mm/filemap.c
+ --recipe mm/.filemap.o.cmd
+ --definitions experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-folio-single-advance
+ --out /workspaces/store/trees/edit-loop-native/raw/agent-linux-folio-single-advance-20261127
+
+Inspect the actual original/changed entry bytes, binding and producer output,
+then use existing ordinary/site replay on this entry pair. Actual package and
+queue request are retained before the next step. If admitted, use the existing
+full-Linux same-path/same-placement five pairs. First-profile anchor remains
+2026-11-27T12:52:56.768135562Z; no first-kept gain exists yet.
