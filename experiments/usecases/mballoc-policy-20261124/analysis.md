@@ -513,3 +513,10 @@ window. The final exported1/1 receipt is retained as exported; it does not
 separately reconstruct both nested transactions. Earlier wording that called
 the whole startup globally published was imprecise. No binding mechanism or
 measurement is changed by this clarification.
+
+Continuation2033 uses source6f6617fe1c and the explicit resume argument
+02-original. The queue-selected request is
+/workspaces/store/queue/job-2033/trials/1795775039404835346/request.json
+(VERIFY/kvm/8GiB reference, same12GiB AS). It selects only02-r4,03-r4,
+03-original,04-original,04-r4. No completed or failed timed arm is repeated.
+The four complete raw results and failed02-original are committed6f6617fe1c.

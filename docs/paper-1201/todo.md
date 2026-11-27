@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 P1四完整臂/两对及失败02控制raw/CSV完成6f6617fe1c；续作业2033/trial1795775039404835346已核对选中VERIFY/kvm/8GiB、12GiB AS，命令resume-after02-original，仅运行原02-r4/03-r4/03-original/04-original/04-r4五个未启动臂。现有失败臂与两对保持，不重跑、不改参数/诊断设置，整组保留判定仍pending。
+
 VERIFY 2026-11-27 P1原2017结束rc1：四完整臂/两对，scan控制→r4为1882.502→1978.911、1907.081→1837.516ms；TPS390.726374→459.457596、84.583208→271.546134。四heap2685902848B>guestMemTotal2088779776B，完整性/两候选pub-rest1/1错误0；trusted1/verified0。pair02控制在SCAN_DONE/CASE_REALTIME_START后console静默600s终止，无最终raw/scan/TPS，失败保留。只续原五个未启动臂，不重跑已完成或失败计时臂；未作整五对保留判定。四臂完整raw/逐臂与两对CSV已留pg-cohort-2017。
 
 VERIFY 2026-11-27 P1准备超时修复完成 b44de15718；失败2014原始数据保留。续作业2017/trial1795772156260519989已提交并核对真实queue请求，VERIFY/kvm/8GiB参考/12GiB地址上限；十臂prepare0、两臂同一ready事件，原五对参数和保留规则不变。尚无完整配对结果，不作收益判定。
