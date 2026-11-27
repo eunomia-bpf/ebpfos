@@ -2728,11 +2728,11 @@
       "trial": "1795714512942670529",
       "run": "20261126-idmap-count1-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 7,
-      "complete_pairs": 3,
+      "returned_rows": 8,
+      "complete_pairs": 4,
       "faster_pairs": 2,
-      "median_delta_seconds": -36.501242613,
-      "median_control_of_paired_seconds": 149.955998978,
+      "median_delta_seconds": -7.178929089,
+      "median_control_of_paired_seconds": 134.743629492,
       "pairs": [
         {
           "pair": 0,
@@ -2751,10 +2751,16 @@
           "control_seconds": 180.974299511,
           "candidate_seconds": 125.685519262,
           "delta_seconds": -55.288780249
+        },
+        {
+          "pair": 3,
+          "control_seconds": 100.900136316,
+          "candidate_seconds": 123.043520751,
+          "delta_seconds": 22.143384435
         }
       ],
       "control_hostload": [
-        30.25,
+        28.87,
         33.13
       ],
       "candidate_hostload": [
@@ -2764,8 +2770,8 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T003602Z.csv",
-      "control_median_seconds": 149.955998978,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T021039Z.csv",
+      "control_median_seconds": 134.743629492,
       "control_median_source": "complete paired cycles only;not an interim keep verdict",
       "operator_rejudgement": {
         "job": 1875,
@@ -2807,11 +2813,23 @@
             "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-image",
             "candidate_nginx_timeouts": 8,
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 22.143384435,
+            "control_seconds": 100.900136316,
+            "candidate_seconds": 123.043520751,
+            "control_host_load1_max": 28.87,
+            "candidate_host_load1_max": 31.96,
+            "control_nginx_timeouts": 25,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-image",
+            "candidate_nginx_timeouts": 10,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-upstream"
           }
         ],
-        "median_paired_difference": -36.501242613,
+        "median_paired_difference": -7.178929089,
         "control_hostload": [
-          30.25,
+          28.87,
           33.13
         ],
         "candidate_hostload": [
@@ -2820,9 +2838,9 @@
         ],
         "verdict": "pending",
         "reason": "Original cohort still running;retained prefix is not a completed cohort.",
-        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T003602Z.csv",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T021039Z.csv",
         "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "recorded_utc": "2026-11-27T02:11:30.746620+00:00",
         "rule": "case2-keep-rule.json",
         "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
       },
@@ -2834,21 +2852,27 @@
       "trial": "1795728390957559202",
       "run": "20261126-counter-two-sided-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 3,
-      "complete_pairs": 1,
+      "returned_rows": 4,
+      "complete_pairs": 2,
       "faster_pairs": 1,
-      "median_delta_seconds": -23.682980206999986,
-      "median_control_of_paired_seconds": 156.472772183,
+      "median_delta_seconds": 2.439912176500009,
+      "median_control_of_paired_seconds": 132.03666791999999,
       "pairs": [
         {
           "pair": 0,
           "control_seconds": 156.472772183,
           "candidate_seconds": 132.789791976,
           "delta_seconds": -23.682980206999986
+        },
+        {
+          "pair": 1,
+          "control_seconds": 107.600563657,
+          "candidate_seconds": 136.163368217,
+          "delta_seconds": 28.562804560000004
         }
       ],
       "control_hostload": [
-        30.25,
+        28.87,
         30.25
       ],
       "candidate_hostload": [
@@ -2858,8 +2882,8 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T003602Z.csv",
-      "control_median_seconds": 156.472772183,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T021039Z.csv",
+      "control_median_seconds": 132.03666791999999,
       "control_median_source": "complete paired cycles only;not an interim keep verdict",
       "operator_rejudgement": {
         "job": 1921,
@@ -2877,11 +2901,23 @@
             "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image",
             "candidate_nginx_timeouts": 42,
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": 28.562804560000004,
+            "control_seconds": 107.600563657,
+            "candidate_seconds": 136.163368217,
+            "control_host_load1_max": 28.87,
+            "candidate_host_load1_max": 31.96,
+            "control_nginx_timeouts": 27,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-image",
+            "candidate_nginx_timeouts": 20,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-upstream"
           }
         ],
-        "median_paired_difference": -23.682980206999986,
+        "median_paired_difference": 2.439912176500009,
         "control_hostload": [
-          30.25,
+          28.87,
           30.25
         ],
         "candidate_hostload": [
@@ -2890,9 +2926,9 @@
         ],
         "verdict": "pending",
         "reason": "Original cohort still running;retained prefix is not a completed cohort.",
-        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T003602Z.csv",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T021039Z.csv",
         "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "recorded_utc": "2026-11-27T02:11:30.746620+00:00",
         "rule": "case2-keep-rule.json",
         "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
       },
@@ -2901,7 +2937,7 @@
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-27T00:36:02.648248+00:00",
+  "timing_windows_snapshot_utc": "2026-11-27T02:11:30.746620+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
@@ -3359,9 +3395,9 @@
       ]
     }
   ],
-  "returned_build_arm_rows": 220,
+  "returned_build_arm_rows": 222,
   "returned_service_arm_rows": 6,
-  "all_returned_arm_rows": 226,
+  "all_returned_arm_rows": 228,
   "service_evidence_recorded_utc": "2026-11-27T01:25:00Z",
   "service_untimed_diagnostics": [
     {

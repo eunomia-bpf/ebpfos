@@ -1,0 +1,233 @@
+{
+  "job": 1921,
+  "status": "retained returned arms; full cohort decision separate",
+  "snapshot_utc": "2026-11-27T02:10:39.477032+00:00",
+  "completed_arms": 4,
+  "pairs_complete": 2,
+  "arms": [
+    {
+      "arm": "pair-00-image",
+      "returncode": 0,
+      "build_seconds": 156.472772183,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1380.0,
+        "redis.set.p99": 138.239,
+        "redis.get.p99": 122.879,
+        "postgres.p99": 3751.487
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 78,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 30.25,
+      "host_vcpu_runqueue_wait_ms": 11267328.608787,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image"
+    },
+    {
+      "arm": "pair-00-upstream",
+      "returncode": 0,
+      "build_seconds": 132.789791976,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1280.0,
+        "redis.set.p99": 134.911,
+        "redis.get.p99": 118.015,
+        "postgres.p99": 4552.245
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 42,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 29.68,
+      "host_vcpu_runqueue_wait_ms": 11179839.126132,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream"
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncode": 0,
+      "build_seconds": 136.163368217,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1210.0,
+        "redis.set.p99": 134.143,
+        "redis.get.p99": 114.175,
+        "postgres.p99": 4047.348
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 20,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 31.96,
+      "host_vcpu_runqueue_wait_ms": 10793872.441904,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-upstream"
+    },
+    {
+      "arm": "pair-01-image",
+      "returncode": 0,
+      "build_seconds": 107.600563657,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1470.0,
+        "redis.set.p99": 107.903,
+        "redis.get.p99": 91.327,
+        "postgres.p99": 3559.651
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 27,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 28.87,
+      "host_vcpu_runqueue_wait_ms": 8400251.408827,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-image"
+    }
+  ],
+  "pairs": [
+    {
+      "cycle": 0,
+      "ok": true,
+      "image_seconds": 156.472772183,
+      "candidate_seconds": 132.789791976,
+      "ratio": 0.8486447202501022,
+      "delta": -23.682980206999986,
+      "host_load1": [
+        "30.25",
+        "29.68"
+      ],
+      "integrity": true
+    },
+    {
+      "cycle": 1,
+      "ok": true,
+      "image_seconds": 107.600563657,
+      "candidate_seconds": 136.163368217,
+      "ratio": 1.2654521834202477,
+      "delta": 28.562804560000004,
+      "host_load1": [
+        "28.87",
+        "31.96"
+      ],
+      "integrity": true
+    }
+  ],
+  "median_delta_seconds": 2.439912176500009,
+  "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T021039Z.csv",
+  "rule": "case2-keep-rule.json",
+  "final_verdict": "pending"
+}

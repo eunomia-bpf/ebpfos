@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+USECASE11-27 02:10（RQ7/RQ5）：原计时组1875新增pair03控制臂完整0，8/10臂4/5对，中位差−7.178929089s；新增差+22.143384435s，load控制28.87/候选31.96，控制nginx p99 1000ms/PG2542.052ms。1921新增pair01控制臂完整0，4/10臂2/5对，中位差+2.439912177s；新增差+28.562804560s，同load28.87/31.96，控制nginx p99 1470ms/PG3559.651ms。新两臂16项返回码/构建ELFvalidation均0，完整raw和服务超时保持；两组仍pending，未按未完组中位数作保留判定，无新guest/重跑。已有统计读取器pairs-summary.py补支持缺一臂及新返回数据归档，实际解析的nested errors字段保留；台账/RQ7现构建222臂+服务6=228，N/M/首个合格时刻不变。
+
 VERIFY第46个结束guest的原始数据、逐版本表及publish区间更新完成 6279a72158；46结束/41收据，真实修复流整体仍未完成。
 
 VERIFY11-27 01:59（RQ2/RQ5，item21）：report1939实际dry0/请求核对后rc0，progress-20261127T0159为46结束/41收据=21完整、2部分、18无绑定，另3OOM及2执行故障缺最终状态，前45行逐字段未变。新81b58278 irq_work_sync普通verified16（43insns）发布恢复1/1/errors0，loader publish9971.552809ms/detach0.032351ms原样保留，不按噪声排除或等同guest停顿。六clientworker/五字节/buildELFvalidation/pg0但nginx30timeout，build120.597929369s、pgbench1226/0失败。发布时仅Redis活跃，holder撤回后仍持16，不作入口/完整组合或退役证明。完整raw/观察JSON/逐版本表/1939资源已留，无新guest/编译/准入或设置变化；1903仍6/10臂3/5对，按更正中位差值规则继续。

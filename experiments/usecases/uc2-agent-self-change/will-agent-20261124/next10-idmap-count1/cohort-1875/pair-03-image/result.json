@@ -1,0 +1,43 @@
+{
+  "arm": "pair-03-image",
+  "returncode": 0,
+  "build_seconds": 100.900136316,
+  "build_rc": 0,
+  "elf_rc": 0,
+  "validation_rc": 0,
+  "return_codes": {
+    "database.client-rc": "0",
+    "database.worker-rc": "0",
+    "midrun.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "redis.client-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "nginx.worker-rc": "0",
+    "nginx.client-rc": "0",
+    "launch.rc": "0",
+    "build-controller.rc": "0",
+    "bpf-stats-enable.rc": "0"
+  },
+  "service_p99_ms": {
+    "nginx.p99": 1000.0,
+    "redis.set.p99": 107.071,
+    "redis.get.p99": 92.031,
+    "postgres.p99": 2542.052
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 25,
+    "http_errors": 0
+  },
+  "publication": null,
+  "host_load1_max": 28.87,
+  "host_vcpu_runqueue_wait_ms": 8416370.338509,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-image"
+}
