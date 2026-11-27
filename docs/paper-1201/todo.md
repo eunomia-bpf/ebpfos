@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY第52个结束guest的原始数据、逐版本表及验证边界更新完成 fb0d59da54；52结束/46收据，真实修复流整体仍未完成。
+
 VERIFY11-27 03:54（RQ2/RQ5，item21）：report1952实际dry0/请求核对后rc0，progress-20261127T0354为52结束/46收据=24完整、2部分、20无绑定，另4OOM及2执行故障缺最终状态，前51行逐字段未变。新9052ea2e vm_normal_page普通/受信加载均-2缺.str.10.13042、processed0/stack0+24，_printk varargs及legacy stack注记照录，导出verifier_log为空不补造，非函数体安全判定。verified/trusted0、未尝试发布、pipeline_bugs1/package-2、controller/launch1，无pause/holder或恢复。六clientworker/初末字节/buildELFvalidation/pg0但nginx45timeout保留，build93.261367797s、pgbench816/失败0；初末快照Redis仍活跃，中间三字节阶段缺失为null。完整162文件raw/观察JSON/表/1952资源已留，无新guest/重跑/编译/设置或准入变化；1903仍9/10臂4/5对、最终待定。
 
 VERIFY 1903第九臂原始结果更新完成 7692923d08；9/10臂、4/5对，第五候选未完，最终判定待原组结束。
