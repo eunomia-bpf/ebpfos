@@ -10,7 +10,14 @@ rejected -13, while their log15 attempts returned ENOSPC -28 and were
 truncated. Shared parallel stderr retains a map-end access and an unbounded
 R5 access; it does not establish which root owns each terminal. All site
 reports reject. Full raw and diagnostic limits remain in sites-1960 and
-r8-result.json. No candidate has been published or executed.
+r8-result.json. Report1963 uses the same objects after the named collection
+repair362e80e2ae: separate unchanged-exporter logs attribute the map endpoint
+failure (value_size22640/off22640/size1;83558 processed) to receive and the
+unbounded R5 access (57657 processed) to send. Both normal loads return-13;
+close again verifies2755. The verbose I/O logs remain truncated/ENOSPC;
+those are separate from the complete ordinary summaries. All three site
+reports still reject. Full control logs and raw are in sites-1963 and
+r8-control-result.json. No candidate has been published or executed.
 
 R5 producer1950/report1951 verified close, rejected receive for nullable
 msg_get_inq and send for a misaligned iov_iter aggregate copy. R6 producer1954

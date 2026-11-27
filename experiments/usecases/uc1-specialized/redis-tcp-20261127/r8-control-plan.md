@@ -16,3 +16,10 @@ untimed diagnostic for the named collection defect, not a repeated timed
 cohort, new component build, publication or execution. All1960 evidence stays.
 The original and changed roots keep the existing 6GiB/4CPU/4workers/60s
 report settings. Do not infer per-root failures from interleaved stderr.
+
+Report1963 completed0. All six diagnostic attempts retained log_level15;
+the unchanged exporter retained its own level4. Its separate ordinary logs
+attribute receive-13 to map-end access (22640/22640/1;83558 processed) and
+send-13 to unbounded R5 (57657 processed). Close verifies2755; all original
+controls verify. I/O verbose attempts remain ENOSPC/truncated, and all
+changed site reports reject. No publication, entry observation or timing.

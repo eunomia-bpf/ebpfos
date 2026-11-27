@@ -1,0 +1,70 @@
+{
+  "version": "redis-tcp-cache-buffer-r8",
+  "producer": 1959,
+  "report": 1963,
+  "returncode": 0,
+  "collection_fix": "362e80e2ae; exporter-log capture no longer overwrites subsequent verbose level",
+  "controls": [
+    {
+      "function": "tcp_recvmsg",
+      "object": "site-input-000002.o",
+      "exporter_syscall_result": -13,
+      "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\ninvalid access to map value, value_size=22640 off=22640 size=1\nR0 min value is outside of the allowed memory range\nverification time 3933970 usec\nstack depth 392+8+0+72\nprocessed 83558 insns (limit 32000000) max_states_per_insn 4 total_states 1075 peak_states 1076 mark_read 0\n",
+      "verbose_load_error": -28,
+      "verbose_log_truncated": true,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_recvmsg",
+      "object": "site-input-000000.o",
+      "exporter_syscall_result": 8,
+      "diagnostic": "verification time 9636 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_sendmsg",
+      "object": "site-input-000006.o",
+      "exporter_syscall_result": -13,
+      "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR5 unbounded memory access, make sure to bounds check any such access\nverification time 607186 usec\nstack depth 184\nprocessed 57657 insns (limit 32000000) max_states_per_insn 4 total_states 853 peak_states 854 mark_read 0\n",
+      "verbose_load_error": -28,
+      "verbose_log_truncated": true,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_sendmsg",
+      "object": "site-input-000004.o",
+      "exporter_syscall_result": 8,
+      "diagnostic": "verification time 3706 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_close",
+      "object": "site-input-000010.o",
+      "exporter_syscall_result": 10,
+      "diagnostic": "verification time 336776 usec\nstack depth 24\nprocessed 2755 insns (limit 32000000) max_states_per_insn 12 total_states 90 peak_states 40 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_close",
+      "object": "site-input-000008.o",
+      "exporter_syscall_result": 9,
+      "diagnostic": "verification time 128958 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    }
+  ],
+  "ordinary": "recv map value endpoint out of range; send unbounded R5; close verified",
+  "site": "all three rejected; no new grants",
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-buffer-controls-sites-20261127"
+}

@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+USECASE11-27 04:45续：1921原组第九臂pair04控制完整0（build49.042728225s、nginx/PG p99573.93/1078.786ms、timeout0、load18.27/runqueue3275731.815572ms），第五候选仍运行，四对中位不作整组判定。Redis r8报告1963在具名日志收集修复362e80e2ae后使用原1959对象，六个verbose均保持15、exporter保持4；分离普通日志确认recv-13为map22640末端字节越界/83558insns，send-13为R5无界偏移/57657insns，close verified2755，三site仍拒绝。完整raw/逐control/CSV已留，无发布/入口/Redis计时、重编镜像或重跑计时组。
+
 VERIFY第55个结束guest的原始数据、逐版本表及验证边界更新完成 3249eaf6bd；55结束/49收据，真实修复流整体仍未完成。
 
 VERIFY11-27 04:33（RQ2/RQ5，item21）：report1962实际dry0/请求核对后rc0，progress-20261127T0433为55结束/49收据=24完整、2部分、23无绑定，另4OOM及2执行故障缺最终状态，前54行逐字段未变。新8f4a1620 __sched_fork普通verified16（29insns/stack0/6930us），包1私有table-only入口/0文本请求、无selected holder；实际绑定/恢复0/0、operations0，load.target_binding/publication为null。加载不算可运行绑定更新或入口执行。pub/detach控制区间125.771640/0.342238ms照录，为零绑定事务，不作文本切换停顿。六clientworker/五字节/buildELFvalidation/pg0但nginx70timeout保留，build111.344984574s、pgbench530/失败0；发布前全活跃、发布后仅Redis，撤回前全结束；holder9119 FD3仍持16，JIT237B/memlock4096B/RSS13762560B分列，无完整退役证明。完整218文件raw/观察JSON/表/1962资源已留，无新guest/重跑/编译/设置或准入变化。1903已完成并按中位规则保留，本轮不重复判定。
