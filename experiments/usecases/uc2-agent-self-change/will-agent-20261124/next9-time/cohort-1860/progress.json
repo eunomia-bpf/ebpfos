@@ -1,6 +1,6 @@
 {
   "job": 1860,
-  "status": "complete0;withdrawn under unchanged all5-faster rule",
+  "status": "complete0;kept under operator median paired-difference rule9b2312e512",
   "snapshot_utc": "2026-11-27T00:36:02.648248+00:00",
   "completed_arms": 10,
   "pairs_complete": 5,
