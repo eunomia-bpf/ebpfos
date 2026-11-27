@@ -65,10 +65,14 @@ static inline int rc_command_frame(const unsigned char *p, unsigned int n,
 
 static inline int rc_word(const unsigned char *p, unsigned int n, const char *word)
 {
-	unsigned int i;
-	for (i = 0; i < n; i++)
-		if (!word[i] || (p[i] & ~32U) != (unsigned char)word[i]) return 0;
-	return !word[n];
+	unsigned int i, length = __builtin_strlen(word);
+	/* All words are source literals. Express the existing exact-word
+	 * comparison with their constant extent instead of indexing a literal
+	 * using a length read from a parsed request. */
+	if (n != length) return 0;
+	for (i = 0; i < length; i++)
+		if ((p[i] & ~32U) != (unsigned char)word[i]) return 0;
+	return 1;
 }
 
 /* No recursive call or artificial loop cap: a RESP2 array contributes its

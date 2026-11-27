@@ -119,13 +119,13 @@ static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
  struct rc_request *r, const unsigned char *reply, unsigned int n)
 {
  struct rc_key key = {};
- unsigned int at = 1;
+ unsigned int at = 1, key_length = r->length;
  int value;
- if (!n || n > sizeof(c->scratch.data) || r->length > RC_KEY ||
+ if (!n || n > sizeof(c->scratch.data) || key_length > RC_KEY ||
   reply[0] != '$' || rc_number(reply, n, &at, &value) != 1 ||
   value < 0 || value > RC_VALUE || n != at + value + 2) return;
- key.length = r->length;
- memcpy(key.data, r->key, r->length);
+ key.length = key_length;
+ memcpy(key.data, r->key, key_length);
  c->scratch.epoch = s->epoch;
  c->scratch.reply_length = n;
  memcpy(c->scratch.data, reply, n);
@@ -138,13 +138,15 @@ static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
 static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
  const unsigned char *p, unsigned int n)
 {
- if (n > RC_FRAME || c->input_length > RC_FRAME - n) { rc_disable(s); return; }
- memcpy(c->input + c->input_length, p, n);
- c->input_length += n;
- while (c->input_length) {
+ unsigned int used = c->input_length;
+ if (n > RC_FRAME || used > RC_FRAME - n) { rc_disable(s); return; }
+ memcpy(c->input + used, p, n);
+ used += n;
+ c->input_length = used;
+ while (used) {
   struct rc_command cmd;
   struct rc_request *r;
-  int length = rc_command_frame(c->input, c->input_length, &cmd), kind;
+  int length = rc_command_frame(c->input, used, &cmd), kind;
   if (length <= 0 || c->pending == RC_PENDING) { rc_disable(s); return; }
   kind = rc_classify(&cmd);
   if (kind < 0 || (kind != RC_OTHER && cmd.size[1] > RC_KEY)) { rc_disable(s); return; }
@@ -158,28 +160,32 @@ static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
   if (kind != RC_GET) { rc_invalidate(s); s->writers++; }
   r->epoch = s->epoch;
   c->pending++;
-  c->input_length -= length;
-  memmove(c->input, c->input + length, c->input_length);
+  used -= length;
+  memmove(c->input, c->input + length, used);
+  c->input_length = used;
  }
 }
 
 static inline void rc_output(struct rc_shared *s, struct rc_connection *c,
  const unsigned char *p, unsigned int n)
 {
- if (n > RC_FRAME || c->output_length > RC_FRAME - n) { rc_disable(s); return; }
- memcpy(c->output + c->output_length, p, n);
- c->output_length += n;
- while (c->output_length) {
+ unsigned int used = c->output_length;
+ if (n > RC_FRAME || used > RC_FRAME - n) { rc_disable(s); return; }
+ memcpy(c->output + used, p, n);
+ used += n;
+ c->output_length = used;
+ while (used) {
   struct rc_request *r;
-  int length = rc_reply_frame(c->output, c->output_length);
+  int length = rc_reply_frame(c->output, used);
   if (!length) return;
   if (length < 0 || !c->pending) { rc_disable(s); return; }
   r = &c->requests[c->head++ & (RC_PENDING - 1)];
   if (r->kind != RC_GET) s->writers--;
   else if (!s->writers && r->epoch == s->epoch) rc_fill(s, c, r, c->output, length);
   c->pending--;
-  c->output_length -= length;
-  memmove(c->output, c->output + length, c->output_length);
+  used -= length;
+  memmove(c->output, c->output + length, used);
+  c->output_length = used;
  }
 }
 
