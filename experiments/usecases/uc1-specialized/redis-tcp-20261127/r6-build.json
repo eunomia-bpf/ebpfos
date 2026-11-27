@@ -27,7 +27,7 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-io-r6",
-  "status": "three entries compiled; ordinary/site pending",
+  "status": "compiled intermediate; no admission/entry; superseded before guest by benchmark CONFIG GET preflight defect",
   "source_commit": "212e1a1da0",
   "producer_job": "1954",
   "producer_request": "/workspaces/store/queue/job-1954/trials/1795752247349183526/request.json",

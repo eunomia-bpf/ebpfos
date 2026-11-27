@@ -28,6 +28,15 @@ int main(void)
 	assert(rc_command_frame((const unsigned char *)"*2\r\n$-2\r\n", 9, &cmd) == -1);
 	assert(rc_reply_frame((const unsigned char *)"$-2\r\n", 5) == -1);
 	assert(rc_reply_frame((const unsigned char *)"$1\r\nx!!", 7) == -1);
+	const unsigned char config[] = "*3\r\n$6\r\nCONFIG\r\n$3\r\nGET\r\n$4\r\nsave\r\n";
+	const unsigned char config_set[] = "*3\r\n$6\r\nCONFIG\r\n$3\r\nSET\r\n$4\r\nsave\r\n";
+	const unsigned char config_reply[] = "*2\r\n$4\r\nsave\r\n$0\r\n\r\n";
+	assert(rc_command_frame(config, sizeof(config)-1, &cmd) == sizeof(config)-1);
+	assert(rc_classify(&cmd) == RC_OTHER);
+	assert(rc_command_frame(config_set, sizeof(config_set)-1, &cmd) == sizeof(config_set)-1);
+	assert(rc_classify(&cmd) == -1);
+	for (i = 0; i < sizeof(config_reply)-1; i++) assert(rc_reply_frame(config_reply, i) == 0);
+	assert(rc_reply_frame(config_reply, sizeof(config_reply)-1) == sizeof(config_reply)-1);
 	puts("RESP2 binary keys/values, every partial prefix, nested and pipelined replies: pass");
 	return 0;
 }

@@ -9,6 +9,8 @@
 #define RC_PENDING 64
 #define RC_BYTES (64UL * 1024 * 1024)
 
+enum rc_kind { RC_GET, RC_SET, RC_OTHER };
+
 struct rc_command {
 	const unsigned char *arg[4];
 	unsigned int size[4], count;
@@ -105,3 +107,21 @@ static inline int rc_reply_frame(const unsigned char *p, unsigned int n)
 	}
 	return at;
 }
+
+static inline int rc_classify(const struct rc_command *cmd)
+{
+ if (cmd->count == 2 && rc_word(cmd->arg[0], cmd->size[0], "GET")) return RC_GET;
+ if (cmd->count == 3 && rc_word(cmd->arg[0], cmd->size[0], "SET")) return RC_SET;
+ if ((cmd->count == 1 && rc_word(cmd->arg[0], cmd->size[0], "PING")) ||
+  (cmd->count == 4 && rc_word(cmd->arg[0], cmd->size[0], "CLIENT") &&
+   rc_word(cmd->arg[1], cmd->size[1], "SETINFO"))) return RC_OTHER;
+ /* The unchanged redis-benchmark fetches these settings before its first
+  * SET/GET. Forward them, invalidate, and wait for the complete array reply;
+  * neither query changes the selected database or value semantics. */
+ if (cmd->count == 3 && rc_word(cmd->arg[0], cmd->size[0], "CONFIG") &&
+  rc_word(cmd->arg[1], cmd->size[1], "GET") &&
+  (rc_word(cmd->arg[2], cmd->size[2], "SAVE") ||
+   rc_word(cmd->arg[2], cmd->size[2], "APPENDONLY"))) return RC_OTHER;
+ return -1;
+}
+

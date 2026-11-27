@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Component state is owned by standard BPF maps. No Linux heap pointer is
  * persisted in a map value and subsequently reinterpreted by this source. */
-enum rc_kind { RC_GET, RC_SET, RC_OTHER };
 struct rc_request {
  unsigned long epoch;
  unsigned int length;
@@ -134,16 +133,6 @@ static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
   * map bounds payload capacity, excluding kernel map bookkeeping. */
  ((long (*)(const void *, const void *, const void *, unsigned long))
   (unsigned long)BPF_FUNC_map_update_elem)(&uc1_redis_cache, &key, &c->scratch, BPF_ANY);
-}
-
-static inline int rc_classify(const struct rc_command *cmd)
-{
- if (cmd->count == 2 && rc_word(cmd->arg[0], cmd->size[0], "GET")) return RC_GET;
- if (cmd->count == 3 && rc_word(cmd->arg[0], cmd->size[0], "SET")) return RC_SET;
- if ((cmd->count == 1 && rc_word(cmd->arg[0], cmd->size[0], "PING")) ||
-  (cmd->count == 4 && rc_word(cmd->arg[0], cmd->size[0], "CLIENT") &&
-   rc_word(cmd->arg[1], cmd->size[1], "SETINFO"))) return RC_OTHER;
- return -1;
 }
 
 static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
