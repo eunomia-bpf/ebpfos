@@ -51,7 +51,7 @@
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
   "version": "redis-tcp-cache-loop-r18",
-  "status": "missing-callback-provider repair queued;three support functions and three publication roots",
+  "status": "provider repair2035 complete;three actual callback providers now emitted;first repaired ordinary/site pending",
   "source_commit": "da816d140f",
   "host_compile_job": "2028",
   "host_compile_receipt": "/workspaces/store/queue/job-2028/trials/1795774538490278990/receipt.json",

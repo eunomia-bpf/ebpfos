@@ -1,0 +1,74 @@
+{
+  "providers": {
+    "rc_number_step": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-loop-providers-20261127/component/compiled/86/lowered.bc",
+    "rc_line_step": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-loop-providers-20261127/component/compiled/87/lowered.bc",
+    "rc_compact_step": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-loop-providers-20261127/component/compiled/88/lowered.bc"
+  },
+  "objects": {
+    "object-0.o": [
+      {
+        "name": "rc_reply_frame",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 1208
+      },
+      {
+        "name": "rc_compact",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 112
+      },
+      {
+        "name": "rc_number_step",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 200
+      },
+      {
+        "name": "rc_line_step",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 112
+      },
+      {
+        "name": "rc_compact_step",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 96
+      }
+    ],
+    "object-1.o": [
+      {
+        "name": "rc_command_frame",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 1448
+      },
+      {
+        "name": "rc_input",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 2608
+      },
+      {
+        "name": "rc_compact",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 112
+      },
+      {
+        "name": "rc_number_step",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 200
+      },
+      {
+        "name": "rc_compact_step",
+        "type": "STT_FUNC",
+        "section": 2,
+        "size": 96
+      }
+    ],
+    "object-2.o": []
+  }
+}

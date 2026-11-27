@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R18 missing-callback-provider repair30b6918788 uses only the existing
+source_proposal functions/targets distinction. Producer2035 completes0 with
+three publication entries;rc_number_step/rc_line_step/rc_compact_step are
+compiled provider bodies and actual BPF functions in send,number/compact in
+receive. No Native symbol or contract was fabricated;compiler/verifier/JIT
+are unchanged. Component C and host2030 diagnostic remain unchanged. Repaired
+dry hasfouravailable I/O requests;close is not repeated. This corrects the
+missing provider input seen in2031 but is not yet ordinary/site admission,
+helper execution,publication or Redis gain. See producer-2035 and
+r18-provider-emission.json. Original2029/2031 raw remains preserved.
+
 R18 report2031/review2032 complete0;inner/export/launch0. Both originals
 ordinaryverified/siteaccepted;both I/O candidates fail Native relocation
 -ENOENT for rc_number_step,processed0. This is not a body safety rejection,
