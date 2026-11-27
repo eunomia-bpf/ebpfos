@@ -1,0 +1,308 @@
+{
+  "target": "memcg_state_val_in_pages",
+  "source": "/workspaces/repository/kernel/mm/memcontrol.c",
+  "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-memcg-unit-shifts/memcg_state_val_in_pages.c",
+  "recipe": "mm/.memcontrol.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "functions": [
+    "memcg_state_val_in_pages"
+  ],
+  "definitions": {
+    "memcg_state_val_in_pages": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-memcg-unit-shifts/memcg_state_val_in_pages.c"
+  },
+  "preamble": null,
+  "original_callee_imports": [],
+  "support_functions": [],
+  "entry_functions": [
+    "mod_memcg_lruvec_state"
+  ],
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-20261127/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-20261127/memcontrol.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-20261127/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-20261127/bound/bound-0.o",
+      "program": "mod_memcg_lruvec_state",
+      "target": "mod_memcg_lruvec_state",
+      "tier": "auto",
+      "source_sections": [
+        ".text.mod_memcg_lruvec_state"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "mod_memcg_lruvec_state": {
+          "source_origins": {
+            "mod_memcg_lruvec_state": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/mm/memcontrol.c",
+                "line": 941,
+                "linkage_name": "",
+                "name": "mod_memcg_lruvec_state",
+                "unit": "/ebpfos/source/mm/memcontrol.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "arch_atomic_read",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                  "line": 13,
+                  "linkage_name": "",
+                  "name": "arch_atomic64_read",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                  "line": 23,
+                  "linkage_name": "",
+                  "name": "arch_atomic64_add",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 78,
+                  "linkage_name": "",
+                  "name": "__preempt_count_add",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 93,
+                  "linkage_name": "",
+                  "name": "__preempt_count_dec_and_test",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 455,
+                  "linkage_name": "",
+                  "name": "raw_atomic_read",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2581,
+                  "linkage_name": "",
+                  "name": "raw_atomic64_read",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2670,
+                  "linkage_name": "",
+                  "name": "raw_atomic64_add",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 3186,
+                  "linkage_name": "",
+                  "name": "atomic_long_read",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 3258,
+                  "linkage_name": "",
+                  "name": "atomic_long_add",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                  "line": 35,
+                  "linkage_name": "",
+                  "name": "raw_atomic_long_read",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                  "line": 118,
+                  "linkage_name": "",
+                  "name": "raw_atomic_long_add",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/cpumask.h",
+                  "line": 1215,
+                  "linkage_name": "",
+                  "name": "num_online_cpus",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/jump_label.h",
+                  "line": 246,
+                  "linkage_name": "",
+                  "name": "static_key_count",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mmzone.h",
+                  "line": 1663,
+                  "linkage_name": "",
+                  "name": "lruvec_pgdat",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/trace/events/memcg.h",
+                  "line": 41,
+                  "linkage_name": "",
+                  "name": "trace_mod_memcg_lruvec_state",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memcontrol.c",
+                  "line": 459,
+                  "linkage_name": "",
+                  "name": "memcg_stats_index",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memcontrol.c",
+                  "line": 666,
+                  "linkage_name": "",
+                  "name": "memcg_vmstats_needs_flush",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memcontrol.c",
+                  "line": 672,
+                  "linkage_name": "",
+                  "name": "memcg_rstat_updated",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memcontrol.c",
+                  "line": 782,
+                  "linkage_name": "",
+                  "name": "memcg_state_val_in_pages",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memcontrol.c",
+                  "line": 916,
+                  "linkage_name": "",
+                  "name": "__mod_memcg_lruvec_state",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                }
+              ],
+              "instructions_without_location": 8,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            },
+            "__do_trace_mod_memcg_lruvec_state": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/include/trace/events/memcg.h",
+                "line": 41,
+                "linkage_name": "",
+                "name": "__do_trace_mod_memcg_lruvec_state",
+                "unit": "/ebpfos/source/mm/memcontrol.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 218,
+                  "linkage_name": "",
+                  "name": "variable_test_bit",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/cpumask.h",
+                  "line": 647,
+                  "linkage_name": "",
+                  "name": "cpumask_test_cpu",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/cpumask.h",
+                  "line": 1229,
+                  "linkage_name": "",
+                  "name": "cpu_online",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 380,
+                  "linkage_name": "",
+                  "name": "srcu_read_lock_fast_notrace",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 527,
+                  "linkage_name": "",
+                  "name": "srcu_read_unlock_fast_notrace",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 634,
+                  "linkage_name": "",
+                  "name": "class_srcu_fast_notrace_constructor",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 634,
+                  "linkage_name": "",
+                  "name": "class_srcu_fast_notrace_destructor",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 638,
+                  "linkage_name": "",
+                  "name": "__class_srcu_fast_notrace_constructor_attrs",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcutree.h",
+                  "line": 289,
+                  "linkage_name": "",
+                  "name": "__srcu_read_lock_fast",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcutree.h",
+                  "line": 313,
+                  "linkage_name": "",
+                  "name": "__srcu_read_unlock_fast",
+                  "unit": "/ebpfos/source/mm/memcontrol.c"
+                }
+              ],
+              "instructions_without_location": 0,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      },
+      "constant_pool": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-20261127/bound/constants-0.o"
+    }
+  ]
+}

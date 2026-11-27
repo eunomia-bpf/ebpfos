@@ -225,7 +225,7 @@ output. The standard producer original=True inherits original field facts;
 it does not adapt the specialized Native ABI (native_entry_abi defaultsFalse).
 Do not infer ABI compatibility from that option or an ordinary verified row.
 Any actual mismatch is a producer/publication dependency, not a code-safety
-verdict. No hand-written adapter, inferred contract, ABI fix or grant is introduced.
+verdict. No hand-written adapter, inferred contract or grant is introduced.
 The existing source producer and item19 decide what they can emit/load.
 If unchanged root code survives, retain it without timing. If refused, retain
 full refusal without trusted fallback. Neither is a performance result.
@@ -244,3 +244,18 @@ and services. Keep iff median(candidate-control build seconds)<0 plus existing
 integrity/pub-rest pass; all failed rows/service tails/contention retained.
 No new check, image build, tuning, cohort rerun, paper or design edit.
 First-profile anchor12:52:56.768135562Z remains; no first-kept gain yet.
+
+
+### Named producer dependency2118
+
+Actual2118 root has3 arguments while frozen original has4. It is retained,
+not passed to a guest or publication. The existing experiment preparer now
+forwards source_proposal.prepare(native_entry_abi=True), invoking its existing
+source-register-abi/argpromotion path. This repairs a concrete omitted producer
+operation, without a new compiler/loader check or mode flag. Same source and
+persistent output are reprocessed once for this named defect; full2118 output
+is retained in producer-2118 before replacement. The next queued production
+validates actual root code/prototype mapping; success is not assumed from
+selecting this option. Existing ordinary/site path and original one-cohort
+rule remain; no timing has occurred. This changes executability, not the
+hypothesis, workload, expected answer or keep rule.

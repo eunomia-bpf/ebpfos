@@ -44,7 +44,7 @@ def main():
     recipe=args.recipe
     record=dict(target=target,source=str(source),definition=str(definition),recipe=str(recipe),
         image_build=False,guest=False,publication=False,site_review='pending',
-        original_field_facts=True,functions=functions,
+        original_field_facts=True,native_entry_abi=True,functions=functions,
         definitions={name:str(path) for name,path in definitions.items()},
         preamble=str(args.preamble) if args.preamble else None,
         original_callee_imports=args.import_callee,
@@ -92,7 +92,7 @@ def main():
         name=str(source.resolve()),**{'external-contents':str(changed.resolve()),
         'use-external-name':False})]),indent=2)+'\n')
     entries=prepare(args.tree,recipe,list(dict.fromkeys([*functions,*entries_requested,*args.support_function])),args.out/'component',source=source,
-        overlay=overlay,targets=entries_requested,original=True)
+        overlay=overlay,targets=entries_requested,original=True,native_entry_abi=True)
     compiler=args.tree/'compiler'
     image=args.tree/'inputs/native.vmlinux'
     resolver=TargetBindings(image,census=compiler/'census-unit',ids=compiler/'koperation-ids')

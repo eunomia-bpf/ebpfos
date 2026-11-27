@@ -396,3 +396,27 @@ source declares3. Standard original=True inherits field facts and does not
 itself adapt ABI. A mismatched output would be a concrete dependency result;
 ordinary verified alone would not establish runnable Native publication.
 No rule, contract, check, measurement setting or frozen artifact changes.
+
+
+## memcg-unit-shifts producer2118 and named ABI dependency
+
+Producer2118/trial1795810519971581015 completed0 with one text_target, not an
+admission or publication. Complete raw/preparation/resources and original/
+candidate disassemblies are retained in producer-2118. Actual original root
+text1224B has4 BTF arguments: pointer, __ebpfos_bits32, node_stat_item, int.
+Candidate1184B has3: pointer, node_stat_item, int. Candidate instructions read
+lruvec fields at-64/+136; original Native expects already-promoted memcg/
+node-id arguments. The same symbol name does not make this a runnable
+replacement. No ordinary/site guest, publication or timing is run on2118.
+
+Named cause: this experiment prepare.py omitted the already-implemented
+native_entry_abi path in source_proposal.prepare; original=True inherits
+field facts only. The narrow repair forwards native_entry_abi=True to the
+existing register-ABI/argpromotion mechanism and records that fact. No new
+adapter, check, mode, compiler rule, contract or image build is introduced.
+The corrected source proposal uses the same persistent out;2118 raw remains
+in its committed archive. Reproduction is the actual3-vs4 BTF observation;
+validation is one corrective producer run and inspection of actual root code/
+prototype, followed by the existing item19 path if runnable. No timed cohort
+has been consumed or repeated. ABI equality alone will not prove layout or
+source equivalence; the ordinary/site limitations remain.
