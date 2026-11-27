@@ -1,0 +1,23 @@
+{
+  "producer_job": 2104,
+  "returncode": 0,
+  "entries": [
+    {
+      "target": "__x64_sys_read",
+      "program": "__x64_sys_read",
+      "text_target": true,
+      "tier": "auto"
+    },
+    {
+      "target": "__x64_sys_write",
+      "program": "__x64_sys_write",
+      "text_target": true,
+      "tier": "auto"
+    }
+  ],
+  "entry_callees_file": "producer-2104/component-extracted-functions-0.tsv.gz",
+  "native_ksys_call": false,
+  "read_direct_tcp": true,
+  "write_direct_tcp": true,
+  "claim": "emitted source entry/callee evidence,not execution or admission"
+}

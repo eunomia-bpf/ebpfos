@@ -1,0 +1,45 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "__x64_sys_read-original",
+      "baseline": "__x64_sys_read-original",
+      "family": "redis-syscall-shortcut",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__x64_sys_read"
+      ]
+    },
+    {
+      "id": "__x64_sys_read-shortcut",
+      "baseline": "__x64_sys_read-original",
+      "family": "redis-syscall-shortcut",
+      "files": "{tree}/raw/redis-syscall-shortcut-r3-20261127/package/files.json",
+      "functions": [
+        "__x64_sys_read"
+      ]
+    },
+    {
+      "id": "__x64_sys_write-original",
+      "baseline": "__x64_sys_write-original",
+      "family": "redis-syscall-shortcut",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "__x64_sys_write"
+      ]
+    },
+    {
+      "id": "__x64_sys_write-shortcut",
+      "baseline": "__x64_sys_write-original",
+      "family": "redis-syscall-shortcut",
+      "files": "{tree}/raw/redis-syscall-shortcut-r3-20261127/package/files.json",
+      "functions": [
+        "__x64_sys_write"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "mount_bpffs": true,
+  "log_bytes": 301989888,
+  "retain_live_log": true
+}

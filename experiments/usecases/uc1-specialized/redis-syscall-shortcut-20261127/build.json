@@ -36,11 +36,14 @@
     "ksys_read",
     "ksys_write"
   ],
-  "status": "r3 producer pending;stock non-exported send trace thunk compiled as existing support body",
+  "status": "r3 producer complete0;two syscall entry bodies,report next",
   "coordinator_selection": "19:24UTC candidate3",
   "verifier_is_publication_gate": false,
   "failed_producer_jobs": [
     2102,
     2103
-  ]
+  ],
+  "producer_job": 2104,
+  "producer_returncode": 0,
+  "producer_entries": 2
 }
