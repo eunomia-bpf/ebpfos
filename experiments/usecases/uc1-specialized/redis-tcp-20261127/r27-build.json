@@ -29,7 +29,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "preflight actualverified2/pubrestore2/2;trusted five-pair2097running;verdicts report-only",
+  "status": "single trusted five-pair cohort running;completed-arm prefix retained without keep verdict",
   "coordinator_note": "2026-11-27 18:50Z minimal prefetched fixed GET before broader path",
   "roots": [
     "tcp_recvmsg",
@@ -54,5 +54,13 @@
   "preflight_repaired_returncode": 0,
   "preflight_repaired_result": "preflight-2096",
   "cohort_job": 2097,
-  "cohort_receipt": "/workspaces/store/queue/job-2097/trials/1795806664254111754/receipt.json"
+  "cohort_receipt": "/workspaces/store/queue/job-2097/trials/1795806664254111754/receipt.json",
+  "preflight_kernel_get_replies": 612353,
+  "preflight_integrity_mismatches": 0,
+  "preflight_publication_restoration": [
+    2,
+    2
+  ],
+  "cohort_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127",
+  "cohort_mode": "existing loader default trusted;verifier/site report only per operator18:55Z"
 }

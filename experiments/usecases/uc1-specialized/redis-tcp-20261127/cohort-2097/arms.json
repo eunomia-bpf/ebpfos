@@ -1,0 +1,1216 @@
+[
+  {
+    "arm": "control",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127/pair-00-control",
+    "preflight": false,
+    "result": {
+      "candidate": false,
+      "preflight": false,
+      "command": [
+        "redis-benchmark",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "6379",
+        "--threads",
+        "4",
+        "--seed",
+        "42",
+        "-t",
+        "set,get",
+        "-n",
+        "1000000",
+        "-c",
+        "32",
+        "-r",
+        "100000",
+        "-d",
+        "256",
+        "--csv"
+      ],
+      "snapshot_entries": 100001,
+      "snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "table_entries": 99997,
+      "map_info": null,
+      "redis_get_before": 200001,
+      "benchmark_returncode": 0,
+      "benchmark_seconds": 61.363468696000005,
+      "redis_get_after": 1200001,
+      "redis_get_delta": 1000000,
+      "kernel_get_replies": 0,
+      "after_snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "integrity_mismatches": 0,
+      "current_socket_state": [],
+      "returncode": 0
+    },
+    "publication": null,
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "get_rps": 34140.18,
+    "get_p99_ms": 2.703,
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 56,
+      "host_load1_max": 4.83,
+      "host_window_seconds": 60.979927477,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3641037,
+          "runtime_ns": 60796605551,
+          "runqueue_wait_ns": 25385670,
+          "timeslices": 1706,
+          "sampled_span_seconds": 60.979927477,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.979927477,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3641038,
+          "runtime_ns": 60943991731,
+          "runqueue_wait_ns": 3568520,
+          "timeslices": 648,
+          "sampled_span_seconds": 60.979927477,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.979927477,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 2,
+          "tid": 3641039,
+          "runtime_ns": 60947773841,
+          "runqueue_wait_ns": 1039590,
+          "timeslices": 498,
+          "sampled_span_seconds": 60.979927477,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.979927477,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 3,
+          "tid": 3641040,
+          "runtime_ns": 60887827301,
+          "runqueue_wait_ns": 5082000,
+          "timeslices": 983,
+          "sampled_span_seconds": 60.979927477,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.979927477,
+          "final_window_sample_readable": true
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 35.07578
+    },
+    "redis_shutdown": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "pair": 0
+  },
+  {
+    "arm": "candidate",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127/pair-00-candidate",
+    "preflight": false,
+    "result": {
+      "candidate": true,
+      "preflight": false,
+      "command": [
+        "redis-benchmark",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "6379",
+        "--threads",
+        "4",
+        "--seed",
+        "42",
+        "-t",
+        "set,get",
+        "-n",
+        "1000000",
+        "-c",
+        "32",
+        "-r",
+        "100000",
+        "-d",
+        "256",
+        "--csv"
+      ],
+      "snapshot_entries": 100001,
+      "snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "table_entries": 99997,
+      "map_info": {
+        "type": 1,
+        "id": 4,
+        "key_size": 16,
+        "value_size": 264,
+        "max_entries": 239674,
+        "flags": 129
+      },
+      "redis_get_before": 200001,
+      "benchmark_returncode": 0,
+      "benchmark_seconds": 59.623490332,
+      "redis_get_after": 566269,
+      "redis_get_delta": 366268,
+      "kernel_get_replies": 633732,
+      "after_snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "integrity_mismatches": 0,
+      "current_socket_state": [],
+      "returncode": 0
+    },
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 2,
+      "restored_entries": 2,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 2
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "functions": [
+        {
+          "function": "tcp_close",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "tcp_close",
+                "object": "object-1.o",
+                "load_error": 0,
+                "program": "tcp_close",
+                "program_id": 5,
+                "target_btf_id": 105821,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 11717 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "tcp_close": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/tcp.c",
+                      "line": 3043,
+                      "linkage_name": "",
+                      "name": "tcp_close",
+                      "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                        "line": 91,
+                        "linkage_name": "",
+                        "name": "arch_atomic_fetch_add",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                        "line": 941,
+                        "linkage_name": "",
+                        "name": "raw_atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                        "line": 397,
+                        "linkage_name": "",
+                        "name": "atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 387,
+                        "linkage_name": "",
+                        "name": "__refcount_sub_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 430,
+                        "linkage_name": "",
+                        "name": "__refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 448,
+                        "linkage_name": "",
+                        "name": "refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 2008,
+                        "linkage_name": "",
+                        "name": "sock_put",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      }
+                    ],
+                    "instructions_without_location": 2,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "function": "tcp_recvmsg",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "tcp_recvmsg",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "tcp_recvmsg",
+                "program_id": 9,
+                "target_btf_id": 106038,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 649 usec\nstack depth 296\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "tcp_recvmsg": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/tcp.c",
+                      "line": 2664,
+                      "linkage_name": "",
+                      "name": "tcp_recvmsg",
+                      "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                        "line": 199,
+                        "linkage_name": "",
+                        "name": "constant_test_bit",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                        "line": 230,
+                        "linkage_name": "",
+                        "name": "arch_test_bit",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                        "line": 20,
+                        "linkage_name": "",
+                        "name": "get_current",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                        "line": 139,
+                        "linkage_name": "",
+                        "name": "_test_bit",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/sched.h",
+                        "line": 2078,
+                        "linkage_name": "",
+                        "name": "test_tsk_thread_flag",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/sched/signal.h",
+                        "line": 382,
+                        "linkage_name": "",
+                        "name": "task_sigpending",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/sched/signal.h",
+                        "line": 387,
+                        "linkage_name": "",
+                        "name": "signal_pending",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1938,
+                        "linkage_name": "",
+                        "name": "skb_queue_empty_lockless",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/thread_info.h",
+                        "line": 131,
+                        "linkage_name": "",
+                        "name": "test_ti_thread_flag",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/busy_poll.h",
+                        "line": 27,
+                        "linkage_name": "",
+                        "name": "napi_id_valid",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/busy_poll.h",
+                        "line": 45,
+                        "linkage_name": "",
+                        "name": "sk_can_busy_loop",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/busy_poll.h",
+                        "line": 117,
+                        "linkage_name": "",
+                        "name": "sk_busy_loop",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1059,
+                        "linkage_name": "",
+                        "name": "sock_flag",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/net/ipv4/tcp.c",
+                        "line": 2414,
+                        "linkage_name": "tcp_inq_hint",
+                        "name": "tcp_inq_hint",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                        "line": 39,
+                        "linkage_name": "",
+                        "name": "rc_connection",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                        "line": 59,
+                        "linkage_name": "",
+                        "name": "rc_get",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      }
+                    ],
+                    "instructions_without_location": 34,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 2,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "get_rps": 35350.68,
+    "get_p99_ms": 2.631,
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 55,
+      "host_load1_max": 7.94,
+      "host_window_seconds": 59.63137462,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3642605,
+          "runtime_ns": 53282218551,
+          "runqueue_wait_ns": 125768120,
+          "timeslices": 30179,
+          "sampled_span_seconds": 59.63137462,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 59.63137462,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3642606,
+          "runtime_ns": 57846333441,
+          "runqueue_wait_ns": 68043750,
+          "timeslices": 14827,
+          "sampled_span_seconds": 59.63137462,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 59.63137462,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 2,
+          "tid": 3642607,
+          "runtime_ns": 56389469711,
+          "runqueue_wait_ns": 28615730,
+          "timeslices": 26305,
+          "sampled_span_seconds": 59.63137462,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 59.63137462,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 3,
+          "tid": 3642608,
+          "runtime_ns": 56352404413,
+          "runqueue_wait_ns": 77914200,
+          "timeslices": 26361,
+          "sampled_span_seconds": 59.63137462,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 59.63137462,
+          "final_window_sample_readable": true
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 300.3418
+    },
+    "redis_shutdown": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "pair": 0
+  },
+  {
+    "arm": "candidate",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127/pair-01-candidate",
+    "preflight": false,
+    "result": {
+      "candidate": true,
+      "preflight": false,
+      "command": [
+        "redis-benchmark",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "6379",
+        "--threads",
+        "4",
+        "--seed",
+        "42",
+        "-t",
+        "set,get",
+        "-n",
+        "1000000",
+        "-c",
+        "32",
+        "-r",
+        "100000",
+        "-d",
+        "256",
+        "--csv"
+      ],
+      "snapshot_entries": 100001,
+      "snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "table_entries": 99997,
+      "map_info": {
+        "type": 1,
+        "id": 4,
+        "key_size": 16,
+        "value_size": 264,
+        "max_entries": 239674,
+        "flags": 129
+      },
+      "redis_get_before": 200001,
+      "benchmark_returncode": 0,
+      "benchmark_seconds": 62.371974483,
+      "redis_get_after": 563841,
+      "redis_get_delta": 363840,
+      "kernel_get_replies": 636160,
+      "after_snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "integrity_mismatches": 0,
+      "current_socket_state": [],
+      "returncode": 0
+    },
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 2,
+      "restored_entries": 2,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 2
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "functions": [
+        {
+          "function": "tcp_close",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "tcp_close",
+                "object": "object-1.o",
+                "load_error": 0,
+                "program": "tcp_close",
+                "program_id": 5,
+                "target_btf_id": 105821,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 9896 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "tcp_close": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/tcp.c",
+                      "line": 3043,
+                      "linkage_name": "",
+                      "name": "tcp_close",
+                      "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                        "line": 91,
+                        "linkage_name": "",
+                        "name": "arch_atomic_fetch_add",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                        "line": 941,
+                        "linkage_name": "",
+                        "name": "raw_atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                        "line": 397,
+                        "linkage_name": "",
+                        "name": "atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 387,
+                        "linkage_name": "",
+                        "name": "__refcount_sub_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 430,
+                        "linkage_name": "",
+                        "name": "__refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 448,
+                        "linkage_name": "",
+                        "name": "refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 2008,
+                        "linkage_name": "",
+                        "name": "sock_put",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      }
+                    ],
+                    "instructions_without_location": 2,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "function": "tcp_recvmsg",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "tcp_recvmsg",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "tcp_recvmsg",
+                "program_id": 9,
+                "target_btf_id": 106038,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 538 usec\nstack depth 296\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "tcp_recvmsg": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/tcp.c",
+                      "line": 2664,
+                      "linkage_name": "",
+                      "name": "tcp_recvmsg",
+                      "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                        "line": 199,
+                        "linkage_name": "",
+                        "name": "constant_test_bit",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                        "line": 230,
+                        "linkage_name": "",
+                        "name": "arch_test_bit",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                        "line": 20,
+                        "linkage_name": "",
+                        "name": "get_current",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                        "line": 139,
+                        "linkage_name": "",
+                        "name": "_test_bit",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/sched.h",
+                        "line": 2078,
+                        "linkage_name": "",
+                        "name": "test_tsk_thread_flag",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/sched/signal.h",
+                        "line": 382,
+                        "linkage_name": "",
+                        "name": "task_sigpending",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/sched/signal.h",
+                        "line": 387,
+                        "linkage_name": "",
+                        "name": "signal_pending",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1938,
+                        "linkage_name": "",
+                        "name": "skb_queue_empty_lockless",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/thread_info.h",
+                        "line": 131,
+                        "linkage_name": "",
+                        "name": "test_ti_thread_flag",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/busy_poll.h",
+                        "line": 27,
+                        "linkage_name": "",
+                        "name": "napi_id_valid",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/busy_poll.h",
+                        "line": 45,
+                        "linkage_name": "",
+                        "name": "sk_can_busy_loop",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/busy_poll.h",
+                        "line": 117,
+                        "linkage_name": "",
+                        "name": "sk_busy_loop",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1059,
+                        "linkage_name": "",
+                        "name": "sock_flag",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/net/ipv4/tcp.c",
+                        "line": 2414,
+                        "linkage_name": "tcp_inq_hint",
+                        "name": "tcp_inq_hint",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                        "line": 39,
+                        "linkage_name": "",
+                        "name": "rc_connection",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                        "line": 59,
+                        "linkage_name": "",
+                        "name": "rc_get",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      }
+                    ],
+                    "instructions_without_location": 34,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 2,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "get_rps": 36306.87,
+    "get_p99_ms": 2.799,
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 57,
+      "host_load1_max": 11.48,
+      "host_window_seconds": 62.657613469,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3643757,
+          "runtime_ns": 60348041270,
+          "runqueue_wait_ns": 133088310,
+          "timeslices": 16333,
+          "sampled_span_seconds": 62.657613469,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 62.657613469,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3643758,
+          "runtime_ns": 59000349751,
+          "runqueue_wait_ns": 172864040,
+          "timeslices": 26360,
+          "sampled_span_seconds": 62.657613469,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 62.657613469,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 2,
+          "tid": 3643759,
+          "runtime_ns": 58341399921,
+          "runqueue_wait_ns": 238150240,
+          "timeslices": 33217,
+          "sampled_span_seconds": 62.657613469,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 62.657613469,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 3,
+          "tid": 3643760,
+          "runtime_ns": 59832541440,
+          "runqueue_wait_ns": 78790430,
+          "timeslices": 23555,
+          "sampled_span_seconds": 62.657613469,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 62.657613469,
+          "final_window_sample_readable": true
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 622.89302
+    },
+    "redis_shutdown": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "pair": 1
+  },
+  {
+    "arm": "control",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127/pair-01-control",
+    "preflight": false,
+    "result": {
+      "candidate": false,
+      "preflight": false,
+      "command": [
+        "redis-benchmark",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "6379",
+        "--threads",
+        "4",
+        "--seed",
+        "42",
+        "-t",
+        "set,get",
+        "-n",
+        "1000000",
+        "-c",
+        "32",
+        "-r",
+        "100000",
+        "-d",
+        "256",
+        "--csv"
+      ],
+      "snapshot_entries": 100001,
+      "snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "table_entries": 99997,
+      "map_info": null,
+      "redis_get_before": 200001,
+      "benchmark_returncode": 0,
+      "benchmark_seconds": 70.54715625,
+      "redis_get_after": 1200001,
+      "redis_get_delta": 1000000,
+      "kernel_get_replies": 0,
+      "after_snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "integrity_mismatches": 0,
+      "current_socket_state": [],
+      "returncode": 0
+    },
+    "publication": null,
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "get_rps": 32204.04,
+    "get_p99_ms": 2.775,
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 63,
+      "host_load1_max": 12.38,
+      "host_window_seconds": 70.237911952,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3645047,
+          "runtime_ns": 68146287110,
+          "runqueue_wait_ns": 1863094859,
+          "timeslices": 6233,
+          "sampled_span_seconds": 70.237911952,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 70.237911952,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3645048,
+          "runtime_ns": 67712364970,
+          "runqueue_wait_ns": 2327631779,
+          "timeslices": 5384,
+          "sampled_span_seconds": 70.237911952,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 70.237911952,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 2,
+          "tid": 3645049,
+          "runtime_ns": 67963386500,
+          "runqueue_wait_ns": 2134661469,
+          "timeslices": 3992,
+          "sampled_span_seconds": 70.237911952,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 70.237911952,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 3,
+          "tid": 3645050,
+          "runtime_ns": 66344552360,
+          "runqueue_wait_ns": 3712948129,
+          "timeslices": 2197,
+          "sampled_span_seconds": 70.237911952,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 70.237911952,
+          "final_window_sample_readable": true
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 10038.336236
+    },
+    "redis_shutdown": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "pair": 1
+  },
+  {
+    "arm": "control",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127/pair-02-control",
+    "preflight": false,
+    "result": {
+      "candidate": false,
+      "preflight": false,
+      "command": [
+        "redis-benchmark",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        "6379",
+        "--threads",
+        "4",
+        "--seed",
+        "42",
+        "-t",
+        "set,get",
+        "-n",
+        "1000000",
+        "-c",
+        "32",
+        "-r",
+        "100000",
+        "-d",
+        "256",
+        "--csv"
+      ],
+      "snapshot_entries": 100001,
+      "snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "table_entries": 99997,
+      "map_info": null,
+      "redis_get_before": 200001,
+      "benchmark_returncode": 0,
+      "benchmark_seconds": 60.362506356,
+      "redis_get_after": 1200001,
+      "redis_get_delta": 1000000,
+      "kernel_get_replies": 0,
+      "after_snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+      "integrity_mismatches": 0,
+      "current_socket_state": [],
+      "returncode": 0
+    },
+    "publication": null,
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "get_rps": 34431.71,
+    "get_p99_ms": 2.647,
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 56,
+      "host_load1_max": 8.46,
+      "host_window_seconds": 60.136168783,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3646409,
+          "runtime_ns": 59875081901,
+          "runqueue_wait_ns": 29491740,
+          "timeslices": 1818,
+          "sampled_span_seconds": 60.136168783,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.136168783,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3646410,
+          "runtime_ns": 60020825011,
+          "runqueue_wait_ns": 6157370,
+          "timeslices": 1085,
+          "sampled_span_seconds": 60.136168783,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.136168783,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 2,
+          "tid": 3646411,
+          "runtime_ns": 59994731261,
+          "runqueue_wait_ns": 3278960,
+          "timeslices": 735,
+          "sampled_span_seconds": 60.136168783,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.136168783,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 3,
+          "tid": 3646412,
+          "runtime_ns": 60022763451,
+          "runqueue_wait_ns": 6831190,
+          "timeslices": 831,
+          "sampled_span_seconds": 60.136168783,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 60.136168783,
+          "final_window_sample_readable": true
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 45.75926
+    },
+    "redis_shutdown": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "pair": 2
+  }
+]
