@@ -1,0 +1,16 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "review",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-linux-folio-single-advance-sites-20261127"
+  ],
+  "lane": "VERIFY",
+  "cwd": "/workspaces/repository",
+  "memory_gib": 8.0
+}

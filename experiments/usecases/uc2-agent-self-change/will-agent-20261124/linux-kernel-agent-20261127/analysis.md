@@ -346,3 +346,27 @@ maps it to object-0_13080.o. Actual component text shrinks1160 to1120B (145 to
 alone is no runtime or admission result. No frozen-image build/publication/
 timing occurred. Proceed with the unchanged item19 original/candidate normal
 and site path; no independent gain result exists yet.
+
+
+## folio-single-advance completed ordinary/site preflight2112/2114
+
+The original single guest2112 completed0 with launch/export0; standalone site
+report2114 also completed0. Original/candidate normal control both reject-13,
+matching verbose ordinary observations. Original PC23/processed24 and candidate
+PC27/processed28 reject the same variable-offset xa_node read in inlined
+xa_entry, include/linux/xarray.h:1226: R4 ptr_xa_node, fixed offset48 and
+variable offset(0x0;0x1f8). Both native_sequence=false, logs untruncated,
+direct-load correspondence unambiguous and syscall executed. These are real
+BPF admission refusals, not evidence that the unchanged Native image failed.
+
+Site reports separately reject with one normal-verifier failure per side and
+100/103 pending correspondence obligations, covered0. Pending is neither a
+new defect count nor a safety proof. Full guest/raw/input mapping/normal logs,
+review and job resources are retained in sites-2112; two ordinary rows are in
+folio-single-advance-ordinary.csv. No publication, candidate function execution
+or five-pair timing took place. Smaller text1160->1120B does not imply gain.
+Fresh independent result review confirms a valid complete preflight,
+performance inconclusive, dependency-only for RQ7 and an RQ5 admission-boundary
+record. Keep this candidate refused without a replay or trusted fallback.
+New full-Linux proposals now total6:4 ordinary refusals and2 completed five-pair
+withdrawals. First anchor12:52:56.768135562Z unchanged; no first-kept gain.

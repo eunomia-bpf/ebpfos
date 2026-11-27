@@ -195,3 +195,25 @@ fair. Retain identical/refused code without timing. Source/production/
 admission alone remain dependencies; no extra test, threshold or run needed.
 
 Verdict: proceed with the existing producer and ordinary/site preflight.
+
+
+## folio-single-advance RESULT REVIEW (fresh folio_result_review, 2026-11-27)
+
+Reviewer independently read plan/source, actual producer objects, complete
+2112 normal/raw/control and2114 site report/receipts. All three jobs rc0;
+guest launch/export0. Actual image/candidate mapping is object-0_13080.o /
+object-0.o, both next_uptodate_folio. Source preserves advance/continue/null,
+reference/lock and concurrent read ordering. Actual text1160->1120B is no
+performance evidence. Original PC23/processed24 and candidate PC27/processed28
+both reject-13 at xarray.h:1226 with ptr_xa_node invalid variable offset,
+off48,var_off(0x0;0x1f8). Both non-native-sequence, untruncated, unambiguous,
+syscall executed; ordinary controls also reject-13. Site one failure each,
+100/103 pending,covered0; no pending-as-bug/proof claim. No candidate
+publication/execution/timing; original BPF refusal is no Native build failure.
+
+run status: valid / complete preflight
+ tested hypothesis: inconclusive
+ research value: dependency-only for build-gain experiment
+ paper impact: RQ5 admission boundary; no RQ7 gain evidence
+ next paper decision: retain refusal, no five-pair cohort/replay, continue
+untried complete2085 paths; paper and admission rules unchanged.
