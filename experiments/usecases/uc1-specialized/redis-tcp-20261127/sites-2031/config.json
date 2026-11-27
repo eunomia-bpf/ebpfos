@@ -1,0 +1,43 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_recvmsg-original",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-loop-r18",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_recvmsg-loop-r18",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-loop-r18",
+      "files": "{tree}/raw/redis-tcp-loop-20261127/package/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-loop-r18",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-loop-r18",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-loop-r18",
+      "files": "{tree}/raw/redis-tcp-loop-20261127/package/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    }
+  ],
+  "log_level": 7,
+  "mount_bpffs": true
+}

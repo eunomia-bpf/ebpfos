@@ -1,5 +1,15 @@
 # Redis TCP GET component: production and admission results
 
+R18 report2031/review2032 complete0;inner/export/launch0. Both originals
+ordinaryverified/siteaccepted;both I/O candidates fail Native relocation
+-ENOENT for rc_number_step,processed0. This is not a body safety rejection,
+termination result,helper execution or memory improvement. Existing extraction
+leaves function-valued callbacks as declarations requiring a compiled provider;
+2029 selected only the three publication roots. Full evidence in sites-2031
+and r18-result.json;old close verified2755/siteopen60 unchanged. No publication,
+entry,Redis timing or gain. Next examine existing support-provider selection
+through the same producer;no compiler/verifier/grant changes.
+
 R18 sourceda816d140f replaces only existing number/simple-reply scans and
 compaction loops with the frozen BPF_FUNC_loop callback iterator. Original
 length/stop/error/byte-order semantics remain;no new cap,guard,contract or

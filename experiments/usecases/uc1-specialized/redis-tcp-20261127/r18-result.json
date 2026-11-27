@@ -1,0 +1,86 @@
+{
+  "source_commit": "da816d140f",
+  "producer_job": 2029,
+  "admission_job": 2031,
+  "review_job": 2032,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "export_returncode": 0,
+  "launch_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 314889 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "processed": 187,
+      "direct": "verified",
+      "direct_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-loop-r18",
+      "function": "tcp_recvmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -2,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "ldimm64 failed to find the address for kernel symbol 'rc_number_step'.\nverification time 4087 usec\nstack depth 392+40+72+16\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "processed": 0,
+      "direct": "load_infrastructure",
+      "direct_error": -2,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 27132 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "processed": 14,
+      "direct": "verified",
+      "direct_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-loop-r18",
+      "function": "tcp_sendmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -2,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "ldimm64 failed to find the address for kernel symbol 'rc_number_step'.\nverification time 5540 usec\nstack depth 216+40+16\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "processed": 0,
+      "direct": "load_infrastructure",
+      "direct_error": -2,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 2
+    }
+  ],
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-loop-sites-20261127",
+  "limits": "Both I/O candidates fail Native rc_number_step symbol relocation(-ENOENT,processed0),not body safety or helper-execution verdict. Close old siteopen60 unchanged;no timing."
+}
