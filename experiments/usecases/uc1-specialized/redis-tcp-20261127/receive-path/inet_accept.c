@@ -24,7 +24,7 @@ int inet_accept(struct socket *sock, struct socket *newsock,
    write_lock_bh(&sk2->sk_callback_lock);
    WRITE_ONCE(sk2->sk_data_ready, rc_ready);
    write_unlock_bh(&sk2->sk_callback_lock);
-   rc_receive(sk2, c);
+   if (!rc_receive(sk2, c)) rc_detach(sk2);
   }
  }
 	release_sock(sk2);

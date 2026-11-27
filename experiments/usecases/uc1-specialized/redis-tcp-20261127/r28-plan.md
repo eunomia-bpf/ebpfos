@@ -80,3 +80,18 @@ with the same compiled component before any further candidate timing. Preserve
 and reuse the valid stock arm;retry an interrupted arm only under this named
 bug if resource completion is established. Do not mutate the current runner
 while a cohort is running. Full abrupt-kill lifetime remains outside the claim.
+
+Source handoff correction:permanent delegation formerly retained rc_ready
+until a task-scoped close. The last shutdown connection can leave that state
+behind while process exit/deferred file release is outside the selected task
+view. The retained2121 record is blocked1/pending1/hits0. Restore the original
+sk_data_ready and remove the map entry at permanent delegation itself,under
+the existing callback lock,before stock notification. This does not resume
+acceleration after a miss/SET/partial frame;it removes its unused callback.
+The accept-side initial queued-data path uses the same handoff. A user-owned
+callback also permanently hands back to stock,rather than notifying Redis and
+later allowing an accelerated reply to overtake its pending output. The close
+root retains the same restoration for still-fast connections. No new callback,
+helper,lock type,map,guard or permission is introduced. Existing payload tests
+and actual resource drainage must decide this source repair,not the source
+hypothesis about exactly which deferred close ran in2121.

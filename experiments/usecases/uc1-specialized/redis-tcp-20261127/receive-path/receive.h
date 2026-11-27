@@ -8,6 +8,18 @@ static __always_inline struct rc_connection *rc_find(struct sock *sk)
  return ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
   (&uc1_redis_sock, &key);
 }
+/* Permanent delegation also ends the socket's ownership of this callback.
+ * Restore the original field before handing bytes to userspace;no future
+ * task-scoped close is needed for a connection which has left the fast path. */
+static __always_inline void rc_detach(struct sock *sk)
+{
+ u64 key = (unsigned long)sk;
+ write_lock_bh(&sk->sk_callback_lock);
+ WRITE_ONCE(sk->sk_data_ready, sock_def_readable);
+ write_unlock_bh(&sk->sk_callback_lock);
+ ((long (*)(const void *, const void *))(unsigned long)BPF_FUNC_map_delete_elem)
+  (&uc1_redis_sock, &key);
+}
 static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
 {
  struct tcp_sock *tp = tcp_sk(sk);
@@ -70,7 +82,7 @@ static noinline void rc_ready(struct sock *sk)
  struct rc_connection *c;
  /* tcp_set_rcvlowat and user-owned receive callbacks retain their original
   * behavior;softirq calls already hold the TCP socket's BH serialization. */
- if (sock_owned_by_user(sk)) { sock_def_readable(sk); return; }
+ if (sock_owned_by_user(sk)) { rc_detach(sk); sock_def_readable(sk); return; }
  c = rc_find(sk);
- if (!c || !rc_receive(sk, c)) sock_def_readable(sk);
+ if (!c || !rc_receive(sk, c)) { rc_detach(sk); sock_def_readable(sk); }
 }
