@@ -44,3 +44,28 @@ compiler/verifier/JIT/check/contract/grant/budget,image build,publication,
 execution or timed cohort is authorized by this source step. The frozen
 6144MiB/4CPU/4workers/60CPU/log7 and12GiB hostAS remain unchanged. Redis's
 five-pair median-throughput rule is unchanged and its cohort unconsumed.
+
+
+## Repair: redis-loop-missing-callback-provider
+
+Report2031 has complete ordinary controls:-ENOENT rc_number_step,0instructions
+for both I/O candidates. The same originals verify. The units extractor
+explicitly leaves function-valued callbacks as declarations requiring a
+separate compiled provider. The experiment driver selected only publication
+roots,so the three new callback bodies never entered source-providers.json.
+
+Expose the existing source_proposal functions/targets distinction through
+--support-function on this same experiment adapter. Compile the three actual
+callbacks from the same proposed TU as support providers;targets remain the
+three original publication roots. The unmodified original TU contributes its
+actual original roots/facts only;new callback names supply no original fact,
+new contract,permission or synthetic Native address. Existing source-provider
+composition must decide whether the references resolve as BPF functions.
+A compiled support provider is not a published or separately admitted entry.
+
+C semantics and host diagnostic2030 are unchanged. Preserve initial producer
+2029/report2031 and raw data;use the same producer with a new output record
+for this named missing-input repair,then first repaired ordinary/site report
+of four I/O requests. Inspect actual callback symbols/imports and retain
+failure honestly. No compiler/verifier/JIT/loader rule is changed or relaxed;
+no image build,extra check,contract,grant,budget,timing or trusted fallback.

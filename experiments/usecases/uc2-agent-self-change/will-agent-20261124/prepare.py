@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--recipe',type=Path,default=Path('mm/.page_alloc.o.cmd'))
     parser.add_argument('--also-function',action='append',default=[],
         help='additional roots in the same proposed translation unit/component')
+    parser.add_argument('--support-function',action='append',default=[],
+        help='compile an existing proposed helper as a provider, without publishing it')
     parser.add_argument('--definitions',type=Path,
         help='directory of replacement function C files (default: beside this script)')
     parser.add_argument('--preamble',type=Path,
@@ -42,7 +44,8 @@ def main():
         original_field_facts=True,functions=functions,
         definitions={name:str(path) for name,path in definitions.items()},
         preamble=str(args.preamble) if args.preamble else None,
-        original_callee_imports=args.import_callee)
+        original_callee_imports=args.import_callee,
+        support_functions=args.support_function)
     if args.dry_run:
         print(json.dumps(record));return
     from runtime.link.source_proposal import prepare
@@ -85,7 +88,7 @@ def main():
     write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
         name=str(source.resolve()),**{'external-contents':str(changed.resolve()),
         'use-external-name':False})]),indent=2)+'\n')
-    entries=prepare(args.tree,recipe,functions,args.out/'component',source=source,
+    entries=prepare(args.tree,recipe,[*functions,*args.support_function],args.out/'component',source=source,
         overlay=overlay,targets=functions,original=True)
     compiler=args.tree/'compiler'
     image=args.tree/'inputs/native.vmlinux'

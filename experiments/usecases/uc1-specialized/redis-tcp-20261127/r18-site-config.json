@@ -14,7 +14,7 @@
       "id": "tcp_recvmsg-loop-r18",
       "baseline": "tcp_recvmsg-original",
       "family": "redis-tcp-get-loop-r18",
-      "files": "{tree}/raw/redis-tcp-loop-20261127/package/files.json",
+      "files": "{tree}/raw/redis-tcp-loop-providers-20261127/package/files.json",
       "functions": [
         "tcp_recvmsg"
       ]
@@ -32,7 +32,7 @@
       "id": "tcp_sendmsg-loop-r18",
       "baseline": "tcp_sendmsg-original",
       "family": "redis-tcp-get-loop-r18",
-      "files": "{tree}/raw/redis-tcp-loop-20261127/package/files.json",
+      "files": "{tree}/raw/redis-tcp-loop-providers-20261127/package/files.json",
       "functions": [
         "tcp_sendmsg"
       ]
