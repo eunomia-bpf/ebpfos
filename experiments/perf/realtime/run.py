@@ -526,7 +526,7 @@ echo $? > /output/stress.rc
         from types import SimpleNamespace
         case = import_module('experiments.usecases.uc1-specialized.application_cases')
         script = case.with_map_create_version(SimpleNamespace(map_create_package=Path(bootstrap)),
-                                             output, files, script, name='bootstrap')
+                                             output, files, script, name='bootstrap',keep_published=True)
     if config.get('boot_only'):
         # Keep the full mapped input payload and the normal QMP/pinning path.
         # This diagnostic launches no ROS2 workload or component publisher.

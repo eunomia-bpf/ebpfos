@@ -964,7 +964,7 @@ def main():
         from importlib import import_module
         case=import_module('experiments.usecases.uc1-specialized.application_cases')
         script=case.with_map_create_version(SimpleNamespace(map_create_package=a.bootstrap_package),
-                                           out,files,script,name='bootstrap')
+                                           out,files,script,name='bootstrap',keep_published=True)
     (out/'launch.sh').write_text(script)
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
     record_inputs(a.tree,out,4,extra=[Path(__file__),out/'launch.sh',*files.values()])

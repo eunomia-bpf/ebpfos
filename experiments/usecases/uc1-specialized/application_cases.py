@@ -979,7 +979,7 @@ def prepare_map_create(a):
     print(json.dumps(results))
 
 
-def with_map_create_version(a, out, files, script, *, name="map-create"):
+def with_map_create_version(a, out, files, script, *, name="map-create", keep_published=False):
     """Keep the global map_create link alive through the existing case4 child."""
     if not a.map_create_package:
         return script
@@ -990,7 +990,7 @@ def with_map_create_version(a, out, files, script, *, name="map-create"):
     child = out/('after-'+name+'.sh')
     child.write_text(script)
     files[child.name] = child
-    return '''exec 2>/output/map-create-controller.stderr
+    wrapper = '''exec 2>/output/map-create-controller.stderr
 set +e
 # This wrapper starts an image-link of its own; the retained-version holder
 # inside the nested one opens a descriptor per loaded program. image-link
@@ -1010,6 +1010,22 @@ status=$?
 echo "$status" > /output/map-create-publication.rc
 exit "$status"
 '''.replace('map-create', name)
+    if keep_published:
+        # Run the owner independently of the arm shell. Its link and program
+        # FDs remain installed until the VM stops, including guest export.
+        begin = wrapper.index('/usr/local/bin/image-link --result')
+        return wrapper[:begin] + (
+            '/usr/local/bin/image-link --result /output/'+name+'-publication.json '
+            '/'+name+'/image.tsv -- /bin/busybox sh -c '+shlex.quote(
+                '/bin/busybox touch /output/'+name+'.ready; '
+                'while :; do /bin/busybox sleep 3600; done')+
+            ' > /output/'+name+'-controller.stdout &\nrepair_pid=$!\n'
+            'while [ ! -e /output/'+name+'.ready ] && kill -0 "$repair_pid" 2>/dev/null; '
+            'do /bin/busybox sleep .05; done\n'
+            'if [ ! -e /output/'+name+'.ready ]; then wait "$repair_pid"; exit $?; fi\n'
+            '/bin/busybox sh /after-'+name+'.sh\n')
+    return wrapper
+
 
 
 def operations_update_trace(tree, image):
