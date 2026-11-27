@@ -13,3 +13,15 @@ All ten arms ran the suite to completion with identical results (107 of 107 suit
 ## Job 2056 (run ...-npm-five-pairs-r2): the same defect, fixed only in part
 
 The first fix returned 0 to `build-controller.rc`, but the hold also requires `/output/build.done` to be 0, which the workload still wrote as the suite status 1, so the before-withdraw phase again has no record in any arm (build-controller.rc 0, build.done 1, launch.rc 1). Times recorded: pairs −31.90, −100.36, +102.37, −55.74, −36.74 s, median −36.737 s; suites identical in every arm (105 of 107 pass, pack.js fails); publication/restoration 1/1 in every candidate arm. No verdict under the rule. Completed fix: build.done carries the same status as the return value. Rerun for the same named defect, run name ...-npm-five-pairs-r3.
+
+## Result (job 2064, run 20261127-coord-idmap-count1-npm-five-pairs-r3): the cohort under the rule
+
+| Pair | Control s | Candidate s | Candidate − control s | Host load1 max (control / candidate) |
+|---|---|---|---|---|
+| 0 | 240.807 | 305.415 | +64.608 | 11.89 / 13.89 |
+| 1 | 102.781 | 248.148 | +145.367 | 5.05 / 10.88 |
+| 2 | 118.377 | 109.037 | −9.341 | 8.18 / 7.73 |
+| 3 | 102.118 | 121.277 | +19.159 | 4.81 / 7.73 |
+| 4 | 340.838 | 281.118 | −59.720 | 14.55 / 11.92 |
+
+Median paired difference +19.159 s: not kept under the rule above. With the defect fixed every check has its record: launch, build.done and controller status 0, every integrity phase (before publication, published, mid-run, before and after withdrawal) 0 in all ten arms, publication and restoration 1/1 with errors 0 in every candidate arm; the suite gives the same result in every arm (107 of 107 suites, 105 passed, test/lib/commands/pack.js failing; 4,207 of 4,210 asserts). The incomplete runs 2048 and 2056 (medians −8.998 s and −36.737 s) give no verdict and are not combined with this one. Proposal 1875 is kept on the libbpf, full Linux kernel and LLVM builds and not kept on the Linux-subtree build and the npm test suite.
