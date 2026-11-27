@@ -51,7 +51,7 @@
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
   "version": "redis-tcp-cache-loop-r18",
-  "status": "three real callback providers produced;first repaired four-I/O ordinary/site report queued",
+  "status": "repaired report2036 complete0;site review queued",
   "source_commit": "da816d140f",
   "host_compile_job": "2028",
   "host_compile_receipt": "/workspaces/store/queue/job-2028/trials/1795774538490278990/receipt.json",
@@ -66,8 +66,8 @@
   "admission_job": "2036",
   "admission_receipt": "/workspaces/store/queue/job-2036/trials/1795778408955165482/receipt.json",
   "admission_returncode": 0,
-  "review_job": "2032",
-  "review_receipt": "/workspaces/store/queue/job-2032/trials/1795774838808439848/receipt.json",
+  "review_job": "2037",
+  "review_receipt": "/workspaces/store/queue/job-2037/trials/1795778469173327277/receipt.json",
   "result": "r18-result.json",
   "initial_producer_command": [
     "prlimit",
