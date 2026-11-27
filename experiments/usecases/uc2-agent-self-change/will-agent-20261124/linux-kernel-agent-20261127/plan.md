@@ -176,3 +176,71 @@ then use existing ordinary/site replay on this entry pair. Actual package and
 queue request are retained before the next step. If admitted, use the existing
 full-Linux same-path/same-placement five pairs. First-profile anchor remains
 2026-11-27T12:52:56.768135562Z; no first-kept gain exists yet.
+
+
+## Full-profile continuation: memcg-unit-shifts
+
+RQ7 asks whether scoped kernel versions meet a real application's need; RQ5
+asks what admits/refuses them. Complete2085 has9/6512 mod_memcg_lruvec_state
+RIPs (0.138206% all/0.564263% resolved kernel). Native433B entry has samples
+at+0x28(1),+0x49(2),+0x52(2),+0xef(4), in argument/stat updates or subsequent
+rstat state, not directly in the proposed arithmetic. These mixed all-vCPU
+observations justify screening a memory-accounting path, not build-only cost
+attribution or an effect prediction. Previous lruvec-inline-state-wrapper
+changed lruvec_stat_mod_folio wrapper expansion and was refused; it did not
+change this unit conversion. No root/candidate or old timing is replayed.
+
+The existing helper selects units1,1024,PAGE_SIZE; val0 or page-unit returns
+val. For byte items mult_frac(abs(val),1,PAGE_SIZE) equals magnitude shifted
+PAGE_SHIFT; for stack-KB items the1024 factor equals shifting PAGE_SHIFT-10.
+Use (unsigned long)abs(val) as the shift operand: original mult_frac has
+unsigned PAGE_SIZE denominator, so its divisions convert the magnitude to
+unsigned too, including LONG_MIN under the kernel wrap-overflow flags.
+Retain nonzero minimum magnitude1 and final sign. Replace the helper with
+this direct switch/shifts; preserve all counter updates, preemption, RCU,
+tracepoint, caller and callback order. No new data access, configuration,
+policy parameter, sampling, branch condition on mutable state or check.
+At this publication root val is int widened to long, so abs(INT_MIN) is
+representable on the frozen64-bit platform. The original source helper and
+source-native unit mapping are the semantic reference.
+
+Hypothesis: express the same power-of-two units directly to eliminate the
+general quotient/remainder multiply path and reduce full Linux build wall
+seconds. Frozen Native disassembly has two imul operations in that conversion;
+compiler may already optimize BPF or the accounting cost may be immaterial.
+Positive result adds supporting scoped RQ7 evidence; complete negative result
+bounds this transformation/workload; refusal/identical code is dependency-only
+and performance-inconclusive. It does not test the paper's entire thesis.
+This is a stronger remaining source hypothesis than tiny control-flow-only
+rewrites or replaying unsupported roots/withdrawn zeroing variants; the actual
+arithmetic can change without modifying workload/kernel policy. Native image
+is the sole matched current-practice baseline; the same official full Linux
+build wall seconds and existing five-pair rule apply.
+
+Producer changes memcg_state_val_in_pages in mm/memcontrol.c and selects the
+containing mod_memcg_lruvec_state entry, not an unused standalone helper.
+Native disassembly has a four-register compiler-specialized root even though
+source declares3 args. Inspect actual original/candidate BTF/binding/root
+output. The standard producer original=True inherits original field facts;
+it does not adapt the specialized Native ABI (native_entry_abi defaultsFalse).
+Do not infer ABI compatibility from that option or an ordinary verified row.
+Any actual mismatch is a producer/publication dependency, not a code-safety
+verdict. No hand-written adapter, inferred contract, ABI fix or grant is introduced.
+The existing source producer and item19 decide what they can emit/load.
+If unchanged root code survives, retain it without timing. If refused, retain
+full refusal without trusted fallback. Neither is a performance result.
+
+Command after fresh independent PLAN REVIEW, queued heavy/VERIFY8GiB
+reference/12GiB AS:
+python3 experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py
+ --tree /workspaces/store/trees/edit-loop-native
+ --function memcg_state_val_in_pages --entry-function mod_memcg_lruvec_state
+ --source mm/memcontrol.c --recipe mm/.memcontrol.o.cmd
+ --definitions experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-memcg-unit-shifts
+ --out /workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-20261127
+Then unchanged original/candidate item19 normal/site preflight, and only if
+admitted the existing one five-pair full-Linux cohort, same scope/path/placement
+and services. Keep iff median(candidate-control build seconds)<0 plus existing
+integrity/pub-rest pass; all failed rows/service tails/contention retained.
+No new check, image build, tuning, cohort rerun, paper or design edit.
+First-profile anchor12:52:56.768135562Z remains; no first-kept gain yet.

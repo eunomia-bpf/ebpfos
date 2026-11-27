@@ -217,3 +217,32 @@ run status: valid / complete preflight
  paper impact: RQ5 admission boundary; no RQ7 gain evidence
  next paper decision: retain refusal, no five-pair cohort/replay, continue
 untried complete2085 paths; paper and admission rules unchanged.
+
+
+## memcg-unit-shifts PLAN REVIEW (fresh memcg_plan_review, 2026-11-27)
+
+Reviewer read actual unit mapping/helper/callers, candidate, full profile and
+retained native/root/producer code. Units1/1024/PAGE_SIZE permit exact shift
+conversion, retaining zero/minimum nonzero magnitude/sign. Found one concrete
+arithmetic edge in the initial uncommitted draft: PAGE_SIZE is unsigned long
+and Kbuild -fno-strict-overflow retains wrap semantics. Original mult_frac
+converts abs(LONG_MIN) to unsigned for division; signed candidate shifts would
+differ there. Applied the recommended (unsigned long)abs(val) cast in both
+shift arms before committing; no check/input restriction was added. The
+root's widened-int domain also has representable abs(INT_MIN).
+
+Original bound BTF has4 arguments; original=True means field-fact inheritance,
+not ABI adaptation (native_entry_abi defaultsFalse). Actual root/prototype/
+binding/code changes remain unresolved, and ordinary verified cannot establish
+runnable publication. Produce and inspect through the existing mechanism;
+identical code, mismatch or refusal is retained as a finite dependency result.
+No manual adapter or source contract is inferred.
+
+Route review acknowledges six previous proposals with no kept full-Linux gain.
+This new specific arithmetic code-generation hypothesis differs from prior
+wrapper/control-flow proposals and has diagnostic value. Nine mixed-vCPU
+samples do not land in the changed arithmetic, so effect evidence is weak and
+no hotspot/gain prediction is justified. Frozen matched baseline/full Linux
+workload/one five-pair cohort/original median rule remain fair and unchanged.
+Verdict: proceed to existing producer with the two unsigned casts applied;
+publication/timing eligibility remains unresolved until actual output.

@@ -370,3 +370,29 @@ performance inconclusive, dependency-only for RQ7 and an RQ5 admission-boundary
 record. Keep this candidate refused without a replay or trusted fallback.
 New full-Linux proposals now total6:4 ordinary refusals and2 completed five-pair
 withdrawals. First anchor12:52:56.768135562Z unchanged; no first-kept gain.
+
+
+## Source-route review before memcg-unit-shifts
+
+The first profile anchor is12:52:56.768135562Z; by this continuation over7h
+have elapsed without a kept full-Linux gain. Six new proposals produced four
+ordinary refusals and two complete negative five-pair cohorts. The two valid
+negative clearing results bound those C formulations on this workload; the
+four refusals identify distinct admission boundaries. Neither type of result
+establishes that more small source rewrites will improve the build. Hardware
+IPI/EOI and userspace/unknown samples dominate the complete all-vCPU profile;
+remaining low-share C paths have limited attribution and expected effect.
+
+The next proposal has a direct arithmetic mechanism: the retained unit mapping
+returns1/1024/PAGE_SIZE and Native code performs quotient/remainder multiply
+operations for the sub-page cases. Expressing those cases as shifts may change
+real BPF computation while preserving the original counter policy. This is a
+new helper transformation in a profiled accounting root, distinct from the
+prior lruvec wrapper and all six new-loop attempts. It is admitted for source
+production/inspection as a dependency of the original RQ7 experiment, not as
+an independent result or an assumed gain. Actual containing-root code and ABI
+correspondence remain unresolved: original Native/BPF root has4 args whereas
+source declares3. Standard original=True inherits field facts and does not
+itself adapt ABI. A mismatched output would be a concrete dependency result;
+ordinary verified alone would not establish runnable Native publication.
+No rule, contract, check, measurement setting or frozen artifact changes.
