@@ -1,5 +1,15 @@
 # Redis TCP GET component: production and admission results
 
+R22 report2063/review2065 complete0/inner0:recvordinaryverified185967,
+sendordinary-13 unboundedmemory60462;originalsverify/siteaccepted. Fixed
+verbose traces bothtruncate:kernel reports295942361/46494097bytes needed,
+so prefix-tail markers are not exact terminal locations. Recvsite rejects/
+pending439,send rejects/pending277;no standalone site admission. Fullraw/
+controls/review/resources in sites-2063/r22-result.json. Sourcecopy change
+does not establish ordinarysend safety or execution. Next recover complete
+diagnostic history with the existing log-size input before another source
+rewrite. No publication,program execution,Redis timing or gain.
+
 R22 source6d2e7feecd emits only cache-value data copy with the existing BPF
 iterator;caller alreadybounds1..544,addressmod544 is identity there. Producer
 2062 completes0/three roots;copy callback actualSTB_LOCAL. Framingunchanged,

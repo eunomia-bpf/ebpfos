@@ -1,0 +1,91 @@
+{
+  "source_commit": "6d2e7feecd",
+  "producer_job": 2062,
+  "admission_job": 2063,
+  "review_job": 2065,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 772840 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "processed": 187,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "log_true_size": 33091,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-value-copy-r22",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 1714999 usec\nstack depth 360+56+0+136+72+16+0\nprocessed 185967 insns (limit 32000000) max_states_per_insn 26 total_states 7551 peak_states 5071 mark_read 0\n"
+      },
+      "processed": 185967,
+      "direct": "incomplete",
+      "direct_error": -28,
+      "direct_truncated": true,
+      "log_true_size": 295942361,
+      "site": "rejected",
+      "site_failures": 5,
+      "site_pending": 439
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 96240 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "processed": 14,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "log_true_size": 3291,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-value-copy-r22",
+      "function": "tcp_sendmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR1 is not a scalar\nR2 is not a scalar\nR1 is not a scalar\nR2 is not a scalar\nR2 is not a scalar\nR1 unbounded memory access, make sure to bounds check any such access\nverification time 546113 usec\nstack depth 232+48+0+0+16+0+0\nprocessed 60462 insns (limit 32000000) max_states_per_insn 92 total_states 1387 peak_states 2658 mark_read 0\n"
+      },
+      "processed": 60462,
+      "direct": "incomplete",
+      "direct_error": -28,
+      "direct_truncated": true,
+      "log_true_size": 46494097,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 277
+    }
+  ],
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-value-copy-sites-20261127",
+  "limits": "Recv ordinaryverified185967;send ordinary-13 unboundedmemory60462. Both candidate fixed verbose traces truncated;prefix tail markers not exact terminal sources. No publication/execution/timing."
+}

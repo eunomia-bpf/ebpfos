@@ -1,0 +1,43 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_recvmsg-original",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-value-copy-r22",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_recvmsg-value-copy-r22",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-value-copy-r22",
+      "files": "{tree}/raw/redis-tcp-value-copy-20261127/package/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-value-copy-r22",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-value-copy-r22",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-value-copy-r22",
+      "files": "{tree}/raw/redis-tcp-value-copy-20261127/package/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "mount_bpffs": true
+}
