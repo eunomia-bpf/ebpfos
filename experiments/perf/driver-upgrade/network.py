@@ -867,6 +867,7 @@ def main():
         help='untimed all-vCPU PC observations at the live boundary')
     parser.add_argument('--loader-diagnostic',action='store_true',
         help='copy the existing loader log to the serial console during cold loading')
+    parser.add_argument('--bootstrap-package',type=Path,help='retain a globally published release repair through this regression')
     parser.add_argument('--map-create-package',type=Path,
         help='hold the retained approved one-line map_create version during this arm')
     parser.add_argument('--memory-mib', type=int, default=2048)
@@ -958,6 +959,12 @@ def main():
         from importlib import import_module
         case=import_module('experiments.usecases.uc1-specialized.application_cases')
         script=case.with_map_create_version(a,out,files,script)
+    if a.bootstrap_package:
+        from types import SimpleNamespace
+        from importlib import import_module
+        case=import_module('experiments.usecases.uc1-specialized.application_cases')
+        script=case.with_map_create_version(SimpleNamespace(map_create_package=a.bootstrap_package),
+                                           out,files,script,name='bootstrap')
     (out/'launch.sh').write_text(script)
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
     record_inputs(a.tree,out,4,extra=[Path(__file__),out/'launch.sh',*files.values()])

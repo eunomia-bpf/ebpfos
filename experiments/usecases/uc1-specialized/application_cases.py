@@ -979,15 +979,15 @@ def prepare_map_create(a):
     print(json.dumps(results))
 
 
-def with_map_create_version(a, out, files, script):
+def with_map_create_version(a, out, files, script, *, name="map-create"):
     """Keep the global map_create link alive through the existing case4 child."""
     if not a.map_create_package:
         return script
     from tools.toolchain import HOME
     files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
     mapping = json.loads((a.map_create_package/'files.json').read_text())
-    files.update({'map-create/'+name: Path(path) for name, path in mapping.items()})
-    child = out/'after-map-create.sh'
+    files.update({name+'/'+key: Path(path) for key, path in mapping.items()})
+    child = out/('after-'+name+'.sh')
     child.write_text(script)
     files[child.name] = child
     return '''exec 2>/output/map-create-controller.stderr
@@ -1009,7 +1009,7 @@ ulimit -Hn 65535 || :
 status=$?
 echo "$status" > /output/map-create-publication.rc
 exit "$status"
-'''
+'''.replace('map-create', name)
 
 
 def operations_update_trace(tree, image):
