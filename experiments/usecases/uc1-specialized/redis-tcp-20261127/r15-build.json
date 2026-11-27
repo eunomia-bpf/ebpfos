@@ -46,5 +46,18 @@
   "host_run_command": [
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
-  "status": "source committed;host diagnostic and producer not yet submitted"
+  "status": "host ASan/UBSan diagnostic1996 and producer1995 complete0;first ordinary/site report not yet submitted",
+  "host_protocol_diagnostic": {
+    "compile_job": 1994,
+    "run_job": 1996,
+    "returncode": 0,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "producer_job": 1995,
+  "producer_request": "/workspaces/store/queue/job-1995/trials/1795758930020119784/request.json",
+  "producer_returncode": 0,
+  "producer_entries": 3
 }
