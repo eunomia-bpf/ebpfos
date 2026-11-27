@@ -1,4 +1,4 @@
-# Object-scoped block index lookup
+# Block index lookup completion routes
 
 Question: can a version of the retained guest's block completion function finish
 a five-level lookup for the process using its dedicated data disk, without
@@ -196,3 +196,35 @@ coverage of that separate path. The coordinator's conditional outcome is thus
 recorded with exact object/field and evidence. The frozen image stays intact;
 ordinary/site, changed entry, publication/restoration and the five-pair cohort
 remain unmeasured. No throughput benefit is claimed.
+
+## io_uring task-work route, November 27 06:42
+
+The coordinator directs the third route to case study 1 per process: use
+io_uring deferred/cooperative task-work completion, then select the completion
+entry from a real io_uring reader record. The control and candidate would use
+the same io_uring reader, with the plain O_DIRECT lookup retained as the value
+oracle. The first instruction is to confirm image support and, if absent,
+record the exact configuration symbol.
+
+The retained build configuration has **CONFIG_IO_URING unset** at line 252.
+CONFIG_IO_URING_BPF=y is present separately, but it does not enable the core
+io_uring object list in io_uring/Makefile. The retained Native ELF independently
+has the following three eight-byte syscall stubs:
+
+| Entry | Native address | Body return |
+|---|---|---|
+| __x64_sys_io_uring_setup | 0xffffffff812836e0 | -38, ENOSYS |
+| __x64_sys_io_uring_enter | 0xffffffff812836f0 | -38, ENOSYS |
+| __x64_sys_io_uring_register | 0xffffffff81283700 | -38, ENOSYS |
+
+Each body moves 0xffffffffffffffda to RAX and returns. The configuration,
+source/Kconfig/Makefile excerpts, Native disassemblies, addresses and artifact
+metadata are retained in io-uring-route. This is inspection of retained
+configuration and machine code; no live syscall execution is claimed.
+
+The disabled-image conditional result is therefore recorded. No io_uring
+reader, read-completion entry or changed component was produced. Ordinary/site
+admission, publication/restoration and the one five-pair cohort remain unrun,
+not verifier failures or zero performance gain. No compilation or guest was
+started, and no frozen image or configuration was changed. A later enabled
+image or a new task is the next external input for this route.

@@ -1,0 +1,51 @@
+{
+  "authorization": "Coordinator 2026-11-27 06:42 UTC; first confirm io_uring enabled, otherwise record exact configuration symbol",
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "config": "/workspaces/store/trees/edit-loop-native/build/.config",
+  "config_symbol": "CONFIG_IO_URING",
+  "config_value": "not set",
+  "config_line": 252,
+  "other_symbol": "CONFIG_IO_URING_BPF=y does not enable the core io_uring interface",
+  "syscalls": [
+    {
+      "symbol": "__x64_sys_io_uring_setup",
+      "address": "0xffffffff812836e0",
+      "bytes": 8,
+      "observed_body": "mov $0xffffffffffffffda,%rax; ret",
+      "return_value": -38,
+      "meaning": "ENOSYS",
+      "evidence": "__x64_sys_io_uring_setup.disassembly.txt.gz"
+    },
+    {
+      "symbol": "__x64_sys_io_uring_enter",
+      "address": "0xffffffff812836f0",
+      "bytes": 8,
+      "observed_body": "mov $0xffffffffffffffda,%rax; ret",
+      "return_value": -38,
+      "meaning": "ENOSYS",
+      "evidence": "__x64_sys_io_uring_enter.disassembly.txt.gz"
+    },
+    {
+      "symbol": "__x64_sys_io_uring_register",
+      "address": "0xffffffff81283700",
+      "bytes": 8,
+      "observed_body": "mov $0xffffffffffffffda,%rax; ret",
+      "return_value": -38,
+      "meaning": "ENOSYS",
+      "evidence": "__x64_sys_io_uring_register.disassembly.txt.gz"
+    }
+  ],
+  "diagnostic": "retained configuration and Native ELF inspection, not a live syscall execution",
+  "new_compilation": false,
+  "new_guest": false,
+  "reader": null,
+  "completion_entry": null,
+  "component": null,
+  "ordinary_admission": null,
+  "site_admission": null,
+  "publication": null,
+  "restoration": null,
+  "cohort": null,
+  "status": "io_uring route unavailable in retained image: CONFIG_IO_URING unset; all three Native syscalls are ENOSYS stubs",
+  "next": "Conditional disabled-image result recorded. No frozen-image rebuild. Continue only when an authorized image supplies io_uring or a new task is assigned."
+}

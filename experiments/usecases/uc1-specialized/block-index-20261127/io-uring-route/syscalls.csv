@@ -1,0 +1,4 @@
+symbol,address,bytes,observed_body,return_value,meaning,evidence
+__x64_sys_io_uring_setup,0xffffffff812836e0,8,"mov $0xffffffffffffffda,%rax; ret",-38,ENOSYS,__x64_sys_io_uring_setup.disassembly.txt.gz
+__x64_sys_io_uring_enter,0xffffffff812836f0,8,"mov $0xffffffffffffffda,%rax; ret",-38,ENOSYS,__x64_sys_io_uring_enter.disassembly.txt.gz
+__x64_sys_io_uring_register,0xffffffff81283700,8,"mov $0xffffffffffffffda,%rax; ret",-38,ENOSYS,__x64_sys_io_uring_register.disassembly.txt.gz

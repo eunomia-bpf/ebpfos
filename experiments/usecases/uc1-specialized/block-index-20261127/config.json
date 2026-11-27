@@ -20,7 +20,7 @@
   ],
   "entry_queries_per_function": 64,
   "entry_mode": "untimed hardware breakpoint through existing shared observer, first actual context including IRQ/idle/worker; Native entry is not changed-version execution",
-  "scope": "dedicated /dev/vda request_queue object only; /dev/vdb peer keeps original operations",
+  "scope": "case study 1 per process through io_uring task_work, contingent on image support",
   "primary_metric": "lookup throughput, lookups per second",
   "companion_metric": "lookup p99 latency in nanoseconds",
   "pairs": 5,
@@ -31,7 +31,7 @@
   ],
   "keep_rule": "positive median paired candidate-minus-control lookup throughput and integrity/publication/restoration pass; retain all p99 paired differences and errors",
   "cohorts_authorized": 1,
-  "status": "per-object route traced; retained block queue has no resolver/install consumer; changed component/admission/publication/cohort not run",
+  "status": "io_uring core disabled in retained image: CONFIG_IO_URING not set; no reader/component/admission/timing",
   "source_commit": "4952922fd9",
   "host_job": 1992,
   "host_request": "/workspaces/store/queue/job-1992/trials/1795758804314345925/request.json",
@@ -56,5 +56,17 @@
     "returncode": 0,
     "result": "object-route/result.json"
   },
-  "previous_process_scope": "/sys/fs/cgroup/index-kv only; retain other processes' image function"
+  "previous_process_scope": "/sys/fs/cgroup/index-kv only; retain other processes' image function",
+  "previous_object_scope": "dedicated /dev/vda request_queue object only; /dev/vdb peer keeps original operations",
+  "io_uring_route": {
+    "authorization": "Coordinator 2026-11-27 06:42 UTC; first confirm io_uring enabled, otherwise record exact configuration symbol",
+    "config_symbol": "CONFIG_IO_URING",
+    "config_value": "not set",
+    "native_syscall_stubs": 3,
+    "native_return_value": -38,
+    "result": "io-uring-route/result.json",
+    "control": "same io_uring reader with image function",
+    "candidate": "same io_uring reader with task-scoped changed completion",
+    "status": "disabled image; exact conditional result recorded; no execution or cohort"
+  }
 }

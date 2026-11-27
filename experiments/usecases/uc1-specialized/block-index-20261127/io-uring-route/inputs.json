@@ -1,0 +1,71 @@
+{
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "cpus": 4,
+  "artifacts": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 5006336,
+      "mtime_ns": 1795538530625405583
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 6685696,
+      "mtime_ns": 1795245295000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 153108960,
+      "mtime_ns": 1795211253000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 176860424,
+      "mtime_ns": 1795245280000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/feature-bits.tsv",
+      "bytes": 9174,
+      "mtime_ns": 1794091118000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/export/bound-manifest.json",
+      "bytes": 22138493,
+      "mtime_ns": 1795245127000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+      "bytes": 56927,
+      "mtime_ns": 1795245132000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+      "bytes": 35875360,
+      "mtime_ns": 1795195619735548755
+    },
+    {
+      "path": "/workspaces/repository/experiments/perf/attribution/run.py",
+      "bytes": 18525,
+      "mtime_ns": 1795105530140221731
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+      "bytes": 56927,
+      "mtime_ns": 1795245132000000000
+    },
+    {
+      "path": "/workspaces/repository/kernel/init/Kconfig",
+      "bytes": 73879,
+      "mtime_ns": 1788400024049551516
+    },
+    {
+      "path": "/workspaces/repository/kernel/io_uring/Makefile",
+      "bytes": 874,
+      "mtime_ns": 1788400024050551537
+    },
+    {
+      "path": "/workspaces/repository/kernel/kernel/sys_ni.c",
+      "bytes": 9851,
+      "mtime_ns": 1788400024113552909
+    }
+  ]
+}

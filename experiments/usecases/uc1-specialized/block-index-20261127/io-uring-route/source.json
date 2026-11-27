@@ -1,0 +1,32 @@
+[
+  {
+    "path": "kernel/init/Kconfig",
+    "first_line": 1901,
+    "last_line": 1908,
+    "text": "config IO_URING\n\tbool \"Enable IO uring support\" if EXPERT\n\tselect IO_WQ\n\tdefault y\n\thelp\n\t  This option enables support for the io_uring interface, enabling\n\t  applications to submit and complete IO through submission and\n\t  completion rings that are shared between the kernel and application.\n"
+  },
+  {
+    "path": "kernel/io_uring/Makefile",
+    "first_line": 9,
+    "last_line": 17,
+    "text": "obj-$(CONFIG_IO_URING)\t\t+= io_uring.o opdef.o kbuf.o rsrc.o notif.o \\\n\t\t\t\t\ttctx.o filetable.o rw.o poll.o \\\n\t\t\t\t\ttw.o wait.o eventfd.o uring_cmd.o \\\n\t\t\t\t\topenclose.o sqpoll.o xattr.o nop.o \\\n\t\t\t\t\tfs.o splice.o sync.o msg_ring.o \\\n\t\t\t\t\tadvise.o openclose.o statx.o timeout.o \\\n\t\t\t\t\tcancel.o waitid.o register.o \\\n\t\t\t\t\ttruncate.o memmap.o alloc_cache.o \\\n\t\t\t\t\tquery.o loop.o\n"
+  },
+  {
+    "path": "kernel/io_uring/Makefile",
+    "first_line": 26,
+    "last_line": 28,
+    "text": "obj-$(CONFIG_IO_URING_MOCK_FILE) += mock_file.o\nobj-$(CONFIG_IO_URING_BPF) += bpf_filter.o\nobj-$(CONFIG_IO_URING_BPF_OPS) += bpf-ops.o\n"
+  },
+  {
+    "path": "kernel/kernel/sys_ni.c",
+    "first_line": 44,
+    "last_line": 54,
+    "text": "COND_SYSCALL(io_cancel);\nCOND_SYSCALL(io_getevents_time32);\nCOND_SYSCALL(io_getevents);\nCOND_SYSCALL(io_pgetevents_time32);\nCOND_SYSCALL(io_pgetevents);\nCOND_SYSCALL_COMPAT(io_pgetevents);\nCOND_SYSCALL_COMPAT(io_pgetevents_time64);\nCOND_SYSCALL(io_uring_setup);\nCOND_SYSCALL(io_uring_enter);\nCOND_SYSCALL(io_uring_register);\nCOND_SYSCALL(eventfd2);\n"
+  },
+  {
+    "path": "kernel/arch/x86/entry/syscalls/syscall_64.tbl",
+    "first_line": 352,
+    "last_line": 354,
+    "text": "425\tcommon\tio_uring_setup\t\tsys_io_uring_setup\n426\tcommon\tio_uring_enter\t\tsys_io_uring_enter\n427\tcommon\tio_uring_register\tsys_io_uring_register\n"
+  }
+]
