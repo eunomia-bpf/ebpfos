@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 12:41Z新任务接收（RQ7/RQ5）：作为coding agent对完整Linux7.1.8 tinyconfig+make-j4 vmlinux先做guest RIP profile，再按热点提行为等价C版本、原producer/item19准入、构建自身cgroup发布及每准入版本唯一五对。计划linux-kernel-agent-20261127/plan.md已先写keep：五对candidate-control构建秒差中位<0且完整性/发布恢复通过。复用现有profile模式，0.1s全vCPU采样并列明并行服务归因限制；不重复2011/2026/2048。profile尚未运行，无版本/收益结论。
+
 VERIFY 2026-11-27 P1最终有限记录：十个原计划计时臂均已尝试，4 runner通过/1完整导出但overlap及阶段完整性失败/5 console静默600s缺最终数据；独立审阅pg_result_review结论incomplete/inconclusive，仅两完整对，scan收益−96.409/+69.565ms、TPS收益+68.731222/+186.962926，不能计算或宣称五对keep。更正02-r4：pg_amcheck0、发布恢复1/1，但before/after-withdraw integrity均1，HTTP/peer Connection refused，Redis保留值一致；具名原因为profile未保活30s后退出的nginx，非数据损坏证明。五次被杀guest内部进度未知，不冒称统一假超时。所有raw/失败/CSV及独立报告已留，表分列PG与阶段完整性，镜像/检查/参数/论文未动；本cohort以证据不完整收尾，不重跑。
 
 VERIFY 2026-11-27 P1原2034结束rc1：03/04四臂全部尝试，均console静默600s后缺最终导出；raw保留pg-cohort-2034，peakPSS2357473280B/budget_exceeded=false。十原计划臂现全部尝试一次：4 runner通过、1完整导出但overlap拒绝、5 guest incomplete；两完整对，整五对keep不可计算，未把缺失当0收益。独立结果审阅已启动，核对有限结果和静默终止是否有具名工具缺陷证据；尚无计时重跑/新cohort/镜像编译/新检查。
