@@ -1,15 +1,29 @@
 # Redis TCP GET component: production and admission results
 
 R16 source5fd5d93f61 expresses variable frame addresses through one shared
-index&(4096-1) helper in framing/saved-span addresses/compaction. Existing
-bounded-access source invariants make it the identity on actual indices;
-cursor,length,comparison and loop bounds remain unchanged. Host protocol
-compile1999/run2001 passes ASan/UBSan;producer2000 completes0/three roots.
-First ordinary/item19 report2002 is submitted with its actual request checked,
-21GiB available and unchanged AS12GiB/6144MiB4CPU4workers60s. Production and
-protocol diagnostics are not admission,publication or execution. Results
-remain pending;no Redis timing/gain exists. Evidence:r16-frame-index-plan.md,
-r16-build.json,protocol-1999/2001,producer-2000 and sites-2002.
+index&(4096-1) helper. Host ASan/UBSan protocol compile1999/run2001 passes;
+producer2000 completes0/three roots. Its first ordinary/item19 report2002
+has outer0/inner137/export0/launch0 and RT_COMPONENT_COMPLETE. The retained
+kernel log records guest OOM, killing three python3.12 helpers and image_export.
+The completion marker means export completed,not that all programs finished.
+
+| Candidate root | Ordinary control | Direct diagnostic | Item19 | Published/task time/services p99/integrity |
+|---|---|---|---|---|
+| tcp_recvmsg | unavailable | load_infrastructure/no terminal | open2 | no/not measured |
+| tcp_sendmsg | unavailable | load_infrastructure/no terminal | open2 | no/not measured |
+| tcp_close | verified,2755insns | verified | open60 | no/not measured |
+
+All originals verified/siteaccepted. Both I/O submitted syscall captures survive,
+but neither has a complete ordinary control or normalized terminal. Do not
+infer a safety rejection,admission,timeout or exact allocating verifier site
+from OOM alone. Host protocol success and source production are separate
+from admission. No version was published,executed or timed;no Redis gain,
+service p99 or application integrity result exists. The first-kept-gain time
+for this component remains unavailable. No repeat,settings/budget change,
+new permission,contract or fallback was made. Image CC/LD/AR=0/0/0.
+Evidence:r16-result.json,sites-2002 (raw archive,serial,controls,review,resources
+and request),r16-frame-index-plan.md,r16-build.json,protocol-1999/2001 and
+producer-2000. The original raw tree remains intact.
 
 R15 historical:at2e21da4c8a requires the five shared framing helpers and
 rc_compact to inline,without changing any statement or guard. Question:

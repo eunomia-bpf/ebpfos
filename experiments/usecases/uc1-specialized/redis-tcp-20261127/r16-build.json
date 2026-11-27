@@ -46,7 +46,7 @@
   "host_run_command": [
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
-  "status": "first ordinary/item19 report2002 submitted;no admission/publication/execution/timing",
+  "status": "first report2002 complete:guest OOM;I/O ordinary unknown/site open;close verified/site open60;no publication or timing",
   "host_protocol_diagnostic": {
     "compile_job": 1999,
     "run_job": 2001,
@@ -63,5 +63,6 @@
   "available_gib_before_production": 22,
   "admission_job": 2002,
   "admission_request": "/workspaces/store/queue/job-2002/trials/1795759870725780396/request.json",
-  "available_gib_before_admission": 21
+  "available_gib_before_admission": 21,
+  "admission_result": "r16-result.json"
 }
