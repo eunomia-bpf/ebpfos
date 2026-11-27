@@ -1,5 +1,10 @@
 # Code map
 
+The experiment [pairs-summary.py](../experiments/usecases/uc2-agent-self-change/will-agent-20261124/pairs-summary.py)
+can retain newly returned case 2 arms through the existing application readers,
+including raw archives, return codes, service metrics and host load. It handles
+an incomplete pair without inventing the missing arm or making a keep decision.
+
 Linux source flows through the compiler and LLVM passes into component objects.
 libbpf loads them through the upstream verifier and JIT; the same objects feed
 live entry replacement or the ahead-of-time image link. Evaluation calls these
