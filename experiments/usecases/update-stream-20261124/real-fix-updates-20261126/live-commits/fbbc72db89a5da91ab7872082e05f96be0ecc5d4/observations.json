@@ -1,0 +1,277 @@
+{
+  "commit": "fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 3,
+    "restored_entries": 3,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 2
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 1,
+      "trusted": 2,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "loads": [
+    {
+      "target": "rb_iter_reset",
+      "object": "object-0.o",
+      "load_error": 0,
+      "program": "rb_iter_reset",
+      "program_id": 22,
+      "target_btf_id": 99373,
+      "target_binding": {
+        "error": 0
+      },
+      "publication": {
+        "mechanism": "kernel_rule",
+        "published": true,
+        "restored": true
+      },
+      "tier": "trusted",
+      "execution_tier": "trusted",
+      "context": {
+        "program_type": 26,
+        "attach_type": 59,
+        "flags": 3072,
+        "attach_btf_id": 0
+      },
+      "verified_error": -13,
+      "rejection": "R2 invalid mem access 'ptr_or_null_'\nverification time 28308 usec\nstack depth 0\nprocessed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1428 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "native_error": 0,
+      "native_rejection": null
+    },
+    {
+      "target": "ring_buffer_iter_advance",
+      "object": "object-2.o",
+      "load_error": 0,
+      "program": "ring_buffer_iter_advance",
+      "program_id": 17,
+      "target_btf_id": 101017,
+      "target_binding": {
+        "error": 0
+      },
+      "publication": {
+        "mechanism": "kernel_rule",
+        "published": true,
+        "restored": true
+      },
+      "tier": "trusted",
+      "execution_tier": "trusted",
+      "context": {
+        "program_type": 26,
+        "attach_type": 59,
+        "flags": 3072,
+        "attach_btf_id": 0
+      },
+      "verified_error": -13,
+      "rejection": "func#0 relies on verifier option C; name='ring_buffer_iter_advance'\nfunc#0 relies on verifier option D; name='ring_buffer_iter_advance'\nR4 invalid mem access 'ptr_or_null_'\nverification time 153205 usec\nstack depth 24\nprocessed 15 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 182451 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "native_error": 0,
+      "native_rejection": null
+    },
+    {
+      "target": "ring_buffer_iter_dropped",
+      "object": "object-1.o",
+      "load_error": 0,
+      "program": "ring_buffer_iter_dropped",
+      "program_id": 19,
+      "target_btf_id": 101018,
+      "target_binding": {
+        "error": 0
+      },
+      "publication": {
+        "mechanism": "kernel_rule",
+        "published": true,
+        "restored": true
+      },
+      "tier": "verified",
+      "execution_tier": "verified",
+      "context": {
+        "program_type": 26,
+        "attach_type": 59,
+        "flags": 1024,
+        "attach_btf_id": 101018
+      },
+      "verified_error": 0,
+      "rejection": null,
+      "verifier_log": "verification time 638 usec\nstack depth 0\nprocessed 10 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n",
+      "native_error": 0,
+      "native_rejection": null
+    }
+  ],
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": 0,
+    "midrun": 0,
+    "before-withdraw": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 121689136993,
+    "child_user_seconds": 83.348239,
+    "child_system_seconds": 52.348342,
+    "maximum_child_rss_kib": 145428,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 0,
+  "launch_rc": 0,
+  "build_controller_rc": 0,
+  "publication_ns": 249733661,
+  "detach_ns": 440569,
+  "active_clients": {
+    "before-publication": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "published": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "before-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 52,
+    "http_errors": 0
+  },
+  "holder": {
+    "version": "real-fix/fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+    "policy": "whole loaded version; stored-address census incomplete",
+    "programs": [
+      {
+        "program_id": 17,
+        "program": "ring_buffer_iter_advance",
+        "bytes_jited": 4096,
+        "bytes_memlock": 4096,
+        "map_ids": []
+      },
+      {
+        "program_id": 19,
+        "program": "ring_buffer_iter_dropped",
+        "bytes_jited": 35,
+        "bytes_memlock": 4096,
+        "map_ids": []
+      },
+      {
+        "program_id": 22,
+        "program": "rb_iter_reset",
+        "bytes_jited": 449,
+        "bytes_memlock": 4096,
+        "map_ids": []
+      }
+    ],
+    "bytes_jited": 4580,
+    "bytes_memlock": 12288,
+    "memory_complete": true,
+    "released_programs": 0,
+    "stored_address_selection": null,
+    "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+    "holder_pid": 10458,
+    "held_program_refs": [
+      {
+        "provider": "bpf_prog:17",
+        "version": "real-fix/fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+        "kind": "program_fd",
+        "program_id": 17,
+        "fdinfo_program_id": 17,
+        "holder_pid": 10458,
+        "fd": 3,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      },
+      {
+        "provider": "bpf_prog:19",
+        "version": "real-fix/fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+        "kind": "program_fd",
+        "program_id": 19,
+        "fdinfo_program_id": 19,
+        "holder_pid": 10458,
+        "fd": 4,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      },
+      {
+        "provider": "bpf_prog:22",
+        "version": "real-fix/fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+        "kind": "program_fd",
+        "program_id": 22,
+        "fdinfo_program_id": 22,
+        "holder_pid": 10458,
+        "fd": 5,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      }
+    ],
+    "acquired_ns": 340963185718,
+    "release": "guest shutdown; no object teardown claimed",
+    "holder_rss_bytes": 13770752
+  },
+  "holder_post_withdraw_fdinfo": "/proc/10458/fdinfo/0\npos:\t0\nflags:\t02\nmnt_id:\t2\nino:\t110\n/proc/10458/fdinfo/1\npos:\t885\nflags:\t0100001\nmnt_id:\t2\nino:\t1883\n/proc/10458/fdinfo/2\npos:\t2692\nflags:\t0100001\nmnt_id:\t2\nino:\t1884\n/proc/10458/fdinfo/3\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t12\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\t78ca0d0d4ff64e26\nmemlock:\t4096\nprog_id:\t17\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t0\n/proc/10458/fdinfo/4\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t12\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\t8188912b1868fdab\nmemlock:\t4096\nprog_id:\t19\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t10\n/proc/10458/fdinfo/5\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t12\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\tb2a9bc46d358f853\nmemlock:\t4096\nprog_id:\t22\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t0\n",
+  "export": {
+    "elapsed_seconds": 2587.2706833817065,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "limits": [
+    "Missing phase and holder records remain null.",
+    "No dedicated entry witness, complete composition proof, full resident JIT capture, callback drain or physical retirement evidence.",
+    "Successful client/worker exits do not remove nginx request timeouts.",
+    "Trusted functions skip safety proof; mixed verified/trusted package is not a fully verified version. Only Redis is active at publication; holder FDs remain after withdrawal."
+  ]
+}

@@ -2147,3 +2147,55 @@ production failures remains fixed.1903 remains7/10 arms,3/5 pairs at
 turn start,under the corrected median paired-p99-difference rule.
 No new guest,producer,compile,settings,checker or admission change;
 image CC/LD/AR0/0/0.
+
+## Fiftieth ended guest: page allocation and ring-buffer versions (RQ2,RQ5)
+
+Two newly ended guests extend the48-guest snapshot. Existing report1948/
+trial1795749727712210389 passes dry-run and exact queued-request inspection,
+then returns0 with1GiB reference/address-space limit. progress-20261127T0321
+retains its tables and job resources;every field of the previous48 completed
+rows stays unchanged. Each complete raw directory and observations.json is
+retained under live-commits/<commit>/.
+
+| Changed version | Ordinary result /loaded tier | Published /restored entries | Loader publish /detach ms | nginx timeouts | Background build seconds |
+|---|---|---|---|---:|---:|
+|2f2aec5120b9 post_alloc_hook/prep_new_page|both-22 /trusted21,18|2 /2,errors0|345.213403 /0.484551|32|141.567060708|
+|fbbc72db89a5 rb_iter_reset/ring_buffer_iter_advance/ring_buffer_iter_dropped|-13/-13/verified /trusted22,17+verified19|3 /3,errors0|249.733661 /0.440569|52|121.689136993|
+
+post_alloc_hook and prep_new_page reject ordinary verification-22 for math
+between a trusted pointer and a register with unbounded minimum,after31/54
+instructions and stack0/16. Their trusted retries skip safety proof.
+rb_iter_reset rejects-13 for R2 ptr_or_null_ after2 instructions,stack0;
+ring_buffer_iter_advance rejects-13 for R4 ptr_or_null_ after15 instructions,
+stack24,with optionC/D notes retained. Their trusted retries skip safety proof.
+ring_buffer_iter_dropped verifies10 instructions,stack0,638us,program19.
+The mixed package is not a fully verified version. Every actual kernel_rule
+binding reports error0 and publication/restoration true. The final receipts
+have operations0 and pipeline_bugs0. Earlier no-entry-binding load logs
+precede actual binding;they do not override the publication receipts.
+
+Both guests have all six client/worker statuses0,five byte-integrity phases0,
+build/ELF/validation/launch/controllers0 and pg_amcheck0. pgbench processes
+104/357 transactions with0 failed. nginx connect/read/write/HTTP errors0
+accompany32/52 timeouts. Successful worker exits do not remove these request
+errors. Before and after publication,only Redis remains active;all clients
+finish before withdrawal. Exports return0 with guest completion markers,
+elapsed2602.6271244324744/2587.2706833817065s and no debugger. These retained
+workload observations are not paired performance gains.
+
+Holder10058 FD3/4 still holds programs18/21 after withdrawal,with reported
+JIT532B,memlock8192B and acquisition RSS13770752B separately. Holder10458
+FD3/4/5 still holds17/19/22,with reported JIT4580B,memlock12288B and the same
+acquisition RSS13770752B separately. Neither record supplies a dedicated
+entry witness,full resident JIT capture,complete composition,callback drain
+or physical retirement;run_cnt0 is not an absence-of-execution proof.
+
+The snapshot is50 ended guests/45 publication receipts:24 complete,
+2 partial,19 without runnable binding,plus3 prior OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic3 service/
+3 integrity failures count statuses,not all request errors or unknown
+final outcomes. Population79 commits/103 functions,61 packages and18
+production failures stays fixed.1903 remains8/10 arms,4/5 pairs,with observed
+median paired p99 difference-228.9ms descriptive only and final verdict
+pending under9b2312e512. No new guest,producer,compile,settings,checker or
+admission change;image CC/LD/AR0/0/0. Data-only update,no new code tests.
