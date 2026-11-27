@@ -1,0 +1,125 @@
+{
+  "commit": "708f6926f61f71e09b5e9fd668b9882ccd46e69f",
+  "target": "internal_create_group",
+  "publication": null,
+  "loads": null,
+  "client_rc": {
+    "nginx": 0,
+    "redis": 1,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 1,
+    "database": 1
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": null,
+    "midrun": null,
+    "before-withdraw": null,
+    "after-withdraw": 1
+  },
+  "database_integrity_rc": 1,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 121309602348,
+    "child_user_seconds": 88.011443,
+    "child_system_seconds": 41.555965,
+    "maximum_child_rss_kib": 144904,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 137,
+  "launch_rc": 1,
+  "build_controller_rc": 0,
+  "publication_ns": null,
+  "detach_ns": null,
+  "active_clients": {
+    "before-publication": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "published": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "before-withdraw": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 59,
+    "http_errors": 0
+  },
+  "holder": null,
+  "holder_post_withdraw_fdinfo": null,
+  "export": {
+    "elapsed_seconds": 524.6547480989248,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "kernel_error_records": {
+    "source": "run/kernel.log.gz",
+    "verifier_stack": [
+      "bpf_copy_verifier_state",
+      "push_stack",
+      "do_check_insn",
+      "do_check_common"
+    ],
+    "oom_kill_records": [
+      "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=python3.12,pid=67,uid=0",
+      "Out of memory: Killed process 67 (python3.12) total-vm:48440kB, anon-rss:35772kB, file-rss:7308kB, shmem-rss:0kB, UID:0 pgtables:128kB oom_score_adj:0",
+      "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=redis-server,pid=124,uid=0",
+      "Out of memory: Killed process 124 (redis-server) total-vm:50116kB, anon-rss:33980kB, file-rss:1992kB, shmem-rss:0kB, UID:0 pgtables:116kB oom_score_adj:0",
+      "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=postgres,pid=269,uid=1000",
+      "Out of memory: Killed process 269 (postgres) total-vm:159168kB, anon-rss:692kB, file-rss:3016kB, shmem-rss:14604kB, UID:1000 pgtables:120kB oom_score_adj:0",
+      "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=postgres,pid=14561,uid=1000",
+      "Out of memory: OOM victim 14561 (postgres) is already exiting. Skip killing the task",
+      "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=postgres,pid=14562,uid=1000",
+      "Out of memory: Killed process 14562 (postgres) total-vm:159176kB, anon-rss:708kB, file-rss:3528kB, shmem-rss:18040kB, UID:1000 pgtables:120kB oom_score_adj:0",
+      "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=postgres,pid=266,uid=1000",
+      "Out of memory: Killed process 266 (postgres) total-vm:159036kB, anon-rss:616kB, file-rss:6000kB, shmem-rss:10756kB, UID:1000 pgtables:96kB oom_score_adj:0",
+      "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=image-link,pid=8852,uid=0",
+      "Out of memory: Killed process 8852 (image-link) total-vm:17276kB, anon-rss:5496kB, file-rss:1700kB, shmem-rss:0kB, UID:0 pgtables:76kB oom_score_adj:0"
+    ]
+  },
+  "publication_stdout": "loading\tobject-0.o\n",
+  "publication_stderr": "libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.source_origins\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nKilled\n",
+  "redis_stderr": "Error: Server closed the connection\n",
+  "database_integrity_stderr": "pg_amcheck: error: connection to server on socket \"/tmp/pg/socket/.s.PGSQL.5432\" failed: Connection refused\n\tIs the server running locally and accepting connections on that socket?\n",
+  "limits": [
+    "No final code verdict or publication receipt; controller137 after guest OOM is not a verifier rejection.",
+    "Missing publication-phase, timing and holder records remain null; no trusted execution or restoration is established.",
+    "nginx59 timeouts remain beside service and after-withdraw integrity failures; pgbench0 failed transactions does not override later database worker/pg_amcheck failures.",
+    "Guest completion marker describes export completion,not a successful load/publication."
+  ]
+}

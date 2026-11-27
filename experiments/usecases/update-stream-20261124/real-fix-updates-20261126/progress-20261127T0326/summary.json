@@ -1,0 +1,25 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "requested_commits": 79,
+  "requested_function_pairs": 103,
+  "retained_packages": 61,
+  "receipts_observed": 45,
+  "completed_guest_arms": 51,
+  "completed_without_publication_receipt": 6,
+  "completed_service_failures": 4,
+  "completed_integrity_failures": 4,
+  "commits_with_runnable_publication": 26,
+  "complete_publication_transactions": 24,
+  "partial_publication_transactions": 2,
+  "commits_without_retained_package": 18,
+  "no_runnable_binding_receipts": 19,
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Actual retained transactions only. Unrun and missing packages stay in denominator. Loaded table-only bodies are separate from bindings. Current full caller coverage, historical-baseline correspondence and entry execution stay open."
+}

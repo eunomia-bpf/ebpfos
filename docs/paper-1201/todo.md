@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 03:26（RQ2/RQ5，item21）：report1949实际dry0/请求核对后rc0，progress-20261127T0326为51结束/45收据=24完整、2部分、19无绑定，另4OOM及2执行故障缺最终状态，前50行逐字段未变。新708f6926 internal_create_group加载object0时guest OOM，kernel栈含bpf_copy_verifier_state/push_stack/do_check_insn，记录杀死Redis/PostgreSQL及image-link8852；controller137/launch1，无最终代码判定/发布收据/恢复或holder，不作verifier拒绝或执行成功。nginx/Redis/PG worker0/1/1、Redis client1、pg_amcheck1、初始字节0/撤回后1，中间三阶段缺失保持null；nginx59timeout照录。build121.309602348s及ELFvalidation0、pgbench798/失败0不能覆盖后续服务失败，export0仅完成导出。完整156文件raw/观察JSON/表/1949资源已留，无新guest/重跑/编译/设置或准入变化；1903仍8/10臂4/5对、最终待定。
+
 VERIFY第49/50个结束guest的原始数据、逐版本表及验证边界更新完成 a66157a819；50结束/45收据，真实修复流整体仍未完成。
 
 VERIFY11-27 03:21（RQ2/RQ5，item21）：report1948实际dry0/请求核对后rc0，progress-20261127T0321为50结束/45收据=24完整、2部分、19无绑定，另3OOM及2执行故障缺最终状态，前48行逐字段未变。2f2aec51 post_alloc_hook/prep_new_page普通均-22指针无界运算（31/54insns）后trusted21/18发布恢复2/2/errors0，publish345.213403ms/detach0.484551ms。fbbc72db rb_iter_reset/iter_advance普通-13（2/15insns）后trusted22/17，iter_dropped verified19（10insns），混合包发布恢复3/3/errors0，249.733661/0.440569ms。两guest六clientworker/五字节/buildELFvalidation/pg0但nginx32/52timeout照录，build141.567060708/121.689136993s、pgbench104/357且失败0；发布时仅Redis活跃，holder撤回后仍持18/21及17/19/22，不作入口/完整组合或退役证明。完整raw/观察JSON/表/1948资源已留，无新guest/编译/设置或准入变化；1903仍8/10臂4/5对，描述性中位−228.9ms、最终待定。

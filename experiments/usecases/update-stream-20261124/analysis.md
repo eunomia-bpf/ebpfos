@@ -2199,3 +2199,58 @@ production failures stays fixed.1903 remains8/10 arms,4/5 pairs,with observed
 median paired p99 difference-228.9ms descriptive only and final verdict
 pending under9b2312e512. No new guest,producer,compile,settings,checker or
 admission change;image CC/LD/AR0/0/0. Data-only update,no new code tests.
+
+## Fifty-first ended guest: group creation version (RQ2,RQ5)
+
+The newly ended708f6926f61f internal_create_group guest adds a fourth
+verifier-time guest OOM interruption. The retained plan requests one text
+entry. publication.stdout stops at loading object-0.o;the controller returns137
+and launch returns1. No publication.json,final ordinary verdict,trusted retry
+verdict,timing or holder record is retained. Missing records remain null in
+observations.json;no successful load,publication,restoration or code execution
+is inferred from the guest completion marker.
+
+The guest kernel records image-link8852 invoking the OOM killer with
+bpf_copy_verifier_state,push_stack,do_check_insn and do_check_common on the
+stack. OOM records name python3.12,redis-server,postgres and finally image-link
+among the victims. publication.stderr ends with Killed. This is a resource
+interruption during verification,not a code-safety rejection. Full kernel
+and serial output remains in the complete raw archive;no memory setting or
+verifier budget changes and no guest replay are made.
+
+| Observation | Result |
+|---|---|
+|Final publication/controller|No receipt /137|
+|Client returncodes nginx,Redis,PostgreSQL|0,1,0|
+|Worker returncodes nginx,Redis,PostgreSQL|0,1,1|
+|Byte integrity before publication /after withdrawal|0 /1|
+|Byte integrity published,midrun,before withdrawal|Unobserved|
+|pg_amcheck|1,server connection refused|
+|nginx requests/s /p99 ms /timeouts|1593.11 /708.62 /59|
+|nginx connect/read/write/HTTP errors|0 /0 /0 /0|
+|Background libbpf build seconds /build,ELF,validation|121.309602348 /0,0,0|
+|pgbench transactions /failed transactions|798 /0|
+|Export returncode /elapsed seconds|0 /524.6547480989248|
+
+Redis reports Server closed the connection. pgbench's0 failed transactions
+precedes and does not override the later database-worker/pg_amcheck failures.
+Only Redis is active before publication;the published and before-withdraw
+scope snapshots are absent. All clients have finished in the after-withdraw
+snapshot. No dedicated entry witness,composition,callback-drain or physical
+retirement evidence is obtained. These service observations are not a paired
+performance gain.
+
+Existing report1949/trial1795749981764579332 passes dry-run and exact queued
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0326 retains its tables and job resources;every field of
+the previous50 completed rows stays unchanged. Full raw156 files and
+observations.json are retained under live-commits/708f6926f61f71e09b5e9fd668b9882ccd46e69f/.
+The snapshot is51 ended guests/45 publication receipts:24 complete,
+2 partial,19 without runnable binding,plus4 guest OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic4 service/
+4 integrity failures count statuses,not all request errors or unknown final
+outcomes. Population79 commits/103 functions,61 packages and18 production
+failures stays fixed.1903 remains8/10 arms,4/5 pairs,descriptive median p99
+difference-228.9ms and final verdict pending under9b2312e512. No new guest,
+producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
+Data-only update,no new code tests.
