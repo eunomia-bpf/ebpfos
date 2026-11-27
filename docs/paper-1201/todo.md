@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY 1903第五臂原始结果更新完成 66b1cab6e4；5/10臂、2/5对，第三个候选和整体五对尚未结束。
+
 VERIFY11-27 00:31服务侧case2（RQ7/RQ5）：1903第五臂pair-02-image完整0，现5/10臂2/5对，nginx1161.36req/s、p991380ms、36timeout，host31.96照录。六clientworker/五字节/buildELFvalidation/pg0，build127.730385880s、pgbench660/0失败，无候选发布；完整raw/result/五臂window/progress已留，pair-02-upstream未完，不算第三对比值/五对median。首对失败、零请求错误失败及trusted未验证/普通site拒绝保持；1822/1823仍42结束，与progressT0027一致。无新guest/编译/设置或准入变化。
 
 VERIFY第42个结束guest的原始数据、逐版本表及验证边界更新完成 0dae789cde；42结束/37收据，真实修复流整体仍未完成。
