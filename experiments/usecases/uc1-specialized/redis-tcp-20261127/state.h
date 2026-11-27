@@ -135,6 +135,17 @@ static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
   (unsigned long)BPF_FUNC_map_update_elem)(&uc1_redis_cache, &key, &c->scratch, BPF_ANY);
 }
 
+/* Both streams compact toward the start. Count copied bytes with a signed
+ * difference instead of passing an unsigned subtraction to generic memmove;
+ * the complete frame is within used bytes on every successful parse. */
+static inline unsigned int rc_compact(unsigned char *p, unsigned int used,
+ unsigned int consumed)
+{
+ int i, remaining = (int)used - (int)consumed;
+ for (i = 0; i < remaining; i++) p[i] = p[consumed + i];
+ return i;
+}
+
 static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
  const unsigned char *p, unsigned int n)
 {
@@ -160,8 +171,7 @@ static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
   if (kind != RC_GET) { rc_invalidate(s); s->writers++; }
   r->epoch = s->epoch;
   c->pending++;
-  used -= length;
-  memmove(c->input, c->input + length, used);
+  used = rc_compact(c->input, used, length);
   c->input_length = used;
  }
 }
@@ -183,8 +193,7 @@ static inline void rc_output(struct rc_shared *s, struct rc_connection *c,
   if (r->kind != RC_GET) s->writers--;
   else if (!s->writers && r->epoch == s->epoch) rc_fill(s, c, r, c->output, length);
   c->pending--;
-  used -= length;
-  memmove(c->output, c->output + length, used);
+  used = rc_compact(c->output, used, length);
   c->output_length = used;
  }
 }
