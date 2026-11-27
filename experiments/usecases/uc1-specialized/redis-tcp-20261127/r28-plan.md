@@ -95,3 +95,13 @@ root retains the same restoration for still-fast connections. No new callback,
 helper,lock type,map,guard or permission is introduced. Existing payload tests
 and actual resource drainage must decide this source repair,not the source
 hypothesis about exactly which deferred close ran in2121.
+
+2127 correction:the stopped diagnostic's retained serial was still in seeded
+SET prefill and had zero shutdown-drain observations. It was stopped too early
+and supplies no process-exit/drain conclusion. The source handoff repair is
+based on2121's actual blocked1/pending1 state and the callback's ownership
+logic;it is not proven by2127. Keep its original raw and this correction.
+The repaired preflight is allowed to finish naturally;slow prefill/host load
+is not a bug or a reason to stop. A resumed cohort reads its saved arm rows,
+keeps the valid original control,and uses a fresh directory only for an
+interrupted arm. The same GET median rule and all failed attempts remain.
