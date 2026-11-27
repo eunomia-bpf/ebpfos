@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 02:39（RQ2/RQ5，item21）：report1946实际dry0/请求核对后rc0，progress-20261127T0239为48结束/43收据=22完整、2部分、19无绑定，另3OOM及2执行故障缺最终状态，前46行逐字段未变。93614949 statmount_mnt_idmap普通/受信均-2缺.str.15097、processed0，seq_printf varargs注记照录，0加载/未发布/无代码安全判定。fd5d03ca flush_rcu_sheaves_on_cache普通-13（25insns，C/D注记）后trusted18发布恢复1/1/errors0，publish255.645954ms/detach1.051324ms。两guest六clientworker/构建ELFvalidation/pg0、初末或五字节0，但nginx55/47timeout保留，build85.668819826/101.129333683s、pgbench839/73且失败0；sheaf发布时仅Redis活跃，holder撤回后仍持18，不作入口/完整退役证明。完整raw/两观察JSON/表/1946资源已留，无新guest/编译/设置或准入变化；1903仍7/10臂3/5对。
+
 VERIFY 1903第七臂原始结果更新完成 c1b2fb0c31；7/10臂、3/5对，第四个控制未完，最终判定待原组结束。
 
 VERIFY11-27 02:13服务侧case2（RQ7/RQ5）：1903第七臂pair-03-upstream完整0，现7/10臂3/5对；候选nginx1184.32req/s、p99912.2ms、40timeout，host28.79原样保留。trusted1/verified0/pubrest1/1/errors0，六clientworker/五字节/buildELFvalidation/pg0，build128.025402143s；原普通/site拒绝保持。完整raw/result/七臂window/progress已留，pair-03-image未完，不算第四对差值，前三对描述性中位−370ms不变；按中位差值+完整性/发布恢复规则继续，超时并列。1822/1823仍46结束、progressT0159不变，无新guest/重跑/编译/设置或准入变化。

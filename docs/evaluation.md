@@ -66,8 +66,12 @@ trusted未验证版本，普通/site拒绝保持。新候选p991010ms、18timeou
 1/1、完整性检查0。第四个控制未完，不计算第四对差值，前三对描述性中位
 −370ms不变；完整原始数据与七臂表已留，最终判定待原组完成。
 
-真实修复在线流的新增快照为46个结束guest、41份发布收据：21次完整发布恢复、
-2次部分发布、18份无可运行绑定，另有3次OOM和2个缺最终状态的执行故障。
+真实修复在线流的新增快照为48个结束guest、43份发布收据：22次完整发布恢复、
+2次部分发布、19份无可运行绑定，另有3次OOM和2个缺最终状态的执行故障。
+新增statmount_mnt_idmap普通/受信均−2缺.str.15097，processed0、未发布；
+flush_rcu_sheaves_on_cache普通−13后trusted18发布恢复1/1，publish255.645954ms、
+detach1.051324ms。构建/字节/数据库与六clientworker检查0，nginx55/47次超时保留；
+发布快照仅Redis活跃，未取得专门入口执行或完整组合/退役证明。
 新增irq_work_sync普通verified16（43insns）发布恢复1/1，loader publish区间
 9971.552809ms、detach0.032351ms原样保留，不等同guest停顿或推定原因。
 六clientworker/五字节/构建数据库检查0，nginx仍30次超时；发布时仅Redis活跃，

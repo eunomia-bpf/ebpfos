@@ -2094,3 +2094,56 @@ production failures remains fixed.1903 remains6/10 arms,3/5 pairs at
 turn start and uses the corrected median paired-p99-difference rule.
 No new guest,producer,compile,settings,checker or admission change;
 image CC/LD/AR0/0/0.
+
+## Forty-eighth ended guest: mount and sheaf versions (RQ2,RQ5)
+
+Two newly ended guests extend the46-guest snapshot. Existing report1946/
+trial1795747195365945830 passes dry-run and exact queued-request inspection,
+then returns0 with1GiB reference/address-space limit. progress-20261127T0239
+retains the tables and job resources;every field of the previous46
+completed rows stays unchanged. Both complete raw directories and
+observations.json are saved under live-commits/<commit>/.
+
+| Changed version | Ordinary /trusted result | Published /restored entries | Loader publish /detach ms | nginx timeouts | Background build seconds |
+|---|---|---|---|---:|---:|
+|93614949dc86 statmount_mnt_idmap|-2 /-2,missing.str.15097|0 /0,not attempted|unobserved|55|85.668819826|
+|fd5d03cab3ee flush_rcu_sheaves_on_cache|-13 /trusted18 loaded|1 /1,errors0|255.645954 /1.051324|47|101.129333683|
+
+statmount_mnt_idmap fails both load attempts with processed0 and a missing
+kernel symbol.str.15097. The seq_printf variable-arguments note remains
+beside the terminal-2 diagnosis. This is not a body-safety verdict or a
+trusted execution. The final receipt has verified/trusted0,publication
+attempted false,operations0,pipeline_bugs1 and package return-2;controller
+and launch return1. No switch pause,rollback or holder record exists.
+Published,midrun and before-withdraw integrity records remain null.
+
+flush_rcu_sheaves_on_cache rejects ordinary verification-13,R1 ptr_or_null_
+after25 instructions,with optionC/D notes. Its trusted retry skips the
+safety proof. The actual kernel_rule target binding reports error0 and
+publication/restoration true;the final receipt has operations0 and
+pipeline_bugs0. The earlier no-entry-binding load log precedes this
+actual binding. Holder10578 FD3 still holds18 after withdrawal,reported
+JIT689B,memlock4096B and acquisition RSS13824000B separately. The log's409B
+JIT address span is not a complete resident capture. There is no dedicated
+entry witness,full composition,callback-drain or physical-retirement proof;
+run_cnt0 is not an absence-of-execution proof.
+
+Both guests have all six client/worker statuses0,build/ELF/validation/
+build-controller0 and pg_amcheck0. statmount has before/after byte checks0;
+the sheaf version has all five byte phases0 and launch/controller0.
+pgbench processes839/73 transactions with0 failed. nginx has55/47 timeouts,
+connect/read/write/HTTP errors0. Worker exits0 do not remove these errors.
+The observed publication-time active client for the sheaf version is Redis
+only;all clients finish before withdrawal. Both exports return0 with guest
+completion markers,elapsed2522.5233444422483/2945.4310738034546s. No paired
+performance gain is claimed.
+
+The snapshot is48 ended guests/43 publication receipts:22 complete,
+2 partial,19 without runnable binding,plus3 prior OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic3 service/
+3 integrity failures count statuses,not all request errors or unknown
+final outcomes. Population79 commits/103 functions,61 packages and18
+production failures remains fixed.1903 remains7/10 arms,3/5 pairs at
+turn start,under the corrected median paired-p99-difference rule.
+No new guest,producer,compile,settings,checker or admission change;
+image CC/LD/AR0/0/0.
