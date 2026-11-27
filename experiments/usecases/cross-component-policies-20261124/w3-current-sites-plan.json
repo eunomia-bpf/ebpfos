@@ -102,7 +102,7 @@
       "unavailable": 0
     }
   },
-  "status": "first normal/site replay ready after timed cohorts;fresh dry0,54 requests,no missing inputs",
+  "status": "first normal/site replay1974 submitted after timed cohorts;no verdict yet",
   "guest": false,
   "publication": false,
   "image_build": false,
@@ -209,5 +209,13 @@
       "guest": false,
       "boundary": "same retained objects; normal verify-only requests, no program execution"
     }
+  },
+  "submission": {
+    "job": 1974,
+    "trial": "1795756380835008565",
+    "request": "/workspaces/store/queue/job-1974/trials/1795756380835008565/request.json",
+    "source_commit": "fec1f205f5",
+    "command_matches_plan": true,
+    "memory_gib": 12.0
   }
 }
