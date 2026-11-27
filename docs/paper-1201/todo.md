@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY第41个结束guest的原始数据、逐版本表及加载失败边界更新完成 e9af2dc33a；41结束/36收据，真实修复流整体仍未完成。
+
 VERIFY11-27 00:13（RQ2/RQ5，item21）：report1932实际dry0/请求核对后rc0，progress-20261127T0013为41结束/36收据=16完整、2部分、18无绑定，另3OOM及2执行故障缺最终状态，前40行逐字段未变。新ad7eff07 __get_vm_area_node在libbpf解析kmalloc_caches外部数组类型时-22（340/9018是BTF类型ID），0加载/未发布/无普通verifier结论，verified_error0不作通过；controller/launch1。六clientworker/初末字节/buildELFvalidation/pg0，但nginx51timeout保留；build113.519491633s、pgbench634/0失败，中间发布阶段缺记录保持null。完整raw/观察JSON/逐版本表/1932资源已留；无新guest/编译/准入或设置变化，1903仍4/10臂2/5对。
 
 VERIFY 1903第四臂及第二对原始结果更新完成 aa84446cb4；4/10臂、2/5对，首对失败和零请求错误失败保持，整组尚未结束。
