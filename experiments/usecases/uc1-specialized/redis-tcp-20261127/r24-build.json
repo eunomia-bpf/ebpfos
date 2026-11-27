@@ -36,7 +36,7 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-single-copy-r24",
-  "status": "guest OOM;candidate ordinaryunknown/siteOPEN2",
+  "status": "same objects;normallevel4/4MiB diagnostic submitted;no new source/site admission",
   "source_commit": "69718fb704",
   "producer_job": "2075",
   "producer_receipt": "/workspaces/store/queue/job-2075/trials/1795796559023477183/receipt.json",
@@ -48,5 +48,9 @@
   "review_job": 2077,
   "review_receipt": "/workspaces/store/queue/job-2077/trials/1795797091423200689/receipt.json",
   "review_returncode": 0,
-  "result": "r24-result.json"
+  "result": "r24-result.json",
+  "normal_diagnostic_job": "2078",
+  "normal_diagnostic_receipt": "/workspaces/store/queue/job-2078/trials/1795797200946007003/receipt.json",
+  "normal_diagnostic_named_bug": "2076 verbose child OOM before missing exporter ordinarycontrol",
+  "normal_diagnostic_config": "experiments/usecases/uc1-specialized/redis-tcp-20261127/r24-normal-config.json"
 }
