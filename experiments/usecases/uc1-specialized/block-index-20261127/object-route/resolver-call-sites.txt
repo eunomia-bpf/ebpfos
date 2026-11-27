@@ -1,0 +1,17 @@
+kernel/fs/dcache.c:2017:	inode->i_op = ebpfos_operations_resolve(inode->ebpfos_operations, inode->i_op);
+kernel/fs/inode.c:318:	inode->ebpfos_operations = ebpfos_operations_reserve(ebpfos_inode_ops_btf_id[0], gfp);
+kernel/net/socket.c:337:	bound = ebpfos_operations_for_object(sock->ops, ebpfos_proto_ops_btf_id[0],
+kernel/include/linux/ebpfos_operations.h:34:struct ebpfos_operations *ebpfos_operations_current(const void *original,
+kernel/include/linux/ebpfos_operations.h:36:struct ebpfos_operations *ebpfos_operations_for_object(const void *original,
+kernel/include/linux/ebpfos_operations.h:42:struct ebpfos_operations_owner *ebpfos_operations_reserve(u32 type_id, gfp_t gfp);
+kernel/include/linux/ebpfos_operations.h:43:const void *ebpfos_operations_resolve(struct ebpfos_operations_owner *owner,
+kernel/include/linux/ebpfos_operations.h:52:static inline struct ebpfos_operations *ebpfos_operations_current(const void *original,
+kernel/include/linux/ebpfos_operations.h:54:static inline struct ebpfos_operations *ebpfos_operations_for_object(const void *original,
+kernel/include/linux/ebpfos_operations.h:56:static inline struct ebpfos_operations_owner *ebpfos_operations_reserve(u32 type, gfp_t gfp) { return NULL; }
+kernel/include/linux/ebpfos_operations.h:57:static inline const void *ebpfos_operations_resolve(struct ebpfos_operations_owner *owner,
+kernel/kernel/ebpfos/operations.c:476:struct ebpfos_operations *ebpfos_operations_for_object(const void *original,
+kernel/kernel/ebpfos/operations.c:494:struct ebpfos_operations *ebpfos_operations_current(const void *original,
+kernel/kernel/ebpfos/operations.c:496:{ return ebpfos_operations_for_object(original, type, size, owner, original); }
+kernel/kernel/ebpfos/operations.c:524:struct ebpfos_operations_owner *ebpfos_operations_reserve(u32 type, gfp_t gfp)
+kernel/kernel/ebpfos/operations.c:555:const void *ebpfos_operations_resolve(struct ebpfos_operations_owner *owner, const void *original)
+kernel/kernel/ebpfos/operations.c:594: ops = ebpfos_operations_for_object(file->f_op, operations_file_btf_id[0], sizeof(*file->f_op), file->f_op->owner, file);

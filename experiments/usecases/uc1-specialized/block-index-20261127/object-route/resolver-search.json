@@ -1,0 +1,17 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "ebpfos_operations_(for_object|current|reserve|resolve)\\(",
+    "kernel",
+    "tools/componentizer",
+    "--glob",
+    "*.c",
+    "--glob",
+    "*.cpp",
+    "--glob",
+    "*.h"
+  ],
+  "returncode": 0,
+  "scope": "retained repository source, diagnostic only; not an admission rule"
+}

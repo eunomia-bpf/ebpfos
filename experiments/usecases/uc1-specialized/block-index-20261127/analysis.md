@@ -1,8 +1,9 @@
-# Process-scoped block index lookup
+# Object-scoped block index lookup
 
 Question: can a version of the retained guest's block completion function finish
-a five-level lookup for one process, without sending intermediate nodes back
-through that process, while other processes keep the image function?
+a five-level lookup for the process using its dedicated data disk, without
+sending intermediate nodes back through that process, while other disks keep
+the image function?
 
 The coordinator's November 27 05:42 task refers to the operator's application
 question recorded in 7b18ac8363 and approved case study 1. This experiment uses
@@ -38,8 +39,8 @@ request-origin binding must therefore be established from the actual path.
 | Five-pair throughput/p99 cohort | Not measured |
 
 After entry evidence, use the existing single-component producer and ordinary
-and standalone site admission. Publish only in the key-value cgroup, preserving
-other processes' image function. The one cohort has five control/candidate
+and standalone site admission. The November 27 06:15 continuation selects the
+dedicated disk's request queue object, preserving other disks' image function. The one cohort has five control/candidate
 pairs, 65,536 lookups per arm, throughput as its own primary metric and p99
 beside it. Keep when the median paired candidate-minus-control throughput is
 positive and integrity/publication/restoration checks pass. Preserve every arm
@@ -142,3 +143,56 @@ diagnostic. Its two 64-query phases compare all returned values with the plain
 oracle. No performance conclusion, ordinary/site verdict or changed-version
 execution is inferred from these Native records. The single five-pair cohort
 is still unconsumed.
+
+
+Object diagnostic 2003 ran committed source 3f3b7cdf32 after the dry run and
+selected queue request were checked. Job/launch/export returned zero, TSC was
+retained, and no Oops/panic marker or value mismatch was observed. The
+4096-key ordinary oracle made 20,480 reads; each device phase completed 64
+lookups / 320 reads. Four vCPUs and 2048 MiB guest RAM were unchanged, with an
+8 GiB inherited hard address-space limit and 6 GiB queue memory reference.
+No C/IR, kernel, Native or image compilation ran in this continuation.
+
+| Device | Live queue | mq_ops | complete |
+|---|---|---|---|
+| vda (254:0) | 0xffff888000d93a40 | 0xffffffff81a5b6d0 | 0xffffffff81686300 |
+| vdb (254:16) | 0xffff888000f6c000 | 0xffffffff81a5b6d0 | 0xffffffff81686300 |
+
+Both complete pointers equal the retained Native virtblk_request_done address;
+both tables equal virtio_mq_ops. The stopped requests' disk names were read
+through request->q->disk, independently of the phase labels. vda's reader ran
+in index-kv, vdb's peer in index-peer; both observed completions were hard IRQ
+on idle tasks. These are finite Native records, with no attempted publication,
+not evidence that a changed component was admitted or entered. Debugger-paused
+rates/p99 are excluded from the unconsumed measurement cohort.
+
+The exact missing connection is **request_queue.mq_ops** (Native BTF byte 16),
+whose **blk_mq_ops.complete** member (byte 72) must select the changed
+virtblk_request_done for the dedicated queue. The resolver returns a selected
+immutable table; unlike the explicit file/socket/inode consumers, this block
+queue path has no call installing it or retaining its operations owner.
+blk_mq_init_allocated_queue copies set->ops to q->mq_ops. The frozen Native
+constructor contains that direct store; blk_mq_complete_request loads the
+request's q, loads q+16, then jumps through table+72. The deferred
+blk_complete_reqs path likewise dispatches through q->mq_ops->complete.
+Source excerpts, complete Native disassemblies, the resolver call-site search
+and full guest evidence are retained under object-route; source diagnostics
+are not new admission rules.
+
+The generic operations API therefore does not connect an object publication
+to this completion field in the retained image. Merely preparing an operations
+map would leave the queue's dispatch pointer unchanged. No component/admission
+or publication attempt was substituted for this missing installation, and no
+verifier rejection or publication errno is invented. A block-queue consumer
+would need to resolve/install the table for the selected object and retain its
+code/table lease through the last request/callback. That is the missing image
+connection, not a change made in this experiment.
+
+virtblk_done is instead the virtqueue.callback field supplied during virtqueue
+discovery; replacing blk_mq_ops.complete would target virtblk_request_done.
+The driver's polling path also has direct completion calls; the O_DIRECT
+pread workload here does not request polling, and this record establishes no
+coverage of that separate path. The coordinator's conditional outcome is thus
+recorded with exact object/field and evidence. The frozen image stays intact;
+ordinary/site, changed entry, publication/restoration and the five-pair cohort
+remain unmeasured. No throughput benefit is claimed.

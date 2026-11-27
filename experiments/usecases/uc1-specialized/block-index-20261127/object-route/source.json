@@ -1,0 +1,74 @@
+[
+  {
+    "path": "kernel/drivers/block/virtio_blk.c",
+    "first_line": 334,
+    "last_line": 375,
+    "text": "static inline void virtblk_request_done(struct request *req)\n{\n\tstruct virtblk_req *vbr = blk_mq_rq_to_pdu(req);\n\tblk_status_t status = virtblk_result(virtblk_vbr_status(vbr));\n\tstruct virtio_blk *vblk = req->mq_hctx->queue->queuedata;\n\n\tvirtblk_unmap_data(req, vbr);\n\tvirtblk_cleanup_cmd(req);\n\n\tif (req_op(req) == REQ_OP_ZONE_APPEND)\n\t\treq->__sector = virtio64_to_cpu(vblk->vdev,\n\t\t\t\t\t\tvbr->in_hdr.zone_append.sector);\n\n\tblk_mq_end_request(req, status);\n}\n\nstatic void virtblk_done(struct virtqueue *vq)\n{\n\tstruct virtio_blk *vblk = vq->vdev->priv;\n\tbool req_done = false;\n\tint qid = vq->index;\n\tstruct virtblk_req *vbr;\n\tunsigned long flags;\n\tunsigned int len;\n\n\tspin_lock_irqsave(&vblk->vqs[qid].lock, flags);\n\tdo {\n\t\tvirtqueue_disable_cb(vq);\n\t\twhile ((vbr = virtqueue_get_buf(vblk->vqs[qid].vq, &len)) != NULL) {\n\t\t\tstruct request *req = blk_mq_rq_from_pdu(vbr);\n\n\t\t\tif (likely(!blk_should_fake_timeout(req->q)))\n\t\t\t\tblk_mq_complete_request(req);\n\t\t\treq_done = true;\n\t\t}\n\t} while (!virtqueue_enable_cb(vq));\n\n\t/* In case queue is stopped waiting for more buffers. */\n\tif (req_done)\n\t\tblk_mq_start_stopped_hw_queues(vblk->disk->queue, true);\n\tspin_unlock_irqrestore(&vblk->vqs[qid].lock, flags);\n}\n"
+  },
+  {
+    "path": "kernel/drivers/block/virtio_blk.c",
+    "first_line": 1191,
+    "last_line": 1241,
+    "text": "static void virtblk_complete_batch(struct io_comp_batch *iob)\n{\n\tstruct request *req;\n\n\trq_list_for_each(&iob->req_list, req) {\n\t\tvirtblk_unmap_data(req, blk_mq_rq_to_pdu(req));\n\t\tvirtblk_cleanup_cmd(req);\n\t}\n\tblk_mq_end_request_batch(iob);\n}\n\nstatic int virtblk_poll(struct blk_mq_hw_ctx *hctx, struct io_comp_batch *iob)\n{\n\tstruct virtio_blk *vblk = hctx->queue->queuedata;\n\tstruct virtio_blk_vq *vq = get_virtio_blk_vq(hctx);\n\tstruct virtblk_req *vbr;\n\tunsigned long flags;\n\tunsigned int len;\n\tint found = 0;\n\n\tspin_lock_irqsave(&vq->lock, flags);\n\n\twhile ((vbr = virtqueue_get_buf(vq->vq, &len)) != NULL) {\n\t\tstruct request *req = blk_mq_rq_from_pdu(vbr);\n\t\tu8 status = virtblk_vbr_status(vbr);\n\n\t\tfound++;\n\t\tif (!blk_mq_complete_request_remote(req) &&\n\t\t    !blk_mq_add_to_batch(req, iob, status != VIRTIO_BLK_S_OK,\n\t\t\t\t\t virtblk_complete_batch))\n\t\t\tvirtblk_request_done(req);\n\t}\n\n\tif (found)\n\t\tblk_mq_start_stopped_hw_queues(vblk->disk->queue, true);\n\n\tspin_unlock_irqrestore(&vq->lock, flags);\n\n\treturn found;\n}\n\nstatic const struct blk_mq_ops virtio_mq_ops = {\n\t.queue_rq\t= virtio_queue_rq,\n\t.queue_rqs\t= virtio_queue_rqs,\n\t.commit_rqs\t= virtio_commit_rqs,\n\t.complete\t= virtblk_request_done,\n\t.map_queues\t= virtblk_map_queues,\n\t.poll\t\t= virtblk_poll,\n};\n\nstatic unsigned int virtblk_queue_depth;\n"
+  },
+  {
+    "path": "kernel/drivers/block/virtio_blk.c",
+    "first_line": 1480,
+    "last_line": 1511,
+    "text": "\t} else {\n\t\tqueue_depth = virtblk_queue_depth;\n\t}\n\n\tmemset(&vblk->tag_set, 0, sizeof(vblk->tag_set));\n\tvblk->tag_set.ops = &virtio_mq_ops;\n\tvblk->tag_set.queue_depth = queue_depth;\n\tvblk->tag_set.numa_node = NUMA_NO_NODE;\n\tvblk->tag_set.cmd_size =\n\t\tsizeof(struct virtblk_req) +\n\t\tsizeof(struct scatterlist) * VIRTIO_BLK_INLINE_SG_CNT;\n\tvblk->tag_set.driver_data = vblk;\n\tvblk->tag_set.nr_hw_queues = vblk->num_vqs;\n\tvblk->tag_set.nr_maps = 1;\n\tif (vblk->io_queues[HCTX_TYPE_POLL])\n\t\tvblk->tag_set.nr_maps = 3;\n\n\terr = blk_mq_alloc_tag_set(&vblk->tag_set);\n\tif (err)\n\t\tgoto out_free_vq;\n\n\terr = virtblk_read_limits(vblk, &lim);\n\tif (err)\n\t\tgoto out_free_tags;\n\n\tif (virtblk_get_cache_mode(vdev))\n\t\tlim.features |= BLK_FEAT_WRITE_CACHE;\n\n\tvblk->disk = blk_mq_alloc_disk(&vblk->tag_set, &lim, vblk);\n\tif (IS_ERR(vblk->disk)) {\n\t\terr = PTR_ERR(vblk->disk);\n\t\tgoto out_free_tags;\n"
+  },
+  {
+    "path": "kernel/block/blk-mq.c",
+    "first_line": 1250,
+    "last_line": 1265,
+    "text": "\tstruct request *rq, *next;\n\n\tllist_for_each_entry_safe(rq, next, entry, ipi_list)\n\t\trq->q->mq_ops->complete(rq);\n}\n\nstatic __latent_entropy void blk_done_softirq(void)\n{\n\tblk_complete_reqs(this_cpu_ptr(&blk_cpu_done));\n}\n\nstatic int blk_softirq_cpu_dead(unsigned int cpu)\n{\n\tblk_complete_reqs(&per_cpu(blk_cpu_done, cpu));\n\treturn 0;\n}\n"
+  },
+  {
+    "path": "kernel/block/blk-mq.c",
+    "first_line": 1353,
+    "last_line": 1359,
+    "text": "void blk_mq_complete_request(struct request *rq)\n{\n\tif (!blk_mq_complete_request_remote(rq))\n\t\trq->q->mq_ops->complete(rq);\n}\nEXPORT_SYMBOL(blk_mq_complete_request);\n\n"
+  },
+  {
+    "path": "kernel/block/blk-mq.c",
+    "first_line": 4654,
+    "last_line": 4665,
+    "text": "int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,\n\t\tstruct request_queue *q)\n{\n\t/* mark the queue as mq asap */\n\tq->mq_ops = set->ops;\n\n\t/*\n\t * ->tag_set has to be setup before initialize hctx, which cpuphp\n\t * handler needs it for checking queue mapping\n\t */\n\tq->tag_set = set;\n\n"
+  },
+  {
+    "path": "kernel/kernel/ebpfos/operations.c",
+    "first_line": 476,
+    "last_line": 504,
+    "text": "struct ebpfos_operations *ebpfos_operations_for_object(const void *original,\n u32 type, size_t size, struct module *owner, const void *object)\n{\n struct ebpfos_operations *ops = NULL;\n struct ebpfos_rule_decision *local = NULL, *decision = ebpfos_task_rule_decision();\n if (!decision && ebpfos_rule_active()) {\n  struct bpf_kernel_rule_ctx context;\n  ebpfos_rule_context(&context, (u64)object, type);\n  local = ebpfos_rule_resolve(&context, in_task() ? GFP_KERNEL : GFP_ATOMIC);\n  if (IS_ERR(local)) return ERR_CAST(local);\n  decision = local;\n }\n ops = ebpfos_rule_operations(decision, original, type, size);\n rcu_read_lock();\n if (!ops) ops = bpf_operations_find(rcu_dereference(global_operations), original, type, size);\n rcu_read_unlock();ebpfos_rule_decision_put(local);return ops;\n}\nEXPORT_SYMBOL_GPL(ebpfos_operations_for_object);\nstruct ebpfos_operations *ebpfos_operations_current(const void *original,\n u32 type, size_t size, struct module *owner)\n{ return ebpfos_operations_for_object(original, type, size, owner, original); }\nEXPORT_SYMBOL_GPL(ebpfos_operations_current);\nstruct ebpfos_operations *ebpfos_operations_get(struct ebpfos_operations *ops)\n{ if (ops) bpf_map_inc(&ops->map);return ops; }\nEXPORT_SYMBOL_GPL(ebpfos_operations_get);\nvoid ebpfos_operations_put(struct ebpfos_operations *ops) { if (ops) bpf_map_put(&ops->map); }\nEXPORT_SYMBOL_GPL(ebpfos_operations_put);\nconst void *ebpfos_operations_table(const struct ebpfos_operations *ops) { return ops->table; }\nEXPORT_SYMBOL_GPL(ebpfos_operations_table);\n"
+  },
+  {
+    "path": "kernel/include/linux/ebpfos_operations.h",
+    "first_line": 16,
+    "last_line": 49,
+    "text": " * vmlinux BTF struct ID and C size. Nothing is installed in a live object.\n * Publish the returned table only while the object is still private; retain\n * the lease until its last possible callback has returned. The original\n * table must remain live too (including its module, when applicable).\n *\n * A copied table is not interchangeable with an address used as an identity\n * or order key. Such owners must keep that identity separate from dispatch.\n */\n#ifdef CONFIG_EBPFOS_ENTRY_LINK\nconst void *ebpfos_operations_table(const struct ebpfos_operations *operations);\n/* Creation of another handle starts from the source table, not a peer's choice. */\nconst void *ebpfos_operations_original(const struct ebpfos_operations *operations);\nu32 ebpfos_operations_bound(const struct ebpfos_operations *operations);\nvoid ebpfos_operations_put(struct ebpfos_operations *operations);\nstruct ebpfos_operations *ebpfos_operations_get(struct ebpfos_operations *operations);\n/* Resolve only tables admitted by the linker's complete-image address-use\n * analysis. NULL means the object keeps its global operations. First-use\n * rule allocation can fail with ERR_PTR; callers propagate that failure. */\nstruct ebpfos_operations *ebpfos_operations_current(const void *original,\n u32 type_id, size_t size, struct module *original_owner);\nstruct ebpfos_operations *ebpfos_operations_for_object(const void *original,\n u32 type_id, size_t size, struct module *original_owner, const void *object);\n/* Reserve during fallible object allocation. Resolve later, without\n * allocation or sleeping, before the object is first published. The owner\n * serializes resolve with its existing publication lock. Put after the last\n * ordinary reference; the independent record retains code through RCU. */\nstruct ebpfos_operations_owner *ebpfos_operations_reserve(u32 type_id, gfp_t gfp);\nconst void *ebpfos_operations_resolve(struct ebpfos_operations_owner *owner,\n const void *original);\nvoid ebpfos_operations_owner_put(struct ebpfos_operations_owner *owner);\n#else\nstatic inline const void *ebpfos_operations_table(const struct ebpfos_operations *ops) { return NULL; }\nstatic inline const void *ebpfos_operations_original(const struct ebpfos_operations *ops) { return NULL; }\nstatic inline u32 ebpfos_operations_bound(const struct ebpfos_operations *ops) { return 0; }\n"
+  },
+  {
+    "path": "kernel/net/socket.c",
+    "first_line": 332,
+    "last_line": 348,
+    "text": "BTF_ID_LIST_SINGLE(ebpfos_proto_ops_btf_id, struct, proto_ops)\n\nstatic int socket_bind_operations(struct socket *sock)\n{\n\tstruct ebpfos_operations *bound;\n\tbound = ebpfos_operations_for_object(sock->ops, ebpfos_proto_ops_btf_id[0],\n\t\t\t\t\t sizeof(*sock->ops), sock->ops->owner, sock);\n\tif (IS_ERR(bound))\n\t\treturn PTR_ERR(bound);\n\tif (bound) {\n\t\tSOCKFS_I(SOCK_INODE(sock))->operations = bound;\n\t\tsock->ops = ebpfos_operations_table(bound);\n\t}\n\treturn 0;\n}\n\nstatic const struct proto_ops *socket_original_operations(struct socket *parent)\n"
+  },
+  {
+    "path": "kernel/kernel/ebpfos/operations.c",
+    "first_line": 589,
+    "last_line": 600,
+    "text": "BTF_ID_LIST_SINGLE(operations_file_btf_id, struct, file_operations)\nint ebpfos_file_view_open(struct file *file)\n{\n struct ebpfos_operations *ops, *old = file->ebpfos_operations;\n if (old && file->f_op == old->table) return 0;\n ops = ebpfos_operations_for_object(file->f_op, operations_file_btf_id[0], sizeof(*file->f_op), file->f_op->owner, file);\n if (IS_ERR(ops)) return PTR_ERR(ops);\n file->ebpfos_operations = ops;\n if (ops) file->f_op = ops->table;\n /* An open callback may replace its table before delegating. Release the old\n  * map through its existing retirement grace periods. */\n ebpfos_operations_put(old);\n"
+  },
+  {
+    "path": "runtime/link/image_link.c",
+    "first_line": 1004,
+    "last_line": 1030,
+    "text": "  targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;\n }\n rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;\n /* Operations-only versions deliberately have no task-entry replacement. */\n if (cgroup || process_scope || object_scope) {\n  struct bpf_kernel_rule_function *functions = calloc(linked_count ? linked_count : 1,sizeof(*functions));\n  if (!functions) {rc = -ENOMEM;goto done;}\n  for (size_t i = 0; i < linked_count; ++i)\n   functions[i] = (struct bpf_kernel_rule_function){.btf_obj_fd=btf_fd,.btf_id=targets[i],.prog_fd=programs[i]};\n  struct bpf_kernel_rule_version version = {.function_count=linked_count,\n#ifdef BPF_KERNEL_RULE_SCOPED_FUNCTIONS\n   /* Earlier captured kernels require this bit with their matching UAPI. */\n   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,\n#endif\n   .function_btf_ids=(uintptr_t)functions,\n   .operations_count=operations_count,.operations_fds=(uintptr_t)operations};\n  publication_attempted = true;\n  int64_t begin = observe_jit ? observation_ns() : -1;\n  link = object_scope ? rt_object_rule_create(process_scope ? \"bpf_kernel_rule_task_under\" : NULL,\n                         process_tree, &version, 1, cgroup ? cgroup_fd : 0, NULL, 0) :\n         process_scope ? rt_process_rule_create(process_tree, &version, 1, cgroup ? cgroup_fd : 0, NULL, 0) :\n                        rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);\n  if (observe_jit) observe_control(\"publish\", begin);\n  free(functions);\n } else {\n  struct rt_entry_objects objects = {.target_fd=btf_fd,.targets=targets,.programs=programs,\n   .count=linked_count,.operations=operations,.operations_count=operations_count};\n"
+  },
+  {
+    "path": "tools/componentizer/discovery/operations_owners.cpp",
+    "first_line": 244,
+    "last_line": 255,
+    "text": "    else if(barriers.empty() && (source==CallerScope::Contradicted || nativeCallers==CallerScope::Contradicted))\n     barriers.insert(\"native_caller_not_owned\");\n    // Unclassified auxiliary text cannot justify a new direct-call allowance.\n    // Existing IR-only eligibility is retained unless native code contradicts it.\n   }\n   json::Array reasons,all;\n   found.insert(after.begin(),after.end());for (auto &item:found) all.push_back(item);\n   for (auto &item:barriers) reasons.push_back(item);\n   output.push_back(json::Object{{\"table\",table},{\"type\",owner.type},{\"function\",name},\n    {\"eligible\",barriers.empty()},{\"source_private\",function && function->hasLocalLinkage()},{\"source_parameters\",function?int64_t(function->arg_size()):int64_t(-1)},{\"constant_native_entry\",function && ebpfos::native_set::constantNativeEntry(*function,optimized.get())},{\"table_native_entry\",function && ebpfos::native_set::tableNativeEntry(*function,optimized.get())},{\"owners\",std::move(all)},{\"barriers\",std::move(reasons)}});\n  }\n }\n"
+  }
+]

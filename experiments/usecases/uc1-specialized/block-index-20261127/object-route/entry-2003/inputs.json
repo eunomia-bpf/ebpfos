@@ -1,0 +1,71 @@
+{
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "cpus": 4,
+  "artifacts": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 5006336,
+      "mtime_ns": 1795538530625405583
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 6685696,
+      "mtime_ns": 1795245295000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 153108960,
+      "mtime_ns": 1795211253000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 176860424,
+      "mtime_ns": 1795245280000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/feature-bits.tsv",
+      "bytes": 9174,
+      "mtime_ns": 1794091118000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/export/bound-manifest.json",
+      "bytes": 22138493,
+      "mtime_ns": 1795245127000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+      "bytes": 56927,
+      "mtime_ns": 1795245132000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+      "bytes": 35875360,
+      "mtime_ns": 1795195619735548755
+    },
+    {
+      "path": "/workspaces/repository/experiments/perf/attribution/run.py",
+      "bytes": 18525,
+      "mtime_ns": 1795105530140221731
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/block-index/btree-kv",
+      "bytes": 948752,
+      "mtime_ns": 1795758805260321567
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/workloads/block-index/btree.data",
+      "bytes": 303112192,
+      "mtime_ns": 1795758805596328782
+    },
+    {
+      "path": "/workspaces/repository/experiments/usecases/uc1-specialized/block-index-20261127/format.h",
+      "bytes": 1063,
+      "mtime_ns": 1795758450119629955
+    },
+    {
+      "path": "/workspaces/repository/experiments/usecases/uc1-specialized/block-index-20261127/lookup.c",
+      "bytes": 8456,
+      "mtime_ns": 1795758713436346029
+    }
+  ]
+}

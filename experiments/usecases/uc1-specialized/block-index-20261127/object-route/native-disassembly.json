@@ -1,0 +1,30 @@
+[
+  {
+    "function": "blk_mq_init_allocated_queue",
+    "raw_bytes": 15047
+  },
+  {
+    "function": "blk_mq_complete_request",
+    "raw_bytes": 1070
+  },
+  {
+    "function": "blk_complete_reqs",
+    "raw_bytes": 1947
+  },
+  {
+    "function": "virtblk_done",
+    "raw_bytes": 4537
+  },
+  {
+    "function": "virtblk_request_done",
+    "raw_bytes": 4358
+  },
+  {
+    "function": "ebpfos_operations_for_object",
+    "raw_bytes": 5473
+  },
+  {
+    "function": "ebpfos_operations_table",
+    "raw_bytes": 437
+  }
+]

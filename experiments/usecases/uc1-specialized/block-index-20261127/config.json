@@ -20,7 +20,7 @@
   ],
   "entry_queries_per_function": 64,
   "entry_mode": "untimed hardware breakpoint through existing shared observer, first actual context including IRQ/idle/worker; Native entry is not changed-version execution",
-  "scope": "/sys/fs/cgroup/index-kv only; retain other processes' image function",
+  "scope": "dedicated /dev/vda request_queue object only; /dev/vdb peer keeps original operations",
   "primary_metric": "lookup throughput, lookups per second",
   "companion_metric": "lookup p99 latency in nanoseconds",
   "pairs": 5,
@@ -31,7 +31,7 @@
   ],
   "keep_rule": "positive median paired candidate-minus-control lookup throughput and integrity/publication/restoration pass; retain all p99 paired differences and errors",
   "cohorts_authorized": 1,
-  "status": "per-object completion route under inspection; original cohort unconsumed",
+  "status": "per-object route traced; retained block queue has no resolver/install consumer; changed component/admission/publication/cohort not run",
   "source_commit": "4952922fd9",
   "host_job": 1992,
   "host_request": "/workspaces/store/queue/job-1992/trials/1795758804314345925/request.json",
@@ -49,6 +49,12 @@
     "original_table": "virtio_mq_ops",
     "original_callback": "virtblk_request_done",
     "diagnostic": "object-entry records both actual queues/tables/callbacks; no publication",
-    "status": "source and Native call chain traced; live queue pointer record pending"
-  }
+    "status": "two live queues distinct, original table/callback shared; missing per-object request_queue.mq_ops installation",
+    "source_commit": "3f3b7cdf32",
+    "job": 2003,
+    "request": "/workspaces/store/queue/job-2003/trials/1795760167836173010/request.json",
+    "returncode": 0,
+    "result": "object-route/result.json"
+  },
+  "previous_process_scope": "/sys/fs/cgroup/index-kv only; retain other processes' image function"
 }
