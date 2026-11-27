@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+USECASE11-27 03:30（RQ7/RQ5）：1875原五对完整结束rc0，五差+90.222954256/−36.501242613/−55.288780249/+22.143384435/−16.950225115s，中位−16.950225115s；十臂16项返回码/构建ELFvalidation全0、五次候选verified1/trusted0发布恢复1/1错误0，按operator中位规则保留，成为第四条有合格组的构建提案。3/5较快只描述；load控制28.79–33.13/候选26.14–32.74和nginx超时170/59均照录，不作额外gate，不声称显著性或持续安装。最早1623及首次25777.788270558s不变，N/M不变。1921新到pair02两臂0，六臂三对描述性中位−9.216862515s，仍pending。完整raw/收据/每对负载与服务p99、versions/提案及重判表/RQ7已更新，构建226臂+VERIFY已提交服务8臂=234，无重跑或基准变动。
+
 VERIFY第51个结束guest的原始数据、逐版本表及验证边界更新完成 e4c541f591；51结束/45收据，真实修复流整体仍未完成。
 
 VERIFY11-27 03:26（RQ2/RQ5，item21）：report1949实际dry0/请求核对后rc0，progress-20261127T0326为51结束/45收据=24完整、2部分、19无绑定，另4OOM及2执行故障缺最终状态，前50行逐字段未变。新708f6926 internal_create_group加载object0时guest OOM，kernel栈含bpf_copy_verifier_state/push_stack/do_check_insn，记录杀死Redis/PostgreSQL及image-link8852；controller137/launch1，无最终代码判定/发布收据/恢复或holder，不作verifier拒绝或执行成功。nginx/Redis/PG worker0/1/1、Redis client1、pg_amcheck1、初始字节0/撤回后1，中间三阶段缺失保持null；nginx59timeout照录。build121.309602348s及ELFvalidation0、pgbench798/失败0不能覆盖后续服务失败，export0仅完成导出。完整156文件raw/观察JSON/表/1949资源已留，无新guest/重跑/编译/设置或准入变化；1903仍8/10臂4/5对、最终待定。

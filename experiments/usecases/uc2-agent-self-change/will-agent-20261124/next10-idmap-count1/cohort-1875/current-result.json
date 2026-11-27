@@ -1,0 +1,76 @@
+{
+  "job": 1875,
+  "version": "idmap-single-id-count1",
+  "returned_arms": 10,
+  "pairs": [
+    {
+      "cycle": 0,
+      "delta_seconds": 90.22295425600001,
+      "control_seconds": 119.531260006,
+      "candidate_seconds": 209.754214262,
+      "control_host_load1_max": 33.13,
+      "candidate_host_load1_max": 32.74,
+      "control_nginx_timeouts": 24,
+      "candidate_nginx_timeouts": 0,
+      "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-image",
+      "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-upstream"
+    },
+    {
+      "cycle": 1,
+      "delta_seconds": -36.501242613,
+      "control_seconds": 149.955998978,
+      "candidate_seconds": 113.454756365,
+      "control_host_load1_max": 32.11,
+      "candidate_host_load1_max": 31.03,
+      "control_nginx_timeouts": 60,
+      "candidate_nginx_timeouts": 0,
+      "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-image",
+      "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-upstream"
+    },
+    {
+      "cycle": 2,
+      "delta_seconds": -55.288780249,
+      "control_seconds": 180.974299511,
+      "candidate_seconds": 125.685519262,
+      "control_host_load1_max": 30.25,
+      "candidate_host_load1_max": 29.68,
+      "control_nginx_timeouts": 24,
+      "candidate_nginx_timeouts": 8,
+      "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-image",
+      "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-upstream"
+    },
+    {
+      "cycle": 3,
+      "delta_seconds": 22.143384435,
+      "control_seconds": 100.900136316,
+      "candidate_seconds": 123.043520751,
+      "control_host_load1_max": 28.87,
+      "candidate_host_load1_max": 31.96,
+      "control_nginx_timeouts": 25,
+      "candidate_nginx_timeouts": 10,
+      "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-image",
+      "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-upstream"
+    },
+    {
+      "cycle": 4,
+      "delta_seconds": -16.95022511500001,
+      "control_seconds": 135.503103108,
+      "candidate_seconds": 118.552877993,
+      "control_host_load1_max": 28.79,
+      "candidate_host_load1_max": 26.14,
+      "control_nginx_timeouts": 37,
+      "candidate_nginx_timeouts": 41,
+      "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-04-image",
+      "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-04-upstream"
+    }
+  ],
+  "median_delta_seconds": -16.95022511500001,
+  "verdict": "keep",
+  "reason": "Completed five-pair median task time is better than zero;integrity/publication/restoration pass.",
+  "integrity": true,
+  "publication": true,
+  "control_nginx_timeouts": 170,
+  "candidate_nginx_timeouts": 59,
+  "rule": "case2-keep-rule.json",
+  "first_kept_gain": "unchanged1623;this is a later cohort"
+}

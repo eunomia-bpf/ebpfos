@@ -3,7 +3,7 @@
   "build_proposal_records": 36,
   "service_extension_proposals": 1,
   "timed_cohort_submissions": 30,
-  "kept_proposals": 3,
+  "kept_proposals": 4,
   "first_kept_gain_seconds": 25777.788270558,
   "not_entered_by_bounded_hardware_witness": 0,
   "cohorts": [
@@ -2727,12 +2727,12 @@
       "job": 1875,
       "trial": "1795714512942670529",
       "run": "20261126-idmap-count1-libbpf-five-pairs",
-      "queue_state": "Running",
-      "returned_rows": 8,
-      "complete_pairs": 4,
-      "faster_pairs": 2,
-      "median_delta_seconds": -7.178929089,
-      "median_control_of_paired_seconds": 134.743629492,
+      "queue_state": "Done",
+      "returned_rows": 10,
+      "complete_pairs": 5,
+      "faster_pairs": 3,
+      "median_delta_seconds": -16.95022511500001,
+      "median_control_of_paired_seconds": 135.503103108,
       "pairs": [
         {
           "pair": 0,
@@ -2757,21 +2757,27 @@
           "control_seconds": 100.900136316,
           "candidate_seconds": 123.043520751,
           "delta_seconds": 22.143384435
+        },
+        {
+          "pair": 4,
+          "control_seconds": 135.503103108,
+          "candidate_seconds": 118.552877993,
+          "delta_seconds": -16.95022511500001
         }
       ],
       "control_hostload": [
-        28.87,
+        28.79,
         33.13
       ],
       "candidate_hostload": [
-        29.68,
+        26.14,
         32.74
       ],
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T021039Z.csv",
-      "control_median_seconds": 134.743629492,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T033043Z.csv",
+      "control_median_seconds": 135.503103108,
       "control_median_source": "complete paired cycles only;not an interim keep verdict",
       "operator_rejudgement": {
         "job": 1875,
@@ -2786,8 +2792,8 @@
             "control_host_load1_max": 33.13,
             "candidate_host_load1_max": 32.74,
             "control_nginx_timeouts": 24,
-            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-image",
             "candidate_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-image",
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-upstream"
           },
           {
@@ -2798,8 +2804,8 @@
             "control_host_load1_max": 32.11,
             "candidate_host_load1_max": 31.03,
             "control_nginx_timeouts": 60,
-            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-image",
             "candidate_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-image",
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-upstream"
           },
           {
@@ -2810,8 +2816,8 @@
             "control_host_load1_max": 30.25,
             "candidate_host_load1_max": 29.68,
             "control_nginx_timeouts": 24,
-            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-image",
             "candidate_nginx_timeouts": 8,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-image",
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-upstream"
           },
           {
@@ -2822,41 +2828,55 @@
             "control_host_load1_max": 28.87,
             "candidate_host_load1_max": 31.96,
             "control_nginx_timeouts": 25,
-            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-image",
             "candidate_nginx_timeouts": 10,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-image",
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": -16.95022511500001,
+            "control_seconds": 135.503103108,
+            "candidate_seconds": 118.552877993,
+            "control_host_load1_max": 28.79,
+            "candidate_host_load1_max": 26.14,
+            "control_nginx_timeouts": 37,
+            "candidate_nginx_timeouts": 41,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-04-image",
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-04-upstream"
           }
         ],
-        "median_paired_difference": -7.178929089,
+        "median_paired_difference": -16.95022511500001,
         "control_hostload": [
-          28.87,
+          28.79,
           33.13
         ],
         "candidate_hostload": [
-          29.68,
+          26.14,
           32.74
         ],
-        "verdict": "pending",
-        "reason": "Original cohort still running;retained prefix is not a completed cohort.",
-        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T021039Z.csv",
+        "verdict": "keep",
+        "reason": "Completed five-pair median task time is better than zero;integrity/publication/restoration pass.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T033043Z.csv",
         "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
-        "recorded_utc": "2026-11-27T02:11:30.746620+00:00",
+        "recorded_utc": "2026-11-27T03:34:38.172092+00:00",
         "rule": "case2-keep-rule.json",
         "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
       },
-      "kept": false,
-      "keep_verdict": "pending: Original cohort still running;retained prefix is not a completed cohort."
+      "kept": true,
+      "keep_verdict": "keep: Completed five-pair median task time is better than zero;integrity/publication/restoration pass.",
+      "ended": "2026-11-27T02:59:54.460819555Z",
+      "receipt_returncode": 0
     },
     {
       "job": 1921,
       "trial": "1795728390957559202",
       "run": "20261126-counter-two-sided-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 4,
-      "complete_pairs": 2,
-      "faster_pairs": 1,
-      "median_delta_seconds": 2.439912176500009,
-      "median_control_of_paired_seconds": 132.03666791999999,
+      "returned_rows": 6,
+      "complete_pairs": 3,
+      "faster_pairs": 2,
+      "median_delta_seconds": -9.216862514999988,
+      "median_control_of_paired_seconds": 133.839067291,
       "pairs": [
         {
           "pair": 0,
@@ -2869,21 +2889,27 @@
           "control_seconds": 107.600563657,
           "candidate_seconds": 136.163368217,
           "delta_seconds": 28.562804560000004
+        },
+        {
+          "pair": 2,
+          "control_seconds": 133.839067291,
+          "candidate_seconds": 124.622204776,
+          "delta_seconds": -9.216862514999988
         }
       ],
       "control_hostload": [
-        28.87,
+        28.79,
         30.25
       ],
       "candidate_hostload": [
-        29.68,
+        26.14,
         31.96
       ],
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T021039Z.csv",
-      "control_median_seconds": 132.03666791999999,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T033043Z.csv",
+      "control_median_seconds": 133.839067291,
       "control_median_source": "complete paired cycles only;not an interim keep verdict",
       "operator_rejudgement": {
         "job": 1921,
@@ -2898,8 +2924,8 @@
             "control_host_load1_max": 30.25,
             "candidate_host_load1_max": 29.68,
             "control_nginx_timeouts": 78,
-            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image",
             "candidate_nginx_timeouts": 42,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image",
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream"
           },
           {
@@ -2910,25 +2936,37 @@
             "control_host_load1_max": 28.87,
             "candidate_host_load1_max": 31.96,
             "control_nginx_timeouts": 27,
-            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-image",
             "candidate_nginx_timeouts": 20,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-image",
             "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -9.216862514999988,
+            "control_seconds": 133.839067291,
+            "candidate_seconds": 124.622204776,
+            "control_host_load1_max": 28.79,
+            "candidate_host_load1_max": 26.14,
+            "control_nginx_timeouts": 23,
+            "candidate_nginx_timeouts": 35,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-02-image",
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-02-upstream"
           }
         ],
-        "median_paired_difference": 2.439912176500009,
+        "median_paired_difference": -9.216862514999988,
         "control_hostload": [
-          28.87,
+          28.79,
           30.25
         ],
         "candidate_hostload": [
-          29.68,
+          26.14,
           31.96
         ],
         "verdict": "pending",
         "reason": "Original cohort still running;retained prefix is not a completed cohort.",
-        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T021039Z.csv",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T033043Z.csv",
         "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-        "recorded_utc": "2026-11-27T02:11:30.746620+00:00",
+        "recorded_utc": "2026-11-27T03:34:38.172092+00:00",
         "rule": "case2-keep-rule.json",
         "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
       },
@@ -2937,7 +2975,7 @@
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-27T02:11:30.746620+00:00",
+  "timing_windows_snapshot_utc": "2026-11-27T03:34:38.172092+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
@@ -3558,9 +3596,9 @@
       ]
     }
   ],
-  "returned_build_arm_rows": 222,
+  "returned_build_arm_rows": 226,
   "returned_service_arm_rows": 8,
-  "all_returned_arm_rows": 230,
+  "all_returned_arm_rows": 234,
   "service_evidence_recorded_utc": "2026-11-27T03:07:00Z",
   "service_untimed_diagnostics": [
     {
@@ -3597,7 +3635,8 @@
   "kept_build_cohort_jobs": [
     1623,
     1794,
-    1860
+    1860,
+    1875
   ],
   "first_kept_gain": {
     "job": 1623,
@@ -3630,7 +3669,8 @@
   "kept_cohorts": [
     1623,
     1794,
-    1860
+    1860,
+    1875
   ],
   "rule_reference": "case2-keep-rule.json"
 }

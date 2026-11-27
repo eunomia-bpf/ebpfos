@@ -118,7 +118,7 @@
     "rerun": false
   },
   "parallel_limit": "Current_time cohort1860 runs unchanged; no modification to its package, source, runner or settings. New ID-map targets libbpf; Linux results are not inferred.",
-  "status": "1867 full diagnostic0;only5pairlibbpf timing1875 submitted",
+  "status": "complete10/10;keep under operator median rule, integrity/publication/restoration pass",
   "first_kept_gain_seconds": null,
   "producer": {
     "job": 1863,
@@ -285,5 +285,6 @@
     "repeat": false
   },
   "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
-  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged.",
+  "cohort_result": "next10-idmap-count1/cohort-1875/current-result.json"
 }
