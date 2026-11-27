@@ -1,0 +1,51 @@
+{
+  "producer_job": 2104,
+  "ordinary_report_job": 2106,
+  "ordinary_returncode": 0,
+  "publication_gate": false,
+  "versions": [
+    {
+      "object": "site-input-000000.o",
+      "function": "__x64_sys_read",
+      "status": "verified",
+      "load_error": 0,
+      "instruction": 4,
+      "first_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "log_truncated": false,
+      "control_status": "verified"
+    },
+    {
+      "object": "site-input-000002.o",
+      "function": "__x64_sys_read",
+      "status": "rejected",
+      "load_error": -13,
+      "instruction": 17,
+      "first_diagnostic": "R8 invalid mem access 'scalar'",
+      "log_truncated": false,
+      "control_status": "rejected"
+    },
+    {
+      "object": "site-input-000004.o",
+      "function": "__x64_sys_write",
+      "status": "verified",
+      "load_error": 0,
+      "instruction": 4,
+      "first_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "log_truncated": false,
+      "control_status": "verified"
+    },
+    {
+      "object": "site-input-000006.o",
+      "function": "__x64_sys_write",
+      "status": "rejected",
+      "load_error": -13,
+      "instruction": 16,
+      "first_diagnostic": "R9 invalid mem access 'scalar'",
+      "log_truncated": false,
+      "control_status": "rejected"
+    }
+  ],
+  "review_job": 2109,
+  "cohort_job": 2107,
+  "cohort_status": "running;no pair verdict"
+}

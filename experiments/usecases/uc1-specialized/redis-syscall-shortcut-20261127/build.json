@@ -36,7 +36,7 @@
     "ksys_read",
     "ksys_write"
   ],
-  "status": "r3 producer complete0;two syscall entry bodies,report next",
+  "status": "single trusted five-pair GET/SET cohort2107 running",
   "coordinator_selection": "19:24UTC candidate3",
   "verifier_is_publication_gate": false,
   "failed_producer_jobs": [
@@ -45,5 +45,10 @@
   ],
   "producer_job": 2104,
   "producer_returncode": 0,
-  "producer_entries": 2
+  "producer_entries": 2,
+  "ordinary_job": 2106,
+  "site_review_job": 2109,
+  "cohort_job": 2107,
+  "cohort_receipt": "/workspaces/store/queue/job-2107/trials/1795808481099910626/receipt.json",
+  "runner_commit": "93b2a4025b"
 }
