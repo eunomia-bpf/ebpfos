@@ -118,6 +118,23 @@ static inline struct rc_entry *rc_lookup(struct rc_shared *s, const unsigned cha
  return e;
 }
 
+/* rc_fill's existing length guard establishes 1..RC_VALUE+32. */
+struct rc_value_copy { unsigned char *to; const unsigned char *from; unsigned int begin; };
+static __attribute__((__noinline__)) long rc_value_copy_step(unsigned int iteration, void *context)
+{
+ struct rc_value_copy *c = context;
+ unsigned int i = (c->begin + iteration) % (RC_VALUE + 32);
+ c->to[i] = c->from[i];
+ return 0;
+}
+static inline void rc_copy_value(unsigned char *to, const unsigned char *from, unsigned int n)
+{
+ struct rc_value_copy copy = { .to = to, .from = from };
+ rc_value_copy_step(0, &copy);
+ copy.begin = 1;
+ RC_LOOP(n - 1, rc_value_copy_step, &copy);
+}
+
 static inline void rc_fill(struct rc_shared *s,
  struct rc_request *r, const unsigned char *reply, unsigned int n)
 {
@@ -131,7 +148,7 @@ static inline void rc_fill(struct rc_shared *s,
  memcpy(key.data, r->key, key_length);
  s->scratch.epoch = s->epoch;
  s->scratch.reply_length = n;
- memcpy(s->scratch.data, reply, n);
+ rc_copy_value(s->scratch.data, reply, n);
  /* Failure just leaves a miss; it cannot fabricate a Redis value. The LRU
   * map bounds payload capacity, excluding kernel map bookkeeping. */
  ((long (*)(const void *, const void *, const void *, unsigned long))
