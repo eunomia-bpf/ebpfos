@@ -25,21 +25,17 @@
     "path_change": "The new return occurs before the EAS test; matching wakes bypass EAS, the domain walk, wake_affine and select_idle_sibling. All remaining source text is unchanged; ordering/guard preservation at this new site is a separate site-check obligation."
   },
   "keep_rule_stated_in_advance": {
-    "quoted_from": "next4-cohort-plan.json keep_rule_stated_in_advance, unchanged",
-    "pairs": 5,
-    "arms_per_pair": 1,
-    "integrity_all_zero": [
-      "build_rc",
-      "elf_rc",
-      "pg_amcheck_rc",
-      "before-publication",
-      "published",
-      "before-withdraw",
-      "after-withdraw"
-    ],
-    "publication": "candidate publishes with linked_entries == restored_entries and publication_error == 0 and restoration_error == 0 and pipeline_bugs == 0",
-    "speed": "candidate task time lower in 5 of 5 cycles AND median(candidate - control) <= -0.5 % of the control median",
-    "otherwise": "withdraw the candidate and say so; no second run of the same candidate in this set"
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
   },
   "integrity_list": [
     "build_rc == 0 (make of tools/lib/bpf exited 0)",
@@ -100,5 +96,7 @@
     "services_p99": null,
     "first_kept_gain": null,
     "no_trusted_fallback_experiment": true
-  }
+  },
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

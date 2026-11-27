@@ -31,7 +31,19 @@
     "ra-sync-contig-double (package raw/agent-next4-page_cache_sync_ra-20261126/package, after the async one is decided)"
   ],
   "unchanged_from_usecase_plan": {
-    "keep_rule": "next4-cohort-plan.json keep_rule_stated_in_advance, quoted not edited: 5 pairs, 1 arm per pair, integrity all 0, candidate publishes with linked_entries == restored_entries and publication_error 0, candidate task time lower in 5 of 5 cycles, median(candidate - control) <= -0.5 % of the control median.",
+    "keep_rule": {
+      "reference": "case2-keep-rule.json",
+      "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+      "metric": "cohort own metric;candidate minus same-cycle control",
+      "direction": {
+        "build_seconds": "lower;median delta<0",
+        "nginx_p99_ms": "lower;median delta<0",
+        "postgres_transactions_per_second": "higher;median delta>0"
+      },
+      "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+      "operator_record": "9b2312e512",
+      "rerun": false
+    },
     "one_run": "One cohort per candidate; host contention and noisy medians are not bugs and never a reason to run again.",
     "pairing": "Alternating image/upstream boots as switch_pairs already does (next4-cohort-plan.json records same_boot_pairing false); each cycle contributes one control and one candidate in adjacent boots."
   },
@@ -115,5 +127,7 @@
     },
     "evidence": "linux-rerun-1741"
   },
-  "reach_interpretation": "Use actual candidate entry/address/task witnesses for execution reach. Zero counters or finite no-hit samples do not prove absence; missing witnesses remain unresolved. No new run is authorized by this wording correction."
+  "reach_interpretation": "Use actual candidate entry/address/task witnesses for execution reach. Zero counters or finite no-hit samples do not prove absence; missing witnesses remain unresolved. No new run is authorized by this wording correction.",
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

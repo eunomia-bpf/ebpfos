@@ -122,5 +122,73 @@
       ]
     }
   ],
-  "limits": "Five alternating sequential pairs on a shared host; per-arm host load1 maxima 3.89-8.41. The candidate is faster in 3 of 5 pairs and the median paired ratio is 0.9903 (-0.311 s); pair 0 and pair 1 gain 2.30 s and 3.45 s while nginx p99 moves independently, so the effect is not separable from host and workload spread in one cohort. Reported as measured, not as a causal gain."
+  "limits": "Five alternating sequential pairs on a shared host; per-arm host load1 maxima 3.89-8.41. The candidate is faster in 3 of 5 pairs and the median paired ratio is 0.9903 (-0.311 s); pair 0 and pair 1 gain 2.30 s and 3.45 s while nginx p99 moves independently, so the effect is not separable from host and workload spread in one cohort. Reported as measured, not as a causal gain.",
+  "operator_rejudgement": {
+    "job": 1623,
+    "version": "stat-output-merge-r3",
+    "metric": "build_seconds",
+    "retained_pairs": [
+      {
+        "cycle": 0,
+        "delta_seconds": -2.2963493100000036,
+        "control_seconds": 35.791222656,
+        "candidate_seconds": 33.494873346,
+        "control_host_load1_max": "3.89",
+        "candidate_host_load1_max": "5.0"
+      },
+      {
+        "cycle": 1,
+        "delta_seconds": -3.446669630999999,
+        "control_seconds": 35.457275175,
+        "candidate_seconds": 32.010605544,
+        "control_host_load1_max": "6.59",
+        "candidate_host_load1_max": "4.95"
+      },
+      {
+        "cycle": 2,
+        "delta_seconds": -0.31088133600000134,
+        "control_seconds": 32.159982442,
+        "candidate_seconds": 31.849101106,
+        "control_host_load1_max": "8.41",
+        "candidate_host_load1_max": "6.18"
+      },
+      {
+        "cycle": 3,
+        "delta_seconds": 2.617862725000002,
+        "control_seconds": 31.87362735,
+        "candidate_seconds": 34.491490075,
+        "control_host_load1_max": "7.22",
+        "candidate_host_load1_max": "6.74"
+      },
+      {
+        "cycle": 4,
+        "delta_seconds": 1.0989484150000024,
+        "control_seconds": 33.52985201,
+        "candidate_seconds": 34.628800425,
+        "control_host_load1_max": "6.97",
+        "candidate_host_load1_max": "5.22"
+      }
+    ],
+    "median_paired_difference": -0.31088133600000134,
+    "control_hostload": [
+      3.89,
+      8.41
+    ],
+    "candidate_hostload": [
+      4.95,
+      6.74
+    ],
+    "verdict": "keep",
+    "reason": "Median negative;all10 build/ELF/byte/pg checks0 and all5 publications/restorations1/1 errors0. Later1624 is independently negative evidence,not a confirmation gate.",
+    "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1623/windows.csv",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs",
+    "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+    "rule": "case2-keep-rule.json",
+    "integrity_publication_evidence": "measurement-1623/result.json;measurement-1623/queue-receipt.json;retained raw all5 publication receipts"
+  },
+  "keep_rule": "case2-keep-rule.json",
+  "decision": "keep",
+  "keep_verdict": "keep: Median negative;all10 build/ELF/byte/pg checks0 and all5 publications/restorations1/1 errors0. Later1624 is independently negative evidence,not a confirmation gate.",
+  "task_time_verdict": "keep",
+  "kept": true
 }

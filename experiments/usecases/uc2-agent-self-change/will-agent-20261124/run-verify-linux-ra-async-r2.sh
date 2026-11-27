@@ -10,10 +10,10 @@
 # measured the same kernel as its control. The first set is kept as
 # 20261126-verify-linux-ra-async; this one replaces it as the measurement.
 #
-# Same keep rule as stated before any run (next4-llvm-npm-plan.json): five
-# pairs, integrity all 0, candidate publishes with linked == restored and
-# publication_error 0, candidate faster in 5 of 5, median <= -0.5 % of the
-# control median. One run.
+# Five-pair schedule unchanged;current operator keep rule:
+# Operator correction 2026-11-27 (9b2312e512): keep when the paired
+# median difference is better than zero and integrity plus publication/
+# restoration checks pass. No agreement or minimum-effect gate.
 set -u
 T=/workspaces/store/trees/edit-loop-native
 python3 experiments/usecases/uc1-specialized/application_cases.py \

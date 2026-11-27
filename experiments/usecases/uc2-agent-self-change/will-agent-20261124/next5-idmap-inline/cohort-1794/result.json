@@ -1398,10 +1398,74 @@
   "median_paired_delta_seconds": -1.708308873,
   "median_paired_delta_percent_of_median_control": -2.6095566535547903,
   "faster_pairs": 4,
-  "keep_rule": "All5 candidates faster AND median(candidate-control)<=-0.005*median(control), with all required task/integrity/publication checks successful",
-  "decision": "withdraw:4/5 faster, fails all-five-faster condition",
-  "task_time_verdict": "fails original keep rule despite negative median paired delta",
-  "first_kept_gain_seconds": null,
+  "keep_rule": "case2-keep-rule.json",
+  "decision": "keep",
+  "task_time_verdict": "keep",
   "repeat": false,
-  "limits": "All host contention retained without exclusion/repeat. Diagnostic INFO queries present. Named after-withdraw byte snapshot precedes outer restoration, not post-restoration proof. One untimed witness does not count each timing arm. No debugger in timed arms. Candidate pair02 PostgreSQL p99 14224.991ms retained."
+  "limits": "All host contention retained without exclusion/repeat. Diagnostic INFO queries present. Named after-withdraw byte snapshot precedes outer restoration, not post-restoration proof. One untimed witness does not count each timing arm. No debugger in timed arms. Candidate pair02 PostgreSQL p99 14224.991ms retained.",
+  "operator_rejudgement": {
+    "job": 1794,
+    "version": "idmap-inline-search",
+    "metric": "build_seconds",
+    "retained_pairs": [
+      {
+        "cycle": 0,
+        "delta_seconds": -23.676384586999994,
+        "control_seconds": 86.920778484,
+        "candidate_seconds": 63.244393897,
+        "control_host_load1_max": "112.9",
+        "candidate_host_load1_max": "21.75"
+      },
+      {
+        "cycle": 1,
+        "delta_seconds": -1.708308873,
+        "control_seconds": 65.46356718,
+        "candidate_seconds": 63.755258307,
+        "control_host_load1_max": "24.9",
+        "candidate_host_load1_max": "20.65"
+      },
+      {
+        "cycle": 2,
+        "delta_seconds": -9.950143188000013,
+        "control_seconds": 85.293995269,
+        "candidate_seconds": 75.343852081,
+        "control_host_load1_max": "16.05",
+        "candidate_host_load1_max": "23.16"
+      },
+      {
+        "cycle": 3,
+        "delta_seconds": 7.4726883619999995,
+        "control_seconds": 36.811857705,
+        "candidate_seconds": 44.284546067,
+        "control_host_load1_max": "26.89",
+        "candidate_host_load1_max": "19.77"
+      },
+      {
+        "cycle": 4,
+        "delta_seconds": -0.18872387100000054,
+        "control_seconds": 29.630323924,
+        "candidate_seconds": 29.441600053,
+        "control_host_load1_max": "11.6",
+        "candidate_host_load1_max": "13.22"
+      }
+    ],
+    "median_paired_difference": -1.708308873,
+    "control_hostload": [
+      11.6,
+      112.9
+    ],
+    "candidate_hostload": [
+      13.22,
+      23.16
+    ],
+    "verdict": "keep",
+    "reason": "Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. The one slower pair is not a gate.",
+    "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1794/windows.csv",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3",
+    "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+    "rule": "case2-keep-rule.json",
+    "integrity_publication_evidence": "next5-idmap-inline/cohort-1794/result.json:successful_arm_evidence"
+  },
+  "keep_verdict": "keep: Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. The one slower pair is not a gate.",
+  "kept": true
 }

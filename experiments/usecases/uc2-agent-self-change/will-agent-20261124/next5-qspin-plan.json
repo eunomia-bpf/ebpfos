@@ -45,7 +45,19 @@
   "risk": "May queue unnecessarily when the handoff would finish shortly; QMP stop-all sampling can overrepresent spin waits. This is not an estimated fraction of build CPU time.",
   "attribution": "Profiles prove guest execution during the build window, not PID ownership; the compiled scoped version needs its own execution observation. This lock path is distinct from VERIFY wake placement.",
   "configuration": "CONFIG_HYPERVISOR_GUEST unset; native queued slowpath and pending wait compiled, no paravirt alternative assumption",
-  "keep_rule": "One five-pair cohort, unchanged workloads. All task/ELF/byte/pg_amcheck and client/worker checks0; publication/restoration0; actual target execution observed; faster in all5 pairs and median delta<=-0.5% control median; otherwise withdraw. No repeat for noise; no new pipeline gate.",
+  "keep_rule": {
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
+  },
   "status": "refused_before_measurement",
   "site_report": "item19 original/candidate replay before any workload; preserve rejection with reason; no trusted fallback run",
   "frozen": "No kernel/image/Native/tool rebuild, no workload setting change, no micro, no paper edit",
@@ -121,5 +133,7 @@
     },
     "interpretation": "Observed samples support reach only. They are neither CPU-time fractions nor a basis for expected task-time effect, predicted speedup or an Amdahl bound.",
     "decision": "The existing keep_rule uses measured build task time, integrity and publication/restoration only. No sample-share threshold or weight is used."
-  }
+  },
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

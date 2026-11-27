@@ -7,6 +7,8 @@
     "job": 1623,
     "report": "measurement-1623/result.json"
   },
-  "rule": "kept only if this cohort median lands on the same side as 1623 (candidate faster) with a comparable magnitude; otherwise withdrawn and the first kept gain stays unobserved",
-  "integrity": "every arm build/ELF/pg_amcheck 0 and four byte phases 0; candidate arms verified1/trusted0 published+restored 1/1 errors 0"
+  "rule": "Each completed cohort is judged independently:median paired difference<0 and integrity/publication/restoration checks pass. No sign/magnitude confirmation gate;1623 and1624 retain opposite outcomes.",
+  "integrity": "every arm build/ELF/pg_amcheck 0 and four byte phases 0; candidate arms verified1/trusted0 published+restored 1/1 errors 0",
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

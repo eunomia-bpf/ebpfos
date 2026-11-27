@@ -9,24 +9,17 @@
     "raw data kept; commit each step; results go to the experiment dir and docs/paper-1201/todo.md"
   ],
   "keep_rule_stated_in_advance": {
-    "decidable_from_one_cohort": true,
-    "pairs": 5,
-    "arms_per_pair": 1,
-    "same_boot_pairing": false,
-    "note": "The runner alternates image/upstream boots (application_cases.switch_pairs). A cohort is 5 cycles = 10 boots; each cycle contributes one control and one candidate in adjacent boots. One cohort = one run in the operator's sense; it is not repeated.",
-    "kept_if_all": [
-      "integrity: every arm build rc 0, ELF rc 0, database-integrity.rc 0, four byte phases 0",
-      "publication: candidate arm publishes with linked_entries == restored_entries and publication_error 0 (a single named staging-path entry defect is recorded, not counted as an arm failure)",
-      "sign: candidate task time is lower than its paired control in 5 of 5 cycles",
-      "magnitude: median(candidate - control) <= -0.5 % of median(control) task time"
-    ],
-    "withdrawn_if_any": [
-      "fewer than 5 of 5 cycles agree in sign",
-      "median gain smaller than 0.5 % of the control median (reported as 'same order', not as a gain)",
-      "any integrity or publication failure not named above"
-    ],
-    "first_kept_gain_seconds": "On a kept candidate: the control median task time in seconds of this one cohort, with the pair deltas and host load of each boot. On a withdrawn candidate it stays null for this cohort.",
-    "host_contention_policy": "load1 and runqueue wait are recorded per boot and reported; they are never grounds to discard a boot or to run again."
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
   },
   "candidates": [
     {
@@ -61,5 +54,7 @@
     "record task time, per-arm service p99, integrity, host load; keep/withdraw by the rule above"
   ],
   "not_claimed": "No producer run, site verdict, guest or number exists for either candidate at the time this file is written.",
-  "correction_20261126_0722": "The original stated reach rationale was an assumption, not demonstrated by1448/1449 samples. Missing samples and zero registered counters do not prove no execution. Actual A/B hardware entry witnesses are required; stop classification is duplicate publication defect, reach unknown until witnessed. Original task-time/integrity keep thresholds are unchanged."
+  "correction_20261126_0722": "The original stated reach rationale was an assumption, not demonstrated by1448/1449 samples. Missing samples and zero registered counters do not prove no execution. Actual A/B hardware entry witnesses are required; stop classification is duplicate publication defect, reach unknown until witnessed. Original task-time/integrity keep thresholds are unchanged.",
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

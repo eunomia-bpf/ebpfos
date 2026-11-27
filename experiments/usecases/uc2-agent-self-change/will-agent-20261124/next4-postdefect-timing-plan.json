@@ -7,7 +7,19 @@
   ],
   "pairs": 5,
   "alternation": "image/upstream then upstream/image",
-  "keep_rule": "All5 candidates faster AND median(candidate-control)<=-0.005*median(control), with all task/ELF/service/worker/bytes/finalpg_amcheck and verified publication/restoration successful; otherwise withdraw or record incomplete without a timing verdict.",
+  "keep_rule": {
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
+  },
   "build_path_both_variants": "/sys/fs/cgroup/case4-build/case4-build",
   "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
   "guest_memory_mib": 2048,
@@ -232,5 +244,7 @@
   "witness_validation_commit": "ad2e1a2bd9",
   "no_new_component_or_admission_replay": true,
   "progress_limit": "First completed control arms only, no candidate pair or gain verdict. All host contention and later arms remain in cohort; no resubmission or changed settings.",
-  "readahead_entry_context": "Measured task-time cohorts with finite full-build entry witnesses: async1787 one entry, sync1788 three entries (each one make entry). These are observed witness counts, not a measured entry count for every timing arm or an expected-effect estimate."
+  "readahead_entry_context": "Measured task-time cohorts with finite full-build entry witnesses: async1787 one entry, sync1788 three entries (each one make entry). These are observed witness counts, not a measured entry count for every timing arm or an expected-effect estimate.",
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

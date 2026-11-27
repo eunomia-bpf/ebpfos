@@ -6,7 +6,19 @@
   "runner_fix": "eb5c14d948 (VERIFY): with a package and a build disk the build group is nested inside the published group, case4-<application>/case4-build, so a scoped rule matches the build too; the loader still runs outside it, so clients-go and the build controller do not wait on each other in one group. A control arm keeps the plain case4-build.",
   "why_a_rerun_is_not_a_second_run": "The operator's rule ('\u8dd1\u5b8c\u4e00\u904d\u4e0d\u5141\u8bb8\u8dd1\u7b2c\u4e8c\u904d, \u9664\u975e\u6211\u540c\u610f\u6216\u8005\u6709 bug') allows a repeat when the run had a bug. A/B had a named runner bug that made the candidate arm measure the control version; these two cohorts are that repeat, run once each. Nothing else about them changes, and neither cohort is repeated again.",
   "unchanged_from_next4-cohort-plan": {
-    "keep_rule": "5 of 5 pairs faster, median delta <= -0.5 % of the control median, all integrities 0, candidate publishes linked_entries == restored_entries with publication_error 0; otherwise withdrawn (or not_measured again if the candidate is still out of scope)",
+    "keep_rule": {
+      "reference": "case2-keep-rule.json",
+      "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+      "metric": "cohort own metric;candidate minus same-cycle control",
+      "direction": {
+        "build_seconds": "lower;median delta<0",
+        "nginx_p99_ms": "lower;median delta<0",
+        "postgres_transactions_per_second": "higher;median delta>0"
+      },
+      "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+      "operator_record": "9b2312e512",
+      "rerun": false
+    },
     "pairs": 5,
     "arms_per_pair": 1,
     "packages": {
@@ -24,5 +36,7 @@
   ],
   "not_claimed": "No pair time, service median, run_cnt or verdict exists for either rerun at the time this file is written.",
   "superseded_scope_evidence_rule": "Before any pair time is used, the candidate program's run_cnt in a candidate arm must be > 0 (program-counts.jsonl.gz), or the JIT witness must show a hit. run_cnt 0 means the candidate did not run and the cohort is not_measured again.",
-  "correction_0722": "A/B stopped under duplicate startup publication52ca6e43eb, fixedc6729a4fa5; reach unknown. Full-build hardware witnesses1779(IDmap)/1780(async)/1781(sync) are untimed. Positive A/B entry permits one corrected timing cohort each; a completed armed no-hit witness records not entered in that observed build."
+  "correction_0722": "A/B stopped under duplicate startup publication52ca6e43eb, fixedc6729a4fa5; reach unknown. Full-build hardware witnesses1779(IDmap)/1780(async)/1781(sync) are untimed. Positive A/B entry permits one corrected timing cohort each; a completed armed no-hit witness records not entered in that observed build.",
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

@@ -47,12 +47,17 @@
   "semantics": "Same unsigned id2/last arithmetic (including wrap and count0), same sorted reverse-array pivot and num update, same match and left/right choice. smp_rmb stays after nr_extents. No array truncation, retry cap, added field/check/lock/allocation or external contract.",
   "risks": "Native published-map immutability and sorted reverse array remain required; manual expansion may increase code size or verifier work. Different emitted code alone is not correctness or runtime execution.",
   "keep_rule": {
-    "pairs": 5,
-    "one_cohort_only": true,
-    "task_time": "candidate faster in all5 pairs and median(candidate-control)<=-0.005*median(control)",
-    "correctness": "all task/ELF/client+worker/pg_amcheck/four byte phases0; publication and restoration without errors; positive actual candidate execution before attributing task delta",
-    "otherwise": "withdraw or not_measured with named cause; no repeat for contention",
-    "first_kept_gain": "elapsed time to the keep decision, distinct from task delta; remain null if no keep"
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
   },
   "scope": "c6729a4fa5 fixed startup publication; explicit identical nested build cgroup in both arms, services/controller outside",
   "frozen": "existing component producer only; no kernel/image/Native/compiler/verifier/JIT/settings/paper change; no micro",
@@ -289,5 +294,7 @@
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3-preview"
     },
     "source_commit": "2ba4f4e3d3"
-  }
+  },
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

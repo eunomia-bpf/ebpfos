@@ -4,7 +4,19 @@
     "RQ5"
   ],
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
-  "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+  "keep_rule": {
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
+  },
   "workload": "existing Linux subtree build + unchanged nginx/Redis/PostgreSQL;2GiB4vCPU; no benchmark parameter change",
   "stated_utc": "2026-11-26T15:33:11.410030+00:00",
   "target": "current_time",
@@ -12,7 +24,7 @@
   "recipe": "fs/.inode.o.cmd",
   "original_package": "/workspaces/store/trees/edit-loop-native/inputs/usecases/application-execution-witness/package",
   "first_kept_gain_seconds": null,
-  "status": "timed cohort1860 complete0;3/5 faster;withdrawn under unchanged all5 rule",
+  "status": "1860 completed0;retrospectively kept under operator median rule",
   "evidence_before_candidate_source": [
     {
       "job": 1448,
@@ -241,7 +253,7 @@
       "No added fields, guards, state/lock/clock read, removal of acquisition semantics, cached clock or output approximation."
     ],
     "risks": "May emit identical/larger code or lose ordinary/site admission. Original make entry does not prove inode MG flag or fine-clock branch reach; source FS_MGTIME context is not execution proof. No predicted gain from profile/prefix counts.",
-    "status": "timed cohort1860 complete0;3/5 faster;withdrawn under unchanged all5 rule",
+    "status": "1860 completed0;retrospectively kept under operator median rule",
     "producer": {
       "job": 1848,
       "trial": "1795707837540104633",
@@ -418,26 +430,24 @@
       "trial": "1795710174982655377",
       "request": "/workspaces/store/queue/job-1860/trials/1795710174982655377/request.json",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs",
-      "status": "timed cohort1860 complete0;3/5 faster;withdrawn under unchanged all5 rule",
+      "status": "1860 completed0;retrospectively kept under operator median rule",
       "precondition_result_commit": "2962b3d53f",
       "available_gib_before_submit": 25,
       "dry_run": "ten-arm dry-run and actual control/candidate shell proofs already stored; no debugger/profile; original alternating order/buildscope/settings",
       "result": "next9-time/cohort-1860/result.json",
       "keep_rule_evaluation": {
-        "full_five_pairs": true,
-        "all_five_strictly_faster": false,
         "paired_median_delta_seconds": -0.6523580350000007,
-        "control_median_seconds": 21.715357869,
-        "threshold_seconds": -0.10857678934500001,
-        "median_threshold_met": true,
-        "structured_completion_checks_zero": true,
-        "candidate_publication_restore_success": true,
-        "nginx_timeouts_control": 165,
-        "nginx_timeouts_candidate": 168,
-        "decision": "withdraw/not kept",
-        "reason": "Two pairs slower,so original all5 strictly-faster prerequisite fails. No new criterion;service errors retained separately."
+        "integrity_checks_pass": true,
+        "publication_restoration_checks_pass": true,
+        "decision": "keep",
+        "rule": "case2-keep-rule.json",
+        "correction_recorded_utc": "2026-11-27T01:29:25.482492+00:00"
       },
-      "completed_utc": "2026-11-27T00:26:18.935991023Z"
+      "completed_utc": "2026-11-27T00:26:18.935991023Z",
+      "kept": true,
+      "keep_verdict": "keep:median paired difference<0 and integrity/publication/restoration checks pass"
     }
-  }
+  },
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

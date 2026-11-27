@@ -3,10 +3,10 @@
 #
 # One cohort of select_task_rq_fair-sync-stay against the libbpf build, control
 # and candidate in adjacent boots, five pairs, one run. The keep rule is
-# USECASE's, quoted unchanged in next5-sched-plan.json: integrity all 0, the
-# candidate publishes with linked == restored and publication_error 0, the
-# candidate is faster in 5 of 5 cycles, and the median gain is at least 0.5 %
-# of the control median. Host contention is recorded, never a reason to repeat.
+# corrected operator rule is recorded in case2-keep-rule.json.
+# Operator correction 2026-11-27 (9b2312e512): keep when the paired
+# median difference is better than zero and integrity plus publication/
+# restoration checks pass. No agreement or minimum-effect gate.
 #
 # Workload: libbpf, not linux. The subsystem was chosen by reach: the retained
 # samples of the libbpf build arm (20261124-will-agent-libbpf-profile-r3)

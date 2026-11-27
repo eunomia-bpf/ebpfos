@@ -2323,13 +2323,70 @@
     "image": 8,
     "upstream": 15
   },
-  "decision": "not kept; five-pair rule not evaluable",
-  "task_time_verdict": null,
-  "first_kept_gain_seconds": null,
+  "decision": "incomplete",
+  "task_time_verdict": "incomplete",
   "repeat": false,
   "limits": "All data retained. Four pairs are descriptive only; no full-cohort speed claim. Diagnostic INFO queries present. Named after-withdraw byte snapshot precedes outer restoration, not post-restoration proof.",
   "checker_verdict": {
     "normal": "candidate verified (tier auto, text_target); original rejected memory_bounds (R2 ptr_inode invalid negative access off=-656), same original-side signature as ra-async-grow-double",
     "site": "open: candidate verified, original rejected; item 19 job 1738, one guest"
-  }
+  },
+  "operator_rejudgement": {
+    "job": 1793,
+    "version": "ra-sync-grow-double",
+    "metric": "build_seconds",
+    "retained_pairs": [
+      {
+        "cycle": 0,
+        "delta_seconds": 2.3666114430000107,
+        "control_seconds": 85.520867993,
+        "candidate_seconds": 87.887479436,
+        "control_host_load1_max": "17.37",
+        "candidate_host_load1_max": "17.61"
+      },
+      {
+        "cycle": 1,
+        "delta_seconds": 19.721027549999995,
+        "control_seconds": 56.759404815,
+        "candidate_seconds": 76.480432365,
+        "control_host_load1_max": "21.75",
+        "candidate_host_load1_max": "112.9"
+      },
+      {
+        "cycle": 2,
+        "delta_seconds": 8.580839015000002,
+        "control_seconds": 58.677037961,
+        "candidate_seconds": 67.257876976,
+        "control_host_load1_max": "20.65",
+        "candidate_host_load1_max": "24.9"
+      },
+      {
+        "cycle": 3,
+        "delta_seconds": -12.028289643999997,
+        "control_seconds": 70.017198412,
+        "candidate_seconds": 57.988908768,
+        "control_host_load1_max": "23.16",
+        "candidate_host_load1_max": "16.05"
+      }
+    ],
+    "median_paired_difference": 5.4737252290000065,
+    "control_hostload": [
+      17.37,
+      23.16
+    ],
+    "candidate_hostload": [
+      16.05,
+      112.9
+    ],
+    "verdict": "incomplete",
+    "reason": "Last pair QMP failures;four-pair descriptive median positive,integrity/completion does not pass for full cohort.",
+    "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1793/windows.csv",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2",
+    "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+    "rule": "case2-keep-rule.json",
+    "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+  },
+  "keep_rule": "case2-keep-rule.json",
+  "keep_verdict": "incomplete: Last pair QMP failures;four-pair descriptive median positive,integrity/completion does not pass for full cohort.",
+  "kept": false
 }

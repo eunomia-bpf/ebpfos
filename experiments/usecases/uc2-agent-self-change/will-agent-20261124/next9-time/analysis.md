@@ -27,12 +27,12 @@ and the per-arm raw directories include exports,serial/archive and checks.
 | 03 | 21.810012479 | 14.832292803 | -6.977719676 | 42/43 | 30.08/32.11 |
 | 04 | 21.715357869 | 22.784957402 | +1.069599533 | 33/55 | 29.68/31.96 |
 
-The original keep rule requires allfive pairs strictly faster and paired
-median delta <= -0.005 times the control median. Only3/5 are faster:pair01
-is+27.935148469s and pair04 is+1.069599533s. Median delta is-0.652358035s
-versus threshold-0.108576789345s,so the median condition passes while the
-allfive condition fails. The version is withdrawn/not kept. Allfive candidate
-publications restored1/1 with errors0;no extra withdrawal job is needed.
+Operator9b2312e512 removes the lane-added agreement and0.5% gates.
+Median paired difference-0.652358035s is below0 and integrity plus
+publication/restoration checks pass,so this cohort is KEPT. Pair01 and
+pair04 remain slower observations without a veto. Allfive candidate
+publications already restored1/1 with errors0;selection does not mean the
+body remains installed. The earlier withdrawal is superseded without a rerun.
 
 All10 arms have driver/build/ELF/validation and all16 scalar statuses0,
 including named-byte integrity and pg checks. Nginx timeouts are165 across
@@ -56,5 +56,5 @@ exclusion or repeat. These windows do not establish a causal positive
 speedup. The untimed entry witness is not a timed call-frequency or branch
 count. The site report still has unresolved premises. After-withdraw named
 bytes precede the actual outer restoration,and restored binding does not
-prove physical retirement. This single completed cohort contributes no
-first kept gain and is not repeated.
+prove physical retirement. This cohort qualifies under the corrected median rule. The retrospectively
+earliest qualifying cohort is1623;no cohort is repeated.

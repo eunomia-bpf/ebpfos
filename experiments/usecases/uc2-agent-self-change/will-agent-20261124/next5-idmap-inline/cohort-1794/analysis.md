@@ -19,9 +19,12 @@ including make1 in one full build; no per-arm count or effect-size claim.
 
 All10 arms completed successfully. Candidates were faster in4/5 pairs.
 Median paired delta is -1.708308873s (-2.610% of median control 65.463567180s).
-The original rule requires all5 faster and median delta at most -0.5% of
-median control. Pair03 is slower, so the candidate is withdrawn. No first
-kept gain or time to first gain is observed. No repeat is submitted.
+Under operator9b2312e512,the median paired difference below0 and the
+passing integrity/publication/restoration checks mean KEEP. Mixed pair
+signs do not veto it. This corrects the lane-added rule behind the earlier
+withdrawal;raw observations and host load stay unchanged. Globally the
+earliest qualifying completed cohort is1623,recorded in the
+[parent rejudgement](../../case2-cohort-rejudgement.json). No rerun occurs.
 
 All build/ELF, three service client/worker, five named byte snapshots and final
 pg_amcheck return codes are0. All five candidates loaded verified1/trusted0,

@@ -34,13 +34,17 @@
     "The original publication barrier and extent immutability assumptions remain required; no new boundary contract is granted"
   ],
   "keep_rule": {
-    "reference": "next5-sched-plan.json predeclared rule,unchanged",
-    "pairs": 5,
-    "all_five_faster": true,
-    "median_delta_threshold": "median(candidate-control) <= -0.005 * median(control)",
-    "integrity": "all ten arms build_rc0/elf_rc0/pg_amcheck_rc0/four byte phases0/service client+worker statuses0; each candidate publication/restoration errors0,pipeline_bugs0,refused0,linked entries==restored entries",
-    "reach": "Positive actual candidate program counter or JIT hit required before attributing label deltas; missing reach means not_measured,not a kept gain",
-    "otherwise": "withdraw or not_measured with named cause; no second cohort for noise/contention"
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
   },
   "scope": {
     "option": "--build-cgroup-path /sys/fs/cgroup/case4-build/case4-build",
@@ -133,5 +137,7 @@
       "AR": 0
     }
   },
-  "decision": "unavailable_native_callback_dependency_before_measurement"
+  "decision": "unavailable_native_callback_dependency_before_measurement",
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

@@ -104,7 +104,19 @@
     "kernel/.user_namespace.o.cmd"
   ],
   "before_execution": "New ordinary/item19 report; refusal retained/no trusted fallback; if admitted, own new-version hardware build witness, then at most one5pair cohort under unchanged keep rule. No replay of prior version or prediction from profile shares.",
-  "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+  "keep_rule": {
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
+  },
   "parallel_limit": "Current_time cohort1860 runs unchanged; no modification to its package, source, runner or settings. New ID-map targets libbpf; Linux results are not inferred.",
   "status": "1867 full diagnostic0;only5pairlibbpf timing1875 submitted",
   "first_kept_gain_seconds": null,
@@ -271,5 +283,7 @@
     "dry_run": "existing committed ten-arm dryrun0;actual1871/72 control/candidate scripts reviewed;1867 full diagnostic0 saved before submission",
     "execution": "AS12GiB;existing guest memory reserve retained,not bypassed;queueRunning alone is not proof a guest started",
     "repeat": false
-  }
+  },
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

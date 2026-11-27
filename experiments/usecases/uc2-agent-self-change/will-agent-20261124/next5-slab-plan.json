@@ -9,13 +9,17 @@
   "question": "Does avoiding the partial-slab scan on this build allocation slow path reduce the real libbpf task time?",
   "risk": "Fresh slab preference may increase resident memory and fragmentation or reach reclaim earlier. The single frozen-size cohort records OOM/aborts and service tails; no settings changes or retries for a noisy result.",
   "keep_rule": {
-    "source": "next4-cohort-plan.json, same one-cohort rule",
-    "pairs": 5,
-    "sign": "candidate faster in all five pairs",
-    "magnitude": "median(candidate-control) <= -0.5% of control median",
-    "integrity": "all build/ELF/pg_amcheck/four byte phases/client/worker statuses0",
-    "publication": "verified candidate linked/restored equal, errors0; actual target run count retained",
-    "otherwise": "withdraw; no second run unless operator agrees or a named defect is found"
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
   },
   "first_kept_gain": "Elapsed coding-loop time from this committed proposal to first kept measured result; task-time delta reported separately. Do not relabel a control median as elapsed time.",
   "scope": "existing nested build cgroup from eb5c14d948; loader/control outside build child",
@@ -25,7 +29,7 @@
   "definition": "___slab_alloc.c",
   "keep_rule_stated_before_any_run": {
     "pairs": 5,
-    "rule": "All arms build/ELF/pg_amcheck/four phase bytes/client+worker status0; candidate publishes/restores without errors, at least one actual target execution observed; faster in all5 pairs and median(candidate-control)<=-0.5% of control median; otherwise withdraw. One cohort only; named bug is the only repeat basis. No new pipeline gate.",
+    "rule": "Completed cohort median paired difference improves and existing integrity/publication/restoration checks pass;case2-keep-rule.json. No agreement/effect-size gate or rerun.",
     "host_load": "record and report, never discard/repeat for noise"
   },
   "producer_command": [
@@ -76,5 +80,7 @@
     "candidate_diagnostic": "R8 invalid mem access 'untrusted_ptr_or_null_'",
     "original_pending": 231,
     "candidate_pending": 354
-  }
+  },
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

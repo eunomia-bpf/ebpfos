@@ -1359,3 +1359,22 @@ kept gain. Full per-job records are postbuild-client-wait-20261126/repaired-resu
 The startup child's phase called after-withdraw precedes the outer loader's
 actual restoration; its byte check does not prove post-restoration integrity.
 Normal outer restoration is evidenced separately by the loader receipt.
+
+## Operator median-rule correction (2026-11-27)
+
+The lane-added agreement,magnitude and confirmation gates were never
+approved. Operator record9b2312e512 and the01:25 instruction replace them
+with the cohort own metric's favourable median paired difference and passing
+integrity/publication/restoration checks. All30 build submissions were
+rejudged from retained pairs and per-arm host data in case2-cohort-rejudgement
+CSV/JSON and versions.csv;no rerun occurred. Request errors remain reported
+beside the outcome,not an additional gate.
+
+1623,1794 and1860 qualify;1624 is separately not kept. The retrospective
+earliest qualifying completion is1623 at2026-11-25T03:25:42.965302738Z,
+25777.788270558s after producer1452. This replaces older no-first-gain
+statements;it does not assert that a keep decision was made live then or
+that bodies remain installed after their recorded per-arm restorations.
+1737/1739/1740/1741 and W2 sibling-scope1701 remain not measured.
+Case2-result.md is the current deciding record;old immutable raw/progress
+snapshots and opposite-sign later measurements remain evidence.

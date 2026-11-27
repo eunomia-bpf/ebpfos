@@ -139,7 +139,19 @@
     "one original-only untimed libbpf build hardware witness if ordinary admitted",
     "only if actual build make entry,write C and compile;different code then candidate normal/item19 report before any execution"
   ],
-  "keep_rule": "For future admitted candidate only: one5pair cohort;all5 faster and median(candidate-control)<=-0.005*median(control), all task/ELF/clientworker/5namedbytes/finalpg_amcheck/pubrestore successful; otherwise withdraw/incomplete; never repeat for host load",
+  "keep_rule": {
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
+  },
   "concurrent_cohorts": "1860 and1875 unchanged;do not touch their package/source/runner/settings or infer libbpf gain from Linux",
   "original_preparation": {
     "job": 1876,
@@ -364,5 +376,7 @@
       "queue_note": "same queued1897 startedbyID at21GiB/quietabsent,existingmemoryguard and12GiBAS intact,no group/other job/setting change or repeat",
       "result": "next11-counter/candidate-sites-1897/result.json"
     }
-  }
+  },
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

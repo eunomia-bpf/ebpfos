@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+  "operator_record": "9b2312e512;docs/user-instruction.md:2231",
+  "paired_difference": "candidate minus its same-cycle control,on the cohort own metric",
+  "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+  "direction": {
+    "build_seconds": "lower;median delta<0",
+    "nginx_p99_ms": "lower;median delta<0",
+    "postgres_transactions_per_second": "higher;median delta>0"
+  },
+  "agreement_requirement": null,
+  "minimum_effect_threshold": null,
+  "confirmation_requirement": null,
+  "rerun": false,
+  "limits": "One completed cohort is judged on its own retained data. Missing/failed arms and wrong-scope candidates are disclosed;no invented checks,no host-load exclusion or rerun. Kept means selected by the rule,not currently resident after per-arm restoration."
+}

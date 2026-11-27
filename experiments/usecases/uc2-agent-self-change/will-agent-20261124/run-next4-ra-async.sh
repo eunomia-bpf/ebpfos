@@ -3,10 +3,10 @@
 #
 # One component, one guest boot per arm, five alternating pairs, same frozen
 # Native image and the same libbpf build workload case 2 already uses. The keep
-# rule was written before any run in next4-cohort-plan.json:
-#   integrities 0, candidate publishes and restores with publication_error 0,
-#   candidate faster in 5 of 5 pairs, and median gain >= 0.5 % of the control
-#   median. One run: this script is executed once, never repeated.
+# rule is corrected by operator record9b2312e512:
+# Operator correction 2026-11-27 (9b2312e512): keep when the paired
+# median difference is better than zero and integrity plus publication/
+# restoration checks pass. No agreement or minimum-effect gate.
 #
 # The loader is placed in case4-database, not case4-build: with --scope-from-start
 # the loader's own child releases clients-go, and the build controller waits for

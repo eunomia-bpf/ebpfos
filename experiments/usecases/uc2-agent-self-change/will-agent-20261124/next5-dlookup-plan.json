@@ -39,7 +39,19 @@
   "change": "Check the full name hash+length before the parent pointer within the same raw-seqcount protected candidate loop, retaining name compare, unhashed rejection, returned sequence and custom compare path.",
   "rationale": "The hash bucket may mix names and parents. A full hash+length mismatch can reject a bucket member without reading its parent. This is a local filter order, not a new policy knob or extra check.",
   "risk": "Both reads remain inside the original seqcount interval; concurrent rename is still validated by the original caller. Workload has only one sample, so no effect size is predicted.",
-  "keep_rule": "Same five-pair single-cohort rule as next5-slab-plan.json; zero execution leaves task effect unmeasured, no repeat unless a named bug; host contention always retained.",
+  "keep_rule": {
+    "reference": "case2-keep-rule.json",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "metric": "cohort own metric;candidate minus same-cycle control",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "integrity_publication": "existing recorded integrity/publication/restoration checks must pass",
+    "operator_record": "9b2312e512",
+    "rerun": false
+  },
   "status": "refused_before_measurement",
   "source_build_boundary": "existing producer one component, no image/Native/kernel rebuild",
   "producer_command": [
@@ -101,5 +113,7 @@
   },
   "cohort_runner": "run-next5-dlookup.sh",
   "cohort_preview": "next5-dlookup-cohort-preview.json",
-  "cohort_status": "prepared only; not submitted because candidate ordinary verifier refused"
+  "cohort_status": "prepared only; not submitted because candidate ordinary verifier refused",
+  "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
 }

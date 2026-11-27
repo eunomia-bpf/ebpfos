@@ -3,8 +3,8 @@
   "build_proposal_records": 36,
   "service_extension_proposals": 1,
   "timed_cohort_submissions": 30,
-  "kept_proposals": 0,
-  "first_kept_gain_seconds": null,
+  "kept_proposals": 3,
+  "first_kept_gain_seconds": 25777.788270558,
   "not_entered_by_bounded_hardware_witness": 0,
   "cohorts": [
     {
@@ -29,7 +29,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1516/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1516/windows.csv",
+      "operator_rejudgement": {
+        "job": 1516,
+        "version": "atime-filter-order-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          20.0,
+          20.0
+        ],
+        "candidate_hostload": [
+          20.42,
+          20.42
+        ],
+        "verdict": "not_measured",
+        "reason": "Both arms incomplete;no successful pair.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1516/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Both arms incomplete;no successful pair."
     },
     {
       "job": 1527,
@@ -60,7 +84,44 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1527/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1527/windows.csv",
+      "operator_rejudgement": {
+        "job": 1527,
+        "version": "stat-output-merge-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 1.1179215410000012,
+            "control_seconds": 28.537634144,
+            "candidate_seconds": 29.655555685,
+            "control_host_load1_max": 5.27,
+            "candidate_host_load1_max": 10.39,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits/pair-00-upstream"
+          }
+        ],
+        "median_paired_difference": 1.1179215410000012,
+        "control_hostload": [
+          5.27,
+          5.27
+        ],
+        "candidate_hostload": [
+          10.39,
+          10.39
+        ],
+        "verdict": "withdraw",
+        "reason": "Median paired difference is positive.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1527/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-stat-measure-exits",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "withdraw: Median paired difference is positive."
     },
     {
       "job": 1533,
@@ -84,7 +145,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-clockevents-measure-exits",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1533/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1533/windows.csv",
+      "operator_rejudgement": {
+        "job": 1533,
+        "version": "clockevents-compact-fallback-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          23.96,
+          23.96
+        ],
+        "candidate_hostload": [
+          31.03,
+          31.03
+        ],
+        "verdict": "not_measured",
+        "reason": "Both arms incomplete;no successful pair.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1533/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-clockevents-measure-exits",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Both arms incomplete;no successful pair."
     },
     {
       "job": 1578,
@@ -108,7 +193,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure-exits",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1578/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1578/windows.csv",
+      "operator_rejudgement": {
+        "job": 1578,
+        "version": "atime-filter-order-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          28.38,
+          28.38
+        ],
+        "candidate_hostload": [
+          16.49,
+          16.49
+        ],
+        "verdict": "not_measured",
+        "reason": "Both arms incomplete;no successful pair.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1578/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-agent-atime-measure-exits",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Both arms incomplete;no successful pair."
     },
     {
       "job": 1612,
@@ -139,7 +248,44 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1612/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1612/windows.csv",
+      "operator_rejudgement": {
+        "job": 1612,
+        "version": "atime-filter-order-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 2.975450025999997,
+            "control_seconds": 30.273491911,
+            "candidate_seconds": 33.248941937,
+            "control_host_load1_max": 7.1,
+            "candidate_host_load1_max": 6.65,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison/pair-00-upstream"
+          }
+        ],
+        "median_paired_difference": 2.975450025999997,
+        "control_hostload": [
+          7.1,
+          7.1
+        ],
+        "candidate_hostload": [
+          6.65,
+          6.65
+        ],
+        "verdict": "withdraw",
+        "reason": "Median paired difference is positive.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1612/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-complete-comparison",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "withdraw: Median paired difference is positive."
     },
     {
       "job": 1614,
@@ -194,7 +340,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1614/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1614/windows.csv",
+      "operator_rejudgement": {
+        "job": 1614,
+        "version": "atime-filter-order-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -2.164042658999996,
+            "control_seconds": 34.094465998,
+            "candidate_seconds": 31.930423339,
+            "control_host_load1_max": 5.1,
+            "candidate_host_load1_max": 4.65,
+            "control_nginx_timeouts": 16,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -0.42214293800000036,
+            "control_seconds": 32.339534592,
+            "candidate_seconds": 31.917391654,
+            "control_host_load1_max": 4.62,
+            "candidate_host_load1_max": 4.48,
+            "control_nginx_timeouts": 3,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": 0.8426172799999989,
+            "control_seconds": 31.443671283,
+            "candidate_seconds": 32.286288563,
+            "control_host_load1_max": 5.6,
+            "candidate_host_load1_max": 7.57,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-02-image",
+            "candidate_nginx_timeouts": 17,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 0.07493619099999904,
+            "control_seconds": 34.329763497,
+            "candidate_seconds": 34.404699688,
+            "control_host_load1_max": 4.76,
+            "candidate_host_load1_max": 6.17,
+            "control_nginx_timeouts": 10,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-03-image",
+            "candidate_nginx_timeouts": 8,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 1.0570367519999948,
+            "control_seconds": 32.506996704,
+            "candidate_seconds": 33.564033456,
+            "control_host_load1_max": 4.5,
+            "candidate_host_load1_max": 4.42,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": 0.07493619099999904,
+        "control_hostload": [
+          4.5,
+          5.6
+        ],
+        "candidate_hostload": [
+          4.42,
+          7.57
+        ],
+        "verdict": "withdraw",
+        "reason": "Median paired difference is positive.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1614/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-atime-five-pairs",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "withdraw: Median paired difference is positive."
     },
     {
       "job": 1623,
@@ -249,7 +480,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1623/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1623/windows.csv",
+      "operator_rejudgement": {
+        "job": 1623,
+        "version": "stat-output-merge-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -2.2963493100000036,
+            "control_seconds": 35.791222656,
+            "candidate_seconds": 33.494873346,
+            "control_host_load1_max": 3.89,
+            "candidate_host_load1_max": 5.0,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -3.446669630999999,
+            "control_seconds": 35.457275175,
+            "candidate_seconds": 32.010605544,
+            "control_host_load1_max": 6.59,
+            "candidate_host_load1_max": 4.95,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -0.31088133600000134,
+            "control_seconds": 32.159982442,
+            "candidate_seconds": 31.849101106,
+            "control_host_load1_max": 8.41,
+            "candidate_host_load1_max": 6.18,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 2.617862725000002,
+            "control_seconds": 31.87362735,
+            "candidate_seconds": 34.491490075,
+            "control_host_load1_max": 7.22,
+            "candidate_host_load1_max": 6.74,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-03-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 1.0989484150000024,
+            "control_seconds": 33.52985201,
+            "candidate_seconds": 34.628800425,
+            "control_host_load1_max": 6.97,
+            "candidate_host_load1_max": 5.22,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": -0.31088133600000134,
+        "control_hostload": [
+          3.89,
+          8.41
+        ],
+        "candidate_hostload": [
+          4.95,
+          6.74
+        ],
+        "verdict": "keep",
+        "reason": "Median negative;all10 build/ELF/byte/pg checks0 and all5 publications/restorations1/1 errors0. Later1624 is independently negative evidence,not a confirmation gate.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1623/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-five-pairs",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "measurement-1623/result.json;measurement-1623/queue-receipt.json;retained raw all5 publication receipts"
+      },
+      "kept": true,
+      "keep_verdict": "keep: Median negative;all10 build/ELF/byte/pg checks0 and all5 publications/restorations1/1 errors0. Later1624 is independently negative evidence,not a confirmation gate."
     },
     {
       "job": 1624,
@@ -304,7 +620,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1624/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1624/windows.csv",
+      "operator_rejudgement": {
+        "job": 1624,
+        "version": "stat-output-merge-r3",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 2.054849834999999,
+            "control_seconds": 32.268080636,
+            "candidate_seconds": 34.322930471,
+            "control_host_load1_max": 6.2,
+            "candidate_host_load1_max": 6.52,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-00-image",
+            "candidate_nginx_timeouts": 4,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -1.9185235670000012,
+            "control_seconds": 33.353429994,
+            "candidate_seconds": 31.434906427,
+            "control_host_load1_max": 5.18,
+            "candidate_host_load1_max": 5.04,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": 0.3032924940000008,
+            "control_seconds": 31.669827194,
+            "candidate_seconds": 31.973119688,
+            "control_host_load1_max": 5.6,
+            "candidate_host_load1_max": 5.21,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 2.962058639000002,
+            "control_seconds": 30.285615345,
+            "candidate_seconds": 33.247673984,
+            "control_host_load1_max": 5.03,
+            "candidate_host_load1_max": 4.54,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-03-image",
+            "candidate_nginx_timeouts": 13,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": -4.833086949999998,
+            "control_seconds": 34.240761786,
+            "candidate_seconds": 29.407674836,
+            "control_host_load1_max": 7.11,
+            "candidate_host_load1_max": 6.01,
+            "control_nginx_timeouts": 17,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": 0.3032924940000008,
+        "control_hostload": [
+          5.03,
+          7.11
+        ],
+        "candidate_hostload": [
+          4.54,
+          6.52
+        ],
+        "verdict": "withdraw",
+        "reason": "Median positive;judged independently from1623.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1624/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-stat-confirm-pairs",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "withdraw: Median positive;judged independently from1623."
     },
     {
       "job": 1638,
@@ -328,7 +729,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five/windows.csv",
+      "operator_rejudgement": {
+        "job": 1638,
+        "version": "free-to-pcs-cached-capacity",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          9.76,
+          9.76
+        ],
+        "candidate_hostload": [
+          10.25,
+          10.25
+        ],
+        "verdict": "not_measured",
+        "reason": "Stopped startup failure;no successful pair.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Stopped startup failure;no successful pair."
     },
     {
       "job": 1647,
@@ -383,7 +808,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/windows.csv",
+      "operator_rejudgement": {
+        "job": 1647,
+        "version": "free-to-pcs-cached-capacity",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -14.967047776999998,
+            "control_seconds": 46.963113822,
+            "candidate_seconds": 31.996066045,
+            "control_host_load1_max": 16.51,
+            "candidate_host_load1_max": 12.72,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": 0.5925792660000013,
+            "control_seconds": 27.127841511,
+            "candidate_seconds": 27.720420777,
+            "control_host_load1_max": 7.31,
+            "candidate_host_load1_max": 11.27,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": 1.530714973000002,
+            "control_seconds": 30.522933252,
+            "candidate_seconds": 32.053648225,
+            "control_host_load1_max": 16.83,
+            "candidate_host_load1_max": 12.66,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 0.46469676499999935,
+            "control_seconds": 32.418672171,
+            "candidate_seconds": 32.883368936,
+            "control_host_load1_max": 7.61,
+            "candidate_host_load1_max": 8.76,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-03-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": -1.0219155270000009,
+            "control_seconds": 31.728522794,
+            "candidate_seconds": 30.706607267,
+            "control_host_load1_max": 11.38,
+            "candidate_host_load1_max": 15.35,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": 0.46469676499999935,
+        "control_hostload": [
+          7.31,
+          16.83
+        ],
+        "candidate_hostload": [
+          8.76,
+          15.35
+        ],
+        "verdict": "withdraw",
+        "reason": "Median positive;table-only loading/no separate entry evidence and runner failures also retained.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-agent-freetopcs-five-r2",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "withdraw: Median positive;table-only loading/no separate entry evidence and runner failures also retained."
     },
     {
       "job": 1654,
@@ -407,7 +917,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-lease-five-pairs",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-lease-five-pairs/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-lease-five-pairs/windows.csv",
+      "operator_rejudgement": {
+        "job": 1654,
+        "version": "w2-request-lease",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          4.56,
+          11.79
+        ],
+        "candidate_hostload": [
+          5.46,
+          11.44
+        ],
+        "verdict": "not_measured",
+        "reason": "Missing lease adapter;failed arms,no complete comparison.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-lease-five-pairs/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-lease-five-pairs",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Missing lease adapter;failed arms,no complete comparison."
     },
     {
       "job": 1683,
@@ -431,7 +965,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-publish-five",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-publish-five/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-publish-five/windows.csv",
+      "operator_rejudgement": {
+        "job": 1683,
+        "version": "w2-request-lease",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          5.12,
+          9.6
+        ],
+        "candidate_hostload": [
+          6.54,
+          13.43
+        ],
+        "verdict": "not_measured",
+        "reason": "Trusted receive-path TCP WARN and failed arms,no complete comparison.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-publish-five/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-publish-five",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Trusted receive-path TCP WARN and failed arms,no complete comparison."
     },
     {
       "job": 1686,
@@ -455,7 +1013,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-five",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-five/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-five/windows.csv",
+      "operator_rejudgement": {
+        "job": 1686,
+        "version": "w2-no-recvmsg",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          4.19,
+          13.98
+        ],
+        "candidate_hostload": [
+          5.18,
+          16.24
+        ],
+        "verdict": "not_measured",
+        "reason": "Incomplete W2 publication/build comparison.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-five/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-five",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Incomplete W2 publication/build comparison."
     },
     {
       "job": 1701,
@@ -511,7 +1093,92 @@
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot",
       "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/windows.csv",
-      "historical_uptime_record": "Prior report:5/5faster,median -1.42s from controller uptime table. Current build-metrics wall_ns is a distinct window;scope invalid for all scoped-build gain claims."
+      "historical_uptime_record": "Prior report:5/5faster,median -1.42s from controller uptime table. Current build-metrics wall_ns is a distinct window;scope invalid for all scoped-build gain claims.",
+      "operator_rejudgement": {
+        "job": 1701,
+        "version": "w2-no-recvmsg",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -7.412504780999999,
+            "control_seconds": 36.023319123,
+            "candidate_seconds": 28.610814342,
+            "control_host_load1_max": 7.65,
+            "candidate_host_load1_max": 6.17,
+            "control_nginx_timeouts": 4,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -0.19827182099999874,
+            "control_seconds": 34.65477478,
+            "candidate_seconds": 34.456502959,
+            "control_host_load1_max": 7.27,
+            "candidate_host_load1_max": 6.77,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-01-image",
+            "candidate_nginx_timeouts": 1,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -1.800998916000001,
+            "control_seconds": 32.197358969,
+            "candidate_seconds": 30.396360053,
+            "control_host_load1_max": 5.92,
+            "candidate_host_load1_max": 4.92,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 0.3377035320000026,
+            "control_seconds": 29.669454092,
+            "candidate_seconds": 30.007157624,
+            "control_host_load1_max": 6.39,
+            "candidate_host_load1_max": 4.76,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-03-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": -1.4741562510000001,
+            "control_seconds": 32.658696278,
+            "candidate_seconds": 31.184540027,
+            "control_host_load1_max": 7.34,
+            "candidate_host_load1_max": 6.93,
+            "control_nginx_timeouts": 10,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": -1.4741562510000001,
+        "control_hostload": [
+          5.92,
+          7.65
+        ],
+        "candidate_hostload": [
+          4.76,
+          6.93
+        ],
+        "verdict": "not_measured",
+        "reason": "Candidate scope outside build cgroup and publication.rc1;negative raw build median is not a measured candidate effect.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-w2-norecvmsg-dbslot",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Candidate scope outside build cgroup and publication.rc1;negative raw build median is not a measured candidate effect."
     },
     {
       "job": 1737,
@@ -566,7 +1233,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/windows.csv",
+      "operator_rejudgement": {
+        "job": 1737,
+        "version": "ra-async-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -1.763933123000001,
+            "control_seconds": 31.213308375,
+            "candidate_seconds": 29.449375252,
+            "control_host_load1_max": 3.7,
+            "candidate_host_load1_max": 4.57,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -1.7328685590000035,
+            "control_seconds": 32.339031433,
+            "candidate_seconds": 30.606162874,
+            "control_host_load1_max": 4.36,
+            "candidate_host_load1_max": 4.54,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": 1.6253412949999984,
+            "control_seconds": 32.966264638,
+            "candidate_seconds": 34.591605933,
+            "control_host_load1_max": 4.93,
+            "candidate_host_load1_max": 5.58,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": -2.063138531,
+            "control_seconds": 33.555384918,
+            "candidate_seconds": 31.492246387,
+            "control_host_load1_max": 6.08,
+            "candidate_host_load1_max": 4.61,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-03-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 0.05627165699999992,
+            "control_seconds": 31.569684569,
+            "candidate_seconds": 31.625956226,
+            "control_host_load1_max": 6.11,
+            "candidate_host_load1_max": 4.49,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": -1.7328685590000035,
+        "control_hostload": [
+          3.7,
+          6.11
+        ],
+        "candidate_hostload": [
+          4.49,
+          5.58
+        ],
+        "verdict": "not_measured",
+        "reason": "Operator/coordinator correction:rule scope outside build cgroup,candidate never ran in build.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Operator/coordinator correction:rule scope outside build cgroup,candidate never ran in build."
     },
     {
       "job": 1739,
@@ -621,7 +1373,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/windows.csv",
+      "operator_rejudgement": {
+        "job": 1739,
+        "version": "ra-sync-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 1.2662625360000028,
+            "control_seconds": 31.050286519,
+            "candidate_seconds": 32.316549055,
+            "control_host_load1_max": 4.05,
+            "candidate_host_load1_max": 4.15,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -3.518244111999998,
+            "control_seconds": 33.629145034,
+            "candidate_seconds": 30.110900922,
+            "control_host_load1_max": 9.19,
+            "candidate_host_load1_max": 5.33,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -1.4444568739999966,
+            "control_seconds": 47.291709911,
+            "candidate_seconds": 45.847253037,
+            "control_host_load1_max": 8.73,
+            "candidate_host_load1_max": 8.96,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 3.5694896879999973,
+            "control_seconds": 43.8874651,
+            "candidate_seconds": 47.456954788,
+            "control_host_load1_max": 8.78,
+            "candidate_host_load1_max": 9.03,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-03-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 1.299438428000002,
+            "control_seconds": 45.38723005,
+            "candidate_seconds": 46.686668478,
+            "control_host_load1_max": 8.71,
+            "candidate_host_load1_max": 11.72,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": 1.2662625360000028,
+        "control_hostload": [
+          4.05,
+          9.19
+        ],
+        "candidate_hostload": [
+          4.15,
+          11.72
+        ],
+        "verdict": "not_measured",
+        "reason": "Operator/coordinator correction:rule scope outside build cgroup,candidate never ran in build.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Operator/coordinator correction:rule scope outside build cgroup,candidate never ran in build."
     },
     {
       "job": 1740,
@@ -670,7 +1507,80 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async",
-      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/windows.csv"
+      "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/windows.csv",
+      "operator_rejudgement": {
+        "job": 1740,
+        "version": "ra-async-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 0.8924760210000002,
+            "control_seconds": 4.699114895,
+            "candidate_seconds": 5.591590916,
+            "control_host_load1_max": 9.19,
+            "candidate_host_load1_max": 8.81,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": 0.03155940999999984,
+            "control_seconds": 4.891756217,
+            "candidate_seconds": 4.923315627,
+            "control_host_load1_max": 8.78,
+            "candidate_host_load1_max": 9.03,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-01-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": -4.615492193000001,
+            "control_seconds": 5.962458447,
+            "candidate_seconds": 1.346966254,
+            "control_host_load1_max": 7.94,
+            "candidate_host_load1_max": 7.96,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-03-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 0.22288175600000004,
+            "control_seconds": 2.443306709,
+            "candidate_seconds": 2.666188465,
+            "control_host_load1_max": 5.49,
+            "candidate_host_load1_max": 6.29,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": 0.12722058299999994,
+        "control_hostload": [
+          5.49,
+          9.19
+        ],
+        "candidate_hostload": [
+          6.29,
+          11.72
+        ],
+        "verdict": "not_measured",
+        "reason": "Operator/coordinator correction:candidate never ran in build;failed arms retained.",
+        "windows_source": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Operator/coordinator correction:candidate never ran in build;failed arms retained."
     },
     {
       "job": 1741,
@@ -713,7 +1623,68 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-rerun-1741/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-rerun-1741/windows.csv",
+      "operator_rejudgement": {
+        "job": 1741,
+        "version": "ra-sync-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -0.38046780899999977,
+            "control_seconds": 3.636573236,
+            "candidate_seconds": 3.256105427,
+            "control_host_load1_max": 4.25,
+            "candidate_host_load1_max": 4.86,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -0.4895340380000004,
+            "control_seconds": 3.055633579,
+            "candidate_seconds": 2.566099541,
+            "control_host_load1_max": 5.16,
+            "candidate_host_load1_max": 4.49,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -0.514453858,
+            "control_seconds": 3.097191171,
+            "candidate_seconds": 2.582737313,
+            "control_host_load1_max": 4.82,
+            "candidate_host_load1_max": 5.07,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2/pair-02-upstream"
+          }
+        ],
+        "median_paired_difference": -0.4895340380000004,
+        "control_hostload": [
+          4.25,
+          20.07
+        ],
+        "candidate_hostload": [
+          4.49,
+          11.57
+        ],
+        "verdict": "not_measured",
+        "reason": "Operator/coordinator correction:candidate never ran in build;failed arms retained.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-rerun-1741/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-linux-ra-async-r2",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Operator/coordinator correction:candidate never ran in build;failed arms retained."
     },
     {
       "job": 1742,
@@ -750,7 +1721,56 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1742/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1742/windows.csv",
+      "operator_rejudgement": {
+        "job": 1742,
+        "version": "ra-async-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -1.7785913689999973,
+            "control_seconds": 46.756070974,
+            "candidate_seconds": 44.977479605,
+            "control_host_load1_max": 11.33,
+            "candidate_host_load1_max": 11.82,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": 3.314221267999997,
+            "control_seconds": 40.20248103,
+            "candidate_seconds": 43.516702298,
+            "control_host_load1_max": 11.57,
+            "candidate_host_load1_max": 20.07,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build/pair-01-image",
+            "candidate_nginx_timeouts": 12,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build/pair-01-upstream"
+          }
+        ],
+        "median_paired_difference": 0.7678149495,
+        "control_hostload": [
+          11.33,
+          18.41
+        ],
+        "candidate_hostload": [
+          11.82,
+          20.07
+        ],
+        "verdict": "incomplete",
+        "reason": "Stopped under duplicate startup publication defect;reach unknown,not a negative witness.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1742/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "incomplete: Stopped under duplicate startup publication defect;reach unknown,not a negative witness."
     },
     {
       "job": 1743,
@@ -774,7 +1794,31 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1743/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1743/windows.csv",
+      "operator_rejudgement": {
+        "job": 1743,
+        "version": "ra-sync-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          17.43,
+          18.41
+        ],
+        "candidate_hostload": [
+          12.04,
+          14.06
+        ],
+        "verdict": "incomplete",
+        "reason": "Stopped under duplicate startup publication defect;no complete successful pair.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-stopped-1743/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "incomplete: Stopped under duplicate startup publication defect;no complete successful pair."
     },
     {
       "job": 1759,
@@ -823,7 +1867,80 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/cohort-1759/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/cohort-1759/windows.csv",
+      "operator_rejudgement": {
+        "job": 1759,
+        "version": "avg-vruntime-nice0-divide",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 1,
+            "delta_seconds": 40.180072104000004,
+            "control_seconds": 39.523059984,
+            "candidate_seconds": 79.703132088,
+            "control_host_load1_max": 7.26,
+            "candidate_host_load1_max": 15.57,
+            "control_nginx_timeouts": 14,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-01-image",
+            "candidate_nginx_timeouts": 63,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -2.3325107550000013,
+            "control_seconds": 46.579580301,
+            "candidate_seconds": 44.247069546,
+            "control_host_load1_max": 7.19,
+            "candidate_host_load1_max": 6.58,
+            "control_nginx_timeouts": 29,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-02-image",
+            "candidate_nginx_timeouts": 44,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": -6.700866613000002,
+            "control_seconds": 39.727644843,
+            "candidate_seconds": 33.02677823,
+            "control_host_load1_max": 7.27,
+            "candidate_host_load1_max": 5.91,
+            "control_nginx_timeouts": 83,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-03-image",
+            "candidate_nginx_timeouts": 11,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 1.5006995200000013,
+            "control_seconds": 30.298937835,
+            "candidate_seconds": 31.799637355,
+            "control_host_load1_max": 6.47,
+            "candidate_host_load1_max": 5.57,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": -0.4159056175,
+        "control_hostload": [
+          6.47,
+          14.06
+        ],
+        "candidate_hostload": [
+          5.57,
+          17.43
+        ],
+        "verdict": "incomplete",
+        "reason": "Mixed runner/duplicate startup publication;failed arms,not a complete integrity-passing cohort.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/cohort-1759/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-nice0-divide",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "incomplete: Mixed runner/duplicate startup publication;failed arms,not a complete integrity-passing cohort."
     },
     {
       "job": 1766,
@@ -854,7 +1971,44 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1766/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1766/windows.csv",
+      "operator_rejudgement": {
+        "job": 1766,
+        "version": "idmap-inline-search",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 2.3139441380000036,
+            "control_seconds": 31.551494182,
+            "candidate_seconds": 33.86543832,
+            "control_host_load1_max": 4.32,
+            "candidate_host_load1_max": 9.68,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline/pair-00-upstream"
+          }
+        ],
+        "median_paired_difference": 2.3139441380000036,
+        "control_hostload": [
+          4.32,
+          4.32
+        ],
+        "candidate_hostload": [
+          9.68,
+          10.08
+        ],
+        "verdict": "incomplete",
+        "reason": "Stopped on invalid run_cnt criterion;one completed pair preserved,no full cohort.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1766/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "incomplete: Stopped on invalid run_cnt criterion;one completed pair preserved,no full cohort."
     },
     {
       "job": 1771,
@@ -897,7 +2051,68 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/corrected-cohort/job-1771/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/corrected-cohort/job-1771/windows.csv",
+      "operator_rejudgement": {
+        "job": 1771,
+        "version": "avg-vruntime-nice0-divide",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 0.9243104419999995,
+            "control_seconds": 31.674674943,
+            "candidate_seconds": 32.598985385,
+            "control_host_load1_max": 4.98,
+            "candidate_host_load1_max": 5.05,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication/pair-00-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 61.818167171999995,
+            "control_seconds": 44.390153965,
+            "candidate_seconds": 106.208321137,
+            "control_host_load1_max": 9.33,
+            "candidate_host_load1_max": 22.56,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication/pair-03-image",
+            "candidate_nginx_timeouts": 6,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 38.334485136999994,
+            "control_seconds": 44.887350797,
+            "candidate_seconds": 83.221835934,
+            "control_host_load1_max": 17.34,
+            "candidate_host_load1_max": 17.86,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": 38.334485136999994,
+        "control_hostload": [
+          4.98,
+          22.25
+        ],
+        "candidate_hostload": [
+          5.05,
+          22.56
+        ],
+        "verdict": "withdraw",
+        "reason": "Median positive;three complete pairs and failed remaining arms retained.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-avg-vruntime/corrected-cohort/job-1771/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-libbpf-avg-vruntime-r2-single-publication",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "withdraw: Median positive;three complete pairs and failed remaining arms retained."
     },
     {
       "job": 1773,
@@ -922,7 +2137,31 @@
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r2",
       "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1773/windows-at-stop.csv",
-      "stop_note": "Frozen windows-at-stop.csv has no complete pair. Later files in current raw root are not evidence for this stopped trial. Host samples bounded by selected receipt start/end."
+      "stop_note": "Frozen windows-at-stop.csv has no complete pair. Later files in current raw root are not evidence for this stopped trial. Host samples bounded by selected receipt start/end.",
+      "operator_rejudgement": {
+        "job": 1773,
+        "version": "idmap-inline-search",
+        "metric": "build_seconds",
+        "retained_pairs": [],
+        "median_paired_difference": null,
+        "control_hostload": [
+          22.4,
+          22.4
+        ],
+        "candidate_hostload": [
+          9.58,
+          22.2
+        ],
+        "verdict": "not_measured",
+        "reason": "Post-build silent-progress defect;stopped-trial rows have no successful pair.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1773/windows-at-stop.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r2",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "not_measured: Post-build silent-progress defect;stopped-trial rows have no successful pair."
     },
     {
       "job": 1792,
@@ -977,7 +2216,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/windows.csv",
+      "operator_rejudgement": {
+        "job": 1792,
+        "version": "ra-async-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 2.066878986000006,
+            "control_seconds": 90.083009267,
+            "candidate_seconds": 92.149888253,
+            "control_host_load1_max": 17.37,
+            "candidate_host_load1_max": 17.61,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": 18.476490675000008,
+            "control_seconds": 65.801232691,
+            "candidate_seconds": 84.277723366,
+            "control_host_load1_max": 21.75,
+            "candidate_host_load1_max": 112.9,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-01-image",
+            "candidate_nginx_timeouts": 8,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -1.2855761759999922,
+            "control_seconds": 64.712306519,
+            "candidate_seconds": 63.426730343,
+            "control_host_load1_max": 20.65,
+            "candidate_host_load1_max": 24.9,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 16.944892178999993,
+            "control_seconds": 81.438771216,
+            "candidate_seconds": 98.383663395,
+            "control_host_load1_max": 23.16,
+            "candidate_host_load1_max": 16.05,
+            "control_nginx_timeouts": 56,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-03-image",
+            "candidate_nginx_timeouts": 16,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": -6.738567555000003,
+            "control_seconds": 43.395073306,
+            "candidate_seconds": 36.656505751,
+            "control_host_load1_max": 19.77,
+            "candidate_host_load1_max": 26.89,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": 2.066878986000006,
+        "control_hostload": [
+          17.37,
+          23.16
+        ],
+        "candidate_hostload": [
+          16.05,
+          112.9
+        ],
+        "verdict": "withdraw",
+        "reason": "Complete cohort;median positive,not kept.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "withdraw: Complete cohort;median positive,not kept."
     },
     {
       "job": 1793,
@@ -1026,7 +2350,80 @@
       "partial_hostdata": true,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1793/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1793/windows.csv",
+      "operator_rejudgement": {
+        "job": 1793,
+        "version": "ra-sync-grow-double",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 2.3666114430000107,
+            "control_seconds": 85.520867993,
+            "candidate_seconds": 87.887479436,
+            "control_host_load1_max": 17.37,
+            "candidate_host_load1_max": 17.61,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": 19.721027549999995,
+            "control_seconds": 56.759404815,
+            "candidate_seconds": 76.480432365,
+            "control_host_load1_max": 21.75,
+            "candidate_host_load1_max": 112.9,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-01-image",
+            "candidate_nginx_timeouts": 8,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": 8.580839015000002,
+            "control_seconds": 58.677037961,
+            "candidate_seconds": 67.257876976,
+            "control_host_load1_max": 20.65,
+            "candidate_host_load1_max": 24.9,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": -12.028289643999997,
+            "control_seconds": 70.017198412,
+            "candidate_seconds": 57.988908768,
+            "control_host_load1_max": 23.16,
+            "candidate_host_load1_max": 16.05,
+            "control_nginx_timeouts": 8,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-03-image",
+            "candidate_nginx_timeouts": 7,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2/pair-03-upstream"
+          }
+        ],
+        "median_paired_difference": 5.4737252290000065,
+        "control_hostload": [
+          17.37,
+          23.16
+        ],
+        "candidate_hostload": [
+          16.05,
+          112.9
+        ],
+        "verdict": "incomplete",
+        "reason": "Last pair QMP failures;four-pair descriptive median positive,integrity/completion does not pass for full cohort.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1793/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-sync-build-r2",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "incomplete: Last pair QMP failures;four-pair descriptive median positive,integrity/completion does not pass for full cohort."
     },
     {
       "job": 1794,
@@ -1081,7 +2478,92 @@
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1794/windows.csv"
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1794/windows.csv",
+      "operator_rejudgement": {
+        "job": 1794,
+        "version": "idmap-inline-search",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -23.676384586999994,
+            "control_seconds": 86.920778484,
+            "candidate_seconds": 63.244393897,
+            "control_host_load1_max": 112.9,
+            "candidate_host_load1_max": 21.75,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -1.708308873,
+            "control_seconds": 65.46356718,
+            "candidate_seconds": 63.755258307,
+            "control_host_load1_max": 24.9,
+            "candidate_host_load1_max": 20.65,
+            "control_nginx_timeouts": 8,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -9.950143188000013,
+            "control_seconds": 85.293995269,
+            "candidate_seconds": 75.343852081,
+            "control_host_load1_max": 16.05,
+            "candidate_host_load1_max": 23.16,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-02-image",
+            "candidate_nginx_timeouts": 43,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 7.4726883619999995,
+            "control_seconds": 36.811857705,
+            "candidate_seconds": 44.284546067,
+            "control_host_load1_max": 26.89,
+            "candidate_host_load1_max": 19.77,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-03-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": -0.18872387100000054,
+            "control_seconds": 29.630323924,
+            "candidate_seconds": 29.441600053,
+            "control_host_load1_max": 11.6,
+            "candidate_host_load1_max": 13.22,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-04-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": -1.708308873,
+        "control_hostload": [
+          11.6,
+          112.9
+        ],
+        "candidate_hostload": [
+          13.22,
+          23.16
+        ],
+        "verdict": "keep",
+        "reason": "Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. The one slower pair is not a gate.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1794/windows.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next5-idmap-inline-r3",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "next5-idmap-inline/cohort-1794/result.json:successful_arm_evidence"
+      },
+      "kept": true,
+      "keep_verdict": "keep: Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. The one slower pair is not a gate."
     },
     {
       "job": 1860,
@@ -1141,8 +2623,8 @@
       "control_median_source": "complete paired cycles only;not an interim keep verdict",
       "returncode": 0,
       "completed_utc": "2026-11-27T00:26:18.935991023Z",
-      "kept": false,
-      "keep_verdict": "withdrawn/not kept:3/5 faster;two pairs slower",
+      "kept": true,
+      "keep_verdict": "keep: Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. Two slower pairs are not a gate.",
       "keep_rule_evaluation": {
         "full_five_pairs": true,
         "all_five_strictly_faster": false,
@@ -1156,6 +2638,89 @@
         "nginx_timeouts_candidate": 168,
         "decision": "withdraw/not kept",
         "reason": "Two pairs slower,so original all5 strictly-faster prerequisite fails. No new criterion;service errors retained separately."
+      },
+      "operator_rejudgement": {
+        "job": 1860,
+        "version": "time-queried-xor",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -0.6523580350000007,
+            "control_seconds": 8.159192724,
+            "candidate_seconds": 7.506834689,
+            "control_host_load1_max": 13.98,
+            "candidate_host_load1_max": 22.23,
+            "control_nginx_timeouts": 0,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": 27.935148468999998,
+            "control_seconds": 17.495169493,
+            "candidate_seconds": 45.430317962,
+            "control_host_load1_max": 33.13,
+            "candidate_host_load1_max": 23.49,
+            "control_nginx_timeouts": 32,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-01-image",
+            "candidate_nginx_timeouts": 70,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -10.613190813,
+            "control_seconds": 23.356037974,
+            "candidate_seconds": 12.742847161,
+            "control_host_load1_max": 32.74,
+            "candidate_host_load1_max": 31.03,
+            "control_nginx_timeouts": 58,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-02-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-02-upstream"
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": -6.977719676000001,
+            "control_seconds": 21.810012479,
+            "candidate_seconds": 14.832292803,
+            "control_host_load1_max": 30.08,
+            "candidate_host_load1_max": 32.11,
+            "control_nginx_timeouts": 42,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-03-image",
+            "candidate_nginx_timeouts": 43,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-03-upstream"
+          },
+          {
+            "cycle": 4,
+            "delta_seconds": 1.069599532999998,
+            "control_seconds": 21.715357869,
+            "candidate_seconds": 22.784957402,
+            "control_host_load1_max": 29.68,
+            "candidate_host_load1_max": 31.96,
+            "control_nginx_timeouts": 33,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-04-image",
+            "candidate_nginx_timeouts": 55,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-04-upstream"
+          }
+        ],
+        "median_paired_difference": -0.6523580350000007,
+        "control_hostload": [
+          13.98,
+          33.13
+        ],
+        "candidate_hostload": [
+          22.23,
+          32.11
+        ],
+        "verdict": "keep",
+        "reason": "Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. Two slower pairs are not a gate.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next9-time/cohort-1860/windows-20261127T003602Z.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "next9-time/cohort-1860/result.json:arms/receipt"
       }
     },
     {
@@ -1201,7 +2766,68 @@
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
       "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T003602Z.csv",
       "control_median_seconds": 149.955998978,
-      "control_median_source": "complete paired cycles only;not an interim keep verdict"
+      "control_median_source": "complete paired cycles only;not an interim keep verdict",
+      "operator_rejudgement": {
+        "job": 1875,
+        "version": "idmap-single-id-count1",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": 90.22295425600001,
+            "control_seconds": 119.531260006,
+            "candidate_seconds": 209.754214262,
+            "control_host_load1_max": 33.13,
+            "candidate_host_load1_max": 32.74,
+            "control_nginx_timeouts": 24,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-00-upstream"
+          },
+          {
+            "cycle": 1,
+            "delta_seconds": -36.501242613,
+            "control_seconds": 149.955998978,
+            "candidate_seconds": 113.454756365,
+            "control_host_load1_max": 32.11,
+            "candidate_host_load1_max": 31.03,
+            "control_nginx_timeouts": 60,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-image",
+            "candidate_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-01-upstream"
+          },
+          {
+            "cycle": 2,
+            "delta_seconds": -55.288780249,
+            "control_seconds": 180.974299511,
+            "candidate_seconds": 125.685519262,
+            "control_host_load1_max": 30.25,
+            "candidate_host_load1_max": 29.68,
+            "control_nginx_timeouts": 24,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-image",
+            "candidate_nginx_timeouts": 8,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs/pair-02-upstream"
+          }
+        ],
+        "median_paired_difference": -36.501242613,
+        "control_hostload": [
+          30.25,
+          33.13
+        ],
+        "candidate_hostload": [
+          29.68,
+          32.74
+        ],
+        "verdict": "pending",
+        "reason": "Original cohort still running;retained prefix is not a completed cohort.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/windows-20261127T003602Z.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "pending: Original cohort still running;retained prefix is not a completed cohort."
     },
     {
       "job": 1921,
@@ -1234,7 +2860,44 @@
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
       "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T003602Z.csv",
       "control_median_seconds": 156.472772183,
-      "control_median_source": "complete paired cycles only;not an interim keep verdict"
+      "control_median_source": "complete paired cycles only;not an interim keep verdict",
+      "operator_rejudgement": {
+        "job": 1921,
+        "version": "counter-two-sided-threshold",
+        "metric": "build_seconds",
+        "retained_pairs": [
+          {
+            "cycle": 0,
+            "delta_seconds": -23.682980206999986,
+            "control_seconds": 156.472772183,
+            "candidate_seconds": 132.789791976,
+            "control_host_load1_max": 30.25,
+            "candidate_host_load1_max": 29.68,
+            "control_nginx_timeouts": 78,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image",
+            "candidate_nginx_timeouts": 42,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream"
+          }
+        ],
+        "median_paired_difference": -23.682980206999986,
+        "control_hostload": [
+          30.25,
+          30.25
+        ],
+        "candidate_hostload": [
+          29.68,
+          31.96
+        ],
+        "verdict": "pending",
+        "reason": "Original cohort still running;retained prefix is not a completed cohort.",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T003602Z.csv",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
+        "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+        "rule": "case2-keep-rule.json",
+        "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+      },
+      "kept": false,
+      "keep_verdict": "pending: Original cohort still running;retained prefix is not a completed cohort."
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
@@ -1309,7 +2972,7 @@
       "source_commit": "60f15448dd",
       "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/windows-through-pair-02-upstream.csv",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-service-tcp-poll-five-pairs",
-      "limits": "Service cohort unfinished;no full metric median or keep decision yet. Report existing request errors and trusted/unverified ordinary/site refusals. Lane-added all-ratio/magnitude conditions removed;no load exclusion or rerun. All per-arm restores remain recorded.",
+      "limits": "Original service cohort still incomplete (6/10 arms). Paired p99 differences390,-981.28,-370ms;observed median-370ms,integrity/publication/restoration pass so far. Request errors reported separately,not an additional keep gate. Trusted unverified and ordinary/site refusals retained;no rerun or load exclusion.",
       "full_cohort_primary_median": null,
       "pair_comparison": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-comparison.json",
       "candidate": {
@@ -1344,7 +3007,7 @@
         "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-upstream/result.json"
       },
       "unpaired_candidates": [],
-      "last_evidence_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-02-upstream/result.json",
+      "last_evidence_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/rule-reassessment-20261127.json",
       "last_evidence_commit": "336f20a736",
       "paired_primary_ratio_scope": "first complete pair only;not a full-cohort median",
       "additional_pairs": [
@@ -1655,13 +3318,45 @@
         -981.28,
         -370.0
       ],
-      "observed_median_paired_difference_ms": -370,
+      "observed_median_paired_difference_ms": -370.0,
       "full_cohort_median_paired_difference_ms": null,
       "integrity_pass_so_far": true,
       "publication_restoration_pass_so_far": true,
       "policy_reassessment": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/rule-reassessment-20261127.json",
       "rule_source_commit": "9b2312e512",
-      "observed_pair_keep_conditions": "Pending whole cohort under corrected median rule;pair signs/request errors are retained,not an all-ratio veto."
+      "observed_pair_keep_conditions": "pending completed cohort under median rule;request errors reported,not a keep gate",
+      "median_rule_pairs": [
+        {
+          "cycle": 0,
+          "control_p99_ms": 1120.0,
+          "candidate_p99_ms": 1510.0,
+          "delta_ms": 390.0,
+          "control_host_load1_max": 31.03,
+          "candidate_host_load1_max": 32.11,
+          "control_timeouts": 0,
+          "candidate_timeouts": 16
+        },
+        {
+          "cycle": 1,
+          "control_p99_ms": 1420.0,
+          "candidate_p99_ms": 438.72,
+          "delta_ms": -981.28,
+          "control_host_load1_max": 29.68,
+          "candidate_host_load1_max": 30.25,
+          "control_timeouts": 62,
+          "candidate_timeouts": 32
+        },
+        {
+          "cycle": 2,
+          "control_p99_ms": 1380.0,
+          "candidate_p99_ms": 1010.0,
+          "delta_ms": -370.0,
+          "control_host_load1_max": 31.96,
+          "candidate_host_load1_max": 28.87,
+          "control_timeouts": 36,
+          "candidate_timeouts": 18
+        }
+      ]
     }
   ],
   "returned_build_arm_rows": 220,
@@ -1699,5 +3394,44 @@
     }
   ],
   "admitted_proposals_ready_for_timing": 0,
-  "new_proposal_full_diagnostic": "next12-counter-two-sided/candidate-witness-1908/result.json"
+  "new_proposal_full_diagnostic": "next12-counter-two-sided/candidate-witness-1908/result.json",
+  "kept_build_cohort_jobs": [
+    1623,
+    1794,
+    1860
+  ],
+  "first_kept_gain": {
+    "job": 1623,
+    "version": "stat-output-merge-r3",
+    "cohort_completed_utc": "2026-11-25T03:25:42.965302738Z",
+    "observation_started_utc": "2026-11-24T20:16:05.177032180Z",
+    "elapsed_seconds": 25777.788270558,
+    "elapsed_seconds_exact": "25777.788270558",
+    "retrospective_rule_correction_recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+    "source": "measurement-1623/queue-receipt.json",
+    "limits": "Retrospectively earliest qualifying completed cohort,not a claim that it was kept live then. Later1624 positive median stays visible;no confirmation prerequisite. Kept versions are not resident after timed per-arm restore."
+  },
+  "keep_rule": {
+    "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+    "operator_record": "9b2312e512;docs/user-instruction.md:2231",
+    "paired_difference": "candidate minus its same-cycle control,on the cohort own metric",
+    "decision": "keep when paired-difference median is better than zero and integrity plus publication/restoration checks pass",
+    "direction": {
+      "build_seconds": "lower;median delta<0",
+      "nginx_p99_ms": "lower;median delta<0",
+      "postgres_transactions_per_second": "higher;median delta>0"
+    },
+    "agreement_requirement": null,
+    "minimum_effect_threshold": null,
+    "confirmation_requirement": null,
+    "rerun": false,
+    "limits": "One completed cohort is judged on its own retained data. Missing/failed arms and wrong-scope candidates are disclosed;no invented checks,no host-load exclusion or rerun. Kept means selected by the rule,not currently resident after per-arm restoration."
+  },
+  "rule_rejudgement_recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+  "kept_cohorts": [
+    1623,
+    1794,
+    1860
+  ],
+  "rule_reference": "case2-keep-rule.json"
 }

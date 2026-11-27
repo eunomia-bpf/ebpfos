@@ -2798,10 +2798,74 @@
   "median_paired_delta_seconds": 2.066878986000006,
   "median_paired_delta_percent_of_median_control": 3.1410946291933293,
   "faster_pairs": 2,
-  "keep_rule": "All5 candidates faster AND median(candidate-control)<=-0.005*median(control), with all required task/integrity/publication checks successful",
-  "decision": "withdraw:2/5 faster and median paired delta positive",
-  "task_time_verdict": "fails original keep rule",
-  "first_kept_gain_seconds": null,
+  "keep_rule": "case2-keep-rule.json",
+  "decision": "withdraw",
+  "task_time_verdict": "withdraw",
   "repeat": false,
-  "limits": "All host contention retained without exclusion/repeat. Diagnostic INFO queries present. Named after-withdraw byte snapshot precedes outer restoration, not post-restoration proof. One untimed entry witness does not count each timing arm. Timed arms have no debugger."
+  "limits": "All host contention retained without exclusion/repeat. Diagnostic INFO queries present. Named after-withdraw byte snapshot precedes outer restoration, not post-restoration proof. One untimed entry witness does not count each timing arm. Timed arms have no debugger.",
+  "operator_rejudgement": {
+    "job": 1792,
+    "version": "ra-async-grow-double",
+    "metric": "build_seconds",
+    "retained_pairs": [
+      {
+        "cycle": 0,
+        "delta_seconds": 2.066878986000006,
+        "control_seconds": 90.083009267,
+        "candidate_seconds": 92.149888253,
+        "control_host_load1_max": "17.37",
+        "candidate_host_load1_max": "17.61"
+      },
+      {
+        "cycle": 1,
+        "delta_seconds": 18.476490675000008,
+        "control_seconds": 65.801232691,
+        "candidate_seconds": 84.277723366,
+        "control_host_load1_max": "21.75",
+        "candidate_host_load1_max": "112.9"
+      },
+      {
+        "cycle": 2,
+        "delta_seconds": -1.2855761759999922,
+        "control_seconds": 64.712306519,
+        "candidate_seconds": 63.426730343,
+        "control_host_load1_max": "20.65",
+        "candidate_host_load1_max": "24.9"
+      },
+      {
+        "cycle": 3,
+        "delta_seconds": 16.944892178999993,
+        "control_seconds": 81.438771216,
+        "candidate_seconds": 98.383663395,
+        "control_host_load1_max": "23.16",
+        "candidate_host_load1_max": "16.05"
+      },
+      {
+        "cycle": 4,
+        "delta_seconds": -6.738567555000003,
+        "control_seconds": 43.395073306,
+        "candidate_seconds": 36.656505751,
+        "control_host_load1_max": "19.77",
+        "candidate_host_load1_max": "26.89"
+      }
+    ],
+    "median_paired_difference": 2.066878986000006,
+    "control_hostload": [
+      17.37,
+      23.16
+    ],
+    "candidate_hostload": [
+      16.05,
+      112.9
+    ],
+    "verdict": "withdraw",
+    "reason": "Complete cohort;median positive,not kept.",
+    "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/windows.csv",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-will-next4-ra-async-build-r2",
+    "recorded_utc": "2026-11-27T01:29:25.482492+00:00",
+    "rule": "case2-keep-rule.json",
+    "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
+  },
+  "keep_verdict": "withdraw: Complete cohort;median positive,not kept.",
+  "kept": false
 }
