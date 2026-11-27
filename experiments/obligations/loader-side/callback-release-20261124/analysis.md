@@ -288,3 +288,15 @@ a heap scan, a runtime check or a verifier/site publication gate. Memory
 retention is deliberate and must be reported beside the regression; this is
 not early reclamation or a proof that callback slots have been retired.
 Preparation only: no release repair has yet been published or regression run.
+
+
+Producer2136 completed0 with entry_retire_work and entry_release_work as
+trusted repair roots. Retained regression CLI dry0 and global-holder shell
+syntax passed. release-bootstrap-plan.json uses the existing will-preparation
+service/userland disks from will-20261124/run-plan.json; the older mounted
+configuration's phobos input paths are absent here. The eleven segments,
+ten transitions, 2GiB/fourCPU and application commands remain the retained
+ones. The existing callback witness runs after candidate-loader exit; no
+userspace candidate program-FD holder is added, so the corrected kernel
+journal supplies the lifetime. The repair publisher itself remains installed
+until the guest stops. Normal/site2140 is separate from publication.

@@ -179,3 +179,28 @@ outer image-link owns it until the nested arm has finished. This is the
 the repair. Standalone verifier/site decisions remain diagnostic only.
 No image/kernel/Native build, new check, benchmark tuning or paper edit is
 part of this change. Scoped outcome and causal confirmation are pending.
+
+
+Producer2135 completed0: three trusted repair roots. Queued scoped set2138
+uses the original1640 command/settings and40 arms, with only a fresh output
+name, the global bootstrap package and the already-approved removal of the
+quiet lock. Four generated launch variants passed shell syntax validation;
+each has one global publisher, zero scope options on that publisher, and a
+background owner which remains installed through guest export/shutdown.
+Normal/site diagnostics2137/2139 are independent and do not control2138.
+
+Retained comparison rows (not new runs; period1000us):
+
+| job/arm | execution over period / samples | execution p99 us | completion interval p99 / max us | pgbench TPS |
+|---|---:|---:|---:|---:|
+|1704 global Native|20/15394|258.286|1311.389/6195.458|748.833055|
+|1725 Native control|143/18849|873.789|3781.7/896456.4|265.19|
+|2009 PREEMPT_RT|20/18555|189.99|1244.53/130784.665|962.42183|
+|2138 scoped repair|pending|pending|pending|pending|
+
+1704/1725 have different observed host contention; these individual rows
+are not a paired causal estimate. The original failures and partial loads
+remain recorded. The retained scoped command's implementation now installs
+the correction before the first map-create or rule bind, rather than adding
+repair rows to the scoped loop package itself. The underlying allocator
+corruption is not yet causally resolved by an executed corrected arm.

@@ -19,9 +19,9 @@
     "--segment-seconds",
     "30",
     "--workload-disk",
-    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/service-data/e4/disk.raw",
     "--build-data-disk",
-    "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+    "/workspaces/store/trees/edit-loop-native/raw/will-run-preparation-20261124/userland-data/workload-data.ext4",
     "--capture-loader",
     "--capture-jit-program",
     "ext4_alloc_inode",
@@ -35,5 +35,6 @@
   ],
   "boundary": "original eleven segments and ten transitions; retained callback witness after loader exit; no userspace candidate FD holder; live corrected kernel journal retains graphs until guest shutdown",
   "image_build": false,
-  "component_producer_job": 2136
+  "component_producer_job": 2136,
+  "disk_source": "retained will-20261124/run-plan.json; mounted-config paths belonged to phobos"
 }
