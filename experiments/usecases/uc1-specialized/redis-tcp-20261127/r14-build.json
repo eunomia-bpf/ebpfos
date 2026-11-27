@@ -28,14 +28,18 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "source committed;production and diagnostic pending",
+  "status": "production and existing ASan/UBSan protocol complete0;first admission pending",
   "host_protocol_diagnostic": {
     "compile_job": 1988,
-    "run_job": null,
-    "returncode": null,
+    "run_job": 1989,
+    "returncode": 0,
     "sanitizers": [
       "address",
       "undefined"
     ]
-  }
+  },
+  "producer_job": 1990,
+  "producer_request": "/workspaces/store/queue/job-1990/trials/1795758391206196621/request.json",
+  "producer_returncode": 0,
+  "producer_entries": 3
 }
