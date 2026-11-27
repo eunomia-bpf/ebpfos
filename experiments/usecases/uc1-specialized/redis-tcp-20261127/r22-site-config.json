@@ -38,6 +38,6 @@
       ]
     }
   ],
-  "log_level": 7,
+  "log_level": 15,
   "mount_bpffs": true
 }

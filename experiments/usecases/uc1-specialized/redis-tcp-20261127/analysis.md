@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R22 source6d2e7feecd emits only cache-value data copy with the existing BPF
+iterator;caller alreadybounds1..544,addressmod544 is identity there. Producer
+2062 completes0/three roots;copy callback actualSTB_LOCAL. Framingunchanged,
+2045host result reused,not proof of this kernelcopy. Firstfour-I/O dry all
+available. Report logging corrected to existingdefault15(BPF_LOG_FIXED)
+because log7 lost normalized prefixes and cannot supply required history.
+No program bytes,ordinarylevel4control,loadflags,logsize,budget,benchmark or
+check changes. Oldraw retained;remaining truncation cannot countaspass. Full
+producer-2062,r22-value-copy-plan/dry/emitted retained. No admission,
+publication,Redis timing or gain yet.
+
 R21 report2054/review2061 complete0/inner0. Receive first ordinaryverified
 185967instructions but siteopen2;closeverified2755/siteopen60. Send still
 ordinary-13 minimum pointer range,10692instructions,complete directPC311

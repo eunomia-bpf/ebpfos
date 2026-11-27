@@ -1,0 +1,10 @@
+{
+  "object-0.o": [
+    {
+      "name": "rc_value_copy_step",
+      "bind": "STB_LOCAL"
+    }
+  ],
+  "object-1.o": [],
+  "object-2.o": []
+}

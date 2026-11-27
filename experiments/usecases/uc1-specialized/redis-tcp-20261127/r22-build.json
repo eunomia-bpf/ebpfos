@@ -36,8 +36,11 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-cache-value-copy-r22",
-  "status": "indexed cache-value-copy component production queued",
+  "status": "2062three roots produced;private value copy callback;first four-I/O report pending",
   "source_commit": "6d2e7feecd",
   "producer_job": "2062",
-  "producer_receipt": "/workspaces/store/queue/job-2062/trials/1795790410118032175/receipt.json"
+  "producer_receipt": "/workspaces/store/queue/job-2062/trials/1795790410118032175/receipt.json",
+  "producer_returncode": 0,
+  "producer_entries": 3,
+  "diagnostic_log_level": 15
 }

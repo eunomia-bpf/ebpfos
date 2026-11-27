@@ -19,5 +19,14 @@ ordinary/item19 report. Close body/mapdefinitions unchanged,so preserve2054
 verified/siteopen60 rather than reloadit. Protocolunchanged;reuse2045host
 framing diagnostic without replay,not a proof of this changedkernelcopy.
 Keep all failures. Frozen kernel/image/Native/compiler/verifier/JIT,budgets,
-6144MiB/4CPU/4workers/60CPU/log7/hostAS12GiB,benchmark and five-pair median
+6144MiB/4CPU/4workers/60CPU/hostAS12GiB,benchmark and five-pair median
 rule stay unchanged. No publication,program execution or timing is implied.
+
+
+Diagnostic correction after2054:sites.py defaults to and requires level15;
+log7 is ring-buffer mode and lost the normalized function listing. Frozen
+bpf_verifier.h definesbit8 as BPF_LOG_FIXED. Use the existing report-only
+default15,which preserves the log prefix. Ordinary controls staylevel4;
+program bytes/load flags/log-buffer size/CPU/memory/benchmark are unchanged.
+This is a log-capture repair,not a new check or performance tuning. Preserve
+all old log7 results and any remaining truncation/open obligations honestly.
