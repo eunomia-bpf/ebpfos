@@ -1,6 +1,6 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
-VERIFY11-27块索引步骤1/2结果：source4952922fd9后host1992和KVM入口1993均rc0；固定4096键oracle/普通主机遍历各20480读、guest oracle20480读及三入口合计192查询/960读，值错0。virtblk_done/virtblk_request_done/blk_mq_end_request均实际命中swapper/1、/3、/0硬中断（preempt65537/65538/65538）；两request为根扇区559248/559264、4096B。冻结Native的PTVIEW/AUTOBIND非PLT协议由irq_enter_rcu进入全局init_mm，原二进制反汇编确认，不能从当前任务view建立请求来源cgroup决定；BLK_CGROUP未启用。完整raw/寄存器/任务/请求/源码及原二进制证据在block-index-20261127。步骤3的completion-only cgroup绑定前提未解决，未产候选/普通site结论/发布或计时，五对未消耗；不替换为全局绑定、不重建冻结镜像。
+VERIFY11-27块索引步骤1/2结果：source4952922fd9后host1992和KVM入口1993均rc0；固定4096键oracle/普通主机遍历各20480读、guest oracle20480读及三入口合计192查询/960读，值错0。virtblk_done/virtblk_request_done/blk_mq_end_request均实际命中swapper/1、/3、/0硬中断（preempt65537/65538/65538）；两request为根扇区559248/559264、4096B。冻结Native的PTVIEW/AUTOBIND非PLT协议由irq_enter_rcu进入全局init_mm，原二进制反汇编确认，不能从当前任务view建立请求来源cgroup决定；BLK_CGROUP未启用。完整raw/寄存器/任务/请求/源码及原二进制证据在block-index-20261127。步骤3的completion-only cgroup绑定前提未解决，未产候选/普通site结论/发布或计时，五对未消耗；不替换为全局绑定、不重建冻结镜像。 步骤1/2完成 dd19ca8106；整项继续受请求来源作用域前提限制。
 
 VERIFY11-27 05:42新任务（operator7b18ac8363，批准case1）：块完成路径进程专化。小型O_DIRECT B+-tree读取器及固定输入/入口记录源码已准备：5层、4096固定查询键、4线程、每条64字节值与普通读取oracle比较；先记录virtio-blk/blk-mq真实入口及任务/中断上下文，再用现有单组件producer作普通/site准入和目标cgroup发布。计划仅一组五对、每臂65536查询，吞吐为自身主指标、p99并列，按中位配对差优于0且完整性/发布恢复通过判定。尚无guest/候选/准入/收益结果；镜像、内核、Native、论文、设计和原设置不动。
 
