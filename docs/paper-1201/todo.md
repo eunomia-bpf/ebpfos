@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 P1原2033结束rc1：02-r4完整guest/export0，scan3971.810ms、TPS601.147663、pg失败0/pg_amcheck0，trusted1/verified0发布恢复1/1错误0；runner因after-withdraw时nginx已结束而overlap拒绝（其余Redis/PG仍活跃），raw与overlap_rejected行保留pg-cohort-2033。Redis该臂持续624.36s后完成0，但不据此替前一控制臂补造原因/数据。现四正常臂+一完整但overlap拒绝臂+一无最终数据臂，两完整对不变，未作整组keep。续驱动记录失败后继续剩余原四个未启动臂，所有参数/检查不变，无计时重跑。
+
 VERIFY 2026-11-27 P1四完整臂/两对及失败02控制raw/CSV完成6f6617fe1c；续作业2033/trial1795775039404835346已核对选中VERIFY/kvm/8GiB、12GiB AS，命令resume-after02-original，仅运行原02-r4/03-r4/03-original/04-original/04-r4五个未启动臂。现有失败臂与两对保持，不重跑、不改参数/诊断设置，整组保留判定仍pending。
 
 VERIFY 2026-11-27 P1原2017结束rc1：四完整臂/两对，scan控制→r4为1882.502→1978.911、1907.081→1837.516ms；TPS390.726374→459.457596、84.583208→271.546134。四heap2685902848B>guestMemTotal2088779776B，完整性/两候选pub-rest1/1错误0；trusted1/verified0。pair02控制在SCAN_DONE/CASE_REALTIME_START后console静默600s终止，无最终raw/scan/TPS，失败保留。只续原五个未启动臂，不重跑已完成或失败计时臂；未作整五对保留判定。四臂完整raw/逐臂与两对CSV已留pg-cohort-2017。

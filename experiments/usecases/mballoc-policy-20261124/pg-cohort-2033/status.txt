@@ -1,0 +1,10 @@
+pair-00-original runner 0
+pair-00-original measure 0
+pair-00-r4 runner 0
+pair-00-r4 measure 0
+pair-01-r4 runner 0
+pair-01-r4 measure 0
+pair-01-original runner 0
+pair-01-original measure 0
+pair-02-original runner 1
+pair-02-r4 runner 1

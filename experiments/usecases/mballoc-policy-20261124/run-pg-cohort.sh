@@ -32,6 +32,7 @@ run_arm() {
 }
 main() {
  resume_after=${1:-}
+ status=0
  mkdir -p "$OUT"
  for pair in 00 01 02 03 04; do
   case "$pair" in
@@ -43,9 +44,10 @@ main() {
     [ "$pair-$arm" != "$resume_after" ] || resume_after=
     continue
    fi
-   run_arm "$pair" "$arm" || return $?
+   run_arm "$pair" "$arm" || status=$?
   done
  done
+ return "$status"
 }
 main "$@"
 exit $?

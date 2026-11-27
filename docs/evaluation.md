@@ -246,3 +246,9 @@ The operator asked that these requirements be recorded. Text as the coordinator 
 Every case study, plan and lane task is checked against this standard before work starts. The approved case studies are in docs/implementation.md ("Case studies the operator approved come first").
 
 VERIFY 2026-11-27, RQ2 P1: [r4 PostgreSQL cohort plan](../experiments/usecases/mballoc-policy-20261124/pg-cohort-plan.md), supporting evidence for whether the observed layout benefit improves large-table scan time and TPS. Earlier unpaired throughput is confounded by host contention; one five-pair cohort uses scale 200, 16 clients, four workers, 60 seconds and identical guest paths/placement. Fresh plan review found no blocker; ten actual guest script preparations returned zero. Job2014 ended in the first control setup: the old warm-ready preparation deadline expired during scale200 primary-key creation, with zero timed pairs. Raw failure is retained; repair b44de15718 and ten script preparations passed. Job2017 retained four complete arms/two pairs, then pair02 control ended on console-idle600s with no final export. All four complete integrity statuses and two candidate exported1/1 publication/restoration receipts pass. Scan benefits are -96.409/+69.565ms, TPS benefits +68.731222/+186.962926; these partial results carry no five-pair keep judgment. Only the five unstarted original arms continue; the failed timed arm is retained, not repeated. Raw paths and limits are in the linked analysis. Paper impact is the tested policy/workload boundary; no paper edit.
+
+P1 continuation2033 retained02-r4 with scan3971.810ms/TPS601.147663 and
+complete integrity/pub-rest0, but the existing overlap check rejects its
+finished nginx client. No pair02 control data is available; no paired benefit
+is assigned. Four unstarted arms remain; continue those once, preserve all
+failures, and perform final interpretation after their terminal results.

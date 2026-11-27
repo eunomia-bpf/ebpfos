@@ -87,3 +87,9 @@ Actual r4 startup uses outer database-cgroup binding during initialization
 and scan and an inner global publication during clients; both arms continue
 the same existing path. Final exported receipts do not distinguish all
 nested transactions. Host contention begins at the client marker after scan.
+
+After2033,02-r4 has a complete guest archive and raw scan/TPS but an existing
+overlap rejection (nginx finished before after-withdraw). It is retained with
+that status and not repeated. Resume after02-r4 selects only the remaining
+four unstarted cells; the driver continues across failed cells and returns
+their failure at the end. All measured settings and validation stay fixed.

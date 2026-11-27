@@ -520,3 +520,26 @@ Continuation2033 uses source6f6617fe1c and the explicit resume argument
 (VERIFY/kvm/8GiB reference, same12GiB AS). It selects only02-r4,03-r4,
 03-original,04-original,04-r4. No completed or failed timed arm is repeated.
 The four complete raw results and failed02-original are committed6f6617fe1c.
+
+### Job2033: pair02 candidate retained with overlap rejection
+
+Job2033 ended rc1 after02-r4. This guest fully exported with launch0, scan
+3971.810ms, TPS601.147663, zero pgbench transaction failures and pg_amcheck0.
+All client/worker return codes are zero; exported publication/restoration
+1/1, errors0, trusted1/verified0. Its exact raw evidence is in pg-cohort-2033.
+The existing runner rejected overlap because after-withdraw marks nginx
+inactive while Redis and PostgreSQL remain active; clients-started/midrun
+show all three active. The CSV retains overlap_rejected and the raw metrics,
+not a successful paired observation. Pair02 original still lacks final data.
+
+The nginx client ran353.39..383.52s, PostgreSQL353.37..413.73s and Redis
+353.41..977.77s; Redis completed0 despite its624.36s elapsed window. These
+records explain why a silent long client can exceed600s, but do not establish
+what happened inside the earlier incomplete control. No arm is repeated and
+no watchdog, overlap condition, publication path or benchmark setting changes.
+
+Four original-plan arms remain unstarted. The existing cohort driver now
+records a failed arm and continues to the next, returning failure after the
+remaining matrix instead of stopping immediately. Resume after02-r4 selects
+only03-r4,03-original,04-original,04-r4. This orchestration repair changes no
+measurement or admission rule; every failed outcome remains in the report.
