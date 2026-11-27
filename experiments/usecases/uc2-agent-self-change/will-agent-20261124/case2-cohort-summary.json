@@ -2872,11 +2872,11 @@
       "trial": "1795728390957559202",
       "run": "20261126-counter-two-sided-libbpf-five-pairs",
       "queue_state": "Running",
-      "returned_rows": 6,
-      "complete_pairs": 3,
+      "returned_rows": 8,
+      "complete_pairs": 4,
       "faster_pairs": 2,
-      "median_delta_seconds": -9.216862514999988,
-      "median_control_of_paired_seconds": 133.839067291,
+      "median_delta_seconds": 9.672971022500008,
+      "median_control_of_paired_seconds": 120.719815474,
       "pairs": [
         {
           "pair": 0,
@@ -2895,21 +2895,27 @@
           "control_seconds": 133.839067291,
           "candidate_seconds": 124.622204776,
           "delta_seconds": -9.216862514999988
+        },
+        {
+          "pair": 3,
+          "control_seconds": 67.071495032,
+          "candidate_seconds": 105.545434918,
+          "delta_seconds": 38.473939886
         }
       ],
       "control_hostload": [
-        28.79,
+        22.97,
         30.25
       ],
       "candidate_hostload": [
-        26.14,
+        22.57,
         31.96
       ],
       "partial_hostdata": false,
       "live_unreturned_host": [],
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T033043Z.csv",
-      "control_median_seconds": 133.839067291,
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T041311Z.csv",
+      "control_median_seconds": 120.719815474,
       "control_median_source": "complete paired cycles only;not an interim keep verdict",
       "operator_rejudgement": {
         "job": 1921,
@@ -2921,52 +2927,64 @@
             "delta_seconds": -23.682980206999986,
             "control_seconds": 156.472772183,
             "candidate_seconds": 132.789791976,
-            "control_host_load1_max": 30.25,
-            "candidate_host_load1_max": 29.68,
-            "control_nginx_timeouts": 78,
-            "candidate_nginx_timeouts": 42,
             "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-image",
-            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream"
+            "control_host_load1_max": 30.25,
+            "control_nginx_timeouts": 78,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream",
+            "candidate_host_load1_max": 29.68,
+            "candidate_nginx_timeouts": 42
           },
           {
             "cycle": 1,
             "delta_seconds": 28.562804560000004,
             "control_seconds": 107.600563657,
             "candidate_seconds": 136.163368217,
-            "control_host_load1_max": 28.87,
-            "candidate_host_load1_max": 31.96,
-            "control_nginx_timeouts": 27,
-            "candidate_nginx_timeouts": 20,
             "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-image",
-            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-upstream"
+            "control_host_load1_max": 28.87,
+            "control_nginx_timeouts": 27,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-upstream",
+            "candidate_host_load1_max": 31.96,
+            "candidate_nginx_timeouts": 20
           },
           {
             "cycle": 2,
             "delta_seconds": -9.216862514999988,
             "control_seconds": 133.839067291,
             "candidate_seconds": 124.622204776,
-            "control_host_load1_max": 28.79,
-            "candidate_host_load1_max": 26.14,
-            "control_nginx_timeouts": 23,
-            "candidate_nginx_timeouts": 35,
             "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-02-image",
-            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-02-upstream"
+            "control_host_load1_max": 28.79,
+            "control_nginx_timeouts": 23,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-02-upstream",
+            "candidate_host_load1_max": 26.14,
+            "candidate_nginx_timeouts": 35
+          },
+          {
+            "cycle": 3,
+            "delta_seconds": 38.473939886,
+            "control_seconds": 67.071495032,
+            "candidate_seconds": 105.545434918,
+            "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-03-image",
+            "control_host_load1_max": 22.97,
+            "control_nginx_timeouts": 0,
+            "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-03-upstream",
+            "candidate_host_load1_max": 22.57,
+            "candidate_nginx_timeouts": 47
           }
         ],
-        "median_paired_difference": -9.216862514999988,
+        "median_paired_difference": 9.672971022500008,
         "control_hostload": [
-          28.79,
+          22.97,
           30.25
         ],
         "candidate_hostload": [
-          26.14,
+          22.57,
           31.96
         ],
         "verdict": "pending",
         "reason": "Original cohort still running;retained prefix is not a completed cohort.",
-        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T033043Z.csv",
+        "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T041311Z.csv",
         "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-        "recorded_utc": "2026-11-27T03:34:38.172092+00:00",
+        "recorded_utc": "2026-11-27T04:13:11.380676+00:00",
         "rule": "case2-keep-rule.json",
         "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
       },
@@ -2975,7 +2993,7 @@
     }
   ],
   "recorded_utc": "2026-11-26T19:02:23.878936+00:00",
-  "timing_windows_snapshot_utc": "2026-11-27T03:34:38.172092+00:00",
+  "timing_windows_snapshot_utc": "2026-11-27T04:13:11.380676+00:00",
   "untimed_diagnostics": {
     "1888": {
       "job": 1888,
@@ -3659,9 +3677,9 @@
       ]
     }
   ],
-  "returned_build_arm_rows": 226,
+  "returned_build_arm_rows": 228,
   "returned_service_arm_rows": 9,
-  "all_returned_arm_rows": 235,
+  "all_returned_arm_rows": 237,
   "service_evidence_recorded_utc": "2026-11-27T03:40:00Z",
   "service_untimed_diagnostics": [
     {
