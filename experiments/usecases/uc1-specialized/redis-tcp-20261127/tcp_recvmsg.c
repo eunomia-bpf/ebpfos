@@ -43,10 +43,9 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 		    command.size[1] <= RC_KEY) {
 			struct rc_entry *e = rc_lookup(s, command.arg[1], command.size[1]);
 			if (e) {
-				memcpy(c->fast, e->data + e->key_length, e->reply_length);
+				memcpy(c->fast, e->data, e->reply_length);
 				c->fast_length = e->reply_length;
 				c->fast_request = frame;
-				list_move_tail(&e->lru, &uc1_redis_lru);
 			}
 		}
 		if (c->fast_length) {
