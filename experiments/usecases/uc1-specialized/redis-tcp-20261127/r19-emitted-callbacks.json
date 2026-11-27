@@ -1,0 +1,77 @@
+{
+  "object-0.o": [
+    {
+      "name": "rc_reply_frame",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 1304
+    },
+    {
+      "name": "rc_compact",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 168
+    },
+    {
+      "name": "rc_number_step",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 200
+    },
+    {
+      "name": "rc_line_step",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 112
+    },
+    {
+      "name": "rc_compact_step",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 128
+    }
+  ],
+  "object-1.o": [
+    {
+      "name": "rc_command_frame",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 1544
+    },
+    {
+      "name": "rc_input",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 2608
+    },
+    {
+      "name": "rc_number_step",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 200
+    },
+    {
+      "name": "rc_compact",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 168
+    },
+    {
+      "name": "rc_compact_step",
+      "bind": "STB_LOCAL",
+      "type": "STT_FUNC",
+      "section": 2,
+      "size": 128
+    }
+  ],
+  "object-2.o": []
+}

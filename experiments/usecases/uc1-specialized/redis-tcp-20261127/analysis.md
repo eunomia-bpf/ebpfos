@@ -1,5 +1,15 @@
 # Redis TCP GET component: production and admission results
 
+R19 source55db69425e executes each real first iteration through a private
+noinline direct callee,then the same BPF helper for remaining work. No dummy
+call or truncation. Host2038/2040 existing ASanUBSan protocol diagnostic passes.
+Producer2039 completes0/three roots without separately selected callback
+support roots;actual ELF callbacks are STB_LOCAL in both I/O objects. This
+is evidence of the intended private retention,not BTF-static admission or
+helper execution. First four-I/O ordinary/item19 dry requests allavailable.
+Close oldsiteopen60 remains. No publication,Redis timing or gain. Full
+evidence in producer-2039,protocol-2038/2040,r19-emitted-callbacks.json.
+
 R18 provider report2036/review2037 complete0/inner0:originals verify;both I/O
 candidates now reach ordinary analysis but reject-22:callback function not
 static(receive2930/send262instructions). Missing rc_number_step is resolved;
