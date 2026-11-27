@@ -1,0 +1,54 @@
+{
+  "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+  "guest_cpu_counters": null,
+  "host_samples": 57,
+  "host_load1_max": 5.81,
+  "host_window_seconds": 62.136284586,
+  "host_vcpu_scheduler_deltas": [
+    {
+      "vcpu": 0,
+      "tid": 3660985,
+      "runtime_ns": 61781060470,
+      "runqueue_wait_ns": 53988870,
+      "timeslices": 1803,
+      "sampled_span_seconds": 62.136284586,
+      "first_sample_offset_seconds": 0.0,
+      "last_sample_offset_seconds": 62.136284586,
+      "final_window_sample_readable": true
+    },
+    {
+      "vcpu": 1,
+      "tid": 3660986,
+      "runtime_ns": 61748975830,
+      "runqueue_wait_ns": 6973730,
+      "timeslices": 1551,
+      "sampled_span_seconds": 62.136284586,
+      "first_sample_offset_seconds": 0.0,
+      "last_sample_offset_seconds": 62.136284586,
+      "final_window_sample_readable": true
+    },
+    {
+      "vcpu": 2,
+      "tid": 3660987,
+      "runtime_ns": 61884004860,
+      "runqueue_wait_ns": 24824810,
+      "timeslices": 1288,
+      "sampled_span_seconds": 62.136284586,
+      "first_sample_offset_seconds": 0.0,
+      "last_sample_offset_seconds": 62.136284586,
+      "final_window_sample_readable": true
+    },
+    {
+      "vcpu": 3,
+      "tid": 3660988,
+      "runtime_ns": 61764122860,
+      "runqueue_wait_ns": 31048700,
+      "timeslices": 2383,
+      "sampled_span_seconds": 62.136284586,
+      "first_sample_offset_seconds": 0.0,
+      "last_sample_offset_seconds": 62.136284586,
+      "final_window_sample_readable": true
+    }
+  ],
+  "host_vcpu_runqueue_wait_ms": 116.83611
+}

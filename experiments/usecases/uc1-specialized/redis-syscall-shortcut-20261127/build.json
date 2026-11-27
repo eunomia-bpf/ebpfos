@@ -36,7 +36,7 @@
     "ksys_read",
     "ksys_write"
   ],
-  "status": "single trusted five-pair GET/SET cohort2107 running",
+  "status": "unique five-pair cohort complete0;GET keep/SET withdraw;component mixed",
   "coordinator_selection": "19:24UTC candidate3",
   "verifier_is_publication_gate": false,
   "failed_producer_jobs": [
@@ -50,5 +50,8 @@
   "site_review_job": 2109,
   "cohort_job": 2107,
   "cohort_receipt": "/workspaces/store/queue/job-2107/trials/1795808481099910626/receipt.json",
-  "runner_commit": "93b2a4025b"
+  "runner_commit": "93b2a4025b",
+  "cohort_returncode": 0,
+  "cohort_result": "cohort-2107/cohort-result.json",
+  "decision": "mixed"
 }

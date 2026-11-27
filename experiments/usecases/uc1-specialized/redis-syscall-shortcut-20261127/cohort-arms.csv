@@ -1,0 +1,11 @@
+pair,arm,get_rps,set_rps,get_p99_ms,set_p99_ms,value_mismatches,missing_keys,binary_intact,restored_snapshot_equal,verified,trusted,published,restored,publication_error,restoration_error,peer_errors,peer_byte_mismatches,peer_requests,host_load1_max,host_vcpu_runqueue_wait_ms
+0,control,33843.24,31447.53,2.719,2.759,0,4,True,True,0,0,0,0,0,0,0,0,280,4.65,103.2727
+0,candidate,33280.09,31441.6,2.783,2.767,0,4,True,True,0,2,2,2,0,0,0,0,281,5.81,116.83611
+1,candidate,33842.09,29359.09,2.759,2.855,0,4,True,True,0,2,2,2,0,0,0,0,291,7.15,59.71281
+1,control,35656.98,30487.8,2.647,2.823,0,4,True,True,0,0,0,0,0,0,0,0,281,7.46,45.52175
+2,control,33838.66,31953.99,2.655,2.679,0,4,True,True,0,0,0,0,0,0,0,0,279,5.65,35.14977
+2,candidate,35660.79,31444.56,2.655,2.799,0,4,True,True,0,2,2,2,0,0,0,0,274,5.64,123.58233
+3,candidate,34729.46,33850.11,2.695,2.655,0,4,True,True,0,2,2,2,0,0,0,0,269,8.02,45.70333
+3,control,34428.15,30959.75,2.727,2.775,0,4,True,True,0,0,0,0,0,0,0,0,280,9.28,90.45024
+4,control,34424.59,31949.9,2.711,2.735,0,4,True,True,0,0,0,0,0,0,0,0,275,7.99,41.90142
+4,candidate,34429.33,31444.56,2.671,2.735,0,4,True,True,0,2,2,2,0,0,0,0,280,7.64,139.47743

@@ -1,0 +1,153 @@
+{
+  "arm": "control",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/redis-syscall-shortcut-cohort-20261127/pair-04-control",
+  "preflight": false,
+  "result": {
+    "command": [
+      "redis-benchmark",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "6379",
+      "--threads",
+      "4",
+      "--seed",
+      "42",
+      "-t",
+      "set,get",
+      "-n",
+      "1000000",
+      "-c",
+      "32",
+      "-r",
+      "100000",
+      "-d",
+      "256",
+      "--csv"
+    ],
+    "identity": {
+      "pid": 142,
+      "cgroup": "0::/\n"
+    },
+    "returncode": 0,
+    "before_binary_intact": true,
+    "benchmark_seconds": 60.371351678,
+    "benchmark_returncode": 0,
+    "snapshot": {
+      "entries": 100000,
+      "digest": "157f53f9f08992e191a1b84c92ffcb9f2bb008f8db16966a60a5a8b9f55b6574",
+      "missing": 4,
+      "value_mismatches": 0,
+      "binary_intact": true
+    }
+  },
+  "publication": null,
+  "controller_rc": "0\n",
+  "complete": "0\n",
+  "set_rps": 31949.9,
+  "set_p99_ms": 2.735,
+  "get_rps": 34424.59,
+  "get_p99_ms": 2.711,
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": null,
+    "host_samples": 56,
+    "host_load1_max": 7.99,
+    "host_window_seconds": 60.12452089,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 3668334,
+        "runtime_ns": 59868034040,
+        "runqueue_wait_ns": 27193020,
+        "timeslices": 2074,
+        "sampled_span_seconds": 60.12452089,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.12452089,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 3668335,
+        "runtime_ns": 59920348820,
+        "runqueue_wait_ns": 2729700,
+        "timeslices": 834,
+        "sampled_span_seconds": 60.12452089,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.12452089,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 3668336,
+        "runtime_ns": 59826088920,
+        "runqueue_wait_ns": 8359010,
+        "timeslices": 1410,
+        "sampled_span_seconds": 60.12452089,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.12452089,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 3668337,
+        "runtime_ns": 59965653400,
+        "runqueue_wait_ns": 3619690,
+        "timeslices": 1001,
+        "sampled_span_seconds": 60.12452089,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.12452089,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 41.90142
+  },
+  "after_withdraw": {
+    "entries": 100000,
+    "digest": "157f53f9f08992e191a1b84c92ffcb9f2bb008f8db16966a60a5a8b9f55b6574",
+    "missing": 4,
+    "value_mismatches": 0,
+    "binary_intact": true
+  },
+  "post_rc": "0\n",
+  "peer": {
+    "identity": {
+      "pid": 92,
+      "cgroup": "0::/\n"
+    },
+    "scope": "outside Redis cgroup;stock syscall selection",
+    "phases": {
+      "before-publication": {
+        "requests": 24,
+        "errors": 0,
+        "byte_mismatches": 0
+      },
+      "live": {
+        "requests": 244,
+        "errors": 0,
+        "byte_mismatches": 0
+      },
+      "after-withdraw": {
+        "requests": 7,
+        "errors": 0,
+        "byte_mismatches": 0
+      }
+    }
+  },
+  "peer_server": {
+    "pid": 83,
+    "cgroup": "0::/\n"
+  },
+  "fd_probe": {
+    "identity": {
+      "pid": 143,
+      "cgroup": "0::/redis\n"
+    },
+    "regular_file": true,
+    "pipe": true,
+    "bad_fd": true,
+    "zero_socket_read": true,
+    "nonblocking_empty": true,
+    "tcp_read_write": true
+  }
+}

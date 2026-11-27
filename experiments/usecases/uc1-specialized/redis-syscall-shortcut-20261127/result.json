@@ -47,7 +47,7 @@
   ],
   "review_job": 2109,
   "cohort_job": 2107,
-  "cohort_status": "running;no pair verdict",
+  "cohort_status": "complete",
   "review_returncode": 0,
   "sites": [
     {
@@ -78,5 +78,67 @@
       "failures": 6,
       "pending": 138
     }
-  ]
+  ],
+  "cohort_result": {
+    "pairs": [
+      {
+        "pair": 0,
+        "valid": true,
+        "get_rps_delta": -563.1500000000015,
+        "get_p99_ms_delta": 0.06400000000000006,
+        "set_rps_delta": -5.930000000000291,
+        "set_p99_ms_delta": 0.008000000000000007,
+        "get_rps_delta_percent": -1.6639955276149727,
+        "set_rps_delta_percent": -0.018856806877997387
+      },
+      {
+        "pair": 1,
+        "valid": true,
+        "get_rps_delta": -1814.8900000000067,
+        "get_p99_ms_delta": 0.1120000000000001,
+        "set_rps_delta": -1128.7099999999991,
+        "set_p99_ms_delta": 0.03200000000000003,
+        "get_rps_delta_percent": -5.089858984131596,
+        "set_rps_delta_percent": -3.7021693923471
+      },
+      {
+        "pair": 2,
+        "valid": true,
+        "get_rps_delta": 1822.1299999999974,
+        "get_p99_ms_delta": 0.0,
+        "set_rps_delta": -509.4300000000003,
+        "set_p99_ms_delta": 0.1200000000000001,
+        "get_rps_delta_percent": 5.384758143496217,
+        "set_rps_delta_percent": -1.594260998391751
+      },
+      {
+        "pair": 3,
+        "valid": true,
+        "get_rps_delta": 301.3099999999977,
+        "get_p99_ms_delta": -0.03200000000000003,
+        "set_rps_delta": 2890.3600000000006,
+        "set_p99_ms_delta": -0.1200000000000001,
+        "get_rps_delta_percent": 0.8751849867041873,
+        "set_rps_delta_percent": 9.335863500189765
+      },
+      {
+        "pair": 4,
+        "valid": true,
+        "get_rps_delta": 4.740000000005239,
+        "get_p99_ms_delta": -0.040000000000000036,
+        "set_rps_delta": -505.34000000000015,
+        "set_p99_ms_delta": 0.0,
+        "get_rps_delta_percent": 0.013769227171638759,
+        "set_rps_delta_percent": -1.5816637923749375
+      }
+    ],
+    "complete": true,
+    "median_get_rps_delta": 4.740000000005239,
+    "median_get_p99_ms_delta": 0.0,
+    "get_decision": "keep",
+    "median_set_rps_delta": -505.34000000000015,
+    "median_set_p99_ms_delta": 0.008000000000000007,
+    "set_decision": "withdraw",
+    "decision": "mixed"
+  }
 }

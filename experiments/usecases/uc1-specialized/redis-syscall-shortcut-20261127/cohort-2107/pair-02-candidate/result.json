@@ -1,0 +1,1049 @@
+{
+  "arm": "candidate",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/redis-syscall-shortcut-cohort-20261127/pair-02-candidate",
+  "preflight": false,
+  "result": {
+    "command": [
+      "redis-benchmark",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "6379",
+      "--threads",
+      "4",
+      "--seed",
+      "42",
+      "-t",
+      "set,get",
+      "-n",
+      "1000000",
+      "-c",
+      "32",
+      "-r",
+      "100000",
+      "-d",
+      "256",
+      "--csv"
+    ],
+    "identity": {
+      "pid": 146,
+      "cgroup": "0::/redis\n"
+    },
+    "returncode": 0,
+    "before_binary_intact": true,
+    "benchmark_seconds": 59.897906719,
+    "benchmark_returncode": 0,
+    "snapshot": {
+      "entries": 100000,
+      "digest": "157f53f9f08992e191a1b84c92ffcb9f2bb008f8db16966a60a5a8b9f55b6574",
+      "missing": 4,
+      "value_mismatches": 0,
+      "binary_intact": true
+    }
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "functions": [
+      {
+        "function": "__x64_sys_read",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "__x64_sys_read",
+              "object": "object-0.o",
+              "load_error": 0,
+              "program": "__x64_sys_read",
+              "program_id": 10,
+              "target_btf_id": 59075,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "kernel_rule",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "trusted",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 3072,
+                "attach_btf_id": 0
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 2090 usec\nstack depth 176+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "__x64_sys_read": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/read_write.c",
+                    "line": 817,
+                    "linkage_name": "",
+                    "name": "__x64_sys_read",
+                    "unit": "/ebpfos/source/fs/read_write.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                      "line": 17,
+                      "linkage_name": "",
+                      "name": "arch_atomic_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                      "line": 20,
+                      "linkage_name": "",
+                      "name": "get_current",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/uaccess_64.h",
+                      "line": 98,
+                      "linkage_name": "",
+                      "name": "__access_ok",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 453,
+                      "linkage_name": "",
+                      "name": "rw_verify_area",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 701,
+                      "linkage_name": "",
+                      "name": "file_ppos",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 721,
+                      "linkage_name": "",
+                      "name": "uc1_tcp_file",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 733,
+                      "linkage_name": "",
+                      "name": "uc1_tcp_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 797,
+                      "linkage_name": "",
+                      "name": "ksys_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 817,
+                      "linkage_name": "",
+                      "name": "__do_sys_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 817,
+                      "linkage_name": "",
+                      "name": "__se_sys_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 455,
+                      "linkage_name": "",
+                      "name": "raw_atomic_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 45,
+                      "linkage_name": "",
+                      "name": "fd_empty",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 60,
+                      "linkage_name": "",
+                      "name": "fdput",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 76,
+                      "linkage_name": "",
+                      "name": "fdput_pos",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 85,
+                      "linkage_name": "",
+                      "name": "class_fd_pos_constructor",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 85,
+                      "linkage_name": "",
+                      "name": "class_fd_pos_destructor",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs.h",
+                      "line": 2197,
+                      "linkage_name": "",
+                      "name": "init_sync_kiocb",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 30,
+                      "linkage_name": "",
+                      "name": "task_nice_ioprio",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 39,
+                      "linkage_name": "",
+                      "name": "task_nice_ioclass",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 57,
+                      "linkage_name": "",
+                      "name": "__get_task_ioprio",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 82,
+                      "linkage_name": "",
+                      "name": "get_current_ioprio",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/jump_label.h",
+                      "line": 246,
+                      "linkage_name": "",
+                      "name": "static_key_count",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/sched.h",
+                      "line": 1932,
+                      "linkage_name": "",
+                      "name": "task_nice",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/sched/rt.h",
+                      "line": 42,
+                      "linkage_name": "",
+                      "name": "rt_or_dl_task_policy",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/uio.h",
+                      "line": 372,
+                      "linkage_name": "",
+                      "name": "iov_iter_ubuf",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/trace/events/sock.h",
+                      "line": 304,
+                      "linkage_name": "",
+                      "name": "trace_sock_recv_length_enabled",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/uapi/linux/ioprio.h",
+                      "line": 110,
+                      "linkage_name": "",
+                      "name": "ioprio_value",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    }
+                  ],
+                  "instructions_without_location": 14,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "fsnotify_access": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/include/linux/fsnotify.h",
+                    "line": 423,
+                    "linkage_name": "",
+                    "name": "fsnotify_access",
+                    "unit": "/ebpfos/source/fs/read_write.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                      "line": 13,
+                      "linkage_name": "",
+                      "name": "arch_atomic64_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 2581,
+                      "linkage_name": "",
+                      "name": "raw_atomic64_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 3186,
+                      "linkage_name": "",
+                      "name": "atomic_long_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                      "line": 35,
+                      "linkage_name": "",
+                      "name": "raw_atomic_long_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/dcache.h",
+                      "line": 545,
+                      "linkage_name": "",
+                      "name": "d_inode",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 21,
+                      "linkage_name": "",
+                      "name": "fsnotify_sb_has_priority_watchers",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 34,
+                      "linkage_name": "",
+                      "name": "fsnotify_sb_has_watchers",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 76,
+                      "linkage_name": "",
+                      "name": "fsnotify_parent",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 111,
+                      "linkage_name": "",
+                      "name": "fsnotify_path",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 116,
+                      "linkage_name": "",
+                      "name": "fsnotify_file",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify_backend.h",
+                      "line": 579,
+                      "linkage_name": "",
+                      "name": "fsnotify_sb_info",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    }
+                  ],
+                  "instructions_without_location": 1,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "function": "__x64_sys_write",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "__x64_sys_write",
+              "object": "object-1.o",
+              "load_error": 0,
+              "program": "__x64_sys_write",
+              "program_id": 7,
+              "target_btf_id": 59252,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "kernel_rule",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "trusted",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 3072,
+                "attach_btf_id": 0
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 23077 usec\nstack depth 184+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": {
+              "source_origins": {
+                "__x64_sys_write": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/read_write.c",
+                    "line": 842,
+                    "linkage_name": "",
+                    "name": "__x64_sys_write",
+                    "unit": "/ebpfos/source/fs/read_write.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                      "line": 17,
+                      "linkage_name": "",
+                      "name": "arch_atomic_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                      "line": 218,
+                      "linkage_name": "",
+                      "name": "variable_test_bit",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                      "line": 230,
+                      "linkage_name": "",
+                      "name": "arch_test_bit",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                      "line": 20,
+                      "linkage_name": "",
+                      "name": "get_current",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 78,
+                      "linkage_name": "",
+                      "name": "__preempt_count_add",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                      "line": 93,
+                      "linkage_name": "",
+                      "name": "__preempt_count_dec_and_test",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/uaccess_64.h",
+                      "line": 98,
+                      "linkage_name": "",
+                      "name": "__access_ok",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 453,
+                      "linkage_name": "",
+                      "name": "rw_verify_area",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 701,
+                      "linkage_name": "",
+                      "name": "file_ppos",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 715,
+                      "linkage_name": "call_trace_sock_send_length",
+                      "name": "call_trace_sock_send_length",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 721,
+                      "linkage_name": "",
+                      "name": "uc1_tcp_file",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 765,
+                      "linkage_name": "",
+                      "name": "uc1_tcp_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 821,
+                      "linkage_name": "",
+                      "name": "ksys_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 842,
+                      "linkage_name": "",
+                      "name": "__do_sys_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/read_write.c",
+                      "line": 842,
+                      "linkage_name": "",
+                      "name": "__se_sys_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                      "line": 139,
+                      "linkage_name": "",
+                      "name": "_test_bit",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 455,
+                      "linkage_name": "",
+                      "name": "raw_atomic_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/cpumask.h",
+                      "line": 647,
+                      "linkage_name": "",
+                      "name": "cpumask_test_cpu",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/cpumask.h",
+                      "line": 1229,
+                      "linkage_name": "",
+                      "name": "cpu_online",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 45,
+                      "linkage_name": "",
+                      "name": "fd_empty",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 60,
+                      "linkage_name": "",
+                      "name": "fdput",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 76,
+                      "linkage_name": "",
+                      "name": "fdput_pos",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 85,
+                      "linkage_name": "",
+                      "name": "class_fd_pos_constructor",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/file.h",
+                      "line": 85,
+                      "linkage_name": "",
+                      "name": "class_fd_pos_destructor",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs.h",
+                      "line": 1358,
+                      "linkage_name": "",
+                      "name": "file_inode",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs.h",
+                      "line": 2197,
+                      "linkage_name": "",
+                      "name": "init_sync_kiocb",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs.h",
+                      "line": 2734,
+                      "linkage_name": "",
+                      "name": "file_start_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs.h",
+                      "line": 2754,
+                      "linkage_name": "",
+                      "name": "file_end_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs/super.h",
+                      "line": 12,
+                      "linkage_name": "",
+                      "name": "__sb_end_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs/super.h",
+                      "line": 17,
+                      "linkage_name": "",
+                      "name": "__sb_start_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs/super.h",
+                      "line": 75,
+                      "linkage_name": "",
+                      "name": "sb_end_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fs/super.h",
+                      "line": 123,
+                      "linkage_name": "",
+                      "name": "sb_start_write",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 30,
+                      "linkage_name": "",
+                      "name": "task_nice_ioprio",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 39,
+                      "linkage_name": "",
+                      "name": "task_nice_ioclass",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 57,
+                      "linkage_name": "",
+                      "name": "__get_task_ioprio",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/ioprio.h",
+                      "line": 82,
+                      "linkage_name": "",
+                      "name": "get_current_ioprio",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/jump_label.h",
+                      "line": 246,
+                      "linkage_name": "",
+                      "name": "static_key_count",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu-rwsem.h",
+                      "line": 48,
+                      "linkage_name": "",
+                      "name": "percpu_down_read_internal",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu-rwsem.h",
+                      "line": 80,
+                      "linkage_name": "",
+                      "name": "percpu_down_read_freezable",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/percpu-rwsem.h",
+                      "line": 110,
+                      "linkage_name": "",
+                      "name": "percpu_up_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/rcu_sync.h",
+                      "line": 32,
+                      "linkage_name": "",
+                      "name": "rcu_sync_is_idle",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/sched.h",
+                      "line": 1932,
+                      "linkage_name": "",
+                      "name": "task_nice",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/sched/rt.h",
+                      "line": 42,
+                      "linkage_name": "",
+                      "name": "rt_or_dl_task_policy",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 380,
+                      "linkage_name": "",
+                      "name": "srcu_read_lock_fast_notrace",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 527,
+                      "linkage_name": "",
+                      "name": "srcu_read_unlock_fast_notrace",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 634,
+                      "linkage_name": "",
+                      "name": "class_srcu_fast_notrace_constructor",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 634,
+                      "linkage_name": "",
+                      "name": "class_srcu_fast_notrace_destructor",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcu.h",
+                      "line": 638,
+                      "linkage_name": "",
+                      "name": "__class_srcu_fast_notrace_constructor_attrs",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcutree.h",
+                      "line": 289,
+                      "linkage_name": "",
+                      "name": "__srcu_read_lock_fast",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/srcutree.h",
+                      "line": 313,
+                      "linkage_name": "",
+                      "name": "__srcu_read_unlock_fast",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/uio.h",
+                      "line": 372,
+                      "linkage_name": "",
+                      "name": "iov_iter_ubuf",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/trace/events/sock.h",
+                      "line": 298,
+                      "linkage_name": "__do_trace_sock_send_length",
+                      "name": "__do_trace_sock_send_length",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/trace/events/sock.h",
+                      "line": 298,
+                      "linkage_name": "",
+                      "name": "trace_sock_send_length",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/trace/events/sock.h",
+                      "line": 298,
+                      "linkage_name": "",
+                      "name": "trace_sock_send_length_enabled",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/uapi/linux/ioprio.h",
+                      "line": 110,
+                      "linkage_name": "",
+                      "name": "ioprio_value",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    }
+                  ],
+                  "instructions_without_location": 21,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                },
+                "fsnotify_modify": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/include/linux/fsnotify.h",
+                    "line": 431,
+                    "linkage_name": "",
+                    "name": "fsnotify_modify",
+                    "unit": "/ebpfos/source/fs/read_write.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                      "line": 13,
+                      "linkage_name": "",
+                      "name": "arch_atomic64_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                      "line": 2581,
+                      "linkage_name": "",
+                      "name": "raw_atomic64_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                      "line": 3186,
+                      "linkage_name": "",
+                      "name": "atomic_long_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                      "line": 35,
+                      "linkage_name": "",
+                      "name": "raw_atomic_long_read",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/dcache.h",
+                      "line": 545,
+                      "linkage_name": "",
+                      "name": "d_inode",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 21,
+                      "linkage_name": "",
+                      "name": "fsnotify_sb_has_priority_watchers",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 34,
+                      "linkage_name": "",
+                      "name": "fsnotify_sb_has_watchers",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 76,
+                      "linkage_name": "",
+                      "name": "fsnotify_parent",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 111,
+                      "linkage_name": "",
+                      "name": "fsnotify_path",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify.h",
+                      "line": 116,
+                      "linkage_name": "",
+                      "name": "fsnotify_file",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/include/linux/fsnotify_backend.h",
+                      "line": 579,
+                      "linkage_name": "",
+                      "name": "fsnotify_sb_info",
+                      "unit": "/ebpfos/source/fs/read_write.c"
+                    }
+                  ],
+                  "instructions_without_location": 1,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 2,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "controller_rc": "0\n",
+  "complete": "0\n",
+  "set_rps": 31444.56,
+  "set_p99_ms": 2.799,
+  "get_rps": 35660.79,
+  "get_p99_ms": 2.655,
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": null,
+    "host_samples": 56,
+    "host_load1_max": 5.64,
+    "host_window_seconds": 60.125530023,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 3665386,
+        "runtime_ns": 59551791380,
+        "runqueue_wait_ns": 38368420,
+        "timeslices": 2319,
+        "sampled_span_seconds": 60.125530023,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.125530023,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 3665387,
+        "runtime_ns": 59780014600,
+        "runqueue_wait_ns": 7261500,
+        "timeslices": 2035,
+        "sampled_span_seconds": 60.125530023,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.125530023,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 3665388,
+        "runtime_ns": 59725737290,
+        "runqueue_wait_ns": 67625590,
+        "timeslices": 1603,
+        "sampled_span_seconds": 60.125530023,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.125530023,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 3665389,
+        "runtime_ns": 59819897760,
+        "runqueue_wait_ns": 10326820,
+        "timeslices": 1451,
+        "sampled_span_seconds": 60.125530023,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 60.125530023,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 123.58233
+  },
+  "after_withdraw": {
+    "entries": 100000,
+    "digest": "157f53f9f08992e191a1b84c92ffcb9f2bb008f8db16966a60a5a8b9f55b6574",
+    "missing": 4,
+    "value_mismatches": 0,
+    "binary_intact": true
+  },
+  "post_rc": "0\n",
+  "peer": {
+    "identity": {
+      "pid": 92,
+      "cgroup": "0::/\n"
+    },
+    "scope": "outside Redis cgroup;stock syscall selection",
+    "phases": {
+      "before-publication": {
+        "requests": 25,
+        "errors": 0,
+        "byte_mismatches": 0
+      },
+      "live": {
+        "requests": 242,
+        "errors": 0,
+        "byte_mismatches": 0
+      },
+      "after-withdraw": {
+        "requests": 7,
+        "errors": 0,
+        "byte_mismatches": 0
+      }
+    }
+  },
+  "peer_server": {
+    "pid": 82,
+    "cgroup": "0::/\n"
+  },
+  "fd_probe": {
+    "identity": {
+      "pid": 147,
+      "cgroup": "0::/redis\n"
+    },
+    "regular_file": true,
+    "pipe": true,
+    "bad_fd": true,
+    "zero_socket_read": true,
+    "nonblocking_empty": true,
+    "tcp_read_write": true
+  }
+}
