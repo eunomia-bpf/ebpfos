@@ -56,7 +56,7 @@ def read(out,name):
 def run_arm(a,arm,out):
  files,script=prepare(a,arm,out)
  if a.prepare_only:return dict(arm=arm,status='prepared')
- row=dict(arm=arm,out=str(out),preflight=a.preflight)
+ row=dict(arm=arm,out=str(out),preflight=a.preflight,package=str(a.package)if arm=='candidate'else None)
  try:
   execute(a.tree,out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),30,files,script,timeout_seconds=600)
   data=read(out,'get-result.json');row['result']=json.loads(data) if data else None
@@ -103,7 +103,7 @@ def main():
  for pair in range(5):
   order=['control','candidate'] if pair%2==0 else ['candidate','control'];arms={}
   for arm in order:
-   prior=next((x for x in retained if x.get('pair')==pair and x['arm']==arm and valid(x)),None)
+   prior=next((x for x in retained if x.get('pair')==pair and x['arm']==arm and valid(x) and (arm=='control' or (x.get('package')==str(a.package) and x.get('remaining_socket_entries')==0))),None)
    if prior is not None:
     row=prior
    else:

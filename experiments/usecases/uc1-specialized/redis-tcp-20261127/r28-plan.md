@@ -105,3 +105,12 @@ The repaired preflight is allowed to finish naturally;slow prefill/host load
 is not a bug or a reason to stop. A resumed cohort reads its saved arm rows,
 keeps the valid original control,and uses a fresh directory only for an
 interrupted arm. The same GET median rule and all failed attempts remain.
+
+2125 final-state correction:the stop raced with its result write. Its final
+arms.json retains both the complete stock arm(33278.98GET/s,p992.743ms) and
+one complete oldr2 candidate(83270.88GET/s,p990.655ms,1m kernel replies,
+wrongvalues0),plus later interrupted work. The old candidate also retains1
+post-shutdown socket entry,so it is not a qualified gain or reusable repaired
+candidate. Preserve all values. Resume reuses only the valid stock arm;any
+candidate reuse requires the same package identity and actual completed
+socket drainage. No oldr2 candidate is silently mixed into the r3 cohort.

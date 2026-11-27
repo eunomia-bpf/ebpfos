@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "r3 delegation restoration produced;next finite preflight;resume retains original control",
+  "status": "r3 preflight2130 running;ordinary2131 complete;current source cohort not started",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -54,9 +54,9 @@
       "pending": 18
     }
   ],
-  "current_preflight_job": 2121,
-  "current_preflight_receipt": "/workspaces/store/queue/job-2121/trials/1795810671222331813/receipt.json",
-  "current_report_job": 2122,
+  "current_preflight_job": 2130,
+  "current_preflight_receipt": "/workspaces/store/queue/job-2130/trials/1795811276468972381/receipt.json",
+  "current_report_job": 2131,
   "current_report_receipt": "/workspaces/store/queue/job-2122/trials/1795810672152189774/receipt.json",
   "preflight_functional": {
     "kernel_binary_hits": 2,
@@ -72,5 +72,44 @@
   "interrupted_cohort": 2125,
   "cleanup_diagnostic_job": 2127,
   "cleanup_diagnostic_receipt": "/workspaces/store/queue/job-2127/trials/1795810987930916300/receipt.json",
-  "diagnostic_2127": "stopped during prefill;no resource-drain conclusion"
+  "diagnostic_2127": "stopped during prefill;no resource-drain conclusion",
+  "ordinary_versions": [
+    {
+      "object": "site-input-000000.o",
+      "function": "inet_accept",
+      "status": "verified",
+      "load_error": 0,
+      "instruction": 22,
+      "first_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "log_truncated": false
+    },
+    {
+      "object": "site-input-000002.o",
+      "function": "inet_accept",
+      "status": "rejected",
+      "load_error": -13,
+      "instruction": 5,
+      "first_diagnostic": "R1 invalid mem access 'untrusted_ptr_or_null_'",
+      "log_truncated": false
+    },
+    {
+      "object": "site-input-000004.o",
+      "function": "tcp_close",
+      "status": "verified",
+      "load_error": 0,
+      "instruction": 20,
+      "first_diagnostic": "no terminating verifier diagnostic (last instruction: memory store)",
+      "log_truncated": false
+    },
+    {
+      "object": "site-input-000006.o",
+      "function": "tcp_close",
+      "status": "verified",
+      "load_error": 0,
+      "instruction": 53,
+      "first_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "log_truncated": false
+    }
+  ],
+  "interrupted_cohort_result": "one complete stock arm retained;oldr2 candidate83270.88rps,p990.655ms,all1m kernelGET and integrity0 but1 socket remains,not a qualified result;oldcandidate never reused forr3"
 }
