@@ -1,0 +1,21 @@
+{
+  "source_commit": "025eb7ff88",
+  "producer_job": 2086,
+  "diagnostic_job": 2088,
+  "outer_returncode": 0,
+  "log_level": 4,
+  "log_bytes": 4194304,
+  "guest_oom": true,
+  "killed_processes": [
+    "python3.12 pid69",
+    "python3.12 pid74"
+  ],
+  "candidate_control_present": false,
+  "ordinary": "unknown",
+  "terminal": null,
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-zero-scan-normal-20261127",
+  "limits": "both ordinary terminals absent after actual guest OOM;no body safety verdict. Coordinator18:50Z supersedes broad parser route with fixed-length prefetched GET fast path."
+}

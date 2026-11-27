@@ -31,7 +31,7 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-zero-scan-r26",
-  "status": "producer completed;first recv/send ordinary report2088 running",
+  "status": "guestOOM/ordinaryunknown;superseded by minimal prefetched GET route",
   "source_commit": "025eb7ff88",
   "host_compile_job": 2083,
   "host_compile_returncode": 0,
@@ -54,5 +54,7 @@
   "producer_entries": 3,
   "normal_job": "2088",
   "normal_receipt": "/workspaces/store/queue/job-2088/trials/1795805261713165076/receipt.json",
-  "normal_config": "experiments/usecases/uc1-specialized/redis-tcp-20261127/r26-normal-config.json"
+  "normal_config": "experiments/usecases/uc1-specialized/redis-tcp-20261127/r26-normal-config.json",
+  "normal_returncode": 0,
+  "normal_result": "r26-normal-result.json"
 }
