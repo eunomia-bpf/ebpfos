@@ -96,13 +96,66 @@
       "host_load1_max": 29.68,
       "host_vcpu_runqueue_wait_ms": 11179839.126132,
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-00-upstream"
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncode": 0,
+      "build_seconds": 136.163368217,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1210.0,
+        "redis.set.p99": 134.143,
+        "redis.get.p99": 114.175,
+        "postgres.p99": 4047.348
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 20,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 31.96,
+      "host_vcpu_runqueue_wait_ms": 10793872.441904,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-01-upstream"
     }
   ],
   "first_kept_gain_seconds": null,
   "limits": "Every returned arm/service error retained;after-withdraw named bytes precede actual outer restore;no load exclusion or repeat.",
   "status": "running;partial returned arms,no full five-pair verdict",
-  "snapshot_utc": "2026-11-26T23:35:58.930447+00:00",
-  "completed_arms": 2,
+  "snapshot_utc": "2026-11-27T00:36:02.648248+00:00",
+  "completed_arms": 3,
   "pairs_complete": 1,
   "pairs": [
     {

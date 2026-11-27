@@ -1,9 +1,9 @@
 {
   "job": 1860,
-  "status": "running;partial returned arms,no full five-pair verdict",
-  "snapshot_utc": "2026-11-26T23:31:57.473900+00:00",
-  "completed_arms": 9,
-  "pairs_complete": 4,
+  "status": "complete0;withdrawn under unchanged all5-faster rule",
+  "snapshot_utc": "2026-11-27T00:36:02.648248+00:00",
+  "completed_arms": 10,
+  "pairs_complete": 5,
   "arms": [
     {
       "arm": "pair-00-image",
@@ -431,6 +431,59 @@
       "host_load1_max": 29.68,
       "host_vcpu_runqueue_wait_ms": 11056334.012285,
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-04-image"
+    },
+    {
+      "arm": "pair-04-upstream",
+      "returncode": 0,
+      "build_seconds": 22.784957402,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1140.0,
+        "redis.set.p99": 123.007,
+        "redis.get.p99": 124.159,
+        "postgres.p99": 5079.778
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 55,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 1,
+          "trusted": 0
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 31.96,
+      "host_vcpu_runqueue_wait_ms": 11126103.846373,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-time-queried-xor-linux-five-pairs/pair-04-upstream"
     }
   ],
   "pairs": [
@@ -497,9 +550,41 @@
       "candidate_redis_set_p99_ms": 123.967,
       "candidate_redis_get_p99_ms": 105.151,
       "candidate_postgres_p99_ms": 3458.616
+    },
+    {
+      "cycle": 4,
+      "control_seconds": 21.715357869,
+      "candidate_seconds": 22.784957402,
+      "candidate_minus_control_seconds": 1.069599532999998,
+      "candidate_over_control": 1.049255441215957,
+      "faster": false,
+      "control_nginx_p99_ms": 1490.0,
+      "control_redis_set_p99_ms": 123.199,
+      "control_redis_get_p99_ms": 122.367,
+      "control_postgres_p99_ms": 5869.717,
+      "candidate_nginx_p99_ms": 1140.0,
+      "candidate_redis_set_p99_ms": 123.007,
+      "candidate_redis_get_p99_ms": 124.159,
+      "candidate_postgres_p99_ms": 5079.778
     }
   ],
-  "keep_verdict": "pending full five pairs",
+  "keep_verdict": "withdrawn/not kept:3/5 faster;two pairs slower",
   "first_kept_gain_seconds": null,
-  "limits": "Every returned arm and service error retained. Instrumented witnesses are separate. After-withdraw named bytes precede actual outer restore;no load-based exclusion or repeat."
+  "limits": "Every returned arm and service error retained. Instrumented witnesses are separate. After-withdraw named bytes precede actual outer restore;no load-based exclusion or repeat.",
+  "returncode": 0,
+  "completed_utc": "2026-11-27T00:26:18.935991023Z",
+  "keep_rule_evaluation": {
+    "full_five_pairs": true,
+    "all_five_strictly_faster": false,
+    "paired_median_delta_seconds": -0.6523580350000007,
+    "control_median_seconds": 21.715357869,
+    "threshold_seconds": -0.10857678934500001,
+    "median_threshold_met": true,
+    "structured_completion_checks_zero": true,
+    "candidate_publication_restore_success": true,
+    "nginx_timeouts_control": 165,
+    "nginx_timeouts_candidate": 168,
+    "decision": "withdraw/not kept",
+    "reason": "Two pairs slower,so original all5 strictly-faster prerequisite fails. No new criterion;service errors retained separately."
+  }
 }
