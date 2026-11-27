@@ -45,5 +45,10 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-callback-state-r20",
-  "status": "source ready;production and admission pending"
+  "status": "indexed-callback component production and existing protocol compilation queued",
+  "source_commit": "98077331d0",
+  "host_compile_job": "2043",
+  "host_compile_receipt": "/workspaces/store/queue/job-2043/trials/1795780445595243264/receipt.json",
+  "producer_job": "2044",
+  "producer_receipt": "/workspaces/store/queue/job-2044/trials/1795780446412529576/receipt.json"
 }
