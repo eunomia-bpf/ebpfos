@@ -10,8 +10,11 @@ int tcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
 		c = rc_connection(s, sk, false);
 		if (!c || !(msg->msg_flags & MSG_DONTWAIT) || size > RC_FRAME) rc_disable(s);
 		else {
-			struct iov_iter saved = msg->msg_iter;
-			inspected = copy_from_iter(c->peek, size, &saved);
+			/* Copy and undo exactly the bytes inspected. Linux's revert
+			 * handles both write(2)'s UBUF and writev(2)'s IOVEC,
+			 * including segment crossings and a short user copy. */
+			inspected = copy_from_iter(c->peek, size, &msg->msg_iter);
+			iov_iter_revert(&msg->msg_iter, inspected);
 			if (inspected != size) rc_disable(s);
 		}
 	}

@@ -19,7 +19,7 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 		 * RESP2 socket. Preserve every other original recvmsg mode. */
 		if (!len || flags != MSG_DONTWAIT ||
 		    sk->sk_state != TCP_ESTABLISHED || tcp_sk(sk)->urg_data ||
-		    msg->msg_get_inq || sock_flag(sk, SOCK_RCVTSTAMP)) {
+		    sock_flag(sk, SOCK_RCVTSTAMP)) {
 			if (c && c->fast_length) {
 				/* Never delegate a request whose reply prefix has
 				 * already been enqueued, even after a mode change. */
@@ -88,13 +88,9 @@ original:
 	lock_sock(sk);
 	ret = tcp_recvmsg_locked(sk, msg, len, flags, &tss, &cmsg_flags);
 	release_sock(sk);
-	if ((cmsg_flags | msg->msg_get_inq) && ret >= 0) {
-		if (cmsg_flags & TCP_CMSG_TS) tcp_recv_timestamp(msg, sk, &tss);
-		if ((cmsg_flags & TCP_CMSG_INQ) | msg->msg_get_inq) {
-			msg->msg_inq = tcp_inq_hint(sk);
-			if (cmsg_flags & TCP_CMSG_INQ)
-				put_cmsg(msg, SOL_TCP, TCP_CM_INQ, sizeof(msg->msg_inq), &msg->msg_inq);
-		}
-	}
+	/* This Redis-cgroup version serves the retained plain read(2) path:
+	 * sock_read_iter initializes msg_get_inq to zero, and Redis does not
+	 * request TCP_INQ or socket timestamps. No ancillary reply is used.
+	 * The original locked callee still performs the TCP receive itself. */
 	return ret;
 }
