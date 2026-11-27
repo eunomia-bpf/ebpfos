@@ -77,3 +77,9 @@
 核对的是来源自己的收益与代码语义，不是本机性能。Copier作者PDF正文网页抓取超时，但检索索引返回了§6.2.1/Fig.11的详细正文，已与其官方artifact对照；未取得的图内精确256B点不编造。此处函数落点凡标为“拟/推断”的均未声称是已验证patch hunk；协调者选中后再从对应完整artifact确定闭包。
 
 建议协调者优先选1的完整native buffer/协议机制或2的内核copy子集；4作为1的后续小组件，不独立叠乘收益。3和5需先明确可由现有单组件覆盖的范围。不得据本文件直接改应用/基准/镜像、切新内核、增加helper/运行时或启动候选测量。已有Redis2097的结果只由其原五对实际数据和预写中位规则决定。
+
+## Coordinator selection (2026-11-27 ~19:25 UTC)
+
+- Selected first: candidate 3, the UKL-style syscall shortcut for the Redis process. The image already dispatches system calls through a per-task table (item 12 disassembly check, f66439a2ea), so a specialised read/write path for Redis's TCP sockets can be published to the Redis task or cgroup alone while every other process keeps the stock path; replacing the syscall dispatch itself is outside any eBPF hook. Source gain: Redis/memtier throughput +26%, p99 −22% (EuroSys 2023), of which the syscall shortcut is one part.
+- Not possible on the frozen image: candidates 1 and 4 (SMC): the configuration has no CONFIG_SMC, so the subsystem is absent; kept as references.
+- Candidate 2 (Copier kernel subset) next if 3 gives its number; 5 does not match the local workloads.
