@@ -1,0 +1,12 @@
+{
+  "version": "redis-tcp-cache-map-records-r4",
+  "producer_job": 1944,
+  "producer_returncode": 1,
+  "status": "C frontend error; no candidate entries or admission",
+  "named_defect": "noinline-macro-expansion",
+  "diagnostic": "use of undeclared identifier __noinline__: kernel noinline macro expanded inside __attribute__((noinline))",
+  "repair": "use static noinline int declaration with existing kernel macro",
+  "ordinary": null,
+  "site": null,
+  "execution": null
+}

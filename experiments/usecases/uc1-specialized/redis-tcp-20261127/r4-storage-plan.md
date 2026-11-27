@@ -42,3 +42,11 @@ publication roots. Compile with the existing producer into
 ordinary/site verdict before any execution. Record every failed stage. The
 one authorized five-pair application cohort remains unused; no tuning or
 additional performance gate is introduced.
+
+Producer 1944 stopped in the C frontend: spelling `__attribute__((noinline))`
+expanded the kernel's `noinline` macro inside an attribute. Named source defect
+`noinline-macro-expansion`; no candidate was emitted or loaded. The declaration
+is repaired to `static noinline int` using that existing kernel macro. Preserve
+1944's request/receipt/full frontend log, then compile this repaired source
+once through the producer. The map/queue representation is unchanged by this
+syntax repair; it does not justify an application-cohort rerun.

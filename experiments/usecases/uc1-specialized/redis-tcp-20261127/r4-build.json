@@ -1,0 +1,32 @@
+{
+  "version": "redis-tcp-cache-map-records-r4",
+  "source_commit": "7fda7de897",
+  "producer_job": "1944",
+  "producer_request": "/workspaces/store/queue/job-1944/trials/1795747019184178571/request.json",
+  "producer_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-records-20261127",
+    "--function",
+    "tcp_sendmsg",
+    "--also-function",
+    "tcp_recvmsg",
+    "--also-function",
+    "tcp_close",
+    "--definitions",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127",
+    "--preamble",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/preamble.h",
+    "--source",
+    "net/ipv4/tcp.c",
+    "--recipe",
+    "net/ipv4/.tcp.o.cmd"
+  ],
+  "status": "producer submitted; no admission/execution/timing"
+}
