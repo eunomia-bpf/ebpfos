@@ -1,5 +1,17 @@
 # Redis TCP GET component: production and admission results
 
+R16 OOM continuation (d1943c420e): the existing exact retained objects are
+now queued separately for recv/original (job2012) and send/original (job2013,
+after2012). Each dry run has two available requests; no producer/build/attach
+is planned. Request grouping is the only change:6144MiB/4CPU/4loadworkers/
+60CPU-seconds/log7 and12GiB host address-space ceiling remain the same.
+The named infrastructure defect is report2002 guest OOM;this recovery does
+not repeat a timed cohort. Close's completed ordinary load is not repeated:
+its open60 includes actual map mutex/cookie source/BTF/guard correspondence
+obligations,not merely missing loader completion. Current admission remains
+incomplete and publication/GET throughput/p99 remain unmeasured. The next
+step is collect/review of the two unchanged-object reports after completion.
+
 R16 source5fd5d93f61 expresses variable frame addresses through one shared
 index&(4096-1) helper. Host ASan/UBSan protocol compile1999/run2001 passes;
 producer2000 completes0/three roots. Its first ordinary/item19 report2002
