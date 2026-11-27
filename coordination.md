@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 Linux agent ordinary/site2053/2055实际完成0但两候选均拒绝：bulk清零原/新在page_64.h内联asm helper bpf_unspec#0(-22,PC16/13)；PCP原版nullable指针运算-22/PC573，新版nullable zone访问-13/PC97。完整raw/逐程序拒绝表已留sites-2053，0发布/0计时，不走trusted回退。继续独立C版本page-zero-bulk-memset，以memset表达相同连续清零区间避开该asm表达；静态语义复核通过、producer dry0，实际lowering/准入待证，未改verifier/授权/预算/镜像。
+
 VERIFY 2026-11-27 Linux agent：2051 page-zero-contiguous-bulk、2052 pcp-refill-count-branch均producer0/各一组件，原始与候选ELF/Source元数据/日志/收据已留。静态复核仅在原allocator输入/锁/配置契约下通过，不当BPF证明。既有item19四请求合为单6GiB guest，CLI dry0/1plan/缺输入0；normal/site尚未运行，无发布/收益。profile前缀与未完整采样状态维持原样。
 
 VERIFY 2026-11-27 Linux agent候选源码已准备：page-zero-contiguous-bulk/kernel_init_pages（前缀106样本）在固定x86 direct-map且无HIGHMEM/KMAP_LOCAL/KASAN/KMSAN配置下复用clear_pages整段清零，其他配置原循环；保留原kasan区间和非正计数无写。pcp-refill-count-branch/__rmqueue_pcplist（8样本）只把空列表refill后的二次list_empty读换为rmqueue_bulk返回added-count==0，原锁/计数/重试不变。两份既有producer参数dry0，语义计划复核中，尚未编译/准入/发布/计时；原五对keep规则已先定，无新检查/镜像构建。

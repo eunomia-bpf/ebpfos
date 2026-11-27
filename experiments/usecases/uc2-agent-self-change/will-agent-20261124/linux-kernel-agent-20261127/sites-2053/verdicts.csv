@@ -1,0 +1,5 @@
+id,target,normal,load_error,instruction,reason,processed,site
+linux-agent-page-zero-contiguous-bulk-original,kernel_init_pages,rejected,-22,16,program of this type cannot use helper bpf_unspec#0,15,rejected
+linux-agent-page-zero-contiguous-bulk,kernel_init_pages,rejected,-22,13,program of this type cannot use helper bpf_unspec#0,12,rejected
+linux-agent-pcp-refill-count-branch-original,__rmqueue_pcplist,rejected,-22,573,math between ptr_or_null_ pointer and -549755813764 is not allowed,169,rejected
+linux-agent-pcp-refill-count-branch,__rmqueue_pcplist,rejected,-13,97,R4 invalid mem access 'trusted_ptr_or_null_',93,rejected

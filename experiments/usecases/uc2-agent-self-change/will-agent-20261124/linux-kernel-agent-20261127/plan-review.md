@@ -25,3 +25,13 @@ empty-list test. Accounting, removal and bad-page retry remain.
 The conclusion is limited to legal allocator inputs, the original lock
 contract and declared configurations, not arbitrary page/list states or a
 BPF proof. Real producer, ordinary/site and execution results remain needed.
+
+## Follow-up2: C memset zero-range version
+
+Final static follow-up found no semantic defect for legal contiguous allocator
+ranges. The positive count, original configuration fallback and KASAN interval
+remain; unsigned-long length arithmetic does not overflow in the frozen
+x86_64 valid-order range, and memset zeros the same bytes. This is limited to
+the stated direct mapping/configurations and valid allocator inputs. LLVM may
+emit an intrinsic, expansion or a provider call; the presence of a resident
+memset symbol does not establish actual binding or ordinary/site admission.

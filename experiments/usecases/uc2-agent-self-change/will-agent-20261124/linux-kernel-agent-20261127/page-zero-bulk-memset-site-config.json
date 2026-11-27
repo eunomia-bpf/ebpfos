@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "linux-agent-page-zero-bulk-memset-original",
+      "baseline": "linux-agent-page-zero-bulk-memset-original",
+      "family": "linux-agent-page-zero-bulk-memset",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "kernel_init_pages"
+      ]
+    },
+    {
+      "id": "linux-agent-page-zero-bulk-memset",
+      "baseline": "linux-agent-page-zero-bulk-memset-original",
+      "family": "linux-agent-page-zero-bulk-memset",
+      "files": "{tree}/raw/agent-linux-page-zero-bulk-memset-20261127/package/files.json",
+      "functions": [
+        "kernel_init_pages"
+      ]
+    }
+  ]
+}

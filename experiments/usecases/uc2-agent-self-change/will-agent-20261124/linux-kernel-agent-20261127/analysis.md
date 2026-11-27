@@ -100,3 +100,35 @@ This is production only, not verification or execution. Existing site replay
 combines the four original/candidate requests in one6GiB guest, preserving
 per-version baseline IDs and verdicts while avoiding duplicate replay boots.
 No budget, verifier or site rule is changed.
+
+## Ordinary/site results2053/2055
+
+Replay2053 and host review2055 completed0; that means evidence was collected,
+not that programs were admitted. Both proposed versions were refused before
+publication or timing. Full raw, reports and precise per-program reasons are
+retained in sites-2053; versions.csv keeps both proposals and unmeasured fields.
+
+Bulk clear original/candidate both reject -22 at helper bpf_unspec#0 from
+page_64.h's inline-assembly path (PC16/13;15/12 processed instructions).
+PCP original rejects -22 at PC573 (nullable-pointer arithmetic), candidate
+rejects -13 at PC97 (nullable zone dereference;93 processed instructions).
+The standalone site policy retains the ordinary rejection for each; pending
+premises are not erased. No trusted fallback, publication, execution witness
+or performance cohort was used.
+
+A new zeroing source version will express the same contiguous zero range with
+C memset instead of architecture inline assembly. Its purpose is to avoid the
+observed helper0 route using the existing compiler and Native memset provider.
+It is a separate proposed version, not a rerun of either refused program or
+a verifier/toolchain change. Admission and benefit remain unproved.
+
+### page-zero-bulk-memset proposal
+
+This separate version retains the reviewed direct-map/config guards, the
+contiguous allocator range and KASAN interval, but expresses the same
+positive-count byte range with standard C memset(addr,0,numpages*PAGE_SIZE).
+The current image has a resident memset/__memset provider. This avoids the
+source's architecture clear_pages inline-assembly expression; the actual
+producer decides its lowering and resolution, and no acceptance is assumed.
+There is no new helper implementation, state, grant, runtime check or provider
+replacement. Other configurations keep the original per-page clearing loop.
