@@ -1,3 +1,15 @@
+R27 trusted cohort2097 complete0: all ten arms valid, five candidate-minus-stock
+GET throughput deltas +1210.50/+4102.83/+2901.23/+2799.87/+3317.61 req/s;
+median +2901.23 req/s. Five p99 deltas -0.072/+0.024/-0.008/-0.088/-0.136ms;
+median -0.072ms. Keep by the prewritten positive-median throughput rule.
+All ten 100001-value snapshots have zero mismatches. Each candidate has
+verified0/trusted2 and publishes/restores2/2,errors0;Redis shutdown0 throughout.
+All raw,receipts,host contention and exact per-arm/pair CSVs retained in
+cohort-2097 and cohort-{arms,pairs}.csv. No outlier exclusion or repeat.
+This is fixed preloaded read-only GET acceleration,not general mutable Redis
+caching,standalone site safety,statistical significance or persistent install.
+Old verified preflight2096 is separate from these five actual trusted arms.
+
 # Redis TCP GET component: production and admission results
 
 R22 report2063/review2065 complete0/inner0:recvordinaryverified185967,

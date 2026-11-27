@@ -1,0 +1,109 @@
+{
+  "arm": "control",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127/pair-03-control",
+  "preflight": false,
+  "result": {
+    "candidate": false,
+    "preflight": false,
+    "command": [
+      "redis-benchmark",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "6379",
+      "--threads",
+      "4",
+      "--seed",
+      "42",
+      "-t",
+      "set,get",
+      "-n",
+      "1000000",
+      "-c",
+      "32",
+      "-r",
+      "100000",
+      "-d",
+      "256",
+      "--csv"
+    ],
+    "snapshot_entries": 100001,
+    "snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+    "table_entries": 99997,
+    "map_info": null,
+    "redis_get_before": 200001,
+    "benchmark_returncode": 0,
+    "benchmark_seconds": 61.12004383600001,
+    "redis_get_after": 1200001,
+    "redis_get_delta": 1000000,
+    "kernel_get_replies": 0,
+    "after_snapshot_digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+    "integrity_mismatches": 0,
+    "current_socket_state": [],
+    "returncode": 0
+  },
+  "publication": null,
+  "controller_rc": "0\n",
+  "complete": "0\n",
+  "get_rps": 33848.96,
+  "get_p99_ms": 2.727,
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": null,
+    "host_samples": 56,
+    "host_load1_max": 8.29,
+    "host_window_seconds": 61.13630988,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 3650433,
+        "runtime_ns": 60685814840,
+        "runqueue_wait_ns": 30472290,
+        "timeslices": 2520,
+        "sampled_span_seconds": 61.13630988,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 61.13630988,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 3650434,
+        "runtime_ns": 60733660260,
+        "runqueue_wait_ns": 40210340,
+        "timeslices": 1537,
+        "sampled_span_seconds": 61.13630988,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 61.13630988,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 3650435,
+        "runtime_ns": 60824135050,
+        "runqueue_wait_ns": 4567340,
+        "timeslices": 1818,
+        "sampled_span_seconds": 61.13630988,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 61.13630988,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 3650436,
+        "runtime_ns": 60754649700,
+        "runqueue_wait_ns": 11247470,
+        "timeslices": 1424,
+        "sampled_span_seconds": 61.13630988,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 61.13630988,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 86.49744
+  },
+  "redis_shutdown": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

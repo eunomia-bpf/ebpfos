@@ -29,7 +29,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "single trusted five-pair cohort running;completed-arm prefix retained without keep verdict",
+  "status": "single trusted five-pair cohort complete;keep by prewritten median rule",
   "coordinator_note": "2026-11-27 18:50Z minimal prefetched fixed GET before broader path",
   "roots": [
     "tcp_recvmsg",
@@ -62,5 +62,10 @@
     2
   ],
   "cohort_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127",
-  "cohort_mode": "existing loader default trusted;verifier/site report only per operator18:55Z"
+  "cohort_mode": "existing loader default trusted;verifier/site report only per operator18:55Z",
+  "cohort_returncode": 0,
+  "cohort_result": "cohort-2097/cohort-result.json",
+  "median_get_rps_delta": 2901.230000000003,
+  "median_get_p99_ms_delta": -0.07200000000000006,
+  "decision": "keep"
 }
