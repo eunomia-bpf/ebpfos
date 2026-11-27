@@ -32,7 +32,7 @@
   ],
   "producer_returncode": 0,
   "producer_entries": 3,
-  "status": "compiled;host protocol diagnostic passed;ordinary/site pending",
+  "status": "first ordinary/site diagnostic submitted;no result or publication",
   "host_protocol_diagnostic": {
     "compile_job": 1979,
     "run_job": 1980,
@@ -41,5 +41,7 @@
       "address",
       "undefined"
     ]
-  }
+  },
+  "admission_job": 1982,
+  "admission_request": "/workspaces/store/queue/job-1982/trials/1795757211139800594/request.json"
 }
