@@ -294,3 +294,41 @@ config requests the frozen-image original root and the actual candidate
 package, same6144MiB/4CPU/4workers/60s/log15 verify-only path. It will not
 attach or execute the unsafe candidate. Ordinary verdict/site remain unknown;
 production does not establish admission, correctness or a build improvement.
+
+### Single-call ordinary/site2108/2110 result
+
+Selected2108/trial1795808500097187187 and report2110/
+trial1795808535054721260 both completedrc0. Actual frozen-image original and
+candidate root ordinary loads both reject -22, with unchanged-exporter
+controls also -22. Original PC66/processed65 and candidate PC68/processed66
+stop at unknown helper0, printed cpufeature.h:101. Both native_sequence=true;
+logs are full/untruncated and submitted captures unambiguous. The retained
+_static_cpu_has source uses asm goto/ALTERNATIVE_TERNARY. This refusal occurs
+in the inlined page-table/CPU-feature path before the edited PTE cleanup
+branch, not a fault in that source transformation or a performance result.
+The original BPF counterfactual refusal does not mean the unchanged Native
+image or build failed. No BPF candidate was attached, published or timed.
+
+Site rows separately reject with one normal_verifier failure each and
+1138/1060 pending correspondence obligations. Pending counts are not newly
+proved source safety or actual independent bugs. The report is not an added
+pipeline gate. Full guest archive/serial/logs/exact inputs/verdicts, producer
+objects/source, normal controls and both queue receipts/resources are retained
+in producer-2105 and sites-2108; the two raw outcome rows are in
+zap-present-single-call-ordinary.csv. The planned five-pair cohort is not run
+for this refused version, and no earlier cohort or diagnostic was repeated.
+
+This proposal adds one concrete rejected root to the agent attempt, not a new
+kept gain. The full-Linux loop now has five new source proposals: three
+ordinary refusals and two complete five-pair withdrawals. The first profile
+anchor remains2026-11-27T12:52:56.768135562Z; there is still no first-kept
+completion time. Next source selection can use remaining complete-profile
+paths without bypassing this unsupported asm expression or changing the
+frozen image, verifier grants, workload, publication rule or paper.
+
+Fresh independent RESULT REVIEW is appended in plan-review.md. It confirms
+valid complete production/ordinary/site preflight, performance hypothesis
+inconclusive, research value dependency-only for the gain experiment and an
+RQ5 admission-boundary record. Root bytes grew80B rather than demonstrating
+the proposed reduction; no runtime effect follows. Keep this version refused
+before measurement and return to profile-guided selection without a replay.

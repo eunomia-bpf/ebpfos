@@ -93,3 +93,82 @@ will complete reproducibility as each already-planned stage is prepared.
 The parent subsequently confirmed the inherited batching comment was updated
 to describe the single-call shape, without a logic change. No additional
 experiment, check, grant or implementation change is requested by this review.
+
+## Fresh RESULT REVIEW: zap-present-single-call (2026-11-27)
+
+Reviewer zap_result_review independently read the proposed source and original
+mm/memory.c, plan/plan review, producer2105 preparation and changed logical TU,
+real2108 origins/ordinary diagnostics and controls, completed2110 site report,
+queue receipts and retained sites-2108 archive plus the two-row ordinary CSV.
+No producer, guest, replay, test, tool or paper change was run by the reviewer.
+
+### Judgment
+
+- Run status: valid, complete production and ordinary/site preflight. The
+  application performance comparison was not executed because the submitted
+  candidate is not admitted by its planned ordinary path.
+- Tested hypothesis: inconclusive for faster full Linux builds. No build
+  delta or keep/withdraw performance decision exists for this version.
+- Research value: dependency-only for the requested gain experiment; the
+  observed refusal can remain in the existing RQ5 admission-boundary record.
+  A completed job/report is not an independent performance contribution.
+- Paper impact: mechanism/workload boundary, not a direct thesis challenge,
+  functional-equivalence proof or detected memory-safety defect.
+- Next decision: retain this version as refused before measurement. Do not
+  run its five-pair cohort or reinterpret either counterfactual rejection as
+  failure of the running Native kernel. Return to profile-guided selection,
+  using this exact unsupported-operation evidence to avoid an unchanged replay.
+
+### Root identity and source meaning
+
+The producer's changed TU preserves the containing __zap_vma_range C body
+and changes only zap_present_ptes as planned. Both original and candidate
+preparation emit one publication root named __zap_vma_range with
+text_target=true; candidate image.tsv selects it. Source metadata includes
+zap_present_ptes and the original inlined PTE walk. Thus this is not merely
+an unused standalone helper proposal. The actual root component section
+changes from10976B to11056B. This does not support the proposed root-code-size
+reduction. Original outlined-helper and candidate import/binding differences
+also prevent treating full ELF size as a controlled runtime metric.
+
+The C argument equivalence in the plan remains reasonable: small folios use
+nr1, large folios use the same folio_pte_batch result, and the same cleanup
+callee receives the same arguments once with the original side-effect order.
+That source argument is separate from actual admission, JIT behavior and
+functional execution. Producer original_field_facts=true reuses the existing
+original-field contract path; it is not the strict no-exemption construction
+used by the separate memory-safety-fix corpus. No new exemption was introduced.
+
+### Actual ordinary and site evidence
+
+2105,2108 and2110 each have selected terminal rc0 receipts. The ordinary
+program verdicts, rather than wrapper status, are both rejected with errno-22.
+Original PC66 processes65 instructions; candidate PC68 processes66. Both
+first diagnostics are program-of-this-type cannot use helper bpf_unspec#0,
+with source comment cpufeature.h:101 and preceding page-table-walk context.
+The logs are untruncated, submitted-input/direct loads unambiguous, and both
+unchanged-exporter controls also return-22. Both records mark native_sequence
+true. Those flags are not evidence of successful native fallback execution.
+
+The corresponding current source expression is the asm-goto CPU-feature
+operation in _static_cpu_has. The refusal occurs while analyzing the earlier
+page-table walk, before evaluating the changed PTE cleanup call region. It
+therefore establishes an unsupported-operation boundary of the current
+ordinary loading path, not a proof that the C refactor is wrong, slower,
+unsafe or unable to terminate. No later code or callee safety is established
+by the short analyzed prefix.
+
+The independent site report separately records original rejected with one
+normal_verifier failure and1138 pending premises; candidate rejected with one
+normal_verifier failure and1060 pending. These report-only pending totals
+are not executed violations or new kernel gates. They do not establish a
+safety gain from the lower candidate count. The archived report and two-row
+zap-present-single-call-ordinary.csv agree with the original raw records.
+
+No publication, entry execution, restoration measurement, service-integrity
+comparison or task timing exists. The frozen image, no-new-check rule and
+prewritten workload/settings remain intact. There is no evidence requiring
+a replay of this preflight, a broader correctness test or a new cohort.
+An alternate supported version may be considered on its own source/mechanism
+merit; this record gives no authority to alter verifier rules, grants or the
+frozen image in order to time the rejected package.

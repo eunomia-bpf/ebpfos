@@ -1,0 +1,3 @@
+version,function,ordinary,error,pc,diagnostic,source,processed_insns,native_sequence,log_truncated,control_status,control_error,site,site_failures,site_pending,raw
+linux-agent-zap-present-single-call-original,__zap_vma_range,rejected,-22,66,program of this type cannot use helper bpf_unspec#0,cpufeature.h:101,65,True,False,rejected,-22,rejected,1,1138,sites-2108/site-raw.tar.gz
+linux-agent-zap-present-single-call,__zap_vma_range,rejected,-22,68,program of this type cannot use helper bpf_unspec#0,cpufeature.h:101,66,True,False,rejected,-22,rejected,1,1060,sites-2108/site-raw.tar.gz
