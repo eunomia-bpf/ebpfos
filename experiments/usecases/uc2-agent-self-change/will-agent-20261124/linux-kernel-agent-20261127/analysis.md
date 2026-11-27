@@ -143,3 +143,11 @@ Producer2057 completed0 in12.892s, one component entry. The exact produced
 package and metadata/logs are retained in producer-2057. This establishes
 production only; actual memset lowering/binding and safety verdicts remain
 the next ordinary/site observation.
+
+Ordinary replay2058/review2059 completed0. The new C memset candidate is
+verified (2077 processed instructions, last PC28, one body) and site OPEN
+with0 failures/14 pending source/guard/write-set premises. Actual lowering
+is a BPF store loop, native_sequence=false, rather than a Native memset call.
+No unresolved claim is promoted to a proof. Its one five-pair plan and command
+are written in page-zero-bulk-memset-cohort.md before timing; the competing
+possibility is slower BPF per-byte clearing despite fewer page dispatches.

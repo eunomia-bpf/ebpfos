@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 Linux agent memset版本：producer2057完成0；ordinary2058候选verified/load_error0（2077 processed、lastPC28、非native_sequence），原版helper0拒绝保持；site2059为OPEN/0失败14待定，未当完整证明。实际lowering为BPF清零循环。唯一五对命令/每版keep已先写，10臂dry0、控制及候选实际shell prepare0；同2GiB4CPU、同嵌套构建cgroup/完整Linux盘/三服务，候选BPF循环可能更慢并列预期，不加门槛或调参。尚未发布/计时，无收益结论。
+
 VERIFY 2026-11-27 Linux agent ordinary/site2053/2055实际完成0但两候选均拒绝：bulk清零原/新在page_64.h内联asm helper bpf_unspec#0(-22,PC16/13)；PCP原版nullable指针运算-22/PC573，新版nullable zone访问-13/PC97。完整raw/逐程序拒绝表已留sites-2053，0发布/0计时，不走trusted回退。继续独立C版本page-zero-bulk-memset，以memset表达相同连续清零区间避开该asm表达；静态语义复核通过、producer dry0，实际lowering/准入待证，未改verifier/授权/预算/镜像。
 
 VERIFY 2026-11-27 Linux agent：2051 page-zero-contiguous-bulk、2052 pcp-refill-count-branch均producer0/各一组件，原始与候选ELF/Source元数据/日志/收据已留。静态复核仅在原allocator输入/锁/配置契约下通过，不当BPF证明。既有item19四请求合为单6GiB guest，CLI dry0/1plan/缺输入0；normal/site尚未运行，无发布/收益。profile前缀与未完整采样状态维持原样。
