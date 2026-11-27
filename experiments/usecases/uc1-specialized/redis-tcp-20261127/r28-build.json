@@ -111,5 +111,38 @@
       "log_truncated": false
     }
   ],
-  "interrupted_cohort_result": "one complete stock arm retained;oldr2 candidate83270.88rps,p990.655ms,all1m kernelGET and integrity0 but1 socket remains,not a qualified result;oldcandidate never reused forr3"
+  "interrupted_cohort_result": "one complete stock arm retained;oldr2 candidate83270.88rps,p990.655ms,all1m kernelGET and integrity0 but1 socket remains,not a qualified result;oldcandidate never reused forr3",
+  "review_job": 2132,
+  "review_returncode": 0,
+  "sites": [
+    {
+      "id": "inet_accept-original",
+      "status": "accepted",
+      "normal": "verified",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "inet_accept-receive-r28",
+      "status": "rejected",
+      "normal": "rejected",
+      "failures": 3,
+      "pending": 180
+    },
+    {
+      "id": "tcp_close-original",
+      "status": "accepted",
+      "normal": "verified",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "tcp_close-receive-r28",
+      "status": "rejected",
+      "normal": "verified",
+      "failures": 2,
+      "pending": 19
+    }
+  ],
+  "resume_rule": "retain only valid Native controls or same-package candidate with completed socket drainage;never reuse prior r2 candidate"
 }
