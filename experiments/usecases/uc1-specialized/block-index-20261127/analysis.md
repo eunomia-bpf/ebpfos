@@ -110,3 +110,35 @@ places the requested cgroup-only completion path outside this frozen image's
 process-view mechanism. A changed completion body alone cannot provide that
 missing binding. The route resumes at step 3 when a concrete request-origin
 scope path is available; it does not consume the five-pair cohort meanwhile.
+
+
+## Dedicated disk object route, November 27 06:15
+
+The coordinator directs this continuation to case study 1 per object using the
+existing operations API, and asks for the exact missing field if that route
+cannot reach the callback. The process-view result above remains historical.
+The new candidate owner is the dedicated data disk's `struct request_queue`;
+its `mq_ops` field dispatches `struct blk_mq_ops.complete`, initially
+`virtio_mq_ops.complete = virtblk_request_done`. `virtblk_done` is a separate
+virtqueue callback; it is not the complete field of blk_mq_ops.
+
+The existing `ebpfos_operations_for_object` API returns a selected immutable
+table. A caller must install that returned table on its object and retain its
+lease. The file and socket consumers explicitly do this; inode ownership has
+its reserve/resolve path. The block queue's initialization instead copies
+`set->ops` directly into `q->mq_ops`, and completion reads that pointer directly.
+No corresponding resolver/install consumer was found in the block/virtio source
+path. Native disassembly of queue initialization and completion will accompany
+the result; existence of the generic API alone does not establish installation
+on a request queue.
+
+The focused `object-entry` action uses the retained reader and Native image,
+with vda dedicated to the index reader and vdb used by a separate peer process.
+Both devices attach the same existing input file read-only, creating distinct
+device/queue objects without another data build or image. Record each stopped
+request's queue, disk name, operations table and complete pointer through the
+existing finite observer. There is no table mutation or publication in this
+diagnostic. Its two 64-query phases compare all returned values with the plain
+oracle. No performance conclusion, ordinary/site verdict or changed-version
+execution is inferred from these Native records. The single five-pair cohort
+is still unconsumed.

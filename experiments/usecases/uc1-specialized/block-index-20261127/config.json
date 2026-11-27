@@ -31,12 +31,24 @@
   ],
   "keep_rule": "positive median paired candidate-minus-control lookup throughput and integrity/publication/restoration pass; retain all p99 paired differences and errors",
   "cohorts_authorized": 1,
-  "status": "workload and real Native entry complete; request-origin scope unresolved in retained image; no changed component/admission or timing submitted",
+  "status": "per-object completion route under inspection; original cohort unconsumed",
   "source_commit": "4952922fd9",
   "host_job": 1992,
   "host_request": "/workspaces/store/queue/job-1992/trials/1795758804314345925/request.json",
   "host_returncode": 0,
   "entry_job": 1993,
   "entry_request": "/workspaces/store/queue/job-1993/trials/1795758840926090742/request.json",
-  "entry_returncode": 0
+  "entry_returncode": 0,
+  "object_route": {
+    "authorization": "Coordinator 2026-11-27 06:15 UTC; case study 1 per object",
+    "target_device": "/dev/vda dedicated to the key-value reader",
+    "peer_device": "/dev/vdb different request queue; same retained input file attached read-only",
+    "object": "struct request_queue",
+    "dispatch_field": "mq_ops",
+    "method": "struct blk_mq_ops.complete",
+    "original_table": "virtio_mq_ops",
+    "original_callback": "virtblk_request_done",
+    "diagnostic": "object-entry records both actual queues/tables/callbacks; no publication",
+    "status": "source and Native call chain traced; live queue pointer record pending"
+  }
 }
