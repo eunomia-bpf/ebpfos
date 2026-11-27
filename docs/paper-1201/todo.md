@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 00:13（RQ2/RQ5，item21）：report1932实际dry0/请求核对后rc0，progress-20261127T0013为41结束/36收据=16完整、2部分、18无绑定，另3OOM及2执行故障缺最终状态，前40行逐字段未变。新ad7eff07 __get_vm_area_node在libbpf解析kmalloc_caches外部数组类型时-22（340/9018是BTF类型ID），0加载/未发布/无普通verifier结论，verified_error0不作通过；controller/launch1。六clientworker/初末字节/buildELFvalidation/pg0，但nginx51timeout保留；build113.519491633s、pgbench634/0失败，中间发布阶段缺记录保持null。完整raw/观察JSON/逐版本表/1932资源已留；无新guest/编译/准入或设置变化，1903仍4/10臂2/5对。
+
 VERIFY 1903第四臂及第二对原始结果更新完成 aa84446cb4；4/10臂、2/5对，首对失败和零请求错误失败保持，整组尚未结束。
 
 VERIFY11-26 23:37服务侧case2（RQ7/RQ5）：1903第四臂pair-01-image完整0，现4/10臂2/5对；第二对nginx p99控制1420→候选438.72ms，比值0.30895774647887325，timeout控制62/候选32，host29.68/30.25原样保留。首对比值失败和零请求错误条件失败保持，无保留收益，五对median仍未出。新控制六clientworker/五字节/buildELFvalidation/pg0、build122.563285292s，无候选发布；完整raw/result/四臂window/配对和progress已留，原组继续pair-02-image。1822/1823仍40结束，与progressT2340一致；无新guest/编译/准入或设置变化，普通/site拒绝及trusted未验证标记保持。

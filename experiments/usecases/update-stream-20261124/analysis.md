@@ -1811,3 +1811,50 @@ functions,61 packages and18 production failures.1903 remains3/10 arms,
 1/5 pairs at turn start;its single original cohort continues. No new
 guest,producer,compilation,settings,checker or admission change occurs
 in this collection step;image CC/LD/AR0/0/0.
+
+## Forty-first ended guest: vm-area import (RQ2,RQ5)
+
+ad7eff07b625 requests one text entry for __get_vm_area_node. The actual
+loader fails-22 while libbpf resolves the kmalloc_caches external array
+type,expected BTF340 versus Native BTF9018. These diagnostic numbers are
+type identifiers,not array lengths. No ordinary verifier log or body
+verdict exists;verified_error0 in this preload-failure receipt is not
+acceptance. The receipt records pipeline_bugs1,loaded verified/trusted0,
+publication_attempted false,linked/restored entries0 and operations0.
+Publication controller and launch return1;the package result is-22.
+There is no changed-version publication,restoration or switch pause.
+
+| Observation | Result |
+|---|---:|
+|Loaded programs / bound entries|0 /0|
+|Background libbpf build seconds|113.519491633|
+|Build /ELF /validation /build-controller returncodes|0 /0 /0 /0|
+|Six service client/worker returncodes|all0|
+|Before-publication /after-withdraw byte checks|0 /0|
+|pg_amcheck /pgbench failed transactions|0 /0|
+|pgbench processed transactions|634|
+|nginx request timeouts|51|
+
+nginx connect/read/write/HTTP errors are0. Successful client/worker exits
+do not remove its51 timeouts. Published,midrun and before-withdraw byte
+records are absent,not successful empty phases;the observations JSON
+retains null values. Only Redis is active at both observed before-
+publication and after-withdraw snapshots. These phase names do not imply
+that the failed loader published a version. No holder record exists.
+The export returns0 with a guest completion marker after3135.665563257411s;
+this is a retained baseline workload observation,not changed-code execution
+or a paired performance gain. The complete raw directory and load record
+are retained under live-commits/ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce/.
+
+Existing report1932/trial1795738419836444176 passes dry-run and exact
+queued-request inspection and returns0 under1GiB reference/address-space
+limit. progress-20261127T0013 retains its tables and job resources. Every
+field in the previous40 completed rows is unchanged. The snapshot is41
+ended guests/36 publication receipts:16 complete,2 partial,18 without
+runnable binding,plus3 prior OOM interruptions and2 execution-fault guests
+with unknown final status. Automatic3 service/3 integrity failures still
+describe recorded statuses,not all request errors or unknown final states.
+Population79 commits/103 functions,61 packages and18 production failures
+remains fixed.1903 still has4/10 arms,2/5 pairs at turn start,with its
+original cohort and keep rule unchanged. No new guest,producer,compile,
+settings,checker or admission change;image CC/LD/AR0/0/0.

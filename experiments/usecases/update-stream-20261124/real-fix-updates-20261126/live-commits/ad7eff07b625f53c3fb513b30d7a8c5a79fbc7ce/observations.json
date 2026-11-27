@@ -1,0 +1,133 @@
+{
+  "commit": "ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": -22,
+    "linked_entries": 0,
+    "restored_entries": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 0
+    },
+    "publication_attempted": false,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 0,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 1
+  },
+  "load": {
+    "target": "__get_vm_area_node",
+    "object": "object-0.o",
+    "load_error": -22,
+    "program": "__get_vm_area_node",
+    "program_id": 0,
+    "target_btf_id": 0,
+    "target_binding": null,
+    "publication": null,
+    "tier": "pipeline_bug",
+    "context": {
+      "program_type": 0,
+      "attach_type": 0,
+      "flags": 0,
+      "attach_btf_id": 0
+    },
+    "verified_error": 0,
+    "rejection": null,
+    "verifier_log": null,
+    "native_error": 0,
+    "native_rejection": null
+  },
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": null,
+    "midrun": null,
+    "before-withdraw": null,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 113519491633,
+    "child_user_seconds": 100.051983,
+    "child_system_seconds": 33.693941,
+    "maximum_child_rss_kib": 145068,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 1,
+  "launch_rc": 1,
+  "build_controller_rc": 0,
+  "active_clients": {
+    "before-publication": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "published": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "before-withdraw": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 51,
+    "http_errors": 0
+  },
+  "holder": null,
+  "export": {
+    "elapsed_seconds": 3135.665563257411,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "limits": [
+    "kmalloc_caches external-type resolution failed before normal verification; verified_error 0 is not an accepted verdict.",
+    "Diagnostic numbers 340 and 9018 identify BTF types, not array counts.",
+    "No loaded program, publication attempt, binding, restoration or switch pause.",
+    "Missing publication-phase records remain null. Successful worker exits do not remove request timeouts."
+  ]
+}

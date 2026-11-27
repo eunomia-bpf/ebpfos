@@ -70,8 +70,11 @@ VERIFY服务侧case2的1903原单组已完成首对（2/10臂）：nginx p99控�
 错误条件失败保持，无保留收益；完整五对median待原组结束。新控制完整性/
 clientworker退出0，无候选发布，host29.68/30.25及全部原始数据保留。
 
-真实修复在线流的新增快照为40个结束guest、35份发布收据：16次完整发布恢复、
-2次部分发布、17份无可运行绑定，另有3次OOM和2个缺最终状态的执行故障。
+真实修复在线流的新增快照为41个结束guest、36份发布收据：16次完整发布恢复、
+2次部分发布、18份无可运行绑定，另有3次OOM和2个缺最终状态的执行故障。
+新增__get_vm_area_node在kmalloc_caches外部数组类型解析时−22，未进入普通
+验证、0加载、未发布，不把verified_error0当通过。构建/初末字节/数据库和
+六clientworker退出0，nginx仍有51次超时；中间发布阶段记录缺失保持未知。
 最新serial8250_handle_irq普通verified16（87insns），try_to_unmap_one普通−22
 后trusted18，两者发布恢复各1/1、错误0，六clientworker/五字节/buildELFvalidation/
 pg退出0；nginx仍分别32/48次超时。发布快照仅Redis活跃，不作专门入口执行
