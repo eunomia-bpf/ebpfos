@@ -1,6 +1,17 @@
 # Redis TCP GET component: production and admission results
 
-Current r15 at2e21da4c8a requires the five shared framing helpers and
+R16 source5fd5d93f61 expresses variable frame addresses through one shared
+index&(4096-1) helper in framing/saved-span addresses/compaction. Existing
+bounded-access source invariants make it the identity on actual indices;
+cursor,length,comparison and loop bounds remain unchanged. Host protocol
+compile1999/run2001 passes ASan/UBSan;producer2000 completes0/three roots.
+First ordinary/item19 report2002 is submitted with its actual request checked,
+21GiB available and unchanged AS12GiB/6144MiB4CPU4workers60s. Production and
+protocol diagnostics are not admission,publication or execution. Results
+remain pending;no Redis timing/gain exists. Evidence:r16-frame-index-plan.md,
+r16-build.json,protocol-1999/2001,producer-2000 and sites-2002.
+
+R15 historical:at2e21da4c8a requires the five shared framing helpers and
 rc_compact to inline,without changing any statement or guard. Question:
 does this preserve the caller's length relations through ordinary admission?
 Producer1995 completed0/three entries;the retained receive/send IR definition
