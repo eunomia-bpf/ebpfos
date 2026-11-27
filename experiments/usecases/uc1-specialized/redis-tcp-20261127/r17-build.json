@@ -45,5 +45,10 @@
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
   "version": "redis-tcp-cache-subprogram-r17",
-  "status": "source committed; production and admission pending"
+  "status": "host protocol compilation and single-component production queued",
+  "source_commit": "07861457dd",
+  "host_compile_job": "2018",
+  "host_compile_receipt": "/workspaces/store/queue/job-2018/trials/1795772273389560955/receipt.json",
+  "producer_job": "2019",
+  "producer_receipt": "/workspaces/store/queue/job-2019/trials/1795772274389250356/receipt.json"
 }
