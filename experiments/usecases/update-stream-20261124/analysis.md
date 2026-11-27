@@ -1911,3 +1911,46 @@ all request errors or unknown final outcomes. Population79 commits/103
 functions,61 packages and18 production failures remains fixed.1903 is
 still4/10 arms,2/5 pairs at turn start. No new guest,producer,compile,
 settings,checker or admission change;image CC/LD/AR0/0/0.
+
+## Forty-third ended guest: DMA resource version (RQ2,RQ5)
+
+004a777879ff,dma_map_resource,has one requested text entry. Its ordinary
+verifier log accepts3 instructions,stack0,in1745us,and program16 loads
+as verified. The kernel_rule receipt records target_binding error0,
+publication/restoration1/1,errors0,operations0 and pipeline_bugs0.
+The loaded JIT length is26B. This is the verdict for that retained body;
+the cohort has no dedicated DMA entry execution witness or full
+composition/retirement proof.
+
+| Observation | Result |
+|---|---:|
+|Publish /detach pause ms|216.666994 /6.388001|
+|Background libbpf build seconds|234.862469304|
+|Build /ELF /validation /controller /launch returncodes|all0|
+|Six service client/worker /five byte-phase returncodes|all0|
+|pg_amcheck /pgbench failed transactions|0 /0|
+|pgbench processed transactions|476|
+|nginx request timeouts|32|
+
+nginx connect/read/write/HTTP errors are0. Worker exits0 do not erase32
+timeouts. Before publication and at the published snapshot only Redis
+remains active;all clients have finished before withdrawal. Holder12767
+FD3 still holds program16 after withdrawal,reported JIT26B,memlock4096B,
+acquisition RSS13819904B. These observations do not establish physical
+retirement,callback draining or entry execution;run_cnt0 is not an absence
+proof. The export returns0 with a guest completion marker after
+2832.3945081513375s. No paired performance gain is claimed.
+
+Existing report1934/trial1795740983303831272 passes dry-run and exact
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0056 retains tables and job resources;all fields of the
+previous42 completed rows are unchanged. Full raw and observations.json
+are saved under live-commits/004a777879ff629f6e0ca3d09ad09fa3452bcc4d/.
+The snapshot is43 ended guests/38 publication receipts:18 complete,
+2 partial,18 without runnable binding,plus3 prior OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic3 service/
+3 integrity failures count recorded statuses,not all request errors or
+unknown final outcomes. Population79 commits/103 functions,61 packages
+and18 production failures remains fixed.1903 remains5/10 arms,2/5 pairs
+at turn start. No new guest,producer,compile,settings,checker or admission
+change;image CC/LD/AR0/0/0.

@@ -1,0 +1,343 @@
+commit,metric,value,unit,rate,errors
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,nginx.requests,5740.35,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,nginx.p99,153.48,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.set,3028.41,requests/s,True,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.set.p99,39.551,ms,False,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.get,3321.22,requests/s,True,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,redis.get.p99,23.887,ms,False,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,postgres.transactions,206.512851,transactions/s,True,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,postgres.latency,77.477,ms,False,{}
+b66529dc933ed2a698b5bf1a7e4ce652b4861a5e,postgres.p99,417.628,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,nginx.requests,7979.24,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,nginx.p99,50.4,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.set,2776.19,requests/s,True,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.set.p99,40.959,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.get,4060.24,requests/s,True,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,redis.get.p99,23.935,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,postgres.transactions,207.273798,transactions/s,True,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,postgres.latency,77.193,ms,False,{}
+12cd315a7b6a7d7db3f69d98bfe3909275e9451d,postgres.p99,359.658,ms,False,{}
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,nginx.requests,6383.19,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,nginx.p99,165.15,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,redis.set,2313.94,requests/s,True,{}
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,redis.set.p99,50.911,ms,False,{}
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,redis.get,2256.5,requests/s,True,{}
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,redis.get.p99,39.391,ms,False,{}
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,postgres.transactions,219.90936,transactions/s,True,{}
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,postgres.latency,72.757,ms,False,{}
+36e6dc9f9caeb5885a51b102187b51af1d0de19d,postgres.p99,480.881,ms,False,{}
+ff252ed45c8263525f2f54d81c5fa6d547fba344,nginx.requests,6063.93,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+ff252ed45c8263525f2f54d81c5fa6d547fba344,nginx.p99,182.33,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+ff252ed45c8263525f2f54d81c5fa6d547fba344,redis.set,2316.91,requests/s,True,{}
+ff252ed45c8263525f2f54d81c5fa6d547fba344,redis.set.p99,50.367,ms,False,{}
+ff252ed45c8263525f2f54d81c5fa6d547fba344,redis.get,2249.04,requests/s,True,{}
+ff252ed45c8263525f2f54d81c5fa6d547fba344,redis.get.p99,38.847,ms,False,{}
+ff252ed45c8263525f2f54d81c5fa6d547fba344,postgres.transactions,215.040938,transactions/s,True,{}
+ff252ed45c8263525f2f54d81c5fa6d547fba344,postgres.latency,74.404,ms,False,{}
+ff252ed45c8263525f2f54d81c5fa6d547fba344,postgres.p99,447.574,ms,False,{}
+19b4be0717fa83265d66aea836b7022d898422cf,nginx.requests,4964.66,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+19b4be0717fa83265d66aea836b7022d898422cf,nginx.p99,330.1,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+19b4be0717fa83265d66aea836b7022d898422cf,redis.set,1514.34,requests/s,True,{}
+19b4be0717fa83265d66aea836b7022d898422cf,redis.set.p99,56.575,ms,False,{}
+19b4be0717fa83265d66aea836b7022d898422cf,redis.get,3597.92,requests/s,True,{}
+19b4be0717fa83265d66aea836b7022d898422cf,redis.get.p99,23.999,ms,False,{}
+19b4be0717fa83265d66aea836b7022d898422cf,postgres.transactions,107.544011,transactions/s,True,{}
+19b4be0717fa83265d66aea836b7022d898422cf,postgres.latency,148.776,ms,False,{}
+19b4be0717fa83265d66aea836b7022d898422cf,postgres.p99,830.814,ms,False,{}
+d7c413bd421ce91093ae68adcac223c87937e36b,nginx.requests,4083.03,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+d7c413bd421ce91093ae68adcac223c87937e36b,nginx.p99,334.92,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+d7c413bd421ce91093ae68adcac223c87937e36b,redis.set,1644.34,requests/s,True,{}
+d7c413bd421ce91093ae68adcac223c87937e36b,redis.set.p99,54.015,ms,False,{}
+d7c413bd421ce91093ae68adcac223c87937e36b,redis.get,3110.9,requests/s,True,{}
+d7c413bd421ce91093ae68adcac223c87937e36b,redis.get.p99,27.023,ms,False,{}
+d7c413bd421ce91093ae68adcac223c87937e36b,postgres.transactions,125.893434,transactions/s,True,{}
+d7c413bd421ce91093ae68adcac223c87937e36b,postgres.latency,127.092,ms,False,{}
+d7c413bd421ce91093ae68adcac223c87937e36b,postgres.p99,793.816,ms,False,{}
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,nginx.requests,6405.22,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,nginx.p99,103.38,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,redis.set,2828.59,requests/s,True,{}
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,redis.set.p99,40.415,ms,False,{}
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,redis.get,3799.33,requests/s,True,{}
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,redis.get.p99,23.919,ms,False,{}
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,postgres.transactions,228.1236,transactions/s,True,{}
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,postgres.latency,70.137,ms,False,{}
+2d2b2ed7bdcc6df4942292318c5455b5e94ba525,postgres.p99,322.94,ms,False,{}
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,nginx.requests,6469.49,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,nginx.p99,62.89,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,redis.set,3081.99,requests/s,True,{}
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,redis.set.p99,40.255,ms,False,{}
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,redis.get,3300.7,requests/s,True,{}
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,redis.get.p99,23.071,ms,False,{}
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,postgres.transactions,228.512844,transactions/s,True,{}
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,postgres.latency,70.018,ms,False,{}
+3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,postgres.p99,306.0,ms,False,{}
+c4d0c93d246945898d4ee33c42179e083b88ca0e,nginx.requests,7884.63,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+c4d0c93d246945898d4ee33c42179e083b88ca0e,nginx.p99,62.5,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+c4d0c93d246945898d4ee33c42179e083b88ca0e,redis.set,3041.41,requests/s,True,{}
+c4d0c93d246945898d4ee33c42179e083b88ca0e,redis.set.p99,40.383,ms,False,{}
+c4d0c93d246945898d4ee33c42179e083b88ca0e,redis.get,2066.51,requests/s,True,{}
+c4d0c93d246945898d4ee33c42179e083b88ca0e,redis.get.p99,37.119,ms,False,{}
+c4d0c93d246945898d4ee33c42179e083b88ca0e,postgres.transactions,242.400335,transactions/s,True,{}
+c4d0c93d246945898d4ee33c42179e083b88ca0e,postgres.latency,66.007,ms,False,{}
+c4d0c93d246945898d4ee33c42179e083b88ca0e,postgres.p99,304.443,ms,False,{}
+004f7232e49730448f91665e76bdd7dff8e0c638,nginx.requests,7294.52,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+004f7232e49730448f91665e76bdd7dff8e0c638,nginx.p99,56.69,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+004f7232e49730448f91665e76bdd7dff8e0c638,redis.set,2887.96,requests/s,True,{}
+004f7232e49730448f91665e76bdd7dff8e0c638,redis.set.p99,39.615,ms,False,{}
+004f7232e49730448f91665e76bdd7dff8e0c638,redis.get,1940.59,requests/s,True,{}
+004f7232e49730448f91665e76bdd7dff8e0c638,redis.get.p99,42.911,ms,False,{}
+004f7232e49730448f91665e76bdd7dff8e0c638,postgres.transactions,249.002454,transactions/s,True,{}
+004f7232e49730448f91665e76bdd7dff8e0c638,postgres.latency,64.256,ms,False,{}
+004f7232e49730448f91665e76bdd7dff8e0c638,postgres.p99,310.802,ms,False,{}
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,nginx.requests,5106.19,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,nginx.p99,326.71,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,redis.set,1512.89,requests/s,True,{}
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,redis.set.p99,60.479,ms,False,{}
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,redis.get,2156.3,requests/s,True,{}
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,redis.get.p99,38.815,ms,False,{}
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,postgres.transactions,94.872514,transactions/s,True,{}
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,postgres.latency,168.647,ms,False,{}
+74bb1eaf72d185a78c879eb2678ea500f82f46a8,postgres.p99,851.85,ms,False,{}
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,nginx.requests,2987.07,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 30, 'http_errors': 0}"
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,nginx.p99,506.49,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 30, 'http_errors': 0}"
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,redis.set,1451.0,requests/s,True,{}
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,redis.set.p99,57.567,ms,False,{}
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,redis.get,2188.53,requests/s,True,{}
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,redis.get.p99,39.775,ms,False,{}
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,postgres.transactions,100.340514,transactions/s,True,{}
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,postgres.latency,159.457,ms,False,{}
+7568e9e717e7540bd05bcc007f5d76fcaff3cdff,postgres.p99,1214.8,ms,False,{}
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,nginx.requests,9009.26,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,nginx.p99,36.99,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,redis.set,2173.3,requests/s,True,{}
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,redis.set.p99,39.775,ms,False,{}
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,redis.get,1932.77,requests/s,True,{}
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,redis.get.p99,37.983,ms,False,{}
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,postgres.transactions,372.470581,transactions/s,True,{}
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,postgres.latency,42.956,ms,False,{}
+f128740f39ab28d1f4ad5bdd10f3e117eec0c374,postgres.p99,186.898,ms,False,{}
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,nginx.requests,4967.19,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,nginx.p99,396.07,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,redis.set,1701.2,requests/s,True,{}
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,redis.set.p99,54.847,ms,False,{}
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,redis.get,1483.13,requests/s,True,{}
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,redis.get.p99,51.039,ms,False,{}
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,postgres.transactions,93.243255,transactions/s,True,{}
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,postgres.latency,171.594,ms,False,{}
+882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe,postgres.p99,903.973,ms,False,{}
+cad531c857f4886c1871b181085efe6b1b9bc7c1,nginx.requests,584.8,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+cad531c857f4886c1871b181085efe6b1b9bc7c1,nginx.p99,136.9,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+cad531c857f4886c1871b181085efe6b1b9bc7c1,redis.set,1487.37,requests/s,True,{}
+cad531c857f4886c1871b181085efe6b1b9bc7c1,redis.set.p99,54.399,ms,False,{}
+cad531c857f4886c1871b181085efe6b1b9bc7c1,redis.get,1985.54,requests/s,True,{}
+cad531c857f4886c1871b181085efe6b1b9bc7c1,redis.get.p99,37.951,ms,False,{}
+cad531c857f4886c1871b181085efe6b1b9bc7c1,postgres.transactions,82.047686,transactions/s,True,{}
+cad531c857f4886c1871b181085efe6b1b9bc7c1,postgres.latency,195.009,ms,False,{}
+cad531c857f4886c1871b181085efe6b1b9bc7c1,postgres.p99,916.623,ms,False,{}
+6f9fe8087bf13c577d63d6553999af34920daccd,nginx.requests,3646.34,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+6f9fe8087bf13c577d63d6553999af34920daccd,nginx.p99,474.33,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+6f9fe8087bf13c577d63d6553999af34920daccd,redis.set,1699.79,requests/s,True,{}
+6f9fe8087bf13c577d63d6553999af34920daccd,redis.set.p99,53.951,ms,False,{}
+6f9fe8087bf13c577d63d6553999af34920daccd,redis.get,1889.13,requests/s,True,{}
+6f9fe8087bf13c577d63d6553999af34920daccd,redis.get.p99,45.279,ms,False,{}
+6f9fe8087bf13c577d63d6553999af34920daccd,postgres.transactions,105.110772,transactions/s,True,{}
+6f9fe8087bf13c577d63d6553999af34920daccd,postgres.latency,152.22,ms,False,{}
+6f9fe8087bf13c577d63d6553999af34920daccd,postgres.p99,1029.453,ms,False,{}
+ebefca49e4c69df24ba9307bfe0806230301d5c6,nginx.requests,3597.68,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+ebefca49e4c69df24ba9307bfe0806230301d5c6,nginx.p99,354.22,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+ebefca49e4c69df24ba9307bfe0806230301d5c6,redis.set,1309.74,requests/s,True,{}
+ebefca49e4c69df24ba9307bfe0806230301d5c6,redis.set.p99,67.903,ms,False,{}
+ebefca49e4c69df24ba9307bfe0806230301d5c6,redis.get,1651.83,requests/s,True,{}
+ebefca49e4c69df24ba9307bfe0806230301d5c6,redis.get.p99,44.927,ms,False,{}
+ebefca49e4c69df24ba9307bfe0806230301d5c6,postgres.transactions,92.539721,transactions/s,True,{}
+ebefca49e4c69df24ba9307bfe0806230301d5c6,postgres.latency,172.899,ms,False,{}
+ebefca49e4c69df24ba9307bfe0806230301d5c6,postgres.p99,954.674,ms,False,{}
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,nginx.requests,3971.65,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,nginx.p99,471.02,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,redis.set,1695.51,requests/s,True,{}
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,redis.set.p99,53.791,ms,False,{}
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,redis.get,2114.74,requests/s,True,{}
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,redis.get.p99,37.631,ms,False,{}
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,postgres.transactions,113.240443,transactions/s,True,{}
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,postgres.latency,141.292,ms,False,{}
+4349e4dd25b2e66cbd59dde429dd83b15131f9d0,postgres.p99,887.832,ms,False,{}
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,nginx.requests,2362.39,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 31, 'http_errors': 0}"
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,nginx.p99,187.93,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 31, 'http_errors': 0}"
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,redis.set,1827.41,requests/s,True,{}
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,redis.set.p99,55.423,ms,False,{}
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,redis.get,1799.32,requests/s,True,{}
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,redis.get.p99,38.111,ms,False,{}
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,postgres.transactions,54.944496,transactions/s,True,{}
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,postgres.latency,291.203,ms,False,{}
+4c483644d1a7709efe7d1be7dbf88cf4008a7864,postgres.p99,968.331,ms,False,{}
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,nginx.requests,2430.2,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,nginx.p99,1140.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,redis.set,1057.86,requests/s,True,{}
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,redis.set.p99,81.919,ms,False,{}
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,redis.get,1100.37,requests/s,True,{}
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,redis.get.p99,68.095,ms,False,{}
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,postgres.transactions,48.645455,transactions/s,True,{}
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,postgres.latency,328.91,ms,False,{}
+21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,postgres.p99,2632.201,ms,False,{}
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,nginx.requests,1302.32,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,nginx.p99,530.33,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,redis.set,1591.46,requests/s,True,{}
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,redis.set.p99,52.735,ms,False,{}
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,redis.get,2328.61,requests/s,True,{}
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,redis.get.p99,36.895,ms,False,{}
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,postgres.transactions,37.200066,transactions/s,True,{}
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,postgres.latency,430.107,ms,False,{}
+02d6f022c7ff6b6c2444b36a0fcc1728656c6199,postgres.p99,15890.195,ms,False,{}
+1ddf73ad334f2030a19052c1bbfc393eeca93749,nginx.requests,4242.94,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+1ddf73ad334f2030a19052c1bbfc393eeca93749,nginx.p99,487.19,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+1ddf73ad334f2030a19052c1bbfc393eeca93749,redis.set,1254.58,requests/s,True,{}
+1ddf73ad334f2030a19052c1bbfc393eeca93749,redis.set.p99,71.231,ms,False,{}
+1ddf73ad334f2030a19052c1bbfc393eeca93749,redis.get,1058.23,requests/s,True,{}
+1ddf73ad334f2030a19052c1bbfc393eeca93749,redis.get.p99,69.951,ms,False,{}
+1ddf73ad334f2030a19052c1bbfc393eeca93749,postgres.transactions,103.865908,transactions/s,True,{}
+1ddf73ad334f2030a19052c1bbfc393eeca93749,postgres.latency,154.045,ms,False,{}
+1ddf73ad334f2030a19052c1bbfc393eeca93749,postgres.p99,1036.97,ms,False,{}
+43a23dfe0024afd3d2b0232e987d0292919a9b24,nginx.requests,2619.39,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+43a23dfe0024afd3d2b0232e987d0292919a9b24,nginx.p99,629.93,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+43a23dfe0024afd3d2b0232e987d0292919a9b24,redis.set,855.45,requests/s,True,{}
+43a23dfe0024afd3d2b0232e987d0292919a9b24,redis.set.p99,92.927,ms,False,{}
+43a23dfe0024afd3d2b0232e987d0292919a9b24,redis.get,705.98,requests/s,True,{}
+43a23dfe0024afd3d2b0232e987d0292919a9b24,redis.get.p99,112.191,ms,False,{}
+43a23dfe0024afd3d2b0232e987d0292919a9b24,postgres.transactions,67.484898,transactions/s,True,{}
+43a23dfe0024afd3d2b0232e987d0292919a9b24,postgres.latency,237.09,ms,False,{}
+43a23dfe0024afd3d2b0232e987d0292919a9b24,postgres.p99,1602.401,ms,False,{}
+57027f36023190c727527668932f439bcc2ceb62,nginx.requests,2406.87,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 31, 'http_errors': 0}"
+57027f36023190c727527668932f439bcc2ceb62,nginx.p99,722.98,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 31, 'http_errors': 0}"
+57027f36023190c727527668932f439bcc2ceb62,redis.set,1215.22,requests/s,True,{}
+57027f36023190c727527668932f439bcc2ceb62,redis.set.p99,84.927,ms,False,{}
+57027f36023190c727527668932f439bcc2ceb62,redis.get,1576.68,requests/s,True,{}
+57027f36023190c727527668932f439bcc2ceb62,redis.get.p99,44.959,ms,False,{}
+57027f36023190c727527668932f439bcc2ceb62,postgres.transactions,57.92713,transactions/s,True,{}
+57027f36023190c727527668932f439bcc2ceb62,postgres.latency,276.209,ms,False,{}
+57027f36023190c727527668932f439bcc2ceb62,postgres.p99,2494.866,ms,False,{}
+159fdc3e01dca5fdbc412fcd8b239895733a270d,nginx.requests,546.46,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+159fdc3e01dca5fdbc412fcd8b239895733a270d,nginx.p99,805.42,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+159fdc3e01dca5fdbc412fcd8b239895733a270d,redis.set,526.6,requests/s,True,{}
+159fdc3e01dca5fdbc412fcd8b239895733a270d,redis.set.p99,149.119,ms,False,{}
+159fdc3e01dca5fdbc412fcd8b239895733a270d,redis.get,755.44,requests/s,True,{}
+159fdc3e01dca5fdbc412fcd8b239895733a270d,redis.get.p99,105.727,ms,False,{}
+159fdc3e01dca5fdbc412fcd8b239895733a270d,postgres.transactions,22.998547,transactions/s,True,{}
+159fdc3e01dca5fdbc412fcd8b239895733a270d,postgres.latency,695.696,ms,False,{}
+159fdc3e01dca5fdbc412fcd8b239895733a270d,postgres.p99,3282.165,ms,False,{}
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,nginx.requests,3151.84,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,nginx.p99,748.39,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,redis.set,699.99,requests/s,True,{}
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,redis.set.p99,111.999,ms,False,{}
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,redis.get,545.44,requests/s,True,{}
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,redis.get.p99,143.615,ms,False,{}
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,postgres.transactions,57.519805,transactions/s,True,{}
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,postgres.latency,278.165,ms,False,{}
+4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,postgres.p99,1646.242,ms,False,{}
+314bd592085c0720ef519f6edbc5f41440ff78d4,nginx.requests,828.64,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 98, 'http_errors': 0}"
+314bd592085c0720ef519f6edbc5f41440ff78d4,nginx.p99,1670.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 98, 'http_errors': 0}"
+314bd592085c0720ef519f6edbc5f41440ff78d4,redis.set,665.24,requests/s,True,{}
+314bd592085c0720ef519f6edbc5f41440ff78d4,redis.set.p99,136.191,ms,False,{}
+314bd592085c0720ef519f6edbc5f41440ff78d4,redis.get,902.14,requests/s,True,{}
+314bd592085c0720ef519f6edbc5f41440ff78d4,redis.get.p99,86.079,ms,False,{}
+314bd592085c0720ef519f6edbc5f41440ff78d4,postgres.transactions,13.502619,transactions/s,True,{}
+314bd592085c0720ef519f6edbc5f41440ff78d4,postgres.latency,1184.955,ms,False,{}
+314bd592085c0720ef519f6edbc5f41440ff78d4,postgres.p99,8503.007,ms,False,{}
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,nginx.requests,1783.64,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,nginx.p99,1200.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,redis.set,830.88,requests/s,True,{}
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,redis.set.p99,102.015,ms,False,{}
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,redis.get,738.64,requests/s,True,{}
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,redis.get.p99,105.407,ms,False,{}
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,postgres.transactions,42.855277,transactions/s,True,{}
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,postgres.latency,373.35,ms,False,{}
+aac98ec816b080cc49c4dd55e8e61ffdfae73aee,postgres.p99,2981.76,ms,False,{}
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,nginx.requests,2280.74,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,nginx.p99,985.08,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,redis.set,892.86,requests/s,True,{}
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,redis.set.p99,92.031,ms,False,{}
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,redis.get,775.67,requests/s,True,{}
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,redis.get.p99,99.967,ms,False,{}
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,postgres.transactions,36.997186,transactions/s,True,{}
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,postgres.latency,432.465,ms,False,{}
+fcb813b12e5ba8d17d71fd560f724434a7dd85f5,postgres.p99,2216.312,ms,False,{}
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,nginx.requests,1857.27,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 28, 'http_errors': 0}"
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,nginx.p99,1230.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 28, 'http_errors': 0}"
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,redis.set,688.56,requests/s,True,{}
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,redis.set.p99,129.023,ms,False,{}
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,redis.get,779.24,requests/s,True,{}
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,redis.get.p99,94.975,ms,False,{}
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,postgres.transactions,23.488258,transactions/s,True,{}
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,postgres.latency,681.191,ms,False,{}
+a7b01a2dfc6d18360651d737d5a320b53b6b5697,postgres.p99,3981.973,ms,False,{}
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,nginx.requests,1336.55,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 45, 'http_errors': 0}"
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,nginx.p99,1190.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 45, 'http_errors': 0}"
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,redis.set,570.56,requests/s,True,{}
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,redis.set.p99,141.183,ms,False,{}
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,redis.get,658.07,requests/s,True,{}
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,redis.get.p99,111.487,ms,False,{}
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,postgres.transactions,26.562716,transactions/s,True,{}
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,postgres.latency,602.348,ms,False,{}
+bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,postgres.p99,3327.623,ms,False,{}
+55363fa0a04524d11efeaadee734d2db1756ed27,nginx.requests,2197.3,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 6, 'http_errors': 0}"
+55363fa0a04524d11efeaadee734d2db1756ed27,nginx.p99,1320.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 6, 'http_errors': 0}"
+55363fa0a04524d11efeaadee734d2db1756ed27,redis.set,772.16,requests/s,True,{}
+55363fa0a04524d11efeaadee734d2db1756ed27,redis.set.p99,108.031,ms,False,{}
+55363fa0a04524d11efeaadee734d2db1756ed27,redis.get,719.23,requests/s,True,{}
+55363fa0a04524d11efeaadee734d2db1756ed27,redis.get.p99,104.831,ms,False,{}
+55363fa0a04524d11efeaadee734d2db1756ed27,postgres.transactions,38.524069,transactions/s,True,{}
+55363fa0a04524d11efeaadee734d2db1756ed27,postgres.latency,415.325,ms,False,{}
+55363fa0a04524d11efeaadee734d2db1756ed27,postgres.p99,2940.557,ms,False,{}
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,nginx.requests,1977.98,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,nginx.p99,1140.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 0, 'http_errors': 0}"
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,redis.set,638.68,requests/s,True,{}
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,redis.set.p99,121.983,ms,False,{}
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,redis.get,607.57,requests/s,True,{}
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,redis.get.p99,120.127,ms,False,{}
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,postgres.transactions,41.68743,transactions/s,True,{}
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,postgres.latency,383.809,ms,False,{}
+ee1f40759a50b1800c98c1c369afd5b3e44ad987,postgres.p99,2278.57,ms,False,{}
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,nginx.requests,1681.46,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,nginx.p99,988.31,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,redis.set,575.08,requests/s,True,{}
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,redis.set.p99,142.207,ms,False,{}
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,redis.get,594.11,requests/s,True,{}
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,redis.get.p99,123.583,ms,False,{}
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,postgres.transactions,15.376436,transactions/s,True,{}
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,postgres.latency,1040.553,ms,False,{}
+dd3dba6c2270f0da97218e11ecbb1fc52f30119e,postgres.p99,12359.065,ms,False,{}
+f611db9b771b2b6775357555d2517af044fca4f0,nginx.requests,1230.16,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 48, 'http_errors': 0}"
+f611db9b771b2b6775357555d2517af044fca4f0,nginx.p99,1080.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 48, 'http_errors': 0}"
+f611db9b771b2b6775357555d2517af044fca4f0,redis.set,591.68,requests/s,True,{}
+f611db9b771b2b6775357555d2517af044fca4f0,redis.set.p99,140.799,ms,False,{}
+f611db9b771b2b6775357555d2517af044fca4f0,redis.get,588.61,requests/s,True,{}
+f611db9b771b2b6775357555d2517af044fca4f0,redis.get.p99,121.279,ms,False,{}
+f611db9b771b2b6775357555d2517af044fca4f0,postgres.transactions,21.100629,transactions/s,True,{}
+f611db9b771b2b6775357555d2517af044fca4f0,postgres.latency,758.271,ms,False,{}
+f611db9b771b2b6775357555d2517af044fca4f0,postgres.p99,9487.833,ms,False,{}
+555702282d4536a865dfffb1cd4f6028f196e7e8,nginx.requests,1546.83,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 30, 'http_errors': 0}"
+555702282d4536a865dfffb1cd4f6028f196e7e8,nginx.p99,1620.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 30, 'http_errors': 0}"
+555702282d4536a865dfffb1cd4f6028f196e7e8,redis.set,600.77,requests/s,True,{}
+555702282d4536a865dfffb1cd4f6028f196e7e8,redis.set.p99,129.023,ms,False,{}
+555702282d4536a865dfffb1cd4f6028f196e7e8,redis.get,590.33,requests/s,True,{}
+555702282d4536a865dfffb1cd4f6028f196e7e8,redis.get.p99,124.031,ms,False,{}
+555702282d4536a865dfffb1cd4f6028f196e7e8,postgres.transactions,23.968958,transactions/s,True,{}
+555702282d4536a865dfffb1cd4f6028f196e7e8,postgres.latency,667.53,ms,False,{}
+555702282d4536a865dfffb1cd4f6028f196e7e8,postgres.p99,3873.349,ms,False,{}
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,nginx.requests,1388.85,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 51, 'http_errors': 0}"
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,nginx.p99,1350.0,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 51, 'http_errors': 0}"
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,redis.set,724.22,requests/s,True,{}
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,redis.set.p99,120.127,ms,False,{}
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,redis.get,715.08,requests/s,True,{}
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,redis.get.p99,105.919,ms,False,{}
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,postgres.transactions,22.83852,transactions/s,True,{}
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,postgres.latency,700.571,ms,False,{}
+ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce,postgres.p99,5537.864,ms,False,{}
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,nginx.requests,829.89,requests/s,True,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,nginx.p99,552.2,ms,False,"{'connect_errors': 0, 'read_errors': 0, 'write_errors': 0, 'timeouts': 32, 'http_errors': 0}"
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,redis.set,786.14,requests/s,True,{}
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,redis.set.p99,131.711,ms,False,{}
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,redis.get,844.86,requests/s,True,{}
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,redis.get.p99,90.879,ms,False,{}
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,postgres.transactions,33.863525,transactions/s,True,{}
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,postgres.latency,472.485,ms,False,{}
+004a777879ff629f6e0ca3d09ad09fa3452bcc4d,postgres.p99,3284.708,ms,False,{}
