@@ -1,0 +1,61 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_recvmsg-original",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-cache-value-r21",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_recvmsg-cache-value-r21",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-cache-value-r21",
+      "files": "{tree}/raw/redis-tcp-cache-value-20261127/package/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-cache-value-r21",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-cache-value-r21",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-cache-value-r21",
+      "files": "{tree}/raw/redis-tcp-cache-value-20261127/package/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    },
+    {
+      "id": "tcp_close-original",
+      "baseline": "tcp_close-original",
+      "family": "redis-tcp-get-cache-value-r21",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    },
+    {
+      "id": "tcp_close-cache-value-r21",
+      "baseline": "tcp_close-original",
+      "family": "redis-tcp-get-cache-value-r21",
+      "files": "{tree}/raw/redis-tcp-cache-value-20261127/package/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    }
+  ],
+  "log_level": 7,
+  "mount_bpffs": true
+}

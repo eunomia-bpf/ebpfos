@@ -19,13 +19,13 @@ struct rc_connection {
  struct rc_request requests[RC_PENDING];
  unsigned char input[RC_FRAME], output[RC_FRAME], peek[RC_FRAME];
  unsigned char fast[RC_VALUE + 32];
- struct rc_entry scratch;
 };
 struct rc_shared {
  unsigned int initialized;
  struct mutex mutex;
  unsigned long epoch, writers;
  bool disabled;
+ struct rc_entry scratch;
 };
 /* Ordinary replaceable C definitions survive the existing unit extractor as
  * GLOBAL_ALLOCATED map declarations. libbpf pinning must share their IDs. */
@@ -101,7 +101,7 @@ static inline struct rc_connection *rc_connection(struct rc_shared *s, struct so
  return c;
 }
 
-static inline struct rc_entry *rc_lookup(struct rc_shared *s, const unsigned char *p, unsigned int n)
+static inline struct rc_entry *rc_lookup(struct rc_shared *s, const unsigned char *p, unsigned int n, unsigned int *reply_length)
 {
  struct rc_key key = {};
  struct rc_entry *e;
@@ -111,28 +111,31 @@ static inline struct rc_entry *rc_lookup(struct rc_shared *s, const unsigned cha
  e = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
   (&uc1_redis_cache, &key);
  /* The fast path serves only a present, current, small reply. */
- if (!e || e->epoch != s->epoch || !e->reply_length || e->reply_length > RC_VALUE + 32) return NULL;
+ if (!e || e->epoch != s->epoch) return NULL;
+ unsigned int length = e->reply_length;
+ if (!length || length > RC_VALUE + 32) return NULL;
+ *reply_length = length;
  return e;
 }
 
-static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
+static inline void rc_fill(struct rc_shared *s,
  struct rc_request *r, const unsigned char *reply, unsigned int n)
 {
  struct rc_key key = {};
  unsigned int at = 1, key_length = r->length;
  int value;
- if (!n || n > sizeof(c->scratch.data) || key_length > RC_KEY ||
+ if (!n || n > sizeof(s->scratch.data) || key_length > RC_KEY ||
   reply[0] != '$' || rc_number(reply, n, &at, &value) != 1 ||
   value < 0 || value > RC_VALUE || n != at + value + 2) return;
  key.length = key_length;
  memcpy(key.data, r->key, key_length);
- c->scratch.epoch = s->epoch;
- c->scratch.reply_length = n;
- memcpy(c->scratch.data, reply, n);
+ s->scratch.epoch = s->epoch;
+ s->scratch.reply_length = n;
+ memcpy(s->scratch.data, reply, n);
  /* Failure just leaves a miss; it cannot fabricate a Redis value. The LRU
   * map bounds payload capacity, excluding kernel map bookkeeping. */
  ((long (*)(const void *, const void *, const void *, unsigned long))
-  (unsigned long)BPF_FUNC_map_update_elem)(&uc1_redis_cache, &key, &c->scratch, BPF_ANY);
+  (unsigned long)BPF_FUNC_map_update_elem)(&uc1_redis_cache, &key, &s->scratch, BPF_ANY);
 }
 
 /* Both streams compact toward the start. Count copied bytes with a signed
@@ -203,7 +206,7 @@ static inline void rc_output(struct rc_shared *s, struct rc_connection *c,
   if (length < 0 || !c->pending) { rc_disable(s); return; }
   r = &c->requests[c->head++ & (RC_PENDING - 1)];
   if (r->kind != RC_GET) s->writers--;
-  else if (!s->writers && r->epoch == s->epoch) rc_fill(s, c, r, c->output, length);
+  else if (!s->writers && r->epoch == s->epoch) rc_fill(s, r, c->output, length);
   c->pending--;
   used = rc_compact(c->output, used, length);
   c->output_length = used;

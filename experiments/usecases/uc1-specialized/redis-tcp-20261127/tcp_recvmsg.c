@@ -45,10 +45,11 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 		if (!uc1_redis_disabled && !c->fast_length && !c->pending && !c->input_length &&
 		    !uc1_redis_writers && frame > 0 && rc_classify(&command) == RC_GET &&
 		    command.size[1] <= RC_KEY) {
-			struct rc_entry *e = rc_lookup(s, command.arg[1], command.size[1]);
+			unsigned int reply_length;
+			struct rc_entry *e = rc_lookup(s, command.arg[1], command.size[1], &reply_length);
 			if (e) {
-				memcpy(c->fast, e->data, e->reply_length);
-				c->fast_length = e->reply_length;
+				memcpy(c->fast, e->data, reply_length);
+				c->fast_length = reply_length;
 				c->fast_request = frame;
 			}
 		}
