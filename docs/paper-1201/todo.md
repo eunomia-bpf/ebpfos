@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 02:13服务侧case2（RQ7/RQ5）：1903第七臂pair-03-upstream完整0，现7/10臂3/5对；候选nginx1184.32req/s、p99912.2ms、40timeout，host28.79原样保留。trusted1/verified0/pubrest1/1/errors0，六clientworker/五字节/buildELFvalidation/pg0，build128.025402143s；原普通/site拒绝保持。完整raw/result/七臂window/progress已留，pair-03-image未完，不算第四对差值，前三对描述性中位−370ms不变；按中位差值+完整性/发布恢复规则继续，超时并列。1822/1823仍46结束、progressT0159不变，无新guest/重跑/编译/设置或准入变化。
+
 USECASE11-27 02:10（RQ7/RQ5）：原计时组1875新增pair03控制臂完整0，8/10臂4/5对，中位差−7.178929089s；新增差+22.143384435s，load控制28.87/候选31.96，控制nginx p99 1000ms/PG2542.052ms。1921新增pair01控制臂完整0，4/10臂2/5对，中位差+2.439912177s；新增差+28.562804560s，同load28.87/31.96，控制nginx p99 1470ms/PG3559.651ms。新两臂16项返回码/构建ELFvalidation均0，完整raw和服务超时保持；两组仍pending，未按未完组中位数作保留判定，无新guest/重跑。已有统计读取器pairs-summary.py补支持缺一臂及新返回数据归档，实际解析的nested errors字段保留；台账/RQ7现构建222臂+服务6=228，N/M/首个合格时刻不变。
 
 VERIFY第46个结束guest的原始数据、逐版本表及publish区间更新完成 6279a72158；46结束/41收据，真实修复流整体仍未完成。

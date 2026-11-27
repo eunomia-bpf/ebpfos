@@ -361,3 +361,32 @@ site refusals remain explicit. The one cohort continues under the current
 median paired-difference rule,with no exclusion,replay or new guest here.
 Real-fix batches1822/1823 remain42 ended guests,matching progressT0027.
 No compiler,loader,pipeline,setting or image change;image CC/LD/AR0/0/0.
+
+The seventh arm,pair-03-upstream,completes0 with a guest completion marker
+and no debugger. Its complete raw directory,result,the seven-arm original
+window table and progress-through-pair-03-upstream.json are retained.
+This fourth candidate has no completed paired control;pair-03-image is
+active. The three paired differences stay+390,-981.28,-370ms,descriptive
+median-370ms. No fourth difference or complete five-pair verdict is inferred.
+
+The new candidate records nginx1184.32requests/s,p99912.2ms and40 timeouts;
+connect/read/write/HTTP errors are0. Redis SET/GET p99 are109.567/93.055ms,
+PostgreSQL p995100.513ms and TPS35.265517. Background libbpf build takes
+128.025402143s. Build/ELF/validation,launch/controller,six client/worker
+statuses,five byte-integrity phases and pg_amcheck all return0. These
+successful returncodes do not remove request timeouts,which remain beside
+the pending decision under the median paired-difference rule.
+
+Program6 loads trusted after ordinary-13 and publishes/restores1/1 with
+errors0,operations0 and pipeline_bugs0. Publish311.959533ms,detach0.046091ms.
+The prior site refusal and unverified tier remain explicit. All clients
+started;only Redis remains active at midrun and all have finished after
+withdrawal. Export elapsed2939.7467631641775s. Host load1 max28.79 and
+vCPU runqueue wait8472525.56584ms stay in the record,with no exclusion.
+
+There are7/10 arms,3/5 complete pairs;integrity passes for all seven returned
+arms and publication/restoration passes for all four returned candidates.
+The original cohort continues unchanged under9b2312e512. No guest,repeat,
+compile,loader or pipeline change is introduced by this collection step.
+Real-fix batches1822/1823 remain46 ended guests,matching progressT0159.
+Image CC/LD/AR0/0/0;data-only update,with no new code tests.
