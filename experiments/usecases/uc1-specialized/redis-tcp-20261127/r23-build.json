@@ -36,12 +36,17 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-split-copy-r23",
-  "status": "first send ordinary/site queued;recvclose2066results retained",
+  "status": "guest OOM;candidate ordinaryunknown/siteOPEN2",
   "source_commit": "bcb38cf8e2",
   "producer_job": "2071",
   "producer_receipt": "/workspaces/store/queue/job-2071/trials/1795795926844621832/receipt.json",
   "producer_returncode": 0,
   "producer_entries": 3,
   "admission_job": "2072",
-  "admission_receipt": "/workspaces/store/queue/job-2072/trials/1795796003972501180/receipt.json"
+  "admission_receipt": "/workspaces/store/queue/job-2072/trials/1795796003972501180/receipt.json",
+  "admission_returncode": 0,
+  "review_job": 2074,
+  "review_receipt": "/workspaces/store/queue/job-2074/trials/1795796464880215079/receipt.json",
+  "review_returncode": 0,
+  "result": "r23-result.json"
 }

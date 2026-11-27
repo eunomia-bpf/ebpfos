@@ -1,0 +1,36 @@
+{
+  "source_commit": "bcb38cf8e2",
+  "producer_job": 2071,
+  "admission_job": 2072,
+  "review_job": 2074,
+  "outer_returncode": 0,
+  "export_returncode": 0,
+  "launch_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_sendmsg-original",
+      "normal": "verified",
+      "site": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-split-copy-r23",
+      "normal": "load_infrastructure",
+      "site": "open",
+      "failures": 0,
+      "pending": 2
+    }
+  ],
+  "guest_oom": true,
+  "killed_process": "python3.12 pid74",
+  "candidate_control_present": false,
+  "candidate_direct_status": "load_infrastructure",
+  "candidate_child_status": 9,
+  "candidate_terminal": null,
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-split-copy-sites-20261127",
+  "limits": "No candidate ordinary terminal,not admission or safety rejection;no precise loop culprit inferred.Recvclose2066 retained."
+}
