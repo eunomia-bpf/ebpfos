@@ -17,6 +17,10 @@ ROOT=Path(__file__).resolve().parents[2] if len(Path(__file__).resolve().parents
 sys.path.insert(0,str(ROOT))
 
 HERE=Path(__file__).resolve().parent
+# Official gVisor runsc 20261123.1 (apt index hash match), staged by the coordinator 2026-11-27;
+# the native-gvisor arm runs the same untrusted container under it (systrap, host network).
+GVISOR=Path('/workspaces/store/gvisor-runsc-20261127/x/usr/bin/runsc')
+RUNSC='/usr/bin/runsc --root=/run/runsc --network=host --ignore-cgroups do -force-overlay=false -quiet -- '
 STAGES=ROOT/'experiments/measure/rungs/04-isolation/2026-11-20/stages'
 
 
@@ -273,7 +277,8 @@ def application_arm(args):
     import importlib,subprocess
     from experiments.perf.attribution.applications import runtime_dependencies
     case=importlib.import_module('experiments.usecases.uc1-specialized.application_cases')
-    image='native' if args.arm=='native-out' else 'aot'
+    image='native' if args.arm in ('native-out','native-gvisor') else 'aot'
+    gvisor=args.arm=='native-gvisor'
     run=args.run or 'case5-view-'+args.arm
     output=args.tree/'raw/usecase-applications'/run;output.mkdir(parents=True,exist_ok=True)
     retained=args.tree/'raw/case5-view-20261123/retained'
@@ -297,11 +302,13 @@ def application_arm(args):
         if binary.is_file() and os.access(binary,os.X_OK):
             files['kst/'+binary.name]=binary
     files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
+    if gvisor:files['usr/bin/runsc']=GVISOR
     tests=''
     for name in sorted(key for key in files if key.startswith('kst/')):
         binary=Path(name).name
         command=('/bin/busybox sh -o pipefail -c "/'+name+' /service-data/nginx/lower-before | /bin/busybox cat"'
             if binary=='splice_read' else '/'+name)
+        if gvisor:command=RUNSC+command
         tests+=('echo CASE5_TEST '+binary+' > /dev/console\n'
             '/bin/busybox timeout 40 '+command+' > /output/'+binary+'.out 2>&1\n'
             'test_rc=$?\necho "$test_rc" > /output/'+binary+'.rc\n'
@@ -317,8 +324,7 @@ $bb mount --bind /service-data/container-merged /service-data/nginx
 echo $? > /output/container-root.rc
 $bb cat /proc/self/cgroup > /output/container.cgroup
 $bb cat /proc/self/mountinfo > /output/container.mountinfo
-"$@"
-server=$?
+@SERVER@
 echo "$server" > /output/container-server.rc
 $bb cat /sys/fs/cgroup/case4-nginx/cgroup.procs > /output/container.procs
 $bb cat /sys/fs/cgroup/case4-nginx/cgroup.threads > /output/container.threads
@@ -329,6 +335,12 @@ done
 /usr/bin/python3.12 /case5-view.py --guest-file-operations > /output/container-files.json 2> /output/container-files.stderr
 echo $? > /output/container-files.rc
 '''+tests+'exit "$server"\n'
+    server=('$bb mkdir -p /run/runsc\n'+RUNSC+'/bin/busybox sh -c \'"$@"; echo $? > /output/gvisor-server.rc; while :; do /bin/busybox sleep 3600; done\' sh "$@" > /output/gvisor.out 2>&1 &\n'
+        'echo $! > /output/gvisor.pid\ni=0\n'
+        'while [ $i -lt 600 ] && [ ! -s /output/gvisor-server.rc ]; do $bb sleep 0.1; i=$((i+1)); done\n'
+        'echo $i > /output/gvisor-start.ticks\n'
+        'server=$($bb cat /output/gvisor-server.rc 2>/dev/null || echo 124)\n') if gvisor else '"$@"\nserver=$?\n'
+    hook=hook.replace('@SERVER@\n',server)
     path=output/'container.sh';path.write_text(hook);subprocess.run(['sh','-n',path],check=True)
     mapping=output/'container-files.json';mapping.write_text(json.dumps({k:str(v) for k,v in files.items()},indent=2)+'\n')
     argv=['--tree',str(args.tree),'--image',image,'--run',run,'--peer-services',
@@ -358,7 +370,7 @@ def main():
     parser.add_argument('--service-data-disk',type=Path)
     parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')
-    parser.add_argument('--arm',choices=('native-out','aot-out','aot-census-view'))
+    parser.add_argument('--arm',choices=('native-out','native-gvisor','aot-out','aot-census-view'))
     parser.add_argument('--guest-memory-mib',type=int,default=2048,
         help='guest memory for this arm; the 2 GiB plan value is the default')
 
