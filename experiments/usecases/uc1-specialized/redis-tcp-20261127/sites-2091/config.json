@@ -1,0 +1,45 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_recvmsg-original",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-fixed-get-r27",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_recvmsg-fixed-get-r27",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-fixed-get-r27",
+      "files": "{tree}/raw/redis-tcp-fixed-get-20261127/package/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_close-original",
+      "baseline": "tcp_close-original",
+      "family": "redis-tcp-fixed-get-r27",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    },
+    {
+      "id": "tcp_close-fixed-get-r27",
+      "baseline": "tcp_close-original",
+      "family": "redis-tcp-fixed-get-r27",
+      "files": "{tree}/raw/redis-tcp-fixed-get-20261127/package/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "mount_bpffs": true,
+  "log_bytes": 301989888,
+  "retain_live_log": true
+}

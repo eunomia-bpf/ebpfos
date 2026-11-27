@@ -29,7 +29,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "producer completed;first full ordinary/site report next",
+  "status": "both candidate roots ordinaryverified;standalone site recv3fail169pending/close2fail10pending",
   "coordinator_note": "2026-11-27 18:50Z minimal prefetched fixed GET before broader path",
   "roots": [
     "tcp_recvmsg",
@@ -39,5 +39,8 @@
   "producer_job": "2090",
   "producer_receipt": "/workspaces/store/queue/job-2090/trials/1795805753118862008/receipt.json",
   "producer_returncode": 0,
-  "producer_entries": 2
+  "producer_entries": 2,
+  "admission_job": 2091,
+  "admission_receipt": "/workspaces/store/queue/job-2091/trials/1795805813764518465/receipt.json",
+  "review_job": 2092
 }
