@@ -447,3 +447,16 @@ and its QEMU process are running; no completed pair or keep decision is
 claimed. No make/compiler command runs in this workload (CC/LD/AR0/0/0 in
 preparation); actual worker outputs and integrity remain to be collected.
 No repeat of the earlier 1670/1680/1993/2003 experiments was submitted.
+
+### Job2014 preparation failure
+
+The cohort stopped before any timed arm. Control launch.rc124 came from the
+existing warm-ready 6000 x 0.05s loop, while scale200 pgbench had inserted
+20,000,000 rows in 289.42s and was creating primary keys. The exception about
+missing publication.rc is downstream of that setup exit. Archive export0
+does not make the arm valid; scan/TPS/integrity/publication remain missing.
+A GFP_ATOMIC order1 page-allocation warning is retained; the exported log
+contains no OOM kill. Full guest output/serial, scripts and queue receipt
+are retained in pg-cohort-failed-2014. No performance inference is made.
+The named repair uses event readiness in this profile and continues the
+original five-pair plan with fresh readyfix raw names, keeping the failed disk.

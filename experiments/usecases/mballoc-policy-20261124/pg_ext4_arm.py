@@ -69,6 +69,17 @@ def patch(disk, arm, record, scale=None, seconds=None, scan=False, prepare=False
             files['usr/local/bin/psql'] = psql
             files.update(postgres_runtime_files(apps, (psql,)))
             files['mballoc-sequential-scan.sql'] = Path(__file__).with_name('sequential-scan.sql')
+        if scan:
+            # Scale200 initialization continues past the old small-data 300s
+            # warm-ready loop (job2014). Readiness is an event; the existing
+            # host serial-idle watchdog still bounds a stalled guest.
+            old = 'for attempt in $($bb seq 1 6000); do'
+            new = 'while [ "$ready" -eq 0 ]; do'
+            if mount_file is None:
+                script = script.replace(old, new, 1)
+            else:
+                path = Path(files[mount_file])
+                path.write_text(path.read_text().replace(old, new, 1))
         patched = []
         for name, value in files.items():
             path = Path(value) if isinstance(value, (str, Path)) else None

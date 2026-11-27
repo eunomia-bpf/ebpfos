@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 P1作业2014已结束rc1：首控制臂guest launch124，scale200灌20M行用289.42s后仍在建主键，原warm-ready固定6000×0.05s准备循环提前退出；无scan/TPS/完整配对/发布结果。导出0仅为归档；GFP_ATOMIC order1页分配警告保留，未见OOM-kill，队列peakPSS2264801280B、budget_exceeded=false。14份原始归档/脚本/回执在pg-cohort-failed-2014，原盘保留。具名修复仅本profile改为等待原ready事件，host watchdog及scale/clients/SQL/时长/放置/规则不变，原五对用readyfix路径续跑，尚未提交续作业。
+
 VERIFY 2026-11-27 P1：计划/源码完成7f8fd41750；十臂真实脚本prepare均0、psql依赖67文件missing0。唯一五对KVM作业2014已提交并核对队列选中trial1795771587381066941（VERIFY/kvm/8GiB参考、12GiB地址上限），首个original臂QEMU正在运行。scale200/16clients/4workers/60s、同路径与放置不变，无完整配对/收益判定；无镜像编译或新检查。完成后收集原十臂raw/scan/TPS/完整性/发布恢复/host contention，不重提cohort。
 
 VERIFY 2026-11-27：block-completion lookup三限制关闭完成 c1a20a8413。下一步P1 r4 PostgreSQL单一五对，计划pg-cohort-plan.md已先定：scale200/16clients/4workers/60s，2GiB4vCPU、host0–3及同一guest数据/WAL路径；扫描大于guest内存的accounts表再跑TPS，两个指标分别按中位配对收益>0且完整性/发布恢复通过判定。复用原r4包和模板，不重编/调优/加检查；结果pending。

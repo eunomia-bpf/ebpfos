@@ -1,0 +1,28 @@
+{
+  "arm": "policy",
+  "template": "/workspaces/store/trees/edit-loop-native/raw/mballoc-policy-20261124/pg-flags.ext4",
+  "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-20261127/pair-00-original.ext4",
+  "runner": "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+  "argv": [
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--image",
+    "native",
+    "--run",
+    "20261127-mballoc-r4-pg-pair-00-original",
+    "--switch-application",
+    "database",
+    "--scope-from-start",
+    "switch-run",
+    "--service-data-disk",
+    "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-20261127/pair-00-original.ext4"
+  ],
+  "initdb_files": [
+    "case4-database.sh"
+  ],
+  "pgbench_scale": 200,
+  "pgbench_seconds": 60,
+  "data": "/service-data/policy-rel/data",
+  "wal": "/service-data/policy-wal/pg_wal",
+  "qemu_drive": "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-20261127/pair-00-original.ext4"
+}

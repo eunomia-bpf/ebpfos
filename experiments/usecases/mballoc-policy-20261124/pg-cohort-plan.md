@@ -48,9 +48,9 @@ cohort, not a discarded pilot. No image/component compilation or added checks.
 Command: `sh experiments/usecases/mballoc-policy-20261124/run-pg-cohort.sh`
 via tools.jobs submit --kvm --lane VERIFY, memory reference 8 GiB, inherited
 address-space limit 12 GiB. Raw disks/status/extent outputs:
-/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-20261127.
+/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-readyfix-20261127.
 Guest archives, standard switch metrics and host contention:
-raw/usecase-applications/20261127-mballoc-r4-pg-pair-<00..04>-<original|r4>.
+raw/usecase-applications/20261127-mballoc-r4-pg-readyfix-pair-<00..04>-<original|r4>.
 Completion requires ten arms and five actual pairs, with partial failures
 retained. No partial-prefix keep decision; report medians/differences and the
 limits of a shared host. The paper and its numbers remain paused.
@@ -58,3 +58,19 @@ limits of a shared host. The paper and its numbers remain paused.
 The standard workloads and scan outputs follow PostgreSQL 16's official
 [pgbench documentation](https://www.postgresql.org/docs/16/pgbench.html) and
 [EXPLAIN documentation](https://www.postgresql.org/docs/16/sql-explain.html).
+
+## Named preparation defect, job2014
+
+The first control reached 20,000,000 inserted rows in 289.42s and was still
+creating primary keys when the small-data runner's 6000 x 0.05s warm-ready
+loop expired. Guest launch.rc124; exported returncode0 only confirms export.
+No scan, warm-ready database marker, timed clients, publication or pair result
+exists. A kernel page-allocation warning is retained, with no OOM-kill marker
+in the exported kernel log. The failure is retained under pg-cohort-failed-2014.
+
+For this large-table profile the adapter replaces that fixed preparation loop
+with the same warm-ready condition as an event wait. The existing host
+serial-idle watchdog is unchanged. This repairs premature setup termination;
+scale, SQL, cache, clients, duration, placement, policy, keep rule and all
+measurement settings are unchanged. The failed setup consumes no timed pair;
+continue the original five pairs using the readyfix raw names above.
