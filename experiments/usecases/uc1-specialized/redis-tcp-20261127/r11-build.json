@@ -31,7 +31,7 @@
     "tcp_recvmsg_locked"
   ],
   "producer_returncode": 0,
-  "status": "first ordinary/site report1978 running;no publication or measurements",
+  "status": "first ordinary/site report1978 complete0;recv/send rejected,close ordinary verified/site open;not published",
   "host_protocol_diagnostic": {
     "compile_job": 1975,
     "run_job": 1976,

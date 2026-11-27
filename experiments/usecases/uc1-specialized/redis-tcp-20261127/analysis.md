@@ -1,6 +1,19 @@
 # Redis TCP GET component: production and admission results
 
-Current: r10 producer1970 compiled three roots. First ordinary/site report1971
+Current: r11 producer1977 compiled three roots;host diagnostic1976 passed
+ASan/UBSan,including exact versus zero-padded command prefixes. First
+ordinary/site report1978 completed0. Receive still rejects-13 at map end22640
+(293315 processed),send rejects-13 at the same endpoint (313144 processed),
+and close verifies2755. Item19 rejects receive/send and leaves close open.
+Originals verify and inherit sites reflexively. No component was published,
+executed or timed. Buffer initialization alone has not established admission.
+Circular16MiB verbose logs remain incomplete (receive306,062,300 and
+send262,604,367 true bytes);ordinary exporter controls separately retain the
+complete refusal summaries. Requests,receipts,raw archives,controls and full
+site review are in sites-1978 and r11-result.json. The current host diagnostic
+is protocol evidence only,not a checker proof or performance measurement.
+
+R10 historical: r10 producer1970 compiled three roots. First ordinary/site report1971
 completed0: receive rejects-13 at map end22640 (83558 processed), send now
 rejects-13 at map end22640 (313144 processed), and close verifies2755.
 Item19 rejects receive/send and leaves close open; none is admitted for
