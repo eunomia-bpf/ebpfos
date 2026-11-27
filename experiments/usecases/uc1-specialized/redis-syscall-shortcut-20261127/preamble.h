@@ -7,7 +7,11 @@
 #include <trace/events/sock.h>
 /* Existing frozen Native trace thunks, not new helpers or implementations. */
 extern void call_trace_sock_recv_length(struct sock *, int, int);
-extern void call_trace_sock_send_length(struct sock *, int, int);
+/* Stock net/socket.c body: send thunk is not a Native callable export. */
+static noinline void call_trace_sock_send_length(struct sock *sk, int ret, int flags)
+{
+ trace_sock_send_length(sk, ret, 0);
+}
 /* Resolve the currently installed TCP callbacks; a ULP or alternate socket
  * implementation retains the complete stock path. No fd pointer is cached. */
 static __always_inline struct socket *uc1_tcp_file(struct file *file, bool write)

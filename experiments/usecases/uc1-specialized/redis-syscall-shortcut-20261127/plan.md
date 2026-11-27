@@ -60,3 +60,9 @@ Redis fd activity and bad-fd/zero-length/socket semantics are observed in the
 same real guest,not used to add a verifier gate. Stop Redis before withdrawal
 and retain publication/restoration plus values checked through stock peers.
 No other disk or kernel is prepared. Paper/story/design/settings unchanged.
+
+Producer2102 lacked net/rps.h declaration;2103 compiles but send trace thunk
+is not Native-callable and its image provider0_25100/lowered.bc is absent.
+Compile the byte-preserved net/socket.c send trace thunk in this component
+through existing support-function;receive remains an actual Native export.
+No compiler/provider-map/export/Native changes. All failed raw is retained.
