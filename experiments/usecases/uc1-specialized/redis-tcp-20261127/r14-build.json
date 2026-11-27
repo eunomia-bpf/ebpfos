@@ -1,0 +1,41 @@
+{
+  "version": "redis-tcp-cache-u32-end-r14",
+  "source_commit": "0a2f611478",
+  "producer_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-u32-end-20261127",
+    "--function",
+    "tcp_sendmsg",
+    "--also-function",
+    "tcp_recvmsg",
+    "--also-function",
+    "tcp_close",
+    "--definitions",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127",
+    "--preamble",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/preamble.h",
+    "--source",
+    "net/ipv4/tcp.c",
+    "--recipe",
+    "net/ipv4/.tcp.o.cmd",
+    "--import-callee",
+    "tcp_recvmsg_locked"
+  ],
+  "status": "source committed;production and diagnostic pending",
+  "host_protocol_diagnostic": {
+    "compile_job": 1988,
+    "run_job": null,
+    "returncode": null,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  }
+}
