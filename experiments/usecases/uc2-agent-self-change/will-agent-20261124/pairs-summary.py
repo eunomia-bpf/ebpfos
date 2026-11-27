@@ -54,13 +54,15 @@ def collect(run,destination,job,raw_root):
     def retain(row):
         source=Path(row['raw']);target=destination/source.name
         result=target/'result.json'
-        if result.exists():return json.loads(result.read_text())
+        if result.exists():
+            retained=json.loads(result.read_text())
+            if retained.get('nginx_errors'):return retained
         # These are returned guest data, not sources or a second build tree.
         # Running/unreturned arm directories are never copied.
-        shutil.copytree(source,target,dirs_exist_ok=True)
+        if not result.exists():shutil.copytree(source,target,dirs_exist_ok=True)
         codes={p.name.removesuffix('.gz'):read(source/'run',p.name.removesuffix('.gz')).strip()
                for p in (source/'run').glob('*.gz')
-               if p.name.endswith(('.rc.gz','-rc.gz'))}
+               if p.name.endswith(('.rc.gz','-rc.gz')) and p.name!='whiteout.rc.gz'}
         metrics=parse(source/'run',['nginx','redis','database'],'postgres')
         publication=json.loads(read(source,'switch-metrics.json'))['publication']
         context=json.loads((source/'contention.json').read_text())
@@ -69,8 +71,7 @@ def collect(run,destination,job,raw_root):
             build_seconds=build['wall_ns']/1e9,build_rc=build['returncode'],
             elf_rc=build['elf_returncode'],validation_rc=build.get('validation_returncode'),
             return_codes=codes,service_p99_ms={k:v['value'] for k,v in metrics.items() if k.endswith('.p99')},
-            nginx_errors={k:v['value'] for k,v in metrics.items() if k.startswith('nginx.') and
-                k.split('.')[-1] in ('connect_errors','read_errors','write_errors','timeouts','http_errors')},
+            nginx_errors=metrics['nginx.requests']['errors'],
             publication=None if publication is None else {k:publication.get(k) for k in
                 ('loaded_programs','linked_entries','restored_entries','publication_error','restoration_error','pipeline_bugs')},
             host_load1_max=context.get('host_load1_max'),
