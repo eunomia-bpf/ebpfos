@@ -168,11 +168,13 @@
       "native"
     ],
     "scope": "Existing producer compiles only the single skbuff.c component with the canonical source overlay/original field facts;first report includes only skb_try_coalesce and its retained original. No other roots or old cohorts are loaded. No layout install,publication,guest workload,timing,full W2,or per-byte lifetime proof is implied.",
-    "status": "producer2024 complete0;14 bound roots;dry2available;first coalescer-only report next",
+    "status": "producer2024 complete;first original/common-coalescer-only ordinary and item19 report queued",
     "source_plan_commit": "343cab10ef",
     "package_job": "2024",
     "package_receipt": "/workspaces/store/queue/job-2024/trials/1795773701572167394/receipt.json",
     "package_returncode": 0,
-    "package_result": "source-results/W2-2024/result.json"
+    "package_result": "source-results/W2-2024/result.json",
+    "admission_job": "2025",
+    "admission_receipt": "/workspaces/store/queue/job-2025/trials/1795773903816627200/receipt.json"
   }
 }
