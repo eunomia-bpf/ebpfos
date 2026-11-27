@@ -1,0 +1,61 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_recvmsg-original",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-inline-framing-r15",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_recvmsg-inline-framing-r15",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-inline-framing-r15",
+      "files": "{tree}/raw/redis-tcp-inline-framing-20261127/package/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-inline-framing-r15",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-inline-framing-r15",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-inline-framing-r15",
+      "files": "{tree}/raw/redis-tcp-inline-framing-20261127/package/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    },
+    {
+      "id": "tcp_close-original",
+      "baseline": "tcp_close-original",
+      "family": "redis-tcp-get-inline-framing-r15",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    },
+    {
+      "id": "tcp_close-inline-framing-r15",
+      "baseline": "tcp_close-original",
+      "family": "redis-tcp-get-inline-framing-r15",
+      "files": "{tree}/raw/redis-tcp-inline-framing-20261127/package/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    }
+  ],
+  "log_level": 7,
+  "mount_bpffs": true
+}
