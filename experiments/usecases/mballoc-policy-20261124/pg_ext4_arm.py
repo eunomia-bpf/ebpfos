@@ -20,7 +20,7 @@ RUNNER = ROOT/'experiments/usecases/uc1-specialized/application_cases.py'
 MOUNT = '/bin/busybox mount -t ext4 /dev/vda /service-data\n'
 
 
-def patch(disk, arm, record, scale=None, seconds=None):
+def patch(disk, arm, record, scale=None, seconds=None, scan=False, prepare=False):
     import experiments.perf.realtime.run as guest_run
     original = guest_run.execute
 
@@ -62,6 +62,13 @@ def patch(disk, arm, record, scale=None, seconds=None):
             copy.write_text(Path(files[mount_file]).read_text().replace(MOUNT, MOUNT+extra, 1))
             files[mount_file] = copy
             record['mount_file'] = mount_file
+        if scan:
+            from experiments.perf.attribution.applications import postgres_runtime_files
+            apps = ROOT.parent/'store/apps/static'
+            psql = apps/'_build/postgresql-16.4/src/bin/psql/psql'
+            files['usr/local/bin/psql'] = psql
+            files.update(postgres_runtime_files(apps, (psql,)))
+            files['mballoc-sequential-scan.sql'] = Path(__file__).with_name('sequential-scan.sql')
         patched = []
         for name, value in files.items():
             path = Path(value) if isinstance(value, (str, Path)) else None
@@ -84,6 +91,16 @@ def patch(disk, arm, record, scale=None, seconds=None):
                     if " -c16 -j4 -T30 " not in text:
                         raise SystemExit('timed pgbench -T30 not found in the database script')
                     text = text.replace(" -c16 -j4 -T30 ", f" -c16 -j4 -T{seconds} ")
+                if scan:
+                    marker = 'pgbench --random-seed=42 -n -M prepared -c16 -j4 -T5 '
+                    prefix = ('/bin/busybox cat /proc/meminfo > /output/database-scan-meminfo.txt\n'
+                              'echo MBALLOC_SCAN_START > /dev/console\n'
+                              'psql -X -v ON_ERROR_STOP=1 -h /tmp/pg/socket -U postgres -d postgres '
+                              '-f /mballoc-sequential-scan.sql > /output/database-scan.txt '
+                              '2>/output/database-scan.stderr\n'
+                              'echo $? > /output/database-scan.rc\n'
+                              'echo MBALLOC_SCAN_DONE > /dev/console\n')
+                    text = text.replace(marker, prefix+marker, 1)
                 copy.write_text(text)
                 files[name] = copy
                 patched.append(name)
@@ -96,6 +113,11 @@ def patch(disk, arm, record, scale=None, seconds=None):
         Path(out).mkdir(parents=True, exist_ok=True)
         (Path(out)/'mballoc-arm.json').write_text(json.dumps(record, indent=2)+'\n')
         (Path(out)/'mballoc-guest-script.sh').write_text(script)
+        if prepare:
+            for path in (Path(out)/'mballoc-guest-script.sh', *(Path(files[name]) for name in patched)):
+                subprocess.run(['sh', '-n', str(path)], check=True)
+            print(json.dumps(dict(prepared=str(out), guest=False, **record)))
+            raise SystemExit(0)
         return original(tree, out, image, settings, *args, **kwargs)
     guest_run.execute = execute
 
@@ -107,16 +129,19 @@ def main():
     p.add_argument('--disk', type=Path, required=True, help='fresh copy for this boot')
     p.add_argument('--pgbench-scale', type=int, help='pgbench -i scale (runner default 1)')
     p.add_argument('--pgbench-seconds', type=int, help='timed pgbench window (runner default 30)')
+    p.add_argument('--sequential-scan', action='store_true', help='record one PostgreSQL heap scan before warmup')
+    p.add_argument('--prepare-only', action='store_true', help='prepare the same guest files without copying a disk or booting')
     p.add_argument('runner', nargs=argparse.REMAINDER, help='-- then the runner arguments')
     a = p.parse_args()
     argv = a.runner[1:] if a.runner[:1] == ['--'] else a.runner
-    if a.disk.exists():
+    if a.disk.exists() and not a.prepare_only:
         raise SystemExit('disk copy exists; each boot gets a fresh copy')
     a.disk.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['cp', '--sparse=always', str(a.template), str(a.disk)], check=True)
+    if not a.prepare_only:
+        subprocess.run(['cp', '--sparse=always', str(a.template), str(a.disk)], check=True)
     argv = [*argv, '--service-data-disk', str(a.disk)]
     record = dict(arm=a.arm, template=str(a.template), disk=str(a.disk), runner=str(RUNNER), argv=argv)
-    patch(a.disk, a.arm, record, a.pgbench_scale, a.pgbench_seconds)
+    patch(a.disk, a.arm, record, a.pgbench_scale, a.pgbench_seconds, a.sequential_scan, a.prepare_only)
     spec = importlib.util.spec_from_file_location('application_cases', RUNNER)
     module = importlib.util.module_from_spec(spec)
     sys.modules['application_cases'] = module

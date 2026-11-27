@@ -1,3 +1,5 @@
+The P1 [PostgreSQL adapter](../experiments/usecases/mballoc-policy-20261124/pg_ext4_arm.py) reuses the existing application switch runner with a writable marked ext4 disk. Its optional SQL scan stages the existing psql client; [run-pg-cohort.sh](../experiments/usecases/mballoc-policy-20261124/run-pg-cohort.sh) sequences the single authorized five-pair r4 cohort.
+
 # Code map
 
 The UC1 [block index experiment](../experiments/usecases/uc1-specialized/block-index-20261127/analysis.md)

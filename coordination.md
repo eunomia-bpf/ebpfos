@@ -1,3 +1,5 @@
+VERIFY 2026-11-27：block-completion lookup三限制关闭完成 c1a20a8413。下一步P1 r4 PostgreSQL单一五对，计划pg-cohort-plan.md已先定：scale200/16clients/4workers/60s，2GiB4vCPU、host0–3及同一guest数据/WAL路径；扫描大于guest内存的accounts表再跑TPS，两个指标分别按中位配对收益>0且完整性/发布恢复通过判定。复用原r4包和模板，不重编/调优/加检查；结果pending。
+
 VERIFY 2026-11-27 block-completion lookup记录关闭：三项具名限制为请求来源作用域（IRQ全局init_mm，BLK_CGROUP未启用）、request_queue.mq_ops(+16)→blk_mq_ops.complete(+72)缺对象resolver/install及lease、CONFIG_IO_URING未启用且三个Native syscall为ENOSYS。沿用1992/1993/2003证据，guest oracle4096查询0值错；无候选/普通site/发布恢复或性能结论，原五对未消耗。本次仅关闭记录，无新运行/编译/检查；下一项P1 mballoc r4 PostgreSQL五对。
 
 VERIFY11-27 06:42第三路线前置结果（case1）：保留build/.config:252为# CONFIG_IO_URING is not set；2251的CONFIG_IO_URING_BPF=y未启用core。Native ELF独立核对setup/enter/register三入口各8B，均mov -38→RAX;ret（ENOSYS），地址0xffffffff812836e0/6f0/700，Kconfig/Makefile/sys_ni来源及原反汇编、输入路径/时间/大小留block-index-20261127/io-uring-route。仅保留配置/二进制观察，未称实际调用；按“若未启用记录准确符号”条件完成记录，无新guest/编译/读取器/完成入口/候选/普通site/发布或五对计时，原cohort未消耗；冻结镜像及配置未改。

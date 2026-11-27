@@ -244,3 +244,5 @@ The operator asked that these requirements be recorded. Text as the coordinator 
 5. 广度。五个 case 分别落在不同子系统，选择粒度覆盖进程、文件、请求，新版本的作者覆盖开发者、运营者、agent。
 
 Every case study, plan and lane task is checked against this standard before work starts. The approved case studies are in docs/implementation.md ("Case studies the operator approved come first").
+
+VERIFY 2026-11-27, RQ2 P1: [r4 PostgreSQL cohort plan](../experiments/usecases/mballoc-policy-20261124/pg-cohort-plan.md), supporting evidence for whether the observed layout benefit improves large-table scan time and TPS. Earlier unpaired throughput is confounded by host contention; one five-pair cohort uses scale 200, 16 clients, four workers, 60 seconds and identical guest paths/placement. Admission is established by the assigned task; preparation/review and execution are pending. Paper impact is the tested policy/workload boundary; no paper edit.

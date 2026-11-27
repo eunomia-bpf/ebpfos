@@ -419,3 +419,15 @@ identical extent change in both runs - while this run's witness lost the
 breakpoint to an interrupt that arrived first. Recorded as observed; the run is
 not repeated, because the operator's one-run rule is about results and this run
 gave a complete, internally consistent one.
+
+## PostgreSQL paired performance continuation (VERIFY, 2026-11-27)
+
+The new [cohort plan](pg-cohort-plan.md) fixes one five-pair cohort before
+timing: scale 200, 16 clients, four workers, 60 seconds, one heap scan of
+the larger-than-guest-memory accounts table, same guest paths and placement.
+The existing r4 package and marked template are reused. Sequential scan and
+TPS each use median paired benefit greater than zero plus existing integrity
+and publication/restoration checks. This continuation adds paired performance
+evidence to the earlier extent result; it does not rerun those old arms.
+Results are pending. Kernel, image, Native, settings outside this explicitly
+assigned workload, admission rules and paper files retain their state.
