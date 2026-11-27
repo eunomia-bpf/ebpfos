@@ -1,0 +1,90 @@
+"""Batch this fixed CSV through the existing single-component producer only."""
+import argparse
+import csv
+from collections import defaultdict
+from importlib import import_module
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[4]
+sys.path.insert(0,str(ROOT))
+from runtime.link.source_proposal import prepare
+from runtime.link.image import prepare as package
+from tools.aot.outputs import write_if_changed
+from tools.common import thread_map
+
+HERE=Path(__file__).resolve().parent
+TREE=Path('/workspaces/store/trees/edit-loop-native')
+OUT=TREE/'raw/memory-safety-fixes-20261127/components'
+
+
+def groups(pairs=None):
+    result=defaultdict(list)
+    for row in csv.DictReader((HERE/'selected-pairs.csv').open()):
+        if pairs and row['pair'] not in pairs:continue
+        result[row['commit'],row['source']].append(row)
+    return list(result.values())
+
+
+def produce_group(rows):
+    commit,source=rows[0]['commit'],rows[0]['source']
+    functions=[r['function'] for r in rows]
+    folder=OUT/commit/source.replace('/','_')
+    folder.mkdir(parents=True,exist_ok=True)
+    record=dict(commit=commit,source=source,functions=functions,
+        pairs=[r['pair'] for r in rows],halves=[],original=False,codegen_options=[],
+        image_build=False,guest=False,publication=False)
+    for version in ['old','new']:
+        work=folder/version;work.mkdir(exist_ok=True)
+        half=dict(version=version,output=str(work),entries=[],status='pending')
+        record['halves'].append(half)
+        try:
+            roots=[]
+            if 'historical' in rows[0]['projection']:
+                text=(ROOT/'kernel'/source).read_text()
+                scan=import_module('experiments.usecases.component-composition.alternate').scan
+                spans=[(b,e) for n,b,e in scan(text) if n==functions[0]]
+                if len(spans)!=1:raise ValueError('historical root source span ambiguous')
+                b,e=spans[0]
+                proposed=text[:b]+(Path(rows[0]['raw'])/version/(functions[0]+'.c')).read_text()+text[e:]
+                changed=work/Path(source).name;write_if_changed(changed,proposed)
+                roots=[dict(type='file',name=str(ROOT/'kernel'/source),
+                    **{'external-contents':str(changed),'use-external-name':False})]
+            else:
+                raw=Path(rows[0]['raw'])
+                projection=json.loads((raw/'projection.json').read_text())
+                for name in projection['files']:
+                    changed=raw/version/name
+                    if changed.is_file():roots.append(dict(type='file',name=str(ROOT/'kernel'/name),
+                        **{'external-contents':str(changed),'use-external-name':False}))
+            overlay=work/'source-overlay.json'
+            write_if_changed(overlay,json.dumps(dict(version=0,roots=roots),indent=2)+'\n')
+            path=Path(source);recipe=path.parent/('.'+path.with_suffix('.o').name+'.cmd')
+            entries=prepare(TREE,recipe,functions,work/'component',source=ROOT/'kernel'/source,
+                overlay=overlay,targets=functions,original=False,codegen_options=())
+            entries=[dict(e,tier='auto') for e in entries]
+            package(entries,work/'package')
+            half.update(status='produced' if entries else 'no emitted entry',entries=entries,
+                package=str(work/'package'),files=str(work/'package/files.json'))
+        except Exception as error:
+            half.update(status='producer failure',error=str(error),error_type=type(error).__name__)
+        write_if_changed(folder/'preparation.json',json.dumps(record,indent=2)+'\n')
+        print(json.dumps(dict(commit=commit,source=source,version=version,
+            status=half['status'],entry_count=len(half['entries']))),flush=True)
+    return record
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pairs',nargs='+',help='selected CSV pair IDs; omit for all')
+    args=parser.parse_args()
+    with thread_map(produce_group,groups(args.pairs),jobs=2) as values:
+        list(values)
+    records=[json.loads(p.read_text()) for p in sorted(OUT.glob('*/*/preparation.json'))]
+    write_if_changed(OUT/'preparation.json',json.dumps(dict(records=records,
+        image_build=False,guest=False,publication=False),indent=2)+'\n')
+
+
+if __name__=='__main__':main()

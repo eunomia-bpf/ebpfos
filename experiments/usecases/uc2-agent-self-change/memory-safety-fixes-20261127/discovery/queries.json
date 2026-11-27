@@ -1,0 +1,6 @@
+{
+  "ext4-kasan": "repo:torvalds/linux KASAN ext4",
+  "tcp-memory": "repo:torvalds/linux \"tcp:\" \"use-after-free\"",
+  "mm-kasan": "repo:torvalds/linux KASAN \"mm:\"",
+  "vfs-null": "repo:torvalds/linux \"NULL pointer\" \"fs:\""
+}

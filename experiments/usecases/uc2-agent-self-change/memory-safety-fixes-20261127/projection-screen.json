@@ -1,0 +1,1700 @@
+[
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/af_inet.c",
+      "net/ipv6/af_inet6.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/af_inet.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 548 (offset -1 lines).\nchecking file net/ipv6/af_inet6.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/af_inet.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 548 (offset -1 lines).\npatching file net/ipv6/af_inet6.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "1ab3fb564f20b78615a6d88b8c90da292f29e227",
+    "subject": "tcp: Don't clear saddr before ->put_port().",
+    "pairs": [
+      {
+        "commit": "1ab3fb564f20b78615a6d88b8c90da292f29e227",
+        "parent": "cdf84b850584574fc81bd80990d3bf1cf81b6a00",
+        "subject": "tcp: Don't clear saddr before ->put_port().",
+        "source": "net/ipv4/af_inet.c",
+        "function": "__inet_bind",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/1ab3fb564f20b78615a6d88b8c90da292f29e227"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "mm/vmscan.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file mm/vmscan.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4511 (offset -241 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/vmscan.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4511 (offset -241 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "9436a736a148e3499cc1932b866d840803fbf764",
+    "subject": "mm: mglru: splice all generations when reparenting a memcg",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "mm/filemap.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file mm/filemap.c\nHunk #1 FAILED at 3968.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file mm/filemap.c\nHunk #1 FAILED at 3968.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "cf5518aa1832d82b391ac2492863ae6a7315827c",
+    "subject": "mm/filemap: stop fault-around when the walk steps back",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "mm/kasan/kasan_test_c.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file mm/kasan/kasan_test_c.c\nUnreversed patch detected!  Ignoring -R.\nHunk #2 succeeded at 1061 (offset -10 lines).\nHunk #3 succeeded at 2364 (offset -9 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/kasan/kasan_test_c.c\nUnreversed patch detected!  Ignoring -R.\nHunk #2 succeeded at 1061 (offset -10 lines).\nHunk #3 succeeded at 2364 (offset -9 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "97a5aa11cc0cfe4dedd436c32793320b490c4331",
+    "subject": "mm/kasan/kunit: add double-free tests involving kfree_rcu_sheaf()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "include/linux/kasan.h",
+      "mm/kasan/common.c",
+      "mm/kasan/generic.c",
+      "mm/kasan/kasan.h",
+      "mm/slub.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file include/linux/kasan.h\nUnreversed patch detected!  Ignoring -R.\nchecking file mm/kasan/common.c\nUnreversed patch detected!  Ignoring -R.\nHunk #2 succeeded at 221 (offset -11 lines).\nHunk #3 succeeded at 232 (offset -11 lines).\nHunk #4 succeeded at 250 (offset -11 lines).\nHunk #5 succeeded at 536 (offset -11 lines).\nchecking file mm/kasan/generic.c\nUnreversed patch detected!  Ignoring -R.\nchecking file mm/kasan/kasan.h\nUnreversed patch detected!  Ignoring -R.\nchecking file mm/slub.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 2604 (offset -118 lines).\nHunk #2 succeeded at 2620 (offset -118 lines).\nHunk #3 succeeded at 5938 (offset -360 lines).\nHunk #4 FAILED at 6344.\nHunk #5 succeeded at 6594 (offset -383 lines).\n1 out of 5 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file include/linux/kasan.h\nchecking file mm/kasan/common.c\nHunk #2 succeeded at 221 (offset -11 lines).\nHunk #3 succeeded at 232 (offset -11 lines).\nHunk #4 succeeded at 250 (offset -11 lines).\nHunk #5 succeeded at 536 (offset -11 lines).\nchecking file mm/kasan/generic.c\nchecking file mm/kasan/kasan.h\nchecking file mm/slub.c\nHunk #1 succeeded at 2604 (offset -118 lines).\nHunk #2 succeeded at 2620 (offset -118 lines).\nHunk #3 succeeded at 5938 (offset -360 lines).\nHunk #4 FAILED at 6344.\nHunk #5 succeeded at 6594 (offset -383 lines).\n1 out of 5 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "e212c463eee96b2568d8c85ca4ee63049dbb18f2",
+    "subject": "mm/kasan: detect double-free involving kfree_rcu_sheaf()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "include/linux/tcp.h",
+      "net/ipv6/tcp_ipv6.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file include/linux/tcp.h\nUnreversed patch detected!  Ignoring -R.\nchecking file net/ipv6/tcp_ipv6.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 567 (offset -11 lines).\nHunk #2 succeeded at 778 (offset -11 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file include/linux/tcp.h\nUnreversed patch detected!  Ignoring -R.\npatching file net/ipv6/tcp_ipv6.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 567 (offset -11 lines).\nHunk #2 succeeded at 778 (offset -11 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "8e069fd3fd396b89af417e50b359bc9892dd41cd",
+    "subject": "tcp: ipv6: do not read ireq->pktopts from tcp_v6_send_synack()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "mm/memcontrol.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file mm/memcontrol.c\nHunk #1 FAILED at 2457.\nHunk #2 FAILED at 4466.\n2 out of 2 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file mm/memcontrol.c\nHunk #1 FAILED at 2457.\nHunk #2 succeeded at 4188 (offset -275 lines).\n1 out of 2 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "dd94d8c7660a60dbfcd425e0d10120de6d02a7bd",
+    "subject": "mm: memcontrol: fix NULL pointer deref and UAF from high_work_func() on dying memcg",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "kernel/fork.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file kernel/fork.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 962 (offset -8 lines).\nHunk #2 succeeded at 2457 (offset -53 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file kernel/fork.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 962 (offset -8 lines).\nHunk #2 succeeded at 2457 (offset -53 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "5cf0881344cfa0a3b558107741884d8f43269d7b",
+    "subject": "fork: Let nobody keep a task that may not come to life",
+    "pairs": [
+      {
+        "commit": "5cf0881344cfa0a3b558107741884d8f43269d7b",
+        "parent": "aa6439028dc39230e62917ba0a7dafdc103564cf",
+        "subject": "fork: Let nobody keep a task that may not come to life",
+        "source": "kernel/fork.c",
+        "function": "dup_task_struct",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5cf0881344cfa0a3b558107741884d8f43269d7b"
+      },
+      {
+        "commit": "5cf0881344cfa0a3b558107741884d8f43269d7b",
+        "parent": "aa6439028dc39230e62917ba0a7dafdc103564cf",
+        "subject": "fork: Let nobody keep a task that may not come to life",
+        "source": "kernel/fork.c",
+        "function": "copy_process",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5cf0881344cfa0a3b558107741884d8f43269d7b"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "mm/rmap.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file mm/rmap.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 2068 (offset -207 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/rmap.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 2068 (offset -207 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "984c0700854e35779a2bcce6b02783e709b6efa2",
+    "subject": "mm/rmap: don't discard lazyfree THPs at PMD level",
+    "pairs": [
+      {
+        "commit": "984c0700854e35779a2bcce6b02783e709b6efa2",
+        "parent": "f5cfc8e3b20ad71949a1e5623ff45882c063a71b",
+        "subject": "mm/rmap: don't discard lazyfree THPs at PMD level",
+        "source": "mm/rmap.c",
+        "function": "try_to_unmap_one",
+        "changed_sides": "new",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/984c0700854e35779a2bcce6b02783e709b6efa2"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "mm/pgtable-generic.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file mm/pgtable-generic.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/pgtable-generic.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "2fb552b0bee70c24c092720028ab4620f5eb2646",
+    "subject": "mm: don't schedule deferred kernel page table freeing while booting",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "mm/migrate_device.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file mm/migrate_device.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1403 (offset -20 lines).\nHunk #2 succeeded at 1446 (offset -20 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/migrate_device.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1403 (offset -20 lines).\nHunk #2 succeeded at 1446 (offset -20 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "dc41e961a269f2ca4196e669d6d8e05480899cd4",
+    "subject": "mm/migrate_device: avoid out-of-bounds writes for compound folios",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "mm/pagewalk.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file mm/pagewalk.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/pagewalk.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "aedf2efd18977e0cef7eb963166e2b1fcc0aa321",
+    "subject": "mm/pagewalk: fix stale walk->action escaping walk_pmd_range()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "mm/huge_memory.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file mm/huge_memory.c\nHunk #1 succeeded at 4188 (offset 75 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file mm/huge_memory.c\nHunk #1 succeeded at 4188 (offset 75 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "e923bd21058ea02fd0dcd3549d151d143fd036e5",
+    "subject": "mm/huge_memory: unlock i_mmap_rwsem before releasing after-split folios",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "fs/ext4/ext4_jbd2.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/ext4_jbd2.c\nHunk #1 FAILED at 432.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/ext4_jbd2.c\nHunk #1 FAILED at 432.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "aceadbccd428fb8e6593b27a3091d961f80225d1",
+    "subject": "ext4: don't track metadata buffers on an inode during fast commit replay",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/aio.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/aio.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 529 (offset 1 line).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/aio.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 529 (offset 1 line).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "d53b5aa5cfae27e4d236fc0ab9581085d27f7d33",
+    "subject": "aio: fix NULL deref when a fault races ring truncation",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/inet_connection_sock.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/inet_connection_sock.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 681 (offset -2 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/inet_connection_sock.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 681 (offset -2 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "62754aad50d0b30938bd8ce30b43474ce502a2af",
+    "subject": "tcp: fix request_sock use-after-free during Fast Open accept()",
+    "pairs": [
+      {
+        "commit": "62754aad50d0b30938bd8ce30b43474ce502a2af",
+        "parent": "b507828c7b6135ff7a4b69eba6e33502b4839fb9",
+        "subject": "tcp: fix request_sock use-after-free during Fast Open accept()",
+        "source": "net/ipv4/inet_connection_sock.c",
+        "function": "inet_csk_accept",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/62754aad50d0b30938bd8ce30b43474ce502a2af"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/core/sock_reuseport.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/core/sock_reuseport.c\nUnreversed patch detected!  Ignoring -R.\nHunk #2 succeeded at 692 (offset -1 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/core/sock_reuseport.c\nUnreversed patch detected!  Ignoring -R.\nHunk #2 succeeded at 692 (offset -1 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "8c011697f76abf3b2302718a7a1c50e36d849f28",
+    "subject": "tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF",
+    "pairs": [
+      {
+        "commit": "8c011697f76abf3b2302718a7a1c50e36d849f28",
+        "parent": "1f2c5183fc0902892648f0453e38c0951cef3fec",
+        "subject": "tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF",
+        "source": "net/core/sock_reuseport.c",
+        "function": "reuseport_attach_prog",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/8c011697f76abf3b2302718a7a1c50e36d849f28"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/core/skbuff.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1911 (offset -2 lines).\nHunk #2 succeeded at 1932 (offset -2 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/core/skbuff.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1911 (offset -2 lines).\nHunk #2 succeeded at 1932 (offset -2 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "8b67debdfbf6b370312ebec5c9e0a1c39b5c7733",
+    "subject": "net: skbuff: uncharge trimmed zerocopy frags on error",
+    "pairs": [
+      {
+        "commit": "8b67debdfbf6b370312ebec5c9e0a1c39b5c7733",
+        "parent": "6a01fb125ba6474cb97f14b68fe5435d3cdd08e5",
+        "subject": "net: skbuff: uncharge trimmed zerocopy frags on error",
+        "source": "net/core/skbuff.c",
+        "function": "skb_zerocopy_iter_stream",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/8b67debdfbf6b370312ebec5c9e0a1c39b5c7733"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/tcp_input.c",
+      "net/ipv4/tcp_ipv4.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/tcp_input.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 5254 (offset -36 lines).\nchecking file net/ipv4/tcp_ipv4.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1953 (offset -4 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/tcp_input.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 5254 (offset -36 lines).\npatching file net/ipv4/tcp_ipv4.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1953 (offset -4 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "1c46780dec48893b8c25fd5e33a3127e8dc39dd4",
+    "subject": "tcp: do not coalesce segments after FIN",
+    "pairs": [
+      {
+        "commit": "1c46780dec48893b8c25fd5e33a3127e8dc39dd4",
+        "parent": "71b06766b7c49ed5f489b8bd104f82ff164d67a3",
+        "subject": "tcp: do not coalesce segments after FIN",
+        "source": "net/ipv4/tcp_input.c",
+        "function": "tcp_try_coalesce",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/1c46780dec48893b8c25fd5e33a3127e8dc39dd4"
+      },
+      {
+        "commit": "1c46780dec48893b8c25fd5e33a3127e8dc39dd4",
+        "parent": "71b06766b7c49ed5f489b8bd104f82ff164d67a3",
+        "subject": "tcp: do not coalesce segments after FIN",
+        "source": "net/ipv4/tcp_ipv4.c",
+        "function": "tcp_v4_timewait_ack",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/1c46780dec48893b8c25fd5e33a3127e8dc39dd4"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "include/linux/tcp.h",
+      "include/net/request_sock.h",
+      "net/core/filter.c",
+      "net/ipv4/inet_connection_sock.c",
+      "net/ipv4/tcp_input.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file include/linux/tcp.h\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 608 (offset -14 lines).\nchecking file include/net/request_sock.h\nUnreversed patch detected!  Ignoring -R.\nchecking file net/core/filter.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 5967 (offset -221 lines).\nchecking file net/ipv4/inet_connection_sock.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 868 (offset -1 lines).\nHunk #2 FAILED at 908.\nHunk #3 succeeded at 965 (offset -14 lines).\n1 out of 3 hunks FAILED\nchecking file net/ipv4/tcp_input.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 7580 (offset -91 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file include/linux/tcp.h\nHunk #1 succeeded at 608 (offset -14 lines).\nchecking file include/net/request_sock.h\nchecking file net/core/filter.c\nHunk #1 succeeded at 5967 (offset -221 lines).\nchecking file net/ipv4/inet_connection_sock.c\nHunk #1 succeeded at 868 (offset -1 lines).\nHunk #2 FAILED at 908.\nHunk #3 succeeded at 965 (offset -14 lines).\n1 out of 3 hunks FAILED\nchecking file net/ipv4/tcp_input.c\nHunk #1 succeeded at 7580 (offset -91 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "2b9fd1a0abf0c1c7200be7a33cfeeca1c68089b6",
+    "subject": "tcp: free saved_syn after an RCU grace period",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv6/tcp_ipv6.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv6/tcp_ipv6.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 596 (offset -11 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv6/tcp_ipv6.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 596 (offset -11 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "fafbc4051123d5459ea6950899cec08ed946e278",
+    "subject": "tcp: ipv6: free ireq->ipv6_opt after an RCU grace period",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/tcp_ipv4.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/tcp_ipv4.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 3541 (offset -8 lines).\nHunk #2 succeeded at 3556 (offset -8 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/tcp_ipv4.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 3541 (offset -8 lines).\nHunk #2 succeeded at 3556 (offset -8 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "647b81ddefc6364290e67bf33c89d54971f8995e",
+    "subject": "tcp: wait for TIME_WAIT teardown before freeing per-netns ehash",
+    "pairs": [
+      {
+        "commit": "647b81ddefc6364290e67bf33c89d54971f8995e",
+        "parent": "7b1fd973214de07b83468a1363856f048aa2d80a",
+        "subject": "tcp: wait for TIME_WAIT teardown before freeing per-netns ehash",
+        "source": "net/ipv4/tcp_ipv4.c",
+        "function": "tcp_v4_timewait_ack",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/647b81ddefc6364290e67bf33c89d54971f8995e"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "net/ipv4/tcp.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file net/ipv4/tcp.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 5109 (offset -18 lines).\nHunk #2 FAILED at 5163.\n1 out of 2 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file net/ipv4/tcp.c\nHunk #1 succeeded at 5109 (offset -18 lines).\nHunk #2 FAILED at 5163.\n1 out of 2 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "dbd62ad55a4c898f5a4c9edb20c0c062afb799df",
+    "subject": "tcp: avoid double destroy in tcp_abort() of an unaccepted child",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/tcp_output.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/tcp_output.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 3885 (offset -1 lines).\nHunk #2 succeeded at 3903 (offset -1 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/tcp_output.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 3885 (offset -1 lines).\nHunk #2 succeeded at 3903 (offset -1 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "fe99bbeee5c5dbd3abc30721a8079ced59649d97",
+    "subject": "tcp: fix use-after-free of retransmit_skb_hint in tcp_send_synack()",
+    "pairs": [
+      {
+        "commit": "fe99bbeee5c5dbd3abc30721a8079ced59649d97",
+        "parent": "26cc0e69cce062cd3aa6fae33074684669c35a71",
+        "subject": "tcp: fix use-after-free of retransmit_skb_hint in tcp_send_synack()",
+        "source": "net/ipv4/tcp_output.c",
+        "function": "tcp_send_synack",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/fe99bbeee5c5dbd3abc30721a8079ced59649d97"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/tcp.c",
+      "net/ipv4/tcp_dctcp.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/tcp.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4564 (offset 3 lines).\nchecking file net/ipv4/tcp_dctcp.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/tcp.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4564 (offset 3 lines).\npatching file net/ipv4/tcp_dctcp.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "385e474086c2e7e29e2dded690be40dc273e20ee",
+    "subject": "tcp: fix use-after-free in do_tcp_getsockopt(TCP_CC_INFO)",
+    "pairs": [
+      {
+        "commit": "385e474086c2e7e29e2dded690be40dc273e20ee",
+        "parent": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+        "subject": "tcp: fix use-after-free in do_tcp_getsockopt(TCP_CC_INFO)",
+        "source": "net/ipv4/tcp.c",
+        "function": "do_tcp_getsockopt",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/385e474086c2e7e29e2dded690be40dc273e20ee"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/tcp.c",
+      "net/ipv4/tcp_cong.c",
+      "net/ipv4/tcp_dctcp.c",
+      "net/ipv4/tcp_minisocks.c",
+      "net/ipv4/tcp_output.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/tcp.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4579 (offset 3 lines).\nchecking file net/ipv4/tcp_cong.c\nUnreversed patch detected!  Ignoring -R.\nchecking file net/ipv4/tcp_dctcp.c\nUnreversed patch detected!  Ignoring -R.\nchecking file net/ipv4/tcp_minisocks.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 508 (offset 1 line).\nchecking file net/ipv4/tcp_output.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4091 (offset -1 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/tcp.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4579 (offset 3 lines).\npatching file net/ipv4/tcp_cong.c\nUnreversed patch detected!  Ignoring -R.\npatching file net/ipv4/tcp_dctcp.c\nUnreversed patch detected!  Ignoring -R.\npatching file net/ipv4/tcp_minisocks.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 508 (offset 1 line).\npatching file net/ipv4/tcp_output.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 4091 (offset -1 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+    "subject": "tcp: fix use-after-free in do_tcp_getsockopt(TCP_CONGESTION)",
+    "pairs": [
+      {
+        "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+        "parent": "7e1d6caa9c6bd8e89a0639ae44be8b23f43386fc",
+        "subject": "tcp: fix use-after-free in do_tcp_getsockopt(TCP_CONGESTION)",
+        "source": "net/ipv4/tcp.c",
+        "function": "do_tcp_getsockopt",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5271b79b7ad68dcb222e893773f92bdabf7750f3"
+      },
+      {
+        "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+        "parent": "7e1d6caa9c6bd8e89a0639ae44be8b23f43386fc",
+        "subject": "tcp: fix use-after-free in do_tcp_getsockopt(TCP_CONGESTION)",
+        "source": "net/ipv4/tcp_cong.c",
+        "function": "tcp_assign_congestion_control",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5271b79b7ad68dcb222e893773f92bdabf7750f3"
+      },
+      {
+        "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+        "parent": "7e1d6caa9c6bd8e89a0639ae44be8b23f43386fc",
+        "subject": "tcp: fix use-after-free in do_tcp_getsockopt(TCP_CONGESTION)",
+        "source": "net/ipv4/tcp_minisocks.c",
+        "function": "tcp_ca_openreq_child",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5271b79b7ad68dcb222e893773f92bdabf7750f3"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv4/tcp_ao.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/tcp_ao.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1147 (offset -49 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/tcp_ao.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1147 (offset -49 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "ea30dc5267e367b8a5e1e06cc074f813bcbf18b2",
+    "subject": "tcp: fix AO info use-after-free in tcp_ao_connect_init()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "net/ipv4/tcp_ipv4.c",
+      "net/ipv4/tcp_output.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file net/ipv4/tcp_ipv4.c\nHunk #1 succeeded at 1470 (offset 3 lines).\nchecking file net/ipv4/tcp_output.c\nHunk #1 FAILED at 4329.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file net/ipv4/tcp_ipv4.c\nReversed (or previously applied) patch detected!  Skipping patch.\n1 out of 1 hunk ignored\nchecking file net/ipv4/tcp_output.c\nHunk #1 FAILED at 4329.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "b74cd55038905d5e74c1de109ab78a30b2ea0e1f",
+    "subject": "tcp: defer md5sig_info kfree past RCU grace period in tcp_connect",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/xattr.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/xattr.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 2272 (offset -32 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/xattr.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 2272 (offset -32 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "356c926061758e4a578f3d42069eca65f13d1e80",
+    "subject": "ext4: clear in-inode xattr space before adding the first xattr",
+    "pairs": [
+      {
+        "commit": "356c926061758e4a578f3d42069eca65f13d1e80",
+        "parent": "46b2ccfab37b4040fa27da9d0b0cf068e5875db5",
+        "subject": "ext4: clear in-inode xattr space before adding the first xattr",
+        "source": "fs/ext4/xattr.c",
+        "function": "ext4_xattr_ibody_set",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/356c926061758e4a578f3d42069eca65f13d1e80"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/extents.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/extents.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 3822 (offset -8 lines).\nHunk #2 succeeded at 3880 (offset -8 lines).\nHunk #3 succeeded at 3893 (offset -8 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/extents.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 3822 (offset -8 lines).\nHunk #2 succeeded at 3880 (offset -8 lines).\nHunk #3 succeeded at 3893 (offset -8 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "8d90b9ab0875a6a838125e4980c8c6ab4a021c0a",
+    "subject": "ext4: save converted extent before merging",
+    "pairs": [
+      {
+        "commit": "8d90b9ab0875a6a838125e4980c8c6ab4a021c0a",
+        "parent": "40e53dad45a92e932156de23a69c991f3e2512c9",
+        "subject": "ext4: save converted extent before merging",
+        "source": "fs/ext4/extents.c",
+        "function": "ext4_split_convert_extents",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/8d90b9ab0875a6a838125e4980c8c6ab4a021c0a"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/inline.c",
+      "fs/ext4/xattr.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/inline.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 462 (offset -9 lines).\nchecking file fs/ext4/xattr.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1708 (offset -4 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/inline.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 462 (offset -9 lines).\npatching file fs/ext4/xattr.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 1708 (offset -4 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "e290c77088e6f829f7d1d88c915f2a2fb22241e6",
+    "subject": "ext4: fix OOB memmove in ext4_xattr_set_entry",
+    "pairs": [
+      {
+        "commit": "e290c77088e6f829f7d1d88c915f2a2fb22241e6",
+        "parent": "337c173f966c1fbb1aad6dfdf4243323e3b7e304",
+        "subject": "ext4: fix OOB memmove in ext4_xattr_set_entry",
+        "source": "fs/ext4/inline.c",
+        "function": "ext4_destroy_inline_data_nolock",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/e290c77088e6f829f7d1d88c915f2a2fb22241e6"
+      },
+      {
+        "commit": "e290c77088e6f829f7d1d88c915f2a2fb22241e6",
+        "parent": "337c173f966c1fbb1aad6dfdf4243323e3b7e304",
+        "subject": "ext4: fix OOB memmove in ext4_xattr_set_entry",
+        "source": "fs/ext4/xattr.c",
+        "function": "ext4_xattr_set_entry",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/e290c77088e6f829f7d1d88c915f2a2fb22241e6"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/extents-test.c",
+      "fs/ext4/extents.c",
+      "fs/ext4/extents_status.c",
+      "fs/ext4/extents_status.h",
+      "fs/ext4/super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/ext4.h\nHunk #1 FAILED at 1774.\n1 out of 1 hunk FAILED\nchecking file fs/ext4/extents-test.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 149 (offset -2 lines).\nHunk #2 succeeded at 332 (offset -9 lines).\nchecking file fs/ext4/extents.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 6297 (offset -112 lines).\nchecking file fs/ext4/extents_status.c\nUnreversed patch detected!  Ignoring -R.\nchecking file fs/ext4/extents_status.h\nUnreversed patch detected!  Ignoring -R.\nchecking file fs/ext4/super.c\nUnreversed patch detected!  Ignoring -R.\nHunk #2 succeeded at 1380 (offset -2 lines).\nHunk #3 succeeded at 1392 (offset -2 lines).\nHunk #4 FAILED at 5814.\n1 out of 4 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/ext4.h\nHunk #1 FAILED at 1774.\n1 out of 1 hunk FAILED\nchecking file fs/ext4/extents-test.c\nHunk #1 succeeded at 149 (offset -2 lines).\nHunk #2 succeeded at 332 (offset -9 lines).\nchecking file fs/ext4/extents.c\nHunk #1 succeeded at 6297 (offset -112 lines).\nchecking file fs/ext4/extents_status.c\nchecking file fs/ext4/extents_status.h\nchecking file fs/ext4/super.c\nHunk #2 succeeded at 1380 (offset -2 lines).\nHunk #3 succeeded at 1392 (offset -2 lines).\nHunk #4 FAILED at 5814.\n1 out of 4 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "c17b44266a1f9fcb49b894d4611d1254bf1aa313",
+    "subject": "ext4: free the sbi after a grace period",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/jbd2/journal.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/jbd2/journal.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 844 (offset 1 line).\nHunk #2 succeeded at 853 (offset 1 line).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/jbd2/journal.c\nUnreversed patch detected!  Ignoring -R.\nHunk #1 succeeded at 844 (offset 1 line).\nHunk #2 succeeded at 853 (offset 1 line).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "9f359c031885bb50add7d23c7a5a0e9755b134c9",
+    "subject": "jbd2: don't advance j_fc_off before the buffer is recorded",
+    "pairs": [
+      {
+        "commit": "9f359c031885bb50add7d23c7a5a0e9755b134c9",
+        "parent": "26a3ff309c91986dbedb05d0e0f0050ea0aa629c",
+        "subject": "jbd2: don't advance j_fc_off before the buffer is recorded",
+        "source": "fs/jbd2/journal.c",
+        "function": "jbd2_fc_get_buf",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/9f359c031885bb50add7d23c7a5a0e9755b134c9"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/namei.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/namei.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/namei.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "c7e6b863d298f56522d0d08554bbea7f142e6588",
+    "subject": "ext4: check dir entry fits before reading the hash trailer in ext4_search_dir()",
+    "pairs": [
+      {
+        "commit": "c7e6b863d298f56522d0d08554bbea7f142e6588",
+        "parent": "05704335803b69c1bfa8637b7ada942bf2ee8a41",
+        "subject": "ext4: check dir entry fits before reading the hash trailer in ext4_search_dir()",
+        "source": "fs/ext4/namei.c",
+        "function": "ext4_search_dir",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/c7e6b863d298f56522d0d08554bbea7f142e6588"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/dir.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/dir.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/dir.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "bc4b7b0414c33b2c8898eb04386df0d21a13dad8",
+    "subject": "ext4: validate readdir offset before accessing dirent",
+    "pairs": [
+      {
+        "commit": "bc4b7b0414c33b2c8898eb04386df0d21a13dad8",
+        "parent": "f6065852d2137734bcb26c9f94e5daf526179aa9",
+        "subject": "ext4: validate readdir offset before accessing dirent",
+        "source": "fs/ext4/dir.c",
+        "function": "ext4_readdir",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/bc4b7b0414c33b2c8898eb04386df0d21a13dad8"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/inline.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/inline.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/inline.c\nUnreversed patch detected!  Ignoring -R.\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "9333cc809f0a89e001b814155a6cb8903a6274df",
+    "subject": "ext4: fix out-of-bounds read in ext4_read_inline_dir()",
+    "pairs": [
+      {
+        "commit": "9333cc809f0a89e001b814155a6cb8903a6274df",
+        "parent": "7f0485dd30175d7934d101ce73efa999ad2d107d",
+        "subject": "ext4: fix out-of-bounds read in ext4_read_inline_dir()",
+        "source": "fs/ext4/inline.c",
+        "function": "ext4_read_inline_dir",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/9333cc809f0a89e001b814155a6cb8903a6274df"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/mballoc-test.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/mballoc-test.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/mballoc-test.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "22f53f08d9eb837ce69b1a07641d414aac8d045f",
+    "subject": "ext4: fix possible null-ptr-deref in mbt_kunit_exit()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/extents-test.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/extents-test.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/extents-test.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "ca78c31af467ffe94b15f6a2e4e1cc1c164db19b",
+    "subject": "ext4: fix possible null-ptr-deref in extents_kunit_exit()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/namei.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/namei.c\nHunk #1 succeeded at 1967 (offset -4 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/namei.c\nHunk #1 succeeded at 1967 (offset -4 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "94824ac9a8aaf2fb3c54b4bdde842db80ffa555d",
+    "subject": "ext4: fix off-by-one error in do_split",
+    "pairs": [
+      {
+        "commit": "94824ac9a8aaf2fb3c54b4bdde842db80ffa555d",
+        "parent": "ccad447a3d331a239477c281533bacb585b54a98",
+        "subject": "ext4: fix off-by-one error in do_split",
+        "source": "fs/ext4/namei.c",
+        "function": "do_split",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/94824ac9a8aaf2fb3c54b4bdde842db80ffa555d"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/dir.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/dir.c\nHunk #1 succeeded at 105 (offset 1 line).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/dir.c\nHunk #1 succeeded at 105 (offset 1 line).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "d5e206778e96e8667d3bde695ad372c296dc9353",
+    "subject": "ext4: fix OOB read when checking dotdot dir",
+    "pairs": [
+      {
+        "commit": "d5e206778e96e8667d3bde695ad372c296dc9353",
+        "parent": "d7b0befd09320e3356a75cb96541c030515e7f5f",
+        "subject": "ext4: fix OOB read when checking dotdot dir",
+        "source": "fs/ext4/dir.c",
+        "function": "__ext4_check_dir_entry",
+        "changed_sides": "new",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/d5e206778e96e8667d3bde695ad372c296dc9353"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/inode.c",
+      "fs/ext4/xattr.c",
+      "fs/ext4/xattr.h"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/inode.c\nHunk #1 succeeded at 5125 (offset 429 lines).\nchecking file fs/ext4/xattr.c\nHunk #1 succeeded at 312 (offset 4 lines).\nHunk #2 succeeded at 320 (offset 4 lines).\nHunk #3 succeeded at 654 (offset 4 lines).\nHunk #4 succeeded at 787 (offset 4 lines).\nHunk #5 succeeded at 797 (offset 4 lines).\nHunk #6 succeeded at 872 (offset 4 lines).\nHunk #7 succeeded at 883 (offset 4 lines).\nHunk #8 succeeded at 2258 (offset 12 lines).\nHunk #9 succeeded at 2811 (offset 12 lines).\nchecking file fs/ext4/xattr.h\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/inode.c\nHunk #1 succeeded at 5125 (offset 429 lines).\npatching file fs/ext4/xattr.c\nHunk #1 succeeded at 312 (offset 4 lines).\nHunk #2 succeeded at 320 (offset 4 lines).\nHunk #3 succeeded at 654 (offset 4 lines).\nHunk #4 succeeded at 787 (offset 4 lines).\nHunk #5 succeeded at 797 (offset 4 lines).\nHunk #6 succeeded at 872 (offset 4 lines).\nHunk #7 succeeded at 883 (offset 4 lines).\nHunk #8 succeeded at 2258 (offset 12 lines).\nHunk #9 succeeded at 2811 (offset 12 lines).\npatching file fs/ext4/xattr.h\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+    "subject": "ext4: fix out-of-bound read in ext4_xattr_inode_dec_ref_all()",
+    "pairs": [
+      {
+        "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+        "parent": "69f3a3039b0d0003de008659cafd5a1eaaa0a7a4",
+        "subject": "ext4: fix out-of-bound read in ext4_xattr_inode_dec_ref_all()",
+        "source": "fs/ext4/inode.c",
+        "function": "ext4_iget_extra_inode",
+        "changed_sides": "new",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5701875f9609b000d91351eaa6bfd97fe2f157f4"
+      },
+      {
+        "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+        "parent": "69f3a3039b0d0003de008659cafd5a1eaaa0a7a4",
+        "subject": "ext4: fix out-of-bound read in ext4_xattr_inode_dec_ref_all()",
+        "source": "fs/ext4/xattr.c",
+        "function": "__xattr_check_inode",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5701875f9609b000d91351eaa6bfd97fe2f157f4"
+      },
+      {
+        "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+        "parent": "69f3a3039b0d0003de008659cafd5a1eaaa0a7a4",
+        "subject": "ext4: fix out-of-bound read in ext4_xattr_inode_dec_ref_all()",
+        "source": "fs/ext4/xattr.c",
+        "function": "ext4_xattr_ibody_get",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5701875f9609b000d91351eaa6bfd97fe2f157f4"
+      },
+      {
+        "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+        "parent": "69f3a3039b0d0003de008659cafd5a1eaaa0a7a4",
+        "subject": "ext4: fix out-of-bound read in ext4_xattr_inode_dec_ref_all()",
+        "source": "fs/ext4/xattr.c",
+        "function": "ext4_get_inode_usage",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5701875f9609b000d91351eaa6bfd97fe2f157f4"
+      },
+      {
+        "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+        "parent": "69f3a3039b0d0003de008659cafd5a1eaaa0a7a4",
+        "subject": "ext4: fix out-of-bound read in ext4_xattr_inode_dec_ref_all()",
+        "source": "fs/ext4/xattr.c",
+        "function": "ext4_xattr_ibody_find",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5701875f9609b000d91351eaa6bfd97fe2f157f4"
+      },
+      {
+        "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+        "parent": "69f3a3039b0d0003de008659cafd5a1eaaa0a7a4",
+        "subject": "ext4: fix out-of-bound read in ext4_xattr_inode_dec_ref_all()",
+        "source": "fs/ext4/xattr.c",
+        "function": "ext4_expand_extra_isize_ea",
+        "changed_sides": "old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/5701875f9609b000d91351eaa6bfd97fe2f157f4"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/inline.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/inline.c\nHunk #1 succeeded at 1594 (offset -70 lines).\nHunk #2 succeeded at 1622 (offset -70 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/inline.c\nHunk #1 succeeded at 1594 (offset -70 lines).\nHunk #2 succeeded at 1622 (offset -70 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "c6b72f5d82b1017bad80f9ebf502832fc321d796",
+    "subject": "ext4: avoid OOB when system.data xattr changes underneath the filesystem",
+    "pairs": [
+      {
+        "commit": "c6b72f5d82b1017bad80f9ebf502832fc321d796",
+        "parent": "51e14e78b5fb3e6f839393cd2d34386ee7b69af3",
+        "subject": "ext4: avoid OOB when system.data xattr changes underneath the filesystem",
+        "source": "fs/ext4/inline.c",
+        "function": "ext4_find_inline_entry",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/c6b72f5d82b1017bad80f9ebf502832fc321d796"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "fs/ext4/extents.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/extents.c\nHunk #1 FAILED at 3251.\nHunk #2 FAILED at 3322.\n2 out of 2 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/extents.c\nHunk #1 FAILED at 3251.\nHunk #2 FAILED at 3303.\n2 out of 2 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "c26ab35702f8cd0cdc78f96aa5856bfb77be798f",
+    "subject": "ext4: fix slab-use-after-free in ext4_split_extent_at()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "fs/ext4/extents.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/extents.c\nHunk #1 FAILED at 2116.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/extents.c\nHunk #1 FAILED at 2116.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "a164f3a432aae62ca23d03e6d926b122ee5b860d",
+    "subject": "ext4: aovid use-after-free in ext4_ext_insert_extent()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "fs/ext4/mballoc.c",
+      "fs/ext4/sysfs.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/mballoc.c\nHunk #1 succeeded at 853 (offset 22 lines).\nHunk #2 succeeded at 1072 (offset 64 lines).\nchecking file fs/ext4/sysfs.c\nHunk #1 FAILED at 29.\nHunk #2 FAILED at 208.\nHunk #3 FAILED at 378.\nHunk #4 FAILED at 458.\n4 out of 4 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/mballoc.c\nReversed (or previously applied) patch detected!  Skipping patch.\n2 out of 2 hunks ignored\nchecking file fs/ext4/sysfs.c\nHunk #1 FAILED at 29.\nHunk #2 FAILED at 207.\nHunk #3 FAILED at 376.\nHunk #4 FAILED at 455.\n4 out of 4 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "13df4d44a3aaabe61cd01d277b6ee23ead2a5206",
+    "subject": "ext4: fix slab-out-of-bounds in ext4_mb_find_good_group_avg_frag_lists()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": null,
+    "files": [
+      "fs/ext4/extents_status.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/extents_status.c\nHunk #1 FAILED at 878.\nHunk #2 FAILED at 1497.\nHunk #3 FAILED at 2057.\n3 out of 3 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/extents_status.c\nHunk #1 FAILED at 878.\nHunk #2 FAILED at 1491.\nHunk #3 FAILED at 2047.\n3 out of 3 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "768d612f79822d30a1e7d132a4d4b05337ce42ec",
+    "subject": "ext4: fix slab-use-after-free in ext4_es_insert_extent()",
+    "pairs": [],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/super.c\nHunk #1 succeeded at 3276 (offset 36 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/super.c\nHunk #1 succeeded at 3276 (offset 36 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "4f04351888a83e595571de672e0a4a8b74f4fb31",
+    "subject": "ext4: avoid a potential slab-out-of-bounds in ext4_group_desc_csum",
+    "pairs": [
+      {
+        "commit": "4f04351888a83e595571de672e0a4a8b74f4fb31",
+        "parent": "492888df0c7b42fc0843631168b0021bc4caee84",
+        "subject": "ext4: avoid a potential slab-out-of-bounds in ext4_group_desc_csum",
+        "source": "fs/ext4/super.c",
+        "function": "ext4_group_desc_csum",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/4f04351888a83e595571de672e0a4a8b74f4fb31"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/extents.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/extents.c\nHunk #1 succeeded at 5958 (offset 163 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/extents.c\nHunk #1 succeeded at 5958 (offset 163 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "835659598c67907b98cd2aa57bb951dfaf675c69",
+    "subject": "ext4: fix use-after-free read in ext4_find_extent for bigalloc + inline",
+    "pairs": [
+      {
+        "commit": "835659598c67907b98cd2aa57bb951dfaf675c69",
+        "parent": "1dedde690303c05ef732b7c5c8356fdf60a4ade3",
+        "subject": "ext4: fix use-after-free read in ext4_find_extent for bigalloc + inline",
+        "source": "fs/ext4/extents.c",
+        "function": "ext4_clu_mapped",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/835659598c67907b98cd2aa57bb951dfaf675c69"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/extents.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/extents.c\nHunk #1 succeeded at 5442 (offset 258 lines).\nHunk #2 succeeded at 5486 (offset 259 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/extents.c\nHunk #1 succeeded at 5442 (offset 258 lines).\nHunk #2 succeeded at 5486 (offset 259 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "f6b1a1cf1c3ee430d3f5e47847047ce789a690aa",
+    "subject": "ext4: fix use-after-free in ext4_ext_shift_extents",
+    "pairs": [
+      {
+        "commit": "f6b1a1cf1c3ee430d3f5e47847047ce789a690aa",
+        "parent": "f0c4d9fc9cc9462659728d168387191387e903cc",
+        "subject": "ext4: fix use-after-free in ext4_ext_shift_extents",
+        "source": "fs/ext4/extents.c",
+        "function": "ext4_ext_shift_extents",
+        "changed_sides": "new;old",
+        "item6_seen": false,
+        "projection": "reverse",
+        "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/projections/f6b1a1cf1c3ee430d3f5e47847047ce789a690aa"
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017"
+  }
+]

@@ -1,0 +1,305 @@
+[
+  {
+    "direction": null,
+    "files": [
+      "fs/ext4/ext4.h",
+      "fs/ext4/extents-test.c",
+      "fs/ext4/extents.c",
+      "fs/ext4/extents_status.c",
+      "fs/ext4/extents_status.h",
+      "fs/ext4/super.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/ext4.h\nHunk #1 FAILED at 1774.\n1 out of 1 hunk FAILED\nchecking file fs/ext4/extents-test.c\nHunk #1 FAILED at 151.\nHunk #2 FAILED at 341.\n2 out of 2 hunks FAILED\nchecking file fs/ext4/extents.c\nHunk #1 FAILED at 6409.\n1 out of 1 hunk FAILED\nchecking file fs/ext4/extents_status.c\nHunk #1 FAILED at 1881.\n1 out of 1 hunk FAILED\nchecking file fs/ext4/extents_status.h\nHunk #1 FAILED at 238.\n1 out of 1 hunk FAILED\nchecking file fs/ext4/super.c\nHunk #1 FAILED at 1279.\nHunk #2 FAILED at 1382.\nHunk #3 FAILED at 1394.\nHunk #4 FAILED at 5814.\n4 out of 4 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/ext4/ext4.h\nHunk #1 FAILED at 1774.\n1 out of 1 hunk FAILED\nchecking file fs/ext4/extents-test.c\nHunk #1 succeeded at 149 (offset -2 lines).\nHunk #2 succeeded at 332 (offset -9 lines).\nchecking file fs/ext4/extents.c\nHunk #1 succeeded at 6297 (offset -112 lines).\nchecking file fs/ext4/extents_status.c\nchecking file fs/ext4/extents_status.h\nchecking file fs/ext4/super.c\nHunk #2 succeeded at 1380 (offset -2 lines).\nHunk #3 succeeded at 1392 (offset -2 lines).\nHunk #4 FAILED at 5814.\n1 out of 4 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "c17b44266a1f9fcb49b894d4611d1254bf1aa313",
+    "parent": "5e531d62f1f8834faf7a4eed0d41105cf6570a8f",
+    "subject": "ext4: free the sbi after a grace period",
+    "image_hunk_functions": [
+      "ext4_es_register_shrinker",
+      "ext4_flex_groups_free",
+      "ext4_put_super"
+    ],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/c17b44266a1f9fcb49b894d4611d1254bf1aa313"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/mballoc-test.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/mballoc-test.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/mballoc-test.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "22f53f08d9eb837ce69b1a07641d414aac8d045f",
+    "parent": "ca78c31af467ffe94b15f6a2e4e1cc1c164db19b",
+    "subject": "ext4: fix possible null-ptr-deref in mbt_kunit_exit()",
+    "image_hunk_functions": [],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/22f53f08d9eb837ce69b1a07641d414aac8d045f"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/ext4/extents-test.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/ext4/extents-test.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/ext4/extents-test.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "ca78c31af467ffe94b15f6a2e4e1cc1c164db19b",
+    "parent": "17f73c95d47325000ee68492be3ad76ae09f6f19",
+    "subject": "ext4: fix possible null-ptr-deref in extents_kunit_exit()",
+    "image_hunk_functions": [],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/ca78c31af467ffe94b15f6a2e4e1cc1c164db19b"
+  },
+  {
+    "direction": null,
+    "files": [
+      "fs/jbd2/transaction.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file fs/jbd2/transaction.c\nHunk #1 FAILED at 1509.\nHunk #2 succeeded at 1570 (offset 42 lines).\nHunk #3 FAILED at 1543.\n2 out of 3 hunks FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file fs/jbd2/transaction.c\nHunk #1 FAILED at 1509.\nHunk #2 FAILED at 1528.\nHunk #3 succeeded at 1584 (offset 41 lines).\n2 out of 3 hunks FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "af98b0157adf6504fade79b3e6cb260c4ff68e37",
+    "parent": "e80325ef5cc2d9de13845ab32c50d5012357d42b",
+    "subject": "jbd2: fix data-race and null-ptr-deref in jbd2_journal_dirty_metadata()",
+    "image_hunk_functions": [
+      "jbd2_journal_dirty_metadata"
+    ],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/af98b0157adf6504fade79b3e6cb260c4ff68e37"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "fs/jbd2/commit.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file fs/jbd2/commit.c\nHunk #1 succeeded at 483 (offset -5 lines).\nHunk #2 succeeded at 503 (offset -5 lines).\nHunk #3 succeeded at 522 (offset -5 lines).\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fs/jbd2/commit.c\nHunk #1 succeeded at 483 (offset -5 lines).\nHunk #2 succeeded at 503 (offset -5 lines).\nHunk #3 succeeded at 522 (offset -5 lines).\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "23e3d7f7061f8682c751c46512718f47580ad8f0",
+    "parent": "eb7054212eac8b451d727bf079eae3db8c88f9d3",
+    "subject": "jbd2: fix a potential race while discarding reserved buffers after an abort",
+    "image_hunk_functions": [
+      "jbd2_journal_commit_transaction"
+    ],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/23e3d7f7061f8682c751c46512718f47580ad8f0"
+  },
+  {
+    "direction": null,
+    "files": [
+      "net/ipv4/inet_connection_sock.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file net/ipv4/inet_connection_sock.c\nHunk #1 FAILED at 1533.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file net/ipv4/inet_connection_sock.c\nHunk #1 FAILED at 1533.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "aa40afa831ebfe45e40a23721711059f2ac584d4",
+    "parent": "29dfa436bc488056a84ee423ba82336db453e2a6",
+    "subject": "tcp: fix NULL pointer dereference when restarting a Fast Open listener",
+    "image_hunk_functions": [
+      "inet_csk_listen_stop"
+    ],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/aa40afa831ebfe45e40a23721711059f2ac584d4"
+  },
+  {
+    "direction": "forward",
+    "files": [
+      "net/ipv4/inet_connection_sock.c",
+      "net/ipv4/inet_hashtables.c",
+      "net/ipv4/syncookies.c",
+      "net/ipv4/tcp_input.c",
+      "net/ipv6/inet6_hashtables.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file net/ipv4/inet_connection_sock.c\nHunk #1 FAILED at 1141.\nHunk #2 FAILED at 1457.\nHunk #3 FAILED at 1512.\n3 out of 3 hunks FAILED\nchecking file net/ipv4/inet_hashtables.c\nHunk #1 FAILED at 552.\n1 out of 1 hunk FAILED\nchecking file net/ipv4/syncookies.c\nHunk #1 FAILED at 218.\n1 out of 1 hunk FAILED\nchecking file net/ipv4/tcp_input.c\nHunk #1 FAILED at 7825.\n1 out of 1 hunk FAILED\nchecking file net/ipv6/inet6_hashtables.c\nHunk #1 FAILED at 108.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file net/ipv4/inet_connection_sock.c\nHunk #1 succeeded at 1127 (offset -14 lines).\nHunk #2 succeeded at 1445 (offset -12 lines).\nHunk #3 succeeded at 1500 (offset -12 lines).\nchecking file net/ipv4/inet_hashtables.c\nHunk #1 succeeded at 554 (offset 2 lines).\nchecking file net/ipv4/syncookies.c\nchecking file net/ipv4/tcp_input.c\nHunk #1 succeeded at 7759 (offset -66 lines).\nchecking file net/ipv6/inet6_hashtables.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv4/inet_connection_sock.c\nHunk #1 succeeded at 1127 (offset -14 lines).\nHunk #2 succeeded at 1445 (offset -12 lines).\nHunk #3 succeeded at 1500 (offset -12 lines).\npatching file net/ipv4/inet_hashtables.c\nHunk #1 succeeded at 554 (offset 2 lines).\npatching file net/ipv4/syncookies.c\npatching file net/ipv4/tcp_input.c\nHunk #1 succeeded at 7759 (offset -66 lines).\npatching file net/ipv6/inet6_hashtables.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+    "parent": "c0ef6144b4d60afb90bc6d8db3ffdac043cd6ffc",
+    "subject": "inet: reject unhashed sockets during established lookups",
+    "image_hunk_functions": [
+      "__inet_lookup_established",
+      "inet_csk_complete_hashdance",
+      "inet_csk_listen_stop",
+      "reqsk_timer_handler",
+      "tcp_conn_request"
+    ],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1"
+  },
+  {
+    "direction": "reverse",
+    "files": [
+      "net/ipv6/route.c"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 0,
+        "stdout": "checking file net/ipv6/route.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "reverse",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file net/ipv6/route.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected",
+    "commit": "2bf43d0e2e6a27d52a7d624e2d6b9116972e8a22",
+    "parent": "f4c3d89fc986b0da196ddfc6cfe0ea5d5d08bec6",
+    "subject": "tcp: ipv6: clamp default adverting MSS to avoid GSO_BY_FRAGS (0xFFFF)",
+    "image_hunk_functions": [],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/2bf43d0e2e6a27d52a7d624e2d6b9116972e8a22"
+  },
+  {
+    "direction": null,
+    "files": [
+      "include/net/tcp.h"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file include/net/tcp.h\nHunk #1 FAILED at 2435.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file include/net/tcp.h\nHunk #1 FAILED at 2435.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "c8770db2d54437a5f49417ae7b46f7de23d14db6",
+    "parent": "7ebf44c910690a7097442d4dd68f12315569b2f4",
+    "subject": "tcp: check skb is non-NULL in tcp_rto_delta_us()",
+    "image_hunk_functions": [],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/c8770db2d54437a5f49417ae7b46f7de23d14db6"
+  },
+  {
+    "direction": null,
+    "files": [
+      "include/net/ip.h",
+      "net/ipv4/ip_sockglue.c",
+      "net/mptcp/sockopt.c",
+      "tools/testing/selftests/net/mptcp/mptcp_connect.sh"
+    ],
+    "attempts": [
+      {
+        "direction": "reverse",
+        "returncode": 1,
+        "stdout": "checking file include/net/ip.h\nHunk #1 succeeded at 835 (offset 25 lines).\nchecking file net/ipv4/ip_sockglue.c\nHunk #1 succeeded at 583 (offset -2 lines).\nHunk #2 FAILED at 599.\n1 out of 2 hunks FAILED\nchecking file net/mptcp/sockopt.c\nHunk #1 FAILED at 738.\nHunk #2 succeeded at 1562 (offset 151 lines).\n1 out of 2 hunks FAILED\nchecking file tools/testing/selftests/net/mptcp/mptcp_connect.sh\nHunk #1 FAILED at 716.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "returncode": 1,
+        "stdout": "checking file include/net/ip.h\nHunk #1 FAILED at 810.\n1 out of 1 hunk FAILED\nchecking file net/ipv4/ip_sockglue.c\nHunk #1 FAILED at 585.\nHunk #2 FAILED at 599.\n2 out of 2 hunks FAILED\nchecking file net/mptcp/sockopt.c\nHunk #1 FAILED at 738.\nHunk #2 FAILED at 1411.\n2 out of 2 hunks FAILED\nchecking file tools/testing/selftests/net/mptcp/mptcp_connect.sh\nHunk #1 FAILED at 716.\n1 out of 1 hunk FAILED\n",
+        "stderr": ""
+      }
+    ],
+    "status": "patch_did_not_apply",
+    "commit": "878d951c6712b655c38e78ac1ee63c35cd913b22",
+    "parent": "70b9a3d3c11341d596df32e31ece73507dbc936b",
+    "subject": "inet: lock the socket in ip_sock_set_tos()",
+    "image_hunk_functions": [
+      "ip_recv_error",
+      "ip_sock_set_mtu_discover",
+      "ip_sock_set_tos"
+    ],
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/null-projections/878d951c6712b655c38e78ac1ee63c35cd913b22"
+  }
+]
