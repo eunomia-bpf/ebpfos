@@ -67,8 +67,12 @@ trusted未验证版本，普通/site拒绝保持。新候选p991010ms、18timeou
 描述性中位−228.9ms；九臂完整性与四候选发布恢复目前全通过，候选仍trusted
 未验证。完整原始数据与九臂表已留，最终判定待原五对完成，超时并列保留。
 
-真实修复在线流的新增快照为51个结束guest、45份发布收据：24次完整发布恢复、
-2次部分发布、19份无可运行绑定，另有4次OOM和2个缺最终状态的执行故障。
+真实修复在线流的新增快照为52个结束guest、46份发布收据：24次完整发布恢复、
+2次部分发布、20份无可运行绑定，另有4次OOM和2个缺最终状态的执行故障。
+新增vm_normal_page普通/受信均−2缺.str.10.13042，processed0，未发布、
+无函数体安全判定；_printk varargs及legacy stack注记完整保留。六clientworker、
+初末字节和构建数据库检查0，nginx45次超时照录；初末快照仅Redis活跃，
+中间发布阶段缺失保持未知，无入口执行、完整组合或退役证明。
 新增internal_create_group在verifier复制状态时guest OOM，image-link被终止，
 controller137，无最终代码判定或发布收据。Redis/数据库worker1、pg_amcheck1、
 撤回后字节检查1；nginx59次超时照录，中间发布阶段缺失保持未知。构建/ELF验证0

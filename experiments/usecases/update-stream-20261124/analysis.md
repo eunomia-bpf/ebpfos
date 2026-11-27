@@ -2254,3 +2254,53 @@ failures stays fixed.1903 remains8/10 arms,4/5 pairs,descriptive median p99
 difference-228.9ms and final verdict pending under9b2312e512. No new guest,
 producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
 Data-only update,no new code tests.
+
+## Fifty-second ended guest: normal page version (RQ2,RQ5)
+
+The newly ended9052ea2ee223 vm_normal_page guest requests one text entry.
+Both ordinary and trusted loads return-2 for the missing kernel symbol
+.str.10.13042,with processed0 and stack0+24. The _printk variable-arguments
+note remains beside the terminal missing-symbol diagnosis. The trusted
+retry's raw diagnostic and legacy compiler stack note are retained in
+publication.stderr;the exported load.verifier_log is null. No body-safety
+verdict or successful trusted execution is inferred from these attempts.
+
+The final receipt records verified/trusted0,linked/restored0,publication
+attempted false,operations0,pipeline_bugs1 and package return-2. The launch
+and publication controller return1. No switch pause,rollback or holder
+record exists. Published,midrun and before-withdraw integrity records and
+published/before-withdraw scope snapshots remain null in observations.json.
+
+| Observation | Result |
+|---|---|
+|Ordinary /final load returncode|-2 /-2,missing.str.10.13042|
+|Publication attempt /loaded programs|false /0|
+|Six client/worker returncodes|All0|
+|Before-publication /after-withdraw byte integrity|0 /0|
+|pg_amcheck /pgbench transactions /failed transactions|0 /816 /0|
+|nginx requests/s /p99 ms /timeouts|1467.93 /1060 /45|
+|nginx connect/read/write/HTTP errors|0 /0 /0 /0|
+|Background libbpf build seconds /build,ELF,validation|93.261367797 /0,0,0|
+|Export returncode /elapsed seconds|0 /1866.8901041075587|
+
+Redis is the only active client in the before-publication and after-withdraw
+snapshots. The final client/worker statuses0 do not imply it finished before
+those snapshots,and do not remove nginx45 request timeouts. The export has
+a guest completion marker and no debugger. No dedicated entry witness,
+complete composition,callback-drain or physical-retirement evidence is
+obtained;these service observations are not a paired performance gain.
+
+Existing report1952/trial1795751701667333624 passes dry-run and exact queued
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0354 retains its tables and job resources;every field of
+the previous51 completed rows stays unchanged. Complete raw162 files and
+observations.json are retained under live-commits/9052ea2ee2233be5d4786b8909151ca2bfbedf99/.
+The snapshot is52 ended guests/46 publication receipts:24 complete,
+2 partial,20 without runnable binding,plus4 guest OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic4 service/
+4 integrity failures count statuses,not all request errors or unknown final
+outcomes. Population79 commits/103 functions,61 packages and18 production
+failures stays fixed.1903 remains9/10 arms,4/5 pairs,descriptive median p99
+difference-228.9ms and final verdict pending under9b2312e512. No new guest,
+producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
+Data-only update,no new code tests.
