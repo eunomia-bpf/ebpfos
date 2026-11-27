@@ -1,0 +1,905 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "MS001-old",
+      "baseline": "MS001-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS001",
+      "commit": "1ab3fb564f20b78615a6d88b8c90da292f29e227",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1ab3fb564f20b78615a6d88b8c90da292f29e227/net_ipv4_af_inet.c/old/package/files.json",
+      "functions": [
+        "__inet_bind"
+      ]
+    },
+    {
+      "id": "MS001-new",
+      "baseline": "MS001-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS001",
+      "commit": "1ab3fb564f20b78615a6d88b8c90da292f29e227",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1ab3fb564f20b78615a6d88b8c90da292f29e227/net_ipv4_af_inet.c/new/package/files.json",
+      "functions": [
+        "__inet_bind"
+      ]
+    },
+    {
+      "id": "MS002-old",
+      "baseline": "MS002-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS002",
+      "commit": "5cf0881344cfa0a3b558107741884d8f43269d7b",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5cf0881344cfa0a3b558107741884d8f43269d7b/kernel_fork.c/old/package/files.json",
+      "functions": [
+        "copy_process"
+      ]
+    },
+    {
+      "id": "MS002-new",
+      "baseline": "MS002-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS002",
+      "commit": "5cf0881344cfa0a3b558107741884d8f43269d7b",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5cf0881344cfa0a3b558107741884d8f43269d7b/kernel_fork.c/new/package/files.json",
+      "functions": [
+        "copy_process"
+      ]
+    },
+    {
+      "id": "MS003-old",
+      "baseline": "MS003-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS003",
+      "commit": "5cf0881344cfa0a3b558107741884d8f43269d7b",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5cf0881344cfa0a3b558107741884d8f43269d7b/kernel_fork.c/old/package/files.json",
+      "functions": [
+        "dup_task_struct"
+      ]
+    },
+    {
+      "id": "MS003-new",
+      "baseline": "MS003-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS003",
+      "commit": "5cf0881344cfa0a3b558107741884d8f43269d7b",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5cf0881344cfa0a3b558107741884d8f43269d7b/kernel_fork.c/new/package/files.json",
+      "functions": [
+        "dup_task_struct"
+      ]
+    },
+    {
+      "id": "MS004-old",
+      "baseline": "MS004-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS004",
+      "commit": "984c0700854e35779a2bcce6b02783e709b6efa2",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/984c0700854e35779a2bcce6b02783e709b6efa2/mm_rmap.c/old/package/files.json",
+      "functions": [
+        "try_to_unmap_one"
+      ]
+    },
+    {
+      "id": "MS004-new",
+      "baseline": "MS004-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS004",
+      "commit": "984c0700854e35779a2bcce6b02783e709b6efa2",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/984c0700854e35779a2bcce6b02783e709b6efa2/mm_rmap.c/new/package/files.json",
+      "functions": [
+        "try_to_unmap_one"
+      ]
+    },
+    {
+      "id": "MS005-old",
+      "baseline": "MS005-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS005",
+      "commit": "62754aad50d0b30938bd8ce30b43474ce502a2af",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/62754aad50d0b30938bd8ce30b43474ce502a2af/net_ipv4_inet_connection_sock.c/old/package/files.json",
+      "functions": [
+        "inet_csk_accept"
+      ]
+    },
+    {
+      "id": "MS005-new",
+      "baseline": "MS005-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS005",
+      "commit": "62754aad50d0b30938bd8ce30b43474ce502a2af",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/62754aad50d0b30938bd8ce30b43474ce502a2af/net_ipv4_inet_connection_sock.c/new/package/files.json",
+      "functions": [
+        "inet_csk_accept"
+      ]
+    },
+    {
+      "id": "MS006-old",
+      "baseline": "MS006-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS006",
+      "commit": "8c011697f76abf3b2302718a7a1c50e36d849f28",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/8c011697f76abf3b2302718a7a1c50e36d849f28/net_core_sock_reuseport.c/old/package/files.json",
+      "functions": [
+        "reuseport_attach_prog"
+      ]
+    },
+    {
+      "id": "MS007-old",
+      "baseline": "MS007-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS007",
+      "commit": "8b67debdfbf6b370312ebec5c9e0a1c39b5c7733",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/8b67debdfbf6b370312ebec5c9e0a1c39b5c7733/net_core_skbuff.c/old/package/files.json",
+      "functions": [
+        "skb_zerocopy_iter_stream"
+      ]
+    },
+    {
+      "id": "MS007-new",
+      "baseline": "MS007-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS007",
+      "commit": "8b67debdfbf6b370312ebec5c9e0a1c39b5c7733",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/8b67debdfbf6b370312ebec5c9e0a1c39b5c7733/net_core_skbuff.c/new/package/files.json",
+      "functions": [
+        "skb_zerocopy_iter_stream"
+      ]
+    },
+    {
+      "id": "MS008-old",
+      "baseline": "MS008-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS008",
+      "commit": "1c46780dec48893b8c25fd5e33a3127e8dc39dd4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1c46780dec48893b8c25fd5e33a3127e8dc39dd4/net_ipv4_tcp_input.c/old/package/files.json",
+      "functions": [
+        "tcp_try_coalesce"
+      ]
+    },
+    {
+      "id": "MS008-new",
+      "baseline": "MS008-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS008",
+      "commit": "1c46780dec48893b8c25fd5e33a3127e8dc39dd4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1c46780dec48893b8c25fd5e33a3127e8dc39dd4/net_ipv4_tcp_input.c/new/package/files.json",
+      "functions": [
+        "tcp_try_coalesce"
+      ]
+    },
+    {
+      "id": "MS009-old",
+      "baseline": "MS009-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS009",
+      "commit": "1c46780dec48893b8c25fd5e33a3127e8dc39dd4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1c46780dec48893b8c25fd5e33a3127e8dc39dd4/net_ipv4_tcp_ipv4.c/old/package/files.json",
+      "functions": [
+        "tcp_add_backlog"
+      ]
+    },
+    {
+      "id": "MS009-new",
+      "baseline": "MS009-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS009",
+      "commit": "1c46780dec48893b8c25fd5e33a3127e8dc39dd4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1c46780dec48893b8c25fd5e33a3127e8dc39dd4/net_ipv4_tcp_ipv4.c/new/package/files.json",
+      "functions": [
+        "tcp_add_backlog"
+      ]
+    },
+    {
+      "id": "MS010-old",
+      "baseline": "MS010-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS010",
+      "commit": "647b81ddefc6364290e67bf33c89d54971f8995e",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/647b81ddefc6364290e67bf33c89d54971f8995e/net_ipv4_tcp_ipv4.c/old/package/files.json",
+      "functions": [
+        "tcp_sk_exit_batch"
+      ]
+    },
+    {
+      "id": "MS010-new",
+      "baseline": "MS010-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS010",
+      "commit": "647b81ddefc6364290e67bf33c89d54971f8995e",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/647b81ddefc6364290e67bf33c89d54971f8995e/net_ipv4_tcp_ipv4.c/new/package/files.json",
+      "functions": [
+        "tcp_sk_exit_batch"
+      ]
+    },
+    {
+      "id": "MS011-old",
+      "baseline": "MS011-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS011",
+      "commit": "fe99bbeee5c5dbd3abc30721a8079ced59649d97",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fe99bbeee5c5dbd3abc30721a8079ced59649d97/net_ipv4_tcp_output.c/old/package/files.json",
+      "functions": [
+        "tcp_send_synack"
+      ]
+    },
+    {
+      "id": "MS011-new",
+      "baseline": "MS011-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS011",
+      "commit": "fe99bbeee5c5dbd3abc30721a8079ced59649d97",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fe99bbeee5c5dbd3abc30721a8079ced59649d97/net_ipv4_tcp_output.c/new/package/files.json",
+      "functions": [
+        "tcp_send_synack"
+      ]
+    },
+    {
+      "id": "MS012-old",
+      "baseline": "MS012-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS012",
+      "commit": "385e474086c2e7e29e2dded690be40dc273e20ee",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/385e474086c2e7e29e2dded690be40dc273e20ee/net_ipv4_tcp.c/old/package/files.json",
+      "functions": [
+        "do_tcp_getsockopt"
+      ]
+    },
+    {
+      "id": "MS012-new",
+      "baseline": "MS012-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS012",
+      "commit": "385e474086c2e7e29e2dded690be40dc273e20ee",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/385e474086c2e7e29e2dded690be40dc273e20ee/net_ipv4_tcp.c/new/package/files.json",
+      "functions": [
+        "do_tcp_getsockopt"
+      ]
+    },
+    {
+      "id": "MS013-old",
+      "baseline": "MS013-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS013",
+      "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5271b79b7ad68dcb222e893773f92bdabf7750f3/net_ipv4_tcp.c/old/package/files.json",
+      "functions": [
+        "do_tcp_getsockopt"
+      ]
+    },
+    {
+      "id": "MS013-new",
+      "baseline": "MS013-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS013",
+      "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5271b79b7ad68dcb222e893773f92bdabf7750f3/net_ipv4_tcp.c/new/package/files.json",
+      "functions": [
+        "do_tcp_getsockopt"
+      ]
+    },
+    {
+      "id": "MS014-old",
+      "baseline": "MS014-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS014",
+      "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5271b79b7ad68dcb222e893773f92bdabf7750f3/net_ipv4_tcp_cong.c/old/package/files.json",
+      "functions": [
+        "tcp_assign_congestion_control"
+      ]
+    },
+    {
+      "id": "MS014-new",
+      "baseline": "MS014-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS014",
+      "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5271b79b7ad68dcb222e893773f92bdabf7750f3/net_ipv4_tcp_cong.c/new/package/files.json",
+      "functions": [
+        "tcp_assign_congestion_control"
+      ]
+    },
+    {
+      "id": "MS015-old",
+      "baseline": "MS015-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS015",
+      "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5271b79b7ad68dcb222e893773f92bdabf7750f3/net_ipv4_tcp_minisocks.c/old/package/files.json",
+      "functions": [
+        "tcp_ca_openreq_child"
+      ]
+    },
+    {
+      "id": "MS015-new",
+      "baseline": "MS015-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS015",
+      "commit": "5271b79b7ad68dcb222e893773f92bdabf7750f3",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5271b79b7ad68dcb222e893773f92bdabf7750f3/net_ipv4_tcp_minisocks.c/new/package/files.json",
+      "functions": [
+        "tcp_ca_openreq_child"
+      ]
+    },
+    {
+      "id": "MS016-old",
+      "baseline": "MS016-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS016",
+      "commit": "356c926061758e4a578f3d42069eca65f13d1e80",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/356c926061758e4a578f3d42069eca65f13d1e80/fs_ext4_xattr.c/old/package/files.json",
+      "functions": [
+        "ext4_xattr_ibody_set"
+      ]
+    },
+    {
+      "id": "MS016-new",
+      "baseline": "MS016-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS016",
+      "commit": "356c926061758e4a578f3d42069eca65f13d1e80",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/356c926061758e4a578f3d42069eca65f13d1e80/fs_ext4_xattr.c/new/package/files.json",
+      "functions": [
+        "ext4_xattr_ibody_set"
+      ]
+    },
+    {
+      "id": "MS017-old",
+      "baseline": "MS017-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS017",
+      "commit": "8d90b9ab0875a6a838125e4980c8c6ab4a021c0a",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/8d90b9ab0875a6a838125e4980c8c6ab4a021c0a/fs_ext4_extents.c/old/package/files.json",
+      "functions": [
+        "ext4_split_convert_extents"
+      ]
+    },
+    {
+      "id": "MS017-new",
+      "baseline": "MS017-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS017",
+      "commit": "8d90b9ab0875a6a838125e4980c8c6ab4a021c0a",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/8d90b9ab0875a6a838125e4980c8c6ab4a021c0a/fs_ext4_extents.c/new/package/files.json",
+      "functions": [
+        "ext4_split_convert_extents"
+      ]
+    },
+    {
+      "id": "MS018-old",
+      "baseline": "MS018-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS018",
+      "commit": "e290c77088e6f829f7d1d88c915f2a2fb22241e6",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e290c77088e6f829f7d1d88c915f2a2fb22241e6/fs_ext4_inline.c/old/package/files.json",
+      "functions": [
+        "ext4_destroy_inline_data_nolock"
+      ]
+    },
+    {
+      "id": "MS018-new",
+      "baseline": "MS018-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS018",
+      "commit": "e290c77088e6f829f7d1d88c915f2a2fb22241e6",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e290c77088e6f829f7d1d88c915f2a2fb22241e6/fs_ext4_inline.c/new/package/files.json",
+      "functions": [
+        "ext4_destroy_inline_data_nolock"
+      ]
+    },
+    {
+      "id": "MS019-old",
+      "baseline": "MS019-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS019",
+      "commit": "e290c77088e6f829f7d1d88c915f2a2fb22241e6",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e290c77088e6f829f7d1d88c915f2a2fb22241e6/fs_ext4_xattr.c/old/package/files.json",
+      "functions": [
+        "ext4_xattr_set_entry"
+      ]
+    },
+    {
+      "id": "MS019-new",
+      "baseline": "MS019-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS019",
+      "commit": "e290c77088e6f829f7d1d88c915f2a2fb22241e6",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e290c77088e6f829f7d1d88c915f2a2fb22241e6/fs_ext4_xattr.c/new/package/files.json",
+      "functions": [
+        "ext4_xattr_set_entry"
+      ]
+    },
+    {
+      "id": "MS020-old",
+      "baseline": "MS020-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS020",
+      "commit": "c7e6b863d298f56522d0d08554bbea7f142e6588",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/c7e6b863d298f56522d0d08554bbea7f142e6588/fs_ext4_namei.c/old/package/files.json",
+      "functions": [
+        "ext4_search_dir"
+      ]
+    },
+    {
+      "id": "MS020-new",
+      "baseline": "MS020-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS020",
+      "commit": "c7e6b863d298f56522d0d08554bbea7f142e6588",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/c7e6b863d298f56522d0d08554bbea7f142e6588/fs_ext4_namei.c/new/package/files.json",
+      "functions": [
+        "ext4_search_dir"
+      ]
+    },
+    {
+      "id": "MS021-old",
+      "baseline": "MS021-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS021",
+      "commit": "bc4b7b0414c33b2c8898eb04386df0d21a13dad8",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/bc4b7b0414c33b2c8898eb04386df0d21a13dad8/fs_ext4_dir.c/old/package/files.json",
+      "functions": [
+        "ext4_readdir"
+      ]
+    },
+    {
+      "id": "MS021-new",
+      "baseline": "MS021-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS021",
+      "commit": "bc4b7b0414c33b2c8898eb04386df0d21a13dad8",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/bc4b7b0414c33b2c8898eb04386df0d21a13dad8/fs_ext4_dir.c/new/package/files.json",
+      "functions": [
+        "ext4_readdir"
+      ]
+    },
+    {
+      "id": "MS022-old",
+      "baseline": "MS022-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS022",
+      "commit": "9333cc809f0a89e001b814155a6cb8903a6274df",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/9333cc809f0a89e001b814155a6cb8903a6274df/fs_ext4_inline.c/old/package/files.json",
+      "functions": [
+        "ext4_read_inline_dir"
+      ]
+    },
+    {
+      "id": "MS022-new",
+      "baseline": "MS022-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS022",
+      "commit": "9333cc809f0a89e001b814155a6cb8903a6274df",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/9333cc809f0a89e001b814155a6cb8903a6274df/fs_ext4_inline.c/new/package/files.json",
+      "functions": [
+        "ext4_read_inline_dir"
+      ]
+    },
+    {
+      "id": "MS023-old",
+      "baseline": "MS023-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS023",
+      "commit": "94824ac9a8aaf2fb3c54b4bdde842db80ffa555d",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/94824ac9a8aaf2fb3c54b4bdde842db80ffa555d/fs_ext4_namei.c/old/package/files.json",
+      "functions": [
+        "do_split"
+      ]
+    },
+    {
+      "id": "MS023-new",
+      "baseline": "MS023-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS023",
+      "commit": "94824ac9a8aaf2fb3c54b4bdde842db80ffa555d",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/94824ac9a8aaf2fb3c54b4bdde842db80ffa555d/fs_ext4_namei.c/new/package/files.json",
+      "functions": [
+        "do_split"
+      ]
+    },
+    {
+      "id": "MS024-old",
+      "baseline": "MS024-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS024",
+      "commit": "d5e206778e96e8667d3bde695ad372c296dc9353",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/d5e206778e96e8667d3bde695ad372c296dc9353/fs_ext4_dir.c/old/package/files.json",
+      "functions": [
+        "__ext4_check_dir_entry"
+      ]
+    },
+    {
+      "id": "MS024-new",
+      "baseline": "MS024-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS024",
+      "commit": "d5e206778e96e8667d3bde695ad372c296dc9353",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/d5e206778e96e8667d3bde695ad372c296dc9353/fs_ext4_dir.c/new/package/files.json",
+      "functions": [
+        "__ext4_check_dir_entry"
+      ]
+    },
+    {
+      "id": "MS025-old",
+      "baseline": "MS025-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS025",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_inode.c/old/package/files.json",
+      "functions": [
+        "ext4_iget_extra_inode"
+      ]
+    },
+    {
+      "id": "MS025-new",
+      "baseline": "MS025-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS025",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_inode.c/new/package/files.json",
+      "functions": [
+        "ext4_iget_extra_inode"
+      ]
+    },
+    {
+      "id": "MS026-old",
+      "baseline": "MS026-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS026",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/old/package/files.json",
+      "functions": [
+        "ext4_expand_extra_isize_ea"
+      ]
+    },
+    {
+      "id": "MS026-new",
+      "baseline": "MS026-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS026",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/new/package/files.json",
+      "functions": [
+        "ext4_expand_extra_isize_ea"
+      ]
+    },
+    {
+      "id": "MS027-old",
+      "baseline": "MS027-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS027",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/old/package/files.json",
+      "functions": [
+        "ext4_get_inode_usage"
+      ]
+    },
+    {
+      "id": "MS027-new",
+      "baseline": "MS027-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS027",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/new/package/files.json",
+      "functions": [
+        "ext4_get_inode_usage"
+      ]
+    },
+    {
+      "id": "MS028-old",
+      "baseline": "MS028-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS028",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/old/package/files.json",
+      "functions": [
+        "ext4_xattr_ibody_find"
+      ]
+    },
+    {
+      "id": "MS028-new",
+      "baseline": "MS028-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS028",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/new/package/files.json",
+      "functions": [
+        "ext4_xattr_ibody_find"
+      ]
+    },
+    {
+      "id": "MS029-old",
+      "baseline": "MS029-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS029",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/old/package/files.json",
+      "functions": [
+        "ext4_xattr_ibody_get"
+      ]
+    },
+    {
+      "id": "MS029-new",
+      "baseline": "MS029-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS029",
+      "commit": "5701875f9609b000d91351eaa6bfd97fe2f157f4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5701875f9609b000d91351eaa6bfd97fe2f157f4/fs_ext4_xattr.c/new/package/files.json",
+      "functions": [
+        "ext4_xattr_ibody_get"
+      ]
+    },
+    {
+      "id": "MS030-old",
+      "baseline": "MS030-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS030",
+      "commit": "c6b72f5d82b1017bad80f9ebf502832fc321d796",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/c6b72f5d82b1017bad80f9ebf502832fc321d796/fs_ext4_inline.c/old/package/files.json",
+      "functions": [
+        "ext4_find_inline_entry"
+      ]
+    },
+    {
+      "id": "MS030-new",
+      "baseline": "MS030-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS030",
+      "commit": "c6b72f5d82b1017bad80f9ebf502832fc321d796",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/c6b72f5d82b1017bad80f9ebf502832fc321d796/fs_ext4_inline.c/new/package/files.json",
+      "functions": [
+        "ext4_find_inline_entry"
+      ]
+    },
+    {
+      "id": "MS032-old",
+      "baseline": "MS032-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS032",
+      "commit": "835659598c67907b98cd2aa57bb951dfaf675c69",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/835659598c67907b98cd2aa57bb951dfaf675c69/fs_ext4_extents.c/old/package/files.json",
+      "functions": [
+        "ext4_clu_mapped"
+      ]
+    },
+    {
+      "id": "MS032-new",
+      "baseline": "MS032-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS032",
+      "commit": "835659598c67907b98cd2aa57bb951dfaf675c69",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/835659598c67907b98cd2aa57bb951dfaf675c69/fs_ext4_extents.c/new/package/files.json",
+      "functions": [
+        "ext4_clu_mapped"
+      ]
+    },
+    {
+      "id": "MS033-old",
+      "baseline": "MS033-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS033",
+      "commit": "f6b1a1cf1c3ee430d3f5e47847047ce789a690aa",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/f6b1a1cf1c3ee430d3f5e47847047ce789a690aa/fs_ext4_extents.c/old/package/files.json",
+      "functions": [
+        "ext4_ext_shift_extents"
+      ]
+    },
+    {
+      "id": "MS033-new",
+      "baseline": "MS033-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS033",
+      "commit": "f6b1a1cf1c3ee430d3f5e47847047ce789a690aa",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/f6b1a1cf1c3ee430d3f5e47847047ce789a690aa/fs_ext4_extents.c/new/package/files.json",
+      "functions": [
+        "ext4_ext_shift_extents"
+      ]
+    },
+    {
+      "id": "MS034-old",
+      "baseline": "MS034-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS034",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_connection_sock.c/old/package/files.json",
+      "functions": [
+        "reqsk_timer_handler"
+      ]
+    },
+    {
+      "id": "MS034-new",
+      "baseline": "MS034-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS034",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_connection_sock.c/new/package/files.json",
+      "functions": [
+        "reqsk_timer_handler"
+      ]
+    },
+    {
+      "id": "MS035-old",
+      "baseline": "MS035-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS035",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_connection_sock.c/old/package/files.json",
+      "functions": [
+        "inet_csk_complete_hashdance"
+      ]
+    },
+    {
+      "id": "MS035-new",
+      "baseline": "MS035-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS035",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_connection_sock.c/new/package/files.json",
+      "functions": [
+        "inet_csk_complete_hashdance"
+      ]
+    },
+    {
+      "id": "MS036-old",
+      "baseline": "MS036-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS036",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_connection_sock.c/old/package/files.json",
+      "functions": [
+        "inet_csk_listen_stop"
+      ]
+    },
+    {
+      "id": "MS036-new",
+      "baseline": "MS036-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS036",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_connection_sock.c/new/package/files.json",
+      "functions": [
+        "inet_csk_listen_stop"
+      ]
+    },
+    {
+      "id": "MS037-old",
+      "baseline": "MS037-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS037",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_hashtables.c/old/package/files.json",
+      "functions": [
+        "__inet_lookup_established"
+      ]
+    },
+    {
+      "id": "MS037-new",
+      "baseline": "MS037-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS037",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_inet_hashtables.c/new/package/files.json",
+      "functions": [
+        "__inet_lookup_established"
+      ]
+    },
+    {
+      "id": "MS038-old",
+      "baseline": "MS038-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS038",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_tcp_input.c/old/package/files.json",
+      "functions": [
+        "tcp_conn_request"
+      ]
+    },
+    {
+      "id": "MS038-new",
+      "baseline": "MS038-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS038",
+      "commit": "4e2b3ef19e0e04adca38442f07dd6bc93c712bf1",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4e2b3ef19e0e04adca38442f07dd6bc93c712bf1/net_ipv4_tcp_input.c/new/package/files.json",
+      "functions": [
+        "tcp_conn_request"
+      ]
+    },
+    {
+      "id": "MS040-old",
+      "baseline": "MS040-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS040",
+      "commit": "aa40afa831ebfe45e40a23721711059f2ac584d4",
+      "version": "old",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/aa40afa831ebfe45e40a23721711059f2ac584d4/net_ipv4_inet_connection_sock.c/old/package/files.json",
+      "functions": [
+        "inet_csk_listen_stop"
+      ]
+    },
+    {
+      "id": "MS040-new",
+      "baseline": "MS040-old",
+      "family": "upstream-memory-safety",
+      "pair": "MS040",
+      "commit": "aa40afa831ebfe45e40a23721711059f2ac584d4",
+      "version": "new",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/aa40afa831ebfe45e40a23721711059f2ac584d4/net_ipv4_inet_connection_sock.c/new/package/files.json",
+      "functions": [
+        "inet_csk_listen_stop"
+      ]
+    }
+  ]
+}

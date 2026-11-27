@@ -54,3 +54,28 @@ serial, normal controls, submitted inputs, reports and queue resources;
 ordinary-verdicts.csv records both rows. This preflight is a dependency of
 the fixed40-pair matrix, not independent paper evidence. Proceed with the
 other39 selected IDs through the same producer without repeating MS031.
+
+## Remaining production and fixed matrix replay
+
+2094/trial1795806324160587300 completed rc0. All selected40 pair IDs have
+production records:34 commit/TU groups,65 produced halves and3 failed halves;
+these correspond to77 emitted function entries out of80 selected halves,
+including MS031's two completed preflight entries. MS006-new cannot compile
+because inet_connection_sock.unhashed_state is absent in the configured
+headers. MS039-old/new historical filemap_map_pages bodies have incompatible
+API uses. Full frontend diagnostics and failures remain in producer-2094 and
+producer-halves.csv. These are producer/API failures,not verifier refusals;
+no replacement cases or source adaptations were introduced.
+
+matrix-site-config.json selects the remaining75 actual function entries
+through existing loader maps,excluding MS031. Existing CLI dry-run reports
+one plan,75 entries and zero unavailable inputs. The unchanged item19
+verify-only path uses6144MiB/4vCPU/4loadworkers/60s and verbose level15,as in
+the real preflight. Run through tools.jobs --kvm --lane VERIFY:
+`prlimit --as=12884901888 -- python3 -m verifier.tools.componentizer.effects.sites replay --config experiments/usecases/uc2-agent-self-change/memory-safety-fixes-20261127/matrix-site-config.json --tree /workspaces/store/trees/edit-loop-native --out /workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/matrix-sites --image native`.
+
+Production logs/metadata and queue receipts are retained in producer-2094;
+full prepared package/IR/source artifacts remain in the persistent components
+path named in producer-halves.csv (about830MB across the complete corpus).
+No whole-image compilation,publication,execution or new check. Ordinary/site
+results are pending; production and a dry-run establish no safety verdict.
