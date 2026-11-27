@@ -1,0 +1,24 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "skb_try_coalesce-original",
+      "baseline": "skb_try_coalesce-original",
+      "family": "W2-common-coalesce",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "skb_try_coalesce"
+      ]
+    },
+    {
+      "id": "skb_try_coalesce-common-W2",
+      "baseline": "skb_try_coalesce-original",
+      "family": "W2-common-coalesce",
+      "files": "{tree}/raw/W2-common-coalesce-package-20261127/package/files.json",
+      "functions": [
+        "skb_try_coalesce"
+      ]
+    }
+  ],
+  "log_level": 7
+}
