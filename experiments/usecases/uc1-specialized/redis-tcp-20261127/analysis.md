@@ -1,3 +1,23 @@
+R27 GET-only diagnostic2113 complete0:all1000000 GETs answered in kernel,
+Redis GET delta0,100001-value integrity mismatches0,trusted2/verified0,
+publish/restore2/2/errors0. This extra diagnostic was explicitly requested
+by coordinator19:59,not a repeat of2097's paired cohort. GET-only removes
+prior SET connection delegation;2097's mixed SET/GET hit share61.9210..65.0056%
+is not an intrinsic GET miss rate. No cache/table/producer change was made.
+GET benchmark25.883850s;thread observation26.103644s:Redis main user1.12s,
+system23.28s,voluntary/nonvoluntary context switches5664/5055,trace5667Redis
+wakeups. All6 other Redis threads have0 CPU-tick delta. Trace loss counters0.
+976 all-vCPU RIP samples:899kernel(398idle),74application-address matches,
+3unmatched. Kernel top includes97sendIPI/65APIC EOI/24slab allocation samples;
+10memcpy samples are not identified as Redis copy-to-user. Low application
+addresses can overlap both static ELFs and remain ambiguous. Sampling/CPU/
+event counts overlap;not an exact causal cost sum or paired-gain estimate.
+Retain full trace,CPU raw,QMP samples,source and existing observer metadata
+in profile-2113. Next selected version installs a receive callback from a
+Redis-owned accept operation so client/softirq context need not select its
+private text view;consume complete cached GET and enqueue full reply without
+waking Redis. Preserve atomic context,stock delegation and callback lifetime.
+
 R27 trusted cohort2097 complete0: all ten arms valid, five candidate-minus-stock
 GET throughput deltas +1210.50/+4102.83/+2901.23/+2799.87/+3317.61 req/s;
 median +2901.23 req/s. Five p99 deltas -0.072/+0.024/-0.008/-0.088/-0.136ms;
