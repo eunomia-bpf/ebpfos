@@ -1,14 +1,14 @@
 {
-  "source_commit": "45efc11586",
-  "producer_job": 2115,
+  "source_commit": "56c882dd71",
+  "producer_job": 2119,
   "producer_returncode": 0,
   "producer_entries": 2,
-  "package": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-20261127/package",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r2-20261127/package",
   "roots": [
     "inet_accept",
     "tcp_close"
   ],
-  "status": "named candidate literal relocation repair;next producer pending",
+  "status": "r2 production complete;finite preflight/report next",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -23,5 +23,35 @@
     "restored": 1,
     "errors": 0,
     "root": "tcp_close only;inet_accept not loaded"
-  }
+  },
+  "first_report_sites": [
+    {
+      "id": "inet_accept-original",
+      "status": "accepted",
+      "normal": "verified",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "inet_accept-receive-r28",
+      "status": "rejected",
+      "normal": "load_infrastructure",
+      "failures": 1,
+      "pending": 2
+    },
+    {
+      "id": "tcp_close-original",
+      "status": "accepted",
+      "normal": "verified",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "tcp_close-receive-r28",
+      "status": "rejected",
+      "normal": "verified",
+      "failures": 2,
+      "pending": 18
+    }
+  ]
 }
