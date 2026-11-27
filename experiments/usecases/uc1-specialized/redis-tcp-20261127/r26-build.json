@@ -31,7 +31,7 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-zero-scan-r26",
-  "status": "host protocol rerun queued;producer not submitted",
+  "status": "host diagnostics complete;single-component producer next",
   "source_commit": "025eb7ff88",
   "host_compile_job": 2083,
   "host_compile_returncode": 0,
@@ -42,5 +42,10 @@
     -6,
     -6
   ],
-  "host_initial_run_named_bug": "hostAS12GiB prevents ASan shadow reservation before main;no protocol check ran"
+  "host_initial_run_named_bug": "hostAS12GiB prevents ASan shadow reservation before main;no protocol check ran",
+  "host_run_job": 2084,
+  "host_run_returncode": 0,
+  "host_numeric_comparisons": 1620547,
+  "host_numeric_mismatches": 0,
+  "host_protocol_asan_ubsan_returncode": 0
 }
