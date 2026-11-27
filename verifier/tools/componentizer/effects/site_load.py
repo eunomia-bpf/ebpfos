@@ -77,7 +77,39 @@ def map_info(fd, lib):
     return info
 
 
+def retained_log_load(function, lib, pid, raw, record, destination, level, log_bytes, cpu_seconds):
+    """Retain only the logger buffer when its child is killed; no new verdict."""
+    import mmap
+    from types import FunctionType
+    path = destination.with_name('live-' + destination.stem + '.log')
+    record['retained_log_buffer'] = str(path)
+    record['retained_log_boundary'] = 'partial bytes only if syscall does not finish; no terminal verdict'
+    with path.open('w+b') as file:
+        file.truncate(log_bytes)
+        with mmap.mmap(file.fileno(), log_bytes, access=mmap.ACCESS_WRITE) as mapping:
+            buffer = [(C.c_char * log_bytes).from_buffer(mapping)]
+            class LoggerC:
+                def __getattr__(self, name):
+                    return getattr(C, name)
+                def create_string_buffer(self, size, *args):
+                    if not args and size == log_bytes:
+                        return buffer[0]
+                    return C.create_string_buffer(size, *args)
+            # Use the unchanged direct loader with only its log allocation
+            # backed by this file. copy_load and its supplied buffers are intact.
+            namespace = dict(function.__globals__, C=LoggerC())
+            load = FunctionType(function.__code__, namespace, function.__name__,
+                                function.__defaults__, function.__closure__)
+            try:
+                return load(lib, pid, raw, record, destination, level, log_bytes, cpu_seconds)
+            finally:
+                buffer.clear()
+
+
 def guest_main():
+    retain_log = '--retain-live-log' in sys.argv
+    if retain_log:
+        sys.argv.remove('--retain-live-log')
     import census_core
     original = census_core.direct_load
 
@@ -115,7 +147,8 @@ def guest_main():
 
         census_core.copy_load = copied
         try:
-            return original(lib, pid, raw, record, destination, level, log_bytes, cpu_seconds)
+            return (retained_log_load(original, lib, pid, raw, record, destination, level, log_bytes, cpu_seconds)
+                    if retain_log else original(lib, pid, raw, record, destination, level, log_bytes, cpu_seconds))
         finally:
             census_core.copy_load = copy
 
@@ -124,6 +157,9 @@ def guest_main():
 
 
 def host_main():
+    retain_log = '--retain-live-log' in sys.argv
+    if retain_log:
+        sys.argv.remove('--retain-live-log')
     log_bytes = None
     if '--log-bytes' in sys.argv:
         index = sys.argv.index('--log-bytes')
@@ -141,6 +177,8 @@ def host_main():
         supplied['census_core.py'] = supplied['census-load.py']
         supplied['census-load.py'] = Path(__file__).resolve()
         args[3] = supplied
+        if retain_log:
+            args[4] = args[4].replace('/census-load.py ', '/census-load.py --retain-live-log ', 1)
         if log_bytes is not None:
             # Forward the existing census logger's buffer option only.
             args[4] = args[4].replace('/census-load.py ',

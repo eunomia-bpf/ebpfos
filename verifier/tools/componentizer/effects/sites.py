@@ -141,6 +141,8 @@ def replay(config, tree, out, image, *, dry_run=False, prepare_only=False):
             command.extend(['--log-bytes', str(config['log_bytes'])])
         if config.get('mount_bpffs'):
             command.append('--mount-bpffs')
+        if config.get('retain_live_log'):
+            command.append('--retain-live-log')
         record = dict(plan, argv=command, build=False, producer=False, attach=False, unique_loader_basenames=True)
         record['relative_origins'] = str(Path(plan['origins']).relative_to(out / image))
         record['relative_run'] = str((folder / 'guest').relative_to(out / image))
