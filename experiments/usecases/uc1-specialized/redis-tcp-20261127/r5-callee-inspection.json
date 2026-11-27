@@ -1,0 +1,7 @@
+{
+  "ir": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-import-20261127/component/prepared/42/load.bc",
+  "declarations": [
+    "declare !dbg !28351 i32 @tcp_recvmsg_locked(ptr noundef, ptr noundef, i64 noundef, i32 noundef, ptr noundef, ptr noundef) local_unnamed_addr #8 section \".ksyms\""
+  ],
+  "original_body_privately_present": false
+}
