@@ -132,3 +132,14 @@ source's architecture clear_pages inline-assembly expression; the actual
 producer decides its lowering and resolution, and no acceptance is assumed.
 There is no new helper implementation, state, grant, runtime check or provider
 replacement. Other configurations keep the original per-page clearing loop.
+
+Producer2057 for the C memset version was submitted from committed91527d3fa9.
+Selected request /workspaces/store/queue/job-2057/trials/1795786008434416885/request.json
+confirms VERIFY/heavy, existing prepare.py and the intended separate definition
+directory/output. Memory reference8GiB/12GiB AS. This version still has no
+ordinary/site verdict, publication or timed cohort at submission.
+
+Producer2057 completed0 in12.892s, one component entry. The exact produced
+package and metadata/logs are retained in producer-2057. This establishes
+production only; actual memset lowering/binding and safety verdicts remain
+the next ordinary/site observation.
