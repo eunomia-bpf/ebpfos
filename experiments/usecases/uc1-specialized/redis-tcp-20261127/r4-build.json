@@ -28,7 +28,7 @@
     "--recipe",
     "net/ipv4/.tcp.o.cmd"
   ],
-  "status": "r4 first ordinary/site submitted; no execution or timing",
+  "status": "ordinary/site rejected; no publication/witness/timing",
   "repair_source_commit": "68d936dc08",
   "repaired_producer_job": "1945",
   "repaired_producer_request": "/workspaces/store/queue/job-1945/trials/1795747159097036475/request.json",
@@ -37,5 +37,6 @@
   "producer_returncode": 0,
   "producer_entries": 3,
   "site_job": "1947",
-  "site_request": "/workspaces/store/queue/job-1947/trials/1795748185918211460/request.json"
+  "site_request": "/workspaces/store/queue/job-1947/trials/1795748185918211460/request.json",
+  "site_returncode": 0
 }

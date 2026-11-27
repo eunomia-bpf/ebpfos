@@ -50,3 +50,13 @@ is repaired to `static noinline int` using that existing kernel macro. Preserve
 1944's request/receipt/full frontend log, then compile this repaired source
 once through the producer. The map/queue representation is unchanged by this
 syntax repair; it does not justify an application-cohort rerun.
+
+Repaired producer 1945 completed with three entries; normal/site report 1947
+completed and rejected all three candidates. Receive: -13, 159 instructions,
+trusted_ptr_or_null access. Send/close: -22, 63/64 instructions, at standard
+bpf_sk_storage_get#107 (`helper call is not allowed in probe`). The frozen
+helper's tracing-allowed callback accepts iterator/raw tracepoint/fentry/exit/
+session contexts, not this component extension context. No program type or
+verifier rule is changed, and no opaque Native wrapper replaces that helper.
+The three image controls still verify; site rejects each candidate. Full
+logs/maps remain in `sites-1947/`. No candidate executed or was timed.
