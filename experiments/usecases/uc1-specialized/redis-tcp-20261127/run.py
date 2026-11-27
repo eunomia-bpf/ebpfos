@@ -47,7 +47,7 @@ exit "$status"
 """
  subprocess.run(['sh','-n'],input=script,text=True,check=True)
  (out/'launch.sh').write_text(script)
- (out/'inputs.json').write_text(json.dumps(dict(arm=arm,preflight=a.preflight,tree=str(a.tree),package=str(a.package) if arm=='candidate' else None,guest_memory_mib=2048,cpus=4,host_cpus=[0,1,2,3],files={k:str(v) for k,v in files.items()}),indent=2)+'\n')
+ (out/'prepared.json').write_text(json.dumps(dict(arm=arm,preflight=a.preflight,tree=str(a.tree),package=str(a.package) if arm=='candidate' else None,guest_memory_mib=2048,cpus=4,host_cpus=[0,1,2,3],files={k:str(v) for k,v in files.items()}),indent=2)+'\n')
  return files,script
 
 def read(out,name):
@@ -68,14 +68,17 @@ def run_arm(a,arm,out):
     if r.get('test')=='GET':row.update(get_rps=float(r['rps']),get_p99_ms=float(r['p99_latency_ms']))
   row['contention']=json.loads((out/'contention.json').read_text()) if (out/'contention.json').exists() else None
   row['redis_shutdown']=json.loads(read(out,'redis-shutdown.json') or 'null')
- except Exception as e:row['execution_error']=repr(e)
+ except Exception as e:
+  import traceback
+  row['execution_error']=repr(e)
+  (out/'execution-error.txt').write_text(traceback.format_exc())
  (out/'result.json').write_text(json.dumps(row,indent=2)+'\n')
  print(json.dumps({k:row.get(k) for k in ['arm','out','get_rps','get_p99_ms','execution_error']}),flush=True)
  return row
 
 def valid(row):
  r=row.get('result') or {}
- if row.get('controller_rc','').strip()!='0' or r.get('returncode')!=0 or r.get('integrity_mismatches')!=0:return False
+ if (row.get('controller_rc') or '').strip()!='0' or r.get('returncode')!=0 or r.get('integrity_mismatches')!=0:return False
  if row.get('arm')=='candidate':
   p=row.get('publication') or {}
   if p.get('returncode')!=0 or p.get('publication_error')!=0 or p.get('restoration_error')!=0:return False

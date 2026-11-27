@@ -29,7 +29,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "both candidate roots ordinaryverified;standalone site recv3fail169pending/close2fail10pending",
+  "status": "ordinaryverified2;preflight input-name collision repaired;real guest pending",
   "coordinator_note": "2026-11-27 18:50Z minimal prefetched fixed GET before broader path",
   "roots": [
     "tcp_recvmsg",
@@ -42,5 +42,9 @@
   "producer_entries": 2,
   "admission_job": 2091,
   "admission_receipt": "/workspaces/store/queue/job-2091/trials/1795805813764518465/receipt.json",
-  "review_job": 2092
+  "review_job": 2092,
+  "preflight_job": 2095,
+  "preflight_returncode": 1,
+  "preflight_named_bug": "experiment adapter wrote inputs.json reserved by record_inputs.open(x);no guest started",
+  "preflight_result": "preflight-2095"
 }
