@@ -28,8 +28,10 @@
     "--recipe",
     "net/ipv4/.tcp.o.cmd"
   ],
-  "status": "compiled; every entry retains a40B .maps definition uc1_redis_state; ordinary/site pending",
+  "status": "ordinary/site submitted; compiled map sharing not yet witnessed",
   "build_image": false,
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "site_job": "1941",
+  "site_request": "/workspaces/store/queue/job-1941/trials/1795745932143087608/request.json"
 }
