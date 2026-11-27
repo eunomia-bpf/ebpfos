@@ -2226,7 +2226,7 @@ def argument_parser():
     p.add_argument('--switch-observer', type=Path,
                    help='existing observer module compatible with the selected image; file-only diagnostic builds none')
     p.add_argument('--switch-application', choices=('nginx', 'redis', 'database', 'build'), default='nginx')
-    p.add_argument('--build-workload',choices=('libbpf','linux','llvm','npm'),default='libbpf',
+    p.add_argument('--build-workload',choices=('libbpf','linux','linux-kernel','llvm','npm'),default='libbpf',
                    help='installed-toolchain workload beside the services')
     p.add_argument('--build-lease-ms',type=int,
                    help='set PR_SET_APPLICATION_REQUEST on the build controller for this many ms; '

@@ -33,6 +33,16 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
         library=Path('/guestroot/build/linux/libapi.a')
         commands=[['/usr/bin/make','--output-sync=target','-j4','-C',
             '/src/kernel-tools/tools/lib/api','OUTPUT=/build/linux/','/build/linux/libapi.a']]
+    elif workload=='linux-kernel':
+        # Case 2 full kernel build (coordinator 2026-11-27): the official linux-7.1.8 release on the
+        # workload disk at /workspaces/store/linux-build-workload-20261127, tinyconfig then vmlinux
+        # with make -j4; fixed build identity so both arms build the same bytes.
+        Path('/guestroot/build/linux-kernel').mkdir(parents=True,exist_ok=True)
+        library=Path('/guestroot/build/linux-kernel/vmlinux')
+        kbuild=['O=/build/linux-kernel','KBUILD_BUILD_HOST=guest','KBUILD_BUILD_USER=build',
+                'KBUILD_BUILD_TIMESTAMP=2026-11-27']
+        commands=[['/usr/bin/make','-C','/src/linux-7.1.8']+kbuild+['tinyconfig'],
+                  ['/usr/bin/make','-C','/src/linux-7.1.8','-j4']+kbuild+['vmlinux']]
     elif workload=='llvm':
         library=Path('/guestroot/build/llvm/lib/libLLVMCore.a')
         commands=[['/usr/bin/cmake','-S','/src/llvm/llvm','-B','/build/llvm','-G','Ninja',
@@ -191,7 +201,7 @@ echo done > /output/done
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--guest',action='store_true')
-    parser.add_argument('--workload',choices=('libbpf','linux','llvm','npm'),default='libbpf')
+    parser.add_argument('--workload',choices=('libbpf','linux','linux-kernel','llvm','npm'),default='libbpf')
     parser.add_argument('--lease-ms',type=int,default=None,
         help='set PR_SET_APPLICATION_REQUEST on the build process for this many milliseconds')
     parser.add_argument('--lease-id',type=int,default=1)
