@@ -145,9 +145,15 @@
       "producer_initial": 1944,
       "producer": 1945,
       "report": 1947,
-      "status": "frontend macro repaired; compiled3; first normal/site submitted"
+      "status": "1947 all ordinary rejected: recv nullable pointer; send/close SK_STORAGE helper context"
+    },
+    {
+      "version": "map-import-r5",
+      "producer": 1950,
+      "report": 1951,
+      "status": "tcp_close verified; recv rejected; send direct log incomplete with normal control rejected -13; all site rejected"
     }
   ],
-  "current_version": "map-records-r4",
-  "current_status": "report1947 pending; no executed candidate or application measurement"
+  "current_version": "map-import-r5",
+  "current_status": "report1951 complete; no publication/entry/cache-hit/application measurement"
 }

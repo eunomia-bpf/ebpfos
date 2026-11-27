@@ -30,7 +30,10 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "compiled3; map declarations inspected; receive callee is existing .ksyms declaration,not privatebody; ordinary/site pending",
+  "status": "report complete; tcp_close ordinary verified; recv/send refused; all site rejected; not published",
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "site_job": "1951",
+  "site_request": "/workspaces/store/queue/job-1951/trials/1795750861948735652/request.json",
+  "site_returncode": 0
 }

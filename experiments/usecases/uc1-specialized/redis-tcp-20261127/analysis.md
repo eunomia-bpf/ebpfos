@@ -9,13 +9,25 @@ loading. A standard weak C definition corrected that linkage: r3
 These follow-ups mean the first attempt's absent Native globals are no longer
 the sole obstacle. Their complete diagnostics stay distinct from that result.
 
-R4 moves connection state to kernel SK_STORAGE with an inline request FIFO,
-and cached reply records to a kernel LRU map. The initial 1944 frontend macro
-error is retained and repaired; producer 1945 emitted all three entries. Its
-first ordinary/site report is 1947, pending. No candidate has been published
-or executed, no Redis throughput/p99 cohort has been submitted, and no gain
-is claimed. `r2-storage-plan.md`, `r3-storage-plan.md` and `r4-storage-plan.md`
-describe each actual source version. The results below describe r1 only.
+R4 (1945/1947) compiled all three entries but its SK_STORAGE helper was
+refused in the frozen extension context; receive also failed a nullable access.
+R5 (1950/1951) replaces that storage with ordinary maps and imports the
+unchanged Native receive callee. `tcp_close` now verifies normally (2,768
+processed instructions), but its site comparison rejects two new C/D sites.
+Receive rejects at the original-style `msg_get_inq` footer (70 instructions).
+Send returns -13 after 150 instructions: the full retained diagnostic says
+`misaligned stack access off 0+-133 size 4`; the parser labels the direct log
+incomplete, while the unchanged normal-load control rejects. This is the
+stack copy of `msg_iter`, not a missing helper or map allocation.
+
+All three r5 site reports reject: receive includes new shared writes in a
+private helper; send includes a new relaxation site; close includes changed
+refcount-warning call sites. No grants or verifier changes were added. The
+full logs, submitted inputs, map observations and receipts are in
+`sites-1951/`; `r5-result.json` and `versions.csv` retain the distinct verdicts.
+No candidate is published or executed, no Redis throughput/p99 cohort has
+been submitted, and no gain is claimed. The numbered storage plans describe
+the actual source versions. The results below describe r1 only.
 
 Question: can a Redis-cgroup specialization serve small cached GETs after TCP
 and improve the unchanged application workload? The first proposed component

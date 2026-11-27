@@ -33,3 +33,9 @@ Inspect whether the artifact really imports the original callee, then run
 the ordinary/site report on these new objects. All earlier failures remain
 recorded. No candidate is yet published, and the hardware-entry/value witness
 and single five-pair Redis cohort remain unrun.
+
+Report 1951 completed: receive -13 at nullable `msg_get_inq`; send -13 with
+misaligned stack store at -133 (direct parser incomplete, normal control
+rejected); close ordinary verified. Site comparison rejects all three,
+including private-helper shared writes and changed refcount-warning sites.
+This is partial ordinary progress only; no publication or execution.
