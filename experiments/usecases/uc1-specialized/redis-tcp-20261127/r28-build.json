@@ -1,0 +1,14 @@
+{
+  "source_commit": "45efc11586",
+  "producer_job": 2115,
+  "producer_returncode": 0,
+  "producer_entries": 2,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-20261127/package",
+  "roots": [
+    "inet_accept",
+    "tcp_close"
+  ],
+  "status": "produced;finite preflight and report next",
+  "median_rule": "r28-plan.md",
+  "frozen_changes": false
+}

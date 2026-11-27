@@ -1,0 +1,2 @@
+id	function	callees	indirect	assembly	native_callees	native_entry
+48	tcp_close	__tcp_close,_raw_write_lock_bh,_raw_write_unlock_bh,inet_csk_clear_xmit_timers_sync,lock_sock_nested,refcount_warn_saturate,release_sock,sk_free,sock_def_readable	2	2		

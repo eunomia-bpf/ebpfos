@@ -1,0 +1,3 @@
+id	function	callees	indirect	assembly	native_callees	native_entry
+12	inet_accept	__alloc_skb,__inet_accept,__kfree_skb,_raw_write_lock_bh,_raw_write_unlock_bh,bcmp,lock_sock_nested,rc_ready,release_sock,sk_wmem_schedule,skb_copy_bits,skb_put,sock_def_readable,tcp_current_mss,tcp_push,tcp_read_done,tcp_recv_skb,tcp_skb_entail	7	0		
+13	rc_ready	__alloc_skb,__kfree_skb,bcmp,sk_wmem_schedule,skb_copy_bits,skb_put,sock_def_readable,tcp_current_mss,tcp_push,tcp_read_done,tcp_recv_skb,tcp_skb_entail	3	0		
