@@ -1,0 +1,38 @@
+[
+  {
+    "function": "tcp_sendmsg",
+    "map_variables": [
+      {
+        "name": "uc1_redis_state",
+        "btf_var_linkage": 1
+      }
+    ],
+    "elf_binding": [
+      1
+    ]
+  },
+  {
+    "function": "tcp_recvmsg",
+    "map_variables": [
+      {
+        "name": "uc1_redis_state",
+        "btf_var_linkage": 1
+      }
+    ],
+    "elf_binding": [
+      1
+    ]
+  },
+  {
+    "function": "tcp_close",
+    "map_variables": [
+      {
+        "name": "uc1_redis_state",
+        "btf_var_linkage": 1
+      }
+    ],
+    "elf_binding": [
+      1
+    ]
+  }
+]

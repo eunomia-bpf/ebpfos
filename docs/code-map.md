@@ -2435,6 +2435,9 @@ adapter observes copied syscall buffers while delegating to the unchanged
 census logger. An explicit `mount_bpffs` report input adds only the minimal
 guest bpffs mount needed by ordinary libbpf pinned maps, retaining its result
 without changing program bytes, load flags or verifier inputs.
+The adapter can also read map IDs from the already duplicated syscall FDs;
+for its named Redis state map it records whether the zero-key value is still
+zero before loading, without writing it or making an admission decision.
 [bytecode.py](../verifier/tools/componentizer/effects/bytecode.py)
 reads existing ELF/BTF, computes CFG stack-byte initialization, and records
 typed writes/guards for standalone site comparison. Neither is a build stage.

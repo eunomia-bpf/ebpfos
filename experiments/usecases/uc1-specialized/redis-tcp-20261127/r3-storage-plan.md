@@ -18,3 +18,17 @@ for r2; it is not relabeled an instruction-level verifier rejection. The
 ordinary report will use new objects and a fresh guest, the existing bpffs
 setup and unchanged resource/verifier settings. No application timing has
 been submitted and the one five-pair cohort remains unused.
+
+Producer 1942 completed rc 0 with three entries. Inspection of **each** actual
+bound object finds ELF GLOBAL binding and BTF_VAR_GLOBAL_ALLOCATED=1 for
+`uc1_redis_state`; retained load.bc now has an ordinary global definition.
+`producer-1942/map-linkage.json` records those observations. The earlier
+static-map refusal is not assumed to recur, and no verifier result is inferred.
+
+The next standalone ordinary/site capture reads IDs from map FDs already
+duplicated by the unchanged syscall logger. It also reads key zero of this
+named map and records whether its value is still zero; it writes no fixture
+and does not alter copied load inputs. This can distinguish an observed common
+map from merely equal source declarations. Capture errors stay observations,
+not new admission gates. An actual published component still needs its own
+common-ID and lifetime observations before a cache-hit claim.

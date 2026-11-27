@@ -1,0 +1,23 @@
+[
+  {
+    "id": "24",
+    "stage": "compiled",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-weak-20261127/component/compiled/24/program.o",
+    "error": "",
+    "function": "tcp_sendmsg"
+  },
+  {
+    "id": "43",
+    "stage": "compiled",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-weak-20261127/component/compiled/43/program.o",
+    "error": "",
+    "function": "tcp_recvmsg"
+  },
+  {
+    "id": "54",
+    "stage": "compiled",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-weak-20261127/component/compiled/54/program.o",
+    "error": "",
+    "function": "tcp_close"
+  }
+]

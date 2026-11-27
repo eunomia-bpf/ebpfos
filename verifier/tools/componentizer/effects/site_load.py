@@ -43,6 +43,40 @@ def btf_bytes(fd, lib):
     return data.raw[:info.btf_size]
 
 
+def map_info(fd, lib):
+    """Observe an already duplicated map FD; leave copied load inputs intact."""
+    info = {}
+    for line in Path('/proc/self/fdinfo', str(fd)).read_text().splitlines():
+        key, separator, value = line.partition(':')
+        if separator and key in ('map_id', 'map_type', 'key_size', 'value_size', 'max_entries'):
+            info[key] = int(value.strip())
+    if 'map_id' not in info:
+        return None
+    # The stable bpf_map_info prefix identifies this component's own map.
+    class MapInfo(C.Structure):
+        _fields_ = [('type',C.c_uint32),('id',C.c_uint32),('key_size',C.c_uint32),
+            ('value_size',C.c_uint32),('max_entries',C.c_uint32),('flags',C.c_uint32),('name',C.c_char*16)]
+    class Query(C.Structure):
+        _fields_ = [('fd',C.c_uint32),('size',C.c_uint32),('info',C.c_uint64)]
+    native = MapInfo()
+    query = Query(fd,C.sizeof(native),C.addressof(native))
+    if lib.syscall(321,15,C.byref(query),C.sizeof(query)) < 0:
+        info['info_error'] = C.get_errno()
+        return info
+    info['name'] = native.name.decode(errors='replace')
+    if info['name'] == 'uc1_redis_state' and native.key_size == 4:
+        class Lookup(C.Structure):
+            _fields_ = [('fd',C.c_uint32),('pad',C.c_uint32),('key',C.c_uint64),
+                ('value',C.c_uint64),('flags',C.c_uint64)]
+        key = C.c_uint32(0)
+        value = C.create_string_buffer(native.value_size)
+        lookup = Lookup(fd,0,C.addressof(key),C.addressof(value),0)
+        rc = lib.syscall(321,1,C.byref(lookup),C.sizeof(lookup))
+        info['key0_read_error'] = C.get_errno() if rc < 0 else 0
+        info['key0_all_zero'] = not any(value.raw) if rc == 0 else None
+    return info
+
+
 def guest_main():
     import census_core
     original = census_core.direct_load
@@ -51,9 +85,23 @@ def guest_main():
         copy = census_core.copy_load
 
         def copied(*args, **kwargs):
+            args = list(args)
+            duplicate = args[2]
+            maps = {}
+            def observed_duplicate(fd):
+                retained = duplicate(fd)
+                try:
+                    info = map_info(retained,lib)
+                    if info is not None:
+                        maps[fd] = dict(source_fd=fd,copied_fd=retained,**info)
+                except (OSError,ValueError) as error:
+                    maps[fd] = dict(source_fd=fd,copied_fd=retained,observation_error=str(error))
+                return retained
+            args[2] = observed_duplicate
             storage, attr, keep = copy(*args, **kwargs)
             try:
                 result = buffers(attr)
+                result['map_objects'] = list(maps.values())
                 if attr.prog_btf_fd:
                     try:
                         result['btf'] = btf_bytes(attr.prog_btf_fd, lib).hex()
