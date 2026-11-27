@@ -1663,22 +1663,34 @@
           "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-03-upstream",
           "candidate_host_load1_max": 22.57,
           "candidate_nginx_timeouts": 47
+        },
+        {
+          "cycle": 4,
+          "delta_seconds": -0.17689235499999967,
+          "control_seconds": 49.042728225,
+          "candidate_seconds": 48.86583587,
+          "control_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-04-image",
+          "control_host_load1_max": 18.27,
+          "control_nginx_timeouts": 0,
+          "candidate_raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs/pair-04-upstream",
+          "candidate_host_load1_max": 16.18,
+          "candidate_nginx_timeouts": 0
         }
       ],
-      "median_paired_difference": 9.672971022500008,
+      "median_paired_difference": -0.17689235499999967,
       "control_hostload": [
         18.27,
         30.25
       ],
       "candidate_hostload": [
-        22.57,
+        16.18,
         31.96
       ],
-      "verdict": "pending",
-      "reason": "Original cohort still running;retained prefix is not a completed cohort.",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T044129Z.csv",
+      "verdict": "keep",
+      "reason": "Complete10/10 arms;negative median and all10 integrity/5 verified publication-restoration checks pass. Request timeouts retained;bindings restored,not persistent installation.",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/windows-20261127T050647Z.csv",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs",
-      "recorded_utc": "2026-11-27T04:41:29.090471+00:00",
+      "recorded_utc": "2026-11-27T05:06:47.709605+00:00",
       "rule": "case2-keep-rule.json",
       "integrity_publication_evidence": "Retained arm statuses and historical named defect records;see case2-cohort-arms.csv"
     }

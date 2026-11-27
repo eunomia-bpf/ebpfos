@@ -52,8 +52,8 @@
     "--recipe",
     "lib/.percpu_counter.o.cmd"
   ],
-  "status": "unique five-pair cohort submitted after own hardware entry/full0;no result or gain",
-  "site_report": "pending;must precede any candidate execution",
+  "status": "unique five-pair cohort1921 complete0;keep under operator median rule",
+  "site_report": "1902 ordinary verified;item19 open38/0failures,unchanged",
   "first_kept_gain_seconds": null,
   "limits": "No batch/threshold/barrier/contract/CPU/benchmark tuning,no image/Native change,no estimated gain from prefix counts. Original1888 is function reach,not reach of an optimized comparison branch or candidate entry. New candidate needs its own actual-entry witness if admitted/different code. No repeat of the old identical implementation or any timed cohort. Exact retained integer/abs semantics remain explicit source premises;not a full proof.",
   "dry_run": {
@@ -325,5 +325,6 @@
     "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-counter-two-sided-libbpf-five-pairs"
   },
   "rule_corrected_utc": "2026-11-27T01:29:25.482492+00:00",
-  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged."
+  "rule_correction": "Lane-added agreement/effect-size/confirmation gates removed under9b2312e512;run recipe and raw data unchanged.",
+  "cohort_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/next12-counter-two-sided/cohort-1921/result.json"
 }
