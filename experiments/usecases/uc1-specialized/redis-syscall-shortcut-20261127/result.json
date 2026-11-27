@@ -140,5 +140,7 @@
     "median_set_p99_ms_delta": 0.008000000000000007,
     "set_decision": "withdraw",
     "decision": "mixed"
-  }
+  },
+  "coordinator_decision": "19:59UTC measured;no application gain here;stop this line",
+  "line_status": "stopped"
 }

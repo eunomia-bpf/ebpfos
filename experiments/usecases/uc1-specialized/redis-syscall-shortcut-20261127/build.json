@@ -53,5 +53,7 @@
   "runner_commit": "93b2a4025b",
   "cohort_returncode": 0,
   "cohort_result": "cohort-2107/cohort-result.json",
-  "decision": "mixed"
+  "decision": "mixed",
+  "coordinator_decision": "19:59UTC measured;no application gain here;stop this line",
+  "line_status": "stopped"
 }
