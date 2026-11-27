@@ -45,5 +45,10 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-private-callback-r19",
-  "status": "source ready;production and admission pending"
+  "status": "first-iteration/private-callback component production and protocol compilation queued",
+  "source_commit": "55db69425e",
+  "host_compile_job": "2038",
+  "host_compile_receipt": "/workspaces/store/queue/job-2038/trials/1795778668705036046/receipt.json",
+  "producer_job": "2039",
+  "producer_receipt": "/workspaces/store/queue/job-2039/trials/1795778669580066203/receipt.json"
 }
