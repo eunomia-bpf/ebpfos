@@ -2453,3 +2453,53 @@ failures stays fixed. Service1903 is complete and kept under the corrected
 median rule;its trusted/unverified result is recorded separately and is not
 rejudged here. No new guest,producer,compile,settings,checker or admission
 change;image CC/LD/AR0/0/0. Data-only update,no new code tests.
+
+## Fifty-sixth ended guest: process copy version (RQ2,RQ5)
+
+The newly ended974ac49a9a06 copy_process guest requests one text entry.
+Ordinary and trusted loads both return-2 for missing kernel symbol
+copy_signal.__key,with processed0 and stack144+0+0+0. Ordinary/trusted raw
+verification times are278998/9856us. Exported load.verifier_log remains
+null;publication.stderr keeps the actual trusted diagnostic and legacy
+compiler stack note for dup_task_struct. No body-safety verdict or successful
+trusted execution is inferred from these attempts.
+
+The final receipt records verified/trusted0,linked/restored0,publication
+attempted false,operations0,pipeline_bugs1 and package return-2. Launch and
+publication controller return1. No switch pause,rollback or holder record
+exists. Published,midrun and before-withdraw byte phases and published/
+before-withdraw scope snapshots remain null in observations.json.
+
+| Observation | Result |
+|---|---|
+|Ordinary /final load returncode|-2 /-2,missing copy_signal.__key|
+|Six client/worker returncodes|All0|
+|Before-publication /after-withdraw byte integrity|0 /0|
+|pg_amcheck /pgbench transactions /failed transactions|0 /2606 /0|
+|nginx requests/s /p99 ms|4299.75 /386.12|
+|nginx connect/read/write/timeout/HTTP errors|0 /0 /0 /0 /0|
+|Background libbpf build seconds /build,ELF,validation|48.477017089 /0,0,0|
+|Export returncode /elapsed seconds|0 /1298.7969719674438|
+
+All three clients are active in both the before-publication and after-withdraw
+snapshots. Their final statuses0 do not imply they ended before the snapshots.
+The existing application parser records zero nginx request errors;this does
+not establish changed-version execution or a paired performance gain. The
+export has a guest completion marker and no debugger. No dedicated entry
+witness,complete composition,callback drain or physical-retirement evidence
+is obtained.
+
+Existing report1968/trial1795754880431457529 passes dry-run and exact queued
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0447 retains its tables and job resources;every field of
+the previous55 completed rows stays unchanged. Complete raw162 files and
+observations.json are retained under live-commits/974ac49a9a068b0591a59f65c63eb06579a13091/.
+The snapshot is56 ended guests/50 publication receipts:24 complete,
+2 partial,24 without runnable binding,plus4 guest OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic4 service/
+4 integrity failures count statuses,not all request errors or unknown final
+outcomes. Population79 commits/103 functions,61 packages and18 production
+failures stays fixed. Service1903 is already complete and kept under the
+corrected median rule;its trusted result is not rejudged here. No new guest,
+producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
+Data-only update,no new code tests.

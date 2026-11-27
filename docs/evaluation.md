@@ -62,8 +62,11 @@ VERIFY服务侧case2的1903原组10/10臂、5/5对完成，parent0。按operator
 −13和site拒绝保持；结果不表示verified-safe、显著性或持续安装，逐臂绑定已恢复。
 完整十臂原始结果、配对差、parent收据及最终判定在cohort-1903/result.json。
 
-真实修复在线流的新增快照为55个结束guest、49份发布收据：24次完整发布恢复、
-2次部分发布、23份无可运行绑定，另有4次OOM和2个缺最终状态的执行故障。
+真实修复在线流的新增快照为56个结束guest、50份发布收据：24次完整发布恢复、
+2次部分发布、24份无可运行绑定，另有4次OOM和2个缺最终状态的执行故障。
+新增copy_process普通/受信均−2缺copy_signal.__key，processed0，未发布、
+无函数体安全判定。六clientworker/初末字节和构建数据库检查0，nginx请求错误0；
+初末快照三client均活跃，中间发布阶段未知，零错误不作新版本执行或收益证明。
 新增__sched_fork普通verified16（29insns），包为私有table-only、0文本请求，
 实际绑定/恢复0/0，列无绑定而非完整更新；publish/detach125.771640/0.342238ms
 是零绑定事务控制区间。六clientworker/五字节/构建数据库检查0，nginx70次超时

@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 04:47（RQ2/RQ5，item21）：report1968实际dry0/请求核对后rc0，progress-20261127T0447为56结束/50收据=24完整、2部分、24无绑定，另4OOM及2执行故障缺最终状态，前55行逐字段未变。新974ac49a copy_process普通/受信均-2缺copy_signal.__key、processed0/stack144+0+0+0；verifier_log空保持，trusted实际诊断及dup_task_struct legacy stack注记在stderr，无函数体安全判定或加载。verified/trusted0、未尝试发布、pipeline_bugs1/package-2、controller/launch1，无pause/holder/恢复。六clientworker/初末字节/buildELFvalidation/pg0，本臂nginx请求错误及超时0；build48.477017089s、pgbench2606/失败0。初末快照三client均活跃，中间三字节阶段null；零错误不作新版本执行或收益证明。完整162文件raw/观察JSON/表/1968资源已留，无新guest/重跑/编译/设置或准入变化；1903已完成保留，不重复判定。
+
 USECASE11-27 04:45续：1921原组第九臂pair04控制完整0（build49.042728225s、nginx/PG p99573.93/1078.786ms、timeout0、load18.27/runqueue3275731.815572ms），第五候选仍运行，四对中位不作整组判定。Redis r8报告1963在具名日志收集修复362e80e2ae后使用原1959对象，六个verbose均保持15、exporter保持4；分离普通日志确认recv-13为map22640末端字节越界/83558insns，send-13为R5无界偏移/57657insns，close verified2755，三site仍拒绝。完整raw/逐control/CSV已留，无发布/入口/Redis计时、重编镜像或重跑计时组。
 
 VERIFY第55个结束guest的原始数据、逐版本表及验证边界更新完成 3249eaf6bd；55结束/49收据，真实修复流整体仍未完成。
