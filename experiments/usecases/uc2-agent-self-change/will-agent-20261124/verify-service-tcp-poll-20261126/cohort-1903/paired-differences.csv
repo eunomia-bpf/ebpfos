@@ -1,0 +1,6 @@
+cycle,control_p99_ms,candidate_p99_ms,candidate_minus_control_ms,control_timeouts,candidate_timeouts,control_host_load1_max,candidate_host_load1_max
+0,1120.0,1510.0,390.0,0,16,31.03,32.11
+1,1420.0,438.72,-981.28,62,32,29.68,30.25
+2,1380.0,1010.0,-370.0,36,18,31.96,28.87
+3,1000.0,912.2,-87.8,70,40,26.14,28.79
+4,871.74,1090.0,218.26,27,0,22.57,22.97

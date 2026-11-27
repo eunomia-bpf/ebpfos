@@ -141,7 +141,7 @@
     "LD": 0,
     "AR": 0
   },
-  "status": "Candidate nginx entry positive;trusted-only measurement scope explicit;unique five-pair cohort ready for submission",
+  "status": "Original service cohort1903 complete;kept under operator median paired-p99 rule;trusted unverified",
   "original_preparation_submission": {
     "job": "1879",
     "trial": "/workspaces/store/queue/job-1879/trials/1795715102996917283",
@@ -990,5 +990,33 @@
     "source_commit": "9b2312e512",
     "initial_plan_was_stated_before_any_run": true,
     "reason": "Lane-added all-five-ratios and 0.995 threshold removed; use median paired nginx p99 difference with integrity and publication/restoration checks. Request errors remain reported separately."
+  },
+  "cohort_final_result": "cohort-1903/result.json",
+  "cohort_decision": {
+    "job": 1903,
+    "completed_utc": "2026-11-27T04:11:47.514605122Z",
+    "verdict": "keep",
+    "kept": true,
+    "primary_metric": "nginx.p99_ms;lower is better",
+    "paired_differences_ms": [
+      390.0,
+      -981.28,
+      -370.0,
+      -87.8,
+      218.26
+    ],
+    "median_paired_difference_ms": -87.8,
+    "integrity_pass": true,
+    "publication_restoration_pass": true,
+    "candidate_measurement_tier": "trusted unverified;ordinary and site refusals retained",
+    "request_errors": {
+      "control_timeouts": 195,
+      "candidate_timeouts": 106,
+      "connect_errors": 0,
+      "read_errors": 0,
+      "write_errors": 0,
+      "http_errors": 0,
+      "role": "reported beside decision;not an additional keep gate"
+    }
   }
 }

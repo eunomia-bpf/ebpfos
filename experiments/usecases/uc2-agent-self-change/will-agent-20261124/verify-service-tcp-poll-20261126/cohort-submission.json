@@ -1,5 +1,8 @@
 {
-  "research_questions": ["RQ7", "RQ5"],
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
   "job": 1903,
   "trial": "/workspaces/store/queue/job-1903/trials/1795721517096619265",
   "request": "cohort-request.json",
@@ -15,6 +18,10 @@
   "debugger": false,
   "tier": "existing auto-to-trusted fallback;ordinary/site rejected;unverified service measurement",
   "keep_rule": "plan.json keep_rule unchanged;one cohort,no repeat for noise",
-  "result": "pending;no kept gain or verified-safe gain claimed",
-  "image_compilation": {"CC": 0, "LD": 0, "AR": 0}
+  "result": "cohort-1903/result.json:completed10arms/5pairs,parent0;keep median paired nginx p99 delta-87.8ms,integrity/publication-restoration pass;trusted unverified,timeouts control195/candidate106 retained",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
 }

@@ -8,40 +8,48 @@ these samples are not nginx-task entry attribution or a predicted gain.
 The retained census marks its original ordinary verification successful.
 
 
-Current reassessment,2026-11-27 01:25 UTC:the lane-added all-five-faster,
-0.995 ratio and zero-request-error keep gates are removed. The first-pair
-withdrawal implication in the earlier comparison/progress JSON is a
-historical policy conclusion,not the current verdict. Its raw measurements
-remain unchanged. rule-reassessment-20261127.json supersedes those policy
-conclusions and lists per-arm integrity/publication checks and errors.
-
-The sixth arm,pair-02-upstream,completes0. The current three paired nginx
-p99 differences are+390,-981.28 and-370ms;their descriptive median is-370ms.
-All six observed arms pass client/worker,byte,database,build/ELF/validation
-checks;all three candidates publish/restore1/1 with errors0. The original
-five-pair cohort is still running,so the final cohort verdict remains
-pending. No per-pair improvement or minimum percentage is required.
+Final cohort result,2026-11-27:keep the tcp_poll candidate under operator
+record9b2312e512. The original1903 job completes10/10 arms and5/5 pairs,
+parent returncode0 at04:11:47.514605122Z. Its paired nginx p99 differences
+(candidate minus same-cycle control) are+390,-981.28,-370,-87.8,+218.26ms;
+the median is-87.8ms. All ten observed integrity and all five candidate
+publication/restoration checks pass. The decision is applied once after
+cohort completion. Three faster pairs are descriptive,not an all-pair gate.
 
 | Pair | Control p99 ms | Candidate p99 ms | Difference ms | Timeouts C/V | Host load1 C/V |
 |---|---:|---:|---:|---|---|
 |0|1120|1510|+390|0/16|31.03/32.11|
 |1|1420|438.72|-981.28|62/32|29.68/30.25|
 |2|1380|1010|-370|36/18|31.96/28.87|
+|3|1000|912.2|-87.8|70/40|26.14/28.79|
+|4|871.74|1090|+218.26|27/0|22.57/22.97|
 
-The new trusted/unverified candidate loads program6 after ordinary-13,
-publishes/restores1/1,error0,operations0,pipeline_bugs0. Publish104.816943ms,
-detach0.117343ms;build115.554450198s,nginx1414.46requests/s,Redis SET/GET
-p99113.407/92.095ms and PostgreSQL p993023.828ms. Its18 nginx timeouts
-remain beside the pending verdict;connect/read/write/HTTP errors are0.
-All clients started;only Redis is active at midrun,and all have finished
-after withdrawal. Export0 ends at a guest completion marker,elapsed
-2935.538223447278s;QEMU has no debugger. Ordinary/site refusals stay explicit.
+nginx timeouts total195 control/106 candidate;connect/read/write/HTTP errors
+are0 throughout. Errors and host contention stay beside the verdict;no arm
+is excluded or repeated. Final candidate nginx2039.4requests/s,p991090ms;
+Redis SET/GET p9983.839/69.631ms,PostgreSQL52.937558TPS/p991928.676ms,
+background libbpf build84.482754022s. pgbench1517 transactions,0 failed.
 
-The full new raw directory/result,six-arm original window table,three
-paired differences and current progress are retained in cohort-1903/.
-Older raw archives and measurements are intact. No new guest,rerun,compile,
-image,loader or pipeline change is made;CC/LD/AR0/0/0. Only the decision
-rule changes under the operator instruction;workload settings stay fixed.
+All10 arms have six client/worker statuses,five named byte-integrity phases,
+build/ELF/validation,launch/controllers and pg_amcheck0. Each of five
+candidates loads program6 as trusted1/verified0,publishes/restores1/1 with
+errors0,operations0 and pipeline_bugs0. Final candidate ordinary verification
+rejects-13 after100 instructions for R1 rcu_untrusted_ptr_or_null_,with
+optionA/B notes;trusted safety proof is skipped. Final publish107.131932ms,
+detach0.039411ms. Prior standalone site refusal remains explicit. This is a
+trusted unverified service result,not a verified-safe gain or complete
+composition/lifecycle proof. Per-arm bindings were restored;selection does
+not imply persistent installation or statistical significance.
+
+The final candidate export0 has a guest completion marker,elapsed
+2124.2889277432114s and no debugger. All clients start,only Redis is active
+at midrun and all finish by the after-withdraw snapshot. The full final-arm
+raw212 files,result,original ten-arm windows and pairs,five paired
+differences,parent queue receipt/resources and complete decision are retained
+in cohort-1903/. Its result.json supersedes the earlier pending policy
+snapshots;historical raw data and the01:25 rule correction stay intact.
+No new guest,rerun,compile,image,loader,pipeline or workload change is made;
+CC/LD/AR0/0/0. These are retained KVM measurements;no new code tests are needed.
 
 The current plan uses the median of paired nginx p99 differences
 (candidate minus control,in ms). Keep when that median is below0 and
@@ -49,7 +57,7 @@ integrity/publication/restoration checks pass. Request errors and timeouts
 are reported beside the verdict. This replaces the lane-written ratio
 thresholds under operator record9b2312e512 and the01:25 UTC coordinator
 instruction on2026-11-27. The initial plan timestamp predates the runs;this
-rule correction does not. The existing five-pair cohort continues once.
+rule correction does not. The original five-pair cohort completed once.
 Actual nginx entry evidence precedes C;candidate entry evidence precedes
 performance attribution. Debugger witnesses remain untimed.
 
