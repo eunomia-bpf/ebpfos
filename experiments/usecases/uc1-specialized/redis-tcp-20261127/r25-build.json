@@ -36,5 +36,8 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-output-iterator-r25",
-  "status": "source prepared"
+  "status": "producer submitted",
+  "source_commit": "8011f8cb9e",
+  "producer_job": "2079",
+  "producer_receipt": "/workspaces/store/queue/job-2079/trials/1795797645157293339/receipt.json"
 }
