@@ -204,3 +204,7 @@ Job 2070: selected `/workspaces/store/queue/job-2070/trials/1795795701706396480/
 Command: `prlimit --as=8589934592 -- python3 -m verifier.tools.componentizer.effects.sites review --out /workspaces/store/trees/edit-loop-native/raw/agent-linux-word8-sites-20261127`.
 
 No ordinary verdict/publication/build delta is claimed yet. The prior memset cohort remains complete and withdrawn; no repeat.
+
+## page-zero-word8 ordinary/site result
+
+2069/2070 completed rc0. Candidate normal verified,924 processed instructions,lastPC27,one body,native_sequence=false. Actual BPF PCs17-24 store eight adjacent qwords; pointer advances64. Original counterfactual remains helper0 rejection (-22 PC16),not a failure of the unchanged Native image. Site candidate OPEN,0 failures/32 pending source/BTF/guard/write-set premises; this is not complete equivalence proof. Existing report-only policy unchanged; no new gate,grant,helper or fallback. Full raw and per-program verdicts retained in sites-2069. A new version gets one original five-pair cohort;2060 is not repeated.

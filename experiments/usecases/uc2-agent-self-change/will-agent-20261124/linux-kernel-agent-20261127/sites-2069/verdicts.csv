@@ -1,0 +1,3 @@
+id,normal_verdict,load_error,instruction,processed,first_diagnostic,bodies,native_sequence,site,failures,pending
+linux-agent-page-zero-word8-original,rejected,-22,16,15,program of this type cannot use helper bpf_unspec#0,1,True,rejected,1,9
+linux-agent-page-zero-word8,verified,0,27,924,no terminating verifier diagnostic (last instruction: instruction),1,False,open,0,32
