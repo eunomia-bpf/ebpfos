@@ -1,0 +1,62 @@
+{
+  "kernel/kernel/ebpfos/kernel_rule.c": {
+    "first_line": 84,
+    "last_line": 107,
+    "text": "void ebpfos_rule_context(struct bpf_kernel_rule_ctx *ctx, u64 object, u64 binding)\n{\n memset(ctx, 0, sizeof(*ctx));\n#ifdef CONFIG_EBPFOS_PLT\n ctx->file_descriptor = ~0ULL;\n#endif\n ctx->object = object;ctx->binding = binding;\n /* Object identities are supplied by their owner. The hash is stable across\n  * epochs and independent of unrelated rule changes. */\n ctx->sample_hash = hash_64(object, 32);\n ctx->epoch = ebpfos_rule_epoch();\n if (in_task()) {\n  ctx->task = task_pid_nr(current);\n#ifdef CONFIG_EBPFOS_PLT\n  ctx->process = task_tgid_nr(current);\n#endif\n  rcu_read_lock();\n  ctx->process_subtree = task_tgid_nr(rcu_dereference(current->real_parent));\n#ifdef CONFIG_CGROUPS\n  ctx->cgroup = cgroup_id(task_dfl_cgroup(current));\n#endif\n  rcu_read_unlock();\n  if (current->nsproxy && current->nsproxy->net_ns) ctx->netns = current->nsproxy->net_ns->ns.inum;\n }\n"
+  },
+  "kernel/kernel/ebpfos/rule_tasks.c": {
+    "first_line": 42,
+    "last_line": 77,
+    "text": " struct ebpfos_task_rule *binding;\n binding = current->ebpfos_task_rule;\n return binding ? binding->decision : NULL;\n}\nEXPORT_SYMBOL_GPL(ebpfos_task_rule_decision);\n\nstatic long task_rule_resolve(const struct pt_regs *regs, unsigned int nr)\n{\n struct ebpfos_task_rule *binding;\n struct ebpfos_rule_decision *decision;\n struct bpf_kernel_rule_ctx context;\n binding = kzalloc(sizeof(*binding), GFP_KERNEL);\n if (!binding) return -ENOMEM;\n /* This pointer chooses a complete task table. Its context is stable for\n  * that table, rather than whichever syscall happened to resolve first. */\n ebpfos_rule_context(&context, 0, 0);\n decision = ebpfos_rule_resolve(&context, GFP_KERNEL);\n if (IS_ERR(decision)) {kfree(binding);return PTR_ERR(decision);}\n#ifdef CONFIG_EBPFOS_AUTOBIND\n {\n  int error = ebpfos_rule_bind_view(decision);\n  if (error) {ebpfos_rule_decision_put(decision);kfree(binding);return error;}\n }\n#endif\n /* sys_call_table is binding data too. Read the newly selected view, never\n  * the previous epoch cached before its mappings were installed. */\n memcpy(binding->table, sys_call_table, sizeof(binding->table));\n ebpfos_rule_task_table(decision, binding->table);\n /* An object-only rule has no enclosing syscall version. Its first object\n  * binding still resolves with that object's identity and sampling hash. */\n if (ebpfos_rule_task_choices(decision)) binding->decision = decision;\n else ebpfos_rule_decision_put(decision);\n current->ebpfos_task_rule = binding;\n WRITE_ONCE(current->ebpfos_syscalls, binding->table);\n return binding->table[nr](regs);\n}\n"
+  },
+  "kernel/kernel/ebpfos/operations.c": {
+    "first_line": 475,
+    "last_line": 489,
+    "text": "}\nstruct ebpfos_operations *ebpfos_operations_for_object(const void *original,\n u32 type, size_t size, struct module *owner, const void *object)\n{\n struct ebpfos_operations *ops = NULL;\n struct ebpfos_rule_decision *local = NULL, *decision = ebpfos_task_rule_decision();\n if (!decision && ebpfos_rule_active()) {\n  struct bpf_kernel_rule_ctx context;\n  ebpfos_rule_context(&context, (u64)object, type);\n  local = ebpfos_rule_resolve(&context, in_task() ? GFP_KERNEL : GFP_ATOMIC);\n  if (IS_ERR(local)) return ERR_CAST(local);\n  decision = local;\n }\n ops = ebpfos_rule_operations(decision, original, type, size);\n rcu_read_lock();\n"
+  },
+  "kernel/drivers/block/virtio_blk.c": {
+    "first_line": 333,
+    "last_line": 377,
+    "text": "\nstatic inline void virtblk_request_done(struct request *req)\n{\n\tstruct virtblk_req *vbr = blk_mq_rq_to_pdu(req);\n\tblk_status_t status = virtblk_result(virtblk_vbr_status(vbr));\n\tstruct virtio_blk *vblk = req->mq_hctx->queue->queuedata;\n\n\tvirtblk_unmap_data(req, vbr);\n\tvirtblk_cleanup_cmd(req);\n\n\tif (req_op(req) == REQ_OP_ZONE_APPEND)\n\t\treq->__sector = virtio64_to_cpu(vblk->vdev,\n\t\t\t\t\t\tvbr->in_hdr.zone_append.sector);\n\n\tblk_mq_end_request(req, status);\n}\n\nstatic void virtblk_done(struct virtqueue *vq)\n{\n\tstruct virtio_blk *vblk = vq->vdev->priv;\n\tbool req_done = false;\n\tint qid = vq->index;\n\tstruct virtblk_req *vbr;\n\tunsigned long flags;\n\tunsigned int len;\n\n\tspin_lock_irqsave(&vblk->vqs[qid].lock, flags);\n\tdo {\n\t\tvirtqueue_disable_cb(vq);\n\t\twhile ((vbr = virtqueue_get_buf(vblk->vqs[qid].vq, &len)) != NULL) {\n\t\t\tstruct request *req = blk_mq_rq_from_pdu(vbr);\n\n\t\t\tif (likely(!blk_should_fake_timeout(req->q)))\n\t\t\t\tblk_mq_complete_request(req);\n\t\t\treq_done = true;\n\t\t}\n\t} while (!virtqueue_enable_cb(vq));\n\n\t/* In case queue is stopped waiting for more buffers. */\n\tif (req_done)\n\t\tblk_mq_start_stopped_hw_queues(vblk->disk->queue, true);\n\tspin_unlock_irqrestore(&vblk->vqs[qid].lock, flags);\n}\n\nstatic void virtio_commit_rqs(struct blk_mq_hw_ctx *hctx)\n"
+  },
+  "kernel/include/linux/preempt.h": {
+    "first_line": 24,
+    "last_line": 51,
+    "text": " * there are a few palaeontologic drivers which reenable interrupts in\n * the handler, so we need more than one bit here.\n *\n *         PREEMPT_MASK:\t0x000000ff\n *         SOFTIRQ_MASK:\t0x0000ff00\n *         HARDIRQ_MASK:\t0x000f0000\n *             NMI_MASK:\t0x00f00000\n * PREEMPT_NEED_RESCHED:\t0x80000000\n */\n#define PREEMPT_BITS\t8\n#define SOFTIRQ_BITS\t8\n#define HARDIRQ_BITS\t4\n#define NMI_BITS\t4\n\n#define PREEMPT_SHIFT\t0\n#define SOFTIRQ_SHIFT\t(PREEMPT_SHIFT + PREEMPT_BITS)\n#define HARDIRQ_SHIFT\t(SOFTIRQ_SHIFT + SOFTIRQ_BITS)\n#define NMI_SHIFT\t(HARDIRQ_SHIFT + HARDIRQ_BITS)\n\n#define __IRQ_MASK(x)\t((1UL << (x))-1)\n\n#define PREEMPT_MASK\t(__IRQ_MASK(PREEMPT_BITS) << PREEMPT_SHIFT)\n#define SOFTIRQ_MASK\t(__IRQ_MASK(SOFTIRQ_BITS) << SOFTIRQ_SHIFT)\n#define HARDIRQ_MASK\t(__IRQ_MASK(HARDIRQ_BITS) << HARDIRQ_SHIFT)\n#define NMI_MASK\t(__IRQ_MASK(NMI_BITS)     << NMI_SHIFT)\n\n#define PREEMPT_OFFSET\t(1UL << PREEMPT_SHIFT)\n#define SOFTIRQ_OFFSET\t(1UL << SOFTIRQ_SHIFT)\n"
+  },
+  "retained_build_config": [
+    "# CONFIG_PREEMPT_RT is not set",
+    "# CONFIG_BLK_CGROUP is not set",
+    "# CONFIG_EBPFOS_PLT is not set",
+    "CONFIG_EBPFOS_PTVIEW=y",
+    "CONFIG_EBPFOS_AUTOBIND=y",
+    "CONFIG_VIRTIO_BLK=y"
+  ],
+  "kernel_gitlink": "160000 commit c6426300d83284b1a41d6fc039ca20944912e017\tkernel",
+  "kernel/kernel/ebpfos/ptview.c:300": {
+    "first_line": 300,
+    "last_line": 354,
+    "text": "\nbool ebpfos_ptview_mm(const struct mm_struct *mm)\n{ return mm && READ_ONCE(mm->context.ptview); }\n\nstatic void evict_lazy_borrower(void *opaque)\n{\n struct mm_struct *mm = opaque;\n if (this_cpu_read(cpu_tlbstate.loaded_mm) == mm &&\n     this_cpu_read(cpu_tlbstate_shared.is_lazy))\n  switch_mm_irqs_off(mm, &init_mm, current);\n}\n\nint ebpfos_ptview_bind(struct ebpfos_ptview *view)\n{\n struct mm_struct *mm = current->mm;\n struct ptview_mm *old, *next = NULL;\n unsigned int i;\n int error = 0;\n \n mmap_write_lock(mm);\n old = mm->context.ptview;\n if ((old ? old->view : NULL) == view) goto out;\n if (view) {\n  next = kzalloc(sizeof(*next), GFP_KERNEL);\n  if (!next) {error = -ENOMEM;goto out;}\n  INIT_LIST_HEAD(&next->tables);\n  next->root = (pgd_t *)__get_free_page(GFP_KERNEL);\n  if (!next->root) {kfree(next);next = NULL;error = -ENOMEM;goto out;}\n  refcount_inc(&view->refs);__module_get(view->owner);next->view = view;\n  memcpy(next->root, mm->pgd, PAGE_SIZE);\n  /* Prepare from this mm's original kernel half, never another view's. */\n  if (old) for_each_set_bit(i, old->changed, PTRS_PER_PGD) next->root[i] = old->original[i];\n  memcpy(next->original, next->root, PAGE_SIZE);\n  for (i = 0; i < view->count; ++i) {\n   error = map_page(next, &view->pages[i]);if (error) {free_mapping(next);goto out;}\n  }\n }\n /* A kernel thread may already have borrowed this formerly-global mm.\n  * Mark it private before draining lazy CPUs so no new borrower can enter.\n  * This is cold publication work, never an ordinary call-path test. */\n if (next && !old) {\n  WRITE_ONCE(mm->context.ptview, next);\n  on_each_cpu_mask(mm_cpumask(mm), evict_lazy_borrower, mm, true);\n }\n /* Only root slots for changed kernel paths are published. User mappings\n  * and all unaffected leaves remain the very same mappings. */\n if (old) for_each_set_bit(i, old->changed, PTRS_PER_PGD) set_pgd(mm->pgd + i, old->original[i]);\n if (next) for_each_set_bit(i, next->changed, PTRS_PER_PGD) set_pgd(mm->pgd + i, next->root[i]);\n WRITE_ONCE(mm->context.ptview, next);\n flush_tlb_mm(mm);\n free_mapping(old);\nout:\n mmap_write_unlock(mm);return error;\n}\nEXPORT_SYMBOL_GPL(ebpfos_ptview_bind);\n"
+  },
+  "kernel/kernel/ebpfos/ptview.c:364": {
+    "first_line": 364,
+    "last_line": 386,
+    "text": "\n/* IRQ and softirq work is non-scheduling and cannot access user memory.\n * Use the architecture's temporary-mm path so Linux's loaded-mm and TLB\n * generation bookkeeping continue to agree with the hardware CR3. */\nunsigned long ebpfos_ptview_work_enter(struct mm_struct *target)\n{\n struct mm_struct *loaded = this_cpu_read(cpu_tlbstate.loaded_mm);\n struct ptview_mm *a = loaded->context.ptview, *b = target->context.ptview;\n if ((a ? a->view : NULL) == (b ? b->view : NULL)) return 0;\n return (unsigned long)use_temporary_mm(target);\n}\nEXPORT_SYMBOL_GPL(ebpfos_ptview_work_enter);\nunsigned long notrace ebpfos_ptview_global_enter(void)\n{\n struct mm_struct *loaded = this_cpu_read(cpu_tlbstate.loaded_mm);\n if (!ebpfos_ptview_mm(loaded)) return 0;\n return (unsigned long)use_temporary_mm(&init_mm);\n}\nEXPORT_SYMBOL_GPL(ebpfos_ptview_global_enter);\nvoid notrace ebpfos_ptview_global_exit(unsigned long token)\n{ if (token) unuse_temporary_mm((struct mm_struct *)token); }\nEXPORT_SYMBOL_GPL(ebpfos_ptview_global_exit);\n\n"
+  },
+  "kernel/kernel/ebpfos/ptview.c:448": {
+    "first_line": 448,
+    "last_line": 458,
+    "text": "static DEFINE_PER_CPU(struct ptview_irq_stack, irq_stack);\nvoid ebpfos_ptview_irq_enter(void)\n{\n struct ptview_irq_stack *stack = this_cpu_ptr(&irq_stack);\n stack->roots[stack->depth++] = ebpfos_ptview_global_enter();\n}\nvoid ebpfos_ptview_irq_exit(void)\n{\n struct ptview_irq_stack *stack = this_cpu_ptr(&irq_stack);\n ebpfos_ptview_global_exit(stack->roots[--stack->depth]);\n}\n"
+  },
+  "kernel/kernel/softirq.c:663": {
+    "first_line": 663,
+    "last_line": 676,
+    "text": " * irq_enter_rcu - Enter an interrupt context with RCU watching\n */\nvoid irq_enter_rcu(void)\n{\n\t__irq_enter_raw();\n\tebpfos_ptview_irq_enter();\n\n\t/*\n\t * If this is a nested interrupt that hits the exit_to_user_mode_loop\n\t * where it has enabled interrupts but before it has hit schedule() we\n\t * could have hrtimers in an undefined state. Fix it up here.\n\t */\n\thrtimer_rearm_deferred();\n\n"
+  },
+  "kernel/kernel/softirq.c:580": {
+    "first_line": 580,
+    "last_line": 585,
+    "text": "static void handle_softirqs(bool ksirqd)\n{\n\tunsigned long ptview_root = ebpfos_ptview_global_enter();\n\tunsigned long end = jiffies + MAX_SOFTIRQ_TIME;\n\tunsigned long old_flags = current->flags;\n\tint max_restart = MAX_SOFTIRQ_RESTART;\n"
+  },
+  "retained_native_init_mm_symbol": "ffffffff820c6340 d init_mm"
+}

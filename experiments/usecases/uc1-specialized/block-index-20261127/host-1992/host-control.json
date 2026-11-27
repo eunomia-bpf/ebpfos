@@ -1,0 +1,6 @@
+{
+  "ordinary_lookup": true,
+  "every_value_compared": true,
+  "absent_offload_exposed": true,
+  "guest_execution": false
+}

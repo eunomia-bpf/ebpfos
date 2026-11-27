@@ -13,7 +13,11 @@
   "guest_memory_mib": 2048,
   "root_records": "4096 root replicas carry the fixed query key; all lower nodes shared; not unmodified BPF-KV",
   "oracle": "ordinary O_DIRECT pread lookup outside target cgroup before publication; compare every returned record's 64 bytes",
-  "entry_functions": ["virtblk_done", "virtblk_request_done", "blk_mq_end_request"],
+  "entry_functions": [
+    "virtblk_done",
+    "virtblk_request_done",
+    "blk_mq_end_request"
+  ],
   "entry_queries_per_function": 64,
   "entry_mode": "untimed hardware breakpoint through existing shared observer, first actual context including IRQ/idle/worker; Native entry is not changed-version execution",
   "scope": "/sys/fs/cgroup/index-kv only; retain other processes' image function",
@@ -21,8 +25,18 @@
   "companion_metric": "lookup p99 latency in nanoseconds",
   "pairs": 5,
   "lookups_per_arm": 65536,
-  "order": ["control", "candidate"],
+  "order": [
+    "control",
+    "candidate"
+  ],
   "keep_rule": "positive median paired candidate-minus-control lookup throughput and integrity/publication/restoration pass; retain all p99 paired differences and errors",
   "cohorts_authorized": 1,
-  "status": "workload and entry source prepared; no guest, changed version, admission or measurement result yet"
+  "status": "workload and real Native entry complete; request-origin scope unresolved in retained image; no changed component/admission or timing submitted",
+  "source_commit": "4952922fd9",
+  "host_job": 1992,
+  "host_request": "/workspaces/store/queue/job-1992/trials/1795758804314345925/request.json",
+  "host_returncode": 0,
+  "entry_job": 1993,
+  "entry_request": "/workspaces/store/queue/job-1993/trials/1795758840926090742/request.json",
+  "entry_returncode": 0
 }

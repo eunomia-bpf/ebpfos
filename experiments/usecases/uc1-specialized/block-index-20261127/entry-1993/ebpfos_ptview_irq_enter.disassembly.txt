@@ -1,0 +1,36 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff813ec280 <ebpfos_ptview_irq_enter>:
+ffffffff813ec280:	53                   	push   %rbx
+ffffffff813ec281:	65 48 8b 1d 8f cd 07 	mov    %gs:0x107cd8f(%rip),%rbx        # ffffffff82469018 <this_cpu_off>
+ffffffff813ec288:	01 
+ffffffff813ec289:	65 48 8b 05 ef eb 08 	mov    %gs:0x108ebef(%rip),%rax        # ffffffff8247ae80 <cpu_tlbstate>
+ffffffff813ec290:	01 
+ffffffff813ec291:	48 85 c0             	test   %rax,%rax
+ffffffff813ec294:	74 18                	je     ffffffff813ec2ae <ebpfos_ptview_irq_enter+0x2e>
+ffffffff813ec296:	48 83 b8 18 04 00 00 	cmpq   $0x0,0x418(%rax)
+ffffffff813ec29d:	00 
+ffffffff813ec29e:	74 0e                	je     ffffffff813ec2ae <ebpfos_ptview_irq_enter+0x2e>
+ffffffff813ec2a0:	48 c7 c7 40 63 0c 82 	mov    $0xffffffff820c6340,%rdi
+ffffffff813ec2a7:	e8 f4 04 e6 ff       	call   ffffffff8124c7a0 <use_temporary_mm>
+ffffffff813ec2ac:	eb 02                	jmp    ffffffff813ec2b0 <ebpfos_ptview_irq_enter+0x30>
+ffffffff813ec2ae:	31 c0                	xor    %eax,%eax
+ffffffff813ec2b0:	8b 8b 00 7b 47 82    	mov    -0x7db88500(%rbx),%ecx
+ffffffff813ec2b6:	8d 51 01             	lea    0x1(%rcx),%edx
+ffffffff813ec2b9:	89 93 00 7b 47 82    	mov    %edx,-0x7db88500(%rbx)
+ffffffff813ec2bf:	48 89 84 cb 08 7b 47 	mov    %rax,-0x7db884f8(%rbx,%rcx,8)
+ffffffff813ec2c6:	82 
+ffffffff813ec2c7:	5b                   	pop    %rbx
+ffffffff813ec2c8:	c3                   	ret
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:

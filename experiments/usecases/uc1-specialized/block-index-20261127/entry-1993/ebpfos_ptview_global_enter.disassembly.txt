@@ -1,0 +1,27 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff813eb510 <ebpfos_ptview_global_enter>:
+ffffffff813eb510:	65 48 8b 05 68 f9 08 	mov    %gs:0x108f968(%rip),%rax        # ffffffff8247ae80 <cpu_tlbstate>
+ffffffff813eb517:	01 
+ffffffff813eb518:	48 85 c0             	test   %rax,%rax
+ffffffff813eb51b:	74 17                	je     ffffffff813eb534 <ebpfos_ptview_global_enter+0x24>
+ffffffff813eb51d:	48 83 b8 18 04 00 00 	cmpq   $0x0,0x418(%rax)
+ffffffff813eb524:	00 
+ffffffff813eb525:	74 0d                	je     ffffffff813eb534 <ebpfos_ptview_global_enter+0x24>
+ffffffff813eb527:	48 c7 c7 40 63 0c 82 	mov    $0xffffffff820c6340,%rdi
+ffffffff813eb52e:	e8 6d 12 e6 ff       	call   ffffffff8124c7a0 <use_temporary_mm>
+ffffffff813eb533:	c3                   	ret
+ffffffff813eb534:	31 c0                	xor    %eax,%eax
+ffffffff813eb536:	c3                   	ret
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:

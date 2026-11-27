@@ -32,9 +32,9 @@ request-origin binding must therefore be established from the actual path.
 
 | Step | Result |
 |---|---|
-| Workload source and fixed inputs | Prepared; no execution result yet |
-| Completion entry and context | Not run |
-| Changed component and ordinary/site admission | Not produced |
+| Workload source and fixed inputs | Host control 1992 rc0; 4096 oracle + 4096 plain lookups, zero value mismatches |
+| Completion entry and context | Guest 1993 rc0; all three Native entries observed in hard IRQ on idle tasks |
+| Changed component and ordinary/site admission | Not produced; originating-process scope remains unresolved |
 | Five-pair throughput/p99 cohort | Not measured |
 
 After entry evidence, use the existing single-component producer and ordinary
@@ -45,3 +45,68 @@ beside it. Keep when the median paired candidate-minus-control throughput is
 positive and integrity/publication/restoration checks pass. Preserve every arm
 and error; add no all-pairs or percentage condition. No benefit is claimed
 before changed execution, exact values and the complete cohort are recorded.
+
+Committed source 4952922fd9 was run by job 1992 with a 2 GiB hard address-space
+limit. The 303,112,192-byte data file contains the declared tree and root
+replicas. Each 4096-query host traversal performed 20,480 O_DIRECT reads; both
+returned zero errors and value mismatches. The four-query completion-mode
+control returned ENODATA (61), zero completed lookups and four initial reads.
+These are host diagnostics, not a guest throughput result. Raw outputs, oracle
+values, job request, receipt and resource records are retained in host-1992.
+Guest 1993 used four vCPUs, 2048 MiB RAM and an inherited 8 GiB hard address-space
+limit; its queue memory reference is 6 GiB. The real task path/request was
+checked after submission. No changed component or paired timing was submitted.
+
+
+Guest 1993 finished with launch/export/job return codes zero and TSC before
+and after. Its ordinary 4096-key oracle completed 20,480 reads without a value
+mismatch. Each of the three finite entry phases completed 64 lookups and 320
+reads with zero errors/mismatches. The debugger pauses make their reported
+rates and p99 diagnostic only; they are not service measurements.
+
+| Native function | Current task | PID/TGID | Preemption count | Request sector / bytes |
+|---|---|---|---|---|
+| virtblk_done | swapper/1 | 0 / 0 | 65537 | First argument is virtqueue |
+| virtblk_request_done | swapper/3 | 0 / 0 | 65538 | 559248 / 4096 |
+| blk_mq_end_request | swapper/0 | 0 / 0 | 65538 | 559264 / 4096 |
+
+The request flags were 2048 at both request entries; the sectors belong to the
+fixed query root replicas. All three preemption counts include HARDIRQ_OFFSET;
+`in_task()` is false. Full register/GS/task/preemption/request replies remain in
+entry-1993/witness.json, with the complete guest archive and serial output.
+These are three finite observations, not a claim that every completion runs on
+an idle task, and not execution of a changed version.
+
+The scope premise remains open. kernel_rule.c fills process and cgroup context
+only in task context; rule_tasks.c reads the current task's decision, and the
+Native view is bound through current->mm. The completion driver retrieves a
+request from its virtqueue and completes it without selecting its originating
+process's decision. The retained build configuration also has BLK_CGROUP unset.
+The actual idle/IRQ entries demonstrate a path where the current task is not
+the requesting key-value process. Conversely, an IRQ interrupting some user
+process would identify that interrupted process, not establish ownership of
+this particular request. Current-task selection alone therefore does not
+satisfy the requested per-origin scope.
+
+A completion-only changed function bound to the key-value cgroup cannot be
+assumed to cover these observed entries. This route needs an existing usable
+request-origin binding mechanism before producing a faithful changed version.
+The current task authorizes no frozen-image rebuild, and no global binding
+was used as a substitute. Step 3 ordinary/site verdicts and step 4 timings
+remain unmeasured, rather than failed verification or zero performance gain.
+The original one-five-pair plan remains recorded and unconsumed.
+
+
+The frozen image has PTVIEW and AUTOBIND enabled and PLT disabled. Crucially,
+irq_enter_rcu calls ebpfos_ptview_irq_enter: a private process view switches to
+init_mm for IRQ handling, then the previous view is restored on IRQ exit.
+Softirq handling also enters the global view. This prevents the interrupted
+process's private text view from supplying a request-origin decision. The
+retained Native disassembly confirms irq_enter_rcu's call and the IRQ view
+function's use_temporary_mm argument: 0xffffffff820c6340, the Native init_mm
+symbol. These disassemblies and the source excerpts are retained beside the
+entry records. This protocol, together with the actual hard-IRQ entries,
+places the requested cgroup-only completion path outside this frozen image's
+process-view mechanism. A changed completion body alone cannot provide that
+missing binding. The route resumes at step 3 when a concrete request-origin
+scope path is available; it does not consume the five-pair cohort meanwhile.

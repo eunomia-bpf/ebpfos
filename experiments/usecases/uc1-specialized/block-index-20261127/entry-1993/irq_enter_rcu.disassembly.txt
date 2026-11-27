@@ -1,0 +1,38 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+ffffffff81267130 <irq_enter_rcu>:
+ffffffff81267130:	53                   	push   %rbx
+ffffffff81267131:	65 81 05 f0 1e 20 01 	addl   $0x10000,%gs:0x1201ef0(%rip)        # ffffffff8246902c <__preempt_count>
+ffffffff81267138:	00 00 01 00 
+ffffffff8126713c:	e8 3f 51 18 00       	call   ffffffff813ec280 <ebpfos_ptview_irq_enter>
+ffffffff81267141:	65 48 8b 1c 25 20 90 	mov    %gs:0xffffffff82469020,%rbx
+ffffffff81267148:	46 82 
+ffffffff8126714a:	48 8b 03             	mov    (%rbx),%rax
+ffffffff8126714d:	0f ba e0 0c          	bt     $0xc,%eax
+ffffffff81267151:	72 28                	jb     ffffffff8126717b <irq_enter_rcu+0x4b>
+ffffffff81267153:	65 8b 05 ce 1e 20 01 	mov    %gs:0x1201ece(%rip),%eax        # ffffffff82469028 <cpu_number>
+ffffffff8126715a:	f6 43 2c 02          	testb  $0x2,0x2c(%rbx)
+ffffffff8126715e:	74 19                	je     ffffffff81267179 <irq_enter_rcu+0x49>
+ffffffff81267160:	65 8b 05 c5 1e 20 01 	mov    %gs:0x1201ec5(%rip),%eax        # ffffffff8246902c <__preempt_count>
+ffffffff81267167:	25 00 ff ff 00       	and    $0xffff00,%eax
+ffffffff8126716c:	3d 00 00 01 00       	cmp    $0x10000,%eax
+ffffffff81267171:	75 06                	jne    ffffffff81267179 <irq_enter_rcu+0x49>
+ffffffff81267173:	5b                   	pop    %rbx
+ffffffff81267174:	e9 f7 6c 08 00       	jmp    ffffffff812ede70 <tick_check_oneshot_broadcast_this_cpu>
+ffffffff81267179:	5b                   	pop    %rbx
+ffffffff8126717a:	c3                   	ret
+ffffffff8126717b:	f0 80 63 01 ef       	lock andb $0xef,0x1(%rbx)
+ffffffff81267180:	e8 3b 8f 07 00       	call   ffffffff812e00c0 <__hrtimer_rearm_deferred>
+ffffffff81267185:	eb cc                	jmp    ffffffff81267153 <irq_enter_rcu+0x23>
+
+Disassembly of section .init.text:
+
+Disassembly of section .altinstr_aux:
+
+Disassembly of section .altinstr_replacement:
+
+Disassembly of section .exit.text:

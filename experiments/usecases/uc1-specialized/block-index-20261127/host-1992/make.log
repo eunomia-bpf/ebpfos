@@ -1,0 +1,6 @@
+make: Entering directory '/workspaces/repository/experiments/usecases/uc1-specialized/block-index-20261127'
+mkdir -p /workspaces/store/trees/edit-loop-native/inputs/workloads/block-index
+cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -pthread -static lookup.c -o /workspaces/store/trees/edit-loop-native/inputs/workloads/block-index/btree-kv
+/workspaces/store/trees/edit-loop-native/inputs/workloads/block-index/btree-kv --create /workspaces/store/trees/edit-loop-native/inputs/workloads/block-index/btree.data
+{"bytes":303112192,"levels":5,"fanout":16,"keys":2097152,"query_keys":4096,"error":0}
+make: Leaving directory '/workspaces/repository/experiments/usecases/uc1-specialized/block-index-20261127'
