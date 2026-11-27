@@ -1,0 +1,417 @@
+{
+  "target": "next_uptodate_folio",
+  "source": "/workspaces/repository/kernel/mm/filemap.c",
+  "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-folio-single-advance/next_uptodate_folio.c",
+  "recipe": "mm/.filemap.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "functions": [
+    "next_uptodate_folio"
+  ],
+  "definitions": {
+    "next_uptodate_folio": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-folio-single-advance/next_uptodate_folio.c"
+  },
+  "preamble": null,
+  "original_callee_imports": [],
+  "support_functions": [],
+  "entry_functions": [
+    "next_uptodate_folio"
+  ],
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-folio-single-advance-20261127/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-folio-single-advance-20261127/filemap.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-folio-single-advance-20261127/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-folio-single-advance-20261127/bound/bound-0.o",
+      "program": "next_uptodate_folio",
+      "target": "next_uptodate_folio",
+      "tier": "auto",
+      "source_sections": [
+        ".text.next_uptodate_folio"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "next_uptodate_folio": {
+          "source_origins": {
+            "next_uptodate_folio": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/mm/filemap.c",
+                "line": 3701,
+                "linkage_name": "",
+                "name": "next_uptodate_folio",
+                "unit": "/ebpfos/source/mm/filemap.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "arch_atomic_read",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 65,
+                  "linkage_name": "",
+                  "name": "arch_atomic_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 105,
+                  "linkage_name": "",
+                  "name": "arch_atomic_try_cmpxchg",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 72,
+                  "linkage_name": "",
+                  "name": "arch_clear_bit",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 97,
+                  "linkage_name": "",
+                  "name": "arch_xor_unlock_is_negative_byte",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 134,
+                  "linkage_name": "",
+                  "name": "arch_test_and_set_bit",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 140,
+                  "linkage_name": "",
+                  "name": "arch_test_and_set_bit_lock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h",
+                  "line": 39,
+                  "linkage_name": "",
+                  "name": "clear_bit",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-lock.h",
+                  "line": 55,
+                  "linkage_name": "",
+                  "name": "test_and_set_bit_lock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-lock.h",
+                  "line": 75,
+                  "linkage_name": "",
+                  "name": "xor_unlock_is_negative_byte",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 455,
+                  "linkage_name": "",
+                  "name": "raw_atomic_read",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2127,
+                  "linkage_name": "",
+                  "name": "raw_atomic_try_cmpxchg",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2275,
+                  "linkage_name": "",
+                  "name": "raw_atomic_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2421,
+                  "linkage_name": "",
+                  "name": "raw_atomic_fetch_add_unless",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2451,
+                  "linkage_name": "",
+                  "name": "raw_atomic_add_unless",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 1380,
+                  "linkage_name": "",
+                  "name": "atomic_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 1514,
+                  "linkage_name": "",
+                  "name": "atomic_add_unless",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/fs.h",
+                  "line": 1132,
+                  "linkage_name": "",
+                  "name": "i_size_read",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/hash.h",
+                  "line": 74,
+                  "linkage_name": "",
+                  "name": "hash_64_generic",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/hash.h",
+                  "line": 85,
+                  "linkage_name": "",
+                  "name": "hash_ptr",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/list.h",
+                  "line": 402,
+                  "linkage_name": "",
+                  "name": "list_empty",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1803,
+                  "linkage_name": "",
+                  "name": "put_page_testzero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1809,
+                  "linkage_name": "",
+                  "name": "folio_put_testzero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 2126,
+                  "linkage_name": "",
+                  "name": "folio_put",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 545,
+                  "linkage_name": "",
+                  "name": "folio_test_locked",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 546,
+                  "linkage_name": "",
+                  "name": "folio_clear_waiters",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 598,
+                  "linkage_name": "",
+                  "name": "folio_test_readahead",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 768,
+                  "linkage_name": "",
+                  "name": "folio_xor_flags_has_waiters",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 784,
+                  "linkage_name": "",
+                  "name": "folio_test_uptodate",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 203,
+                  "linkage_name": "",
+                  "name": "page_ref_dec_and_test",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 231,
+                  "linkage_name": "",
+                  "name": "page_ref_add_unless_zero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 240,
+                  "linkage_name": "",
+                  "name": "folio_ref_add_unless_zero",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page_ref.h",
+                  "line": 256,
+                  "linkage_name": "",
+                  "name": "folio_try_get",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 1120,
+                  "linkage_name": "",
+                  "name": "folio_trylock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 405,
+                  "linkage_name": "",
+                  "name": "spin_unlock_irqrestore",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/wait.h",
+                  "line": 125,
+                  "linkage_name": "",
+                  "name": "waitqueue_active",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 83,
+                  "linkage_name": "",
+                  "name": "xa_is_value",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 173,
+                  "linkage_name": "",
+                  "name": "xa_is_internal",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1208,
+                  "linkage_name": "",
+                  "name": "xa_head",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1222,
+                  "linkage_name": "",
+                  "name": "xa_entry",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1488,
+                  "linkage_name": "",
+                  "name": "xas_not_node",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1515,
+                  "linkage_name": "",
+                  "name": "xas_reset",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1532,
+                  "linkage_name": "",
+                  "name": "xas_retry",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1614,
+                  "linkage_name": "",
+                  "name": "xas_reload",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/xarray.h",
+                  "line": 1717,
+                  "linkage_name": "",
+                  "name": "xas_next_entry",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/filemap.c",
+                  "line": 1071,
+                  "linkage_name": "",
+                  "name": "folio_waitqueue",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/filemap.c",
+                  "line": 1185,
+                  "linkage_name": "folio_wake_bit",
+                  "name": "folio_wake_bit",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/filemap.c",
+                  "line": 1505,
+                  "linkage_name": "",
+                  "name": "folio_unlock",
+                  "unit": "/ebpfos/source/mm/filemap.c"
+                }
+              ],
+              "instructions_without_location": 14,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

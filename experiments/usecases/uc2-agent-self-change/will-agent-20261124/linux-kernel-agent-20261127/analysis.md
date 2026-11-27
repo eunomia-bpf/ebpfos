@@ -332,3 +332,17 @@ inconclusive, research value dependency-only for the gain experiment and an
 RQ5 admission-boundary record. Root bytes grew80B rather than demonstrating
 the proposed reduction; no runtime effect follows. Keep this version refused
 before measurement and return to profile-guided selection without a replay.
+
+
+## folio-single-advance production2111
+
+Fresh plan review found no blocking defect; source/plan3f34ab39b5 pushed before
+production. Job2111/trial1795809293582623963 completed0 through the original
+single-component producer,4 compiler workers. Exact preparation, worker/raw,
+queue resources and both actual object disassemblies retained in producer-2111.
+One next_uptodate_folio entry is a text_target in the package; original image
+maps it to object-0_13080.o. Actual component text shrinks1160 to1120B (145 to
+140 BPF slots), and bytes differ; relocation tables64 to96B. Smaller text
+alone is no runtime or admission result. No frozen-image build/publication/
+timing occurred. Proceed with the unchanged item19 original/candidate normal
+and site path; no independent gain result exists yet.

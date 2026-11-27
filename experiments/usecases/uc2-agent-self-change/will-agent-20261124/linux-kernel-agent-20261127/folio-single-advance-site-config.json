@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "linux-agent-folio-single-advance-original",
+      "baseline": "linux-agent-folio-single-advance-original",
+      "family": "linux-agent-folio-single-advance",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "next_uptodate_folio"
+      ]
+    },
+    {
+      "id": "linux-agent-folio-single-advance",
+      "baseline": "linux-agent-folio-single-advance-original",
+      "family": "linux-agent-folio-single-advance",
+      "files": "{tree}/raw/agent-linux-folio-single-advance-20261127/package/files.json",
+      "functions": [
+        "next_uptodate_folio"
+      ]
+    }
+  ]
+}

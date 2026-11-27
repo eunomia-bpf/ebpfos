@@ -1,0 +1,24 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--function",
+    "next_uptodate_folio",
+    "--source",
+    "mm/filemap.c",
+    "--recipe",
+    "mm/.filemap.o.cmd",
+    "--definitions",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-folio-single-advance",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-linux-folio-single-advance-20261127"
+  ],
+  "lane": "VERIFY",
+  "cwd": "/workspaces/repository",
+  "memory_gib": 8.0
+}
