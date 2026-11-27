@@ -3,6 +3,15 @@
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
+/* The actual kernel helper is used only in the produced component. */
+static long rc_host_loop(unsigned int n, long (*callback)(unsigned int, void *),
+ void *context)
+{
+ unsigned int i;
+ for (i = 0; i < n; i++) if (callback(i, context)) return i + 1;
+ return i;
+}
+#define RC_LOOP(n, cb, ctx) rc_host_loop((n), (cb), (ctx))
 #include "protocol.h"
 
 static void check_zero_padded_peek(const unsigned char *input, unsigned int n)

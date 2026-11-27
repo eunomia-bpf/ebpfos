@@ -25,6 +25,42 @@ static inline __attribute__((always_inline)) unsigned int rc_frame_index(unsigne
 	return index & (RC_FRAME - 1);
 }
 
+/* Use the frozen kernel's existing bounded callback iterator. The host
+ * protocol diagnostic supplies the same iterator's reachable-input semantics. */
+#ifndef RC_LOOP
+#define RC_LOOP(n, cb, ctx) \
+ ((long (*)(unsigned int, long (*)(unsigned int, void *), void *, unsigned long)) \
+  (unsigned long)BPF_FUNC_loop)((n), (cb), (ctx), 0)
+#endif
+
+struct rc_number_scan {
+ const unsigned char *p;
+ unsigned int n, i, value;
+ int status;
+};
+static long rc_number_step(unsigned int iteration, void *context)
+{
+ struct rc_number_scan *c = context;
+ (void)iteration;
+ if (c->i >= c->n || c->p[rc_frame_index(c->i)] < '0' ||
+     c->p[rc_frame_index(c->i)] > '9') return 1;
+ if (c->value > RC_FRAME) { c->status = -1; return 1; }
+ c->value = c->value * 10 + c->p[rc_frame_index(c->i)] - '0';
+ c->i++;
+ return 0;
+}
+struct rc_line_scan { const unsigned char *p; unsigned int n, at; };
+static long rc_line_step(unsigned int iteration, void *context)
+{
+ struct rc_line_scan *c = context;
+ (void)iteration;
+ if (c->at < c->n && c->p[rc_frame_index(c->at)] != '\r') {
+  c->at++;
+  return 0;
+ }
+ return 1;
+}
+
 static inline __attribute__((always_inline)) int rc_number(const unsigned char *p, unsigned int n,
 			    unsigned int *at, int *value)
 {
@@ -34,10 +70,11 @@ static inline __attribute__((always_inline)) int rc_number(const unsigned char *
 	if (p[rc_frame_index(i)] == '-') { negative = 1; i++; }
 	if (i >= n) return 0;
 	if (p[rc_frame_index(i)] < '0' || p[rc_frame_index(i)] > '9') return -1;
-	for (; i < n && p[rc_frame_index(i)] >= '0' && p[rc_frame_index(i)] <= '9'; i++) {
-		if (v > RC_FRAME) return -1;
-		v = v * 10 + p[rc_frame_index(i)] - '0';
-	}
+	struct rc_number_scan scan = { .p = p, .n = n, .i = i };
+	RC_LOOP(n, rc_number_step, &scan);
+	if (scan.status < 0) return -1;
+	i = scan.i;
+	v = scan.value;
 	if (i >= n || n - i < 2) return 0;
 	if (p[rc_frame_index(i)] != '\r' || p[rc_frame_index(i+1)] != '\n') return -1;
 	*at = i + 2;
@@ -99,7 +136,9 @@ static __attribute__((__noinline__)) int rc_reply_frame(const unsigned char *p, 
 		kind = p[rc_frame_index(at++)];
 		remaining--;
 		if (kind == '+' || kind == '-' || kind == ':') {
-			while (at < n && p[rc_frame_index(at)] != '\r') at++;
+			struct rc_line_scan scan = { .p = p, .n = n, .at = at };
+			RC_LOOP(n, rc_line_step, &scan);
+			at = scan.at;
 			if (at >= n || n - at < 2) return 0;
 			if (p[rc_frame_index(at+1)] != '\n') return -1;
 			at += 2;
