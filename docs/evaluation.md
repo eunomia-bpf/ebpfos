@@ -74,8 +74,12 @@ clientworker退出0，无候选发布，host29.68/30.25及全部原始数据保�
 build127.730385880s，各项字节/数据库及clientworker退出0。第三个候选未完，
 不算第三对比值；完整原始数据与五臂表已留，原组与保留规则继续。
 
-真实修复在线流的新增快照为43个结束guest、38份发布收据：18次完整发布恢复、
+真实修复在线流的新增快照为44个结束guest、39份发布收据：19次完整发布恢复、
 2次部分发布、18份无可运行绑定，另有3次OOM和2个缺最终状态的执行故障。
+新增process_srcu/srcu_gp_start_if_needed普通均−13后trusted17/21发布恢复2/2，
+publish201.613346ms、detach0.217185ms；六clientworker/五字节/构建数据库检查0，
+nginx仍36次超时。发布时仅Redis活跃，撤回后FD仍持17/21；完整原始记录保留，
+未取得专门入口执行或完整组合/退役证明。
 新增dma_map_resource普通verified16（3insns/26B JIT）发布恢复1/1，
 publish216.666994ms、detach6.388001ms；六clientworker/五字节/构建数据库检查0，
 nginx仍32次超时。发布快照仅Redis活跃，未取得DMA入口执行或完整退役证据。

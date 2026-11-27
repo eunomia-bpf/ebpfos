@@ -1954,3 +1954,52 @@ unknown final outcomes. Population79 commits/103 functions,61 packages
 and18 production failures remains fixed.1903 remains5/10 arms,2/5 pairs
 at turn start. No new guest,producer,compile,settings,checker or admission
 change;image CC/LD/AR0/0/0.
+
+## Forty-fourth ended guest: SRCU versions (RQ2,RQ5)
+
+a4153538fcd2 contains process_srcu and srcu_gp_start_if_needed. Their
+ordinary loads reject-13 after3/6 instructions respectively:process_srcu
+accesses R6 trusted_ptr_or_null_,and srcu_gp_start_if_needed accesses R1
+ptr_or_null_. Trusted retries skip both safety proofs and load17/21.
+Both actual kernel_rule bindings report error0 and publication/restoration
+true;the final receipt records2/2 entries,verified0/trusted2,operations0,
+publication/restoration errors0 and pipeline_bugs0. The intermediate
+stdout record after the first load says pipeline_bugs1;it is retained
+alongside the final0,not substituted for the final receipt. Legacy stack
+metadata notes for try_check_zero and raw_spin_lock_irqsave_check_contention
+remain in stderr,where the loader states the kernel checks BTF frames.
+
+| Observation | Result |
+|---|---:|
+|Publish /detach pause ms|201.613346 /0.217185|
+|Background libbpf build seconds|106.541925667|
+|Build /ELF /validation /controller /launch returncodes|all0|
+|Six client/worker /five byte-phase returncodes|all0|
+|pg_amcheck /pgbench failed transactions|0 /0|
+|pgbench processed transactions|807|
+|nginx request timeouts|36|
+
+nginx connect/read/write/HTTP errors are0;worker exits0 do not remove36
+timeouts. Before publication and in the published snapshot only Redis
+remains active;all clients have finished before withdrawal. Holder13055
+FD3/4 still holds programs17/21 after withdrawal,reported JIT12527B and
+memlock20480B,with acquisition RSS13844480B separately. The logged JIT
+address spans2894/8192B are not complete resident JIT captures. There are
+no dedicated entry witnesses or full composition,callback-drain or physical
+retirement proofs;run_cnt0 is not an absence-of-execution proof. The export
+returns0 with a guest completion marker after2545.9344797953963s. No paired
+performance gain or verified-safe execution is claimed.
+
+Existing report1935/trial1795741834571731720 passes dry-run and exact
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0110 retains its tables and job resources;every field
+of the previous43 completed rows stays unchanged. Full raw and both load
+records are saved in live-commits/a4153538fcd2361c4e0039eb103265492d26044e/.
+The snapshot is44 ended guests/39 publication receipts:19 complete,
+2 partial,18 without runnable binding,plus3 prior OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic3 service/
+3 integrity failures count statuses,not all request errors or unknown
+final outcomes. Population79 commits/103 functions,61 packages and18
+production failures remains fixed.1903 remains5/10 arms,2/5 pairs at
+turn start. No new guest,producer,compile,settings,checker or admission
+change;image CC/LD/AR0/0/0.

@@ -1,0 +1,231 @@
+{
+  "commit": "a4153538fcd2361c4e0039eb103265492d26044e",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 0,
+      "trusted": 2,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "loads": [
+    {
+      "target": "process_srcu",
+      "object": "object-1.o",
+      "load_error": 0,
+      "program": "process_srcu",
+      "program_id": 17,
+      "target_btf_id": 98595,
+      "target_binding": {
+        "error": 0
+      },
+      "publication": {
+        "mechanism": "kernel_rule",
+        "published": true,
+        "restored": true
+      },
+      "tier": "trusted",
+      "execution_tier": "trusted",
+      "context": {
+        "program_type": 26,
+        "attach_type": 59,
+        "flags": 3072,
+        "attach_btf_id": 0
+      },
+      "verified_error": -13,
+      "rejection": "R6 invalid mem access 'trusted_ptr_or_null_'\nverification time 479733 usec\nstack depth 80+16+0+8+0\nprocessed 3 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 722568 usec\nstack depth 80+16+0+8+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "native_error": 0,
+      "native_rejection": null
+    },
+    {
+      "target": "srcu_gp_start_if_needed",
+      "object": "object-0.o",
+      "load_error": 0,
+      "program": "srcu_gp_start_if_needed",
+      "program_id": 21,
+      "target_btf_id": 104753,
+      "target_binding": {
+        "error": 0
+      },
+      "publication": {
+        "mechanism": "kernel_rule",
+        "published": true,
+        "restored": true
+      },
+      "tier": "trusted",
+      "execution_tier": "trusted",
+      "context": {
+        "program_type": 26,
+        "attach_type": 59,
+        "flags": 3072,
+        "attach_btf_id": 0
+      },
+      "verified_error": -13,
+      "rejection": "R1 invalid mem access 'ptr_or_null_'\nverification time 97936 usec\nstack depth 96+0+0+0\nprocessed 6 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 452360 usec\nstack depth 96+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+      "native_error": 0,
+      "native_rejection": null
+    }
+  ],
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": 0,
+    "midrun": 0,
+    "before-withdraw": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 106541925667,
+    "child_user_seconds": 80.918566,
+    "child_system_seconds": 36.35891,
+    "maximum_child_rss_kib": 145244,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 0,
+  "launch_rc": 0,
+  "build_controller_rc": 0,
+  "publication_ns": 201613346,
+  "detach_ns": 217185,
+  "active_clients": {
+    "before-publication": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "published": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "before-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 36,
+    "http_errors": 0
+  },
+  "holder": {
+    "version": "real-fix/a4153538fcd2361c4e0039eb103265492d26044e",
+    "policy": "whole loaded version; stored-address census incomplete",
+    "programs": [
+      {
+        "program_id": 17,
+        "program": "process_srcu",
+        "bytes_jited": 4026,
+        "bytes_memlock": 8192,
+        "map_ids": []
+      },
+      {
+        "program_id": 21,
+        "program": "srcu_gp_start_if_needed",
+        "bytes_jited": 8501,
+        "bytes_memlock": 12288,
+        "map_ids": []
+      }
+    ],
+    "bytes_jited": 12527,
+    "bytes_memlock": 20480,
+    "memory_complete": true,
+    "released_programs": 0,
+    "stored_address_selection": null,
+    "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+    "holder_pid": 13055,
+    "held_program_refs": [
+      {
+        "provider": "bpf_prog:17",
+        "version": "real-fix/a4153538fcd2361c4e0039eb103265492d26044e",
+        "kind": "program_fd",
+        "program_id": 17,
+        "fdinfo_program_id": 17,
+        "holder_pid": 13055,
+        "fd": 3,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      },
+      {
+        "provider": "bpf_prog:21",
+        "version": "real-fix/a4153538fcd2361c4e0039eb103265492d26044e",
+        "kind": "program_fd",
+        "program_id": 21,
+        "fdinfo_program_id": 21,
+        "holder_pid": 13055,
+        "fd": 4,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      }
+    ],
+    "acquired_ns": 405338130518,
+    "release": "guest shutdown; no object teardown claimed",
+    "holder_rss_bytes": 13844480
+  },
+  "holder_post_withdraw_fdinfo": "/proc/13055/fdinfo/0\npos:\t0\nflags:\t02\nmnt_id:\t2\nino:\t107\n/proc/13055/fdinfo/1\npos:\t661\nflags:\t0100001\nmnt_id:\t2\nino:\t4109\n/proc/13055/fdinfo/2\npos:\t3129\nflags:\t0100001\nmnt_id:\t2\nino:\t4110\n/proc/13055/fdinfo/3\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t12\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\tbd322062aa117bba\nmemlock:\t8192\nprog_id:\t17\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t0\n/proc/13055/fdinfo/4\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t12\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\t35accf6900bc8ad7\nmemlock:\t12288\nprog_id:\t21\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t0\n",
+  "export": {
+    "elapsed_seconds": 2545.9344797953963,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "limits": [
+    "Both ordinary loads reject -13; trusted retries skip their safety proofs.",
+    "Intermediate stdout pipeline_bugs 1 is retained separately from final receipt pipeline_bugs 0.",
+    "At both before-publication and published snapshots only Redis remains active.",
+    "No dedicated entry witnesses, complete composition proof, full resident JIT capture, callback drain or physical retirement evidence.",
+    "Successful client/worker exits do not remove nginx request timeouts.",
+    "Reported holder JIT bytes, memlock and RSS are separate memory observations."
+  ]
+}
