@@ -1,5 +1,10 @@
 # Code map
 
+The UC1 [block index experiment](../experiments/usecases/uc1-specialized/block-index-20261127/analysis.md)
+provides a fixed-key O_DIRECT B+-tree reader and reuses the shared guest launcher
+and finite completion entry observer. Its Makefile builds only that userspace
+workload in the shared persistent output; it never builds the retained image.
+
 The experiment [pairs-summary.py](../experiments/usecases/uc2-agent-self-change/will-agent-20261124/pairs-summary.py)
 can retain newly returned case 2 arms through the existing application readers,
 including raw archives, return codes, service metrics and host load. It handles
