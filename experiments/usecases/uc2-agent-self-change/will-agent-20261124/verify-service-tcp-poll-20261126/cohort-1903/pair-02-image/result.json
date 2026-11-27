@@ -1,0 +1,87 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1903,
+  "cycle": 2,
+  "variant": "image",
+  "returncode": 0,
+  "role": "Control arm of the single predeclared service cohort",
+  "nginx": {
+    "requests_per_second": 1161.36,
+    "p99_ms": 1380.0,
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 36,
+    "http_errors": 0
+  },
+  "redis": {
+    "set_per_second": 579.67,
+    "set_p99_ms": 135.039,
+    "get_per_second": 615.01,
+    "get_p99_ms": 120.255
+  },
+  "postgres": {
+    "transactions_per_second": 25.621147,
+    "p99_ms": 3856.49
+  },
+  "build_seconds": 127.73038588,
+  "build_returncode": 0,
+  "elf_returncode": 0,
+  "validation_returncode": 0,
+  "launch_returncode": 0,
+  "build_controller_returncode": 0,
+  "client_returncodes": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_returncodes": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_returncodes": {
+    "before-publication": 0,
+    "published": 0,
+    "midrun": 0,
+    "before-withdraw": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_returncode": 0,
+  "publication": null,
+  "publication_controller_returncode": 0,
+  "host_load1_max": 31.96,
+  "host_vcpu_runqueue_wait_ms": 11131427.713593,
+  "debugger": false,
+  "active_clients": {
+    "clients-started": {
+      "nginx": true,
+      "redis": true,
+      "database": true
+    },
+    "midrun": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "export": {
+    "elapsed_seconds": 3680.282252056524,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "scope": "Fifth completed arm; cycle 2 control has no completed candidate. No third pair ratio or full five-pair median. Request timeouts remain errors despite worker returncode 0. Candidate measurement tier remains trusted unverified; original keep rule and first-pair failures remain recorded, no exclusion or replay.",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

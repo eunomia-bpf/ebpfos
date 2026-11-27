@@ -292,3 +292,33 @@ be applied once at completion. No new guest,compile,setting,admission
 change,replay or exclusion occurs in this collection step. Real-fix
 batches1822/1823 still have40 ended guests,exactly matching progressT2340;
 no new row is added there. Image CC/LD/AR0/0/0.
+
+The fifth completed arm,pair-02-image,returns0 with a guest completion
+marker and no debugger. Its full raw directory and result are retained,
+alongside windows-through-pair-02-image.csv and the progress snapshot.
+This is the third control;pair-02-upstream remains active,so no third
+pair ratio or complete five-pair median exists.
+
+| Third control measurement | Result |
+|---|---:|
+|nginx requests/s /p99 ms|1161.36 /1380|
+|nginx timeouts|36|
+|Redis SET/GET p99 ms|135.039 /120.255|
+|PostgreSQL TPS /p99 ms|25.621147 /3856.49|
+|Background libbpf build seconds|127.730385880|
+|Host load1 maximum|31.96|
+|Aggregate vCPU runqueue wait ms|11131427.713593|
+
+Build/ELF/validation,launch/controller,six client/worker statuses,five
+named byte-integrity phases and pg_amcheck return0. pgbench processes660
+transactions with0 failed. nginx connect/read/write/HTTP errors are0;
+its36 timeouts remain request errors. This control has no changed-version
+publication. All clients started;only Redis remains active at midrun and
+all have finished after withdrawal. The export elapsed3680.282252056524s.
+
+There are5/10 arms and2/5 complete pairs. First-pair ratio and request-error
+failures remain recorded;the trusted/unverified candidate's ordinary/site
+refusals remain explicit. The original one cohort continues under its
+unchanged keep rule,with no exclusion,replay or new guest submitted here.
+Real-fix batches1822/1823 remain42 ended guests,matching progressT0027.
+No compiler,loader,pipeline,setting or image change;image CC/LD/AR0/0/0.
