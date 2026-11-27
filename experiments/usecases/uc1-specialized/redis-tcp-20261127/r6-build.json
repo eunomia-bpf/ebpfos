@@ -27,5 +27,10 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-io-r6",
-  "status": "source ready; producer/report not submitted; no execution"
+  "status": "three entries compiled; ordinary/site pending",
+  "source_commit": "212e1a1da0",
+  "producer_job": "1954",
+  "producer_request": "/workspaces/store/queue/job-1954/trials/1795752247349183526/request.json",
+  "producer_returncode": 0,
+  "producer_entries": 3
 }
