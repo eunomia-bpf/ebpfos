@@ -124,6 +124,14 @@ def completion_jobs(plan_path, plan):
 def arm_completed(out):
     # execute() writes contention.json after guest export/extraction.
     # An incomplete guest still retains its final serial/memory files.
+    # A clock precheck exit has no transaction/contention record, but its
+    # extracted failure and completed export establish that the guest ended.
+    if read(Path(out)/'run', 'clock-not-ready') is not None:
+        exported = read(out, 'run-export.json')
+        if exported:
+            receipt = json.loads(exported)
+            if receipt.get('returncode') == 0 and receipt.get('stop_reason') == 'guest completion marker':
+                return True
     return (out/'contention.json').is_file() or ((out/'run-memory.json.gz').is_file()
         and 'RT_COMPONENT_COMPLETE' not in (read(out, 'run-serial.log') or ''))
 
@@ -266,6 +274,9 @@ def real_fixes(tree, plan_path, destination):
                        cause='Missing run/publication.json; publication.rc='+
                            (row['publication_controller_returncode'] or 'unobserved'),
                        publication_stderr_tail=(read(raw, 'publication.stderr') or '')[-4000:])
+            if clock_failure := read(raw, 'clock-not-ready'):
+                row.update(applied='unobserved',
+                           cause='Guest exited before load: '+clock_failure.strip())
         else:
             row.update(run_status='transaction_unobserved', applied='unobserved', rollback='', linked='', restored='',
                        cause='First online transaction not yet observed')
