@@ -1,6 +1,9 @@
 void tcp_close(struct sock *sk, long timeout)
 {
-	if (rc_server(sk)) rc_forget(sk);
+	if (rc_server(sk)) {
+		struct rc_shared *s = rc_state();
+		if (s) rc_forget(s, sk);
+	}
 	lock_sock(sk);
 	__tcp_close(sk, timeout);
 	release_sock(sk);

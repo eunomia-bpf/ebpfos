@@ -1,0 +1,50 @@
+# Second source version: ordinary pinned array-map storage
+
+The first version's missing `uc1_redis_mutex` / `uc1_redis_disabled` symbols
+are real failures (1938), not a reason to stop checking existing storage
+facilities. The frozen kernel's existing libbpf implements
+`LIBBPF_PIN_BY_NAME`: `bpf_object__reuse_map()` obtains an existing map's FD,
+checks the ordinary map shape and reuses it. `image_link.c` delegates ordinary
+maps to libbpf; its special operation-table reuse does not replace that path.
+This permits a second source proposal without changing a loader or compiler.
+
+The new `state.h` declares a standard BTF ARRAY map, `uc1_redis_state`, with
+one key (zero), one `rc_shared` value, and pinning=1. All three root objects
+declare that same map. A standard map-lookup helper obtains the value;
+connection/cache rbtree roots, LRU head, mutex, epoch, bytes and writer count
+are fields of that allocation. Source code no longer references new mutable
+Native globals. Existing source parser and GET/SET behavior remain as proposed.
+This is proposed BPF source storage, not a forged generated-caller role or
+an invented Native address.
+
+One atomic first-use initializer builds the mutex and LRU links, then release
+publishes initialized=2. Other callers wait for that initialization; no writer
+is silently delegated while the cache becomes active in another thread.
+Frozen DEBUG_LOCK_ALLOC/DEBUG_MUTEXES are disabled, and the source's inline
+`__mutex_init` accepts a NULL unused lock-class key. The normal compiler and
+verifier still decide whether map lookup, atomics, blocking mutex operations,
+kernel-heap pointers and subsequent accesses are representable and admitted.
+No synthetic argument contract, new compiler role, tier override or instruction
+rewrite is introduced.
+
+The new source also avoids delegating an accelerated request after its reply
+prefix if receive flags/state change: it returns zero for a zero-length read
+and EAGAIN otherwise. This remains a specialization for the actual Redis
+nonblocking level-triggered reader, not general TCP recvmsg equivalence.
+
+Before executing this version, actual loader evidence must show that all three
+entries refer to the **same map ID**, and that its value is initially zero in
+the fresh guest's bpffs. Mere equality of map names/layouts is insufficient.
+There must be no pre-existing pin from a prior component instance. Keep the
+pin alive while the component and its heap allocations exist; drain Redis
+sockets/cache through this version before dropping its pin and program FDs.
+Pin lifecycle integration is pending, not established by this declaration.
+No standalone cache benchmark or guest is used to bypass ordinary/site
+admission. The single authorized five-pair application cohort remains unrun.
+
+Build this changed component with the **same existing producer** into
+`raw/redis-tcp-map-20261127`, then run the existing ordinary/item19 report on
+the new objects. A successful build/map declaration alone is not common-state
+identity, verifier safety, cached reply execution or performance evidence.
+Prior 1937/1938 outputs remain unchanged and retained. This is a new source
+version; no identical failed admission or application cohort is rerun.

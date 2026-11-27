@@ -3,13 +3,15 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 	int cmsg_flags = 0, ret;
 	struct scm_timestamping_internal tss;
 	if (rc_server(sk)) {
+		struct rc_shared *s = rc_state();
 		struct rc_connection *c;
 		struct msghdr probe = {};
 		struct kvec vector;
 		struct rc_command command;
 		int peeked, frame;
+		if (!s) goto original;
 		mutex_lock(&uc1_redis_mutex);
-		c = rc_connection(sk, false);
+		c = rc_connection(s, sk, false);
 		if (uc1_redis_disabled && (!c || !c->fast_length)) {
 			mutex_unlock(&uc1_redis_mutex); goto original;
 		}
@@ -18,9 +20,15 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 		if (!len || flags != MSG_DONTWAIT ||
 		    sk->sk_state != TCP_ESTABLISHED || tcp_sk(sk)->urg_data ||
 		    msg->msg_get_inq || sock_flag(sk, SOCK_RCVTSTAMP)) {
-			rc_disable(); mutex_unlock(&uc1_redis_mutex); goto original;
+			if (c && c->fast_length) {
+				/* Never delegate a request whose reply prefix has
+				 * already been enqueued, even after a mode change. */
+				mutex_unlock(&uc1_redis_mutex);
+				return len ? -EAGAIN : 0;
+			}
+			rc_disable(s); mutex_unlock(&uc1_redis_mutex); goto original;
 		}
-		c = rc_connection(sk, true);
+		c = rc_connection(s, sk, true);
 		if (!c) { mutex_unlock(&uc1_redis_mutex); goto original; }
 		lock_sock(sk);
 		vector.iov_base = c->peek;
@@ -33,7 +41,7 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 		if (!uc1_redis_disabled && !c->fast_length && !c->pending && !c->input_length &&
 		    !uc1_redis_writers && frame > 0 && rc_classify(&command) == RC_GET &&
 		    command.size[1] <= RC_KEY) {
-			struct rc_entry *e = rc_lookup(command.arg[1], command.size[1]);
+			struct rc_entry *e = rc_lookup(s, command.arg[1], command.size[1]);
 			if (e) {
 				memcpy(c->fast, e->data + e->key_length, e->reply_length);
 				c->fast_length = e->reply_length;
@@ -56,7 +64,7 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 				iov_iter_kvec(&probe.msg_iter, ITER_DEST, &vector, 1, vector.iov_len);
 				ret = tcp_recvmsg_locked(sk, &probe, vector.iov_len,
 					MSG_DONTWAIT, &tss, &cmsg_flags);
-				if (ret != c->fast_request) rc_disable();
+				if (ret != c->fast_request) rc_disable(s);
 				c->fast_length = c->fast_sent = c->fast_request = 0;
 			} else if (ret < 0 && ret != -EAGAIN) {
 				/* Never delegate a request after sending a reply prefix. */
@@ -66,7 +74,7 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 			goto done;
 		}
 		ret = tcp_recvmsg_locked(sk, msg, peeked, flags, &tss, &cmsg_flags);
-		if (ret > 0) rc_input(c, c->peek, ret);
+			if (ret > 0) rc_input(s, c, c->peek, ret);
 done:
 		release_sock(sk);
 		mutex_unlock(&uc1_redis_mutex);
