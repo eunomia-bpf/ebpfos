@@ -15,9 +15,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT))
 
-FUNCTIONS = ('free_mapping', 'ebpfos_ptview_bind', 'ebpfos_ptview_mm_free')
-
-
 def splice(original, definition, functions):
     """Replace each named definition span with the one fixed body of that name."""
     spans = importlib.import_module(
@@ -49,7 +46,9 @@ def main():
     args = parser.parse_args()
 
     source = ROOT / 'kernel' / args.source
-    record = dict(targets=list(FUNCTIONS), source=str(source),
+    scan = importlib.import_module('experiments.usecases.component-composition.alternate').scan
+    functions = tuple(name for name, _, _ in scan(args.definition.read_text()))
+    record = dict(targets=list(functions), source=str(source),
                   definition=str(args.definition), recipe=str(args.recipe),
                   image_build=False, guest=False, publication=False)
     if args.dry_run:
@@ -61,7 +60,7 @@ def main():
     from tools.aot.outputs import write_if_changed
     from runtime.link.image import prepare as package
 
-    changed_text = splice(source.read_text(), args.definition.read_text(), FUNCTIONS)
+    changed_text = splice(source.read_text(), args.definition.read_text(), functions)
     args.out.mkdir(parents=True, exist_ok=True)
     changed = args.out / source.name
     write_if_changed(changed, changed_text)
@@ -69,8 +68,8 @@ def main():
     write_if_changed(overlay, json.dumps(dict(version=0, roots=[dict(type='file',
         name=str(source.resolve()), **{'external-contents': str(changed.resolve()),
         'use-external-name': False})]), indent=2) + '\n')
-    entries = prepare(args.tree, args.recipe, list(FUNCTIONS), args.out / 'component',
-                     source=source, overlay=overlay, targets=list(FUNCTIONS), original=True)
+    entries = prepare(args.tree, args.recipe, list(functions), args.out / 'component',
+                     source=source, overlay=overlay, targets=list(functions), original=True)
     compiler = args.tree / 'compiler'
     image = args.tree / 'inputs/native.vmlinux'
     resolver = TargetBindings(image, census=compiler / 'census-unit',

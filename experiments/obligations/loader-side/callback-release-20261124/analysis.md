@@ -273,3 +273,18 @@ the surviving-inode post-final-rollback witness, planned100 qualifying
 executions over at least10 boots, zero dispatches into invalidated text,
 trace-loss/liveness evidence and per-version memory reporting. These are
 test targets; no repaired guest execution or safe drain is claimed yet.
+
+
+## 2026-11-27 live release repair preparation
+
+The corrected entry_release_work restores publication and removes the sharing
+registration while retaining the journal and its program/map references.
+entry_retire_work also retains inactive generations. Both definitions are
+one proposed trusted repair package through the existing source producer
+(component/prepare.py, function_entries.c recipe), installed globally before
+the regression and retained until guest shutdown. This supplies a concrete
+lifetime boundary for surviving callback owners without a guessed timeout,
+a heap scan, a runtime check or a verifier/site publication gate. Memory
+retention is deliberate and must be reported beside the regression; this is
+not early reclamation or a proof that callback slots have been retired.
+Preparation only: no release repair has yet been published or regression run.
