@@ -1,145 +1,126 @@
 {
-  "version": "redis-tcp-cache-cursor-range-r12",
-  "producer": 1981,
-  "report": 1982,
+  "version": "redis-tcp-cache-bulk-end-r13",
+  "source_commit": "cd221a82c9",
+  "producer": 1986,
+  "report": 1987,
   "returncode": 0,
-  "controls": [
-    {
-      "function": "tcp_close",
-      "object": "site-input-000010.o",
-      "ordinary_control": {
-        "exporter_syscall_result": 10,
-        "log_level": 4,
-        "log_bytes": 4194304,
-        "diagnostic": "verification time 9834 usec\nstack depth 24\nprocessed 2755 insns (limit 32000000) max_states_per_insn 12 total_states 90 peak_states 40 mark_read 0\n"
-      },
-      "verbose_load_error": 0,
-      "verbose_log_truncated": false,
-      "log_true_size": 1555485,
-      "log_level": 7
-    },
-    {
-      "function": "tcp_close",
-      "object": "site-input-000008.o",
-      "ordinary_control": {
-        "exporter_syscall_result": 9,
-        "log_level": 4,
-        "log_bytes": 4194304,
-        "diagnostic": "verification time 5236 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0\n"
-      },
-      "verbose_load_error": 0,
-      "verbose_log_truncated": false,
-      "log_true_size": 7538,
-      "log_level": 7
-    },
-    {
-      "function": "tcp_sendmsg",
-      "object": "site-input-000004.o",
-      "ordinary_control": {
-        "exporter_syscall_result": 8,
-        "log_level": 4,
-        "log_bytes": 4194304,
-        "diagnostic": "verification time 2850 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
-      },
-      "verbose_load_error": 0,
-      "verbose_log_truncated": false,
-      "log_true_size": 3290,
-      "log_level": 7
-    },
-    {
-      "function": "tcp_recvmsg",
-      "object": "site-input-000000.o",
-      "ordinary_control": {
-        "exporter_syscall_result": 8,
-        "log_level": 4,
-        "log_bytes": 4194304,
-        "diagnostic": "verification time 18570 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
-      },
-      "verbose_load_error": 0,
-      "verbose_log_truncated": false,
-      "log_true_size": 33089,
-      "log_level": 7
-    },
-    {
-      "function": "tcp_sendmsg",
-      "object": "site-input-000006.o",
-      "ordinary_control": {
-        "exporter_syscall_result": -13,
-        "log_level": 4,
-        "log_bytes": 4194304,
-        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\ninvalid access to map value, value_size=22640 off=22640 size=1\nR1 max value is outside of the allowed memory range\nverification time 128722 usec\nstack depth 200\nprocessed 120403 insns (limit 32000000) max_states_per_insn 11 total_states 2381 peak_states 2881 mark_read 0\n"
-      },
-      "verbose_load_error": -28,
-      "verbose_log_truncated": true,
-      "log_true_size": 125718941,
-      "log_level": 7
-    },
-    {
-      "function": "tcp_recvmsg",
-      "object": "site-input-000002.o",
-      "ordinary_control": {
-        "exporter_syscall_result": -13,
-        "log_level": 4,
-        "log_bytes": 4194304,
-        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\nR12 unbounded memory access, make sure to bounds check any such access\nverification time 846804 usec\nstack depth 392+24+0+80\nprocessed 212320 insns (limit 32000000) max_states_per_insn 4 total_states 2365 peak_states 2365 mark_read 0\n"
-      },
-      "verbose_load_error": -28,
-      "verbose_log_truncated": true,
-      "log_true_size": 187460298,
-      "log_level": 7
-    }
-  ],
+  "inner_loader_returncode": 1,
+  "status": "guest incomplete;all normal/site outcomes open",
+  "planned": 6,
+  "started": 6,
+  "console_completed": 3,
+  "ordinary_captures": 0,
   "site_versions": [
     {
       "id": "tcp_recvmsg-original",
-      "status": "accepted",
+      "status": "open",
       "failures": 0,
-      "pending": 0
+      "pending": 4
     },
     {
-      "id": "tcp_recvmsg-cursor-range-r12",
-      "status": "rejected",
-      "failures": 1,
-      "pending": 2
+      "id": "tcp_recvmsg-bulk-end-r13",
+      "status": "open",
+      "failures": 0,
+      "pending": 4
     },
     {
       "id": "tcp_sendmsg-original",
-      "status": "accepted",
+      "status": "open",
       "failures": 0,
-      "pending": 0
+      "pending": 4
     },
     {
-      "id": "tcp_sendmsg-cursor-range-r12",
-      "status": "rejected",
-      "failures": 1,
-      "pending": 2
+      "id": "tcp_sendmsg-bulk-end-r13",
+      "status": "open",
+      "failures": 0,
+      "pending": 4
     },
     {
       "id": "tcp_close-original",
-      "status": "accepted",
-      "failures": 0,
-      "pending": 0
-    },
-    {
-      "id": "tcp_close-cursor-range-r12",
       "status": "open",
       "failures": 0,
-      "pending": 60
+      "pending": 4
+    },
+    {
+      "id": "tcp_close-bulk-end-r13",
+      "status": "open",
+      "failures": 0,
+      "pending": 4
     }
   ],
-  "published": false,
-  "entry": null,
-  "throughput": null,
-  "p99": null,
-  "host_protocol_diagnostic": {
-    "compile_job": 1979,
-    "run_job": 1980,
-    "returncode": 0,
-    "sanitizers": [
-      "address",
-      "undefined"
-    ]
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "object": "site-input-000000.o",
+      "phase": "started_without_completion",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "tcp_recvmsg-bulk-end-r13",
+      "function": "tcp_recvmsg",
+      "object": "site-input-000002.o",
+      "phase": "started_without_completion",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "object": "site-input-000004.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "0",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "tcp_sendmsg-bulk-end-r13",
+      "function": "tcp_sendmsg",
+      "object": "site-input-000006.o",
+      "phase": "started_without_completion",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "tcp_close-original",
+      "function": "tcp_close",
+      "object": "site-input-000008.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "0",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "tcp_close-bulk-end-r13",
+      "function": "tcp_close",
+      "object": "site-input-000010.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "0",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-bulk-end-sites-20261127",
+  "memory": {
+    "free_mib_before": 20592,
+    "reserve_mib": 12288,
+    "guest_mib": 7168,
+    "waited_seconds": 0,
+    "peak_rss_kib": 831896,
+    "configured_ram_mib": 6144
   },
-  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-cursor-range-sites-20261127",
-  "limits": "Incomplete circular verbose tails;complete ordinary controls separate. No publication,execution,performance,extra contract or grants."
+  "publication": false,
+  "execution": false,
+  "task_time": null,
+  "limits": "No RT_COMPONENT_COMPLETE or results export. Console rc is progress only;no normal verdict or safety refusal inferred. No OOM cause or particular verifier failure inferred. No publication,entry witness,Redis timing or gain;no repeat of these requests."
 }

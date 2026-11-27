@@ -28,7 +28,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "first ordinary/item19 admission running;no verdict/publication/execution/timing",
+  "status": "first report1987 outer0/inner1,guest incomplete;all6 outcomes open,no publication",
   "host_protocol_diagnostic": {
     "compile_job": 1984,
     "run_job": 1985,
