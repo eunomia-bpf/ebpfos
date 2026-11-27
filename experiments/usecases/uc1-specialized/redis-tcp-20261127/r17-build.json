@@ -50,5 +50,7 @@
   "host_compile_job": "2018",
   "host_compile_receipt": "/workspaces/store/queue/job-2018/trials/1795772273389560955/receipt.json",
   "producer_job": "2019",
-  "producer_receipt": "/workspaces/store/queue/job-2019/trials/1795772274389250356/receipt.json"
+  "producer_receipt": "/workspaces/store/queue/job-2019/trials/1795772274389250356/receipt.json",
+  "host_run_job": "2020",
+  "host_run_receipt": "/workspaces/store/queue/job-2020/trials/1795772306858207491/receipt.json"
 }
