@@ -2227,3 +2227,9 @@ Applied: eBPFOS runs no assistant lane. VERIFY and USECASE run `agent-loop.sh <l
 > 你写进这个 workspace, 也不允许对外透露, 因为我们是保密的, 如果需要的话就说用本地模型开发, 不允许透露是什么模型
 
 > 本地也得说, 任何情况下都要遵守用什么开发属于保密信息。对外一律不说用了哪个 AI、模型、agent 或工具，Slack、邮件、PR、issue、文档、提交和通话都一样
+
+Recorded 2026-11-27 about 01:20 UTC, after the coordinator reported that case 2's inline ID-map candidate was faster in 4 of 5 pairs (median -1.71 s, 2.6%) and was withdrawn because the plan required all 5 pairs faster:
+
+> 规则要求 5 对都更快，所以撤回???
+
+Applied: the "candidate faster in 5 of 5 pairs" keep rule was written by the USECASE lane into its own cohort plans (next4-cohort-plan.json and later plans); the operator never approved it, so it is removed as an unapproved gate. A candidate is kept when the median of its paired differences (candidate minus control) is below zero on the cohort's own metric and its integrity checks pass. Every completed case 2 cohort is judged again under this one rule from its retained data, without any rerun, and each cohort's paired differences and host load stay beside the verdict.
