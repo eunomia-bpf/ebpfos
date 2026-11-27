@@ -1,0 +1,83 @@
+{
+  "source_commit": "55db69425e",
+  "producer_job": 2039,
+  "admission_job": 2041,
+  "review_job": 2042,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 131282 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "processed": 187,
+      "direct": "verified",
+      "direct_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-private-callback-r19",
+      "function": "tcp_recvmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -22,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\nR2 is not a scalar\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\nR1 is not a scalar\nR2 is not a scalar\n; unsigned int i = c->at++; @ state.h:145\ninfinite loop detected at insn 1134\nverification time 77210 usec\nstack depth 392+40+0+72+16+0\nprocessed 4816 insns (limit 32000000) max_states_per_insn 7 total_states 168 peak_states 169 mark_read 0\n"
+      },
+      "processed": 4816,
+      "direct": "rejected",
+      "direct_error": -22,
+      "site": "rejected",
+      "site_failures": 3,
+      "site_pending": 465
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 4324 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "processed": 14,
+      "direct": "verified",
+      "direct_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-private-callback-r19",
+      "function": "tcp_sendmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR1 is not a scalar\nR2 is not a scalar\nR1 is not a scalar\nR2 is not a scalar\nR2 unbounded memory access, make sure to bounds check any such access\nverification time 45628 usec\nstack depth 216+40+0+0+16+0\nprocessed 763 insns (limit 32000000) max_states_per_insn 2 total_states 62 peak_states 65 mark_read 0\n"
+      },
+      "processed": 763,
+      "direct": "rejected",
+      "direct_error": -13,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 252
+    }
+  ],
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-loop-private-sites-20261127",
+  "limits": "Ordinary recv-22 infinite loop at compact ctx counter;send-13 unbounded memory after number helper at CRLF. Prior callback symbol/static defects absent;no execution/timing. Full controls retained separately."
+}

@@ -1,5 +1,17 @@
 # Redis TCP GET component: production and admission results
 
+R19report2041/review2042 complete0/inner0:originalsverify/siteaccepted.
+Callback relocation/static-linkage failures are absent. Receiveordinary-22
+reports infinite loop atinsn1134,state.h145 context at++;4816instructions.
+Sendordinary-13 reports unbounded memory atprotocol.h80 post-number-helper
+CRLF reads;763instructions,directlastPC268. Site receive rejects3/pending465,
+send rejects1/pending252. Fullcontrols/raw/resources/review in sites-2041,
+compact r19-result retains diagnostics without machine-state lines. No
+publication,program execution,Redis timing or gain. Next source keeps
+post-scan byte reads inside their scanning callbacks,and compaction uses
+helper-supplied index+fixedbase instead of a mutable contextcounter. Same
+existing bytes/stops/limits,no new check,contract or verifier change.
+
 R19 source55db69425e executes each real first iteration through a private
 noinline direct callee,then the same BPF helper for remaining work. No dummy
 call or truncation. Host2038/2040 existing ASanUBSan protocol diagnostic passes.
