@@ -2049,3 +2049,48 @@ production failures remains fixed.1903 remains6/10 arms,3/5 pairs at
 turn start and uses the corrected median paired-p99-difference rule.
 No new guest,producer,compile,settings,checker or admission change;
 image CC/LD/AR0/0/0.
+
+## Forty-sixth ended guest: IRQ work version (RQ2,RQ5)
+
+81b582784518,irq_work_sync,requests one text entry. Ordinary verification
+accepts43 instructions,stack0,in1244247us;the log records total states5,
+peak7. Program16 loads verified and the actual kernel_rule receipt has
+target_binding error0,publication/restoration1/1,errors0,operations0 and
+pipeline_bugs0. The loader reports publish control_ns9971552809 and
+detach32351ns. The long publication interval is retained without exclusion;
+this record does not identify its cause or establish guest stop time.
+
+| Observation | Result |
+|---|---:|
+|Loader publish /detach interval ms|9971.552809 /0.032351|
+|Background libbpf build seconds|120.597929369|
+|Build /ELF /validation /controller /launch returncodes|all0|
+|Six client/worker /five byte-phase returncodes|all0|
+|pg_amcheck /pgbench failed transactions|0 /0|
+|pgbench processed transactions|1226|
+|nginx request timeouts|30|
+
+nginx connect/read/write/HTTP errors are0;worker exits0 do not remove30
+timeouts. Only Redis is active before publication and in the published
+snapshot;all clients have finished before withdrawal. Holder10666 FD3
+still holds program16 after withdrawal,with reported JIT4096B,memlock4096B
+and acquisition RSS13844480B separately. No dedicated entry witness,full
+resident JIT capture,complete composition,callback draining or physical
+retirement is established;run_cnt0 is not an absence proof. Export0 ends
+with a completion marker after2842.4079563878477s. This is a retained
+workload observation,not a paired performance gain.
+
+Existing report1939/trial1795744756786574886 passes dry-run and exact
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0159 retains its tables and job resources;every field
+of the previous45 completed rows stays unchanged. Full raw and observations
+are saved under live-commits/81b582784518196eff1050212a046bc29d3a05dd/.
+The snapshot is46 ended guests/41 publication receipts:21 complete,
+2 partial,18 without runnable binding,plus3 prior OOM interruptions and
+2 execution-fault guests lacking final status. Automatic3 service/
+3 integrity failures count statuses,not all request errors or unknown
+final outcomes. Population79 commits/103 functions,61 packages and18
+production failures remains fixed.1903 remains6/10 arms,3/5 pairs at
+turn start and uses the corrected median paired-p99-difference rule.
+No new guest,producer,compile,settings,checker or admission change;
+image CC/LD/AR0/0/0.

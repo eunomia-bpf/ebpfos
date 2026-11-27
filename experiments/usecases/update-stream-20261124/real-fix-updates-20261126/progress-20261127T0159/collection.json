@@ -1,0 +1,26 @@
+{
+  "previous_snapshot": "progress-20261127T0144/commits.csv",
+  "previous_completed_guest_arms": 45,
+  "completed_guest_arms": 46,
+  "new_completed_commits": [
+    "81b582784518196eff1050212a046bc29d3a05dd"
+  ],
+  "previous_completed_row_field_changes": {},
+  "existing_report_dry_run_returncode": 0,
+  "job": "1939",
+  "trial": "1795744756786574886",
+  "actual_request_checked": true,
+  "report_returncode": 0,
+  "host_address_space_limit_bytes": 1073741824,
+  "reference_memory_gib": 1,
+  "new_guests": 0,
+  "new_compilation": 0,
+  "cohort_1903_at_turn_start": {
+    "completed_arms": 6,
+    "complete_pairs": 3
+  },
+  "limits": [
+    "Three prior OOM guests and two execution-fault guests lack final publication receipts.",
+    "Automatic failures count statuses, not all request errors or unknown final service statuses."
+  ]
+}

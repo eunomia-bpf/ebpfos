@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 01:59（RQ2/RQ5，item21）：report1939实际dry0/请求核对后rc0，progress-20261127T0159为46结束/41收据=21完整、2部分、18无绑定，另3OOM及2执行故障缺最终状态，前45行逐字段未变。新81b58278 irq_work_sync普通verified16（43insns）发布恢复1/1/errors0，loader publish9971.552809ms/detach0.032351ms原样保留，不按噪声排除或等同guest停顿。六clientworker/五字节/buildELFvalidation/pg0但nginx30timeout，build120.597929369s、pgbench1226/0失败。发布时仅Redis活跃，holder撤回后仍持16，不作入口/完整组合或退役证明。完整raw/观察JSON/逐版本表/1939资源已留，无新guest/编译/准入或设置变化；1903仍6/10臂3/5对，按更正中位差值规则继续。
+
 USECASE11-27 case1 Redis TCP：按01:35指示新增redis-tcp-20261127首版源码/正确性边界与逐cycle入口样本。item6实际含tcp_recvmsg/locked、tcp_sendmsg/locked；选择recv/send及支持清理tcp_close为一个组件，peer仍镜像函数。GET仅从Redis真实回复学习，连接FIFO防超越，SET先全失效/epoch阻止旧GET回填，未知命令/分片停用；短发送保留请求。新共享可写状态能否由冻结producer/镜像绑定仍待真实结果，不借用sk_user_data/无新contract；尚无普通/site、入口/命中见证或五对收益。计划/源在experiments/usecases/uc1-specialized/redis-tcp-20261127，未改论文/设置/镜像。
 
 VERIFY第45个结束guest的原始数据、逐版本表及验证边界更新完成 95add84b71；45结束/40收据，真实修复流整体仍未完成。
