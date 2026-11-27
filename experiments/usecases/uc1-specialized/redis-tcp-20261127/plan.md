@@ -19,6 +19,56 @@ unmodified source. Before any execution it must have the normal loader result
 and item 19 site report. A missing symbol, refusal or open obligation remains
 visible; it does not justify new contracts, image changes or a trusted run.
 
+## Current first-number route (coordinator 2026-11-27 18:50 UTC)
+
+The operator asks for a core-story gain rather than another limitation record.
+The first end-to-end comparison therefore specializes the retained read-only
+GET phase:16-byte keys,the 36-byte single GET frame and 256-byte values in
+264-byte RESP bulk replies. Populate the kernel table with replies actually
+read from Redis after its SET phase;the table is read-only to programs.
+Both control and candidate retain the same SET/GET command settings,data,
+seed,client count and guest. SET runs before publication/table snapshot;
+GET alone is the measured specialized phase. No writer,expiry,eviction,
+replication or external database mutation occurs while this snapshot runs.
+This is a prefetched GET snapshot,not online cache coherence. It is the
+explicit smaller scope requested by the coordinator;online filling and
+arbitrary framing wait until the first number exists.
+
+Only tcp_recvmsg and tcp_close are changed in the one existing producer.
+The receive wrapper keeps the complete original fallback,including ancillary
+handling,and shares its original socket lock. Peek exactly36 bytes;only the
+literal GET prefix/final CRLF and a table hit use the fast path. Any delegated
+request permanently blocks acceleration on that connection,so later kernel
+replies cannot overtake Redis output. Short sends retain the request and
+reply in socket-address keyed map state;consume exactly36 bytes after all264
+reply bytes have been accepted. Progress survives short receives too. The
+close wrapper deletes state under the existing socket lock before the native
+close,preventing address-reuse contamination. No mutex,cookie initialization,
+stream parser,FIFO,reply observer,online table fill or tcp_sendmsg replacement
+remains on this first route. Other requests go to the exact Redis path.
+
+The prefill client and benchmark clients are outside the Redis cgroup. Publish
+only after ordinary and existing item19 reports,table preparation and before
+fresh measured GET connections. Retain actual map IDs/payloads,Redis values,
+GET command counts and per-socket hits;these distinguish program loading from
+real accelerated replies. Stop Redis/close connections before restoration;
+retain publication/restoration receipts. A single untimed real preflight
+establishes the path and checks binary fixed keys/values,miss/unsupported
+fallback and same-connection ordering/short I/O as reachable. It does not
+establish mutation coherence outside this read-only scope.
+
+The already-written median decision remains:one five-pair cohort,alternating
+control and candidate. Primary GET throughput;keep for positive median paired
+candidate-minus-control throughput with integrity and publication/restoration
+passing. Report p99 and every paired delta,host load and runqueue wait beside
+it. No all-five,percentage,noisy-host or significance gate;no repeat except
+operator authorization or a named execution bug. Full ordinary/site/entry and
+performance results remain pending. Images,kernel,Native,compiler,verifier,
+JIT,benchmark settings and paper stay frozen.
+
+The earlier broad-cache design below is retained as superseded history;
+it does not describe the current r27 implementation.
+
 ## State, ordering and invalidation
 
 `protocol.h`, `state.h` and the three replacement definitions are the first
