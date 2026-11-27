@@ -27,6 +27,8 @@ def main():
         help='directory of replacement function C files (default: beside this script)')
     parser.add_argument('--preamble',type=Path,
         help='shared C declarations inserted before the first replaced definition')
+    parser.add_argument('--import-callee',action='append',default=[],
+        help='leave this unchanged image callee as a declaration in the proposed unit')
     args=parser.parse_args()
     target=args.function
     source=ROOT/'kernel'/args.source
@@ -39,7 +41,8 @@ def main():
         image_build=False,guest=False,publication=False,site_review='pending',
         original_field_facts=True,functions=functions,
         definitions={name:str(path) for name,path in definitions.items()},
-        preamble=str(args.preamble) if args.preamble else None)
+        preamble=str(args.preamble) if args.preamble else None,
+        original_callee_imports=args.import_callee)
     if args.dry_run:
         print(json.dumps(record));return
     from runtime.link.source_proposal import prepare
@@ -55,6 +58,15 @@ def main():
             raise ValueError(f'{name}: expected one definition, found {len(matches)}')
         _,begin,end=matches[0]
         replacements.append((begin,end,path.read_text().strip()))
+    for name in args.import_callee:
+        if name in definitions:
+            raise ValueError('a publication root cannot also be an imported callee: '+name)
+        matches=[span for span in spans(original) if span[0]==name]
+        if len(matches)!=1:
+            raise ValueError(f'{name}: expected one original definition, found {len(matches)}')
+        _,begin,end=matches[0]
+        declaration=original[begin:original.index('{',begin,end)].rstrip()+';'
+        replacements.append((begin,end,declaration))
     replacements.sort()
     proposed=original
     for begin,end,replacement in reversed(replacements):

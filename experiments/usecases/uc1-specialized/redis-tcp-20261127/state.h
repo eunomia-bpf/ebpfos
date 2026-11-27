@@ -38,12 +38,20 @@ struct {
  int (*pinning)[1];
 } uc1_redis_state __attribute__((weak, visibility("default"), section(".maps"), used));
 struct {
- int (*type)[BPF_MAP_TYPE_SK_STORAGE];
+ int (*type)[BPF_MAP_TYPE_HASH];
  int (*map_flags)[BPF_F_NO_PREALLOC];
- unsigned int *key;
+ int (*max_entries)[RC_BYTES / sizeof(struct rc_connection)];
+ u64 *key;
  struct rc_connection *value;
  int (*pinning)[1];
 } uc1_redis_sock __attribute__((weak, visibility("default"), section(".maps"), used));
+struct {
+ int (*type)[BPF_MAP_TYPE_ARRAY];
+ int (*max_entries)[1];
+ unsigned int *key;
+ struct rc_connection *value;
+ int (*pinning)[1];
+} uc1_redis_zero __attribute__((weak, visibility("default"), section(".maps"), used));
 struct {
  int (*type)[BPF_MAP_TYPE_LRU_HASH];
  int (*max_entries)[RC_BYTES / (sizeof(struct rc_key) + sizeof(struct rc_entry))];
@@ -76,9 +84,20 @@ static inline void rc_disable(struct rc_shared *s) { rc_invalidate(s); s->disabl
 
 static inline struct rc_connection *rc_connection(struct rc_shared *s, struct sock *sk, bool create)
 {
- struct rc_connection *c = ((void *(*)(const void *, const void *, void *, unsigned long))
-  (unsigned long)BPF_FUNC_sk_storage_get)(&uc1_redis_sock, sk, NULL,
-   create ? BPF_SK_STORAGE_GET_F_CREATE : 0);
+ u64 key = sock_gen_cookie(sk);
+ struct rc_connection *c = ((void *(*)(const void *, const void *))
+  (unsigned long)BPF_FUNC_map_lookup_elem)(&uc1_redis_sock, &key);
+ if (!c && create) {
+  unsigned int zero = 0;
+  const struct rc_connection *empty = ((void *(*)(const void *, const void *))
+   (unsigned long)BPF_FUNC_map_lookup_elem)(&uc1_redis_zero, &zero);
+  if (empty) {
+   ((long (*)(const void *, const void *, const void *, unsigned long))
+    (unsigned long)BPF_FUNC_map_update_elem)(&uc1_redis_sock, &key, empty, BPF_NOEXIST);
+   c = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
+    (&uc1_redis_sock, &key);
+  }
+ }
  if (!c && create) rc_disable(s);
  return c;
 }
@@ -191,8 +210,9 @@ static inline void rc_forget(struct rc_shared *s, struct sock *sk)
    if (i == c->pending) break;
    if (c->requests[(c->head + i) & (RC_PENDING - 1)].kind != RC_GET) rc_disable(s);
   }
-  ((long (*)(const void *, const void *))(unsigned long)BPF_FUNC_sk_storage_delete)
-   (&uc1_redis_sock, sk);
+  u64 key = sock_gen_cookie(sk);
+  ((long (*)(const void *, const void *))(unsigned long)BPF_FUNC_map_delete_elem)
+   (&uc1_redis_sock, &key);
  }
  mutex_unlock(&s->mutex);
 }
