@@ -1,0 +1,54 @@
+[
+  {
+    "function": "tcp_sendmsg",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-zero-scan-20261127/bound/bound-0.o",
+    "callbacks": [
+      {
+        "name": "rc_output_step",
+        "size": 472,
+        "binding": "LOCAL"
+      },
+      {
+        "name": "rc_zero_step",
+        "size": 120,
+        "binding": "LOCAL"
+      },
+      {
+        "name": "rc_line_step",
+        "size": 248,
+        "binding": "LOCAL"
+      },
+      {
+        "name": "rc_value_copy_step",
+        "size": 128,
+        "binding": "LOCAL"
+      },
+      {
+        "name": "rc_compact_step",
+        "size": 112,
+        "binding": "LOCAL"
+      }
+    ]
+  },
+  {
+    "function": "tcp_recvmsg",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-zero-scan-20261127/bound/bound-1.o",
+    "callbacks": [
+      {
+        "name": "rc_zero_step",
+        "size": 120,
+        "binding": "LOCAL"
+      },
+      {
+        "name": "rc_compact_step",
+        "size": 112,
+        "binding": "LOCAL"
+      }
+    ]
+  },
+  {
+    "function": "tcp_close",
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-zero-scan-20261127/bound/bound-2.o",
+    "callbacks": []
+  }
+]
