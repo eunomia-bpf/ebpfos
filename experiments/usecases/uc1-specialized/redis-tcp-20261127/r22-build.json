@@ -36,7 +36,7 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-cache-value-copy-r22",
-  "status": "2063 result preserved;complete-history collector forwarding ready;no new C source",
+  "status": "2063result preserved;retained-object complete-history diagnostic queued",
   "source_commit": "6d2e7feecd",
   "producer_job": "2062",
   "producer_receipt": "/workspaces/store/queue/job-2062/trials/1795790410118032175/receipt.json",
@@ -50,5 +50,8 @@
   "review_receipt": "/workspaces/store/queue/job-2065/trials/1795793296722543113/receipt.json",
   "result": "r22-result.json",
   "full_log_config": "experiments/usecases/uc1-specialized/redis-tcp-20261127/r22-full-log-config.json",
-  "full_log_named_bug": "2063 truncated verifier history;2054close log7 lacks level15 history"
+  "full_log_named_bug": "2063 truncated verifier history;2054close log7 lacks level15 history",
+  "full_log_job": "2066",
+  "full_log_receipt": "/workspaces/store/queue/job-2066/trials/1795793987982853789/receipt.json",
+  "full_log_driver_commit": "bab1d3a97b"
 }
