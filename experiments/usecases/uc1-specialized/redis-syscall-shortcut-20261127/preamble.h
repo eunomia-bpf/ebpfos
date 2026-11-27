@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include <linux/net.h>
 #include <net/sock.h>
+#include <net/rps.h>
 #include <net/tcp.h>
 #include <net/inet_common.h>
 #include <trace/events/sock.h>
