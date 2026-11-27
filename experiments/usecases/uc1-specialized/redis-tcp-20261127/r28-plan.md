@@ -34,3 +34,26 @@ succeed for a complete retained result. No minimum-percent,all-pairs-positive,
 quiet-host,zero-noise or site-acceptance gate. No repeat except named bug or
 operator instruction. Same retained workload settings;SET/misses stock.
 No new build disk,image,Native,compiler,verifier,JIT,settings or paper edit.
+
+Chosen source after2113:inet_accept under Redis's existing socket lock
+installs the compiled rc_ready function in the accepted socket's existing
+sk_data_ready slot,only when it was stock sock_def_readable. This carries the
+chosen receive body into client/softirq context without selecting client text
+views. Original socket/receive serialization remains;user-owned callbacks
+retain stock notification. A complete one-skb fixed GET/cache hit allocates
+one linear reply skb with GFP_ATOMIC and stock TCP headroom/checksum/memory/
+write-queue/sequence/push APIs,then tcp_read_done consumes the36bytes. No
+sleep-capable sendmsg is called. Other traffic or allocation refusal delegates
+unchanged and blocks further acceleration on that connection,as in r27.
+A pipeline remainder follows the already queued fast reply through Redis.
+No partial response is exposed before the full reply is queued. Request
+bytes fragmented across skbs delegate unchanged,not a stream-parser claim.
+Close restores sock_def_readable under the existing callback lock before
+state removal and stock close. This bounded guest shuts Redis down inside
+the loader child before withdrawal so no installed socket callback survives
+the component graphs/maps. Abrupt-kill lifetime is not established;do not
+claim a general persistent-install protocol. Actual emitted callback address
+and real socket execution must be observed,not inferred from publication.
+The next cohort is explicitly GET-only in both arms,as coordinator requests;
+keep all other benchmark values and identical stock SET warmup/prefill.
+Existing2097 SET+GET cohort is a different workload and is not rerun.

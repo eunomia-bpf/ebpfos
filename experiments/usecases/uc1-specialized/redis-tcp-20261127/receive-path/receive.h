@@ -1,0 +1,71 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Called under the existing TCP receive serialization or accept's lock_sock.
+ * Complete replies are queued before consuming their complete request. No
+ * wait, user copy, task work, new hook or kernel helper is introduced. */
+static __always_inline struct rc_connection *rc_find(struct sock *sk)
+{
+ u64 key = (unsigned long)sk;
+ return ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
+  (&uc1_redis_sock, &key);
+}
+static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
+{
+ struct tcp_sock *tp = tcp_sk(sk);
+ struct sk_buff *input, *reply;
+ struct rc_key key;
+ struct rc_entry *entry;
+ u32 offset;
+ int mss;
+ if (c->blocked) return 0;
+ if (sk->sk_state != TCP_ESTABLISHED || tp->urg_data ||
+     (sk->sk_shutdown & (RCV_SHUTDOWN | SEND_SHUTDOWN)) || sk->sk_err)
+  goto delegate;
+ input = tcp_recv_skb(sk, tp->copied_seq, &offset);
+ if (!input) return 1;
+ if (offset > input->len || input->len - offset < RC_GET_BYTES ||
+     TCP_SKB_CB(input)->tcp_flags & TCPHDR_FIN) goto delegate;
+ if (skb_copy_bits(input, offset, c->request, RC_GET_BYTES)) goto delegate;
+ if (__builtin_memcmp(c->request, "*2\r\n$3\r\nGET\r\n$16\r\n", 18) ||
+     c->request[34] != '\r' || c->request[35] != '\n') goto delegate;
+ __builtin_memcpy(key.data, c->request + 18, RC_KEY_BYTES);
+ entry = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
+  (&uc1_redis_cache, &key);
+ if (!entry) goto delegate;
+ /* Linear atomic skb uses the stock TCP headroom,checksum,queue and memory
+  * accounting APIs. Nothing is consumed on allocation/memory refusal. */
+ if (!sk_stream_memory_free(sk)) goto delegate;
+ reply = alloc_skb_fclone(MAX_TCP_HEADER + RC_REPLY_BYTES, GFP_ATOMIC);
+ if (!reply) goto delegate;
+ reply->truesize = SKB_TRUESIZE(skb_end_offset(reply));
+ if (!sk_wmem_schedule(sk, reply->truesize)) {
+  __kfree_skb(reply); goto delegate;
+ }
+ skb_reserve(reply, MAX_TCP_HEADER);
+ reply->ip_summed = CHECKSUM_PARTIAL;
+ INIT_LIST_HEAD(&reply->tcp_tsorted_anchor);
+ skb_put_data(reply, entry->data, RC_REPLY_BYTES);
+ tcp_skb_entail(sk, reply);
+ WRITE_ONCE(tp->write_seq, tp->write_seq + RC_REPLY_BYTES);
+ TCP_SKB_CB(reply)->end_seq += RC_REPLY_BYTES;
+ tcp_skb_pcount_set(reply, 0);
+ tcp_read_done(sk, RC_GET_BYTES);
+ c->hits++;
+ mss = tcp_current_mss(sk);
+ tcp_push(sk, 0, mss, tp->nonagle, RC_REPLY_BYTES);
+ /* A coalesced/pipelined remainder is delegated without skipping bytes.
+  * Once delegated,this connection never races a later fast reply past Redis. */
+ if (tp->rcv_nxt != tp->copied_seq) goto delegate;
+ return 1;
+delegate:
+ c->blocked = 1;
+ return 0;
+}
+static noinline void rc_ready(struct sock *sk)
+{
+ struct rc_connection *c;
+ /* tcp_set_rcvlowat and user-owned receive callbacks retain their original
+  * behavior;softirq calls already hold the TCP socket's BH serialization. */
+ if (sock_owned_by_user(sk)) { sock_def_readable(sk); return; }
+ c = rc_find(sk);
+ if (!c || !rc_receive(sk, c)) sock_def_readable(sk);
+}
