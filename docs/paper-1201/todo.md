@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 word8原2073五对完整/独立raw复核完成：差值−50.422339079/+8.745250251/+56.172458353/+7.360024626/−13.311101202s，中位+7.360024626s，按预写规则撤回。十臂build/ELF/validation/服务/五阶段完整性0，五verified发布恢复1/1错误0；scope父子设置正确，但run_cnt0有direct-call不计数限制，无正面入口计数证据。服务尾延迟与host变化原样保留，不作普遍因果减速；首profile起15814.138483010s仍无保留收益。四新提案=两准入拒绝/两完整组撤回；不重跑两组。下一步处理原profile提前退出且丢失QMP诊断的具名观察器缺陷，避免依据启动前缀继续挑弱候选；旧slab候选已有拒绝及无text binding，不重复。
+
 VERIFY 2026-11-27 Linux agent2060五对完整结束：差值+6.780913666/+19.257882332/+1.201071659/+256.005291224/+39.554124540s，中位+19.257882332s，独立raw复核完成，按预写规则withdraw。十臂build/ELF/validation/服务/五阶段integrity均0，五候选verified1/trusted0、发布恢复1/1错误0，构建在已发布父scope的子cgroup；所有p99/host行保留，最大候选nginx p99 987.02ms。首profile起点至结束11017.766606s仍无新loop保留收益，不称first-kept时间；site14pending/partial profile/无逐入口计数/未boot新vmlinux限制保留。下一步依据实际BPF逐字loop考虑新的减少分支C版本，不重跑2060。
 
 VERIFY 2026-11-27 Linux agent：memset版唯一五对准备/计划完成c406ae10c7；作业2060/trial1795786465868964437已核对选中VERIFY/kvm/8GiB参考、12GiB AS，确切run-zero-memset-five.sh，控制/候选同构建scope及设置。前两版拒绝保留；memset普通verified/site OPEN14，仍待实际发布tier/完整性/十臂结果，不因排队称收益或keep。首profile计时起点保持12:52:56.768135562Z。

@@ -236,3 +236,5 @@ cohort2060 under different contention. First-profile anchor remains
 2026-11-27T12:52:56.768135562Z; no new-loop kept gain through15814.138483010s
 at this cohort end. This is an observed no-gain boundary,not time to a gain.
 No replay or frozen image/kernel/toolchain compilation occurred.
+
+Independent result review completed: cohort-2073/result-review.md. Withdrawal confirmed. Program-counts is0 with explicit direct-call counting limitation; successful binding/scope does not establish positive entry-hit counts. Next source screening found ___slab_alloc already refused in retained1745/1746 and without text binding; no duplicate producer/cohort proposed. The original profile remains incomplete and its transport exception was dropped by the caller; investigate that named observer defect before choosing weaker sampled targets.
