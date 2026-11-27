@@ -50,5 +50,8 @@
   "host_compile_job": "2043",
   "host_compile_receipt": "/workspaces/store/queue/job-2043/trials/1795780445595243264/receipt.json",
   "producer_job": "2044",
-  "producer_receipt": "/workspaces/store/queue/job-2044/trials/1795780446412529576/receipt.json"
+  "producer_receipt": "/workspaces/store/queue/job-2044/trials/1795780446412529576/receipt.json",
+  "host_compile_returncode": 0,
+  "host_run_job": "2045",
+  "host_run_receipt": "/workspaces/store/queue/job-2045/trials/1795780477452444096/receipt.json"
 }
