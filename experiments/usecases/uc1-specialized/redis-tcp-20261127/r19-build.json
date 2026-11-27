@@ -45,7 +45,7 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-private-callback-r19",
-  "status": "2039 production complete;callbacks actualSTB_LOCAL;host2040passed;first ordinary/site pending",
+  "status": "private callbacks produced;first four-I/O ordinary/site report queued",
   "source_commit": "55db69425e",
   "host_compile_job": "2038",
   "host_compile_receipt": "/workspaces/store/queue/job-2038/trials/1795778668705036046/receipt.json",
@@ -56,5 +56,7 @@
   "host_run_receipt": "/workspaces/store/queue/job-2040/trials/1795778696286329118/receipt.json",
   "producer_returncode": 0,
   "producer_entries": 3,
-  "host_protocol_returncode": 0
+  "host_protocol_returncode": 0,
+  "admission_job": "2041",
+  "admission_receipt": "/workspaces/store/queue/job-2041/trials/1795778820623269142/receipt.json"
 }
