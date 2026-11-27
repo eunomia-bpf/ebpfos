@@ -38,7 +38,7 @@ struct rc_number_scan {
  unsigned int n, i, value;
  int status;
 };
-static long rc_number_step(unsigned int iteration, void *context)
+static __attribute__((__noinline__)) long rc_number_step(unsigned int iteration, void *context)
 {
  struct rc_number_scan *c = context;
  (void)iteration;
@@ -50,7 +50,7 @@ static long rc_number_step(unsigned int iteration, void *context)
  return 0;
 }
 struct rc_line_scan { const unsigned char *p; unsigned int n, at; };
-static long rc_line_step(unsigned int iteration, void *context)
+static __attribute__((__noinline__)) long rc_line_step(unsigned int iteration, void *context)
 {
  struct rc_line_scan *c = context;
  (void)iteration;
@@ -71,7 +71,8 @@ static inline __attribute__((always_inline)) int rc_number(const unsigned char *
 	if (i >= n) return 0;
 	if (p[rc_frame_index(i)] < '0' || p[rc_frame_index(i)] > '9') return -1;
 	struct rc_number_scan scan = { .p = p, .n = n, .i = i };
-	RC_LOOP(n, rc_number_step, &scan);
+	if (!rc_number_step(0, &scan))
+		RC_LOOP(n - 1, rc_number_step, &scan);
 	if (scan.status < 0) return -1;
 	i = scan.i;
 	v = scan.value;
@@ -137,7 +138,8 @@ static __attribute__((__noinline__)) int rc_reply_frame(const unsigned char *p, 
 		remaining--;
 		if (kind == '+' || kind == '-' || kind == ':') {
 			struct rc_line_scan scan = { .p = p, .n = n, .at = at };
-			RC_LOOP(n, rc_line_step, &scan);
+			if (!rc_line_step(0, &scan))
+				RC_LOOP(n - 1, rc_line_step, &scan);
 			at = scan.at;
 			if (at >= n || n - at < 2) return 0;
 			if (p[rc_frame_index(at+1)] != '\n') return -1;
