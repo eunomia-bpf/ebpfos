@@ -273,6 +273,31 @@ def default_service_data_disk(tree):
     raise FileNotFoundError('no e4 service-data disk under '+str(tree))
 
 
+CAPABILITIES=['CAP_CHOWN','CAP_DAC_OVERRIDE','CAP_DAC_READ_SEARCH','CAP_FOWNER','CAP_FSETID','CAP_KILL',
+    'CAP_SETGID','CAP_SETUID','CAP_SETPCAP','CAP_LINUX_IMMUTABLE','CAP_NET_BIND_SERVICE','CAP_NET_BROADCAST',
+    'CAP_NET_ADMIN','CAP_NET_RAW','CAP_IPC_LOCK','CAP_IPC_OWNER','CAP_SYS_MODULE','CAP_SYS_RAWIO','CAP_SYS_CHROOT',
+    'CAP_SYS_PTRACE','CAP_SYS_PACCT','CAP_SYS_ADMIN','CAP_SYS_BOOT','CAP_SYS_NICE','CAP_SYS_RESOURCE','CAP_SYS_TIME',
+    'CAP_SYS_TTY_CONFIG','CAP_MKNOD','CAP_LEASE','CAP_AUDIT_WRITE','CAP_AUDIT_CONTROL','CAP_SETFCAP',
+    'CAP_MAC_OVERRIDE','CAP_MAC_ADMIN','CAP_SYSLOG','CAP_WAKE_ALARM','CAP_BLOCK_SUSPEND','CAP_AUDIT_READ']
+
+
+def gvisor_bundle(path):
+    """Edit the spec `runsc spec` wrote: the sandbox stays in the guest network namespace, so
+    host networking binds the guest loopback the clients use (runsc do made its own namespace,
+    job 2006: bind() to 127.0.0.1:8080 failed, 99); the guest root and the service-data mount
+    are writable as for the native server, which runs as root with every capability."""
+    file=Path(path)/'config.json';spec=json.loads(file.read_text())
+    spec['root']={'path':'/','readonly':False}
+    spec['linux']['namespaces']=[n for n in spec['linux']['namespaces'] if n['type']!='network']
+    spec['mounts'].append({'destination':'/service-data','type':'bind','source':'/service-data','options':['rbind','rw']})
+    spec['process']['terminal']=False
+    spec['process']['capabilities']={key:CAPABILITIES for key in ('bounding','effective','inheritable','permitted','ambient')}
+    file.write_text(json.dumps(spec,indent=1)+'\n')
+    print(json.dumps(dict(namespaces=[n['type'] for n in spec['linux']['namespaces']],
+        mounts=[m['destination'] for m in spec['mounts']],args=spec['process']['args'])))
+    return 0
+
+
 def application_arm(args):
     import importlib,subprocess
     from experiments.perf.attribution.applications import runtime_dependencies
@@ -338,7 +363,10 @@ done
 /usr/bin/python3.12 /case5-view.py --guest-file-operations > /output/container-files.json 2> /output/container-files.stderr
 echo $? > /output/container-files.rc
 '''+tests+'exit "$server"\n'
-    server=('$bb mkdir -p /run/runsc\n'+RUNSC+'/bin/busybox sh -c \'"$@"; echo $? > /output/gvisor-server.rc; while :; do /bin/busybox sleep 3600; done\' sh "$@" > /output/gvisor.out 2>&1 &\n'
+    server=('$bb mkdir -p /run/runsc /run/gvisor-bundle\n'
+        '(cd /run/gvisor-bundle && /usr/bin/runsc spec -- /bin/busybox sh -c \'"$@"; echo $? > /output/gvisor-server.rc; while :; do /bin/busybox sleep 3600; done\' sh "$@") > /output/gvisor-spec.out 2>&1\n'
+        '/usr/bin/python3.12 /case5-view.py --gvisor-bundle /run/gvisor-bundle > /output/gvisor-bundle.out 2>&1\n'
+        '/usr/bin/runsc --root=/run/runsc --network=host --ignore-cgroups run --bundle /run/gvisor-bundle case5-nginx > /output/gvisor.out 2>&1 &\n'
         'echo $! > /output/gvisor.pid\ni=0\n'
         'while [ $i -lt 600 ] && [ ! -s /output/gvisor-server.rc ]; do $bb sleep 0.1; i=$((i+1)); done\n'
         'echo $i > /output/gvisor-start.ticks\n'
@@ -373,6 +401,7 @@ def main():
     parser.add_argument('--service-data-disk',type=Path)
     parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')
+    parser.add_argument('--gvisor-bundle',type=Path,help='guest side: edit the runsc spec in this bundle')
     parser.add_argument('--arm',choices=('native-out','native-gvisor','aot-out','aot-census-view'))
     parser.add_argument('--guest-memory-mib',type=int,default=2048,
         help='guest memory for this arm; the 2 GiB plan value is the default')
@@ -380,6 +409,7 @@ def main():
     parser.add_argument('--run')
     args=parser.parse_args()
     if args.guest_file_operations:raise SystemExit(file_operations())
+    if args.gvisor_bundle:raise SystemExit(gvisor_bundle(args.gvisor_bundle))
     if args.build_reproducers:raise SystemExit(build_reproducers(args))
     if args.prepare_runtime:retained_cases(args);return
     if args.prepare_view:prepare_view(args);return
