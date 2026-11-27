@@ -27,8 +27,7 @@ Call Trace:
  do_syscall_64
 ```
 
-`dead000000000122` is `LIST_POISON2` with the low bits altered by an offset
-add — the store `mov [rsi+8], rdx` writes *through* a poisoned list node while
+`dead000000000122` is exactly `LIST_POISON2` (`poison.h`: delta + 0x122) — the store `mov [rsi+8], rdx` writes *through* a poisoned list node while
 the page allocator is splicing a page in. So the freelist the allocator walked
 had a freed node still linked.
 
@@ -155,3 +154,28 @@ which is a consequence of the abort, not separate evidence.
   run (`CR2 0x8`, poisoned node), but no second run confirms repeatability yet.
 - The serial log is the guest's own console; no host-side symbols were added.
 - Raw files stay in place; nothing was rebuilt.
+
+## 2026-11-27 shared bootstrap repair
+
+Retained r3 decoding and the frozen Native disassembly agree on
+`__rmqueue_pcplist+0x7eb` (the list unlink write), `copy_table+0x4c`,
+`ebpfos_ptview_bind+0x1ea` and `ebpfos_rule_bind_view+0xac`.
+There is one oops, two occurrences of each list-poison constant and zero
+`RT_COMPONENT_COMPLETE` markers. RDX at the unlink is zero and RSI is
+LIST_POISON2: the allocator is attempting to remove an already removed,
+subsequently reused page. The old low-bit explanation above was incorrect.
+The allocator failure is observed; the precise earlier corrupting operation
+is not captured by this log. A second walk of free_mapping's list is not
+established. The lazy-borrower reclamation defect and previous drain version
+remain a repair candidate, rather than a demonstrated causal explanation.
+
+The earlier combined scoped publication did not ensure the repair ran on
+its own first bind. The retained corrected definitions are now produced as
+one trusted repair package by component/prepare.py. run.py's
+--bootstrap-package publishes that package globally, without a task/cgroup
+scope, outside both the map-create holder and the scoped publisher. The
+outer image-link owns it until the nested arm has finished. This is the
+1704 shared entry-link path and does not require ptview binding to install
+the repair. Standalone verifier/site decisions remain diagnostic only.
+No image/kernel/Native build, new check, benchmark tuning or paper edit is
+part of this change. Scoped outcome and causal confirmation are pending.

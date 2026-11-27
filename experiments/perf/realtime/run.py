@@ -520,6 +520,19 @@ echo $? > /output/stress.rc
         case=import_module('experiments.usecases.uc1-specialized.application_cases')
         script=case.with_map_create_version(SimpleNamespace(map_create_package=Path(holder)),
                                              output,files,script)
+    bootstrap = config.get('bootstrap_package')
+    if bootstrap:
+        from tools.toolchain import HOME
+        package = Path(bootstrap)
+        files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
+        files.update({'bootstrap/'+name: Path(path) for name, path in
+                      json.loads((package/'files.json').read_text()).items()})
+        child = output/'after-bootstrap.sh'
+        child.write_text(script)
+        files[child.name] = child
+        # This outer global publisher keeps its link/program references while
+        # every scoped publisher and workload runs beneath it.
+        script = SETUP + '/usr/local/bin/image-link --result /output/bootstrap-publication.json /bootstrap/image.tsv -- /bin/busybox sh /after-bootstrap.sh\n'
     if config.get('boot_only'):
         # Keep the full mapped input payload and the normal QMP/pinning path.
         # This diagnostic launches no ROS2 workload or component publisher.
@@ -780,6 +793,7 @@ def main():
     parser.add_argument('--loop-mode', choices=('shared', 'process','workloads'), default='process',
         help='global text publication, ROS2 process scope, or one cgroup shared by all measured workloads')
     parser.add_argument('--witness-function',help='separate untimed retained-version entry observation')
+    parser.add_argument('--bootstrap-package',type=Path,help='publish a retained repair globally before the scoped arm')
     parser.add_argument('--map-create-package',type=Path,help='retained approved map_create fix held through this guest')
     parser.add_argument('--map-create-native-package',type=Path,help='retained Native register-ABI holder in mixed-image cohorts')
     parser.add_argument('--map-create-aot-package',type=Path,help='retained AOT syscall holder in mixed-image cohorts')
@@ -813,6 +827,7 @@ def main():
         config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
     if args.retain_loop_version:config.update(retain_loop_version=True,tree=str(args.tree))
     if args.witness_function:config['witness_function']=args.witness_function
+    if args.bootstrap_package:config['bootstrap_package']=str(args.bootstrap_package)
     if args.map_create_package:config['map_create_package']=str(args.map_create_package)
     if args.map_create_native_package or args.map_create_aot_package:
         config['map_create_packages']={image:str(path)for image,path in
