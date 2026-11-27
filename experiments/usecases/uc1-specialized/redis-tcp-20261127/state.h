@@ -45,7 +45,7 @@ struct {
 	unsigned int *key;
 	struct rc_shared *value;
 	int (*pinning)[1];
-} uc1_redis_state __attribute__((section(".maps"), used));
+} uc1_redis_state __attribute__((weak, visibility("default"), section(".maps"), used));
 
 static inline struct rc_shared *rc_state(void)
 {
