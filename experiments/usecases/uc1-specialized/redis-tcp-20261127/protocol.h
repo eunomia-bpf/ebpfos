@@ -33,29 +33,15 @@ static inline __attribute__((always_inline)) unsigned int rc_frame_index(unsigne
   (unsigned long)BPF_FUNC_loop)((n), (cb), (ctx), 0)
 #endif
 
-struct rc_number_scan {
- const unsigned char *p;
- unsigned int n, i, value, begin;
- int status;
-};
-static __attribute__((__noinline__)) long rc_number_step(unsigned int iteration, void *context)
+/* Arbitrarily many leading zeros do not change the decimal accumulator. */
+struct rc_zero_scan { const unsigned char *p; unsigned int n, at, begin; };
+static __attribute__((__noinline__)) long rc_zero_step(unsigned int iteration, void *context)
 {
- struct rc_number_scan *c = context;
+ struct rc_zero_scan *c = context;
  unsigned int at = c->begin + iteration;
- unsigned char byte;
- if (at >= c->n) return 1;
- byte = c->p[rc_frame_index(at)];
- if (byte >= '0' && byte <= '9') {
-  if (c->value > RC_FRAME) { c->status = -1; return 1; }
-  c->value = c->value * 10 + byte - '0';
-  c->i = at + 1;
-  return 0;
- }
- if (c->n - at < 2) return 1;
- if (byte != '\r' || c->p[rc_frame_index(at + 1)] != '\n')
-  c->status = -1;
- else { c->i = at + 2; c->status = 1; }
- return 1;
+ if (at >= c->n || c->p[rc_frame_index(at)] != '0') return 1;
+ c->at = at + 1;
+ return 0;
 }
 struct rc_line_scan { const unsigned char *p; unsigned int n, at, begin; int status; };
 static __attribute__((__noinline__)) long rc_line_step(unsigned int iteration, void *context)
@@ -81,17 +67,32 @@ static inline __attribute__((always_inline)) int rc_number(const unsigned char *
 	if (p[rc_frame_index(i)] == '-') { negative = 1; i++; }
 	if (i >= n) return 0;
 	if (p[rc_frame_index(i)] < '0' || p[rc_frame_index(i)] > '9') return -1;
-	struct rc_number_scan scan = { .p = p, .n = n, .i = i, .begin = i };
-	if (!rc_number_step(0, &scan)) {
-		scan.begin = scan.i;
-		RC_LOOP(n - 1, rc_number_step, &scan);
-	}
-	if (scan.status <= 0) return scan.status;
-	i = scan.i;
-	v = scan.value;
-	*at = i;
-	*value = negative ? -(int)v : (int)v;
-	return 1;
+ struct rc_zero_scan scan = { .p = p, .n = n, .at = i, .begin = i };
+ if (!rc_zero_step(0, &scan)) {
+  scan.begin = scan.at;
+  RC_LOOP(n - 1, rc_zero_step, &scan);
+ }
+ i = scan.at;
+ /* Once nonzero, five digits make v >= 10000. The existing v>4096
+  * guard rejects a sixth digit; its delimiter still needs inspection. */
+ #pragma unroll
+ for (unsigned int digit = 0; digit < 6; digit++) {
+  unsigned char byte;
+  if (i >= n) return 0;
+  byte = p[rc_frame_index(i)];
+  if (byte >= '0' && byte <= '9') {
+   if (v > RC_FRAME) return -1;
+   v = v * 10 + byte - '0';
+   i++;
+   continue;
+  }
+  if (n - i < 2) return 0;
+  if (byte != '\r' || p[rc_frame_index(i + 1)] != '\n') return -1;
+  *at = i + 2;
+  *value = negative ? -(int)v : (int)v;
+  return 1;
+ }
+ return -1;
 }
 
 static __attribute__((__noinline__)) int rc_command_frame(const unsigned char *p, unsigned int n,
