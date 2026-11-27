@@ -28,7 +28,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "production and existing ASan/UBSan protocol complete0;first admission pending",
+  "status": "first ordinary/item19 report1991 running;no admission/publication/execution/timing",
   "host_protocol_diagnostic": {
     "compile_job": 1988,
     "run_job": 1989,
@@ -41,5 +41,7 @@
   "producer_job": 1990,
   "producer_request": "/workspaces/store/queue/job-1990/trials/1795758391206196621/request.json",
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "admission_job": 1991,
+  "admission_request": "/workspaces/store/queue/job-1991/trials/1795758440158158139/request.json"
 }

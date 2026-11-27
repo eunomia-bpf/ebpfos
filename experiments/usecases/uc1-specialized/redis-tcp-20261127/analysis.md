@@ -1,6 +1,16 @@
 # Redis TCP GET component: production and admission results
 
-Current: r13 first report1987 finished outer0/inner1 with an incomplete
+Current: r14 source0a2f611478 keeps both bulk ends in the existing32-bit
+cursor width. Internal caller and cursor bounds make the checked sum at
+most8192,so the existing comparisons and reachable frame results stay. No
+guard site,Native contract or budget was added. Existing ASan/UBSan
+diagnostic1989 passed,including4096-byte command/reply windows and their
+final-byte truncations. Producer1990 compiled three roots. First ordinary/
+item19 report1991 is running;no admission,publication,execution or Redis
+performance result exists. Evidence is r14-build.json,protocol-1988/1989
+and producer-1990. R13's incomplete result remains separately retained.
+
+R13 historical: first report1987 finished outer0/inner1 with an incomplete
 guest. Six requests started;three console completions have no exported
 normal captures. All six ordinary/site outcomes are open. Queue success
 and console rc0 are not normal acceptance. No version was published or
