@@ -45,7 +45,7 @@
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
   "version": "redis-tcp-cache-subprogram-r17",
-  "status": "corrected production2021 complete; protocol2020 passed; actual outlined parsers/compactor retained; first admission pending",
+  "status": "producer2021 and protocol2020 complete; first ordinary/item19 admission queued",
   "source_commit": "32a8135511",
   "host_compile_job": "2018",
   "host_compile_receipt": "/workspaces/store/queue/job-2018/trials/1795772273389560955/receipt.json",
@@ -56,5 +56,7 @@
   "failed_producer_job": 2019,
   "host_protocol_returncode": 0,
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "admission_job": "2022",
+  "admission_receipt": "/workspaces/store/queue/job-2022/trials/1795772515938133182/receipt.json"
 }
