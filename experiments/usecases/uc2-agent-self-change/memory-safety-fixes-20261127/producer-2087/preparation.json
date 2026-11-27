@@ -1,0 +1,169 @@
+{
+  "commit": "4f04351888a83e595571de672e0a4a8b74f4fb31",
+  "source": "fs/ext4/super.c",
+  "functions": [
+    "ext4_group_desc_csum"
+  ],
+  "pairs": [
+    "MS031"
+  ],
+  "halves": [
+    {
+      "version": "old",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/old",
+      "entries": [
+        {
+          "object": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/old/component/prepared/553/program.o",
+          "program": "ext4_group_desc_csum",
+          "target": "ext4_group_desc_csum",
+          "tier": "auto",
+          "source_sections": [
+            ".text.ext4_group_desc_csum"
+          ],
+          "text_target": true,
+          "scope_records": {
+            "ext4_group_desc_csum": {
+              "source_origins": {
+                "ext4_group_desc_csum": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/ext4/super.c",
+                    "line": 3243,
+                    "linkage_name": "",
+                    "name": "ext4_group_desc_csum",
+                    "unit": "/ebpfos/source/fs/ext4/super.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 1800,
+                      "linkage_name": "",
+                      "name": "EXT4_SB",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2218,
+                      "linkage_name": "",
+                      "name": "ext4_has_feature_gdt_csum",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2223,
+                      "linkage_name": "",
+                      "name": "ext4_has_feature_metadata_csum",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2235,
+                      "linkage_name": "",
+                      "name": "ext4_has_feature_64bit",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2567,
+                      "linkage_name": "",
+                      "name": "ext4_chksum",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    }
+                  ],
+                  "instructions_without_location": 6,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        }
+      ],
+      "status": "produced",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/old/package",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/old/package/files.json"
+    },
+    {
+      "version": "new",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/new",
+      "entries": [
+        {
+          "object": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/new/component/prepared/553/program.o",
+          "program": "ext4_group_desc_csum",
+          "target": "ext4_group_desc_csum",
+          "tier": "auto",
+          "source_sections": [
+            ".text.ext4_group_desc_csum"
+          ],
+          "text_target": true,
+          "scope_records": {
+            "ext4_group_desc_csum": {
+              "source_origins": {
+                "ext4_group_desc_csum": {
+                  "compiler_generated": false,
+                  "definition": {
+                    "file": "/ebpfos/source/fs/ext4/super.c",
+                    "line": 3243,
+                    "linkage_name": "",
+                    "name": "ext4_group_desc_csum",
+                    "unit": "/ebpfos/source/fs/ext4/super.c"
+                  },
+                  "inlined": [
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 1800,
+                      "linkage_name": "",
+                      "name": "EXT4_SB",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2218,
+                      "linkage_name": "",
+                      "name": "ext4_has_feature_gdt_csum",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2223,
+                      "linkage_name": "",
+                      "name": "ext4_has_feature_metadata_csum",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2235,
+                      "linkage_name": "",
+                      "name": "ext4_has_feature_64bit",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    },
+                    {
+                      "file": "/ebpfos/source/fs/ext4/ext4.h",
+                      "line": 2567,
+                      "linkage_name": "",
+                      "name": "ext4_chksum",
+                      "unit": "/ebpfos/source/fs/ext4/super.c"
+                    }
+                  ],
+                  "instructions_without_location": 4,
+                  "locations_without_source_scope": 0,
+                  "outlined_source_gaps": null,
+                  "source_owners": []
+                }
+              }
+            }
+          }
+        }
+      ],
+      "status": "produced",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/new/package",
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/new/package/files.json"
+    }
+  ],
+  "original": false,
+  "codegen_options": [],
+  "image_build": false,
+  "guest": false,
+  "publication": false
+}

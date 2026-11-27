@@ -23,3 +23,14 @@ selection after the named defect; original103 raw/counts are not rewritten
 or replayed. Function hunk labels and the lexical scanner are screening hints;
 preprocessor branches can make spans ambiguous,which must be resolved from
 actual changed source before selecting component roots.
+
+## MS031 producer preflight
+
+2087 completed rc0 on committed 73d5761c46: ext4_group_desc_csum old and
+new each emit one actual entry through the same configured producer with
+original=False and no source codegen exemptions. Source metadata retains
+the changed checksum-size access. Package maps and objects remain under the
+recorded persistent components path; receipt and preparation are retained
+in producer-2087. This is production only, not ordinary admission or fault
+detection. Next use the unchanged item19 normal verify-only replay on those
+two objects, with no publication or execution.

@@ -1,0 +1,1 @@
+{"command": ["prlimit", "--as=12884901888", "--", "python3", "experiments/usecases/uc2-agent-self-change/memory-safety-fixes-20261127/produce.py", "--pairs", "MS031"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "heavy", "priority": 0, "memory_gib": 8.0, "task": "2087", "key": "job-2087", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-2087"}
