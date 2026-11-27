@@ -117,7 +117,7 @@
       "project_only": false
     }
   },
-  "status": "source proposal;producer not yet submitted",
+  "status": "source committed;first focused lowering submitted",
   "image_build": false,
   "guest": false,
   "publication": false,
@@ -127,5 +127,11 @@
     "net/ipv4/inet_fragment.c:inet_frag_reasm_finish",
     "net/mptcp/protocol.c:__mptcp_try_coalesce"
   ],
-  "limits": "Conservative whole-skb earliest aggregate;not per-byte identity,request framing,full lifetime/layout/holder closure or end-to-end W2. No admission,publication,guest or performance claim. Frozen image/settings and old raw remain unchanged."
+  "limits": "Conservative whole-skb earliest aggregate;not per-byte identity,request framing,full lifetime/layout/holder closure or end-to-end W2. No admission,publication,guest or performance claim. Frozen image/settings and old raw remain unchanged.",
+  "source_commit": "46b4ccdd21d82001a374b72b48ec50c5d50116b8",
+  "job": {
+    "job": 2004,
+    "request": "/workspaces/store/queue/job-2004/trials/1795761704708349913/request.json"
+  },
+  "available_gib_before_submit": 21
 }
