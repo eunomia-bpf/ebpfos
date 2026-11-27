@@ -2242,3 +2242,5 @@ Recorded 2026-11-27 about 01:30 UTC, right after the 5-of-5 question:
 Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster in all 5 pairs and a median of at least 0.5% of the control median), and the service cohort plan carried its ratio form; all are replaced by the median rule recorded above. No other experiment carries a lane-made keep gate. (2) Large real-application gains that current eBPF cannot reach were checked against prior work and the case-study standard; the in-kernel request path for a TCP key-value server (BMC reached up to 18x on memcached over UDP with XDP and cannot reach TCP state) is taken under approved case study 1 for the Redis process only.
 
 - 2026-11-27 ~18:50 UTC，operator（看到协调员把多项写成局限后）：「都是记为局限? 没有合理进展和核心 stiry 要的收益」。协调员据此改变做法：凡是能用本系统自己的单组件替换（现有 producer 生成单个组件、运行时发布）修掉的阻塞，不再记为局限，先修；lane 优先级改为核心 story 需要的真实应用收益。
+
+- 2026-11-27 ~19:00 UTC，operator：「我们是不是继续搜索可能有收益的? 准入是什么? 不是清理掉所有准入并且不允许自己家吗」。协调员据此：verifier 的 verified 判定和位点检查器只报告、不拦发布；没过 verified 的组件按系统已有的 trusted 层发布并测量（case 1 的 Wine 绑定体即 trusted 层），lane 不得把"必须 verified"当作发布前提；继续从真实应用的采样里搜索有收益的特化。
