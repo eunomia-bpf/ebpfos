@@ -2353,3 +2353,51 @@ failures stays fixed.1903 remains9/10 arms,4/5 pairs,descriptive median p99
 difference-228.9ms and final verdict pending under9b2312e512. No new guest,
 producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
 Data-only update,no new code tests.
+
+## Fifty-fourth ended guest: event iteration version (RQ2,RQ5)
+
+The newly ended661b296ac50b eventfs_iterate guest requests one text entry.
+Both ordinary and trusted loads return-2 for missing kernel symbol
+.str.13.22222,with processed0 and stack64. Ordinary/trusted raw verification
+times are21938/18828us. The exported load.verifier_log remains null;the
+trusted retry diagnostic stays in publication.stderr. No body-safety
+verdict or successful trusted execution is inferred from these attempts.
+
+The final receipt records verified/trusted0,linked/restored0,publication
+attempted false,operations0,pipeline_bugs1 and package return-2. Launch and
+publication controller return1. No switch pause,rollback or holder record
+exists. Published,midrun and before-withdraw byte phases and published/
+before-withdraw scope snapshots remain null in observations.json.
+
+| Observation | Result |
+|---|---|
+|Ordinary /final load returncode|-2 /-2,missing.str.13.22222|
+|Six client/worker returncodes|All0|
+|Before-publication /after-withdraw byte integrity|0 /0|
+|pg_amcheck /pgbench transactions /failed transactions|0 /468 /0|
+|nginx requests/s /p99 ms /timeouts|1412.41 /732.11 /56|
+|nginx connect/read/write/HTTP errors|0 /0 /0 /0|
+|Background libbpf build seconds /build,ELF,validation|127.316469796 /0,0,0|
+|Export returncode /elapsed seconds|0 /1851.192444080487|
+
+Only Redis is active before publication and after withdrawal. Final statuses0
+do not imply it finished before those snapshots or remove nginx56 timeouts.
+The export has a guest completion marker and no debugger. No dedicated
+entry witness,complete composition,callback drain or physical-retirement
+evidence is obtained. No paired performance gain is claimed.
+
+Existing report1961/trial1795753463446543323 passes dry-run and exact queued
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0424 retains its tables and job resources;every field of
+the previous53 completed rows stays unchanged. Complete raw162 files and
+observations.json are retained under live-commits/661b296ac50b45e8828423208b711f5bdae78570/.
+The snapshot is54 ended guests/48 publication receipts:24 complete,
+2 partial,22 without runnable binding,plus4 guest OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic4 service/
+4 integrity failures count statuses,not all request errors or unknown final
+outcomes. Population79 commits/103 functions,61 packages and18 production
+failures stays fixed. The original1903 service cohort has completed10 arms/
+5 pairs with parent returncode0;its final service decision is recorded
+separately after checking all returned arms. No new guest,producer,compile,
+settings,checker or admission change;image CC/LD/AR0/0/0. Data-only update,
+no new code tests.

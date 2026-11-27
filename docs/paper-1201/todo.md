@@ -1,4 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
+
+VERIFY11-27 04:24（RQ2/RQ5，item21）：report1961实际dry0/请求核对后rc0，progress-20261127T0424为54结束/48收据=24完整、2部分、22无绑定，另4OOM及2执行故障缺最终状态，前53行逐字段未变。新661b296a eventfs_iterate普通/受信均-2缺.str.13.22222、processed0/stack64，无函数体安全判定或加载；导出verifier_log为空，实际trusted诊断在stderr。verified/trusted0、未尝试发布、pipeline_bugs1/package-2、controller/launch1，无pause/holder/恢复。六clientworker/初末字节/buildELFvalidation/pg0但nginx56timeout照录，build127.316469796s、pgbench468/失败0；初末快照仅Redis活跃，中间三字节阶段null。完整162文件raw/观察JSON/表/1961资源已留，无新guest/重跑/编译/设置或准入变化。1903原组现10臂5对/parent0，逐臂完整性及最终判定另录。
+
 USECASE11-27续接：Redis r5报告1951、r7报告1958已留，close普通verified但recv/send拒绝且site三入口拒绝，未发布/入口/性能；r7修复原benchmark CONFIG GET预检触发永久关闭，host协议ASan/UBSan1957通过。r8仅去多余socket字段读取、改无下溢容量判断；生产器1959三入口完成，报告1960 close普通verified、recv/send正常control均-13，verbose均-28/截断，site三入口拒绝；并行stderr的map端点/无界offset错误未强行归因，完整raw已留，下一步为framing/map字段重载的长度关系。case2 1921新增第四对+38.473939886s（load控制22.97/候选22.57、nginx timeout0/47），8臂4对描述性中位+9.672971023s，仍未完组不判保留；新两臂16状态/build/ELF/validation均0、候选verified发布恢复1/1/errors0，raw/逐对/总表/RQ7已更新，228构建+9服务=237臂。无重跑/设置/镜像/论文变化。
 
 
