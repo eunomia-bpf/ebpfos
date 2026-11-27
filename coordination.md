@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 P1：计划/源码完成7f8fd41750；十臂真实脚本prepare均0、psql依赖67文件missing0。唯一五对KVM作业2014已提交并核对队列选中trial1795771587381066941（VERIFY/kvm/8GiB参考、12GiB地址上限），首个original臂QEMU正在运行。scale200/16clients/4workers/60s、同路径与放置不变，无完整配对/收益判定；无镜像编译或新检查。完成后收集原十臂raw/scan/TPS/完整性/发布恢复/host contention，不重提cohort。
+
 VERIFY 2026-11-27：block-completion lookup三限制关闭完成 c1a20a8413。下一步P1 r4 PostgreSQL单一五对，计划pg-cohort-plan.md已先定：scale200/16clients/4workers/60s，2GiB4vCPU、host0–3及同一guest数据/WAL路径；扫描大于guest内存的accounts表再跑TPS，两个指标分别按中位配对收益>0且完整性/发布恢复通过判定。复用原r4包和模板，不重编/调优/加检查；结果pending。
 
 VERIFY 2026-11-27 block-completion lookup记录关闭：三项具名限制为请求来源作用域（IRQ全局init_mm，BLK_CGROUP未启用）、request_queue.mq_ops(+16)→blk_mq_ops.complete(+72)缺对象resolver/install及lease、CONFIG_IO_URING未启用且三个Native syscall为ENOSYS。沿用1992/1993/2003证据，guest oracle4096查询0值错；无候选/普通site/发布恢复或性能结论，原五对未消耗。本次仅关闭记录，无新运行/编译/检查；下一项P1 mballoc r4 PostgreSQL五对。

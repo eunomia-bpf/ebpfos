@@ -431,3 +431,19 @@ and publication/restoration checks. This continuation adds paired performance
 evidence to the earlier extent result; it does not rerun those old arms.
 Results are pending. Kernel, image, Native, settings outside this explicitly
 assigned workload, admission rules and paper files retain their state.
+
+### Submitted cohort 2014
+
+Source/plan commit 7f8fd41750 was pushed before submission. Ten actual guest
+script preparations returned zero (pg-cohort-preparation.txt); each database
+script contains one scan and the fixed scale200/16clients/4workers/T60 workload.
+The existing psql client and 67 dependency files are available (absent0).
+Job **2014**, selected request
+/workspaces/store/queue/job-2014/trials/1795771587381066941/request.json,
+is the one cohort. Its command, VERIFY lane, kvm group and 8GiB memory
+reference were read from the queue-selected request, not a guessed job folder.
+The inherited address-space limit is 12GiB. The first original-arm adapter
+and its QEMU process are running; no completed pair or keep decision is
+claimed. No make/compiler command runs in this workload (CC/LD/AR0/0/0 in
+preparation); actual worker outputs and integrity remain to be collected.
+No repeat of the earlier 1670/1680/1993/2003 experiments was submitted.

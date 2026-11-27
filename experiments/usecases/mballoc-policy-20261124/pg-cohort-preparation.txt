@@ -1,0 +1,20 @@
+pair-00-original runner 0
+pair-00-r4 runner 0
+pair-01-r4 runner 0
+pair-01-original runner 0
+pair-02-original runner 0
+pair-02-r4 runner 0
+pair-03-r4 runner 0
+pair-03-original runner 0
+pair-04-original runner 0
+pair-04-r4 runner 0
+
+Prepared from committed source 7f8fd41750; ten guest script preparations rc0.
+Actual database script: one psql heap scan before five-second warmup;
+pgbench scale200, clients16/workers4/T60. Existing psql dependency staging:
+67 files, absent0, with pg-lib/libpq.so.5 present. No compilation.
+Queue task2014 selects /workspaces/store/queue/job-2014/trials/1795771587381066941/request.json.
+Command: prlimit --as=12884901888 -- sh experiments/usecases/mballoc-policy-20261124/run-pg-cohort.sh
+Lane VERIFY, group kvm, memory reference8GiB. Actual selected task Running;
+first original arm adapter and qemu-system-x86 process observed.
+Performance/publication/integrity results remain pending.
