@@ -792,6 +792,8 @@ def main():
         help='override the console-silence allowance for one guest; the default stays the configured 90s')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--pilot-image', choices=('native', 'aot'), default='native')
+    parser.add_argument('--boot-image',type=Path,help='boot this prebuilt kernel instead of the tree image '
+        '(case 3 PREEMPT_RT comparison: an official distribution build, nothing compiled)')
     parser.add_argument('--pilot-sample', action='store_true')
     parser.add_argument('--pilot-event-trace', action='store_true',
                         help='qualify event capture on the existing short pilot workload')
@@ -823,6 +825,7 @@ def main():
     if args.boot_only:config['boot_only']=True
     if args.guest_kernel_args:config['kernel_args']=args.guest_kernel_args
     if args.guest_console_seconds:config['timeout_seconds']=args.guest_console_seconds
+    if args.boot_image:config['boot_image']=str(args.boot_image)
     if args.dry_run:
         if args.compare_loop_scopes:
             ros2_scope_pairs(args.tree,args.applications,raw,config,prepare_only=True)
