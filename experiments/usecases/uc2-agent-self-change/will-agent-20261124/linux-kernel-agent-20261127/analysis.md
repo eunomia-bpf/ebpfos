@@ -441,3 +441,32 @@ preparation/resources/disassembly retained in producer-2123, with defective
 Matching these argument types/order does not prove all layout, callback or
 source premises. Continue with the existing two-entry item19 ordinary/site
 preflight, keeping the original image entry as control; no extra check/gate.
+
+
+## memcg-unit-shifts completed preflight2126/2128
+
+Existing normal guest2126 completed0,launch/export0. Both original/candidate
+reject-22 in memcg_stats_index's array access at mm/memcontrol.c:461,
+PC4/processed4 and PC5/processed5: value-2147483648 makes trusted_ptr pointer
+out of bounds. This is verifier range uncertainty before the changed unit
+arithmetic, not evidence that an actual negative index occurred in Linux.
+Ordinary controls match-22, logs untruncated, direct-load mapping unambiguous,
+syscall executed and native_sequence=true. The unchanged Native build did
+not fail as a consequence of this BPF counterfactual refusal.
+
+Standalone site2128 rc0 reports one normal-verifier failure per side,
+pending127/140,covered0. These are open correspondence obligations, not
+independent fault counts or a proof. Full raw/normal controls/input mapping/
+review/resources retained in sites-2126 and two ordinary rows in
+memcg-unit-shifts-ordinary.csv. No candidate publication/function execution
+or timing occurred. Fresh independent result review confirms complete valid
+preflight, performance inconclusive and dependency-only for the gain question.
+The ABI correction is a real producer fix; matching root types/order is not
+an all-layout or callback-safety proof. Further2118 metadata detail: its actual
+first BTF pointee is mem_cgroup_per_node448B, whereas2123 and original use
+mem_cgroup1216B. Archived2118 bytes remain intact despite absolute symlinks;
+review resolved their included bound object, not the overwritten live path.
+Actual shift arithmetic replaced the multiply path within the selected root,
+but56B smaller text is no runtime effect. Retain this refusal with no replay,
+trusted fallback or five-pair cohort. Seven new full-Linux proposals now have
+five ordinary refusals and two complete negative cohorts; no first-kept gain.

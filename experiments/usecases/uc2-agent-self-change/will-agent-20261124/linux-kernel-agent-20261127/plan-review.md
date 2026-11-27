@@ -260,3 +260,27 @@ correctness scope for actual2118 four-to-three argument mismatch. Reviewer
 required actual output inspection rather than assuming the option guarantees
 compatibility.2123 now supplies matching argument types/order and changed
 root output as recorded in analysis; ordinary/site and gain remain pending.
+
+
+## memcg-unit-shifts RESULT REVIEW (fresh memcg_result_review, 2026-11-27)
+
+Independent reviewer resolved archived2118 absolute symlinks to retained bound
+bytes:1184B/3args,first pointee mem_cgroup_per_node448B.2123 rc0 actual root
+1168B/4args matches original1224B types/order:mem_cgroup*1216B,bits32,enum,int.
+This establishes observed entry-prototype correspondence, not all shared
+layout/callback premises. Unsigned magnitude/zero/minimum-nonzero/sign and
+unit shifts preserve the source arithmetic; actual target BPF replaces its
+multiply path with variable right shift. Size reduction alone is no gain.
+
+2126rc0/guestlaunch-export0, originalPC4/processed4 and candidatePC5/processed5
+both reject-22 at memcontrol.c461, same array index minimum-2147483648 before
+changed arithmetic. Ordinary controls match; native_sequence=true,untruncated,
+unambiguous,syscall executed.2128rc0, each1failure,pending127/140,covered0.
+No candidate publication/execution/timing or old cohort repetition.
+
+run status: valid / complete preflight
+ tested hypothesis: inconclusive
+ research value: dependency-only for build-gain experiment
+ paper impact: RQ5 admission boundary; no RQ7 gain evidence
+ next paper decision: retain refusal and named ABI repair, no timing/replay;
+paper and admission rules unchanged.

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "replay",
+    "--config",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/memcg-unit-shifts-site-config.json",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-sites-20261127",
+    "--image",
+    "native"
+  ],
+  "lane": "VERIFY",
+  "cwd": "/workspaces/repository",
+  "memory_gib": 8.0
+}
