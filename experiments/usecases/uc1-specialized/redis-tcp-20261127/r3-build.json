@@ -28,7 +28,10 @@
     "--recipe",
     "net/ipv4/.tcp.o.cmd"
   ],
-  "status": "compiled; all three map definitions GLOBAL/ BTF_VAR_GLOBAL_ALLOCATED=1; ordinary/site pending",
+  "status": "normal verifier rejected all three changed roots (-13); no execution",
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "site_job": "1943",
+  "site_request": "/workspaces/store/queue/job-1943/trials/1795746529830448874/request.json",
+  "site_returncode": 0
 }

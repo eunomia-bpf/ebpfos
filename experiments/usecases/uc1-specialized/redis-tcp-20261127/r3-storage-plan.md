@@ -32,3 +32,13 @@ and does not alter copied load inputs. This can distinguish an observed common
 map from merely equal source declarations. Capture errors stay observations,
 not new admission gates. An actual published component still needs its own
 common-ID and lifetime observations before a cache-hit claim.
+
+1943 completed: all three originals verified/site accepted. All three changed
+roots reach normal BPF_PROG_LOAD and are rejected with -13; site rejects too.
+Receive processes 216 instructions before an untrusted_ptr_or_null access
+(last source in tcp.c:2753). Send/close process 69/66 instructions before
+scalar-pointer dereferences at state.h:107 in the connection tree. Full logs
+and source context are retained; these are not missing-symbol or preload
+failures. Map observations show IDs 2,2,7 (each 96 bytes, zero key all zero)
+during the refused attempts; they do not establish one live publication map.
+No source body executed, and no witness/timing was submitted.

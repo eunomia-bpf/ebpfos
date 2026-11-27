@@ -1,0 +1,131 @@
+{
+  "version": "redis-tcp-cache-map-weak-r3",
+  "producer_job": 1942,
+  "producer_returncode": 0,
+  "entries": 3,
+  "site_job": 1943,
+  "site_returncode": 0,
+  "bpffs_mount_rc": 0,
+  "normal_results": [
+    {
+      "function": "tcp_recvmsg",
+      "status": "rejected",
+      "load_error": -13,
+      "first_diagnostic": "R8 invalid mem access 'untrusted_ptr_or_null_'",
+      "processed_instructions": "216",
+      "last_source": [
+        ";  @ skbuff.h:2251",
+        ";  @ tcp.c:2748",
+        ";  @ tcp.c:2753"
+      ]
+    },
+    {
+      "function": "tcp_sendmsg",
+      "status": "rejected",
+      "load_error": -13,
+      "first_diagnostic": "R7 invalid mem access 'scalar'",
+      "processed_instructions": "69",
+      "last_source": [
+        ";  @ tcp.c:1461",
+        "; while (*link) { @ state.h:104",
+        "; if (sk == c->sk) return c; @ state.h:107"
+      ]
+    },
+    {
+      "function": "tcp_close",
+      "status": "rejected",
+      "load_error": -13,
+      "first_diagnostic": "R4 invalid mem access 'scalar'",
+      "processed_instructions": "66",
+      "last_source": [
+        "; struct rb_node **link = &uc1_redis_connections.rb_node, *parent = NULL; @ state.h:102",
+        "; while (*link) { @ state.h:104",
+        "; if (sk == c->sk) return c; @ state.h:107"
+      ]
+    }
+  ],
+  "site_status": "all candidates rejected",
+  "map_observations": [
+    {
+      "capture": "site-inputs-attempt-000001.json.gz",
+      "candidates": [
+        {
+          "entry": 3,
+          "object": "site-input-000006.o",
+          "program": "tcp_sendmsg",
+          "function": "tcp_sendmsg"
+        }
+      ],
+      "maps": [
+        {
+          "source_fd": 7,
+          "copied_fd": 4,
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 96,
+          "max_entries": 1,
+          "map_id": 2,
+          "name": "uc1_redis_state",
+          "key0_read_error": 0,
+          "key0_all_zero": true
+        }
+      ]
+    },
+    {
+      "capture": "site-inputs-attempt-000003.json.gz",
+      "candidates": [
+        {
+          "entry": 5,
+          "object": "site-input-000010.o",
+          "program": "tcp_close",
+          "function": "tcp_close"
+        }
+      ],
+      "maps": [
+        {
+          "source_fd": 7,
+          "copied_fd": 4,
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 96,
+          "max_entries": 1,
+          "map_id": 2,
+          "name": "uc1_redis_state",
+          "key0_read_error": 0,
+          "key0_all_zero": true
+        }
+      ]
+    },
+    {
+      "capture": "site-inputs-attempt-000005.json.gz",
+      "candidates": [
+        {
+          "entry": 1,
+          "object": "site-input-000002.o",
+          "program": "tcp_recvmsg",
+          "function": "tcp_recvmsg"
+        }
+      ],
+      "maps": [
+        {
+          "source_fd": 7,
+          "copied_fd": 4,
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 96,
+          "max_entries": 1,
+          "map_id": 7,
+          "name": "uc1_redis_state",
+          "key0_read_error": 0,
+          "key0_all_zero": true
+        }
+      ]
+    }
+  ],
+  "map_identity_boundary": "observed IDs2,2,7 during refused attempts; common live publication allocation NOT established",
+  "published": false,
+  "actual_entry": null,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-weak-sites-20261127"
+}
