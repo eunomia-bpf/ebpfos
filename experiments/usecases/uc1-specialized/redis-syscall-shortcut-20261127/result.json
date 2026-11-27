@@ -47,5 +47,36 @@
   ],
   "review_job": 2109,
   "cohort_job": 2107,
-  "cohort_status": "running;no pair verdict"
+  "cohort_status": "running;no pair verdict",
+  "review_returncode": 0,
+  "sites": [
+    {
+      "id": "__x64_sys_read-original",
+      "status": "accepted",
+      "normal": "verified",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "__x64_sys_read-shortcut",
+      "status": "rejected",
+      "normal": "rejected",
+      "failures": 5,
+      "pending": 80
+    },
+    {
+      "id": "__x64_sys_write-original",
+      "status": "accepted",
+      "normal": "verified",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "__x64_sys_write-shortcut",
+      "status": "rejected",
+      "normal": "rejected",
+      "failures": 6,
+      "pending": 138
+    }
+  ]
 }
