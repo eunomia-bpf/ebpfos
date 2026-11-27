@@ -1,0 +1,15 @@
+{
+  "question": "Does ordinary directory publication preserve concrete nested evidence paths, the kernel gitlink and foreign staged and working edits?",
+  "source_commit": "9fd3c331a9",
+  "job": 1998,
+  "request": "/workspaces/store/queue/job-1998/trials/1795759325344140973/request.json",
+  "returncode": 0,
+  "existing_test": "test_gitlink_updates_the_index_and_preserves_foreign_stage",
+  "tests": 1,
+  "seconds": 0.602,
+  "kind": "real local Git host control",
+  "observed_bug": "Restoring a directory tree through update-index --cacheinfo concatenated its prefix with each leaf name, although the committed tree and live files were correct.",
+  "change": "Expand ordinary pathspecs into concrete index leaves, including committed deletions; retain the existing per-entry index restoration.",
+  "result": "Nested evidence and a space-containing filename retain correct committed and index paths; kernel gitlink and foreign staged and working edits survive.",
+  "limits": "No KVM run, component production, kernel/image build or performance result. Actual report1997 owned index paths were repaired without modifying raw files."
+}

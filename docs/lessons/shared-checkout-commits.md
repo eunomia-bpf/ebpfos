@@ -16,6 +16,11 @@ those exact owned index entries from the live evidence,then expand ordinary
 pathspecs into concrete index leaves before restoring them. The existing
 real-Git gitlink/foreign-stage control also exercises nested evidence and a
 space-containing filename;no additional test case or refusal rule is needed.
+Queued host control1998/trial1795759325344140973 on9fd3c331a9 passes the
+extended existing test in0.602s (rc0). The actual report1997 index is repaired;
+all its original leaf files and the committed evidence remain intact.
+The [control record](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/shared-checkout-1998/result.json)
+is a real local-Git result,not KVM or a kernel execution claim.
 
 The [October31 draft-merge repair](../../archive/experiments/p-compiler/publication-draft-merges/analysis.md)
 finds that the publication helper also refused disjoint incoming and pending
