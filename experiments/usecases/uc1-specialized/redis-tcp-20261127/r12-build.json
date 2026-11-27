@@ -32,7 +32,7 @@
   ],
   "producer_returncode": 0,
   "producer_entries": 3,
-  "status": "first ordinary/site diagnostic submitted;no result or publication",
+  "status": "first report1982 complete0;recv/send rejected,close ordinary verified/site open;not published",
   "host_protocol_diagnostic": {
     "compile_job": 1979,
     "run_job": 1980,

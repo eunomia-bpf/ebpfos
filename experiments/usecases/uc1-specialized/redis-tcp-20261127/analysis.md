@@ -1,6 +1,18 @@
 # Redis TCP GET component: production and admission results
 
-Current: r11 producer1977 compiled three roots;host diagnostic1976 passed
+Current: r12 producer1981 compiled three roots;host ASan/UBSan diagnostic1980
+passed. First ordinary/site report1982 completed0:receive rejects-13 for an
+unbounded R12 access (212320 processed),send rejects-13 at map end22640
+(120403 processed),close verifies2755. Item19 rejects both I/O roots and
+leaves close open60. The receive terminal is the final bulk CRLF read after
+at+=size;send's terminal is PC213 without a retained source marker. Originals
+verify/siteaccept. No component was published,executed or timed. The existing
+comparison rewrites changed the diagnostics but did not establish admission.
+Complete controls and raw are in sites-1982,r12-result.json and versions.csv.
+Circular16MiB traces remain incomplete:true receive187460298/send125718941
+bytes. No new permission,Native range contract or verifier budget was added.
+
+R11 historical: r11 producer1977 compiled three roots;host diagnostic1976 passed
 ASan/UBSan,including exact versus zero-padded command prefixes. First
 ordinary/site report1978 completed0. Receive still rejects-13 at map end22640
 (293315 processed),send rejects-13 at the same endpoint (313144 processed),
