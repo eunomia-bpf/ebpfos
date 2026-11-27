@@ -1,0 +1,2 @@
+{"budget_bytes": 8589934592, "declared_budget_bytes": 8589934592, "mechanism": "observation-only", "cgroup": null, "cgroup_unavailable": null, "event": "start"}
+{"budget_bytes": 8589934592, "declared_budget_bytes": 8589934592, "mechanism": "observation-only", "cgroup": null, "cgroup_unavailable": null, "returncode": 0, "sampled_tree_rss_peak_bytes": 483594240, "sampled_tree_pss_peak_bytes": 443747328, "pss_fallback_processes": 1, "aggregate_budget_exceeded": false, "event": "end"}

@@ -1,0 +1,3 @@
+pair,version,function,status,load_error,processed_insns,native_sequence,log_truncated,site_status,site_failures,site_pending,fault_site_refusal,reason,raw
+MS031,old,ext4_group_desc_csum,verified,0,83,False,False,accepted,0,0,no,ordinary verifier accepts both; no refusal diagnostic at the upstream checksum length fault,preflight-2089/native/load-000/verdict/verifications.json
+MS031,new,ext4_group_desc_csum,verified,0,82,False,False,open,0,51,no,ordinary verifier accepts both; no refusal diagnostic at the upstream checksum length fault,preflight-2089/native/load-000/verdict/verifications.json

@@ -1,0 +1,7 @@
+{
+  "site-input-000000.o": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/old/package/object-0.o",
+  "site-input-000001.tsv": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/old/package/frames-0.tsv",
+  "site-input-000002.o": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/new/package/object-0.o",
+  "site-input-000003.tsv": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/new/package/frames-0.tsv",
+  "image.tsv": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/preflight-sites/native/inputs/plan-000/image.tsv"
+}

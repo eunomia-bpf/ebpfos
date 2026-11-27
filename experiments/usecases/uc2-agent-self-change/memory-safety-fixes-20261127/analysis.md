@@ -34,3 +34,23 @@ recorded persistent components path; receipt and preparation are retained
 in producer-2087. This is production only, not ordinary admission or fault
 detection. Next use the unchanged item19 normal verify-only replay on those
 two objects, with no publication or execution.
+
+## MS031 real verifier preflight
+
+2089 (selected trial 1795805371296448515) completed rc0; existing site
+review2093 also completed rc0. Both old and new ext4_group_desc_csum are
+ordinary verified, load_error0, non-native sequence, with full untruncated
+logs (83/82 processed instructions). This is both-admitted, not a detected
+upstream fault. The pinned patch replaces mutable on-disk s_desc_size reads
+with the cached sbi value for the crc16 tail length; the before-fix
+callee read reported by KASAN is not rejected by this entry-level result.
+Verifier option A/C/D notes remain in the full logs.
+
+Report-only site results: old accepted reflexively; new OPEN, zero failures
+and51 pending source/BTF/guard/write correspondence obligations. OPEN is
+not an ordinary refusal or complete safety proof. No unsafe component was
+attached, published or executed. preflight-2089 retains full guest archive,
+serial, normal controls, submitted inputs, reports and queue resources;
+ordinary-verdicts.csv records both rows. This preflight is a dependency of
+the fixed40-pair matrix, not independent paper evidence. Proceed with the
+other39 selected IDs through the same producer without repeating MS031.

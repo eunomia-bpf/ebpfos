@@ -1,0 +1,6382 @@
+{
+  "report_only": true,
+  "programs": [
+    {
+      "id": "MS031-old",
+      "baseline": "MS031-old",
+      "family": "upstream-memory-safety",
+      "image": "native",
+      "origin": {
+        "id": "MS031-old",
+        "baseline": "MS031-old",
+        "family": "upstream-memory-safety",
+        "pair": "MS031",
+        "commit": "4f04351888a83e595571de672e0a4a8b74f4fb31",
+        "version": "old",
+        "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/old/package/files.json",
+        "entry": 0,
+        "object": "site-input-000000.o",
+        "program": "ext4_group_desc_csum",
+        "function": "ext4_group_desc_csum",
+        "source_object": "object-0.o",
+        "source_entry": 0
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/preflight-sites/native/load-000/verdict/verifications.json",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_level": 15,
+      "log_truncated": false,
+      "control_status": "verified",
+      "submitted_inputs": [
+        "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/preflight-sites/native/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz"
+      ],
+      "control_load_error": "0",
+      "input_error": "",
+      "notes": [
+        {
+          "option": "A",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 3,
+          "loop_index_explicit": false,
+          "printed_instruction": "3: (79) r8 = *(u64 *)(r7 +856)",
+          "source_comment": "@ ext4.h:1802",
+          "log_line": 253,
+          "note": "func#0 relies on verifier option A; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "first use per subprogram"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 15,
+          "loop_index_explicit": false,
+          "printed_instruction": "15: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 275,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 15,
+          "loop_index_explicit": false,
+          "printed_instruction": "15: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 276,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 19,
+          "loop_index_explicit": false,
+          "printed_instruction": "19: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 282,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 19,
+          "loop_index_explicit": false,
+          "printed_instruction": "19: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 283,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 24,
+          "loop_index_explicit": false,
+          "printed_instruction": "24: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 292,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 24,
+          "loop_index_explicit": false,
+          "printed_instruction": "24: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 293,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 31,
+          "loop_index_explicit": false,
+          "printed_instruction": "31: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 306,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 31,
+          "loop_index_explicit": false,
+          "printed_instruction": "31: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 307,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 42,
+          "loop_index_explicit": false,
+          "printed_instruction": "42: (85) call crc16#77539",
+          "source_comment": "@ super.c:3274",
+          "log_line": 332,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 42,
+          "loop_index_explicit": false,
+          "printed_instruction": "42: (85) call crc16#77539",
+          "source_comment": "@ super.c:3274",
+          "log_line": 333,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 49,
+          "loop_index_explicit": false,
+          "printed_instruction": "49: (85) call crc16#77539",
+          "source_comment": "@ super.c:3275",
+          "log_line": 345,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 49,
+          "loop_index_explicit": false,
+          "printed_instruction": "49: (85) call crc16#77539",
+          "source_comment": "@ super.c:3275",
+          "log_line": 346,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 55,
+          "loop_index_explicit": false,
+          "printed_instruction": "55: (85) call crc16#77539",
+          "source_comment": "@ super.c:3276",
+          "log_line": 355,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 55,
+          "loop_index_explicit": false,
+          "printed_instruction": "55: (85) call crc16#77539",
+          "source_comment": "@ super.c:3276",
+          "log_line": 356,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 70,
+          "loop_index_explicit": false,
+          "printed_instruction": "70: (85) call crc16#77539",
+          "source_comment": "@ super.c:3281",
+          "log_line": 381,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 70,
+          "loop_index_explicit": false,
+          "printed_instruction": "70: (85) call crc16#77539",
+          "source_comment": "@ super.c:3281",
+          "log_line": 382,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        }
+      ],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "schema_input": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/preflight-sites/native/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz",
+      "sites": [
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 3,
+          "source": {
+            "instruction": 3,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 121,
+          "access_width": 8,
+          "field_path": [
+            [
+              "argument",
+              1
+            ],
+            [
+              "super_block",
+              "s_fs_info",
+              6848,
+              64
+            ]
+          ],
+          "operation_term": null,
+          "memory_span": {
+            "root": [
+              [
+                "argument",
+                1
+              ]
+            ],
+            "start": 856,
+            "end": 864
+          },
+          "guards": [],
+          "guards_complete": true,
+          "coverage": "mapped",
+          "option": "A",
+          "log_line": 253,
+          "note": "func#0 relies on verifier option A; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 275,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 276,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 282,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 283,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 292,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 293,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 306,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 307,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 332,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 333,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 345,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 346,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 355,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 356,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 70,
+          "source": {
+            "instruction": 70,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 381,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 70,
+          "source": {
+            "instruction": 70,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 382,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        }
+      ],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 70,
+          "source": {
+            "instruction": 70,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        }
+      ],
+      "control_flow": [
+        {
+          "function": "ext4_group_desc_csum",
+          "nodes": [
+            {
+              "instruction": 0,
+              "successors": [
+                1
+              ],
+              "call": null
+            },
+            {
+              "instruction": 1,
+              "successors": [
+                2
+              ],
+              "call": null
+            },
+            {
+              "instruction": 2,
+              "successors": [
+                3
+              ],
+              "call": null
+            },
+            {
+              "instruction": 3,
+              "successors": [
+                4
+              ],
+              "call": null
+            },
+            {
+              "instruction": 4,
+              "successors": [
+                5
+              ],
+              "call": null
+            },
+            {
+              "instruction": 5,
+              "successors": [
+                6
+              ],
+              "call": null
+            },
+            {
+              "instruction": 6,
+              "successors": [
+                7
+              ],
+              "call": null
+            },
+            {
+              "instruction": 7,
+              "successors": [
+                8
+              ],
+              "call": null
+            },
+            {
+              "instruction": 8,
+              "successors": [
+                9
+              ],
+              "call": null
+            },
+            {
+              "instruction": 9,
+              "successors": [
+                10,
+                34
+              ],
+              "call": null
+            },
+            {
+              "instruction": 10,
+              "successors": [
+                11
+              ],
+              "call": null
+            },
+            {
+              "instruction": 11,
+              "successors": [
+                12
+              ],
+              "call": null
+            },
+            {
+              "instruction": 12,
+              "successors": [
+                13
+              ],
+              "call": null
+            },
+            {
+              "instruction": 13,
+              "successors": [
+                14
+              ],
+              "call": null
+            },
+            {
+              "instruction": 14,
+              "successors": [
+                15
+              ],
+              "call": null
+            },
+            {
+              "instruction": 15,
+              "successors": [
+                16
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 16,
+              "successors": [
+                17
+              ],
+              "call": null
+            },
+            {
+              "instruction": 17,
+              "successors": [
+                18
+              ],
+              "call": null
+            },
+            {
+              "instruction": 18,
+              "successors": [
+                19
+              ],
+              "call": null
+            },
+            {
+              "instruction": 19,
+              "successors": [
+                20
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 20,
+              "successors": [
+                21
+              ],
+              "call": null
+            },
+            {
+              "instruction": 21,
+              "successors": [
+                22
+              ],
+              "call": null
+            },
+            {
+              "instruction": 22,
+              "successors": [
+                23
+              ],
+              "call": null
+            },
+            {
+              "instruction": 23,
+              "successors": [
+                24
+              ],
+              "call": null
+            },
+            {
+              "instruction": 24,
+              "successors": [
+                25
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 25,
+              "successors": [
+                26
+              ],
+              "call": null
+            },
+            {
+              "instruction": 26,
+              "successors": [
+                27,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 27,
+              "successors": [
+                28
+              ],
+              "call": null
+            },
+            {
+              "instruction": 28,
+              "successors": [
+                29
+              ],
+              "call": null
+            },
+            {
+              "instruction": 29,
+              "successors": [
+                30
+              ],
+              "call": null
+            },
+            {
+              "instruction": 30,
+              "successors": [
+                31
+              ],
+              "call": null
+            },
+            {
+              "instruction": 31,
+              "successors": [
+                32
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 32,
+              "successors": [
+                33
+              ],
+              "call": null
+            },
+            {
+              "instruction": 33,
+              "successors": [],
+              "call": null
+            },
+            {
+              "instruction": 34,
+              "successors": [
+                35
+              ],
+              "call": null
+            },
+            {
+              "instruction": 35,
+              "successors": [
+                36
+              ],
+              "call": null
+            },
+            {
+              "instruction": 36,
+              "successors": [
+                37
+              ],
+              "call": null
+            },
+            {
+              "instruction": 37,
+              "successors": [
+                38
+              ],
+              "call": null
+            },
+            {
+              "instruction": 38,
+              "successors": [
+                39,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 39,
+              "successors": [
+                40
+              ],
+              "call": null
+            },
+            {
+              "instruction": 40,
+              "successors": [
+                41
+              ],
+              "call": null
+            },
+            {
+              "instruction": 41,
+              "successors": [
+                42
+              ],
+              "call": null
+            },
+            {
+              "instruction": 42,
+              "successors": [
+                43
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 43,
+              "successors": [
+                44
+              ],
+              "call": null
+            },
+            {
+              "instruction": 44,
+              "successors": [
+                45
+              ],
+              "call": null
+            },
+            {
+              "instruction": 45,
+              "successors": [
+                46
+              ],
+              "call": null
+            },
+            {
+              "instruction": 46,
+              "successors": [
+                47
+              ],
+              "call": null
+            },
+            {
+              "instruction": 47,
+              "successors": [
+                48
+              ],
+              "call": null
+            },
+            {
+              "instruction": 48,
+              "successors": [
+                49
+              ],
+              "call": null
+            },
+            {
+              "instruction": 49,
+              "successors": [
+                50
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 50,
+              "successors": [
+                51
+              ],
+              "call": null
+            },
+            {
+              "instruction": 51,
+              "successors": [
+                52
+              ],
+              "call": null
+            },
+            {
+              "instruction": 52,
+              "successors": [
+                53
+              ],
+              "call": null
+            },
+            {
+              "instruction": 53,
+              "successors": [
+                54
+              ],
+              "call": null
+            },
+            {
+              "instruction": 54,
+              "successors": [
+                55
+              ],
+              "call": null
+            },
+            {
+              "instruction": 55,
+              "successors": [
+                56
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 56,
+              "successors": [
+                57
+              ],
+              "call": null
+            },
+            {
+              "instruction": 57,
+              "successors": [
+                58
+              ],
+              "call": null
+            },
+            {
+              "instruction": 58,
+              "successors": [
+                59
+              ],
+              "call": null
+            },
+            {
+              "instruction": 59,
+              "successors": [
+                60
+              ],
+              "call": null
+            },
+            {
+              "instruction": 60,
+              "successors": [
+                61
+              ],
+              "call": null
+            },
+            {
+              "instruction": 61,
+              "successors": [
+                62,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 62,
+              "successors": [
+                63
+              ],
+              "call": null
+            },
+            {
+              "instruction": 63,
+              "successors": [
+                64
+              ],
+              "call": null
+            },
+            {
+              "instruction": 64,
+              "successors": [
+                65,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 65,
+              "successors": [
+                66
+              ],
+              "call": null
+            },
+            {
+              "instruction": 66,
+              "successors": [
+                67
+              ],
+              "call": null
+            },
+            {
+              "instruction": 67,
+              "successors": [
+                68
+              ],
+              "call": null
+            },
+            {
+              "instruction": 68,
+              "successors": [
+                69
+              ],
+              "call": null
+            },
+            {
+              "instruction": 69,
+              "successors": [
+                70
+              ],
+              "call": null
+            },
+            {
+              "instruction": 70,
+              "successors": [
+                71
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 71,
+              "successors": [
+                72
+              ],
+              "call": null
+            },
+            {
+              "instruction": 72,
+              "successors": [
+                32
+              ],
+              "call": null
+            }
+          ]
+        }
+      ],
+      "coverage_gaps": [
+        "ext4_group_desc_csum: stack argument escapes through unmodelled call at 15",
+        "ext4_group_desc_csum: stack argument escapes through unmodelled call at 24",
+        "ext4_group_desc_csum: stack argument escapes through unmodelled call at 49",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 4",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 5",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 6",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 7",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 10",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 11",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 25",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 35",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 36",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 57",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 58",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 59",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 62",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 63",
+        "A notes are first-use-per-subprogram; complete later A-site classification remains required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": [
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 0,
+          "source": {
+            "instruction": 0,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3243,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 1,
+          "source": {
+            "instruction": 1,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3243,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 2,
+          "source": {
+            "instruction": 2,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3248,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 3,
+          "source": {
+            "instruction": 3,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 4,
+          "source": {
+            "instruction": 4,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3251,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 5,
+          "source": {
+            "instruction": 5,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 6,
+          "source": {
+            "instruction": 6,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2223,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 7,
+          "source": {
+            "instruction": 7,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2223,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 8,
+          "source": {
+            "instruction": 8,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2223,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 9,
+          "source": {
+            "instruction": 9,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3251,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 10,
+          "source": {
+            "instruction": 10,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3254,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 11,
+          "source": {
+            "instruction": 11,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3256,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 12,
+          "source": {
+            "instruction": 12,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3256,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 13,
+          "source": {
+            "instruction": 13,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 0,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 14,
+          "source": {
+            "instruction": 14,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 16,
+          "source": {
+            "instruction": 16,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 17,
+          "source": {
+            "instruction": 17,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 18,
+          "source": {
+            "instruction": 18,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 20,
+          "source": {
+            "instruction": 20,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 21,
+          "source": {
+            "instruction": 21,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 0,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 22,
+          "source": {
+            "instruction": 22,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 23,
+          "source": {
+            "instruction": 23,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 25,
+          "source": {
+            "instruction": 25,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3262,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 26,
+          "source": {
+            "instruction": 26,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3262,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 27,
+          "source": {
+            "instruction": 27,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3263,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 28,
+          "source": {
+            "instruction": 28,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3264,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 29,
+          "source": {
+            "instruction": 29,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 30,
+          "source": {
+            "instruction": 30,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 32,
+          "source": {
+            "instruction": 32,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3287,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 33,
+          "source": {
+            "instruction": 33,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3287,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 34,
+          "source": {
+            "instruction": 34,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3287,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 35,
+          "source": {
+            "instruction": 35,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2218,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 36,
+          "source": {
+            "instruction": 36,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2218,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 37,
+          "source": {
+            "instruction": 37,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2218,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 38,
+          "source": {
+            "instruction": 38,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3271,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 39,
+          "source": {
+            "instruction": 39,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 40,
+          "source": {
+            "instruction": 40,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 41,
+          "source": {
+            "instruction": 41,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 43,
+          "source": {
+            "instruction": 43,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 44,
+          "source": {
+            "instruction": 44,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 45,
+          "source": {
+            "instruction": 45,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 46,
+          "source": {
+            "instruction": 46,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 47,
+          "source": {
+            "instruction": 47,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 48,
+          "source": {
+            "instruction": 48,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 50,
+          "source": {
+            "instruction": 50,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 51,
+          "source": {
+            "instruction": 51,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 52,
+          "source": {
+            "instruction": 52,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 53,
+          "source": {
+            "instruction": 53,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 54,
+          "source": {
+            "instruction": 54,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 56,
+          "source": {
+            "instruction": 56,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 57,
+          "source": {
+            "instruction": 57,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 58,
+          "source": {
+            "instruction": 58,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2235,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 59,
+          "source": {
+            "instruction": 59,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2235,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 60,
+          "source": {
+            "instruction": 60,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2235,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 61,
+          "source": {
+            "instruction": 61,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3279,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 62,
+          "source": {
+            "instruction": 62,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 63,
+          "source": {
+            "instruction": 63,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 64,
+          "source": {
+            "instruction": 64,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3279,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 65,
+          "source": {
+            "instruction": 65,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 66,
+          "source": {
+            "instruction": 66,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 67,
+          "source": {
+            "instruction": 67,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3282,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 68,
+          "source": {
+            "instruction": 68,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 69,
+          "source": {
+            "instruction": 69,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 70,
+          "source": {
+            "instruction": 70,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 71,
+          "source": {
+            "instruction": 71,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 72,
+          "source": {
+            "instruction": 72,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        }
+      ],
+      "instruction_stream": "kernel normalized listing; submitted/native-ABI indices remain separate",
+      "parameter_names": {
+        "ext4_group_desc_csum": [
+          "sb",
+          "block_group",
+          "gdp"
+        ]
+      },
+      "protocol_events": [],
+      "write_inventory_recorded": true
+    },
+    {
+      "id": "MS031-new",
+      "baseline": "MS031-old",
+      "family": "upstream-memory-safety",
+      "image": "native",
+      "origin": {
+        "id": "MS031-new",
+        "baseline": "MS031-old",
+        "family": "upstream-memory-safety",
+        "pair": "MS031",
+        "commit": "4f04351888a83e595571de672e0a4a8b74f4fb31",
+        "version": "new",
+        "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4f04351888a83e595571de672e0a4a8b74f4fb31/fs_ext4_super.c/new/package/files.json",
+        "entry": 1,
+        "object": "site-input-000002.o",
+        "program": "ext4_group_desc_csum",
+        "function": "ext4_group_desc_csum",
+        "source_object": "object-0.o",
+        "source_entry": 0
+      },
+      "verdict_file": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/preflight-sites/native/load-000/verdict/verifications.json",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_level": 15,
+      "log_truncated": false,
+      "control_status": "verified",
+      "submitted_inputs": [
+        "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/preflight-sites/native/load-000/guest/run/verbose/site-inputs-attempt-000002.json.gz"
+      ],
+      "control_load_error": "0",
+      "input_error": "",
+      "notes": [
+        {
+          "option": "A",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 3,
+          "loop_index_explicit": false,
+          "printed_instruction": "3: (79) r8 = *(u64 *)(r7 +856)",
+          "source_comment": "@ ext4.h:1802",
+          "log_line": 250,
+          "note": "func#0 relies on verifier option A; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "first use per subprogram"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 15,
+          "loop_index_explicit": false,
+          "printed_instruction": "15: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 272,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 15,
+          "loop_index_explicit": false,
+          "printed_instruction": "15: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 273,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 19,
+          "loop_index_explicit": false,
+          "printed_instruction": "19: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 279,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 19,
+          "loop_index_explicit": false,
+          "printed_instruction": "19: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 280,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 24,
+          "loop_index_explicit": false,
+          "printed_instruction": "24: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 289,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 24,
+          "loop_index_explicit": false,
+          "printed_instruction": "24: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 290,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 31,
+          "loop_index_explicit": false,
+          "printed_instruction": "31: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 303,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 31,
+          "loop_index_explicit": false,
+          "printed_instruction": "31: (85) call crc32c#77543",
+          "source_comment": "@ ext4.h:2569",
+          "log_line": 304,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 42,
+          "loop_index_explicit": false,
+          "printed_instruction": "42: (85) call crc16#77539",
+          "source_comment": "@ super.c:3274",
+          "log_line": 329,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 42,
+          "loop_index_explicit": false,
+          "printed_instruction": "42: (85) call crc16#77539",
+          "source_comment": "@ super.c:3274",
+          "log_line": 330,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 49,
+          "loop_index_explicit": false,
+          "printed_instruction": "49: (85) call crc16#77539",
+          "source_comment": "@ super.c:3275",
+          "log_line": 342,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 49,
+          "loop_index_explicit": false,
+          "printed_instruction": "49: (85) call crc16#77539",
+          "source_comment": "@ super.c:3275",
+          "log_line": 343,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 55,
+          "loop_index_explicit": false,
+          "printed_instruction": "55: (85) call crc16#77539",
+          "source_comment": "@ super.c:3276",
+          "log_line": 352,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 55,
+          "loop_index_explicit": false,
+          "printed_instruction": "55: (85) call crc16#77539",
+          "source_comment": "@ super.c:3276",
+          "log_line": 353,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "C",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 69,
+          "loop_index_explicit": false,
+          "printed_instruction": "69: (85) call crc16#77539",
+          "source_comment": "@ super.c:3280",
+          "log_line": 375,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        },
+        {
+          "option": "D",
+          "function": "ext4_group_desc_csum",
+          "subprogram": 0,
+          "instruction_index": 69,
+          "loop_index_explicit": false,
+          "printed_instruction": "69: (85) call crc16#77539",
+          "source_comment": "@ super.c:3280",
+          "log_line": 376,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'",
+          "attribution": "last printed instruction; requires load/BTF correspondence",
+          "emitter_coverage": "emitted event; absence is not a per-site proof"
+        }
+      ],
+      "site_coverage": "emitted notes only; A notes are subprogram-deduplicated",
+      "schema_input": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/preflight-sites/native/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz",
+      "sites": [
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 3,
+          "source": {
+            "instruction": 3,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 121,
+          "access_width": 8,
+          "field_path": [
+            [
+              "argument",
+              1
+            ],
+            [
+              "super_block",
+              "s_fs_info",
+              6848,
+              64
+            ]
+          ],
+          "operation_term": null,
+          "memory_span": {
+            "root": [
+              [
+                "argument",
+                1
+              ]
+            ],
+            "start": 856,
+            "end": 864
+          },
+          "guards": [],
+          "guards_complete": true,
+          "coverage": "mapped",
+          "option": "A",
+          "log_line": 250,
+          "note": "func#0 relies on verifier option A; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 272,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 273,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 279,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 280,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 289,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 290,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 303,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 304,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 329,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 330,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 342,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 343,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 352,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 353,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 69,
+          "source": {
+            "instruction": 69,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "C",
+          "log_line": 375,
+          "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 69,
+          "source": {
+            "instruction": 69,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "option": "D",
+          "log_line": 376,
+          "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+        }
+      ],
+      "writes": [],
+      "stack_reads": [],
+      "calls": [
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc32c"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 69,
+          "source": {
+            "instruction": 69,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          },
+          "opcode": 133,
+          "access_width": null,
+          "field_path": null,
+          "operation_term": null,
+          "guards": [
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              true
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              6,
+              16,
+              null,
+              [
+                "constant",
+                0
+              ],
+              false
+            ],
+            [
+              5,
+              160,
+              null,
+              [
+                "constant",
+                33
+              ],
+              false
+            ]
+          ],
+          "guards_complete": false,
+          "coverage": "source, BTF access path or controlling value is unresolved",
+          "target": "crc16"
+        }
+      ],
+      "control_flow": [
+        {
+          "function": "ext4_group_desc_csum",
+          "nodes": [
+            {
+              "instruction": 0,
+              "successors": [
+                1
+              ],
+              "call": null
+            },
+            {
+              "instruction": 1,
+              "successors": [
+                2
+              ],
+              "call": null
+            },
+            {
+              "instruction": 2,
+              "successors": [
+                3
+              ],
+              "call": null
+            },
+            {
+              "instruction": 3,
+              "successors": [
+                4
+              ],
+              "call": null
+            },
+            {
+              "instruction": 4,
+              "successors": [
+                5
+              ],
+              "call": null
+            },
+            {
+              "instruction": 5,
+              "successors": [
+                6
+              ],
+              "call": null
+            },
+            {
+              "instruction": 6,
+              "successors": [
+                7
+              ],
+              "call": null
+            },
+            {
+              "instruction": 7,
+              "successors": [
+                8
+              ],
+              "call": null
+            },
+            {
+              "instruction": 8,
+              "successors": [
+                9
+              ],
+              "call": null
+            },
+            {
+              "instruction": 9,
+              "successors": [
+                10,
+                34
+              ],
+              "call": null
+            },
+            {
+              "instruction": 10,
+              "successors": [
+                11
+              ],
+              "call": null
+            },
+            {
+              "instruction": 11,
+              "successors": [
+                12
+              ],
+              "call": null
+            },
+            {
+              "instruction": 12,
+              "successors": [
+                13
+              ],
+              "call": null
+            },
+            {
+              "instruction": 13,
+              "successors": [
+                14
+              ],
+              "call": null
+            },
+            {
+              "instruction": 14,
+              "successors": [
+                15
+              ],
+              "call": null
+            },
+            {
+              "instruction": 15,
+              "successors": [
+                16
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 16,
+              "successors": [
+                17
+              ],
+              "call": null
+            },
+            {
+              "instruction": 17,
+              "successors": [
+                18
+              ],
+              "call": null
+            },
+            {
+              "instruction": 18,
+              "successors": [
+                19
+              ],
+              "call": null
+            },
+            {
+              "instruction": 19,
+              "successors": [
+                20
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 20,
+              "successors": [
+                21
+              ],
+              "call": null
+            },
+            {
+              "instruction": 21,
+              "successors": [
+                22
+              ],
+              "call": null
+            },
+            {
+              "instruction": 22,
+              "successors": [
+                23
+              ],
+              "call": null
+            },
+            {
+              "instruction": 23,
+              "successors": [
+                24
+              ],
+              "call": null
+            },
+            {
+              "instruction": 24,
+              "successors": [
+                25
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 25,
+              "successors": [
+                26
+              ],
+              "call": null
+            },
+            {
+              "instruction": 26,
+              "successors": [
+                27,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 27,
+              "successors": [
+                28
+              ],
+              "call": null
+            },
+            {
+              "instruction": 28,
+              "successors": [
+                29
+              ],
+              "call": null
+            },
+            {
+              "instruction": 29,
+              "successors": [
+                30
+              ],
+              "call": null
+            },
+            {
+              "instruction": 30,
+              "successors": [
+                31
+              ],
+              "call": null
+            },
+            {
+              "instruction": 31,
+              "successors": [
+                32
+              ],
+              "call": "crc32c"
+            },
+            {
+              "instruction": 32,
+              "successors": [
+                33
+              ],
+              "call": null
+            },
+            {
+              "instruction": 33,
+              "successors": [],
+              "call": null
+            },
+            {
+              "instruction": 34,
+              "successors": [
+                35
+              ],
+              "call": null
+            },
+            {
+              "instruction": 35,
+              "successors": [
+                36
+              ],
+              "call": null
+            },
+            {
+              "instruction": 36,
+              "successors": [
+                37
+              ],
+              "call": null
+            },
+            {
+              "instruction": 37,
+              "successors": [
+                38
+              ],
+              "call": null
+            },
+            {
+              "instruction": 38,
+              "successors": [
+                39,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 39,
+              "successors": [
+                40
+              ],
+              "call": null
+            },
+            {
+              "instruction": 40,
+              "successors": [
+                41
+              ],
+              "call": null
+            },
+            {
+              "instruction": 41,
+              "successors": [
+                42
+              ],
+              "call": null
+            },
+            {
+              "instruction": 42,
+              "successors": [
+                43
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 43,
+              "successors": [
+                44
+              ],
+              "call": null
+            },
+            {
+              "instruction": 44,
+              "successors": [
+                45
+              ],
+              "call": null
+            },
+            {
+              "instruction": 45,
+              "successors": [
+                46
+              ],
+              "call": null
+            },
+            {
+              "instruction": 46,
+              "successors": [
+                47
+              ],
+              "call": null
+            },
+            {
+              "instruction": 47,
+              "successors": [
+                48
+              ],
+              "call": null
+            },
+            {
+              "instruction": 48,
+              "successors": [
+                49
+              ],
+              "call": null
+            },
+            {
+              "instruction": 49,
+              "successors": [
+                50
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 50,
+              "successors": [
+                51
+              ],
+              "call": null
+            },
+            {
+              "instruction": 51,
+              "successors": [
+                52
+              ],
+              "call": null
+            },
+            {
+              "instruction": 52,
+              "successors": [
+                53
+              ],
+              "call": null
+            },
+            {
+              "instruction": 53,
+              "successors": [
+                54
+              ],
+              "call": null
+            },
+            {
+              "instruction": 54,
+              "successors": [
+                55
+              ],
+              "call": null
+            },
+            {
+              "instruction": 55,
+              "successors": [
+                56
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 56,
+              "successors": [
+                57
+              ],
+              "call": null
+            },
+            {
+              "instruction": 57,
+              "successors": [
+                58
+              ],
+              "call": null
+            },
+            {
+              "instruction": 58,
+              "successors": [
+                59
+              ],
+              "call": null
+            },
+            {
+              "instruction": 59,
+              "successors": [
+                60
+              ],
+              "call": null
+            },
+            {
+              "instruction": 60,
+              "successors": [
+                61
+              ],
+              "call": null
+            },
+            {
+              "instruction": 61,
+              "successors": [
+                62,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 62,
+              "successors": [
+                63
+              ],
+              "call": null
+            },
+            {
+              "instruction": 63,
+              "successors": [
+                64,
+                32
+              ],
+              "call": null
+            },
+            {
+              "instruction": 64,
+              "successors": [
+                65
+              ],
+              "call": null
+            },
+            {
+              "instruction": 65,
+              "successors": [
+                66
+              ],
+              "call": null
+            },
+            {
+              "instruction": 66,
+              "successors": [
+                67
+              ],
+              "call": null
+            },
+            {
+              "instruction": 67,
+              "successors": [
+                68
+              ],
+              "call": null
+            },
+            {
+              "instruction": 68,
+              "successors": [
+                69
+              ],
+              "call": null
+            },
+            {
+              "instruction": 69,
+              "successors": [
+                70
+              ],
+              "call": "crc16"
+            },
+            {
+              "instruction": 70,
+              "successors": [
+                71
+              ],
+              "call": null
+            },
+            {
+              "instruction": 71,
+              "successors": [
+                32
+              ],
+              "call": null
+            }
+          ]
+        }
+      ],
+      "coverage_gaps": [
+        "ext4_group_desc_csum: stack argument escapes through unmodelled call at 15",
+        "ext4_group_desc_csum: stack argument escapes through unmodelled call at 24",
+        "ext4_group_desc_csum: stack argument escapes through unmodelled call at 49",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 4",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 5",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 6",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 7",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 10",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 11",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 25",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 35",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 36",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 57",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 58",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 59",
+        "ext4_group_desc_csum: unresolved memory source/path/guards at 62",
+        "A notes are first-use-per-subprogram; complete later A-site classification remains required"
+      ],
+      "return_views": [],
+      "protocol_witnesses": [],
+      "reached_sources": [
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 0,
+          "source": {
+            "instruction": 0,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3243,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 1,
+          "source": {
+            "instruction": 1,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3243,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 2,
+          "source": {
+            "instruction": 2,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3248,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 3,
+          "source": {
+            "instruction": 3,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 4,
+          "source": {
+            "instruction": 4,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3251,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 5,
+          "source": {
+            "instruction": 5,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 6,
+          "source": {
+            "instruction": 6,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2223,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 7,
+          "source": {
+            "instruction": 7,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2223,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 8,
+          "source": {
+            "instruction": 8,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2223,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 9,
+          "source": {
+            "instruction": 9,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3251,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 10,
+          "source": {
+            "instruction": 10,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3254,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 11,
+          "source": {
+            "instruction": 11,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3256,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 12,
+          "source": {
+            "instruction": 12,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3256,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 13,
+          "source": {
+            "instruction": 13,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 0,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 14,
+          "source": {
+            "instruction": 14,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 15,
+          "source": {
+            "instruction": 15,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 16,
+          "source": {
+            "instruction": 16,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 17,
+          "source": {
+            "instruction": 17,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 18,
+          "source": {
+            "instruction": 18,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 19,
+          "source": {
+            "instruction": 19,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 20,
+          "source": {
+            "instruction": 20,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 21,
+          "source": {
+            "instruction": 21,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 0,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 22,
+          "source": {
+            "instruction": 22,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 23,
+          "source": {
+            "instruction": 23,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 24,
+          "source": {
+            "instruction": 24,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 25,
+          "source": {
+            "instruction": 25,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3262,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 26,
+          "source": {
+            "instruction": 26,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3262,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 27,
+          "source": {
+            "instruction": 27,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3263,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 28,
+          "source": {
+            "instruction": 28,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3264,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 29,
+          "source": {
+            "instruction": 29,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 30,
+          "source": {
+            "instruction": 30,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 31,
+          "source": {
+            "instruction": 31,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2569,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 32,
+          "source": {
+            "instruction": 32,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3285,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 33,
+          "source": {
+            "instruction": 33,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3285,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 34,
+          "source": {
+            "instruction": 34,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3285,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 35,
+          "source": {
+            "instruction": 35,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2218,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 36,
+          "source": {
+            "instruction": 36,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2218,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 37,
+          "source": {
+            "instruction": 37,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2218,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 38,
+          "source": {
+            "instruction": 38,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3271,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 39,
+          "source": {
+            "instruction": 39,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 40,
+          "source": {
+            "instruction": 40,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 41,
+          "source": {
+            "instruction": 41,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 42,
+          "source": {
+            "instruction": 42,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 43,
+          "source": {
+            "instruction": 43,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 44,
+          "source": {
+            "instruction": 44,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 45,
+          "source": {
+            "instruction": 45,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 46,
+          "source": {
+            "instruction": 46,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3274,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 47,
+          "source": {
+            "instruction": 47,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 48,
+          "source": {
+            "instruction": 48,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 49,
+          "source": {
+            "instruction": 49,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 50,
+          "source": {
+            "instruction": 50,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3275,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 51,
+          "source": {
+            "instruction": 51,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 52,
+          "source": {
+            "instruction": 52,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 53,
+          "source": {
+            "instruction": 53,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 54,
+          "source": {
+            "instruction": 54,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 55,
+          "source": {
+            "instruction": 55,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 56,
+          "source": {
+            "instruction": 56,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3276,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 57,
+          "source": {
+            "instruction": 57,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 1802,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 58,
+          "source": {
+            "instruction": 58,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2235,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 59,
+          "source": {
+            "instruction": 59,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2235,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 60,
+          "source": {
+            "instruction": 60,
+            "file": "/ebpfos/source/fs/ext4/ext4.h",
+            "line": 2235,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 61,
+          "source": {
+            "instruction": 61,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3279,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 62,
+          "source": {
+            "instruction": 62,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3279,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 63,
+          "source": {
+            "instruction": 63,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3279,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 64,
+          "source": {
+            "instruction": 64,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 65,
+          "source": {
+            "instruction": 65,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 66,
+          "source": {
+            "instruction": 66,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3281,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 67,
+          "source": {
+            "instruction": 67,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 68,
+          "source": {
+            "instruction": 68,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 69,
+          "source": {
+            "instruction": 69,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 70,
+          "source": {
+            "instruction": 70,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        },
+        {
+          "function": "ext4_group_desc_csum",
+          "instruction": 71,
+          "source": {
+            "instruction": 71,
+            "file": "/ebpfos/source/fs/ext4/super.c",
+            "line": 3280,
+            "column": 0,
+            "source": "",
+            "correspondence": "kernel normalized linfo observation"
+          }
+        }
+      ],
+      "instruction_stream": "kernel normalized listing; submitted/native-ABI indices remain separate",
+      "parameter_names": {
+        "ext4_group_desc_csum": [
+          "sb",
+          "block_group",
+          "gdp"
+        ]
+      },
+      "protocol_events": [],
+      "write_inventory_recorded": true
+    }
+  ],
+  "versions": [
+    {
+      "id": "MS031-old",
+      "family": "upstream-memory-safety",
+      "baseline": "MS031-old",
+      "image": "native",
+      "normal_verdict": "verified",
+      "status": "accepted",
+      "reason": "identical original program and BTF; original-site inheritance is reflexive",
+      "failures": [],
+      "pending": [],
+      "covered": [
+        "identical original"
+      ],
+      "report_only": true
+    },
+    {
+      "id": "MS031-new",
+      "family": "upstream-memory-safety",
+      "baseline": "MS031-old",
+      "image": "native",
+      "normal_verdict": "verified",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 15,
+            "source": {
+              "instruction": 15,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 272,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 15,
+            "source": {
+              "instruction": 15,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 273,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 19,
+            "source": {
+              "instruction": 19,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 279,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 19,
+            "source": {
+              "instruction": 19,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 280,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 24,
+            "source": {
+              "instruction": 24,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 289,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 24,
+            "source": {
+              "instruction": 24,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 290,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 31,
+            "source": {
+              "instruction": 31,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                5,
+                160,
+                null,
+                [
+                  "constant",
+                  33
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 303,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 31,
+            "source": {
+              "instruction": 31,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 2569,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                5,
+                160,
+                null,
+                [
+                  "constant",
+                  33
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 304,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 42,
+            "source": {
+              "instruction": 42,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3274,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 329,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 42,
+            "source": {
+              "instruction": 42,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3274,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 330,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 49,
+            "source": {
+              "instruction": 49,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3275,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 342,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 49,
+            "source": {
+              "instruction": 49,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3275,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 343,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 55,
+            "source": {
+              "instruction": 55,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3276,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 352,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 55,
+            "source": {
+              "instruction": 55,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3276,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 353,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 69,
+            "source": {
+              "instruction": 69,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3280,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                5,
+                160,
+                null,
+                [
+                  "constant",
+                  33
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 375,
+            "note": "func#0 relies on verifier option C; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 69,
+            "source": {
+              "instruction": 69,
+              "file": "/ebpfos/source/fs/ext4/super.c",
+              "line": 3280,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                5,
+                160,
+                null,
+                [
+                  "constant",
+                  33
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 376,
+            "note": "func#0 relies on verifier option D; name='ext4_group_desc_csum'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: stack argument escapes through unmodelled call at 15"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: stack argument escapes through unmodelled call at 24"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: stack argument escapes through unmodelled call at 49"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 4"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 5"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 6"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 7"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 10"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 11"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 25"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 35"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 36"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 57"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 58"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 59"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 62"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 63"
+        },
+        {
+          "kind": "coverage",
+          "reason": "A notes are first-use-per-subprogram; complete later A-site classification remains required"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: stack argument escapes through unmodelled call at 15"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: stack argument escapes through unmodelled call at 24"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: stack argument escapes through unmodelled call at 49"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 4"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 5"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 6"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 7"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 10"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 11"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 25"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 35"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 36"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 57"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 58"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 59"
+        },
+        {
+          "kind": "coverage",
+          "reason": "ext4_group_desc_csum: unresolved memory source/path/guards at 62"
+        },
+        {
+          "kind": "coverage",
+          "reason": "A notes are first-use-per-subprogram; complete later A-site classification remains required"
+        }
+      ],
+      "covered": [
+        {
+          "kind": "original_site",
+          "site": {
+            "function": "ext4_group_desc_csum",
+            "instruction": 3,
+            "source": {
+              "instruction": 3,
+              "file": "/ebpfos/source/fs/ext4/ext4.h",
+              "line": 1802,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 121,
+            "access_width": 8,
+            "field_path": [
+              [
+                "argument",
+                1
+              ],
+              [
+                "super_block",
+                "s_fs_info",
+                6848,
+                64
+              ]
+            ],
+            "operation_term": null,
+            "memory_span": {
+              "root": [
+                [
+                  "argument",
+                  1
+                ]
+              ],
+              "start": 856,
+              "end": 864
+            },
+            "guards": [],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "A",
+            "log_line": 250,
+            "note": "func#0 relies on verifier option A; name='ext4_group_desc_csum'"
+          }
+        }
+      ],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    }
+  ],
+  "boundary": "retained original-site policy, not kernel admission or a complete source-equivalence proof"
+}
