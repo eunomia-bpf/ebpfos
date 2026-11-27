@@ -1,5 +1,18 @@
 # Redis TCP GET component: production and admission results
 
+R18 sourceda816d140f replaces only existing number/simple-reply scans and
+compaction loops with the frozen BPF_FUNC_loop callback iterator. Original
+length/stop/error/byte-order semantics remain;no new cap,guard,contract or
+budget. Host2028 compilation/2030 ASanUBSan diagnostic pass on existing
+cases using the same callbacks;not actual helper execution. Producer2029
+completes0/three roots. ELF retains helper181 calls(send4,recv3) but no named
+rc_number_step/rc_line_step/rc_compact_step symbols. Callback representation
+and helper availability must be decided by real loading,not source inspection
+or host success. First ordinary/item19 dry selects four available I/O
+requests,no close repeat. Its existing normalverified2755/siteopen60 remains
+unresolved. No publication,execution,cohort or Redis gain exists. See
+r18-loop-plan.md,r18-emitted-loops.json,producer-2029 and protocol-2028/2030.
+
 R17 report2022/review2023 complete:outer0/inner137/export0/launch0,guest OOM
 kills threePython helpers+image_export. Originals ordinaryverified/siteaccepted;
 recv/send lack complete ordinary controls/normalized terminal and remain

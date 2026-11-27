@@ -45,7 +45,7 @@
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
   "version": "redis-tcp-cache-loop-r18",
-  "status": "host diagnostic compilation and single-component production queued",
+  "status": "producer2029 and host2030 complete;emitted helper181 calls but no named callbacks;first ordinary/site pending",
   "source_commit": "da816d140f",
   "host_compile_job": "2028",
   "host_compile_receipt": "/workspaces/store/queue/job-2028/trials/1795774538490278990/receipt.json",
@@ -53,5 +53,8 @@
   "producer_receipt": "/workspaces/store/queue/job-2029/trials/1795774539618348138/receipt.json",
   "host_compile_returncode": 0,
   "host_run_job": "2030",
-  "host_run_receipt": "/workspaces/store/queue/job-2030/trials/1795774566466809701/receipt.json"
+  "host_run_receipt": "/workspaces/store/queue/job-2030/trials/1795774566466809701/receipt.json",
+  "producer_returncode": 0,
+  "producer_entries": 3,
+  "host_protocol_returncode": 0
 }

@@ -1,0 +1,44 @@
+{
+  "object-0.o": {
+    "callbacks": [],
+    "bpf_loop_calls": [
+      {
+        "section": ".text",
+        "byte_offset": 464
+      },
+      {
+        "section": ".text",
+        "byte_offset": 744
+      },
+      {
+        "section": ".text",
+        "byte_offset": 1312
+      },
+      {
+        "section": "component/tcp_sendmsg",
+        "byte_offset": 1896
+      }
+    ]
+  },
+  "object-1.o": {
+    "callbacks": [],
+    "bpf_loop_calls": [
+      {
+        "section": ".text",
+        "byte_offset": 256
+      },
+      {
+        "section": ".text",
+        "byte_offset": 968
+      },
+      {
+        "section": ".text",
+        "byte_offset": 4160
+      }
+    ]
+  },
+  "object-2.o": {
+    "callbacks": [],
+    "bpf_loop_calls": []
+  }
+}
