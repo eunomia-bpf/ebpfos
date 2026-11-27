@@ -246,3 +246,17 @@ no hotspot/gain prediction is justified. Frozen matched baseline/full Linux
 workload/one five-pair cohort/original median rule remain fair and unchanged.
 Verdict: proceed to existing producer with the two unsigned casts applied;
 publication/timing eligibility remains unresolved until actual output.
+
+
+### Named ABI omission repair follow-up (memcg_plan_review)
+
+Reviewer found no blocking defect in the two-line/net0 experiment producer
+repair: existing source-register-ABI removes metadata-only type witnesses,
+keeps real function users, then uses existing DAE/argpromotion. No new check,
+hand-written adapter, mode flag or test boilerplate. Global source_proposal
+native_entry_abi default remainsFalse; this experiment's producer now forwards
+True for its future proposals. This class repair is within functional
+correctness scope for actual2118 four-to-three argument mismatch. Reviewer
+required actual output inspection rather than assuming the option guarantees
+compatibility.2123 now supplies matching argument types/order and changed
+root output as recorded in analysis; ordinary/site and gain remain pending.

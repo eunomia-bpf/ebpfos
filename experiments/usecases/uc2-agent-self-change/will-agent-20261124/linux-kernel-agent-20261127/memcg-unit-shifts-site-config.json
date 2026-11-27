@@ -1,0 +1,23 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "linux-agent-memcg-unit-shifts-original",
+      "baseline": "linux-agent-memcg-unit-shifts-original",
+      "family": "linux-agent-memcg-unit-shifts",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "mod_memcg_lruvec_state"
+      ]
+    },
+    {
+      "id": "linux-agent-memcg-unit-shifts",
+      "baseline": "linux-agent-memcg-unit-shifts-original",
+      "family": "linux-agent-memcg-unit-shifts",
+      "files": "{tree}/raw/agent-linux-memcg-unit-shifts-20261127/package/files.json",
+      "functions": [
+        "mod_memcg_lruvec_state"
+      ]
+    }
+  ]
+}

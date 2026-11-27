@@ -1,0 +1,26 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--function",
+    "memcg_state_val_in_pages",
+    "--entry-function",
+    "mod_memcg_lruvec_state",
+    "--source",
+    "mm/memcontrol.c",
+    "--recipe",
+    "mm/.memcontrol.o.cmd",
+    "--definitions",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-memcg-unit-shifts",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-linux-memcg-unit-shifts-20261127"
+  ],
+  "lane": "VERIFY",
+  "cwd": "/workspaces/repository",
+  "memory_gib": 8.0
+}

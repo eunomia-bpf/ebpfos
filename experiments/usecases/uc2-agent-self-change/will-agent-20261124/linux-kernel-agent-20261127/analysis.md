@@ -420,3 +420,24 @@ validation is one corrective producer run and inspection of actual root code/
 prototype, followed by the existing item19 path if runnable. No timed cohort
 has been consumed or repeated. ABI equality alone will not prove layout or
 source equivalence; the ordinary/site limitations remain.
+
+
+## Corrective producer2123 actual entry
+
+On committed2e68d6b84b, producer2123/trial1795810746959130077 completed0.
+The existing Native entry ABI path now emits one real mod_memcg_lruvec_state
+text_target with four BTF args in the same order as original: mem_cgroup*
+(pointee1216B), __ebpfos_bits32(4B), node_stat_item(4B), int(4B). Candidate
+instructions consume r1/r2 as promoted memcg/node-id instead of the old2118
+lruvec-64/+136 accesses; r3/r4 carry idx/value. Actual original/candidate root
+text1224/1168B (153/146 BPF slots); changed bytes, no performance implication.
+Source-registers report consumes873 source witnesses and2 definition witnesses;
+its changed_functions list is empty, while the existing optimizer's argument
+promotion yields the actual matching entry. This metadata list alone would
+not have established ABI correspondence. Full actual objects/source/worker/
+preparation/resources/disassembly retained in producer-2123, with defective
+2118 retained separately. No image build, publication or timing occurred.
+
+Matching these argument types/order does not prove all layout, callback or
+source premises. Continue with the existing two-entry item19 ordinary/site
+preflight, keeping the original image entry as control; no extra check/gate.
