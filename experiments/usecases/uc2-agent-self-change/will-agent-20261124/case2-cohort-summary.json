@@ -3005,7 +3005,7 @@
       "queue_state": "Running",
       "primary_metric": "nginx.p99_ms",
       "candidate_tier": "trusted unverified;ordinary/site refusals retained",
-      "returned_arms": 8,
+      "returned_arms": 9,
       "complete_pairs": 4,
       "paired_primary_ratio": 1.3482142857142858,
       "kept": null,
@@ -3044,9 +3044,9 @@
       },
       "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-image/result.json",
       "source_commit": "60f15448dd",
-      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/windows-through-pair-03-image.csv",
+      "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/windows-through-pair-04-image.csv",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-verify-service-tcp-poll-five-pairs",
-      "limits": "Eight returned arms/four complete pairs. Differences390,-981.28,-370,-87.8ms,descriptive median-228.9ms. Integrity/publication/restoration pass so far;full five-pair verdict pending. Fourth-pair control/candidate timeouts70/40,host26.14/28.79 retained. Request errors beside verdict,not a keep gate. Trusted unverified;ordinary/site refusals retained;no rerun or exclusion.",
+      "limits": "Nine returned arms/four complete pairs. Fifth control871.74ms/27timeouts,host22.57 is unpaired. Four differences390,-981.28,-370,-87.8ms,descriptive median-228.9ms. Integrity/publication/restoration pass so far;full five-pair verdict pending. Request errors beside verdict,not a keep gate. Trusted unverified;ordinary/site refusals retained;no rerun or exclusion.",
       "full_cohort_primary_median": null,
       "pair_comparison": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-comparison.json",
       "candidate": {
@@ -3081,8 +3081,8 @@
         "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-00-upstream/result.json"
       },
       "unpaired_candidates": [],
-      "last_evidence_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-03-image/result.json",
-      "last_evidence_commit": "b22774c6b3",
+      "last_evidence_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-04-image/result.json",
+      "last_evidence_commit": "7692923d08",
       "paired_primary_ratio_scope": "first complete pair only;not a full-cohort median",
       "additional_pairs": [
         {
@@ -3537,7 +3537,70 @@
           "observed_pair_keep_conditions": "Pair observation only;whole-cohort verdict pending corrected median rule."
         }
       ],
-      "unpaired_controls": [],
+      "unpaired_controls": [
+        {
+          "arm": "pair-04-image",
+          "cycle": 4,
+          "role": "unpaired control;cycle4 candidate not returned",
+          "returncode": 0,
+          "nginx_requests_per_second": 1243.79,
+          "nginx_p99_ms": 871.74,
+          "nginx_request_errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 27,
+            "http_errors": 0
+          },
+          "redis_set_p99_ms": 81.215,
+          "redis_get_p99_ms": 65.311,
+          "postgres_p99_ms": 983.453,
+          "background_build_seconds": 115.409329608,
+          "host_load1_max": 22.57,
+          "host_vcpu_runqueue_wait_ms": 5468182.35329,
+          "publication": null,
+          "client_returncodes": {
+            "nginx": 0,
+            "redis": 0,
+            "database": 0
+          },
+          "worker_returncodes": {
+            "nginx": 0,
+            "redis": 0,
+            "database": 0
+          },
+          "byte_integrity_returncodes": {
+            "before-publication": 0,
+            "published": 0,
+            "midrun": 0,
+            "before-withdraw": 0,
+            "after-withdraw": 0
+          },
+          "build_returncode": 0,
+          "elf_returncode": 0,
+          "validation_returncode": 0,
+          "database_integrity_returncode": 0,
+          "active_clients": {
+            "clients-started": {
+              "nginx": true,
+              "redis": true,
+              "database": true
+            },
+            "midrun": {
+              "nginx": false,
+              "redis": true,
+              "database": false
+            },
+            "after-withdraw": {
+              "nginx": false,
+              "redis": false,
+              "database": false
+            }
+          },
+          "source_result": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/verify-service-tcp-poll-20261126/cohort-1903/pair-04-image/result.json",
+          "source_commit": "7692923d08"
+        }
+      ],
       "verdict": "pending complete cohort",
       "paired_differences_ms": [
         390,
@@ -3597,9 +3660,9 @@
     }
   ],
   "returned_build_arm_rows": 226,
-  "returned_service_arm_rows": 8,
-  "all_returned_arm_rows": 234,
-  "service_evidence_recorded_utc": "2026-11-27T03:07:00Z",
+  "returned_service_arm_rows": 9,
+  "all_returned_arm_rows": 235,
+  "service_evidence_recorded_utc": "2026-11-27T03:40:00Z",
   "service_untimed_diagnostics": [
     {
       "job": 1895,
