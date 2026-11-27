@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 P1原02候选raw及失败继续执行修复完成 b77dae3acb。最终未启动部分作业2034/trial1795776168123888410已核对选中VERIFY/kvm/8GiB参考、12GiB AS，resume-after02-r4只跑03-r4/03-original/04-original/04-r4；早先六个尝试均不重跑。四臂终态到达后统一收集/独立结果审阅，五对keep当前仍无结论。
+
 VERIFY 2026-11-27 P1原2033结束rc1：02-r4完整guest/export0，scan3971.810ms、TPS601.147663、pg失败0/pg_amcheck0，trusted1/verified0发布恢复1/1错误0；runner因after-withdraw时nginx已结束而overlap拒绝（其余Redis/PG仍活跃），raw与overlap_rejected行保留pg-cohort-2033。Redis该臂持续624.36s后完成0，但不据此替前一控制臂补造原因/数据。现四正常臂+一完整但overlap拒绝臂+一无最终数据臂，两完整对不变，未作整组keep。续驱动记录失败后继续剩余原四个未启动臂，所有参数/检查不变，无计时重跑。
 
 VERIFY 2026-11-27 P1四完整臂/两对及失败02控制raw/CSV完成6f6617fe1c；续作业2033/trial1795775039404835346已核对选中VERIFY/kvm/8GiB、12GiB AS，命令resume-after02-original，仅运行原02-r4/03-r4/03-original/04-original/04-r4五个未启动臂。现有失败臂与两对保持，不重跑、不改参数/诊断设置，整组保留判定仍pending。

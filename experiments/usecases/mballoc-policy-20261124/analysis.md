@@ -543,3 +543,9 @@ records a failed arm and continues to the next, returning failure after the
 remaining matrix instead of stopping immediately. Resume after02-r4 selects
 only03-r4,03-original,04-original,04-r4. This orchestration repair changes no
 measurement or admission rule; every failed outcome remains in the report.
+
+Final-unstarted continuation2034 selects
+/workspaces/store/queue/job-2034/trials/1795776168123888410/request.json,
+verified VERIFY/kvm/8GiB reference and12GiB AS, source b77dae3acb. The explicit
+02-r4 resume argument selects exactly the four unstarted03/04 cells.
+No earlier attempted arm is rerun. Results and final review remain pending.
