@@ -212,13 +212,16 @@ def profile_application(out, duration, boot, image_elf, *, roles=('DATABASE', 'P
         if stop.is_set():
             return
         wall, cpu = time.monotonic(), time.thread_time()
+        sampler_diagnostics = {}
         try:
-            sample_rips(socket, budget, 0, rips, stop, interval)
+            sample_rips(socket, budget, 0, rips, stop, interval,
+                        diagnostics=sampler_diagnostics)
             observer['sampler_exit_reason'] = ('overlap_end_or_shutdown' if stop.is_set() else
                 'budget' if len(rips) >= budget*4 else 'incomplete_qmp_stream')
         except Exception as error:
             observer['sampler_error'] = repr(error)
         finally:
+            observer['sampler_diagnostics'] = sampler_diagnostics
             observer['sampler_thread_cpu_seconds'] = time.thread_time()-cpu
             observer['sampler_wall_seconds'] = time.monotonic()-wall
 
