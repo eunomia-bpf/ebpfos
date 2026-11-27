@@ -1,0 +1,49 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "producer_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-subprogram-20261127",
+    "--function",
+    "tcp_sendmsg",
+    "--also-function",
+    "tcp_recvmsg",
+    "--also-function",
+    "tcp_close",
+    "--definitions",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127",
+    "--preamble",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/preamble.h",
+    "--source",
+    "net/ipv4/tcp.c",
+    "--recipe",
+    "net/ipv4/.tcp.o.cmd",
+    "--import-callee",
+    "tcp_recvmsg_locked"
+  ],
+  "host_compile_command": [
+    "cc",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "experiments/usecases/uc1-specialized/redis-tcp-20261127/protocol-check.c",
+    "-o",
+    "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
+  ],
+  "host_run_command": [
+    "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
+  ],
+  "version": "redis-tcp-cache-subprogram-r17",
+  "status": "source committed; production and admission pending"
+}

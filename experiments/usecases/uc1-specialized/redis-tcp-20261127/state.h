@@ -138,7 +138,7 @@ static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
 /* Both streams compact toward the start. Count copied bytes with a signed
  * difference instead of passing an unsigned subtraction to generic memmove;
  * the complete frame is within used bytes on every successful parse. */
-static inline __attribute__((always_inline)) unsigned int rc_compact(unsigned char *p, unsigned int used,
+static __attribute__((noinline)) unsigned int rc_compact(unsigned char *p, unsigned int used,
  unsigned int consumed)
 {
  int i, remaining = (int)used - (int)consumed;

@@ -45,7 +45,7 @@ static inline __attribute__((always_inline)) int rc_number(const unsigned char *
 	return 1;
 }
 
-static inline __attribute__((always_inline)) int rc_command_frame(const unsigned char *p, unsigned int n,
+static __attribute__((noinline)) int rc_command_frame(const unsigned char *p, unsigned int n,
 				   struct rc_command *command)
 {
 	unsigned int at = 1, i;
@@ -89,7 +89,7 @@ static inline __attribute__((always_inline)) int rc_word(const unsigned char *p,
 /* No recursive call or artificial loop cap: a RESP2 array contributes its
  * children to the remaining-object count, bounded by the actual input size.
  */
-static inline __attribute__((always_inline)) int rc_reply_frame(const unsigned char *p, unsigned int n)
+static __attribute__((noinline)) int rc_reply_frame(const unsigned char *p, unsigned int n)
 {
 	unsigned int at = 0, remaining = 1;
 	int size, status;
