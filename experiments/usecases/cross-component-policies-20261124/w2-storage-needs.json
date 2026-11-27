@@ -56,6 +56,6 @@
       "limits": "Queued lists omit already-dequeued worker-local work; clone/fallback stack and heap lifetime need original-owner support."
     }
   ],
-  "gap": "Installed storage/population/lifetime and complete holder closure are not established. Current CPU policy also lacks whole-component normal/site admission (1830); no W2 execution follows from syntax or source lowering. Frozen settings remain unchanged.",
+  "gap": "Installed dynamic storage,population,lifetime and complete holder closure are not established. Operator2026-11-27 makes ordinary/site verdicts report-only,so1830/2025 refusals are not publication prerequisites. Trusted loading does not allocate the source-added dynamic fields in frozen Native objects. Frozen settings remain unchanged.",
   "limits": "Source/catalog correction only, no new layout classifier, image, publication or runtime result."
 }

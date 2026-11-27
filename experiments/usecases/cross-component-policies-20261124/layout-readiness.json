@@ -27,5 +27,18 @@
       "limit": "current Source inputs do not yet provide those dynamic populations/aliases"
     }
   ],
-  "conclusion": "Source lowering is complete for selected roots, but the dynamic storage/lifetime plan is still absent. Building layout tools alone does not supply that plan. Other strategies are not disproved; no new state implementation or runtime check was added."
+  "conclusion": "Prepared W2 fields still lack installed dynamic storage,complete owner population and physical lifetime support. The existing object_side route cannot call absent frozen Native KLP helpers;static side-fields do not cover dynamic objects. Ordinary/site refusals are reports,not publication prerequisites. This does not rule out other future component strategies;none is installed or claimed here. W3 cannot demonstrate NUMA placement in the current NUMA-disabled kernel.",
+  "latest_authority": "2026-11-27 operator/coordinator:ordinary verifier and item19 reports do not gate trusted publication;retain historical refusals separately",
+  "refreshed_utc": "2026-11-27T19:58:24.602851+00:00",
+  "frozen_runtime_observation": {
+    "config": "/workspaces/store/trees/edit-loop-native/kernel.config",
+    "sha256": "80009728c9846caef557fc1d955e6e85bee36b4901575fb16845abba1961e2ca",
+    "numa": false,
+    "defined_native_symbols": {
+      "klp_shadow_get_or_alloc": false,
+      "klp_shadow_free": false,
+      "klp_shadow_get": false
+    },
+    "method": "read frozen config and nm --defined-only;no build,load or guest"
+  }
 }

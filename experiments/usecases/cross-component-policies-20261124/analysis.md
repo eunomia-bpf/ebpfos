@@ -2642,3 +2642,26 @@ not admission of other roots. This first common-coalescer admission step is
 finished;W2 remains blocked by ordinary/site prerequisites and the already
 recorded layout/population/request-lifetime gaps. Redis also remains
 unadmitted after its recorded OOM;W3 NUMA/MIGRATION disabled remains unchanged.
+
+## Continuation after Redis cohorts (2026-11-27)
+
+Redis fixed GET2097 and per-task syscall2107 are now complete,not pending
+admission. GET2097 is kept by its median rule;2107 is GET keep/SET withdraw,
+component mixed. Their exact results remain in their own experiment paths.
+
+Latest operator authority supersedes the older publication-prerequisite
+wording above:ordinary verifier/item19 outcomes are report-only and cannot
+block trusted publication. We retain2025/2027's actual failures without
+rewriting them into runtime outcomes or repeating their requests.
+
+Read-only refresh of the frozen config/Native finds NUMA disabled and no
+klp_shadow_get_or_alloc,klp_shadow_free or klp_shadow_get definitions. Current
+W2 candidates still access source-added dynamic fields without an installed
+storage/population/physical-lifetime adapter;trusted loading does not create
+those bytes in an existing Native allocation. Existing static-global and
+cached-owner-slot mechanisms do not supply the missing dynamic owner inputs.
+No claim is made that all possible component implementations are impossible.
+No new storage mechanism,Native helper,config/check or image is introduced.
+W3's requested tenant NUMA placement remains unmeasurable in this frozen UMA
+kernel. Case5 completed inside/outside data and unavailable phobos raw keep
+their prior status. Coordinator owns the kernel-build cohorts/disks.
