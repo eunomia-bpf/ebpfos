@@ -129,7 +129,7 @@ def replay(config, tree, out, image, *, dry_run=False, prepare_only=False):
             unique_input_names(plan)
         folder = out / image / ('load-%03d' % index)
         command = [sys.executable, '-m', 'verifier.tools.componentizer.effects.site_load', '--verify-only', '--syscall-loader',
-            '--verifier-log-level', '15', '--files', plan['files'],
+            '--verifier-log-level', str(config.get('log_level', 15)), '--files', plan['files'],
             '--driver', str(tree / 'inputs/exporter/image_export'),
             '--kernel-image', str(tree / ('inputs/' + image + '.bzImage')),
             '--run', str(folder / 'guest'), '--output', str(folder / 'verdict'),
