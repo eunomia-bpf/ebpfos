@@ -123,5 +123,10 @@ GCC AddressSanitizer/UBSan; an initial Clang attempt lacked its host sanitizer
 runtime and produced no test result. Neither result establishes kernel safety.
 The existing ordinary/site dry run plans six loads (three originals, three
 candidates), no execution or publication, with unchanged 6144 MiB/4 CPU/4 load
-workers/60-second limits. No ordinary/site verdict, publication, actual entry,
-cache-hit witness, throughput/p99 comparison or kept gain exists yet.
+workers/60-second limits. Replay 1938 completed: all originals verified/site
+accepted; all three candidates fail normal loading at new-state `.ksyms`
+resolution (-ENOENT, 0 instructions processed) and site is rejected by its
+normal-load control. See `analysis.md` and `result.json`. No publication,
+actual/cache-hit witness or timed cohort was submitted; the result is not
+measured. Shared mutable component-state allocation remains unresolved with
+the frozen producer/image; no verifier-body safety verdict is implied.

@@ -30,5 +30,8 @@
   "keep_rule": "positive median paired candidate-minus-control GET throughput and integrity/publication/restoration pass; report p99 paired differences",
   "cohorts_authorized": 1,
   "pairs": 5,
-  "status": "ordinary/site pending; no execution"
+  "status": "not measured; all three candidates missing new mutable-global kernel symbols; no execution or timing submitted",
+  "site_job": 1938,
+  "site_request": "/workspaces/store/queue/job-1938/trials/1795744678658377473/request.json",
+  "site_returncode": 0
 }
