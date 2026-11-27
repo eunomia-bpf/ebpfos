@@ -68,6 +68,9 @@ def run_arm(a,arm,out):
     if r.get('test')=='GET':row.update(get_rps=float(r['rps']),get_p99_ms=float(r['p99_latency_ms']))
   row['contention']=json.loads((out/'contention.json').read_text()) if (out/'contention.json').exists() else None
   row['redis_shutdown']=json.loads(read(out,'redis-shutdown.json') or 'null')
+  row['shutdown_drain']=json.loads(read(out,'shutdown-drain.json') or 'null')
+  states=json.loads(read(out,'socket-after-shutdown.json') or 'null')
+  row['remaining_socket_entries']=len(states) if states is not None else None
  except Exception as e:
   import traceback
   row['execution_error']=repr(e)
@@ -90,16 +93,26 @@ def main():
  import argparse,statistics
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
- p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+ p.add_argument('--resume',action='store_true',help='resume uncompleted arms after the named callback ownership bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
  if not a.cohort:
   row=run_arm(a,a.arm,a.out)
   if not a.prepare_only and not valid(row):raise SystemExit(1)
   return
  rows=[];pairs=[];a.out.mkdir(parents=True,exist_ok=True)
+ retained=json.loads((a.out/'arms.json').read_text()) if a.resume and (a.out/'arms.json').exists() else []
  for pair in range(5):
   order=['control','candidate'] if pair%2==0 else ['candidate','control'];arms={}
   for arm in order:
-   row=run_arm(a,arm,a.out/('pair-%02d-%s'%(pair,arm)));row['pair']=pair;rows.append(row);arms[arm]=row
+   prior=next((x for x in retained if x.get('pair')==pair and x['arm']==arm and valid(x)),None)
+   if prior is not None:
+    row=prior
+   else:
+    out=a.out/('pair-%02d-%s'%(pair,arm));retry=0
+    while out.exists():
+     if not a.resume:raise FileExistsError(out)
+     retry+=1;out=a.out/('pair-%02d-%s-closure%d'%(pair,arm,retry))
+    row=run_arm(a,arm,out)
+   row['pair']=pair;rows.append(row);arms[arm]=row
    (a.out/'arms.json').write_text(json.dumps(rows,indent=2)+'\n')
   c,u=arms['candidate'],arms['control']
   pairs.append(dict(pair=pair,valid=valid(c) and valid(u),throughput_delta=c['get_rps']-u['get_rps'] if 'get_rps' in c and 'get_rps' in u else None,p99_delta_ms=c['get_p99_ms']-u['get_p99_ms'] if 'get_p99_ms' in c and 'get_p99_ms' in u else None))

@@ -1,0 +1,45 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "inet_accept-original",
+      "baseline": "inet_accept-original",
+      "family": "redis-receive-r28",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "inet_accept"
+      ]
+    },
+    {
+      "id": "inet_accept-receive-r28",
+      "baseline": "inet_accept-original",
+      "family": "redis-receive-r28",
+      "files": "{tree}/raw/redis-tcp-receive-r28-r3-20261127/package/files.json",
+      "functions": [
+        "inet_accept"
+      ]
+    },
+    {
+      "id": "tcp_close-original",
+      "baseline": "tcp_close-original",
+      "family": "redis-receive-r28",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    },
+    {
+      "id": "tcp_close-receive-r28",
+      "baseline": "tcp_close-original",
+      "family": "redis-receive-r28",
+      "files": "{tree}/raw/redis-tcp-receive-r28-r3-20261127/package/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "mount_bpffs": true,
+  "log_bytes": 301989888,
+  "retain_live_log": true
+}

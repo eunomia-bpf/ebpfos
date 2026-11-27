@@ -1,14 +1,14 @@
 {
-  "source_commit": "56c882dd71",
-  "producer_job": 2119,
+  "source_commit": "0b5504c8b6",
+  "producer_job": 2129,
   "producer_returncode": 0,
   "producer_entries": 2,
-  "package": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r2-20261127/package",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package",
   "roots": [
     "inet_accept",
     "tcp_close"
   ],
-  "status": "2121 functional pass but1 shutdown socket record;2125 stopped after one control;2127 resource-drain diagnostic running",
+  "status": "r3 delegation restoration produced;next finite preflight;resume retains original control",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -71,5 +71,6 @@
   "named_cleanup_bug": "shutdown reply plus fixed20ms sleep did not establish process/socket callback completion",
   "interrupted_cohort": 2125,
   "cleanup_diagnostic_job": 2127,
-  "cleanup_diagnostic_receipt": "/workspaces/store/queue/job-2127/trials/1795810987930916300/receipt.json"
+  "cleanup_diagnostic_receipt": "/workspaces/store/queue/job-2127/trials/1795810987930916300/receipt.json",
+  "diagnostic_2127": "stopped during prefill;no resource-drain conclusion"
 }
