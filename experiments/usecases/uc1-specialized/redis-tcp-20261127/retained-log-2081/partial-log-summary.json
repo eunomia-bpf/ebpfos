@@ -1,0 +1,224 @@
+{
+  "buffer_bytes": 301989888,
+  "nonzero_prefix_end": 301989887,
+  "instruction_visits": 345058,
+  "unique_pcs": 625,
+  "top_pcs": [
+    {
+      "pc": 423,
+      "visits": 11030,
+      "source": "protocol.h:59"
+    },
+    {
+      "pc": 404,
+      "visits": 5517,
+      "source": "protocol.h:0"
+    },
+    {
+      "pc": 405,
+      "visits": 5517,
+      "source": "protocol.h:0"
+    },
+    {
+      "pc": 387,
+      "visits": 5512,
+      "source": "protocol.h:44"
+    },
+    {
+      "pc": 388,
+      "visits": 5512,
+      "source": "protocol.h:44"
+    },
+    {
+      "pc": 389,
+      "visits": 5512,
+      "source": "protocol.h:44"
+    },
+    {
+      "pc": 390,
+      "visits": 5512,
+      "source": "protocol.h:46"
+    },
+    {
+      "pc": 391,
+      "visits": 5512,
+      "source": "protocol.h:46"
+    },
+    {
+      "pc": 392,
+      "visits": 5512,
+      "source": "protocol.h:47"
+    },
+    {
+      "pc": 393,
+      "visits": 5512,
+      "source": "protocol.h:25"
+    },
+    {
+      "pc": 394,
+      "visits": 5512,
+      "source": "protocol.h:25"
+    },
+    {
+      "pc": 395,
+      "visits": 5512,
+      "source": "protocol.h:47"
+    },
+    {
+      "pc": 396,
+      "visits": 5512,
+      "source": "protocol.h:47"
+    },
+    {
+      "pc": 397,
+      "visits": 5512,
+      "source": "protocol.h:47"
+    },
+    {
+      "pc": 398,
+      "visits": 5512,
+      "source": "protocol.h:48"
+    },
+    {
+      "pc": 399,
+      "visits": 5512,
+      "source": "protocol.h:48"
+    },
+    {
+      "pc": 400,
+      "visits": 5512,
+      "source": "protocol.h:48"
+    },
+    {
+      "pc": 401,
+      "visits": 5512,
+      "source": "protocol.h:48"
+    },
+    {
+      "pc": 402,
+      "visits": 5512,
+      "source": "protocol.h:49"
+    },
+    {
+      "pc": 403,
+      "visits": 5512,
+      "source": "protocol.h:49"
+    }
+  ],
+  "top_sources": [
+    [
+      "protocol.h:25",
+      12856
+    ],
+    [
+      "protocol.h:59",
+      11018
+    ],
+    [
+      "protocol.h:47",
+      11008
+    ],
+    [
+      "protocol.h:0",
+      9177
+    ],
+    [
+      "protocol.h:89",
+      5507
+    ],
+    [
+      "protocol.h:44",
+      5504
+    ],
+    [
+      "protocol.h:46",
+      5504
+    ],
+    [
+      "protocol.h:48",
+      5504
+    ],
+    [
+      "protocol.h:49",
+      5504
+    ],
+    [
+      "protocol.h:87",
+      5504
+    ],
+    [
+      "protocol.h:55",
+      3680
+    ],
+    [
+      "protocol.h:85",
+      3673
+    ],
+    [
+      "protocol.h:51",
+      3671
+    ],
+    [
+      "protocol.h:50",
+      3671
+    ],
+    [
+      "protocol.h:54",
+      1838
+    ],
+    [
+      "protocol.h:57",
+      1838
+    ],
+    [
+      "protocol.h:150",
+      1836
+    ],
+    [
+      "protocol.h:91",
+      1836
+    ],
+    [
+      "protocol.h:93",
+      1836
+    ],
+    [
+      "protocol.h:82",
+      1835
+    ]
+  ],
+  "last_pcs": [
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    384,
+    385,
+    255,
+    256,
+    257,
+    258,
+    259
+  ],
+  "last_source_markers": [
+    "protocol.h:93",
+    "protocol.h:163",
+    "protocol.h:0",
+    "protocol.h:164",
+    "protocol.h:165",
+    "protocol.h:166",
+    "protocol.h:167",
+    "protocol.h:172",
+    "protocol.h:145",
+    "protocol.h:141",
+    "protocol.h:147",
+    "protocol.h:25"
+  ],
+  "terminal_lines": [],
+  "boundary": "retained interrupted fixed-buffer prefix;not final trace or terminal attribution"
+}

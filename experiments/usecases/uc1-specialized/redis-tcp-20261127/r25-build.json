@@ -36,7 +36,7 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-output-iterator-r25",
-  "status": "same2079objects;interrupted-history retention submitted",
+  "status": "guestOOM/unknown;partialfixed288MiB retained;numeric callback repeated in prefix",
   "source_commit": "8011f8cb9e",
   "producer_job": "2079",
   "producer_receipt": "/workspaces/store/queue/job-2079/trials/1795797645157293339/receipt.json",
@@ -51,5 +51,8 @@
   "retained_log_manual_exercise": "forked childSIGKILL9;4096-byte shared log survived;no BPF load",
   "retained_log_job": "2081",
   "retained_log_receipt": "/workspaces/store/queue/job-2081/trials/1795798587714462651/receipt.json",
-  "retained_log_driver_commit": "edf812e13b"
+  "retained_log_driver_commit": "edf812e13b",
+  "retained_log_returncode": 0,
+  "retained_log_summary_job": 2082,
+  "retained_log_result": "r25-retained-log-result.json"
 }
