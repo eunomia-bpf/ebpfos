@@ -1,0 +1,181 @@
+{
+  "commit": "8f4a16200785f49cf02c5b71bdfe7a9dab63f23a",
+  "package_entries": {
+    "total": 1,
+    "text_entry_requests": 0,
+    "table_only_entries": 1,
+    "private_to_holders": true,
+    "selected_holders": ""
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 0,
+    "restored_entries": 0,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "load": {
+    "target": "__sched_fork",
+    "object": "object-0.o",
+    "load_error": 0,
+    "program": "__sched_fork",
+    "program_id": 16,
+    "target_btf_id": 56122,
+    "target_binding": null,
+    "publication": null,
+    "tier": "verified",
+    "execution_tier": "verified",
+    "context": {
+      "program_type": 26,
+      "attach_type": 59,
+      "flags": 1024,
+      "attach_btf_id": 56122
+    },
+    "verified_error": 0,
+    "rejection": null,
+    "verifier_log": "verification time 6930 usec\nstack depth 0\nprocessed 29 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+    "native_error": 0,
+    "native_rejection": null
+  },
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": 0,
+    "midrun": 0,
+    "before-withdraw": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 111344984574,
+    "child_user_seconds": 90.809632,
+    "child_system_seconds": 44.651636,
+    "maximum_child_rss_kib": 144880,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 0,
+  "launch_rc": 0,
+  "build_controller_rc": 0,
+  "publication_ns": 125771640,
+  "detach_ns": 342238,
+  "active_clients": {
+    "before-publication": {
+      "nginx": true,
+      "redis": true,
+      "database": true
+    },
+    "published": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "before-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 70,
+    "http_errors": 0
+  },
+  "holder": {
+    "version": "real-fix/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a",
+    "policy": "whole loaded version; stored-address census incomplete",
+    "programs": [
+      {
+        "program_id": 16,
+        "program": "__sched_fork",
+        "bytes_jited": 237,
+        "bytes_memlock": 4096,
+        "map_ids": []
+      }
+    ],
+    "bytes_jited": 237,
+    "bytes_memlock": 4096,
+    "memory_complete": true,
+    "released_programs": 0,
+    "stored_address_selection": null,
+    "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+    "holder_pid": 9119,
+    "held_program_refs": [
+      {
+        "provider": "bpf_prog:16",
+        "version": "real-fix/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a",
+        "kind": "program_fd",
+        "program_id": 16,
+        "fdinfo_program_id": 16,
+        "holder_pid": 9119,
+        "fd": 3,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      }
+    ],
+    "acquired_ns": 268448899355,
+    "release": "guest shutdown; no object teardown claimed",
+    "holder_rss_bytes": 13762560
+  },
+  "holder_post_withdraw_fdinfo": "/proc/9119/fdinfo/0\npos:\t0\nflags:\t02\nmnt_id:\t2\nino:\t8\n/proc/9119/fdinfo/1\npos:\t437\nflags:\t0100001\nmnt_id:\t2\nino:\t3596\n/proc/9119/fdinfo/2\npos:\t354\nflags:\t0100001\nmnt_id:\t2\nino:\t3597\n/proc/9119/fdinfo/3\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t1030\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\t59bc41166da18f7d\nmemlock:\t4096\nprog_id:\t16\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t29\n",
+  "export": {
+    "elapsed_seconds": 1702.9636615626514,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "limits": [
+    "Ordinary verification succeeds for program16,29 instructions,stack0;this package has zero text-entry requests and zero actual entry/operation bindings.",
+    "Loading the private table-only body is not a runnable binding update or execution witness;target_binding/publication remain null on the load record.",
+    "Loader publish/detach intervals describe a zero-binding transaction,not a text-switch pause.",
+    "Holder FD remains after withdrawal;no full composition,callback drain or physical retirement is established;run_cnt0 is not an absence-of-execution proof.",
+    "Successful client/worker exits do not remove nginx70 request timeouts."
+  ]
+}

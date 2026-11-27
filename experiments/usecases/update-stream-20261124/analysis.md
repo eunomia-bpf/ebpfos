@@ -2401,3 +2401,55 @@ failures stays fixed. The original1903 service cohort has completed10 arms/
 separately after checking all returned arms. No new guest,producer,compile,
 settings,checker or admission change;image CC/LD/AR0/0/0. Data-only update,
 no new code tests.
+
+## Fifty-fifth ended guest: private scheduler body (RQ2,RQ5)
+
+The newly ended8f4a16200785 __sched_fork guest verifies and loads program16:
+29 instructions,stack0,verification6930us. Its package contains one private
+table-only entry,zero text-entry requests and no selected holders. The
+retained discovery marks private_to_holders true. The load record has no
+target binding or publication. This successful code verdict and loaded body
+do not establish a runnable binding update or execution of the changed body.
+
+The receipt records verified1/trusted0,linked/restored entries0/0,operations0,
+publication attempted true,returncode0,errors0 and pipeline_bugs0. The
+loader's publish125.771640ms/detach0.342238ms intervals describe this
+zero-binding transaction,not a text-switch pause. It remains in the
+without-runnable-binding category rather than complete binding transactions.
+
+| Observation | Result |
+|---|---|
+|Ordinary verdict /program|verified /16|
+|Requested text entries /actual bound entries|0 /0|
+|Six client/worker returncodes|All0|
+|Five named byte-integrity phases|All0|
+|pg_amcheck /pgbench transactions /failed transactions|0 /530 /0|
+|nginx requests/s /p99 ms /timeouts|1594.07 /424.08 /70|
+|nginx connect/read/write/HTTP errors|0 /0 /0 /0|
+|Background libbpf build seconds /build,ELF,validation|111.344984574 /0,0,0|
+|Export returncode /elapsed seconds|0 /1702.9636615626514|
+
+Launch,publication/build controllers and all listed status checks return0;
+nginx70 timeouts remain request errors. All three clients are active before
+publication;only Redis is active in the published snapshot and all have
+finished before withdrawal. Holder9119 FD3 still holds16 after withdrawal,
+with JIT237B,memlock4096B and acquisition RSS13762560B reported separately.
+No dedicated entry witness,full resident JIT capture,complete composition,
+callback draining or physical retirement is established;run_cnt0 is not an
+absence-of-execution proof. The export has a guest completion marker and no
+debugger. These observations are not a paired performance gain.
+
+Existing report1962/trial1795754023456300131 passes dry-run and exact queued
+request inspection and returns0 with1GiB reference/address-space limit.
+progress-20261127T0433 retains its tables and job resources;every field of
+the previous54 completed rows stays unchanged. Complete raw218 files and
+observations.json are retained under live-commits/8f4a16200785f49cf02c5b71bdfe7a9dab63f23a/.
+The snapshot is55 ended guests/49 publication receipts:24 complete,
+2 partial,23 without runnable binding,plus4 guest OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic4 service/
+4 integrity failures count statuses,not all request errors or unknown final
+outcomes. Population79 commits/103 functions,61 packages and18 production
+failures stays fixed. Service1903 is complete and kept under the corrected
+median rule;its trusted/unverified result is recorded separately and is not
+rejudged here. No new guest,producer,compile,settings,checker or admission
+change;image CC/LD/AR0/0/0. Data-only update,no new code tests.

@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 04:33（RQ2/RQ5，item21）：report1962实际dry0/请求核对后rc0，progress-20261127T0433为55结束/49收据=24完整、2部分、23无绑定，另4OOM及2执行故障缺最终状态，前54行逐字段未变。新8f4a1620 __sched_fork普通verified16（29insns/stack0/6930us），包1私有table-only入口/0文本请求、无selected holder；实际绑定/恢复0/0、operations0，load.target_binding/publication为null。加载不算可运行绑定更新或入口执行。pub/detach控制区间125.771640/0.342238ms照录，为零绑定事务，不作文本切换停顿。六clientworker/五字节/buildELFvalidation/pg0但nginx70timeout保留，build111.344984574s、pgbench530/失败0；发布前全活跃、发布后仅Redis，撤回前全结束；holder9119 FD3仍持16，JIT237B/memlock4096B/RSS13762560B分列，无完整退役证明。完整218文件raw/观察JSON/表/1962资源已留，无新guest/重跑/编译/设置或准入变化。1903已完成并按中位规则保留，本轮不重复判定。
+
 VERIFY 1903服务组最终结果更新完成 4bb9b583b4；原10臂5对，中位nginx p99配对差−87.8ms且完整性/发布恢复通过，按操作员规则保留；trusted未验证，超时控制195/候选106照录。
 
 VERIFY11-27 04:27服务侧case2最终结果（RQ7/RQ5）：1903原组10臂5对/parent0，五个nginx p99差值（候选−控制）+390/−981.28/−370/−87.8/+218.26ms，中位−87.8ms；十臂完整性与五次候选发布恢复1/1/errors0通过，按9b2312e512规则保留，判定一次。3/5更快仅描述，超时控制195/候选106、其余请求错误0及逐对host照录，无all5/幅度/零错误额外gate。候选仍trusted1/verified0，普通-13/site拒绝保持；不是verified-safe/显著性/持续安装，绑定逐臂恢复。最后候选p991090ms/0timeout、build84.482754022s，最终212文件raw/十臂window/pairs/五差/parent资源/完整判定JSON已留，无重跑/新guest/编译/设置或链路变化。真实修复流54结束/progressT0424。
