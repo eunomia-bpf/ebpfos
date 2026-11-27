@@ -215,26 +215,41 @@ static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
  }
 }
 
+/* Each successful reply consumes at least one byte from the staging window.
+ * A single existing iterator traverses frames without a C back edge. */
+struct rc_output_scan { struct rc_shared *shared; struct rc_connection *connection; };
+static __attribute__((__noinline__)) long rc_output_step(unsigned int iteration, void *context)
+{
+ struct rc_output_scan *scan = context;
+ struct rc_shared *s = scan->shared;
+ struct rc_connection *c = scan->connection;
+ unsigned int used = c->output_length;
+ struct rc_request *r;
+ int length;
+ (void)iteration;
+ if (!used) return 1;
+ length = rc_reply_frame(c->output, used);
+ if (!length) return 1;
+ if (length < 0 || !c->pending) { rc_disable(s); return 1; }
+ r = &c->requests[c->head++ & (RC_PENDING - 1)];
+ if (r->kind != RC_GET) s->writers--;
+ else if (!s->writers && r->epoch == s->epoch) rc_fill(s, r, c->output, length);
+ c->pending--;
+ used = rc_compact(c->output, used, length);
+ c->output_length = used;
+ return used ? 0 : 1;
+}
 static inline void rc_output(struct rc_shared *s, struct rc_connection *c,
  const unsigned char *p, unsigned int n)
 {
  unsigned int used = c->output_length;
+ struct rc_output_scan scan = { .shared = s, .connection = c };
  if (n > RC_FRAME || used > RC_FRAME - n) { rc_disable(s); return; }
  memcpy(c->output + used, p, n);
  used += n;
  c->output_length = used;
- while (used) {
-  struct rc_request *r;
-  int length = rc_reply_frame(c->output, used);
-  if (!length) return;
-  if (length < 0 || !c->pending) { rc_disable(s); return; }
-  r = &c->requests[c->head++ & (RC_PENDING - 1)];
-  if (r->kind != RC_GET) s->writers--;
-  else if (!s->writers && r->epoch == s->epoch) rc_fill(s, r, c->output, length);
-  c->pending--;
-  used = rc_compact(c->output, used, length);
-  c->output_length = used;
- }
+ if (used && !rc_output_step(0, &scan))
+  RC_LOOP(used - 1, rc_output_step, &scan);
 }
 
 static inline bool rc_server(struct sock *sk)
