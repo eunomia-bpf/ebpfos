@@ -1,0 +1,1125 @@
+{
+  "target": "zap_present_ptes",
+  "source": "/workspaces/repository/kernel/mm/memory.c",
+  "definition": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-zap-present-single-call/zap_present_ptes.c",
+  "recipe": "mm/.memory.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "functions": [
+    "zap_present_ptes"
+  ],
+  "definitions": {
+    "zap_present_ptes": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/definitions-zap-present-single-call/zap_present_ptes.c"
+  },
+  "preamble": null,
+  "original_callee_imports": [],
+  "support_functions": [],
+  "entry_functions": [
+    "__zap_vma_range"
+  ],
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-zap-present-single-call-20261127/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-zap-present-single-call-20261127/memory.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-zap-present-single-call-20261127/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-zap-present-single-call-20261127/bound/bound-0.o",
+      "program": "__zap_vma_range",
+      "target": "__zap_vma_range",
+      "tier": "auto",
+      "source_sections": [
+        ".text.__zap_vma_range"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "__zap_vma_range": {
+          "source_origins": {
+            "__zap_vma_range": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/mm/memory.c",
+                "line": 2070,
+                "linkage_name": "",
+                "name": "__zap_vma_range",
+                "unit": "/ebpfos/source/mm/memory.c"
+              },
+              "inlined": [
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                  "line": 17,
+                  "linkage_name": "",
+                  "name": "arch_atomic_read",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                  "line": 30,
+                  "linkage_name": "",
+                  "name": "arch_atomic64_sub",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 199,
+                  "linkage_name": "",
+                  "name": "constant_test_bit",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 218,
+                  "linkage_name": "",
+                  "name": "variable_test_bit",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                  "line": 230,
+                  "linkage_name": "",
+                  "name": "arch_test_bit",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/cpufeature.h",
+                  "line": 99,
+                  "linkage_name": "",
+                  "name": "_static_cpu_has",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                  "line": 20,
+                  "linkage_name": "",
+                  "name": "get_current",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+                  "line": 23,
+                  "linkage_name": "",
+                  "name": "__phys_addr_nodebug",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/page_64.h",
+                  "line": 138,
+                  "linkage_name": "",
+                  "name": "task_size_max",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgalloc.h",
+                  "line": 56,
+                  "linkage_name": "",
+                  "name": "__pte_free_tlb",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 148,
+                  "linkage_name": "",
+                  "name": "pte_dirty",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 263,
+                  "linkage_name": "",
+                  "name": "pmd_pfn",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 365,
+                  "linkage_name": "",
+                  "name": "mksaveddirty_shift",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 385,
+                  "linkage_name": "",
+                  "name": "pte_mksaveddirty",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 445,
+                  "linkage_name": "",
+                  "name": "pte_mkdirty",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 940,
+                  "linkage_name": "",
+                  "name": "pte_none",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 946,
+                  "linkage_name": "",
+                  "name": "pte_same",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1006,
+                  "linkage_name": "",
+                  "name": "pmd_none",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1037,
+                  "linkage_name": "",
+                  "name": "pud_none",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1047,
+                  "linkage_name": "",
+                  "name": "pud_pgtable",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1064,
+                  "linkage_name": "",
+                  "name": "pud_bad",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1071,
+                  "linkage_name": "",
+                  "name": "p4d_none",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1081,
+                  "linkage_name": "",
+                  "name": "p4d_pgtable",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1092,
+                  "linkage_name": "",
+                  "name": "p4d_bad",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1103,
+                  "linkage_name": "",
+                  "name": "p4d_index",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1109,
+                  "linkage_name": "",
+                  "name": "pgd_present",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1116,
+                  "linkage_name": "",
+                  "name": "pgd_page_vaddr",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1128,
+                  "linkage_name": "",
+                  "name": "p4d_offset",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1135,
+                  "linkage_name": "",
+                  "name": "pgd_bad",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1148,
+                  "linkage_name": "",
+                  "name": "pgd_none",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1181,
+                  "linkage_name": "",
+                  "name": "native_local_ptep_get_and_clear",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1243,
+                  "linkage_name": "",
+                  "name": "ptep_get_and_clear",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1252,
+                  "linkage_name": "",
+                  "name": "ptep_get_and_clear_full",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable.h",
+                  "line": 1510,
+                  "linkage_name": "",
+                  "name": "pte_swp_exclusive",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_64.h",
+                  "line": 61,
+                  "linkage_name": "",
+                  "name": "native_set_pte",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_64.h",
+                  "line": 66,
+                  "linkage_name": "",
+                  "name": "native_pte_clear",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_64.h",
+                  "line": 77,
+                  "linkage_name": "",
+                  "name": "native_set_pmd",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_64.h",
+                  "line": 82,
+                  "linkage_name": "",
+                  "name": "native_pmd_clear",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_64.h",
+                  "line": 87,
+                  "linkage_name": "",
+                  "name": "native_ptep_get_and_clear",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_types.h",
+                  "line": 433,
+                  "linkage_name": "",
+                  "name": "pud_pfn_mask",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_types.h",
+                  "line": 441,
+                  "linkage_name": "",
+                  "name": "pud_flags_mask",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/pgtable_types.h",
+                  "line": 446,
+                  "linkage_name": "",
+                  "name": "pud_flags",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                  "line": 93,
+                  "linkage_name": "",
+                  "name": "__preempt_count_dec_and_test",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/arch/x86/include/asm/tlb.h",
+                  "line": 13,
+                  "linkage_name": "",
+                  "name": "tlb_flush",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                  "line": 139,
+                  "linkage_name": "",
+                  "name": "_test_bit",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 400,
+                  "linkage_name": "",
+                  "name": "__tlb_adjust_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 408,
+                  "linkage_name": "",
+                  "name": "__tlb_reset_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 476,
+                  "linkage_name": "",
+                  "name": "tlb_update_vma_flags",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 499,
+                  "linkage_name": "",
+                  "name": "tlb_flush_mmu_tlbonly",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 543,
+                  "linkage_name": "",
+                  "name": "tlb_get_unmap_shift",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 567,
+                  "linkage_name": "",
+                  "name": "tlb_start_vma",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 618,
+                  "linkage_name": "",
+                  "name": "tlb_flush_pte_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 625,
+                  "linkage_name": "",
+                  "name": "tlb_flush_pmd_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/asm-generic/tlb.h",
+                  "line": 672,
+                  "linkage_name": "",
+                  "name": "tlb_remove_tlb_entries",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 455,
+                  "linkage_name": "",
+                  "name": "raw_atomic_read",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                  "line": 2893,
+                  "linkage_name": "",
+                  "name": "raw_atomic64_sub",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 30,
+                  "linkage_name": "",
+                  "name": "atomic_read",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                  "line": 3424,
+                  "linkage_name": "",
+                  "name": "atomic_long_sub",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                  "line": 307,
+                  "linkage_name": "",
+                  "name": "raw_atomic_long_sub",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/cpumask.h",
+                  "line": 647,
+                  "linkage_name": "",
+                  "name": "cpumask_test_cpu",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/cpumask.h",
+                  "line": 1229,
+                  "linkage_name": "",
+                  "name": "cpu_online",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/jump_label.h",
+                  "line": 246,
+                  "linkage_name": "",
+                  "name": "static_key_count",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 55,
+                  "linkage_name": "",
+                  "name": "softleaf_from_pte",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 129,
+                  "linkage_name": "",
+                  "name": "softleaf_is_none",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 140,
+                  "linkage_name": "",
+                  "name": "softleaf_type",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 188,
+                  "linkage_name": "",
+                  "name": "softleaf_is_swap",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 306,
+                  "linkage_name": "",
+                  "name": "softleaf_is_marker",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 425,
+                  "linkage_name": "",
+                  "name": "softleaf_is_poison_marker",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 439,
+                  "linkage_name": "",
+                  "name": "softleaf_is_guard_marker",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/leafops.h",
+                  "line": 456,
+                  "linkage_name": "",
+                  "name": "softleaf_is_uffd_wp_marker",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1531,
+                  "linkage_name": "",
+                  "name": "vma_is_anonymous",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1880,
+                  "linkage_name": "",
+                  "name": "folio_large_mapcount",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 1906,
+                  "linkage_name": "",
+                  "name": "folio_mapcount",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3361,
+                  "linkage_name": "",
+                  "name": "add_mm_counter",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3383,
+                  "linkage_name": "",
+                  "name": "mm_counter_file",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3390,
+                  "linkage_name": "",
+                  "name": "mm_counter",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3569,
+                  "linkage_name": "",
+                  "name": "mm_dec_nr_ptes",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3752,
+                  "linkage_name": "",
+                  "name": "ptlock_ptr",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3871,
+                  "linkage_name": "",
+                  "name": "pmd_pgtable_page",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3877,
+                  "linkage_name": "",
+                  "name": "pmd_ptdesc",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3882,
+                  "linkage_name": "",
+                  "name": "pmd_lockptr",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm.h",
+                  "line": 3910,
+                  "linkage_name": "",
+                  "name": "pmd_lock",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/mm_inline.h",
+                  "line": 622,
+                  "linkage_name": "",
+                  "name": "vma_has_recency",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 224,
+                  "linkage_name": "",
+                  "name": "_compound_head",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 572,
+                  "linkage_name": "",
+                  "name": "folio_test_swapbacked",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 716,
+                  "linkage_name": "",
+                  "name": "folio_test_anon",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 841,
+                  "linkage_name": "",
+                  "name": "folio_test_head",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 862,
+                  "linkage_name": "",
+                  "name": "folio_test_large",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 930,
+                  "linkage_name": "",
+                  "name": "page_type_has_type",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/page-flags.h",
+                  "line": 936,
+                  "linkage_name": "",
+                  "name": "page_mapcount_is_type",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pagemap.h",
+                  "line": 1068,
+                  "linkage_name": "",
+                  "name": "linear_page_index",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/percpu_counter.h",
+                  "line": 69,
+                  "linkage_name": "",
+                  "name": "percpu_counter_add",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 54,
+                  "linkage_name": "",
+                  "name": "pmd_index",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 62,
+                  "linkage_name": "",
+                  "name": "pud_index",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 115,
+                  "linkage_name": "",
+                  "name": "pte_unmap",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 125,
+                  "linkage_name": "",
+                  "name": "pmd_offset",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 133,
+                  "linkage_name": "",
+                  "name": "pud_offset",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 140,
+                  "linkage_name": "",
+                  "name": "pgd_offset_pgd",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 459,
+                  "linkage_name": "",
+                  "name": "ptep_get",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 466,
+                  "linkage_name": "",
+                  "name": "pmdp_get",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 473,
+                  "linkage_name": "",
+                  "name": "pudp_get",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 480,
+                  "linkage_name": "",
+                  "name": "p4dp_get",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 840,
+                  "linkage_name": "",
+                  "name": "get_and_clear_full_ptes",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 901,
+                  "linkage_name": "",
+                  "name": "clear_full_ptes",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 963,
+                  "linkage_name": "",
+                  "name": "pte_clear_not_present_full",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 988,
+                  "linkage_name": "",
+                  "name": "clear_not_present_full_ptes",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 1484,
+                  "linkage_name": "",
+                  "name": "pgd_none_or_clear_bad",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 1495,
+                  "linkage_name": "",
+                  "name": "p4d_none_or_clear_bad",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/pgtable.h",
+                  "line": 1506,
+                  "linkage_name": "",
+                  "name": "pud_none_or_clear_bad",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 106,
+                  "linkage_name": "",
+                  "name": "__rcu_read_unlock",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/rcupdate.h",
+                  "line": 864,
+                  "linkage_name": "",
+                  "name": "rcu_read_unlock",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/sched.h",
+                  "line": 2295,
+                  "linkage_name": "",
+                  "name": "need_resched",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 339,
+                  "linkage_name": "",
+                  "name": "spin_lock",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 351,
+                  "linkage_name": "",
+                  "name": "spin_trylock",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/spinlock.h",
+                  "line": 387,
+                  "linkage_name": "",
+                  "name": "spin_unlock",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 380,
+                  "linkage_name": "",
+                  "name": "srcu_read_lock_fast_notrace",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 527,
+                  "linkage_name": "",
+                  "name": "srcu_read_unlock_fast_notrace",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 634,
+                  "linkage_name": "",
+                  "name": "class_srcu_fast_notrace_constructor",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 634,
+                  "linkage_name": "",
+                  "name": "class_srcu_fast_notrace_destructor",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcu.h",
+                  "line": 638,
+                  "linkage_name": "",
+                  "name": "__class_srcu_fast_notrace_constructor_attrs",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcutree.h",
+                  "line": 289,
+                  "linkage_name": "",
+                  "name": "__srcu_read_lock_fast",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/srcutree.h",
+                  "line": 313,
+                  "linkage_name": "",
+                  "name": "__srcu_read_unlock_fast",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/swapops.h",
+                  "line": 84,
+                  "linkage_name": "",
+                  "name": "swp_entry",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/swapops.h",
+                  "line": 96,
+                  "linkage_name": "",
+                  "name": "swp_type",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/thread_info.h",
+                  "line": 131,
+                  "linkage_name": "",
+                  "name": "test_ti_thread_flag",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/thread_info.h",
+                  "line": 197,
+                  "linkage_name": "",
+                  "name": "tif_test_bit",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/linux/thread_info.h",
+                  "line": 213,
+                  "linkage_name": "",
+                  "name": "tif_need_resched",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/trace/events/kmem.h",
+                  "line": 427,
+                  "linkage_name": "",
+                  "name": "__do_trace_rss_stat",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/include/trace/events/kmem.h",
+                  "line": 427,
+                  "linkage_name": "",
+                  "name": "trace_rss_stat",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/internal.h",
+                  "line": 406,
+                  "linkage_name": "",
+                  "name": "pte_move_swp_offset",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/internal.h",
+                  "line": 430,
+                  "linkage_name": "",
+                  "name": "pte_next_swp_offset",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/internal.h",
+                  "line": 450,
+                  "linkage_name": "",
+                  "name": "swap_pte_batch",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 167,
+                  "linkage_name": "",
+                  "name": "mm_trace_rss_stat",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 481,
+                  "linkage_name": "",
+                  "name": "init_rss_vec",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 486,
+                  "linkage_name": "",
+                  "name": "add_mm_rss_vec",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 495,
+                  "linkage_name": "",
+                  "name": "is_bad_page_map_ratelimited",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 522,
+                  "linkage_name": "",
+                  "name": "__print_bad_page_map_pgtable",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 586,
+                  "linkage_name": "print_bad_page_map",
+                  "name": "print_bad_page_map",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1570,
+                  "linkage_name": "",
+                  "name": "should_zap_cows",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1583,
+                  "linkage_name": "",
+                  "name": "should_zap_folio",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1594,
+                  "linkage_name": "",
+                  "name": "zap_drop_markers",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1638,
+                  "linkage_name": "",
+                  "name": "zap_present_folio_ptes",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1688,
+                  "linkage_name": "zap_present_ptes",
+                  "name": "zap_present_ptes",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1730,
+                  "linkage_name": "",
+                  "name": "zap_nonpresent_ptes",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1801,
+                  "linkage_name": "",
+                  "name": "do_zap_pte_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1837,
+                  "linkage_name": "",
+                  "name": "pte_table_reclaim_possible",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1846,
+                  "linkage_name": "",
+                  "name": "zap_empty_pte_table",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1861,
+                  "linkage_name": "",
+                  "name": "zap_pte_table_if_empty",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1895,
+                  "linkage_name": "",
+                  "name": "zap_pte_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 1987,
+                  "linkage_name": "",
+                  "name": "zap_pmd_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 2023,
+                  "linkage_name": "",
+                  "name": "zap_pud_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                },
+                {
+                  "file": "/ebpfos/source/mm/memory.c",
+                  "line": 2051,
+                  "linkage_name": "",
+                  "name": "zap_p4d_range",
+                  "unit": "/ebpfos/source/mm/memory.c"
+                }
+              ],
+              "instructions_without_location": 120,
+              "locations_without_source_scope": 1,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      },
+      "constant_pool": "/workspaces/store/trees/edit-loop-native/raw/agent-linux-zap-present-single-call-20261127/bound/constants-0.o"
+    }
+  ]
+}

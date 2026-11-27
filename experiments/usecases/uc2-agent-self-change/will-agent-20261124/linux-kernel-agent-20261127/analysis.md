@@ -274,3 +274,23 @@ Reduced duplication/branches may help, but losing constant-one specialization
 may generate identical or slower code. No benefit is claimed from the C diff.
 The existing producer CLI dry0 records the root and mm/.memory.o.cmd recipe;
 actual production, root-body/binding evidence and ordinary/site remain pending.
+
+### Single-call producer2105
+
+Selected2105/trial1795808327100708086 completedrc0 after sourcec28f737c27,
+VERIFY/heavy8GiB reference/12GiB AS; available memory before submit20GiB.
+Original and candidate each emit one __zap_vma_range entry, text_target=true,
+tier auto. Both scope metadata include the changed inline zap_present_ptes
+and its original call chain. The root component section differs: original
+10976B, candidate11056B; no code-size reduction is established by the root
+section. These are emitted BPF bytes before actual guest JIT, not runtime.
+Original also has an outlined print_bad_page_map helper; candidate binding
+and helper/import layout differ, so full-object size is not a standalone
+causal performance metric. No identical-code timing is proposed.
+
+Full producer/preparation/frontend/objects/source overlay/raw and queue
+metadata are retained in producer-2105. The unchanged existing item19 replay
+config requests the frozen-image original root and the actual candidate
+package, same6144MiB/4CPU/4workers/60s/log15 verify-only path. It will not
+attach or execute the unsafe candidate. Ordinary verdict/site remain unknown;
+production does not establish admission, correctness or a build improvement.
