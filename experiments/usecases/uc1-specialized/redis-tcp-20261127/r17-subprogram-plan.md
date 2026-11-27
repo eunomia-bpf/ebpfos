@@ -24,3 +24,14 @@ unchanged. There is no image rebuild,checker change,new contract,grant,
 trusted fallback,publication or timing implied by this source step.
 Close's existing siteopen60 remains an independent unresolved obligation;
 smaller ordinary state space cannot discharge it. No speedup is predicted.
+
+
+Production2019 stopped at C frontend, before component extraction:kernel's
+noinline macro expanded inside the attribute spelling into an undeclared
+__noinline__ identifier. Host2018 compiled and2020 passed existing ASan/UBSan
+protocol diagnostic,which did not include the kernel macro environment.
+Use the reserved __noinline__ attribute spelling directly in all three
+locations;the intended call structure and every parser statement stay the
+same. Preserve2019 frontend/log/receipt before the existing producer updates
+the same component directory. This is a named compilation defect,not a new
+experiment or repeated timed cohort. No admission was attempted for2019.

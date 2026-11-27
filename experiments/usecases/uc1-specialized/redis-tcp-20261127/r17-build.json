@@ -45,12 +45,14 @@
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
   "version": "redis-tcp-cache-subprogram-r17",
-  "status": "host protocol compilation and single-component production queued",
+  "status": "production2019 failed in frontend; kernel noinline macro expansion corrected; no admission",
   "source_commit": "07861457dd",
   "host_compile_job": "2018",
   "host_compile_receipt": "/workspaces/store/queue/job-2018/trials/1795772273389560955/receipt.json",
   "producer_job": "2019",
   "producer_receipt": "/workspaces/store/queue/job-2019/trials/1795772274389250356/receipt.json",
   "host_run_job": "2020",
-  "host_run_receipt": "/workspaces/store/queue/job-2020/trials/1795772306858207491/receipt.json"
+  "host_run_receipt": "/workspaces/store/queue/job-2020/trials/1795772306858207491/receipt.json",
+  "failed_producer_job": 2019,
+  "host_protocol_returncode": 0
 }
