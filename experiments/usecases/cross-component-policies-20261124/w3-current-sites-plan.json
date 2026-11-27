@@ -102,13 +102,13 @@
       "unavailable": 0
     }
   },
-  "status": "host replay inputs prepared;not submitted;no current normal/site verdict",
+  "status": "first normal/site replay ready after timed cohorts;fresh dry0,54 requests,no missing inputs",
   "guest": false,
   "publication": false,
   "image_build": false,
   "normal_admission": false,
   "site_report": false,
-  "schedule": "Only after the existing timed cohorts finish,then recheck quiet.lock and actual memory before any first verify-only guest.",
+  "schedule": "Existing timed cohorts1921 and1903 are complete;first verify-only replay now ready. Operator11-25 quiet.lock gates nothing. No timed cohort is repeated.",
   "limits": "No current verifier/site verdict. Future replay only attempts normal verification;no program execution,attachment,publication or layout installation. No trusted fallback or new contracts. Preserve refused/missing/open outcomes. No NUMA/MIGRATION or benchmark change;no proof of storage/population/holder/owner/node authority or placement.",
   "w2_scope_note": "No repeat of1830 CPU ordinary/site requests scheduled:its five refusals remain unresolved. Source-header refresh alone is not an observed verifier bug or authorization to repeat unchanged CPU policy. Completed1926and1929 preparations do not supply new ordinary/site results.",
   "host_input_preparation": {
@@ -141,5 +141,73 @@
     "site_report": false,
     "publication": false,
     "limits": "Retained object/maps transport only;no guest,verifier outcome or site verdict. No execution/layout/placement claim."
+  },
+  "available_gib_before_submit": 24,
+  "fresh_dry_run": {
+    "report_only": true,
+    "action": "replay",
+    "output": "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126",
+    "result": {
+      "image": "native",
+      "plans": [
+        {
+          "files": "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126/native/inputs/plan-000/files.json",
+          "origins": "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126/native/inputs/plan-000/origins.json",
+          "entries": 54,
+          "source_maps": 54,
+          "compile": false,
+          "argv": [
+            "/usr/bin/python3",
+            "-m",
+            "verifier.tools.componentizer.effects.site_load",
+            "--verify-only",
+            "--syscall-loader",
+            "--verifier-log-level",
+            "15",
+            "--files",
+            "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126/native/inputs/plan-000/files.json",
+            "--driver",
+            "/workspaces/store/trees/edit-loop-native/inputs/exporter/image_export",
+            "--kernel-image",
+            "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+            "--run",
+            "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126/native/load-000/guest",
+            "--output",
+            "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126/native/load-000/verdict",
+            "--native",
+            "/workspaces/store/trees/edit-loop-native/inputs/native.o",
+            "--objtool",
+            "/workspaces/store/trees/edit-loop-native/build/tools/objtool/objtool",
+            "--config",
+            "/workspaces/store/trees/edit-loop-native/kernel.config",
+            "--source-config",
+            "/workspaces/store/trees/edit-loop-native/kernel.config",
+            "--memory-mib",
+            "6144",
+            "--cpus",
+            "4",
+            "--load-jobs",
+            "4",
+            "--load-cpu-seconds",
+            "60"
+          ],
+          "build": false,
+          "producer": false,
+          "attach": false,
+          "unique_loader_basenames": true,
+          "relative_origins": "inputs/plan-000/origins.json",
+          "relative_run": "load-000/guest",
+          "relative_output": "load-000/verdict"
+        }
+      ],
+      "dry_run": true,
+      "build": false,
+      "producer": false,
+      "unavailable": [],
+      "retained_selection": null,
+      "status": "planned",
+      "guest": false,
+      "boundary": "same retained objects; normal verify-only requests, no program execution"
+    }
   }
 }
