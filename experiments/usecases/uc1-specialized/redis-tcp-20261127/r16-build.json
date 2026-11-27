@@ -46,5 +46,19 @@
   "host_run_command": [
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
-  "status": "source committed;diagnostic and production not yet submitted"
+  "status": "existing ASan/UBSan protocol diagnostic2001 and producer2000 complete0;first ordinary/site report not yet submitted",
+  "host_protocol_diagnostic": {
+    "compile_job": 1999,
+    "run_job": 2001,
+    "returncode": 0,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "producer_job": 2000,
+  "producer_request": "/workspaces/store/queue/job-2000/trials/1795759806536996855/request.json",
+  "producer_returncode": 0,
+  "producer_entries": 3,
+  "available_gib_before_production": 22
 }
