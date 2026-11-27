@@ -1,0 +1,24 @@
+{
+  "source_commit": "8011f8cb9e",
+  "producer_job": 2079,
+  "diagnostic_job": 2080,
+  "outer_returncode": 0,
+  "log_level": 4,
+  "log_bytes": 4194304,
+  "guest_oom": true,
+  "killed_processes": [
+    "python3.12 pid71",
+    "python3.12 pid68",
+    "image_export pid70"
+  ],
+  "candidate_control_present": false,
+  "candidate_direct_status": "load_infrastructure",
+  "candidate_child_status": 9,
+  "ordinary": "unknown",
+  "terminal": null,
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-output-iterator-normal-20261127",
+  "limits": "No candidate terminal;outer reply iterator did not recover ordinary verdict. No exact failing PC or loop attribution;recvclose2066site failures retained."
+}
