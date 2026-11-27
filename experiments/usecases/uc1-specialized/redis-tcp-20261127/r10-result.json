@@ -1,0 +1,2094 @@
+{
+  "version": "redis-tcp-cache-compaction-r10",
+  "producer": 1970,
+  "report": 1971,
+  "returncode": 0,
+  "controls": [
+    {
+      "function": "tcp_close",
+      "object": "site-input-000010.o",
+      "ordinary_control": {
+        "exporter_syscall_result": 10,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 361427 usec\nstack depth 24\nprocessed 2755 insns (limit 32000000) max_states_per_insn 12 total_states 90 peak_states 40 mark_read 0\n"
+      },
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "log_true_size": 1555486,
+      "log_level": 7
+    },
+    {
+      "function": "tcp_close",
+      "object": "site-input-000008.o",
+      "ordinary_control": {
+        "exporter_syscall_result": 9,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 226600 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0\n"
+      },
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "log_true_size": 7541,
+      "log_level": 7
+    },
+    {
+      "function": "tcp_sendmsg",
+      "object": "site-input-000004.o",
+      "ordinary_control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 2263 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "log_true_size": 3289,
+      "log_level": 7
+    },
+    {
+      "function": "tcp_recvmsg",
+      "object": "site-input-000000.o",
+      "ordinary_control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 104972 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "log_true_size": 33090,
+      "log_level": 7
+    },
+    {
+      "function": "tcp_sendmsg",
+      "object": "site-input-000006.o",
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\ninvalid access to map value, value_size=22640 off=22640 size=1\nR4 max value is outside of the allowed memory range\nverification time 6454568 usec\nstack depth 184\nprocessed 313144 insns (limit 32000000) max_states_per_insn 13 total_states 9812 peak_states 15181 mark_read 0\n"
+      },
+      "verbose_load_error": -28,
+      "verbose_log_truncated": true,
+      "log_true_size": 262604367,
+      "log_level": 7
+    },
+    {
+      "function": "tcp_recvmsg",
+      "object": "site-input-000002.o",
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\ninvalid access to map value, value_size=22640 off=22640 size=1\nR0 min value is outside of the allowed memory range\nverification time 283011 usec\nstack depth 392+8+0+80\nprocessed 83558 insns (limit 32000000) max_states_per_insn 4 total_states 1075 peak_states 1076 mark_read 0\n"
+      },
+      "verbose_load_error": -28,
+      "verbose_log_truncated": true,
+      "log_true_size": 49529227,
+      "log_level": 7
+    }
+  ],
+  "site_versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-compaction-r10",
+      "baseline": "tcp_recvmsg-original",
+      "image": "native",
+      "normal_verdict": "verified",
+      "status": "accepted",
+      "reason": "identical original program and BTF; original-site inheritance is reflexive",
+      "failures": [],
+      "pending": [],
+      "covered": [
+        "identical original"
+      ],
+      "report_only": true
+    },
+    {
+      "id": "tcp_recvmsg-compaction-r10",
+      "family": "redis-tcp-get-compaction-r10",
+      "baseline": "tcp_recvmsg-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "rejected",
+      "failures": [
+        {
+          "kind": "normal_verifier_control",
+          "reason": "unchanged exporter normal-load control rejects; verbose terminal may be incomplete",
+          "load_error": "-13"
+        }
+      ],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "submitted bytecode/BTF evidence unavailable: complete normalized function listing is unavailable"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-compaction-r10",
+      "baseline": "tcp_sendmsg-original",
+      "image": "native",
+      "normal_verdict": "verified",
+      "status": "accepted",
+      "reason": "identical original program and BTF; original-site inheritance is reflexive",
+      "failures": [],
+      "pending": [],
+      "covered": [
+        "identical original"
+      ],
+      "report_only": true
+    },
+    {
+      "id": "tcp_sendmsg-compaction-r10",
+      "family": "redis-tcp-get-compaction-r10",
+      "baseline": "tcp_sendmsg-original",
+      "image": "native",
+      "normal_verdict": "incomplete",
+      "status": "rejected",
+      "failures": [
+        {
+          "kind": "normal_verifier_control",
+          "reason": "unchanged exporter normal-load control rejects; verbose terminal may be incomplete",
+          "load_error": "-13"
+        }
+      ],
+      "pending": [
+        {
+          "kind": "coverage",
+          "reason": "submitted bytecode/BTF evidence unavailable: complete normalized function listing is unavailable"
+        },
+        {
+          "kind": "normal_verifier",
+          "reason": "complete normal verdict is unavailable"
+        }
+      ],
+      "covered": [],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    },
+    {
+      "id": "tcp_close-original",
+      "family": "redis-tcp-get-compaction-r10",
+      "baseline": "tcp_close-original",
+      "image": "native",
+      "normal_verdict": "verified",
+      "status": "accepted",
+      "reason": "identical original program and BTF; original-site inheritance is reflexive",
+      "failures": [],
+      "pending": [],
+      "covered": [
+        "identical original"
+      ],
+      "report_only": true
+    },
+    {
+      "id": "tcp_close-compaction-r10",
+      "family": "redis-tcp-get-compaction-r10",
+      "baseline": "tcp_close-original",
+      "image": "native",
+      "normal_verdict": "verified",
+      "status": "open",
+      "failures": [],
+      "pending": [
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 21,
+            "source": {
+              "instruction": 21,
+              "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+              "line": 13,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 183,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  2
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "E",
+            "log_line": 511,
+            "note": "func#0 relies on verifier option E; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 32,
+            "source": {
+              "instruction": 32,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 213,
+              "column": 0,
+              "source": "mutex_lock(&s->mutex);",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 523,
+            "note": "func#0 relies on verifier option C; name='tcp_close'",
+            "log_visits": [
+              523,
+              20624,
+              20645
+            ]
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 32,
+            "source": {
+              "instruction": 32,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 213,
+              "column": 0,
+              "source": "mutex_lock(&s->mutex);",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 524,
+            "note": "func#0 relies on verifier option D; name='tcp_close'",
+            "log_visits": [
+              524,
+              20625,
+              20646
+            ]
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 45,
+            "source": {
+              "instruction": 45,
+              "file": "/ebpfos/source/include/linux/sock_diag.h",
+              "line": 41,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "__sock_gen_cookie",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 540,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 45,
+            "source": {
+              "instruction": 45,
+              "file": "/ebpfos/source/include/linux/sock_diag.h",
+              "line": 41,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "__sock_gen_cookie",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 541,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 100,
+            "source": {
+              "instruction": 100,
+              "file": "/ebpfos/source/include/linux/sock_diag.h",
+              "line": 41,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "__sock_gen_cookie",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                5,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 9298,
+            "note": "func#0 relies on verifier option C; name='tcp_close'",
+            "log_visits": [
+              9298,
+              9563
+            ]
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 100,
+            "source": {
+              "instruction": 100,
+              "file": "/ebpfos/source/include/linux/sock_diag.h",
+              "line": 41,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "__sock_gen_cookie",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                5,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 9299,
+            "note": "func#0 relies on verifier option D; name='tcp_close'",
+            "log_visits": [
+              9299,
+              9564
+            ]
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 125,
+            "source": {
+              "instruction": 125,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 225,
+              "column": 0,
+              "source": "mutex_unlock(&s->mutex);",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 9336,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 125,
+            "source": {
+              "instruction": 125,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 225,
+              "column": 0,
+              "source": "mutex_unlock(&s->mutex);",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 9337,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 132,
+            "source": {
+              "instruction": 132,
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3138,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "__tcp_close",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ],
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        2
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "C",
+            "log_line": 9351,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          },
+          "reason": "original note coverage cannot establish that this is a new relaxation site"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 132,
+            "source": {
+              "instruction": 132,
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3138,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "__tcp_close",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ],
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        2
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "D",
+            "log_line": 9352,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          },
+          "reason": "original note coverage cannot establish that this is a new relaxation site"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 134,
+            "source": {
+              "instruction": 134,
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3139,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "release_sock",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "C",
+            "log_line": 9357,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          },
+          "reason": "original note coverage cannot establish that this is a new relaxation site"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 134,
+            "source": {
+              "instruction": 134,
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3139,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "release_sock",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "D",
+            "log_line": 9358,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          },
+          "reason": "original note coverage cannot establish that this is a new relaxation site"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 138,
+            "source": {
+              "instruction": 138,
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3140,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "inet_csk_clear_xmit_timers_sync",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                64,
+                null,
+                [
+                  "constant",
+                  64
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 9365,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 138,
+            "source": {
+              "instruction": 138,
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3140,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "inet_csk_clear_xmit_timers_sync",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                64,
+                null,
+                [
+                  "constant",
+                  64
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 9366,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 151,
+            "source": {
+              "instruction": 151,
+              "file": "/ebpfos/source/include/linux/refcount.h",
+              "line": 400,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "refcount_warn_saturate",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ],
+                      [
+                        "address_offset",
+                        96
+                      ]
+                    ]
+                  ],
+                  [
+                    "u32",
+                    [
+                      "constant",
+                      3
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                [
+                  "typed_path",
+                  [
+                    [
+                      "argument",
+                      1
+                    ],
+                    [
+                      "sock",
+                      "__sk_common",
+                      0,
+                      832
+                    ],
+                    [
+                      "sock_common",
+                      "skc_refcnt",
+                      768,
+                      32
+                    ],
+                    [
+                      "refcount_struct",
+                      "refs",
+                      0,
+                      32
+                    ],
+                    [
+                      "",
+                      "counter",
+                      0,
+                      32
+                    ]
+                  ]
+                ],
+                [
+                  "constant",
+                  1
+                ],
+                false
+              ],
+              [
+                6,
+                96,
+                [
+                  "typed_path",
+                  [
+                    [
+                      "argument",
+                      1
+                    ],
+                    [
+                      "sock",
+                      "__sk_common",
+                      0,
+                      832
+                    ],
+                    [
+                      "sock_common",
+                      "skc_refcnt",
+                      768,
+                      32
+                    ],
+                    [
+                      "refcount_struct",
+                      "refs",
+                      0,
+                      32
+                    ],
+                    [
+                      "",
+                      "counter",
+                      0,
+                      32
+                    ]
+                  ]
+                ],
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "C",
+            "log_line": 9385,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          },
+          "reason": "original note coverage cannot establish that this is a new relaxation site"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 151,
+            "source": {
+              "instruction": 151,
+              "file": "/ebpfos/source/include/linux/refcount.h",
+              "line": 400,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "refcount_warn_saturate",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ],
+                      [
+                        "address_offset",
+                        96
+                      ]
+                    ]
+                  ],
+                  [
+                    "u32",
+                    [
+                      "constant",
+                      3
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                [
+                  "typed_path",
+                  [
+                    [
+                      "argument",
+                      1
+                    ],
+                    [
+                      "sock",
+                      "__sk_common",
+                      0,
+                      832
+                    ],
+                    [
+                      "sock_common",
+                      "skc_refcnt",
+                      768,
+                      32
+                    ],
+                    [
+                      "refcount_struct",
+                      "refs",
+                      0,
+                      32
+                    ],
+                    [
+                      "",
+                      "counter",
+                      0,
+                      32
+                    ]
+                  ]
+                ],
+                [
+                  "constant",
+                  1
+                ],
+                false
+              ],
+              [
+                6,
+                96,
+                [
+                  "typed_path",
+                  [
+                    [
+                      "argument",
+                      1
+                    ],
+                    [
+                      "sock",
+                      "__sk_common",
+                      0,
+                      832
+                    ],
+                    [
+                      "sock_common",
+                      "skc_refcnt",
+                      768,
+                      32
+                    ],
+                    [
+                      "refcount_struct",
+                      "refs",
+                      0,
+                      32
+                    ],
+                    [
+                      "",
+                      "counter",
+                      0,
+                      32
+                    ]
+                  ]
+                ],
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "D",
+            "log_line": 9386,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          },
+          "reason": "original note coverage cannot establish that this is a new relaxation site"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 27,
+            "source": {
+              "instruction": 27,
+              "file": "/ebpfos/source/include/linux/mutex.h",
+              "line": 103,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "C",
+            "log_line": 20635,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 27,
+            "source": {
+              "instruction": 27,
+              "file": "/ebpfos/source/include/linux/mutex.h",
+              "line": 103,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved",
+            "option": "D",
+            "log_line": 20636,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          },
+          "reason": "source/BTF/guard correspondence unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 16,
+            "source": {
+              "instruction": 16,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 68,
+              "column": 0,
+              "source": "if (cmpxchg(&s->initialized, 0, 1) == 0) {",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 195,
+            "access_width": 4,
+            "field_path": null,
+            "operation_term": [
+              "constant",
+              1
+            ],
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 28,
+            "source": {
+              "instruction": 28,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 70,
+              "column": 0,
+              "source": "smp_store_release(&s->initialized, 2);",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 98,
+            "access_width": 4,
+            "field_path": null,
+            "operation_term": [
+              "constant",
+              2
+            ],
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 41,
+            "source": {
+              "instruction": 41,
+              "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+              "line": 80,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 99,
+            "access_width": 4,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "stored-value provenance is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 55,
+            "source": {
+              "instruction": 55,
+              "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+              "line": 95,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 99,
+            "access_width": 4,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "stored-value provenance is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 84,
+            "source": {
+              "instruction": 84,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 81,
+              "column": 0,
+              "source": "static inline void rc_invalidate(struct rc_shared *s) { s->epoch++; }",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 123,
+            "access_width": 8,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                5,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                6,
+                16,
+                null,
+                null,
+                false
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "stored-value provenance is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 85,
+            "source": {
+              "instruction": 85,
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 82,
+              "column": 0,
+              "source": "static inline void rc_disable(struct rc_shared *s) { rc_invalidate(s); s->disabled = true; }",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 114,
+            "access_width": 1,
+            "field_path": null,
+            "operation_term": [
+              "constant",
+              1
+            ],
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                5,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ],
+              [
+                6,
+                16,
+                null,
+                null,
+                false
+              ],
+              [
+                6,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "source, BTF access path or controlling value is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 96,
+            "source": {
+              "instruction": 96,
+              "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+              "line": 80,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 99,
+            "access_width": 4,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                5,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "stored-value provenance is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "write_set",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 110,
+            "source": {
+              "instruction": 110,
+              "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+              "line": 95,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 99,
+            "access_width": 4,
+            "field_path": null,
+            "operation_term": null,
+            "guards": [
+              [
+                5,
+                80,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                true
+              ],
+              [
+                5,
+                16,
+                null,
+                [
+                  "constant",
+                  0
+                ],
+                false
+              ]
+            ],
+            "guards_complete": false,
+            "coverage": "stored-value provenance is unresolved"
+          },
+          "reason": "write BTF path/guard unresolved"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 9"
+        },
+        {
+          "kind": "coverage",
+          "reason": "complete level15 history is required"
+        },
+        {
+          "kind": "coverage",
+          "reason": "native-sequence shared writes require their decoded boundary contracts"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: stack argument escapes through unmodelled call at 123"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: stack argument escapes through unmodelled call at 68"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: stack argument escapes through unmodelled call at 7"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory base at 80"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 16"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 17"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 19"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 22"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 28"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 30"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 39"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 41"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 53"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 55"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 63"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 71"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 73"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 80"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 82"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 84"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 85"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 94"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 96"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 108"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 110"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 118"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 124"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 126"
+        },
+        {
+          "kind": "coverage",
+          "reason": "tcp_close: unresolved memory source/path/guards at 135"
+        },
+        {
+          "kind": "coverage",
+          "reason": "complete level15 history is required"
+        }
+      ],
+      "covered": [
+        {
+          "kind": "original_site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 129,
+            "source": {
+              "instruction": 129,
+              "file": "/ebpfos/source/include/net/sock.h",
+              "line": 1713,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "lock_sock_nested",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ],
+                  [
+                    "u32",
+                    [
+                      "constant",
+                      0
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "C",
+            "log_line": 9344,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          }
+        },
+        {
+          "kind": "original_site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 129,
+            "source": {
+              "instruction": 129,
+              "file": "/ebpfos/source/include/net/sock.h",
+              "line": 1713,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "lock_sock_nested",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ],
+                  [
+                    "u32",
+                    [
+                      "constant",
+                      0
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "D",
+            "log_line": 9345,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          }
+        },
+        {
+          "kind": "original_site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 154,
+            "source": {
+              "instruction": 154,
+              "file": "/ebpfos/source/include/net/sock.h",
+              "line": 2011,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "sk_free",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                [
+                  "typed_path",
+                  [
+                    [
+                      "argument",
+                      1
+                    ],
+                    [
+                      "sock",
+                      "__sk_common",
+                      0,
+                      832
+                    ],
+                    [
+                      "sock_common",
+                      "skc_refcnt",
+                      768,
+                      32
+                    ],
+                    [
+                      "refcount_struct",
+                      "refs",
+                      0,
+                      32
+                    ],
+                    [
+                      "",
+                      "counter",
+                      0,
+                      32
+                    ]
+                  ]
+                ],
+                [
+                  "constant",
+                  1
+                ],
+                true
+              ]
+            ],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "C",
+            "log_line": 9401,
+            "note": "func#0 relies on verifier option C; name='tcp_close'"
+          }
+        },
+        {
+          "kind": "original_site",
+          "site": {
+            "function": "tcp_close",
+            "instruction": 154,
+            "source": {
+              "instruction": 154,
+              "file": "/ebpfos/source/include/net/sock.h",
+              "line": 2011,
+              "column": 0,
+              "source": "",
+              "correspondence": "kernel normalized linfo observation"
+            },
+            "opcode": 133,
+            "access_width": null,
+            "field_path": [
+              [
+                "call",
+                "sk_free",
+                [
+                  [
+                    "typed_path",
+                    [
+                      [
+                        "argument",
+                        1
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            "operation_term": null,
+            "guards": [
+              [
+                6,
+                16,
+                [
+                  "typed_path",
+                  [
+                    [
+                      "argument",
+                      1
+                    ],
+                    [
+                      "sock",
+                      "__sk_common",
+                      0,
+                      832
+                    ],
+                    [
+                      "sock_common",
+                      "skc_refcnt",
+                      768,
+                      32
+                    ],
+                    [
+                      "refcount_struct",
+                      "refs",
+                      0,
+                      32
+                    ],
+                    [
+                      "",
+                      "counter",
+                      0,
+                      32
+                    ]
+                  ]
+                ],
+                [
+                  "constant",
+                  1
+                ],
+                true
+              ]
+            ],
+            "guards_complete": true,
+            "coverage": "mapped",
+            "option": "D",
+            "log_line": 9402,
+            "note": "func#0 relies on verifier option D; name='tcp_close'"
+          }
+        }
+      ],
+      "report_only": true,
+      "boundary": "standalone original-site policy; stock counterfactual and functional safety remain separate"
+    }
+  ],
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-compaction-sites-20261127",
+  "limits": "Circular16MiB logs retain terminal but omit prefix;no new contracts or grants. Ordinary exporter summaries are separate complete controls. No publication or execution."
+}

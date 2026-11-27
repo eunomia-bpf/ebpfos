@@ -32,5 +32,6 @@
   ],
   "producer_returncode": 0,
   "producer_entries": 3,
-  "status": "compiled; first ordinary/site replay pending; circular16MiB diagnostic selected"
+  "status": "compiled;recv/send ordinary and site rejected;close ordinary verified/site open;not published",
+  "admission_job": 1971
 }

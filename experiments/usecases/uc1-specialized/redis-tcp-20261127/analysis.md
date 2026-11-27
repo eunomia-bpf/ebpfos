@@ -1,11 +1,18 @@
 # Redis TCP GET component: production and admission results
 
-Current: r9 producer1964 compiled three roots, host protocol diagnostic1967
-passed ASan/UBSan, but report1966 still rejects receive for map-end access
-(83558 processed) and send for unbounded R4 (58625 processed). Close verifies
-2755; all changed site reports reject. Local length retention has not solved
-ordinary admission; there is no observed performance gain. Its full evidence
-is in r9-result.json, producer-1964, protocol-1965/1967 and sites-1966.
+Current: r10 producer1970 compiled three roots. First ordinary/site report1971
+completed0: receive rejects-13 at map end22640 (83558 processed), send now
+rejects-13 at map end22640 (313144 processed), and close verifies2755.
+Item19 rejects receive/send and leaves close open; none is admitted for
+publication. Originals verify and inherit their sites reflexively. Circular
+16MiB verbose logs remain incomplete (receive49,529,227 and send262,604,367
+true bytes); their tails are diagnostics, not full provenance proofs.
+R10's forward compaction changed send's failure from unbounded offset to
+map endpoint; ordinary admission is still unresolved. No component has
+been published or executed, and there is no Redis performance result.
+Full requests, receipts, raw guest archives, separate ordinary controls and
+site review are in producer-1970, sites-1971 and r10-result.json. R9 and all
+earlier failures remain retained; no image, budget or benchmark changed.
 
 R8 producer1959 compiled three roots; its first ordinary/site report
 is 1960. R7 producer1955/report1958 verified tcp_close, rejected receive for
