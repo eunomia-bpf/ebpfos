@@ -69,8 +69,9 @@ flush that reply before consuming exactly the request. No reply prefix is
 followed by delegation of the same GET. This relies on the actual guest Redis
 event loop and nonblocking read flags, which still need verification; the
 [upstream 7.2 epoll source](https://github.com/redis/redis/blob/7.2/src/ae_epoll.c)
-uses EPOLLIN/EPOLLOUT without EPOLLET, but that is not yet a guest-version
-identity check. Blocking, urgent, timestamp and ancillary modes retain the
+uses EPOLLIN/EPOLLOUT without EPOLLET. The retained cycle0 Redis version output
+identifies 7.2.5; matching its exact source and read flags remains to be checked.
+Blocking, urgent, timestamp and ancillary modes retain the
 original path. The candidate is not a generic implementation of every TCP
 recvmsg mode.
 
@@ -115,5 +116,12 @@ UDP before the stack. Our question is a post-TCP Redis function specialization;
 that prior result predicts no speedup here and does not imply that all
 existing eBPF hooks lack TCP state.
 
-Status: source proposed; no ordinary/site verdict, publication, actual entry,
-cache-hit witness, throughput/p99 comparison or kept gain yet.
+Producer 1937 completed rc 0, emitting three component entries. Its request,
+receipt, resource observations, compile results, source diff and binding entry
+map are retained in `producer-1937/`. The host protocol check passed under
+GCC AddressSanitizer/UBSan; an initial Clang attempt lacked its host sanitizer
+runtime and produced no test result. Neither result establishes kernel safety.
+The existing ordinary/site dry run plans six loads (three originals, three
+candidates), no execution or publication, with unchanged 6144 MiB/4 CPU/4 load
+workers/60-second limits. No ordinary/site verdict, publication, actual entry,
+cache-hit witness, throughput/p99 comparison or kept gain exists yet.

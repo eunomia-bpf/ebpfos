@@ -1,0 +1,34 @@
+{
+  "case": 1,
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "producer_job": 1937,
+  "producer_request": "/workspaces/store/queue/job-1937/trials/1795744497392177355/request.json",
+  "producer_returncode": 0,
+  "component_roots": [
+    "tcp_recvmsg",
+    "tcp_sendmsg",
+    "tcp_close"
+  ],
+  "producer_entries": 3,
+  "source_commit": "60185e40e7",
+  "site_command": [
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "replay",
+    "--config",
+    "experiments/usecases/uc1-specialized/redis-tcp-20261127/site-config.json",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-sites-20261127",
+    "--image",
+    "native"
+  ],
+  "primary_metric": "redis_get_requests_per_second",
+  "companion_metric": "redis_get_p99_ms",
+  "keep_rule": "positive median paired candidate-minus-control GET throughput and integrity/publication/restoration pass; report p99 paired differences",
+  "cohorts_authorized": 1,
+  "pairs": 5,
+  "status": "ordinary/site pending; no execution"
+}

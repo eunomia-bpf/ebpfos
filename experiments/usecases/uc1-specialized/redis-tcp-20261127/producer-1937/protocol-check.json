@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "compiler": "cc",
+  "flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-fsanitize=address,undefined"
+  ],
+  "cases": "binary keys/values; every partial prefix; nested/pipelined replies; malformed lengths/terminators",
+  "meaning": "host framing diagnostic only; no kernel execution or cache-state proof",
+  "prior_clang_attempt": "clang-18 sanitizer link unavailable; cc sanitizer check passed"
+}
