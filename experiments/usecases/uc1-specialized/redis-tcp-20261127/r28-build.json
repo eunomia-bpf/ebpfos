@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "r3 preflight2130 running;ordinary2131 complete;current source cohort not started",
+  "status": "r3 finite preflight2130 complete;functional and normal shutdown ownership pass;resume original five-pair cohort next",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -144,5 +144,21 @@
       "pending": 19
     }
   ],
-  "resume_rule": "retain only valid Native controls or same-package candidate with completed socket drainage;never reuse prior r2 candidate"
+  "resume_rule": "retain only valid Native controls or same-package candidate with completed socket drainage;never reuse prior r2 candidate",
+  "current_preflight_returncode": 0,
+  "current_preflight_result": "preflight-2130",
+  "current_preflight_metrics": {
+    "redis_get_delta_for_binary": 0,
+    "kernel_binary_hits": 2,
+    "redis_wakeup_events": 0,
+    "integrity_mismatches": 0,
+    "remaining_socket_entries": 0,
+    "shutdown_running_pids": 0,
+    "verified": 0,
+    "trusted": 2,
+    "published": 2,
+    "restored": 2,
+    "publication_errors": 0,
+    "restoration_errors": 0
+  }
 }

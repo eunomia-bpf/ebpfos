@@ -1,3 +1,19 @@
+Receive callback r3 finite preflight2130 complete0:binaryGETtwice Redis GET
+counter delta0/livekernelhits2,schedulerRediswakeups0. PING/fragment fallback
+adds2nativeGETs.100001-value snapshot mismatches0. Actualtrusted2/verified0,
+publish/restore2/2/errors0. Redis shutdown0;drain observes no running server
+and0socket entries after0.032594s. This establishes normal bounded guest
+closure for this run,not abrupt-kill ownership or a general lifetime proof.
+First2121 also passed bytes but retained1blocked socket;2125 stopped for the
+named callback-handoff gap. Its oldr2 timing remains visible but not a kept
+result. Source0b5504c8b6 restores stock callback on permanent delegation,
+including user-owned fallback;producer2129 actual0. Full raw inpreflight-2130.
+Ordinary2131 rejectsaccept/acceptoriginalverified/closeverified;standalone2132
+accept3fail180pending,close2fail19pending. These remain report-only.
+Next resume the already-planned GET-only cohort,retain only originalNative
+pair00 control,run all5r3candidates and remaining4controls once. Nevermix an
+oldr2candidate into repaired-version median. Rule/hitshare/p99/host unchanged.
+
 R27 GET-only diagnostic2113 complete0:all1000000 GETs answered in kernel,
 Redis GET delta0,100001-value integrity mismatches0,trusted2/verified0,
 publish/restore2/2/errors0. This extra diagnostic was explicitly requested
