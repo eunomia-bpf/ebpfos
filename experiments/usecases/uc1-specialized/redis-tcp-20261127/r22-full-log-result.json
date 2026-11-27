@@ -1,0 +1,100 @@
+{
+  "source_commit": "6d2e7feecd",
+  "producer_job": 2062,
+  "admission_job": 2066,
+  "review_job": 2067,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "ordinary": "verified",
+      "processed": 187,
+      "direct": "verified",
+      "direct_error": 0,
+      "log_bytes": 301989888,
+      "log_true_size": 33089,
+      "log_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-value-copy-r22",
+      "ordinary": "verified",
+      "processed": 185967,
+      "direct": "verified",
+      "direct_error": 0,
+      "log_bytes": 301989888,
+      "log_true_size": 295942361,
+      "log_truncated": false,
+      "site": "rejected",
+      "site_failures": 5,
+      "site_pending": 439
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "ordinary": "verified",
+      "processed": 14,
+      "direct": "verified",
+      "direct_error": 0,
+      "log_bytes": 301989888,
+      "log_true_size": 3290,
+      "log_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-value-copy-r22",
+      "ordinary": "rejected",
+      "processed": 60462,
+      "direct": "rejected",
+      "direct_error": -13,
+      "log_bytes": 301989888,
+      "log_true_size": 46494098,
+      "log_truncated": false,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 275
+    },
+    {
+      "id": "tcp_close-original",
+      "ordinary": "verified",
+      "processed": 39,
+      "direct": "verified",
+      "direct_error": 0,
+      "log_bytes": 301989888,
+      "log_true_size": 7540,
+      "log_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_close-value-copy-r22",
+      "ordinary": "verified",
+      "processed": 2755,
+      "direct": "verified",
+      "direct_error": 0,
+      "log_bytes": 301989888,
+      "log_true_size": 1557109,
+      "log_truncated": false,
+      "site": "rejected",
+      "site_failures": 2,
+      "site_pending": 56
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-value-copy-full-log-sites-20261127",
+  "named_bug": "2063 truncated verbose history;2054 close level7 lacks complete level15 history",
+  "terminal": {
+    "function": "tcp_sendmsg",
+    "pc": 620,
+    "source": "state.h:127 value-copy source byte load",
+    "error": "R1 unbounded memory access",
+    "lowering": "modulo544 lowered to multiply/rightshift/multiply/subtract;range not retained"
+  },
+  "published": false,
+  "throughput": null,
+  "p99": null
+}

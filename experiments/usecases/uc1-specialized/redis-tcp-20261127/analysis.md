@@ -416,3 +416,5 @@ Tracked `producer-1937/` and `sites-1938/` retain requests, receipts, resources,
 full diagnostics and source/entry metadata; original raw archives and serial
 output remain in place. `result.json` records all three per-entry results.
 The application benchmark settings and paper remain unchanged.
+
+Full-history2066/review2067 completed0: all6 verbose histories untruncated. Recv185967/close2755 ordinaryverified;send60462 rejected-13 atPC620,state.h127 value-copy source load. Constant modulo544 lowered to multiply/shift/subtract and index range lost. Candidate site recv5fail439pending/send1fail275pending/close2fail56pending;all original sites accepted. No whole-component admission/publication/execution/timing. Same source2062;diagnostic repair only,not new proposal/cohort. Full evidence sites-2066 and r22-full-log-result.json.

@@ -36,7 +36,7 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-cache-value-copy-r22",
-  "status": "2066 full captures complete/untruncated;recvcloseverified/send-13;full-history site review queued",
+  "status": "complete logs;recvclose ordinaryverified/send rejected;all candidate sites rejected",
   "source_commit": "6d2e7feecd",
   "producer_job": "2062",
   "producer_receipt": "/workspaces/store/queue/job-2062/trials/1795790410118032175/receipt.json",
@@ -56,5 +56,7 @@
   "full_log_driver_commit": "bab1d3a97b",
   "full_log_returncode": 0,
   "full_log_review_job": "2067",
-  "full_log_review_receipt": "/workspaces/store/queue/job-2067/trials/1795795555807135443/receipt.json"
+  "full_log_review_receipt": "/workspaces/store/queue/job-2067/trials/1795795555807135443/receipt.json",
+  "full_log_review_returncode": 0,
+  "full_log_result": "r22-full-log-result.json"
 }
