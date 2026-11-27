@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 05:42新任务（operator7b18ac8363，批准case1）：块完成路径进程专化。小型O_DIRECT B+-tree读取器及固定输入/入口记录源码已准备：5层、4096固定查询键、4线程、每条64字节值与普通读取oracle比较；先记录virtio-blk/blk-mq真实入口及任务/中断上下文，再用现有单组件producer作普通/site准入和目标cgroup发布。计划仅一组五对、每臂65536查询，吞吐为自身主指标、p99并列，按中位配对差优于0且完整性/发布恢复通过判定。尚无guest/候选/准入/收益结果；镜像、内核、Native、论文、设计和原设置不动。
+
 VERIFY真实修复1822/1823终态收集更新完成 73c50b33a3（报告器修正61f56d0906，report1973 rc0）；61保留包guest已结束，25完整/2部分/27无绑定/7无最终判定，18无包生产失败单列，pending0。1903服务组完成保留4bb9b583b4/6c8305242d；本轮路线已完成，不重跑。
 
 VERIFY11-27 05:06真实修复批次终态（RQ2/RQ5，item21）：1822/1823实际父回执均rc1且已结束，final-20261127T0506报告1973在source61f56d0906提交后dry0/请求核对/实际rc0；61个保留包guest均结束、pending0，54收据=25完整/2部分/27无绑定，另7无判定=4OOM/2执行故障缺最终状态/1前置时钟失败；18无包生产失败单列。原读器遗漏已导出的hpet时钟预检退出，修正为有clock-not-ready+完成export即已结束、无加载判定；1e7abfeb两函数未加载/未跑服务，等待60s后69.04755266569555s完成导出，所有状态null，旧快照/六数字定义不改。最后a9a532d3 bpf_bprintf_prepare普通/受信-2缺.str.9291、processed0/stack112，snprintf注记保持，未发布；六clientworker/初末字节/构建ELFvalidation/pg0、nginx错误0，build39.405584395s、pgbench6004/0失败，非新版本执行或收益。最后162文件raw、早退26文件raw、两观察JSON、父批次全日志/资源和最终逐版本分类已留；前59已完成行逐字段未变，无新guest/重跑/编译/设置/准入变化。当前批次收集完成，1903完成保留不重复判定。
@@ -717,3 +719,5 @@ USECASE11-27 05:40 W3首试1983/trial1795757225683833691完成：外层/inner/ex
 USECASE11-27 Redis r13首报告1987结束：队列0但inner1/guest incomplete，6开始3控制台完成，无RT_COMPONENT_COMPLETE/最终导出/普通capture，六项normal未知及site全open；不把控制台rc0记作verified，不推断OOM或具体verifier终端。producer1986三根及host1985 ASan/UBSan0分列，完整请求/资源/串口/loader失败栈/review及逐版本已留sites-1987和r13-result，无发布/入口/Redis计时或收益，不重跑旧请求。W3结果6baa0055c4保持。
 
 USECASE11-27 Redis r14源码0a2f611478将两个共享bulk终点保留为既有32位游标宽度，内部n/cursor约束下sum≤8192，不新增guard/contract/预算。现有协议诊断1989 ASan/UBSan0，新增4096字节完整command/reply和末字节截断边界；原producer1990三入口完成0，完整证据e6732228af。首次普通/item19报告1991/trial1795758440158158139已启动且请求核对，raw为edit-loop-native/raw/redis-tcp-u32-end-sites-20261127，尚无准入/发布/入口/Redis性能；1987未导出的六项保持open，不重跑旧请求，镜像/设置/论文不动。
+
+USECASE11-27 Redis r14首报告1991完整结束，outer/inner/export/launch0及RT_COMPONENT_COMPLETE；recv普通−13/PC594无界访问（134382insns），send普通−13/PC216 map末端22640越界（119756insns），两份verbose截断−28/incomplete与完整ordinary拒绝分列。close普通verified2755/site open60；原版三项verified/site accepted，候选I/O两项site rejected。完整raw/六control/收据/review及逐版本在sites-1991、r14-result；无发布/执行/Redis计时、p99或收益。路线复查：约四小时游标表达改写仍未解决共享scalar range，map共同身份/寿命及site前提独立未决，不将重复表达试验当作执行进展；无重跑或冻结项变化。

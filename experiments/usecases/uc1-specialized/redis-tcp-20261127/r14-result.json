@@ -1,0 +1,165 @@
+{
+  "version": "redis-tcp-cache-u32-end-r14",
+  "source_commit": "0a2f611478",
+  "producer": 1990,
+  "report": 1991,
+  "returncode": 0,
+  "inner_loader_returncode": 0,
+  "export_returncode": 0,
+  "launch_returncode": 0,
+  "controls": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "object": "site-input-000000.o",
+      "ordinary_file": "attempt-000006-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 17792 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 187,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 53,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-u32-end-r14",
+      "function": "tcp_recvmsg",
+      "object": "site-input-000002.o",
+      "ordinary_file": "attempt-000005-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\nR0 unbounded memory access, make sure to bounds check any such access\nverification time 1029772 usec\nstack depth 392+40+0+80\nprocessed 134382 insns (limit 32000000) max_states_per_insn 5 total_states 1534 peak_states 1535 mark_read 0\n"
+      },
+      "ordinary_status": "rejected",
+      "ordinary_load_error": "-13",
+      "processed": 134382,
+      "direct_status": "incomplete",
+      "direct_load_error": -28,
+      "direct_log_truncated": true,
+      "last_instruction": 594,
+      "terminal_diagnostic": "R0 unbounded memory access, make sure to bounds check any such access",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "object": "site-input-000004.o",
+      "ordinary_file": "attempt-000003-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 2054 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 14,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 13,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-u32-end-r14",
+      "function": "tcp_sendmsg",
+      "object": "site-input-000006.o",
+      "ordinary_file": "attempt-000004-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\ninvalid access to map value, value_size=22640 off=22640 size=1\nR1 max value is outside of the allowed memory range\nverification time 270411 usec\nstack depth 200\nprocessed 119756 insns (limit 32000000) max_states_per_insn 12 total_states 2351 peak_states 2849 mark_read 0\n"
+      },
+      "ordinary_status": "rejected",
+      "ordinary_load_error": "-13",
+      "processed": 119756,
+      "direct_status": "incomplete",
+      "direct_load_error": -28,
+      "direct_log_truncated": true,
+      "last_instruction": 216,
+      "terminal_diagnostic": "R1 max value is outside of the allowed memory range",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_close-original",
+      "function": "tcp_close",
+      "object": "site-input-000008.o",
+      "ordinary_file": "attempt-000001-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 9,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 21289 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 39,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 20,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: memory store)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_close-u32-end-r14",
+      "function": "tcp_close",
+      "object": "site-input-000010.o",
+      "ordinary_file": "attempt-000002-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 10,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 58373 usec\nstack depth 24\nprocessed 2755 insns (limit 32000000) max_states_per_insn 12 total_states 90 peak_states 40 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 2755,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 32,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "open",
+      "site_failures": 0,
+      "site_pending": 60
+    }
+  ],
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "host_protocol_diagnostic": {
+    "compile_job": 1988,
+    "run_job": 1989,
+    "returncode": 0,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-u32-end-sites-20261127",
+  "limits": "Ordinary I/O controls reject -13; direct verbose traces are truncated and remain incomplete. Close normal verified is not a complete site proof. No publication, execution, timing, new contracts or grants."
+}

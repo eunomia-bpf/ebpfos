@@ -28,7 +28,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "first ordinary/item19 report1991 running;no admission/publication/execution/timing",
+  "status": "first ordinary/item19 report1991 complete0;recv/send ordinary refused-13 and site rejected;close ordinary verified/site open60;no publication/execution/timing",
   "host_protocol_diagnostic": {
     "compile_job": 1988,
     "run_job": 1989,

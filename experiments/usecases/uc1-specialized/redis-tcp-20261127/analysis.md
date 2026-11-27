@@ -1,14 +1,27 @@
 # Redis TCP GET component: production and admission results
 
 Current: r14 source0a2f611478 keeps both bulk ends in the existing32-bit
-cursor width. Internal caller and cursor bounds make the checked sum at
-most8192,so the existing comparisons and reachable frame results stay. No
-guard site,Native contract or budget was added. Existing ASan/UBSan
-diagnostic1989 passed,including4096-byte command/reply windows and their
-final-byte truncations. Producer1990 compiled three roots. First ordinary/
-item19 report1991 is running;no admission,publication,execution or Redis
-performance result exists. Evidence is r14-build.json,protocol-1988/1989
-and producer-1990. R13's incomplete result remains separately retained.
+cursor width. First ordinary/item19 report1991 completed with outer/inner/
+export/launch0 and RT_COMPONENT_COMPLETE. The ordinary receive control
+rejects-13 for unbounded memory access at PC594 (134382 processed);send
+rejects-13 at map value end22640/PC216 (119756 processed). Their direct
+verbose traces remain truncated/incomplete(-28);the complete ordinary
+controls independently retain those refusals. Close verifies2755 but its
+site report remains open60. All three originals verify/siteaccept;both
+candidate I/O site reports reject. No version was published or executed,
+and no Redis performance,p99,integrity or first-kept-gain result exists.
+Host protocol diagnostic1989 passed ASan/UBSan including4096-byte complete
+command/reply and final-byte truncations;producer1990 compiled three roots.
+These diagnostics do not establish admission. Evidence is r14-result.json,
+sites-1991,protocol-1988/1989 and producer-1990;original raw stays in the
+persistent tree. R13's incomplete result remains separately retained.
+
+Route review: repeated cursor/end rewrites have not resolved the shared
+scalar-range problem after about four hours. Another expression spelling
+alone has no demonstrated route to executable I/O admission. Shared map
+identity/lifetime and site premises also remain unresolved independently
+of the ordinary verifier. Preserve this negative result before choosing
+the next source mechanism;do not repeat1991 or infer a speedup from it.
 
 R13 historical: first report1987 finished outer0/inner1 with an incomplete
 guest. Six requests started;three console completions have no exported
