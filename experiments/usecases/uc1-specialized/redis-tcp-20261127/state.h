@@ -138,12 +138,11 @@ static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
 /* Both streams compact toward the start. Count copied bytes with a signed
  * difference instead of passing an unsigned subtraction to generic memmove;
  * the complete frame is within used bytes on every successful parse. */
-struct rc_compact_scan { unsigned char *p; unsigned int consumed, at; };
+struct rc_compact_scan { unsigned char *p; unsigned int consumed, begin; };
 static __attribute__((__noinline__)) long rc_compact_step(unsigned int iteration, void *context)
 {
  struct rc_compact_scan *c = context;
- unsigned int i = c->at++;
- (void)iteration;
+ unsigned int i = c->begin + iteration;
  c->p[rc_frame_index(i)] = c->p[rc_frame_index(c->consumed + i)];
  return 0;
 }
@@ -154,8 +153,9 @@ static __attribute__((__noinline__)) unsigned int rc_compact(unsigned char *p, u
  struct rc_compact_scan scan = { .p = p, .consumed = consumed };
  if (remaining <= 0) return 0;
  rc_compact_step(0, &scan);
+ scan.begin = 1;
  RC_LOOP(remaining - 1, rc_compact_step, &scan);
- return scan.at;
+ return remaining;
 }
 
 static inline void rc_input(struct rc_shared *s, struct rc_connection *c,

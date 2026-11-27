@@ -35,29 +35,40 @@ static inline __attribute__((always_inline)) unsigned int rc_frame_index(unsigne
 
 struct rc_number_scan {
  const unsigned char *p;
- unsigned int n, i, value;
+ unsigned int n, i, value, begin;
  int status;
 };
 static __attribute__((__noinline__)) long rc_number_step(unsigned int iteration, void *context)
 {
  struct rc_number_scan *c = context;
- (void)iteration;
- if (c->i >= c->n || c->p[rc_frame_index(c->i)] < '0' ||
-     c->p[rc_frame_index(c->i)] > '9') return 1;
- if (c->value > RC_FRAME) { c->status = -1; return 1; }
- c->value = c->value * 10 + c->p[rc_frame_index(c->i)] - '0';
- c->i++;
- return 0;
+ unsigned int at = c->begin + iteration;
+ unsigned char byte;
+ if (at >= c->n) return 1;
+ byte = c->p[rc_frame_index(at)];
+ if (byte >= '0' && byte <= '9') {
+  if (c->value > RC_FRAME) { c->status = -1; return 1; }
+  c->value = c->value * 10 + byte - '0';
+  c->i = at + 1;
+  return 0;
+ }
+ if (c->n - at < 2) return 1;
+ if (byte != '\r' || c->p[rc_frame_index(at + 1)] != '\n')
+  c->status = -1;
+ else { c->i = at + 2; c->status = 1; }
+ return 1;
 }
-struct rc_line_scan { const unsigned char *p; unsigned int n, at; };
+struct rc_line_scan { const unsigned char *p; unsigned int n, at, begin; int status; };
 static __attribute__((__noinline__)) long rc_line_step(unsigned int iteration, void *context)
 {
  struct rc_line_scan *c = context;
- (void)iteration;
- if (c->at < c->n && c->p[rc_frame_index(c->at)] != '\r') {
-  c->at++;
+ unsigned int at = c->begin + iteration;
+ if (at < c->n && c->p[rc_frame_index(at)] != '\r') {
+  c->at = at + 1;
   return 0;
  }
+ if (at >= c->n || c->n - at < 2) return 1;
+ if (c->p[rc_frame_index(at + 1)] != '\n') c->status = -1;
+ else { c->at = at + 2; c->status = 1; }
  return 1;
 }
 
@@ -70,15 +81,15 @@ static inline __attribute__((always_inline)) int rc_number(const unsigned char *
 	if (p[rc_frame_index(i)] == '-') { negative = 1; i++; }
 	if (i >= n) return 0;
 	if (p[rc_frame_index(i)] < '0' || p[rc_frame_index(i)] > '9') return -1;
-	struct rc_number_scan scan = { .p = p, .n = n, .i = i };
-	if (!rc_number_step(0, &scan))
+	struct rc_number_scan scan = { .p = p, .n = n, .i = i, .begin = i };
+	if (!rc_number_step(0, &scan)) {
+		scan.begin = scan.i;
 		RC_LOOP(n - 1, rc_number_step, &scan);
-	if (scan.status < 0) return -1;
+	}
+	if (scan.status <= 0) return scan.status;
 	i = scan.i;
 	v = scan.value;
-	if (i >= n || n - i < 2) return 0;
-	if (p[rc_frame_index(i)] != '\r' || p[rc_frame_index(i+1)] != '\n') return -1;
-	*at = i + 2;
+	*at = i;
 	*value = negative ? -(int)v : (int)v;
 	return 1;
 }
@@ -137,13 +148,13 @@ static __attribute__((__noinline__)) int rc_reply_frame(const unsigned char *p, 
 		kind = p[rc_frame_index(at++)];
 		remaining--;
 		if (kind == '+' || kind == '-' || kind == ':') {
-			struct rc_line_scan scan = { .p = p, .n = n, .at = at };
-			if (!rc_line_step(0, &scan))
+			struct rc_line_scan scan = { .p = p, .n = n, .at = at, .begin = at };
+			if (!rc_line_step(0, &scan)) {
+				scan.begin = scan.at;
 				RC_LOOP(n - 1, rc_line_step, &scan);
+			}
+			if (scan.status <= 0) return scan.status;
 			at = scan.at;
-			if (at >= n || n - at < 2) return 0;
-			if (p[rc_frame_index(at+1)] != '\n') return -1;
-			at += 2;
 			continue;
 		}
 		if (kind != '$' && kind != '*') return -1;
