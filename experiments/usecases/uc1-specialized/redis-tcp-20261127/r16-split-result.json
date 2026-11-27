@@ -1,0 +1,48 @@
+{
+  "source_commit": "5fd5d93f61",
+  "plan_commit": "d1943c420e",
+  "results": [
+    {
+      "function": "tcp_recvmsg",
+      "admission_job": 2012,
+      "review_job": 2015,
+      "outer_returncode": 0,
+      "inner_returncode": 137,
+      "guest_oom": [
+        "Out of memory: Killed process 74 (python3.12) total-vm:43612kB, anon-rss:31528kB, file-rss:3724kB, shmem-rss:0kB, UID:0 pgtables:112kB oom_score_adj:0",
+        "Out of memory: Killed process 68 (python3.12) total-vm:27224kB, anon-rss:15144kB, file-rss:7224kB, shmem-rss:0kB, UID:0 pgtables:84kB oom_score_adj:0",
+        "Out of memory: Killed process 70 (image_export) total-vm:18144kB, anon-rss:1500kB, file-rss:1316kB, shmem-rss:4kB, UID:0 pgtables:64kB oom_score_adj:0"
+      ],
+      "normal_status": null,
+      "direct_status": "load_infrastructure",
+      "site": "open",
+      "site_pending": 2,
+      "published": false,
+      "throughput": null,
+      "p99": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-frame-index-tcp_recvmsg-sites-20261127"
+    },
+    {
+      "function": "tcp_sendmsg",
+      "admission_job": 2013,
+      "review_job": 2016,
+      "outer_returncode": 0,
+      "inner_returncode": 137,
+      "guest_oom": [
+        "Out of memory: Killed process 74 (python3.12) total-vm:43612kB, anon-rss:31524kB, file-rss:3608kB, shmem-rss:0kB, UID:0 pgtables:116kB oom_score_adj:0",
+        "Out of memory: Killed process 69 (python3.12) total-vm:27224kB, anon-rss:15140kB, file-rss:7288kB, shmem-rss:0kB, UID:0 pgtables:88kB oom_score_adj:0",
+        "Out of memory: Killed process 71 (image_export) total-vm:18056kB, anon-rss:1476kB, file-rss:1312kB, shmem-rss:4kB, UID:0 pgtables:68kB oom_score_adj:0"
+      ],
+      "normal_status": null,
+      "direct_status": "load_infrastructure",
+      "site": "open",
+      "site_pending": 2,
+      "published": false,
+      "throughput": null,
+      "p99": null,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-frame-index-tcp_sendmsg-sites-20261127"
+    }
+  ],
+  "close": "existing2002:normalverified2755/siteopen60;not repeated",
+  "cohort": "not started"
+}

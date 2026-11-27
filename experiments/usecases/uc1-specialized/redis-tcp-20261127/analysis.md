@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R16 split reports2012/2013 complete (reviews2015/2016): each has outer0,
+inner137 and actual guest OOM killing two Python helpers plus image_export.
+Each original is ordinary verified/siteaccepted;each candidate lacks the
+ordinary control and complete normalized function,remaining unknown/siteopen2.
+Neither root admits after removing simultaneous verification of the other
+complex root. Actual workers2 (configured maximum4) and6144MiB remain recorded.
+No safety rejection,timeout,publication,entry,Redis latency or throughput is
+inferred. Full raw archives/kernel logs/controls/reviews/resources retained in
+sites-2012 and sites-2013;original raw trees remain untouched. Close's open60
+is unchanged. See r16-split-result.json. No timed cohort was consumed.
+
 R16 OOM continuation (d1943c420e): the existing exact retained objects are
 now queued separately for recv/original (job2012) and send/original (job2013,
 after2012). Each dry run has two available requests; no producer/build/attach
