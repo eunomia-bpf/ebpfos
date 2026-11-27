@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R21 source16e5f99388 moves one existing cache-fill scratch field to the
+already-serialized shared map owner(no new map) and returns the existing
+validated reply length with its pointer. Source hypotheses after2046,not
+proven failure causes or gains. Producer2050 completes0/three roots;framing
+unchanged,so2045host diagnostic reused without a redundant run. No proof
+of changed kernel dataflows follows. First six-request dry allavailable;
+new close object included because component map value layouts changed.
+Existing RC_BYTES bound/settings unchanged;derived connection capacity
+reflects its smaller record. Fullproducer-2050 and r21-cache-value-plan.md
+retain inputs/limits. No admission,publication,Redis timing or gain yet.
+
 R20 report2046/review2047 complete0/inner0:originalsverify/siteaccepted;
 both I/O ordinary-13 minimum pointer range(receive159510/send9563insns).
 Send directcomplete lastPC302,in scratch-write/map-update neighborhood;
