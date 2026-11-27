@@ -270,3 +270,12 @@ five phase checks passed, but QMP sampling stopped after114.331s within a
 per-function shares in linux-kernel-agent-20261127/hot-functions.csv. These
 are exploratory co-run prefix observations, not complete-build attribution.
 Candidate selection uses them with source contracts; no gain is yet measured.
+
+VERIFY full-Linux loop cohort2060: ten arms/five pairs complete with all build,
+ELF, PG, service and five-phase integrity statuses0. Five candidate bindings
+are verified1/trusted0 and publish/restore1/1 errors0. Independent raw review
+confirms median candidate-control build time +19.257882332s: withdraw the C
+memset version by its prewritten rule. Service tails/host rows remain in
+linux-kernel-agent-20261127/cohort-2060. This is a supporting version-specific
+negative result, not a universal causal slowdown. No kept gain through the
+11017.766606s observed boundary; the prefix-profile/site/reach limits remain.

@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 Linux agent2060五对完整结束：差值+6.780913666/+19.257882332/+1.201071659/+256.005291224/+39.554124540s，中位+19.257882332s，独立raw复核完成，按预写规则withdraw。十臂build/ELF/validation/服务/五阶段integrity均0，五候选verified1/trusted0、发布恢复1/1错误0，构建在已发布父scope的子cgroup；所有p99/host行保留，最大候选nginx p99 987.02ms。首profile起点至结束11017.766606s仍无新loop保留收益，不称first-kept时间；site14pending/partial profile/无逐入口计数/未boot新vmlinux限制保留。下一步依据实际BPF逐字loop考虑新的减少分支C版本，不重跑2060。
+
 VERIFY 2026-11-27 Linux agent：memset版唯一五对准备/计划完成c406ae10c7；作业2060/trial1795786465868964437已核对选中VERIFY/kvm/8GiB参考、12GiB AS，确切run-zero-memset-five.sh，控制/候选同构建scope及设置。前两版拒绝保留；memset普通verified/site OPEN14，仍待实际发布tier/完整性/十臂结果，不因排队称收益或keep。首profile计时起点保持12:52:56.768135562Z。
 
 VERIFY 2026-11-27 Linux agent memset版本：producer2057完成0；ordinary2058候选verified/load_error0（2077 processed、lastPC28、非native_sequence），原版helper0拒绝保持；site2059为OPEN/0失败14待定，未当完整证明。实际lowering为BPF清零循环。唯一五对命令/每版keep已先写，10臂dry0、控制及候选实际shell prepare0；同2GiB4CPU、同嵌套构建cgroup/完整Linux盘/三服务，候选BPF循环可能更慢并列预期，不加门槛或调参。尚未发布/计时，无收益结论。

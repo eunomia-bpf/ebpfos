@@ -163,3 +163,32 @@ confirms VERIFY/kvm, the intended run-zero-memset-five.sh,8GiB reference and
 12GiB inherited AS. This is the new version's sole cohort. Publication and
 real execution tiers still require its guest receipts; queue start is not
 a gain or a kept decision. The first profile anchor stays unchanged.
+
+## Cohort2060 complete observations
+
+All ten original arms completed0. The five paired candidate-minus-control
+build differences are +6.780913666,+19.257882332,+1.201071659,+256.005291224,
++39.554124540s; median +19.257882332s. All five candidate receipts report
+verified1/trusted0 and one linked/restored entry, publication/restoration
+errors0. Builds/ELF/PG/client/recorded phase integrity statuses are0.
+Independent result review is underway over the full retained raw data in
+cohort-2060; the arithmetic does not meet the prewritten keep rule.
+
+All five slower is descriptive, not a new gate. Host load/runqueue and peer
+service p99 vary markedly and remain alongside every arm in windows.csv and
+paired-differences.csv. This establishes the observed cohort outcome rather
+than isolating a universal causal slowdown. The actual generated candidate
+uses a one-qword store loop; per-byte loop overhead can outweigh bulk address
+conversion savings. No kept gain has been observed in this new loop through
+cohort completion15:56:34.534741690Z, +11017.767s after the first profile-job
+anchor (setup included). That is an observed no-gain boundary, not a time to
+first kept gain. No arm is repeated or dropped.
+
+Independent result review confirms the raw differences, actual verified tier,
+scoped build membership, five successful candidate publications/restorations
+and all five phase checks per arm. Apply the prewritten rule once: WITHDRAW
+page-zero-bulk-memset (median +19.257882332s). All bindings were restored.
+The negative result and all rows remain; no retry or extra cell is added to
+cohort2060. The record does not claim universal causal slowdown, complete
+static equivalence, per-entry reach, or boot validation of the built kernel.
+See cohort-2060/result-review.md for the fresh review's separate judgments.
