@@ -1,0 +1,45 @@
+{
+  "version": "redis-tcp-cache-cursor-range-r12",
+  "source_commit": "891936e830",
+  "producer_job": 1981,
+  "producer_request": "/workspaces/store/queue/job-1981/trials/1795757034885735677/request.json",
+  "producer_command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-cursor-range-20261127",
+    "--function",
+    "tcp_sendmsg",
+    "--also-function",
+    "tcp_recvmsg",
+    "--also-function",
+    "tcp_close",
+    "--definitions",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127",
+    "--preamble",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/preamble.h",
+    "--source",
+    "net/ipv4/tcp.c",
+    "--recipe",
+    "net/ipv4/.tcp.o.cmd",
+    "--import-callee",
+    "tcp_recvmsg_locked"
+  ],
+  "producer_returncode": 0,
+  "producer_entries": 3,
+  "status": "compiled;host protocol diagnostic passed;ordinary/site pending",
+  "host_protocol_diagnostic": {
+    "compile_job": 1979,
+    "run_job": 1980,
+    "returncode": 0,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  }
+}
