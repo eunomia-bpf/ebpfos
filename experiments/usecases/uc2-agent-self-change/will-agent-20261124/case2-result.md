@@ -94,7 +94,7 @@ Full per-pair control/candidate load and source paths are also embedded in
 | 1794 | -23.676384587, -1.708308873, -9.950143188, +7.472688362, -0.188723871 | -1.708308873 | 11.6–112.9 / 13.22–23.16 | keep: Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. The one slower pair is not a gate. |
 | 1860 | -0.652358035, +27.935148469, -10.613190813, -6.977719676, +1.069599533 | -0.652358035 | 13.98–33.13 / 22.23–32.11 | keep: Complete cohort;negative median and all10 integrity/5 publication-restoration checks pass. Two slower pairs are not a gate. |
 | 1875 | +90.222954256, -36.501242613, -55.288780249, +22.143384435, -16.950225115 | -16.950225115 | 28.79–33.13 / 26.14–32.74 | keep: Completed five-pair median task time is better than zero;integrity/publication/restoration pass. |
-| 1921 | -23.682980207, +28.562804560, -9.216862515, +38.473939886 | +9.672971023 | 22.97–30.25 / 22.57–31.96 | pending: Original cohort still running;retained prefix is not a completed cohort. |
+| 1921 | -23.682980207, +28.562804560, -9.216862515, +38.473939886 | +9.672971023 | 18.27–30.25 / 22.57–31.96 | pending: Original cohort still running;retained prefix is not a completed cohort. |
 
 1623 integrity/build/ELF/byte/pg checks are0 in all10 arms and allfive
 candidate publications/restorations are1/1 with errors0.1794 likewise
@@ -184,7 +184,9 @@ Source:VERIFY committed4bb9b583b4,
 [complete decision and per-arm checks](verify-service-tcp-poll-20261126/cohort-1903/result.json),
 [paired differences](verify-service-tcp-poll-20261126/cohort-1903/paired-differences.csv)
 and [service arm CSV](case2-service-cohort-arms.csv).
-There are228 retained build-arm rows and10 service rows,total238.
+There are229 retained build-arm rows and10 service rows,total239.
+1921 has9/10 returned arms and4/5 complete pairs;the fifth candidate is
+still running. The unpaired control is retained without a fifth difference.
 The four kept build proposals and global earliest qualifying build cohort
 stay as recorded above;this is one additional kept trusted service proposal.
 No submission/proposal count changes or rerun.
