@@ -36,8 +36,10 @@
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
   },
   "version": "redis-tcp-split-copy-r23",
-  "status": "producer submitted",
+  "status": "producer complete;send original+candidate dry2available",
   "source_commit": "bcb38cf8e2",
   "producer_job": "2071",
-  "producer_receipt": "/workspaces/store/queue/job-2071/trials/1795795926844621832/receipt.json"
+  "producer_receipt": "/workspaces/store/queue/job-2071/trials/1795795926844621832/receipt.json",
+  "producer_returncode": 0,
+  "producer_entries": 3
 }

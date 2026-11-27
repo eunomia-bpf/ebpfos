@@ -1,0 +1,12 @@
+[
+  {
+    "name": "rc_value_copy_step",
+    "bind": "STB_LOCAL",
+    "size": 88
+  },
+  {
+    "name": "rc_value_tail_step",
+    "bind": "STB_LOCAL",
+    "size": 88
+  }
+]
