@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY第42个结束guest的原始数据、逐版本表及验证边界更新完成 0dae789cde；42结束/37收据，真实修复流整体仍未完成。
+
 VERIFY11-27 00:27（RQ2/RQ5，item21）：report1933实际dry0/请求核对后rc0，progress-20261127T0027为42结束/37收据=17完整、2部分、18无绑定，另3OOM及2执行故障缺最终状态，前41行逐字段未变。新55570228 memfd_add_seals普通-13（R8 trusted_ptr_or_null_，3insns）后trusted17发布恢复1/1/errors0，publish366.613449ms/detach0.624884ms；六clientworker/五字节/buildELFvalidation/pg0，但nginx30timeout保留，build124.840399280s、pgbench668/0失败。发布前及发布时仅Redis活跃，holder撤回后仍持17，不作入口执行/完整组合或退役证明。完整raw/观察JSON/逐版本表/1933资源已留，无新guest/编译/准入或设置变化；1903仍4/10臂2/5对。
 
 VERIFY第41个结束guest的原始数据、逐版本表及加载失败边界更新完成 e9af2dc33a；41结束/36收据，真实修复流整体仍未完成。
