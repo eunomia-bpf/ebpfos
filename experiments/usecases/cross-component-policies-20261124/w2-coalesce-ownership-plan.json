@@ -1,0 +1,131 @@
+{
+  "research_questions": [
+    "RQ2"
+  ],
+  "stated_utc": "2026-11-27T06:41:21.509023+00:00",
+  "named_source_defect": "w2-tcp-only-coalescing-lease:transfer in tcp_try_coalesce omits other skb_try_coalesce callers and can inherit a marker on zero-byte success",
+  "change": "Move existing earliest-nonzero aggregate transfer into both common successful byte-transfer exits;remove TCP-only duplicate. Use the existing nonzero-len branch;add no failure check,allocation,hook or identity inference.",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/cross-component-policies-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--policy",
+    "W2receive",
+    "--unit",
+    "net/core/skbuff.c",
+    "--unit",
+    "net/ipv4/tcp_input.c",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127"
+  ],
+  "dry_run": {
+    "returncode": 0,
+    "record": {
+      "policy": "W2receive",
+      "patch": [
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-deadline-block.patch",
+        "/workspaces/repository/experiments/usecases/cross-component-policies-20261124/request-receive-wakeup.patch"
+      ],
+      "files": [
+        "include/net/sock.h",
+        "include/linux/skbuff.h",
+        "include/linux/blk_types.h",
+        "include/linux/blk-mq.h",
+        "include/linux/sched.h",
+        "block/bio.c",
+        "block/blk-mq.c",
+        "block/blk-merge.c",
+        "block/blk-flush.c",
+        "block/blk-mq-sched.c",
+        "block/blk-core.c",
+        "kernel/fork.c",
+        "fs/fs-writeback.c",
+        "net/ipv4/tcp_input.c",
+        "net/ipv4/tcp.c",
+        "net/ipv4/tcp_output.c",
+        "net/core/sock.c",
+        "kernel/sched/core.c",
+        "kernel/sched/fair.c",
+        "net/core/skbuff.c"
+      ],
+      "units": {
+        "net/core/skbuff.c": [
+          "__alloc_skb",
+          "__build_skb",
+          "build_skb_around",
+          "slab_build_skb",
+          "napi_skb_cache_get_bulk",
+          "skb_clone",
+          "skb_copy",
+          "pskb_copy",
+          "skb_morph",
+          "__copy_skb_header",
+          "skb_split",
+          "skb_shift",
+          "skb_segment",
+          "skb_segment_list",
+          "skb_try_coalesce"
+        ],
+        "net/ipv4/tcp_input.c": [
+          "tcp_try_coalesce",
+          "tcp_data_queue"
+        ]
+      },
+      "lower_only": true,
+      "layout_install": false,
+      "publication": false,
+      "image_build": false,
+      "guest": false,
+      "projection_only": {
+        "block/bio.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-merge.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-flush.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-mq-sched.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "block/blk-core.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "kernel/fork.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        },
+        "fs/fs-writeback.c": {
+          "functions": [],
+          "reason": "declared by the block layer patch only; not lowered in this layer"
+        }
+      },
+      "project_only": false
+    }
+  },
+  "status": "source proposal;producer not yet submitted",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "source_callers": [
+    "net/ipv4/tcp_input.c:tcp_try_coalesce",
+    "net/ipv4/tcp_ipv4.c:tcp_add_backlog",
+    "net/ipv4/inet_fragment.c:inet_frag_reasm_finish",
+    "net/mptcp/protocol.c:__mptcp_try_coalesce"
+  ],
+  "limits": "Conservative whole-skb earliest aggregate;not per-byte identity,request framing,full lifetime/layout/holder closure or end-to-end W2. No admission,publication,guest or performance claim. Frozen image/settings and old raw remain unchanged."
+}

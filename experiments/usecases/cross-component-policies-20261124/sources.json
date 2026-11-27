@@ -152,6 +152,23 @@
       ],
       "kernel/sched/fair.c": [
         "pick_next_task_fair"
+      ],
+      "net/core/skbuff.c": [
+        "__alloc_skb",
+        "__build_skb",
+        "build_skb_around",
+        "slab_build_skb",
+        "napi_skb_cache_get_bulk",
+        "skb_clone",
+        "skb_copy",
+        "pskb_copy",
+        "skb_morph",
+        "__copy_skb_header",
+        "skb_split",
+        "skb_shift",
+        "skb_segment",
+        "skb_segment_list",
+        "skb_try_coalesce"
       ]
     },
     "requires": {
@@ -190,10 +207,6 @@
         "functions": [],
         "reason": "declared by the block layer patch only; not lowered in this layer"
       },
-      "net/core/skbuff.c": {
-        "functions": [],
-        "reason": "declared by the block layer patch only; not lowered in this layer"
-      },
       "fs/fs-writeback.c": {
         "functions": [],
         "reason": "declared by the block layer patch only; not lowered in this layer"
@@ -205,10 +218,11 @@
     "receive_note": "tcp_recvmsg_locked now compiles unchanged: reading a TCP skb does not identify an application request or authorize overwriting the reader's explicit task lease. Stream/coalescing attribution and request lifetime remain open. Future packages omit this unchanged root, alongside the two scheduler roots; retained packages are unchanged.",
     "transmit_note": "__tcp_transmit_skb now has unchanged C source:queued bytes retain their existing skb aggregate through the common header copy/clone/segmentation paths;transmission/retransmission must not merge a later socket lease. The unit remains a lowering diagnostic with changed headers;future policy packaging omits the obsolete transmit-time adoption body. No complete layout/holder/byte ownership proof follows.",
     "transmit_ownership_result": "source-results/W2-1907/result.json",
-    "receive_ownership_note": "tcp_data_queue has unchanged C: incoming bytes are not identified by the current socket lease. An existing skb aggregate remains; an unmarked segment stays undeclared. tcp_try_coalesce merges aggregates already carried by absorbed bytes, not a socket/task marker. Persistent streams, application framing and per-byte identity remain unresolved. Future packaging uses the corrected tcp_input source, never the historical socket-adoption body.",
+    "receive_ownership_note": "tcp_data_queue and tcp_try_coalesce now have unchanged C. The common skb_try_coalesce success paths inherit only an aggregate already carried by bytes actually copied/transferred;zero-byte tailroom success and every failure leave the destination marker unchanged. TCP backlog,MPTCP and IP defragmentation use the same mechanism. No socket/current-task adoption is performed;application framing,per-byte ownership,population/lifetime and complete holder/layout closure remain unresolved.",
     "receive_enqueue_ownership_result": "source-results/W2-1913/result.json",
     "socket_state_note": "After removal of receive/transmit/read socket adoption,the two sk_request fields had no users except initialization. Remove their declaration and writes;include/net/sock.h and net/core/sock.c stay original. These files remain configured diagnostics,not claims that all shared-header/layout/holder changes disappear. Current tcp_input compile uses the corrected header projection;future packages omit the obsolete constructor body.",
-    "socket_state_result": "source-results/W2-1922/result.json"
+    "socket_state_result": "source-results/W2-1922/result.json",
+    "coalescing_source_plan": "w2-coalesce-ownership-plan.json"
   },
   "W3b": {
     "headers": [

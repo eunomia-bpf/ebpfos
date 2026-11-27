@@ -1,16 +1,29 @@
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -5257,6 +5257,12 @@
- 	if (!skb_try_coalesce(to, from, fragstolen, &delta))
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -6190,7 +6190,12 @@
  		return false;
  
-+	/* The queue now owns the absorbed segment's bytes, so its lease must
-+	 * follow them. Earliest nonzero deadline wins; identity follows it.
-+	 */
-+	skb_inherit_application_request(to, from->application_request_deadline_ns,
-+					from->application_request_id);
+ 	if (len <= skb_tailroom(to) && skb_frags_readable(from)) {
+-		if (len)
++		if (len) {
+ 			BUG_ON(skb_copy_bits(from, 0, skb_put(to, len), len));
++			/* The successfully copied bytes carry their existing lease. */
++			skb_inherit_application_request(to,
++				from->application_request_deadline_ns,
++				from->application_request_id);
++		}
+ 		*delta_truesize = 0;
+ 		return true;
+@@ -6254,6 +6259,11 @@
+ 	to->len += len;
+ 	to->data_len += len;
+ 
++	/* The fragments now belong to to. No failure exit follows this point. */
++	skb_inherit_application_request(to,
++		from->application_request_deadline_ns,
++		from->application_request_id);
 +
- 	atomic_add(delta, &sk->sk_rmem_alloc);
- 	sk_mem_charge(sk, delta);
- 	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPRCVCOALESCE);
+ 	*delta_truesize = delta;
+ 	return true;
+ }

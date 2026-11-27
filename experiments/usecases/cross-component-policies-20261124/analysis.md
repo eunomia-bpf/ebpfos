@@ -2568,3 +2568,29 @@ these43 first attempts to the11 prior started requests with missing reports;
 repeated. Conclusion: current W3 has no candidate accepted by both ordinary
 verification and item19. No version was published;shared layout,population,
 holder lifetime and tenant NUMA placement remain unproved and unmeasured.
+
+## W2 common coalescing ownership source (2026-11-27)
+
+Question (RQ2): do bytes retain their existing aggregate lease for every
+skb_try_coalesce caller,including the linear-copy and fragment-transfer
+paths? The previous source attached propagation only to tcp_try_coalesce,
+leaving TCP backlog,MPTCP and IP reassembly outside that mechanism. It also
+merged a marker after a successful zero-byte coalesce,although no bytes moved.
+
+The same request-receive-wakeup.patch now places the existing aggregate
+operation in both common success exits. Linear copying uses the already
+existing if(len) branch;zero-length success leaves the marker unchanged.
+The fragment path propagates after ownership transfer and before its final
+true return. All earlier failure returns remain unchanged. It reads no
+current-task or socket marker and adds no runtime safety check,allocation,
+callback or hook. tcp_try_coalesce and tcp_data_queue C return to the frozen
+source;the common header-copy/split/constructor source layer is unchanged.
+
+The existing producer will lower the common skb unit and the unchanged TCP
+wrapper unit with the same source overlay/headers. The CLI dry-run is0;
+no compilation,normal/site admission,publication or guest has run for this
+source yet. w2-coalesce-ownership-plan.json names the exact command and limits.
+The earlier1922/1924 packages remain historical inputs until a subsequent
+source result explicitly updates future package selection. Whole-skb earliest
+aggregation still cannot establish per-byte ownership,application request
+framing,population,shared layout,complete holders or end-to-end deadlines.
