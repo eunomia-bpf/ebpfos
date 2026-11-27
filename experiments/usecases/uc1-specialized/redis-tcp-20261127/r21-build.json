@@ -31,7 +31,7 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-value-r21",
-  "status": "2050three roots produced;first six-request ordinary/site pending",
+  "status": "new map-value layout three roots produced;first six-request ordinary/site report queued",
   "host_protocol_reference": {
     "job": 2045,
     "returncode": 0,
@@ -41,5 +41,7 @@
   "producer_job": "2050",
   "producer_receipt": "/workspaces/store/queue/job-2050/trials/1795784217306640671/receipt.json",
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "admission_job": "2054",
+  "admission_receipt": "/workspaces/store/queue/job-2054/trials/1795785604386078351/receipt.json"
 }
