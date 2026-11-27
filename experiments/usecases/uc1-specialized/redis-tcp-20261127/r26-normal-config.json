@@ -1,0 +1,27 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_recvmsg-zero-scan-r26",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-tcp-get-zero-scan-r26",
+      "files": "{tree}/raw/redis-tcp-zero-scan-20261127/package/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-zero-scan-r26",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-zero-scan-r26",
+      "files": "{tree}/raw/redis-tcp-zero-scan-20261127/package/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    }
+  ],
+  "log_level": 4,
+  "mount_bpffs": true,
+  "log_bytes": 4194304,
+  "retain_live_log": true
+}
