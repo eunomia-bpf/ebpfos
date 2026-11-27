@@ -1,0 +1,12 @@
+{
+  "object-0.o": [
+    "    17: 0000000000000000  1176 FUNC    LOCAL  DEFAULT    2 rc_reply_frame",
+    "    21: 00000000000004a0   152 FUNC    LOCAL  DEFAULT    2 rc_compact"
+  ],
+  "object-1.o": [
+    "    28: 0000000000000000  1496 FUNC    LOCAL  DEFAULT    2 rc_command_frame",
+    "    58: 00000000000005e0  2608 FUNC    LOCAL  DEFAULT    2 rc_input",
+    "   139: 0000000000001010   152 FUNC    LOCAL  DEFAULT    2 rc_compact"
+  ],
+  "object-2.o": []
+}

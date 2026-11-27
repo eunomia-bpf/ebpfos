@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R17 source07861457dd and kernel attribute repair32a8135511 separate parser
+and stream loops while retaining r16 address indices. Producer2019 failed at
+kernel noinline macro expansion;full frontend log retained. Corrected
+producer2021 completes0/three roots with no image build. Actual ELF function
+symbols retain rc_reply_frame+rc_compact in send and rc_command_frame+
+rc_input+rc_compact in receive. Existing host protocol2018/2020 passes with
+ASan/UBSan;this does not establish kernel execution or safety. First ordinary/
+item19 dry plan has6 available requests,no producer/build/attach. No admission,
+publication or performance claim follows. See r17-subprogram-plan.md,
+r17-emitted-subprograms.json and producer-2019/2021.
+
 R16 split reports2012/2013 complete (reviews2015/2016): each has outer0,
 inner137 and actual guest OOM killing two Python helpers plus image_export.
 Each original is ordinary verified/siteaccepted;each candidate lacks the
