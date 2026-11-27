@@ -1,0 +1,84 @@
+{
+  "component_source_commit": "da816d140f",
+  "driver_commit": "30b6918788",
+  "producer_job": 2035,
+  "admission_job": 2036,
+  "review_job": 2037,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 143956 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "processed": 187,
+      "direct": "verified",
+      "direct_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-loop-r18",
+      "function": "tcp_recvmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -22,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\ncallback function not static\nverification time 351052 usec\nstack depth 392+40+0+72+16+0\nprocessed 2930 insns (limit 32000000) max_states_per_insn 4 total_states 59 peak_states 60 mark_read 0\n"
+      },
+      "processed": 2930,
+      "direct": "rejected",
+      "direct_error": -22,
+      "site": "rejected",
+      "site_failures": 3,
+      "site_pending": 443
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 390747 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "processed": 14,
+      "direct": "verified",
+      "direct_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-loop-r18",
+      "function": "tcp_sendmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -22,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR1 is not a scalar\ncallback function not static\nverification time 20729 usec\nstack depth 216+40+0+0+16+0\nprocessed 262 insns (limit 32000000) max_states_per_insn 1 total_states 22 peak_states 23 mark_read 0\n"
+      },
+      "processed": 262,
+      "direct": "rejected",
+      "direct_error": -22,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 242
+    }
+  ],
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-loop-providers-sites-20261127",
+  "limits": "Missing-symbol defect resolved;ordinary callback function not static rejection;no execution/timing;old closeopen60 unchanged."
+}

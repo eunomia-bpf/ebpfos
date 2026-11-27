@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R18 provider report2036/review2037 complete0/inner0:originals verify;both I/O
+candidates now reach ordinary analysis but reject-22:callback function not
+static(receive2930/send262instructions). Missing rc_number_step is resolved;
+provider presence is not admission. Callback roots are exported by existing
+extraction;the BPF helper requires static callback functions. Complete raw,
+controls and site evidence in sites-2036 and r18-provider-result.json. No
+publication,helper execution,Redis timing or gain;closeopen60 unchanged.
+Next source repair executes the real first iteration through a direct private
+callee so existing extraction retains its body,with remaining iterations
+using the same helper. No dummy call,contract or verifier change.
+
 R18 missing-callback-provider repair30b6918788 uses only the existing
 source_proposal functions/targets distinction. Producer2035 completes0 with
 three publication entries;rc_number_step/rc_line_step/rc_compact_step are
