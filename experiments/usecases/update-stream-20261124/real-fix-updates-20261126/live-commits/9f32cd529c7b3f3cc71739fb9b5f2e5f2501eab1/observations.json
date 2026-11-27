@@ -1,0 +1,182 @@
+{
+  "commit": "9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 1,
+      "trusted": 0
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  },
+  "load": {
+    "target": "get_data",
+    "object": "object-0.o",
+    "load_error": 0,
+    "program": "get_data",
+    "program_id": 17,
+    "target_btf_id": 85467,
+    "target_binding": {
+      "error": 0
+    },
+    "publication": {
+      "mechanism": "kernel_rule",
+      "published": true,
+      "restored": true
+    },
+    "tier": "verified",
+    "execution_tier": "verified",
+    "context": {
+      "program_type": 26,
+      "attach_type": 59,
+      "flags": 1024,
+      "attach_btf_id": 85467
+    },
+    "verified_error": 0,
+    "rejection": null,
+    "verifier_log": "verification time 1303 usec\nstack depth 0\nprocessed 114 insns (limit 32000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0\n",
+    "native_error": 0,
+    "native_rejection": null
+  },
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": 0,
+    "midrun": 0,
+    "before-withdraw": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 53311089967,
+    "child_user_seconds": 42.956856,
+    "child_system_seconds": 13.655363,
+    "maximum_child_rss_kib": 145208,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 0,
+  "launch_rc": 0,
+  "build_controller_rc": 0,
+  "publication_ns": 250341749,
+  "detach_ns": 95593,
+  "active_clients": {
+    "before-publication": {
+      "nginx": true,
+      "redis": true,
+      "database": true
+    },
+    "published": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "before-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "holder": {
+    "version": "real-fix/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1",
+    "policy": "whole loaded version; stored-address census incomplete",
+    "programs": [
+      {
+        "program_id": 17,
+        "program": "get_data",
+        "bytes_jited": 335,
+        "bytes_memlock": 4096,
+        "map_ids": [
+          7
+        ]
+      }
+    ],
+    "bytes_jited": 335,
+    "bytes_memlock": 4096,
+    "memory_complete": true,
+    "released_programs": 0,
+    "stored_address_selection": null,
+    "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+    "holder_pid": 7507,
+    "held_program_refs": [
+      {
+        "provider": "bpf_prog:17",
+        "version": "real-fix/9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1",
+        "kind": "program_fd",
+        "program_id": 17,
+        "fdinfo_program_id": 17,
+        "holder_pid": 7507,
+        "fd": 3,
+        "fd_open": true,
+        "holder_alive": true,
+        "acquired_before_retirement": true
+      }
+    ],
+    "acquired_ns": 170001929959,
+    "release": "guest shutdown; no object teardown claimed",
+    "holder_rss_bytes": 13824000
+  },
+  "holder_post_withdraw_fdinfo": "/proc/7507/fdinfo/0\npos:\t0\nflags:\t02\nmnt_id:\t2\nino:\t2050\n/proc/7507/fdinfo/1\npos:\t428\nflags:\t0100001\nmnt_id:\t2\nino:\t2820\n/proc/7507/fdinfo/2\npos:\t354\nflags:\t0100001\nmnt_id:\t2\nino:\t2821\n/proc/7507/fdinfo/3\npos:\t0\nflags:\t02000002\nmnt_id:\t15\nino:\t12\nprog_type:\t26\nprog_jited:\t1\nprog_tag:\t6d14cf1debb1c104\nmemlock:\t4096\nprog_id:\t17\nrun_time_ns:\t0\nrun_cnt:\t0\nrecursion_misses:\t0\nverified_insns:\t114\n",
+  "export": {
+    "elapsed_seconds": 1208.5205803010613,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "publication_stderr": "libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.source_origins\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\n",
+  "limits": [
+    "Missing publication-phase,timing and holder records remain null.",
+    "No dedicated entry witness,full resident JIT capture,complete composition,callback drain or physical retirement is established;run_cnt0 is not an absence-of-execution proof.",
+    "Zero reported nginx request errors does not establish changed-version execution or a paired performance gain.",
+    "Verified get_data114instructions/program17,published/restored1/1;holder FD3 and map7 remain separately recorded after withdrawal."
+  ]
+}

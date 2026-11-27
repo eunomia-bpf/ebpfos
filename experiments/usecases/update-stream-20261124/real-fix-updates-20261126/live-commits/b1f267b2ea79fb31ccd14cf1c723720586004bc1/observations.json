@@ -1,0 +1,137 @@
+{
+  "commit": "b1f267b2ea79fb31ccd14cf1c723720586004bc1",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": -2,
+    "linked_entries": 0,
+    "restored_entries": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 0
+    },
+    "publication_attempted": false,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 0,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 1
+  },
+  "load": {
+    "target": "reserve_mem_release_by_name",
+    "object": "object-0.o",
+    "load_error": -2,
+    "program": "reserve_mem_release_by_name",
+    "program_id": 0,
+    "target_btf_id": 0,
+    "target_binding": null,
+    "publication": null,
+    "tier": "pipeline_bug",
+    "context": {
+      "program_type": 26,
+      "attach_type": 59,
+      "flags": 3072,
+      "attach_btf_id": 0
+    },
+    "verified_error": -2,
+    "rejection": "The function snprintf with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.11.13654'.\nverification time 14114 usec\nstack depth 48\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+    "verifier_log": null,
+    "native_error": 0,
+    "native_rejection": null
+  },
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": null,
+    "midrun": null,
+    "before-withdraw": null,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 56648261564,
+    "child_user_seconds": 43.642261,
+    "child_system_seconds": 17.753245,
+    "maximum_child_rss_kib": 144948,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 1,
+  "launch_rc": 1,
+  "build_controller_rc": 0,
+  "publication_ns": null,
+  "detach_ns": null,
+  "active_clients": {
+    "before-publication": {
+      "nginx": true,
+      "redis": true,
+      "database": true
+    },
+    "published": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "before-withdraw": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "holder": null,
+  "holder_post_withdraw_fdinfo": null,
+  "export": {
+    "elapsed_seconds": 1295.8266637735069,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "publication_stderr": "libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.source_origins\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: prog 'reserve_mem_release_by_name': BPF program load failed: -ENOENT\nlibbpf: prog 'reserve_mem_release_by_name': failed to load: -ENOENT\nlibbpf: failed to load object 'object-0'\nverified rejection\treserve_mem_release_by_name\t-2\nThe function snprintf with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.11.13654'.\nverification time 14114 usec\nstack depth 48\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\nlibbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.source_origins\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: prog 'reserve_mem_release_by_name': BPF program load failed: -ENOENT\nlibbpf: prog 'reserve_mem_release_by_name': failed to load: -ENOENT\nlibbpf: failed to load object 'object-0'\nload diagnostic\tobject-0.o\t-2\nThe function snprintf with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.11.13654'.\nverification time 15690 usec\nstack depth 48\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\npipeline bug: load object-0.o: No such file or directory (-2)\nimage-link: No such file or directory (-2)\n",
+  "limits": [
+    "Missing publication-phase,timing and holder records remain null.",
+    "No dedicated entry witness,full resident JIT capture,complete composition,callback drain or physical retirement is established;run_cnt0 is not an absence-of-execution proof.",
+    "Zero reported nginx request errors does not establish changed-version execution or a paired performance gain.",
+    "Ordinary/trusted missing-symbol load failures,processed0,are not body-safety verdicts or successful trusted execution. Exported verifier_log null is retained;trusted retry diagnostic remains in publication.stderr."
+  ]
+}

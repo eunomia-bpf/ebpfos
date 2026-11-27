@@ -2503,3 +2503,64 @@ failures stays fixed. Service1903 is already complete and kept under the
 corrected median rule;its trusted result is not rejudged here. No new guest,
 producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
 Data-only update,no new code tests.
+
+## Fifty-ninth ended guest: data and named-memory versions (RQ2,RQ5)
+
+Three newly ended guests extend the56-guest snapshot. The initial read saw
+58;map_kptr_match_type completed during the existing report's collection,
+so its59-guest output includes all three. report1972/trial1795755727354553993
+passes dry-run and exact queued-request inspection,then returns0 with1GiB
+reference/address-space limit. progress-20261127T0501 retains its tables and
+job resources;every field of the previous56 completed rows stays unchanged.
+Complete raw218/162/162 files and observations.json are retained under
+live-commits/<commit>/.
+
+| Changed version | Ordinary /final load | Bound /restored entries | Loader publish /detach ms | Background build seconds | pgbench transactions /failed |
+|---|---|---|---|---:|---|
+|9f32cd529c7b get_data|verified17,114insns|1 /1,errors0|250.341749 /0.095593|53.311089967|2938 /0|
+|b1f267b2ea79 reserve_mem_release_by_name|-2 /-2,missing.str.11.13654|0 /0,not attempted|unobserved|56.648261564|3379 /0|
+|da1d615ce49a map_kptr_match_type|-2 /-2,missing.str.271.8989|0 /0,not attempted|unobserved|54.292513243|3197 /0|
+
+get_data verifies with stack0,1303us,total/peak states9 and program17.
+Actual kernel_rule binding error0,published/restored true,final verified1/
+trusted0,operations0,pipeline_bugs0. All three clients are active before
+publication;only Redis is active in the published snapshot,and all finish
+before withdrawal. Holder7507 FD3 still holds17 after withdrawal,with
+JIT335B,memlock4096B and acquisition RSS13824000B separately. Program map7
+is recorded separately;these per-program fields do not include its memory
+or establish total residency. No dedicated entry witness,full resident JIT
+capture,complete composition,callback drain or physical retirement is
+established;run_cnt0 is not an absence-of-execution proof.
+
+reserve_mem_release_by_name ordinary/trusted attempts fail-2,processed0,
+stack48,14114/15690us. The snprintf variable-arguments note remains beside
+the terminal missing-symbol diagnosis. map_kptr_match_type ordinary/trusted
+attempts fail-2,processed0,stack152,1406/648us. Both exported verifier_log
+fields remain null while their actual trusted diagnostics stay in stderr.
+These are missing-input load failures,not body-safety verdicts or trusted
+execution. Both final receipts have loaded0,publication attempted false,
+operations0,pipeline_bugs1 and package return-2;launch/controllers return1.
+No pause,holder or restoration exists;published,midrun and before-withdraw
+byte phases and published/before-withdraw scope snapshots remain null.
+Both have all three clients active initially;only Redis remains active in
+the after-withdraw snapshot.
+
+All three guests have six client/worker statuses,build/ELF/validation,
+build-controller and pg_amcheck0. get_data has all five byte phases0 and
+launch/controller0;the two failed loads have initial/final byte checks0.
+The existing application parser records connect/read/write/timeout/HTTP
+errors0 for all three nginx runs. Their requests/s and p99ms are
+4392.74/305.85,4395.59/488.62 and3964.48/318.10. Exports return0 with guest
+completion markers and no debugger,elapsed1208.5205803010613,
+1295.8266637735069 and797.1769073456526s. Zero errors do not establish
+changed-version execution or a paired performance gain.
+
+The snapshot is59 ended guests/53 publication receipts:25 complete,
+2 partial,26 without runnable binding,plus4 guest OOM interruptions and
+2 execution-fault guests with unknown final status. Automatic4 service/
+4 integrity failures count statuses,not all request errors or unknown final
+outcomes. Population79 commits/103 functions,61 packages and18 production
+failures stays fixed. Service1903 is already complete and kept under the
+corrected median rule;its trusted result is not rejudged here. No new guest,
+producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
+Data-only update,no new code tests.

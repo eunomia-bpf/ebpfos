@@ -1,0 +1,137 @@
+{
+  "commit": "da1d615ce49a47986a8864e2371a26e97861085c",
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": -2,
+    "linked_entries": 0,
+    "restored_entries": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 0
+    },
+    "publication_attempted": false,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 0,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 1
+  },
+  "load": {
+    "target": "map_kptr_match_type",
+    "object": "object-0.o",
+    "load_error": -2,
+    "program": "map_kptr_match_type",
+    "program_id": 0,
+    "target_btf_id": 0,
+    "target_binding": null,
+    "publication": null,
+    "tier": "pipeline_bug",
+    "context": {
+      "program_type": 26,
+      "attach_type": 59,
+      "flags": 3072,
+      "attach_btf_id": 0
+    },
+    "verified_error": -2,
+    "rejection": "ldimm64 failed to find the address for kernel symbol '.str.271.8989'.\nverification time 1406 usec\nstack depth 152\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+    "verifier_log": null,
+    "native_error": 0,
+    "native_rejection": null
+  },
+  "client_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_rc": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_rc": {
+    "before-publication": 0,
+    "published": null,
+    "midrun": null,
+    "before-withdraw": null,
+    "after-withdraw": 0
+  },
+  "database_integrity_rc": 0,
+  "build": {
+    "command": [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "--output-sync=target",
+      "-j4",
+      "-C",
+      "/src/kernel-tools/tools/lib/bpf",
+      "OUTPUT=/build/",
+      "/build/libbpf.so"
+    ],
+    "workload": "libbpf",
+    "lease_ms": null,
+    "lease_result": null,
+    "returncode": 0,
+    "wall_ns": 54292513243,
+    "child_user_seconds": 41.830742,
+    "child_system_seconds": 18.171266,
+    "maximum_child_rss_kib": 145472,
+    "library_bytes": 1975704,
+    "elf_returncode": 0,
+    "validation_returncode": 0
+  },
+  "publication_controller_rc": 1,
+  "launch_rc": 1,
+  "build_controller_rc": 0,
+  "publication_ns": null,
+  "detach_ns": null,
+  "active_clients": {
+    "before-publication": {
+      "nginx": true,
+      "redis": true,
+      "database": true
+    },
+    "published": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "before-withdraw": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    }
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "holder": null,
+  "holder_post_withdraw_fdinfo": null,
+  "export": {
+    "elapsed_seconds": 797.1769073456526,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "publication_stderr": "libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.source_origins\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: prog 'map_kptr_match_type': BPF program load failed: -ENOENT\nlibbpf: prog 'map_kptr_match_type': failed to load: -ENOENT\nlibbpf: failed to load object 'object-0'\nverified rejection\tmap_kptr_match_type\t-2\nldimm64 failed to find the address for kernel symbol '.str.271.8989'.\nverification time 1406 usec\nstack depth 152\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\nlibbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.source_origins\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: prog 'map_kptr_match_type': BPF program load failed: -ENOENT\nlibbpf: prog 'map_kptr_match_type': failed to load: -ENOENT\nlibbpf: failed to load object 'object-0'\nload diagnostic\tobject-0.o\t-2\nldimm64 failed to find the address for kernel symbol '.str.271.8989'.\nverification time 648 usec\nstack depth 152\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\npipeline bug: load object-0.o: No such file or directory (-2)\nimage-link: No such file or directory (-2)\n",
+  "limits": [
+    "Missing publication-phase,timing and holder records remain null.",
+    "No dedicated entry witness,full resident JIT capture,complete composition,callback drain or physical retirement is established;run_cnt0 is not an absence-of-execution proof.",
+    "Zero reported nginx request errors does not establish changed-version execution or a paired performance gain.",
+    "Ordinary/trusted missing-symbol load failures,processed0,are not body-safety verdicts or successful trusted execution. Exported verifier_log null is retained;trusted retry diagnostic remains in publication.stderr."
+  ]
+}
