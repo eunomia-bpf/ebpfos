@@ -62,8 +62,15 @@ VERIFY服务侧case2的1903原组10/10臂、5/5对完成，parent0。按operator
 −13和site拒绝保持；结果不表示verified-safe、显著性或持续安装，逐臂绑定已恢复。
 完整十臂原始结果、配对差、parent收据及最终判定在cohort-1903/result.json。
 
-真实修复在线流的新增快照为59个结束guest、53份发布收据：25次完整发布恢复、
-2次部分发布、26份无可运行绑定，另有4次OOM和2个缺最终状态的执行故障。
+真实修复批次终态为61个保留包guest均结束、54份发布收据：25次完整发布恢复、
+2次部分发布、27份无可运行绑定，另7次无判定=4次OOM、2个执行故障缺最终状态、
+1次加载前hpet时钟预检退出；18条无包生产失败另列，pending0。1822/1823父回执
+均rc1，错误完整保留。统计读器修正早退导出遗漏，旧59个已完成行逐字段不变，
+历史快照及六数字定义不改。最终逐版本表/原始记录见final-20261127T0506。
+最后bpf_bprintf_prepare普通/受信均−2缺.str.9291，processed0、未发布；
+六clientworker/初末字节/构建数据库检查0、nginx错误0，不作新版本执行或收益证明。
+早退的__perf_event_disable/__perf_remove_from_context无加载或服务判定，
+所有缺失字段保持未知，批次结果收集完成，不重跑。
 新增get_data普通verified17（114insns）发布恢复1/1，250.341749/0.095593ms；
 reserve_mem_release_by_name和map_kptr_match_type普通/受信均−2缺字符串符号，
 processed0、未发布。三臂clientworker/构建数据库及五阶段或初末字节检查0，

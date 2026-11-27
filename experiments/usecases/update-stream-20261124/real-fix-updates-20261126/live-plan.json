@@ -2435,7 +2435,8 @@
     "LD": 0,
     "AR": 0
   },
-  "guest_runs": "not yet submitted",
+  "guest_runs": "Retained batch collection complete:61 ended guests including1 pre-load clock failure;54 publication receipts;parents1822/1823return1,all errors retained",
   "production_results": "missing18-producer-1849/results.json",
-  "completion_jobs": "live-remaining-submission.json"
+  "completion_jobs": "live-remaining-submission.json",
+  "final_result": "final-20261127T0506/batch-completion.json"
 }

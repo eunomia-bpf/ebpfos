@@ -2564,3 +2564,80 @@ failures stays fixed. Service1903 is already complete and kept under the
 corrected median rule;its trusted result is not rejudged here. No new guest,
 producer,compile,settings,checker or admission change;image CC/LD/AR0/0/0.
 Data-only update,no new code tests.
+
+## Final retained real-fix batch collection (RQ2,RQ5)
+
+Question: for every retained changed version,what code verdict,binding,
+restoration and workload result actually remains? The original61 retained
+packages run with the unchanged Native image,2GiB/4vCPU guests and existing
+nginx/Redis/PostgreSQL plus libbpf workload. No image or package is rebuilt
+for this collection. The79 requested commits/103 function pairs include18
+production failures without a retained package;they are not guest successes.
+
+Both remaining parent jobs have ended:1822/trial1795701435858585369 at
+05:01:55.732217858Z and1823/trial1795701436655049401 at05:02:49.591210588Z,
+2026-11-27. Both actual receipts return1. Their full worker logs and memory
+records are retained under final-20261127T0506/batches/. Return1 and the
+per-arm failures remain visible;no job or guest is replayed.
+
+| Final category | Versions | Meaning |
+|---|---:|---|
+|Complete binding publication/restoration|25|Observed runnable bindings and complete transaction|
+|Partial publication|2|Incomplete retained transaction|
+|No runnable binding,with publication receipt|27|Includes failed loads and loaded table-only bodies|
+|No final publication receipt|7|4 guest OOM,2 execution faults without final status,1 pre-load clock failure|
+|No retained package|18|Production failure;no guest success inferred|
+|Pending retained versions|0|Both batches ended;no next guest or collector is needed|
+
+The final61 ended guest count includes60 previously recognized transaction
+completion/failure records plus one early clock-precheck exit. Version
+1e7abfeb23c1 (__perf_event_disable/__perf_remove_from_context) has an
+extracted clock-not-ready record:controller skipped because clocksource
+stays hpet after60seconds. Its actual export returns0 with a guest completion
+marker after69.04755266569555s. It has no application,load,verifier,
+publication,restoration or service result. All such fields stay null;this is
+not a verifier rejection. Complete raw26 files and observations.json are
+retained under live-commits/1e7abfeb23c12bf46f6457e4a3e1a1a300d50619/.
+
+The existing reader previously required a contention record or incomplete
+export to mark this guest ended,leaving its complete early exit unaccounted.
+Source61f56d0906 now recognizes the extracted clock failure together with
+its successful completion export and states that it exited before load.
+This is a report-only completion classification correction. Historical
+snapshots remain unchanged;no timing setting,clock policy,admission or
+six-number measurement definition changes.
+
+The last newly ended transaction guest,a9a532d35ebb bpf_bprintf_prepare,
+fails ordinary/trusted load-2 for missing.str.9291,processed0,stack112,
+1219/24271us. The snprintf variable-arguments note and actual trusted
+stderr remain beside the terminal missing-symbol diagnosis;exported
+verifier_log stays null. Final loaded0,publication attempted false,
+operations0,pipeline_bugs1,package return-2,launch/controller1;no pause,
+holder or restoration. Initial/final byte checks,six client/worker statuses,
+build/ELF/validation/build-controller and pg_amcheck return0. Published,
+midrun and before-withdraw byte phases and middle scope snapshots stay null.
+All three clients are active initially and in the after-withdraw snapshot.
+nginx6532.2requests/s,p9989.4ms,connect/read/write/timeout/HTTP errors0;
+libbpf build39.405584395s,pgbench6004 transactions/0 failed. Export0 has a
+completion marker,elapsed220.00860632956028s and no debugger. This is not
+body-safety admission,changed-version execution or a paired gain. Complete
+raw162 files and observations.json are retained under live-commits/a9a532d35ebbdd5e6f604019c48fa007f098df04/.
+
+Committed reader source61f56d0906 is checked by report1973/trial
+1795756103773782157 after dry-run0 and exact request inspection;actual
+returncode0,1GiB reference/address-space limit. Its final tables,per-version
+categories,clock correction and parent receipts are in final-20261127T0506/,
+with batch-completion.json as the final index. Every field of the previous59
+completed rows is unchanged. The existing clock exit and the last new guest
+account for the change from59 to61;there is no rerun. Image CC/LD/AR0/0/0.
+
+There are54 publication receipts:25 complete,2 partial and27 without runnable
+binding. Automatic4 service/4 integrity failures count captured statuses;
+they do not count every nginx request error or turn unknown fault outcomes
+into successes. Per-version reasons,code tiers,bindings and missing evidence
+stay explicit. A restored binding is separate from actual entry execution,
+composition,queued callbacks and physical retirement. Those obligations
+remain open wherever their evidence is missing. The retained batch collection
+is complete despite its failures;no pending measurement result remains.
+The separate service1903 result stays keep under the operator median rule,
+trusted unverified,timeouts195/106 retained,and is not rejudged here.

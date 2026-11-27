@@ -1,0 +1,72 @@
+{
+  "commit": "1e7abfeb23c12bf46f6457e4a3e1a1a300d50619",
+  "publication": null,
+  "load": null,
+  "client_rc": {
+    "nginx": null,
+    "redis": null,
+    "database": null
+  },
+  "worker_rc": {
+    "nginx": null,
+    "redis": null,
+    "database": null
+  },
+  "byte_integrity_rc": {
+    "before-publication": null,
+    "published": null,
+    "midrun": null,
+    "before-withdraw": null,
+    "after-withdraw": null
+  },
+  "database_integrity_rc": null,
+  "build": null,
+  "publication_controller_rc": null,
+  "launch_rc": null,
+  "build_controller_rc": null,
+  "publication_ns": null,
+  "detach_ns": null,
+  "active_clients": {
+    "before-publication": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "published": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "before-withdraw": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    },
+    "after-withdraw": {
+      "nginx": null,
+      "redis": null,
+      "database": null
+    }
+  },
+  "nginx_errors": null,
+  "holder": null,
+  "holder_post_withdraw_fdinfo": null,
+  "export": {
+    "elapsed_seconds": 69.04755266569555,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "publication_stderr": null,
+  "limits": [
+    "Missing phase,status,timing,holder and code verdict records remain null.",
+    "Export completion is not a successful load,publication,execution,integrity check or physical retirement.",
+    "No dedicated entry witness,composition,callback drain or paired performance gain is established.",
+    "Guest exits before workloads/load when clocksource stays hpet after60seconds. No code verdict or service result exists;this is not a verifier rejection. Counted as an ended guest from extracted clock failure plus successful completion export."
+  ],
+  "clock_precheck": {
+    "clock-before": "hpet",
+    "clock-after": "hpet",
+    "clock-wait-seconds": "60",
+    "clock-not-ready": "controller skipped: clocksource hpet"
+  }
+}

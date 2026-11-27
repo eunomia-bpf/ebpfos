@@ -1,0 +1,565 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "status": "complete retained batch collection;no rerun",
+  "report_source_commit": "61f56d0906",
+  "report_job": 1973,
+  "parents": [
+    {
+      "job": 1822,
+      "trial": "/workspaces/store/queue/job-1822/trials/1795701435858585369",
+      "returncode": 1,
+      "completed_utc": "2026-11-27T05:01:55.732217858Z",
+      "request": "batches/1822/request.json",
+      "receipt": "batches/1822/receipt.json"
+    },
+    {
+      "job": 1823,
+      "trial": "/workspaces/store/queue/job-1823/trials/1795701436655049401",
+      "returncode": 1,
+      "completed_utc": "2026-11-27T05:02:49.591210588Z",
+      "request": "batches/1823/request.json",
+      "receipt": "batches/1823/receipt.json"
+    }
+  ],
+  "summary": {
+    "research_questions": [
+      "RQ2"
+    ],
+    "requested_commits": 79,
+    "requested_function_pairs": 103,
+    "retained_packages": 61,
+    "receipts_observed": 54,
+    "completed_guest_arms": 61,
+    "completed_without_publication_receipt": 7,
+    "completed_service_failures": 4,
+    "completed_integrity_failures": 4,
+    "commits_with_runnable_publication": 27,
+    "complete_publication_transactions": 25,
+    "partial_publication_transactions": 2,
+    "commits_without_retained_package": 18,
+    "no_runnable_binding_receipts": 27,
+    "C_frontends": 0,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "scope": "Actual retained transactions only. Unrun and missing packages stay in denominator. Loaded table-only bodies are separate from bindings. Current full caller coverage, historical-baseline correspondence and entry execution stay open."
+  },
+  "categories": {
+    "complete": [
+      {
+        "commit": "12cd315a7b6a7d7db3f69d98bfe3909275e9451d",
+        "functions": "futex_private_hash_put",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "36e6dc9f9caeb5885a51b102187b51af1d0de19d",
+        "functions": "futex_hash_allocate",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "ff252ed45c8263525f2f54d81c5fa6d547fba344",
+        "functions": "futex_hash_allocate",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "19b4be0717fa83265d66aea836b7022d898422cf",
+        "functions": "futex_pivot_pending",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "2d2b2ed7bdcc6df4942292318c5455b5e94ba525",
+        "functions": "setattr_prepare",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "74bb1eaf72d185a78c879eb2678ea500f82f46a8",
+        "functions": "eventfs_remove_rec",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "7568e9e717e7540bd05bcc007f5d76fcaff3cdff",
+        "functions": "ring_buffer_subbuf_order_set",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b",
+        "functions": "proc_ns_get_link;proc_ns_readlink",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "1ddf73ad334f2030a19052c1bbfc393eeca93749",
+        "functions": "trace_probe_match_command_args",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "57027f36023190c727527668932f439bcc2ceb62",
+        "functions": "trace_user_fault_read",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "159fdc3e01dca5fdbc412fcd8b239895733a270d",
+        "functions": "enable_trigger_private_data_free;event_enable_trigger_free",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3",
+        "functions": "rhashtable_walk_start_check",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "bfcc8e8d8a495bb34cae9e620adfb75fb13a3954",
+        "functions": "send_sigio;send_sigurg",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "ee1f40759a50b1800c98c1c369afd5b3e44ad987",
+        "functions": "dentry_create",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "dd3dba6c2270f0da97218e11ecbb1fc52f30119e",
+        "functions": "serial8250_handle_irq",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "f611db9b771b2b6775357555d2517af044fca4f0",
+        "functions": "try_to_unmap_one",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "555702282d4536a865dfffb1cd4f6028f196e7e8",
+        "functions": "memfd_add_seals",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "a4153538fcd2361c4e0039eb103265492d26044e",
+        "functions": "process_srcu;srcu_gp_start_if_needed",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "004a777879ff629f6e0ca3d09ad09fa3452bcc4d",
+        "functions": "dma_map_resource",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "81b582784518196eff1050212a046bc29d3a05dd",
+        "functions": "irq_work_sync",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "cefc3d1c1d828355e8d4f265a3cd902f39a3f610",
+        "functions": "ns_ioctl",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8",
+        "functions": "flush_rcu_sheaves_on_cache",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+        "functions": "rb_iter_reset;ring_buffer_iter_advance;ring_buffer_iter_dropped",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6",
+        "functions": "post_alloc_hook;prep_new_page",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1",
+        "functions": "get_data",
+        "reason": "",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      }
+    ],
+    "partial": [
+      {
+        "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+        "functions": "eventfs_create_dir;eventfs_create_events_dir;eventfs_iterate;eventfs_remove_rec",
+        "reason": "eventfs_create_dir: load_error=-22; \neventfs_create_events_dir: load_error=-22; \neventfs_iterate: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.13.22222'.\nverification time 23148 usec\nstack depth 64\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+        "functions": "create_kmalloc_caches;new_kmalloc_cache;do_kmem_cache_create",
+        "reason": "create_kmalloc_caches: load_error=-2; The function panic with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.169.12816'.\nverification time 460 usec\nstack depth 0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\nnew_kmalloc_cache: load_error=-2; The function panic with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.169.12816'.\nverification time 9858 usec\nstack depth 0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      }
+    ],
+    "no_binding": [
+      {
+        "commit": "b66529dc933ed2a698b5bf1a7e4ce652b4861a5e",
+        "functions": "check_mem_reg",
+        "reason": "check_mem_reg: load_error=-2; The function bpf_log with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.259.9074'.\nverification time 5266 usec\nstack depth 136+240+16+96+80+112+0+0+24+80+0+0+80\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "d7c413bd421ce91093ae68adcac223c87937e36b",
+        "functions": "alloc_pid",
+        "reason": "alloc_pid: load_error=-2; ldimm64 failed to find the address for kernel symbol 'alloc_pid.__key'.\nverification time 1419 usec\nstack depth 336\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a",
+        "functions": "rb_allocate_cpu_buffer",
+        "reason": "rb_allocate_cpu_buffer: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol 'init_completion.__key'.\nverification time 23850 usec\nstack depth 64+0+0+0+0+0+8+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "c4d0c93d246945898d4ee33c42179e083b88ca0e",
+        "functions": "rb_allocate_cpu_buffer",
+        "reason": "rb_allocate_cpu_buffer: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol 'init_completion.__key'.\nverification time 6189 usec\nstack depth 64+0+0+0+0+0+8+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "f128740f39ab28d1f4ad5bdd10f3e117eec0c374",
+        "functions": "trace_event_update_all",
+        "reason": "trace_event_update_all: load_error=-22; ",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe",
+        "functions": "bsp_init_amd",
+        "reason": "bsp_init_amd: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.2.2185'.\nverification time 1100 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "cad531c857f4886c1871b181085efe6b1b9bc7c1",
+        "functions": "traceprobe_expand_meta_args",
+        "reason": "traceprobe_expand_meta_args: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.12.8622'.\nverification time 750 usec\nstack depth 16\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "6f9fe8087bf13c577d63d6553999af34920daccd",
+        "functions": "rb_allocate_cpu_buffer",
+        "reason": "rb_allocate_cpu_buffer: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol 'init_completion.__key'.\nverification time 33784 usec\nstack depth 64+0+0+0+0+0+8+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "4349e4dd25b2e66cbd59dde429dd83b15131f9d0",
+        "functions": "kmem_cache_init",
+        "reason": "kmem_cache_init: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.13716'.\nverification time 16426 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+        "functions": "do_thaw_all_callback;filesystems_freeze_callback;filesystems_thaw_callback",
+        "reason": "do_thaw_all_callback: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.29.13949'.\nverification time 11284 usec\nstack depth 72\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\nfilesystems_freeze_callback: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.30.13950'.\nverification time 7464 usec\nstack depth 64\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\nfilesystems_thaw_callback: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.30.13950'.\nverification time 845 usec\nstack depth 72\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "02d6f022c7ff6b6c2444b36a0fcc1728656c6199",
+        "functions": "__set_print_fmt",
+        "reason": "__set_print_fmt: load_error=-2; The function snprintf with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.139.8649'.\nverification time 1262 usec\nstack depth 56\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "43a23dfe0024afd3d2b0232e987d0292919a9b24",
+        "functions": "__ftrace_set_clr_event_nolock",
+        "reason": "__ftrace_set_clr_event_nolock: load_error=-22; ",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+        "functions": "__check_buffer_access;check_buffer_access;check_tp_buffer_access",
+        "reason": "__check_buffer_access: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.305.9072'.\nverification time 762 usec\nstack depth 128\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\ncheck_buffer_access: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.329.9070'.\nverification time 22795 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\ncheck_tp_buffer_access: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.51.11391'.\nverification time 572 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "aac98ec816b080cc49c4dd55e8e61ffdfae73aee",
+        "functions": "parse_probe_arg",
+        "reason": "parse_probe_arg: load_error=-22; ",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "fcb813b12e5ba8d17d71fd560f724434a7dd85f5",
+        "functions": "bus_add_device",
+        "reason": "bus_add_device: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.21709'.\nverification time 1226 usec\nstack depth 16\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "a7b01a2dfc6d18360651d737d5a320b53b6b5697",
+        "functions": "faux_bus_init;faux_device_create_with_groups",
+        "reason": "faux_bus_init: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.2.22174'.\nverification time 731 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n\nfaux_device_create_with_groups: load_error=-22; ",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "55363fa0a04524d11efeaadee734d2db1756ed27",
+        "functions": "rt_mutex_start_proxy_lock",
+        "reason": "rt_mutex_start_proxy_lock: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.2.5370'.\nverification time 11134 usec\nstack depth 16+56+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce",
+        "functions": "__get_vm_area_node",
+        "reason": "__get_vm_area_node: load_error=-22; ",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "93614949dc86f068e3c32c32cf1ee2a2323177a7",
+        "functions": "statmount_mnt_idmap",
+        "reason": "statmount_mnt_idmap: load_error=-2; The function seq_printf with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.15097'.\nverification time 1074 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "9052ea2ee2233be5d4786b8909151ca2bfbedf99",
+        "functions": "vm_normal_page",
+        "reason": "vm_normal_page: load_error=-2; The function _printk with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.10.13042'.\nverification time 37572 usec\nstack depth 0+24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "661b296ac50b45e8828423208b711f5bdae78570",
+        "functions": "eventfs_iterate",
+        "reason": "eventfs_iterate: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.13.22222'.\nverification time 21938 usec\nstack depth 64\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "286d151c45ef2ed40e9e017628d3cb828ba26622",
+        "functions": "eventfs_create_dir",
+        "reason": "eventfs_create_dir: load_error=-22; ",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "974ac49a9a068b0591a59f65c63eb06579a13091",
+        "functions": "copy_process",
+        "reason": "copy_process: load_error=-2; ldimm64 failed to find the address for kernel symbol 'copy_signal.__key'.\nverification time 278998 usec\nstack depth 144+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "8f4a16200785f49cf02c5b71bdfe7a9dab63f23a",
+        "functions": "__sched_fork",
+        "reason": "Loaded programs have no observed text or operations binding",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "b1f267b2ea79fb31ccd14cf1c723720586004bc1",
+        "functions": "reserve_mem_release_by_name",
+        "reason": "reserve_mem_release_by_name: load_error=-2; The function snprintf with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.11.13654'.\nverification time 14114 usec\nstack depth 48\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "a9a532d35ebbdd5e6f604019c48fa007f098df04",
+        "functions": "bpf_bprintf_prepare",
+        "reason": "bpf_bprintf_prepare: load_error=-2; The function snprintf with variable args is unsupported.\nldimm64 failed to find the address for kernel symbol '.str.9291'.\nverification time 1219 usec\nstack depth 112\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "da1d615ce49a47986a8864e2371a26e97861085c",
+        "functions": "map_kptr_match_type",
+        "reason": "map_kptr_match_type: load_error=-2; ldimm64 failed to find the address for kernel symbol '.str.271.8989'.\nverification time 1406 usec\nstack depth 152\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      }
+    ],
+    "no_verdict": [
+      {
+        "commit": "1e7abfeb23c12bf46f6457e4a3e1a1a300d50619",
+        "functions": "__perf_event_disable;__perf_remove_from_context",
+        "reason": "Guest exited before load: controller skipped: clocksource hpet",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "3cc26c8907db0f5d1ff8043b5851ee572e9b3c98",
+        "functions": "walk_page_range_debug;vmap_range_noflush",
+        "reason": "Missing run/publication.json; publication.rc=137",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "83c756f3f7a5b1ef720d710de9dfd035b5caadd3",
+        "functions": "regex_match_full",
+        "reason": "Missing run/publication.json; publication.rc=137",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "b174d40adda6678c52cf5268a7bb0a21967b16a8",
+        "functions": "__trace_probe_log_err",
+        "reason": "Missing run/publication.json; publication.rc=137",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "ad1cafa1bdaa71da85d71cac053838bbe97852b6",
+        "functions": "release_task;lock_task_sighand",
+        "reason": "Missing run/publication.json; publication.rc=unobserved",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29",
+        "functions": "zap_other_threads",
+        "reason": "Missing run/publication.json; publication.rc=unobserved",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "708f6926f61f71e09b5e9fd668b9882ccd46e69f",
+        "functions": "internal_create_group",
+        "reason": "Missing run/publication.json; publication.rc=137",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      }
+    ],
+    "no_retained_package": [
+      {
+        "commit": "5215ea00a747eca34cb2f603cfef91fef76c2558",
+        "functions": "hid_set_field",
+        "reason": "no post-fix entry produced\ndrivers/hid/hid-core.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/hid/.hid-core.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "7e65a89124c1cdce0f4b3195a95cdb6456539955",
+        "functions": "ftrace_free_mem",
+        "reason": "patch did not apply to current source\nreverse: checking file kernel/trace/ftrace.c\nHunk #1 FAILED at 8282.\nHunk #2 FAILED at 8293.\n2 out of 2 hunks FAILED\n\nforward: checking file kernel/trace/ftrace.c\nHunk #1 FAILED at 8282.\nHunk #2 succeeded at 8277 (offset -15 lines).\n1 out of 2 hunks FAILED\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "bd75a42cea7ef4a3ca3e59f200aeae17b8d74478",
+        "functions": "update_ftrace_direct_mod",
+        "reason": "no post-fix entry produced\nkernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "35f8e0989985de09b29af407315af2e9cf31dd67",
+        "functions": "update_ftrace_direct_del",
+        "reason": "no post-fix entry produced\nkernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd",
+        "functions": "ftrace_find_rec_direct",
+        "reason": "no post-fix entry produced\nkernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "2e509ef60ee41a2da0deb062c262bb530143fb37",
+        "functions": "byd_disconnect",
+        "reason": "no post-fix entry produced\ndrivers/input/mouse/byd.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/input/mouse/.byd.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "eaffa1495e4fe6330aeff9f323ea3d48b01f118a",
+        "functions": "adjust_ptr_min_max_vals;adjust_reg_min_max_vals",
+        "reason": "patch did not apply to current source\nreverse: checking file kernel/bpf/verifier.c\nHunk #1 FAILED at 13837.\nHunk #2 FAILED at 13894.\nHunk #3 FAILED at 15138.\n3 out of 3 hunks FAILED\n\nforward: checking file kernel/bpf/verifier.c\nHunk #1 FAILED at 13837.\nHunk #2 succeeded at 19549 (offset 5656 lines).\nHunk #3 succeeded at 20868 (offset 5731 lines).\n1 out of 3 hunks FAILED\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "06c275a6c0a953ef1d763d11a6891fcc69ae2ac0",
+        "functions": "hprobe_expire",
+        "reason": "no post-fix entry produced\nkernel/events/uprobes.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/events/.uprobes.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "f7e22bcbec1affd03f136ef681c6678fb15e4378",
+        "functions": "pagemap_scan_pte_hole",
+        "reason": "no post-fix entry produced\nfs/proc/task_mmu.c: no emitted entry",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "51b4c3743ab223703e68aa6e959195e9e562bebe",
+        "functions": "cppc_allow_fast_switch",
+        "reason": "no post-fix entry produced\ndrivers/acpi/cppc_acpi.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/acpi/.cppc_acpi.o.cmd'\ndrivers/cpufreq/cppc_cpufreq.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/cpufreq/.cppc_cpufreq.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "9703abd39ef0493a60c4a89c8a4172dcee1d1ae8",
+        "functions": "cppc_set_perf",
+        "reason": "no post-fix entry produced\ndrivers/acpi/cppc_acpi.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/acpi/.cppc_acpi.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "e807c9193d9493c7a0d039158ebb955050a76df1",
+        "functions": "ftrace_graph_release;ftrace_graph_write;ftrace_regex_release;ftrace_regex_write",
+        "reason": "no post-fix entry produced\nkernel/trace/ftrace.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.ftrace.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "1e8d254cb586b98177f5dbe8bc1623f1194f1335",
+        "functions": "eprobe_dyn_event_match",
+        "reason": "no post-fix entry produced\nkernel/trace/trace_eprobe.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/kernel/trace/.trace_eprobe.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "74be188eb2dc1c99d63986167b9a67d415fe7326",
+        "functions": "vcs_write",
+        "reason": "no post-fix entry produced\ndrivers/tty/vt/vc_screen.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/tty/vt/.vc_screen.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "1d1546027b6a4e1eff40f3075e0ce38cb6d2d075",
+        "functions": "hwp_get_cpu_scaling",
+        "reason": "no post-fix entry produced\ndrivers/cpufreq/intel_pstate.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/cpufreq/.intel_pstate.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "074d60a49e54cbc2c988046092c5a87e6dcf6e7a",
+        "functions": "hid_report_raw_event",
+        "reason": "no post-fix entry produced\ndrivers/hid/hid-core.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/hid/.hid-core.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "37792091ab28ba030fd8d61184c47d4d51294170",
+        "functions": "mbox_controller_register",
+        "reason": "no post-fix entry produced\ndrivers/mailbox/mailbox.c: [Errno 2] No such file or directory: '/workspaces/store/trees/edit-loop-native/build/drivers/mailbox/.mailbox.o.cmd'",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      },
+      {
+        "commit": "fb66e20130f95a93ffea1677252526a9e39170b2",
+        "functions": "arena_alloc_pages",
+        "reason": "no post-fix entry produced\nkernel/bpf/arena.c: no emitted entry\nSOURCE_INVARIANTS sites=2 arg_nonnull=0\ncall to __compiletime_assert_612 marked \"dontcall-error\": min(page_cnt, (1UL << (12 + 1)) / sizeof(struct page *)) signedness error\nretained incomplete BPF output: /workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/missing-components-c642/fb66e20130f95a93ffea1677252526a9e39170b2/component-0/compiled/17/.stage-9izfwctt/program.o.new.pending-86e193\n",
+        "code_execution": "unobserved; no entry witness in this cohort"
+      }
+    ]
+  },
+  "category_counts": {
+    "complete": 25,
+    "partial": 2,
+    "no_binding": 27,
+    "no_verdict": 7,
+    "no_retained_package": 18
+  },
+  "pending_packaged_versions": 0,
+  "clock_precheck_correction": {
+    "commit": "1e7abfeb23c12bf46f6457e4a3e1a1a300d50619",
+    "previous_completion_observed": false,
+    "completion_observed": true,
+    "reason": "Clock failure file plus completed export establish ended guest;no load or service verdict. Previous59 completed rows unchanged;historical snapshots retained."
+  },
+  "last_new_guest": "a9a532d35ebbdd5e6f604019c48fa007f098df04",
+  "no_verdict_breakdown": {
+    "guest_oom": 4,
+    "execution_fault_without_final_status": 2,
+    "clock_precheck_before_load": 1
+  },
+  "service_1903": "completed separately;keep median paired nginx p99 delta-87.8ms,trusted unverified,timeouts195/106",
+  "limits": [
+    "79 requested commits/103 function pairs include18 without retained packages;these are not successful execution trials.",
+    "Binding restoration is separate from entry execution,composition and physical retirement;those facts remain open where unobserved.",
+    "Parent job returncodes1 and all raw errors retained;no replay or benchmark/image/loader/pipeline change.",
+    "Six whole-image measurement definitions and published historical snapshots are unchanged."
+  ]
+}
