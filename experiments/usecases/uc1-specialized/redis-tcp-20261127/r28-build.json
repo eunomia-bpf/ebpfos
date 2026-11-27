@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "r2 production complete;finite preflight/report next",
+  "status": "r2 finite preflight2121 and report2122 running;no cohort started",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -53,5 +53,9 @@
       "failures": 2,
       "pending": 18
     }
-  ]
+  ],
+  "current_preflight_job": 2121,
+  "current_preflight_receipt": "/workspaces/store/queue/job-2121/trials/1795810671222331813/receipt.json",
+  "current_report_job": 2122,
+  "current_report_receipt": "/workspaces/store/queue/job-2122/trials/1795810672152189774/receipt.json"
 }
