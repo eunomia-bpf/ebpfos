@@ -1858,3 +1858,56 @@ Population79 commits/103 functions,61 packages and18 production failures
 remains fixed.1903 still has4/10 arms,2/5 pairs at turn start,with its
 original cohort and keep rule unchanged. No new guest,producer,compile,
 settings,checker or admission change;image CC/LD/AR0/0/0.
+
+## Forty-second ended guest: memfd version (RQ2,RQ5)
+
+555702282d45 requests one text entry for memfd_add_seals. Ordinary
+verification rejects-13 after3 instructions,R8 invalid access through
+trusted_ptr_or_null_,stack depth80+0. The trusted retry loads program17
+and explicitly skips the safety proof. The retained no-legacy-stack-size
+note concerns memfd_folio_has_extra_refs and states that the kernel checks
+BTF frames;it does not change the ordinary rejection. The earlier trusted
+load log's no-entry-binding message precedes the actual kernel_rule
+receipt,whose target_binding error is0 and published/restored are true.
+
+| Observation | Result |
+|---|---:|
+|Loaded verified /trusted programs|0 /1|
+|Published /restored entries|1 /1|
+|Publication /restoration errors|0 /0|
+|Publish /detach pause ms|366.613449 /0.624884|
+|Background libbpf build seconds|124.840399280|
+|Build /ELF /validation /controller /launch returncodes|all0|
+|Six service client/worker returncodes|all0|
+|Five named byte-integrity phase returncodes|all0|
+|pg_amcheck /pgbench failed transactions|0 /0|
+|pgbench processed transactions|668|
+|nginx request timeouts|30|
+
+Operations and pipeline_bugs are0. nginx connect/read/write/HTTP errors
+are0;its30 timeouts remain errors despite successful client/worker exits.
+Only Redis is active before publication and in the published snapshot;
+all clients have finished before withdrawal. These snapshots do not prove
+that all services ran concurrently in the changed version's scope.
+
+Holder13126 FD3 still identifies program17 after withdrawal. Its reported
+JIT4259B,memlock4096B and acquisition RSS13860864B remain separate
+observations. The log's4096B JIT-address span is not a complete resident
+JIT capture. No dedicated entry witness,full composition proof,callback
+drain or physical retirement is established;run_cnt0 does not prove the
+body was unexecuted. The guest export returns0 with a completion marker
+after3737.713778415695s. This is a retained workload result,not a paired
+performance gain or a verified-safe execution claim. Full raw data and
+observations.json are saved in live-commits/555702282d4536a865dfffb1cd4f6028f196e7e8/.
+
+Existing report1933/trial1795739281277220027 passes dry-run and exact
+request inspection,then returns0 under1GiB reference/address-space limit.
+progress-20261127T0027 retains the tables and job resources. Every field
+of the previous41 completed rows stays unchanged. The snapshot is42 ended
+guests/37 publication receipts:17 complete,2 partial,18 without runnable
+binding,plus3 prior OOM interruptions and2 execution-fault guests lacking
+final status. Automatic3 service/3 integrity failures count statuses,not
+all request errors or unknown final outcomes. Population79 commits/103
+functions,61 packages and18 production failures remains fixed.1903 is
+still4/10 arms,2/5 pairs at turn start. No new guest,producer,compile,
+settings,checker or admission change;image CC/LD/AR0/0/0.
