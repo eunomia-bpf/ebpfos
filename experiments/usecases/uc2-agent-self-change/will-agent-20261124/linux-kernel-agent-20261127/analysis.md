@@ -212,3 +212,27 @@ No ordinary verdict/publication/build delta is claimed yet. The prior memset coh
 ## Original grouped-store cohort2073 submitted
 
 Both existing switch-prepare calls returned0/syntax passed; execution pending. Source/ordinary/site/cohort rule committed before timing. Selected request `/workspaces/store/queue/job-2073/trials/1795796006861250382/request.json`, VERIFY/kvm8GiB reference/12GiB AS; state at recording `{"Running": {"enqueued_at": "2026-11-27T16:13:27.308958068Z", "start": "2026-11-27T16:13:27.416706359Z"}}`. Command `prlimit --as=12884901888 -- sh experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/run-zero-word8-five.sh`. One original five-pair cohort,10 arms; same plan/settings/disk/scoped build and service peers. Actual publication/tier/scope,integrity,build delta and service tails must come from its original exported rows. No result or kept gain is claimed while running.
+
+## Complete original word8 cohort2073
+
+The original ten arms/five pairs completed rc0,queue end2026-11-27T17:16:30.906618572Z.
+Raw nanosecond paired differences (candidate-control seconds):
+-50.422339079,+8.745250251,+56.172458353,+7.360024626,-13.311101202;
+median+7.360024626 => WITHDRAW by the prewritten rule,independent review pending.
+All ten launch/build/ELF/validation/client/service returns and all five phase
+integrity checks are0. Each candidate actually loads verified1/trusted0 and
+publishes/restores one entry with0 errors/pipeline bugs; operation counters0
+are not a zero-entry publication. Retained raw has scope/setup records.
+
+Service p99ms control/candidate by pair:
+nginx[302.26,7.53,7.53,7.70,7.66]/[105.36,8.05,12.69,207.84,7.60];
+PostgreSQL[416.751,74.282,73.830,67.922,79.588]/[261.892,78.790,92.249,100.948,73.230].
+Redis SET/GET tails are in windows.csv and versions.csv. Host load/runqueue
+changes markedly after pair0: both of its builds exceed430s; later builds
+are156-216s. Retain every row,including this environmental shift; no pair
+dropped,no quiet-host run,and no universal causal slowdown claim. This is a
+negative local keep decision,not a direct comparison against earlier memset
+cohort2060 under different contention. First-profile anchor remains
+2026-11-27T12:52:56.768135562Z; no new-loop kept gain through15814.138483010s
+at this cohort end. This is an observed no-gain boundary,not time to a gain.
+No replay or frozen image/kernel/toolchain compilation occurred.

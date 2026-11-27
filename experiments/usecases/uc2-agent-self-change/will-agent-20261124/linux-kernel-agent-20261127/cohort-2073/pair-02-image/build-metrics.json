@@ -1,0 +1,42 @@
+{
+  "command": [
+    [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "-C",
+      "/src/linux-7.1.8",
+      "O=/build/linux-kernel",
+      "KBUILD_BUILD_HOST=guest",
+      "KBUILD_BUILD_USER=build",
+      "KBUILD_BUILD_TIMESTAMP=2026-11-27",
+      "tinyconfig"
+    ],
+    [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/make",
+      "-C",
+      "/src/linux-7.1.8",
+      "-j4",
+      "O=/build/linux-kernel",
+      "KBUILD_BUILD_HOST=guest",
+      "KBUILD_BUILD_USER=build",
+      "KBUILD_BUILD_TIMESTAMP=2026-11-27",
+      "vmlinux"
+    ]
+  ],
+  "workload": "linux-kernel",
+  "lease_ms": null,
+  "lease_result": null,
+  "returncode": 0,
+  "wall_ns": 159525926716,
+  "child_user_seconds": 204.938864,
+  "child_system_seconds": 35.124469,
+  "maximum_child_rss_kib": 168600,
+  "library_bytes": 3056784,
+  "elf_returncode": 0,
+  "validation_returncode": 0
+}
