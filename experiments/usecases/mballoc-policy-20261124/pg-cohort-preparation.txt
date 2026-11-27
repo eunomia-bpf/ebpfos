@@ -18,3 +18,10 @@ Command: prlimit --as=12884901888 -- sh experiments/usecases/mballoc-policy-2026
 Lane VERIFY, group kvm, memory reference8GiB. Actual selected task Running;
 first original arm adapter and qemu-system-x86 process observed.
 Performance/publication/integrity results remain pending.
+
+Readyfix source b44de15718 pushed; ten generated guest preparations again rc0.
+Both control top-level script and candidate scoped-services.sh use the same
+warm-ready event loop. SQL/scale200/16clients/4workers/T60 unchanged.
+Only-cohort continuation job2017, selected request:
+/workspaces/store/queue/job-2017/trials/1795772156260519989/request.json
+Lane VERIFY, group kvm, memory reference8GiB.

@@ -460,3 +460,15 @@ contains no OOM kill. Full guest output/serial, scripts and queue receipt
 are retained in pg-cohort-failed-2014. No performance inference is made.
 The named repair uses event readiness in this profile and continues the
 original five-pair plan with fresh readyfix raw names, keeping the failed disk.
+
+### Repaired continuation submitted as 2017
+
+Readiness repair b44de15718 was committed/pushed before all ten script
+preparations returned zero. The actual control script and candidate
+scoped-services script both wait for the original warm-ready event.
+The same five-pair cohort continues as **2017**, selected request
+/workspaces/store/queue/job-2017/trials/1795772156260519989/request.json.
+Queue-selected command/lane/group are the intended script/VERIFY/kvm, with
+8GiB memory reference and the same 12GiB address-space limit. Results remain
+pending. Job2014's failed setup and disk are retained; no measured arm was
+excluded or repeated and no second performance cohort was introduced.

@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 P1准备超时修复完成 b44de15718；失败2014原始数据保留。续作业2017/trial1795772156260519989已提交并核对真实queue请求，VERIFY/kvm/8GiB参考/12GiB地址上限；十臂prepare0、两臂同一ready事件，原五对参数和保留规则不变。尚无完整配对结果，不作收益判定。
+
 VERIFY 2026-11-27 P1作业2014已结束rc1：首控制臂guest launch124，scale200灌20M行用289.42s后仍在建主键，原warm-ready固定6000×0.05s准备循环提前退出；无scan/TPS/完整配对/发布结果。导出0仅为归档；GFP_ATOMIC order1页分配警告保留，未见OOM-kill，队列peakPSS2264801280B、budget_exceeded=false。14份原始归档/脚本/回执在pg-cohort-failed-2014，原盘保留。具名修复仅本profile改为等待原ready事件，host watchdog及scale/clients/SQL/时长/放置/规则不变，原五对用readyfix路径续跑，尚未提交续作业。
 
 VERIFY 2026-11-27 P1：计划/源码完成7f8fd41750；十臂真实脚本prepare均0、psql依赖67文件missing0。唯一五对KVM作业2014已提交并核对队列选中trial1795771587381066941（VERIFY/kvm/8GiB参考、12GiB地址上限），首个original臂QEMU正在运行。scale200/16clients/4workers/60s、同路径与放置不变，无完整配对/收益判定；无镜像编译或新检查。完成后收集原十臂raw/scan/TPS/完整性/发布恢复/host contention，不重提cohort。
