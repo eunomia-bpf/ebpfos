@@ -31,10 +31,13 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-value-r21",
-  "status": "source ready;production/admission pending",
+  "status": "serialized-cache-value single-component production queued",
   "host_protocol_reference": {
     "job": 2045,
     "returncode": 0,
     "scope": "unchanged framing only;not changed kernel state/lookup proof"
-  }
+  },
+  "source_commit": "16e5f99388",
+  "producer_job": "2050",
+  "producer_receipt": "/workspaces/store/queue/job-2050/trials/1795784217306640671/receipt.json"
 }
