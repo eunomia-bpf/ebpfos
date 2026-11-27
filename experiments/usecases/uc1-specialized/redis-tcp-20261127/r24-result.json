@@ -1,0 +1,38 @@
+{
+  "source_commit": "69718fb704",
+  "producer_job": 2075,
+  "admission_job": 2076,
+  "review_job": 2077,
+  "outer_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_sendmsg-original",
+      "normal": "verified",
+      "site": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-single-copy-r24",
+      "normal": "load_infrastructure",
+      "site": "open",
+      "failures": 0,
+      "pending": 2
+    }
+  ],
+  "guest_oom": true,
+  "killed_processes": [
+    "python3.12 pid75",
+    "python3.12 pid68",
+    "image_export pid71"
+  ],
+  "candidate_control_present": false,
+  "candidate_direct_status": "load_infrastructure",
+  "candidate_child_status": 9,
+  "candidate_terminal": null,
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-single-copy-sites-20261127",
+  "limits": "Candidate ordinaryunknown/siteOPEN2;verbose replay precedes exporter control and OOM may prevent control. No exact loop attribution."
+}

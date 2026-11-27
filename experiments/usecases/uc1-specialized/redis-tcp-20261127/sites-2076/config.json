@@ -1,0 +1,26 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "tcp_sendmsg-original",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-single-copy-r24",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    },
+    {
+      "id": "tcp_sendmsg-single-copy-r24",
+      "baseline": "tcp_sendmsg-original",
+      "family": "redis-tcp-get-single-copy-r24",
+      "files": "{tree}/raw/redis-tcp-single-copy-20261127/package/files.json",
+      "functions": [
+        "tcp_sendmsg"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "mount_bpffs": true,
+  "log_bytes": 301989888
+}
