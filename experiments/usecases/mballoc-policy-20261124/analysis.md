@@ -549,3 +549,29 @@ Final-unstarted continuation2034 selects
 verified VERIFY/kvm/8GiB reference and12GiB AS, source b77dae3acb. The explicit
 02-r4 resume argument selects exactly the four unstarted03/04 cells.
 No earlier attempted arm is rerun. Results and final review remain pending.
+
+### Job2034 terminal matrix
+
+Job2034 ended rc1 after all four remaining03/04 cells were attempted. Each
+ended with guest console inactive for600s and no final guest export. The
+full retained configurations, scripts, serial, host contention samples and
+job memory/receipt records are under pg-cohort-2034. Its peak proportional
+process-tree memory is2,357,473,280B with aggregate_budget_exceeded=false.
+Candidate serial shows trusted loading and inner publication/restoration
+lines, but these are not complete outer lifetime/integrity receipts. Missing
+scan/TPS/PG integrity/end-state values remain blank in pg-cohort-arms.csv.
+
+All ten original-plan cells have now been attempted once: four runner passes,
+one fully exported overlap-rejected candidate and five incomplete guests.
+The only complete control/candidate metric pairs are00/01. The original
+five-pair keep rule cannot be evaluated from those two pairs; missing
+observations are not zero gain or a verifier rejection. The earlier job2014
+was a separate retained setup failure repaired before this timed matrix.
+
+The standard script's Redis benchmark is request-count bounded rather than
+duration bounded. A fully exported02-r4 Redis client lasted624.36s and
+completed0. The five incomplete guests' last records establish console
+silence, not whether that specific client was advancing or stalled.
+A fresh independent result review is in progress over plan/code/all raw
+records to assess interpretation and whether a demonstrated tool defect
+exists. No failed timed arm has been repeated at this point.

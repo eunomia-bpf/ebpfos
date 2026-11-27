@@ -5,7 +5,7 @@ complete,01,r4,1837.516,2685902848,2039824,271.546134,516.716,0,0,0,"{""linked_o
 complete,01,original,1907.081,2685902848,2039824,84.583208,6378.664,0,0,0,null,18.98,1170.457359
 guest_incomplete,02,original,,,,,,,,,,,
 overlap_rejected,02,r4,3971.810,2685902848,2039824,601.147663,135.413,0,0,0,"{""linked_operations"":0,""restored_operations"":0,""returncode"":0,""linked_entries"":1,""restored_entries"":1,""loaded_programs"":{""verified"":0,""trusted"":1},""publication_attempted"":true,""publication_error"":0,""restoration_error"":0,""function_counts"":{""verified"":0,""trusted"":1,""native"":0},""refused"":0,""pipeline_bugs"":0}",18.5,1227672.691391
-unstarted,03,r4,,,,,,,,,,,
-unstarted,03,original,,,,,,,,,,,
-unstarted,04,original,,,,,,,,,,,
-unstarted,04,r4,,,,,,,,,,,
+guest_incomplete,03,r4,,,,,,,,,,,
+guest_incomplete,03,original,,,,,,,,,,,
+guest_incomplete,04,original,,,,,,,,,,,
+guest_incomplete,04,r4,,,,,,,,,,,

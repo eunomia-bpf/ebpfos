@@ -252,3 +252,9 @@ complete integrity/pub-rest0, but the existing overlap check rejects its
 finished nginx client. No pair02 control data is available; no paired benefit
 is assigned. Four unstarted arms remain; continue those once, preserve all
 failures, and perform final interpretation after their terminal results.
+
+P1 job2034 terminated after all remaining03/04 cells: four more console-idle
+600s incomplete guests. All ten planned cells are terminal (four runner
+passes, one exported overlap rejection, five incomplete). Two metric pairs
+exist; the original five-pair keep rule cannot be computed. Independent
+result review of raw/code/plan is pending; missing rows remain explicit.
