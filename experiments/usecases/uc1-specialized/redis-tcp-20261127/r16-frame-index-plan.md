@@ -33,3 +33,27 @@ establish shared state2/socket3/cache9 for that guest,not application lifetime
 or complete site proof. No publication,execution or timing follows from this
 source step;no gain is predicted. Source semantics,ordinary bounds,site
 premises and runtime ownership remain distinct evidence obligations.
+
+
+## Continuation after report 2002's guest OOM
+
+Report 2002 is already recorded by 7eedb92250. Its kernel log names OOM
+kills of three python3.12 helpers and image_export; outer return code zero
+and RT_COMPONENT_COMPLETE do not supply the missing I/O loader results.
+Both I/O roots remain unknown/open2. Close is ordinary verified (2755
+instructions) but site open60, including unresolved map-state mutex and
+cookie call correspondence; a repeat close load cannot resolve those facts.
+
+The next admission step reuses producer2000's exact retained r16 objects,
+with each I/O root and its original in a separate report. This removes
+simultaneous verification of the two complex candidates as a possible cause
+of the named guest OOM. It changes only request grouping. Frozen 6144 MiB,
+four CPUs, four loader workers, 60 CPU seconds and log level7 stay unchanged;
+there is no producer/image build, new contract, budget increase, publication,
+execution or timed repeat. This is infrastructure recovery for incomplete
+admission, not another performance cohort or a new source spelling. The
+existing report tool executes each pair's ordinary and verbose captures.
+Keep any further OOM or CPU-limit/incomplete result. Once the jobs end,
+collect/review with the existing sites module, retaining raw data and the
+ordinary controls. Close's existing open60 remains a distinct unresolved
+site obligation even if the two I/O loads complete.
