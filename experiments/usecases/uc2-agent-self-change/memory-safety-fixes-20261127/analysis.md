@@ -79,3 +79,103 @@ full prepared package/IR/source artifacts remain in the persistent components
 path named in producer-halves.csv (about830MB across the complete corpus).
 No whole-image compilation,publication,execution or new check. Ordinary/site
 results are pending; production and a dry-run establish no safety verdict.
+
+## Full retained matrix result
+
+The original remaining replay2098 completed rc0; all75 selected entries have
+ordinary verdicts and unchanged-exporter controls. Including the two MS031
+preflight entries once, the fixed40-pair corpus has80 selected halves:
+
+| Outcome | Halves |
+| --- | ---: |
+| Ordinary rejected | 66 |
+| Ordinary verified | 9 |
+| Symbol-resolution infrastructure failure | 2 |
+| Production failure | 3 |
+
+| Paired ordinary outcome | Pairs |
+| --- | ---: |
+| Both rejected | 32 |
+| Both verified | 4 |
+| Old rejected, new verified | 1 |
+| Old verified, new rejected | 0 |
+| Both infrastructure failure | 1 |
+| Production incomplete | 2 |
+
+ordinary-verdicts.csv retains all80 halves, first diagnostic PC/source,
+full diagnostic identity, processed instructions, direct/control errno,
+entry abstract state, native-sequence flag, raw location and upstream commit.
+paired-verdicts.csv retains all40 pairs and fault-correspondence reasons.
+For accepted rows a last successful PC is not labeled a refusal PC. Printed
+source comments refer to the configured projection, not automatically the
+historical patch coordinates. MS026 prints xattr.c:0: its PC is retained but
+exact source-line correspondence is unknown.
+
+All77 emitted entries have full untruncated diagnostics, unambiguous submitted
+captures and BPF_PROG_LOAD execution, with matching direct/control errno. This
+is loading, not execution of the selected function. MS002-old/new resolve no
+mm_init.__key and process zero instructions; they are not safety rejections.
+MS006-new and MS039-old/new remain the three production/API failures, with
+all original diagnostics preserved. No omitted half is counted as accepted
+or as a detected bug.
+
+The site report is separate:69 rejected,4 accepted,4 open across77 entries.
+It is report-only and includes baseline-control/correspondence obligations;
+its counts are not ordinary admission counts. In particular MS010-new is
+ordinary verified but site rejected because the old baseline rejects.
+Unchanged old-input acceptance is reflexive. Full reports/raw are retained.
+
+### Transition and fault-location limit
+
+The only raw refused-before/admitted-after pair is MS010 tcp_sk_exit_batch,
+upstream647b81ddefc6364290e67bf33c89d54971f8995e. Old PC8 at projected
+tcp_ipv4.c:3559 rejects a nullable list-derived R7+1048 hashinfo load before
+inet_pernet_hashinfo_free. The upstream report identifies a concurrent
+inet_twsk_kill use-after-free of ehash/hashinfo after purge misses a running
+timer; the fix adds synchronize_net before freeing private hashinfo. The
+observed nullable read is not that concurrent freed-memory use.
+
+The actual generated entry abstraction also differs: old R1 is
+trusted_ptr_list_head, fixed R1 is mem(sz=16); fixed list-derived values
+become scalar and their dereferences are admitted, with C/D/E notes retained.
+Both use original=False and no source codegen exemptions. This is an observed
+input difference, not an isolated causal effect of the lifetime fix. No
+fault-specific detection or equivalent-input safety improvement follows.
+
+Both-admitted pairs are MS003 dup_task_struct, MS005 inet_csk_accept,
+MS030 ext4_find_inline_entry and MS031 ext4_group_desc_csum. Three of the
+nine verified halves (MS010-new and both MS030 halves) contain native
+sequences; six are marked non-native sequence. Results concern these actual
+submitted entry packages, not whole-source/callee safety. The32 both-refused
+pairs diagnose earlier nullable/root/field/list accesses; per-pair reasons
+identify the distinct independently reported fault. fault_site_refusal=no
+means no matching fault refusal in the observed diagnostic, not proof that
+the bug is universally undetectable or unreachable. Missing code-verifier
+outcomes stay unknown, including the incomplete MS006 pair.
+
+### Review and conclusion
+
+Fresh independent review is retained in result-review.md. Its judgment is
+incomplete for a full80-half code-verifier comparison, with all40 selected
+pairs having terminal pipeline outcomes; the fault-specific hypothesis is
+inconclusive. This is supporting evidence of a mechanism/selected-corpus
+boundary, not a general safety proof, bug prevalence estimate or direct
+thesis challenge. The fixed corpus spans27 commits/34 commit-TU groups;
+multiple functions do not become independent bugs. Historical-body cases use
+current configured surrounding headers. Initial direction-invalid projections
+remain excluded and retained. No case was replaced after its outcome.
+
+Original site review2099/trial1795806787170117432 and redundant report2100/
+trial1795807074452205262 both completed rc0. Their selected requests, receipts,
+resources and full report are retained in matrix-review. During continuation,
+an additional identical report2101 was submitted without first finding those
+completed jobs. It was stopped as redundant (receipt1, Pueue Killed); its
+records remain, no site-review process remains, and no guest/producer/verifier
+replay was repeated. The full report copy uses the same75 retained inputs. Reporters share the
+output path;2101 also emitted a full compact summary near its stop, so the
+last file writer is not attributed to2100. Its killed receipt remains a
+failed wrapper outcome despite that summary. No extra run result is counted.
+
+Return to the retained agent-loop work; do not repeat this matrix to alter its
+outcome. No image/kernel/Native build, new check/grant, publication, unsafe
+execution, timing cohort, tuning or paper change occurred in this result step.

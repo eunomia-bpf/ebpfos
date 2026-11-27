@@ -1,0 +1,17 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "review",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/matrix-sites"
+  ],
+  "cwd": "/workspaces/repository",
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8.0
+}
