@@ -270,12 +270,23 @@ def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<
                                 original_log_level=struct.unpack_from('<I',raw,24)[0],
                                 scope='direct normal BPF_PROG_LOAD; prepared buffers read from unchanged exporter; same BTF/map objects via pidfd_getfd')
                             direct_load(lib,pid,raw,record,path,level,log_bytes,cpu_seconds)
-                            pending[pid] = path
+                            pending[pid] = (path, raw)
                             print('verbose normal load %d/%d %s' % (len(seen),len(rows),key[0]),flush=True)
                 elif info.raw[0] == 2 and pid in pending:
-                    path = pending.pop(pid)
-                    (out/(path.stem+'-control.json')).write_text(json.dumps(dict(
-                        exporter_syscall_result=struct.unpack_from('<q',info.raw,24)[0]))+'\n')
+                    path, raw = pending.pop(pid)
+                    control = dict(exporter_syscall_result=struct.unpack_from('<q',info.raw,24)[0])
+                    # The exporter is stopped at this load's syscall exit.
+                    # Observe its own existing log before parallel stderr
+                    # interleaves it with another load. Never change the
+                    # buffer, log level, load inputs or syscall result.
+                    level, size, address = struct.unpack_from('<IIQ',raw,24)
+                    control.update(log_level=level,log_bytes=size)
+                    if address and size:
+                        try:
+                            control['diagnostic'] = remote_read(lib,pid,address,size).split(b'\0',1)[0].decode(errors='replace')
+                        except OSError as error:
+                            control['log_read_error'] = str(error)
+                    (out/(path.stem+'-control.json')).write_text(json.dumps(control)+'\n')
             delivered = stop if not event and stop not in (signal.SIGTRAP,signal.SIGTRAP|0x80,signal.SIGSTOP) else 0
             ptrace(24,pid,0,delivered)
     finally:
