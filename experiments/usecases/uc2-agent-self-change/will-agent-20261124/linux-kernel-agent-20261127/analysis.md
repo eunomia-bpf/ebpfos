@@ -85,3 +85,18 @@ or a repeat of any kept version. Their existing-producer outputs and normal/
 site verdicts are pending. Proposed source does not establish admission,
 execution or benefit; every outcome will remain in versions.csv. The global
 prewritten five-pair rule applies separately if a version is admitted.
+
+Static plan follow-up found no semantic blocker within the declared allocator
+contracts/configurations. Producers2051 (page-zero-contiguous-bulk, selected
+trial1795785438931987907) and2052 (pcp-refill-count-branch, selected
+trial1795785439932116862) were submitted after source8bd7ffd5ff. Both use the
+existing prepare.py, heavy queue,8GiB memory reference/12GiB AS, and only their
+one C component version. No new publication/timing has been submitted yet.
+
+Both actual producers completed0:2051 in11.856s and2052 in14.929s, one
+component entry each. Exact package/original ELF inputs, metadata, flat source,
+frontend/lowering logs and queue resources are retained in producer-2051/2052.
+This is production only, not verification or execution. Existing site replay
+combines the four original/candidate requests in one6GiB guest, preserving
+per-version baseline IDs and verdicts while avoiding duplicate replay boots.
+No budget, verifier or site rule is changed.

@@ -9,3 +9,19 @@ matched scoped paired execution must establish candidate benefit. Five-pair
 rules, failure retention and coordinator-cohort non-repetition are explicit.
 The example --duration spacing was corrected before commit/preparation.
 No extra gate, test or profiling run was requested.
+
+## Follow-up1: retained prefix and two C versions
+
+The same reviewer inspected the proposed definitions and frozen source
+contracts. It found no semantic defect blocking production/admission.
+For kernel_init_pages, the two actual callers pass a contiguous buddy range;
+the frozen direct mapping makes kmap/kunmap an address/no-op pair and the
+existing architecture clear_pages accepts the whole range. Positive-count
+handling preserves non-positive no-write behaviour and avoids zero-length
+entry into an unrolled architecture loop. KASAN disable/enable stays outside.
+For __rmqueue_pcplist, rmqueue_bulk returns the number actually appended and
+both call paths hold the PCP lock, so added-count0 is equivalent to the second
+empty-list test. Accounting, removal and bad-page retry remain.
+The conclusion is limited to legal allocator inputs, the original lock
+contract and declared configurations, not arbitrary page/list states or a
+BPF proof. Real producer, ordinary/site and execution results remain needed.
