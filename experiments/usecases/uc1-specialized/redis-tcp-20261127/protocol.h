@@ -21,15 +21,15 @@ static inline int rc_number(const unsigned char *p, unsigned int n,
 {
 	unsigned int i = *at, v = 0;
 	int negative = 0;
-	if (i == n) return 0;
+	if (i >= n) return 0;
 	if (p[i] == '-') { negative = 1; i++; }
-	if (i == n) return 0;
+	if (i >= n) return 0;
 	if (p[i] < '0' || p[i] > '9') return -1;
 	for (; i < n && p[i] >= '0' && p[i] <= '9'; i++) {
 		if (v > RC_FRAME) return -1;
 		v = v * 10 + p[i] - '0';
 	}
-	if (i == n || i + 1 == n) return 0;
+	if (i >= n || n - i < 2) return 0;
 	if (p[i] != '\r' || p[i+1] != '\n') return -1;
 	*at = i + 2;
 	*value = negative ? -(int)v : (int)v;
@@ -48,7 +48,7 @@ static inline int rc_command_frame(const unsigned char *p, unsigned int n,
 	if (count < 1 || count > 4) return -1;
 	command->count = count;
 	for (i = 0; i < count; i++) {
-		if (at == n) return 0;
+		if (at >= n) return 0;
 		if (p[at++] != '$') return -1;
 		status = rc_number(p, n, &at, &size);
 		if (status <= 0) return status;
@@ -84,12 +84,12 @@ static inline int rc_reply_frame(const unsigned char *p, unsigned int n)
 	int size, status;
 	while (remaining) {
 		unsigned char kind;
-		if (at == n) return 0;
+		if (at >= n) return 0;
 		kind = p[at++];
 		remaining--;
 		if (kind == '+' || kind == '-' || kind == ':') {
 			while (at < n && p[at] != '\r') at++;
-			if (at == n || at + 1 == n) return 0;
+			if (at >= n || n - at < 2) return 0;
 			if (p[at+1] != '\n') return -1;
 			at += 2;
 			continue;
