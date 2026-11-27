@@ -1,0 +1,54 @@
+{
+  "report": 1969,
+  "version": "local-length-r9",
+  "producer": 1964,
+  "returncode": 0,
+  "entries": [
+    {
+      "function": "tcp_recvmsg",
+      "verbose_load_error": -28,
+      "log_level": 7,
+      "log_bytes": 16777216,
+      "log_true_size": 49518978,
+      "log_truncated": true,
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\ninvalid access to map value, value_size=22640 off=22640 size=1\nR0 min value is outside of the allowed memory range\nverification time 5058527 usec\nstack depth 392+8+0+80\nprocessed 83558 insns (limit 32000000) max_states_per_insn 4 total_states 1075 peak_states 1076 mark_read 0\n"
+      }
+    },
+    {
+      "function": "tcp_sendmsg",
+      "verbose_load_error": -28,
+      "log_level": 7,
+      "log_bytes": 16777216,
+      "log_true_size": 39165403,
+      "log_truncated": true,
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR4 unbounded memory access, make sure to bounds check any such access\nverification time 1680494 usec\nstack depth 184\nprocessed 58625 insns (limit 32000000) max_states_per_insn 4 total_states 923 peak_states 957 mark_read 0\n"
+      }
+    }
+  ],
+  "receive_terminal": {
+    "instruction": 525,
+    "source": "protocol.h:28 digit loop",
+    "cursor": 5200,
+    "map_base": 17440,
+    "map_value_size": 22640,
+    "n_max": 2147483647
+  },
+  "send_terminal": {
+    "instruction": 384,
+    "source": "state.h rc_output compaction, lowered memmove",
+    "remaining_min_signed": -1,
+    "remaining_max_unsigned": 4294967295
+  },
+  "published": false,
+  "execution": false,
+  "site_complete": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-local-length-tail-sites-20261127"
+}
