@@ -176,8 +176,23 @@ def main():
   (OUT/'get-result.json').write_text(json.dumps(result,indent=2)+'\n')
   shutdown=subprocess.run(['redis-cli','shutdown','nosave'],capture_output=True,text=True)
   (OUT/'redis-shutdown.json').write_text(json.dumps(dict(returncode=shutdown.returncode,stdout=shutdown.stdout,stderr=shutdown.stderr))+'\n')
-  if fd is not None:
-   time.sleep(.02)
-   (OUT/'socket-after-shutdown.json').write_text(json.dumps(socket_state())+'\n')
-   os.close(fd)
+  # shutdown's command reply is not completion of process/socket teardown.
+  # Retain the loaded graphs until Redis is stopped and installed callbacks
+  # have gone through the existing close restoration/state removal.
+  drain=[];start=time.monotonic()
+  while True:
+   running=[]
+   for pid in (OUT/'redis-server-pids').read_text().split():
+    try:
+     state=Path('/proc/'+pid+'/stat').read_text().rsplit(')',1)[1].split()[0]
+     if state not in ('Z','X'):running.append(int(pid))
+    except FileNotFoundError:pass
+   states=socket_state() if fd is not None else []
+   drain.append(dict(seconds=time.monotonic()-start,running_pids=running,socket_entries=len(states)))
+   (OUT/'shutdown-drain.json').write_text(json.dumps(drain)+'\n')
+   if not running and not states:break
+   progress('shutdown-drain '+str(len(running))+' processes '+str(len(states))+' sockets')
+   time.sleep(.05)
+  (OUT/'socket-after-shutdown.json').write_text(json.dumps(states)+'\n')
+  if fd is not None:os.close(fd)
 if __name__=='__main__':main()

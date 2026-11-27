@@ -66,3 +66,17 @@ Represent the same18 compared bytes as8+8+2 byte-copied little-endian integer
 constants on this frozen x86 target;no protocol condition,guard,limit,compiler,
 verifier,Native binding,workload or map is changed. This is a source expression
 repair,not a timed-cohort repeat. A finite preflight still precedes timing.
+
+Lifecycle diagnostic after2121:binaryhits2/RedisGETdelta0/wakeup0 and snapshot
+integrity pass,but fixed20ms after shutdown leaves1 socket map record. The
+shutdown command reply is not process/socket operation completion.2125 was
+stopped for this named resource-completion bug after one completed stock arm;
+its partial candidate and all raw remain in interrupted-2125. No gain verdict.
+Replace the arbitrary sleep with completion of actual Redis process exit and
+the already tracked socket callback state returning empty,while keeping the
+loader child alive. This is post-workload resource drainage,not a call-path
+check,host quiet criterion or a performance gate.2127 diagnoses this boundary
+with the same compiled component before any further candidate timing. Preserve
+and reuse the valid stock arm;retry an interrupted arm only under this named
+bug if resource completion is established. Do not mutate the current runner
+while a cohort is running. Full abrupt-kill lifetime remains outside the claim.
