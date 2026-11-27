@@ -1,5 +1,12 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
+November27 USECASE03c40ede30 repeats the shared-document race: staging the
+whole todo after inspecting its diff captured VERIFY's concurrently added
+block-index preparation paragraph. Its bytes remain unchanged and VERIFY's
+4952922fd9 supplies the companion sources and validation ownership. The
+subsequent shared todo publication uses the existing owned-row helper;
+explicit ordinary paths are reserved for that step's complete owned files.
+
 The [October31 draft-merge repair](../../archive/experiments/p-compiler/publication-draft-merges/analysis.md)
 finds that the publication helper also refused disjoint incoming and pending
 changes in the same file. The existing integration function now uses Git's

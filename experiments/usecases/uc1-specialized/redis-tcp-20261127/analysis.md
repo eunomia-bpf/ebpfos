@@ -1,6 +1,33 @@
 # Redis TCP GET component: production and admission results
 
-Current: r14 source0a2f611478 keeps both bulk ends in the existing32-bit
+Current r15 at2e21da4c8a requires the five shared framing helpers and
+rc_compact to inline,without changing any statement or guard. Question:
+does this preserve the caller's length relations through ordinary admission?
+Producer1995 completed0/three entries;the retained receive/send IR definition
+lists show these helpers no longer remain as independent subprograms. Host
+protocol compile1994/run1996 passed ASan/UBSan. First ordinary/item19 report1997
+completed outer/inner/export/launch0 with RT_COMPONENT_COMPLETE,at unchanged
+6144MiB/4CPU/4workers/60s limits and12GiB address-space ceiling;27GiB host
+memory was available before submission. Its actual request was checked.
+
+| Candidate root | Ordinary control | Processed instructions | Item19 | Published/task time/services p99/integrity |
+|---|---|---|---|---|
+| tcp_recvmsg | -13,map end22640,PC920 | 260822 | rejected,2pending | no/not measured |
+| tcp_sendmsg | -13,map end22640,PC181 | 139168 | rejected,2pending | no/not measured |
+| tcp_close | verified | 2755 | open60 | no/not measured |
+
+All originals verified/siteaccepted. The two I/O verbose traces remain
+truncated/incomplete(-28),separate from their complete ordinary refusal
+controls. Conclusion: inlining took effect but did not establish normal I/O
+admission;the hypothesis alone is insufficient. No candidate was published
+or executed,and there is no task-time,Redis performance,p99,guest integrity
+or first-kept-gain result for this component. Independent shared map identity,
+lifetime and site obligations remain unresolved. No extra guard,contract,
+permission,budget,trusted fallback or repeated cohort was introduced.
+See r15-result.json,sites-1997,r15-inline-framing-plan.md,r15-build.json,
+producer-1995 and protocol-1994/1996;all original raw output stays in place.
+
+R14 historical: source0a2f611478 keeps both bulk ends in the existing32-bit
 cursor width. First ordinary/item19 report1991 completed with outer/inner/
 export/launch0 and RT_COMPONENT_COMPLETE. The ordinary receive control
 rejects-13 for unbounded memory access at PC594 (134382 processed);send

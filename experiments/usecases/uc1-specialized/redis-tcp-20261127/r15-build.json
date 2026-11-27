@@ -46,7 +46,7 @@
   "host_run_command": [
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
-  "status": "host ASan/UBSan diagnostic1996 and producer1995 complete0;first ordinary/site report not yet submitted",
+  "status": "first ordinary/item19 report1997 complete0;recv/send ordinary refused-13 and site rejected;close ordinary verified/site open60;no publication/execution/timing",
   "host_protocol_diagnostic": {
     "compile_job": 1994,
     "run_job": 1996,
@@ -59,5 +59,7 @@
   "producer_job": 1995,
   "producer_request": "/workspaces/store/queue/job-1995/trials/1795758930020119784/request.json",
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "admission_job": 1997,
+  "admission_request": "/workspaces/store/queue/job-1997/trials/1795759019242547159/request.json"
 }

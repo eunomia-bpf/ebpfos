@@ -1,0 +1,165 @@
+{
+  "version": "redis-tcp-cache-inline-framing-r15",
+  "source_commit": "2e21da4c8a",
+  "producer": 1995,
+  "report": 1997,
+  "returncode": 0,
+  "inner_loader_returncode": 0,
+  "export_returncode": 0,
+  "launch_returncode": 0,
+  "controls": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "object": "site-input-000000.o",
+      "ordinary_file": "attempt-000005-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 5115 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 187,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 53,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-inline-framing-r15",
+      "function": "tcp_recvmsg",
+      "object": "site-input-000002.o",
+      "ordinary_file": "attempt-000006-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\ninvalid access to map value, value_size=22640 off=22640 size=1\nR3 max value is outside of the allowed memory range\nverification time 999008 usec\nstack depth 424+80\nprocessed 260822 insns (limit 32000000) max_states_per_insn 9 total_states 3955 peak_states 3889 mark_read 0\n"
+      },
+      "ordinary_status": "rejected",
+      "ordinary_load_error": "-13",
+      "processed": 260822,
+      "direct_status": "incomplete",
+      "direct_load_error": -28,
+      "direct_log_truncated": true,
+      "last_instruction": 920,
+      "terminal_diagnostic": "R3 max value is outside of the allowed memory range",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "object": "site-input-000004.o",
+      "ordinary_file": "attempt-000003-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 1928 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 14,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 13,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-inline-framing-r15",
+      "function": "tcp_sendmsg",
+      "object": "site-input-000006.o",
+      "ordinary_file": "attempt-000004-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\ninvalid access to map value, value_size=22640 off=22640 size=1\nR5 max value is outside of the allowed memory range\nverification time 131916 usec\nstack depth 184\nprocessed 139168 insns (limit 32000000) max_states_per_insn 9 total_states 2429 peak_states 2835 mark_read 0\n"
+      },
+      "ordinary_status": "rejected",
+      "ordinary_load_error": "-13",
+      "processed": 139168,
+      "direct_status": "incomplete",
+      "direct_load_error": -28,
+      "direct_log_truncated": true,
+      "last_instruction": 181,
+      "terminal_diagnostic": "R5 max value is outside of the allowed memory range",
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_close-original",
+      "function": "tcp_close",
+      "object": "site-input-000008.o",
+      "ordinary_file": "attempt-000002-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 9,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 4390 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 39,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 20,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: memory store)",
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_close-inline-framing-r15",
+      "function": "tcp_close",
+      "object": "site-input-000010.o",
+      "ordinary_file": "attempt-000001-control.json.gz",
+      "ordinary_control": {
+        "exporter_syscall_result": 10,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 9050 usec\nstack depth 24\nprocessed 2755 insns (limit 32000000) max_states_per_insn 12 total_states 90 peak_states 40 mark_read 0\n"
+      },
+      "ordinary_status": "verified",
+      "ordinary_load_error": "0",
+      "processed": 2755,
+      "direct_status": "verified",
+      "direct_load_error": 0,
+      "direct_log_truncated": false,
+      "last_instruction": 32,
+      "terminal_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)",
+      "site": "open",
+      "site_failures": 0,
+      "site_pending": 60
+    }
+  ],
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "host_protocol_diagnostic": {
+    "compile_job": 1994,
+    "run_job": 1996,
+    "returncode": 0,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-inline-framing-sites-20261127",
+  "limits": "Inlining is present in emitted source IR but did not establish normal I/O admission. Ordinary I/O controls refuse -13 at map end; direct verbose logs stay truncated/incomplete. Close normal verifies and site remains open60. No publication,execution,timing,new guards,contracts or grants."
+}
