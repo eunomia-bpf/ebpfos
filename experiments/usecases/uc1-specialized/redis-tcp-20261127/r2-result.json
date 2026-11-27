@@ -1,0 +1,21 @@
+{
+  "version": "redis-tcp-cache-map-r2",
+  "producer_job": 1940,
+  "producer_returncode": 0,
+  "entries": 3,
+  "site_job": 1941,
+  "site_returncode": 0,
+  "bpffs_mount_rc": 0,
+  "export_load_error": -95,
+  "ordinary_status": "incomplete: no candidate BPF_PROG_LOAD; libbpf rejected static map linkage before syscall",
+  "site_status": "open",
+  "first_diagnostic": "map 'uc1_redis_state': unsupported map linkage static.",
+  "retained_ir": "@uc1_redis_state = weak_odr hidden global ... section .maps",
+  "cause": "batch_units.cpp represents unique source initializers as weak_odr; map requires BTF_VAR_GLOBAL_ALLOCATED",
+  "published": false,
+  "actual_entry": null,
+  "throughput": null,
+  "p99": null,
+  "integrity_client_compile": "cc -O2 -g -Wall -Werror passed; not run against Redis",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-sites-20261127"
+}

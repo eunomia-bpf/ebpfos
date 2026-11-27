@@ -61,3 +61,21 @@ and records that mount's stdout/stderr/rc before the unchanged exporter. This
 does not initialize map contents or change load flags, verifier inputs,
 budgets or instruction bytes. The r2 report dry run has six inputs, no missing
 maps and the unchanged 6144 MiB/four-CPU/four-worker/60-second setup.
+
+Result: 1940 compiled all three roots; 1941 completed six diagnostic attempts,
+with bpffs mount rc 0. Originals verified/site accepted. All candidates fail
+inside libbpf before BPF_PROG_LOAD: `unsupported map linkage static`, -95.
+Their normal result is incomplete and site is open, not an instruction-level
+verifier refusal. Retained load.bc declares the map `weak_odr hidden global`
+although its source debug declaration is nonlocal. `batch_units.cpp` turns
+unique C initializers into weak_odr when splitting source units. The BTF map
+declaration must instead be GLOBAL_ALLOCATED. Full diagnostic evidence is
+retained in `sites-1941/` and `r2-result.json`; no program ran.
+
+The untimed value-check client `integrity.c` compiled with cc -O2 -g -Wall
+-Werror into the persistent build directory. It has not run against Redis.
+It compares repeated GETs and cross-connection SET/GETs using distinct binary
+values, checks ordered pipelined replies, then compares those replies with
+Redis's own MGET array. MGET deliberately falls back and disables caching, so
+the client belongs after the measured GET window, never before it. A passing
+client alone would not establish cache hits or a kernel entry witness.

@@ -28,10 +28,11 @@
     "--recipe",
     "net/ipv4/.tcp.o.cmd"
   ],
-  "status": "ordinary/site submitted; compiled map sharing not yet witnessed",
+  "status": "incomplete: no candidate BPF_PROG_LOAD; libbpf rejected static map linkage before syscall",
   "build_image": false,
   "producer_returncode": 0,
   "producer_entries": 3,
   "site_job": "1941",
-  "site_request": "/workspaces/store/queue/job-1941/trials/1795745932143087608/request.json"
+  "site_request": "/workspaces/store/queue/job-1941/trials/1795745932143087608/request.json",
+  "site_returncode": 0
 }
