@@ -1,6 +1,14 @@
 # Redis TCP GET component: production and admission results
 
-Current: r12 producer1981 compiled three roots;host ASan/UBSan diagnostic1980
+Current: r13 source cd221a82c9 reuses the already checked bulk-end quantity
+in both command and reply framing,with no additional guard sites or budgets.
+Existing host ASan/UBSan diagnostic1985 and three-root producer1986 both
+completed0. First ordinary/item19 report1987 is running;there is no admission
+result,publication,entry execution or timing claim. Frozen image/settings
+remain unchanged. Inputs and dry-run are r13-build.json/r13-site-config.json;
+producer/protocol records are retained in producer-1986 and protocol-1984/1985.
+
+R12 historical: producer1981 compiled three roots;host ASan/UBSan diagnostic1980
 passed. First ordinary/site report1982 completed0:receive rejects-13 for an
 unbounded R12 access (212320 processed),send rejects-13 at map end22640
 (120403 processed),close verifies2755. Item19 rejects both I/O roots and
