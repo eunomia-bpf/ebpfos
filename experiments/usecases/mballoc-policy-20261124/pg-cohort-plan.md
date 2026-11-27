@@ -93,3 +93,9 @@ overlap rejection (nginx finished before after-withdraw). It is retained with
 that status and not repeated. Resume after02-r4 selects only the remaining
 four unstarted cells; the driver continues across failed cells and returns
 their failure at the end. All measured settings and validation stay fixed.
+
+Final record: all ten planned cells were attempted. Independent result review
+finds the run incomplete and the hypothesis inconclusive. Four runner passes,
+one exported overlap/phase-integrity failure and five incomplete guests leave
+two complete pairs; no five-pair keep result is available. See the result
+review and phase-specific CSV fields. All failed/partial raw data is retained.

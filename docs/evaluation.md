@@ -258,3 +258,5 @@ P1 job2034 terminated after all remaining03/04 cells: four more console-idle
 passes, one exported overlap rejection, five incomplete). Two metric pairs
 exist; the original five-pair keep rule cannot be computed. Independent
 result review of raw/code/plan is pending; missing rows remain explicit.
+
+P1 final independent review: [result review](../experiments/usecases/mballoc-policy-20261124/pg-cohort-result-review.md). All ten planned timed cells were attempted; four runner passes, one exported overlap/phase-integrity failure and five console-idle600s incomplete guests leave two complete pairs. Run status incomplete; tested hypothesis inconclusive; supporting evidence bounded to this policy/workload. Scan benefits -96.409/+69.565ms and TPS benefits +68.731222/+186.962926 do not provide a five-pair keep decision. The02-r4 PostgreSQL check passed but before/after-withdraw HTTP phase checks failed when nginx had exited; the per-arm CSV separates those outcomes. Raw data and missing rows remain, with no new run or paper edit.

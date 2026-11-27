@@ -1,5 +1,8 @@
 # Per-file ext4 block-allocation policy (todo item 23 P1)
 
+Current continuation result (2026-11-27): the one authorized ten-cell PostgreSQL cohort has been attempted. Four runner passes, one exported overlap/phase-integrity failure and five incomplete guests leave only two complete pairs; the prewritten five-pair keep decision is inconclusive. See [independent result review](pg-cohort-result-review.md) and the per-arm CSV.
+
+
 Question: can one ext4 mballoc function be replaced by a policy version that
 mainline cannot express, so that database relation files and log files in one
 scope get their own preallocation windows while every other file and scope
@@ -575,3 +578,28 @@ silence, not whether that specific client was advancing or stalled.
 A fresh independent result review is in progress over plan/code/all raw
 records to assess interpretation and whether a demonstrated tool defect
 exists. No failed timed arm has been repeated at this point.
+
+## Final review of the authorized PostgreSQL cohort
+
+The fresh independent review is recorded in pg-cohort-result-review.md. Run
+status is incomplete, hypothesis inconclusive, supporting evidence with a
+policy/workload boundary. All ten timed cells have terminal attempts; only
+pairs00/01 are complete. The original five-pair keep rule has no result from
+this record. No missing measurement is replaced by zero or by a different arm.
+
+Correction for02-r4: pg_amcheck0 and exported pub/rest1/1 do not establish
+all integrity. Its before-withdraw and after-withdraw phase integrity are1;
+both HTTP probes report Connection refused while Redis retained bytes agree.
+The CSV now explicitly separates pg_amcheck_rc from phase_integrity_codes.
+The peer server lifecycle gap is demonstrated: this service-data-disk profile
+has no hold_services wait, nginx exits after30s wrk, and subsequent phase
+probes target its exited listener. This does not establish data corruption.
+The five killed guests' internal progress and causes remain unobserved, so
+they are not relabelled as a proven common false-timeout defect.
+
+The original cohort record is closed with the failed and partial evidence
+intact. There is no positive or negative five-pair performance verdict, no
+new image/component build, no changed check or benchmark tuning, and no paper
+edit. A separately specified useful continuation would need new evidence or
+a demonstrated repair that addresses the missing comparison; the completed
+finite reports in the standing VERIFY brief are not repeated.
