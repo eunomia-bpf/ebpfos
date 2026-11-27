@@ -2246,3 +2246,5 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 - 2026-11-27 ~19:00 UTC，operator：「我们是不是继续搜索可能有收益的? 准入是什么? 不是清理掉所有准入并且不允许自己家吗」。协调员据此：verifier 的 verified 判定和位点检查器只报告、不拦发布；没过 verified 的组件按系统已有的 trusted 层发布并测量（case 1 的 Wine 绑定体即 trusted 层），lane 不得把"必须 verified"当作发布前提；继续从真实应用的采样里搜索有收益的特化。
 
 - 2026-11-27 ~19:10 UTC，operator：「我们之前都没做过这样的 poc? 这个很容易吧?」以及「也搜索新的论文/kernel 讨论和 patch, 不要自己随便测试」。协调员据此：停止自己临时的采样分析；有收益的候选先从论文、内核邮件列表讨论和补丁里调研（交给 Workspace 的 assistant lane），选定有出处的候选后再测。
+
+- 2026-11-27 ~19:15 UTC，operator：「BMC、Electrode、XRP、DINT、Syrup、KFlex 这些都当作反面例子 因为是 ebpf 的」。收益候选调研中，这些 eBPF 工作只作为"eBPF 已能做到"的对照，不作为候选或候选来源；候选必须是 eBPF 挂钩做不到的内核改动。
