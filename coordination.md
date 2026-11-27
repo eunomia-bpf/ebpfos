@@ -1,3 +1,5 @@
+VERIFY 2026-11-27 Linux agent候选源码已准备：page-zero-contiguous-bulk/kernel_init_pages（前缀106样本）在固定x86 direct-map且无HIGHMEM/KMAP_LOCAL/KASAN/KMSAN配置下复用clear_pages整段清零，其他配置原循环；保留原kasan区间和非正计数无写。pcp-refill-count-branch/__rmqueue_pcplist（8样本）只把空列表refill后的二次list_empty读换为rmqueue_bulk返回added-count==0，原锁/计数/重试不变。两份既有producer参数dry0，语义计划复核中，尚未编译/准入/发布/计时；原五对keep规则已先定，无新检查/镜像构建。
+
 VERIFY 2026-11-27 Linux profile2049已结束：真实build426.469895524s/ELF/guest/export/五阶段integrity均0，但sampler114.330880845s后incomplete_qmp_stream，未覆盖429.990082876s BUILD窗口，原valid标志均false。保留3620RIP前缀（1254kernel/2366user-unknown）及全部raw/profile/shares CSV，不当完整构建分布；kernel_init_pages106样本=全体2.928177%/kernel8.452951%，拟从任务上下文零页/分配路径提等价版本。QMP异常本体未留，不捏造原因，不新增profile运行；下一步源码/准入及成对执行验证。
 
 VERIFY 2026-11-27 Linux coding-agent loop：计划/准备65038c261c已推送，独立计划审阅通过，实际shell prepare0。首个完整Linux guest profile作业2049/trial1795783976219930790已核对选中VERIFY/kvm/8GiB参考、12GiB AS，0.1s全vCPU采样，等BUILD_END；实际job启动2026-11-27T12:52:56.768135562Z为首profile计时起点（含准备）。复用既有sampler/producer/checker，37既有版本已读作去重；当前待真实热点，未写候选/运行准入或计时cohort，未重复coordinator组。

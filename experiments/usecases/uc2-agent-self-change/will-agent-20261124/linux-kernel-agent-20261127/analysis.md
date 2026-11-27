@@ -57,3 +57,31 @@ inspection, followed by real scoped candidate execution and paired timing,
 will establish whether selected versions help this build. Prior unroll4
 zeroing was refused; any new zeroing proposal is a distinct implementation,
 not a repetition of that candidate/cohort.
+
+## Proposed versions from the retained prefix
+
+page-zero-contiguous-bulk replaces kernel_init_pages (106 samples). Both
+static allocator callers pass page and1<<order, a physically contiguous buddy
+range. With frozen x86_64 direct mapping and KMAP_LOCAL/HIGHMEM/KASAN/KMSAN
+disabled at compile time, the old helpers map directly to page_address and
+clear_pages(addr,1). The proposed C uses the existing architecture
+clear_pages(addr,numpages) once, preserving the KASAN disable/enable interval
+and doing no writes for non-positive numpages. The original per-page loop
+remains for other configurations. Same zero bytes over the same contiguous
+range; fewer page-address/clear dispatches. No skipped initialization or new
+runtime policy check. Architecture clear_pages already supports a range.
+
+pcp-refill-count-branch replaces __rmqueue_pcplist (8 samples, an explicitly
+lower-frequency allocation path). It preserves initial empty-list handling,
+ALLOC_HIGHATOMIC return, refill, count updates, removal and check_new_pages
+retry. Only the second empty-list read after refill becomes alloced==0.
+The documented rmqueue_bulk implementation returns exactly the number added
+to the initially empty, caller-protected list; the lock prevents intervening
+list mutation. The old count update still precedes the return. This is a
+contract-derived branch simplification, not a cache or an altered allocator.
+
+Each is a new C definition, not the old kernel_init_pages unroll4 proposal
+or a repeat of any kept version. Their existing-producer outputs and normal/
+site verdicts are pending. Proposed source does not establish admission,
+execution or benefit; every outcome will remain in versions.csv. The global
+prewritten five-pair rule applies separately if a version is admitted.
