@@ -151,3 +151,15 @@ is a BPF store loop, native_sequence=false, rather than a Native memset call.
 No unresolved claim is promoted to a proof. Its one five-pair plan and command
 are written in page-zero-bulk-memset-cohort.md before timing; the competing
 possibility is slower BPF per-byte clearing despite fewer page dispatches.
+
+## First admitted version cohort2060
+
+Plan/command/actual two-arm script preparations were committed and pushed
+as c406ae10c7 before timing. Both generated scripts passed existing syntax
+preparation; the dry matrix has exactly five pairs/ten arms and matched
+build paths/settings. Selected queue request
+/workspaces/store/queue/job-2060/trials/1795786465868964437/request.json
+confirms VERIFY/kvm, the intended run-zero-memset-five.sh,8GiB reference and
+12GiB inherited AS. This is the new version's sole cohort. Publication and
+real execution tiers still require its guest receipts; queue start is not
+a gain or a kept decision. The first profile anchor stays unchanged.
