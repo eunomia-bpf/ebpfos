@@ -29,10 +29,15 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "source prepared;producer not submitted",
+  "status": "producer completed;first full ordinary/site report next",
   "coordinator_note": "2026-11-27 18:50Z minimal prefetched fixed GET before broader path",
   "roots": [
     "tcp_recvmsg",
     "tcp_close"
-  ]
+  ],
+  "source_commit": "2fd7e25b92",
+  "producer_job": "2090",
+  "producer_receipt": "/workspaces/store/queue/job-2090/trials/1795805753118862008/receipt.json",
+  "producer_returncode": 0,
+  "producer_entries": 2
 }
