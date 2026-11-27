@@ -259,3 +259,75 @@ validates actual root code/prototype mapping; success is not assumed from
 selecting this option. Existing ordinary/site path and original one-cohort
 rule remain; no timing has occurred. This changes executability, not the
 hypothesis, workload, expected answer or keep rule.
+
+
+## Reuse admitted clockevents-compact-fallback-r3 on the full Linux workload
+
+RQ7 asks whether scoped kernel versions meet a real application's need;
+RQ5 asks what admits/refuses them. Seven new C proposals yielded five ordinary
+refusals and two complete negative cohorts. Reuse an already-produced/admitted
+version before manufacturing further low-share rewrites: complete2085 has
+121/6512 clockevents_program_event samples (1.858108% all/7.586207% kernel),
+119 at Native+0x63 after WRMSR or on shutdown routing. These are mixed all-vCPU
+observations, include hardware/sampling effects and do not establish build
+attribution or removable software cost. They make this admitted timer path
+worth reviewing against less-sampled untried task-context candidates.
+
+Use existing clockevents-compact-fallback-r3 produced1508, ordinary verified
+1510, site OPEN46. Its existing source rewrites the same nested min-delta
+fallback using the same short-circuit calls, force behavior, device writes
+and return values; no new source or policy is proposed. Retained package:
+/workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/package.
+Actual package object mtime2026-11-24T21:47:04.335163Z precedes1510/1533;
+original current image entry object-0_7481.o and candidate share three BTF
+arguments (device pointer,64-bit expiry,bool). Actual BPF text656/1136B;
+larger candidate text does not predict improvement. Frozen image/base and
+already-retained ordinary/site evidence are reused, not reproduced.
+
+Prior1533 ran one pair on tools/lib/api using --build-workload linux and the
+old compilation workload disk; both children ended incomplete after console
+silence. Its publication observation was verified1/trusted0/linked1, but it
+has no complete build/service/integrity result or target-hit witness. This
+proposal does not rerun1533 or claim to repair its unnamed failure. The
+operator's12:41 full-Linux task explicitly uses a different real application:
+linux-7.1.8 tinyconfig+make-j4 vmlinux on the full Linux workload disk, with
+the current matched nested build cgroup. No full-Linux cohort for this
+version exists. This is one new workload comparison, not a new C proposal,
+repeat of an existing full-Linux cohort, or repeat of coordinator idmap groups.
+
+Hypothesis: the retained behaviour-preserving timer fallback version reduces
+full Linux build wall time when published in the build's own scope. A
+positive result adds supporting scoped RQ7 evidence; a complete negative result
+bounds this source/workload; failed or unengaged execution is inconclusive.
+Hardware cost, IRQ global/init_mm routing and service/task mixed attribution
+can limit scope engagement. Preserve actual publication/holder/program counts;
+direct-call run_cnt limitations remain, and no new hit gate or observer is
+added. No timer interval, calibration, dispatch policy or workload is tuned.
+
+Matched unchanged image is the sole current-practice baseline. Use exactly
+one five-pair cohort on official full Linux workload, existing alternating
+order,2048MiB/fourvCPU/host0-3, same services/scope/path/settings. Keep iff
+median(candidate-control build wall seconds)<0 and existing integrity plus
+publication/restoration pass. Preserve all service tails/errors/contention
+and failed rows. No all-pairs, percentage, quiet-host, zero-error or confirmation
+condition. The existing full-Linux completed cohorts/profile validate this
+real runner path; the first scheduled pair is the integrated real preflight,
+not an extra pair. All five original pairs run once unless a named bug.
+
+After fresh PLAN REVIEW, use existing application_cases CLI dry/shell
+preparation and queue the command below (VERIFY/kvm8GiB reference/12GiBAS):
+python3 experiments/usecases/uc1-specialized/application_cases.py
+ --tree /workspaces/store/trees/edit-loop-native --image native
+ --run 20261127-verify-linux-agent-clockevents-reuse-five-pairs
+ --switch-package /workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/package
+ --switch-application build --scope-from-start --load-verified-tiers
+ --build-cgroup-path /sys/fs/cgroup/case4-build/case4-build
+ --build-workload linux-kernel
+ --build-data-disk /workspaces/store/linux-build-workload-20261127/workload-data.ext4
+ --switch-pairs 5 --switch-diagnostic switch-run
+
+Retain exact package/input/old-admission references, actual command/preparation,
+ten arm results and fresh result review in this experiment. Existing first
+profile anchor12:52:56.768135562Z remains; no first-kept gain is claimed.
+No producer/site replay, new checks/grants, image build, paper/design edit or
+unrelated mechanism change is planned. Source reuse is pending review now.

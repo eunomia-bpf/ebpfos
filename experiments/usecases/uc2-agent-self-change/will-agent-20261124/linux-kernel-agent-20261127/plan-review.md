@@ -284,3 +284,21 @@ run status: valid / complete preflight
  paper impact: RQ5 admission boundary; no RQ7 gain evidence
  next paper decision: retain refusal and named ABI repair, no timing/replay;
 paper and admission rules unchanged.
+
+
+## clockevents full-Linux reuse PLAN REVIEW (fresh clockevents_reuse_plan_review)
+
+No blocking defect.1510 original/candidate both verified,load/control0 and
+untruncated; candidate siteOPEN46. Actual root has matching3-argument types,
+clock_event_device256B and inspected field offsets. Source nested fallback
+and short-circuit form preserve calls/force/device writes/returns.1533 was
+one incomplete tools/lib/api pair; this is the first complete7.1.8vmlinux
+comparison for this version, not a replay of that cohort. Reusing the admitted
+version has independent supporting value over more weak source proposals.
+Dry shows5pairs/no image build; both arms shellprepare syntaxpassed/execution
+pending, correct nested scope/frozen baseline/original median-difference rule.
+121 mixed samples mostly follow hardware write and do not attribute changed
+fallback to the build. Keep IRQ/global routing, lack of entry-hit witness,
+native_sequence and larger candidate text as interpretation limits. No new
+producer/site replay/check/baseline/extra timing pair is needed.
+Verdict: proceed with the one new full-Linux five-pair cohort as planned.

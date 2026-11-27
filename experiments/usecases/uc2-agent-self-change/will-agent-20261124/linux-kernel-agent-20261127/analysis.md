@@ -470,3 +470,28 @@ Actual shift arithmetic replaced the multiply path within the selected root,
 but56B smaller text is no runtime effect. Retain this refusal with no replay,
 trusted fallback or five-pair cohort. Seven new full-Linux proposals now have
 five ordinary refusals and two complete negative cohorts; no first-kept gain.
+
+
+## Reuse existing admitted clockevent version for first full-Linux cohort
+
+After seven new-source attempts (five ordinary refusals/two complete negative
+cohorts), reuse the retained1508/1510 clockevents-compact-fallback-r3 package.
+It has no prior full-Linux timing group. Prior1533 is an incomplete single pair
+on tools/lib/api, not a full kernel build. The current full Linux workload
+is separately operator-assigned and existing runner has complete profiles/
+cohorts; this comparison adds a different application question rather than
+replaying1533 or coordinator idmap groups. Existing source stays unchanged.
+Current original/candidate BTF both dev*256B,64-bit expiry,bool; actual text
+656/1136B. Retained1510 both ordinary/controlverified0,untruncated,native_sequence;
+sitecandidateOPEN46. No producer or normal/site replay is scheduled.
+
+Fresh independent plan review found no blocking scientific/executability defect.
+Actual CLI dry0 produces10arms/5pairs/image_buildFalse; both normal shell
+switch-prepare commands syntaxpassed/executionpending. Matched full7.1.8
+vmlinux workload,2GiB4CPU/host0-3,scope parent and nested child,services and
+prewritten median(candidate-control build seconds)<0+integrity/pubrest rule
+are unchanged. First pair is integrated preflight within the unique5pairs;
+no extra timed pair. Preserve raw failures/tails/contention/pubrest/holder/
+program-count limits. Hardware-dominated121 mixed profile samples, IRQ/init_mm
+routing and lack of hit witness limit attribution; larger code proves no gain.
+No timing/publication/new gain has happened at this preparation checkpoint.
