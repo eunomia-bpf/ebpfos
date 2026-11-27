@@ -8,7 +8,20 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "produced;finite preflight and report next",
+  "status": "named candidate literal relocation repair;next producer pending",
   "median_rule": "r28-plan.md",
-  "frozen_changes": false
+  "frozen_changes": false,
+  "preflight_job": 2116,
+  "preflight_returncode": 1,
+  "report_job": 2117,
+  "report_returncode": 0,
+  "named_bug": "new GET prefix .str.8 became unresolved Native literal in accept root;same18byte comparison now immediate integers",
+  "actual_failed_publication": {
+    "trusted": 1,
+    "verified": 0,
+    "published": 1,
+    "restored": 1,
+    "errors": 0,
+    "root": "tcp_close only;inet_accept not loaded"
+  }
 }

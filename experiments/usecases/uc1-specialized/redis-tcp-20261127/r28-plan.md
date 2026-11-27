@@ -57,3 +57,12 @@ and real socket execution must be observed,not inferred from publication.
 The next cohort is explicitly GET-only in both arms,as coordinator requests;
 keep all other benchmark values and identical stock SET warmup/prefill.
 Existing2097 SET+GET cohort is a different workload and is not rerun.
+
+First preflight2116 and report2117 identify a named source literal relocation
+failure:af_inet.c .str.8 is exactly the19-byte NUL-terminated GET prefix.
+inet_accept fails-ENOENT before body verification/execution;close alone loads
+trusted and publishes/restores1/1. No receive callback ran. Keep those raw.
+Represent the same18 compared bytes as8+8+2 byte-copied little-endian integer
+constants on this frozen x86 target;no protocol condition,guard,limit,compiler,
+verifier,Native binding,workload or map is changed. This is a source expression
+repair,not a timed-cohort repeat. A finite preflight still precedes timing.

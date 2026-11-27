@@ -15,6 +15,8 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  struct rc_key key;
  struct rc_entry *entry;
  u32 offset;
+ u64 prefix0, prefix1;
+ u16 prefix2;
  int mss;
  if (c->blocked) return 0;
  if (sk->sk_state != TCP_ESTABLISHED || tp->urg_data ||
@@ -25,7 +27,10 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  if (offset > input->len || input->len - offset < RC_GET_BYTES ||
      TCP_SKB_CB(input)->tcp_flags & TCPHDR_FIN) goto delegate;
  if (skb_copy_bits(input, offset, c->request, RC_GET_BYTES)) goto delegate;
- if (__builtin_memcmp(c->request, "*2\r\n$3\r\nGET\r\n$16\r\n", 18) ||
+ __builtin_memcpy(&prefix0, c->request, 8);
+ __builtin_memcpy(&prefix1, c->request + 8, 8);
+ __builtin_memcpy(&prefix2, c->request + 16, 2);
+ if (prefix0 != 0x0a0d33240a0d322aULL || prefix1 != 0x3631240a0d544547ULL || prefix2 != 0x0a0d ||
      c->request[34] != '\r' || c->request[35] != '\n') goto delegate;
  __builtin_memcpy(key.data, c->request + 18, RC_KEY_BYTES);
  entry = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
