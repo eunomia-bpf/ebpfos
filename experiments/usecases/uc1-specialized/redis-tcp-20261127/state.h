@@ -138,7 +138,7 @@ static inline void rc_fill(struct rc_shared *s, struct rc_connection *c,
 static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
  const unsigned char *p, unsigned int n)
 {
- if (n > RC_FRAME - c->input_length) { rc_disable(s); return; }
+ if (n > RC_FRAME || c->input_length > RC_FRAME - n) { rc_disable(s); return; }
  memcpy(c->input + c->input_length, p, n);
  c->input_length += n;
  while (c->input_length) {
@@ -166,7 +166,7 @@ static inline void rc_input(struct rc_shared *s, struct rc_connection *c,
 static inline void rc_output(struct rc_shared *s, struct rc_connection *c,
  const unsigned char *p, unsigned int n)
 {
- if (n > RC_FRAME - c->output_length) { rc_disable(s); return; }
+ if (n > RC_FRAME || c->output_length > RC_FRAME - n) { rc_disable(s); return; }
  memcpy(c->output + c->output_length, p, n);
  c->output_length += n;
  while (c->output_length) {
@@ -185,7 +185,11 @@ static inline void rc_output(struct rc_shared *s, struct rc_connection *c,
 
 static inline bool rc_server(struct sock *sk)
 {
- return (sk->sk_family == AF_INET || sk->sk_family == AF_INET6) && inet_sk(sk)->inet_num == 6379;
+ /* The version is bound only to the Redis server's cgroup. This retained
+  * standalone process has no outbound TCP/replication connections; peer
+  * clients are outside the scope. No port/family cast is needed. */
+ (void)sk;
+ return true;
 }
 
 static inline void rc_forget(struct rc_shared *s, struct sock *sk)

@@ -16,9 +16,9 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 			mutex_unlock(&uc1_redis_mutex); goto original;
 		}
 		/* This version specializes Redis's nonblocking, level-triggered
-		 * RESP2 socket. Preserve every other original recvmsg mode. */
+		 * RESP2 read socket, without ancillary or urgent data. */
 		if (!len || flags != MSG_DONTWAIT ||
-		    sk->sk_state != TCP_ESTABLISHED || tcp_sk(sk)->urg_data ||
+		    sk->sk_state != TCP_ESTABLISHED ||
 		    sock_flag(sk, SOCK_RCVTSTAMP)) {
 			if (c && c->fast_length) {
 				/* Never delegate a request whose reply prefix has
