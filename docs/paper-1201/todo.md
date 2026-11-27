@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY11-27 01:25规则更正（operator记录9b2312e512，RQ7/RQ5）：1903计划删除lane自行加入的all5 ratio<1和median<=0.995门槛，改为成对nginx p99差值（候选−控制）的中位数<0且完整性/发布恢复通过；请求错误与超时并列，不作额外保留gate。已到第六臂pair-02-upstream完整0，6/10臂3/5对，差值+390/−981.28/−370ms，描述性中位−370ms；六臂完整性/三候选发布恢复目前全通过，原五对尚未结束，判定pending，不再由首对直接否决。timeout各对0/16、62/32、36/18照录；新候选trusted1/verified0/pubrest1/1，普通/site拒绝保持。新raw/result/六臂window/配对差值及规则重判JSON已留，旧原始数据不改；无新guest/重跑/编译或工作负载设置变化。
+
 VERIFY第44个结束guest的原始数据、两入口逐版本表及验证边界更新完成 a48a4a7582；44结束/39收据，真实修复流整体仍未完成。
 
 VERIFY11-27 01:10（RQ2/RQ5，item21）：report1935实际dry0/请求核对后rc0，progress-20261127T0110为44结束/39收据=19完整、2部分、18无绑定，另3OOM及2执行故障缺最终状态，前43行逐字段未变。新a4153538 process_srcu/srcu_gp_start_if_needed普通均-13（3/6insns）后trusted17/21发布恢复2/2/errors0，publish201.613346ms/detach0.217185ms；中间pipeline_bugs1和最终0均照录。六clientworker/五字节/buildELFvalidation/pg0但nginx36timeout保留，build106.541925667s、pgbench807/0失败。发布时仅Redis活跃，holder撤回后仍持17/21，不作入口/完整组合或退役证明。完整raw/两load观察JSON/逐版本表/1935资源已留，无新guest/编译/准入或设置变化；1903仍5/10臂2/5对。

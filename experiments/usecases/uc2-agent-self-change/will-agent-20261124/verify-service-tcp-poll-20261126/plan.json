@@ -4,7 +4,7 @@
     "RQ5"
   ],
   "stated_utc": "2026-11-26T17:44:48.669170+00:00",
-  "stated_before_any_run": true,
+  "stated_before_any_run": false,
   "target": "tcp_poll",
   "service": "nginx",
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
@@ -27,13 +27,14 @@
   "keep_rule": {
     "pairs": 5,
     "one_timing_cohort_only": true,
-    "primary_metric": "nginx.p99;lower is better",
-    "all_five_candidate_over_control_below": 1.0,
-    "median_candidate_over_control_at_most": 0.995,
-    "integrity": "All10 arms client/worker statuses0,all captured named byte-integrity phases0,pg_amcheck0,build/ELF0,nginx request errors0;candidate publication/restoration errors0 and equal nonzero linked/restored entry count",
-    "reach": "Positive stopped nginx task at actual original entry before C; positive candidate nginx entry before timing attribution;zero run_cnt is not absence",
-    "otherwise": "withdraw or incomplete with named cause;retain all arms;no second cohort for host load/noise",
-    "first_kept_gain_seconds": null
+    "primary_metric": "nginx.p99_ms; lower is better",
+    "paired_difference": "candidate minus control within each cycle, in milliseconds",
+    "statistic": "median of the paired differences",
+    "median_paired_difference_below_ms": 0,
+    "integrity": "Client/worker statuses0, captured named byte-integrity phases0, pg_amcheck0, build/ELF/validation0; candidate publication/restoration errors0 and equal nonzero linked/restored entry count",
+    "request_errors": "Report connect/read/write/timeout/HTTP errors beside the verdict; they are not an additional keep gate.",
+    "otherwise": "Withdraw when the complete cohort median does not improve or integrity/publication/restoration checks fail; incomplete cohort remains pending; retain all arms.",
+    "authority": "Operator record 9b2312e512, coordinator instruction 2026-11-27 01:25 UTC"
   },
   "scope": {
     "control_nginx": "/sys/fs/cgroup/case4-nginx",
@@ -754,7 +755,7 @@
     "authority": "Repository rule: verifier rejection means the trusted tier;standalone check remains report only. Coordinator requested one service cohort.",
     "source_review": "Only redundant state-test disjunct and branch hint changes;all shared-field accesses,barriers and calls unchanged. No additional source safety premise is claimed discharged.",
     "claims": "Unverified trusted-version service result only;not a verified-safe gain or complete composition proof",
-    "keep_rule": "Original service p99/integrity rule unchanged;reported tier stays trusted"
+    "keep_rule": "Median paired nginx p99 difference below0 with integrity/publication/restoration checks; reported tier stays trusted unverified."
   },
   "candidate_entry_command": [
     "python3",
@@ -982,5 +983,12 @@
       "LD": 0,
       "AR": 0
     }
+  },
+  "entry_evidence_method": "Positive stopped nginx task at actual original entry before C; positive candidate nginx entry before timing attribution;zero run_cnt is not absence",
+  "keep_rule_revision": {
+    "utc": "2026-11-27T01:25:00Z",
+    "source_commit": "9b2312e512",
+    "initial_plan_was_stated_before_any_run": true,
+    "reason": "Lane-added all-five-ratios and 0.995 threshold removed; use median paired nginx p99 difference with integrity and publication/restoration checks. Request errors remain reported separately."
   }
 }

@@ -1,0 +1,43 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1903,
+  "trial": "/workspaces/store/queue/job-1903/trials/1795721517096619265",
+  "observation_utc": "2026-11-27 01:25 UTC",
+  "planned_arms": 10,
+  "completed_arms": 6,
+  "completed_pairs": 3,
+  "completed": [
+    "pair-00-image",
+    "pair-00-upstream",
+    "pair-01-upstream",
+    "pair-01-image",
+    "pair-02-image",
+    "pair-02-upstream"
+  ],
+  "active_at_observation": "pair-03-upstream",
+  "cohort_status": "running",
+  "keep_decision": "Pending complete cohort; observed median paired nginx p99 difference -370ms, integrity/publication/restoration pass so far; timeouts reported beside verdict.",
+  "keep_rule": {
+    "pairs": 5,
+    "one_timing_cohort_only": true,
+    "primary_metric": "nginx.p99_ms; lower is better",
+    "paired_difference": "candidate minus control within each cycle, in milliseconds",
+    "statistic": "median of the paired differences",
+    "median_paired_difference_below_ms": 0,
+    "integrity": "Client/worker statuses0, captured named byte-integrity phases0, pg_amcheck0, build/ELF/validation0; candidate publication/restoration errors0 and equal nonzero linked/restored entry count",
+    "request_errors": "Report connect/read/write/timeout/HTTP errors beside the verdict; they are not an additional keep gate.",
+    "otherwise": "Withdraw when the complete cohort median does not improve or integrity/publication/restoration checks fail; incomplete cohort remains pending; retain all arms.",
+    "authority": "Operator record 9b2312e512, coordinator instruction 2026-11-27 01:25 UTC"
+  },
+  "policy_reassessment": "rule-reassessment-20261127.json",
+  "candidate_measurement_tier": "trusted unverified; ordinary and site refusals retained",
+  "new_guests_submitted": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

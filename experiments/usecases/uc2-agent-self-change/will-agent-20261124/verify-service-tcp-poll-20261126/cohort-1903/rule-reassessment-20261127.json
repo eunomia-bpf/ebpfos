@@ -1,0 +1,121 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1903,
+  "rule_source_commit": "9b2312e512",
+  "rule_revision_utc": "2026-11-27T01:25:00Z",
+  "primary_metric": "nginx.p99_ms",
+  "paired_difference": "candidate minus control",
+  "keep_when": "Complete cohort median paired difference < 0 and integrity/publication/restoration checks pass",
+  "request_errors_role": "Reported beside verdict, not a separate keep gate",
+  "planned_pairs": 5,
+  "completed_arms": 6,
+  "complete_pairs": 3,
+  "paired_differences_ms": [
+    390.0,
+    -981.28,
+    -370.0
+  ],
+  "observed_median_paired_difference_ms": -370.0,
+  "observed_integrity_pass": true,
+  "observed_publication_restoration_pass": true,
+  "checks": [
+    {
+      "arm": "pair-00-image",
+      "integrity_pass": true,
+      "publication_restoration_pass": true,
+      "nginx_request_errors": {
+        "requests_per_second": 1566.45,
+        "p99_ms": 1120.0,
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      }
+    },
+    {
+      "arm": "pair-00-upstream",
+      "integrity_pass": true,
+      "publication_restoration_pass": true,
+      "nginx_request_errors": {
+        "requests_per_second": 1471.92,
+        "p99_ms": 1510.0,
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 16,
+        "http_errors": 0
+      }
+    },
+    {
+      "arm": "pair-01-image",
+      "integrity_pass": true,
+      "publication_restoration_pass": true,
+      "nginx_request_errors": {
+        "requests_per_second": 949.74,
+        "p99_ms": 1420.0,
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 62,
+        "http_errors": 0
+      }
+    },
+    {
+      "arm": "pair-01-upstream",
+      "integrity_pass": true,
+      "publication_restoration_pass": true,
+      "nginx_request_errors": {
+        "requests_per_second": 774.5,
+        "p99_ms": 438.72,
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 32,
+        "http_errors": 0
+      }
+    },
+    {
+      "arm": "pair-02-image",
+      "integrity_pass": true,
+      "publication_restoration_pass": true,
+      "nginx_request_errors": {
+        "requests_per_second": 1161.36,
+        "p99_ms": 1380.0,
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 36,
+        "http_errors": 0
+      }
+    },
+    {
+      "arm": "pair-02-upstream",
+      "integrity_pass": true,
+      "publication_restoration_pass": true,
+      "nginx_request_errors": {
+        "requests_per_second": 1414.46,
+        "p99_ms": 1010.0,
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 18,
+        "http_errors": 0
+      }
+    }
+  ],
+  "cohort_status": "running",
+  "verdict": "pending complete cohort",
+  "kept": null,
+  "full_cohort_median_paired_difference_ms": null,
+  "candidate_tier": "trusted unverified; ordinary and site refusals retained",
+  "supersedes": "Earlier pair/progress JSON policy conclusions used lane-added ratio and request-error gates; their numerical observations and raw archives remain unchanged.",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

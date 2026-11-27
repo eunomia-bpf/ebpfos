@@ -7,13 +7,51 @@ frozen. nginx has23 tcp_poll definition samples across its10 item6 arms;
 these samples are not nginx-task entry attribution or a predicted gain.
 The retained census marks its original ordinary verification successful.
 
-plan.json records the keep rule before any new run:one five-pair cohort,
-every candidate nginx p99 below its paired control,and median ratio<=0.995;
-all client/worker,byte-integrity,database,build and publication/restoration
-checks successful. Otherwise withdraw or report incomplete,retain every arm,
-and do not repeat for noise. Actual nginx entry evidence precedes C;candidate
-entry evidence precedes performance attribution. Debugger witnesses are
-untimed and do not supply performance numbers.
+
+Current reassessment,2026-11-27 01:25 UTC:the lane-added all-five-faster,
+0.995 ratio and zero-request-error keep gates are removed. The first-pair
+withdrawal implication in the earlier comparison/progress JSON is a
+historical policy conclusion,not the current verdict. Its raw measurements
+remain unchanged. rule-reassessment-20261127.json supersedes those policy
+conclusions and lists per-arm integrity/publication checks and errors.
+
+The sixth arm,pair-02-upstream,completes0. The current three paired nginx
+p99 differences are+390,-981.28 and-370ms;their descriptive median is-370ms.
+All six observed arms pass client/worker,byte,database,build/ELF/validation
+checks;all three candidates publish/restore1/1 with errors0. The original
+five-pair cohort is still running,so the final cohort verdict remains
+pending. No per-pair improvement or minimum percentage is required.
+
+| Pair | Control p99 ms | Candidate p99 ms | Difference ms | Timeouts C/V | Host load1 C/V |
+|---|---:|---:|---:|---|---|
+|0|1120|1510|+390|0/16|31.03/32.11|
+|1|1420|438.72|-981.28|62/32|29.68/30.25|
+|2|1380|1010|-370|36/18|31.96/28.87|
+
+The new trusted/unverified candidate loads program6 after ordinary-13,
+publishes/restores1/1,error0,operations0,pipeline_bugs0. Publish104.816943ms,
+detach0.117343ms;build115.554450198s,nginx1414.46requests/s,Redis SET/GET
+p99113.407/92.095ms and PostgreSQL p993023.828ms. Its18 nginx timeouts
+remain beside the pending verdict;connect/read/write/HTTP errors are0.
+All clients started;only Redis is active at midrun,and all have finished
+after withdrawal. Export0 ends at a guest completion marker,elapsed
+2935.538223447278s;QEMU has no debugger. Ordinary/site refusals stay explicit.
+
+The full new raw directory/result,six-arm original window table,three
+paired differences and current progress are retained in cohort-1903/.
+Older raw archives and measurements are intact. No new guest,rerun,compile,
+image,loader or pipeline change is made;CC/LD/AR0/0/0. Only the decision
+rule changes under the operator instruction;workload settings stay fixed.
+
+The current plan uses the median of paired nginx p99 differences
+(candidate minus control,in ms). Keep when that median is below0 and
+integrity/publication/restoration checks pass. Request errors and timeouts
+are reported beside the verdict. This replaces the lane-written ratio
+thresholds under operator record9b2312e512 and the01:25 UTC coordinator
+instruction on2026-11-27. The initial plan timestamp predates the runs;this
+rule correction does not. The existing five-pair cohort continues once.
+Actual nginx entry evidence precedes C;candidate entry evidence precedes
+performance attribution. Debugger witnesses remain untimed.
 
 Both nginx arms must use /sys/fs/cgroup/case4-nginx,and their background
 libbpf build must use the same sibling /sys/fs/cgroup/case4-build path.
@@ -204,11 +242,11 @@ progress-through-pair-00-upstream.json. The first control remains intact.
 |aggregate vCPU runqueue wait ms|9719193.158135|10297251.472538|
 
 The primary nginx candidate/control p99 ratio is1.3482142857142858,
-a390ms increase. This observed pair fails the predeclared ratio-below1
-condition;its16 nginx timeouts also fail the zero-request-errors condition.
-Connect/read/write/HTTP errors remain0. The five-pair median is not yet
-available. The all-five keep rule cannot be satisfied by this first pair;
-there is no kept gain. This does not attribute the regression or timeouts
+a390ms increase. Candidate timeouts are16 and connect/read/write/HTTP
+errors0. The earlier conclusion that this pair prevents a keep used a
+lane-written gate and is superseded by9b2312e512. One positive paired
+difference does not determine the complete cohort median;the verdict
+remains pending,with these request errors retained. This does not attribute the regression or timeouts
 causally to the changed body. Host contention is retained,not excluded.
 
 Candidate build/ELF/validation,launch/controller,all six client/worker
@@ -246,9 +284,10 @@ max30.25 and vCPU runqueue wait11423415.795762ms remain in the record.
 
 There are3/10 arms and1/5 complete pairs;pair-01-image is still running.
 The new candidate has no completed paired control,so no second ratio or
-five-pair median is reported. The first pair's keep-condition failures
-remain recorded. Final application of the original rule follows completion
-of this one cohort. No replay,exclusion,setting change,new guest or image
+five-pair median is reported at this historical snapshot. The first pair's
++390ms difference and request errors remain recorded;its earlier keep-gate
+interpretation is superseded. Judge the complete cohort with the current
+median paired-difference rule. No replay,exclusion,setting change,new guest or image
 compile occurs in this collection step. Real-fix batches1822/1823 still
 have38 ended guests,exactly matching progress-20261126T2219;no new arm is
 added to that table. Image CC/LD/AR0/0/0.
@@ -272,10 +311,10 @@ pair in the original alternating order:candidate first,then control.
 
 The second pair's candidate/control nginx p99 ratio is0.30895774647887325,
 delta-981.28ms. Both arms have request timeouts;connect/read/write/HTTP
-errors are0. This pair satisfies the ratio-below1 condition and fails the
-zero-request-errors condition. It does not reverse the first pair's ratio
-failure or support a kept gain. The full five-pair median and final cohort
-report remain pending;host contention stays in the evidence,with no causal
+errors are0. Under the corrected rule this pair contributes-981.28ms to
+the median;timeouts remain observations beside the verdict. The first two
+paired differences have descriptive median-295.64ms. The full five-pair
+median and final cohort report remain pending;host contention stays in the evidence,with no causal
 attribution of these differences to the changed body.
 
 The new control's build/ELF/validation,launch/controller,six client/worker
@@ -316,9 +355,9 @@ its36 timeouts remain request errors. This control has no changed-version
 publication. All clients started;only Redis remains active at midrun and
 all have finished after withdrawal. The export elapsed3680.282252056524s.
 
-There are5/10 arms and2/5 complete pairs. First-pair ratio and request-error
-failures remain recorded;the trusted/unverified candidate's ordinary/site
-refusals remain explicit. The original one cohort continues under its
-unchanged keep rule,with no exclusion,replay or new guest submitted here.
+There are5/10 arms and2/5 complete pairs in this historical snapshot.
+First-pair measurements and the trusted/unverified candidate's ordinary/
+site refusals remain explicit. The one cohort continues under the current
+median paired-difference rule,with no exclusion,replay or new guest here.
 Real-fix batches1822/1823 remain42 ended guests,matching progressT0027.
 No compiler,loader,pipeline,setting or image change;image CC/LD/AR0/0/0.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# One service cohort under the keep rule recorded before the entry witness.
+# One service cohort; judge its median paired nginx p99 difference and integrity.
 # nginx is selected; the concurrent build has the same sibling path in both arms.
 set -u
 T=/workspaces/store/trees/edit-loop-native
