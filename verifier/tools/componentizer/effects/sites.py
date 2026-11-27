@@ -137,6 +137,8 @@ def replay(config, tree, out, image, *, dry_run=False, prepare_only=False):
             '--objtool', str(tree / 'build/tools/objtool/objtool'),
             '--config', str(tree / 'kernel.config'), '--source-config', str(tree / 'kernel.config'),
             '--memory-mib', '6144', '--cpus', '4', '--load-jobs', '4', '--load-cpu-seconds', '60']
+        if config.get('log_bytes') is not None:
+            command.extend(['--log-bytes', str(config['log_bytes'])])
         if config.get('mount_bpffs'):
             command.append('--mount-bpffs')
         record = dict(plan, argv=command, build=False, producer=False, attach=False, unique_loader_basenames=True)

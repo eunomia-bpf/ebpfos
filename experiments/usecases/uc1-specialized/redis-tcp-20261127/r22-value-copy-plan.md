@@ -30,3 +30,27 @@ default15,which preserves the log prefix. Ordinary controls staylevel4;
 program bytes/load flags/log-buffer size/CPU/memory/benchmark are unchanged.
 This is a log-capture repair,not a new check or performance tuning. Preserve
 all old log7 results and any remaining truncation/open obligations honestly.
+
+
+## Diagnostic repair: truncated verifier history in2063
+
+The kernel reports295942361bytes for recv and46494097for send,above the
+verbose collector's existing16MiB default(ordinary controls use4MiB). Both
+fixed traces truncate,so neither prefix tail identifies send's terminal.
+Before another C rewrite,forward the census logger's already-supported
+--log-bytes parameter through the existing standalone sites adapter. Default
+behavior stays unchanged when omitted;runtime/measure and exporter stay
+unchanged. Only the observer's log buffer is selected,not bytecode,loadflags,
+normallevel4control,verifier limits or any acceptance/refusal rule.
+
+Use301989888bytes(measured maximum rounded up to32MiB) under the same
+6144MiB guest/fourCPUs/fourworkers/60CPU/12GiB hostAS. No benchmark or verifier
+budget is tuned. Keep level15/FIXED and every old raw result. The actual run
+must establish buffer forwarding,complete traces and verdicts;an allocation,
+CPU or further truncation failure remains incomplete,never admission.
+
+This read-only recovery reuses2062 objects with no producer or image build.
+Include currentclose+original for its firstcomplete-level15 history too:
+2054close usedlog7 and stillrequiresfullhistory. This supersedes excluding
+close from the initial four-request source report,not its historical results.
+No workload/performance cohort is repeated and no program is executed.

@@ -124,6 +124,11 @@ def guest_main():
 
 
 def host_main():
+    log_bytes = None
+    if '--log-bytes' in sys.argv:
+        index = sys.argv.index('--log-bytes')
+        log_bytes = int(sys.argv[index + 1])
+        del sys.argv[index:index + 2]
     mount_bpffs = '--mount-bpffs' in sys.argv
     if mount_bpffs:
         sys.argv.remove('--mount-bpffs')
@@ -136,6 +141,10 @@ def host_main():
         supplied['census_core.py'] = supplied['census-load.py']
         supplied['census-load.py'] = Path(__file__).resolve()
         args[3] = supplied
+        if log_bytes is not None:
+            # Forward the existing census logger's buffer option only.
+            args[4] = args[4].replace('/census-load.py ',
+                '/census-load.py --log-bytes %d ' % log_bytes, 1)
         if mount_bpffs:
             # Ordinary libbpf PIN_BY_NAME maps need bpffs, which the minimal
             # guest does not mount. This is guest setup, not a map fixture or
