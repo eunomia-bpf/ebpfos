@@ -16,7 +16,7 @@ struct rc_command {
 	unsigned int size[4], count;
 };
 
-static inline int rc_number(const unsigned char *p, unsigned int n,
+static inline __attribute__((always_inline)) int rc_number(const unsigned char *p, unsigned int n,
 			    unsigned int *at, int *value)
 {
 	unsigned int i = *at, v = 0;
@@ -36,7 +36,7 @@ static inline int rc_number(const unsigned char *p, unsigned int n,
 	return 1;
 }
 
-static inline int rc_command_frame(const unsigned char *p, unsigned int n,
+static inline __attribute__((always_inline)) int rc_command_frame(const unsigned char *p, unsigned int n,
 				   struct rc_command *command)
 {
 	unsigned int at = 1, i;
@@ -65,7 +65,7 @@ static inline int rc_command_frame(const unsigned char *p, unsigned int n,
 	return at;
 }
 
-static inline int rc_word(const unsigned char *p, unsigned int n, const char *word)
+static inline __attribute__((always_inline)) int rc_word(const unsigned char *p, unsigned int n, const char *word)
 {
 	unsigned int i, length = __builtin_strlen(word);
 	/* All words are source literals. Express the existing exact-word
@@ -80,7 +80,7 @@ static inline int rc_word(const unsigned char *p, unsigned int n, const char *wo
 /* No recursive call or artificial loop cap: a RESP2 array contributes its
  * children to the remaining-object count, bounded by the actual input size.
  */
-static inline int rc_reply_frame(const unsigned char *p, unsigned int n)
+static inline __attribute__((always_inline)) int rc_reply_frame(const unsigned char *p, unsigned int n)
 {
 	unsigned int at = 0, remaining = 1;
 	int size, status;
@@ -115,7 +115,7 @@ static inline int rc_reply_frame(const unsigned char *p, unsigned int n)
 	return at;
 }
 
-static inline int rc_classify(const struct rc_command *cmd)
+static inline __attribute__((always_inline)) int rc_classify(const struct rc_command *cmd)
 {
  if (cmd->count == 2 && rc_word(cmd->arg[0], cmd->size[0], "GET")) return RC_GET;
  if (cmd->count == 3 && rc_word(cmd->arg[0], cmd->size[0], "SET")) return RC_SET;
