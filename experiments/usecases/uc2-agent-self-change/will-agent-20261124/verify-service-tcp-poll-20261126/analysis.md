@@ -417,3 +417,37 @@ There are8/10 arms and4/5 pairs;pair-04-image is active. Real-fix batches
 1822/1823 remain48 ended guests,matching progressT0239. No guest,replay,
 compile,loader,pipeline or workload setting changes occur;image CC/LD/AR0/0/0.
 This is a data-only update with no new code tests.
+
+The ninth arm,pair-04-image,completes0 with a guest completion marker and
+no debugger. Its complete raw211 files,result,nine-arm original window
+table and progress-through-pair-04-image.json are retained. This is the
+fifth control;its candidate remains unfinished,so no fifth paired difference
+or complete-cohort verdict is calculated. The four existing differences
+stay+390,-981.28,-370,-87.8ms,descriptive median-228.9ms.
+
+| Fifth control measurement | Result |
+|---|---:|
+|nginx requests/s /p99 ms|1243.79 /871.74|
+|nginx timeouts|27|
+|Redis SET/GET p99 ms|81.215 /65.311|
+|PostgreSQL TPS /p99 ms|161.570494 /983.453|
+|Background libbpf build seconds|115.409329608|
+|Host load1 maximum|22.57|
+|Aggregate vCPU runqueue wait ms|5468182.35329|
+
+Build/ELF/validation,launch/controller,six client/worker statuses,five
+byte-integrity phases and pg_amcheck return0. pgbench processes4548
+transactions with0 failed. nginx connect/read/write/HTTP errors are0;
+its27 timeouts remain request errors beside the pending decision under
+the median paired-difference rule. This control has no changed-version
+publication. All clients started;only Redis remains active at midrun and
+all clients finish before the after-withdraw snapshot. The export elapsed
+2052.845491891727s. Host contention stays in the record without exclusion.
+
+There are9/10 returned arms,4/5 pairs. All nine observed integrity and all
+four candidate publication/restoration checks pass so far. The original
+cohort continues under9b2312e512;candidate tier remains trusted unverified
+with ordinary/site refusals retained. Real-fix batches1822/1823 remain51
+ended guests,matching progressT0326. No guest,replay,compile,loader,pipeline
+or workload setting changes;image CC/LD/AR0/0/0. Data-only update,no new
+code tests.
