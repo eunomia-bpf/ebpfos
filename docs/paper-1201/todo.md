@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY第57至59个结束guest的原始数据、逐版本表及验证边界更新完成 5c233a0dcb；59结束/53收据，真实修复流整体仍未完成。
+
 VERIFY11-27 05:01（RQ2/RQ5，item21）：report1972实际dry0/请求核对后rc0，progress-20261127T0501为59结束/53收据=25完整、2部分、26无绑定，另4OOM及2执行故障缺最终状态，前56行逐字段未变；初读58，map_kptr_match_type在本次收集中结束，原报告一次收齐。9f32cd52 get_data普通verified17（114insns/stack0）发布恢复1/1/errors0，250.341749/0.095593ms，holder7507 FD3仍持17、map7另列，JIT335B/memlock4096B/RSS13824000B分开，无专门入口/完整退役证明。b1f267b2 reserve_mem_release_by_name与da1d615c map_kptr_match_type普通/受信均-2缺.str.11.13654/.str.271.8989、processed0，snprintf varargs注记保持；无加载/发布或函数体安全判定，中间三字节阶段null。三guest六clientworker/构建ELFvalidation/pg及五阶段或初末字节0，nginx请求错误全0，build53.311089967/56.648261564/54.292513243s、pgbench2938/3379/3197且失败0，零错误不作新版本执行或收益证明。完整218/162/162文件raw、三观察JSON、表及1972资源已留，无新guest/重跑/编译/设置或准入变化；1903已完成保留、不重复判定。
 
 VERIFY第56个结束guest的原始数据、逐版本表及验证边界更新完成 3cedc0ba5f；56结束/50收据，真实修复流整体仍未完成。
