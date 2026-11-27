@@ -390,3 +390,30 @@ The original cohort continues unchanged under9b2312e512. No guest,repeat,
 compile,loader or pipeline change is introduced by this collection step.
 Real-fix batches1822/1823 remain46 ended guests,matching progressT0159.
 Image CC/LD/AR0/0/0;data-only update,with no new code tests.
+
+The eighth arm,pair-03-image,completes0 with a guest completion marker and
+no debugger. Its complete raw directory,result,eight-arm original window
+table,four-pair differences and progress-through-pair-03-image.json are retained.
+The fourth control records nginx1093.38requests/s,p991000ms and70 timeouts,
+with connect/read/write/HTTP errors0. Its candidate is912.2ms with40 timeouts,
+so candidate minus control is-87.8ms. All four differences are+390,-981.28,
+-370,-87.8ms;the descriptive median is-228.9ms. The original fifth pair is
+unfinished,so the final keep decision remains pending under9b2312e512.
+
+Redis SET/GET p99 are116.031/90.815ms;PostgreSQL TPS32.806761 and p993219.561ms.
+The background libbpf build takes169.412552276s. Build/ELF/validation,
+launch/controller,six client/worker statuses,five byte-integrity phases and
+pg_amcheck return0. This control has no changed-version publication.
+All eight returned arms pass the observed integrity checks;all four returned
+candidates publish/restore1/1 with errors0. Request timeouts remain beside
+the pending verdict:control/candidate0/16,62/32,36/18,70/40. They are not an
+additional keep gate. The candidate remains trusted unverified with the
+ordinary/site refusals retained.
+
+All clients started;only Redis remains active at midrun and all have finished
+after withdrawal. Export elapsed2978.8824526146054s. Host load1 maximum26.14
+and vCPU runqueue wait8410781.842917ms stay in the record without exclusion.
+There are8/10 arms and4/5 pairs;pair-04-image is active. Real-fix batches
+1822/1823 remain48 ended guests,matching progressT0239. No guest,replay,
+compile,loader,pipeline or workload setting changes occur;image CC/LD/AR0/0/0.
+This is a data-only update with no new code tests.

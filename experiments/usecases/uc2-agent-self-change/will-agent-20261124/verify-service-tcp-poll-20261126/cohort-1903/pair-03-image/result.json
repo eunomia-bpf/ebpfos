@@ -1,0 +1,87 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1903,
+  "cycle": 3,
+  "variant": "image",
+  "returncode": 0,
+  "role": "Control arm of the single predeclared service cohort",
+  "nginx": {
+    "requests_per_second": 1093.38,
+    "p99_ms": 1000.0,
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 70,
+    "http_errors": 0
+  },
+  "redis": {
+    "set_per_second": 719.01,
+    "get_per_second": 802.05,
+    "set_p99_ms": 116.031,
+    "get_p99_ms": 90.815
+  },
+  "postgres": {
+    "transactions_per_second": 32.806761,
+    "p99_ms": 3219.561
+  },
+  "build_seconds": 169.412552276,
+  "build_returncode": 0,
+  "elf_returncode": 0,
+  "validation_returncode": 0,
+  "launch_returncode": 0,
+  "build_controller_returncode": 0,
+  "client_returncodes": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "worker_returncodes": {
+    "nginx": 0,
+    "redis": 0,
+    "database": 0
+  },
+  "byte_integrity_returncodes": {
+    "before-publication": 0,
+    "published": 0,
+    "midrun": 0,
+    "before-withdraw": 0,
+    "after-withdraw": 0
+  },
+  "database_integrity_returncode": 0,
+  "publication": null,
+  "publication_controller_returncode": 0,
+  "host_load1_max": 26.14,
+  "host_vcpu_runqueue_wait_ms": 8410781.842917,
+  "debugger": false,
+  "active_clients": {
+    "clients-started": {
+      "nginx": true,
+      "redis": true,
+      "database": true
+    },
+    "midrun": {
+      "nginx": false,
+      "redis": true,
+      "database": false
+    },
+    "after-withdraw": {
+      "nginx": false,
+      "redis": false,
+      "database": false
+    }
+  },
+  "export": {
+    "elapsed_seconds": 2978.8824526146054,
+    "stop_reason": "guest completion marker",
+    "returncode": 0
+  },
+  "scope": "Eighth completed arm; fourth pair control. Four paired nginx p99 differences have descriptive median -228.9ms; full five-pair decision pending. Request errors/timeouts are reported beside the decision under operator record 9b2312e512. Candidate tier remains trusted unverified; no exclusion or replay.",
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

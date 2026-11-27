@@ -1,0 +1,55 @@
+{
+  "research_questions": [
+    "RQ7",
+    "RQ5"
+  ],
+  "job": 1903,
+  "trial": "/workspaces/store/queue/job-1903/trials/1795721517096619265",
+  "observation_utc": "2026-11-27 03:07 UTC",
+  "planned_arms": 10,
+  "completed_arms": 8,
+  "completed_pairs": 4,
+  "completed": [
+    "pair-00-image",
+    "pair-00-upstream",
+    "pair-01-upstream",
+    "pair-01-image",
+    "pair-02-image",
+    "pair-02-upstream",
+    "pair-03-upstream",
+    "pair-03-image"
+  ],
+  "active_at_observation": "pair-04-image",
+  "cohort_status": "running",
+  "keep_decision": "Pending complete cohort; four paired nginx p99 differences +390,-981.28,-370,-87.8ms, descriptive median -228.9ms. All eight observed integrity and all four candidate publication/restoration checks pass.",
+  "keep_rule": {
+    "pairs": 5,
+    "one_timing_cohort_only": true,
+    "primary_metric": "nginx.p99_ms; lower is better",
+    "paired_difference": "candidate minus control within each cycle, in milliseconds",
+    "statistic": "median of the paired differences",
+    "median_paired_difference_below_ms": 0,
+    "integrity": "Client/worker statuses0, captured named byte-integrity phases0, pg_amcheck0, build/ELF/validation0; candidate publication/restoration errors0 and equal nonzero linked/restored entry count",
+    "request_errors": "Report connect/read/write/timeout/HTTP errors beside the verdict; they are not an additional keep gate.",
+    "otherwise": "Withdraw when the complete cohort median does not improve or integrity/publication/restoration checks fail; incomplete cohort remains pending; retain all arms.",
+    "authority": "Operator record 9b2312e512, coordinator instruction 2026-11-27 01:25 UTC"
+  },
+  "policy_reassessment": "rule-reassessment-20261127.json",
+  "candidate_measurement_tier": "trusted unverified; ordinary and site refusals retained",
+  "new_guests_submitted": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "observed_integrity_pass": true,
+  "observed_publication_restoration_pass": true,
+  "observed_paired_differences_ms": [
+    390,
+    -981.28,
+    -370,
+    -87.8
+  ],
+  "observed_median_paired_difference_ms": -228.9,
+  "paired_differences": "paired-differences-through-pair-03.csv"
+}
