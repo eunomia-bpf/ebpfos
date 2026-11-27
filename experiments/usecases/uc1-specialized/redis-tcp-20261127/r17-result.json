@@ -1,0 +1,85 @@
+{
+  "source_commit": "32a8135511",
+  "producer_job": 2021,
+  "admission_job": 2022,
+  "review_job": 2023,
+  "outer_returncode": 0,
+  "inner_returncode": 137,
+  "export_returncode": 0,
+  "launch_returncode": 0,
+  "guest_completion_marker": true,
+  "guest_oom": [
+    "Out of memory: Killed process 75 (python3.12) total-vm:39516kB, anon-rss:27560kB, file-rss:3728kB, shmem-rss:0kB, UID:0 pgtables:108kB oom_score_adj:0",
+    "Out of memory: Killed process 78 (python3.12) total-vm:39516kB, anon-rss:27564kB, file-rss:3728kB, shmem-rss:0kB, UID:0 pgtables:108kB oom_score_adj:0",
+    "Out of memory: Killed process 68 (python3.12) total-vm:23128kB, anon-rss:11176kB, file-rss:7272kB, shmem-rss:0kB, UID:0 pgtables:80kB oom_score_adj:0",
+    "Out of memory: Killed process 70 (image_export) total-vm:18412kB, anon-rss:1524kB, file-rss:1316kB, shmem-rss:4kB, UID:0 pgtables:76kB oom_score_adj:0"
+  ],
+  "controls": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "normal_status": null,
+      "direct_status": "verified",
+      "load_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-subprogram-r17",
+      "function": "tcp_recvmsg",
+      "normal_status": null,
+      "direct_status": "load_infrastructure",
+      "load_error": null,
+      "site": "open",
+      "site_failures": 0,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "normal_status": null,
+      "direct_status": "verified",
+      "load_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-subprogram-r17",
+      "function": "tcp_sendmsg",
+      "normal_status": null,
+      "direct_status": "load_infrastructure",
+      "load_error": null,
+      "site": "open",
+      "site_failures": 0,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_close-original",
+      "function": "tcp_close",
+      "normal_status": null,
+      "direct_status": "verified",
+      "load_error": 0,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_close-subprogram-r17",
+      "function": "tcp_close",
+      "normal_status": null,
+      "direct_status": "verified",
+      "load_error": 0,
+      "site": "open",
+      "site_failures": 0,
+      "site_pending": 60
+    }
+  ],
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-subprogram-sites-20261127",
+  "limits": "OOM,not code refusal or admission;separate subprograms did not recover I/O verdict;close still open60;no budget/settings change or timing"
+}

@@ -1,5 +1,18 @@
 # Redis TCP GET component: production and admission results
 
+R17 report2022/review2023 complete:outer0/inner137/export0/launch0,guest OOM
+kills threePython helpers+image_export. Originals ordinaryverified/siteaccepted;
+recv/send lack complete ordinary controls/normalized terminal and remain
+unknown/siteopen2;close ordinaryverified2755/siteopen60. Actual ELF outlined
+parsers/compactor did not recover admission. No precise failing instruction
+survives for either I/O root;no safety refusal/admission or loop culprit is
+inferred. Full raw/controls/kernel/serial/review/resources in sites-2022,
+r17-result.json and unchanged raw tree. No publication,entry/cache-hit witness,
+GET throughput/p99 or cohort exists. Current Redis component remains
+unadmitted under the frozen producer/image/verifier/settings. No further
+arithmetic/call-boundary rewrite is justified by these incomplete traces;
+continue the already-open W2 common-coalescer first-admission step.
+
 R17 source07861457dd and kernel attribute repair32a8135511 separate parser
 and stream loops while retaining r16 address indices. Producer2019 failed at
 kernel noinline macro expansion;full frontend log retained. Corrected
