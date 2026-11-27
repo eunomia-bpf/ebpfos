@@ -23,10 +23,11 @@ HERE = Path(__file__).resolve().parent
 # omission here is not a compatibility or installation proof.
 # CPU selection now has its own source version; the clear setter is current.
 RUNS = {
-    # Incoming bytes keep their declared aggregate; no current-socket adoption.
-    'raw/W2-socket-state-source-20261126': ['net/ipv4/tcp_input.c'],
-    # Explicit send payload and common skb initialization/copy/split holders.
-    'raw/W2-send-copy-source-20261126': ['net/core/skbuff.c', 'net/ipv4/tcp.c'],
+    # Every common coalescer carries the bytes' existing aggregate. TCP's
+    # wrapper is now unchanged; do not reintroduce its historical adoption.
+    'raw/W2-coalesce-owner-source-20261127': ['net/core/skbuff.c'],
+    # Explicit send payload; common initialization/copy/split is above.
+    'raw/W2-send-copy-source-20261126': ['net/ipv4/tcp.c'],
     # Queued work and worker borrow/restore use the current source family.
     'raw/W2-writeback-initiator-source-20261126': ['fs/fs-writeback.c'],
     'raw/W2-cpu-current-headers-20261126': ['kernel/sched/fair.c'],

@@ -222,7 +222,8 @@
     "receive_enqueue_ownership_result": "source-results/W2-1913/result.json",
     "socket_state_note": "After removal of receive/transmit/read socket adoption,the two sk_request fields had no users except initialization. Remove their declaration and writes;include/net/sock.h and net/core/sock.c stay original. These files remain configured diagnostics,not claims that all shared-header/layout/holder changes disappear. Current tcp_input compile uses the corrected header projection;future packages omit the obsolete constructor body.",
     "socket_state_result": "source-results/W2-1922/result.json",
-    "coalescing_source_plan": "w2-coalesce-ownership-plan.json"
+    "coalescing_source_plan": "w2-coalesce-ownership-plan.json",
+    "coalescing_source_result": "source-results/W2-2004/result.json"
   },
   "W3b": {
     "headers": [

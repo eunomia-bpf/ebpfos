@@ -2594,3 +2594,20 @@ The earlier1922/1924 packages remain historical inputs until a subsequent
 source result explicitly updates future package selection. Whole-skb earliest
 aggregation still cannot establish per-byte ownership,application request
 framing,population,shared layout,complete holders or end-to-end deadlines.
+
+Focused producer2004 on46b4ccdd21 completed0. Both units lowered:the common
+skb_try_coalesce is emitted with the constructor/copy/split roots;pskb_copy
+remains not independently emitted,as in1924. Both requested TCP wrapper
+roots emit,and projected tcp_input.c is byte-identical to frozen source.
+The four shared headers are byte-identical to the1924 send-copy family.
+Complete request,resources,frontends,lowering logs,projection and per-root
+outcomes are in source-results/W2-2004 and source-results.csv;original raw
+remains at the plan's output path. Image CC/LD/AR=0/0/0.
+
+Future w2-package source selection now takes the new common skb unit once,
+retains the existing explicit-send unit,and omits the historical TCP-only
+coalescing unit. The existing metadata dry-run checks only that selection;
+no producer,binder,package installation or guest is run by that dry-run.
+Conclusion:the source mechanism now follows every skb_try_coalesce success
+that actually transfers bytes. Source compilation does not prove installed
+shared layout,admission,request ownership or an end-to-end deadline policy.

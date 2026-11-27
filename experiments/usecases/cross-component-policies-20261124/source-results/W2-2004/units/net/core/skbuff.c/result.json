@@ -1,0 +1,139 @@
+{
+  "source": "net/core/skbuff.c",
+  "functions": [
+    "__alloc_skb",
+    "__build_skb",
+    "build_skb_around",
+    "slab_build_skb",
+    "napi_skb_cache_get_bulk",
+    "skb_clone",
+    "skb_copy",
+    "pskb_copy",
+    "skb_morph",
+    "__copy_skb_header",
+    "skb_split",
+    "skb_shift",
+    "skb_segment",
+    "skb_segment_list",
+    "skb_try_coalesce"
+  ],
+  "recipe": "net/core/.skbuff.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "4",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/4/program.o",
+      "error": "",
+      "function": "napi_skb_cache_get_bulk",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/4/lowered.bc"
+    },
+    {
+      "id": "5",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/5/program.o",
+      "error": "",
+      "function": "slab_build_skb",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/5/lowered.bc"
+    },
+    {
+      "id": "7",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/7/program.o",
+      "error": "",
+      "function": "__build_skb",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/7/lowered.bc"
+    },
+    {
+      "id": "11",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/11/program.o",
+      "error": "",
+      "function": "build_skb_around",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/11/lowered.bc"
+    },
+    {
+      "id": "14",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/14/program.o",
+      "error": "",
+      "function": "__alloc_skb",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/14/lowered.bc"
+    },
+    {
+      "id": "44",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/44/program.o",
+      "error": "",
+      "function": "__copy_skb_header",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/44/lowered.bc"
+    },
+    {
+      "id": "45",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/45/program.o",
+      "error": "",
+      "function": "skb_morph",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/45/lowered.bc"
+    },
+    {
+      "id": "58",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/58/program.o",
+      "error": "",
+      "function": "skb_clone",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/58/lowered.bc"
+    },
+    {
+      "id": "59",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/59/program.o",
+      "error": "",
+      "function": "skb_copy",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/59/lowered.bc"
+    },
+    {
+      "id": "105",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/105/program.o",
+      "error": "",
+      "function": "skb_split",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/105/lowered.bc"
+    },
+    {
+      "id": "106",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/106/program.o",
+      "error": "",
+      "function": "skb_shift",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/106/lowered.bc"
+    },
+    {
+      "id": "117",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/117/program.o",
+      "error": "",
+      "function": "skb_segment_list",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/117/lowered.bc"
+    },
+    {
+      "id": "118",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/118/program.o",
+      "error": "",
+      "function": "skb_segment",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/118/lowered.bc"
+    },
+    {
+      "id": "138",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/138/program.o",
+      "error": "",
+      "function": "skb_try_coalesce",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/core/skbuff.c/compiled/138/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": [
+    "pskb_copy"
+  ]
+}

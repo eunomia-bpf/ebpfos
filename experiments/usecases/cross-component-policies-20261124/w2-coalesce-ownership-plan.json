@@ -117,7 +117,7 @@
       "project_only": false
     }
   },
-  "status": "source committed;first focused lowering submitted",
+  "status": "focused producer2004 complete0;common coalescer and current skb roots compiled;unchanged TCP wrapper proven;no guest/admission",
   "image_build": false,
   "guest": false,
   "publication": false,
@@ -133,5 +133,6 @@
     "job": 2004,
     "request": "/workspaces/store/queue/job-2004/trials/1795761704708349913/request.json"
   },
-  "available_gib_before_submit": 21
+  "available_gib_before_submit": 21,
+  "result": "source-results/W2-2004/result.json"
 }

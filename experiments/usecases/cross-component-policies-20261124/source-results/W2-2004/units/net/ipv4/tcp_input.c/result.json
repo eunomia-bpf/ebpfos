@@ -1,0 +1,28 @@
+{
+  "source": "net/ipv4/tcp_input.c",
+  "functions": [
+    "tcp_try_coalesce",
+    "tcp_data_queue"
+  ],
+  "recipe": "net/ipv4/.tcp_input.o.cmd",
+  "status": "lowered",
+  "units": [
+    {
+      "id": "43",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/ipv4/tcp_input.c/compiled/43/program.o",
+      "error": "",
+      "function": "tcp_data_queue",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/ipv4/tcp_input.c/compiled/43/lowered.bc"
+    },
+    {
+      "id": "62",
+      "stage": "compiled",
+      "object": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/ipv4/tcp_input.c/compiled/62/program.o",
+      "error": "",
+      "function": "tcp_try_coalesce",
+      "unit": "/workspaces/store/trees/edit-loop-native/raw/W2-coalesce-owner-source-20261127/units/net/ipv4/tcp_input.c/compiled/62/lowered.bc"
+    }
+  ],
+  "requested_not_emitted": []
+}
