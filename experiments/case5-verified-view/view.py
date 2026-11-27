@@ -302,7 +302,10 @@ def application_arm(args):
         if binary.is_file() and os.access(binary,os.X_OK):
             files['kst/'+binary.name]=binary
     files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
-    if gvisor:files['usr/bin/runsc']=GVISOR
+    if gvisor:
+        files['usr/bin/runsc']=GVISOR
+        # runsc starts its sandbox through these sidecars; job 2005 stopped on the missing gvisor_sentry.
+        for helper in sorted((GVISOR.parent/'gvisor-bin').iterdir()):files['usr/bin/gvisor-bin/'+helper.name]=helper
     tests=''
     for name in sorted(key for key in files if key.startswith('kst/')):
         binary=Path(name).name
