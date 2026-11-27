@@ -142,7 +142,8 @@ static inline __attribute__((always_inline)) unsigned int rc_compact(unsigned ch
  unsigned int consumed)
 {
  int i, remaining = (int)used - (int)consumed;
- for (i = 0; i < remaining; i++) p[i] = p[consumed + i];
+ for (i = 0; i < remaining; i++)
+  p[rc_frame_index(i)] = p[rc_frame_index(consumed + i)];
  return i;
 }
 

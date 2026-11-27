@@ -16,21 +16,30 @@ struct rc_command {
 	unsigned int size[4], count;
 };
 
+/* Every caller supplies at most RC_FRAME bytes, and existing framing guards
+ * establish index < n before each access. This address representation is
+ * therefore the identity on reachable accesses; cursors and lengths never
+ * wrap and no parsing/copying loop is capped. */
+static inline __attribute__((always_inline)) unsigned int rc_frame_index(unsigned int index)
+{
+	return index & (RC_FRAME - 1);
+}
+
 static inline __attribute__((always_inline)) int rc_number(const unsigned char *p, unsigned int n,
 			    unsigned int *at, int *value)
 {
 	unsigned int i = *at, v = 0;
 	int negative = 0;
 	if (i >= n) return 0;
-	if (p[i] == '-') { negative = 1; i++; }
+	if (p[rc_frame_index(i)] == '-') { negative = 1; i++; }
 	if (i >= n) return 0;
-	if (p[i] < '0' || p[i] > '9') return -1;
-	for (; i < n && p[i] >= '0' && p[i] <= '9'; i++) {
+	if (p[rc_frame_index(i)] < '0' || p[rc_frame_index(i)] > '9') return -1;
+	for (; i < n && p[rc_frame_index(i)] >= '0' && p[rc_frame_index(i)] <= '9'; i++) {
 		if (v > RC_FRAME) return -1;
-		v = v * 10 + p[i] - '0';
+		v = v * 10 + p[rc_frame_index(i)] - '0';
 	}
 	if (i >= n || n - i < 2) return 0;
-	if (p[i] != '\r' || p[i+1] != '\n') return -1;
+	if (p[rc_frame_index(i)] != '\r' || p[rc_frame_index(i+1)] != '\n') return -1;
 	*at = i + 2;
 	*value = negative ? -(int)v : (int)v;
 	return 1;
@@ -50,16 +59,16 @@ static inline __attribute__((always_inline)) int rc_command_frame(const unsigned
 	for (i = 0; i < count; i++) {
 		unsigned int end;
 		if (at >= n) return 0;
-		if (p[at++] != '$') return -1;
+		if (p[rc_frame_index(at++)] != '$') return -1;
 		status = rc_number(p, n, &at, &size);
 		if (status <= 0) return status;
 		if (size < 0 || size > RC_FRAME) return -1;
 		end = at + (unsigned int)size;
 		if (end + 2 > n) return 0;
-		command->arg[i] = p + at;
+		command->arg[i] = p + rc_frame_index(at);
 		command->size[i] = size;
 		at = end;
-		if (p[at] != '\r' || p[at+1] != '\n') return -1;
+		if (p[rc_frame_index(at)] != '\r' || p[rc_frame_index(at+1)] != '\n') return -1;
 		at += 2;
 	}
 	return at;
@@ -87,12 +96,12 @@ static inline __attribute__((always_inline)) int rc_reply_frame(const unsigned c
 	while (remaining) {
 		unsigned char kind;
 		if (at >= n) return 0;
-		kind = p[at++];
+		kind = p[rc_frame_index(at++)];
 		remaining--;
 		if (kind == '+' || kind == '-' || kind == ':') {
-			while (at < n && p[at] != '\r') at++;
+			while (at < n && p[rc_frame_index(at)] != '\r') at++;
 			if (at >= n || n - at < 2) return 0;
-			if (p[at+1] != '\n') return -1;
+			if (p[rc_frame_index(at+1)] != '\n') return -1;
 			at += 2;
 			continue;
 		}
@@ -108,7 +117,7 @@ static inline __attribute__((always_inline)) int rc_reply_frame(const unsigned c
 			unsigned int end = at + (unsigned int)size;
 			if (end + 2 > n) return 0;
 			at = end;
-			if (p[at] != '\r' || p[at+1] != '\n') return -1;
+			if (p[rc_frame_index(at)] != '\r' || p[rc_frame_index(at+1)] != '\n') return -1;
 			at += 2;
 		}
 	}
