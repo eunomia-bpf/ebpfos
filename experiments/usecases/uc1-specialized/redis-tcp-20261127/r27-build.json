@@ -29,7 +29,7 @@
     "--import-callee",
     "tcp_recvmsg_locked"
   ],
-  "status": "ordinaryverified2;preflight input-name collision repaired;real guest pending",
+  "status": "ordinaryverified2;real preflight2096 running;cohort not started",
   "coordinator_note": "2026-11-27 18:50Z minimal prefetched fixed GET before broader path",
   "roots": [
     "tcp_recvmsg",
@@ -46,5 +46,8 @@
   "preflight_job": 2095,
   "preflight_returncode": 1,
   "preflight_named_bug": "experiment adapter wrote inputs.json reserved by record_inputs.open(x);no guest started",
-  "preflight_result": "preflight-2095"
+  "preflight_result": "preflight-2095",
+  "preflight_repaired_job": 2096,
+  "preflight_repaired_receipt": "/workspaces/store/queue/job-2096/trials/1795806464770159505/receipt.json",
+  "preflight_repaired_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-preflight-r2-20261127"
 }

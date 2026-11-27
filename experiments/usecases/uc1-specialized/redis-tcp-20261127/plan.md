@@ -211,3 +211,14 @@ exits,so close cleanup runs before restoration. Per-arm publication,GET count,
 CSV,p99,host/runqueue observations and all raw failures are retained.
 One untimed preflight of the real retained client precedes the single five-pair
 cohort;its throughput is not a reported comparison or a kept-gain result.
+
+Repaired real preflight2096 uses source2fd7e25b92/producer2090 and runner08f98d5f8a,
+unchanged2GiB4vCPU/host0-3 and hostAS12GiB. Before the only timed cohort,
+collect the actual load tier,publication/restoration,returned bytes,Redis GET
+counts and input/output integrity from this run. Its benchmark CSV is an
+untimed execution witness,not a paired gain. Once it succeeds,the single
+five-pair command already uses the written median rule:
+`python3 experiments/usecases/uc1-specialized/redis-tcp-20261127/run.py --tree /workspaces/store/trees/edit-loop-native --package /workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-20261127/package --out /workspaces/store/trees/edit-loop-native/raw/redis-tcp-fixed-get-cohort-20261127 --cohort`.
+All ten planned arms must be attempted once,failures retained;the runner
+continues remaining arms after an execution failure and never reports an
+incomplete prefix as the five-pair result. No timed arm has started yet.
