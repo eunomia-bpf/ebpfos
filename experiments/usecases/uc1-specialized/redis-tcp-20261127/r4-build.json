@@ -1,8 +1,8 @@
 {
   "version": "redis-tcp-cache-map-records-r4",
   "source_commit": "7fda7de897",
-  "producer_job": "1944",
-  "producer_request": "/workspaces/store/queue/job-1944/trials/1795747019184178571/request.json",
+  "producer_job": 1945,
+  "producer_request": "/workspaces/store/queue/job-1945/trials/1795747159097036475/request.json",
   "producer_command": [
     "prlimit",
     "--as=12884901888",
@@ -28,5 +28,12 @@
     "--recipe",
     "net/ipv4/.tcp.o.cmd"
   ],
-  "status": "producer submitted; no admission/execution/timing"
+  "status": "repaired producer complete0; maps inspected; no admission/execution/timing",
+  "repair_source_commit": "68d936dc08",
+  "repaired_producer_job": "1945",
+  "repaired_producer_request": "/workspaces/store/queue/job-1945/trials/1795747159097036475/request.json",
+  "named_defect": "noinline-macro-expansion",
+  "initial_producer_job": 1944,
+  "producer_returncode": 0,
+  "producer_entries": 3
 }
