@@ -76,6 +76,9 @@ def guest_main():
 
 
 def host_main():
+    mount_bpffs = '--mount-bpffs' in sys.argv
+    if mount_bpffs:
+        sys.argv.remove('--mount-bpffs')
     from tools.aot import export
     original = export.guest
 
@@ -85,6 +88,14 @@ def host_main():
         supplied['census_core.py'] = supplied['census-load.py']
         supplied['census-load.py'] = Path(__file__).resolve()
         args[3] = supplied
+        if mount_bpffs:
+            # Ordinary libbpf PIN_BY_NAME maps need bpffs, which the minimal
+            # guest does not mount. This is guest setup, not a map fixture or
+            # a change to any program, load flag, verifier input or verdict.
+            args[4] = ('/bin/busybox mkdir -p /sys/fs/bpf\n'
+                '/bin/busybox mount -t bpf bpf /sys/fs/bpf '
+                '> /output/bpffs-mount.stdout 2> /output/bpffs-mount.stderr\n'
+                'echo $? > /output/bpffs-mount.rc\n' + args[4])
         return original(*args, **kwargs)
 
     export.guest = observed

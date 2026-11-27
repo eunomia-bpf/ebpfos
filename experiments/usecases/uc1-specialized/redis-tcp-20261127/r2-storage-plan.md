@@ -48,3 +48,16 @@ the new objects. A successful build/map declaration alone is not common-state
 identity, verifier safety, cached reply execution or performance evidence.
 Prior 1937/1938 outputs remain unchanged and retained. This is a new source
 version; no identical failed admission or application cohort is rerun.
+
+Producer 1940 completed rc0 and emitted all three entries. Each bound ELF has
+one 40-byte `.maps` definition named `uc1_redis_state`; the old missing mutable
+Native symbols are not its storage definitions. This is retained ELF evidence,
+not proof that a loader successfully creates or shares the map. The standard
+libbpf map-creation path also retries a pinning EEXIST race by reusing the pin.
+
+Preflight found that the ordinary report's minimal guest mounts proc/sys/dev,
+but no bpffs. The report-only adapter now accepts explicit `mount_bpffs=true`
+and records that mount's stdout/stderr/rc before the unchanged exporter. This
+does not initialize map contents or change load flags, verifier inputs,
+budgets or instruction bytes. The r2 report dry run has six inputs, no missing
+maps and the unchanged 6144 MiB/four-CPU/four-worker/60-second setup.

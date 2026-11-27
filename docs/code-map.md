@@ -2432,7 +2432,10 @@ and makes no admission or publication decision. The shared application runner's
 `profile-summarize` action symbolizes retained samples without another guest.
 Its [site_load.py](../verifier/tools/componentizer/effects/site_load.py)
 adapter observes copied syscall buffers while delegating to the unchanged
-census logger. [bytecode.py](../verifier/tools/componentizer/effects/bytecode.py)
+census logger. An explicit `mount_bpffs` report input adds only the minimal
+guest bpffs mount needed by ordinary libbpf pinned maps, retaining its result
+without changing program bytes, load flags or verifier inputs.
+[bytecode.py](../verifier/tools/componentizer/effects/bytecode.py)
 reads existing ELF/BTF, computes CFG stack-byte initialization, and records
 typed writes/guards for standalone site comparison. Neither is a build stage.
 The existing obligations.py --config route also accepts site_review to call
