@@ -118,36 +118,28 @@ static inline struct rc_entry *rc_lookup(struct rc_shared *s, const unsigned cha
  return e;
 }
 
-/* Copy the existing 1..544-byte value as its 512-byte body and 32-byte
- * tail. Each private callback uses a power-of-two index within its span. */
+/* One traversal of the existing 1..544-byte value selects its body or tail.
+ * Masks describe the two address spans without a non-power-of-two modulo. */
 struct rc_value_copy { unsigned char *to; const unsigned char *from; unsigned int begin; };
 static __attribute__((__noinline__)) long rc_value_copy_step(unsigned int iteration, void *context)
 {
  struct rc_value_copy *c = context;
- unsigned int i = (c->begin + iteration) & (RC_VALUE - 1);
- c->to[i] = c->from[i];
- return 0;
-}
-static __attribute__((__noinline__)) long rc_value_tail_step(unsigned int iteration, void *context)
-{
- struct rc_value_copy *c = context;
- unsigned int i = (c->begin + iteration) & 31;
- c->to[i] = c->from[i];
+ unsigned int at = c->begin + iteration;
+ if (at & RC_VALUE) {
+  unsigned int i = RC_VALUE + (at & 31);
+  c->to[i] = c->from[i];
+ } else {
+  unsigned int i = at & (RC_VALUE - 1);
+  c->to[i] = c->from[i];
+ }
  return 0;
 }
 static inline void rc_copy_value(unsigned char *to, const unsigned char *from, unsigned int n)
 {
- unsigned int body = n < RC_VALUE ? n : RC_VALUE;
  struct rc_value_copy copy = { .to = to, .from = from };
  rc_value_copy_step(0, &copy);
  copy.begin = 1;
- RC_LOOP(body - 1, rc_value_copy_step, &copy);
- if (n > RC_VALUE) {
-  struct rc_value_copy tail = { .to = to + RC_VALUE, .from = from + RC_VALUE };
-  rc_value_tail_step(0, &tail);
-  tail.begin = 1;
-  RC_LOOP(n - RC_VALUE - 1, rc_value_tail_step, &tail);
- }
+ RC_LOOP(n - 1, rc_value_copy_step, &copy);
 }
 
 static inline void rc_fill(struct rc_shared *s,

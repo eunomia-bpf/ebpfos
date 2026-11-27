@@ -1,0 +1,7 @@
+# Redis value copy r24
+
+R23 report2072 ended with actual guest OOM killing the diagnostic child and no candidate ordinary control terminal. It did not identify a particular failing instruction. Keep that infrastructure result as unknown/siteOPEN2;do not call it a semantic or safety rejection.
+
+Replace two sequential copy loops/callbacks with one traversal and one private callback. For actual byte positions0..543,the bit512 selects the512..543 tail;the body uses at&511,the tail uses512+(at&31). Both are identities over their selected positions. The same existing guard1<=n<=544 precedes the call. First byte is the actual direct callback;the helper copies the remaining n-1 bytes. Every admitted input copies exactly its original n bytes in order. The address-selection branch rejects no input and adds no check/refusal. This reduces helper call sites/state joins;that is a source hypothesis after OOM,not a proven cause or success.
+
+No map/layout/capacity changes,additional Native helpers,contracts,grants,fallback,budget or frozen kernel/image/compiler/verifier/JIT/benchmark changes. Reuse unchanged framing diagnostic2045,which does not prove kernel copy. Existing producer compiles only the TCP component. Report only changed send+original first;retain2066 recv/close site rejections. No performance run until whole component admission and real entry/cache-hit/integrity witness;the prewritten five-pair median rule remains unconsumed.
