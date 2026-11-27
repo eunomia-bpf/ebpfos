@@ -16,7 +16,7 @@
   ],
   "requests": 43,
   "repeat": false,
-  "status": "first ordinary/site diagnostic submitted;no result or publication",
+  "status": "first attempts complete0;21 candidates18site-rejected3open;no publication",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-unstarted-sites-20261127",
   "limits": "Existing serial progress uses unbuffered /dev/console. Started requests are excluded,including those without final rc. Same source objects,6144MiB4CPU4workers60CPU seconds;no checker/loader/image change. No missing-capture result is inferred from console rc.",
   "dry_run": {
@@ -87,5 +87,7 @@
     }
   },
   "admission_job": 1983,
-  "admission_request": "/workspaces/store/queue/job-1983/trials/1795757225683833691/request.json"
+  "admission_request": "/workspaces/store/queue/job-1983/trials/1795757225683833691/request.json",
+  "result": "source-results/W3-sites-1983/result.json",
+  "combined_status": "source-results/W3-sites-1983/combined-54.csv"
 }

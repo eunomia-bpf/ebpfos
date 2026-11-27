@@ -1,0 +1,61 @@
+{
+  "research_questions": [
+    "RQ2",
+    "RQ5"
+  ],
+  "question": "What are the first normal/item19 outcomes for the43 W3 requests never started in guest1974?",
+  "job": 1983,
+  "trial": "1795757225683833691",
+  "source_package_job": 1927,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "export_returncode": 0,
+  "launch_returncode": 0,
+  "requests": 43,
+  "normal_control_files": 42,
+  "normal_controls": {
+    "accepted": 7,
+    "rejected": 35,
+    "budget_exceeded_missing_capture": 1
+  },
+  "diagnostic_statuses": {
+    "rejected": 23,
+    "verified": 7,
+    "load_infrastructure": 1,
+    "incomplete": 12
+  },
+  "site_statuses": {
+    "rejected": 35,
+    "accepted": 4,
+    "open": 4
+  },
+  "candidate_site_statuses": {
+    "rejected": 18,
+    "open": 3
+  },
+  "ordinary_verified_candidates": [
+    "get_free_pages_noprof-tenant-placement",
+    "get_zeroed_page_noprof-tenant-placement",
+    "alloc_from_pcs-tenant-placement"
+  ],
+  "combined_requests": 54,
+  "combined_site_statuses": {
+    "rejected": 35,
+    "accepted": 4,
+    "open": 15
+  },
+  "earlier_started_requests_not_repeated": 11,
+  "memory": {
+    "free_mib_before": 27164,
+    "reserve_mib": 12288,
+    "guest_mib": 7168,
+    "waited_seconds": 0,
+    "peak_rss_kib": 1993336,
+    "configured_ram_mib": 6144
+  },
+  "guest_oom_kills": [],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-unstarted-sites-20261127",
+  "publication": false,
+  "execution": false,
+  "limits": "Three candidate ordinary acceptances remain item19-open;no candidate passes both. Twelve direct diagnostics are incomplete despite retained -13 normal controls. The missing ordinary capture belongs to alloc_frozen_pages_nolock_noprof-original with control budget_exceeded/-62,not safety acceptance/refusal. Eleven started requests from1974 retain absent normal evidence. No rerun,image/compiler/verifier/settings change,source/layout installation,NUMA placement or performance claim."
+}

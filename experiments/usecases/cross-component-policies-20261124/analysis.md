@@ -2529,3 +2529,42 @@ data-only config selects the43 ids with no start marker and excludes all11
 started ids,including the three without completion. It is a first attempt
 for those requests,not a repeat of the incomplete set. The same resources,
 source objects and verification-only path remain;no publication is requested.
+
+
+## W3 remaining first attempts1983 (2026-11-27)
+
+Question: can the43 requests never started in1974 obtain ordinary and
+item19 reports? The same1927 objects and frozen Native c6426300d8 image were
+used with6144MiB/4CPU/4load workers/60CPU seconds and12GiB address-space
+limit. All11 requests already started in1974 were excluded. No code was
+compiled,attached or executed by this verify-only job.
+
+| Evidence | Result |
+|---|---|
+| Queue/inner loader/export/launch | 0/0/0/0 |
+| First attempts | 43 |
+| Ordinary controls | 7 accepted,35 refused,1 timeout/missing capture |
+| Direct diagnostic classification | 7 verified,23 rejected,12 incomplete,1 infrastructure |
+| Item19 over43 requests | 4 accepted originals,35 rejected,4 open |
+| Candidate item19 | 18 rejected,3 open;none accepted |
+| Joined54-request item19 status | 4 accepted originals,35 rejected,15 open |
+| Guest OOM kills in retained kernel log | none recorded |
+
+The three ordinary-verified candidates are get_free_pages_noprof,
+get_zeroed_page_noprof and alloc_from_pcs. They remain site-open with
+34,2 and75 pending findings respectively;ordinary acceptance does not
+establish the new policy's site obligations. Candidate refusals include
+nullable-pointer accesses,per-CPU pointer arithmetic and an unknown call
+number456. These are retained diagnostics,not new compiler/verifier rules.
+Twelve direct logs lack a terminating diagnostic while their ordinary
+controls retain-13. Their incomplete classification stays;it is not a
+successful load. alloc_frozen_pages_nolock_noprof-original instead has
+control budget_exceeded/-62 without its direct capture,not a safety verdict.
+
+Full report,42 separate controls,guest archive,serial,metadata,resources and
+per-version CSV are in source-results/W3-sites-1983. combined-54.csv joins
+these43 first attempts to the11 prior started requests with missing reports;
+1974's historical result and raw are unchanged. No started request was
+repeated. Conclusion: current W3 has no candidate accepted by both ordinary
+verification and item19. No version was published;shared layout,population,
+holder lifetime and tenant NUMA placement remain unproved and unmeasured.
