@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "r3 finite preflight2130 complete;functional and normal shutdown ownership pass;resume original five-pair cohort next",
+  "status": "r3 GET-only original cohort resumed as2134;one Native control retained,nine arms pending",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -160,5 +160,12 @@
     "restored": 2,
     "publication_errors": 0,
     "restoration_errors": 0
-  }
+  },
+  "resumed_cohort_job": 2134,
+  "resumed_cohort_receipt": "/workspaces/store/queue/job-2134/trials/1795811676569840227/receipt.json",
+  "cohort_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-cohort-20261127",
+  "cohort_command_tail": [
+    "--cohort",
+    "--resume"
+  ]
 }
