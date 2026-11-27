@@ -126,5 +126,28 @@
     "side_storage": "object_side.h requires lifecycle/cache integration and CONFIG_LIVEPATCH; not an installed allocation for this component"
   },
   "raw_preserved": true,
-  "no_image_or_toolchain_rebuild": true
+  "no_image_or_toolchain_rebuild": true,
+  "followup_versions": [
+    {
+      "version": "map-r2",
+      "producer": 1940,
+      "report": 1941,
+      "status": "libbpf static map linkage -95 before BPF_PROG_LOAD; normal incomplete/site open"
+    },
+    {
+      "version": "map-weak-r3",
+      "producer": 1942,
+      "report": 1943,
+      "status": "real normal -13 all three; site rejected; mapIDs2/2/7 not publication identity"
+    },
+    {
+      "version": "map-records-r4",
+      "producer_initial": 1944,
+      "producer": 1945,
+      "report": 1947,
+      "status": "frontend macro repaired; compiled3; first normal/site submitted"
+    }
+  ],
+  "current_version": "map-records-r4",
+  "current_status": "report1947 pending; no executed candidate or application measurement"
 }

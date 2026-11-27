@@ -1,0 +1,11 @@
+{
+  "ir": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-map-records-20261127/component/prepared/41/load.bc",
+  "matches": [
+    "  %105 = call fastcc i32 @tcp_recvmsg_locked(ptr noundef %0, ptr noundef nonnull %17, i64 noundef %104, i32 noundef 66, ptr noundef nonnull %16, ptr noundef nonnull %15) #16, !dbg !7246",
+    "  %199 = call fastcc i32 @tcp_recvmsg_locked(ptr noundef %0, ptr noundef nonnull %17, i64 noundef %198, i32 noundef 64, ptr noundef nonnull %16, ptr noundef nonnull %15) #16, !dbg !7353",
+    "  %302 = call i32 (ptr, ...) @_printk(ptr noundef nonnull @__wk_literal_2F776F726B7370616365732F7265706F7369746F72792F6B65726E656C2F6E65742F697076342F7463702E63..str.2, ptr noundef nonnull @__wk_literal_2F776F726B7370616365732F7265706F7369746F72792F6B65726E656C2F6E65742F697076342F7463702E63.__func__.tcp_recvmsg_locked) #18, !dbg !8211",
+    "  %696 = call i32 (ptr, ...) @_printk(ptr noundef nonnull @__wk_literal_2F776F726B7370616365732F7265706F7369746F72792F6B65726E656C2F6E65742F697076342F7463702E63..str.2, ptr noundef nonnull @__wk_literal_2F776F726B7370616365732F7265706F7369746F72792F6B65726E656C2F6E65742F697076342F7463702E63.__func__.tcp_recvmsg_locked) #18, !dbg !8873",
+    "define internal fastcc i32 @tcp_recvmsg_locked(ptr noundef \"ebpfos.btf.pointee\"=\"106132\" \"ebpfos.required.memory.extent\"=\"728\" %0, ptr noundef \"ebpfos.btf.pointee\"=\"91518\" %1, i64 noundef %2, i32 noundef %3, ptr nocapture noundef writeonly \"ebpfos.btf.pointee\"=\"101930\" \"ebpfos.record.writer.extent\"=\"24\" %4, ptr nocapture noundef \"ebpfos.btf.pointee\"=\"87244\" %5) unnamed_addr #0 section \".text\" align 16 !dbg !9719 !ebpfos.source.scopes !9786 !ebpfos.source.value-abi !9788 !ebpfos.container.arguments !9789 {",
+    "  %138 = call i32 (ptr, ...) @_printk(ptr noundef nonnull @__wk_literal_2F776F726B7370616365732F7265706F7369746F72792F6B65726E656C2F6E65742F697076342F7463702E63..str.2, ptr noundef nonnull @__wk_literal_2F776F726B7370616365732F7265706F7369746F72792F6B65726E656C2F6E65742F697076342F7463702E63.__func__.tcp_recvmsg_locked) #18, !dbg !9932"
+  ]
+}

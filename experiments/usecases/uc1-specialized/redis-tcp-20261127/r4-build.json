@@ -28,12 +28,14 @@
     "--recipe",
     "net/ipv4/.tcp.o.cmd"
   ],
-  "status": "repaired producer complete0; maps inspected; no admission/execution/timing",
+  "status": "r4 first ordinary/site submitted; no execution or timing",
   "repair_source_commit": "68d936dc08",
   "repaired_producer_job": "1945",
   "repaired_producer_request": "/workspaces/store/queue/job-1945/trials/1795747159097036475/request.json",
   "named_defect": "noinline-macro-expansion",
   "initial_producer_job": 1944,
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "site_job": "1947",
+  "site_request": "/workspaces/store/queue/job-1947/trials/1795748185918211460/request.json"
 }
