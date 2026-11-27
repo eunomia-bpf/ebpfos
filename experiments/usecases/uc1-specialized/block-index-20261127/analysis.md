@@ -228,3 +228,26 @@ admission, publication/restoration and the one five-pair cohort remain unrun,
 not verifier failures or zero performance gain. No compilation or guest was
 started, and no frozen image or configuration was changed. A later enabled
 image or a new task is the next external input for this route.
+
+## Closed record, November 27 (VERIFY)
+
+The coordinator requested closure of the block-completion lookup record with
+three named limits. Existing evidence above closes this investigation in the
+frozen image:
+
+1. **Request-origin scope:** IRQ/softirq runs in the global init_mm view; the
+   three observed completion entries do not select the requesting process's
+   cgroup decision. BLK_CGROUP is unset.
+2. **Queue object binding:** request_queue.mq_ops (+16) dispatches through
+   blk_mq_ops.complete (+72), but the retained constructor and dispatch have
+   no object resolver/install consumer or associated code/table lease.
+3. **io_uring task-work availability:** CONFIG_IO_URING is unset and the
+   retained setup/enter/register syscall bodies return -38 (ENOSYS).
+
+The closed outcome is a mechanism boundary, not a verifier rejection or a
+zero-gain performance result. Host 1992 and guest 1993/2003 evidence is retained;
+the guest oracle completed 4096 queries with zero value mismatches. No changed
+component, ordinary/site admission, publication/restoration or timed cohort was
+run. The planned five pairs remain unconsumed. This closure starts no job,
+compilation, new check or measurement and leaves all frozen artifacts intact.
+The next assigned experiment is P1 mballoc r4 PostgreSQL performance.
