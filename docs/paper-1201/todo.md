@@ -1,5 +1,5 @@
 # 论文 12-01 投稿前待办（唯一的一份）
-USECASE11-27续接：Redis r5报告1951、r7报告1958已留，close普通verified但recv/send拒绝且site三入口拒绝，未发布/入口/性能；r7修复原benchmark CONFIG GET预检触发永久关闭，host协议ASan/UBSan1957通过。r8仅去多余socket字段读取、改无下溢容量判断，生产器1959完成待保留/准入。case2 1921新增第四对+38.473939886s（load控制22.97/候选22.57、nginx timeout0/47），8臂4对描述性中位+9.672971023s，仍未完组不判保留；新两臂16状态/build/ELF/validation均0、候选verified发布恢复1/1/errors0，raw/逐对/总表/RQ7已更新，228构建+9服务=237臂。无重跑/设置/镜像/论文变化。
+USECASE11-27续接：Redis r5报告1951、r7报告1958已留，close普通verified但recv/send拒绝且site三入口拒绝，未发布/入口/性能；r7修复原benchmark CONFIG GET预检触发永久关闭，host协议ASan/UBSan1957通过。r8仅去多余socket字段读取、改无下溢容量判断；生产器1959三入口完成，报告1960 close普通verified、recv/send正常control均-13，verbose均-28/截断，site三入口拒绝；并行stderr的map端点/无界offset错误未强行归因，完整raw已留，下一步为framing/map字段重载的长度关系。case2 1921新增第四对+38.473939886s（load控制22.97/候选22.57、nginx timeout0/47），8臂4对描述性中位+9.672971023s，仍未完组不判保留；新两臂16状态/build/ELF/validation均0、候选verified发布恢复1/1/errors0，raw/逐对/总表/RQ7已更新，228构建+9服务=237臂。无重跑/设置/镜像/论文变化。
 
 
 VERIFY第53个结束guest的原始数据、逐版本表及验证边界更新完成 384c9c544d；53结束/47收据，真实修复流整体仍未完成。

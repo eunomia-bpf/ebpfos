@@ -1,0 +1,104 @@
+{
+  "version": "redis-tcp-cache-buffer-r8",
+  "producer": 1959,
+  "report": 1960,
+  "returncode": 0,
+  "rows": [
+    {
+      "version": "redis-tcp-cache-buffer-r8",
+      "function": "tcp_recvmsg",
+      "producer_job": 1959,
+      "admission_job": 1960,
+      "arm": "candidate",
+      "normal_status": "incomplete",
+      "load_error": -28,
+      "missing_symbol": "",
+      "processed_instructions": "",
+      "site_status": "rejected",
+      "site_reason": "direct verbose ENOSPC/truncated; unchanged normal control EACCES",
+      "published": false,
+      "entry_witness": "not attempted",
+      "task_metric": "not measured",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-buffer-sites-20261127"
+    },
+    {
+      "version": "redis-tcp-cache-buffer-r8",
+      "function": "tcp_sendmsg",
+      "producer_job": 1959,
+      "admission_job": 1960,
+      "arm": "candidate",
+      "normal_status": "incomplete",
+      "load_error": -28,
+      "missing_symbol": "",
+      "processed_instructions": "",
+      "site_status": "rejected",
+      "site_reason": "direct verbose ENOSPC/truncated; unchanged normal control EACCES",
+      "published": false,
+      "entry_witness": "not attempted",
+      "task_metric": "not measured",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-buffer-sites-20261127"
+    },
+    {
+      "version": "redis-tcp-cache-buffer-r8",
+      "function": "tcp_close",
+      "producer_job": 1959,
+      "admission_job": 1960,
+      "arm": "candidate",
+      "normal_status": "verified",
+      "load_error": 0,
+      "missing_symbol": "",
+      "processed_instructions": "2755",
+      "site_status": "rejected",
+      "site_reason": "new_relaxation_site",
+      "published": false,
+      "entry_witness": "not attempted",
+      "task_metric": "not measured",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-buffer-sites-20261127"
+    }
+  ],
+  "diagnostics": [
+    {
+      "function": "tcp_recvmsg",
+      "instruction": 524,
+      "log_truncated": true,
+      "control_status": "rejected",
+      "control_load_error": "-13",
+      "site_failure_kinds": [
+        "normal_verifier_control",
+        "new_relaxation_site",
+        "new_shared_write"
+      ],
+      "pending": 400
+    },
+    {
+      "function": "tcp_sendmsg",
+      "instruction": 234,
+      "log_truncated": true,
+      "control_status": "rejected",
+      "control_load_error": "-13",
+      "site_failure_kinds": [
+        "normal_verifier_control"
+      ],
+      "pending": 233
+    },
+    {
+      "function": "tcp_close",
+      "instruction": 32,
+      "log_truncated": false,
+      "control_status": "verified",
+      "control_load_error": "0",
+      "site_failure_kinds": [
+        "new_relaxation_site"
+      ],
+      "pending": 56
+    }
+  ],
+  "ordinary": "tcp_close verified; recv/send unchanged normal controls rejected -13; their direct log15 loads ENOSPC -28 and truncated",
+  "site": "all three rejected; no grants added",
+  "control_stderr": "shared parallel stderr retains map value_size22640 off22640 size1 and unbounded R5 diagnostics; per-root attribution unresolved; no log/verifier/CPU budget changed",
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-buffer-sites-20261127"
+}

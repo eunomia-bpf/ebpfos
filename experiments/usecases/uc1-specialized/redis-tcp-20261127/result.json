@@ -164,8 +164,14 @@
       "producer": 1955,
       "report": 1958,
       "status": "tcp_close verified; recv sock-to-tcp_sock extent rejected; send output-buffer offset unbounded; all site rejected"
+    },
+    {
+      "version": "buffer-r8",
+      "producer": 1959,
+      "report": 1960,
+      "status": "tcp_close verified; recv/send unchanged normal controls rejected -13; their direct log15 loads ENOSPC -28 and truncated; all sites rejected"
     }
   ],
-  "current_version": "preflight-r7",
-  "current_status": "report1958 complete; no published/executed candidate or Redis performance measurement"
+  "current_version": "buffer-r8",
+  "current_status": "report1960 complete; no published/executed candidate or Redis performance measurement"
 }

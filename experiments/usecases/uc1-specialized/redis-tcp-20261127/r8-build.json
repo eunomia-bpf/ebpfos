@@ -27,10 +27,13 @@
     "tcp_recvmsg_locked"
   ],
   "version": "redis-tcp-cache-buffer-r8",
-  "status": "compiled; ordinary/site pending",
+  "status": "report complete; recv/send normal controls rejected; verbose incomplete; close verified; all sites rejected; no execution",
   "source_commit": "7d9bb0be6c",
   "producer_job": "1959",
   "producer_request": "/workspaces/store/queue/job-1959/trials/1795752790756660265/request.json",
   "producer_returncode": 0,
-  "producer_entries": 3
+  "producer_entries": 3,
+  "site_job": "1960",
+  "site_request": "/workspaces/store/queue/job-1960/trials/1795753013570948286/request.json",
+  "site_returncode": 0
 }

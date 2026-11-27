@@ -23,3 +23,12 @@ It adds no external admission rule, contracts or fabricated pointer extent.
 No runtime instrumentation is added. Compile through the existing producer,
 then retain ordinary and standalone site results; no execution is authorized
 by producer completion alone.
+
+Report1960: close ordinary verified; both I/O normal controls rejected -13.
+Their verbose attempts exhausted log space (-28), so individual full terminal
+and processed totals are unavailable. Parallel normal stderr retains map-end
+and unbounded-offset failures but does not prove per-root attribution. The
+site report rejects all roots. Keep every failure and incomplete field;
+producer/report success is not admission. Next source work must preserve
+buffer extent and offset relations across framing and map-field reloads,
+without inventing callee contracts or raising frozen verifier budgets.

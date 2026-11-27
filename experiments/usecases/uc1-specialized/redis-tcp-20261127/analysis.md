@@ -1,20 +1,25 @@
-# Redis TCP GET component: first production/admission result
+# Redis TCP GET component: production and admission results
 
-Current version r7 (producer 1955/report 1958) fixes the source-observed
-benchmark CONFIG GET preflight defect without changing the workload. The
-protocol ASan/UBSan diagnostic 1957 passed. Ordinary tcp_close verifies;
-tcp_recvmsg rejects a tcp_sock field beyond the 728-byte sock view and
-tcp_sendmsg rejects an unbounded buffered-output offset. All three site
-reports reject, including new shared writes and unmatched relaxation sites.
-No candidate is published or executed, and no Redis gain is claimed.
+Current: r8 producer1959 compiled three roots; its first ordinary/site report
+is 1960. R7 producer1955/report1958 verified tcp_close, rejected receive for
+sock-to-tcp_sock extent and send for an unbounded output-buffer offset; all
+three site reports rejected. R8 removes unnecessary socket-field reads under
+the explicit Redis-only scope and expresses both buffer capacities without
+unsigned subtraction wrap. Report1960 completed: close again verified; recv/send normal controls
+rejected -13, while their log15 attempts returned ENOSPC -28 and were
+truncated. Shared parallel stderr retains a map-end access and an unbounded
+R5 access; it does not establish which root owns each terminal. All site
+reports reject. Full raw and diagnostic limits remain in sites-1960 and
+r8-result.json. No candidate has been published or executed.
 
-R1-R5 results remain in their version reports and versions.csv. R5's direct
-send log was classified incomplete, while its retained actual terminal says
-misaligned stack access off 0+-133 size 4; its normal control rejected -13.
-R6 compiled as 1954 but was superseded before admission when the unchanged
-benchmark's startup configuration queries were found to disable the cache.
-The result table below is historical r1 only; r5-result.json and r7-result.json
-record the later actual ordinary and site findings.
+R5 producer1950/report1951 verified close, rejected receive for nullable
+msg_get_inq and send for a misaligned iov_iter aggregate copy. R6 producer1954
+compiled the read/iterator repair but was superseded before admission: exact
+Redis7.2.5 benchmark source exposed CONFIG GET preflight permanently disabling
+the cache. R7 forwards/invalidate/waits for its two read-only queries; the
+existing protocol diagnostic1957 passed with ASan/UBSan. R1-R4 failures remain
+in versions.csv and their retained reports. Details follow for r1 only.
+No Redis throughput/p99 cohort or cache-hit witness exists yet.
 
 Question: can a Redis-cgroup specialization serve small cached GETs after TCP
 and improve the unchanged application workload? The first proposed component
