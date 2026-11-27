@@ -24,12 +24,16 @@ visible; it does not justify new contracts, image changes or a trusted run.
 `protocol.h`, `state.h` and the three replacement definitions are the first
 source proposal. `preamble.h` is inserted before the first replaced definition.
 The three roots need **one shared cache, connection index and mutex**, not
-three per-program copies. New mutable globals are deliberately left as real
-C allocations for the existing producer to resolve. The current storage pass
-normally binds source globals to Native allocations. Whether it can represent
-these newly introduced allocations is a pending compiler/binding result,
-not an assumed implementation feature. No kernel field, `sk_user_data`,
-existing unrelated global or fabricated native address is borrowed as storage.
+three per-program copies. The initial mutable Native-global proposal failed
+symbol resolution;the current source uses standard pinned BPF maps with
+inline records:one ARRAY for shared state/mutex,one HASH keyed by socket
+cookie for connections,one ARRAY zero template and one LRU_HASH for cached
+replies. No Linux heap pointer is persisted in a map record. The retained
+1997 syscall captures show all three roots sharing actual state map2 and
+connection map3,and both I/O roots sharing cache map9;state key0 was all-zero
+in each capture. This is one verify-only guest's allocation evidence,not
+application lifetime or site proof. No kernel field,`sk_user_data`,existing
+unrelated global or fabricated native address is borrowed as storage.
 
 The component is selected only for the Redis cgroup; within it the configured
 server's TCP port is 6379. Peer cgroups keep the image's functions. It must be
@@ -84,8 +88,10 @@ Redis deployments. Unsupported commands disable the cache rather than extend
 this premise silently. All live connections must start after publication;
 pre-existing request/reply fragments are not a valid initial state.
 
-The cache uses byte comparisons in an rbtree (no custom hash/digest), a 64 MiB
-LRU byte bound, keys up to 128 bytes and values up to 512 bytes. The retained
+The cache uses the standard kernel LRU_HASH map implementation,a 64 MiB
+key/value payload bound,keys up to128 bytes and values up to512 bytes.
+That bound excludes kernel map bookkeeping;no custom digest is computed.
+The retained
 100000-key/256-byte client workload is unchanged. These implementation bounds
 have not been tuned against a result. Every value used on the fast path must
 be learned from Redis; a host framing check is diagnostic only.

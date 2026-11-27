@@ -1,0 +1,131 @@
+{
+  "question": "Do the three root objects actually refer to shared component maps in retained guest report1997?",
+  "job": 1997,
+  "source_commit": "2e21da4c8a",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-inline-framing-sites-20261127",
+  "tracked_archive": "sites-1997/run-output.tar.gz",
+  "observations": [
+    {
+      "function": "tcp_close",
+      "object": "site-input-000010.o",
+      "capture": "native/load-000/guest/run/verbose/site-inputs-attempt-000001.json.gz",
+      "boundary": "unchanged copied syscall buffers before normal load",
+      "maps": [
+        {
+          "source_fd": 7,
+          "copied_fd": 4,
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 56,
+          "max_entries": 1,
+          "map_id": 2,
+          "name": "uc1_redis_state",
+          "key0_read_error": 0,
+          "key0_all_zero": true
+        },
+        {
+          "source_fd": 8,
+          "copied_fd": 5,
+          "map_type": 1,
+          "key_size": 8,
+          "value_size": 22640,
+          "max_entries": 2964,
+          "map_id": 3,
+          "name": "uc1_redis_sock"
+        }
+      ]
+    },
+    {
+      "function": "tcp_sendmsg",
+      "object": "site-input-000006.o",
+      "capture": "native/load-000/guest/run/verbose/site-inputs-attempt-000004.json.gz",
+      "boundary": "unchanged copied syscall buffers before normal load",
+      "maps": [
+        {
+          "source_fd": 7,
+          "copied_fd": 4,
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 56,
+          "max_entries": 1,
+          "map_id": 2,
+          "name": "uc1_redis_state",
+          "key0_read_error": 0,
+          "key0_all_zero": true
+        },
+        {
+          "source_fd": 8,
+          "copied_fd": 5,
+          "map_type": 1,
+          "key_size": 8,
+          "value_size": 22640,
+          "max_entries": 2964,
+          "map_id": 3,
+          "name": "uc1_redis_sock"
+        },
+        {
+          "source_fd": 9,
+          "copied_fd": 6,
+          "map_type": 9,
+          "key_size": 132,
+          "value_size": 560,
+          "max_entries": 96978,
+          "map_id": 9,
+          "name": "uc1_redis_cache"
+        }
+      ]
+    },
+    {
+      "function": "tcp_recvmsg",
+      "object": "site-input-000002.o",
+      "capture": "native/load-000/guest/run/verbose/site-inputs-attempt-000006.json.gz",
+      "boundary": "unchanged copied syscall buffers before normal load",
+      "maps": [
+        {
+          "source_fd": 7,
+          "copied_fd": 4,
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 56,
+          "max_entries": 1,
+          "map_id": 2,
+          "name": "uc1_redis_state",
+          "key0_read_error": 0,
+          "key0_all_zero": true
+        },
+        {
+          "source_fd": 8,
+          "copied_fd": 5,
+          "map_type": 1,
+          "key_size": 8,
+          "value_size": 22640,
+          "max_entries": 2964,
+          "map_id": 3,
+          "name": "uc1_redis_sock"
+        },
+        {
+          "source_fd": 9,
+          "copied_fd": 6,
+          "map_type": 2,
+          "key_size": 4,
+          "value_size": 22640,
+          "max_entries": 1,
+          "map_id": 8,
+          "name": "uc1_redis_zero"
+        },
+        {
+          "source_fd": 10,
+          "copied_fd": 7,
+          "map_type": 9,
+          "key_size": 132,
+          "value_size": 560,
+          "max_entries": 96978,
+          "map_id": 9,
+          "name": "uc1_redis_cache"
+        }
+      ]
+    }
+  ],
+  "conclusion": "All three candidates reference state map2 and connection map3;both I/O candidates reference cache map9;receive also references zero-template map8. Each state-key0 observation succeeded and was all-zero before the copied normal load.",
+  "limits": "Actual IDs and zero reads within this verify-only guest,not application publication/execution,concurrent lifetime,initialization safety,retirement or complete site proof. Receive/send ordinary controls refuse-13;close ordinary verifies/site remains open60. No new guest,run,contract,permission or gate."
+}

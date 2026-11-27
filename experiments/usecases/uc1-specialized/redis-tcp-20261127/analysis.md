@@ -21,11 +21,26 @@ truncated/incomplete(-28),separate from their complete ordinary refusal
 controls. Conclusion: inlining took effect but did not establish normal I/O
 admission;the hypothesis alone is insufficient. No candidate was published
 or executed,and there is no task-time,Redis performance,p99,guest integrity
-or first-kept-gain result for this component. Independent shared map identity,
-lifetime and site obligations remain unresolved. No extra guard,contract,
+or first-kept-gain result for this component. Shared map identity is observed
+within this report guest as detailed below;application lifetime and site
+obligations remain unresolved. No extra guard,contract,
 permission,budget,trusted fallback or repeated cohort was introduced.
 See r15-result.json,sites-1997,r15-inline-framing-plan.md,r15-build.json,
 producer-1995 and protocol-1994/1996;all original raw output stays in place.
+
+Retained map observations,read after report1997 without another guest:the
+existing syscall capture already duplicates each map FD and reads its kernel
+map ID. All three candidate captures refer to state map2 and connection
+map3;both I/O captures refer to cache map9;receive also refers to zero-template
+map8. State key0 lookup succeeds and returns all-zero bytes in each capture.
+These are actual shared allocations within this verify-only guest,not merely
+matching names or source declarations. The original root captures have no
+component maps. map-identity-1997.json preserves the raw map observations and
+capture paths;the complete captures already remain in sites-1997/run-output.tar.gz.
+This fills the shared-ID/initial-state observation for this load report only.
+It establishes no application publication,mutex initialization/concurrency,
+connection drain,withdrawal lifetime or retirement. Ordinary I/O refusals and
+all site verdicts remain unchanged;no new contract,permission or gate follows.
 
 R14 historical: source0a2f611478 keeps both bulk ends in the existing32-bit
 cursor width. First ordinary/item19 report1991 completed with outer/inner/
