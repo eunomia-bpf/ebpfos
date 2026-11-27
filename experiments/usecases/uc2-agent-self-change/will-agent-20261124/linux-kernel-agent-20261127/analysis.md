@@ -192,3 +192,15 @@ The negative result and all rows remain; no retry or extra cell is added to
 cohort2060. The record does not claim universal causal slowdown, complete
 static equivalence, per-entry reach, or boot validation of the built kernel.
 See cohort-2060/result-review.md for the fresh review's separate judgments.
+
+## Grouped-store admission queue
+
+Job 2069: selected `/workspaces/store/queue/job-2069/trials/1795795684594168638/request.json`; state `{"Running": {"enqueued_at": "2026-11-27T16:08:05.135186585Z", "start": "2026-11-27T16:08:05.367814159Z"}}`.
+
+Command: `prlimit --as=12884901888 -- python3 -m verifier.tools.componentizer.effects.sites replay --config experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/page-zero-word8-site-config.json --tree /workspaces/store/trees/edit-loop-native --out /workspaces/store/trees/edit-loop-native/raw/agent-linux-word8-sites-20261127 --image native`.
+
+Job 2070: selected `/workspaces/store/queue/job-2070/trials/1795795701706396480/request.json`; state `{"Stashed": {"enqueue_at": null}}`.
+
+Command: `prlimit --as=8589934592 -- python3 -m verifier.tools.componentizer.effects.sites review --out /workspaces/store/trees/edit-loop-native/raw/agent-linux-word8-sites-20261127`.
+
+No ordinary verdict/publication/build delta is claimed yet. The prior memset cohort remains complete and withdrawn; no repeat.
