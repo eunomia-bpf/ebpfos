@@ -363,10 +363,12 @@ done
 /usr/bin/python3.12 /case5-view.py --guest-file-operations > /output/container-files.json 2> /output/container-files.stderr
 echo $? > /output/container-files.rc
 '''+tests+'exit "$server"\n'
+    # --overlay2=none as runsc do -force-overlay=false: the default self-backed root overlay
+    # cannot place its file store under the guest root (job 2007).
     server=('$bb mkdir -p /run/runsc /run/gvisor-bundle\n'
         '(cd /run/gvisor-bundle && /usr/bin/runsc spec -- /bin/busybox sh -c \'"$@"; echo $? > /output/gvisor-server.rc; while :; do /bin/busybox sleep 3600; done\' sh "$@") > /output/gvisor-spec.out 2>&1\n'
         '/usr/bin/python3.12 /case5-view.py --gvisor-bundle /run/gvisor-bundle > /output/gvisor-bundle.out 2>&1\n'
-        '/usr/bin/runsc --root=/run/runsc --network=host --ignore-cgroups run --bundle /run/gvisor-bundle case5-nginx > /output/gvisor.out 2>&1 &\n'
+        '/usr/bin/runsc --root=/run/runsc --network=host --ignore-cgroups --overlay2=none run --bundle /run/gvisor-bundle case5-nginx > /output/gvisor.out 2>&1 &\n'
         'echo $! > /output/gvisor.pid\ni=0\n'
         'while [ $i -lt 600 ] && [ ! -s /output/gvisor-server.rc ]; do $bb sleep 0.1; i=$((i+1)); done\n'
         'echo $i > /output/gvisor-start.ticks\n'
