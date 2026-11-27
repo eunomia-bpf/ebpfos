@@ -1,0 +1,123 @@
+{
+  "source_commit": "16e5f99388",
+  "producer_job": 2050,
+  "admission_job": 2054,
+  "review_job": 2061,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 8923 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "processed": 187,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-cache-value-r21",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 952809 usec\nstack depth 360+56+0+136+72+16+0\nprocessed 185967 insns (limit 32000000) max_states_per_insn 26 total_states 7551 peak_states 5071 mark_read 0\n"
+      },
+      "processed": 185967,
+      "direct": "incomplete",
+      "direct_error": -28,
+      "direct_truncated": true,
+      "site": "open",
+      "site_failures": 0,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 2415 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "processed": 14,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-cache-value-r21",
+      "function": "tcp_sendmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR1 is not a scalar\nR2 is not a scalar\nR1 is not a scalar\nR2 is not a scalar\ninvalid access to map value, value_size=616 off=616 size=1\nR3 min value is outside of the allowed memory range\nverification time 363036 usec\nstack depth 232+48+0+0+16+0\nprocessed 10692 insns (limit 32000000) max_states_per_insn 14 total_states 231 peak_states 808 mark_read 0\n"
+      },
+      "processed": 10692,
+      "direct": "rejected",
+      "direct_error": -13,
+      "direct_truncated": false,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 269
+    },
+    {
+      "id": "tcp_close-original",
+      "function": "tcp_close",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 9,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 5409 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0\n"
+      },
+      "processed": 39,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_close-cache-value-r21",
+      "function": "tcp_close",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 10,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 30975 usec\nstack depth 24\nprocessed 2755 insns (limit 32000000) max_states_per_insn 12 total_states 90 peak_states 40 mark_read 0\n"
+      },
+      "processed": 2755,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "site": "open",
+      "site_failures": 0,
+      "site_pending": 60
+    }
+  ],
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-cache-value-sites-20261127",
+  "limits": "Receive ordinaryverified185967 but siteopen2;closeverified2755/siteopen60;sendordinary-13/minpointer10692 at byte-storePC311,scratch-copy neighborhood. No publication/execution/timing."
+}

@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R21 report2054/review2061 complete0/inner0. Receive first ordinaryverified
+185967instructions but siteopen2;closeverified2755/siteopen60. Send still
+ordinary-13 minimum pointer range,10692instructions,complete directPC311
+byte store in scratch-copy neighborhood;site rejects1/pending269. Originals
+verified/siteaccepted. Shared scratch alone did not remove the send refusal;
+receive ordinary success does not prove which source change caused it. Full
+raw/controls/review/resources in sites-2054/r21-result.json. No publication,
+program execution,Redis timing or gain. Next source emits cache-value copy
+with input-bounded indexed callbacks rather than the generic byte-copy loop;
+no guard,permission,cap or verifier change.
+
 R21 source16e5f99388 moves one existing cache-fill scratch field to the
 already-serialized shared map owner(no new map) and returns the existing
 validated reply length with its pointer. Source hypotheses after2046,not
