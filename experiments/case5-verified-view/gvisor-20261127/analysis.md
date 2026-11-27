@@ -2,10 +2,14 @@
 
 Coordinator, 2026-11-27. The case 5 comparison row: the same untrusted nginx container, the same trusted peers (nginx and PostgreSQL), rootfs, service-data disk, guest size (4 GiB, 4 vCPUs) and commands as the native-out arm (1618) and the verified-view arm (1622), with the container run under gVisor instead.
 
+## Relation to the 11-24 comparison
+
+The gVisor and VM comparison of case 5 already exists: `../gvisor-vm-20261124/analysis.md` (VERIFY, 11-24) ran six gVisor arms (1540-1589, runsc 20261123.0), six VM arms booting the stock Ubuntu 7.1.8 kernel as a separate guest (`vm-stock`, 1545-1588) and six Native controls under one runner at 2 GiB, without the case 5 programs. This run adds what that runner left out: the case 5 programs executed inside the gVisor sandbox, and the 4 GiB guest of 1622, so the gVisor container sits beside the verified-view arm under the same settings. The VM arm is the 11-24 `vm-stock` series; a VM nested inside this guest is unavailable (VIRTUALIZATION off) and is not needed for it.
+
 ## Inputs
 
 - gVisor runsc 20261123.1 from gVisor's official apt repository (https://storage.googleapis.com/gvisor/releases, dists/release), .deb SHA256 matching its Packages index (fa4ab166...). Staged at `/workspaces/store/gvisor-runsc-20261127/` with `README.md` and `SHA256SUMS`. Nothing compiled.
-- Guest kernel: the frozen Native image (`inputs/native.bzImage`); its config has SECCOMP_FILTER=y and USER_NS=y, so runsc runs on the systrap platform. VIRTUALIZATION is off, so a nested VM arm inside the guest is unavailable; that arm stays a limit.
+- Guest kernel: the frozen Native image (`inputs/native.bzImage`); its config has SECCOMP_FILTER=y and USER_NS=y, so runsc runs on the systrap platform.
 - Arm: `view.py --arm native-gvisor` (07de29310d, c2f7ce1cf0, 34cd78f548, b43a02d1d6). The server runs through `runsc --network=host --ignore-cgroups --overlay2=none run` with a bundle that keeps the guest network namespace, the guest root and `/service-data`, and every capability the native server process has. Each case 5 program runs through `runsc do -force-overlay=false`.
 
 ## Runs
