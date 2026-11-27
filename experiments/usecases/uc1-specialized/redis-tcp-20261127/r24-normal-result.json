@@ -1,0 +1,25 @@
+{
+  "source_commit": "69718fb704",
+  "producer_job": 2075,
+  "diagnostic_job": 2078,
+  "outer_returncode": 0,
+  "log_level": 4,
+  "log_bytes": 4194304,
+  "guest_oom": true,
+  "killed_processes": [
+    "python3.12 pid70",
+    "python3.12 pid67",
+    "image_export pid69"
+  ],
+  "candidate_control_present": false,
+  "candidate_direct_status": "load_infrastructure",
+  "candidate_child_status": 9,
+  "ordinary": "unknown",
+  "terminal": null,
+  "site": "2066 independent blockers and2076OPEN2 retained;level4notfullsitehistory",
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-single-copy-normal-20261127",
+  "limits": "OOM persists with normal4MiB logger;not solely verbose allocation,no exact failing instruction or loop blame inferred."
+}
