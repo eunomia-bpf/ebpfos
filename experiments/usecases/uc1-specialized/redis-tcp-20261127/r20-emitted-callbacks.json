@@ -1,0 +1,32 @@
+{
+  "object-0.o": [
+    {
+      "name": "rc_number_step",
+      "bind": "STB_LOCAL",
+      "section": 2
+    },
+    {
+      "name": "rc_line_step",
+      "bind": "STB_LOCAL",
+      "section": 2
+    },
+    {
+      "name": "rc_compact_step",
+      "bind": "STB_LOCAL",
+      "section": 2
+    }
+  ],
+  "object-1.o": [
+    {
+      "name": "rc_number_step",
+      "bind": "STB_LOCAL",
+      "section": 2
+    },
+    {
+      "name": "rc_compact_step",
+      "bind": "STB_LOCAL",
+      "section": 2
+    }
+  ],
+  "object-2.o": []
+}

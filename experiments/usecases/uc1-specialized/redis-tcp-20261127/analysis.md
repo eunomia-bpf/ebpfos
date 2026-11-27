@@ -1,5 +1,15 @@
 # Redis TCP GET component: production and admission results
 
+R20 source98077331d0 completes number/simple-line CRLF reads inside callbacks
+and uses helper index+fixedbase for progress in all three scans/compaction.
+Existing byte order,stop/error decisions and total allowance remain. The
+real first direct iteration still retains private callbacks. Producer2044
+completes0/three roots;host2043/2045 existing ASanUBSan framing diagnostic
+passes(not kernel execution or compaction proof). Actual callbacks STB_LOCAL;
+firstfour-I/O dry allavailable. Complete producer/protocol evidence retained
+in producer-2044 and protocol-2043/2045;old2041raw intact. No ordinary/site,
+publication,Redis timing or gain yet;closeoldsiteopen60 remains.
+
 R19report2041/review2042 complete0/inner0:originalsverify/siteaccepted.
 Callback relocation/static-linkage failures are absent. Receiveordinary-22
 reports infinite loop atinsn1134,state.h145 context at++;4816instructions.
