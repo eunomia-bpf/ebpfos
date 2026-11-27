@@ -2233,3 +2233,10 @@ Recorded 2026-11-27 about 01:20 UTC, after the coordinator reported that case 2'
 > 规则要求 5 对都更快，所以撤回???
 
 Applied: the "candidate faster in 5 of 5 pairs" keep rule was written by the USECASE lane into its own cohort plans (next4-cohort-plan.json and later plans); the operator never approved it, so it is removed as an unapproved gate. A candidate is kept when the median of its paired differences (candidate minus control) is below zero on the cohort's own metric and its integrity checks pass. Every completed case 2 cohort is judged again under this one rule from its retained data, without any rerun, and each cohort's paired differences and host load stay beside the verdict.
+
+Recorded 2026-11-27 about 01:30 UTC, right after the 5-of-5 question:
+
+> 你想想有么有真实应用收益很大但是现在通常 ebpf 做不到的?
+> 检查有没有类似的问题2
+
+Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster in all 5 pairs and a median of at least 0.5% of the control median), and the service cohort plan carried its ratio form; all are replaced by the median rule recorded above. No other experiment carries a lane-made keep gate. (2) Large real-application gains that current eBPF cannot reach were checked against prior work and the case-study standard; the in-kernel request path for a TCP key-value server (BMC reached up to 18x on memcached over UDP with XDP and cannot reach TCP state) is taken under approved case study 1 for the Redis process only.
