@@ -1,5 +1,16 @@
 # Redis TCP GET component: production and admission results
 
+R20 report2046/review2047 complete0/inner0:originalsverify/siteaccepted;
+both I/O ordinary-13 minimum pointer range(receive159510/send9563insns).
+Send directcomplete lastPC302,in scratch-write/map-update neighborhood;
+receive verbose-28/truncated,so its last cache-copy source markers are not
+an exact terminal attribution. Site receive rejects1/pending2,send1/pending268.
+Fullraw/controls/review/resources in sites-2046/r20-result.json. No publication,
+execution,Redis timing or gain. Next proposal moves temporary cache-fill
+storage to its already-serialized shared owner and returns the validated
+cache length alongside its pointer;these are source hypotheses,not proof
+of the receive failure cause. No guard,contract or verifier change.
+
 R20 source98077331d0 completes number/simple-line CRLF reads inside callbacks
 and uses helper index+fixedbase for progress in all three scans/compaction.
 Existing byte order,stop/error decisions and total allowance remain. The

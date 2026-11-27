@@ -1,0 +1,87 @@
+{
+  "source_commit": "98077331d0",
+  "producer_job": 2044,
+  "admission_job": 2046,
+  "review_job": 2047,
+  "outer_returncode": 0,
+  "inner_returncode": 0,
+  "versions": [
+    {
+      "id": "tcp_recvmsg-original",
+      "function": "tcp_recvmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 110546 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n"
+      },
+      "processed": 187,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-callback-state-r20",
+      "function": "tcp_recvmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\nR2 is not a scalar\ninvalid access to map value, value_size=560 off=560 size=1\nR12 min value is outside of the allowed memory range\nverification time 3943339 usec\nstack depth 392+56+0+72+16+0\nprocessed 159510 insns (limit 32000000) max_states_per_insn 27 total_states 6882 peak_states 5071 mark_read 0\n"
+      },
+      "processed": 159510,
+      "direct": "incomplete",
+      "direct_error": -28,
+      "direct_truncated": true,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 2
+    },
+    {
+      "id": "tcp_sendmsg-original",
+      "function": "tcp_sendmsg",
+      "ordinary": "verified",
+      "control": {
+        "exporter_syscall_result": 8,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "verification time 173910 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "processed": 14,
+      "direct": "verified",
+      "direct_error": 0,
+      "direct_truncated": false,
+      "site": "accepted",
+      "site_failures": 0,
+      "site_pending": 0
+    },
+    {
+      "id": "tcp_sendmsg-callback-state-r20",
+      "function": "tcp_sendmsg",
+      "ordinary": "rejected",
+      "control": {
+        "exporter_syscall_result": -13,
+        "log_level": 4,
+        "log_bytes": 4194304,
+        "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR1 is not a scalar\nR2 is not a scalar\nR1 is not a scalar\nR2 is not a scalar\ninvalid access to map value, value_size=22640 off=22640 size=1\nR3 min value is outside of the allowed memory range\nverification time 103828 usec\nstack depth 224+48+0+0+16+0\nprocessed 9563 insns (limit 32000000) max_states_per_insn 15 total_states 222 peak_states 799 mark_read 0\n"
+      },
+      "processed": 9563,
+      "direct": "rejected",
+      "direct_error": -13,
+      "direct_truncated": false,
+      "site": "rejected",
+      "site_failures": 1,
+      "site_pending": 268
+    }
+  ],
+  "published": false,
+  "throughput": null,
+  "p99": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-callback-state-sites-20261127",
+  "limits": "Both ordinary-13 minimum pointer range;send directPC302 scratch-write/map-update neighborhood;recv verbose truncated(no exact terminal source). No publication/execution/timing."
+}
