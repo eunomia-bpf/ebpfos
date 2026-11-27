@@ -102,12 +102,12 @@
       "unavailable": 0
     }
   },
-  "status": "first normal/site replay1974 submitted after timed cohorts;no verdict yet",
+  "status": "guest incomplete;no RT_COMPONENT_COMPLETE or exported normal captures",
   "guest": false,
   "publication": false,
   "image_build": false,
   "normal_admission": false,
-  "site_report": false,
+  "site_report": "all54 open;no exported captures",
   "schedule": "Existing timed cohorts1921 and1903 are complete;first verify-only replay now ready. Operator11-25 quiet.lock gates nothing. No timed cohort is repeated.",
   "limits": "No current verifier/site verdict. Future replay only attempts normal verification;no program execution,attachment,publication or layout installation. No trusted fallback or new contracts. Preserve refused/missing/open outcomes. No NUMA/MIGRATION or benchmark change;no proof of storage/population/holder/owner/node authority or placement.",
   "w2_scope_note": "No repeat of1830 CPU ordinary/site requests scheduled:its five refusals remain unresolved. Source-header refresh alone is not an observed verifier bug or authorization to repeat unchanged CPU policy. Completed1926and1929 preparations do not supply new ordinary/site results.",
@@ -217,5 +217,8 @@
     "source_commit": "fec1f205f5",
     "command_matches_plan": true,
     "memory_gib": 12.0
-  }
+  },
+  "queue_returncode": 0,
+  "loader_returncode": 1,
+  "result": "experiments/usecases/cross-component-policies-20261124/source-results/W3-sites-1974/result.json"
 }

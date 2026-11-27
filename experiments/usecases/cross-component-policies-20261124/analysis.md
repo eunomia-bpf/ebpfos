@@ -2498,3 +2498,34 @@ No build,normal/site replay,guest,program execution or layout installation
 ran. The field writer,node authority,population,complete holders and final
 owner/placement obligations remain unresolved. Current report inputs and
 all existing timed cohorts remain unchanged.
+
+## W3 first normal/site attempt1974 (2026-11-27)
+
+Question: can the27 prepared W3 roots and their originals obtain current
+ordinary and item19 reports under the frozen Native image? Setup remains
+6144MiB/4CPU/4load workers/60CPU seconds;no component/image build.
+
+| Evidence | Result |
+|---|---|
+| Queue receipt | 0 |
+| Inner loader | 1,guest incomplete |
+| Planned requests | 54 |
+| Unbuffered console starts/completions | 11/8 |
+| Exported normal captures | 0 |
+| Item19 | all54 open,normal evidence absent |
+| Never-started requests | 43 |
+
+The serial log ends during loading without RT_COMPONENT_COMPLETE or a
+results export. Eight console rc values and three incomplete starts remain
+progress only;no complete diagnostic or safety verdict can be recovered
+from them. The queue's successful command does not make this guest complete.
+No OOM cause or particular verifier refusal is inferred from the silence.
+The failed guest's command,memory,serial,worker logs,full review,per-request
+phases and queue receipt are retained in source-results/W3-sites-1974.
+Conclusion: no W3 admission,execution,layout installation or placement result.
+
+The existing exporter emits each start to unbuffered /dev/console. A separate
+data-only config selects the43 ids with no start marker and excludes all11
+started ids,including the three without completion. It is a first attempt
+for those requests,not a repeat of the incomplete set. The same resources,
+source objects and verification-only path remain;no publication is requested.

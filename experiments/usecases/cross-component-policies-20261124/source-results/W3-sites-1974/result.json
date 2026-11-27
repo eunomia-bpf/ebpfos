@@ -1,0 +1,564 @@
+{
+  "job": 1974,
+  "queue_returncode": 0,
+  "loader_returncode": 1,
+  "status": "guest incomplete;no RT_COMPONENT_COMPLETE or exported normal captures",
+  "planned": 54,
+  "started": 11,
+  "console_completed": 8,
+  "unstarted": 43,
+  "ordinary_verdicts": 0,
+  "site": "all54 open because normal captures absent",
+  "versions": [
+    {
+      "id": "get_mem_cgroup_from_mm-original",
+      "function": "get_mem_cgroup_from_mm",
+      "object": "site-input-000000.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "get_mem_cgroup_from_mm-tenant-placement",
+      "function": "get_mem_cgroup_from_mm",
+      "object": "site-input-000002.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "mem_cgroup_css_reset-original",
+      "function": "mem_cgroup_css_reset",
+      "object": "site-input-000004.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "mem_cgroup_css_reset-tenant-placement",
+      "function": "mem_cgroup_css_reset",
+      "object": "site-input-000006.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "alloc_pages_bulk_noprof-original",
+      "function": "alloc_pages_bulk_noprof",
+      "object": "site-input-000008.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "alloc_pages_bulk_noprof-tenant-placement",
+      "function": "alloc_pages_bulk_noprof",
+      "object": "site-input-000010.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__alloc_frozen_pages_noprof-original",
+      "function": "__alloc_frozen_pages_noprof",
+      "object": "site-input-000012.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__alloc_frozen_pages_noprof-tenant-placement",
+      "function": "__alloc_frozen_pages_noprof",
+      "object": "site-input-000014.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "get_free_pages_noprof-original",
+      "function": "get_free_pages_noprof",
+      "object": "site-input-000016.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "get_free_pages_noprof-tenant-placement",
+      "function": "get_free_pages_noprof",
+      "object": "site-input-000018.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "get_zeroed_page_noprof-original",
+      "function": "get_zeroed_page_noprof",
+      "object": "site-input-000020.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "get_zeroed_page_noprof-tenant-placement",
+      "function": "get_zeroed_page_noprof",
+      "object": "site-input-000022.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "alloc_frozen_pages_nolock_noprof-original",
+      "function": "alloc_frozen_pages_nolock_noprof",
+      "object": "site-input-000024.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "alloc_frozen_pages_nolock_noprof-tenant-placement",
+      "function": "alloc_frozen_pages_nolock_noprof",
+      "object": "site-input-000026.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "slab_alloc_node-original",
+      "function": "slab_alloc_node",
+      "object": "site-input-000028.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "slab_alloc_node-tenant-placement",
+      "function": "slab_alloc_node",
+      "object": "site-input-000030.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_lru_noprof-original",
+      "function": "kmem_cache_alloc_lru_noprof",
+      "object": "site-input-000032.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_lru_noprof-tenant-placement",
+      "function": "kmem_cache_alloc_lru_noprof",
+      "object": "site-input-000034.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_node_noprof-original",
+      "function": "kmem_cache_alloc_node_noprof",
+      "object": "site-input-000036.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_node_noprof-tenant-placement",
+      "function": "kmem_cache_alloc_node_noprof",
+      "object": "site-input-000038.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_prefill_sheaf-original",
+      "function": "kmem_cache_prefill_sheaf",
+      "object": "site-input-000040.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_prefill_sheaf-tenant-placement",
+      "function": "kmem_cache_prefill_sheaf",
+      "object": "site-input-000042.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmem_cache_alloc_bulk-original",
+      "function": "__kmem_cache_alloc_bulk",
+      "object": "site-input-000044.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmem_cache_alloc_bulk-tenant-placement",
+      "function": "__kmem_cache_alloc_bulk",
+      "object": "site-input-000046.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_return_sheaf-original",
+      "function": "kmem_cache_return_sheaf",
+      "object": "site-input-000048.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_return_sheaf-tenant-placement",
+      "function": "kmem_cache_return_sheaf",
+      "object": "site-input-000050.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_refill_sheaf-original",
+      "function": "kmem_cache_refill_sheaf",
+      "object": "site-input-000052.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_refill_sheaf-tenant-placement",
+      "function": "kmem_cache_refill_sheaf",
+      "object": "site-input-000054.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_node_noprof-original",
+      "function": "__kmalloc_node_noprof",
+      "object": "site-input-000056.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_node_noprof-tenant-placement",
+      "function": "__kmalloc_node_noprof",
+      "object": "site-input-000058.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_noprof-original",
+      "function": "__kmalloc_noprof",
+      "object": "site-input-000060.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_noprof-tenant-placement",
+      "function": "__kmalloc_noprof",
+      "object": "site-input-000062.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "alloc_from_pcs-original",
+      "function": "alloc_from_pcs",
+      "object": "site-input-000064.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "alloc_from_pcs-tenant-placement",
+      "function": "alloc_from_pcs",
+      "object": "site-input-000066.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmalloc_nolock_noprof-original",
+      "function": "kmalloc_nolock_noprof",
+      "object": "site-input-000068.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmalloc_nolock_noprof-tenant-placement",
+      "function": "kmalloc_nolock_noprof",
+      "object": "site-input-000070.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_cache_noprof-original",
+      "function": "__kmalloc_cache_noprof",
+      "object": "site-input-000072.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_cache_noprof-tenant-placement",
+      "function": "__kmalloc_cache_noprof",
+      "object": "site-input-000074.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_cache_node_noprof-original",
+      "function": "__kmalloc_cache_node_noprof",
+      "object": "site-input-000076.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__kmalloc_cache_node_noprof-tenant-placement",
+      "function": "__kmalloc_cache_node_noprof",
+      "object": "site-input-000078.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_bulk_noprof-original",
+      "function": "kmem_cache_alloc_bulk_noprof",
+      "object": "site-input-000080.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_bulk_noprof-tenant-placement",
+      "function": "kmem_cache_alloc_bulk_noprof",
+      "object": "site-input-000082.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_noprof-original",
+      "function": "kmem_cache_alloc_noprof",
+      "object": "site-input-000084.o",
+      "phase": "unstarted",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "kmem_cache_alloc_noprof-tenant-placement",
+      "function": "kmem_cache_alloc_noprof",
+      "object": "site-input-000086.o",
+      "phase": "started_without_completion",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__vmalloc_node_range_noprof-original",
+      "function": "__vmalloc_node_range_noprof",
+      "object": "site-input-000088.o",
+      "phase": "started_without_completion",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__vmalloc_node_range_noprof-tenant-placement",
+      "function": "__vmalloc_node_range_noprof",
+      "object": "site-input-000090.o",
+      "phase": "started_without_completion",
+      "console_returncode": null,
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__vmalloc_node_noprof-original",
+      "function": "__vmalloc_node_noprof",
+      "object": "site-input-000092.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "-22",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__vmalloc_node_noprof-tenant-placement",
+      "function": "__vmalloc_node_noprof",
+      "object": "site-input-000094.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "-22",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__vmalloc_noprof-original",
+      "function": "__vmalloc_noprof",
+      "object": "site-input-000096.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "0",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "__vmalloc_noprof-tenant-placement",
+      "function": "__vmalloc_noprof",
+      "object": "site-input-000098.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "0",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "vmalloc_noprof-original",
+      "function": "vmalloc_noprof",
+      "object": "site-input-000100.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "0",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "vmalloc_noprof-tenant-placement",
+      "function": "vmalloc_noprof",
+      "object": "site-input-000102.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "0",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "vmalloc_huge_node_noprof-original",
+      "function": "vmalloc_huge_node_noprof",
+      "object": "site-input-000104.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "-22",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    },
+    {
+      "id": "vmalloc_huge_node_noprof-tenant-placement",
+      "function": "vmalloc_huge_node_noprof",
+      "object": "site-input-000106.o",
+      "phase": "console_completed_without_capture",
+      "console_returncode": "-22",
+      "normal_verdict": null,
+      "site": "open",
+      "publication": false
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/W3-current-sites-20261126",
+  "memory": {
+    "free_mib_before": 23939,
+    "reserve_mib": 12288,
+    "guest_mib": 7168,
+    "waited_seconds": 0,
+    "peak_rss_kib": 2457236,
+    "configured_ram_mib": 6144
+  },
+  "limits": "Console rc values are retained progress,not complete normal/site reports. No source/layout installation,attachment,function execution,placement or performance claim;no repeated requests or resource-setting changes."
+}
