@@ -171,8 +171,14 @@
       "report": 1960,
       "status": "tcp_close verified; recv/send unchanged normal controls rejected -13; their direct log15 loads ENOSPC -28 and truncated; all sites rejected",
       "control_report": 1963
+    },
+    {
+      "version": "local-length-r9",
+      "producer": 1964,
+      "report": 1966,
+      "status": "recv map-end -13; send unbounded R4 -13; close verified; all sites rejected; host protocol1967 passed"
     }
   ],
-  "current_version": "buffer-r8",
-  "current_status": "report1963 separate ordinary controls: recv map-end -13/83558 processed; send unbounded R5 -13/57657; close verified2755; all sites rejected; no execution or Redis timing"
+  "current_version": "local-length-r9",
+  "current_status": "report1966 complete; no published/executed candidate or Redis timing"
 }

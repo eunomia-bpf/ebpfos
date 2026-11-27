@@ -18,3 +18,9 @@ obligations remain unproven. This does not assert that r9 will load.
 Compile one changed component through prepare.py, then run the existing
 ordinary/site report once on those objects. Reuse the existing host framing
 diagnostic with ASan/UBSan. No Redis entry or timed run before admission.
+
+Producer1964 completed0/three roots. Protocol compile1965/run1967 completed0
+with ASan/UBSan. Ordinary/site report1966 completed0 as a diagnostic:
+receive-13 map-end22640/83558 processed; send-13 unbounded R4/58625;
+close verified2755. All changed site reports reject; no publication or timing.
+Local lengths alone did not resolve the reported memory accesses.

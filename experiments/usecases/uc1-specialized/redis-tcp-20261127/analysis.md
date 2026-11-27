@@ -1,6 +1,13 @@
 # Redis TCP GET component: production and admission results
 
-Current: r8 producer1959 compiled three roots; its first ordinary/site report
+Current: r9 producer1964 compiled three roots, host protocol diagnostic1967
+passed ASan/UBSan, but report1966 still rejects receive for map-end access
+(83558 processed) and send for unbounded R4 (58625 processed). Close verifies
+2755; all changed site reports reject. Local length retention has not solved
+ordinary admission; there is no observed performance gain. Its full evidence
+is in r9-result.json, producer-1964, protocol-1965/1967 and sites-1966.
+
+R8 producer1959 compiled three roots; its first ordinary/site report
 is 1960. R7 producer1955/report1958 verified tcp_close, rejected receive for
 sock-to-tcp_sock extent and send for an unbounded output-buffer offset; all
 three site reports rejected. R8 removes unnecessary socket-field reads under

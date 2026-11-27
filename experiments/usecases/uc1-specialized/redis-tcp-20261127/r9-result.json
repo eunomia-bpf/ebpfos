@@ -1,0 +1,78 @@
+{
+  "version": "redis-tcp-cache-local-length-r9",
+  "producer": 1964,
+  "report": 1966,
+  "returncode": 0,
+  "controls": [
+    {
+      "function": "tcp_recvmsg",
+      "object": "site-input-000002.o",
+      "exporter_syscall_result": -13,
+      "diagnostic": "func#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nfunc#0 relies on verifier option C; name='tcp_recvmsg'\nfunc#0 relies on verifier option D; name='tcp_recvmsg'\nR1 is not a scalar\ninvalid access to map value, value_size=22640 off=22640 size=1\nR0 min value is outside of the allowed memory range\nverification time 4045600 usec\nstack depth 392+8+0+80\nprocessed 83558 insns (limit 32000000) max_states_per_insn 4 total_states 1075 peak_states 1076 mark_read 0\n",
+      "verbose_load_error": -28,
+      "verbose_log_truncated": true,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_recvmsg",
+      "object": "site-input-000000.o",
+      "exporter_syscall_result": 8,
+      "diagnostic": "verification time 56732 usec\nstack depth 32\nprocessed 187 insns (limit 32000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_sendmsg",
+      "object": "site-input-000006.o",
+      "exporter_syscall_result": -13,
+      "diagnostic": "func#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option A; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nfunc#0 relies on verifier option C; name='tcp_sendmsg'\nfunc#0 relies on verifier option D; name='tcp_sendmsg'\nR4 unbounded memory access, make sure to bounds check any such access\nverification time 3131079 usec\nstack depth 184\nprocessed 58625 insns (limit 32000000) max_states_per_insn 4 total_states 923 peak_states 957 mark_read 0\n",
+      "verbose_load_error": -28,
+      "verbose_log_truncated": true,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_sendmsg",
+      "object": "site-input-000004.o",
+      "exporter_syscall_result": 8,
+      "diagnostic": "verification time 2036 usec\nstack depth 0\nprocessed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_close",
+      "object": "site-input-000008.o",
+      "exporter_syscall_result": 9,
+      "diagnostic": "verification time 122660 usec\nstack depth 0\nprocessed 39 insns (limit 32000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    },
+    {
+      "function": "tcp_close",
+      "object": "site-input-000010.o",
+      "exporter_syscall_result": 10,
+      "diagnostic": "verification time 250942 usec\nstack depth 24\nprocessed 2755 insns (limit 32000000) max_states_per_insn 12 total_states 90 peak_states 40 mark_read 0\n",
+      "verbose_load_error": 0,
+      "verbose_log_truncated": false,
+      "verbose_log_level": 15
+    }
+  ],
+  "ordinary": "recv map value endpoint out of range; send unbounded R4; close verified",
+  "site": "all three rejected; no new grants",
+  "published": false,
+  "entry": null,
+  "throughput": null,
+  "p99": null,
+  "host_protocol_diagnostic": {
+    "compile_job": 1965,
+    "run_job": 1967,
+    "returncode": 0,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ]
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-local-length-sites-20261127"
+}
