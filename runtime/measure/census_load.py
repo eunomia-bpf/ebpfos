@@ -279,8 +279,8 @@ def trace_loads(command, plan, out, *, level=VERBOSE_FIXED_STATS, log_bytes=16<<
                     # Observe its own existing log before parallel stderr
                     # interleaves it with another load. Never change the
                     # buffer, log level, load inputs or syscall result.
-                    level, size, address = struct.unpack_from('<IIQ',raw,24)
-                    control.update(log_level=level,log_bytes=size)
+                    exporter_level, size, address = struct.unpack_from('<IIQ',raw,24)
+                    control.update(log_level=exporter_level,log_bytes=size)
                     if address and size:
                         try:
                             control['diagnostic'] = remote_read(lib,pid,address,size).split(b'\0',1)[0].decode(errors='replace')
