@@ -64,6 +64,22 @@ int main(void)
 	check_zero_padded_peek(zeros, sizeof(zeros));
 	for (i = 0; i < sizeof(config_reply)-1; i++) assert(rc_reply_frame(config_reply, i) == 0);
 	assert(rc_reply_frame(config_reply, sizeof(config_reply)-1) == sizeof(config_reply)-1);
+	/* Exercise the last two bytes of each existing staging window. */
+	unsigned char boundary[RC_FRAME];
+	unsigned int bulk = RC_FRAME - 13;
+	int header = snprintf((char *)boundary, sizeof(boundary), "*1\r\n$%u\r\n", bulk);
+	assert(header > 0 && (unsigned int)header + bulk + 2 == sizeof(boundary));
+	memset(boundary + header, 'k', bulk);
+	memcpy(boundary + sizeof(boundary) - 2, "\r\n", 2);
+	assert(rc_command_frame(boundary, sizeof(boundary)-1, &cmd) == 0);
+	assert(rc_command_frame(boundary, sizeof(boundary), &cmd) == sizeof(boundary));
+	bulk = RC_FRAME - 9;
+	header = snprintf((char *)boundary, sizeof(boundary), "$%u\r\n", bulk);
+	assert(header > 0 && (unsigned int)header + bulk + 2 == sizeof(boundary));
+	memset(boundary + header, 'v', bulk);
+	memcpy(boundary + sizeof(boundary) - 2, "\r\n", 2);
+	assert(rc_reply_frame(boundary, sizeof(boundary)-1) == 0);
+	assert(rc_reply_frame(boundary, sizeof(boundary)) == sizeof(boundary));
 	puts("RESP2 binary keys/values, partial and zero-padded prefixes, nested and pipelined replies: pass");
 	return 0;
 }

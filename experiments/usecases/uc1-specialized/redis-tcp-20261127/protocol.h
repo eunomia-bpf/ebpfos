@@ -48,13 +48,13 @@ static inline int rc_command_frame(const unsigned char *p, unsigned int n,
 	if (count < 1 || count > 4) return -1;
 	command->count = count;
 	for (i = 0; i < count; i++) {
-		unsigned long long end;
+		unsigned int end;
 		if (at >= n) return 0;
 		if (p[at++] != '$') return -1;
 		status = rc_number(p, n, &at, &size);
 		if (status <= 0) return status;
 		if (size < 0 || size > RC_FRAME) return -1;
-		end = (unsigned long long)at + (unsigned int)size;
+		end = at + (unsigned int)size;
 		if (end + 2 > n) return 0;
 		command->arg[i] = p + at;
 		command->size[i] = size;
@@ -105,7 +105,7 @@ static inline int rc_reply_frame(const unsigned char *p, unsigned int n)
 			if ((unsigned int)size > RC_FRAME - remaining) return -1;
 			remaining += size;
 		} else {
-			unsigned long long end = (unsigned long long)at + (unsigned int)size;
+			unsigned int end = at + (unsigned int)size;
 			if (end + 2 > n) return 0;
 			at = end;
 			if (p[at] != '\r' || p[at+1] != '\n') return -1;
