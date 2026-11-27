@@ -1,0 +1,702 @@
+[
+  {
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-20261127/bound/bound-0.o",
+    "program": "tcp_sendmsg",
+    "target": "tcp_sendmsg",
+    "tier": "auto",
+    "source_sections": [
+      ".text.tcp_sendmsg"
+    ],
+    "text_target": true,
+    "scope_records": {
+      "tcp_sendmsg": {
+        "source_origins": {
+          "tcp_sendmsg": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 1453,
+              "linkage_name": "",
+              "name": "tcp_sendmsg",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                "line": 17,
+                "linkage_name": "",
+                "name": "arch_atomic_read",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 78,
+                "linkage_name": "",
+                "name": "__preempt_count_add",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 93,
+                "linkage_name": "",
+                "name": "__preempt_count_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                "line": 11,
+                "linkage_name": "",
+                "name": "native_pause",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                "line": 16,
+                "linkage_name": "",
+                "name": "cpu_relax",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                "line": 455,
+                "linkage_name": "",
+                "name": "raw_atomic_read",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/jump_label.h",
+                "line": 246,
+                "linkage_name": "",
+                "name": "static_key_count",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/mutex.h",
+                "line": 100,
+                "linkage_name": "",
+                "name": "__mutex_init",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/sock_diag.h",
+                "line": 36,
+                "linkage_name": "",
+                "name": "sock_gen_cookie",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/ucopysize.h",
+                "line": 16,
+                "linkage_name": "",
+                "name": "check_object_size",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/ucopysize.h",
+                "line": 45,
+                "linkage_name": "",
+                "name": "check_copy_size",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/uio.h",
+                "line": 225,
+                "linkage_name": "",
+                "name": "copy_from_iter",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1711,
+                "linkage_name": "",
+                "name": "lock_sock",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/protocol.h",
+                "line": 19,
+                "linkage_name": "",
+                "name": "rc_number",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/protocol.h",
+                "line": 77,
+                "linkage_name": "",
+                "name": "rc_reply_frame",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 62,
+                "linkage_name": "",
+                "name": "rc_state",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 81,
+                "linkage_name": "",
+                "name": "rc_invalidate",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 82,
+                "linkage_name": "",
+                "name": "rc_disable",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 84,
+                "linkage_name": "",
+                "name": "rc_connection",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 118,
+                "linkage_name": "",
+                "name": "rc_fill",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 166,
+                "linkage_name": "",
+                "name": "rc_output",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 186,
+                "linkage_name": "",
+                "name": "rc_server",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 79,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-20261127/bound/bound-1.o",
+    "program": "tcp_recvmsg",
+    "target": "tcp_recvmsg",
+    "tier": "auto",
+    "source_sections": [
+      ".text.tcp_recvmsg"
+    ],
+    "text_target": true,
+    "scope_records": {
+      "tcp_recvmsg": {
+        "source_origins": {
+          "tcp_recvmsg": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 2686,
+              "linkage_name": "",
+              "name": "tcp_recvmsg",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                "line": 199,
+                "linkage_name": "",
+                "name": "constant_test_bit",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/bitops.h",
+                "line": 230,
+                "linkage_name": "",
+                "name": "arch_test_bit",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/current.h",
+                "line": 20,
+                "linkage_name": "",
+                "name": "get_current",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 78,
+                "linkage_name": "",
+                "name": "__preempt_count_add",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 93,
+                "linkage_name": "",
+                "name": "__preempt_count_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                "line": 11,
+                "linkage_name": "",
+                "name": "native_pause",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                "line": 16,
+                "linkage_name": "",
+                "name": "cpu_relax",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h",
+                "line": 139,
+                "linkage_name": "",
+                "name": "_test_bit",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/mutex.h",
+                "line": 100,
+                "linkage_name": "",
+                "name": "__mutex_init",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/sched.h",
+                "line": 2078,
+                "linkage_name": "",
+                "name": "test_tsk_thread_flag",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/sched/signal.h",
+                "line": 382,
+                "linkage_name": "",
+                "name": "task_sigpending",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/sched/signal.h",
+                "line": 387,
+                "linkage_name": "",
+                "name": "signal_pending",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/skbuff.h",
+                "line": 1938,
+                "linkage_name": "",
+                "name": "skb_queue_empty_lockless",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/sock_diag.h",
+                "line": 36,
+                "linkage_name": "",
+                "name": "sock_gen_cookie",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/thread_info.h",
+                "line": 131,
+                "linkage_name": "",
+                "name": "test_ti_thread_flag",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/busy_poll.h",
+                "line": 27,
+                "linkage_name": "",
+                "name": "napi_id_valid",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/busy_poll.h",
+                "line": 45,
+                "linkage_name": "",
+                "name": "sk_can_busy_loop",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/busy_poll.h",
+                "line": 117,
+                "linkage_name": "",
+                "name": "sk_busy_loop",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1059,
+                "linkage_name": "",
+                "name": "sock_flag",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1711,
+                "linkage_name": "",
+                "name": "lock_sock",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 62,
+                "linkage_name": "",
+                "name": "rc_state",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 81,
+                "linkage_name": "",
+                "name": "rc_invalidate",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 82,
+                "linkage_name": "",
+                "name": "rc_disable",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 84,
+                "linkage_name": "",
+                "name": "rc_connection",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 104,
+                "linkage_name": "",
+                "name": "rc_lookup",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 186,
+                "linkage_name": "",
+                "name": "rc_server",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 37,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          },
+          "rc_connection": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 84,
+              "linkage_name": "",
+              "name": "rc_connection",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 78,
+                "linkage_name": "",
+                "name": "__preempt_count_add",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 93,
+                "linkage_name": "",
+                "name": "__preempt_count_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/sock_diag.h",
+                "line": 36,
+                "linkage_name": "",
+                "name": "sock_gen_cookie",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 81,
+                "linkage_name": "",
+                "name": "rc_invalidate",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 82,
+                "linkage_name": "",
+                "name": "rc_disable",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 4,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          },
+          "rc_command_frame": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/protocol.h",
+              "line": 39,
+              "linkage_name": "",
+              "name": "rc_command_frame",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/protocol.h",
+                "line": 19,
+                "linkage_name": "",
+                "name": "rc_number",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 10,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          },
+          "rc_classify": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/protocol.h",
+              "line": 111,
+              "linkage_name": "",
+              "name": "rc_classify",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/protocol.h",
+                "line": 66,
+                "linkage_name": "",
+                "name": "rc_word",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 21,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          },
+          "rc_input": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+              "line": 138,
+              "linkage_name": "",
+              "name": "rc_input",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 81,
+                "linkage_name": "",
+                "name": "rc_invalidate",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 82,
+                "linkage_name": "",
+                "name": "rc_disable",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 48,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          }
+        }
+      }
+    },
+    "constant_pool": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-20261127/bound/constants-1.o"
+  },
+  {
+    "object": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-preflight-20261127/bound/bound-2.o",
+    "program": "tcp_close",
+    "target": "tcp_close",
+    "tier": "auto",
+    "source_sections": [
+      ".text.tcp_close"
+    ],
+    "text_target": true,
+    "scope_records": {
+      "tcp_close": {
+        "source_origins": {
+          "tcp_close": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3131,
+              "linkage_name": "",
+              "name": "tcp_close",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                "line": 91,
+                "linkage_name": "",
+                "name": "arch_atomic_fetch_add",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 78,
+                "linkage_name": "",
+                "name": "__preempt_count_add",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/preempt.h",
+                "line": 93,
+                "linkage_name": "",
+                "name": "__preempt_count_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                "line": 11,
+                "linkage_name": "",
+                "name": "native_pause",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/vdso/processor.h",
+                "line": 16,
+                "linkage_name": "",
+                "name": "cpu_relax",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                "line": 941,
+                "linkage_name": "",
+                "name": "raw_atomic_fetch_sub_release",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                "line": 397,
+                "linkage_name": "",
+                "name": "atomic_fetch_sub_release",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/mutex.h",
+                "line": 100,
+                "linkage_name": "",
+                "name": "__mutex_init",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/refcount.h",
+                "line": 387,
+                "linkage_name": "",
+                "name": "__refcount_sub_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/refcount.h",
+                "line": 430,
+                "linkage_name": "",
+                "name": "__refcount_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/refcount.h",
+                "line": 448,
+                "linkage_name": "",
+                "name": "refcount_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/sock_diag.h",
+                "line": 36,
+                "linkage_name": "",
+                "name": "sock_gen_cookie",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1711,
+                "linkage_name": "",
+                "name": "lock_sock",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 2008,
+                "linkage_name": "",
+                "name": "sock_put",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 62,
+                "linkage_name": "",
+                "name": "rc_state",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 81,
+                "linkage_name": "",
+                "name": "rc_invalidate",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 82,
+                "linkage_name": "",
+                "name": "rc_disable",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 84,
+                "linkage_name": "",
+                "name": "rc_connection",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 186,
+                "linkage_name": "",
+                "name": "rc_server",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/state.h",
+                "line": 191,
+                "linkage_name": "",
+                "name": "rc_forget",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 10,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          }
+        }
+      }
+    }
+  }
+]

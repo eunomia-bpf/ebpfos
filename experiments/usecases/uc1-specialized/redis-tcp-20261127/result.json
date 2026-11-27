@@ -152,8 +152,20 @@
       "producer": 1950,
       "report": 1951,
       "status": "tcp_close verified; recv rejected; send direct log incomplete with normal control rejected -13; all site rejected"
+    },
+    {
+      "version": "io-r6",
+      "producer": 1954,
+      "report": null,
+      "status": "compiled; superseded before admission by CONFIG GET preflight defect"
+    },
+    {
+      "version": "preflight-r7",
+      "producer": 1955,
+      "report": null,
+      "status": "compiled3; protocol ASan/UBSan diagnostic1957 passed; first ordinary/site ready"
     }
   ],
-  "current_version": "map-import-r5",
-  "current_status": "report1951 complete; no publication/entry/cache-hit/application measurement"
+  "current_version": "preflight-r7",
+  "current_status": "compiled; ordinary/site pending; no publication/entry/cache-hit/Redis measurement"
 }
