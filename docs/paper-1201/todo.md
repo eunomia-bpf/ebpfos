@@ -1,5 +1,7 @@
 # 论文 12-01 投稿前待办（唯一的一份）
 
+VERIFY第44个结束guest的原始数据、两入口逐版本表及验证边界更新完成 a48a4a7582；44结束/39收据，真实修复流整体仍未完成。
+
 VERIFY11-27 01:10（RQ2/RQ5，item21）：report1935实际dry0/请求核对后rc0，progress-20261127T0110为44结束/39收据=19完整、2部分、18无绑定，另3OOM及2执行故障缺最终状态，前43行逐字段未变。新a4153538 process_srcu/srcu_gp_start_if_needed普通均-13（3/6insns）后trusted17/21发布恢复2/2/errors0，publish201.613346ms/detach0.217185ms；中间pipeline_bugs1和最终0均照录。六clientworker/五字节/buildELFvalidation/pg0但nginx36timeout保留，build106.541925667s、pgbench807/0失败。发布时仅Redis活跃，holder撤回后仍持17/21，不作入口/完整组合或退役证明。完整raw/两load观察JSON/逐版本表/1935资源已留，无新guest/编译/准入或设置变化；1903仍5/10臂2/5对。
 
 VERIFY第43个结束guest的原始数据、逐版本表及验证边界更新完成 1fe6a0bd4c；43结束/38收据，真实修复流整体仍未完成。
