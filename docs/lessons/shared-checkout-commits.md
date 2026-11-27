@@ -7,6 +7,16 @@ block-index preparation paragraph. Its bytes remain unchanged and VERIFY's
 subsequent shared todo publication uses the existing owned-row helper;
 explicit ordinary paths are reserved for that step's complete owned files.
 
+The same result publication0d68340c1f reveals a separate index-restoration
+bug: an ordinary pathspec naming sites-1997 commits its leaves correctly,
+but ls-tree returns a tree for that directory and update-index --cacheinfo
+expands it without a separating slash. The live files and commit remain
+correct;only the restored shared index has concatenated leaf paths. Repair
+those exact owned index entries from the live evidence,then expand ordinary
+pathspecs into concrete index leaves before restoring them. The existing
+real-Git gitlink/foreign-stage control also exercises nested evidence and a
+space-containing filename;no additional test case or refusal rule is needed.
+
 The [October31 draft-merge repair](../../archive/experiments/p-compiler/publication-draft-merges/analysis.md)
 finds that the publication helper also refused disjoint incoming and pending
 changes in the same file. The existing integration function now uses Git's

@@ -68,7 +68,12 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_pa
   # would reread the shared worktree and capture its foreign document rows.
   _git(root,'commit','-m',message,index=selected)
   commit=_git(root,'rev-parse','HEAD').decode().strip()
-  for path in paths:
+  # Pathspecs may name directories. Restore concrete index entries, not a
+  # tree via --cacheinfo: Git expands that tree without adding a slash to
+  # its prefix. Include deleted leaves from the committed diff as well.
+  ordinary=_git(root,'ls-files','-z','--',*paths,index=selected).split(b'\0')if paths else[]
+  ordinary={p.decode()for p in ordinary if p}|(changed-set(row_edits)-set(patch_edits))
+  for path in sorted(ordinary):
    # Ordinary paths belong wholly to this step; unrelated staged entries
    # remain in the preserved cached index,including their stat information.
    entry=_git(root,'ls-tree',commit,'--',path).decode().strip()
