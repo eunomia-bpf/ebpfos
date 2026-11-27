@@ -1,0 +1,119 @@
+# Redis TCP GET specialization (case study 1)
+
+Question: can one Redis-cgroup kernel component answer cached small GETs
+after TCP, improving real Redis GET throughput and p99 without changing Redis,
+the image, other cgroups or the retained client settings? Assigned 2026-11-27
+01:35 UTC under the existing case study 1; operator record 7b18ac8363.
+
+The component replaces `tcp_recvmsg` and `tcp_sendmsg` in
+`kernel/net/ipv4/tcp.c`. Both occur in item 6's retained Redis samples, as do
+their locked callees. `tcp_close` is a supporting allocation-lifetime root;
+its execution has not yet been witnessed. `selection.csv` retains every cycle
+and the source coordinates. Samples establish observed reach only; they are
+not call counts, hot-path percentages or a predicted speedup.
+
+The existing producer compiles this one translation-unit component with
+these three roots and their actual source helpers. Proposed source is a flat
+overlay, not a second kernel tree. Original field facts remain derived from
+unmodified source. Before any execution it must have the normal loader result
+and item 19 site report. A missing symbol, refusal or open obligation remains
+visible; it does not justify new contracts, image changes or a trusted run.
+
+## State, ordering and invalidation
+
+`protocol.h`, `state.h` and the three replacement definitions are the first
+source proposal. `preamble.h` is inserted before the first replaced definition.
+The three roots need **one shared cache, connection index and mutex**, not
+three per-program copies. New mutable globals are deliberately left as real
+C allocations for the existing producer to resolve. The current storage pass
+normally binds source globals to Native allocations. Whether it can represent
+these newly introduced allocations is a pending compiler/binding result,
+not an assumed implementation feature. No kernel field, `sk_user_data`,
+existing unrelated global or fabricated native address is borrowed as storage.
+
+The component is selected only for the Redis cgroup; within it the configured
+server's TCP port is 6379. Peer cgroups keep the image's functions. It must be
+published before the first warm-up request, and all Redis sockets must close
+through the component before withdrawal so allocated state is reclaimed.
+That startup/shutdown integration and common state ownership are not yet
+implemented or proven by the source proposal.
+
+The receive root peeks at the post-TCP ordered stream under the original
+socket lock. Only a complete small GET, with no earlier outstanding Redis
+reply on that connection and no outstanding mutation on any connection, can
+hit the cache. Its RESP2 reply is copied from an actual earlier Redis GET
+reply, never synthesized from benchmark data. Cache lookup and all receive/
+send bookkeeping share a mutex, always acquired before the socket lock.
+
+A miss is delivered unchanged to Redis. A FIFO tracks the delivered requests;
+the send root observes only the bytes TCP actually accepted, including partial
+writes. A request remains outstanding until its full RESP2 reply is enqueued.
+This prevents a later accelerated reply from overtaking a Redis reply on the
+same connection. Successful GET replies fill the cache only if their request
+epoch is still current and no mutation remains outstanding.
+
+Every simple `SET key value` is delivered to Redis and clears the entire
+cache before another connection can hit it. Its outstanding-writer barrier
+lasts through the entire reply. An older GET reply cannot repopulate an entry
+across that epoch. PING and CLIENT SETINFO also pass to Redis and invalidate.
+Any other command permanently disables caching for this proposal, preserving
+the application path rather than guessing its mutation, expiry, authentication,
+database, push-reply or transaction semantics. An incomplete/oversized request,
+unhandled framing/mode or allocation failure likewise disables caching.
+Already-started cache replies still need completion; disabling cannot delegate
+their requests after a reply prefix has been sent.
+
+Short accelerated sends retain the entire request in the receive queue and
+the remaining reply in connection state. Redis's level-triggered read retries
+flush that reply before consuming exactly the request. No reply prefix is
+followed by delegation of the same GET. This relies on the actual guest Redis
+event loop and nonblocking read flags, which still need verification; the
+[upstream 7.2 epoll source](https://github.com/redis/redis/blob/7.2/src/ae_epoll.c)
+uses EPOLLIN/EPOLLOUT without EPOLLET, but that is not yet a guest-version
+identity check. Blocking, urgent, timestamp and ancillary modes retain the
+original path. The candidate is not a generic implementation of every TCP
+recvmsg mode.
+
+The correctness scope is the retained standalone, initially empty DB0 Redis
+workload: no persistence, expiration, eviction, modules, replication, Unix
+socket writers or commands outside the observed TCP stream. Kernel code
+cannot infer arbitrary future expiry/eviction from a GET reply. This is an
+explicit application specialization premise, not a guarantee about arbitrary
+Redis deployments. Unsupported commands disable the cache rather than extend
+this premise silently. All live connections must start after publication;
+pre-existing request/reply fragments are not a valid initial state.
+
+The cache uses byte comparisons in an rbtree (no custom hash/digest), a 64 MiB
+LRU byte bound, keys up to 128 bytes and values up to 512 bytes. The retained
+100000-key/256-byte client workload is unchanged. These implementation bounds
+have not been tuned against a result. Every value used on the fast path must
+be learned from Redis; a host framing check is diagnostic only.
+
+## Execution and decision
+
+After ordinary/site admission and state/startup ownership are resolved, take
+one untimed hardware-entry witness under the retained redis-benchmark. Check
+receive, send and cleanup entry behavior and prove actual cached replies were
+consumed without incrementing Redis GET command processing for those requests.
+A hardware function entry by itself is not a cache-hit witness. Also retain
+same-connection pipeline ordering, cross-connection SET/read-after-write,
+binary key/value and disconnect/short-I/O integrity outcomes. Compare returned
+values against Redis's own uncached path, not a constant payload assumption.
+
+Then submit exactly one five-pair cohort, alternating control and component,
+using the existing Redis command and guest settings. Primary metric: GET
+throughput; retain paired candidate-minus-control differences for it and p99,
+and each arm's host load/vCPU runqueue wait. The operator's median rule applies:
+keep for positive median GET throughput difference with integrity and
+publication/restoration passing; report the p99 median and every pair beside
+it without adding all-five-faster, percentage or host-load gates. If admission
+or execution is missing, the result is not measured, not a performance loss.
+
+Prior work: [BMC, NSDI 2021](https://www.usenix.org/system/files/nsdi21-ghigoff.pdf)
+reports up to 18x throughput for its small Memcached GET workload and targets
+UDP before the stack. Our question is a post-TCP Redis function specialization;
+that prior result predicts no speedup here and does not imply that all
+existing eBPF hooks lack TCP state.
+
+Status: source proposed; no ordinary/site verdict, publication, actual entry,
+cache-hit witness, throughput/p99 comparison or kept gain yet.

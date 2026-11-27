@@ -1,0 +1,51 @@
+function,cycle,samples,source,line,evidence,role
+tcp_recvmsg,cycle0,1,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle0/aot/executed-counts.csv,observed sample
+tcp_recvmsg_locked,cycle0,1,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle0/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle0,1,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle0/aot/executed-counts.csv,observed sample
+tcp_sendmsg_locked,cycle0,0,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle0/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_close,cycle0,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle0/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle1,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle1/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle1,3,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle1/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle1,0,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle1/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg_locked,cycle1,2,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle1/aot/executed-counts.csv,observed sample
+tcp_close,cycle1,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle1/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle2,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle2/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle2,2,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle2/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle2,1,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle2/aot/executed-counts.csv,observed sample
+tcp_sendmsg_locked,cycle2,1,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle2/aot/executed-counts.csv,observed sample
+tcp_close,cycle2,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle2/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle3,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle3/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle3,2,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle3/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle3,0,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle3/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg_locked,cycle3,0,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle3/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_close,cycle3,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle3/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle4,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle4/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle4,1,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle4/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle4,0,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle4/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg_locked,cycle4,1,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle4/aot/executed-counts.csv,observed sample
+tcp_close,cycle4,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle4/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle5,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle5/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle5,2,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle5/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle5,0,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle5/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg_locked,cycle5,0,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle5/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_close,cycle5,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle5/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle6,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle6/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle6,0,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle6/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg,cycle6,0,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle6/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg_locked,cycle6,0,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle6/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_close,cycle6,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle6/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle7,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle7/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle7,4,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle7/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle7,0,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle7/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg_locked,cycle7,1,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle7/aot/executed-counts.csv,observed sample
+tcp_close,cycle7,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle7/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle8,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle8/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle8,2,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle8/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle8,1,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle8/aot/executed-counts.csv,observed sample
+tcp_sendmsg_locked,cycle8,0,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle8/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_close,cycle8,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle8/aot/executed-counts.csv,supporting cleanup; reach unknown
+tcp_recvmsg,cycle9,0,kernel/net/ipv4/tcp.c,2931,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle9/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_recvmsg_locked,cycle9,3,kernel/net/ipv4/tcp.c,2656,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle9/aot/executed-counts.csv,observed sample
+tcp_sendmsg,cycle9,0,kernel/net/ipv4/tcp.c,1447,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle9/aot/executed-counts.csv,not sampled in this cycle; not absence
+tcp_sendmsg_locked,cycle9,2,kernel/net/ipv4/tcp.c,1117,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle9/aot/executed-counts.csv,observed sample
+tcp_close,cycle9,0,kernel/net/ipv4/tcp.c,3310,/workspaces/store/trees/edit-loop-native/raw/attribution/20261125-will-executed-redis-01/cycle9/aot/executed-counts.csv,supporting cleanup; reach unknown

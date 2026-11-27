@@ -1,0 +1,93 @@
+int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
+{
+	int cmsg_flags = 0, ret;
+	struct scm_timestamping_internal tss;
+	if (rc_server(sk)) {
+		struct rc_connection *c;
+		struct msghdr probe = {};
+		struct kvec vector;
+		struct rc_command command;
+		int peeked, frame;
+		mutex_lock(&uc1_redis_mutex);
+		c = rc_connection(sk, false);
+		if (uc1_redis_disabled && (!c || !c->fast_length)) {
+			mutex_unlock(&uc1_redis_mutex); goto original;
+		}
+		/* This version specializes Redis's nonblocking, level-triggered
+		 * RESP2 socket. Preserve every other original recvmsg mode. */
+		if (!len || flags != MSG_DONTWAIT ||
+		    sk->sk_state != TCP_ESTABLISHED || tcp_sk(sk)->urg_data ||
+		    msg->msg_get_inq || sock_flag(sk, SOCK_RCVTSTAMP)) {
+			rc_disable(); mutex_unlock(&uc1_redis_mutex); goto original;
+		}
+		c = rc_connection(sk, true);
+		if (!c) { mutex_unlock(&uc1_redis_mutex); goto original; }
+		lock_sock(sk);
+		vector.iov_base = c->peek;
+		vector.iov_len = min_t(size_t, len, RC_FRAME);
+		iov_iter_kvec(&probe.msg_iter, ITER_DEST, &vector, 1, vector.iov_len);
+		peeked = tcp_recvmsg_locked(sk, &probe, vector.iov_len,
+			MSG_DONTWAIT | MSG_PEEK, &tss, &cmsg_flags);
+		if (peeked <= 0) { ret = peeked; goto done; }
+		frame = rc_command_frame(c->peek, peeked, &command);
+		if (!uc1_redis_disabled && !c->fast_length && !c->pending && !c->input_length &&
+		    !uc1_redis_writers && frame > 0 && rc_classify(&command) == RC_GET &&
+		    command.size[1] <= RC_KEY) {
+			struct rc_entry *e = rc_lookup(command.arg[1], command.size[1]);
+			if (e) {
+				memcpy(c->fast, e->data + e->key_length, e->reply_length);
+				c->fast_length = e->reply_length;
+				c->fast_request = frame;
+				list_move_tail(&e->lru, &uc1_redis_lru);
+			}
+		}
+		if (c->fast_length) {
+			struct msghdr response = { .msg_flags = MSG_DONTWAIT | MSG_NOSIGNAL };
+			vector.iov_base = c->fast + c->fast_sent;
+			vector.iov_len = c->fast_length - c->fast_sent;
+			iov_iter_kvec(&response.msg_iter, ITER_SOURCE, &vector, 1, vector.iov_len);
+			ret = tcp_sendmsg_locked(sk, &response, vector.iov_len);
+			if (ret > 0) c->fast_sent += ret;
+			if (c->fast_sent == c->fast_length) {
+				/* Keep request bytes queued across short sends. Redis's
+				 * level-triggered reader retries until all reply bytes
+				 * are enqueued; then consume exactly this request. */
+				vector.iov_base = c->peek; vector.iov_len = c->fast_request;
+				iov_iter_kvec(&probe.msg_iter, ITER_DEST, &vector, 1, vector.iov_len);
+				ret = tcp_recvmsg_locked(sk, &probe, vector.iov_len,
+					MSG_DONTWAIT, &tss, &cmsg_flags);
+				if (ret != c->fast_request) rc_disable();
+				c->fast_length = c->fast_sent = c->fast_request = 0;
+			} else if (ret < 0 && ret != -EAGAIN) {
+				/* Never delegate a request after sending a reply prefix. */
+				goto done;
+			}
+			ret = -EAGAIN;
+			goto done;
+		}
+		ret = tcp_recvmsg_locked(sk, msg, peeked, flags, &tss, &cmsg_flags);
+		if (ret > 0) rc_input(c, c->peek, ret);
+done:
+		release_sock(sk);
+		mutex_unlock(&uc1_redis_mutex);
+		return ret;
+	}
+original:
+	if (unlikely(flags & MSG_ERRQUEUE))
+		return inet_recv_error(sk, msg, len);
+	if (sk_can_busy_loop(sk) && skb_queue_empty_lockless(&sk->sk_receive_queue) &&
+	    sk->sk_state == TCP_ESTABLISHED)
+		sk_busy_loop(sk, flags & MSG_DONTWAIT);
+	lock_sock(sk);
+	ret = tcp_recvmsg_locked(sk, msg, len, flags, &tss, &cmsg_flags);
+	release_sock(sk);
+	if ((cmsg_flags | msg->msg_get_inq) && ret >= 0) {
+		if (cmsg_flags & TCP_CMSG_TS) tcp_recv_timestamp(msg, sk, &tss);
+		if ((cmsg_flags & TCP_CMSG_INQ) | msg->msg_get_inq) {
+			msg->msg_inq = tcp_inq_hint(sk);
+			if (cmsg_flags & TCP_CMSG_INQ)
+				put_cmsg(msg, SOL_TCP, TCP_CM_INQ, sizeof(msg->msg_inq), &msg->msg_inq);
+		}
+	}
+	return ret;
+}
