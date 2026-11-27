@@ -1,0 +1,40 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/redis-syscall-shortcut-20261127",
+    "--function",
+    "ksys_read",
+    "--also-function",
+    "ksys_write",
+    "--entry-function",
+    "__x64_sys_read",
+    "--entry-function",
+    "__x64_sys_write",
+    "--definitions",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-syscall-shortcut-20261127",
+    "--preamble",
+    "/workspaces/repository/experiments/usecases/uc1-specialized/redis-syscall-shortcut-20261127/preamble.h",
+    "--source",
+    "fs/read_write.c",
+    "--recipe",
+    "fs/.read_write.o.cmd"
+  ],
+  "roots": [
+    "__x64_sys_read",
+    "__x64_sys_write"
+  ],
+  "source_definitions": [
+    "ksys_read",
+    "ksys_write"
+  ],
+  "status": "source prepared;producer next",
+  "coordinator_selection": "19:24UTC candidate3",
+  "verifier_is_publication_gate": false
+}

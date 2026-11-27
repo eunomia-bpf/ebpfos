@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--recipe',type=Path,default=Path('mm/.page_alloc.o.cmd'))
     parser.add_argument('--also-function',action='append',default=[],
         help='additional roots in the same proposed translation unit/component')
+    parser.add_argument('--entry-function',action='append',default=[],
+        help='publish macro-generated callers of the replaced definitions')
     parser.add_argument('--support-function',action='append',default=[],
         help='compile an existing proposed helper as a provider, without publishing it')
     parser.add_argument('--definitions',type=Path,
@@ -35,6 +37,7 @@ def main():
     target=args.function
     source=ROOT/'kernel'/args.source
     functions=[target,*args.also_function]
+    entries_requested=args.entry_function or functions
     directory=args.definitions or Path(__file__).parent
     definitions={name:directory/(name+'.c') for name in functions}
     definition=definitions[target]
@@ -45,7 +48,7 @@ def main():
         definitions={name:str(path) for name,path in definitions.items()},
         preamble=str(args.preamble) if args.preamble else None,
         original_callee_imports=args.import_callee,
-        support_functions=args.support_function)
+        support_functions=args.support_function,entry_functions=entries_requested)
     if args.dry_run:
         print(json.dumps(record));return
     from runtime.link.source_proposal import prepare
@@ -88,8 +91,8 @@ def main():
     write_if_changed(overlay,json.dumps(dict(version=0,roots=[dict(type='file',
         name=str(source.resolve()),**{'external-contents':str(changed.resolve()),
         'use-external-name':False})]),indent=2)+'\n')
-    entries=prepare(args.tree,recipe,[*functions,*args.support_function],args.out/'component',source=source,
-        overlay=overlay,targets=functions,original=True)
+    entries=prepare(args.tree,recipe,list(dict.fromkeys([*functions,*entries_requested,*args.support_function])),args.out/'component',source=source,
+        overlay=overlay,targets=entries_requested,original=True)
     compiler=args.tree/'compiler'
     image=args.tree/'inputs/native.vmlinux'
     resolver=TargetBindings(image,census=compiler/'census-unit',ids=compiler/'koperation-ids')
