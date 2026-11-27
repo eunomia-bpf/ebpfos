@@ -51,12 +51,12 @@
     "/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"
   ],
   "version": "redis-tcp-cache-loop-r18",
-  "status": "named missing-callback-provider repair planned;component C and host diagnostic unchanged",
+  "status": "missing-callback-provider repair queued;three support functions and three publication roots",
   "source_commit": "da816d140f",
   "host_compile_job": "2028",
   "host_compile_receipt": "/workspaces/store/queue/job-2028/trials/1795774538490278990/receipt.json",
-  "producer_job": "2029",
-  "producer_receipt": "/workspaces/store/queue/job-2029/trials/1795774539618348138/receipt.json",
+  "producer_job": "2035",
+  "producer_receipt": "/workspaces/store/queue/job-2035/trials/1795778252532931770/receipt.json",
   "host_compile_returncode": 0,
   "host_run_job": "2030",
   "host_run_receipt": "/workspaces/store/queue/job-2030/trials/1795774566466809701/receipt.json",
@@ -95,5 +95,7 @@
     "net/ipv4/.tcp.o.cmd",
     "--import-callee",
     "tcp_recvmsg_locked"
-  ]
+  ],
+  "initial_producer_job": 2029,
+  "producer_driver_commit": "30b6918788"
 }
