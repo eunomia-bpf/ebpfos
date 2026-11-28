@@ -1,7 +1,7 @@
 """Adapt retained Bazel actions to the existing component and native OverlayFS."""
-import argparse,importlib,json,shutil,subprocess
+import argparse,importlib,json,shutil,subprocess,sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT))
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 scan=importlib.import_module('experiments.usecases.component-composition.alternate').scan
 commit='623fcce634'
