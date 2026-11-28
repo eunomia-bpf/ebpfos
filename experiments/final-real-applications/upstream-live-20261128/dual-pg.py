@@ -62,7 +62,7 @@ import shlex
 setups=[];finishes=[]
 for name,port in [('a','5432'),('b','5433')]:
  setup=network.segment_database(None)[0].replace('/data/pg','/data/pg-'+name).replace('/output/database','/output/'+name+'-database')
- setup=setup.replace('pgbench ','pgbench -p '+port+' ').replace('-h 127.0.0.1 -c shared_buffers','-h 127.0.0.1 -p '+port+' -c shared_buffers')
+ setup=setup.replace('pgbench -i ','pgbench -p '+port+' -i ').replace('pgbench --random-seed','pgbench -p '+port+' --random-seed').replace('-h 127.0.0.1 -c shared_buffers','-h 127.0.0.1 -p '+port+' -c shared_buffers')
  line=next(x for x in setup.splitlines()if "pg_ctl -D "in x and" -w start"in x)
  setup=setup.replace(line,'/bin/busybox sh -c '+shlex.quote('echo 0 > /sys/fs/cgroup/pg-'+name+'/cgroup.procs; exec '+line),1)
  setups.append('('+setup+') &\nsetup_'+name+'=$!\n')

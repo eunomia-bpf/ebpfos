@@ -1,0 +1,5 @@
+# Dual PostgreSQL initialization failure, job 2241
+
+Job 2241/trial 1795859445901428026 ended with launch/publication-wrapper return code 1 before database initialization, scoped publication, client launch, or timed windows. Both setup stderr files report `pgbench: unrecognized option --version`. The adapter inserted `-p PORT` before every pgbench invocation, including the version-only command; this retained binary accepts its version option before connection options.
+
+The correction leaves `pgbench --version` unchanged and inserts the existing per-instance ports only into initialization and seeded workload commands. No application SQL, client count, seed, image, package, compiler, verifier, JIT, disk, or measurement rule changes. The next run is the named version-option adapter-bug continuation, not repetition of a completed cohort. Original raw remains at `/workspaces/store/trees/edit-loop-native/raw/upstream-dual-pg-20261128`; the full retained archive and resource receipt will accompany the continuation result.
