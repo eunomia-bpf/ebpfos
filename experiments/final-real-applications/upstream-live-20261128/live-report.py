@@ -2,7 +2,7 @@
 import argparse,bisect,csv,gzip,json,lzma,statistics,tarfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 def read_json(path,default=None):
  for ext,reader in [('',lambda p:p.read_bytes()),('.gz',lambda p:gzip.decompress(p.read_bytes())),('.xz',lambda p:lzma.decompress(p.read_bytes()))]:
   candidate=Path(str(path)+ext)
@@ -22,7 +22,7 @@ kinds=[('http','selected'),('http','peer'),('redis','selected'),('redis-get','se
 segments=[];f=a.source/'segments.csv'
 if f.exists():segments=list(csv.DictReader(f.open()))
 pairs=[]
-for pair in range(5):
+for pair in range(0 if a.switching_only else 5):
  for kind,side in kinds:
   chosen={int(r['segment']):r for r in segments if r['application']==kind and r['side']==side}
   base,up=chosen.get(2*pair,{}),chosen.get(2*pair+1,{})
@@ -40,7 +40,7 @@ for event in events:
  row=dict(phase=phase,index=index,variant=variant,host_ns=round(event['host_monotonic']*1e9),guest_monotonic_ns=int(fields[4])if len(fields)>4 else None,guest_realtime_ns=int(fields[5])if len(fields)>5 else None)
  marks[(phase,index)]=row
 brackets=[]
-for kind,indexes in [('update',range(1,11)),('bootstrap_restore',[0]),('prepared_graph',[0]),('detach',[11])]:
+for kind,indexes in [('update',range(1,a.switches+1)),('bootstrap_restore',[0]),('prepared_graph',[0]),('detach',[a.switches+1])]:
  for index in indexes:
   b,e=marks.get((kind+'_begin',index)),marks.get((kind+'_end',index))
   if b and e:brackets.append(dict(transition=kind,index=index,variant=e['variant'],begin_host_ns=b['host_ns'],end_host_ns=e['host_ns'],host_bracket_ms=(e['host_ns']-b['host_ns'])/1e6,begin_guest_ns=b['guest_realtime_ns'],end_guest_ns=e['guest_realtime_ns'],guest_bracket_ms=(e['guest_monotonic_ns']-b['guest_monotonic_ns'])/1e6 if e['guest_monotonic_ns']is not None and b['guest_monotonic_ns']is not None else None))
@@ -90,7 +90,7 @@ for b in brackets:
 csvout('switch-gaps.csv',transitions)
 primary=[r for r in pairs if r['application']==a.primary and r['side']=='selected'];metric='p99_ms'if a.primary=='http'else'throughput';differences=[r[metric+'_difference_upstream_minus_baseline']for r in primary if r[metric+'_difference_upstream_minus_baseline']is not None]
 complete=len(differences)==5 and bool(source)and len(segments)==11*len(kinds)and all((r['baseline_requests']or 0)>0 and(r['upstream_requests']or 0)>0 for r in primary)
-outcomes=source.get('passed')is True and controller.get('detach_returncode')==0 and len(controller.get('transitions',[]))==10 and all(r['returncode']==0 for r in controller.get('transitions',[]))
+outcomes=source.get('passed')is True and controller.get('detach_returncode')==0 and len(controller.get('transitions',[]))==a.switches and all(r['returncode']==0 for r in controller.get('transitions',[]))
 median=statistics.median(differences)if differences else None
 decision='KEEP'if complete and outcomes and (median<0 if a.primary=='http'else median>0) else'WITHDRAW'if complete else'INCOMPLETE'
 receipts=[]
@@ -100,6 +100,33 @@ outcomes=outcomes and source.get('upgrade_executed')is True and bool(receipts) a
 complete=complete and bool(receipts) and all(all(r.get(k)is not None for k in ('returncode','publication_error','restoration_error'))for r in receipts)
 decision='KEEP'if complete and outcomes and (median<0 if a.primary=='http'else median>0) else'WITHDRAW'if complete else'INCOMPLETE'
 summary=dict(decision=decision,complete=complete,primary='selected-interface HTTP p99'if a.primary=='http'else'PostgreSQL TPS',paired_differences_ms=differences if a.primary=='http'else None,median_difference_ms=median if a.primary=='http'else None,paired_throughput_differences=differences if a.primary=='postgres'else None,median_throughput_difference=median if a.primary=='postgres'else None,original_outcomes_passed=outcomes,segments=len(segments)//len(kinds),pairs=5,client_timestamp_files=len(paths),transaction_receipts=receipts,controller={k:controller.get(k)for k in ('functions','operations','transitions','selections','component_loads','policy_loads','segments','detach_returncode','detach_errno','resident_during_baseline','retained_version','selection_scope')},pg_transaction_rows=pg_rows,pg_log_parse_errors=pg_errors,keys_checked=host.get('keys_checked'),mismatched_keys=host.get('mismatched_keys'),client_errors=host.get('errors'),http_continuity_failures=host.get('http_continuity_failures'),switches=transitions,scope='five disjoint B-U pairs in one boot; same time-ordered sequence, not independent boot replicates; network gaps use received UART brackets including observation/scheduling latency; PG gaps use logged guest realtime; response gaps are not isolated kernel pauses')
+if a.switching_only:
+    summary.update(decision='OBSERVATIONS_ONLY',primary=None,pairs=0,
+        paired_differences_ms=None,median_difference_ms=None,
+        complete=bool(source) and len(segments)==(a.switches+1)*len(kinds)
+            and len(controller.get('transitions',[]))==a.switches,
+        scope='one boot, repeated upstream/image selection under unchanged continuous clients; received UART brackets include scheduling/observation delay; no new benefit verdict')
+    memory=[]
+    memory_path=a.source/'guest/update-memory.jsonl.gz'
+    if memory_path.exists():
+        for line in gzip.decompress(memory_path.read_bytes()).decode().splitlines():
+            row=json.loads(line)
+            if row.get('index',-1)%10==0:
+                values=row.get('meminfo_kib',{})
+                memory.append({k:v for k,v in row.items() if k!='meminfo_kib'}|values)
+    csvout('memory-every-ten-switches.csv',memory)
+    summary['memory_every_ten_switches']=memory
+    summary['m10_guarantees']={name:dict(status='UNOBSERVED',qualifying_population=None,reason=reason) for name,reason in [
+        ('no_operation_version_mix','The unchanged virtio package has no M10V1 operation entry/inner/exit markers.'),
+        ('zero_other_scope_execution','The existing virtio selection is global, including both NICs; the peer is not an untreated scope.'),
+        ('deferred_work_completed','No M10 operation-to-deferred-work identity trace is present in this unchanged harness.'),
+        ('zero_dispatch_into_withdrawn_code','Prepared program graphs remain referenced across image-selected windows; withdrawal is not physical reclamation and no callback invalidation join is captured.') ]}
+    errors=host.get('errors')
+    summary['switch_error_evidence']='whole-run client error arrays are empty' if errors==[] else 'retain whole-run errors; no per-switch timestamp attribution is available'
+    for row in transitions:
+        row['client_errors_during_bracket']=0 if errors==[] else None
+        row['client_error_attribution']='whole-run empty error list' if errors==[] else 'unavailable from untimestamped error list'
+    csvout('switch-gaps.csv',transitions)
 supporting=read_json(a.source/'guest/map-create-publication.json')
 summary['supporting_dependency_receipt']={k:supporting.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}if supporting else None
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
