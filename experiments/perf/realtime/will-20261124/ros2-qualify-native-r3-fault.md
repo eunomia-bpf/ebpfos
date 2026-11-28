@@ -2029,3 +2029,11 @@ Software predicates cover all24order0 migration heads in the frozen2zone,
 4CPU setup; the existing7/8hardware notifications remain index0 observations.
 No compiled component or frozen input changes. Actual guest registration
 remains to be checked; Python syntax parsing passed.
+
+2338/trial1795897757026376232 selectedVERIFY/kvm/8GiB reference,
+12GiB address-space bound,starts20:29:17UTC,20GiB available before submit.
+The original recording package,untimed first arm and600s bound are unchanged.
+The four actual staged shells pass sh-n and the staged observer parses.
+Selected request/task path/lane/group/memory were read back. Startup
+snapshot is retained in recording-results/filtered-write-start-2338;
+final raw still needs retention after completion. No timed arm is submitted.
