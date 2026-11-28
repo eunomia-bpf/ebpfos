@@ -1608,3 +1608,22 @@ requests;the site review is queued after those data. Neither job gates2299.
 An initial direct submit call omitted the helper's required priority key and
 raised KeyError before queue creation;the actual selected submissions supply0.
 Deadline,execution p99,completion-interval p99/max and pgbench TPS await2299.
+
+
+## Closed component scoped launch2299: pre-kernel QMP timeout
+
+2299 ends15:21:17UTC,return1,after280.818s including guest preparation.
+Only8serial lines remain:SeaBIOS1/iPXE2,Linux-version0,component completion0.
+The runner raises TimeoutError while the initial pin_vcpus QMP constructor
+waits for qmp_capabilities. There is no publication receipt,no allocator fault
+and no timed arm result. The closed retention component was not exercised.
+Its deadline,execution p99,completion-interval p99/max and TPS are unavailable.
+Fullraw and selected queue records are retained in recording-results/closed-run-2299.
+
+Source review shows guest serial writes to a regular file. Blocking the
+host serial callback therefore does not establish QEMU serial backpressure;
+the cause of the missed QMP reply is not captured. No runner change or timeout
+increase is justified from this record. The same original set may continue
+under this named pre-measurement QMP startup failure,with a new raw directory
+to preserve2299. No successful measurement is repeated. The corrected helper
+closure remains unchanged;the underlying PCP ownership cause remains open.

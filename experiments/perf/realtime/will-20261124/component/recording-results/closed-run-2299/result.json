@@ -1,0 +1,18 @@
+{
+  "job": 2299,
+  "returncode": 1,
+  "serial_lines": 8,
+  "kernel_start_records": 0,
+  "SeaBIOS": 1,
+  "iPXE": 2,
+  "completion": 0,
+  "boot_failure": "TimeoutError during QMP qmp_capabilities in pin_vcpus before kernel boot or component publication",
+  "arms_completed": 0,
+  "execution_over_period": null,
+  "execution_p99_us": null,
+  "inter_completion_p99_us": null,
+  "inter_completion_max_us": null,
+  "postgres_tps": null,
+  "serial_destination": "regular file, not a bounded stdout pipe",
+  "runner_change": false
+}
