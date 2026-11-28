@@ -1,0 +1,69 @@
+[
+  {
+    "job": "2306",
+    "trial": "1795881835271188147",
+    "arm": "aot-out",
+    "request": "/workspaces/store/queue/job-2306/trials/1795881835271188147/request.json",
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-28T16:03:55.727156539Z",
+        "start": "2026-11-28T16:03:55.873083088Z"
+      }
+    },
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/case5-verified-view/view.py",
+      "--selftest-group",
+      "post718",
+      "--arm",
+      "aot-out",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--guest-memory-mib",
+      "4096",
+      "--run",
+      "case5-post718-20261128-aot-out",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/case5-post718-20261128/aot-out"
+    ],
+    "lane": "USECASE",
+    "group": "kvm",
+    "memory_gib": 8.0
+  },
+  {
+    "job": "2307",
+    "trial": "1795881850967554490",
+    "arm": "aot-census-view",
+    "request": "/workspaces/store/queue/job-2307/trials/1795881850967554490/request.json",
+    "status": {
+      "Stashed": {
+        "enqueue_at": null
+      }
+    },
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/case5-verified-view/view.py",
+      "--selftest-group",
+      "post718",
+      "--arm",
+      "aot-census-view",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--guest-memory-mib",
+      "4096",
+      "--run",
+      "case5-post718-20261128-aot-census-view",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/case5-post718-20261128/aot-census-view"
+    ],
+    "lane": "USECASE",
+    "group": "kvm",
+    "memory_gib": 8.0
+  }
+]

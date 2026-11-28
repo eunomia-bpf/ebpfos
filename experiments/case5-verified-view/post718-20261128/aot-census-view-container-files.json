@@ -1,0 +1,6 @@
+{
+  "case5-view.py": "/workspaces/repository/experiments/case5-verified-view/view.py",
+  "kst/memfd_pos": "/workspaces/store/trees/edit-loop-native/inputs/correctness/case5/post718/memfd_pos",
+  "lib/x86_64-linux-gnu/libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+  "lib64/ld-linux-x86-64.so.2": "/lib64/ld-linux-x86-64.so.2"
+}
