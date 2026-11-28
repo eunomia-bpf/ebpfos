@@ -51,6 +51,31 @@ def lifecycle_report(out):
             seq, function, pfn, page, cpu, owner = m.groups()
             events[int(seq)] = dict(sequence=int(seq), function=function,
                 pfn=int(pfn,16), page=int(page,16), cpu=int(cpu), owner=int(owner,16))
+    pcp_snapshots, node_snapshots = [], []
+    prefix_pattern = re.compile(r'\d+,(\d+),\d+,[^;]*;')
+    pcp_pattern = re.compile(r'PTVIEW_PCP ([\w.]+) owner=([0-9a-f]+) cpu=(\d+) index=(\d+) head=([0-9a-f]+) first=([0-9a-f]+)')
+    node_pattern = re.compile(r'PTVIEW_NODE ([\w.]+) owner=([0-9a-f]+) page=([0-9a-f]+) next=([0-9a-f]+) prev=([0-9a-f]+)')
+    for line in lines:
+        prefix = prefix_pattern.search(line)
+        if not prefix:
+            continue
+        sequence = int(prefix[1])
+        m = pcp_pattern.search(line)
+        if m:
+            phase, owner, cpu, index, head, first = m.groups()
+            owner = int(owner,16)
+            roots = [e for e in events.values() if e['function']=='ebpfos_ptview_bind.root'
+                     and e['owner']==owner and e['sequence']<sequence]
+            root = max(roots,key=lambda e:e['sequence']) if roots else None
+            pcp_snapshots.append(dict(sequence=sequence,phase=phase,owner=owner,
+                cpu=int(cpu),index=int(index),head=int(head,16),first=int(first,16),
+                root_sequence=root['sequence'] if root else None,
+                root_at_head=(int(first,16)==root['page']+8) if root else None))
+        m = node_pattern.search(line)
+        if m:
+            phase, owner, page, next_page, prev_page = m.groups()
+            node_snapshots.append(dict(sequence=sequence,phase=phase,owner=int(owner,16),
+                page=int(page,16),next=int(next_page,16),prev=int(prev_page,16)))
     frames = []
     for index, line in enumerate(lines):
         m = re.search(r'RIP:.*\b(__rmqueue_pcplist)\+0x([0-9a-f]+)',line)
@@ -81,8 +106,11 @@ def lifecycle_report(out):
         functions=dict(Counter(e['function'] for e in events.values())),
         completion_markers=text.count('RT_COMPONENT_COMPLETE'),
         events=list(events.values()), allocator_frames=frames,
+        pcp_snapshots=pcp_snapshots, node_snapshots=node_snapshots,
         boundary='Address correspondence is a candidate; instruction/register and owner lifetime establish the writer.')
     (Path(out)/'lifecycle.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(dict(ring_records=len(events), allocator_frames=len(frames),
-                          matched_addresses=sum(len(x['page_correspondences']) for x in frames))))
+                          matched_addresses=sum(len(x['page_correspondences']) for x in frames),
+                          pcp_snapshots=len(pcp_snapshots), node_snapshots=len(node_snapshots),
+                          root_at_head=sum(x['root_at_head'] is True for x in pcp_snapshots))))
     return result
