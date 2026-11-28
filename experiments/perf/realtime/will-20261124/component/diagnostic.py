@@ -544,13 +544,6 @@ def analyze_mutations(out):
     print(json.dumps({k:v for k,v in result.items() if k not in ('selected', 'invalid', 'lifecycle', 'loss_rows', 'page_events')}))
 
 
-if __name__ == '__main__':
-    if len(sys.argv)>1 and sys.argv[1]=='--analyze-mutations':
-        analyze_mutations(sys.argv[2])
-    elif len(sys.argv)>1 and sys.argv[1]=='--analyze-trace':
-        analyze_trace(sys.argv[2],sys.argv[3])
-    else:
-        main()
 
 
 def perf_report(out):
@@ -683,4 +676,9 @@ def decision_report(out):
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv)>1 and sys.argv[1]=='--analyze-mutations':
+        analyze_mutations(sys.argv[2])
+    elif len(sys.argv)>1 and sys.argv[1]=='--analyze-trace':
+        analyze_trace(sys.argv[2],sys.argv[3])
+    else:
+        main()
