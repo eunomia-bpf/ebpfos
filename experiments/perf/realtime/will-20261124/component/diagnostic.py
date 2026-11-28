@@ -599,8 +599,15 @@ def analyze_mutations(out):
 def perf_records(out):
     """Decode the standard perf records already retained by the guest observer."""
     import gzip
-    import struct
-    from collections import Counter
+    out = Path(out)
+    registrations = perf_registrations(out)
+    stream = ((out/'allocator.trace').open('rb') if (out/'allocator.trace').exists() else
+              gzip.open(out/'allocator.trace.gz','rb'))
+    yield from perf_stream_records(stream, registrations)
+
+
+def perf_registrations(out):
+    import gzip
     out = Path(out)
     import re
     registrations = []
@@ -609,12 +616,18 @@ def perf_records(out):
         if 'PTVIEW_PERF ' in line:
             try: registrations.append(json.JSONDecoder().raw_decode(line.split('PTVIEW_PERF ',1)[1])[0])
             except (ValueError,TypeError): pass
+    return registrations
+
+
+def perf_stream_records(stream, registrations, initial_offset=0):
+    """Decode complete standard perf records from a bounded stream."""
+    import struct
+    import re
+    from collections import Counter
     tracepoints = {r['id']:r for r in registrations if r.get('event') in ('decision_tracepoint','raw_tracepoint') and r.get('errno')==0}
     formats = {identity:[(name,int(offset),int(width)) for name,offset,width in
         re.findall(r'field:[^;]*\b(\w+);\s*offset:(\d+);\s*size:(\d+);',r['format'])]
         for identity,r in tracepoints.items()}
-    stream = ((out/'allocator.trace').open('rb') if (out/'allocator.trace').exists() else
-              gzip.open(out/'allocator.trace.gz','rb'))
     at, consumed, counts = 0, 0, Counter()
     names = ('RAX','RBX','RCX','RDX','RSI','RDI','RBP','RSP','RIP','RFLAGS',
              'CS','SS','DS','ES','FS','GS','R8','R9','R10','R11','R12','R13','R14','R15')
@@ -653,7 +666,7 @@ def perf_records(out):
             yield 'pcp', dict(id=identity,ip=ip,pid=pid,tid=tid,time=time,
                 address=address,cpu=cpu,misc=misc,chain=chain,abi=abi,registers=registers)
         elif kind in (2,5,6):
-            yield 'lost', dict(kind=kind,offset=at,bytes=size)
+            yield 'lost', dict(kind=kind,offset=initial_offset+at,bytes=size)
         at += size
     stream.close()
     yield 'metadata', dict(counts=dict(counts),decoded_bytes=at,total_bytes=consumed,registrations=registrations)
@@ -749,9 +762,77 @@ def decision_report(out):
     return result
 
 
+def page_record_slice(spec):
+    """Select one bounded group of complete records on a worker."""
+    import bisect
+    import io
+    from collections import Counter,defaultdict
+    data, offset, registrations, targets = spec
+    counts, lost, discovered = Counter(), [], set()
+    histories = defaultdict(list)
+    target_set = set(targets) if targets is not None else set()
+    vmemmap = 0xffffea0000000000
+    for kind,row in perf_stream_records(io.BytesIO(data),registrations,offset):
+        if kind == 'pcp':
+            counts['pcp_samples'] += 1
+            registers = row['registers']
+            if targets is None:
+                if registers.get('RCX') == registers.get('RDX'):
+                    delta = registers.get('RAX',0)-vmemmap
+                    if 0 <= delta < 0x200000*64: discovered.add(delta//64)
+            else:
+                for value in {registers.get('RAX',0),registers.get('RDX',0)}:
+                    delta = value-vmemmap
+                    if delta % 64 == 0 and delta//64 in target_set:
+                        histories[delta//64].append(dict(kind='pcp',time_ns=row['time'],sample=row))
+        elif kind == 'trace':
+            counts[row['kind']] += 1
+            if targets is not None and row['kind'].startswith('mm_page_'):
+                fields=row['fields'];pfn=fields['pfn'];end=pfn+(1 << fields.get('order',0))
+                for target in targets[bisect.bisect_left(targets,pfn):bisect.bisect_left(targets,end)]:
+                    histories[target].append(row)
+        elif kind == 'lost': lost.append(row)
+        else: metadata=row
+    return dict(counts=counts,lost=lost,targets=discovered,histories=dict(histories),metadata=metadata)
+
+
+def parallel_page_records(out, targets):
+    """Bound memory while parsing independent complete-record chunks on all cores."""
+    import gzip
+    import os
+    import struct
+    from concurrent.futures import ProcessPoolExecutor
+    from itertools import islice
+    registrations=perf_registrations(out)
+    def chunks(stream):
+        pending=b'';offset=0
+        while True:
+            block=stream.read(1024*1024)
+            if not block: break
+            pending += block
+            at=0
+            while len(pending)-at >= 8:
+                size=struct.unpack_from('<H',pending,at+6)[0]
+                if size < 8: raise ValueError('invalid perf size at '+str(offset+at))
+                if at+size > len(pending): break
+                at += size
+            if at:
+                yield (pending[:at],offset,registrations,targets)
+                pending=pending[at:];offset += at
+        if pending:
+            # Preserve the original decoder's partial tail accounting.
+            yield (pending,offset,registrations,targets)
+    workers=os.cpu_count() or 1
+    path=out/'allocator.trace'
+    stream=path.open('rb') if path.exists() else gzip.open(out/'allocator.trace.gz','rb')
+    with stream, ProcessPoolExecutor(max_workers=workers) as pool:
+        parts=chunks(stream)
+        while batch := list(islice(parts,workers)):
+            yield from pool.map(page_record_slice,batch)
+
+
 def page_report(out):
     """Retain complete source histories for observed ptview/fault pages."""
-    import bisect
     import gzip
     import re
     from collections import Counter,defaultdict
@@ -763,30 +844,18 @@ def page_report(out):
         delta=int(value,16)-vmemmap
         if 0<=delta<0x200000*64:targets.add(delta//64)
     counts, lost = Counter(), []
-    for kind,row in perf_records(out):
-        if kind=='pcp':
-            counts['pcp_samples']+=1
-            registers=row['registers']
-            if registers.get('RCX')==registers.get('RDX'):
-                delta=registers.get('RAX',0)-vmemmap
-                if 0<=delta<0x200000*64:targets.add(delta//64)
-        elif kind=='trace':counts[row['kind']]+=1
-        elif kind=='lost':lost.append(row)
-        else:metadata=row
+    decoded=total=0
+    record_counts=Counter()
+    for part in parallel_page_records(out,None):
+        counts.update(part['counts']);lost.extend(part['lost']);targets.update(part['targets'])
+        metadata=part['metadata']
+        decoded += metadata['decoded_bytes'];total += metadata['total_bytes']
+        record_counts.update(metadata['counts'])
+    metadata=dict(counts=dict(record_counts),decoded_bytes=decoded,total_bytes=total,
+                  registrations=perf_registrations(out))
     targets=sorted(targets);histories=defaultdict(list)
-    for kind,row in perf_records(out):
-        if kind=='pcp':
-            registers=row['registers']
-            for value in {registers.get('RAX',0),registers.get('RDX',0)}:
-                if (value-vmemmap)%64:continue
-                pfn=(value-vmemmap)//64
-                if pfn in histories or pfn in targets:
-                    histories[pfn].append(dict(kind='pcp',time_ns=row['time'],sample=row))
-        elif kind=='trace' and row['kind'].startswith('mm_page_'):
-            fields=row['fields'];pfn=fields['pfn'];order=fields.get('order',0)
-            end=pfn+(1<<order)
-            for target in targets[bisect.bisect_left(targets,pfn):bisect.bisect_left(targets,end)]:
-                histories[target].append(row)
+    for part in parallel_page_records(out,targets):
+        for pfn,rows in part['histories'].items():histories[pfn].extend(rows)
     anomalies=[]
     for pfn,rows in histories.items():
         rows.sort(key=lambda r:r['time_ns'])
