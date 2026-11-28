@@ -1,0 +1,49 @@
+{
+  "job": 2280,
+  "returncode": 1,
+  "serial_lines": 6918,
+  "completion_markers": 0,
+  "faults": {
+    "__rmqueue_pcplist+0x7eb": 2,
+    "desc_read+0x0": 1,
+    "prb_reserve+0x275": 5,
+    "desc_read+0x35": 2,
+    "desc_read+0x45": 1,
+    "desc_read+0x54": 1
+  },
+  "stream": {
+    "bytes": 7836387048,
+    "error": null,
+    "compression": "gzip-1",
+    "boundary": "Collector stop may omit a still-running guest tail."
+  },
+  "compressed_bytes": 337755734,
+  "parts": [
+    {
+      "name": "allocator.trace.gz.part-000",
+      "bytes": 67108864
+    },
+    {
+      "name": "allocator.trace.gz.part-001",
+      "bytes": 67108864
+    },
+    {
+      "name": "allocator.trace.gz.part-002",
+      "bytes": 67108864
+    },
+    {
+      "name": "allocator.trace.gz.part-003",
+      "bytes": 67108864
+    },
+    {
+      "name": "allocator.trace.gz.part-004",
+      "bytes": 67108864
+    },
+    {
+      "name": "allocator.trace.gz.part-005",
+      "bytes": 2211414
+    }
+  ],
+  "reconstruct": "Concatenate the numbered allocator.trace.gz.part files in ascending order to recover the original gzip bytes.",
+  "timed_cohort": false
+}

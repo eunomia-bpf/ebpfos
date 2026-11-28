@@ -1390,3 +1390,23 @@ The original first-arm commands,recording component and600s diagnostic
 alarm are unchanged. Existing stopped-vCPU observation also records the
 first fault or RCU-stall state. No image compile,timed cohort,publication
 check,tuning or paper edit is introduced.
+
+
+## Page-source observation2280 and retained decoding
+
+2280 ended13:43:20UTC,return1 at the original600s diagnostic alarm.
+6918serial lines contain0completion markers and2RIP copies at
+__rmqueue_pcplist+0x7eb,beside the recorded printk-path faults/stalls.
+The virtio stream delivered7836387048bytes with no collector error and
+compressed directly to337755734bytes. The numbered64MiB parts in
+component/recording-results/page-ownership-run-2280 concatenate to the
+original gzip bytes;raw guest logs and the selected queue trial are retained.
+Collector-stop tail omission remains explicit;registration and loss counts
+still await full decoding. No corrected-component or scoped result is claimed.
+
+Retained reader2286 uses the existing two-pass page selection. Its single
+core execution exceeded one minute,so4b1513ec82 factors the unchanged perf
+decoder over bounded complete-record chunks on all cores.13024retained2272
+records and4049400bytes match field-for-field across a record-aligned split;
+parallel counts also match,with0lost records. No guest,publication decision,
+image build,workload command or measurement setting changes.
