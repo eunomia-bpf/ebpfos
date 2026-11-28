@@ -618,8 +618,19 @@ def mutation_slice(spec):
                     page_events.append(dict(cpu=cpu, time=stamp, event=name.decode(),
                                             pfn=pfn, order=order, targets=matches))
         if b": pcp_" in line:
-            bad = b': pcp_unlink_before:' in line and (
-                b'next=0x0 ' in line or b'prev=0xdead000000000122' in line)
+            fields = None
+            bad = False
+            if b': pcp_unlink_before:' in line:
+                fields = {k.decode(): int(v, 16) for k, v in re.findall(
+                    rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
+                # A first-node unlink must name this list's head as prev.
+                # Poison/null-only selection missed the earlier unlink
+                # which left the root page reachable from the PCP head.
+                bad = (('prev' in fields and 'head' in fields and
+                        fields['prev'] != fields['head']) or
+                       ('next' in fields and 'node' in fields and
+                        fields['next'] == fields['node']) or
+                       fields.get('next') == 0)
             matched = bool(target.search(line))
             head_times = [(begin, end) for h, begin, end in heads if b'head=0x'+h in line]
             if not bad and not matched and not head_times:
@@ -628,8 +639,9 @@ def mutation_slice(spec):
             if m:
                 if not bad and not matched and not any(begin <= float(m[2]) <= end for begin, end in head_times):
                     continue
-                fields = {k.decode(): int(v, 16) for k, v in re.findall(
-                    rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
+                if fields is None:
+                    fields = {k.decode(): int(v, 16) for k, v in re.findall(
+                        rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
                 row = dict(cpu=int(m[1]), time=float(m[2]),
                            event=m[3].decode(), **fields)
                 selected.append(row)
