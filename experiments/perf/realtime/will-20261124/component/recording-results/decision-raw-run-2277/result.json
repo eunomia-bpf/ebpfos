@@ -1,0 +1,21 @@
+{
+  "serial_lines": 5454,
+  "completion_markers": 0,
+  "probe_status": [],
+  "allocation_count": 366459,
+  "free_count": 360122,
+  "distinct_free_pointers": 56,
+  "raw_tracepoint_samples": 726581,
+  "pointer_rendering": "raw",
+  "samples": 28952,
+  "decoded_bytes": 73107728,
+  "total_bytes": 73107728,
+  "lost_records": 0,
+  "faults": {
+    "queued_spin_lock_slowpath+0x68": 6
+  },
+  "job": 2277,
+  "returncode": 1,
+  "selected_pages": 1,
+  "timed_cohort": false
+}

@@ -1339,3 +1339,33 @@ formats beside the event IDs. No kprobe is required. The decoder matches
 all13024retained2272samples field-for-field and all4049400bytes.
 This corrects the named pointer-rendering observation defect;it changes
 no image,publication decision,workload command or timed cohort.
+
+
+## Raw decision2277: the selected free follows a slab allocation
+
+2277 reached the original600s diagnostic alarm,end13:22:18UTC,return1.
+5454serial lines contain6RCU-stall reports at queued_spin_lock_slowpath+0x68
+and0completion. All8filtered RAW decision tracepoints registered0;7of8
+zone/CPU head watches were delivered,with4kmsg EPIPE reports.726581RAW
+samples contain366459allocations and360122frees using56distinct real
+pointers.28952PCP samples and all73107728bytes decode,with0delivered perf
+lost/throttle or reader-overrun records. Missing head coverage remains.
+
+The indexed retained analysis2279 completed0 in15.102s. Its one selected
+page has16PCP mutations and a40-byte/64-byte-allocated decision at page
+offset0. That decision allocation follows a new_slab allocation and its
+free precedes the slab page return. No selected unlink has next=node.
+This is consistent with an empty slab return;the decision path alone is
+not evidence of the earlier ownership violation.2272's repeated-free
+path remains an observation,not a causal double-free attribution.
+
+An initial all-free/all-sample join was quadratic and was stopped by exact
+owned PID. The indexed reader stores each affected page once. Its first
+queued invocation2278 failed before analysis because an earlier main
+guard ran before the appended reader definition;af879b9567 moves dispatch
+after all definitions and2279 reads the same raw successfully. Full raw,
+formats,analyses and all3queue trials are compressed beside this record.
+The next observation follows all page allocation/free sources with standard
+RAW tracepoints and callchains,including queues not covered by the
+order0unmovable head watches. No corrected component or scoped result
+is claimed;no timed cohort,image rebuild,tuning or publication check ran.
