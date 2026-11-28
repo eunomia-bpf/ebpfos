@@ -2,7 +2,7 @@
 import argparse,bisect,csv,gzip,json,lzma,statistics,tarfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);p.add_argument('--m10',action='store_true',help='read the existing four-family M10 phase observations');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 def read_json(path,default=None):
  for ext,reader in [('',lambda p:p.read_bytes()),('.gz',lambda p:gzip.decompress(p.read_bytes())),('.xz',lambda p:lzma.decompress(p.read_bytes()))]:
   candidate=Path(str(path)+ext)
@@ -127,6 +127,30 @@ if a.switching_only:
         row['client_errors_during_bracket']=0 if errors==[] else None
         row['client_error_attribution']='whole-run empty error list' if errors==[] else 'unavailable from untimestamped error list'
     csvout('switch-gaps.csv',transitions)
+if a.m10:
+    m10=source.get('m10')or read_json(a.source/'observations.json',{})
+    phases=m10.get('phases',[])
+    fields=['phase','component','loader_rc','publication_error','restoration_error','linked_entries','restored_entries','same_processes','methods_observed','methods_executed','other_task_executions','in_flight_at_publication','in_flight_operation','bodies_recorded','in_flight_body_matches_phase','deferred_completed','deferred_crossed_switch','receipt_tier','execution_tier','proof_skipped']
+    csvout('m10-phases.csv',[{k:r.get(k)for k in fields}for r in phases])
+    memory=[]
+    for path in sorted((a.source/'guest').glob('m10-meminfo-*.gz')):
+        index=int(path.name[len('m10-meminfo-'):-len('.gz')]);row=dict(index=index)
+        for line in gzip.decompress(path.read_bytes()).decode().splitlines():
+            parts=line.split()
+            if len(parts)>=2 and parts[1].isdigit():row[parts[0].rstrip(':')]=int(parts[1])
+        memory.append(row)
+    memory.sort(key=lambda r:r['index']);csvout('memory-every-ten-switches.csv',memory)
+    qualified=[r for r in phases if r.get('in_flight_at_publication')is True and r.get('in_flight_body_matches_phase')is not None]
+    witnessed=[r for r in phases if r.get('methods_executed',0)>0]
+    summary.update(decision='OBSERVATIONS_ONLY',complete=len(phases)==a.switches,
+        primary=None,pairs=0,segments=None,m10_controller_returncode=source.get('m10_controller_returncode'),
+        memory_every_ten_switches=memory,scope='original four-family M10 probes under continuous nginx/Redis; each phase publishes then restores; hardware witnesses sample body identity, not exhaustive instruction traces',
+        m10_guarantees=dict(
+            operation_version_consistency=dict(qualified_phases=len(qualified),body_mismatches=sum(r['in_flight_body_matches_phase']is False for r in qualified),multiple_observed_bodies=sum((r.get('bodies_recorded')or 0)>1 for r in qualified),limit='existing in-flight operation interval plus sampled body identity; not exhaustive nested entry/return tracing'),
+            other_scope_execution=dict(witnessed_phases=len(witnessed),other_task_hits=sum(r.get('other_task_executions')or 0 for r in witnessed),limit='hardware-hit population only; task identity and phase match retain their original scope'),
+            deferred_completion=dict(phases=len(phases),completed=sum(r.get('deferred_completed')is True for r in phases),crossed_switch=sum(r.get('deferred_crossed_switch')is True for r in phases),limit='original AIO/timer completion fields; callback version inheritance is separate'),
+            withdrawn_code_dispatch=dict(status='UNOBSERVED',limit='original hardware witness is disarmed before detach; delayed ID/vmalloc readings do not observe post-retirement dispatch')))
+    (a.out/'m10-observations.json.gz').write_bytes(gzip.compress(json.dumps(m10).encode(),compresslevel=1))
 supporting=read_json(a.source/'guest/map-create-publication.json')
 summary['supporting_dependency_receipt']={k:supporting.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}if supporting else None
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
