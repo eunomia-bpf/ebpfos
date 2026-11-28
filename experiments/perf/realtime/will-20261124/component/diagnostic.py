@@ -104,6 +104,45 @@ def guest_head_watch(seeds=()):
         # The session reader reports only the registration errno and counts.
         try: report(dict(event='probe_error_log',source=event,text=(trace/'error_log').read_text()[-4096:]))
         except OSError: pass
+    def watch_head(row, cpu):
+        address = row['address']
+        attr = ctypes.create_string_buffer(128)
+        flags = 4 | 16 | 64 | (1 << 22)
+        struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
+        struct.pack_into('<Q', attr, 96, 0xff03ff)
+        fd = libc.syscall(298, ctypes.byref(attr), -1, cpu, -1, 8)
+        registration = dict(event='register', zone=row['zone'], cpu=cpu,
+                            owner_cpu=row['cpu'], address=address)
+        if fd < 0:
+            report(dict(registration, errno=ctypes.get_errno()))
+            return
+        identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
+        ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
+        streams[cpu].append((fd,ring,identity[0]))
+        report(dict(registration, errno=0, id=identity[0]))
+    all_cpu_writes = any(row.get('all_cpu_writes') for row in seeds)
+    if all_cpu_writes:
+        # Four Normal-zone unmovable heads use the four hardware slots on
+        # every execution CPU. No software allocator probe runs in this mode.
+        for row in seeds:
+            report(dict(row,event='head_seed'))
+            for cpu in streams:
+                watch_head(row, cpu)
+        report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
+        kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
+        poll = select.poll();poll.register(kmsg, select.POLLIN)
+        while True:
+            if not poll.poll(100): continue
+            try: text = os.read(kmsg, 8192).decode(errors='replace')
+            except BlockingIOError: continue
+            except OSError as error:
+                report(dict(event='kmsg_error', errno=error.errno));continue
+            match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
+            if match:
+                zone, cpu, address = int(match[1]), int(match[2]), int(match[3],16)
+                report(dict(event='head_notice',zone=zone,cpu=cpu,address=address))
+                report(dict(event='seed_correspondence',zone=zone,cpu=cpu,
+                    matched=any(row['zone']==zone and row['cpu']==cpu and row['address']==address for row in seeds)))
     seeded_heads = {row['address'] + 16 * index for row in seeds for index in range(3)}
     for row in seeds:
         report(dict(row,event='head_seed'))
@@ -158,18 +197,7 @@ def guest_head_watch(seeds=()):
             continue
         # Head notices only add hardware writer observations. Software
         # sources already cover every head on every execution CPU.
-        attr = ctypes.create_string_buffer(128)
-        flags = 4 | 16 | 64 | (1 << 22)
-        struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
-        struct.pack_into('<Q', attr, 96, 0xff03ff)
-        fd = libc.syscall(298, ctypes.byref(attr), -1, cpu, -1, 8)
-        if fd < 0:
-            report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=ctypes.get_errno()))
-            continue
-        identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
-        ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
-        streams[cpu].append((fd,ring,identity[0]))
-        report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=0, id=identity[0]))
+        watch_head(dict(zone=zone,cpu=cpu,address=address), cpu)
 
 
 
@@ -233,6 +261,7 @@ def main():
     p.add_argument('--analyze-decisions', action='store_true', help='read retained perf data without starting a guest')
     p.add_argument('--watch-pcp', action='store_true', help='untimed head writes and filtered malformed unlinks for all notified order0 PCP heads')
     p.add_argument('--watch-seed', type=Path, help='retained perf report supplying observed head addresses before asynchronous notifications')
+    p.add_argument('--watch-normal-head-writes', action='store_true', help='observe each seeded Normal-zone unmovable head on every CPU, without software allocator probes')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     if a.analyze_pages:
@@ -249,6 +278,9 @@ def main():
         seed = json.loads(gzip.decompress(a.watch_seed.read_bytes()))
         config['pcp_watch_seeds'] = [{k:r[k] for k in ('zone','cpu','address')}
             for r in seed['registrations'] if r.get('event') == 'register' and r.get('errno') == 0]
+        if a.watch_normal_head_writes:
+            config['pcp_watch_seeds'] = [dict(row,all_cpu_writes=True)
+                for row in config['pcp_watch_seeds'] if row['zone']==1]
     a.out.mkdir(parents=True, exist_ok=True)
     capture = None if a.prepare_only else CompressedPerfStream(a.out)
     chardev = ('file,id=ptviewtrace,path='+str(a.out/'allocator.trace') if capture is None else
