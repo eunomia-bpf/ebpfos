@@ -640,3 +640,22 @@ diagnostic process has a600s wall-clock alarm with the existing guest cleanup
 path;console activity does not reset it. This bound applies to diagnostics,
 not to any timed benchmark command. No image,Native,guest component,check,
 admission rule or measurement setting is changed.
+
+## Bounded upstream allocator trace2216
+
+32956cd0d7 retains2182;bf99356d19 adds the diagnostic wall alarm/native
+trace setup. Prepare-only caught an absent SETUP prefix in the nested
+bootstrap child;7052f5300f prefixes that child's actual body instead.
+The regenerated real scripts pass sh-n and contain5 enabled events,3
+stacktrace triggers,1 serial reader and1 unchanged workload-end marker.
+Preparation sources and counts are retained in recording-results/native-trace-prepare.
+No guest was launched with the absent-prefix preparation.
+
+2216/trial1795852349097474482 selects VERIFY/kvm,8GiB memory reference,
+the existing ptview-record-pcp component and original first-arm command.
+It has no debugger/watch option and an explicit600s wall-clock alarm.
+The selected request is retained beside preparation. Actual event delivery,
+loss,publication outcome and earlier-writer evidence remain pending.
+The original40-arm timed set is not repeated;new performance metrics remain
+unavailable. Release2171 remains the completed bounded regression and the
+agent loop remains paused for the case3 repair.
