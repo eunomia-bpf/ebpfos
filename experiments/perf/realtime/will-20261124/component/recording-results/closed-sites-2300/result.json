@@ -1,0 +1,73 @@
+{
+  "replay_job": 2300,
+  "replay_returncode": 0,
+  "review_job": 2301,
+  "review_returncode": 0,
+  "report_only": true,
+  "publication_gate": false,
+  "programs": [
+    {
+      "id": "ptview-ebpfos_ptview_bind-original",
+      "verdict": "incomplete",
+      "load_error": -28,
+      "control_status": "rejected",
+      "control_load_error": "-22",
+      "log_truncated": true,
+      "log_level": 15,
+      "notes": {
+        "C": 12,
+        "D": 12,
+        "B": 1817,
+        "A": 1807
+      }
+    },
+    {
+      "id": "ptview-ebpfos_ptview_bind-repair",
+      "verdict": "rejected",
+      "load_error": -13,
+      "control_status": "rejected",
+      "control_load_error": "-13",
+      "log_truncated": false,
+      "log_level": 15,
+      "notes": {
+        "C": 2,
+        "D": 2
+      }
+    },
+    {
+      "id": "ptview-ebpfos_ptview_mm_free-original",
+      "verdict": "rejected",
+      "load_error": -13,
+      "control_status": "rejected",
+      "control_load_error": "-13",
+      "log_truncated": false,
+      "log_level": 15,
+      "notes": {
+        "C": 1,
+        "D": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "ptview-ebpfos_ptview_mm_free-repair",
+      "verdict": "rejected",
+      "load_error": -13,
+      "control_status": "rejected",
+      "control_load_error": "-13",
+      "log_truncated": false,
+      "log_level": 15,
+      "notes": {
+        "C": 1,
+        "D": 1,
+        "B": 1
+      }
+    }
+  ],
+  "diagnostic_roots": [
+    "ebpfos_ptview_bind",
+    "ebpfos_ptview_mm_free"
+  ],
+  "underdocumented_root": "ebpfos_ptview_mm_retain",
+  "raw_files": 100,
+  "retained_bytes": 4455426
+}

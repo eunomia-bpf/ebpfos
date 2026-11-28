@@ -1,0 +1,14 @@
+{
+  "job": 2302,
+  "request": "/workspaces/store/queue/job-2302/trials/1795879629222267584/request.json",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T15:27:09.698576945Z",
+      "start": "2026-11-28T15:27:09.928031433Z"
+    }
+  },
+  "predecessor": 2299,
+  "named_failure": "pre-kernel QMP qmp_capabilities timeout",
+  "command_change": "output run name only",
+  "measurement_repeated": false
+}

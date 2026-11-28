@@ -1627,3 +1627,24 @@ increase is justified from this record. The same original set may continue
 under this named pre-measurement QMP startup failure,with a new raw directory
 to preserve2299. No successful measurement is repeated. The corrected helper
 closure remains unchanged;the underlying PCP ownership cause remains open.
+
+
+## Closed component diagnostics2300/2301 and startup continuation2302
+
+2300 replay and2301 site review both end0. Ordinary control rejects allfour
+existing requests:original bind-22;corrected bind,original mm_free and
+corrected mm_free-13. The verbose original bind is incomplete-28 with its
+log truncated;the other three reject-13 without truncation. Site review
+retains the same rejection/incomplete boundaries. These requests cover bind
+and mm_free,not the third publication root mm_retain. All86 diagnostic files
+and both queue trials are compressed beside the four-row result. No verdict
+controls trusted publication,and no new check or refusal is introduced.
+
+2302/trial1795879629222267584 starts15:27:09UTC,VERIFY/kvm/8GiB
+reference,with18GiB available at preflight. It continues the same original
+1640forty-arm set after2299's named pre-kernel QMP startup failure. Only the
+raw output run name changes;closed retention package,commands and600s guest
+console diagnostic remain unchanged. No prior timed measurement is repeated.
+The selected request and initial ownership/memory records are retained in
+closed-qmp-prepare-2302. Actual publication,allocator outcome and deadline,
+execution p99,completion interval p99/max and TPS remain pending.
