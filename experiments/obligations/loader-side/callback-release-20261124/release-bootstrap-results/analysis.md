@@ -1,0 +1,47 @@
+# Release bootstrap regression2151
+
+Question: does the retained Native ext4 callback regression finish with the
+corrected release/retirement component published globally for the guest lifetime?
+
+Setup: the frozen image and prepared2470 package, original11 segments/10
+transitions/30s commands, retained will disks; no candidate userspace FD holder.
+Job2151/trial1795836213170806412 runs03:23:33--03:55:29UTC and returns0.
+
+| observation | result |
+|---|---|
+| completed segments/transitions |11/11 and10/10|
+| trusted candidate programs |842|
+| entry publication/restoration |800/800|
+| operations publication/restoration |36/36|
+| publication/restoration/detach errors |0/0/0|
+| HTTP/Redis request errors; key mismatches |0;0 of8000|
+| loader-after file writes |100 complete|
+| repair members live and after rollback |entry_retire_work prog8;entry_release_work prog6|
+| candidate program inventory live/rollback |842/166;676 no longer listed|
+| callback constructor/queue/process probes |3/3 EINVAL|
+| release probes |10/10 EINVAL|
+| workqueue events in live/rollback captures |0/0|
+
+The global bootstrap link1 has two members,detached=false,owned by image-link
+PID64 in before/live/rollback links.begin snapshots. bootstrap-publication
+is a pre-completion snapshot while this owner remains alive; its false
+publication_attempted field is not a final detach result. The repair was
+published, but registration and a successful regression do not establish
+that its release functions executed. The100 file writes do not establish
+ext4_end_io_rsv_work execution. No work-address/inode/BPF/loader-exit join is
+available after the failed probes and empty workqueue traces.
+
+Rollback retains166 candidate programs, including ext4_alloc_inode166 and
+ext4_destroy_inode164, beside repair2 and map-create1. This does not prove
+whole-graph retention;676 other candidate programs are absent. Safe early
+reclamation and the callback execution witness therefore remain open.
+
+Fresh read-only result review: workload run valid; tested release/callback
+hypothesis inconclusive; dependency-only evidence; mechanism boundary. Do
+not close the release blocker or resume the agent loop on this result.
+
+All top-level raw files are beside this report. guest-output.tar.gz holds
+the complete guest export, including capture/ and callback-witness/. Raw
+store path remains /workspaces/store/trees/edit-loop-native/raw/driver-upgrade/
+20261128-verify-ext4-release-bootstrap. No raw file was deleted. Independent
+normal/site diagnostics remain in component/results-2145,including2150.
