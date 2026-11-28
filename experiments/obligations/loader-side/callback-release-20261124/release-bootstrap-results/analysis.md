@@ -82,3 +82,10 @@ selected requests and load IR are retained under closure/. The next retained
 callback regression uses this component before candidate publication,with
 the original11 segments/10 transitions/30s commands and no userspace candidate
 FD holder. Normal/site diagnostics are beside publication,not a gate.
+
+Corrected callback regression2171/trial1795840152131441094 started04:29:12UTC,
+using2169's single entry_alloc component before candidate publication. The
+original2470 package,11 segments/10 transitions/30s commands and will disks
+are unchanged. Its normal replay2174 and site review2175 are queued beside
+publication. The selected requests are retained under closure/. No new
+callback,retention,restoration or completion result is available yet.

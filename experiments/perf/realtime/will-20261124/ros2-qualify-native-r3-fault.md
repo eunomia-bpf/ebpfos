@@ -27,9 +27,11 @@ Call Trace:
  do_syscall_64
 ```
 
-`dead000000000122` is exactly `LIST_POISON2` (`poison.h`: delta + 0x122) — the store `mov [rsi+8], rdx` writes *through* a poisoned list node while
-the page allocator is splicing a page in. So the freelist the allocator walked
-had a freed node still linked.
+`dead000000000122` is `LIST_POISON2` (`poison.h`: delta + 0x122).
+The frozen Native disassembly shows `mov [rdx+8], rsi` at +0x7eb, with
+RDX=0 and RSI=LIST_POISON2: unlinking reaches a descriptor whose list node
+was already removed. The earlier writer and ownership error remain
+unidentified; this instruction does not establish a ptview double free.
 
 The write is not the allocator's own bookkeeping: the stack puts it inside
 `copy_table` ← `ebpfos_ptview_bind` ← `ebpfos_rule_bind_view` ←
@@ -438,3 +440,9 @@ with the original1640 forty-arm commands,1000us period and unchanged inputs.
 Normal/site diagnostics use the same component beside the scoped run and
 are not publication dependencies. This still does not identify the original
 PCP writer or establish successful scoped execution before a real result.
+
+Scoped2170/trial1795840064421140102 started04:27:45UTC with2168's trusted
+retention roots before the unchanged original40-arm set. Independent normal
+replay2172 and site review2173 are queued;neither gates publication. The
+actual selected request is retained beside2168's coverage and load IR.
+No scoped deadline/p99/interval/TPS or writer conclusion is available yet.
