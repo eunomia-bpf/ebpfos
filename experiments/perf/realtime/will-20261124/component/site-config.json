@@ -2,21 +2,23 @@
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
   "requests": [
     {
-      "id": "decision-put-original",
-      "baseline": "decision-put-original",
+      "id": "view-rule-original",
+      "baseline": "view-rule-original",
       "family": "ptview-bootstrap",
       "files": "{tree}/inputs/prepared/export/files.json",
       "functions": [
-        "ebpfos_rule_decision_put"
+        "ebpfos_ptview_bind", "ebpfos_ptview_mm_free", "ebpfos_ptview_mm_retain",
+        "ebpfos_rule_decision_put", "ebpfos_rule_bind_view"
       ]
     },
     {
-      "id": "decision-put-retained",
-      "baseline": "decision-put-original",
+      "id": "view-rule-retained",
+      "baseline": "view-rule-original",
       "family": "ptview-bootstrap",
-      "files": "{tree}/raw/ptview-retain-closed-20261128/package/files.json",
+      "files": "{tree}/raw/ptview-retain-20261128/package/files.json",
       "functions": [
-        "ebpfos_rule_decision_put"
+        "ebpfos_ptview_bind", "ebpfos_ptview_mm_free", "ebpfos_ptview_mm_retain",
+        "ebpfos_rule_decision_put", "ebpfos_rule_bind_view"
       ]
     }
   ]

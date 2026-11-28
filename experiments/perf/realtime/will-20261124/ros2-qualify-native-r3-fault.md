@@ -2471,3 +2471,14 @@ defect is established as the cause of the malformed PCP unlink. The next
 qualification must establish actual publication and helper coverage before
 the original scoped timed arm is attempted. No allocator predicate, verifier
 gate, benchmark setting, image or Native change is introduced.
+
+Producer2380 completes0 in19.199s on400d270b1a, selected VERIFY/heavy
+with8GiB reference and12GiB address-space bound. Its one package contains
+five trusted roots: ptview bind/mm_free/mm_retain and rule decision_put/
+bind_view. All five selected load IR files have0declarations of the old
+copy_table/map_page/free_mapping helpers. Preparation of the original
+forty-arm scoped command returns0, with four launch variants passing sh-n,
+global bootstrap readiness before the nested publishers and a background
+owner retained through shutdown. The independent normal/site dry-run has
+ten requests and0missing inputs. Actual publication, scoped completion and
+the cause of the earlier invalid unlink remain unestablished by production.
