@@ -386,19 +386,24 @@ def mutation_slice(spec):
     """Keep mapping-page mutations, all invalid unlinks and lifecycle clocks."""
     import re
     from collections import Counter
-    data, targets = spec
+    data, targets, focus = spec
     counts = Counter(x.decode() for x in re.findall(rb": (pcp_\w+):", data))
     target = re.compile(b'|'.join(targets))
+    heads = tuple((format(e['head'], 'x').encode(), e['time']) for e in focus)
     selected, invalid, lifecycle = [], [], []
     lines = data.splitlines()
     for i, line in enumerate(lines):
         if b": pcp_" in line:
             bad = b': pcp_unlink_before:' in line and (
                 b'next=0x0 ' in line or b'prev=0xdead000000000122' in line)
-            if not bad and not target.search(line):
+            matched = bool(target.search(line))
+            head_times = [t for h, t in heads if b'head=0x'+h in line]
+            if not bad and not matched and not head_times:
                 continue
             m = re.search(rb"\[(\d+)\].*? (\d+\.\d+): (pcp_\w+):", line)
             if m:
+                if not bad and not matched and not any(abs(float(m[2])-t) <= 0.1 for t in head_times):
+                    continue
                 fields = {k.decode(): int(v, 16) for k, v in re.findall(
                     rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
                 row = dict(cpu=int(m[1]), time=float(m[2]),
@@ -424,9 +429,15 @@ def analyze_mutations(out):
     from itertools import islice
     out = Path(out)
     life = json.loads((out/'lifecycle.json').read_text())
+    previous = out/'native-mutations.json.gz'
+    focus = []
+    if previous.exists():
+        with gzip.open(previous, 'rt') as stream:
+            focus = json.load(stream).get('invalid', [])
     targets = tuple(format(p, 'x').encode() for p in sorted(
         {e['page'] for e in life['events']} |
-        {e['page'] + 8 for e in life['events']}))
+        {e['page'] + 8 for e in life['events']} |
+        {e['page'] for e in focus} | {e['node'] for e in focus}))
     def chunks(stream):
         while True:
             block = stream.read(4*1024*1024)
@@ -441,7 +452,7 @@ def analyze_mutations(out):
             ProcessPoolExecutor(max_workers=workers) as pool:
         parts = chunks(stream)
         while batch := list(islice(parts, workers)):
-            for result in pool.map(mutation_slice, ((b, targets) for b in batch)):
+            for result in pool.map(mutation_slice, ((b, targets, focus) for b in batch)):
                 counts.update(result['counts'])
                 selected.extend(result['selected'])
                 invalid.extend(result['invalid'])
