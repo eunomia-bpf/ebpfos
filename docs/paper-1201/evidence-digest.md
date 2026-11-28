@@ -115,7 +115,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 还缺：
 - 全 CPU 停顿没有测过（现有都是按客户端/服务端观测的最大间隔）。
-- Native virtio 冷发布要 17.8 s、ext4 冷发布括号十几分钟，原因按记录仍归为"整个 loader"，没有分解到单个阶段。
+- 冷发布括号的构成已说明、但没分解到单个阶段：virtio 十对记录写明 17,765.3215 ms 的 link-create 含**入口准备与 Native 栈扫描**、且其它任务在继续，所以 17.8 s **不是全 CPU 停顿**（`virtio-ten-pairs-20261123/analysis.md`，acd954a799）；ext4 2259 的 1,034,938.868012 ms 记录只说是"整个 cold loader、不是原子切换"。
+- 没有任何一次"全 CPU 停顿"的独立测量。
 
 ### 9. 体积和运行时内存 —— 部分
 
