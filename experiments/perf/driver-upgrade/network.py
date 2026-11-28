@@ -458,6 +458,9 @@ for attempt in $(seq 1 100); do
 done
 grep -qx PONG /output/redis-ready
 snapshot before
+for knob in busy_poll busy_read; do
+ [ ! -r /proc/sys/net/core/$knob ] || echo "$knob $($bb cat /proc/sys/net/core/$knob)" >> /output/busy-poll-defaults
+done
 $bb stty -F /dev/ttyS0 -echo
 echo CS2_NETWORK_READY > /dev/console
 while :; do
@@ -578,6 +581,7 @@ def segmented_publication_script(a,captures=None):
             control+=' --stored-site-inventory /stored-sites.csv --stored-image-plan /switch/image.tsv'
     if getattr(a,'callback_witness',False):control+=' --callback-witness'
     if getattr(a,'image_only_segments',False):control+=' --image-only-segments'
+    if getattr(a,'switch_markers',False):control+=' --switch-markers'
     if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False)):control+=' --record-update-memory'
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     command=child if getattr(a,'image_only_segments',False)else('/image-link --result /output/tx-1-1.json --jit-metadata '+
@@ -585,7 +589,7 @@ def segmented_publication_script(a,captures=None):
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
-'''+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
+'''+('echo CS2_SWITCH bootstrap_begin 0 upstream > /dev/console\n'if getattr(a,'switch_markers',False)else'')+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
 '''+command+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
@@ -875,6 +879,7 @@ def main():
     parser.add_argument('--pairs',type=int,default=0,help='alternating original-image/upstream windows per image')
     parser.add_argument('--retire-completed',action='store_true',help='retire successful arm launch caches; preserve all captured outputs')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--switch-markers',action='store_true',help='log transition brackets for per-request application response-gap analysis')
     parser.add_argument('--within-boot-switches',type=int,default=0,help='one prepared global graph, alternating image/upstream segments')
     parser.add_argument('--image-only-segments',action='store_true',help='same segmented workload with package bytes staged but no experimental component load/publication')
     parser.add_argument('--retain-stored-addresses',action='store_true',help='experiment-side program FD holder survives rollback until guest shutdown')

@@ -197,6 +197,11 @@ def retained_command(args):
     os.execvp(args.retained_command[0],args.retained_command)
 
 
+def switch_marker(args,marker,event,index,variant):
+    if getattr(args,'switch_markers',False):
+        marker.write(f'CS2_SWITCH {event} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
+
+
 def segment_windows(args,result,marker,*,lib=None,link=-1,policies=(),functions=(),maps=(),retained=None):
     """Share the exact workload windows between policy updates and image controls."""
     retained=retained or {}
@@ -223,8 +228,10 @@ def segment_windows(args,result,marker,*,lib=None,link=-1,policies=(),functions=
         memory(('before-update'if lib is not None else'before-control-boundary')if index else'initial',index,variant)
         if index:
             if lib is not None:
+                switch_marker(args,marker,'update_begin',index,variant)
                 begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[selected],policies[current])
                 transitions.append(dict(index=index,selection=selected,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
+                switch_marker(args,marker,'update_end',index,variant)
             args.result.write_text(json.dumps(dict(functions=len(functions),operations=len(maps),transitions=transitions),indent=2)+'\n')
             if lib is not None:checked(rc,'global policy update');current=selected
             memory('after-update'if lib is not None else'after-control-boundary',index,variant)
@@ -297,17 +304,24 @@ def entry_segments(args):
         array=(Function*len(functions))(*functions);operations=(C.c_int*len(maps))(*maps)
         version=Version(len(maps),0,C.addressof(operations),len(functions),0,C.addressof(array),0)
         bootstrap=checked(lib.bpf_link_get_fd_by_id(original['id']),'bootstrap link');opened.append(bootstrap)
+        switch_marker(args,marker,'bootstrap_restore_begin',0,'image')
         checked(lib.rt_component_link_detach(bootstrap),'restore image before segment zero')
+        switch_marker(args,marker,'bootstrap_restore_end',0,'image')
         policies=[]
         for selection in (0,1):
             fd=checked(lib.rt_kernel_rule_query_program(None,0,selection,None,0),'global selection policy')
             opened.append(fd);policies.append(fd)
+        switch_marker(args,marker,'prepared_graph_begin',0,'image')
         link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,0),'prepared global graph')
+        switch_marker(args,marker,'prepared_graph_end',0,'image')
+        result['resident_during_baseline']=dict(ownership='outer publisher plus retained graph/program and operations FDs',function_program_ids=[row['prog_id']for row in original['members']],operations_map_ids=original['operations_ids'],reclamation_claim=False)
         return segment_windows(args,result,marker,lib=lib,link=link,policies=policies,
                                functions=functions,maps=maps,retained=retained)
     finally:
         if link>=0:
+            switch_marker(args,marker,'detach_begin',args.switches+1,'image')
             result['detach_returncode']=lib.rt_component_link_detach(link)
+            switch_marker(args,marker,'detach_end',args.switches+1,'image')
             result['detach_errno']=C.get_errno()if result['detach_returncode']<0 else 0
             os.close(link)
         for fd in reversed(opened):os.close(fd)
@@ -444,6 +458,7 @@ def main():
     parser.add_argument('--callback-rounds',type=int,default=10,help='untimed witness write rounds; host control uses one, guest default remains ten')
     parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
     parser.add_argument('--switches',type=int,default=10)
+    parser.add_argument('--switch-markers',action='store_true',help='record application-observed transition brackets on the existing marker stream')
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--result',type=Path,default=Path('/output/segment-controller.json'))
     parser.add_argument('--retain-stored-addresses',action='store_true')
