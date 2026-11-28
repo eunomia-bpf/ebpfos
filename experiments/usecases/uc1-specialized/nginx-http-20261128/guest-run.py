@@ -113,7 +113,7 @@ def main():
     try:
      state=Path('/proc/'+pid+'/stat').read_text().rsplit(')',1)[1].split()[0]
      if state not in ('Z','X'):running.append(int(pid))
-    except FileNotFoundError:pass
+    except (FileNotFoundError,ProcessLookupError):pass
    count=socket_count() if candidate else 0;last=dict(seconds=time.monotonic()-start,running_pids=running,socket_entries=count);drain.append(last)
    (OUT/'shutdown-drain.json').write_text(json.dumps(drain)+'\n')
    if not running and not count:break

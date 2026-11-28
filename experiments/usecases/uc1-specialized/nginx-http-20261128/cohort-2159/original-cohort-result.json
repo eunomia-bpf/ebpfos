@@ -1,0 +1,38 @@
+{
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "throughput_delta": 54190.51,
+      "p99_delta_ms": -12.64
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "throughput_delta": 51542.4,
+      "p99_delta_ms": -9.14
+    },
+    {
+      "pair": 2,
+      "valid": false,
+      "throughput_delta": 87901.08,
+      "p99_delta_ms": 4.950000000000003
+    },
+    {
+      "pair": 3,
+      "valid": true,
+      "throughput_delta": 150132.36000000002,
+      "p99_delta_ms": -3.7600000000000002
+    },
+    {
+      "pair": 4,
+      "valid": true,
+      "throughput_delta": 203163.77,
+      "p99_delta_ms": -5.542
+    }
+  ],
+  "complete": false,
+  "median_throughput_delta": null,
+  "median_p99_delta_ms": null,
+  "decision": "incomplete"
+}

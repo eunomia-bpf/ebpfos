@@ -1,0 +1,70 @@
+{
+  "arm": "control",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-cohort-20261128/pair-02-control",
+  "preflight": false,
+  "package": null,
+  "result": null,
+  "publication": null,
+  "controller_rc": "1\n",
+  "complete": "1\n",
+  "http_rps": 12118.16,
+  "http_p99_ms": 47.44,
+  "socket_errors": [],
+  "http_errors": [],
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": null,
+    "host_samples": 28,
+    "host_load1_max": 14.45,
+    "host_window_seconds": 30.573691404,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 3813999,
+        "runtime_ns": 12036668498,
+        "runqueue_wait_ns": 17528339158,
+        "timeslices": 22361,
+        "sampled_span_seconds": 29.682701436,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 29.682701436,
+        "final_window_sample_readable": false
+      },
+      {
+        "vcpu": 1,
+        "tid": 3814000,
+        "runtime_ns": 10465085560,
+        "runqueue_wait_ns": 19034113196,
+        "timeslices": 18653,
+        "sampled_span_seconds": 29.682701436,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 29.682701436,
+        "final_window_sample_readable": false
+      },
+      {
+        "vcpu": 2,
+        "tid": 3814001,
+        "runtime_ns": 11824357478,
+        "runqueue_wait_ns": 17725917188,
+        "timeslices": 22250,
+        "sampled_span_seconds": 29.682701436,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 29.682701436,
+        "final_window_sample_readable": false
+      },
+      {
+        "vcpu": 3,
+        "tid": 3814002,
+        "runtime_ns": 11600307347,
+        "runqueue_wait_ns": 17935049699,
+        "timeslices": 22967,
+        "sampled_span_seconds": 29.682701436,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 29.682701436,
+        "final_window_sample_readable": false
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 72223.419241
+  },
+  "shutdown_drain": null,
+  "remaining_socket_entries": null
+}
