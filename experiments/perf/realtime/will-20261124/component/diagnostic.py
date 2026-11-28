@@ -83,27 +83,10 @@ def guest_head_watch():
                 fcntl.ioctl(fd,0x2400,0)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
-    # Arm this high-volume instruction observation at the existing first view
-    # notification. Tracing every allocator call during component loading
-    # prevented2314 from reaching that interval within its fixed wall bound.
-    # RAW decision events above still cover the preceding allocation interval.
-    def arm_unlink():
-        for name, address in (('__rmqueue_pcplist+0x7eb',0xffffffff8145ceeb),):
-            for cpu in streams:
-                try:
-                    attr = ctypes.create_string_buffer(128)
-                    struct.pack_into('<IIQQQQQIIQQ',attr,0,5,128,0,1,0x500af,0,
-                                     4|16|64,1,4,address,8)
-                    struct.pack_into('<Q',attr,96,0xff03ff)
-                    fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
-                    if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
-                    identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
-                    ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
-                    streams[cpu].append((fd,ring,identity[0]))
-                    report(dict(event='decision_register',name=name,cpu=cpu,id=identity[0],errno=0))
-                except OSError as error:
-                    report(dict(event='decision_register',name=name,cpu=cpu,errno=error.errno))
-    unlink_armed = False
+    # The retained malformed head belongs to CPU3. A CPU-scoped breakpoint
+    # observes writes by that execution CPU, not every write to its address.
+    # Watch each populated zone's CPU3 head on every CPU; omit the high-volume
+    # allocator execution breakpoint. Two zones use two slots on each CPU.
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -115,23 +98,25 @@ def guest_head_watch():
             report(dict(event='kmsg_error', errno=error.errno));continue
         match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
         if not match: continue
-        if not unlink_armed:
-            arm_unlink();unlink_armed = True
-        zone, cpu, address = match.groups();zone, cpu, address = int(zone), int(cpu), int(address,16)
-        if address in seen: continue
+        zone, owner_cpu, address = match.groups()
+        zone, owner_cpu, address = int(zone), int(owner_cpu), int(address,16)
+        if owner_cpu != 3 or address in seen: continue
         seen.add(address)
-        attr = ctypes.create_string_buffer(128)
-        flags = 4 | 16 | 64 | (1 << 22)
-        struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
-        struct.pack_into('<Q', attr, 96, 0xff03ff)
-        fd = libc.syscall(298, ctypes.byref(attr), -1, cpu, -1, 8)
-        if fd < 0:
-            report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=ctypes.get_errno()))
-            continue
-        identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
-        ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
-        streams[cpu].append((fd,ring,identity[0]))
-        report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=0, id=identity[0]))
+        for cpu in streams:
+            attr = ctypes.create_string_buffer(128)
+            flags = 4 | 16 | 64 | (1 << 22)
+            struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
+            struct.pack_into('<Q', attr, 96, 0xff03ff)
+            fd = libc.syscall(298, ctypes.byref(attr), -1, cpu, -1, 8)
+            if fd < 0:
+                report(dict(event='register', zone=zone, cpu=cpu, owner_cpu=owner_cpu,
+                            address=address, errno=ctypes.get_errno()))
+                continue
+            identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
+            ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
+            streams[cpu].append((fd,ring,identity[0]))
+            report(dict(event='register', zone=zone, cpu=cpu, owner_cpu=owner_cpu,
+                        address=address, errno=0, id=identity[0]))
 
 
 
@@ -186,7 +171,7 @@ def main():
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
     p.add_argument('--analyze-pages', action='store_true', help='stream retained page-source records without starting a guest')
     p.add_argument('--analyze-decisions', action='store_true', help='read retained perf data without starting a guest')
-    p.add_argument('--watch-pcp', action='store_true', help='untimed guest perf writes to every populated zone order0 PCP head')
+    p.add_argument('--watch-pcp', action='store_true', help='untimed all-CPU writes to populated-zone CPU3 order0 PCP heads')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     if a.analyze_pages:
@@ -208,7 +193,7 @@ def main():
         '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
                   stopped_cpu_observation=a.observe_stall,
-                  question=('Which first-node unlink has a prev different from its PCP head before publication fails?'
+                  question=('Which CPU writes the populated-zone CPU3 PCP heads before publication fails?'
                             if a.watch_pcp else 'Which retained ptview page is returned before the PCP unlink fails?'),
                   sequence=('console lifecycle records' if a.watch_pcp else
                             'existing printk ring sequence from /dev/kmsg'), config=config)
