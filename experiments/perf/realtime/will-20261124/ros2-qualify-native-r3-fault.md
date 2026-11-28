@@ -2396,3 +2396,17 @@ The2364/2365 result paths above were staged by VERIFY and concurrently
 included in VIEW commit abd1f1e282. Their observations and analysis belong to
 VERIFY;VIEW's timestamp source and its validation remain VIEW's work. The
 committed evidence is preserved and no history is rewritten.
+
+2367/trial1795906082946100211 starts22:48:03UTC on974875a6d3,
+selected VERIFY/kvm,8GiB reference and12GiB address-space bound. Its
+selected request uses the original recording package,untimed first arm
+and600s bound,with the new refill observations. The actual selected task
+and request are confirmed against the queue;startup files are retained in
+component/recording-results/buddy-refill-start-2367. These are preparation
+and selection evidence,not final registration or execution evidence.
+Static disassembly of the frozen Native confirms+0x6f2 precedes the four
+list_add_tail stores and+0x702 follows them. At+0x7eb the first unlink
+store has not executed yet;the previously observed malformed prev is
+therefore already present at that boundary. The upstream insertion or
+ownership cause still requires the retained guest observations. No
+corrected component or new scoped metric is claimed.

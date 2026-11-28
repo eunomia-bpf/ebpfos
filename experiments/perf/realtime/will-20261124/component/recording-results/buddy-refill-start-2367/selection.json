@@ -1,0 +1,39 @@
+{
+  "job": 2367,
+  "request": "/workspaces/store/queue/job-2367/trials/1795906082946100211/request.json",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T22:48:03.416090360Z",
+      "start": "2026-11-28T22:48:03.542283720Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--config",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ros2-scopes-retain/config.json",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ptview-record-allzones-20261128/package",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-buddy-refill",
+    "--watch-pcp",
+    "--observe-stall",
+    "--watch-seed",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-software-all/perf-analysis.json.gz",
+    "--watch-refill",
+    "--wall-seconds",
+    "600"
+  ],
+  "code": "974875a6d368e064a1b7bfe9e19a6c736745f016",
+  "boundary": "Startup only; final probe registration, refill ownership and fault await the guest result."
+}
