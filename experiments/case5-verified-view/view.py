@@ -70,12 +70,25 @@ def upstream_index(args):
             with urlopen('https://github.com/torvalds/linux/commit/'+commit+'.patch',timeout=60)as response:
                 target.write_bytes(response.read())
         text=target.read_text(errors='replace')
-        functions=sorted({name for line in text.splitlines()if line.startswith('@@')
-            for name in re.findall(r'\b([A-Za-z_]\w*)\s*\(',line.split('@@')[-1])if name in names})
+        message,separator,diff=text.partition('\ndiff --git ')
+        sections=('diff --git '+diff).split('\ndiff --git ') if separator else []
+        changed_paths=[];functions=set();test_paths=[]
+        for section in sections:
+            header=section.splitlines()[0].removeprefix('diff --git ')
+            path=header.split(' b/',1)[-1]
+            changed_paths.append(path)
+            if path.startswith('tools/testing/selftests/'):test_paths.append(path)
+            for line in section.splitlines():
+                if line.startswith('@@'):
+                    functions.update(name for name in re.findall(
+                        r'\b([A-Za-z_]\w*)\s*\(',line.split('@@')[-1])
+                        if name in names and definitions[name]['source'].replace('/ebpfos/source/','')==path)
+        functions=sorted(functions)
         return dict(commit=commit,functions=functions,
-            userspace_test_paths=re.findall(r'^diff --git a/(tools/testing/selftests/\S+) ',text,re.M),
-            fixes=re.findall(r'^Fixes: ([0-9a-f]+)',text,re.M),
-            userspace_code=bool(re.search(r'^\s*#include\s+[<\"]',text,re.M)),
+            changed_paths=changed_paths,userspace_test_paths=test_paths,
+            fixes=re.findall(r'^Fixes: ([0-9a-f]+)',message,re.M),
+            userspace_code=bool(re.search(r'^\s*#include\s+[<\"]',message,re.M)
+                and re.search(r'\bmain\s*\(',message)),
             merged_date=record['commit']['committer']['date'],patch=str(target),
             source_url='https://github.com/torvalds/linux/commit/'+commit)
     previous=args.out/'upstream-index.json'
