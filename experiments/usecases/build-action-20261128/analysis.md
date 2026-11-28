@@ -10,7 +10,9 @@ W2 is complete: the actual five-pair libbpf comparison2211 withdrew under its pr
 | site review2217 | each candidate two failures(normal_verifier,new_relaxation_site); lookup457/iterate279 pending | report only, never gates trusted |
 | userspace preparation2218 | failed before generation: missing repository import path | repaired167002fb0c; no guest |
 | userspace preparation2219 | compile0 | retained driver/API adapters, no action result |
-| functional2220/2221 | pending original one sample at scale64, plus4096 capacity probe for component | exact selected requests in jobs/ |
+| functional2220/2221 | ENOSYS before samples | retained failure and cgroup-ID repair |
+| functional2224/2225 | Bazel startup cache mkdir denied | retained failure and writable startup directory repair |
+| functional2226/2227 | COMPLETE0, original scale64/one-sample oracle passed in both conditions | full outputs, hashes, manifests and host metadata retained |
 
 Native comparison is a declared-file hardlink manifest over source regular files, OverlayFS, and per-action private namespace/bind mount to the same logical path. All links/mounts are inside original setup timing; the undeclared and late-added unknown files remain in original lowers. This preserves the retained read-only action's regular-file enumeration without changing its genrule. It is not a symlink forest or a FUSE implementation, and no arbitrary backing-alias or declared-file replacement property is claimed. No userspace filesystem daemon exists; legacy daemon resource fields are null/N/A.
 
@@ -23,3 +25,9 @@ Frozen build/.config confirms CONFIG_FHANDLE is not set. Kernel kernfs_id_ino re
 Cgroup-inode continuations2224/2225 both reached Bazel but failed before genrule execution: both batch processes reported FATAL mkdir('/.cache/bazel/_bazel_root') permission denied on the frozen read-only guest root.2224's existing4096-entry capacity probe inserted/looked up/removed all4096, remaining0; trusted2/pubrest2/2/errors0. Named bug: missing writable Bazel startup cache directory. The pinned6.5.0 official startup_options.cc:101-108 supports TEST_TMPDIR as output_root (and idle timeout15s, unused by unchanged --batch); set that standard directory to writable/tmp/bazel-cache equally in both arms. Both output_base/install_base are still explicit original per-action paths. No Bazel flag, Java memory option, genrule or component source change. Preserve failures; no timing gain or failed output-hiding claim.
 
 Primary source for the setup repair: https://github.com/bazelbuild/bazel/blob/6.5.0/src/main/cpp/startup_options.cc#L101-L112 ; default Linux path: https://github.com/bazelbuild/bazel/blob/6.5.0/src/main/cpp/blaze_util_linux.cc#L46-L67 . The6.5 binary/source has TEST_TMPDIR support; XDG_CACHE_HOME was investigated and not used (this version's Linux default uses the home directory).
+
+## Real functional admission completed
+
+2226/2227 completed0 on the same frozen image. Both concurrent action A/B output hashes matched original expected64f84a2a...ddf135f3 /6fdb814f...743783a1; unknown/undeclared files hidden and original lower manifests/content unchanged.2226 capacity4096 inserted/lookup/removed4096, remaining0; all nine original policy counters passed(total139621,lookup134866,readdir4755,select4,allowlookup128,allowreaddir384,hidelookup4,hidereaddir402,pass138699). Actual trusted2/verified0, linked/restored2/2, both errors0, controller0. Namespace/Overlay has no BPF policy or daemon counters. This is functional admission only, not a matched performance conclusion.
+
+Existing markers captured host load/run-queue: eBPFOS49 samples/maxload9.31/wait57005.031363ms over57.640339938s; Overlay39/maxload10.58/wait50842.814582ms over51.625287355s. Both admissions ran concurrently under existing queue admission; no quiet host requirement. The prewritten full cohort remains fixed, alternating fresh-boot arms with original scale rotation and ten paired primary2048 boot medians. No functional admission repeat or cohort retiming is planned.

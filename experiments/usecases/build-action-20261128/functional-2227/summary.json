@@ -1,0 +1,201 @@
+{
+  "job": 2227,
+  "trial": "1795853068041342418",
+  "condition": "overlay",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T08:04:28.477356102Z",
+      "start": "2026-11-28T08:04:28.533790237Z",
+      "end": "2026-11-28T08:05:43.705429050Z",
+      "result": "Success"
+    }
+  },
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/build-action-20261128/run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-functional-overlay-cache-20261128",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-view-r1-20261128/package",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-userspace-cgroupino-20261128",
+      "--bazel",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-dependencies-20261128/bazel-6.5.0-linux-x86_64",
+      "--condition",
+      "overlay"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "kvm",
+    "memory_gib": 12.0
+  },
+  "observations": [
+    {
+      "event": "build-action-rq2-sample",
+      "condition": "overlay",
+      "repetition": 1,
+      "scale": 64,
+      "sample": 1,
+      "order_index": 1,
+      "setup_ns": 32398881,
+      "action_ns": 160431447,
+      "lifecycle_ns": 48208257172,
+      "sandboxfs_user_ticks": null,
+      "sandboxfs_system_ticks": null,
+      "sandboxfs_voluntary_context_switches": null,
+      "sandboxfs_involuntary_context_switches": null,
+      "sandboxfs_vm_hwm_kb": null,
+      "expected_hash_a": "64f84a2a6c25df3f24e34373a762d7df606a4054a3f4cfcdc5da5da4ddf135f3",
+      "expected_hash_b": "6fdb814fd81fe5d9ef4bb67b84c7b2b1ff9d4c280e14652d723fea64743783a1",
+      "observed_hash_a": "64f84a2a6c25df3f24e34373a762d7df606a4054a3f4cfcdc5da5da4ddf135f3",
+      "observed_hash_b": "6fdb814fd81fe5d9ef4bb67b84c7b2b1ff9d4c280e14652d723fea64743783a1",
+      "actions": 2,
+      "concurrent": true,
+      "unknown_hidden": true,
+      "undeclared_hidden": true,
+      "lower_objects_unchanged": true,
+      "pass": true
+    },
+    {
+      "event": "build-action-rq2-summary",
+      "condition": "overlay",
+      "repetition": 1,
+      "scales": 1,
+      "samples_per_scale": 1,
+      "completed_samples": 1,
+      "pass": true
+    }
+  ],
+  "publication": null,
+  "host": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": {
+      "cpu3": {
+        "delta_ticks": [
+          639,
+          0,
+          1970,
+          210,
+          0,
+          0,
+          6,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu1": {
+        "delta_ticks": [
+          779,
+          0,
+          2120,
+          294,
+          0,
+          0,
+          4,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu2": {
+        "delta_ticks": [
+          1009,
+          0,
+          454,
+          2421,
+          0,
+          0,
+          6,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu": {
+        "delta_ticks": [
+          2879,
+          0,
+          4784,
+          6425,
+          0,
+          0,
+          29,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu0": {
+        "delta_ticks": [
+          452,
+          0,
+          240,
+          3501,
+          0,
+          0,
+          12,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      }
+    },
+    "host_samples": 39,
+    "host_load1_max": 10.58,
+    "host_window_seconds": 51.625287355,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 3967128,
+        "runtime_ns": 12287459470,
+        "runqueue_wait_ns": 5950782369,
+        "timeslices": 41485,
+        "sampled_span_seconds": 46.243716391,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 46.243716391,
+        "final_window_sample_readable": false
+      },
+      {
+        "vcpu": 1,
+        "tid": 3967129,
+        "runtime_ns": 29273304548,
+        "runqueue_wait_ns": 15033341916,
+        "timeslices": 21816,
+        "sampled_span_seconds": 46.243716391,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 46.243716391,
+        "final_window_sample_readable": false
+      },
+      {
+        "vcpu": 2,
+        "tid": 3967130,
+        "runtime_ns": 15041640898,
+        "runqueue_wait_ns": 11295402319,
+        "timeslices": 28517,
+        "sampled_span_seconds": 46.243716391,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 46.243716391,
+        "final_window_sample_readable": false
+      },
+      {
+        "vcpu": 3,
+        "tid": 3967131,
+        "runtime_ns": 23612261815,
+        "runqueue_wait_ns": 18563287978,
+        "timeslices": 11596,
+        "sampled_span_seconds": 46.243716391,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 46.243716391,
+        "final_window_sample_readable": false
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 50842.814582
+  }
+}
