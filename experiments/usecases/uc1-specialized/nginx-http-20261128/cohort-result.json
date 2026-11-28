@@ -1,0 +1,51 @@
+{
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "throughput_delta": 54190.51,
+      "p99_delta_ms": -12.64
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "throughput_delta": 51542.4,
+      "p99_delta_ms": -9.14
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "throughput_delta": 60099.850000000006,
+      "p99_delta_ms": 49.9
+    },
+    {
+      "pair": 3,
+      "valid": true,
+      "throughput_delta": 150132.36000000002,
+      "p99_delta_ms": -3.7600000000000002
+    },
+    {
+      "pair": 4,
+      "valid": true,
+      "throughput_delta": 203163.77,
+      "p99_delta_ms": -5.542
+    }
+  ],
+  "complete": true,
+  "median_throughput_delta": 60099.850000000006,
+  "median_p99_delta_ms": -5.542,
+  "decision": "keep",
+  "original_job": 2159,
+  "continuation_job": 2162,
+  "named_bug": "post-timing procfs ESRCH in shutdown observer",
+  "reused_arms": 9,
+  "valid_arms": 10,
+  "raw_review_issues": [],
+  "median_throughput_percent": 473.2273166986129,
+  "median_p99_percent": -19.787100814026303,
+  "kernel_replies": 19607040,
+  "candidate_completed_requests": 19611907,
+  "counter_boundary": "queued TCP replies / wrk completed replies; may exceed one by unread final replies; not exact completed-request fast-path share",
+  "file_integrity_mismatches": 0,
+  "kernel_warning_headers": 0
+}

@@ -1,0 +1,22 @@
+{
+  "job": "2162",
+  "key": "job-2162",
+  "snapshot": null,
+  "lane": "USECASE",
+  "task": {
+    "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2162/trials/1795838378266972949/request.json --home /workspaces/store/queue",
+    "path": "/workspaces/repository",
+    "group": "kvm",
+    "priority": 0,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T03:59:38.689508673Z",
+        "start": "2026-11-28T03:59:38.995431921Z",
+        "end": "2026-11-28T04:00:20.155065928Z",
+        "result": "Success"
+      }
+    }
+  },
+  "ended": 1795838420.464752,
+  "returncode": 0
+}

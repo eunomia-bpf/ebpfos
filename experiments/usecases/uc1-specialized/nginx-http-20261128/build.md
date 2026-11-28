@@ -5,3 +5,5 @@ Ordinary replay 2157/trial1795837249122964494 is queued. Preflight 2156/trial179
 2156 finite preflight completed0 with actual trusted2/verified0 publication/restoration2/2/errors0 and zero residual tracked sockets. Existing package unchanged; ordinary2157 still runs independently as a report. Next is the sole planned five-pair cohort, with the prewritten median rule unchanged.
 
 Unique timed cohort2159/trial1795837732688949307 running, exact original command without resume. Prefix 4 completed arms retained in cohort-2159; not an overall five-pair conclusion. Request confirms USECASE/kvm/12GiB budget and AS12GiB. Ordinary2157 and dependent site review2160 complete; report raw archived2d95e262ab. No candidate rebuild or benchmark change.
+
+2162/trial1795838378266972949 completed0; resumed onlypair02-stock under named ESRCH observer repair6016cfcd86,9arms reused. Final10valid/5pairs KEEP,median throughputdelta+60099.85req/s,medianpairedpercent+473.2273%,p99delta-5.542ms (pair02+49.9ms). Existingcomponent/package unchanged. Fullfinalraw/CSV/receipts retained;no further nginx run.

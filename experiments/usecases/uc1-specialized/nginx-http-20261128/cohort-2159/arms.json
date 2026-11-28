@@ -1397,5 +1397,2102 @@
     ],
     "remaining_socket_entries": 0,
     "pair": 1
+  },
+  {
+    "arm": "control",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-cohort-20261128/pair-02-control-closure1",
+    "preflight": false,
+    "package": null,
+    "result": {
+      "candidate": false,
+      "preflight": false,
+      "returncode": 0,
+      "file_sha256_before": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "before_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "0d06771d561a9abcd0cb6cc73aa9152a3053b4cc72361a576fde84fceb7f2cdd",
+          "actual_sha256": "0d06771d561a9abcd0cb6cc73aa9152a3053b4cc72361a576fde84fceb7f2cdd"
+        }
+      ],
+      "command": [
+        "wrk",
+        "--latency",
+        "-t4",
+        "-c32",
+        "-d30s",
+        "http://127.0.0.1:8080/"
+      ],
+      "benchmark_seconds": 30.023972406,
+      "benchmark_stats_delta": {
+        "hits": 0,
+        "bytes": 0
+      },
+      "requests": 1198362,
+      "fast_path_share": 0.0,
+      "benchmark_returncode": 0,
+      "after_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "1d6ca5492892c44f790e47a120f7778dd967406ee9bac6daac4ffa6fd6b92c61",
+          "actual_sha256": "1d6ca5492892c44f790e47a120f7778dd967406ee9bac6daac4ffa6fd6b92c61"
+        }
+      ],
+      "file_sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "integrity_mismatches": 0,
+      "shutdown_returncode": 0,
+      "shutdown_drain": {
+        "seconds": 0.05145647799999864,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    },
+    "publication": null,
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "http_rps": 39919.39,
+    "http_p99_ms": 2.49,
+    "socket_errors": [],
+    "http_errors": [],
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 28,
+      "host_load1_max": 6.34,
+      "host_window_seconds": 29.56070639,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3821501,
+          "runtime_ns": 29545744425,
+          "runqueue_wait_ns": 7552750,
+          "timeslices": 308,
+          "sampled_span_seconds": 29.56070639,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.56070639,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3821502,
+          "runtime_ns": 29547578905,
+          "runqueue_wait_ns": 5588310,
+          "timeslices": 343,
+          "sampled_span_seconds": 29.56070639,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.56070639,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 2,
+          "tid": 3821503,
+          "runtime_ns": 29550720895,
+          "runqueue_wait_ns": 1613590,
+          "timeslices": 84,
+          "sampled_span_seconds": 29.56070639,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.56070639,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 3,
+          "tid": 3821504,
+          "runtime_ns": 29551947025,
+          "runqueue_wait_ns": 2127940,
+          "timeslices": 75,
+          "sampled_span_seconds": 29.56070639,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.56070639,
+          "final_window_sample_readable": true
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 16.88259
+    },
+    "shutdown_drain": [
+      {
+        "seconds": 0.00023801500000075748,
+        "running_pids": [
+          91,
+          92,
+          96
+        ],
+        "socket_entries": 0
+      },
+      {
+        "seconds": 0.05145647799999864,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    ],
+    "remaining_socket_entries": 0,
+    "pair": 2
+  },
+  {
+    "arm": "candidate",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-cohort-20261128/pair-02-candidate",
+    "preflight": false,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package",
+    "result": {
+      "candidate": true,
+      "preflight": false,
+      "returncode": 0,
+      "file_sha256_before": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "before_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "53203432d982395f85d770900fe027b67f99db4b4191e35c6aed49992e89ab69",
+          "actual_sha256": "53203432d982395f85d770900fe027b67f99db4b4191e35c6aed49992e89ab69"
+        }
+      ],
+      "command": [
+        "wrk",
+        "--latency",
+        "-t4",
+        "-c32",
+        "-d30s",
+        "http://127.0.0.1:8080/"
+      ],
+      "benchmark_seconds": 30.174997869000002,
+      "benchmark_stats_delta": {
+        "hits": 3009910,
+        "bytes": 13050969760
+      },
+      "requests": 3010893,
+      "fast_path_share": 0.9996735187866191,
+      "benchmark_returncode": 0,
+      "after_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "f13747b225fc8859ab9f4e9c094a5c9748521137c47397e312d8f655e990c96a",
+          "actual_sha256": "f13747b225fc8859ab9f4e9c094a5c9748521137c47397e312d8f655e990c96a"
+        }
+      ],
+      "file_sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "integrity_mismatches": 0,
+      "shutdown_returncode": 0,
+      "shutdown_drain": {
+        "seconds": 0.08209815200000037,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    },
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 2,
+      "restored_entries": 2,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 2
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "functions": [
+        {
+          "function": "inet_accept",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "inet_accept",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "inet_accept",
+                "program_id": 8,
+                "target_btf_id": 86649,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 7762 usec\nstack depth 88+72+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "inet_accept": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/af_inet.c",
+                      "line": 793,
+                      "linkage_name": "",
+                      "name": "inet_accept",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/linux/list.h",
+                        "line": 43,
+                        "linkage_name": "",
+                        "name": "INIT_LIST_HEAD",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1432,
+                        "linkage_name": "",
+                        "name": "alloc_skb_fclone",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1729,
+                        "linkage_name": "",
+                        "name": "skb_end_offset",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 2942,
+                        "linkage_name": "",
+                        "name": "skb_reserve",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1413,
+                        "linkage_name": "",
+                        "name": "__sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1423,
+                        "linkage_name": "",
+                        "name": "sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/tcp.h",
+                        "line": 1203,
+                        "linkage_name": "",
+                        "name": "tcp_skb_pcount_set",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 23,
+                        "linkage_name": "",
+                        "name": "rc_receive",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/state.h",
+                        "line": 40,
+                        "linkage_name": "",
+                        "name": "rc_connection",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 40,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  },
+                  "sk_wmem_schedule": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/include/net/sock.h",
+                      "line": 1577,
+                      "linkage_name": "",
+                      "name": "sk_wmem_schedule",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1571,
+                        "linkage_name": "",
+                        "name": "sk_has_account",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 0,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  },
+                  "rc_ready": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                      "line": 101,
+                      "linkage_name": "",
+                      "name": "rc_ready",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/linux/list.h",
+                        "line": 43,
+                        "linkage_name": "",
+                        "name": "INIT_LIST_HEAD",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1432,
+                        "linkage_name": "",
+                        "name": "alloc_skb_fclone",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1729,
+                        "linkage_name": "",
+                        "name": "skb_end_offset",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 2942,
+                        "linkage_name": "",
+                        "name": "skb_reserve",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1413,
+                        "linkage_name": "",
+                        "name": "__sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1423,
+                        "linkage_name": "",
+                        "name": "sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1571,
+                        "linkage_name": "",
+                        "name": "sk_has_account",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1577,
+                        "linkage_name": "sk_wmem_schedule",
+                        "name": "sk_wmem_schedule",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1810,
+                        "linkage_name": "",
+                        "name": "sock_owned_by_user",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/tcp.h",
+                        "line": 1203,
+                        "linkage_name": "",
+                        "name": "tcp_skb_pcount_set",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 5,
+                        "linkage_name": "",
+                        "name": "rc_find",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 23,
+                        "linkage_name": "",
+                        "name": "rc_receive",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 39,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "function": "tcp_close",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "tcp_close",
+                "object": "object-1.o",
+                "load_error": 0,
+                "program": "tcp_close",
+                "program_id": 6,
+                "target_btf_id": 105821,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 134307 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "tcp_close": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/tcp.c",
+                      "line": 3316,
+                      "linkage_name": "",
+                      "name": "tcp_close",
+                      "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                        "line": 91,
+                        "linkage_name": "",
+                        "name": "arch_atomic_fetch_add",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                        "line": 941,
+                        "linkage_name": "",
+                        "name": "raw_atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                        "line": 397,
+                        "linkage_name": "",
+                        "name": "atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 387,
+                        "linkage_name": "",
+                        "name": "__refcount_sub_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 430,
+                        "linkage_name": "",
+                        "name": "__refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 448,
+                        "linkage_name": "",
+                        "name": "refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 2008,
+                        "linkage_name": "",
+                        "name": "sock_put",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 5,
+                        "linkage_name": "",
+                        "name": "rc_find",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      }
+                    ],
+                    "instructions_without_location": 3,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 2,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "http_rps": 100019.24,
+    "http_p99_ms": 52.39,
+    "socket_errors": [],
+    "http_errors": [],
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 24,
+      "host_load1_max": 20.54,
+      "host_window_seconds": 30.567213336,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3815297,
+          "runtime_ns": 11600989347,
+          "runqueue_wait_ns": 18785672588,
+          "timeslices": 21506,
+          "sampled_span_seconds": 30.567213336,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.567213336,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3815298,
+          "runtime_ns": 14453785916,
+          "runqueue_wait_ns": 15606463729,
+          "timeslices": 23209,
+          "sampled_span_seconds": 30.170670221,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.170670221,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 2,
+          "tid": 3815299,
+          "runtime_ns": 17268208696,
+          "runqueue_wait_ns": 12806330779,
+          "timeslices": 24238,
+          "sampled_span_seconds": 30.170670221,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.170670221,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 3,
+          "tid": 3815300,
+          "runtime_ns": 16508917946,
+          "runqueue_wait_ns": 13562422739,
+          "timeslices": 26132,
+          "sampled_span_seconds": 30.170670221,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.170670221,
+          "final_window_sample_readable": false
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 60760.889835
+    },
+    "shutdown_drain": [
+      {
+        "seconds": 0.023279047000002606,
+        "running_pids": [
+          89
+        ],
+        "socket_entries": 0
+      },
+      {
+        "seconds": 0.08209815200000037,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    ],
+    "remaining_socket_entries": 0,
+    "pair": 2
+  },
+  {
+    "arm": "candidate",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-cohort-20261128/pair-03-candidate",
+    "preflight": false,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package",
+    "result": {
+      "candidate": true,
+      "preflight": false,
+      "returncode": 0,
+      "file_sha256_before": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "before_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "2da76eb630045c6a5fba1bf218eafe14efd43e210f8a8a3c5757421252a2debd",
+          "actual_sha256": "2da76eb630045c6a5fba1bf218eafe14efd43e210f8a8a3c5757421252a2debd"
+        }
+      ],
+      "command": [
+        "wrk",
+        "--latency",
+        "-t4",
+        "-c32",
+        "-d30s",
+        "http://127.0.0.1:8080/"
+      ],
+      "benchmark_seconds": 30.149271479999996,
+      "benchmark_stats_delta": {
+        "hits": 5471544,
+        "bytes": 23724614784
+      },
+      "requests": 5471512,
+      "fast_path_share": 1.000005848474791,
+      "benchmark_returncode": 0,
+      "after_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "7eb010ebea64266891da97b152f5cc6b796ec4a7bd87651c6519e310655165fb",
+          "actual_sha256": "7eb010ebea64266891da97b152f5cc6b796ec4a7bd87651c6519e310655165fb"
+        }
+      ],
+      "file_sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "integrity_mismatches": 0,
+      "shutdown_returncode": 0,
+      "shutdown_drain": {
+        "seconds": 0.09579719599999947,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    },
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 2,
+      "restored_entries": 2,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 2
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "functions": [
+        {
+          "function": "inet_accept",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "inet_accept",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "inet_accept",
+                "program_id": 8,
+                "target_btf_id": 86649,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 6746 usec\nstack depth 88+72+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "inet_accept": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/af_inet.c",
+                      "line": 793,
+                      "linkage_name": "",
+                      "name": "inet_accept",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/linux/list.h",
+                        "line": 43,
+                        "linkage_name": "",
+                        "name": "INIT_LIST_HEAD",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1432,
+                        "linkage_name": "",
+                        "name": "alloc_skb_fclone",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1729,
+                        "linkage_name": "",
+                        "name": "skb_end_offset",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 2942,
+                        "linkage_name": "",
+                        "name": "skb_reserve",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1413,
+                        "linkage_name": "",
+                        "name": "__sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1423,
+                        "linkage_name": "",
+                        "name": "sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/tcp.h",
+                        "line": 1203,
+                        "linkage_name": "",
+                        "name": "tcp_skb_pcount_set",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 23,
+                        "linkage_name": "",
+                        "name": "rc_receive",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/state.h",
+                        "line": 40,
+                        "linkage_name": "",
+                        "name": "rc_connection",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 40,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  },
+                  "sk_wmem_schedule": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/include/net/sock.h",
+                      "line": 1577,
+                      "linkage_name": "",
+                      "name": "sk_wmem_schedule",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1571,
+                        "linkage_name": "",
+                        "name": "sk_has_account",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 0,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  },
+                  "rc_ready": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                      "line": 101,
+                      "linkage_name": "",
+                      "name": "rc_ready",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/linux/list.h",
+                        "line": 43,
+                        "linkage_name": "",
+                        "name": "INIT_LIST_HEAD",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1432,
+                        "linkage_name": "",
+                        "name": "alloc_skb_fclone",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1729,
+                        "linkage_name": "",
+                        "name": "skb_end_offset",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 2942,
+                        "linkage_name": "",
+                        "name": "skb_reserve",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1413,
+                        "linkage_name": "",
+                        "name": "__sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1423,
+                        "linkage_name": "",
+                        "name": "sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1571,
+                        "linkage_name": "",
+                        "name": "sk_has_account",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1577,
+                        "linkage_name": "sk_wmem_schedule",
+                        "name": "sk_wmem_schedule",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1810,
+                        "linkage_name": "",
+                        "name": "sock_owned_by_user",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/tcp.h",
+                        "line": 1203,
+                        "linkage_name": "",
+                        "name": "tcp_skb_pcount_set",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 5,
+                        "linkage_name": "",
+                        "name": "rc_find",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 23,
+                        "linkage_name": "",
+                        "name": "rc_receive",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 39,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "function": "tcp_close",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "tcp_close",
+                "object": "object-1.o",
+                "load_error": 0,
+                "program": "tcp_close",
+                "program_id": 6,
+                "target_btf_id": 105821,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 89582 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "tcp_close": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/tcp.c",
+                      "line": 3316,
+                      "linkage_name": "",
+                      "name": "tcp_close",
+                      "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                        "line": 91,
+                        "linkage_name": "",
+                        "name": "arch_atomic_fetch_add",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                        "line": 941,
+                        "linkage_name": "",
+                        "name": "raw_atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                        "line": 397,
+                        "linkage_name": "",
+                        "name": "atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 387,
+                        "linkage_name": "",
+                        "name": "__refcount_sub_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 430,
+                        "linkage_name": "",
+                        "name": "__refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 448,
+                        "linkage_name": "",
+                        "name": "refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 2008,
+                        "linkage_name": "",
+                        "name": "sock_put",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 5,
+                        "linkage_name": "",
+                        "name": "rc_find",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      }
+                    ],
+                    "instructions_without_location": 3,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 2,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "http_rps": 181857.57,
+    "http_p99_ms": 3.73,
+    "socket_errors": [],
+    "http_errors": [],
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 28,
+      "host_load1_max": 17.24,
+      "host_window_seconds": 30.063597482,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3816388,
+          "runtime_ns": 21090197717,
+          "runqueue_wait_ns": 8752080878,
+          "timeslices": 13866,
+          "sampled_span_seconds": 30.063597482,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.063597482,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 1,
+          "tid": 3816389,
+          "runtime_ns": 22945590235,
+          "runqueue_wait_ns": 6921426850,
+          "timeslices": 24499,
+          "sampled_span_seconds": 30.063597482,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.063597482,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 2,
+          "tid": 3816390,
+          "runtime_ns": 25729982475,
+          "runqueue_wait_ns": 4092911100,
+          "timeslices": 22146,
+          "sampled_span_seconds": 30.063597482,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.063597482,
+          "final_window_sample_readable": true
+        },
+        {
+          "vcpu": 3,
+          "tid": 3816391,
+          "runtime_ns": 27295240305,
+          "runqueue_wait_ns": 2504614120,
+          "timeslices": 24324,
+          "sampled_span_seconds": 30.063597482,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 30.063597482,
+          "final_window_sample_readable": true
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 22271.032948
+    },
+    "shutdown_drain": [
+      {
+        "seconds": 0.04177789500000273,
+        "running_pids": [
+          89,
+          91,
+          93,
+          94
+        ],
+        "socket_entries": 0
+      },
+      {
+        "seconds": 0.09579719599999947,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    ],
+    "remaining_socket_entries": 0,
+    "pair": 3
+  },
+  {
+    "arm": "control",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-cohort-20261128/pair-03-control",
+    "preflight": false,
+    "package": null,
+    "result": {
+      "candidate": false,
+      "preflight": false,
+      "returncode": 0,
+      "file_sha256_before": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "before_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "f03a586aa07b52a64305ef7c182a35502bf5c7d454091753e42706ee22b3680a",
+          "actual_sha256": "f03a586aa07b52a64305ef7c182a35502bf5c7d454091753e42706ee22b3680a"
+        }
+      ],
+      "command": [
+        "wrk",
+        "--latency",
+        "-t4",
+        "-c32",
+        "-d30s",
+        "http://127.0.0.1:8080/"
+      ],
+      "benchmark_seconds": 30.093033265,
+      "benchmark_stats_delta": {
+        "hits": 0,
+        "bytes": 0
+      },
+      "requests": 954493,
+      "fast_path_share": 0.0,
+      "benchmark_returncode": 0,
+      "after_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "81cfab640698481d38c5f845ced79ebc4dbe5604db85ff380b7f56cb61aebccc",
+          "actual_sha256": "81cfab640698481d38c5f845ced79ebc4dbe5604db85ff380b7f56cb61aebccc"
+        }
+      ],
+      "file_sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "integrity_mismatches": 0,
+      "shutdown_returncode": 0,
+      "shutdown_drain": {
+        "seconds": 0.05196592399999389,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    },
+    "publication": null,
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "http_rps": 31725.21,
+    "http_p99_ms": 7.49,
+    "socket_errors": [],
+    "http_errors": [],
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 29,
+      "host_load1_max": 11.76,
+      "host_window_seconds": 30.568527389,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3817305,
+          "runtime_ns": 23773810827,
+          "runqueue_wait_ns": 5508448348,
+          "timeslices": 2877,
+          "sampled_span_seconds": 29.337480242,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.337480242,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 1,
+          "tid": 3817306,
+          "runtime_ns": 26786958235,
+          "runqueue_wait_ns": 2462679060,
+          "timeslices": 1630,
+          "sampled_span_seconds": 29.337480242,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.337480242,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 2,
+          "tid": 3817307,
+          "runtime_ns": 21027173176,
+          "runqueue_wait_ns": 8230938309,
+          "timeslices": 3376,
+          "sampled_span_seconds": 29.337480242,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.337480242,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 3,
+          "tid": 3817308,
+          "runtime_ns": 28336989825,
+          "runqueue_wait_ns": 945822250,
+          "timeslices": 779,
+          "sampled_span_seconds": 29.337480242,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.337480242,
+          "final_window_sample_readable": false
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 17147.887967
+    },
+    "shutdown_drain": [
+      {
+        "seconds": 0.00032215699999937897,
+        "running_pids": [
+          91,
+          93,
+          94,
+          95,
+          96
+        ],
+        "socket_entries": 0
+      },
+      {
+        "seconds": 0.05196592399999389,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    ],
+    "remaining_socket_entries": 0,
+    "pair": 3
+  },
+  {
+    "arm": "control",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-cohort-20261128/pair-04-control",
+    "preflight": false,
+    "package": null,
+    "result": {
+      "candidate": false,
+      "preflight": false,
+      "returncode": 0,
+      "file_sha256_before": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "before_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "8f19bc086aaa2455bd1d4229debef8689196c6b7613524f73ee37f6efb189a50",
+          "actual_sha256": "8f19bc086aaa2455bd1d4229debef8689196c6b7613524f73ee37f6efb189a50"
+        }
+      ],
+      "command": [
+        "wrk",
+        "--latency",
+        "-t4",
+        "-c32",
+        "-d30s",
+        "http://127.0.0.1:8080/"
+      ],
+      "benchmark_seconds": 30.105800935999998,
+      "benchmark_stats_delta": {
+        "hits": 0,
+        "bytes": 0
+      },
+      "requests": 1155290,
+      "fast_path_share": 0.0,
+      "benchmark_returncode": 0,
+      "after_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "c758b1674a352e90699478f18aca7854c8416881c97ce3ea6606357d273517ea",
+          "actual_sha256": "c758b1674a352e90699478f18aca7854c8416881c97ce3ea6606357d273517ea"
+        }
+      ],
+      "file_sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "integrity_mismatches": 0,
+      "shutdown_returncode": 0,
+      "shutdown_drain": {
+        "seconds": 0.05232233400000297,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    },
+    "publication": null,
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "http_rps": 38382.06,
+    "http_p99_ms": 5.71,
+    "socket_errors": [],
+    "http_errors": [],
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 28,
+      "host_load1_max": 12.0,
+      "host_window_seconds": 30.067182261,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3818202,
+          "runtime_ns": 28961577895,
+          "runqueue_wait_ns": 557879310,
+          "timeslices": 677,
+          "sampled_span_seconds": 29.525207127,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.525207127,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 1,
+          "tid": 3818203,
+          "runtime_ns": 28473504136,
+          "runqueue_wait_ns": 1034856649,
+          "timeslices": 912,
+          "sampled_span_seconds": 29.525207127,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.525207127,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 2,
+          "tid": 3818204,
+          "runtime_ns": 28574728125,
+          "runqueue_wait_ns": 921435030,
+          "timeslices": 520,
+          "sampled_span_seconds": 29.525207127,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.525207127,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 3,
+          "tid": 3818205,
+          "runtime_ns": 28605934705,
+          "runqueue_wait_ns": 883325700,
+          "timeslices": 663,
+          "sampled_span_seconds": 29.525207127,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.525207127,
+          "final_window_sample_readable": false
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 3397.496689
+    },
+    "shutdown_drain": [
+      {
+        "seconds": 0.000555262000005996,
+        "running_pids": [
+          91
+        ],
+        "socket_entries": 0
+      },
+      {
+        "seconds": 0.05232233400000297,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    ],
+    "remaining_socket_entries": 0,
+    "pair": 4
+  },
+  {
+    "arm": "candidate",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-cohort-20261128/pair-04-candidate",
+    "preflight": false,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package",
+    "result": {
+      "candidate": true,
+      "preflight": false,
+      "returncode": 0,
+      "file_sha256_before": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "before_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "d220db12305b452960280beeea472789040d8462436b27d1e5a0a2046a31f465",
+          "actual_sha256": "d220db12305b452960280beeea472789040d8462436b27d1e5a0a2046a31f465"
+        }
+      ],
+      "command": [
+        "wrk",
+        "--latency",
+        "-t4",
+        "-c32",
+        "-d30s",
+        "http://127.0.0.1:8080/"
+      ],
+      "benchmark_seconds": 30.104686031000004,
+      "benchmark_stats_delta": {
+        "hits": 7269531,
+        "bytes": 31520686416
+      },
+      "requests": 7270502,
+      "fast_path_share": 0.9998664466360094,
+      "benchmark_returncode": 0,
+      "after_bytes": [
+        {
+          "equal": true,
+          "native_sha256": "3e5b6c10e19c8f6d7fb288414d55865f1edb350fe27ead2c3a7b12645f0d3f5b",
+          "actual_sha256": "3e5b6c10e19c8f6d7fb288414d55865f1edb350fe27ead2c3a7b12645f0d3f5b"
+        }
+      ],
+      "file_sha256_after": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "integrity_mismatches": 0,
+      "shutdown_returncode": 0,
+      "shutdown_drain": {
+        "seconds": 0.052294730999996375,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    },
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 2,
+      "restored_entries": 2,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 2
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "functions": [
+        {
+          "function": "inet_accept",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "inet_accept",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "inet_accept",
+                "program_id": 8,
+                "target_btf_id": 86649,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1490 usec\nstack depth 88+72+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "inet_accept": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/af_inet.c",
+                      "line": 793,
+                      "linkage_name": "",
+                      "name": "inet_accept",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/linux/list.h",
+                        "line": 43,
+                        "linkage_name": "",
+                        "name": "INIT_LIST_HEAD",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1432,
+                        "linkage_name": "",
+                        "name": "alloc_skb_fclone",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1729,
+                        "linkage_name": "",
+                        "name": "skb_end_offset",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 2942,
+                        "linkage_name": "",
+                        "name": "skb_reserve",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1413,
+                        "linkage_name": "",
+                        "name": "__sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1423,
+                        "linkage_name": "",
+                        "name": "sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/tcp.h",
+                        "line": 1203,
+                        "linkage_name": "",
+                        "name": "tcp_skb_pcount_set",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 23,
+                        "linkage_name": "",
+                        "name": "rc_receive",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/state.h",
+                        "line": 40,
+                        "linkage_name": "",
+                        "name": "rc_connection",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 40,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  },
+                  "sk_wmem_schedule": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/include/net/sock.h",
+                      "line": 1577,
+                      "linkage_name": "",
+                      "name": "sk_wmem_schedule",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1571,
+                        "linkage_name": "",
+                        "name": "sk_has_account",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 0,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  },
+                  "rc_ready": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                      "line": 101,
+                      "linkage_name": "",
+                      "name": "rc_ready",
+                      "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/include/linux/list.h",
+                        "line": 43,
+                        "linkage_name": "",
+                        "name": "INIT_LIST_HEAD",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1432,
+                        "linkage_name": "",
+                        "name": "alloc_skb_fclone",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 1729,
+                        "linkage_name": "",
+                        "name": "skb_end_offset",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/skbuff.h",
+                        "line": 2942,
+                        "linkage_name": "",
+                        "name": "skb_reserve",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1413,
+                        "linkage_name": "",
+                        "name": "__sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1423,
+                        "linkage_name": "",
+                        "name": "sk_stream_memory_free",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1571,
+                        "linkage_name": "",
+                        "name": "sk_has_account",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1577,
+                        "linkage_name": "sk_wmem_schedule",
+                        "name": "sk_wmem_schedule",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1810,
+                        "linkage_name": "",
+                        "name": "sock_owned_by_user",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/tcp.h",
+                        "line": 1203,
+                        "linkage_name": "",
+                        "name": "tcp_skb_pcount_set",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 673,
+                        "linkage_name": "memcmp",
+                        "name": "memcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/lib/string.c",
+                        "line": 713,
+                        "linkage_name": "bcmp",
+                        "name": "bcmp",
+                        "unit": "/ebpfos/build/lib/string.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 5,
+                        "linkage_name": "",
+                        "name": "rc_find",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 23,
+                        "linkage_name": "",
+                        "name": "rc_receive",
+                        "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+                      }
+                    ],
+                    "instructions_without_location": 39,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "function": "tcp_close",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "tcp_close",
+                "object": "object-1.o",
+                "load_error": 0,
+                "program": "tcp_close",
+                "program_id": 6,
+                "target_btf_id": 105821,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 11541 usec\nstack depth 8\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "tcp_close": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/net/ipv4/tcp.c",
+                      "line": 3316,
+                      "linkage_name": "",
+                      "name": "tcp_close",
+                      "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                        "line": 91,
+                        "linkage_name": "",
+                        "name": "arch_atomic_fetch_add",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                        "line": 941,
+                        "linkage_name": "",
+                        "name": "raw_atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                        "line": 397,
+                        "linkage_name": "",
+                        "name": "atomic_fetch_sub_release",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 387,
+                        "linkage_name": "",
+                        "name": "__refcount_sub_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 430,
+                        "linkage_name": "",
+                        "name": "__refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/linux/refcount.h",
+                        "line": 448,
+                        "linkage_name": "",
+                        "name": "refcount_dec_and_test",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 1711,
+                        "linkage_name": "",
+                        "name": "lock_sock",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/ebpfos/source/include/net/sock.h",
+                        "line": 2008,
+                        "linkage_name": "",
+                        "name": "sock_put",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 5,
+                        "linkage_name": "",
+                        "name": "rc_find",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      },
+                      {
+                        "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                        "line": 14,
+                        "linkage_name": "",
+                        "name": "rc_detach",
+                        "unit": "/ebpfos/source/net/ipv4/tcp.c"
+                      }
+                    ],
+                    "instructions_without_location": 3,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 2,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "controller_rc": "0\n",
+    "complete": "0\n",
+    "http_rps": 241545.83,
+    "http_p99_ms": 0.168,
+    "socket_errors": [],
+    "http_errors": [],
+    "contention": {
+      "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+      "guest_cpu_counters": null,
+      "host_samples": 28,
+      "host_load1_max": 9.78,
+      "host_window_seconds": 30.05813392,
+      "host_vcpu_scheduler_deltas": [
+        {
+          "vcpu": 0,
+          "tid": 3819098,
+          "runtime_ns": 29441460595,
+          "runqueue_wait_ns": 10931620,
+          "timeslices": 385,
+          "sampled_span_seconds": 29.452823012,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.452823012,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 1,
+          "tid": 3819099,
+          "runtime_ns": 29452237085,
+          "runqueue_wait_ns": 156180,
+          "timeslices": 9,
+          "sampled_span_seconds": 29.452823012,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.452823012,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 2,
+          "tid": 3819100,
+          "runtime_ns": 29449289065,
+          "runqueue_wait_ns": 3102470,
+          "timeslices": 190,
+          "sampled_span_seconds": 29.452823012,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.452823012,
+          "final_window_sample_readable": false
+        },
+        {
+          "vcpu": 3,
+          "tid": 3819101,
+          "runtime_ns": 29450367235,
+          "runqueue_wait_ns": 2024040,
+          "timeslices": 48,
+          "sampled_span_seconds": 29.452823012,
+          "first_sample_offset_seconds": 0.0,
+          "last_sample_offset_seconds": 29.452823012,
+          "final_window_sample_readable": false
+        }
+      ],
+      "host_vcpu_runqueue_wait_ms": 16.21431
+    },
+    "shutdown_drain": [
+      {
+        "seconds": 0.0007116059999958679,
+        "running_pids": [
+          91,
+          92,
+          93,
+          96
+        ],
+        "socket_entries": 0
+      },
+      {
+        "seconds": 0.052294730999996375,
+        "running_pids": [],
+        "socket_entries": 0
+      }
+    ],
+    "remaining_socket_entries": 0,
+    "pair": 4
   }
 ]

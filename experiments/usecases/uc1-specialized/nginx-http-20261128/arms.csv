@@ -1,0 +1,11 @@
+pair,arm,directory,valid,requests_per_second,p99_ms,completed_requests,kernel_replies,kernel_reply_bytes,kernel_replies_per_completed_request,integrity_mismatches,shutdown_processes,shutdown_socket_entries,trusted,verified,published,restored,publication_error,restoration_error,host_load1_max,host_vcpu_runqueue_wait_ms,kernel_warning_headers
+0,control,pair-00-control,True,11261.1,63.88,338752,0,0,0.0,0,0,0,0,0,0,0,0,0,10.29,75014.627705,0
+0,candidate,pair-00-candidate,True,65451.61,51.24,1968036,1966060,8524836160,0.9989959533260571,0,0,0,2,0,2,2,0,0,11.12,74297.207893,0
+1,candidate,pair-01-candidate,True,62828.28,55.47,1890964,1889995,8195018320,0.9994875629573065,0,0,0,2,0,2,2,0,0,10.97,75497.871354,0
+1,control,pair-01-control,True,11285.88,64.61,339883,0,0,0.0,0,0,0,0,0,0,0,0,0,10.54,72368.434705,0
+2,control,pair-02-control-closure1,True,39919.39,2.49,1198362,0,0,0.0,0,0,0,0,0,0,0,0,0,6.34,16.88259,0
+2,candidate,pair-02-candidate,True,100019.24,52.39,3010893,3009910,13050969760,0.9996735187866191,0,0,0,2,0,2,2,0,0,20.54,60760.889835,0
+3,candidate,pair-03-candidate,True,181857.57,3.73,5471512,5471544,23724614784,1.000005848474791,0,0,0,2,0,2,2,0,0,17.24,22271.032948,0
+3,control,pair-03-control,True,31725.21,7.49,954493,0,0,0.0,0,0,0,0,0,0,0,0,0,11.76,17147.887967,0
+4,control,pair-04-control,True,38382.06,5.71,1155290,0,0,0.0,0,0,0,0,0,0,0,0,0,12.0,3397.496689,0
+4,candidate,pair-04-candidate,True,241545.83,0.168,7270502,7269531,31520686416,0.9998664466360094,0,0,0,2,0,2,2,0,0,9.78,16.21431,0

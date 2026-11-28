@@ -224,3 +224,4 @@ nested-session structure,not an arbitrary unrecorded process-creation proof.
 Coordinator02:46UTC authorized one corrected full cohort only for this named
 runner defect. The component,benchmark,images,settings and legitimate parallel
 jobs remain unchanged;quiet-host reruns are not authorized.
+**Procfs exit observation (2026-11-28).** A task can disappear after opening /proc/PID/stat and before reading it: nginx cohort2159 got ESRCH/ProcessLookupError in the shutdown observer, which caught only ENOENT/FileNotFoundError. The timed stock arm and response checks had completed, but final result/drain JSON was not written. Handle both disappearance errors as exited tasks. Repair6016cfcd86 and continuation2162 reused9valid arms and replaced only the failed stock arm; full original evidence remains in [the named-defect record](../../experiments/usecases/uc1-specialized/nginx-http-20261128/drain-observer-bug.md).
