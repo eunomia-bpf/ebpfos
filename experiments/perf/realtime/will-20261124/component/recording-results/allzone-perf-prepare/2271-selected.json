@@ -1,0 +1,19 @@
+{
+  "job": 2271,
+  "trial": "1795869149607465870",
+  "queue_status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T12:32:30.046055122Z",
+      "start": "2026-11-28T12:32:30.284457613Z",
+      "end": "2026-11-28T12:32:45.473346126Z",
+      "result": "Success"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "heavy",
+  "code_commit": "b9e89c040c",
+  "guest": false,
+  "image_build": false,
+  "component_producer": true,
+  "guest_observer_python_compile": 0
+}
