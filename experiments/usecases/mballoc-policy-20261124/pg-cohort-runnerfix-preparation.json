@@ -1,0 +1,100 @@
+{
+  "job": 2252,
+  "returncode": 0,
+  "guest": false,
+  "status": [
+    "pair-00-original runner 0",
+    "pair-00-r4 runner 0",
+    "pair-01-r4 runner 0",
+    "pair-01-original runner 0",
+    "pair-02-original runner 0",
+    "pair-02-r4 runner 0",
+    "pair-03-r4 runner 0",
+    "pair-03-original runner 0",
+    "pair-04-original runner 0",
+    "pair-04-r4 runner 0"
+  ],
+  "arms": [
+    {
+      "pair": "00",
+      "arm": "original",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-00-original",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "104f8d9a0c845297b59f7d6ecd4d8530b64152f2f778a23fb05e345ab844ed79"
+    },
+    {
+      "pair": "00",
+      "arm": "r4",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-00-r4",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "e2c9c32cd69136fedc6e33d6ed8bbeea214073d9767c8bc03435f47c6c902711"
+    },
+    {
+      "pair": "01",
+      "arm": "original",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-01-original",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "104f8d9a0c845297b59f7d6ecd4d8530b64152f2f778a23fb05e345ab844ed79"
+    },
+    {
+      "pair": "01",
+      "arm": "r4",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-01-r4",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "e2c9c32cd69136fedc6e33d6ed8bbeea214073d9767c8bc03435f47c6c902711"
+    },
+    {
+      "pair": "02",
+      "arm": "original",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-02-original",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "104f8d9a0c845297b59f7d6ecd4d8530b64152f2f778a23fb05e345ab844ed79"
+    },
+    {
+      "pair": "02",
+      "arm": "r4",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-02-r4",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "e2c9c32cd69136fedc6e33d6ed8bbeea214073d9767c8bc03435f47c6c902711"
+    },
+    {
+      "pair": "03",
+      "arm": "original",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-03-original",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "104f8d9a0c845297b59f7d6ecd4d8530b64152f2f778a23fb05e345ab844ed79"
+    },
+    {
+      "pair": "03",
+      "arm": "r4",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-03-r4",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "e2c9c32cd69136fedc6e33d6ed8bbeea214073d9767c8bc03435f47c6c902711"
+    },
+    {
+      "pair": "04",
+      "arm": "original",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-04-original",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "104f8d9a0c845297b59f7d6ecd4d8530b64152f2f778a23fb05e345ab844ed79"
+    },
+    {
+      "pair": "04",
+      "arm": "r4",
+      "prepared": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/mballoc-r4-pg-runnerfix-20261128-pair-04-r4",
+      "redis_actual_count_progress": true,
+      "nginx_waits_stop": true,
+      "main_script_sha256": "e2c9c32cd69136fedc6e33d6ed8bbeea214073d9767c8bc03435f47c6c902711"
+    }
+  ],
+  "command": "PREPARE_ONLY=1 sh run-pg-cohort.sh '' runnerfix-20261128"
+}
