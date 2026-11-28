@@ -1,0 +1,9 @@
+# Ext4 global live run 2238: incomplete export
+
+Job 2238/trial 1795857701408610950 ended Failed(1), 2026-11-28 09:21:41.866Z to 09:53:31.264Z. All eleven segment begin/end markers and final detach markers are present, but no guest artifact directory, final application checks, publication receipt, or PostgreSQL transaction logs were exported. Host `EOFError(Redis connection closed)` followed console inactivity termination; it is not evidence of Redis failure during a timed switch. PostgreSQL five-pair result: **INCOMPLETE**, with no gain or keep/withdraw conclusion.
+
+A terminated live log tail ends halfway through image-link JSON and concatenates `CS2_UPGRADE_DONE` onto that partial line. The host callback recognizes only lines starting with that marker. It therefore never ends its continuous workload/checks/finish handshake; after 450 seconds without console progress the transport terminates and host connections close. The adapter now prefixes the existing completion marker with a newline. No publication or kernel behavior changes.
+
+The PG command also has a 690-second horizon although it starts before cold publication. Host-received cold-load-to-first-window time was 1035.632317 seconds and cold-load-to-detach was 1365.521699 seconds. This horizon cannot cover the timed windows. Without exported transaction logs the actual final PG transaction time remains unknown. The PG-only adapter now uses an effectively unbounded existing pgbench duration and the existing SIGINT after controller completion. SQL, seed42, c16/j4, warmup, windows, median rule, kernel and retained packages stay fixed.
+
+The next global run is the named completion-framing/client-horizon adapter-bug continuation. Original raw remains at `/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261128-upstream-ext4-live-five` and is retained in full with the continuation report. No completed cohort is repeated.

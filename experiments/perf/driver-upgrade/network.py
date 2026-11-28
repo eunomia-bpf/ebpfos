@@ -595,7 +595,7 @@ def segmented_publication_script(a,captures=None):
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
-'''+(segment_database(a)[1].replace('-T330 ','-T'+str(int(a.seconds*2+30))+' ')+''' &
+'''+(segment_database(a)[1].replace('-T330 ','-T2147483647 ')+''' &
 segment_pg_pid=$!
 $bb touch /output/segment-workloads-ready
 '''if getattr(a,'postgres_data_disk',None)else'')+('echo CS2_SWITCH bootstrap_begin 0 upstream > /dev/console\n'if getattr(a,'switch_markers',False)else'')+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
@@ -638,7 +638,7 @@ su -s /bin/sh -c 'pg_ctl -D /data/pg/data -m fast -w stop' postgres > /output/se
 '''if a.build_data_disk or getattr(a,'postgres_data_disk',None) else'')+'''
 snapshot rollback-1
 $bb touch /output/upgrade-done
-echo CS2_UPGRADE_DONE > /dev/console
+$bb printf '\nCS2_UPGRADE_DONE\n' > /dev/console
 ) &
 upgrade_pid=$!
 '''
