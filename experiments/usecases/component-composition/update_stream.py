@@ -316,8 +316,8 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     compiler=tree/'compiler';emitted=projection.parent/'component-version'
     pending=None;retained=[]
     if retry_failures:
-        pending={row['component']for row in json.loads((emitted/'producer-failures.json').read_text())}
-        retained=[row for row in json.loads((emitted/'entries.json').read_text())if row['component_id']not in pending]
+        from runtime.link.image_source import retry_inputs
+        pending,retained,_=retry_inputs(catalog,emitted)
     entries,native=compile_components(catalog,None,emitted,units=units,
         linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
         packager=compiler/'native-component',native_image=tree/'inputs/native.vmlinux',
@@ -328,8 +328,11 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if to_bind:
         from tools.aot.bind_koperations import TargetBindings,prepare as bind
         bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
+        offset=1+max((int(Path(row['object']).stem.removeprefix('bound-'))for row in retained
+                      if Path(row['object']).stem.startswith('bound-')and
+                         Path(row['object']).stem.removeprefix('bound-').isdigit()),default=-1)
         bind(to_bind,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
-             source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=len(retained))
+             source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=offset)
         entries=json.loads((emitted/'entries.json').read_text())
         if pending is not None:
             from runtime.link.image_source import prepare_components

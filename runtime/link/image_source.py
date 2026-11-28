@@ -88,6 +88,20 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         retain_load_ir=retain_load_ir,retry_failures=retry_failures)
 
 
+def retry_inputs(catalog,out):
+    """Retain completed bodies while retrying failed or repartitioned groups."""
+    out=Path(out)
+    old={row['id']:row for row in Components.open(out/'catalog.json').list()}
+    current={row['id']:row for row in catalog.list()}
+    pending={row['component']for row in json.loads((out/'producer-failures.json').read_text())}
+    pending.update(name for name,row in current.items()if old.get(name)!=row)
+    reused=[row for row in json.loads((out/'entries.json').read_text())
+            if row['component_id']in current and row['component_id']not in pending]
+    native=[row for row in json.loads((out/'native.json').read_text())
+            if row['component']in current and row['component']not in pending]
+    return pending,reused,native
+
+
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
                         units, linker, codegen_options=(), contracts=None, continue_failures=False,compose_only=False,
@@ -96,11 +110,7 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
     out.mkdir(parents=True, exist_ok=True)
     pending=None;reused=[];retained_native=[]
     if retry_failures:
-        pending={row['component']for row in json.loads((out/'producer-failures.json').read_text())}
-        reused=[row for row in json.loads((out/'entries.json').read_text())
-                if row['component_id']not in pending]
-        retained_native=[row for row in json.loads((out/'native.json').read_text())
-                         if row['component']not in pending]
+        pending,reused,retained_native=retry_inputs(catalog,out)
     description = out/'catalog.json'
     catalog.write(description)
     if units is None:

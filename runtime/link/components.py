@@ -244,10 +244,21 @@ class Components:
         groups=[dict(c)for c in self.list()]
         for owner in owners:
             marker='/candidate-units/'+owner.strip('/')+'/compiled/'
-            names={row['function']for row in rows if marker in row['unit']}
+            names=set();cells=set()
+            for row in rows:
+                if marker not in row['unit']:continue
+                report=Path(row['unit']).parent/'logs/kernel-globals.gz'
+                if not report.exists():continue
+                for line in gzip.decompress(report.read_bytes()).decode().splitlines():
+                    if not line.startswith('{'):continue
+                    record=json.loads(line)
+                    allocated={binding['symbol']for binding in record.get('bindings',[])
+                               if binding.get('status')=='version-local source allocation'}
+                    if allocated:names.add(row['function']);cells.update(allocated)
             selected=[c for c in groups if names.intersection(c['members'])]
             if not selected:continue
-            merged=dict(selected[0],id='source-storage:'+owner,kind='source-storage',storage_owner=owner)
+            merged=dict(selected[0],id='source-storage:'+owner,kind='source-storage',storage_owner=owner,
+                        storage_cells=sorted(cells),storage_consumers=sorted(names))
             for key in ('members','entry_points','private_members'):
                 merged[key]=sorted({name for c in selected for name in c.get(key,[])})
             for key in ('entry_bindings','bindings','operations_tables','callable_bindings'):
