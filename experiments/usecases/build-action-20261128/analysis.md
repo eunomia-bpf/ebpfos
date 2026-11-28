@@ -35,3 +35,22 @@ Existing markers captured host load/run-queue: eBPFOS49 samples/maxload9.31/wait
 ## Once-only cohort submitted
 
 2228/trial1795853229398915213 is the single full ten-pair comparison. Exact request is in cohort-2228/job.json: USECASE/kvm12GiB, AS12GiB; run.py guest8GiB/4vCPU/host0-3, pinned unchanged2213 package and2223 userspace. Out tree/raw/bazel-action-cohort-20261128. Twenty fresh-boot arms, nine samples each, scales64/512/2048 with original rotation and alternating condition order; primary is ten paired differences of the three-sample boot median action_ns at2048. No partial-arm performance or KEEP conclusion is made. Wait for this job, never submit the cohort again for noise or a losing result.
+
+## Completed once-only cohort2228: WITHDRAW
+
+2228 completed0 at2026-11-28T08:45:45.539493443Z (start08:07:10.035204496Z). All20 arms passed the retained outcomes; all driver return codes0. Primary2048 action time uses each boot's median of three samples, followed by the median of ten paired differences(eBPFOS-OverlayFS). The median is **+395.4216465ms**, so the prewritten rule yields **WITHDRAW**. Three negative pairs are descriptive only; no all-pairs gate. All runtime publications were already restored by normal teardown; no persistent installation or Git revert is implied.
+
+| Pair | eBPFOS boot median ms | OverlayFS boot median ms | Paired difference ms |
+|---|---:|---:|---:|
+| 1 | 6334.472328 | 5463.738168 | +870.734160 |
+| 2 | 7038.746690 | 4628.644888 | +2410.101802 |
+| 3 | 4362.129182 | 4017.007257 | +345.121925 |
+| 4 | 4280.838208 | 3186.071283 | +1094.766925 |
+| 5 | 6499.483601 | 5775.197076 | +724.286525 |
+| 6 | 2749.323312 | 6092.329605 | -3343.006293 |
+| 7 | 3350.505361 | 3496.954045 | -146.448684 |
+| 8 | 4271.315659 | 3837.183700 | +434.131959 |
+| 9 | 4077.770940 | 3721.059606 | +356.711334 |
+| 10 | 3487.987998 | 3698.715531 | -210.727533 |
+
+All180 original sample observations (360 concurrent-action invocations), original output hashes/lower manifests, ten4096-entry probes, nine policy counters per component arm, actual trusted/verified tiers, publication/restoration, full host load/run-queue and guest counters are retained by posthoc report.py. This report performs no guest execution or new acceptance gate. Primary timing brackets the generated input enumeration/hash action after its release barrier; it is not total Bazel build or C/C++ compilation time. Startup/setup/lifecycle are separate secondary observations. Native comparison remains closed-manifest hardlinks+OverlayFS, not sandboxfs or a symlink forest. No rerun for contention or this withdrawal; ordinary/site refusals remain unchanged/report-only.
