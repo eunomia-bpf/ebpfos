@@ -359,14 +359,14 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 8. **"match native Linux" 的 native 是自己的 Native 构建。** LTP/kselftest 比的是带补丁的 Native 和 AOT，不是原版 Linux，eval.tex Setup 也只写了一台共享主机。will 上的新运行（stock、第 8 项、退役、第 24 项）在另一台主机上，和 phobos 上的表混用时，主机不同这一点没有在论文里说明。
 9. **摘要说"a switch takes effect at one instant"。** Native virtio 冷发布中位 17.8 s，AOT 52.6 ms；第 8 项观察到进行中的操作跨更新保持旧版本。后者和"每个逻辑操作只在一个版本下运行"一致，但"一瞬间"需要说清楚**是哪个量**：策略更新系统调用中位 0.032686 ms / 最大 0.036433（Native virtio）、0.036842 / 0.038954（AOT virtio，component-within-boot-20261123），0.044866 / 0.059486（ext4 AOT 2471）；ext4 整组件 2259 的十次更新 0.054031–0.871327 ms；2317 的十二次逐步策略调用 0.062191–3.647284 ms、中位 0.169314。**没有一个是"约 0.04–0.23 ms"这样一个统一区间**——早先那行把不同来源的不同量并成了一个数，已改。冷发布（17.8 s / 52.6 ms / 几百到上千秒的括号）不在这个范围里。
 10. **摘要的主张缺证据（11-27/28 后部分补齐）。**
-    - "from file systems and drivers to policies and system calls"：策略现在有两条真实构建并计时——W2 namei（2211，中位 +5.769 s）与 W3 Bazel action（2228，+10.45%），都 WITHDRAW（8e8b6431d1、14f169a4f8）；系统调用仍只有 case 4 的 map_create 版本和 per-task 系统调用表，namei select_portal 未做。所以这句可以写"策略已跑、代价为负"，不能写"策略可用"。
+    - "from file systems and drivers to policies and system calls"：策略有四条跑到计时——W2 namei（2211，中位 +5.769 s，WITHDRAW）、W3 Bazel action（2228，+10.45%，WITHDRAW）（8e8b6431d1、14f169a4f8）、ext4 mballoc 按文件分配（十格 incomplete，scan −93.107 ms / TPS −18.032753，693995ca44）、case 4 两类 URI 共存 2303（KEEP，+58,616.10 / +12,645.91 req/s，93d11219ec）；系统调用仍只有 case 4 的 map_create 版本和 per-task 系统调用表，namei select_portal 未做。所以这句可以写"策略已跑，三条为负、一条（选择+共存）为正"，不能写"策略可用"。
     - "zero run-time checks on ordinary calls"：只有 5 个命名位置的静态反汇编。
     - 摘要本身还有两个 \todo：组件级替换、用例的测量结果。
 11. **case study 缺计划里的决定性数字（11-27/28 后只剩漏洞与作用域臂）：**
     - case 3：已有 PREEMPT_RT 对照（`will-20261127/preempt-rt.md`，4c0229a235），缺"共享 vs 作用域"的对比（2152 超时、per-process 臂被 `ebpfos_ptview_bind` 发布故障阻塞）；
     - case 5：3 个 CVE 复现程序仍 “to prepare”；gVisor 容器臂（2008）、verified 视图臂（1622）、VM 对照（`gvisor-vm-20261124`）与 7.1.8 后 memfd 回归（2306/2307）都已跑；
     - case 2：真实 agent 的任务时间与第一次保留的收益**都有**了（5 个 kept 组，首个 1623 距 producer 1452 共 25,777.788270558 s，78289b0587）；
-    - case 4：收益（测出来是代价）。
+    - case 4：完整请求的收益测出来是代价（1.672/1.559），但两类 URI 共存 2303 测得正收益（选中 +58,616.10 req/s、其他 +12,645.91，KEEP），整驱动在线 2235 也是正（p99 −4.61% / 吞吐 +4.36%）——三种情形要分别写，不能合成一句"收益是代价"。
 
 ---
 
