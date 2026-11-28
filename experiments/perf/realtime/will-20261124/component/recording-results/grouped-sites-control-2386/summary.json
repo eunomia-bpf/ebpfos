@@ -1,0 +1,18 @@
+{
+  "job": "2386",
+  "trial": "1795909070565261215",
+  "source_commit": "b28452955a",
+  "selected_lane": "VERIFY",
+  "selected_group": "heavy",
+  "selected_memory_gib": 4,
+  "address_space_limit_bytes": 8589934592,
+  "returncode": 0,
+  "elapsed_seconds": 2.236,
+  "host_controls": 144,
+  "peak_pss_bytes": 61306880,
+  "out": "/workspaces/store/trees/edit-loop-native/raw/case3-sites-group-control-20261128",
+  "retained_2382_review_rows": 10,
+  "retained_2382_site_open": 10,
+  "retained_2382_group_matching_ambiguities": 0,
+  "boundary": "Existing host controls exercise grouped baseline selection and replay while retaining sibling functions and prior observations. No new test case, guest run or publication condition is added. Re-reading the original2382 evidence fixes matching only; missing verifier captures remain missing, and every site result remains open. This is a report control, not kernel execution evidence."
+}

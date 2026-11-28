@@ -2534,3 +2534,20 @@ originals, and replay selection could overwrite sibling records. The
 existing grouped-replay control is extended to retain the sibling and
 select each exact function; no new test case or publication condition is
 added. This report correction does not supply missing2382verifier captures.
+
+2386/trial1795909070565261215 runs the existing host control module on
+b28452955a, VERIFY/heavy/4GiB reference with8GiB address-space bound,
+return0/2.236s and144controls passed. Re-reading2382produces ten site-open
+rows with0group-matching ambiguities; the verifier captures remain missing.
+This is a host report control, not kernel execution evidence.
+
+Untimed2385/trial1795909069526447366 starts23:37:50UTC onb28452955a,
+selected VERIFY/kvm/8GiB reference with12GiB address-space bound and16GiB
+available at preflight. The existing memory guard may delay actual guest
+launch. Preparation returns0, four staged shells pass sh-n and two short
+host controls cover one-shot delivery and shutdown cancellation. The
+snapshot is scheduled120s after first serial, with no lifecycle probes;
+the original first-arm command, current component and600s wall bound stay.
+Actual snapshot delivery and silent-phase attribution remain pending.
+Selection and host-control summaries are compact files in recording-results;
+all guest logs, stacks and queue evidence remain in their original raw paths.
