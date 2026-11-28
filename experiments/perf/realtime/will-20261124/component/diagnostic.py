@@ -637,20 +637,30 @@ def decision_report(out):
     def symbol(address):
         index = bisect.bisect_right(addresses,address)-1
         return symbols[index][1]+'+'+hex(address-symbols[index][0]) if index>=0 else 'context'
-    joined = []
-    for free in frees:
-        pointer = int(free['ptr'],16)
-        page = pointer & ~4095
-        descriptor = 0xffffea0000000000 + ((page-0xffff888000000000)//4096)*64
-        mutations = []
-        for sample in perf['samples']:
-            registers = sample['registers']
-            if pointer.bit_length()==64 and descriptor in (registers.get('RAX'),registers.get('RDX')):
-                mutations.append(dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
-                    function=symbol(sample['ip']),chain=[symbol(a) for a in sample['chain'] if a<0xffffffffffff0000],
-                    self_next=registers.get('RCX')==registers.get('RDX'),registers=registers))
-        matching = [a for a in allocations if a.get('ptr')==free['ptr']]
-        joined.append(dict(free=free,matching_allocations=matching,mutations=mutations))
+    from collections import defaultdict
+    samples_by_page = defaultdict(list)
+    selected_pages = set()
+    for sample in perf['samples']:
+        registers = sample['registers']
+        function = symbol(sample['ip'])
+        chain = [symbol(a) for a in sample['chain'] if a<0xffffffffffff0000]
+        entry = dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
+            function=function,chain=chain,self_next=registers.get('RCX')==registers.get('RDX'),registers=registers)
+        for descriptor in {registers.get('RAX'),registers.get('RDX')}:
+            if descriptor is not None:samples_by_page[descriptor].append(entry)
+        if function.startswith('free_frozen_page_commit') and any(c.startswith('ebpfos_operations_for_object+') for c in chain):
+            selected_pages.add(registers['RDX'])
+        if function.startswith('__rmqueue_pcplist') and entry['self_next']:
+            selected_pages.add(registers['RAX'])
+    allocations_by_page, frees_by_page = defaultdict(list), defaultdict(list)
+    for rows,index in ((allocations,allocations_by_page),(frees,frees_by_page)):
+        for row in rows:
+            pointer = int(row['ptr'],16)
+            if pointer.bit_length()!=64:continue
+            descriptor = 0xffffea0000000000 + (((pointer & ~4095)-0xffff888000000000)//4096)*64
+            if descriptor in selected_pages:index[descriptor].append(row)
+    joined = [dict(page_descriptor=descriptor,allocations=allocations_by_page[descriptor],
+        frees=frees_by_page[descriptor],mutations=samples_by_page[descriptor]) for descriptor in sorted(selected_pages)]
     result = dict(serial_lines=len(text.splitlines()),completion_markers=text.count('RT_COMPONENT_COMPLETE'),
         probe_status=re.findall(r'PTVIEW_DECISION_(?:PROBE|EVENT) (\w+) (\d+)',text),
         allocation_count=len(allocations),free_count=len(frees),distinct_free_pointers=len({f['ptr'] for f in frees}),
@@ -661,8 +671,8 @@ def decision_report(out):
     (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
     print(json.dumps({k:v for k,v in result.items() if k!='joined'}))
     for row in joined:
-        print(json.dumps(dict(allocation_matches=len(row['matching_allocations']),
-            requested_bytes=dict(Counter(a.get('bytes_req') for a in row['matching_allocations'])),
-            mutation_count=len(row['mutations']),mutations=[dict(function=m['function'],
-            chain=m['chain'],self_next=m['self_next']) for m in row['mutations']])))
+        print(json.dumps(dict(allocation_count=len(row['allocations']),free_count=len(row['frees']),
+            requested_bytes=dict(Counter(a.get('bytes_req') for a in row['allocations'])),
+            mutation_count=len(row['mutations']),functions=dict(Counter(m['function'] for m in row['mutations'])),
+            self_next_count=sum(m['self_next'] for m in row['mutations']))))
     return result
