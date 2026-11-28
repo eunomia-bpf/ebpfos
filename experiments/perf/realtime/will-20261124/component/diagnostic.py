@@ -32,3 +32,57 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def lifecycle_report(out):
+    """Retain ring/register correspondence without printing guest error text."""
+    import gzip
+    import re
+    from collections import Counter
+    arm = Path(out)/'00-native-workloads'
+    path = arm/'run-serial.log.gz'
+    text = gzip.decompress(path.read_bytes()).decode(errors='replace')
+    lines = text.splitlines()
+    events = {}
+    pattern = re.compile(r'\d+,(\d+),\d+,[^;]*;PTVIEW ([\w.]+) pfn=([0-9a-f]+) page=([0-9a-f]+) cpu=(\d+) owner=([0-9a-f]+)')
+    for line in lines:
+        m = pattern.search(line)
+        if m:
+            seq, function, pfn, page, cpu, owner = m.groups()
+            events[int(seq)] = dict(sequence=int(seq), function=function,
+                pfn=int(pfn,16), page=int(page,16), cpu=int(cpu), owner=int(owner,16))
+    frames = []
+    for index, line in enumerate(lines):
+        m = re.search(r'RIP:.*\b(__rmqueue_pcplist)\+0x([0-9a-f]+)',line)
+        if not m:
+            continue
+        prefix = re.search(r'\d+,(\d+),\d+,[^;]*;',line)
+        sequence = int(prefix[1]) if prefix else None
+        registers = {}
+        for following in lines[index+1:index+17]:
+            if 'Call Trace:' in following:
+                break
+            registers.update((n,int(v,16)) for n,v in re.findall(
+                r'\b(RAX|RBX|RCX|RDX|RSI|RDI|RBP|R0[89]|R1[0-5]): ([0-9a-f]{16})',following))
+        matches = []
+        for event in events.values():
+            if sequence is not None and event['sequence'] >= sequence:
+                continue
+            for register, value in registers.items():
+                # page->pcp_list shares the first union after flags. Include
+                # adjacent descriptor words as candidates, never as proof.
+                delta = value-event['page']
+                if delta in (0,8,16):
+                    matches.append(dict(register=register, descriptor_offset=delta,
+                                        event=event))
+        frames.append(dict(function=m[1], offset=m[2], ring_sequence=sequence,
+                           registers=registers, page_correspondences=matches))
+    result = dict(serial_lines=len(lines), ring_records=len(events),
+        functions=dict(Counter(e['function'] for e in events.values())),
+        completion_markers=text.count('RT_COMPONENT_COMPLETE'),
+        events=list(events.values()), allocator_frames=frames,
+        boundary='Address correspondence is a candidate; instruction/register and owner lifetime establish the writer.')
+    (Path(out)/'lifecycle.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(dict(ring_records=len(events), allocator_frames=len(frames),
+                          matched_addresses=sum(len(x['page_correspondences']) for x in frames))))
+    return result

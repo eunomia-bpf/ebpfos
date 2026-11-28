@@ -306,3 +306,17 @@ This restores original reclamation for the diagnostic, rather than recording
 the retention candidate which suppresses the suspected returns. A named
 page/path requires correspondence with the PCP error registers; preparation
 alone is not evidence of the writer. Normal/site results remain diagnostic.
+
+Producer2153/trial1795836966126901250 completed0 and produced8 trusted roots.
+The actual diagnostic shell prepared successfully; its one /dev/kmsg stream
+starts before the outer bootstrap publisher.2155/trial1795837059906916742 is
+the sole untimed lifecycle replay, using the original first Native workloads
+arm, unchanged scoped loop package and the recording component before bind.
+No lifecycle observation or writer identity follows from this preparation.
+recording-results retains producer/request receipts and the exact shell.
+component/diagnostic.py lifecycle_report retains PFN/descriptor events and
+allocator registers in lifecycle.json while printing counts only. Descriptor
+address matches at offsets0/8/16 are candidates, not automatic causal verdicts;
+the instruction and the page's owner history still need to establish a return
+while live. Release regression2151 continues independently; neither repair
+has been claimed complete, and the agent loop remains paused.
