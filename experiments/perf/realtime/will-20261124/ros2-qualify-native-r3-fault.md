@@ -1937,3 +1937,14 @@ this head-writer observation; RAW decision sources remain unchanged.
 This is an untimed observer correction, not a component repair or a claim
 that a cross-CPU writer has been found. Other owners' heads and the interval
 before asynchronous registration remain outside this observation.
+
+2334/trial1795896018398315405 starts20:00:18UTC from2a3c781f68,
+VERIFY/kvm/8GiB reference with12GiB address-space limit and21GiB
+available before submission. The selected queue request is read back:
+original recording component, first Native/workloads arm, compressed
+stream and600s untimed bound. The four staged shells pass sh-n and
+the staged guest observer parses. Preparation and startup snapshots are
+retained in recording-results/cross-cpu-head-prepare and
+cross-cpu-head-start-2334; final raw must be retained after completion.
+Actual cross-CPU registration and writer attribution remain pending.
+There is no corrected-component or scoped-metric success claim.
