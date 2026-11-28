@@ -2574,3 +2574,14 @@ in a group, and a running task's saved SP may be stale. It adds no guest
 instruction, software probe, breakpoint, publication condition or timing run.
 The next untimed observation addresses the specific missing inactive-task
 evidence in2385; four idle CPU records alone cannot choose a source fix.
+
+2387/trial1795909910143607574 starts23:51:50UTC on405116d8cf,
+selected VERIFY/kvm/8GiB reference with12GiB address-space bound and19GiB
+available at preflight. Preparation returns0 and four staged shells pass
+sh-n. The running observer writes the actual Native BTF layout before the
+guest: task bytes2560, switch-frame bytes56 and the offsets above. This
+does not yet establish task traversal or saved-stack delivery. The same
+component, original untimed first-arm command,120s scheduled snapshot and
+600s wall bound remain. Actual phase/cause attribution is pending; no new
+scoped metrics or corrected-publication success is claimed. Selection:
+silent-tasks-start-2387/selection.json; full raw remains in the store.
