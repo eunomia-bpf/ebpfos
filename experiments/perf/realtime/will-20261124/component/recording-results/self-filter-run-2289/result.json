@@ -1,0 +1,115 @@
+{
+  "job": 2289,
+  "returncode": 1,
+  "serial_lines": 3824,
+  "completion_markers": 0,
+  "filter_error": 17,
+  "filter_error_count": 400,
+  "head_watches": 0,
+  "watch_notifications": 0,
+  "stream": {
+    "bytes": 6785885408,
+    "error": null,
+    "compression": "gzip-1",
+    "boundary": "Collector stop may omit a still-running guest tail."
+  },
+  "compressed_bytes": 300668848,
+  "parts": [
+    {
+      "name": "allocator.trace.gz.part-000",
+      "bytes": 50331648
+    },
+    {
+      "name": "allocator.trace.gz.part-001",
+      "bytes": 50331648
+    },
+    {
+      "name": "allocator.trace.gz.part-002",
+      "bytes": 50331648
+    },
+    {
+      "name": "allocator.trace.gz.part-003",
+      "bytes": 50331648
+    },
+    {
+      "name": "allocator.trace.gz.part-004",
+      "bytes": 50331648
+    },
+    {
+      "name": "allocator.trace.gz.part-005",
+      "bytes": 49010608
+    }
+  ],
+  "reconstruct": "Concatenate numbered parts in ascending order to recover original gzip bytes.",
+  "retained2290": {
+    "returncode": 0,
+    "lost_records": 21992,
+    "lost_events": 5006488,
+    "by_source": [
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_free",
+        "cpu": 0,
+        "zone": null,
+        "lost_events": 1321
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_free_batched",
+        "cpu": 0,
+        "zone": null,
+        "lost_events": 651
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_free_batched",
+        "cpu": 1,
+        "zone": null,
+        "lost_events": 740336
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_free",
+        "cpu": 1,
+        "zone": null,
+        "lost_events": 2560535
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_alloc",
+        "cpu": 1,
+        "zone": null,
+        "lost_events": 8800
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_free",
+        "cpu": 3,
+        "zone": null,
+        "lost_events": 1602241
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_free_batched",
+        "cpu": 3,
+        "zone": null,
+        "lost_events": 91084
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "mm_page_alloc",
+        "cpu": 3,
+        "zone": null,
+        "lost_events": 989
+      },
+      {
+        "event": "raw_tracepoint",
+        "name": "kmalloc",
+        "cpu": 1,
+        "zone": null,
+        "lost_events": 531
+      }
+    ]
+  },
+  "timed_cohort": false
+}

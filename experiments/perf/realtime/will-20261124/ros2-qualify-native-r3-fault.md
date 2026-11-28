@@ -1477,3 +1477,32 @@ trial1795875403999481570 reads2280's retained gzip only to attribute its
 loss records. Prepared scripts and both selected requests are retained in
 component/recording-results/self-filter-prepare. Actual filtering,loss and
 earlier-writer attribution await the run;no repair or scoped metrics claimed.
+
+
+## One-shot trace filter and retained loss attribution
+
+2289 ended14:26:16UTC,return1 at600s.3824serial lines contain0completion,
+0PTVIEW allocation records,0watch notifications and0registered head watches.
+The20RAW events opened,but40filter reports contain400EEXIST results.
+The frozen trace_events_filter.c:2721-2722 rejects a second filter;refreshing
+filters therefore did not install the growing observer-thread exclusion.
+No writer attribution or component execution result follows from this run.
+6785885408delivered bytes compressed to300668848bytes with0collector errors;
+allraw is retained as ordered48MiB gzip-byte parts in self-filter-run-2289.
+
+2290 completes0 and decodes the21992retained2280loss records as5006488
+lost events. Loss belongs to RAW page/decision sources,not the delivered
+head-watch IDs:page-free CPU1/3 dominate. The fullper-source table and
+updated ownership JSON are retained beside both selected queue trials.
+The5apparent repeated frees remain candidates under missing allocation data.
+
+0c62a14d4b uses a fixed collector per guest CPU,started before any RAW
+filter. Each event is opened disabled,receives its original call-site
+predicate plus allfixed collector thread exclusions once,and is enabled
+after mapping. Later head streams use those same collectors. This removes
+the unsupported filter updates and4lines net;no new check or publication
+decision. Fouractual shell scripts pass sh-n and the staged Python parses.
+2291/trial1795876144410708197 is selectedVERIFY/kvm/8GiB reference,
+start14:29:04UTC,26GiBavailable before,code0c62a14d4b;originalrecording
+component,first-arm commands and600s alarm unchanged. No1640timed set,
+image/Native build,tuning,paper edit or corrected-component claim.

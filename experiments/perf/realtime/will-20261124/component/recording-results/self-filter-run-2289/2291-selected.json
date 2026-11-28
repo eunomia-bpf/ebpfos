@@ -1,0 +1,22 @@
+{
+  "job": 2291,
+  "trial": "1795876144410708197",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T14:29:04.846060660Z",
+      "start": "2026-11-28T14:29:05.016690131Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "code_commit": "0c62a14d4b",
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-once-filter",
+  "prepare_rc": 0,
+  "shell_count": 4,
+  "helper_parse_rc": 0,
+  "filter_sites": 1,
+  "available_gib_before": 26,
+  "timed_cohort": false,
+  "image_build": false
+}
