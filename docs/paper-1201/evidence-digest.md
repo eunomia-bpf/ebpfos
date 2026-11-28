@@ -209,7 +209,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 已有证据：
 - 五个注入版本：普通 verifier 接受 4 个、拒绝 1 个（帧溢出，8,808 B）；位点溯源检查器在两个镜像上 10/10 拒绝（8 个契约发现加 2 个普通拒绝）。
-- 合法改动的结果是 12 通过、11 拒绝、5 open：28 个合法改动里误拒 11 个，其中 9 个是普通 verifier 拒绝，2 个是 M10 filemap 的引用次序协议发现。原函数自比较 2,098/2,098 通过。
+- 合法改动的结果是 12 接受、11 拒绝、5 open（`site-provenance-20261123/review-next-handoff.md`、`corrected-0900/analysis.md`）。但记录**不把这 11 个都叫误拒**：9 个是普通 verifier 的 stock 拒绝（记录原文 "the nine stock refusals … are not evidence of nine newly discovered source bugs"），2 个是源协议发现（M10 filemap_get_entry 的 acquire-before-reload 次序，记录说这是"retained agent base 里已经存在的真实改动"，另加 alloc_pid 的命名空间前提）；后者是**发现**，不是误拒。所以"误拒 11/28"这个说法只在把两类都算作 lane 侧问题时才成立，本文按记录分开写：**9 个 stock 拒绝 + 2 个源协议发现 + 5 个 open**。原函数自比较 2,098/2,098 通过。
 - agent 闭环在 will 上（will-agent-20261124，d06a80de48；todo 第 5 行）：
   - 第一个版本被检查器拒绝；
   - stat 配对 1527 的 libbpf 编译从 28.54 s 到 29.66 s（+3.9%），没有收益，撤回；
