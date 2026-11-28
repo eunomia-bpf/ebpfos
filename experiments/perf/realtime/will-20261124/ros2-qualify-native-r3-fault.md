@@ -196,7 +196,7 @@ Retained comparison rows (not new runs; period1000us):
 |1704 global Native|20/15394|258.286|1311.389/6195.458|748.833055|
 |1725 Native control|143/18849|873.789|3781.7/896456.4|265.19|
 |2009 PREEMPT_RT|20/18555|189.99|1244.53/130784.665|962.42183|
-|2138 scoped repair|pending|pending|pending|pending|
+|2138 scoped drain repair|not completed|not completed|not completed|not completed|
 
 1704/1725 have different observed host contention; these individual rows
 are not a paired causal estimate. The original failures and partial loads
@@ -204,3 +204,33 @@ remain recorded. The retained scoped command's implementation now installs
 the correction before the first map-create or rule bind, rather than adding
 repair rows to the scoped loop package itself. The underlying allocator
 corruption is not yet causally resolved by an executed corrected arm.
+
+## 2026-11-28 original scoped attempt2138
+
+The selected2138 trial ran21:51:36--22:05:18UTC and returned1. Only the
+first of the original40 arms was attempted; no arm completed. The retained
+serial has3 BUG events,6 Oops headers and0 completion markers. The bind
+stack now includes the globally installed BPF repair at+0x2b9 and its
+copy_table subprogram at+0x7c. Thus the shared bootstrap covered the bind,
+but the drain version did not remove the allocator failure. The first
+oops is already in exec page allocation; the second is in copy_table.
+__rmqueue_pcplist remains Native and is not a loop-package root.
+
+The observed failure is removal of an already removed PCP-list node. The
+earlier corruptor is not recorded; neither a second free_mapping walk nor
+a lazy-borrower cause is established. Treating the earlier drain change
+as a demonstrated root-cause repair was incorrect. No deadline, execution
+percentile, completion interval or TPS exists for2138; missing values are
+not zero. Raw and receipts are retained in component/results-2138.
+
+2137/2139 diagnostics: original bind normal-22 and verbose-28/truncated;
+repair bind-13; original and repair free_mapping verified; original and
+repair mm_free-13. These report beside publication and did not gate2138.
+2140 replay command returned0 but its nested guest returned1 and has no
+normal verdict.2141 never started because2138 failed; its callback workload
+was not attempted. The frozen comparison rows above remain unchanged.
+
+Next repair candidate retains old mapping pages, view and decision leases
+for the guest lifetime instead of freeing that graph immediately. This
+removes that reclamation path as a controlled implementation change; it
+is not evidence that the unrecorded PCP corruptor has been identified.
