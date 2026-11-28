@@ -1842,7 +1842,7 @@ def summarize_switch_workload(a):
                         scope=manifest['scope_limit'])
     from tools.kvm_guest import packed
     packed(out/'switch-observations.json.gz',json.dumps(observations,indent=2).encode())
-    if package and not build_disk and not all(value for row in active.values() for value in row.values()):
+    if package and not (build_disk or getattr(a,'service_data_disk',None)) and not all(value for row in active.values() for value in row.values()):
         raise ValueError('publication did not overlap all continuing clients; raw retained')
     packed(out/'switch-metrics.json.gz',json.dumps(dict(metrics=metrics,publication=receipt,
         scope=manifest['scope_limit'],timing='concurrent workload window; pairing is recorded separately'),indent=2).encode())
