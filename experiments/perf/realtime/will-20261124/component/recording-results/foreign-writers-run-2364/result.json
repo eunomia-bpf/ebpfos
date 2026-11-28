@@ -1,0 +1,27 @@
+{
+  "serial_lines": 5783,
+  "completion_markers": 0,
+  "allocation_count": 8792,
+  "free_count": 2170,
+  "head_writer_functions": {
+    "__rmqueue_pcplist+0x7f2": 21
+  },
+  "cross_cpu_writer_functions": {
+    "__rmqueue_pcplist+0x7f2": 21
+  },
+  "decoded_bytes": 3169352,
+  "total_bytes": 3169352,
+  "lost_records": 0,
+  "faults": {
+    "__rmqueue_pcplist+0x7eb": 2,
+    "putname+0x4b": 1,
+    "queued_spin_lock_slowpath+0x14c": 5,
+    "queued_spin_lock_slowpath+0x68": 3,
+    "queued_spin_lock_slowpath+0x64": 2
+  },
+  "guest_job": 2364,
+  "reader_job": 2365,
+  "normal_seed_matches": 4,
+  "hardware_opens": 12,
+  "boundary": "All 21 hardware samples at +0x7f2 have configured watched addresses different from both previous-store effective addresses RSI and RDX+8. They do not establish foreign head writes. The scoped arm and causal repair remain outstanding."
+}

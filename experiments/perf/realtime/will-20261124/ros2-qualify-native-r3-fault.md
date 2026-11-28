@@ -2358,3 +2358,25 @@ retained in foreign-writers-start-2364;final evidence remains pending.
 Summarized writer reports explicitly label the first16 retained samples
 as representatives rather than every intervening write. No new scoped
 performance metric or corrected-component success is available.
+
+2364 ends22:30:29UTC at the original600s bound,return1,with5,783serial
+lines and0completion markers. All12hardware and8RAW opens succeed;all four
+actual Normal-zone notices match their seeds. The complete3,169,352-byte
+stream has0loss records and no collector error.2365 returns0 in1.377s,
+decoding every byte:8,792decision allocations,2,170frees,and21hardware
+samples labelled as foreign by event identity,all at__rmqueue_pcplist+0x7f2.
+Inspection of every sample finds that neither preceding store address,
+RSI or RDX+8,matches its configured watch address. Thus these observations
+do not establish21foreign mutations or identify a corruptor. The allocator
+fault at+0x7eb remains,and secondary putname/spinlock faults are retained.
+All34final raw/report/trial files and compact result are in
+component/recording-results/foreign-writers-run-2364. No corrected-component
+publication or scoped timing result is available.
+
+Route review: the earlier465.589171 unlink has next equal to its head but
+prev equal to another page node;its immediately following unlink is poisoned.
+An append of the same page twice during one buddy refill can produce exactly
+that shape,but this remains a hypothesis. Existing mutation probes cover PCP
+removal,free and drain,not each buddy-to-PCP tail insertion. The next sparse
+observation must retain that earlier insertion boundary rather than repeat
+ambiguous hardware head watches or the unchanged failed timed arm.
