@@ -407,3 +407,16 @@ Release2151 has independently completed11/11 segments and10/10 transitions,
 with0 publication/restoration/detach errors. Its retained result review leaves
 callback execution and whole-graph retention open; it does not close either
 repair or resume the paused agent loop.
+
+## PCP snapshot diagnostic2165 result
+
+2165 returned1 at04:19:25UTC. It retains1000 ring events,287 PCP snapshots,
+24 root-node snapshots,and0 completion markers. All three recorded roots
+have next0/poisoned prev immediately after allocation and before table
+allocation;none is a sampled PCP head. The five allocator frames include
+console/ring duplicates and subsequent faults,not five independent replays.
+None matches a recorded page descriptor. PCP-head register correspondence
+identifies CPU2/3 order0 lists,but not their earlier writer. The sampled
+snapshots do not name a ptview return as the cause. Full raw and the complete
+correspondence remain in component/recording-results/pcp-run. All timing
+metrics remain unavailable;the original40-arm timed set was not repeated.

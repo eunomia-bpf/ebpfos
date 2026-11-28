@@ -1,0 +1,13 @@
+{
+  "job": 2165,
+  "returncode": 1,
+  "ring_records": 1000,
+  "pcp_snapshots": 287,
+  "node_snapshots": 24,
+  "root_at_head": 0,
+  "allocator_frames": 5,
+  "matched_addresses": 0,
+  "completion_markers": 0,
+  "writer": "unidentified",
+  "timing": null
+}
