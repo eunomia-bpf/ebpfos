@@ -563,6 +563,17 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
           global.setName("__version_data_"+toHex(source)+"_"+
               std::to_string(variable->getLine())+"_"+variable->getName().str());
           global.setLinkage(GlobalValue::WeakODRLinkage);
+          global.setMetadata("ebpfos.source.global.debug",MDNode::get(context,
+              SmallVector<Metadata *,2>(descriptions.begin(),descriptions.end())));
+          global.eraseMetadata(LLVMContext::MD_dbg);
+          for(auto *description:descriptions) {
+            auto *old=description->getVariable();
+            auto *revised=DIGlobalVariable::getDistinct(context,old->getScope(),
+                old->getName(),global.getName(),old->getFile(),old->getLine(),old->getType(),
+                false,old->isDefinition(),old->getStaticDataMemberDeclaration(),
+                old->getTemplateParams(),old->getAlignInBits(),old->getAnnotations());
+            global.addDebugInfo(DIGlobalVariableExpression::get(context,revised,description->getExpression()));
+          }
         }
       // Native PI/kernel address models have already been lowered. BPF
       // composition uses one bytecode model across those source units.
