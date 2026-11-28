@@ -1996,3 +1996,29 @@ are retained in recording-results/filtered-unlink-prepare and
 filtered-unlink-start-2336. Actual probe/filter registration and earlier
 writer attribution require the final raw output; startup snapshots are
 not final evidence. No scoped timed arm or corrected component is claimed.
+
+### Filtered unlink diagnostic2336 and retained analysis2337
+
+2336 returned1 at20:15:16UTC after246.898s. The4585-line serial
+record has no completion; fault offsets are __get_pfnblock_flags_mask+0x44
+(two records) and default_idle+0x12. Both new software probe registrations
+returned EINVAL22 before any filter was installed; seven head registrations
+succeeded and one /dev/kmsg overrun was reported. This does not observe the
+earlier invalid unlink and does not establish a component repair.
+
+2337 decoded all5,515,968delivered bytes in the existing bounded parallel
+reader,rc0,2.232s:8785decision allocations,2546frees,21distinct freed
+pointers,6849head writes,0perf loss records. Both software sample counts
+are zero because registration failed. Final raw and both selected queue
+trials (34files) are retained in recording-results/filtered-unlink-run-2336.
+The earlier malformed new_slab unlink remains __rmqueue_pcplist+0x7f2;
+its ownership cause is open. No new timed scoped result exists.
+
+The registration source uses Python TextIO append on kprobe_events. That
+opens the seq-file and seeks to its end; this frozen kernel supplies
+seq_lseek, which rejects SEEK_END. The existing shell echo registration
+does no seek. Replace only the observer write with os.open/os.write and
+record the failing registration stage if needed. Also software predicates
+must cover all three order0 migration lists, rather than only the notified
+index0 head; hardware slots still observe index0 only. These are observation
+coverage repairs, not allocator checks or benchmark changes.
