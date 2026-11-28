@@ -420,3 +420,12 @@ identifies CPU2/3 order0 lists,but not their earlier writer. The sampled
 snapshots do not name a ptview return as the cause. Full raw and the complete
 correspondence remain in component/recording-results/pcp-run. All timing
 metrics remain unavailable;the original40-arm timed set was not repeated.
+
+The retained2145/2146 component did not establish its no-op reclamation on
+Native direct helper calls. The same coverage defect observed in2155 applies
+to that untested retention path. The corrected retention definition now
+forces its no-op free_mapping into bind/mm_free and selects only those two
+publication roots. This is a correction of the component's actual lifetime
+behavior,not a new allocator hypothesis. Its load IR must be retained beside
+the run; the earlier PCP writer remains unidentified. No extra call-path
+check,image build,period change or timing-policy change is introduced.

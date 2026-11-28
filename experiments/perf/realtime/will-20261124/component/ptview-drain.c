@@ -4,7 +4,7 @@
  * instead of reclaiming that graph while the guest continues. This is a
  * lifetime-retention candidate, not proof of the earlier PCP corruptor.
  */
-static void free_mapping(struct ptview_mm *binding)
+static __always_inline void free_mapping(struct ptview_mm *binding)
 {
  (void)binding;
 }
