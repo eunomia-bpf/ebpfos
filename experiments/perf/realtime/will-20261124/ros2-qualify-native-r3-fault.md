@@ -2482,3 +2482,17 @@ global bootstrap readiness before the nested publishers and a background
 owner retained through shutdown. The independent normal/site dry-run has
 ten requests and0missing inputs. Actual publication, scoped completion and
 the cause of the earlier invalid unlink remain unestablished by production.
+
+2381/trial1795908094467141845 starts23:21:35UTC onf34fa38c67,
+selected VERIFY/kvm with8GiB reference and12GiB address-space bound;
+25GiB is available at preflight. It runs the original1640 forty-arm sequence
+with the changed repair package and a new output name; the authorized
+quiet-lock removal remains. Its first planned arm supplies the actual
+publication qualification, without an extra pilot repeating that arm.
+All14generated shell files pass sh-n. Independent normal/site replay2382/
+trial1795908095401938320 starts23:21:36UTC,also VERIFY/kvm/8GiB with12GiB
+address-space bound; it is not a publication dependency. Actual selected
+commands and requests are resolved from queue tasks. Selection evidence
+is in two-unit-scoped-start-2381/selection.json. Both outcomes are pending;
+no executed repair, earlier-writer attribution or new scoped metric is
+claimed from the selected jobs.
