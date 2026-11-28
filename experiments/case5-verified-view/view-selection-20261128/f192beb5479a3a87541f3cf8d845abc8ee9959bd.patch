@@ -1,0 +1,41 @@
+From f192beb5479a3a87541f3cf8d845abc8ee9959bd Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Thu, 10 Sep 2026 17:47:59 +0200
+Subject: [PATCH] fs: don't open-code file_close_fd() in close_fd()
+
+close_fd() takes the lock, calls file_close_fd_locked() and drops the
+lock, which is exactly what file_close_fd() does. Use it.
+
+No functional changes.
+
+Link: https://patch.msgid.link/20260910-work-coredump-unlock-self-v4-1-a5c1800dc930@kernel.org
+Reviewed-by: NeilBrown <neil@brown.name>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/file.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/fs/file.c b/fs/file.c
+index 37f0ba740c393b..5ba7a5bdb113fe 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -792,16 +792,13 @@ struct file *file_close_fd_locked(struct files_struct *files, unsigned fd)
+ 
+ int close_fd(unsigned fd)
+ {
+-	struct files_struct *files = current->files;
+ 	struct file *file;
+ 
+-	spin_lock(&files->file_lock);
+-	file = file_close_fd_locked(files, fd);
+-	spin_unlock(&files->file_lock);
++	file = file_close_fd(fd);
+ 	if (!file)
+ 		return -EBADF;
+ 
+-	return filp_close(file, files);
++	return filp_close(file, current->files);
+ }
+ EXPORT_SYMBOL(close_fd);
+ 

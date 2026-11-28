@@ -1,0 +1,238 @@
+From a019713118305c3d7a2c380590f7d206d25b21ae Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 21 Sep 2026 15:45:06 +0200
+Subject: [PATCH] fs: close files from the highest descriptor down
+
+close_files(), __range_close() and close_cloexec_files() walk the
+descriptor table from the lowest descriptor up. They used to call
+filp_close(), which left the final __fput() to task work. task work is a
+LIFO list, so the releases ran after the walk had finished and in the
+opposite direction, highest descriptor first.
+
+This dumb ordering is relevant for a bunch of broken but long-standing
+cases. It matters whenever the ->flush() or ->release() of one file
+waits for something that only the release of another file of the same
+table provides. Then one of the two orders deadlocks and the other one
+doesn't:
+
+    exit, fd 3 is one end of a pipe    peer
+    -------------------------------    ----
+                                       splice(socket -> pipe)
+                                         pipe_lock()
+                                         waits for data or EOF
+    close_files()
+      fd 3: pipe_release()
+        mutex_lock(&pipe->mutex)         held by the peer
+      fd 5: the socket, not reached      would be the peer's EOF
+
+Programs create the thing that guards or wakes another thing first.
+Hence, it gets the lower descriptor which is the layout that breaks:
+
+(1) a tap device released before the AF_LLC socket that holds a
+    reference to it
+(2) an unlinked fsdax file evicted before the pipe that holds its
+    vmspliced pages
+(3) an overlayfs directory whose release queues up behind an unlink that
+    waits for a splice into the same directory
+
+The exiting task is unkillable in all of them. All of that crap can
+obviously also become a bug if you reorder the file descriptors.
+
+Continue walking all three tables from the highest descriptor down. That
+restores the order the deferred puts had. ->flush() moves with the
+release. So it now runs highest descriptor first as well.
+
+None of this fixes the underlying defects. For every one of these pairs
+the mirrored layout deadlocked before and deadlocks
+again now:
+
+(1') splice() holding pipe->mutex across unbounded socket and tty I/O
+(2') AF_LLC keeping a netdev reference without a NETDEV_UNREGISTER handler
+(3') uninterruptible wait in dax_break_layout_final()
+(4') ovl_splice_write() sleeping under the inode lock
+
+It all predates the synchronous close and each should really get fixed.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20260921-work-coredump-fixes-v3-17-8e4adb1619e6@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/file.c | 119 +++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 63 insertions(+), 56 deletions(-)
+
+diff --git a/fs/file.c b/fs/file.c
+index 49a6e308f56187..ca2d92262c320a 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -364,7 +364,7 @@ static unsigned long fd_range_word(struct fd_range *range, unsigned int i)
+ 		       max(range->from, first) - first);
+ }
+ 
+-/* Bits of word @i that dup_fd() leaves behind. */
++/* Bits of word @i that dup_fd() leaves behind and __range_close() closes. */
+ static unsigned long dup_fd_dropped_word(struct fdtable *fdt, unsigned int i,
+ 					 struct fd_range *range)
+ {
+@@ -557,24 +557,21 @@ static struct fdtable *close_files(struct files_struct *files)
+ 	 * files structure.
+ 	 */
+ 	struct fdtable *fdt = rcu_dereference_raw(files->fdt);
+-	unsigned int i, j = 0;
++	unsigned int j = fdt->max_fds / BITS_PER_LONG;
++
++	/* Highest fd first, the order the deferred puts ran in. */
++	while (j--) {
++		unsigned long set = fdt->open_fds[j];
+ 
+-	for (;;) {
+-		unsigned long set;
+-		i = j * BITS_PER_LONG;
+-		if (i >= fdt->max_fds)
+-			break;
+-		set = fdt->open_fds[j++];
+ 		while (set) {
+-			if (set & 1) {
+-				struct file *file = fdt->fd[i];
+-				if (file) {
+-					filp_close_sync(file, files);
+-					cond_resched();
+-				}
++			unsigned int bit = __fls(set);
++			struct file *file = fdt->fd[j * BITS_PER_LONG + bit];
++
++			set ^= 1UL << bit;
++			if (file) {
++				filp_close_sync(file, files);
++				cond_resched();
+ 			}
+-			i++;
+-			set >>= 1;
+ 		}
+ 	}
+ 
+@@ -860,31 +857,42 @@ static inline void __range_cloexec(struct files_struct *cur_fds,
+ 	spin_unlock(&cur_fds->file_lock);
+ }
+ 
+-/* Next open descriptor in [fd, max_fd], or the next close-on-exec one. */
+-static inline unsigned int next_open_fd(struct fdtable *fdt, unsigned int fd,
+-					unsigned int max_fd,
+-					struct fd_range *range)
+-{
+-	if (range->flags & FD_RANGE_CLOEXEC_ONLY)
+-		return find_next_and_bit(fdt->open_fds, fdt->close_on_exec,
+-					 max_fd + 1, fd);
+-	return find_next_bit(fdt->open_fds, max_fd + 1, fd);
+-}
+-
+-/* Next open descriptor in [fd, max_fd] that @range selects. */
+-static inline unsigned int next_fd_to_close(struct fdtable *fdt,
+-					    unsigned int fd, unsigned int max_fd,
++/* Highest open descriptor below @n that @range selects, or @n. */
++static inline unsigned int last_fd_to_close(struct fdtable *fdt, unsigned int n,
+ 					    struct fd_range *range)
+ {
+-	fd = next_open_fd(fdt, fd, max_fd, range);
+-	/* Hop over the window the range keeps. */
+-	if ((range->flags & FD_RANGE_EXCEPT) &&
+-	    fd >= range->from && fd <= range->to) {
+-		if (range->to >= max_fd)
+-			return max_fd + 1;
+-		fd = next_open_fd(fdt, range->to + 1, max_fd, range);
++	unsigned int i, lo = 0;
++
++	if (!(range->flags & FD_RANGE_EXCEPT))
++		lo = range->from / BITS_PER_LONG;
++	for (i = n ? (n - 1) / BITS_PER_LONG + 1 : 0; i-- > lo; ) {
++		unsigned long set = fdt->open_fds[i];
++
++		if (!set) {
++			/* Skip the empty stretch at find_last_bit() speed. */
++			unsigned int last = find_last_bit(fdt->open_fds, i * BITS_PER_LONG);
++
++			if (last >= i * BITS_PER_LONG)
++				break;
++			i = last / BITS_PER_LONG + 1;
++			continue;
++		}
++		/* Hop below the kept window in one step. */
++		if ((range->flags & FD_RANGE_EXCEPT) &&
++		    i * BITS_PER_LONG >= range->from &&
++		    i * BITS_PER_LONG + BITS_PER_LONG - 1 <= range->to) {
++			if (!range->from)
++				break;
++			i = (range->from - 1) / BITS_PER_LONG + 1;
++			continue;
++		}
++		set &= dup_fd_dropped_word(fdt, i, range);
++		if (i == (n - 1) / BITS_PER_LONG)
++			set &= BITMAP_LAST_WORD_MASK(n);
++		if (set)
++			return i * BITS_PER_LONG + __fls(set);
+ 	}
+-	return fd;
++	return n;
+ }
+ 
+ static inline void __range_close(struct files_struct *files,
+@@ -892,22 +900,19 @@ static inline void __range_close(struct files_struct *files,
+ {
+ 	struct file *file;
+ 	struct fdtable *fdt;
+-	unsigned int fd, max_fd;
++	unsigned int fd, n;
+ 
+ 	spin_lock(&files->file_lock);
+ 	fdt = files_fdtable(files);
+-	if (range->flags & FD_RANGE_EXCEPT) {
++	if (range->flags & FD_RANGE_EXCEPT)
+ 		/* Outside of the range means the whole table. */
+-		fd = 0;
+-		max_fd = last_fd(fdt);
+-	} else {
+-		fd = range->from;
+-		max_fd = min(range->to, last_fd(fdt));
+-	}
++		n = fdt->max_fds;
++	else
++		n = min(range->to, last_fd(fdt)) + 1;
+ 
+-	for (fd = next_fd_to_close(fdt, fd, max_fd, range);
+-	     fd <= max_fd;
+-	     fd = next_fd_to_close(fdt, fd + 1, max_fd, range)) {
++	/* Highest fd first, see close_files(). */
++	while ((fd = last_fd_to_close(fdt, n, range)) < n) {
++		n = fd;
+ 		file = file_close_fd_locked(files, fd);
+ 		if (file) {
+ 			spin_unlock(&files->file_lock);
+@@ -1036,20 +1041,22 @@ void close_cloexec_files(struct files_struct *files)
+ 
+ 	/* exec unshares first */
+ 	spin_lock(&files->file_lock);
+-	for (i = 0; ; i++) {
++	fdt = files_fdtable(files);
++	/* Highest fd first, see close_files(). */
++	for (i = fdt->max_fds / BITS_PER_LONG; i--; ) {
+ 		unsigned long set;
+-		unsigned fd = i * BITS_PER_LONG;
++
+ 		fdt = files_fdtable(files);
+-		if (fd >= fdt->max_fds)
+-			break;
+ 		set = fdt->close_on_exec[i];
+ 		if (!set)
+ 			continue;
+ 		fdt->close_on_exec[i] = 0;
+-		for ( ; set ; fd++, set >>= 1) {
++		while (set) {
++			unsigned int bit = __fls(set);
++			unsigned fd = i * BITS_PER_LONG + bit;
+ 			struct file *file;
+-			if (!(set & 1))
+-				continue;
++
++			set ^= 1UL << bit;
+ 			file = fdt->fd[fd];
+ 			if (!file)
+ 				continue;

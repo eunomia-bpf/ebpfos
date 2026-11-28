@@ -1,0 +1,36 @@
+From 056069eb2b6614a02538defa3a23fea9a2ec0d79 Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Thu, 10 Sep 2026 17:48:05 +0200
+Subject: [PATCH] fs: make close_range() synchronous
+
+__range_close() closes through filp_close() so every file the caller
+held the last reference to is punted to task work. That costs one
+cmpxchg per file plus a list entry for any later task_work_cancel() to
+search under ->pi_lock. close_range(2) exists to close many descriptors
+in one go fast. So convert it to the same synchronous treatment as
+close(2) and close_files().
+
+Flush and put each file inline while ->file_lock is dropped.
+close_range(2) now behaves like close(2).
+
+Link: https://patch.msgid.link/20260910-work-coredump-unlock-self-v4-7-a5c1800dc930@kernel.org
+Reviewed-by: NeilBrown <neil@brown.name>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/file.c b/fs/file.c
+index 3031b14a9c6508..af79c6d6df3b0f 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -911,7 +911,7 @@ static inline void __range_close(struct files_struct *files,
+ 		file = file_close_fd_locked(files, fd);
+ 		if (file) {
+ 			spin_unlock(&files->file_lock);
+-			filp_close(file, files);
++			filp_close_sync(file, files);
+ 			cond_resched();
+ 			spin_lock(&files->file_lock);
+ 			fdt = files_fdtable(files);

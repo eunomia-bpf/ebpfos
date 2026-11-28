@@ -1,0 +1,31 @@
+From 400696d41b469610a260a6c8a532ccfc977c91fe Mon Sep 17 00:00:00 2001
+From: Yichong Chen <chenyichong@uniontech.com>
+Date: Wed, 5 Aug 2026 10:41:49 +0800
+Subject: [PATCH] fs: remove stale inode_insert5() kernel-doc parameter
+
+inode_insert5() no longer has an isnew argument, but its
+kernel-doc still documents one. This triggers a W=1 kernel-doc
+warning.
+
+Remove the stale parameter description.
+
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Link: https://patch.msgid.link/20260805024149.935769-1-chenyichong@uniontech.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/inode.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/fs/inode.c b/fs/inode.c
+index 238fcd1cad6e4d..ba7da39be4a315 100644
+--- a/fs/inode.c
++++ b/fs/inode.c
+@@ -1282,7 +1282,6 @@ EXPORT_SYMBOL(unlock_two_nondirectories);
+  * @test:	callback used for comparisons between inodes
+  * @set:	callback used to initialize a new struct inode
+  * @data:	opaque data pointer to pass to @test and @set
+- * @isnew:	pointer to a bool which will indicate whether I_NEW is set
+  *
+  * Search for the inode specified by @hashval and @data in the inode cache,
+  * and if present return it with an increased reference count. This is a

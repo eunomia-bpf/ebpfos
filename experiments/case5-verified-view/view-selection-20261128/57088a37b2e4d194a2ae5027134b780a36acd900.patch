@@ -1,0 +1,52 @@
+From 57088a37b2e4d194a2ae5027134b780a36acd900 Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Sat, 26 Sep 2026 15:44:30 +0200
+Subject: [PATCH] fs: put the old fs_struct before the old namespaces in
+ unshare()
+
+unshare(CLONE_NEWNS) always copies the fs_struct and copy_mnt_ns()
+points root and pwd of that copy into the new mount namespace. The old
+fs_struct pins the old root and pwd until ksys_unshare() frees it at the
+end and switch_task_namespaces() will already put the old mount
+namespace before.
+
+This causes pointless work in user namespaces because the copied mounts
+are locked and stay connected. Switch and free the fs_struct before
+switching the namespaces. The old root and pwd are wasted while their
+mount namespace is still alive which also keeps both puts on the
+mntput() fast path.
+
+setns() already does this right as it updates root and pwd before the
+namespaces are switched.
+
+Link: https://patch.msgid.link/20260926-work-mount-fixes-2-v1-7-f357abf3d17b@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ kernel/fork.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 416758c8a3d431..da48168c504f6c 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -3312,14 +3312,17 @@ int ksys_unshare(unsigned long unshare_flags)
+ 			shm_init_task(current);
+ 		}
+ 
++		if (new_fs) {
++			new_fs = switch_fs_struct(new_fs);
++			if (new_fs)
++				free_fs_struct(no_free_ptr(new_fs));
++		}
++
+ 		if (new_nsproxy) {
+ 			switch_task_namespaces(current, new_nsproxy);
+ 			new_nsproxy = NULL;
+ 		}
+ 
+-		if (new_fs)
+-			new_fs = switch_fs_struct(new_fs);
+-
+ 		if (new_fd) {
+ 			guard(task_lock)(current);
+ 			swap(current->files, new_fd);

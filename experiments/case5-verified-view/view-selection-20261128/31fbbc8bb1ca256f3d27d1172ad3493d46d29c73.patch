@@ -1,0 +1,45 @@
+From 31fbbc8bb1ca256f3d27d1172ad3493d46d29c73 Mon Sep 17 00:00:00 2001
+From: Randy Dunlap <rdunlap@infradead.org>
+Date: Wed, 30 Sep 2026 19:17:45 -0700
+Subject: [PATCH] VFS: d_duplicate: repair comments to avoid kernel-doc
+ warnings
+
+Use a typical list style for comments to prevent kernel-doc warnings:
+
+Documentation/filesystems/api-summary:20: ../fs/dcache.c:2029: ERROR: Unexpected indentation. [docutils]
+Documentation/filesystems/api-summary:20: ../fs/dcache.c:2030: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+
+Also, modify the spelling of "whiteout" to match all other uses in
+the kernel source tree and to be consistent on the same line.
+
+Fixes: 33d76519f0cc ("VFS: add d_duplicate()")
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20261001021745.2160005-1-rdunlap@infradead.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/dcache.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index c8116c5805c0ee..8c972006caf67e 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -2008,11 +2008,12 @@ EXPORT_SYMBOL(d_alloc);
+  * @dentry: the dentry to duplicate
+  *
+  * Some rename operations need to be combined with another operation
+- * inside the filesystem.
+- * 1/ A cluster filesystem when renaming to an in-use file might need to
+- *   first "silly-rename" that target out of the way before the main rename
+- * 2/ A filesystem that supports white-out might want to create a whiteout
+- *   in place of the file being moved.
++ * inside the filesystem:
++ *
++ * 1. A cluster filesystem when renaming to an in-use file might need to
++ *    first "silly-rename" that target out of the way before the main rename
++ * 2. A filesystem that supports whiteout might want to create a whiteout
++ *    in place of the file being moved.
+  *
+  * For this they need two dentries which temporarily have the same name,
+  * before one is renamed.  d_duplicate() provides for this.  Given a

@@ -1,0 +1,58 @@
+From c6516bea4bb54963391f698c721e99eb4bb21241 Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Thu, 10 Sep 2026 17:48:06 +0200
+Subject: [PATCH] fs: rename do_close_on_exec() to close_cloexec_files()
+
+Rename the helper and align it with close_files().
+
+No functional changes.
+
+Link: https://patch.msgid.link/20260910-work-coredump-unlock-self-v4-8-a5c1800dc930@kernel.org
+Reviewed-by: NeilBrown <neil@brown.name>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/exec.c               | 2 +-
+ fs/file.c               | 2 +-
+ include/linux/fdtable.h | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/fs/exec.c b/fs/exec.c
+index 977778f44cfc33..1d9163155d16e2 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1179,7 +1179,7 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	 * This must happen after the point of no return, and after unsharing
+ 	 * the FD table.
+ 	 */
+-	do_close_on_exec(me->files);
++	close_cloexec_files(me->files);
+ 
+ 	/*
+ 	 * Must be called _before_ exec_mmap() as bprm->mm is
+diff --git a/fs/file.c b/fs/file.c
+index af79c6d6df3b0f..b2974a4d305358 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -1029,7 +1029,7 @@ struct file *file_close_fd(unsigned int fd)
+ 	return file;
+ }
+ 
+-void do_close_on_exec(struct files_struct *files)
++void close_cloexec_files(struct files_struct *files)
+ {
+ 	unsigned i;
+ 	struct fdtable *fdt;
+diff --git a/include/linux/fdtable.h b/include/linux/fdtable.h
+index 2b5b0e73000112..8c28fdd15f31e5 100644
+--- a/include/linux/fdtable.h
++++ b/include/linux/fdtable.h
+@@ -115,7 +115,7 @@ struct fd_range {
+ 	enum fd_range_flags flags;
+ };
+ struct files_struct *dup_fd(struct files_struct *, struct fd_range *) __latent_entropy;
+-void do_close_on_exec(struct files_struct *);
++void close_cloexec_files(struct files_struct *);
+ int iterate_fd(struct files_struct *, unsigned,
+ 		int (*)(const void *, struct file *, unsigned),
+ 		const void *);

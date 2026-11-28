@@ -1,0 +1,43 @@
+From 874d785e89a6925a08a59c65a93526d7a8c91403 Mon Sep 17 00:00:00 2001
+From: Zi Yan <ziy@nvidia.com>
+Date: Sun, 30 Aug 2026 22:23:23 -0400
+Subject: [PATCH] mm/slab: reject unsupported kmalloc() sizes
+
+kmalloc() is used to allocate physically contiguous memory for kernel
+allocations. For requests larger than KMALLOC_MAX_CACHE_SIZE, kmalloc()
+uses the page allocator and can only support up to KMALLOC_MAX_SIZE. For
+request sizes bigger than KMALLOC_MAX_SIZE, the page allocator can emit a
+WARN because kmalloc() allocates an order greater than MAX_PAGE_ORDER. To
+make the KMALLOC_MAX_SIZE limit more explicit instead of relying on the
+page allocator check, add a KMALLOC_MAX_SIZE check inside kmalloc() to emit
+a WARN and return NULL for requested sizes bigger than KMALLOC_MAX_SIZE.
+Like the WARN in the page allocator and kvmalloc(), allow __GFP_NOWARN to
+suppress the WARN.
+
+Suggested-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20260830-limit_kmalloc_size-v2-1-bf4ca9c63c88@nvidia.com
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+---
+ mm/slub.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/mm/slub.c b/mm/slub.c
+index f9b56cb439e709..23e57a8fe55b46 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -5342,7 +5342,12 @@ static void *___kmalloc_large_node(size_t size, gfp_t flags, int node)
+ {
+ 	struct page *page;
+ 	void *ptr = NULL;
+-	unsigned int order = get_order(size);
++	unsigned int order;
++
++	if (WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE, flags))
++		return NULL;
++
++	order = get_order(size);
+ 
+ 	if (unlikely(flags & GFP_SLAB_BUG_MASK))
+ 		flags = kmalloc_fix_flags(flags);

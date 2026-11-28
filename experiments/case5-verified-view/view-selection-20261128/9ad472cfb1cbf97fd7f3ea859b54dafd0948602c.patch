@@ -1,0 +1,48 @@
+From 9ad472cfb1cbf97fd7f3ea859b54dafd0948602c Mon Sep 17 00:00:00 2001
+From: Aristeu Rozanski <aris@ruivo.org>
+Date: Thu, 27 Aug 2026 21:55:43 -0400
+Subject: [PATCH] mm: gup: move pmd_protnone() into gup_fast_pmd_leaf()
+
+Make pmd handling match pud handling by calling pmd_protnone()
+inside gup_fast_pmd_leaf().
+
+Suggested-by: David Hildenbrand <david@kernel.org>
+Link: https://lore.kernel.org/all/85e760cf-b994-40db-8d13-221feee55c60@redhat.com/T/#u
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: John Hubbard <jhubbard@nvidia.com>
+Cc: Peter Xu <peterx@redhat.com>
+Signed-off-by: Aristeu Rozanski <aris@ruivo.org>
+Link: https://patch.msgid.link/20260828015542.245315718@ruivo.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ mm/gup.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/mm/gup.c b/mm/gup.c
+index eb898ea1ee22e5..bd981ab3975143 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -2929,6 +2929,10 @@ static int gup_fast_pmd_leaf(pmd_t orig, pmd_t *pmdp, unsigned long addr,
+ 	struct folio *folio;
+ 	int refs;
+ 
++	/* See gup_fast_pte_range() */
++	if (pmd_protnone(orig))
++		return 0;
++
+ 	if (!pmd_access_permitted(orig, flags & FOLL_WRITE))
+ 		return 0;
+ 
+@@ -3024,10 +3028,6 @@ static int gup_fast_pmd_range(pud_t *pudp, pud_t pud, unsigned long addr,
+ 			return 0;
+ 
+ 		if (unlikely(pmd_leaf(pmd))) {
+-			/* See gup_fast_pte_range() */
+-			if (pmd_protnone(pmd))
+-				return 0;
+-
+ 			if (!gup_fast_pmd_leaf(pmd, pmdp, addr, next, flags,
+ 				pages, nr))
+ 				return 0;

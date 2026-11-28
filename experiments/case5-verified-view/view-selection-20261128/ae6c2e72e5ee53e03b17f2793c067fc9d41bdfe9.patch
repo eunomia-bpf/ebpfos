@@ -1,0 +1,90 @@
+From ae6c2e72e5ee53e03b17f2793c067fc9d41bdfe9 Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Thu, 10 Sep 2026 17:48:01 +0200
+Subject: [PATCH] fs: move unshare_fd() to fs/file.c
+
+Move unshare_fd() where the rest of the descriptor table lifecycle
+helpers live.
+
+No functional changes.
+
+Link: https://patch.msgid.link/20260910-work-coredump-unlock-self-v4-3-a5c1800dc930@kernel.org
+Reviewed-by: NeilBrown <neil@brown.name>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/file.c               | 18 ++++++++++++++++++
+ include/linux/fdtable.h |  1 +
+ kernel/fork.c           | 18 ------------------
+ 3 files changed, 19 insertions(+), 18 deletions(-)
+
+diff --git a/fs/file.c b/fs/file.c
+index 462a9991334a48..6edc355b7df0ba 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -531,6 +531,24 @@ struct files_struct *dup_fd(struct files_struct *oldf, struct fd_range *range)
+ 	return newf;
+ }
+ 
++/*
++ * Unshare file descriptor table if it is being shared
++ */
++int unshare_fd(unsigned long unshare_flags, struct files_struct **new_fdp)
++{
++	struct files_struct *fd = current->files;
++
++	if ((unshare_flags & CLONE_FILES) &&
++	    (fd && atomic_read(&fd->count) > 1)) {
++		fd = dup_fd(fd, NULL);
++		if (IS_ERR(fd))
++			return PTR_ERR(fd);
++		*new_fdp = fd;
++	}
++
++	return 0;
++}
++
+ static struct fdtable *close_files(struct files_struct * files)
+ {
+ 	/*
+diff --git a/include/linux/fdtable.h b/include/linux/fdtable.h
+index 270ee830f206e6..2bd8adb194b307 100644
+--- a/include/linux/fdtable.h
++++ b/include/linux/fdtable.h
+@@ -102,6 +102,7 @@ struct task_struct;
+ void put_files_struct(struct files_struct *fs);
+ void switch_files_struct(struct task_struct *tsk, struct files_struct *files);
+ int unshare_files(void);
++int unshare_fd(unsigned long unshare_flags, struct files_struct **new_fdp);
+ enum fd_range_flags {
+ 	/* Leave behind all descriptors outside of the specified range. */
+ 	FD_RANGE_EXCEPT		= (1U << 0),
+diff --git a/kernel/fork.c b/kernel/fork.c
+index f09ca97411a2b6..9daf6e94bd5d3e 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -3210,24 +3210,6 @@ static int unshare_fs(unsigned long unshare_flags, struct fs_struct **new_fsp)
+ 	return 0;
+ }
+ 
+-/*
+- * Unshare file descriptor table if it is being shared
+- */
+-static int unshare_fd(unsigned long unshare_flags, struct files_struct **new_fdp)
+-{
+-	struct files_struct *fd = current->files;
+-
+-	if ((unshare_flags & CLONE_FILES) &&
+-	    (fd && atomic_read(&fd->count) > 1)) {
+-		fd = dup_fd(fd, NULL);
+-		if (IS_ERR(fd))
+-			return PTR_ERR(fd);
+-		*new_fdp = fd;
+-	}
+-
+-	return 0;
+-}
+-
+ /*
+  * unshare allows a process to 'unshare' part of the process
+  * context which was originally shared using clone.  copy_*

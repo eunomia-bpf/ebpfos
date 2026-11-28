@@ -1,0 +1,93 @@
+From 31116e528f19545220250209fc5ee71a5a2295ec Mon Sep 17 00:00:00 2001
+From: Christian Brauner <brauner@kernel.org>
+Date: Thu, 10 Sep 2026 17:48:00 +0200
+Subject: [PATCH] fs: add switch_files_struct()
+
+Add switch_files_struct() to install another table on a task. It
+consumes the reference to the new table and puts the old one. Convert
+every place that switches a descriptor table except unshare_files().
+
+No functional changes.
+
+Link: https://patch.msgid.link/20260910-work-coredump-unlock-self-v4-2-a5c1800dc930@kernel.org
+Reviewed-by: NeilBrown <neil@brown.name>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/file.c               | 23 +++++++++++------------
+ include/linux/fdtable.h |  1 +
+ kernel/fork.c           |  6 ++----
+ 3 files changed, 14 insertions(+), 16 deletions(-)
+
+diff --git a/fs/file.c b/fs/file.c
+index 5ba7a5bdb113fe..462a9991334a48 100644
+--- a/fs/file.c
++++ b/fs/file.c
+@@ -575,16 +575,18 @@ void put_files_struct(struct files_struct *files)
+ 	}
+ }
+ 
+-void exit_files(struct task_struct *tsk)
++/* Install @files on @tsk, consuming the reference, and put the old table. */
++void switch_files_struct(struct task_struct *tsk, struct files_struct *files)
+ {
+-	struct files_struct * files = tsk->files;
++	scoped_guard(task_lock, tsk)
++		swap(tsk->files, files);
++	put_files_struct(files);
++}
+ 
+-	if (files) {
+-		task_lock(tsk);
+-		tsk->files = NULL;
+-		task_unlock(tsk);
+-		put_files_struct(files);
+-	}
++void exit_files(struct task_struct *tsk)
++{
++	if (tsk->files)
++		switch_files_struct(tsk, NULL);
+ }
+ 
+ struct files_struct init_files = {
+@@ -983,10 +985,7 @@ SYSCALL_DEFINE3(close_range, unsigned int, fd, unsigned int, max_fd,
+ 		 * We're done closing the files we were supposed to. Time to install
+ 		 * the new file descriptor table and drop the old one.
+ 		 */
+-		task_lock(me);
+-		me->files = cur_fds;
+-		task_unlock(me);
+-		put_files_struct(fds);
++		switch_files_struct(me, cur_fds);
+ 	}
+ 
+ 	return 0;
+diff --git a/include/linux/fdtable.h b/include/linux/fdtable.h
+index afdfaad381df16..270ee830f206e6 100644
+--- a/include/linux/fdtable.h
++++ b/include/linux/fdtable.h
+@@ -100,6 +100,7 @@ static inline bool close_on_exec(unsigned int fd, const struct files_struct *fil
+ struct task_struct;
+ 
+ void put_files_struct(struct files_struct *fs);
++void switch_files_struct(struct task_struct *tsk, struct files_struct *files);
+ int unshare_files(void);
+ enum fd_range_flags {
+ 	/* Leave behind all descriptors outside of the specified range. */
+diff --git a/kernel/fork.c b/kernel/fork.c
+index a5934a3176346b..f09ca97411a2b6 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -3323,10 +3323,8 @@ int ksys_unshare(unsigned long unshare_flags)
+ 		if (new_fs)
+ 			new_fs = switch_fs_struct(new_fs);
+ 
+-		if (new_fd) {
+-			guard(task_lock)(current);
+-			swap(current->files, new_fd);
+-		}
++		if (new_fd)
++			switch_files_struct(current, no_free_ptr(new_fd));
+ 
+ 		if (new_cred) {
+ 			/* Install the new user namespace */
