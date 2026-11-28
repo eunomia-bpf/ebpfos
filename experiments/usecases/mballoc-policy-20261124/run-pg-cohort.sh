@@ -3,7 +3,10 @@
 set -u
 T=/workspaces/store/trees/edit-loop-native
 D=/workspaces/repository/experiments/usecases/mballoc-policy-20261124
-OUT=$T/raw/mballoc-r4-pg-cohort-readyfix-20261127
+cohort=${2:-readyfix-20261127}
+OUT=$T/raw/mballoc-r4-pg-cohort-$cohort
+RUN_PREFIX=20261127-mballoc-r4-pg-readyfix
+[ "$cohort" = readyfix-20261127 ] || RUN_PREFIX=mballoc-r4-pg-$cohort
 run_arm() {
  pair=$1
  arm=$2
@@ -16,7 +19,7 @@ run_arm() {
   --template "$T/raw/mballoc-policy-20261124/pg-flags.ext4" \
   --disk "$OUT/pair-$pair-$arm.ext4" --pgbench-scale 200 --pgbench-seconds 60 \
   --sequential-scan ${PREPARE_ONLY:+--prepare-only} -- \
-  --tree "$T" --image native --run "20261127-mballoc-r4-pg-readyfix-pair-$pair-$arm" \
+  --tree "$T" --image native --run "$RUN_PREFIX-pair-$pair-$arm" \
   --switch-application database --scope-from-start $extra switch-run \
   > "$OUT/pair-$pair-$arm.runner${PREPARE_ONLY:+.prepare}.log" 2>&1
  rc=$?

@@ -1084,7 +1084,7 @@ def switch_workload(a, execute=False):
     build_path = (str(requested_build_path) if requested_build_path is not None else
                   '/sys/fs/cgroup/case4-'+a.switch_application+'/case4-build'
                   if a.switch_package else '/sys/fs/cgroup/case4-build')
-    hold_services=bool(build_disk or getattr(a,'container_hook',None))
+    hold_services=bool(build_disk or getattr(a,'container_hook',None) or getattr(a,'service_data_disk',None))
     if build_disk:
         from experiments.perf.attribution.compilation import DISK_SETUP, stage_files, disk_args
         files.update(stage_files())
@@ -1132,8 +1132,9 @@ set -e
 echo "$client_status" > /output/{app}.client-rc
 $bb cat /proc/uptime > /output/{app}.client-end
 '''
-        if build_disk and a.switch_diagnostic and app == 'redis':
-            # CSV suppresses Redis's periodic throughput output. Waiting for
+        if ((build_disk and a.switch_diagnostic) or getattr(a,'service_data_disk',None)) and app == 'redis':
+            # CSV suppresses Redis's periodic throughput output on both the
+            # build-disk and service-data-disk profiles. Waiting for
             # a million-request client can therefore exceed the console-idle
             # allowance even while requests complete. Report SET/GET counters
             # only when they advance; INFO itself never advances these values.
