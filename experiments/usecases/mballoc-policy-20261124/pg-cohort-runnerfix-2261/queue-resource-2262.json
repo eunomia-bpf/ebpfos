@@ -1,0 +1,69 @@
+{
+  "job": 2262,
+  "trial": "1795862711446449232",
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=4294967296",
+      "--",
+      "python3",
+      "experiments/usecases/mballoc-policy-20261124/pg-cohort-report.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--cohort",
+      "runnerfix-20261128",
+      "--out",
+      "experiments/usecases/mballoc-policy-20261124/pg-cohort-runnerfix-2261"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "heavy",
+    "memory_gib": 4.0
+  },
+  "receipt": {
+    "job": "2262",
+    "key": "job-2262",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2262/trials/1795862711446449232/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "heavy",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-28T10:45:11.946368143Z",
+          "start": "2026-11-28T12:11:40.794138513Z",
+          "end": "2026-11-28T12:11:42.377623145Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795867902.7313302,
+    "returncode": 0
+  },
+  "memory": [
+    {
+      "budget_bytes": 4294967296,
+      "declared_budget_bytes": 4294967296,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "event": "start"
+    },
+    {
+      "budget_bytes": 4294967296,
+      "declared_budget_bytes": 4294967296,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 26562560,
+      "sampled_tree_pss_peak_bytes": 19709952,
+      "pss_fallback_processes": 0,
+      "aggregate_budget_exceeded": false,
+      "event": "end"
+    }
+  ],
+  "owned_live_members": []
+}

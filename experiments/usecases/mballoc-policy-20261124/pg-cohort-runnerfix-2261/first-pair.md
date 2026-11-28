@@ -1,3 +1,5 @@
+This is the preserved first-pair snapshot. The complete five-pair result is in interpretation.md.
+
 # Repaired cohort2261, first pair only
 
 The new cohort is1/5 pairs complete. No five-pair keep/withdraw decision or median is reported. The two earlier historical pairs remain separate and the original failed rows are unchanged. Pair00 original/r4 runner and original read-only extent measure both returned0; pair01 is continuing in the same queued job.

@@ -1,0 +1,126 @@
+[
+  {
+    "file": "00-original.raw.tar.gz",
+    "files": 178,
+    "bytes": 1389974,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-00-original.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-00-original.ext4.gz",
+    "compressed_disk_bytes": 411524426,
+    "compressed_disk_allocated_bytes": 411529216,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "00-r4.raw.tar.gz",
+    "files": 212,
+    "bytes": 2218900,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-00-r4.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-00-r4.ext4.gz",
+    "compressed_disk_bytes": 451376679,
+    "compressed_disk_allocated_bytes": 451383296,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "01-original.raw.tar.gz",
+    "files": 178,
+    "bytes": 2650252,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-01-original.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-01-original.ext4.gz",
+    "compressed_disk_bytes": 474620298,
+    "compressed_disk_allocated_bytes": 474628096,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "01-r4.raw.tar.gz",
+    "files": 212,
+    "bytes": 2352287,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-01-r4.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-01-r4.ext4.gz",
+    "compressed_disk_bytes": 459529061,
+    "compressed_disk_allocated_bytes": 459534336,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "02-original.raw.tar.gz",
+    "files": 178,
+    "bytes": 1671440,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-02-original.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-02-original.ext4.gz",
+    "compressed_disk_bytes": 424215981,
+    "compressed_disk_allocated_bytes": 424222720,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "02-r4.raw.tar.gz",
+    "files": 212,
+    "bytes": 2588369,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-02-r4.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-02-r4.ext4.gz",
+    "compressed_disk_bytes": 469908800,
+    "compressed_disk_allocated_bytes": 469913600,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "03-original.raw.tar.gz",
+    "files": 178,
+    "bytes": 2168276,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-03-original.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-03-original.ext4.gz",
+    "compressed_disk_bytes": 456110755,
+    "compressed_disk_allocated_bytes": 456118272,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "03-r4.raw.tar.gz",
+    "files": 212,
+    "bytes": 2265547,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-03-r4.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-03-r4.ext4.gz",
+    "compressed_disk_bytes": 455899098,
+    "compressed_disk_allocated_bytes": 455905280,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "04-original.raw.tar.gz",
+    "files": 178,
+    "bytes": 1606131,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-04-original.ext4",
+    "disk_bytes": null,
+    "disk_allocated_bytes": null,
+    "compressed_disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-04-original.ext4.gz",
+    "compressed_disk_bytes": 422765706,
+    "compressed_disk_allocated_bytes": 422772736,
+    "disk_storage_observed": "gzip_only"
+  },
+  {
+    "file": "04-r4.raw.tar.gz",
+    "files": 212,
+    "bytes": 1555935,
+    "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-04-r4.ext4",
+    "disk_bytes": 8589934592,
+    "disk_allocated_bytes": 4788932608,
+    "compressed_disk": null,
+    "compressed_disk_bytes": null,
+    "compressed_disk_allocated_bytes": null,
+    "disk_storage_observed": "raw_only"
+  },
+  {
+    "file": "cohort-metadata.raw.tar.gz",
+    "bytes": 5991
+  }
+]

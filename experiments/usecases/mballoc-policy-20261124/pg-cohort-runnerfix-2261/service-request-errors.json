@@ -1,0 +1,272 @@
+[
+  {
+    "pair": "00",
+    "arm": "original",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "00",
+    "arm": "r4",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "01",
+    "arm": "original",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "01",
+    "arm": "r4",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "02",
+    "arm": "original",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "02",
+    "arm": "r4",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "03",
+    "arm": "original",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "03",
+    "arm": "r4",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "04",
+    "arm": "original",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  },
+  {
+    "pair": "04",
+    "arm": "r4",
+    "errors": {
+      "nginx.requests": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "nginx.p99": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "redis.set": {},
+      "redis.set.p99": {},
+      "redis.get": {},
+      "redis.get.p99": {},
+      "postgres.transactions": {},
+      "postgres.latency": {},
+      "postgres.p99": {}
+    }
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "observed_utc": "2026-11-28T12:18:54.104605+00:00",
+  "images": [
+    {
+      "pair": "00",
+      "arm": "original",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-00-original.ext4.gz",
+        "bytes": 411524426,
+        "allocated_bytes": 411529216
+      }
+    },
+    {
+      "pair": "00",
+      "arm": "r4",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-00-r4.ext4.gz",
+        "bytes": 451376679,
+        "allocated_bytes": 451383296
+      }
+    },
+    {
+      "pair": "01",
+      "arm": "original",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-01-original.ext4.gz",
+        "bytes": 474620298,
+        "allocated_bytes": 474628096
+      }
+    },
+    {
+      "pair": "01",
+      "arm": "r4",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-01-r4.ext4.gz",
+        "bytes": 459529061,
+        "allocated_bytes": 459534336
+      }
+    },
+    {
+      "pair": "02",
+      "arm": "original",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-02-original.ext4.gz",
+        "bytes": 424215981,
+        "allocated_bytes": 424222720
+      }
+    },
+    {
+      "pair": "02",
+      "arm": "r4",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-02-r4.ext4.gz",
+        "bytes": 469908800,
+        "allocated_bytes": 469913600
+      }
+    },
+    {
+      "pair": "03",
+      "arm": "original",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-03-original.ext4.gz",
+        "bytes": 456110755,
+        "allocated_bytes": 456118272
+      }
+    },
+    {
+      "pair": "03",
+      "arm": "r4",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-03-r4.ext4.gz",
+        "bytes": 455899098,
+        "allocated_bytes": 455905280
+      }
+    },
+    {
+      "pair": "04",
+      "arm": "original",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-04-original.ext4.gz",
+        "bytes": 422765706,
+        "allocated_bytes": 422772736
+      }
+    },
+    {
+      "pair": "04",
+      "arm": "r4",
+      "raw": null,
+      "gzip": {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-runnerfix-20261128/pair-04-r4.ext4.gz",
+        "bytes": 424862510,
+        "allocated_bytes": 424869888
+      }
+    }
+  ],
+  "note": "Coordinator owns lossless compression after measurement; raw+gzip can coexist during compression. Reports do not read images; gunzip before any later image-dependent operation."
+}
