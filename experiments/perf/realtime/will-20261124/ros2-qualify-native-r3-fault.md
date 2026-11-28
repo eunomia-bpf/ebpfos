@@ -2598,3 +2598,13 @@ allocator defect or the silent phase of2381. Continue the incomplete
 untimed saved-task diagnosis with unchanged component/commands/settings
 and120s snapshot/600s wall bounds, preserving this failed attempt. No
 scoped timed arm is repeated, and no new performance metric is available.
+
+2388/trial1795910128965953586 starts23:55:29UTC on c06b9f06f5,
+selected VERIFY/kvm/8GiB reference with12GiB address-space bound and24GiB
+available at preflight. The actual selected command resolves to this trial's
+request; preparation returns0 and all four generated shells pass sh-n.
+Only the output path changes from2387, preserving that startup failure.
+The component, original untimed first-arm command,120s snapshot and600s
+wall bounds remain. Boot, task-stack delivery and source attribution are
+pending; no corrected-publication or performance claim follows from the
+queue selection. Compact selection: silent-tasks-qmp-start-2388/selection.json.
