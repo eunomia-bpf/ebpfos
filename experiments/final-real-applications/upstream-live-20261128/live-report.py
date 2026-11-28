@@ -179,16 +179,27 @@ if a.stream_plan:
     for index,planned in enumerate(stream_plan['records'],1):
         observed=next((r for r in steps if r['index']==index),{})
         functions=observed.get('functions',[])
-        errors=list(observed.get('errors',[]))
+        errors=[] if planned.get('package')else[planned.get('cause','no produced package')]
         receipt=read_json(a.source/('guest/stream-'+str(index-1)+'/publication.json'),{})
         loads={copy['load']['program']:copy['load'] for function in receipt.get('functions',[])
                for copy in function.get('copies',[])if copy.get('load')}
+        log_path=a.source/('guest/stream-'+str(index-1)+'/loader.log.gz')
+        diagnostics=[]
+        if log_path.exists():
+            diagnostics=list(dict.fromkeys(line for line in gzip.decompress(log_path.read_bytes()).decode(errors='replace').splitlines()
+                if 'failed to find BTF for extern' in line or 'failed to find the address for kernel symbol' in line
+                or 'variable args is unsupported' in line or 'pipeline bug: load ' in line))
         for member in functions:
             load=loads.get(member['program'],{})
             binding=load.get('target_binding')or{}
             entry_rows.append(dict(index=index,commit=planned['commit'],**member,
+                final_load_error=load.get('load_error'),final_program_id=load.get('program_id'),
                 target_binding_error=binding.get('error'),
                 refusal=load.get('native_rejection')or load.get('rejection')))
+            if not member['table_only']and not member['program_id']:
+                errors.append(member['target']+': final load_error='+str(load.get('load_error')))
+        errors.extend(diagnostics)
+        if observed.get('selection_returncode'):errors.append('policy selection errno '+str(observed.get('selection_errno')))
         text=[r for r in functions if not r['table_only']]
         bound=observed.get('bound_entries',0)
         requested=planned.get('entries',0)

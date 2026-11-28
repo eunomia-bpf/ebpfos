@@ -1,0 +1,84 @@
+index,commit,target,program,program_id,target_btf_id,table_only,load_error,execution_tier,target_binding_error,refusal
+2,3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97,__ext4_read_dirblock,__ext4_read_dirblock,17,53349,False,0,trusted,0,
+2,3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97,ext4_split_extent_at,ext4_split_extent_at,0,83302,False,-524,,,"The function __ext4_error_inode with variable args is unsupported.
+trusted kernel tier: no resident native target; no entry binding
+trusted kernel tier: safety proof skipped
+verification time 4078 usec
+stack depth 80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+3,e9c6e0b8e096255feb71ec996c77bdfbe9c36e91,ext4_fc_init_inode,ext4_fc_init_inode,46,82844,False,0,trusted,0,
+4,7f473f971382d73a58e386afa7efdaac294b89f0,ext4_fc_init_inode,ext4_fc_init_inode,74,82844,False,0,trusted,0,
+5,b3060e96533dc3157fc6d3d45dc19927c566977b,ext4_fc_init_inode,ext4_fc_init_inode,102,82844,False,0,trusted,0,
+6,2b9b216628fd9352f9c791701c8990d05736aa90,ext4_fc_init_inode,ext4_fc_init_inode,130,82844,False,0,trusted,0,
+7,22d887e06a57261df58404c8dce50c4ef37549ed,ext4_fc_destroy_dentry_cache,ext4_fc_destroy_dentry_cache,0,82838,False,0,,,
+7,22d887e06a57261df58404c8dce50c4ef37549ed,ext4_fc_init_dentry_cache,ext4_fc_init_dentry_cache,0,82843,True,0,,,"ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.
+verification time 810 usec
+stack depth 80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+7,22d887e06a57261df58404c8dce50c4ef37549ed,ext4_fc_init_inode,ext4_fc_init_inode,160,82844,False,0,trusted,0,
+7,22d887e06a57261df58404c8dce50c4ef37549ed,ext4_fc_update_stats,ext4_fc_update_stats,158,82867,False,0,trusted,0,
+8,d2f6e83bbbef31169ea363af4277f5c09c914eda,ext4_fc_destroy_dentry_cache,ext4_fc_destroy_dentry_cache,0,82838,False,0,,,
+8,d2f6e83bbbef31169ea363af4277f5c09c914eda,ext4_fc_init_dentry_cache,ext4_fc_init_dentry_cache,0,82843,True,0,,,"ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.
+verification time 211 usec
+stack depth 80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+8,d2f6e83bbbef31169ea363af4277f5c09c914eda,ext4_fc_init_inode,ext4_fc_init_inode,193,82844,False,0,trusted,0,
+8,d2f6e83bbbef31169ea363af4277f5c09c914eda,ext4_fc_update_stats,ext4_fc_update_stats,191,82867,False,0,trusted,0,
+9,56bb0b64f4b198bad5ce674509c10793d471148f,ext4_fast_commit_init,ext4_fast_commit_init,231,82826,False,0,trusted,0,
+9,56bb0b64f4b198bad5ce674509c10793d471148f,ext4_fc_destroy_dentry_cache,ext4_fc_destroy_dentry_cache,0,82838,False,-2,,,
+9,56bb0b64f4b198bad5ce674509c10793d471148f,ext4_fc_init_dentry_cache,ext4_fc_init_dentry_cache,0,82843,True,-2,,,"ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.
+verification time 283 usec
+stack depth 80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+9,56bb0b64f4b198bad5ce674509c10793d471148f,ext4_fc_init_inode,ext4_fc_init_inode,226,82844,False,0,trusted,0,
+9,56bb0b64f4b198bad5ce674509c10793d471148f,ext4_fc_update_stats,ext4_fc_update_stats,224,82867,False,0,trusted,0,
+10,3ca1d19c1971ac4f25478eafb741e726bf2d5954,ext4_fast_commit_init,ext4_fast_commit_init,269,82826,False,0,trusted,0,
+10,3ca1d19c1971ac4f25478eafb741e726bf2d5954,ext4_fc_destroy_dentry_cache,ext4_fc_destroy_dentry_cache,0,82838,False,-2,,,
+10,3ca1d19c1971ac4f25478eafb741e726bf2d5954,ext4_fc_init_dentry_cache,ext4_fc_init_dentry_cache,0,82843,True,-2,,,"ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.
+verification time 373 usec
+stack depth 80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+10,3ca1d19c1971ac4f25478eafb741e726bf2d5954,ext4_fc_init_inode,ext4_fc_init_inode,265,82844,False,0,trusted,0,
+10,3ca1d19c1971ac4f25478eafb741e726bf2d5954,ext4_fc_update_stats,ext4_fc_update_stats,263,82867,False,0,trusted,0,
+10,3ca1d19c1971ac4f25478eafb741e726bf2d5954,ext4fs_dirhash,ext4fs_dirhash,0,83416,False,-2,,,"The function __ext4_warning_inode with variable args is unsupported.
+The function __ext4_warning with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str'.
+verification time 783 usec
+stack depth 96
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_destroy_dentry_cache,ext4_fc_destroy_dentry_cache,0,82838,False,0,,,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_init_dentry_cache,ext4_fc_init_dentry_cache,0,82843,True,0,,,"ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.
+verification time 365 usec
+stack depth 80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_init_inode,ext4_fc_init_inode,303,82844,False,0,trusted,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_update_stats,ext4_fc_update_stats,301,82867,False,0,trusted,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4fs_dirhash,ext4fs_dirhash,0,83416,False,-2,,,"The function __ext4_warning_inode with variable args is unsupported.
+The function __ext4_warning with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str'.
+verification time 488 usec
+stack depth 96
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_destroy_dentry_cache,ext4_fc_destroy_dentry_cache,0,82838,False,0,,,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_init_dentry_cache,ext4_fc_init_dentry_cache,0,82843,True,0,,,"ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.
+verification time 668 usec
+stack depth 80
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_init_inode,ext4_fc_init_inode,339,82844,False,0,trusted,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_update_stats,ext4_fc_update_stats,337,82867,False,0,trusted,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4fs_dirhash,ext4fs_dirhash,0,83416,False,-2,,,"The function __ext4_warning_inode with variable args is unsupported.
+The function __ext4_warning with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str'.
+verification time 986 usec
+stack depth 96
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"

@@ -1,0 +1,15 @@
+index,commit,observable_version,independent_version,any_entry_applied,source_prefix_complete
+1,769e143b115a4af75ecbc6d4e39d58b3e6fe2099,stage-01,True,False,True
+2,3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97,stage-04,True,True,True
+3,e9c6e0b8e096255feb71ec996c77bdfbe9c36e91,stage-08,True,True,True
+4,7f473f971382d73a58e386afa7efdaac294b89f0,stage-09,True,True,True
+5,b3060e96533dc3157fc6d3d45dc19927c566977b,stage-10,True,True,True
+6,2b9b216628fd9352f9c791701c8990d05736aa90,stage-11,True,True,True
+7,22d887e06a57261df58404c8dce50c4ef37549ed,stage-12,True,True,True
+8,d2f6e83bbbef31169ea363af4277f5c09c914eda,stage-13,True,True,True
+9,56bb0b64f4b198bad5ce674509c10793d471148f,stage-14,True,True,True
+10,3ca1d19c1971ac4f25478eafb741e726bf2d5954,stage-16,True,True,True
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,stage-17,True,True,True
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,stage-18,True,True,False
+12,786a9941c727d5cebdc40557bb28117c9d0c21ad,stage-18,False,,False
+12,aa17449d60c7f088d4ffb77044d88c4692fc76bb,stage-18,False,,False
