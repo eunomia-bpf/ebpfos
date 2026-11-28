@@ -99,7 +99,7 @@ def within_boot_results(out,clients,events,switches,requested_seconds=30):
     return summary
 
 
-def within_boot_guest_results(out,events):
+def within_boot_guest_results(out,events,*,include_build=True):
     """Add the same libbpf task and pgbench transaction logs to segment rows."""
     path=out/'segments.csv'
     with path.open()as stream:rows=list(csv.DictReader(stream))
@@ -107,7 +107,9 @@ def within_boot_guest_results(out,events):
     guest=out/'guest'
     logs=[p for p in guest.glob('segment-pgbench.*.gz')
           if all(part.isdecimal()for part in p.name[len('segment-pgbench.'):-len('.gz')].split('.'))]
-    available={'postgres':bool(logs),'build':(guest/'segment-builds.jsonl.gz').exists()}
+    available={'postgres':bool(logs)}
+    if include_build:available['build']=(guest/'segment-builds.jsonl.gz').exists()
+    applications=('postgres','build')if include_build else('postgres',)
     for source in logs:
         with gzip.open(source,'rt')as stream:
             for line_number,line in enumerate(stream,1):
@@ -125,11 +127,15 @@ def within_boot_guest_results(out,events):
                 for window in windows:
                     if 'begin'in window and'end'in window and window['begin']['guest_monotonic_ns']<=build['begin_ns']<window['end']['guest_monotonic_ns']:
                         groups.setdefault(('build',window['segment']),[]).append(build['metrics']['wall_ns']/1e6);break
-    for application in ('postgres','build'):
+    for application in applications:
         for index in range(max((int(r['segment'])for r in rows),default=-1)+1):
             reference=next(r for r in rows if int(r['segment'])==index)
             row={key:value for key,value in reference.items()if key not in ['requests','throughput','p99_ms','median_ms','max_ms','completions_after_end']}
             values=sorted(groups.get((application,index),[]));seconds=float(reference['seconds'])if reference['seconds']else None
+            if not include_build and application=='postgres':
+                window=next((w for w in windows if w['segment']==index),{})
+                seconds=(window['end']['guest_realtime_ns']-window['begin']['guest_realtime_ns'])/1e9 if 'begin'in window and'end'in window else None
+                row['seconds']=seconds
             row.update(application=application,side='selected',requests=len(values)if seconds and available[application] else None,
                 throughput=len(values)/seconds if seconds and available[application] else None,p99_ms=values[math.ceil(.99*len(values))-1]if values else None,
                 median_ms=statistics.median(values)if values else None,max_ms=max(values)if values else None,completions_after_end=None)
@@ -138,7 +144,7 @@ def within_boot_guest_results(out,events):
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     pairs=[]
     for index in range(max((int(r['segment'])for r in rows),default=0)):
-        for application in ('postgres','build'):
+        for application in applications:
             adjacent=[r for r in rows if int(r['segment'])in(index,index+1)and r['application']==application]
             arms={r['variant']:r for r in adjacent};image,upstream=arms.get('image'),arms.get('upstream')
             pairs.append(dict(pair=index,left_segment=index,right_segment=index+1,order='-'.join(r['variant']for r in adjacent),
@@ -150,9 +156,9 @@ def within_boot_guest_results(out,events):
     (out/'guest-segment-observations.json').write_text(json.dumps(dict(parse_errors=parse_errors,
         transaction_logs=[p.name for p in logs],missing_log_populations=[key for key,value in available.items()if not value],
         assignment='pgbench logged realtime timestamps; builds by guest monotonic start, entire task duration retained',
-        build_force='make --always-make in the one guest output directory; no output cleaning'),indent=2)+'\n')
+        build_force='make --always-make in the one guest output directory; no output cleaning'if include_build else None),indent=2)+'\n')
     summary=json.loads((out/'within-boot-summary.json').read_text())
-    for application in ('postgres','build'):
+    for application in applications:
         for metric in ['throughput_upstream_over_image','p99_upstream_over_image','median_upstream_over_image']:
             values=[r[metric]for r in pairs if r['application']==application and r[metric]is not None]
             summary['ratios'][application+'_'+metric]=dict(observed=len(values),median=statistics.median(values)if values else None,min=min(values)if values else None,max=max(values)if values else None)
@@ -1108,7 +1114,7 @@ def main():
             (out/'host-error.json').write_text(json.dumps(state, default=str)+'\n')
     if state.get('error') or not state.get('report',{}).get('passed'): raise ValueError('CS2 network baseline failed; raw retained')
     if gzip.decompress((out/'guest/complete.gz').read_bytes()).strip()!=b'baseline-complete': raise ValueError('guest incomplete')
-    if a.within_boot_switches and (a.build_data_disk or a.postgres_data_disk):within_boot_guest_results(out,phase_events)
+    if a.within_boot_switches and (a.build_data_disk or a.postgres_data_disk):within_boot_guest_results(out,phase_events,include_build=bool(a.build_data_disk))
     devices={}
     for side in ('selected','peer'):
         driver=gzip.decompress((out/f'guest/{side}-driver-after.gz').read_bytes()).decode()
