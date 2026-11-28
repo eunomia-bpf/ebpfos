@@ -345,3 +345,11 @@ component's helper closure/recording coverage, retaining the original lifetime
 behavior for diagnosis, then identify the writer before another timed arm.
 All raw, selected request/receipt and lifecycle addresses remain under
 component/recording-results. This diagnostic supplies no timing result.
+
+The recording coverage correction marks its three private helpers always_inline
+and selects only public roots (bind, mm_free, prepare, compose, put). The
+existing producer --roots selection keeps helper definitions inside those
+callers instead of allowing imports of their old Native bodies. No new
+recording point, lifetime change, check or timing change is introduced.
+After production, retained load IR identifies whether copy_table and
+free_mapping are still external before the one untimed diagnostic continues.

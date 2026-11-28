@@ -4,7 +4,7 @@
  * CPU is sampled at the call site; owner is the mapping or text-view identity.
  * No lifetime repair, refusal or extra allocation is introduced here. */
 
-static void free_mapping(struct ptview_mm *binding)
+static __always_inline void free_mapping(struct ptview_mm *binding)
 {
  struct ptview_table *table, *next;
  struct module *owner;
@@ -23,7 +23,7 @@ static void free_mapping(struct ptview_mm *binding)
 
 
 
-static void *copy_table(struct ptview_mm *binding, void *source)
+static __always_inline void *copy_table(struct ptview_mm *binding, void *source)
 {
  struct ptview_table *table;
  /* Reuse a previously copied path when changes share a page-table page. */
@@ -39,7 +39,7 @@ static void *copy_table(struct ptview_mm *binding, void *source)
 
 
 
-static int map_page(struct ptview_mm *binding, const struct ptview_page *page)
+static __always_inline int map_page(struct ptview_mm *binding, const struct ptview_page *page)
 {
  unsigned long address = page->address;
  pgd_t *pgd = binding->root + pgd_index(address);

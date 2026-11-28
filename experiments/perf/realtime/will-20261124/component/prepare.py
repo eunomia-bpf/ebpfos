@@ -43,12 +43,14 @@ def main():
                         default=Path(__file__).with_name('ptview-drain.c'))
     parser.add_argument('--source', default='kernel/ebpfos/ptview.c')
     parser.add_argument('--recipe', type=Path, default=Path('kernel/ebpfos/.ptview.o.cmd'))
+    parser.add_argument('--roots', nargs='+', help='publication roots; other replaced definitions stay in their callers')
     args = parser.parse_args()
 
     source = ROOT / 'kernel' / args.source
     scan = importlib.import_module('experiments.usecases.component-composition.alternate').scan
     functions = tuple(name for name, _, _ in scan(args.definition.read_text()))
-    record = dict(targets=list(functions), source=str(source),
+    roots = tuple(args.roots or functions)
+    record = dict(targets=list(roots), definitions=list(functions), source=str(source),
                   definition=str(args.definition), recipe=str(args.recipe),
                   image_build=False, guest=False, publication=False)
     if args.dry_run:
@@ -68,8 +70,8 @@ def main():
     write_if_changed(overlay, json.dumps(dict(version=0, roots=[dict(type='file',
         name=str(source.resolve()), **{'external-contents': str(changed.resolve()),
         'use-external-name': False})]), indent=2) + '\n')
-    entries = prepare(args.tree, args.recipe, list(functions), args.out / 'component',
-                     source=source, overlay=overlay, targets=list(functions), original=True)
+    entries = prepare(args.tree, args.recipe, list(roots), args.out / 'component',
+                     source=source, overlay=overlay, targets=list(roots), original=True)
     compiler = args.tree / 'compiler'
     image = args.tree / 'inputs/native.vmlinux'
     resolver = TargetBindings(image, census=compiler / 'census-unit',
