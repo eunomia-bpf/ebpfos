@@ -1,0 +1,32 @@
+{
+  "observations": [
+    {
+      "event": "build-action-rq2-failure",
+      "condition": "ebpfos",
+      "repetition": 1,
+      "stage": "run",
+      "errno": 38,
+      "pass": false
+    },
+    {
+      "event": "build-action-rq2-summary",
+      "condition": "ebpfos",
+      "repetition": 1,
+      "scales": 1,
+      "samples_per_scale": 1,
+      "completed_samples": 0,
+      "pass": false
+    }
+  ],
+  "publication": {
+    "returncode": 1,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "publication_error": 0,
+    "restoration_error": 0
+  }
+}

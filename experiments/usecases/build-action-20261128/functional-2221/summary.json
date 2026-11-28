@@ -1,0 +1,22 @@
+{
+  "observations": [
+    {
+      "event": "build-action-rq2-failure",
+      "condition": "overlay",
+      "repetition": 1,
+      "stage": "run",
+      "errno": 38,
+      "pass": false
+    },
+    {
+      "event": "build-action-rq2-summary",
+      "condition": "overlay",
+      "repetition": 1,
+      "scales": 1,
+      "samples_per_scale": 1,
+      "completed_samples": 0,
+      "pass": false
+    }
+  ],
+  "publication": null
+}

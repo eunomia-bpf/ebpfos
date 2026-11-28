@@ -1,0 +1,39 @@
+{
+  "job": 2225,
+  "trial": "1795852942392055663",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T08:02:22.834334296Z",
+      "start": "2026-11-28T08:02:31.317250915Z",
+      "end": "2026-11-28T08:02:39.283254101Z",
+      "result": {
+        "Failed": 1
+      }
+    }
+  },
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/usecases/build-action-20261128/run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-functional-overlay-cgroupino-20261128",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-view-r1-20261128/package",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-userspace-cgroupino-20261128",
+      "--bazel",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-dependencies-20261128/bazel-6.5.0-linux-x86_64",
+      "--condition",
+      "overlay"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "kvm",
+    "memory_gib": 12.0
+  }
+}
