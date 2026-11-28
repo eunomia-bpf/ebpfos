@@ -310,3 +310,9 @@ that missing evidence. The unstarted callback regression is queued again
 behind the changed scoped run2146, using the same2136 trusted release component,
 original eleven segments/ten transitions and the retained post-loader witness.
 No userspace candidate FD holder or new diagnostic run is added.
+
+Standalone review2150 completed0 with four open rows, each pending4 and zero
+covered; no normal verdict was recovered or inferred. Its full report and
+receipt are retained beside the2147/2148 diagnostics. The queued callback
+regression is2149/trial1795835961839520069, after2146; actual publication,
+post-loader callback execution and retained-memory observations remain pending.
