@@ -124,7 +124,7 @@ def patch(disk, arm, record, scale=None, seconds=None, scan=False, prepare=False
         # and powers off, so the host observes checkpointed inode metadata.
         before, ending, after = script.rpartition('exit "$status"')
         if ending:
-            script = before + ('/bin/busybox sync\n'
+            script = before + ('set +e\n/bin/busybox sync\n'
                 '/bin/busybox umount /service-data > /output/service-data-unmount.stdout '
                 '2>/output/service-data-unmount.stderr\n'
                 'echo $? > /output/service-data-unmount.rc\n') + ending + after
