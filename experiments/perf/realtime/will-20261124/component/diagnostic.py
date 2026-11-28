@@ -122,11 +122,14 @@ def guest_head_watch(seeds=()):
         report(dict(registration, errno=0, id=identity[0]))
     all_cpu_writes = any(row.get('all_cpu_writes') for row in seeds)
     if all_cpu_writes:
-        # Four Normal-zone unmovable heads use the four hardware slots on
-        # every execution CPU. No software allocator probe runs in this mode.
+        # Normal-zone unmovable heads are watched on the requested CPUs.
+        # Foreign-only mode avoids trapping ordinary local allocations.
+        # No software allocator probe runs in this mode.
         for row in seeds:
             report(dict(row,event='head_seed'))
             for cpu in streams:
+                if row.get('foreign_cpu_writes') and cpu == row['cpu']:
+                    continue
                 watch_head(row, cpu)
         report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
         kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
@@ -262,6 +265,7 @@ def main():
     p.add_argument('--watch-pcp', action='store_true', help='untimed head writes and filtered malformed unlinks for all notified order0 PCP heads')
     p.add_argument('--watch-seed', type=Path, help='retained perf report supplying observed head addresses before asynchronous notifications')
     p.add_argument('--watch-normal-head-writes', action='store_true', help='observe each seeded Normal-zone unmovable head on every CPU, without software allocator probes')
+    p.add_argument('--watch-foreign-head-writes', action='store_true', help='in Normal-head mode observe each head only from CPUs other than its owner')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     if a.analyze_pages:
@@ -279,7 +283,8 @@ def main():
         config['pcp_watch_seeds'] = [{k:r[k] for k in ('zone','cpu','address')}
             for r in seed['registrations'] if r.get('event') == 'register' and r.get('errno') == 0]
         if a.watch_normal_head_writes:
-            config['pcp_watch_seeds'] = [dict(row,all_cpu_writes=True)
+            config['pcp_watch_seeds'] = [dict(row,all_cpu_writes=True,
+                                            foreign_cpu_writes=a.watch_foreign_head_writes)
                 for row in config['pcp_watch_seeds'] if row['zone']==1]
     a.out.mkdir(parents=True, exist_ok=True)
     capture = None if a.prepare_only else CompressedPerfStream(a.out)
