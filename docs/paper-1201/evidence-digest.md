@@ -377,20 +377,29 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
    补跑：把 namei_ext 的 select_portal 策略写成路径查找函数的新版本（第 23 项的系统调用部分），在 c642 上按 cgroup 发布。用 agent_workspace 负载跑 Native/AOT 各 10 对，同时跑一个 peer cgroup 用原版，并和 namei_ext 的钩子版对照，报告查找密集负载的吞吐差别。如果时间允许，再加 P1 ext4 mballoc 按 cgroup 的策略，报告 PostgreSQL 长跑后的碎片和吞吐。
 2. **性能没有原版基线，全部在争用的共享主机上测。**
    补跑（已执行，结论见 §七 第 3 项）：`quiet-host-20261124/config.json` 的四条三臂命令（stock→Native→AOT，各 10 轮，共 120 臂）在 will 上用 `--quiet-lock` 跑过一遍；quiet 标记只是本 lane 声明，其他 lane 的 guest 仍可与它重叠（cycle 0 就被 1638 挤过，Redis 因此重跑 1646），并补跑 ext4 Native 同一次启动的 11 段。论文表改用这批数，报告 AOT/stock 和 Native/stock。
-3. **case 3、case 5 的决定性数字是空的，case 2 没有真实 agent 的收益。**
-   补跑：
-   - case 3：1530 产出 loop 包后，做 Native/AOT 资格运行，再跑 40 个计时臂；另加一组共享配置臂，报告控制环延迟分布相对 1 ms 周期，以及 PostgreSQL 吞吐。
-   - case 5：用已编译的 dev_in_maps、set_layers_via_fds、splice_read 和 3 个 CVE 复现程序，跑视图内和视图外（runsc 与 stock-kernel VM 两臂已跑：`gvisor-vm-20261124`（048ec1cdf0）；VM 是同一 guest 内同一容器，非双 VM 部署）。
+3. **case 3、case 5 的决定性数字是空的，case 2 没有真实 agent 的收益（11-27/28 已补上一半）。**
+   已补：
+   - case 3：PREEMPT_RT 对照已跑（作业 2009，`will-20261127/preempt-rt.md`，4c0229a235）——超期 20/18,555（0.108%）对 Native 对照 143/18,849（0.759%）；三次运行主机负载与内核都不同，只作参照。
+   - case 2：按 9b2312e512 重判 30 个构建提交，5 组 kept，首个 kept 收益 1623 距 producer 1452 共 25,777.788270558 s（78289b0587）；tcp_poll −87.8 ms 但 verified 0。
+   - case 5：runsc 与 stock-kernel VM 两臂已跑（`gvisor-vm-20261124`，048ec1cdf0；VM 是同一 guest 内同一容器，非双 VM 部署），容器/peer 比值 gVisor 0.051、VM 0.918、Native 0.996。
+   仍缺：
+   - case 3 的共享配置臂与 per-process 作用域臂（`ebpfos_ptview_bind` 发布故障 fe05ea8655，需重建内核）；
+   - case 5 的 3 个 CVE 复现程序在视图内外的结果。
 4. **回滚安全：2472 证明冻结释放路径会跳进已释放代码，现在只靠 holder 永不释放来避开；13 次退役启动中 8 次整体失败。**
-   补跑：
+   已补：
+   - 那组 10 次对照跑了：同样 2 GiB、11 段、编译加服务，只跑镜像组合、不换组件，**10/10 通过、0 条 guest OOM、0 次失败返回**（`will-20261124/no-replacement-controls-20261125.csv`，a21368e553）；boot 间散布 2.0× HTTP、2.5× Redis、2.3× PostgreSQL。
+   - holder 保留量：整版本 842 程序 / 24,425,202 B JIT / 14,872,576 B memlock；只保留存地址可达的 381 程序后 17,309,535 B / 9,465,856 B，释放 461 个，slab 约还回 194 MiB（`retirement-20261125.md` §1，a21368e553）。
+   - 修正后的 release 引导回归 2151 走通：11 段 / 10 次迁移全完成、入口发布恢复 800/800、操作 36/36、错误 0/0/0（d572e419ea）。
+   仍缺：
    - 剩余的 Native 1359–1362 和 AOT 1417；
-   - 一组 10 次的对照：同样 2 GiB、编译加服务，只跑镜像组合，不换组件，看 OOM 和 HTTP 连续性失败率是不是负载本身就有；
-   - 报告 holder 保留的累计内存。
+   - 即使保留量减到 381 个程序，cc1 仍在构建环被 OOM 杀死（stored-address holder 臂 1721），所以"8 次失败"的成因是已发布图集的内存压力，不是 holder 的 15 MB。
 5. **整组件和全部 case study 都跑在 trusted 层，verified 层只覆盖 12.6% 的 ext4 和 20.8% 的 virtio；检查器误拒 11/28；103 对修复里抓到 0 个 bug。**
-   补跑：
-   - 按 1386 的方式跑 AOT ext4 分层替换（99 verified/743 trusted），再跑一次 case 4 或 case 2 的 verified 层发布；
-   - 在 safety 和 eval 里给出 11 个误拒的类别；
-   - 把真实修复的结论改写成"在可加载的 22 个版本位上前后判定相同"。这条是写作而不是运行。
+   已补：
+   - AOT ext4 分层替换跑了：1720，99 个 verified 全部由普通 verifier 收进 verified 层、743 trusted，800/800 入口换上并恢复，加载 12,161 verified / 108,552 trusted、0 拒绝（`retirement-20261125.md` §3，c83292f1b4）。
+   - 真实修复的判定改成按"类型判定的槽位"计：206 个槽位里 26 个两端都拒、11 个两端都过、0 个"拒→过"，121 个无终局判定（defect-pairs-20261128，11398c714f）；40 对内存安全集里旧拒新过 1 对（292a673a6e）。
+   仍缺：
+   - 在 safety 和 eval 里按类别写出 11 个误拒；
+   - case 4 或 case 2 的 verified 层发布。
 
 ## 2026-11-25 22:10 UTC 状态（coordinator，按审稿人十二项逐条对照已推送的结果）
 
