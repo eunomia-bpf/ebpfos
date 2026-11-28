@@ -83,11 +83,10 @@ def guest_head_watch():
                 fcntl.ioctl(fd,0x2400,0)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
-    # Two execute slots per CPU retain the allocation result and the actual
-    # argument immediately before decision_put, beside the two zone heads.
-    # They observe Native instruction boundaries without relocated kprobes.
-    for name, address in (('ebpfos_rule_resolve+0x3f',0xffffffff813e03df),
-                          ('ebpfos_operations_for_object+0xe4',0xffffffff813def34)):
+    # Observe list_del before either neighbour write. A stale prev can avoid
+    # the head-write watch entirely; the execute sample retains that unlink.
+    # The two populated-zone head slots remain unchanged beside this slot.
+    for name, address in (('__rmqueue_pcplist+0x7eb',0xffffffff8145ceeb),):
         for cpu in streams:
             try:
                 attr = ctypes.create_string_buffer(128)
@@ -204,7 +203,7 @@ def main():
         '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
                   stopped_cpu_observation=a.observe_stall,
-                  question=('Does the local decision release use its allocated object before the first invalid PCP unlink?'
+                  question=('Which first-node unlink has a prev different from its PCP head before publication fails?'
                             if a.watch_pcp else 'Which retained ptview page is returned before the PCP unlink fails?'),
                   sequence=('console lifecycle records' if a.watch_pcp else
                             'existing printk ring sequence from /dev/kmsg'), config=config)
@@ -757,12 +756,18 @@ def decision_report(out):
     samples_by_page = defaultdict(list)
     selected_pages = set()
     boundary_counts = Counter()
+    invalid_unlinks = []
     for sample in perf['samples']:
         registers = sample['registers']
         function = symbol(sample['ip'])
         chain = [symbol(a) for a in sample['chain'] if a<0xffffffffffff0000]
         entry = dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
             function=function,chain=chain,self_next=registers.get('RCX')==registers.get('RDX'),registers=registers)
+        if function == '__rmqueue_pcplist+0x7eb':
+            boundary_counts[function] += 1
+            if registers.get('RSI') != registers.get('R13'):
+                invalid_unlinks.append(entry)
+                selected_pages.add(registers['RAX'])
         pointer_register = {'ebpfos_rule_resolve+0x3f':'RAX',
                             'ebpfos_operations_for_object+0xe4':'RDI'}.get(function)
         descriptors = {registers.get('RAX'),registers.get('RDX')}
@@ -790,14 +795,15 @@ def decision_report(out):
     result = dict(serial_lines=len(text.splitlines()),completion_markers=text.count('RT_COMPONENT_COMPLETE'),
         probe_status=re.findall(r'PTVIEW_DECISION_(?:PROBE|EVENT) (\w+) (\d+)',text),
         allocation_count=len(allocations),free_count=len(frees),distinct_free_pointers=len({f['ptr'] for f in frees}),
-        decision_boundary_samples=dict(boundary_counts),
+        decision_boundary_samples=dict(boundary_counts),invalid_unlinks=invalid_unlinks,
         decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
         raw_tracepoint_samples=len(perf['trace_samples']),pointer_rendering='raw' if perf['trace_samples'] else 'hashed',
         samples=len(perf['samples']),decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
         faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
     (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
-    print(json.dumps({k:v for k,v in result.items() if k!='joined'}))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('joined','invalid_unlinks')}))
+    print(json.dumps(dict(invalid_unlink_count=len(invalid_unlinks))))
     for row in joined:
         print(json.dumps(dict(allocation_count=len(row['allocations']),free_count=len(row['frees']),
             requested_bytes=dict(Counter(a.get('bytes_req') for a in row['allocations'])),

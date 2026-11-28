@@ -1764,3 +1764,14 @@ The earlier new_slab unlink+0x7f2 remains observed,not a proven decision
 double-free. Full raw,decoder reports and selected queue records are
 compressed in recording-results/execute-length-run-2309. No corrected
 component success or new scoped deadline/p99/interval/TPS is claimed.
+
+
+The existing observer now uses one Native execute slot perCPU at
+__rmqueue_pcplist+0x7eb,before either neighbour write,in place of the two
+decision execute slots. Both zone-head watches and the original filtered
+RAW decision events remain. The retained-data reader reports first-node
+unlinks whose prev differs from the passed list head;full registers and
+callchains stay compressed. This is observation only,not a call-path check,
+publication condition or allocator repair. Original recording component,
+first-arm command and600s untimed diagnostic remain unchanged. No timed
+cohort repeats on the failed retention component.
