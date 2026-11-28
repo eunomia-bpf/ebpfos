@@ -12,3 +12,4 @@ filtered_write_diagnostic,2338,1795897757026376232,1,600.996,0,0,0
 filtered_write_retained_analysis,2340,1795898546493379750,0,1.305,0,0,0
 independent_filter_diagnostic,2341,1795898649957766148,1,300.711,0,0,0
 independent_filter_retained_analysis,2345,1795899431041436293,0,2.800,0,0,0
+software_reader_retained_replay,2348,1795899631143725646,0,3.100,0,0,0

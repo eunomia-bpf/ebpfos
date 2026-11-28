@@ -2136,3 +2136,14 @@ publication, and never deletes delivered raw data. The reader now normalizes
 software unlink records into the existing bounded allocator-selection path,
 including self-next as malformed even when prev still equals head. Full
 software unlink counts remain separate from selected abnormal/page histories.
+
+2348/trial1795899631143725646 re-read the same2341 compressed stream using
+the changed bounded reader, return0 in3.100s. The entire derived decision
+report equals the previously retained2345 report field-for-field, including
+all10760976decoded bytes,19831allocations,13202frees,6649hardware samples
+and3loss records. This confirms retained-input compatibility;2341 did not
+deliver software unlink samples and therefore cannot validate the new
+software-record branch. Its real coverage remains for the next guest.
+All four actual prepared shells pass sh-n and the staged observer parses.
+Seven prepared files and the reader trial are retained in software-all-prepare
+and software-all-reader-2348. No timed arm or repaired publication is claimed.
