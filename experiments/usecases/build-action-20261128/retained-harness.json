@@ -1,0 +1,66 @@
+{
+  "commit": "623fcce634",
+  "files": [
+    {
+      "path": "experiments/build_action_sandboxing/namei_ext_build_action_rq2.c",
+      "bytes": 59006,
+      "sha256": "6aeb711ef6a4cd2183cb539be6f2d964b53089ee43f06da0e2e42a354d5d7601"
+    },
+    {
+      "path": "experiments/build_action_sandboxing/namei_ext_build_action_sandboxing.c",
+      "bytes": 17152,
+      "sha256": "886c0e633040cf11a74fecb99a71c75d6f90889383bd29ada7dd9459bc4c979c"
+    },
+    {
+      "path": "runner/include/namei_ext_harness.h",
+      "bytes": 2297,
+      "sha256": "a9b3b54ae1dab24111b6caf9615bd092c75859cffa43b3a5b6bc1d1707c2644a"
+    },
+    {
+      "path": "runner/src/namei_ext_harness.c",
+      "bytes": 14805,
+      "sha256": "a5957579addb859712a424d4f5ac41286322053edc30370a3281ee14b9df1c58"
+    },
+    {
+      "path": "bpf/policies/build_action_sandboxing.bpf.c",
+      "bytes": 2870,
+      "sha256": "af55a33562ffc07c23ed5a5d913e066c4422b6ed2745fe4fce975847fa59d0a0"
+    },
+    {
+      "path": "bpf/include/namei_ext_policy.h",
+      "bytes": 2798,
+      "sha256": "c7b9a254a4382cba304fc3cefd1f8c45f2cd3453428e946cb3970b89ab4362fc"
+    },
+    {
+      "path": "bpf/include/namei_ext.h",
+      "bytes": 776,
+      "sha256": "23e2a9ac97f5976a806dd6e9ea1289f0a2bd6d115e13ba2f3e8a06dd7a0205ab"
+    },
+    {
+      "path": "configs/benchmarks/build_action_rq2.mk",
+      "bytes": 473,
+      "sha256": "3e6963192ea36db88f7ac20895bd0892bd578cb4463fafab6f2c9b3624060486"
+    },
+    {
+      "path": "configs/benchmarks/workload-sources.mk",
+      "bytes": 3689,
+      "sha256": "71db6aa98041831efed98793b215060c9cc3b19fcda00870cc6b8dc8af63c54f"
+    },
+    {
+      "path": "mk/experiments/build_action_rq2.mk",
+      "bytes": 34365,
+      "sha256": "6fc2456d23da0063ff4f6154c0f2f5cdcadd651c3a744f31d256b7ba7e8c99df"
+    },
+    {
+      "path": "mk/experiments/build_action_sandboxing.mk",
+      "bytes": 5547,
+      "sha256": "200382cbd1960ff9bdb63e8c9f73a8338b66f6fe56155647922150a593b38025"
+    },
+    {
+      "path": "analysis/build_action_rq2/analyze.py",
+      "bytes": 21590,
+      "sha256": "c0327987d75cd50f6b8212fc03d78b7d5f74faa8b61311246b4d58e93918f260"
+    }
+  ],
+  "executed_on_ebpfos": false
+}
