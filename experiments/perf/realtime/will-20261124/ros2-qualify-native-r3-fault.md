@@ -1575,3 +1575,22 @@ its public roots and retains the existing decision-get reference for the VM
 lifetime without replacing/releasing an mm lease. This addresses the concrete
 repair-coverage defect;it is not a claim that2272's earlier invalid new_slab
 unlink at __rmqueue_pcplist+0x7f2 was caused by a proven decision double free.
+
+
+## Closed retention component2298
+
+0b781cff80 retains mappings and already-acquired decision references until
+VM shutdown. copy_table and map_page are always_inline private helpers;
+free_mapping is the retained no-op inside the public bind/mm_free roots.
+ebpfos_ptview_mm_retain keeps its caller's reference rather than releasing
+another binding's lease after bind dropped the mm lock. No per-call check,
+image change or benchmark change is introduced.
+Producer2298 ends15:14:06UTC,return0,three trusted publication roots. Actual
+load IR for allthree has0old copy_table/map_page/free_mapping imports and
+0graph-reclamation imports. The original2146 trial did not establish that
+coverage. Package,flat source,IR,coverage record,prepared original scoped
+commands and producer receipt are retained in recording-results/closed-retain-prepare-2298.
+This is the concrete helper-coverage repair,not a proven cause of the earlier
+invalid new_slab unlink. The changed component justifies the next original
+scoped set;its execution outcome and metrics are still pending. Standalone
+normal/site results are diagnostic and do not decide trusted publication.
