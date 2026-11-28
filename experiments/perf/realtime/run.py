@@ -542,7 +542,7 @@ echo $? > /output/stress.rc
         trace += ('/bin/busybox cat "$trace_root/trace_pipe" | '
                   '/bin/busybox tee /output/ptview-pages.trace > /dev/console &\n')
         child = output/'after-bootstrap.sh'
-        child.write_text(child.read_text().replace(SETUP, SETUP+trace, 1))
+        child.write_text(trace+child.read_text())
         workload = output/'shared-workload.sh'
         marker = 'echo CASE_REALTIME_END > /dev/console'
         workload.write_text(workload.read_text().replace(marker,
