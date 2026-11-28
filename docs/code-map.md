@@ -2434,6 +2434,8 @@ verified tiers for the exact census-selected names, and the existing loader's
 `--load-verified-tiers` option through the shared
 application runner. No kernel image is built. Requested definitions, actual bound entries
 and runtime verified-tier enforcement remain distinct.
+Its `--upstream-index` action retains upstream patches and joins changed function
+contexts to the actual 1622 publication, without compiling or running a guest.
 It is invoked manually and is outside the product pipeline.
 The case2 will [prepare.py](../experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py)
 splices its profiled kernel_init_pages proposal into one flat component input

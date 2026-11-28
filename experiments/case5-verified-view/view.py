@@ -24,6 +24,63 @@ RUNSC='/usr/bin/runsc --root=/run/runsc --network=host --ignore-cgroups do -forc
 STAGES=ROOT/'experiments/measure/rungs/04-isolation/2026-11-20/stages'
 
 
+def upstream_index(args):
+    """Retain upstream patch evidence for the functions actually loaded in 1622."""
+    import gzip
+    import re
+    from urllib.parse import urlencode
+    from urllib.request import urlopen
+    publication=args.tree/'raw/usecase-applications/20261125-will-case5-mm-aot-view-02/run/publication.json.gz'
+    actual=json.loads(gzip.decompress(publication.read_bytes()))['functions']
+    definitions={r['function']:r for r in csv.DictReader(
+        (HERE/'view-20261123/prepared/publication-definitions.csv').open())}
+    rows=[]
+    for item in actual:
+        row=definitions[item['function']]
+        rows.append(dict(function=item['function'],source=row['source'].replace('/ebpfos/source/',''),
+            tier=item['tier'],copies=len(item['copies']),
+            bound=sum(bool((c['load'].get('publication')or {}).get('published')) for c in item['copies'])))
+    paths=args.upstream_path or ['fs/overlayfs']
+    if args.dry_run:
+        print(json.dumps(dict(functions=len(rows),paths=paths,guest=False,build=False)));return
+    args.out.mkdir(parents=True,exist_ok=True)
+    with (args.out/'publication-1622.csv').open('w',newline='')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    names={r['function']for r in rows if r['tier']=='verified'}
+    def listing(path):
+        result=[]
+        for page in range(1,20):
+            url='https://api.github.com/repos/torvalds/linux/commits?'+urlencode(dict(
+                path=path,since='2026-08-09T00:00:00Z',until='2026-11-28T23:59:59Z',per_page=100,page=page))
+            target=args.out/('listing-'+path.replace('/','_')+'-'+str(page)+'.json')
+            if target.exists():items=json.loads(target.read_text())
+            else:
+                with urlopen(url,timeout=60)as response:body=response.read()
+                target.write_bytes(body);items=json.loads(body)
+            result.extend(items)
+            if len(items)<100:break
+        return result
+    with ThreadPoolExecutor(max_workers=os.cpu_count()or 1)as pool:
+        commits={r['sha']:r for items in pool.map(listing,paths)for r in items}
+    def patch(item):
+        commit,record=item
+        target=args.out/(commit+'.patch')
+        if not target.exists():
+            with urlopen('https://github.com/torvalds/linux/commit/'+commit+'.patch',timeout=60)as response:
+                target.write_bytes(response.read())
+        text=target.read_text(errors='replace')
+        functions=sorted({name for line in text.splitlines()if line.startswith('@@')
+            for name in re.findall(r'\b([A-Za-z_]\w*)\s*\(',line.split('@@')[-1])if name in names})
+        return dict(commit=commit,functions=functions,
+            userspace_test_paths=re.findall(r'^diff --git a/(tools/testing/selftests/\S+) ',text,re.M),
+            merged_date=record['commit']['committer']['date'],patch=str(target),
+            source_url='https://github.com/torvalds/linux/commit/'+commit)
+    with ThreadPoolExecutor(max_workers=os.cpu_count()or 1)as pool:records=list(pool.map(patch,commits.items()))
+    (args.out/'upstream-index.json').write_text(json.dumps(records,indent=2)+'\n')
+    for record in records:
+        if record['functions']:print(record['commit'],','.join(record['functions']),len(record['userspace_test_paths']))
+
+
 def selection(rows):
     counts=Counter(row['function'] for row in rows)
     selected=[];excluded=[]
@@ -409,6 +466,8 @@ def main():
     parser.add_argument('--files',type=Path,default=Path('/workspaces/store/trees/edit-loop-native/inputs/prepared/export/files.json'))
     parser.add_argument('--reproducers',type=Path,default=HERE/'view-20261123/reproducers.json')
     parser.add_argument('--out',type=Path)
+    parser.add_argument('--upstream-index',action='store_true')
+    parser.add_argument('--upstream-path',action='append')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--prepare-runtime',action='store_true')
@@ -425,6 +484,7 @@ def main():
 
     parser.add_argument('--run')
     args=parser.parse_args()
+    if args.upstream_index:upstream_index(args);return
     if args.guest_file_operations:raise SystemExit(file_operations())
     if args.gvisor_bundle:raise SystemExit(gvisor_bundle(args.gvisor_bundle))
     if args.build_reproducers:raise SystemExit(build_reproducers(args))
