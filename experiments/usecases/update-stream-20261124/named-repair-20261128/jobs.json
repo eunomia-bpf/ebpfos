@@ -296,8 +296,9 @@
   {
     "job": 2354,
     "status": {
-      "Stashed": {
-        "enqueue_at": null
+      "Running": {
+        "enqueued_at": "2026-11-28T23:45:48.172273651Z",
+        "start": "2026-11-28T23:45:48.421925113Z"
       }
     },
     "request_path": "/workspaces/store/queue/job-2354/trials/1795900753666485109/request.json",
@@ -651,9 +652,11 @@
   {
     "job": 2383,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-28T23:25:10.420471237Z",
-        "start": "2026-11-28T23:25:10.599039548Z"
+        "start": "2026-11-28T23:25:10.599039548Z",
+        "end": "2026-11-28T23:45:11.555329349Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2383/trials/1795908309906810580/request.json",
@@ -682,8 +685,11 @@
   {
     "job": 2384,
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-28T23:34:03.992203418Z"
+      "Done": {
+        "enqueued_at": "2026-11-28T23:34:03.992203418Z",
+        "start": "2026-11-28T23:45:12.199745962Z",
+        "end": "2026-11-28T23:45:17.825326499Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2384/trials/1795908843462232923/request.json",
