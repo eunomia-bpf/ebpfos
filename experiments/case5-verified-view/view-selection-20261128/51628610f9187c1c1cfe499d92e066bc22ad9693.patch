@@ -1,0 +1,198 @@
+From 51628610f9187c1c1cfe499d92e066bc22ad9693 Mon Sep 17 00:00:00 2001
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 2 Nov 2026 16:28:04 -0800
+Subject: [PATCH] vfs: fix take_dentry_name_snapshot() semantics
+
+The take_dentry_name_snapshot() function would keep trying to take a
+reference on a dentry name forever, even if that dentry had been
+released and the dentry name would never become valid.
+
+All normal users held a reference to the dentry, but this "dentry name
+is dead" could hit the overlayfs RCU walk case, and Amir fixed it by
+adding a new try_take_dentry_name_snapshot() that returns on failure.
+See commit 15c6bd5cf109 ("vfs: add try_take_dentry_name_snapshot()").
+
+However, that fix was uncomfortably ugly, and the new "try" version was
+subtly buggy in that it would also fail spuriously during a rename. The
+only current user of that doesn't really care: a spurious failure would
+result in the lookup just exiting RCU mode and being retried with the
+dentry ref held (using the non-try version), but this all just rubbed me
+the wrong way.
+
+Instead of introducing a new and differently buggy helper, this just
+makes take_dentry_name_snapshot() deal with all these situations
+correctly.
+
+It does that by instead of retrying when the external name reference
+cannot be taken, it now retries purely based on the dentry sequence
+counter. That means that if the external name reference failed due to a
+rename, we will correctly retry it, but if it fails because the dentry
+is dead and the name really is gone, it will now return that failure
+rather than looping forever.
+
+In this model, take_dentry_name_snapshot() will never return a failure
+when a dentry ref is held, so the existing non-overlayfs users don't
+need to care and they can safely ignore the return value.
+
+And users that don't hold a reference (ie currently only that overlayfs
+case) can use the improved take_dentry_name_snapshot() function safely
+and it won't loop forever when racing with the dentry being free'd.
+
+To make this all really robust and easy to use for any possible new use
+cases, the failure case will not just return false, but also make sure
+that the returned name will be empty, and that you can still call
+release_dentry_name_snapshot() on the name.
+
+But since there won't actually be anything to release on failure, you
+can also do what overlayfs does: return an error and *not* call the
+release function.
+
+IOW, instead of two different functions that each had their own problem
+cases, we're now back to just one single function that is robust and
+easy to use in all situations. Knock wood.
+
+Link: https://lore.kernel.org/all/CAHk-=wiPhTLn1p0ZHx-7SMdk4_zazqDK1k7MMEn9scRfqeDgtw@mail.gmail.com/
+Fixes: 15c6bd5cf109 ("vfs: add try_take_dentry_name_snapshot()")
+Cc: Amir Goldstein <amir73il@gmail.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+---
+ fs/dcache.c            | 67 +++++++++++++++++++-----------------------
+ fs/overlayfs/super.c   | 10 ++-----
+ include/linux/dcache.h |  3 +-
+ 3 files changed, 34 insertions(+), 46 deletions(-)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 409f841e058e43..9264f08537415b 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -359,58 +359,51 @@ static inline int dname_external(const struct dentry *dentry)
+ 	return dentry->d_name.name != dentry->d_shortname.string;
+ }
+ 
+-static bool __take_dentry_name_snapshot(struct name_snapshot *name,
+-					struct dentry *dentry, bool retry)
++static bool try_name_snapshot(struct name_snapshot *name, struct dentry *dentry)
+ {
+-	unsigned seq;
+-	const unsigned char *s;
++	const unsigned char *s = READ_ONCE(dentry->d_name.name);
++	struct external_name *p;
+ 
+-	rcu_read_lock();
+-retry:
+-	seq = read_seqcount_begin(&dentry->d_seq);
+-	s = READ_ONCE(dentry->d_name.name);
+ 	name->name.hash_len = dentry->d_name.hash_len;
+ 	name->name.name = name->inline_name.string;
+ 	if (likely(s == dentry->d_shortname.string)) {
+ 		name->inline_name = dentry->d_shortname;
+-	} else {
+-		struct external_name *p;
+-		p = container_of(s, struct external_name, name[0]);
+-		// get a valid reference
+-		if (unlikely(!atomic_inc_not_zero(&p->count))) {
+-			if (retry)
+-				goto retry;
+-			rcu_read_unlock();
+-			return false;
+-		}
+-		name->name.name = s;
++		return true;
+ 	}
+-	if (read_seqcount_retry(&dentry->d_seq, seq)) {
+-		release_dentry_name_snapshot(name);
+-		goto retry;
++
++	// Try to get a valid external reference
++	//
++	// In case we fail to get a ref, 'name.name' will
++	// point to the inline_name, which we leave as an
++	// empty name. release_dentry_name_snapshot() can
++	// be called regardless.
++	p = container_of(s, struct external_name, name[0]);
++	if (unlikely(!atomic_inc_not_zero(&p->count))) {
++		name->name.len = 0;
++		name->inline_name.string[0] = 0;
++		return false;
+ 	}
+-	rcu_read_unlock();
++
++	// We got a ref and the name is now needs to be
++	// free'd regardless of whether the sequence count
++	// matches or not
++	name->name.name = s;
+ 	return true;
+ }
+ 
+-void take_dentry_name_snapshot(struct name_snapshot *name, struct dentry *dentry)
++bool take_dentry_name_snapshot(struct name_snapshot *name, struct dentry *dentry)
+ {
+-	__take_dentry_name_snapshot(name, dentry, true);
++	guard(rcu)();
++	for (;;) {
++		unsigned seq = read_seqcount_begin(&dentry->d_seq);
++		bool retval = try_name_snapshot(name, dentry);
++		if (!read_seqcount_retry(&dentry->d_seq, seq))
++			return retval;
++		release_dentry_name_snapshot(name);
++	}
+ }
+ EXPORT_SYMBOL(take_dentry_name_snapshot);
+ 
+-/*
+- * For a caller that holds no reference on @dentry, e.g. in RCU walk.
+- * The external name of a dead dentry has a zero refcount forever, so
+- * take_dentry_name_snapshot() would retry without end.  Fail instead.
+- */
+-bool try_take_dentry_name_snapshot(struct name_snapshot *name,
+-				   struct dentry *dentry)
+-{
+-	return __take_dentry_name_snapshot(name, dentry, false);
+-}
+-EXPORT_SYMBOL(try_take_dentry_name_snapshot);
+-
+ void release_dentry_name_snapshot(struct name_snapshot *name)
+ {
+ 	if (unlikely(name->name.name != name->inline_name.string)) {
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index 08695a99f4f930..d9174eaccce2da 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -100,17 +100,13 @@ static int ovl_revalidate_real(struct dentry *d, unsigned int flags, bool weak)
+ 			dir = d_inode_rcu(parent);
+ 			if (!dir)
+ 				return -ECHILD;
+-			/*
+-			 * Nothing pins d in RCU walk: eviction of the overlay
+-			 * inode may drop the last reference at any time.
+-			 */
+-			if (!try_take_dentry_name_snapshot(&n, d))
+-				return -ECHILD;
+ 		} else {
+ 			parent = dget_parent(d);
+ 			dir = d_inode(parent);
+-			take_dentry_name_snapshot(&n, d);
+ 		}
++		/* In RCU walk the dentry name may go away at any time */
++		if (!take_dentry_name_snapshot(&n, d))
++			return -ECHILD;
+ 		ret = d->d_op->d_revalidate(dir, &n.name, d, flags);
+ 		release_dentry_name_snapshot(&n);
+ 		if (!(flags & LOOKUP_RCU))
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index 84b0cfe4ed0e78..aaa4ba7a129917 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -664,8 +664,7 @@ struct name_snapshot {
+ 	struct qstr name;
+ 	union shortname_store inline_name;
+ };
+-void take_dentry_name_snapshot(struct name_snapshot *, struct dentry *);
+-bool try_take_dentry_name_snapshot(struct name_snapshot *, struct dentry *);
++bool take_dentry_name_snapshot(struct name_snapshot *, struct dentry *);
+ void release_dentry_name_snapshot(struct name_snapshot *);
+ 
+ static inline struct dentry *d_first_child(const struct dentry *dentry)

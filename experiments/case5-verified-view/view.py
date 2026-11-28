@@ -60,8 +60,9 @@ def upstream_index(args):
             result.extend(items)
             if len(items)<100:break
         return result
-    with ThreadPoolExecutor(max_workers=os.cpu_count()or 1)as pool:
-        commits={r['sha']:r for items in pool.map(listing,paths)for r in items}
+    with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
+        commits={r['sha']:r for items in pool.map(listing,paths)for r in items
+                 if len(r.get('parents',[]))==1}
     def patch(item):
         commit,record=item
         target=args.out/(commit+'.patch')
@@ -73,9 +74,15 @@ def upstream_index(args):
             for name in re.findall(r'\b([A-Za-z_]\w*)\s*\(',line.split('@@')[-1])if name in names})
         return dict(commit=commit,functions=functions,
             userspace_test_paths=re.findall(r'^diff --git a/(tools/testing/selftests/\S+) ',text,re.M),
+            fixes=re.findall(r'^Fixes: ([0-9a-f]+)',text,re.M),
+            userspace_code=bool(re.search(r'^\s*#include\s+[<\"]',text,re.M)),
             merged_date=record['commit']['committer']['date'],patch=str(target),
             source_url='https://github.com/torvalds/linux/commit/'+commit)
-    with ThreadPoolExecutor(max_workers=os.cpu_count()or 1)as pool:records=list(pool.map(patch,commits.items()))
+    previous=args.out/'upstream-index.json'
+    retained={r['commit']:r for r in json.loads(previous.read_text())}if previous.exists()else{}
+    with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
+        retained.update((r['commit'],r)for r in pool.map(patch,commits.items()))
+    records=sorted(retained.values(),key=lambda r:(r['merged_date'],r['commit']),reverse=True)
     (args.out/'upstream-index.json').write_text(json.dumps(records,indent=2)+'\n')
     for record in records:
         if record['functions']:print(record['commit'],','.join(record['functions']),len(record['userspace_test_paths']))

@@ -1,0 +1,2958 @@
+From 0ecd56573c1f272c72298154a3854380876dbb7c Mon Sep 17 00:00:00 2001
+From: Jan Kara <jack@suse.cz>
+Date: Tue, 4 Aug 2026 12:41:13 +0200
+Subject: [PATCH 01/28] ext4: Avoid entering writeback paths during fastcommit
+ replay
+
+Fastcommit replay effectively happens in nojournal mode. This results in
+ext4_mark_iloc_dirty() setting I_METADATA_WRITEBACK flag and as a result
+we end up entering filesystem writeback functions. However during
+fastcommit replay s_writepages_rwsem isn't initialized yet and hence we
+crash.
+
+Fix the problem by avoiding setting I_METADATA_WRITEBACK during
+fastcommit replay. Journal replay flushes the whole block device after
+replay anyway so all metadata is properly persisted and replay is faster
+this way as a bonus.
+
+Fixes: c26339e1df33 ("ext4: Fix data integrity writeout issues in nojournal mode")
+Reported-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
+Reported-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Signed-off-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260804104112.93202-2-jack@suse.cz
+Tested-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
+Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/ext4/inode.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index bd4b778df9eb27..26f0f9714f03cf 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -6456,9 +6456,10 @@ int ext4_chunk_trans_blocks(struct inode *inode, int nrblocks)
+ int ext4_mark_iloc_dirty(handle_t *handle,
+ 			 struct inode *inode, struct ext4_iloc *iloc)
+ {
++	struct super_block *sb = inode->i_sb;
+ 	int err = 0;
+ 
+-	err = ext4_emergency_state(inode->i_sb);
++	err = ext4_emergency_state(sb);
+ 	if (unlikely(err)) {
+ 		put_bh(iloc->bh);
+ 		return err;
+@@ -6473,9 +6474,13 @@ int ext4_mark_iloc_dirty(handle_t *handle,
+ 	put_bh(iloc->bh);
+ 	/*
+ 	 * Mark that there's metadata writeout pending for the inode so that it
+-	 * gets properly flushed on fsync(2) and similar.
++	 * gets properly flushed on fsync(2) and similar. We don't bother for
++	 * fastcommit replay as that flushes the whole bdev afterwards anyway.
++	 * It is faster this way and we avoid entering fs writeback paths which
++	 * aren't fully initialized yet.
+ 	 */
+-	if (!EXT4_SB(inode->i_sb)->s_journal) {
++	if (!ext4_handle_valid(handle) &&
++	    !(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY)) {
+ 		/*
+ 		 * Inode didn't need to go through dirtying, make sure it is
+ 		 * attached to wb so that writeback can handle it.
+
+From 82e9343260dfc6dda6349f285d9a5eac3e0738d7 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
+Date: Fri, 14 Aug 2026 10:20:05 +0000
+Subject: [PATCH 02/28] nsfs: keep namespace tree fields stable until after RCU
+ grace period
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+struct ns_common overlays struct ns_tree with the rcu_head used by kfree_rcu().
+That lets the deferred-free machinery overwrite ns_id and __ns_ref_active as
+soon as a namespace is queued for freeing, even though nsfs tree walkers may
+still read those fields under RCU after ns_tree_remove(). KASAN reports slab
+UAF.
+
+Keep the tree state and deferred-free callback storage separate. Namespace tree
+readers can then continue to validate and take references until the grace
+period has elapsed.
+
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Link: https://patch.msgid.link/20260814102005.1939777-1-Jeremy.Jean@oss.cyber.gouv.fr
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ include/linux/ns/ns_common_types.h | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/include/linux/ns/ns_common_types.h b/include/linux/ns/ns_common_types.h
+index ea45c54e4435ed..6ed6b497831c7a 100644
+--- a/include/linux/ns/ns_common_types.h
++++ b/include/linux/ns/ns_common_types.h
+@@ -116,10 +116,8 @@ struct ns_common {
+ 	struct dentry *stashed;
+ 	const struct proc_ns_operations *ops;
+ 	unsigned int inum;
+-	union {
+-		struct ns_tree;
+-		struct rcu_head ns_rcu;
+-	};
++	struct ns_tree;
++	struct rcu_head ns_rcu;
+ };
+ 
+ #define to_ns_common(__ns)                                    \
+
+From 55a4c98abb9694b067c6a031d11501f06b6b523c Mon Sep 17 00:00:00 2001
+From: Ali Ahmet Memis <ali@iusegentoo.com>
+Date: Sat, 1 Aug 2026 10:12:57 +0300
+Subject: [PATCH 03/28] ufs: create the root dentry after loading cylinder
+ metadata
+
+ufs_fill_super() installed sb->s_root before it loaded the cylinder
+group structures for a writable mount:
+
+	sb->s_root = d_make_root(inode);
+	...
+	if (!sb_rdonly(sb))
+		if (!ufs_read_cylinder_structures(sb))
+			goto failed;
+
+When ufs_read_cylinder_structures() failed, the error path freed the
+in-core superblock information and set sb->s_fs_info to NULL while
+sb->s_root stayed installed. get_tree_bdev() then reached
+deactivate_locked_super(), and because s_root was present,
+generic_shutdown_super() called sync_filesystem() and the put_super
+operation. Both dereference UFS_SB(sb), which is now NULL, so a mount
+that fails only while reading the cylinder groups oopses during
+teardown. A crafted image whose first cylinder group cannot be read
+reaches this path.
+
+Load the cylinder group metadata first and create the root dentry last,
+so the superblock is published to the VFS only once it is fully set up.
+ufs_setup_cstotal() and ufs_read_cylinder_structures() take only the
+super_block and do not use the root inode, so the reordering is safe.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ali Ahmet Memis <ali@iusegentoo.com>
+Link: https://patch.msgid.link/20260801071306.59484-2-ali@iusegentoo.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/ufs/super.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/fs/ufs/super.c b/fs/ufs/super.c
+index 6dcf6d048cce85..3569ac92b065bb 100644
+--- a/fs/ufs/super.c
++++ b/fs/ufs/super.c
+@@ -1199,6 +1199,15 @@ static int ufs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	sb->s_maxbytes = ufs_max_bytes(sb);
+ 	sb->s_max_links = UFS_LINK_MAX;
+ 
++	ufs_setup_cstotal(sb);
++	/*
++	 * Read cylinder group structures
++	 */
++	if (!sb_rdonly(sb))
++		if (!ufs_read_cylinder_structures(sb))
++			goto failed;
++
++	/* create the root dentry last, once UFS_SB(sb) is fully set up */
+ 	inode = ufs_iget(sb, UFS_ROOTINO);
+ 	if (IS_ERR(inode)) {
+ 		ret = PTR_ERR(inode);
+@@ -1210,14 +1219,6 @@ static int ufs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		goto failed;
+ 	}
+ 
+-	ufs_setup_cstotal(sb);
+-	/*
+-	 * Read cylinder group structures
+-	 */
+-	if (!sb_rdonly(sb))
+-		if (!ufs_read_cylinder_structures(sb))
+-			goto failed;
+-
+ 	UFSD("EXIT\n");
+ 	return 0;
+ 
+
+From c9d263be26806d388129fab8c6904bed197fc6af Mon Sep 17 00:00:00 2001
+From: Ali Ahmet Memis <ali@iusegentoo.com>
+Date: Sat, 1 Aug 2026 10:12:58 +0300
+Subject: [PATCH 04/28] ufs: validate cylinder group metadata before caching it
+
+ufs_read_cylinder() copies the cylinder group index and the rotor
+positions straight from the on-disk group and caches them without any
+check:
+
+	ucpi->c_cgx    = fs32_to_cpu(sb, ucg->cg_cgx);
+	ucpi->c_rotor  = fs32_to_cpu(sb, ucg->cg_rotor);
+	ucpi->c_frotor = fs32_to_cpu(sb, ucg->cg_frotor);
+	ucpi->c_irotor = fs32_to_cpu(sb, ucg->cg_irotor);
+
+They are then used as indices during allocation and free:
+
+  - c_cgx indexes the cylinder summary array as
+    UFS_SB(sb)->fs_cs(ucpi->c_cgx), so a value past s_ncg writes a 32
+    bit count outside the s_csp allocation.
+
+  - c_frotor becomes a bitmap scan start, start = c_frotor >> 3, and
+    then length = ((s_fpg + 7) >> 3) - start. A start beyond the block
+    bitmap wraps the unsigned length to a huge value, so ubh_scanc()
+    walks far past the cylinder group buffers. c_irotor drives the
+    inode bitmap the same way.
+
+A crafted image can set any of these freely, turning an ordinary
+allocation into an out of bounds access.
+
+Reject a cylinder group whose recorded index does not match the group
+being read, or whose rotors fall outside the group, before the metadata
+is cached. Valid filesystems keep cg_cgx equal to the group number and
+the rotors within the group, so only malformed images are rejected.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ali Ahmet Memis <ali@iusegentoo.com>
+Link: https://patch.msgid.link/20260801071306.59484-3-ali@iusegentoo.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/ufs/cylinder.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/fs/ufs/cylinder.c b/fs/ufs/cylinder.c
+index a2813270c303ed..b930ee1cf85307 100644
+--- a/fs/ufs/cylinder.c
++++ b/fs/ufs/cylinder.c
+@@ -68,6 +68,16 @@ static bool ufs_read_cylinder(struct super_block *sb,
+ 	ucpi->c_clustersumoff = fs32_to_cpu(sb, ucg->cg_u.cg_44.cg_clustersumoff);
+ 	ucpi->c_clusteroff = fs32_to_cpu(sb, ucg->cg_u.cg_44.cg_clusteroff);
+ 	ucpi->c_nclusterblks = fs32_to_cpu(sb, ucg->cg_u.cg_44.cg_nclusterblks);
++
++	/* these on-disk values become array and bitmap indices */
++	if (ucpi->c_cgx != cgno ||
++	    ucpi->c_rotor >= uspi->s_fpg ||
++	    ucpi->c_frotor >= uspi->s_fpg ||
++	    ucpi->c_irotor >= uspi->s_ipg) {
++		ufs_error(sb, __func__,
++			  "inconsistent metadata in cylinder group %u\n", cgno);
++		goto failed;
++	}
+ 	UFSD("EXIT\n");
+ 	return true;
+ 	
+
+From 08edfb34ee9ca54383970c65ed3a6013e84f5e16 Mon Sep 17 00:00:00 2001
+From: Ali Ahmet Memis <ali@iusegentoo.com>
+Date: Sat, 1 Aug 2026 04:39:32 +0300
+Subject: [PATCH 05/28] ufs: do not treat unreadable directory blocks as empty
+
+ufs_empty_dir() scans every directory block to decide whether a
+directory is empty before rmdir() removes it. When ufs_get_folio()
+cannot read or validate a block it returns an error pointer, and the
+loop currently skips that block with continue and keeps scanning the
+remaining blocks.
+
+If none of the readable blocks hold an entry, the function returns 1
+and the caller unlinks the directory. A directory whose contents live
+in a block that cannot be read, for example because of an I/O error or
+corrupted directory metadata, is therefore seen as empty and removed,
+losing the entries it still holds.
+
+Follow the ext2 behaviour and treat an unreadable block as a reason to
+consider the directory not empty, so rmdir() fails instead of
+discarding data that could not be verified.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Ali Ahmet Memis <ali@iusegentoo.com>
+Link: https://patch.msgid.link/20260801013942.279992-1-ali@iusegentoo.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/ufs/dir.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/ufs/dir.c b/fs/ufs/dir.c
+index e62fe566767107..ce43cf20b07c98 100644
+--- a/fs/ufs/dir.c
++++ b/fs/ufs/dir.c
+@@ -590,7 +590,7 @@ int ufs_empty_dir(struct inode * inode)
+ 
+ 		kaddr = ufs_get_folio(inode, i, &folio);
+ 		if (IS_ERR(kaddr))
+-			continue;
++			return 0;
+ 
+ 		de = (struct ufs_dir_entry *)kaddr;
+ 		kaddr += ufs_last_byte(inode, i) - UFS_DIR_REC_LEN(1);
+
+From fe967191e5851ea79818c5fe4e781c3882139218 Mon Sep 17 00:00:00 2001
+From: Moritz Tanner <moritz.tanner@linbit.com>
+Date: Fri, 21 Aug 2026 10:54:51 +0200
+Subject: [PATCH 06/28] fs: don't return -EINVAL for successful nested thaw
+
+Commit 7366f8b6fc6a ("fs: handle freezing from multiple devices")
+replaced the freeze_holders bitmask with per-holder counters to allow
+nested freezes. In the bitmask version, a thaw that released a shared
+hold while another holder remained returned 0. Since the rework,
+thaw_super_locked() drops the freeze reference via freeze_dec() but
+then returns -EINVAL when other freezers remain, misinforming the
+caller: the thaw did succeed, the superblock just stays frozen for the
+remaining holders.
+
+This breaks bdev-initiated freezing. When a filesystem is frozen with
+FIFREEZE and additionally frozen via bdev_freeze() -- which nests by
+design, see fs_bdev_freeze() -- the subsequent bdev_thaw() receives
+-EINVAL from the holder op although its freeze reference was dropped,
+and therefore keeps bd_fsfreeze_count elevated. Then device-mapper's
+unlock_fs() ignores bdev_thaw()'s return value, so nothing rebalances
+the count. After the user's FITHAW and umount, the block device can
+never be mounted again:
+
+    dm-1: Can't mount, blockdev is frozen
+
+There is no way for userspace to drop the leaked count; only
+destroying the block device (or a reboot) recovers the device.
+
+Reproducer (any kernel since v6.8):
+
+    dmsetup create dut --table "0 $(blockdev --getsz "$DEV") linear $DEV 0"
+    mkfs.ext4 /dev/mapper/dut
+    mount /dev/mapper/dut /mnt
+    fsfreeze --freeze /mnt      # freeze_ucount == 1
+    dmsetup suspend dut         # bd_fsfreeze_count == 1, ucount == 2
+    dmsetup resume dut          # ucount 2 -> 1, but thaw_super()
+                                # returns -EINVAL, so bdev_thaw()
+                                # keeps bd_fsfreeze_count at 1
+    fsfreeze --unfreeze /mnt    # filesystem thaws fine
+    umount /mnt
+    mount /dev/mapper/dut /mnt  # EBUSY, forever
+
+The same happens with fsfreeze held across an LVM snapshot of the
+origin volume.
+
+fs_bdev_thaw()'s documentation already describes the intended
+semantics: "If this function returns zero it doesn't mean that the
+filesystem is unfrozen as it may have been frozen multiple times".
+Restore them by returning 0 when a nested thaw drops its hold while
+other freezers remain. Thawing without holding a freeze still fails
+with -EINVAL as may_unfreeze() rejects that case before the reference
+count is touched.
+
+Fixes: 7366f8b6fc6a ("fs: handle freezing from multiple devices")
+Cc: stable@vger.kernel.org # needs adjustments for < 6.17 (no may_unfreeze())
+Signed-off-by: Moritz Tanner <moritz.tanner@linbit.com>
+Link: https://patch.msgid.link/20260821085451.65206-1-moritz.tanner@linbit.com
+Tested-by: Lars Ellenberg <lars.ellenberg@linbit.com>
+Reviewed-by: Lars Ellenberg <lars.ellenberg@linbit.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/super.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/fs/super.c b/fs/super.c
+index 05e44317303874..01db6124e409dc 100644
+--- a/fs/super.c
++++ b/fs/super.c
+@@ -2369,11 +2369,14 @@ static int thaw_super_locked(struct super_block *sb, enum freeze_holder who,
+ 		goto out_unlock;
+ 
+ 	/*
+-	 * All freezers share a single active reference.
+-	 * So just unlock in case there are any left.
++	 * All freezers share a single active reference. If other freezers
++	 * remain, drop our hold and report success; the superblock stays
++	 * frozen until the last holder thaws it.
+ 	 */
+-	if (freeze_dec(sb, who))
++	if (freeze_dec(sb, who)) {
++		error = 0;
+ 		goto out_unlock;
++	}
+ 
+ 	if (sb_rdonly(sb)) {
+ 		sb->s_writers.frozen = SB_UNFROZEN;
+
+From b12e20c6ac156a307acdf0545432eb3b6cb41f8f Mon Sep 17 00:00:00 2001
+From: Ahmet Eray Karadag <eraykrdg1@gmail.com>
+Date: Mon, 15 Dec 2025 06:14:34 +0300
+Subject: [PATCH 07/28] adfs: fix memory leak in sb->s_fs_info
+
+Syzbot reported a memory leak in adfs during the mount process. The issue
+arises because the ownership of the allocated (struct adfs_sb_info) is
+transferred from the filesystem context to the superblock via sget_fc().
+This function sets fc->s_fs_info to NULL after the transfer.
+
+The ADFS filesystem previously used the default kill_block_super for
+superblock destruction. This helper performs generic cleanup but does not
+free the private sb->s_fs_info data. Since fc->s_fs_info is set to
+NULL during the transfer, the standard context cleanup (adfs_free_fc)
+also skips freeing this memory. As a result, if the superblock is
+destroyed, the allocated struct adfs_sb_info is leaked.
+
+Fix this by implementing a custom .kill_sb callback (adfs_kill_sb)
+that explicitly frees sb->s_fs_info before invoking the generic
+kill_block_super.
+
+Reported-by: syzbot+1c70732df5fd4f0e4fbb@syzkaller.appspotmail.com
+Signed-off-by: Ahmet Eray Karadag <eraykrdg1@gmail.com>
+Link: https://patch.msgid.link/20251215031433.182205-2-eraykrdg1@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/adfs/super.c | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/fs/adfs/super.c b/fs/adfs/super.c
+index a4cd0a5159dd17..888aa81a6b3961 100644
+--- a/fs/adfs/super.c
++++ b/fs/adfs/super.c
+@@ -92,10 +92,7 @@ static int adfs_checkdiscrecord(struct adfs_discrecord *dr)
+ 
+ static void adfs_put_super(struct super_block *sb)
+ {
+-	struct adfs_sb_info *asb = ADFS_SB(sb);
+-
+ 	adfs_free_map(sb);
+-	kfree_rcu(asb, rcu);
+ }
+ 
+ static int adfs_show_options(struct seq_file *seq, struct dentry *root)
+@@ -365,7 +362,7 @@ static int adfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		ret = -EINVAL;
+ 	}
+ 	if (ret)
+-		goto error;
++		return ret;
+ 
+ 	/* set up enough so that we can read an inode */
+ 	sb->s_op = &adfs_sops;
+@@ -406,15 +403,9 @@ static int adfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	if (!sb->s_root) {
+ 		adfs_free_map(sb);
+ 		adfs_error(sb, "get root inode failed\n");
+-		ret = -EIO;
+-		goto error;
++		return -EIO;
+ 	}
+ 	return 0;
+-
+-error:
+-	sb->s_fs_info = NULL;
+-	kfree(asb);
+-	return ret;
+ }
+ 
+ static int adfs_get_tree(struct fs_context *fc)
+@@ -465,10 +456,19 @@ static int adfs_init_fs_context(struct fs_context *fc)
+ 	return 0;
+ }
+ 
++static void adfs_kill_sb(struct super_block *sb)
++{
++	struct adfs_sb_info *asb = ADFS_SB(sb);
++
++	kill_block_super(sb);
++
++	kfree_rcu(asb, rcu);
++}
++
+ static struct file_system_type adfs_fs_type = {
+ 	.owner		= THIS_MODULE,
+ 	.name		= "adfs",
+-	.kill_sb	= kill_block_super,
++	.kill_sb	= adfs_kill_sb,
+ 	.fs_flags	= FS_REQUIRES_DEV,
+ 	.init_fs_context = adfs_init_fs_context,
+ 	.parameters	= adfs_param_spec,
+
+From f18e8774f4d3137fa0a5fb8ffa83d59a719666d8 Mon Sep 17 00:00:00 2001
+From: Karl Mehltretter <kmehltretter@gmail.com>
+Date: Thu, 27 Aug 2026 14:42:54 +0100
+Subject: [PATCH 08/28] netfs: Fix uninitialized return value in
+ netfs_unbuffered_write()
+
+If preparation of the first subrequest fails,
+netfs_unbuffered_write() exits its loop before ret is initialized. The
+empty-iterator check can do the same.
+
+For synchronous writes, netfs_unbuffered_write_iter_locked() may then
+return an unrelated error instead of wreq->error. This is reachable
+through CIFS if cifs_prepare_write() fails to reopen the file or obtain
+credits.
+
+Initialize ret to 0 so the caller returns wreq->error if no data was
+written, or the number of bytes already written otherwise.
+
+Found with Clang's -Wconditional-uninitialized.
+
+Fixes: a0b4c7a49137e ("netfs: Fix unbuffered/DIO writes to dispatch subrequests in strict sequence")
+Cc: stable@vger.kernel.org
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-2-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/direct_write.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index c16fbad286a177..b04019097ab8d4 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -95,7 +95,7 @@ static int netfs_unbuffered_write(struct netfs_io_request *wreq)
+ {
+ 	struct netfs_io_subrequest *subreq = NULL;
+ 	struct netfs_io_stream *stream = &wreq->io_streams[0];
+-	int ret;
++	int ret = 0;
+ 
+ 	_enter("%llx", wreq->len);
+ 
+
+From c753a33664e4e86246f7491a93d9a77c1a673b5d Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:42:55 +0100
+Subject: [PATCH 09/28] netfs: Fix unbuffered/DIO write partial transfer error
+ return
+
+Fix unbuffered/DIO write to return the amount of data transferred in
+preference to an error if a partial transfer has been achieved, and to
+prefer an error stashed in the request over the one returned by
+netfs_unbuffered_write() (likely -EINTR or -ERESTARTSYS).
+
+Fixes: a0b4c7a49137e ("netfs: Fix unbuffered/DIO writes to dispatch subrequests in strict sequence")
+Link: https://sashiko.dev/#/patchset/20260824120224.504575-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-3-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara <pc@manguebit.org>
+cc: netfs@lists.linux.dev
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/direct_write.c | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index b04019097ab8d4..544a4243fc59b9 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -139,13 +139,11 @@ static int netfs_unbuffered_write(struct netfs_io_request *wreq)
+ 		if (test_bit(NETFS_SREQ_NEED_RETRY, &subreq->flags)) {
+ 			retry = true;
+ 		} else if (test_bit(NETFS_SREQ_FAILED, &subreq->flags)) {
+-			ret = subreq->error;
+-			wreq->error = ret;
++			wreq->error = subreq->error;
+ 			netfs_see_subrequest(subreq, netfs_sreq_trace_see_failed);
+ 			subreq = NULL;
+ 			break;
+ 		}
+-		ret = 0;
+ 
+ 		if (!retry) {
+ 			netfs_unbuffered_write_collect(wreq, stream, subreq);
+@@ -288,11 +286,11 @@ ssize_t netfs_unbuffered_write_iter_locked(struct kiocb *iocb, struct iov_iter *
+ 		ret = -EIOCBQUEUED;
+ 	} else {
+ 		ret = netfs_unbuffered_write(wreq);
+-		if (ret < 0) {
+-			_debug("begin = %zd", ret);
+-		} else {
++		if (wreq->transferred) {
+ 			iocb->ki_pos += wreq->transferred;
+-			ret = wreq->transferred ?: wreq->error;
++			ret = wreq->transferred;
++		} else if (wreq->error) {
++			ret = wreq->error;
+ 		}
+ 
+ 		netfs_put_request(wreq, netfs_rreq_trace_put_complete);
+
+From 0bfe2571a6af653611860d0e24c4e4c83bae7a54 Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:42:56 +0100
+Subject: [PATCH 10/28] netfs: Fix error vs transferred passed to
+ ->ki_complete()
+
+Fix netfs_unbuffered_write_done() to pass the amount written to
+->ki_complete() rather than the error in the event of a partially complete
+transfer.
+
+Fixes: a0b4c7a49137e ("netfs: Fix unbuffered/DIO writes to dispatch subrequests in strict sequence")
+Link: https://sashiko.dev/#/patchset/20260824120224.504575-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-4-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara <pc@manguebit.org>
+cc: netfs@lists.linux.dev
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/direct_write.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index 544a4243fc59b9..f7d7e1b5465322 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -51,7 +51,7 @@ static void netfs_unbuffered_write_done(struct netfs_io_request *wreq)
+ 		wreq->iocb->ki_pos += written;
+ 		if (wreq->iocb->ki_complete) {
+ 			trace_netfs_rreq(wreq, netfs_rreq_trace_ki_complete);
+-			wreq->iocb->ki_complete(wreq->iocb, wreq->error ?: written);
++			wreq->iocb->ki_complete(wreq->iocb, written ?: wreq->error);
+ 		}
+ 		wreq->iocb = VFS_PTR_POISON;
+ 	}
+
+From 741416a8003b77e636dafade408f808d96ac3f47 Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:42:57 +0100
+Subject: [PATCH 11/28] netfs: Fix i_size update for partial transfer
+
+Fix netfs_unbuffered_write_done() to pass the amount written to
+netfs_update_i_size() in the event of a partial transfer that ends in an
+error.
+
+That said, it might be better for the filesystem to mark the inode data as
+invalid and recheck it in case something like a network error occurred that
+prevented the reply from the server from being received.
+
+Fixes: a0b4c7a49137e ("netfs: Fix unbuffered/DIO writes to dispatch subrequests in strict sequence")
+Link: https://sashiko.dev/#/patchset/20260824120224.504575-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-5-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara <pc@manguebit.org>
+cc: netfs@lists.linux.dev
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/direct_write.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index f7d7e1b5465322..f33ccddaa82635 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -21,7 +21,7 @@ static void netfs_unbuffered_write_done(struct netfs_io_request *wreq)
+ 	/* Okay, declare that all I/O is complete. */
+ 	trace_netfs_rreq(wreq, netfs_rreq_trace_write_done);
+ 
+-	if (!wreq->error)
++	if (wreq->transferred)
+ 		netfs_update_i_size(ictx, &ictx->inode, wreq->start, wreq->transferred);
+ 
+ 	if (wreq->origin == NETFS_DIO_WRITE &&
+
+From 3c30087e27598d9d359763e8be9bd3017fe08348 Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:42:58 +0100
+Subject: [PATCH 12/28] netfs: Fix subreq ref leak
+
+Fix a subrequest ref leak in netfs_unbuffered_write() in the event that
+subreq->io_iter ends up zero length during preparation.
+
+Fixes: a0b4c7a49137e ("netfs: Fix unbuffered/DIO writes to dispatch subrequests in strict sequence")
+Link: https://sashiko.dev/#/patchset/20260824120224.504575-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-6-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara <pc@manguebit.org>
+cc: netfs@lists.linux.dev
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/direct_write.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index f33ccddaa82635..fbcfadb232eefb 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -121,8 +121,14 @@ static int netfs_unbuffered_write(struct netfs_io_request *wreq)
+ 		}
+ 
+ 		iov_iter_truncate(&subreq->io_iter, wreq->len - wreq->transferred);
+-		if (!iov_iter_count(&subreq->io_iter))
++		if (!iov_iter_count(&subreq->io_iter)) {
++			pr_warn("netfs: Unexpected zero-length iterator R=%08x\n",
++				wreq->debug_id);
++			__set_bit(NETFS_SREQ_FAILED, &subreq->flags);
++			netfs_write_subrequest_terminated(subreq, -EIO);
++			wreq->error = -EIO;
+ 			break;
++		}
+ 
+ 		subreq->len = netfs_limit_iter(&subreq->io_iter, 0,
+ 					       stream->sreq_max_len,
+
+From 8fb45a934661419c04a44d4cfea1e0df7dcf2805 Mon Sep 17 00:00:00 2001
+From: Edward Adam Davis <eadavis@qq.com>
+Date: Thu, 27 Aug 2026 14:42:59 +0100
+Subject: [PATCH 13/28] netfs: break unbuffered write when
+ netfs_alloc_subrequest() fails
+
+syzbot reported a null-ptr-deref below [1] following a fault injection in
+netfs_alloc_subrequest(). [0]
+
+When netfs_alloc_subrequest() fails, subreq is NULL.
+Later, netfs_prepare_write() tries to initialize members of
+subreq(e.g., source), the issue in [1] is triggered.
+
+Let's handle the error of netfs_prepare_write() properly.
+
+[0]
+FAULT_INJECTION: forcing a failure.
+name failslab, interval 1, probability 0, space 0, times 0
+Call Trace:
+ netfs_alloc_subrequest+0x116/0x3f0
+ netfs_prepare_write+0x76/0x7b0
+ netfs_unbuffered_write+0x75c/0x2020
+ netfs_unbuffered_write_iter_locked+0x7d6/0xa80
+ netfs_unbuffered_write_iter+0x442/0x720
+ v9fs_file_write_iter+0xbf/0x100
+ vfs_write+0x6ac/0x1050
+
+[1]
+KASAN: null-ptr-deref in range [0x00000000000000a8-0x00000000000000af]
+RIP: 0010:netfs_prepare_write+0xbc/0x7b0 fs/netfs/write_issue.c:173
+Call Trace:
+ netfs_unbuffered_write+0x75c/0x2020 fs/netfs/direct_write.c:111
+ netfs_unbuffered_write_iter_locked+0x7d6/0xa80 fs/netfs/direct_write.c:290
+ netfs_unbuffered_write_iter+0x442/0x720 fs/netfs/direct_write.c:382
+ v9fs_file_write_iter+0xbf/0x100 fs/9p/vfs_file.c:409
+ new_sync_write fs/read_write.c:595 [inline]
+
+Fixes: 288ace2f57c9 ("netfs: New writeback implementation")
+Reported-by: syzbot+6a13fc77eb6f0802be2d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=6a13fc77eb6f0802be2d
+Tested-by: syzbot+6a13fc77eb6f0802be2d@syzkaller.appspotmail.com
+Signed-off-by: Edward Adam Davis <eadavis@qq.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-7-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/direct_write.c | 5 +++++
+ fs/netfs/write_issue.c  | 2 ++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/fs/netfs/direct_write.c b/fs/netfs/direct_write.c
+index fbcfadb232eefb..2361277416c730 100644
+--- a/fs/netfs/direct_write.c
++++ b/fs/netfs/direct_write.c
+@@ -110,6 +110,11 @@ static int netfs_unbuffered_write(struct netfs_io_request *wreq)
+ 		if (!subreq) {
+ 			netfs_prepare_write(wreq, stream, wreq->start + wreq->transferred);
+ 			subreq = stream->construct;
++			if (!subreq) {
++				wreq->error = -ENOMEM;
++				ret = -ENOMEM;
++				break;
++			}
+ 			stream->construct = NULL;
+ 		}
+ 
+diff --git a/fs/netfs/write_issue.c b/fs/netfs/write_issue.c
+index 2d9cfcd43658f7..851f6f93ad45ab 100644
+--- a/fs/netfs/write_issue.c
++++ b/fs/netfs/write_issue.c
+@@ -170,6 +170,8 @@ void netfs_prepare_write(struct netfs_io_request *wreq,
+ 		rolling_buffer_make_space(&wreq->buffer, wreq->gfp);
+ 
+ 	subreq = netfs_alloc_subrequest(wreq);
++	if (!subreq)
++		return;
+ 	subreq->source		= stream->source;
+ 	subreq->start		= start;
+ 	subreq->stream_nr	= stream->stream_nr;
+
+From fed0b33e6c584986ba70018ec9f9787a98216e64 Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:43:00 +0100
+Subject: [PATCH 14/28] netfs: Fix readahead synchronisation issues by loading
+ all folios upfront
+
+There are some synchronisation issues that derive from the app thread
+adding more folios to the rolling buffer whilst the collector thread is
+looking at them or trying to clear them, such as determining the setting of
+front_folio_order when the next folio hasn't been added yet,
+
+The reason for the rolling buffer approach is that loading the buffer
+upfront and then dropping all the refs just acquired is quite a slow
+operation, and loading progressively allows some of the cost to be deferred
+until after at least some of the I/O is started.
+
+Instead, a better way is to load all the folios into the rolling buffer
+upfront - and then drop the refs later, once the I/O is in progress.  (Even
+better would be for the refs not to be there at all.)
+
+Fix this by changing the rolling buffer loader to load all the folios
+selected by the VM for readahead upfront into the folio queue.  The folio
+queue is allocated a batch worth at a time as we don't know how many folios
+are involved (the readahead_control struct, alas, has a page count, not a
+folio count).
+
+The folio refs acquired from readahead are then dropped in bulk once the
+first subrequest is dispatched as it's quite a slow operation.  The
+collector waits for NETFS_RREQ_NEED_PUT_RA_REFS to be cleared so that it
+doesn't unlock folios before the xarray has been scanned for them.
+
+This simplifies the buffer handling later and isn't noticeably slower as
+the xarray doesn't need to be modified and the folios are all already
+pre-locked.
+
+Fixes: ee4cdf7ba857 ("netfs: Speed up buffered reading")
+Link: https://sashiko.dev/#/patchset/20260824120224.504575-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-8-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara (Red Hat) <pc@manguebit.org>
+cc: Matthew Wilcox <willy@infradead.org>
+cc: netfs@lists.linux.dev
+cc: linux-mm@kvack.org
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/buffered_read.c       | 101 ++++++++++++++++++++-------------
+ fs/netfs/internal.h            |   1 +
+ fs/netfs/misc.c                |  19 +++++++
+ fs/netfs/read_collect.c        |   7 +++
+ fs/netfs/read_retry.c          |   7 +++
+ fs/netfs/rolling_buffer.c      |  81 ++++++++++++++++----------
+ include/linux/netfs.h          |   1 +
+ include/linux/rolling_buffer.h |   6 +-
+ include/trace/events/netfs.h   |   3 +
+ 9 files changed, 154 insertions(+), 72 deletions(-)
+
+diff --git a/fs/netfs/buffered_read.c b/fs/netfs/buffered_read.c
+index 7fdfa4f27e3492..303fdce54fbaf3 100644
+--- a/fs/netfs/buffered_read.c
++++ b/fs/netfs/buffered_read.c
+@@ -54,6 +54,42 @@ static void netfs_rreq_expand(struct netfs_io_request *rreq,
+ 	}
+ }
+ 
++/*
++ * Drop the folio refs acquired from the readahead API.
++ */
++static void netfs_bulk_drop_ra_refs(struct netfs_io_request *rreq)
++{
++	struct folio_batch fbatch;
++	struct folio *folio;
++	pgoff_t nr_pages = DIV_ROUND_UP(rreq->len, PAGE_SIZE);
++	pgoff_t first = rreq->start / PAGE_SIZE;
++	XA_STATE(xas, &rreq->mapping->i_pages, first);
++
++	folio_batch_init(&fbatch);
++
++	rcu_read_lock();
++
++	xas_for_each(&xas, folio,  first + nr_pages - 1) {
++		if (xas_retry(&xas, folio))
++			continue;
++
++		if (!folio_batch_add(&fbatch, folio))
++			folio_batch_release(&fbatch);
++	}
++
++	rcu_read_unlock();
++	folio_batch_release(&fbatch);
++	trace_netfs_rreq(rreq, netfs_rreq_trace_ra_put_ref);
++	clear_bit_unlock(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags);
++	wake_up(&rreq->waitq);
++}
++
++static void netfs_maybe_bulk_drop_ra_refs(struct netfs_io_request *rreq)
++{
++	if (test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
++		netfs_bulk_drop_ra_refs(rreq);
++}
++
+ /*
+  * Begin an operation, and fetch the stored zero point value from the cookie if
+  * available.
+@@ -74,12 +110,8 @@ static int netfs_begin_cache_read(struct netfs_io_request *rreq, struct netfs_in
+  *
+  * Returns the limited size if successful and -ENOMEM if insufficient memory
+  * available.
+- *
+- * [!] NOTE: This must be run in the same thread as ->issue_read() was called
+- * in as we access the readahead_control struct.
+  */
+-static ssize_t netfs_prepare_read_iterator(struct netfs_io_subrequest *subreq,
+-					   struct readahead_control *ractl)
++static ssize_t netfs_prepare_read_iterator(struct netfs_io_subrequest *subreq)
+ {
+ 	struct netfs_io_request *rreq = subreq->rreq;
+ 	size_t rsize = subreq->len;
+@@ -87,30 +119,6 @@ static ssize_t netfs_prepare_read_iterator(struct netfs_io_subrequest *subreq,
+ 	if (subreq->source == NETFS_DOWNLOAD_FROM_SERVER)
+ 		rsize = umin(rsize, rreq->io_streams[0].sreq_max_len);
+ 
+-	if (ractl) {
+-		/* If we don't have sufficient folios in the rolling buffer,
+-		 * extract a folioq's worth from the readahead region at a time
+-		 * into the buffer.  Note that this acquires a ref on each page
+-		 * that we will need to release later - but we don't want to do
+-		 * that until after we've started the I/O.
+-		 */
+-		struct folio_batch put_batch;
+-
+-		folio_batch_init(&put_batch);
+-		while (rreq->submitted < subreq->start + rsize) {
+-			ssize_t added;
+-
+-			added = rolling_buffer_load_from_ra(&rreq->buffer, ractl,
+-							    &put_batch);
+-			if (added < 0) {
+-				folio_batch_release(&put_batch);
+-				return added;
+-			}
+-			rreq->submitted += added;
+-		}
+-		folio_batch_release(&put_batch);
+-	}
+-
+ 	subreq->len = rsize;
+ 	if (unlikely(rreq->io_streams[0].sreq_max_segs)) {
+ 		size_t limit = netfs_limit_iter(&rreq->buffer.iter, 0, rsize,
+@@ -208,8 +216,7 @@ static void netfs_issue_read(struct netfs_io_request *rreq,
+  * slicing up the region to be read according to available cache blocks and
+  * network rsize.
+  */
+-static void netfs_read_to_pagecache(struct netfs_io_request *rreq,
+-				    struct readahead_control *ractl)
++static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
+ {
+ 	unsigned long long start = rreq->start;
+ 	ssize_t size = rreq->len;
+@@ -288,7 +295,7 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq,
+ 		break;
+ 
+ 	issue:
+-		slice = netfs_prepare_read_iterator(subreq, ractl);
++		slice = netfs_prepare_read_iterator(subreq);
+ 		if (slice < 0) {
+ 			ret = slice;
+ 			netfs_cancel_read(subreq, ret);
+@@ -302,6 +309,7 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq,
+ 		}
+ 
+ 		netfs_issue_read(rreq, subreq);
++		netfs_maybe_bulk_drop_ra_refs(rreq);
+ 
+ 		if (test_bit(NETFS_RREQ_PAUSE, &rreq->flags))
+ 			netfs_wait_for_paused_read(rreq);
+@@ -339,7 +347,8 @@ void netfs_readahead(struct readahead_control *ractl)
+ {
+ 	struct netfs_io_request *rreq;
+ 	struct netfs_inode *ictx = netfs_inode(ractl->mapping->host);
+-	unsigned long long start = readahead_pos(ractl);
++	ssize_t added;
++	uoff_t start = readahead_pos(ractl);
+ 	size_t size = readahead_length(ractl);
+ 	int ret;
+ 
+@@ -360,11 +369,23 @@ void netfs_readahead(struct readahead_control *ractl)
+ 
+ 	netfs_rreq_expand(rreq, ractl);
+ 
+-	rreq->submitted = rreq->start;
+-	if (rolling_buffer_init(&rreq->buffer, rreq->debug_id, ITER_DEST, rreq->gfp) < 0)
++	/* Load the folios to be read into a bvecq chain.  Note that this
++	 * acquires a ref on each folio that we will need to release later -
++	 * but we don't want to do that until after we've started the I/O.
++	 */
++	added = rolling_buffer_bulk_load_from_ra(&rreq->buffer, ractl,
++						 rreq->debug_id, rreq->gfp);
++	if (added < 0) {
++		ret = added;
+ 		goto cleanup_free;
+-	netfs_read_to_pagecache(rreq, ractl);
++	}
++	__set_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags);
++
++	rreq->submitted = rreq->start + added;
++	rreq->cleaned_to = rreq->start;
+ 
++	netfs_read_to_pagecache(rreq);
++	netfs_maybe_bulk_drop_ra_refs(rreq);
+ 	return netfs_put_request(rreq, netfs_rreq_trace_put_return);
+ 
+ cleanup_free:
+@@ -457,7 +478,7 @@ static int netfs_read_gaps(struct file *file, struct folio *folio)
+ 	iov_iter_bvec(&rreq->buffer.iter, ITER_DEST, bvec, i, rreq->len);
+ 	rreq->submitted = rreq->start + flen;
+ 
+-	netfs_read_to_pagecache(rreq, NULL);
++	netfs_read_to_pagecache(rreq);
+ 
+ 	ret = netfs_wait_for_read(rreq);
+ 	if (ret >= 0) {
+@@ -532,7 +553,7 @@ int netfs_read_folio(struct file *file, struct folio *folio)
+ 	if (ret < 0)
+ 		goto discard;
+ 
+-	netfs_read_to_pagecache(rreq, NULL);
++	netfs_read_to_pagecache(rreq);
+ 	ret = netfs_wait_for_read(rreq);
+ 	netfs_put_request(rreq, netfs_rreq_trace_put_return);
+ 	return ret < 0 ? ret : 0;
+@@ -689,7 +710,7 @@ int netfs_write_begin(struct netfs_inode *ctx,
+ 	if (ret < 0)
+ 		goto error_put;
+ 
+-	netfs_read_to_pagecache(rreq, NULL);
++	netfs_read_to_pagecache(rreq);
+ 	ret = netfs_wait_for_read(rreq);
+ 	netfs_put_request(rreq, netfs_rreq_trace_put_return);
+ 	if (ret < 0)
+@@ -754,7 +775,7 @@ int netfs_prefetch_for_write(struct file *file, struct folio *folio,
+ 	if (ret < 0)
+ 		goto error_put;
+ 
+-	netfs_read_to_pagecache(rreq, NULL);
++	netfs_read_to_pagecache(rreq);
+ 	ret = netfs_wait_for_read(rreq);
+ 	netfs_put_request(rreq, netfs_rreq_trace_put_return);
+ 	return ret < 0 ? ret : 0;
+diff --git a/fs/netfs/internal.h b/fs/netfs/internal.h
+index 420ee7b26580f0..bd8b2d633f968f 100644
+--- a/fs/netfs/internal.h
++++ b/fs/netfs/internal.h
+@@ -79,6 +79,7 @@ ssize_t netfs_wait_for_read(struct netfs_io_request *rreq);
+ ssize_t netfs_wait_for_write(struct netfs_io_request *rreq);
+ void netfs_wait_for_paused_read(struct netfs_io_request *rreq);
+ void netfs_wait_for_paused_write(struct netfs_io_request *rreq);
++void netfs_wait_for_put_ra_refs(struct netfs_io_request *rreq);
+ 
+ /*
+  * objects.c
+diff --git a/fs/netfs/misc.c b/fs/netfs/misc.c
+index 5d554512ed23a2..f5c1c463f4ff7a 100644
+--- a/fs/netfs/misc.c
++++ b/fs/netfs/misc.c
+@@ -563,3 +563,22 @@ void netfs_wait_for_paused_write(struct netfs_io_request *rreq)
+ {
+ 	return netfs_wait_for_pause(rreq, netfs_write_collection);
+ }
++
++/*
++ * Wait for the readahead-acquired refs to be put.
++ */
++void netfs_wait_for_put_ra_refs(struct netfs_io_request *rreq)
++{
++	DEFINE_WAIT(myself);
++
++	for (;;) {
++		trace_netfs_rreq(rreq, netfs_rreq_trace_wait_put_ra_refs);
++		prepare_to_wait(&rreq->waitq, &myself, TASK_UNINTERRUPTIBLE);
++		if (!test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
++			break;
++		schedule();
++	}
++
++	trace_netfs_rreq(rreq, netfs_rreq_trace_waited_put_ra_refs);
++	finish_wait(&rreq->waitq, &myself);
++}
+diff --git a/fs/netfs/read_collect.c b/fs/netfs/read_collect.c
+index 23660a59012464..edf7cea7e2f912 100644
+--- a/fs/netfs/read_collect.c
++++ b/fs/netfs/read_collect.c
+@@ -118,6 +118,13 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
+ 		slot = 0;
+ 	}
+ 
++	/* We have to wait for readahead refs to have been released before we
++	 * can unlock any folios as the ref-dropper walks i_pages and the only
++	 * thing preventing these folios from being removed is the folio lock.
++	 */
++	if (test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
++		netfs_wait_for_put_ra_refs(rreq);
++
+ 	for (;;) {
+ 		struct folio *folio;
+ 		unsigned long long fpos, fend;
+diff --git a/fs/netfs/read_retry.c b/fs/netfs/read_retry.c
+index 2b42758e01ec94..dd463a485139cf 100644
+--- a/fs/netfs/read_retry.c
++++ b/fs/netfs/read_retry.c
+@@ -292,6 +292,13 @@ void netfs_unlock_abandoned_read_pages(struct netfs_io_request *rreq)
+ {
+ 	struct folio_queue *p;
+ 
++	/* We have to wait for readahead refs to have been released before we
++	 * can unlock any folios as the ref-dropper walks i_pages and the only
++	 * thing preventing these folios from being removed is the folio lock.
++	 */
++	if (test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
++		netfs_wait_for_put_ra_refs(rreq);
++
+ 	for (p = rreq->buffer.tail; p; p = p->next) {
+ 		for (int slot = 0; slot < folioq_count(p); slot++) {
+ 			struct folio *folio = folioq_folio(p, slot);
+diff --git a/fs/netfs/rolling_buffer.c b/fs/netfs/rolling_buffer.c
+index 8c0026836f9c1c..424e77a9a1098e 100644
+--- a/fs/netfs/rolling_buffer.c
++++ b/fs/netfs/rolling_buffer.c
+@@ -115,42 +115,65 @@ int rolling_buffer_make_space(struct rolling_buffer *roll, gfp_t gfp)
+ }
+ 
+ /*
+- * Decant the list of folios to read into a rolling buffer.
++ * Decant the entire list of folios to read into a rolling buffer.
+  */
+-ssize_t rolling_buffer_load_from_ra(struct rolling_buffer *roll,
+-				    struct readahead_control *ractl,
+-				    struct folio_batch *put_batch)
++ssize_t rolling_buffer_bulk_load_from_ra(struct rolling_buffer *roll,
++					 struct readahead_control *ractl,
++					 unsigned int rreq_id, gfp_t gfp)
+ {
+ 	struct folio_queue *fq;
+-	struct page **vec;
+-	int nr, ix, to;
+-	ssize_t size = 0;
++	ssize_t loaded = 0;
+ 
+-	if (rolling_buffer_make_space(roll, GFP_KERNEL) < 0)
+-		return -ENOMEM;
++	while (ractl->_nr_pages - ractl->_batch_count > 0) {
++		unsigned int nr;
+ 
+-	fq = roll->head;
+-	vec = (struct page **)fq->vec.folios;
+-	nr = __readahead_batch(ractl, vec + folio_batch_count(&fq->vec),
+-			       folio_batch_space(&fq->vec));
+-	ix = fq->vec.nr;
+-	to = ix + nr;
+-	fq->vec.nr = to;
+-	for (; ix < to; ix++) {
+-		struct folio *folio = folioq_folio(fq, ix);
+-		unsigned int order = folio_order(folio);
+-
+-		fq->orders[ix] = order;
+-		size += PAGE_SIZE << order;
+-		trace_netfs_folio(folio, netfs_folio_trace_read);
+-		if (!folio_batch_add(put_batch, folio))
+-			folio_batch_release(put_batch);
++		/* Allocate a folioq to put some folios into and attach it to
++		 * the rolling buffer.
++		 */
++		fq = netfs_folioq_alloc(rreq_id, gfp,
++					netfs_trace_folioq_make_space);
++		if (!fq)
++			goto nomem_unlock;
++		fq->prev = roll->head;
++		if (!roll->tail)
++			roll->tail = fq;
++		else
++			roll->head->next = fq;
++		roll->head = fq;
++
++		/* Get a batch of folios and note their orders. */
++		nr = __readahead_batch(ractl, (struct page **)fq->vec.folios,
++				       folioq_nr_slots(fq));
++		if (WARN_ON_ONCE(!nr))
++			break;
++		fq->vec.nr = nr;
++
++		for (int slot = 0; slot < nr; slot++) {
++			struct folio *folio = folioq_folio(fq, slot);
++			unsigned int order;
++
++			order = folio_order(folio);
++			fq->orders[slot] = order;
++			loaded += PAGE_SIZE << order;
++			trace_netfs_folio(folio, netfs_folio_trace_read);
++		}
+ 	}
+-	WRITE_ONCE(roll->iter.count, roll->iter.count + size);
+ 
+-	/* Store the counter after setting the slot. */
+-	smp_store_release(&roll->next_head_slot, to);
+-	return size;
++	WRITE_ONCE(roll->iter.count, loaded);
++	iov_iter_folio_queue(&roll->iter, ITER_DEST, roll->tail, 0, 0, loaded);
++	return loaded;
++
++nomem_unlock:
++	for (fq = roll->tail; fq; fq = fq->next) {
++		for (int slot = 0; slot < folioq_count(fq); slot++) {
++			folio_unlock(fq->vec.folios[slot]);
++			folioq_mark(fq, slot);
++		}
++	}
++	rolling_buffer_clear(roll);
++	roll->head = NULL;
++	roll->tail = NULL;
++	return -ENOMEM;
+ }
+ 
+ /*
+diff --git a/include/linux/netfs.h b/include/linux/netfs.h
+index f837a501008c9a..5c538d0c5d792c 100644
+--- a/include/linux/netfs.h
++++ b/include/linux/netfs.h
+@@ -278,6 +278,7 @@ struct netfs_io_request {
+ #define NETFS_RREQ_FOLIO_COPY_TO_CACHE	10	/* Copy current folio to cache from read */
+ #define NETFS_RREQ_UPLOAD_TO_SERVER	11	/* Need to write to the server */
+ #define NETFS_RREQ_USE_IO_ITER		12	/* Use ->io_iter rather than ->i_pages */
++#define NETFS_RREQ_NEED_PUT_RA_REFS	17	/* Need to put the folio refs RA gave us */
+ #define NETFS_RREQ_USE_PGPRIV2		31	/* [DEPRECATED] Use PG_private_2 to mark
+ 						 * write to cache on read */
+ 	const struct netfs_request_ops *netfs_ops;
+diff --git a/include/linux/rolling_buffer.h b/include/linux/rolling_buffer.h
+index 9e5dad29669cf0..a97f7cfaacaad7 100644
+--- a/include/linux/rolling_buffer.h
++++ b/include/linux/rolling_buffer.h
+@@ -45,9 +45,9 @@ struct rolling_buffer_snapshot {
+ int rolling_buffer_init(struct rolling_buffer *roll, unsigned int rreq_id,
+ 			unsigned int direction, gfp_t gfp);
+ int rolling_buffer_make_space(struct rolling_buffer *roll, gfp_t gfp);
+-ssize_t rolling_buffer_load_from_ra(struct rolling_buffer *roll,
+-				    struct readahead_control *ractl,
+-				    struct folio_batch *put_batch);
++ssize_t rolling_buffer_bulk_load_from_ra(struct rolling_buffer *roll,
++					 struct readahead_control *ractl,
++					 unsigned int rreq_id, gfp_t gfp);
+ ssize_t rolling_buffer_append(struct rolling_buffer *roll, struct folio *folio,
+ 			      unsigned int flags, gfp_t gfp);
+ struct folio_queue *rolling_buffer_delete_spent(struct rolling_buffer *roll);
+diff --git a/include/trace/events/netfs.h b/include/trace/events/netfs.h
+index 082cb03c613160..9bda9302be90ce 100644
+--- a/include/trace/events/netfs.h
++++ b/include/trace/events/netfs.h
+@@ -59,6 +59,7 @@
+ 	EM(netfs_rreq_trace_free,		"FREE   ")	\
+ 	EM(netfs_rreq_trace_intr,		"INTR   ")	\
+ 	EM(netfs_rreq_trace_ki_complete,	"KI-CMPL")	\
++	EM(netfs_rreq_trace_ra_put_ref,		"RA-PUT ")	\
+ 	EM(netfs_rreq_trace_recollect,		"RECLLCT")	\
+ 	EM(netfs_rreq_trace_redirty,		"REDIRTY")	\
+ 	EM(netfs_rreq_trace_resubmit,		"RESUBMT")	\
+@@ -70,9 +71,11 @@
+ 	EM(netfs_rreq_trace_unpause,		"UNPAUSE")	\
+ 	EM(netfs_rreq_trace_wait_ip,		"WAIT-IP")	\
+ 	EM(netfs_rreq_trace_wait_pause,		"--PAUSED--")	\
++	EM(netfs_rreq_trace_wait_put_ra_refs,	"WAIT-P-RA")	\
+ 	EM(netfs_rreq_trace_wait_quiesce,	"WAIT-QUIESCE")	\
+ 	EM(netfs_rreq_trace_waited_ip,		"DONE-IP")	\
+ 	EM(netfs_rreq_trace_waited_pause,	"--UNPAUSED--")	\
++	EM(netfs_rreq_trace_waited_put_ra_refs,	"DONE-P-RA")	\
+ 	EM(netfs_rreq_trace_waited_quiesce,	"DONE-QUIESCE")	\
+ 	EM(netfs_rreq_trace_wake_ip,		"WAKE-IP")	\
+ 	EM(netfs_rreq_trace_wake_queue,		"WAKE-Q ")	\
+
+From 533203c4183123dad8ffecd694e7573a0ccd0da0 Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:43:01 +0100
+Subject: [PATCH 15/28] netfs: Mark folios with COPY_TO_CACHE whilst issuing
+ subreqs
+
+Mark folios with NETFS_FOLIO_COPY_TO_CACHE whilst issuing subreqs rather than
+when collecting them.  This means that the collector thread doesn't have to
+try and keep track of which subreqs contribute to which folios - and thus
+which folios will need to be copied to the cache because at least one byte
+wasn't in the cache.  Instead, this is marked on the folios up front and the
+collector need only consider the folios.
+
+For PG_private_2-using filesystems, PG_private_2 is set instead of
+NETFS_FOLIO_COPY_TO_CACHE, but otherwise it works the same.
+
+The NETFS_RREQ_COPY_TO_CACHE is replaced with NETFS_RREQ_CANCEL_CACHING, which
+is now set if caching fails somewhere, thereby causing the collection thread
+to cancel the copy-to-cache marks on the remaining folios.
+
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-9-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara (Red Hat) <pc@manguebit.org>
+cc: Matthew Wilcox <willy@infradead.org>
+cc: netfs@lists.linux.dev
+cc: linux-mm@kvack.org
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/buffered_read.c     | 61 +++++++++++++++++++++++++++++++-
+ fs/netfs/internal.h          |  1 +
+ fs/netfs/read_collect.c      | 67 ++++++++++++++++++++++--------------
+ fs/netfs/read_pgpriv2.c      | 15 ++++----
+ fs/netfs/read_retry.c        |  6 +++-
+ include/linux/netfs.h        |  2 +-
+ include/trace/events/netfs.h |  6 ++--
+ 7 files changed, 121 insertions(+), 37 deletions(-)
+
+diff --git a/fs/netfs/buffered_read.c b/fs/netfs/buffered_read.c
+index 303fdce54fbaf3..16d4db776f6ae5 100644
+--- a/fs/netfs/buffered_read.c
++++ b/fs/netfs/buffered_read.c
+@@ -211,6 +211,56 @@ static void netfs_issue_read(struct netfs_io_request *rreq,
+ 	}
+ }
+ 
++/*
++ * Mark folios that we want to copy to the cache.  For filesystems that use
++ * netfslib fully, we set folio->private to NETFS_FOLIO_COPY_TO_CACHE;
++ * otherwise we set the deprecated PG_private_2.
++ */
++static void netfs_mark_copy_to_cache(struct netfs_io_request *rreq,
++				     struct folio_queue **fq,
++				     unsigned int *offset,
++				     int *slot,
++				     size_t len,
++				     bool copy)
++{
++	while (len > 0) {
++		struct folio *folio;
++		size_t fsize, overlap;
++
++		if (!*fq)
++			break;
++		if (*slot >= folioq_count(*fq)) {
++			*fq = (*fq)->next;
++			*slot = 0;
++			*offset = 0;
++			continue;
++		}
++
++		/* Determine how much the subreq overlaps the folio, if at all. */
++		fsize = folioq_folio_size(*fq, *slot);
++		overlap = min(len, fsize - *offset);
++
++		if (overlap > 0 && copy) {
++			folio = folioq_folio(*fq, *slot);
++			if (unlikely(test_bit(NETFS_RREQ_USE_PGPRIV2, &rreq->flags))) {
++				if (!folio_test_private_2(folio))
++					folio_start_private_2(folio);
++			} else {
++				if (!folio_get_private(folio))
++					folio_attach_private(folio, NETFS_FOLIO_COPY_TO_CACHE);
++			}
++			trace_netfs_folio(folio, netfs_folio_trace_mark_copy);
++		}
++
++		len -= overlap;
++		*offset += overlap;
++		if (*offset >= fsize) {
++			*slot += 1;
++			*offset = 0;
++		}
++	}
++}
++
+ /*
+  * Perform a read to the pagecache from a series of sources of different types,
+  * slicing up the region to be read according to available cache blocks and
+@@ -218,9 +268,11 @@ static void netfs_issue_read(struct netfs_io_request *rreq,
+  */
+ static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
+ {
++	struct folio_queue *fq = rreq->buffer.tail;
+ 	unsigned long long start = rreq->start;
++	unsigned int offset = 0;
+ 	ssize_t size = rreq->len;
+-	int ret = 0;
++	int ret = 0, slot = 0;
+ 
+ 	do {
+ 		struct netfs_io_subrequest *subreq;
+@@ -308,6 +360,13 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
+ 			set_bit(NETFS_RREQ_ALL_QUEUED, &rreq->flags);
+ 		}
+ 
++		if (fq) {
++			/* See if the cache indicated this should be cached. */
++			bool copy = test_bit(NETFS_SREQ_COPY_TO_CACHE, &subreq->flags);
++
++			netfs_mark_copy_to_cache(rreq, &fq, &slot, &offset, slice, copy);
++		}
++
+ 		netfs_issue_read(rreq, subreq);
+ 		netfs_maybe_bulk_drop_ra_refs(rreq);
+ 
+diff --git a/fs/netfs/internal.h b/fs/netfs/internal.h
+index bd8b2d633f968f..dfe7939f35f37a 100644
+--- a/fs/netfs/internal.h
++++ b/fs/netfs/internal.h
+@@ -110,6 +110,7 @@ static inline void netfs_see_subrequest(struct netfs_io_subrequest *subreq,
+ /*
+  * read_collect.c
+  */
++void netfs_cancel_copy_to_cache(struct netfs_io_request *rreq, struct folio *folio);
+ bool netfs_read_collection(struct netfs_io_request *rreq);
+ void netfs_read_collection_worker(struct work_struct *work);
+ void netfs_cancel_read(struct netfs_io_subrequest *subreq, int error);
+diff --git a/fs/netfs/read_collect.c b/fs/netfs/read_collect.c
+index edf7cea7e2f912..12a786be1ea269 100644
+--- a/fs/netfs/read_collect.c
++++ b/fs/netfs/read_collect.c
+@@ -19,7 +19,6 @@
+ #define MADE_PROGRESS	0x04	/* Made progress cleaning up a stream or the folio set */
+ #define BUFFERED	0x08	/* The pagecache needs cleaning up */
+ #define NEED_RETRY	0x10	/* A front op requests retrying */
+-#define COPY_TO_CACHE	0x40	/* Need to copy subrequest to cache */
+ #define ABANDON_SREQ	0x80	/* Need to abandon untransferred part of subrequest */
+ 
+ /*
+@@ -34,6 +33,30 @@ static void netfs_clear_unread(struct netfs_io_subrequest *subreq)
+ 		__set_bit(NETFS_SREQ_HIT_EOF, &subreq->flags);
+ }
+ 
++/*
++ * Cancel the copy-to-cache mark on a folio.
++ */
++void netfs_cancel_copy_to_cache(struct netfs_io_request *rreq, struct folio *folio)
++{
++	if (!test_bit(NETFS_RREQ_USE_PGPRIV2, &rreq->flags)) {
++		if (folio_get_private(folio) == NETFS_FOLIO_COPY_TO_CACHE) {
++			folio_detach_private(folio);
++			trace_netfs_folio(folio, netfs_folio_trace_cancel_copy);
++		} else if (netfs_folio_group(folio) == NETFS_FOLIO_COPY_TO_CACHE)  {
++			struct netfs_folio *finfo = netfs_folio_info(folio);
++
++			finfo->netfs_group = NULL;
++			trace_netfs_folio(folio, netfs_folio_trace_cancel_copy);
++		}
++	} else {
++		// TODO: Use of PG_private_2 is deprecated.
++		if (folio_test_private_2(folio)) {
++			folio_end_private_2(folio);
++			trace_netfs_folio(folio, netfs_folio_trace_cancel_copy);
++		}
++	}
++}
++
+ /*
+  * Flush, mark and unlock a folio that's now completely read.  If we want to
+  * cache the folio, we set the group to NETFS_FOLIO_COPY_TO_CACHE, mark it
+@@ -48,37 +71,37 @@ static void netfs_unlock_read_folio(struct netfs_io_request *rreq,
+ 
+ 	if (unlikely(folio_pos(folio) < rreq->abandon_to)) {
+ 		trace_netfs_folio(folio, netfs_folio_trace_abandon);
++		netfs_cancel_copy_to_cache(rreq, folio);
+ 		goto just_unlock;
+ 	}
+ 
+ 	flush_dcache_folio(folio);
+ 	folio_mark_uptodate(folio);
+ 
+-	if (!test_bit(NETFS_RREQ_USE_PGPRIV2, &rreq->flags)) {
+-		finfo = netfs_folio_info(folio);
+-		if (finfo) {
+-			trace_netfs_folio(folio, netfs_folio_trace_filled_gaps);
+-			if (finfo->netfs_group)
+-				folio_change_private(folio, finfo->netfs_group);
+-			else
+-				folio_detach_private(folio);
+-			kfree(finfo);
+-		}
++	if (unlikely(test_bit(NETFS_RREQ_CANCEL_CACHING, &rreq->flags)))
++		netfs_cancel_copy_to_cache(rreq, folio);
+ 
+-		if (test_bit(NETFS_RREQ_FOLIO_COPY_TO_CACHE, &rreq->flags)) {
+-			if (!WARN_ON_ONCE(folio_get_private(folio) != NULL)) {
+-				trace_netfs_folio(folio, netfs_folio_trace_copy_to_cache);
+-				folio_attach_private(folio, NETFS_FOLIO_COPY_TO_CACHE);
+-				folio_mark_dirty(folio);
+-			}
++	if (!test_bit(NETFS_RREQ_USE_PGPRIV2, &rreq->flags)) {
++		if (netfs_folio_group(folio) == NETFS_FOLIO_COPY_TO_CACHE)  {
++			trace_netfs_folio(folio, netfs_folio_trace_sched_copy);
++			folio_mark_dirty(folio);
+ 		} else {
++			finfo = netfs_folio_info(folio);
++			if (finfo) {
++				trace_netfs_folio(folio, netfs_folio_trace_filled_gaps);
++				if (finfo->netfs_group)
++					folio_change_private(folio, finfo->netfs_group);
++				else
++					folio_detach_private(folio);
++				kfree(finfo);
++			}
+ 			trace_netfs_folio(folio, netfs_folio_trace_read_done);
+ 		}
+ 
+ 		folioq_clear(folioq, slot);
+ 	} else {
+ 		// TODO: Use of PG_private_2 is deprecated.
+-		if (test_bit(NETFS_RREQ_FOLIO_COPY_TO_CACHE, &rreq->flags))
++		if (folio_test_private_2(folio))
+ 			netfs_pgpriv2_copy_to_cache(rreq, folio);
+ 	}
+ 
+@@ -131,9 +154,6 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
+ 		unsigned int order;
+ 		size_t fsize;
+ 
+-		if (*notes & COPY_TO_CACHE)
+-			set_bit(NETFS_RREQ_FOLIO_COPY_TO_CACHE, &rreq->flags);
+-
+ 		folio = folioq_folio(folioq, slot);
+ 		if (WARN_ONCE(!folio_test_locked(folio),
+ 			      "R=%08x: folio %lx is not locked\n",
+@@ -156,8 +176,6 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
+ 		WRITE_ONCE(rreq->cleaned_to, fpos + fsize);
+ 		*notes |= MADE_PROGRESS;
+ 
+-		clear_bit(NETFS_RREQ_FOLIO_COPY_TO_CACHE, &rreq->flags);
+-
+ 		/* Clean up the head folioq.  If we clear an entire folioq, then
+ 		 * we can get rid of it provided it's not also the tail folioq
+ 		 * being filled by the issuer.
+@@ -255,9 +273,6 @@ static void netfs_collect_read_results(struct netfs_io_request *rreq)
+ 			stream->collected_to = front->start + transferred;
+ 			rreq->collected_to = stream->collected_to;
+ 
+-			if (test_bit(NETFS_SREQ_COPY_TO_CACHE, &front->flags))
+-				notes |= COPY_TO_CACHE;
+-
+ 			if (test_bit(NETFS_SREQ_FAILED, &front->flags)) {
+ 				rreq->abandon_to = front->start + front->len;
+ 				front->transferred = front->len;
+diff --git a/fs/netfs/read_pgpriv2.c b/fs/netfs/read_pgpriv2.c
+index c31190993b7626..a4b7bb88cbdb60 100644
+--- a/fs/netfs/read_pgpriv2.c
++++ b/fs/netfs/read_pgpriv2.c
+@@ -54,8 +54,8 @@ static void netfs_pgpriv2_copy_folio(struct netfs_io_request *creq, struct folio
+ 
+ 	/* Attach the folio to the rolling buffer. */
+ 	if (rolling_buffer_append(&creq->buffer, folio, 0, creq->gfp) < 0) {
++		set_bit(NETFS_RREQ_CANCEL_CACHING, &creq->flags);
+ 		folio_end_private_2(folio);
+-		clear_bit(NETFS_RREQ_FOLIO_COPY_TO_CACHE, &creq->flags);
+ 		return;
+ 	}
+ 
+@@ -122,13 +122,14 @@ static struct netfs_io_request *netfs_pgpriv2_begin_copy_to_cache(
+ 	netfs_put_failed_request(creq);
+ cancel:
+ 	rreq->copy_to_cache = ERR_PTR(-ENOBUFS);
+-	clear_bit(NETFS_RREQ_FOLIO_COPY_TO_CACHE, &rreq->flags);
++	set_bit(NETFS_RREQ_CANCEL_CACHING, &rreq->flags);
+ 	return ERR_PTR(-ENOBUFS);
+ }
+ 
+ /*
+  * [DEPRECATED] Mark page as requiring copy-to-cache using PG_private_2 and add
+- * it to the copy write request.
++ * it to the copy write request.  PG_private_2 should already be set on the
++ * folio.
+  */
+ void netfs_pgpriv2_copy_to_cache(struct netfs_io_request *rreq, struct folio *folio)
+ {
+@@ -136,11 +137,13 @@ void netfs_pgpriv2_copy_to_cache(struct netfs_io_request *rreq, struct folio *fo
+ 
+ 	if (!creq)
+ 		creq = netfs_pgpriv2_begin_copy_to_cache(rreq, folio);
+-	if (IS_ERR(creq))
++	if (IS_ERR(creq)) {
++		set_bit(NETFS_RREQ_CANCEL_CACHING, &rreq->flags);
++		netfs_cancel_copy_to_cache(rreq, folio);
+ 		return;
++	}
+ 
+-	trace_netfs_folio(folio, netfs_folio_trace_copy_to_cache);
+-	folio_start_private_2(folio);
++	trace_netfs_folio(folio, netfs_folio_trace_pgpriv2_copy);
+ 	netfs_pgpriv2_copy_folio(creq, folio);
+ }
+ 
+diff --git a/fs/netfs/read_retry.c b/fs/netfs/read_retry.c
+index dd463a485139cf..4f6a36c6e214f7 100644
+--- a/fs/netfs/read_retry.c
++++ b/fs/netfs/read_retry.c
+@@ -303,7 +303,11 @@ void netfs_unlock_abandoned_read_pages(struct netfs_io_request *rreq)
+ 		for (int slot = 0; slot < folioq_count(p); slot++) {
+ 			struct folio *folio = folioq_folio(p, slot);
+ 
+-			if (folio && !folioq_is_marked2(p, slot)) {
++			if (!folio)
++				continue;
++			netfs_cancel_copy_to_cache(rreq, folio);
++
++			if (!folioq_is_marked2(p, slot)) {
+ 				if (folio == rreq->no_unlock_folio &&
+ 				    test_bit(NETFS_RREQ_NO_UNLOCK_FOLIO,
+ 					     &rreq->flags)) {
+diff --git a/include/linux/netfs.h b/include/linux/netfs.h
+index 5c538d0c5d792c..9881f4afdc0c3d 100644
+--- a/include/linux/netfs.h
++++ b/include/linux/netfs.h
+@@ -275,7 +275,7 @@ struct netfs_io_request {
+ #define NETFS_RREQ_SHORT_TRANSFER	5	/* Set if we have a short transfer */
+ #define NETFS_RREQ_OFFLOAD_COLLECTION	8	/* Offload collection to workqueue */
+ #define NETFS_RREQ_NO_UNLOCK_FOLIO	9	/* Don't unlock no_unlock_folio on completion */
+-#define NETFS_RREQ_FOLIO_COPY_TO_CACHE	10	/* Copy current folio to cache from read */
++#define NETFS_RREQ_CANCEL_CACHING	10	/* Set to cancel caching */
+ #define NETFS_RREQ_UPLOAD_TO_SERVER	11	/* Need to write to the server */
+ #define NETFS_RREQ_USE_IO_ITER		12	/* Use ->io_iter rather than ->i_pages */
+ #define NETFS_RREQ_NEED_PUT_RA_REFS	17	/* Need to put the folio refs RA gave us */
+diff --git a/include/trace/events/netfs.h b/include/trace/events/netfs.h
+index 9bda9302be90ce..a22084813cb59a 100644
+--- a/include/trace/events/netfs.h
++++ b/include/trace/events/netfs.h
+@@ -198,7 +198,6 @@
+ 	EM(netfs_folio_trace_clear_cc,		"clear-cc")	\
+ 	EM(netfs_folio_trace_clear_g,		"clear-g")	\
+ 	EM(netfs_folio_trace_clear_s,		"clear-s")	\
+-	EM(netfs_folio_trace_copy_to_cache,	"mark-copy")	\
+ 	EM(netfs_folio_trace_end_copy,		"end-copy")	\
+ 	EM(netfs_folio_trace_filled_gaps,	"filled-gaps")	\
+ 	EM(netfs_folio_trace_invalidate_all,	"inval-all")	\
+@@ -209,16 +208,19 @@
+ 	EM(netfs_folio_trace_kill_cc,		"kill-cc")	\
+ 	EM(netfs_folio_trace_kill_g,		"kill-g")	\
+ 	EM(netfs_folio_trace_kill_s,		"kill-s")	\
++	EM(netfs_folio_trace_mark_copy,		"mark-copy")	\
+ 	EM(netfs_folio_trace_mkwrite,		"mkwrite")	\
+ 	EM(netfs_folio_trace_mkwrite_plus,	"mkwrite+")	\
+-	EM(netfs_folio_trace_not_under_wback,	"!wback")	\
+ 	EM(netfs_folio_trace_not_locked,	"!locked")	\
++	EM(netfs_folio_trace_not_under_wback,	"!wback")	\
++	EM(netfs_folio_trace_pgpriv2_copy,	"pgpriv2-copy")	\
+ 	EM(netfs_folio_trace_put,		"put")		\
+ 	EM(netfs_folio_trace_read,		"read")		\
+ 	EM(netfs_folio_trace_read_done,		"read-done")	\
+ 	EM(netfs_folio_trace_read_gaps,		"read-gaps")	\
+ 	EM(netfs_folio_trace_read_unlock,	"read-unlock")	\
+ 	EM(netfs_folio_trace_redirtied,		"redirtied")	\
++	EM(netfs_folio_trace_sched_copy,	"sched-copy")	\
+ 	EM(netfs_folio_trace_store,		"store")	\
+ 	EM(netfs_folio_trace_store_copy,	"store-copy")	\
+ 	EM(netfs_folio_trace_store_plus,	"store+")	\
+
+From e00827a4d0cfebf8d78dfd0a9a024237f57c9273 Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:43:02 +0100
+Subject: [PATCH 16/28] netfs: Fix read progress reporting
+
+For really big read RPC ops that span multiple folios, netfslib allows the
+filesystem to give progress notifications to wake up the collector thread
+to do a collection of folios that have now been fetched, even if the RPC is
+still ongoing, thereby allowing the application to make progress.
+
+This works by taking the current rreq->cleaned_to value (which indicates
+which folios have been unlocked) and adding the stashed size of the next
+folio to it.  cleaned_to, however, is subject to 64-bit tearing on a 32-bit
+arch.
+
+Fix this by stashing the next progress notification point as a size_t
+(which won't tear) to be added to rreq->start (which won't change), with
+the collector thread calculating that from cleaned_to plus the next folio
+size.
+
+Further, however, if the folios are small, the collector thread gets
+constantly woken up - which has a negative performance impact on the
+system.
+
+Fix that too by setting a minimum trigger of 256KiB or the size of the
+folio at the front of the queue, whichever is larger.  Note that this has
+an issue that different subreqs have different need-to-be-cached
+properties; this is solved by a preceding patch that marks the property on
+the folios whilst issuing subreqs rather than when collecting them.
+
+Also, make sure rreq->cleaned_to is initialised up front, along with
+rreq->collected_to and stream->collected_to.
+
+Fixes: e2d46f2ec332 ("netfs: Change the read result collector to only use one work item")
+Link: https://sashiko.dev/#/patchset/20260804100224.2748935-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-10-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara <pc@manguebit.org>
+cc: netfs@lists.linux.dev
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/netfs/buffered_read.c     |  2 ++
+ fs/netfs/internal.h          |  1 +
+ fs/netfs/objects.c           | 32 +++++++++++++--------
+ fs/netfs/read_collect.c      | 54 ++++++++++++++++++++++++++++--------
+ fs/netfs/read_single.c       |  2 ++
+ include/linux/netfs.h        |  2 +-
+ include/trace/events/netfs.h | 21 ++++++++++++++
+ 7 files changed, 89 insertions(+), 25 deletions(-)
+
+diff --git a/fs/netfs/buffered_read.c b/fs/netfs/buffered_read.c
+index 16d4db776f6ae5..424df70a5c30f1 100644
+--- a/fs/netfs/buffered_read.c
++++ b/fs/netfs/buffered_read.c
+@@ -442,6 +442,7 @@ void netfs_readahead(struct readahead_control *ractl)
+ 
+ 	rreq->submitted = rreq->start + added;
+ 	rreq->cleaned_to = rreq->start;
++	netfs_read_set_unlock_at(rreq);
+ 
+ 	netfs_read_to_pagecache(rreq);
+ 	netfs_maybe_bulk_drop_ra_refs(rreq);
+@@ -467,6 +468,7 @@ static int netfs_create_singular_buffer(struct netfs_io_request *rreq, struct fo
+ 	if (added < 0)
+ 		return added;
+ 	rreq->submitted = rreq->start + added;
++	rreq->progress_at = added;
+ 	return 0;
+ }
+ 
+diff --git a/fs/netfs/internal.h b/fs/netfs/internal.h
+index dfe7939f35f37a..c79c8e69d60ca7 100644
+--- a/fs/netfs/internal.h
++++ b/fs/netfs/internal.h
+@@ -111,6 +111,7 @@ static inline void netfs_see_subrequest(struct netfs_io_subrequest *subreq,
+  * read_collect.c
+  */
+ void netfs_cancel_copy_to_cache(struct netfs_io_request *rreq, struct folio *folio);
++void netfs_read_set_unlock_at(struct netfs_io_request *rreq);
+ bool netfs_read_collection(struct netfs_io_request *rreq);
+ void netfs_read_collection_worker(struct work_struct *work);
+ void netfs_cancel_read(struct netfs_io_subrequest *subreq, int error);
+diff --git a/fs/netfs/objects.c b/fs/netfs/objects.c
+index 01461a74642d64..7f6a3e912602ee 100644
+--- a/fs/netfs/objects.c
++++ b/fs/netfs/objects.c
+@@ -41,24 +41,32 @@ struct netfs_io_request *netfs_alloc_request(struct address_space *mapping,
+ 
+ 	memset(rreq, 0, kmem_cache_size(cache));
+ 	INIT_WORK(&rreq->cleanup_work, netfs_free_request);
+-	rreq->gfp	= gfp;
+-	rreq->start	= start;
+-	rreq->len	= len;
+-	rreq->origin	= origin;
+-	rreq->netfs_ops	= ctx->ops;
+-	rreq->mapping	= mapping;
+-	rreq->inode	= inode;
+-	rreq->i_size	= i_size_read(inode);
+-	rreq->debug_id	= atomic_inc_return(&debug_ids);
+-	rreq->wsize	= INT_MAX;
++	rreq->gfp		= gfp;
++	rreq->start		= start;
++	rreq->collected_to	= start;
++	rreq->cleaned_to	= start;
++	rreq->len		= len;
++	rreq->progress_at	= 0;
++	rreq->origin		= origin;
++	rreq->netfs_ops		= ctx->ops;
++	rreq->mapping		= mapping;
++	rreq->inode		= inode;
++	rreq->i_size		= i_size_read(inode);
++	rreq->debug_id		= atomic_inc_return(&debug_ids);
++	rreq->wsize		= INT_MAX;
+ 	rreq->io_streams[0].sreq_max_len = ULONG_MAX;
+ 	rreq->io_streams[0].sreq_max_segs = 0;
+ 	spin_lock_init(&rreq->lock);
+-	INIT_LIST_HEAD(&rreq->io_streams[0].subrequests);
+-	INIT_LIST_HEAD(&rreq->io_streams[1].subrequests);
+ 	init_waitqueue_head(&rreq->waitq);
+ 	refcount_set(&rreq->ref, 2);
+ 
++	for (int s = 0; s < NR_IO_STREAMS; s++) {
++		struct netfs_io_stream *stream = &rreq->io_streams[s];
++
++		INIT_LIST_HEAD(&stream->subrequests);
++		stream->collected_to = rreq->start;
++	}
++
+ 	if (origin == NETFS_READAHEAD ||
+ 	    origin == NETFS_READPAGE ||
+ 	    origin == NETFS_READ_GAPS ||
+diff --git a/fs/netfs/read_collect.c b/fs/netfs/read_collect.c
+index 12a786be1ea269..5cf22087d2439d 100644
+--- a/fs/netfs/read_collect.c
++++ b/fs/netfs/read_collect.c
+@@ -117,6 +117,35 @@ static void netfs_unlock_read_folio(struct netfs_io_request *rreq,
+ 	folioq_clear(folioq, slot);
+ }
+ 
++/*
++ * Determine how much to gather before unlocking more folios.
++ */
++void netfs_read_set_unlock_at(struct netfs_io_request *rreq)
++{
++	struct folio_queue *folioq = rreq->buffer.tail;
++	unsigned int slot = rreq->buffer.first_tail_slot;
++	size_t cleaned_to = rreq->cleaned_to - rreq->start;
++	size_t progress_at = cleaned_to;
++	size_t minimum = 256 * 1024;
++
++	while (progress_at < rreq->len) {
++		if (slot >= folioq_count(folioq)) {
++			folioq = folioq->next;
++			if (!folioq)
++				break;
++			slot = 0;
++		}
++
++		progress_at += folioq_folio_size(folioq, slot);
++		if (progress_at - cleaned_to >= minimum)
++			break;
++		slot++;
++	}
++
++	WRITE_ONCE(rreq->progress_at, progress_at);
++	trace_netfs_read_progress_at(rreq);
++}
++
+ /*
+  * Unlock any folios we've finished with.
+  */
+@@ -135,7 +164,7 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
+ 	if (slot >= folioq_nr_slots(folioq)) {
+ 		folioq = rolling_buffer_delete_spent(&rreq->buffer);
+ 		if (!folioq) {
+-			rreq->front_folio_order = 0;
++			WRITE_ONCE(rreq->progress_at, rreq->len);
+ 			return;
+ 		}
+ 		slot = 0;
+@@ -151,7 +180,6 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
+ 	for (;;) {
+ 		struct folio *folio;
+ 		unsigned long long fpos, fend;
+-		unsigned int order;
+ 		size_t fsize;
+ 
+ 		folio = folioq_folio(folioq, slot);
+@@ -160,9 +188,7 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
+ 			      rreq->debug_id, folio->index))
+ 			trace_netfs_folio(folio, netfs_folio_trace_not_locked);
+ 
+-		order = folioq_folio_order(folioq, slot);
+-		rreq->front_folio_order = order;
+-		fsize = PAGE_SIZE << order;
++		fsize = folioq_folio_size(folioq, slot);
+ 		fpos = folio_pos(folio);
+ 		fend = fpos + fsize;
+ 
+@@ -197,6 +223,8 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
+ 	rreq->buffer.tail = folioq;
+ done:
+ 	rreq->buffer.first_tail_slot = slot;
++
++	netfs_read_set_unlock_at(rreq);
+ }
+ 
+ /*
+@@ -257,7 +285,7 @@ static void netfs_collect_read_results(struct netfs_io_request *rreq)
+ 		 * subreqs.
+ 		 */
+ 		if (notes & BUFFERED) {
+-			size_t fsize = PAGE_SIZE << rreq->front_folio_order;
++			uoff_t unlock_at = rreq->start + rreq->progress_at;
+ 
+ 			/* Clear the tail of a short read. */
+ 			if (!(notes & HIT_PENDING) &&
+@@ -279,7 +307,7 @@ static void netfs_collect_read_results(struct netfs_io_request *rreq)
+ 				transferred = front->len;
+ 				trace_netfs_rreq(rreq, netfs_rreq_trace_set_abandon);
+ 			}
+-			if (front->start + transferred >= rreq->cleaned_to + fsize ||
++			if (front->start + transferred >= unlock_at ||
+ 			    test_bit(NETFS_SREQ_HIT_EOF, &front->flags))
+ 				netfs_read_unlock_folios(rreq, &notes);
+ 		} else {
+@@ -499,20 +527,22 @@ void netfs_read_collection_worker(struct work_struct *work)
+ void netfs_read_subreq_progress(struct netfs_io_subrequest *subreq)
+ {
+ 	struct netfs_io_request *rreq = subreq->rreq;
+-	struct netfs_io_stream *stream = &rreq->io_streams[0];
+-	size_t fsize = PAGE_SIZE << rreq->front_folio_order;
+-
+-	trace_netfs_sreq(subreq, netfs_sreq_trace_progress);
++	struct netfs_io_stream *stream = &rreq->io_streams[subreq->stream_nr];
++	size_t progress_at = READ_ONCE(rreq->progress_at);
++	uoff_t update_at = rreq->start + progress_at;
++	uoff_t transferred_to = subreq->start + subreq->transferred;
+ 
+ 	/* If we are at the head of the queue, wake up the collector,
+ 	 * getting a ref to it if we were the ones to do so.
+ 	 */
+-	if (subreq->start + subreq->transferred > rreq->cleaned_to + fsize &&
++	if (progress_at < rreq->len &&
++	    transferred_to >= update_at &&
+ 	    (rreq->origin == NETFS_READAHEAD ||
+ 	     rreq->origin == NETFS_READPAGE ||
+ 	     rreq->origin == NETFS_READ_FOR_WRITE) &&
+ 	    list_is_first(&subreq->rreq_link, &stream->subrequests)
+ 	    ) {
++		trace_netfs_sreq(subreq, netfs_sreq_trace_progress);
+ 		__set_bit(NETFS_SREQ_MADE_PROGRESS, &subreq->flags);
+ 		netfs_wake_collector(rreq);
+ 	}
+diff --git a/fs/netfs/read_single.c b/fs/netfs/read_single.c
+index 8833550d2eb608..de67ac41548d1a 100644
+--- a/fs/netfs/read_single.c
++++ b/fs/netfs/read_single.c
+@@ -170,6 +170,8 @@ ssize_t netfs_read_single(struct inode *inode, struct file *file, struct iov_ite
+ 	if (IS_ERR(rreq))
+ 		return PTR_ERR(rreq);
+ 
++	rreq->progress_at = rreq->len;
++
+ 	ret = netfs_single_begin_cache_read(rreq, ictx);
+ 	if (ret == -ENOMEM || ret == -EINTR || ret == -ERESTARTSYS)
+ 		goto cleanup_free;
+diff --git a/include/linux/netfs.h b/include/linux/netfs.h
+index 9881f4afdc0c3d..b4dd32863dd45f 100644
+--- a/include/linux/netfs.h
++++ b/include/linux/netfs.h
+@@ -246,6 +246,7 @@ struct netfs_io_request {
+ 	unsigned long long	submitted;	/* Amount submitted for I/O so far */
+ 	unsigned long long	len;		/* Length of the request */
+ 	size_t			transferred;	/* Amount to be indicated as transferred */
++	size_t			progress_at;	/* Report read progress when hit this much read */
+ 	long			error;		/* 0 or error that occurred */
+ 	unsigned long long	i_size;		/* Size of the file */
+ 	unsigned long long	start;		/* Start position */
+@@ -262,7 +263,6 @@ struct netfs_io_request {
+ 	atomic_t		subreq_counter;	/* Next subreq->debug_index */
+ 	unsigned int		nr_group_rel;	/* Number of refs to release on ->group */
+ 	spinlock_t		lock;		/* Lock for queuing subreqs */
+-	unsigned char		front_folio_order; /* Order (size) of front folio */
+ 	enum netfs_io_origin	origin;		/* Origin of the request */
+ 	bool			direct_bv_unpin; /* T if direct_bv[] must be unpinned */
+ 	refcount_t		ref;
+diff --git a/include/trace/events/netfs.h b/include/trace/events/netfs.h
+index a22084813cb59a..3fec3e8f91c859 100644
+--- a/include/trace/events/netfs.h
++++ b/include/trace/events/netfs.h
+@@ -791,6 +791,27 @@ TRACE_EVENT(netfs_folioq,
+ 		      __print_symbolic(__entry->trace, netfs_folioq_traces))
+ 	    );
+ 
++TRACE_EVENT(netfs_read_progress_at,
++	    TP_PROTO(const struct netfs_io_request *rreq),
++
++	    TP_ARGS(rreq),
++
++	    TP_STRUCT__entry(
++		    __field(unsigned int,	rreq)
++		    __field(size_t,		progress_at)
++		    __field(size_t,		cleaned_to)
++			     ),
++
++	    TP_fast_assign(
++		    __entry->rreq	= rreq->debug_id;
++		    __entry->cleaned_to	= rreq->cleaned_to - rreq->start;
++		    __entry->progress_at = rreq->progress_at;
++			   ),
++
++	    TP_printk("R=%08x cln=%zx prg=%zx",
++		      __entry->rreq, __entry->cleaned_to, __entry->progress_at)
++	    );
++
+ #undef EM
+ #undef E_
+ #endif /* _TRACE_NETFS_H */
+
+From a67632c8c2688d6e0091529bcefe54bc5ee80e9b Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Thu, 27 Aug 2026 14:43:03 +0100
+Subject: [PATCH 17/28] cachefiles: Fix potential UAF/KASAN warning
+
+Currently, trace_cachefiles_coherency() is being passed a pointer to a
+__be64 lain over the coherency data in struct cachefiles_xattr so that it
+can display the first 8 bytes.  However, the data is of variable length and
+could even be 0 bytes.  This could lead to a UAF or KASAN warning.
+
+Fix this by making sure the buffer has room for at least 8 bytes and that
+those 8 bytes are pre-cleared.
+
+Further, those bytes are not 8-byte aligned, so fix the tracepoint to
+extract the data as four 2-byte words (they are 2-byte aligned) and
+reassemble the __be64.  The compiler will convert this into a single 8-byte
+load where the CPU supports it.
+
+Fixes: 229105e5cfd9 ("cachefiles: Add auxiliary data trace")
+Link: https://sashiko.dev/#/patchset/20260810144746.574036-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260827134304.2075713-11-dhowells@redhat.com
+Acked-by: Paulo Alcantara <pc@manguebit.org>
+cc: Paulo Alcantara <pc@manguebit.org>
+cc: netfs@lists.linux.dev
+cc: linux-fsdevel@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/cachefiles/xattr.c             | 16 ++++++++--------
+ include/trace/events/cachefiles.h | 19 +++++++++++++++++--
+ 2 files changed, 25 insertions(+), 10 deletions(-)
+
+diff --git a/fs/cachefiles/xattr.c b/fs/cachefiles/xattr.c
+index f8ae78b3f7b6d3..c70bf67e52b01a 100644
+--- a/fs/cachefiles/xattr.c
++++ b/fs/cachefiles/xattr.c
+@@ -13,6 +13,7 @@
+ #include <linux/quotaops.h>
+ #include <linux/xattr.h>
+ #include <linux/slab.h>
++#include <linux/unaligned.h>
+ #include "internal.h"
+ 
+ #define CACHEFILES_COOKIE_TYPE_DATA 1
+@@ -50,7 +51,7 @@ int cachefiles_set_object_xattr(struct cachefiles_object *object)
+ 
+ 	_enter("%x,#%d", object->debug_id, len);
+ 
+-	buf = kmalloc(sizeof(struct cachefiles_xattr) + len, GFP_KERNEL);
++	buf = kmalloc(sizeof(struct cachefiles_xattr) + max(len, sizeof(__be64)), GFP_KERNEL);
+ 	if (!buf)
+ 		return -ENOMEM;
+ 
+@@ -60,6 +61,7 @@ int cachefiles_set_object_xattr(struct cachefiles_object *object)
+ 	buf->content		= object->content_info;
+ 	if (test_bit(FSCACHE_COOKIE_LOCAL_WRITE, &object->cookie->flags))
+ 		buf->content	= CACHEFILES_CONTENT_DIRTY;
++	put_unaligned_be64(0, (__be64 *)buf->data);
+ 	if (len > 0)
+ 		memcpy(buf->data, fscache_get_aux(object->cookie), len);
+ 
+@@ -77,8 +79,7 @@ int cachefiles_set_object_xattr(struct cachefiles_object *object)
+ 		trace_cachefiles_vfs_error(object, file_inode(file), ret,
+ 					   cachefiles_trace_setxattr_error);
+ 		trace_cachefiles_coherency(object, file_inode(file)->i_ino,
+-					   be64_to_cpup((__be64 *)buf->data),
+-					   buf->content,
++					   buf->data, buf->content,
+ 					   cachefiles_coherency_set_fail);
+ 		if (ret != -ENOMEM)
+ 			cachefiles_io_error_obj(
+@@ -86,8 +87,7 @@ int cachefiles_set_object_xattr(struct cachefiles_object *object)
+ 				"Failed to set xattr with error %d", ret);
+ 	} else {
+ 		trace_cachefiles_coherency(object, file_inode(file)->i_ino,
+-					   be64_to_cpup((__be64 *)buf->data),
+-					   buf->content,
++					   buf->data, buf->content,
+ 					   cachefiles_coherency_set_ok);
+ 	}
+ 
+@@ -110,9 +110,10 @@ int cachefiles_check_auxdata(struct cachefiles_object *object, struct file *file
+ 	int ret = -ESTALE;
+ 
+ 	tlen = sizeof(struct cachefiles_xattr) + len;
+-	buf = kmalloc(tlen, GFP_KERNEL);
++	buf = kmalloc(sizeof(struct cachefiles_xattr) + max(len, sizeof(__be64)), GFP_KERNEL);
+ 	if (!buf)
+ 		return -ENOMEM;
++	put_unaligned_be64(0, (__be64 *)buf->data);
+ 
+ 	xlen = cachefiles_inject_read_error();
+ 	if (xlen == 0)
+@@ -148,8 +149,7 @@ int cachefiles_check_auxdata(struct cachefiles_object *object, struct file *file
+ 
+ out:
+ 	trace_cachefiles_coherency(object, file_inode(file)->i_ino,
+-				   be64_to_cpup((__be64 *)buf->data),
+-				   buf->content, why);
++				   buf->data, buf->content, why);
+ 	kfree(buf);
+ 	return ret;
+ }
+diff --git a/include/trace/events/cachefiles.h b/include/trace/events/cachefiles.h
+index 9259bc71049e0d..e3101410e8b2dc 100644
+--- a/include/trace/events/cachefiles.h
++++ b/include/trace/events/cachefiles.h
+@@ -372,7 +372,7 @@ TRACE_EVENT(cachefiles_rename,
+ TRACE_EVENT(cachefiles_coherency,
+ 	    TP_PROTO(struct cachefiles_object *obj,
+ 		     ino_t ino,
+-		     u64 disk_aux,
++		     const void *disk_aux,
+ 		     enum cachefiles_content content,
+ 		     enum cachefiles_coherency_trace why),
+ 
+@@ -389,12 +389,27 @@ TRACE_EVENT(cachefiles_coherency,
+ 			     ),
+ 
+ 	    TP_fast_assign(
++		    union {
++			    __be16 s[4];
++			    __be64 ll;
++		    } x;
++
+ 		    __entry->obj	= obj->debug_id;
+ 		    __entry->why	= why;
+ 		    __entry->content	= content;
+ 		    __entry->ino	= ino;
+ 		    __entry->aux	= be64_to_cpup((__be64 *)obj->cookie->inline_aux);
+-		    __entry->disk_aux	= disk_aux;
++
++		    /* cachefiles_xattr::data is 2-byte aligned but not 8-byte aligned. */
++		    if (disk_aux) {
++			    x.s[0] = ((__be16 *)disk_aux)[0];
++			    x.s[1] = ((__be16 *)disk_aux)[1];
++			    x.s[2] = ((__be16 *)disk_aux)[2];
++			    x.s[3] = ((__be16 *)disk_aux)[3];
++			    __entry->disk_aux = be64_to_cpu(x.ll);
++		    } else {
++			    __entry->disk_aux = 0;
++		    }
+ 			   ),
+ 
+ 	    TP_printk("o=%08x %s B=%llx c=%u aux=%llx dsk=%llx",
+
+From 5a88f78df753993469dab4d1831f8fb4256a9468 Mon Sep 17 00:00:00 2001
+From: "Cen Zhang (Microsoft)" <blbllhy@gmail.com>
+Date: Fri, 14 Aug 2026 00:09:44 -0400
+Subject: [PATCH 18/28] reboot: fix cad_pid use-after-free race
+
+cad_pid is a single kernel-wide struct pid pointer. proc_do_cad_pid()
+reads it and passes it to pid_vnr() without protecting the lifetime of
+the referenced struct pid. A concurrent writer can replace cad_pid and
+drop the final reference to the old struct pid after the reader has
+loaded the pointer but before pid_vnr() has finished dereferencing it,
+causing a use-after-free.
+
+kill_cad_pid() has the same lifetime race when it passes cad_pid to
+kill_pid().
+
+At the time this issue was reported, an unprivileged user could reach the
+sysctl through user and PID namespaces because cad_pid was registered in
+pid_table[]. Moving cad_pid back to the global reboot sysctl table
+corrected that namespace and permission mismatch, but did not fix the
+underlying lifetime race.
+
+Fix this by treating cad_pid as an RCU-protected pointer at both read
+sites and by waiting for a grace period before dropping the old reference
+on the write side.
+
+call_rcu(&old_pid->rcu, ...) cannot be used here because free_pid()
+also queues pid->rcu; queueing the same rcu_head twice can corrupt the
+RCU callback list.
+
+Original KASAN crash stack:
+  kernel/pid.c:545 pid_nr_ns()        # reads freed pid->level
+  kernel/pid.c:556 pid_vnr()          # calls pid_nr_ns()
+  kernel/pid.c:775 proc_do_cad_pid()  # calls pid_vnr(cad_pid)
+
+Fixes: 9ec52099e4b8 ("[PATCH] replace cad_pid by a struct pid")
+Reported-by: AutonomousCodeSecurity@microsoft.com
+Closes: https://lore.kernel.org/all/20260717210143.4734-1-blbllhy@gmail.com/
+Link: https://lore.kernel.org/all/alz5ZYLE4kaq_v2P@redhat.com/
+Link: https://lore.kernel.org/all/al4ICz9biJKtdZc4@redhat.com/
+Suggested-by: Mateusz Guzik <mjguzik@gmail.com>
+Suggested-by: Bradley Morgan <include@grrlz.net>
+Suggested-by: Oleg Nesterov <oleg@redhat.com>
+Suggested-by: Eric W. Biederman <ebiederm@xmission.com>
+Suggested-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Cen Zhang (Microsoft) <blbllhy@gmail.com>
+Link: https://patch.msgid.link/20260814040944.16561-1-blbllhy@gmail.com
+Reviewed-by: Bradley Morgan <include@grrlz.net>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Reviewed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ include/linux/sched.h        |  2 +-
+ include/linux/sched/signal.h |  5 +----
+ init/main.c                  |  2 +-
+ kernel/reboot.c              | 19 +++++++++++++++----
+ kernel/signal.c              | 12 ++++++++++++
+ 5 files changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 3f100d69b05351..fdafd164a42df6 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1778,7 +1778,7 @@ static inline bool is_lazy_mmu_mode_active(void)
+ }
+ #endif
+ 
+-extern struct pid *cad_pid;
++extern struct pid __rcu *cad_pid;
+ 
+ /*
+  * Per process flags
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 584ae88b435e9e..d45a5476b97dec 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -562,10 +562,7 @@ static inline sigset_t *sigmask_to_save(void)
+ 	return res;
+ }
+ 
+-static inline int kill_cad_pid(int sig, int priv)
+-{
+-	return kill_pid(cad_pid, sig, priv);
+-}
++int kill_cad_pid(int sig, int priv);
+ 
+ /* These can be the second arg to send_sig_info/send_group_sig_info.  */
+ #define SEND_SIG_NOINFO ((struct kernel_siginfo *) 0)
+diff --git a/init/main.c b/init/main.c
+index 92d34e496a3346..f46f3a8b3efd53 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -1644,7 +1644,7 @@ static noinline void __init kernel_init_freeable(void)
+ 	 */
+ 	set_mems_allowed(node_states[N_MEMORY]);
+ 
+-	cad_pid = get_pid(task_pid(current));
++	rcu_assign_pointer(cad_pid, get_pid(task_pid(current)));
+ 
+ 	smp_prepare_cpus(setup_max_cpus);
+ 
+diff --git a/kernel/reboot.c b/kernel/reboot.c
+index f070c5c1103a9c..d177d89fcc33e2 100644
+--- a/kernel/reboot.c
++++ b/kernel/reboot.c
+@@ -13,7 +13,9 @@
+ #include <linux/kexec.h>
+ #include <linux/kmod.h>
+ #include <linux/kmsg_dump.h>
++#include <linux/rcupdate.h>
+ #include <linux/reboot.h>
++#include <linux/sched/signal.h>
+ #include <linux/suspend.h>
+ #include <linux/syscalls.h>
+ #include <linux/syscore_ops.h>
+@@ -24,8 +26,7 @@
+  */
+ 
+ static int C_A_D = 1;
+-struct pid *cad_pid;
+-EXPORT_SYMBOL(cad_pid);
++struct pid __rcu *cad_pid;
+ 
+ #if defined(CONFIG_ARM)
+ #define DEFAULT_REBOOT_MODE		= REBOOT_HARD
+@@ -1371,10 +1372,14 @@ static int proc_do_cad_pid(const struct ctl_table *table, int write, void *buffe
+ {
+ 	struct ctl_table tmp_table = *table;
+ 	struct pid *new_pid;
++	struct pid *old_pid;
+ 	pid_t tmp_pid;
+ 	int r;
+ 
+-	tmp_pid = pid_vnr(cad_pid);
++	rcu_read_lock();
++	tmp_pid = pid_vnr(rcu_dereference(cad_pid));
++	rcu_read_unlock();
++
+ 	tmp_table.data = &tmp_pid;
+ 
+ 	r = proc_dointvec(&tmp_table, write, buffer, lenp, ppos);
+@@ -1385,7 +1390,13 @@ static int proc_do_cad_pid(const struct ctl_table *table, int write, void *buffe
+ 	if (!new_pid)
+ 		return -ESRCH;
+ 
+-	put_pid(xchg(&cad_pid, new_pid));
++	old_pid = unrcu_pointer(xchg(&cad_pid, RCU_INITIALIZER(new_pid)));
++	/*
++	 * Wait for cad_pid readers before put_pid().  We cannot use
++	 * call_rcu() here because free_pid() already owns pid->rcu.
++	 */
++	synchronize_rcu();
++	put_pid(old_pid);
+ 	return 0;
+ }
+ 
+diff --git a/kernel/signal.c b/kernel/signal.c
+index bbc0fd4cc4d7c1..2162fad7b9408f 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -1899,6 +1899,18 @@ int kill_pid(struct pid *pid, int sig, int priv)
+ }
+ EXPORT_SYMBOL(kill_pid);
+ 
++int kill_cad_pid(int sig, int priv)
++{
++	int ret;
++
++	rcu_read_lock();
++	ret = kill_pid(rcu_dereference(cad_pid), sig, priv);
++	rcu_read_unlock();
++
++	return ret;
++}
++EXPORT_SYMBOL(kill_cad_pid);
++
+ #ifdef CONFIG_POSIX_TIMERS
+ /*
+  * These functions handle POSIX timer signals. POSIX timers use
+
+From a518e63c377574784f49653ef5314c70e2463b0c Mon Sep 17 00:00:00 2001
+From: Miklos Szeredi <mszeredi@redhat.com>
+Date: Tue, 25 Aug 2026 17:23:29 +0200
+Subject: [PATCH 19/28] ovl: return EINVAL instead of EIO in case of mismatched
+ user_ns
+
+The EIO was used to signal an internal error (commit 9efb069de4ba ("ovl:
+add warning on user_ns mismatch")), which is no longer the case.
+
+Fixes: 63981fc786da ("ovl: don't warn when the mount is completed from another user namespace")
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Link: https://patch.msgid.link/20260825152330.850645-1-mszeredi@redhat.com
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/overlayfs/super.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index e487597337e8f4..bd0a3f9039d25c 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -1543,7 +1543,7 @@ int ovl_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	struct ovl_fs *ofs = sb->s_fs_info;
+ 	int err;
+ 
+-	err = -EIO;
++	err = -EINVAL;
+ 	/* The fscontext fd may have been passed to another user namespace. */
+ 	if (fc->user_ns != current_user_ns())
+ 		goto out_err;
+
+From 950ae84b5cc944fbe27d81806d0b76af765f779c Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Wed, 2 Sep 2026 13:10:19 +0100
+Subject: [PATCH 20/28] afs: Fix missing kunmap in afs_dir_search_bucket()
+
+Fix afs_dir_search_bucket() to kunmap the block it's using in the "bad:"
+path.
+
+Fixes: a5b5beebcf96 ("afs: Use the contained hashtable to search a directory")
+Closes: https://sashiko.dev/#/patchset/20260716103030.3065561-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260902121024.3328255-2-dhowells@redhat.com
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: linux-afs@lists.infradead.org
+cc: linux-fsdevel@vger.kernel.org
+cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/afs/dir_search.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/fs/afs/dir_search.c b/fs/afs/dir_search.c
+index 104411c0692f57..4977ad81fa8253 100644
+--- a/fs/afs/dir_search.c
++++ b/fs/afs/dir_search.c
+@@ -173,12 +173,11 @@ int afs_dir_search_bucket(struct afs_dir_iter *iter, const struct qstr *name,
+ 
+ 	ret = -ENOENT;
+ found:
++bad:
+ 	if (iter->block) {
+ 		kunmap_local(iter->block);
+ 		iter->block = NULL;
+ 	}
+-
+-bad:
+ 	if (ret == -ESTALE)
+ 		afs_invalidate_dir(iter->dvnode, afs_dir_invalid_iter_stale);
+ 	_leave(" = %d", ret);
+
+From e3cfd3eb7d5be7787cc69530b423f788f14d084f Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Wed, 2 Sep 2026 13:10:20 +0100
+Subject: [PATCH 21/28] afs: Fix double-unmap of directory block
+
+Fix afs_edit_dir_remove() to use a cleanup function to unmap the block
+pointed to by afs_dir_iter::block if it's left pointing to something rather
+than manually kunmapping the blocks.  Manually kunmapping without clearing
+iter.blocks can result in a double-kunmap if afs_dir_find_block() is called
+twice in a row (which would be the case if the block being modified is not
+first in the hash chain).
+
+Fixes: a5b5beebcf96 ("afs: Use the contained hashtable to search a directory")
+Closes: https://sashiko.dev/#/patchset/20260716103030.3065561-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260902121024.3328255-3-dhowells@redhat.com
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: linux-afs@lists.infradead.org
+cc: linux-fsdevel@vger.kernel.org
+cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/afs/dir_edit.c   |  9 ++-------
+ fs/afs/dir_search.c | 10 ++--------
+ fs/afs/internal.h   |  8 ++++++++
+ 3 files changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/fs/afs/dir_edit.c b/fs/afs/dir_edit.c
+index 3ead36a070487a..c31303059444ad 100644
+--- a/fs/afs/dir_edit.c
++++ b/fs/afs/dir_edit.c
+@@ -442,7 +442,7 @@ void afs_edit_dir_remove(struct afs_vnode *vnode,
+ 	/* Check and clear the entry. */
+ 	de = &block->dirents[slot];
+ 	if (de->u.valid != 1)
+-		goto error_unmap;
++		goto error;
+ 
+ 	trace_afs_edit_dir(vnode, why, afs_edit_dir_delete, b, slot,
+ 			   ntohl(de->u.vnode), ntohl(de->u.unique),
+@@ -458,7 +458,6 @@ void afs_edit_dir_remove(struct afs_vnode *vnode,
+ 	/* Clear the constituent entries. */
+ 	next = de->u.hash_next;
+ 	memset(de, 0, sizeof(*de) * iter.nr_slots);
+-	kunmap_local(block);
+ 
+ 	/* Adjust the hash chain: if iter->prev_entry is 0, the hashtable head
+ 	 * index is previous; otherwise it's slot number of the previous entry.
+@@ -485,7 +484,6 @@ void afs_edit_dir_remove(struct afs_vnode *vnode,
+ 		pde = &pblock->dirents[ps];
+ 		prev_next = pde->u.hash_next;
+ 		if (prev_next != htons(entry)) {
+-			kunmap_local(pblock);
+ 			pr_warn("%llx:%llx:%x: not prev in chain b=%x p=%x,%x e=%x %*s",
+ 				vnode->fid.vid, vnode->fid.vnode, vnode->fid.unique,
+ 				iter.bucket, iter.prev_entry, prev_next, entry,
+@@ -493,7 +491,6 @@ void afs_edit_dir_remove(struct afs_vnode *vnode,
+ 			goto error;
+ 		}
+ 		pde->u.hash_next = next;
+-		kunmap_local(pblock);
+ 	}
+ 
+ 	netfs_single_mark_inode_dirty(&vnode->netfs.inode);
+@@ -503,18 +500,16 @@ void afs_edit_dir_remove(struct afs_vnode *vnode,
+ 	_debug("Remove %s from %u[%u]", name->name, b, slot);
+ 
+ out_unmap:
++	afs_dir_end_iter(&iter);
+ 	kunmap_local(meta);
+ 	_leave("");
+ 	return;
+ 
+ already_invalidated:
+-	kunmap_local(block);
+ 	trace_afs_edit_dir(vnode, why, afs_edit_dir_delete_inval,
+ 			   0, 0, 0, 0, name->name);
+ 	goto out_unmap;
+ 
+-error_unmap:
+-	kunmap_local(block);
+ error:
+ 	trace_afs_edit_dir(vnode, why, afs_edit_dir_delete_error,
+ 			   0, 0, 0, 0, name->name);
+diff --git a/fs/afs/dir_search.c b/fs/afs/dir_search.c
+index 4977ad81fa8253..11ebdfffcb1d38 100644
+--- a/fs/afs/dir_search.c
++++ b/fs/afs/dir_search.c
+@@ -75,10 +75,7 @@ union afs_xdr_dir_block *afs_dir_find_block(struct afs_dir_iter *iter, size_t bl
+ 
+ 	_enter("%zx,%d", block, slot);
+ 
+-	if (iter->block) {
+-		kunmap_local(iter->block);
+-		iter->block = NULL;
+-	}
++	afs_dir_end_iter(iter);
+ 
+ 	if (dvnode->directory_size < blend)
+ 		goto fail;
+@@ -174,10 +171,7 @@ int afs_dir_search_bucket(struct afs_dir_iter *iter, const struct qstr *name,
+ 	ret = -ENOENT;
+ found:
+ bad:
+-	if (iter->block) {
+-		kunmap_local(iter->block);
+-		iter->block = NULL;
+-	}
++	afs_dir_end_iter(iter);
+ 	if (ret == -ESTALE)
+ 		afs_invalidate_dir(iter->dvnode, afs_dir_invalid_iter_stale);
+ 	_leave(" = %d", ret);
+diff --git a/fs/afs/internal.h b/fs/afs/internal.h
+index 290873bac89b3f..330654ed16ecea 100644
+--- a/fs/afs/internal.h
++++ b/fs/afs/internal.h
+@@ -1133,6 +1133,14 @@ int afs_dir_search_bucket(struct afs_dir_iter *iter, const struct qstr *name,
+ int afs_dir_search(struct afs_vnode *dvnode, const struct qstr *name,
+ 		   struct afs_fid *_fid, afs_dataversion_t *_dir_version);
+ 
++static inline void afs_dir_end_iter(struct afs_dir_iter *iter)
++{
++	if (iter->block) {
++		kunmap_local(iter->block);
++		iter->block = NULL;
++	}
++}
++
+ /*
+  * dir_silly.c
+  */
+
+From 044d596094af4b769fb8e1173dff0d08bd68db6c Mon Sep 17 00:00:00 2001
+From: David Howells <dhowells@redhat.com>
+Date: Wed, 2 Sep 2026 13:10:21 +0100
+Subject: [PATCH 22/28] afs: Fix incorrect free in candidate cleanup in
+ afs_lookup_server()
+
+Fix afs_lookup_server() to not free an existing server's endpoint state
+when cleaning up a candidate server.  The candidate record doesn't have an
+endpoint state yet at this point, so the free for that can just be removed.
+
+Fixes: 4882ba78574e ("afs: Fix afs_server ref accounting")
+Link: https://sashiko.dev/#/patchset/20260729160108.2031453-1-dhowells%40redhat.com
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260902121024.3328255-4-dhowells@redhat.com
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: linux-afs@lists.infradead.org
+cc: linux-fsdevel@vger.kernel.org
+cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/afs/server.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/fs/afs/server.c b/fs/afs/server.c
+index 0fe162ea2a36db..189138bd6d712c 100644
+--- a/fs/afs/server.c
++++ b/fs/afs/server.c
+@@ -242,7 +242,6 @@ struct afs_server *afs_lookup_server(struct afs_cell *cell, struct key *key,
+ out:
+ 	afs_put_addrlist(alist, afs_alist_trace_put_server_create);
+ 	if (candidate) {
+-		kfree(rcu_access_pointer(server->endpoint_state));
+ 		kfree(candidate);
+ 		afs_dec_servers_outstanding(cell->net);
+ 	}
+
+From ba0623fc19a424f4745394c499f9f28a8d88d397 Mon Sep 17 00:00:00 2001
+From: Chengfeng Ye <nicoyip.dev@gmail.com>
+Date: Wed, 2 Sep 2026 13:10:22 +0100
+Subject: [PATCH 23/28] afs: Clear stale peer app data after address list
+ changes
+
+afs_fs_probe_fileserver() fetches the current endpoint state under
+server->fs_lock, but leaves old_alist as NULL.  Consequently,
+afs_set_peer_appdata() treats every address list replacement as initial
+setup and only binds the new peers; it never unbinds peers removed from
+the old list.
+
+An address refresh can therefore proceed as follows.  CPU 0 replaces
+server S's list and drops Pold without clearing Pold->app_data.  The
+server destroyer then clears only S's current peers and lets S reach its
+RCU callback.  After the callback frees S, CPU 1 handles a callback
+through an RxRPC connection that still pins Pold, reads Pold->app_data,
+and calls afs_use_server() on the freed object.
+
+KASAN reported:
+
+  BUG: KASAN: slab-use-after-free in afs_find_server+0x3c/0xa0
+  Read of size 4 at addr ffff8881013e1af0 by task krxrpcio/7001/74
+  Call Trace:
+   afs_find_server+0x3c/0xa0
+   afs_rx_new_call+0x15c/0x390
+   rxrpc_new_incoming_call+0x97c/0x1730
+   rxrpc_input_packet.constprop.0+0xd03/0xec0
+   rxrpc_io_thread+0x967/0x1640
+  Allocated by task 93:
+   afs_lookup_server+0x1a7/0x14c0
+   afs_alloc_server_list+0x43f/0xb60
+   afs_create_volume+0x923/0x1490
+   afs_get_tree+0x1c6/0x10a0
+  Freed by task 0:
+   kfree+0x131/0x3c0
+   rcu_core+0x50a/0x1850
+  Last potentially related work creation:
+   __call_rcu_common.constprop.0+0x71/0xa10
+   afs_put_server+0x213/0x2b0
+
+Preserve old->addresses for the peer app-data update so that removed
+peers are cleared before the endpoint state is replaced.  Also advance
+both cursors when the old and new lists share a peer; activating the
+old/new comparison without this would otherwise loop forever on the
+shared entry.
+
+Fixes: 40e8b52fe8c8 ("afs: Use the per-peer app data provided by rxrpc")
+Signed-off-by: Chengfeng Ye <nicoyip.dev@gmail.com>
+Signed-off-by: Qi Zhang <marsy12010123@gmail.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
+Link: https://patch.msgid.link/20260902121024.3328255-5-dhowells@redhat.com
+cc: Marc Dionne <marc.dionne@auristor.com>
+cc: linux-afs@lists.infradead.org
+cc: linux-fsdevel@vger.kernel.org
+cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/afs/addr_list.c | 5 ++++-
+ fs/afs/fs_probe.c  | 1 +
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/fs/afs/addr_list.c b/fs/afs/addr_list.c
+index 63bf096b721aa5..73195d76b481a2 100644
+--- a/fs/afs/addr_list.c
++++ b/fs/afs/addr_list.c
+@@ -394,8 +394,11 @@ void afs_set_peer_appdata(struct afs_server *server,
+ 		struct rxrpc_peer *pn = new_alist->addrs[n].peer;
+ 		struct rxrpc_peer *po = old_alist->addrs[o].peer;
+ 
+-		if (pn == po)
++		if (pn == po) {
++			n++;
++			o++;
+ 			continue;
++		}
+ 		if (pn < po) {
+ 			rxrpc_kernel_set_peer_data(pn, data);
+ 			n++;
+diff --git a/fs/afs/fs_probe.c b/fs/afs/fs_probe.c
+index a91ad1938d0788..8c62334dbfe72d 100644
+--- a/fs/afs/fs_probe.c
++++ b/fs/afs/fs_probe.c
+@@ -258,6 +258,7 @@ int afs_fs_probe_fileserver(struct afs_net *net, struct afs_server *server,
+ 					lockdep_is_held(&server->fs_lock));
+ 	if (old) {
+ 		estate->responsive_set = old->responsive_set;
++		old_alist = old->addresses;
+ 		if (!new_alist)
+ 			new_alist = old->addresses;
+ 	}
+
+From 115bf3e51538e74159e9fa46199468b69fd5df70 Mon Sep 17 00:00:00 2001
+From: Sun Jian <sun.jian.kdev@gmail.com>
+Date: Tue, 1 Sep 2026 04:40:11 -0700
+Subject: [PATCH 24/28] exec: Drop bprm loader before closing bprm->file
+
+free_bprm() currently drops what may be the final reference to
+bprm->file before calling bprm_drop_loader(). Since
+bprm_drop_loader() is attachable via BPF fentry and bprm->file is
+exposed as a BTF_TYPE_SAFE_TRUSTED pointer, the file can be observed
+after its reference has been released.
+
+Move bprm_drop_loader() before do_close_execat(bprm->file), keeping
+the file reference held while the hook runs. This preserves the
+existing trusted BTF contract without changing verifier behavior.
+
+The loader file and bprm->file have independent references, so this
+reordering does not change their required teardown ordering.
+
+Link: https://sashiko.dev/#/patchset/20260831092305.42062-1-tasos.papagiannnis@gmail.com?part=3
+Signed-off-by: Sun Jian <sun.jian.kdev@gmail.com>
+Link: https://patch.msgid.link/20260901114011.112375-1-sun.jian.kdev@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/exec.c b/fs/exec.c
+index a14f28b15607a6..263b1f67f1f89a 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1469,9 +1469,9 @@ static void free_bprm(struct linux_binprm *bprm)
+ 	/* exec swapped the mm but failed before setup_new_exec() freed it */
+ 	if (bprm->old_mm)
+ 		exec_mm_put_old(bprm->old_mm);
+-	do_close_execat(bprm->file);
+ 	/* An unconsumed PT_INTERP substitute from a binfmt_misc loader entry. */
+ 	bprm_drop_loader(bprm);
++	do_close_execat(bprm->file);
+ 	do_close_execat(bprm->executable);
+ 	/* If a binfmt changed the interp, free it. */
+ 	if (bprm->interp != bprm->filename)
+
+From 5ab54837fce04a1c9923d0bfd3d5de51fdc768b3 Mon Sep 17 00:00:00 2001
+From: Jeffin Philip <jeffinphilip14@gmail.com>
+Date: Thu, 3 Sep 2026 13:40:48 +0530
+Subject: [PATCH 25/28] fs: autofs: fix memory leak in autofs_fill_super()
+
+In autofs_fill_super(), we create a new inode using
+autofs_new_ino(), however, if we fail to create root_inode,
+(that is, root_inode failure path), we return -ENOMEM without
+freeing the new inode(ino) that we created causing a memory leak.
+Fix this by adding autofs_free_ino() to free the inode we created
+in root_inode failure path before returning ENOMEM.
+
+Reported-by: syzbot+df1db6e034b3953e19f5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=df1db6e034b3953e19f5
+Fixes: 66917f85db60 ("autofs: add: new_inode check in autofs_fill_super()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jeffin Philip <jeffinphilip14@gmail.com>
+Link: https://patch.msgid.link/20260903081048.132524-1-jeffinphilip14@gmail.com
+Signed-off-by: Ian Kent <raven@themaw.net>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/autofs/inode.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/fs/autofs/inode.c b/fs/autofs/inode.c
+index c1e210cec43692..6b15a3717ba7e4 100644
+--- a/fs/autofs/inode.c
++++ b/fs/autofs/inode.c
+@@ -323,8 +323,10 @@ static int autofs_fill_super(struct super_block *s, struct fs_context *fc)
+ 		return -ENOMEM;
+ 
+ 	root_inode = autofs_get_inode(s, S_IFDIR | 0755);
+-	if (!root_inode)
++	if (!root_inode) {
++		autofs_free_ino(ino);
+ 		return -ENOMEM;
++	}
+ 
+ 	root_inode->i_uid = ctx->uid;
+ 	root_inode->i_gid = ctx->gid;
+
+From cdd812d0683dee14ead02c9eded568685e61b23f Mon Sep 17 00:00:00 2001
+From: Daehyeon Ko <4ncienth@gmail.com>
+Date: Mon, 31 Aug 2026 09:12:21 +0900
+Subject: [PATCH 26/28] exit: hold a reference to thread_pid across
+ proc_flush_pid
+
+Commit 0a36bad01731 ("release_task: kill the no longer needed
+get/put_pid(thread_pid)") removed the reference around proc_flush_pid().
+It assumed that free_pids(post.pids) at the end of release_task() would
+keep thread_pid alive until then.
+
+That assumption is wrong.  __change_pid() only records a detached PID in
+post.pids when pid_has_task() is false for every PIDTYPE.  If another task
+still uses the exiting task's PID as its process group or session ID,
+__unhash_process() removes the exiting task's PIDTYPE_PID link but leaves
+the PID out of post.pids.  release_task() therefore holds no reference to
+it after dropping tasklist_lock.
+
+The other task can then remove the remaining PIDTYPE links.  Its
+free_pids() call schedules delayed_put_pid(), and the RCU callback can free
+the PID before the first release_task() reaches proc_flush_pid().
+
+An unprivileged reproducer races wait4(-1) against setsid() to trigger this
+ordering.  Three of three fresh v7.2 KASAN boots reported:
+
+    BUG: KASAN: slab-use-after-free in
+    proc_invalidate_siblings_dcache+0x3e2/0x3f0
+    Read of size 8 by task h7_pid_reaper/1921
+
+    Call Trace:
+     proc_invalidate_siblings_dcache
+     release_task
+     wait_consider_task
+     __do_wait
+     do_wait
+     kernel_wait4
+
+    Freed by task 0:
+     kmem_cache_free
+     put_pid
+     delayed_put_pid
+     rcu_core
+
+    Last potentially related work creation:
+     __call_rcu_common
+     free_pids
+     ksys_setsid
+
+KASAN identified a 144-byte object from the pid cache and located the bad
+read 80 bytes into the freed object, matching pid->inodes.  With an
+explicit reference, three of three fresh boots completed without a KASAN
+report.  The concurrent RCU callback dropped its reference while
+proc_flush_pid() was protected, and the balancing put_pid() performed the
+final free afterward.
+
+Take a reference before __unhash_process() clears p->thread_pid and release
+it after proc_flush_pid() completes.
+
+A tested source reproducer is available privately on request.  No
+controlled read or write, information leak, or privilege escalation is
+claimed.  The mainline patch applies directly to v6.19.y and newer;
+v6.16.y through v6.18.y need a context-adjusted backport.
+
+Fixes: 0a36bad01731 ("release_task: kill the no longer needed get/put_pid(thread_pid)")
+Reported-by: syzbot+0aee5e8066eddbbe7397@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0aee5e8066eddbbe7397
+Reported-by: syzbot+e8b3520b53e78e90034e@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=e8b3520b53e78e90034e
+Cc: stable@vger.kernel.org # see patch description, needs adjustments for 6.16.y-6.18.y
+Signed-off-by: Daehyeon Ko <4ncienth@gmail.com>
+Link: https://patch.msgid.link/20260831001221.3755948-1-4ncienth@gmail.com
+Acked-by: Oleg Nesterov <oleg@redhat.com>
+Reviewed-by: Bradley Morgan <brads@mainlining.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ kernel/exit.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/exit.c b/kernel/exit.c
+index 182c06671c785e..e12072f1507cfe 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -261,8 +261,11 @@ void release_task(struct task_struct *p)
+ 	pidfs_exit(p);
+ 	cgroup_task_release(p);
+ 
+-	/* Retrieve @thread_pid before __unhash_process() may set it to NULL. */
+-	thread_pid = task_pid(p);
++	/*
++	 * Pin @thread_pid before __unhash_process() clears it. The last
++	 * PIDTYPE detach can otherwise free it before proc_flush_pid().
++	 */
++	thread_pid = get_pid(task_pid(p));
+ 
+ 	write_lock_irq(&tasklist_lock);
+ 	ptrace_release_task(p);
+@@ -291,8 +294,8 @@ void release_task(struct task_struct *p)
+ 	}
+ 
+ 	write_unlock_irq(&tasklist_lock);
+-	/* @thread_pid can't go away until free_pids() below */
+ 	proc_flush_pid(thread_pid);
++	put_pid(thread_pid);
+ 	exit_cred_namespaces(p);
+ 	add_device_randomness(&p->se.sum_exec_runtime,
+ 			      sizeof(p->se.sum_exec_runtime));
+
+From e780259b54e618ceb4763fbc21314acf3565e813 Mon Sep 17 00:00:00 2001
+From: Jann Horn <jannh@google.com>
+Date: Mon, 7 Sep 2026 23:26:32 +0200
+Subject: [PATCH 27/28] exec: do_close_on_exec() before taking exec_update_lock
+
+do_close_on_exec() currently happens while holding the exec_update_lock,
+which is used in a lot of places that access process state to
+synchronize access checks.
+I recently added another such use of exec_update_lock, causing a
+regression.
+
+do_close_on_exec() can block waiting for a reply from a filesystem.
+That means a hung filesystem can block codepaths that use
+exec_update_lock; and it also means that a FUSE filesystem which
+attempts to inspect the calling process can deadlock.
+
+To avoid such problems, move do_close_on_exec() before the
+exec_update_lock is taken, but after the FD table has been copied if
+necessary.
+
+I have looked through all the calls between the old and new position of
+the do_close_on_exec() call; there seems to be no file descriptor table
+access in between.
+
+Reported-by: Benjamin Peterson <benjamin@locrian.net>
+Closes: https://lore.kernel.org/r/f5e8166a-88be-46c5-8939-1e5227ffe4c2@app.fastmail.com
+Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jann Horn <jannh@google.com>
+Link: https://patch.msgid.link/20260907-cloexec-before-exec-update-lock-v1-1-8018c201a7df@google.com
+Tested-by: Benjamin Peterson <benjamin@locrian.net>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/exec.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/fs/exec.c b/fs/exec.c
+index 263b1f67f1f89a..f419a512de63ce 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1161,6 +1161,20 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 	if (retval)
+ 		goto out;
+ 
++	/*
++	 * We have to apply CLOEXEC before we change whether the process is
++	 * dumpable (in setup_new_exec) to avoid a race with a process in userspace
++	 * trying to access the should-be-closed file descriptors of a process
++	 * undergoing exec(2).
++	 *
++	 * This can block on filesystem ->flush() handlers, including waiting
++	 * for FUSE daemons, so do it before exec_mmap takes the
++	 * exec_update_lock.
++	 * This must happen after the point of no return, and after unsharing
++	 * the FD table.
++	 */
++	do_close_on_exec(me->files);
++
+ 	/*
+ 	 * Must be called _before_ exec_mmap() as bprm->mm is
+ 	 * not visible until then. Doing it here also ensures
+@@ -1211,14 +1225,6 @@ int begin_new_exec(struct linux_binprm * bprm)
+ 
+ 	clear_syscall_work_syscall_user_dispatch(me);
+ 
+-	/*
+-	 * We have to apply CLOEXEC before we change whether the process is
+-	 * dumpable (in setup_new_exec) to avoid a race with a process in userspace
+-	 * trying to access the should-be-closed file descriptors of a process
+-	 * undergoing exec(2).
+-	 */
+-	do_close_on_exec(me->files);
+-
+ 	if (bprm->secureexec) {
+ 		/* Make sure parent cannot signal privileged process. */
+ 		me->pdeath_signal = 0;
+
+From 56ea4e86832d8abe8930394473566c194d189f85 Mon Sep 17 00:00:00 2001
+From: Norbert Szetei <norbert@doyensec.com>
+Date: Mon, 7 Sep 2026 16:22:17 +0200
+Subject: [PATCH 28/28] nstree: check listing permission before taking a
+ namespace reference
+
+legitimize_ns() takes a reference on the candidate namespace before
+may_list_ns() has decided whether the caller may see it. The
+__free(ns_put) cleanup on the denied path can drop the last reference to a
+mount namespace while we still hold the rcu read lock, and put_mnt_ns()
+may sleep there. This is the same problem commit 2ec2aff3c8e2 ("ns: make
+sure reference are dropped outside of rcu lock") fixed for the put_user()
+path. Neither ns_requested() nor may_list_ns() needs a reference, both
+only look at the namespace type and at the caller's own namespaces, so do
+the checks first and take the reference last.
+
+Splat:
+
+  Voluntary context switch within RCU read-side critical section!
+  WARNING: kernel/rcu/tree_plugin.h:332 at rcu_note_context_switch+0x238/0x2a0, CPU#5: a/3442
+  CPU: 5 UID: 1000 PID: 3442 Comm: a Not tainted 7.0.0-30-generic #30-Ubuntu PREEMPT(lazy)
+  RIP: 0010:rcu_note_context_switch+0x238/0x2a0
+  Call Trace:
+   <TASK>
+   __schedule+0xcf/0x650
+   schedule+0x27/0x90
+   schedule_preempt_disabled+0x15/0x30
+   __mutex_lock.constprop.0+0x550/0xaf0
+   __mutex_lock_slowpath+0x13/0x20
+   mutex_lock+0x3b/0x50
+   exp_funnel_lock+0xb2/0x260
+   synchronize_rcu_expedited+0xe7/0x220
+   namespace_unlock+0x26a/0x320
+   put_mnt_ns+0xd3/0x120
+   mntns_put+0xe/0x20
+   do_listns+0x13e/0x560
+   __do_sys_listns+0x126/0x2d0
+   __x64_sys_listns+0x20/0x30
+   x64_sys_call+0x2366/0x2390
+   do_syscall_64+0x105/0x5a0
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+   </TASK>
+
+Fixes: 76b6f5dfb3fd ("nstree: add listns()")
+Signed-off-by: Norbert Szetei <norbert@doyensec.com>
+Link: https://patch.msgid.link/ABA32239-733B-438C-B95A-B13ED69FF0F3@doyensec.com
+Reviewed-by: Bradley Morgan <brads@mainlining.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ kernel/nstree.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/kernel/nstree.c b/kernel/nstree.c
+index 6d12e5900ac015..831f279d174a32 100644
+--- a/kernel/nstree.c
++++ b/kernel/nstree.c
+@@ -533,19 +533,13 @@ DEFINE_FREE(ns_put, struct ns_common *, if (!IS_ERR_OR_NULL(_T)) ns_put(_T))
+ static inline struct ns_common *__must_check legitimize_ns(const struct klistns *kls,
+ 							   struct ns_common *candidate)
+ {
+-	struct ns_common *ns __free(ns_put) = NULL;
+-
+ 	if (!ns_requested(kls, candidate))
+ 		return NULL;
+ 
+-	ns = ns_get_unless_inactive(candidate);
+-	if (!ns)
+-		return NULL;
+-
+-	if (!may_list_ns(kls, ns))
++	if (!may_list_ns(kls, candidate))
+ 		return NULL;
+ 
+-	return no_free_ptr(ns);
++	return ns_get_unless_inactive(candidate);
+ }
+ 
+ static ssize_t do_listns_userns(struct klistns *kls)

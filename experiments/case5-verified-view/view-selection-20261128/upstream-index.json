@@ -1,0 +1,631 @@
+[
+  {
+    "commit": "720f40c05b2785406121da0151543751204f2953",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-12T12:27:58Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/720f40c05b2785406121da0151543751204f2953.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/720f40c05b2785406121da0151543751204f2953"
+  },
+  {
+    "commit": "86e2facd8630cc2fdec6ea80c53e370b26b441d9",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-12T10:41:28Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/86e2facd8630cc2fdec6ea80c53e370b26b441d9.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/86e2facd8630cc2fdec6ea80c53e370b26b441d9"
+  },
+  {
+    "commit": "0d5e729c515f4ae4eacc179dbcf350d9b499a161",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-11T12:08:43Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/0d5e729c515f4ae4eacc179dbcf350d9b499a161.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/0d5e729c515f4ae4eacc179dbcf350d9b499a161"
+  },
+  {
+    "commit": "cbf4ccabcbfdda3da70c10b37e21e99cd2ee0946",
+    "functions": [
+      "ovl_check_follow_redirect"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:33Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/cbf4ccabcbfdda3da70c10b37e21e99cd2ee0946.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/cbf4ccabcbfdda3da70c10b37e21e99cd2ee0946"
+  },
+  {
+    "commit": "248503755b3cab89742edcc3cfd53adbcf7bfec2",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:33Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/248503755b3cab89742edcc3cfd53adbcf7bfec2.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/248503755b3cab89742edcc3cfd53adbcf7bfec2"
+  },
+  {
+    "commit": "fba955b070d13e2fdac097577ce3c6ffbeda4ea9",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:33Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/fba955b070d13e2fdac097577ce3c6ffbeda4ea9.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/fba955b070d13e2fdac097577ce3c6ffbeda4ea9"
+  },
+  {
+    "commit": "011f67b2b5c366679af023261ee02e284d534a96",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:33Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/011f67b2b5c366679af023261ee02e284d534a96.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/011f67b2b5c366679af023261ee02e284d534a96"
+  },
+  {
+    "commit": "f1b7e5534854043077bb72afc8d87ad1e0b283e0",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:32Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/f1b7e5534854043077bb72afc8d87ad1e0b283e0.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/f1b7e5534854043077bb72afc8d87ad1e0b283e0"
+  },
+  {
+    "commit": "477449a7a5fd1b2fe973fe2978b0c921115a65f3",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:32Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/477449a7a5fd1b2fe973fe2978b0c921115a65f3.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/477449a7a5fd1b2fe973fe2978b0c921115a65f3"
+  },
+  {
+    "commit": "cb6c084182d4c69b7eeff0bd519dd7e018749602",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:32Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/cb6c084182d4c69b7eeff0bd519dd7e018749602.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/cb6c084182d4c69b7eeff0bd519dd7e018749602"
+  },
+  {
+    "commit": "7031366be218f291592a7ad38bc34a7cd1459737",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-10T14:47:32Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/7031366be218f291592a7ad38bc34a7cd1459737.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/7031366be218f291592a7ad38bc34a7cd1459737"
+  },
+  {
+    "commit": "520ef67f47f69255695859b0008281a384d0bc20",
+    "functions": [
+      "ovl_get_index_name"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-04T20:34:20Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/520ef67f47f69255695859b0008281a384d0bc20.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/520ef67f47f69255695859b0008281a384d0bc20"
+  },
+  {
+    "commit": "9ff338af0e002fe217cfa16b1289b76f6b21fc72",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-04T07:05:13Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/9ff338af0e002fe217cfa16b1289b76f6b21fc72.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/9ff338af0e002fe217cfa16b1289b76f6b21fc72"
+  },
+  {
+    "commit": "323899b4ed233d5b6e2fc160c16fbf39cf0317da",
+    "functions": [
+      "ovl_dir_open_realfile",
+      "ovl_path_is_whiteout",
+      "ovl_path_open"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-04T06:52:46Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/323899b4ed233d5b6e2fc160c16fbf39cf0317da.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/323899b4ed233d5b6e2fc160c16fbf39cf0317da"
+  },
+  {
+    "commit": "e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-03T21:17:23Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4"
+  },
+  {
+    "commit": "83b351c3ade542bbfa1073e8c2d919826628252a",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-03T21:17:23Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/83b351c3ade542bbfa1073e8c2d919826628252a.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/83b351c3ade542bbfa1073e8c2d919826628252a"
+  },
+  {
+    "commit": "c782fc8ada811569811c0fdea5c3412511be95d0",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-03T21:17:23Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/c782fc8ada811569811c0fdea5c3412511be95d0.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/c782fc8ada811569811c0fdea5c3412511be95d0"
+  },
+  {
+    "commit": "51628610f9187c1c1cfe499d92e066bc22ad9693",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-11-03T16:28:20Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/51628610f9187c1c1cfe499d92e066bc22ad9693.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/51628610f9187c1c1cfe499d92e066bc22ad9693"
+  },
+  {
+    "commit": "ca62fc8c6b1841039aee6de1ef03c9863751ec04",
+    "functions": [
+      "ovl_check_setxattr",
+      "ovl_copy_xattr",
+      "ovl_get_nlink",
+      "ovl_get_origin_fh",
+      "ovl_lookup_single",
+      "take_dentry_name_snapshot"
+    ],
+    "userspace_test_paths": [
+      "tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c"
+    ],
+    "merged_date": "2026-10-31T18:35:53Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/ca62fc8c6b1841039aee6de1ef03c9863751ec04.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/ca62fc8c6b1841039aee6de1ef03c9863751ec04"
+  },
+  {
+    "commit": "1d27da7de3f74405b1de85ad26c5ea90f826114b",
+    "functions": [
+      "ovl_lookup_single"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:40:31Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/1d27da7de3f74405b1de85ad26c5ea90f826114b.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/1d27da7de3f74405b1de85ad26c5ea90f826114b"
+  },
+  {
+    "commit": "a65eb1808177a4381718abe563dddebf840598f9",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:40:07Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/a65eb1808177a4381718abe563dddebf840598f9.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/a65eb1808177a4381718abe563dddebf840598f9"
+  },
+  {
+    "commit": "333ad304d4794d6384087ea7fc16e58ab642809b",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:24:51Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/333ad304d4794d6384087ea7fc16e58ab642809b.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/333ad304d4794d6384087ea7fc16e58ab642809b"
+  },
+  {
+    "commit": "75e89c0055c1d7f7eeb462995f11253ca5864f79",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:24:00Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/75e89c0055c1d7f7eeb462995f11253ca5864f79.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/75e89c0055c1d7f7eeb462995f11253ca5864f79"
+  },
+  {
+    "commit": "949f9d8a5580c77a45fa759123367682aba4d173",
+    "functions": [
+      "ovl_get_origin_fh"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:23:41Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/949f9d8a5580c77a45fa759123367682aba4d173.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/949f9d8a5580c77a45fa759123367682aba4d173"
+  },
+  {
+    "commit": "eb644ed5c6d9afdb1554c41cef1f39d150fbc554",
+    "functions": [
+      "ovl_get_nlink"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:22:58Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/eb644ed5c6d9afdb1554c41cef1f39d150fbc554.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/eb644ed5c6d9afdb1554c41cef1f39d150fbc554"
+  },
+  {
+    "commit": "50912a1715b8a7c614b654011a0db750e372b43e",
+    "functions": [
+      "ovl_copy_xattr"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:22:48Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/50912a1715b8a7c614b654011a0db750e372b43e.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/50912a1715b8a7c614b654011a0db750e372b43e"
+  },
+  {
+    "commit": "2001cd7ca5560198131e46c6ca3c3472b06145c2",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:22:41Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/2001cd7ca5560198131e46c6ca3c3472b06145c2.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/2001cd7ca5560198131e46c6ca3c3472b06145c2"
+  },
+  {
+    "commit": "f635192ad223d2009ee640b63adf5ce3198aa338",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:22:29Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/f635192ad223d2009ee640b63adf5ce3198aa338.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/f635192ad223d2009ee640b63adf5ce3198aa338"
+  },
+  {
+    "commit": "16d319e12328acafeafd3eecdf09c46d7fb43452",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:22:16Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/16d319e12328acafeafd3eecdf09c46d7fb43452.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/16d319e12328acafeafd3eecdf09c46d7fb43452"
+  },
+  {
+    "commit": "4f61ff2ebfb3d2967b83b6a4d456242244d5a61f",
+    "functions": [
+      "ovl_check_setxattr"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:22:08Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/4f61ff2ebfb3d2967b83b6a4d456242244d5a61f.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/4f61ff2ebfb3d2967b83b6a4d456242244d5a61f"
+  },
+  {
+    "commit": "0b691c3c59a58aa6a2fc3f87c10cc1e399f1d33f",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:21:58Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/0b691c3c59a58aa6a2fc3f87c10cc1e399f1d33f.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/0b691c3c59a58aa6a2fc3f87c10cc1e399f1d33f"
+  },
+  {
+    "commit": "65bf000962a33ec9d2488e4e1797b6cf630abcbb",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:21:06Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/65bf000962a33ec9d2488e4e1797b6cf630abcbb.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/65bf000962a33ec9d2488e4e1797b6cf630abcbb"
+  },
+  {
+    "commit": "e34d2ef818e4c7676d8d8e1bf43e6a1ed39efb2a",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:20:57Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/e34d2ef818e4c7676d8d8e1bf43e6a1ed39efb2a.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/e34d2ef818e4c7676d8d8e1bf43e6a1ed39efb2a"
+  },
+  {
+    "commit": "ba227ed05b385926094741e2d566789525c36085",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:20:47Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/ba227ed05b385926094741e2d566789525c36085.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/ba227ed05b385926094741e2d566789525c36085"
+  },
+  {
+    "commit": "cbec8610ec5aaf35df50094ff639febc23f20773",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:20:23Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/cbec8610ec5aaf35df50094ff639febc23f20773.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/cbec8610ec5aaf35df50094ff639febc23f20773"
+  },
+  {
+    "commit": "e6b9117076fb4c0ff4a670efa9c876d9a50d79ab",
+    "functions": [
+      "ovl_copy_xattr"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:20:07Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/e6b9117076fb4c0ff4a670efa9c876d9a50d79ab.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/e6b9117076fb4c0ff4a670efa9c876d9a50d79ab"
+  },
+  {
+    "commit": "755b5c5c9277be251a51623d6065abab948c61bc",
+    "functions": [
+      "ovl_copy_xattr"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-29T12:19:03Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/755b5c5c9277be251a51623d6065abab948c61bc.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/755b5c5c9277be251a51623d6065abab948c61bc"
+  },
+  {
+    "commit": "96a377ba007a6a1ee9fa9f0ba48812fe9284f0ce",
+    "functions": [
+      "d_alloc",
+      "d_delete",
+      "lookup_slow",
+      "vfs_open"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-20T04:59:41Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/96a377ba007a6a1ee9fa9f0ba48812fe9284f0ce.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/96a377ba007a6a1ee9fa9f0ba48812fe9284f0ce"
+  },
+  {
+    "commit": "00b04f4495c354cad82f96d41947aa70f71e2cc4",
+    "functions": [
+      "__vfs_removexattr_locked",
+      "__vfs_setxattr_locked",
+      "cap_inode_setxattr",
+      "dentry_needs_remove_privs",
+      "filename_lookup",
+      "from_vfsgid",
+      "map_id_range_up",
+      "may_setattr",
+      "may_write_xattr",
+      "mnt_idmap_put",
+      "ovl_copyattr",
+      "ovl_open_realfile",
+      "ovl_path_is_whiteout",
+      "ovl_permission",
+      "ovl_real_fileattr_set",
+      "security_inode_create",
+      "security_inode_getattr",
+      "security_inode_killpriv",
+      "security_inode_listxattr",
+      "security_inode_need_killpriv",
+      "security_inode_permission",
+      "security_inode_readlink",
+      "security_inode_setattr",
+      "security_inode_setxattr",
+      "setattr_copy",
+      "vfs_listxattr",
+      "vfs_open",
+      "vfs_unlink"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-20T03:57:49Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/00b04f4495c354cad82f96d41947aa70f71e2cc4.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/00b04f4495c354cad82f96d41947aa70f71e2cc4"
+  },
+  {
+    "commit": "a5478f5c226bfa551170b6b07227c2793b699ee5",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-16T08:07:55Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/a5478f5c226bfa551170b6b07227c2793b699ee5.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/a5478f5c226bfa551170b6b07227c2793b699ee5"
+  },
+  {
+    "commit": "99ae7dc439249b47a72eda07f78e02290fa1aebc",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-10-14T20:08:05Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/99ae7dc439249b47a72eda07f78e02290fa1aebc.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/99ae7dc439249b47a72eda07f78e02290fa1aebc"
+  },
+  {
+    "commit": "ae146bc1abdeb4607abf2975b858c053024e8ac1",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-25T13:52:26Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/ae146bc1abdeb4607abf2975b858c053024e8ac1.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/ae146bc1abdeb4607abf2975b858c053024e8ac1"
+  },
+  {
+    "commit": "025756ee7b476241270dd8ccbe17cc4c473800fa",
+    "functions": [
+      "ovl_copyattr",
+      "ovl_open_realfile",
+      "ovl_path_is_whiteout"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:51Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/025756ee7b476241270dd8ccbe17cc4c473800fa.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/025756ee7b476241270dd8ccbe17cc4c473800fa"
+  },
+  {
+    "commit": "e2f0d6d4569d14609644c45b029e23428069175b",
+    "functions": [
+      "dentry_needs_remove_privs",
+      "security_inode_permission",
+      "security_inode_readlink",
+      "security_inode_setattr"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:51Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/e2f0d6d4569d14609644c45b029e23428069175b.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/e2f0d6d4569d14609644c45b029e23428069175b"
+  },
+  {
+    "commit": "c3150ded7bc0e66e2325ab066ab6a1cfa3140b6c",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:51Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/c3150ded7bc0e66e2325ab066ab6a1cfa3140b6c.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/c3150ded7bc0e66e2325ab066ab6a1cfa3140b6c"
+  },
+  {
+    "commit": "eb50cbe14ff97ea533708bfc40a74df7af380e5f",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:51Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/eb50cbe14ff97ea533708bfc40a74df7af380e5f.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/eb50cbe14ff97ea533708bfc40a74df7af380e5f"
+  },
+  {
+    "commit": "6bd532e338759278b5cc1e912cf9b67a997e658c",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:50Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/6bd532e338759278b5cc1e912cf9b67a997e658c.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/6bd532e338759278b5cc1e912cf9b67a997e658c"
+  },
+  {
+    "commit": "566707035a6e0c859632523f679d9454ebbbe184",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:50Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/566707035a6e0c859632523f679d9454ebbbe184.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/566707035a6e0c859632523f679d9454ebbbe184"
+  },
+  {
+    "commit": "8ee61322bb530771f78309a5b25eb5485ff0ff90",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:50Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/8ee61322bb530771f78309a5b25eb5485ff0ff90.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/8ee61322bb530771f78309a5b25eb5485ff0ff90"
+  },
+  {
+    "commit": "7d0db72041b7415370ecd1e5260048ddd49e44d8",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:50Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/7d0db72041b7415370ecd1e5260048ddd49e44d8.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/7d0db72041b7415370ecd1e5260048ddd49e44d8"
+  },
+  {
+    "commit": "ad664d41535a5a8183b15a98ecfa948f5f88779f",
+    "functions": [
+      "security_inode_create"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:50Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/ad664d41535a5a8183b15a98ecfa948f5f88779f.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/ad664d41535a5a8183b15a98ecfa948f5f88779f"
+  },
+  {
+    "commit": "03a56ee3418b8e2cc3218b1a671bf75de2e4b7ad",
+    "functions": [
+      "may_write_xattr"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:50Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/03a56ee3418b8e2cc3218b1a671bf75de2e4b7ad.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/03a56ee3418b8e2cc3218b1a671bf75de2e4b7ad"
+  },
+  {
+    "commit": "737362c7012aff5fcc238de855c1f89ba8a79abe",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:49Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/737362c7012aff5fcc238de855c1f89ba8a79abe.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/737362c7012aff5fcc238de855c1f89ba8a79abe"
+  },
+  {
+    "commit": "51e7cfbd10512c8b7f13cdd77cc41c12c770e83e",
+    "functions": [
+      "ovl_real_fileattr_set"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:49Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/51e7cfbd10512c8b7f13cdd77cc41c12c770e83e.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/51e7cfbd10512c8b7f13cdd77cc41c12c770e83e"
+  },
+  {
+    "commit": "16d90b57d843903fa43f44090d1d19e7a005fa3c",
+    "functions": [
+      "__vfs_removexattr_locked",
+      "__vfs_setxattr_locked",
+      "cap_inode_setxattr",
+      "security_inode_getattr",
+      "security_inode_killpriv",
+      "security_inode_listxattr",
+      "security_inode_need_killpriv",
+      "security_inode_setattr",
+      "vfs_listxattr"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:49Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/16d90b57d843903fa43f44090d1d19e7a005fa3c.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/16d90b57d843903fa43f44090d1d19e7a005fa3c"
+  },
+  {
+    "commit": "41839e7bd92a16aed96a35ac61042b1291dac8f1",
+    "functions": [
+      "filename_lookup",
+      "setattr_copy"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:49Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/41839e7bd92a16aed96a35ac61042b1291dac8f1.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/41839e7bd92a16aed96a35ac61042b1291dac8f1"
+  },
+  {
+    "commit": "98c949b9d2f56b03902ab1b4640c37fb81798baa",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:48Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/98c949b9d2f56b03902ab1b4640c37fb81798baa.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/98c949b9d2f56b03902ab1b4640c37fb81798baa"
+  },
+  {
+    "commit": "1923c1065fe94c79259bfdf6a5a7793de4b3dd08",
+    "functions": [
+      "from_vfsgid",
+      "mnt_idmap_put",
+      "ovl_permission"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-23T07:19:47Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/1923c1065fe94c79259bfdf6a5a7793de4b3dd08.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/1923c1065fe94c79259bfdf6a5a7793de4b3dd08"
+  },
+  {
+    "commit": "5e1287972b649aab54a894addeaf1fdd6bc23e6b",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-09T16:38:03Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/5e1287972b649aab54a894addeaf1fdd6bc23e6b.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/5e1287972b649aab54a894addeaf1fdd6bc23e6b"
+  },
+  {
+    "commit": "3a2c4d55e32ad65efebdb6de44eef3bfa08bb49d",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-09-05T04:37:00Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/3a2c4d55e32ad65efebdb6de44eef3bfa08bb49d.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/3a2c4d55e32ad65efebdb6de44eef3bfa08bb49d"
+  },
+  {
+    "commit": "a518e63c377574784f49653ef5314c70e2463b0c",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-08-31T10:15:51Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/a518e63c377574784f49653ef5314c70e2463b0c.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/a518e63c377574784f49653ef5314c70e2463b0c"
+  },
+  {
+    "commit": "aaed66fadba2d2de8fe0daa0aa3eac827d2076b9",
+    "functions": [
+      "ovl_create_real",
+      "ovl_permission"
+    ],
+    "userspace_test_paths": [
+      "tools/testing/selftests/filesystems/overlayfs/set_layers_via_fds.c",
+      "tools/testing/selftests/filesystems/overlayfs/.gitignore",
+      "tools/testing/selftests/filesystems/overlayfs/Makefile",
+      "tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c"
+    ],
+    "merged_date": "2026-08-17T20:38:36Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/aaed66fadba2d2de8fe0daa0aa3eac827d2076b9.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/aaed66fadba2d2de8fe0daa0aa3eac827d2076b9"
+  },
+  {
+    "commit": "ab5ed08f2d8396fb8e3942569bbbd5cd569a753e",
+    "functions": [
+      "vfs_create"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-08-17T19:03:34Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/ab5ed08f2d8396fb8e3942569bbbd5cd569a753e.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/ab5ed08f2d8396fb8e3942569bbbd5cd569a753e"
+  },
+  {
+    "commit": "077ab8985ee278c3d8618182d335b0f0cd919e16",
+    "functions": [
+      "ovl_create_real"
+    ],
+    "userspace_test_paths": [],
+    "merged_date": "2026-08-12T09:40:35Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/077ab8985ee278c3d8618182d335b0f0cd919e16.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/077ab8985ee278c3d8618182d335b0f0cd919e16"
+  },
+  {
+    "commit": "63981fc786daaa626cb14d9be1406f674d79f98f",
+    "functions": [],
+    "userspace_test_paths": [],
+    "merged_date": "2026-08-10T07:35:54Z",
+    "patch": "experiments/case5-verified-view/view-selection-20261128/63981fc786daaa626cb14d9be1406f674d79f98f.patch",
+    "source_url": "https://github.com/torvalds/linux/commit/63981fc786daaa626cb14d9be1406f674d79f98f"
+  }
+]

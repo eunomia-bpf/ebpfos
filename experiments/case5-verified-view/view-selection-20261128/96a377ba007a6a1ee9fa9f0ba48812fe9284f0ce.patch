@@ -1,0 +1,1399 @@
+From 161ce1e692d01ddec0522f24a29535ac59a3afaf Mon Sep 17 00:00:00 2001
+From: Mateusz Guzik <mjguzik@gmail.com>
+Date: Mon, 3 Aug 2026 14:51:38 +0200
+Subject: [PATCH 01/12] fs: avoid spurious dentry ref/unref cycle on open
+
+Opening a file grabs a reference on the terminal dentry in
+__legitimize_path(), then another one in do_dentry_open() and finally
+drops the initial reference in terminate_walk().
+
+That's 2 modifications which don't need to be there -- do_dentry_open()
+can consume the already held reference instead.
+
+When benchmarking on a 20-core vm using will-it-scale to open the same
+file read-only, the results are (ops/s):
+before:	4043375
+after:	5629378 (+39%)
+
+Signed-off-by: Mateusz Guzik <mjguzik@gmail.com>
+Link: https://patch.msgid.link/20260803125138.1937674-1-mjguzik@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/internal.h |  1 +
+ fs/namei.c    | 15 ++++++++++++---
+ fs/open.c     | 27 ++++++++++++++++++++++++++-
+ 3 files changed, 39 insertions(+), 4 deletions(-)
+
+diff --git a/fs/internal.h b/fs/internal.h
+index c658c8a5ebd569..9632239036accf 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -205,6 +205,7 @@ int do_fchownat(int dfd, const char __user *filename, uid_t user, gid_t group,
+ 		int flag);
+ int chown_common(const struct path *path, uid_t user, gid_t group);
+ extern int vfs_open(const struct path *, struct file *);
++int vfs_open_consume(struct path *, struct file *);
+ 
+ /*
+  * inode.c
+diff --git a/fs/namei.c b/fs/namei.c
+index 20a6534ea3efff..cffc98f50f3e89 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -4789,6 +4789,7 @@ static const char *open_last_lookups(struct nameidata *nd,
+ static int do_open(struct nameidata *nd,
+ 		   struct file *file, const struct open_flags *op)
+ {
++	struct vfsmount *mnt;
+ 	struct mnt_idmap *idmap;
+ 	int open_flag = op->open_flag;
+ 	bool do_truncate;
+@@ -4830,11 +4831,17 @@ static int do_open(struct nameidata *nd,
+ 		error = mnt_want_write(nd->path.mnt);
+ 		if (error)
+ 			return error;
++		/*
++		 * A dedicated reference is needed because after the call to
++		 * vfs_open_consume() we no longer own the reference in nd->path.mnt
++		 * while we need to undo write acess below.
++		 */
++		mnt = mntget(nd->path.mnt);
+ 		do_truncate = true;
+ 	}
+ 	error = may_open(idmap, &nd->path, acc_mode, open_flag);
+ 	if (!error && !(file->f_mode & FMODE_OPENED))
+-		error = vfs_open(&nd->path, file);
++		error = vfs_open_consume(&nd->path, file);
+ 	if (!error)
+ 		error = security_file_post_open(file, op->acc_mode);
+ 	if (!error && do_truncate)
+@@ -4843,8 +4850,10 @@ static int do_open(struct nameidata *nd,
+ 		WARN_ON(1);
+ 		error = -EINVAL;
+ 	}
+-	if (do_truncate)
+-		mnt_drop_write(nd->path.mnt);
++	if (do_truncate) {
++		mnt_drop_write(mnt);
++		mntput(mnt);
++	}
+ 	return error;
+ }
+ 
+diff --git a/fs/open.c b/fs/open.c
+index 6b1c14e684a93b..2a7697cee00bcb 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -931,6 +931,11 @@ static inline int file_get_write_access(struct file *f)
+ 	return error;
+ }
+ 
++/*
++ * Populate struct file
++ *
++ * NOTE: it assumes f_path is populated and consumes the caller's reference.
++ */
+ static int do_dentry_open(struct file *f,
+ 			  int (*open)(struct inode *, struct file *))
+ {
+@@ -938,7 +943,6 @@ static int do_dentry_open(struct file *f,
+ 	struct inode *inode = f->f_path.dentry->d_inode;
+ 	int error;
+ 
+-	path_get(&f->f_path);
+ 	f->f_inode = inode;
+ 	f->f_mapping = inode->i_mapping;
+ 	f->f_wb_err = filemap_sample_wb_err(f->f_mapping);
+@@ -1055,6 +1059,7 @@ int finish_open(struct file *file, struct dentry *dentry,
+ 	BUG_ON(file->f_mode & FMODE_OPENED); /* once it's opened, it's opened */
+ 
+ 	file->__f_path.dentry = dentry;
++	path_get(&file->f_path);
+ 	return do_dentry_open(file, open);
+ }
+ EXPORT_SYMBOL(finish_open);
+@@ -1098,6 +1103,7 @@ int vfs_open(const struct path *path, struct file *file)
+ 	int ret;
+ 
+ 	file->__f_path = *path;
++	path_get(&file->f_path);
+ 	ret = do_dentry_open(file, NULL);
+ 	if (!ret) {
+ 		/*
+@@ -1110,6 +1116,25 @@ int vfs_open(const struct path *path, struct file *file)
+ 	return ret;
+ }
+ 
++/**
++ * vfs_open_consume - open the file at the given path and consume the reference
++ * @path: path to open
++ * @file: newly allocated file with f_flag initialized
++ */
++int vfs_open_consume(struct path *path, struct file *file)
++{
++	int ret;
++
++	file->__f_path = *path;
++	path->mnt = NULL;
++	path->dentry = NULL;
++	ret = do_dentry_open(file, NULL);
++	if (!ret) {
++		fsnotify_open(file);
++	}
++	return ret;
++}
++
+ struct file *dentry_open(const struct path *path, int flags,
+ 			 const struct cred *cred)
+ {
+
+From f8550827bf3df4c74040d5245d019908eceba4f7 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 5 Sep 2026 07:48:10 +1000
+Subject: [PATCH 02/12] VFS: fix various typos in documentation for
+ start_creating start_removing etc
+
+Various typos fixes.
+start_creating_dentry() now documented as *creating*, not *removing* the
+entry.
+Unwanted spaces in Documentation/filesystems/porting.rst removed.
+
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-2-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ Documentation/filesystems/porting.rst | 10 ++++----
+ fs/namei.c                            | 34 +++++++++++++--------------
+ 2 files changed, 22 insertions(+), 22 deletions(-)
+
+diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
+index 60880eb0c49d1a..4e015f1bf1f840 100644
+--- a/Documentation/filesystems/porting.rst
++++ b/Documentation/filesystems/porting.rst
+@@ -1203,16 +1203,16 @@ will fail-safe.
+ 
+ ---
+ 
+-** mandatory**
++**mandatory**
+ 
+ lookup_one(), lookup_one_unlocked(), lookup_one_positive_unlocked() now
+ take a qstr instead of a name and len.  These, not the "one_len"
+ versions, should be used whenever accessing a filesystem from outside
+-that filesysmtem, through a mount point - which will have a mnt_idmap.
++that filesystem, through a mount point - which will have a mnt_idmap.
+ 
+ ---
+ 
+-** mandatory**
++**mandatory**
+ 
+ Functions try_lookup_one_len(), lookup_one_len(),
+ lookup_one_len_unlocked() and lookup_positive_unlocked() have been
+@@ -1229,7 +1229,7 @@ already been performed such as after vfs_path_parent_lookup()
+ 
+ ---
+ 
+-** mandatory**
++**mandatory**
+ 
+ d_hash_and_lookup() is no longer exported or available outside the VFS.
+ Use try_lookup_noperm() instead.  This adds name validation and takes
+@@ -1370,7 +1370,7 @@ similar.
+ 
+ ---
+ 
+-** mandatory**
++**mandatory**
+ 
+ lock_rename(), lock_rename_child(), unlock_rename() are no
+ longer available.  Use start_renaming() or similar.
+diff --git a/fs/namei.c b/fs/namei.c
+index cffc98f50f3e89..19bba7fa26f00d 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -2946,8 +2946,8 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,
+  * end_dirop - signal completion of a dirop
+  * @de: the dentry which was returned by start_dirop or similar.
+  *
+- * If the de is an error, nothing happens. Otherwise any lock taken to
+- * protect the dentry is dropped and the dentry itself is release (dput()).
++ * If the @de is an error, nothing happens. Otherwise any lock taken to
++ * protect the dentry is dropped and the dentry itself is released (dput()).
+  */
+ void end_dirop(struct dentry *de)
+ {
+@@ -3210,7 +3210,7 @@ EXPORT_SYMBOL(lookup_one);
+ /**
+  * lookup_one_unlocked - lookup single pathname component
+  * @idmap:	idmap of the mount the lookup is performed from
+- * @name:	qstr olding pathname component to lookup
++ * @name:	qstr holding pathname component to lookup
+  * @base:	base directory to lookup from
+  *
+  * This can be used for in-kernel filesystem clients such as file servers.
+@@ -3243,7 +3243,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
+ /**
+  * lookup_one_positive_killable - lookup single pathname component
+  * @idmap:	idmap of the mount the lookup is performed from
+- * @name:	qstr olding pathname component to lookup
++ * @name:	qstr holding pathname component to lookup
+  * @base:	base directory to lookup from
+  *
+  * This helper will yield ERR_PTR(-ENOENT) on negatives. The helper returns
+@@ -3259,7 +3259,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
+  * the i_rwsem itself if necessary.  If a fatal signal is pending or
+  * delivered, it will return %-EINTR if the lock is needed.
+  *
+- * Returns: A dentry, possibly negative, or
++ * Returns: A positive dentry, or
+  *	   - same errors as lookup_one_unlocked() or
+  *	   - ERR_PTR(-EINTR) if a fatal signal is pending.
+  */
+@@ -3381,7 +3381,7 @@ struct dentry *lookup_noperm_positive_unlocked(struct qstr *name,
+ EXPORT_SYMBOL(lookup_noperm_positive_unlocked);
+ 
+ /**
+- * start_creating - prepare to create a given name with permission checking
++ * start_creating - prepare to access or create a given name with permission checking
+  * @idmap:  idmap of the mount
+  * @parent: directory in which to prepare to create the name
+  * @name:   the name to be created
+@@ -3413,8 +3413,8 @@ EXPORT_SYMBOL(start_creating);
+  * @parent: directory in which to find the name
+  * @name:   the name to be removed
+  *
+- * Locks are taken and a lookup in performed prior to removing
+- * an object from a directory.  Permission checking (MAY_EXEC) is performed
++ * Locks are taken and a lookup is performed prior to removing an object
++ * from a directory.  Permission checking (MAY_EXEC) is performed
+  * against @idmap.
+  *
+  * If the name doesn't exist, an error is returned.
+@@ -3440,7 +3440,7 @@ EXPORT_SYMBOL(start_removing);
+  * @parent: directory in which to prepare to create the name
+  * @name:   the name to be created
+  *
+- * Locks are taken and a lookup in performed prior to creating
++ * Locks are taken and a lookup is performed prior to creating
+  * an object in a directory.  Permission checking (MAY_EXEC) is performed
+  * against @idmap.
+  *
+@@ -3469,7 +3469,7 @@ EXPORT_SYMBOL(start_creating_killable);
+  * @parent: directory in which to find the name
+  * @name:   the name to be removed
+  *
+- * Locks are taken and a lookup in performed prior to removing
++ * Locks are taken and a lookup is performed prior to removing
+  * an object from a directory.  Permission checking (MAY_EXEC) is performed
+  * against @idmap.
+  *
+@@ -3499,7 +3499,7 @@ EXPORT_SYMBOL(start_removing_killable);
+  * @parent: directory in which to prepare to create the name
+  * @name:   the name to be created
+  *
+- * Locks are taken and a lookup in performed prior to creating
++ * Locks are taken and a lookup is performed prior to creating
+  * an object in a directory.
+  *
+  * If the name already exists, a positive dentry is returned.
+@@ -3522,7 +3522,7 @@ EXPORT_SYMBOL(start_creating_noperm);
+  * @parent: directory in which to find the name
+  * @name:   the name to be removed
+  *
+- * Locks are taken and a lookup in performed prior to removing
++ * Locks are taken and a lookup is performed prior to removing
+  * an object from a directory.
+  *
+  * If the name doesn't exist, an error is returned.
+@@ -3543,11 +3543,11 @@ struct dentry *start_removing_noperm(struct dentry *parent,
+ EXPORT_SYMBOL(start_removing_noperm);
+ 
+ /**
+- * start_creating_dentry - prepare to create a given dentry
+- * @parent: directory from which dentry should be removed
+- * @child:  the dentry to be removed
++ * start_creating_dentry - prepare to access or create a given dentry
++ * @parent: directory of dentry
++ * @child:  the dentry to be prepared
+  *
+- * A lock is taken to protect the dentry again other dirops and
++ * A lock is taken to protect the dentry against other dirops and
+  * the validity of the dentry is checked: correct parent and still hashed.
+  *
+  * If the dentry is valid and negative a reference is taken and
+@@ -3580,7 +3580,7 @@ EXPORT_SYMBOL(start_creating_dentry);
+  * @parent: directory from which dentry should be removed
+  * @child:  the dentry to be removed
+  *
+- * A lock is taken to protect the dentry again other dirops and
++ * A lock is taken to protect the dentry against other dirops and
+  * the validity of the dentry is checked: correct parent and still hashed.
+  *
+  * If the dentry is valid and positive, a reference is taken and
+
+From f1ac607f786f5216d40ffbbc557d0cf87e21bfd9 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 5 Sep 2026 07:48:11 +1000
+Subject: [PATCH 03/12] VFS: enhance d_splice_alias() to handle hashed dentries
+
+We currently have three interfaces for attaching existing inodes to
+normal filesystems(*).
+- d_add() requires an unhashed or in-lookup dentry and doesn't handle
+  splicing in case a directory already has dentry
+- d_instantiate() requires a hashed dentry, and also doesn't handle
+  splicing.
+- d_splice_alias() requires unhashed or in-lookup and does handle
+  splicing, and can return an alternate dentry.
+
+So there is no interface that supports both hashed and in-lookup, which
+is what ->atomic_open needs to deal with.
+
+Some filesystems check for in-lookup in their atomic_open and if found,
+perform a ->lookup and can subsequently use d_instantiate() if the
+dentry is still negative.  Others d_drop() the dentry so they can use
+d_splice_alias().
+
+This last will cause a problem for proposed changes to locking which
+require the dentry to remain hashed while an operation proceeds on it.
+
+There is also no interface which splices a directory (which might
+already have a dentry) to a hashed dentry.  Filesystems which need to do
+this d_drop() first.
+
+Some filesystems (NFS) skip ->lookup processing for
+  LOOKUP_CREATE|LOOKUP_EXCL
+which includes mknod, link, symlink etc.  So these inode operations
+might get an unhashed or a hashed-negative dentry.  There is no
+interface for instantiating these so again they need to unhash
+first (nfs_link)
+
+So with this patch d_splice_alias() can handle hashed, unhashed, or
+in-lookup dentries.  This makes it suitable for ->lookup, ->atomic_open,
+and ->mkdir as well as others.
+
+As a side effect d_add() will also now handle hashed dentries, but
+I have plans to remove d_add() as there is no benefit having it as
+well as the others.
+
+Once updated to handle nr_dentry_negative as is required for hashed
+dentrties, __d_add() contains code that is identical to
+__d_instantiate(), so the former is changed to call the later so now:
+
+- d_add() calls __d_add() which hashes and might call __d_instantiate.
+- d_instantiate() calls __d_instantiate() with appropriate locks.
+
+It was suggested by Al Viro
+   https://lore.kernel.org/all/20250813050717.GD222315@ZenIV/
+that rather than allow d_splice_alias() to handle both hashed and
+unhashed, we should have a new d_splice_alias_hashed().
+I chose not to follow this path because, as noted above, there
+are several cases where the filesystem has no a priori knowledge
+of the state of the dentry, and so would need
+  if (d_unhashed(dentry))
+      alias = d_splice_alias(inode, dentry);
+  else
+      alias = d_splice_alias_hashed(inode, dentry);
+which is clumsy.
+Also I hope to minimise the distinction between hashed and in-lookup
+(they will both be hashed, just with different DCACHE_ENTRY_TYPE)
+and reduce the use of unhashed dentries.
+Unhashed dentries would only be created by d_alloc_name() and all
+of those are passed to d_make_persistent() (though configfs passes
+some to d_add(dentry, NULL) first!).  So the use-case for
+d_splice_alias() on unhashed dentries would disappear.
+Note that d_make_persistent() already handles both hashed and
+unhashed dentries - just not in-lookup.
+
+* There is also d_make_persistent() for filesystems which are
+  dcache-based and don't support mkdir, create etc, and
+  d_instantiate_new() for newly created inodes that are still locked.
+
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-3-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ Documentation/filesystems/vfs.rst |  4 ++--
+ fs/dcache.c                       | 30 ++++++++++++------------------
+ 2 files changed, 14 insertions(+), 20 deletions(-)
+
+diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
+index d3a93eec3945f8..de8f8502056e84 100644
+--- a/Documentation/filesystems/vfs.rst
++++ b/Documentation/filesystems/vfs.rst
+@@ -507,8 +507,8 @@ otherwise noted.
+ 	dentry before the first mkdir returns.
+ 
+ 	If there is any chance this could happen, then the new inode
+-	should be d_drop()ed and attached with d_splice_alias().  The
+-	returned dentry (if any) should be returned by ->mkdir().
++	should be attached with d_splice_alias().  The returned
++	dentry (if any) should be returned by ->mkdir().
+ 
+ ``rmdir``
+ 	called by the rmdir(2) system call.  Only required if you want
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 1b1a81f10da67c..fd74753e771580 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -2168,7 +2168,6 @@ static void __d_instantiate(struct dentry *dentry, struct inode *inode)
+  * (or otherwise set) by the caller to indicate that it is now
+  * in use by the dcache.
+  */
+- 
+ void d_instantiate(struct dentry *entry, struct inode * inode)
+ {
+ 	BUG_ON(d_really_is_positive(entry));
+@@ -2931,15 +2930,10 @@ static inline void __d_add(struct dentry *dentry, struct inode *inode,
+ 	}
+ 	if (unlikely(ops))
+ 		d_set_d_op(dentry, ops);
+-	if (inode) {
+-		unsigned add_flags = d_flags_for_inode(inode);
+-		hlist_add_head(&dentry->d_alias, &inode->i_dentry);
+-		raw_write_seqcount_begin(&dentry->d_seq);
+-		__d_set_inode_and_type(dentry, inode, add_flags);
+-		raw_write_seqcount_end(&dentry->d_seq);
+-		fsnotify_update_flags(dentry);
+-	}
+-	__d_rehash(dentry);
++	if (inode)
++		__d_instantiate(dentry, inode);
++	if (d_unhashed(dentry))
++		__d_rehash(dentry);
+ 	if (dir) {
+ 		end_dir_add(dir, n);
+ 		__d_wake_in_lookup_waiters(dentry);
+@@ -3241,7 +3235,7 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,
+ 	if (IS_ERR(inode))
+ 		return ERR_CAST(inode);
+ 
+-	BUG_ON(!d_unhashed(dentry));
++	BUG_ON(d_really_is_positive(dentry));
+ 
+ 	if (!inode)
+ 		goto out;
+@@ -3297,6 +3291,8 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,
+  * @inode:  the inode which may have a disconnected dentry
+  * @dentry: a negative dentry which we want to point to the inode.
+  *
++ * @dentry must be negative and may be in-lookup or unhashed or hashed.
++ *
+  * If inode is a directory and has an IS_ROOT alias, then d_move that in
+  * place of the given dentry and return it, else simply d_add the inode
+  * to the dentry and return NULL.
+@@ -3304,16 +3300,14 @@ struct dentry *d_splice_alias_ops(struct inode *inode, struct dentry *dentry,
+  * If a non-IS_ROOT directory is found, the filesystem is corrupt, and
+  * we should error out: directories can't have multiple aliases.
+  *
+- * This is needed in the lookup routine of any filesystem that is exportable
+- * (via knfsd) so that we can build dcache paths to directories effectively.
++ * This should be used to return the result of ->lookup() and to
++ * instantiate the result of ->mkdir(), is often useful for
++ * ->atomic_open, and may be used to instantiate other objects.
+  *
+  * If a dentry was found and moved, then it is returned.  Otherwise NULL
+- * is returned.  This matches the expected return value of ->lookup.
++ * is returned.  This matches the expected return value of ->lookup and
++ * ->mkdir.
+  *
+- * Cluster filesystems may call this function with a negative, hashed dentry.
+- * In that case, we know that the inode will be a regular file, and also this
+- * will only occur during atomic_open. So we need to check for the dentry
+- * being already hashed only in the final case.
+  */
+ struct dentry *d_splice_alias(struct inode *inode, struct dentry *dentry)
+ {
+
+From 17c7d109d8c9a6744b40ded06cc596cd6a80ec49 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 5 Sep 2026 07:48:12 +1000
+Subject: [PATCH 04/12] VFS: introduce d_alloc_trylock()
+
+Several filesystems use the results of readdir to prime the dcache.
+These filesystems use d_alloc_parallel() which can block if there is a
+concurrent lookup.  Blocking in that case is pointless as the lookup
+will add info to the dcache and there is no value in the readdir waiting
+to see if it should add the info too.
+
+Also these calls to d_alloc_parallel() are made while the parent
+directory is locked.  A proposed change to locking will lock the parent
+later, after d_alloc_parallel().  This means it won't be safe to wait in
+d_alloc_parallel() while holding the directory lock.
+
+So this patch introduces d_alloc_trylock() which doesn't block but
+instead returns ERR_PTR(-EWOULDBLOCK).  Filesystems that prime the
+dcache (smb/client, nfs, fuse, cephfs) can now use that and ignore
+-EWOULDBLOCK errors as harmless.
+
+Unlike d_alloc_parallel(), d_alloc_trylock() calculates the hash and
+performs a lookup before an allocation, as that is what all callers
+want.  This is done using try_lookup_noperm(), necessitating the
+inclusion of namei.h in dcache.c.
+
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-4-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/dcache.c            | 81 ++++++++++++++++++++++++++++++++++++++++--
+ include/linux/dcache.h |  1 +
+ 2 files changed, 80 insertions(+), 2 deletions(-)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index fd74753e771580..43149c7849d921 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -32,6 +32,7 @@
+ #include <linux/bit_spinlock.h>
+ #include <linux/rculist_bl.h>
+ #include <linux/list_lru.h>
++#include <linux/namei.h>
+ #include "internal.h"
+ #include "mount.h"
+ 
+@@ -2756,8 +2757,16 @@ static void d_wait_lookup(struct dentry *dentry)
+ 	}
+ }
+ 
+-struct dentry *d_alloc_parallel(struct dentry *parent,
+-				const struct qstr *name)
++/* What to do when __d_alloc_parallel finds a d_in_lookup dentry */
++enum alloc_para {
++	ALLOC_PARA_WAIT,
++	ALLOC_PARA_FAIL,
++};
++
++static inline
++struct dentry *__d_alloc_parallel(struct dentry *parent,
++				  const struct qstr *name,
++				  enum alloc_para how)
+ {
+ 	unsigned int hash = name->hash;
+ 	struct hlist_bl_head *b = in_lookup_hash(parent, hash);
+@@ -2830,6 +2839,12 @@ struct dentry *d_alloc_parallel(struct dentry *parent,
+ 			spin_unlock(&dentry->d_lock);
+ 			goto retry;
+ 		}
++		if (unlikely(how == ALLOC_PARA_FAIL)) {
++			/* mustn't wait for concurrent lookup to complete */
++			spin_unlock(&dentry->d_lock);
++			dput(new);
++			return ERR_PTR(-EWOULDBLOCK);
++		}
+ 		/*
+ 		 * somebody is likely to be still doing lookup for it;
+ 		 * pin it and wait for them to finish
+@@ -2863,8 +2878,70 @@ struct dentry *d_alloc_parallel(struct dentry *parent,
+ 	dput(dentry);
+ 	goto retry;
+ }
++
++/**
++ * d_alloc_parallel() - allocate a new dentry and ensure uniqueness
++ * @parent: dentry of the parent
++ * @name:   name of the dentry within that parent.
++ *
++ * A new dentry is allocated and, providing it is unique, added to the
++ * relevant index.
++ * If an existing dentry is found with the same parent/name that is
++ * not d_in_lookup(), then that is returned instead.
++ * If the existing dentry is d_in_lookup(), d_alloc_parallel() waits for
++ * that lookup to complete before returning the dentry and then ensures the
++ * match is still valid.
++ * Thus if the returned dentry is d_in_lookup() then the caller has
++ * exclusive access until it completes the lookup.
++ * If the returned dentry is not d_in_lookup() then a lookup has
++ * already completed.
++ *
++ * The @name must already have ->hash set, as can be achieved
++ * by e.g. try_lookup_noperm().
++ *
++ * Returns: the dentry, whether found or allocated, or an error %-ENOMEM.
++ */
++struct dentry *d_alloc_parallel(struct dentry *parent,
++				const struct qstr *name)
++{
++	return __d_alloc_parallel(parent, name, ALLOC_PARA_WAIT);
++}
+ EXPORT_SYMBOL(d_alloc_parallel);
+ 
++/**
++ * d_alloc_trylock() - find or allocate a new dentry
++ * @parent: dentry of the parent
++ * @name:   name of the dentry within that parent.
++ *
++ * A new dentry is allocated and, providing it is unique, added to the
++ * relevant index.
++ * If an existing dentry is found with the same parent/name that is
++ * not d_in_lookup() then that is returned instead.
++ * If the existing dentry is d_in_lookup(), d_alloc_trylock()
++ * returns with error %-EWOULDBLOCK.
++ * Thus if the returned dentry is d_in_lookup() then the caller has
++ * exclusive access until it completes the lookup.
++ * If the returned dentry is not d_in_lookup() then a lookup has
++ * already completed.
++ *
++ * The @name need not already have ->hash set.
++ *
++ * Returns: the dentry, whether found or allocated, or an error
++ *    %-ENOMEM, %-EWOULDBLOCK, %-EACCES (for a bad name) or
++ *    anything returned by ->d_hash().
++ */
++struct dentry *d_alloc_trylock(struct dentry *parent,
++			       struct qstr *name)
++{
++	struct dentry *de;
++
++	de = try_lookup_noperm(name, parent);
++	if (!de)
++		de = __d_alloc_parallel(parent, name, ALLOC_PARA_FAIL);
++	return de;
++}
++EXPORT_SYMBOL(d_alloc_trylock);
++
+ /*
+  * Move dentry from in-lookup state to busy-negative one.
+  *
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index 4b1ff99608e01c..7afe16d4664d39 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -257,6 +257,7 @@ extern void d_delete(struct dentry *);
+ extern struct dentry * d_alloc(struct dentry *, const struct qstr *);
+ extern struct dentry * d_alloc_anon(struct super_block *);
+ extern struct dentry * d_alloc_parallel(struct dentry *, const struct qstr *);
++extern struct dentry * d_alloc_trylock(struct dentry *, struct qstr *);
+ extern struct dentry * d_splice_alias(struct inode *, struct dentry *);
+ /* weird procfs mess; *NOT* exported */
+ extern struct dentry * d_splice_alias_ops(struct inode *, struct dentry *,
+
+From 33d76519f0ccb55b975a399f2a9a9c8933fa89d7 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 5 Sep 2026 07:48:13 +1000
+Subject: [PATCH 05/12] VFS: add d_duplicate()
+
+Occasionally a single operation can require two sub-operations on the
+same name, and it is important that a d_alloc_parallel() (once that can
+be run unlocked) does not create another dentry with the same name
+between the operations.
+
+Two examples:
+1/ rename where the target name (a positive dentry) needs to be
+  "silly-renamed" to a temporary name so it will remain available on the
+  server (NFS and AFS).  Here the same name needs to be the subject
+  of one rename, and the target of another.
+2/ rename where the subject needs to be replaced with a white-out
+  (shmemfs).  Here the same name need to be the subject of a rename
+  and the target of a mknod()
+
+In both cases the original dentry is renamed to something else, and a
+replacement is instantiated, possibly as the target of d_move(), possibly
+by d_instantiate().
+
+Currently d_alloc() is used to create the dentry and the exclusive lock
+on the parent ensures no other dentry is created.  When
+d_alloc_parallel() is moved out of the parent lock, this will no longer
+be sufficient.  In particular if the original is renamed away before the
+new is instantiated, there is a window where d_alloc_parallel() could
+create another name.  "silly-rename" does work in this order.  shmemfs
+whiteout doesn't open this hole but is essentially the same pattern and
+should use the same approach.
+
+The new d_duplicate() creates an in-lookup dentry with the same name as
+the original dentry, which must be hashed.  There is no need to check if
+an in-lookup dentry exists with the same name as d_alloc_parallel() will
+never try add one while the hashed dentry exists.  Once the new
+in-lookup is created, d_alloc_parallel() will find it and wait for it to
+complete, then use it.
+
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-5-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/dcache.c            | 51 ++++++++++++++++++++++++++++++++++++++++++
+ include/linux/dcache.h |  1 +
+ 2 files changed, 52 insertions(+)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 43149c7849d921..cbd5738de168b0 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -2000,6 +2000,57 @@ struct dentry *d_alloc(struct dentry * parent, const struct qstr *name)
+ }
+ EXPORT_SYMBOL(d_alloc);
+ 
++/**
++ * d_duplicate - duplicate a dentry for combined atomic operation
++ * @dentry: the dentry to duplicate
++ *
++ * Some rename operations need to be combined with another operation
++ * inside the filesystem.
++ * 1/ A cluster filesystem when renaming to an in-use file might need to
++ *   first "silly-rename" that target out of the way before the main rename
++ * 2/ A filesystem that supports white-out might want to create a whiteout
++ *   in place of the file being moved.
++ *
++ * For this they need two dentries which temporarily have the same name,
++ * before one is renamed.  d_duplicate() provides for this.  Given a
++ * positive hashed dentry, it creates a second in-lookup dentry.
++ * Because the original dentry exists, no other thread will try to
++ * create an in-lookup dentry, so there can be no race in this create.
++ *
++ * The caller should d_move() the original to a new name, often via a
++ * rename request, and should call d_lookup_done() on the newly created
++ * dentry.  If the new is instantiated then the old MUST either be moved
++ * or dropped.
++ *
++ * Parent must be locked.
++ *
++ * Returns: an in-lookup dentry, or -ENOMEM.
++ */
++struct dentry *d_duplicate(struct dentry *dentry)
++{
++	unsigned int hash = dentry->d_name.hash;
++	struct dentry *parent = dentry->d_parent;
++	struct hlist_bl_head *b = in_lookup_hash(parent, hash);
++	struct dentry *new = __d_alloc(parent->d_sb, &dentry->d_name);
++
++	if (unlikely(!new))
++		return ERR_PTR(-ENOMEM);
++
++	new->d_flags |= DCACHE_PAR_LOOKUP;
++	spin_lock(&parent->d_lock);
++	new->d_parent = dget_dlock(parent);
++	hlist_add_head(&new->d_sib, &parent->d_children);
++	if (parent->d_flags & DCACHE_DISCONNECTED)
++		new->d_flags |= DCACHE_DISCONNECTED;
++	spin_unlock(&parent->d_lock);
++
++	hlist_bl_lock(b);
++	hlist_bl_add_head(&new->d_in_lookup_hash, b);
++	hlist_bl_unlock(b);
++	return new;
++}
++EXPORT_SYMBOL(d_duplicate);
++
+ struct dentry *d_alloc_anon(struct super_block *sb)
+ {
+ 	return __d_alloc(sb, NULL);
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index 7afe16d4664d39..2b7d99ec930686 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -259,6 +259,7 @@ extern struct dentry * d_alloc_anon(struct super_block *);
+ extern struct dentry * d_alloc_parallel(struct dentry *, const struct qstr *);
+ extern struct dentry * d_alloc_trylock(struct dentry *, struct qstr *);
+ extern struct dentry * d_splice_alias(struct inode *, struct dentry *);
++struct dentry *d_duplicate(struct dentry *dentry);
+ /* weird procfs mess; *NOT* exported */
+ extern struct dentry * d_splice_alias_ops(struct inode *, struct dentry *,
+ 					  const struct dentry_operations *);
+
+From cc47a1ba1983116ee7a720a79197eb5299ae5d31 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 5 Sep 2026 07:48:14 +1000
+Subject: [PATCH 06/12] VFS: Add LOOKUP_SHARED flag.
+
+Some ->lookup handlers will need to drop and retake the parent lock, so
+they can safely use d_alloc_parallel().
+
+->lookup can be called with the parent lock either exclusive or shared.
+
+A new flag, LOOKUP_SHARED, tells ->lookup how the parent is locked.
+
+This is rather ugly, but will be gone soon after we move
+d_alloc_parallel() out of the directory lock as ->lookup() will *always*
+called with a shared lock on the parent.
+
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-6-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/namei.c            | 20 +++++++++++---------
+ include/linux/namei.h |  3 ++-
+ 2 files changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/fs/namei.c b/fs/namei.c
+index 19bba7fa26f00d..d4b2e5883cbaad 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -1933,7 +1933,7 @@ static noinline struct dentry *lookup_slow(const struct qstr *name,
+ 	struct inode *inode = dir->d_inode;
+ 	struct dentry *res;
+ 	inode_lock_shared(inode);
+-	res = __lookup_slow(name, dir, flags);
++	res = __lookup_slow(name, dir, flags | LOOKUP_SHARED);
+ 	inode_unlock_shared(inode);
+ 	return res;
+ }
+@@ -1947,7 +1947,7 @@ static struct dentry *lookup_slow_killable(const struct qstr *name,
+ 
+ 	if (inode_lock_shared_killable(inode))
+ 		return ERR_PTR(-EINTR);
+-	res = __lookup_slow(name, dir, flags);
++	res = __lookup_slow(name, dir, flags | LOOKUP_SHARED);
+ 	inode_unlock_shared(inode);
+ 	return res;
+ }
+@@ -4440,12 +4440,14 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+ 	int error, create_error;
+ 	umode_t mode;
+ 	bool got_write;
++	unsigned int shared_flag;
+ 
+ retry:
+ 	open_flag = op->open_flag;
+ 	got_write = false;
+ 	mode = op->mode;
+ 	create_error = 0;
++	shared_flag = (open_flag & O_CREAT) ? 0 : LOOKUP_SHARED;
+ 
+ 	if (open_flag & (O_CREAT | O_TRUNC | O_WRONLY | O_RDWR)) {
+ 		got_write = !mnt_want_write(nd->path.mnt);
+@@ -4454,10 +4456,10 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+ 		 * a different error; we'll be dropping this one anyway.
+ 		 */
+ 	}
+-	if (open_flag & O_CREAT)
+-		inode_lock(dir_inode);
+-	else
++	if (shared_flag)
+ 		inode_lock_shared(dir_inode);
++	else
++		inode_lock(dir_inode);
+ 
+ 	if (unlikely(IS_DEADDIR(dir_inode))) {
+ 		dentry = ERR_PTR(-ENOENT);
+@@ -4526,7 +4528,7 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+ 
+ 	if (d_in_lookup(dentry)) {
+ 		struct dentry *res = dir_inode->i_op->lookup(dir_inode, dentry,
+-							     nd->flags);
++							     nd->flags | shared_flag);
+ 		d_lookup_done(dentry);
+ 		if (unlikely(res)) {
+ 			if (IS_ERR(res)) {
+@@ -4574,10 +4576,10 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+ 		if (file->f_mode & FMODE_OPENED)
+ 			fsnotify_open(file);
+ 	}
+-	if ((open_flag & O_CREAT) || create_error)
+-		inode_unlock(dir_inode);
+-	else
++	if (shared_flag)
+ 		inode_unlock_shared(dir_inode);
++	else
++		inode_unlock(dir_inode);
+ 
+ 	if (got_write)
+ 		mnt_drop_write(nd->path.mnt);
+diff --git a/include/linux/namei.h b/include/linux/namei.h
+index 86d657b24fc6a1..65f0f5712885c3 100644
+--- a/include/linux/namei.h
++++ b/include/linux/namei.h
+@@ -32,8 +32,9 @@ enum { MAX_NESTED_LINKS = 8 };
+ #define LOOKUP_CREATE		BIT(17)	/* ... in object creation */
+ #define LOOKUP_EXCL		BIT(18)	/* ... in target must not exist */
+ #define LOOKUP_RENAME_TARGET	BIT(19)	/* ... in destination of rename() */
++#define LOOKUP_SHARED		BIT(20) /* Parent lock is held shared */
+ 
+-/* 4 spare bits for intent */
++/* 3 spare bits for intent */
+ 
+ /* Scoping flags for lookup. */
+ #define LOOKUP_NO_SYMLINKS	BIT(24) /* No symlink crossing. */
+
+From 59492f9991dc19d5cc2c34295f1403d0f211e734 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 5 Sep 2026 07:48:15 +1000
+Subject: [PATCH 07/12] VFS: add lockdep monitoring of DCACHE_PAR_LOOKUP lock.
+
+DCACHE_PAR_LOOKUP acts like a lock in that threads can block waiting for
+it to clear.  As we plan to make changes to lock order for this lock,
+teach lockdep to monitor it so as to help detect bugs early.
+
+As NFS allocates an in-lookup dentry to unlink a silly-renamed file, and
+completes the lookup in a different thread, we need interfaces to
+release and the acquire ownership of the lock.  This avoids lockdep
+complaining that a lock is still held on return to user-space.
+
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-7-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/dcache.c            | 15 +++++++++++++++
+ fs/nfs/unlink.c        |  3 +++
+ include/linux/dcache.h | 32 ++++++++++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index cbd5738de168b0..83790c7a4dee27 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1901,6 +1901,7 @@ EXPORT_SYMBOL(d_invalidate);
+  
+ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)
+ {
++	static struct lock_class_key __lookup_key;
+ 	struct dentry *dentry;
+ 	char *dname;
+ 	int err;
+@@ -1958,6 +1959,8 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)
+ 	dentry->waiters = NULL;
+ 	INIT_HLIST_NODE(&dentry->d_sib);
+ 
++	lockdep_init_map(&dentry->lookup_map, "DCACHE_PAR_LOOKUP", &__lookup_key, 0);
++
+ 	if (dentry->d_op && dentry->d_op->d_init) {
+ 		err = dentry->d_op->d_init(dentry);
+ 		if (err) {
+@@ -2037,6 +2040,7 @@ struct dentry *d_duplicate(struct dentry *dentry)
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	new->d_flags |= DCACHE_PAR_LOOKUP;
++	lock_map_acquire_try(&new->lookup_map);
+ 	spin_lock(&parent->d_lock);
+ 	new->d_parent = dget_dlock(parent);
+ 	hlist_add_head(&new->d_sib, &parent->d_children);
+@@ -2801,6 +2805,15 @@ static inline void end_dir_add(struct inode *dir, unsigned int n)
+ static void d_wait_lookup(struct dentry *dentry)
+ {
+ 	if (likely(d_in_lookup(dentry))) {
++		/*
++		 * Tell lockdep we will wait for the lookup lock, after
++		 * dropping ->d_lock, but won't actually take it.
++		 */
++		spin_release(&dentry->d_lock.dep_map, _THIS_IP_);
++		lock_map_acquire(&dentry->lookup_map);
++		lock_map_release(&dentry->lookup_map);
++		spin_acquire(&dentry->d_lock.dep_map, 0, 1, _THIS_IP_);
++
+ 		dentry->d_flags |= DCACHE_LOOKUP_WAITERS;
+ 		wait_var_event_spinlock(&dentry->d_flags,
+ 					!d_in_lookup(dentry),
+@@ -2923,6 +2936,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,
+ 	}
+ 	hlist_bl_add_head(&new->d_in_lookup_hash, b);
+ 	hlist_bl_unlock(b);
++	lock_map_acquire_try(&new->lookup_map);
+ 	return new;
+ mismatch:
+ 	spin_unlock(&dentry->d_lock);
+@@ -3021,6 +3035,7 @@ static void __d_lookup_unhash(struct dentry *dentry)
+ 	b = in_lookup_hash(dentry->d_parent, dentry->d_name.hash);
+ 	hlist_bl_lock(b);
+ 	dentry->d_flags &= ~DCACHE_PAR_LOOKUP;
++	lock_map_release(&dentry->lookup_map);
+ 	__hlist_bl_del(&dentry->d_in_lookup_hash);
+ 	hlist_bl_unlock(b);
+ 	dentry->waiters = NULL;
+diff --git a/fs/nfs/unlink.c b/fs/nfs/unlink.c
+index b57cfaa4d516f0..c8d712204e6493 100644
+--- a/fs/nfs/unlink.c
++++ b/fs/nfs/unlink.c
+@@ -67,6 +67,7 @@ static void nfs_async_unlink_release(void *calldata)
+ 	struct super_block *sb = dentry->d_sb;
+ 
+ 	up_read_non_owner(&NFS_I(d_inode(dentry->d_parent))->rmdir_sem);
++	d_lookup_acquire(dentry);
+ 	d_lookup_done(dentry);
+ 	nfs_free_unlinkdata(data);
+ 	dput(dentry);
+@@ -159,6 +160,8 @@ static int nfs_call_unlink(struct dentry *dentry, struct inode *inode, struct nf
+ 		return ret;
+ 	}
+ 	data->dentry = alias;
++	d_lookup_release(alias);
++
+ 	nfs_do_call_unlink(inode, data);
+ 	return 1;
+ }
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index 2b7d99ec930686..e7e3ef05313b80 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -116,6 +116,8 @@ struct dentry {
+ 					 * possible!
+ 					 */
+ 
++	/* lockdep tracking of DCACHE_PAR_LOOKUP locks */
++	struct lockdep_map		lookup_map;
+ 	struct list_head d_lru;		/* LRU list */
+ 	struct hlist_node d_sib;	/* child of parent list */
+ 	struct hlist_head d_children;	/* our children */
+@@ -554,6 +556,36 @@ static inline int simple_positive(const struct dentry *dentry)
+ 
+ unsigned long vfs_pressure_ratio(unsigned long val);
+ 
++/**
++ * d_lookup_release - release ownership of DCACHE_PAR_LOOKUP lock
++ * @dentry: dentry that is locked
++ *
++ * If an in-lookup dentry is to be passed to another thread which
++ * will drop the in-lookup lock, then d_lookup_release() must be called
++ * to tell lockdep that this thread no lock holds the lock.  The
++ * thread that receives the lock must call d_lookup_acquire() to
++ * acquire the lock.
++ */
++static inline void d_lookup_release(struct dentry *dentry)
++{
++	if (d_in_lookup(dentry))
++		lock_map_release(&dentry->lookup_map);
++}
++
++/**
++ * d_lookup_acquire - acquire ownership of DCACHE_PAR_LOOKUP lock
++ * @dentry: dentry that is locked
++ *
++ * If an in-lookup dentry was passed to this thread, the
++ * d_lookup_acquire() must be called to tell lockdep that this
++ * thread now owns the DCACHE_PAR_LOOKUP lock.
++ */
++static inline void d_lookup_acquire(struct dentry *dentry)
++{
++	if (d_in_lookup(dentry))
++		lock_map_acquire_try(&dentry->lookup_map);
++}
++
+ /**
+  * d_inode - Get the actual inode of this dentry
+  * @dentry: The dentry to query
+
+From fd96e30426ff3e1352309ccf6843dc7fd9d38fde Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 5 Sep 2026 07:48:16 +1000
+Subject: [PATCH 08/12] VFS: reserve a d_flags bit for fs-specific usage
+
+DCACHE_PRIVATE may be used by any filesystem for its own purposes, much
+like d_fsdata and d_time.
+I plan to use this in a similar manner the way nfs stores
+NFS_FSDATA_BLOCKED in d_fsdata.
+
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20260904215142.1060510-8-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ include/linux/dcache.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index e7e3ef05313b80..adf239f8205f5c 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -238,7 +238,9 @@ enum dentry_flags {
+ 	DCACHE_PAR_LOOKUP		= BIT(24),	/* being looked up (with parent locked shared) */
+ 	DCACHE_DENTRY_CURSOR		= BIT(25),
+ 	DCACHE_NORCU			= BIT(26),	/* No RCU delay for freeing */
+-	DCACHE_PERSISTENT		= BIT(27)
++	DCACHE_PERSISTENT		= BIT(27),
++/* 28, 29, 30 free */
++	DCACHE_PRIVATE			= BIT(31)	/* fs-specific flag */
+ };
+ 
+ #define DCACHE_MANAGED_DENTRY \
+
+From 9f611778a2738382f9625bd3ef3a7ab46229135c Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 3 Oct 2026 08:35:42 +1000
+Subject: [PATCH 09/12] VFS: per-fs-type lockdep key for dentry in-lookup
+ locking
+
+Stacked file-systems might call d_alloc_parallel() in another
+file-system while holding an in-lookup dentry is this filesystem.  In
+order for lockdep not to report that, we give each file-system-type a
+different lockdep key for in-lookup locking.
+
+This matches what is already done for lockdep tracking of i_rwsem.
+
+Fixes: 59492f9991dc ("VFS: add lockdep monitoring of DCACHE_PAR_LOOKUP lock.")
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20261002223746.3248726-2-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/dcache.c        | 4 ++--
+ include/linux/fs.h | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 83790c7a4dee27..7581ee2981d10b 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1901,7 +1901,6 @@ EXPORT_SYMBOL(d_invalidate);
+  
+ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)
+ {
+-	static struct lock_class_key __lookup_key;
+ 	struct dentry *dentry;
+ 	char *dname;
+ 	int err;
+@@ -1959,7 +1958,8 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)
+ 	dentry->waiters = NULL;
+ 	INIT_HLIST_NODE(&dentry->d_sib);
+ 
+-	lockdep_init_map(&dentry->lookup_map, "DCACHE_PAR_LOOKUP", &__lookup_key, 0);
++	lockdep_init_map(&dentry->lookup_map, "DCACHE_PAR_LOOKUP",
++			 &sb->s_type->d_lookup_key, 0);
+ 
+ 	if (dentry->d_op && dentry->d_op->d_init) {
+ 		err = dentry->d_op->d_init(dentry);
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index f9d1e05e8ae68e..0a5bdc71a4a4c8 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -2313,6 +2313,8 @@ struct file_system_type {
+ 	struct lock_class_key i_mutex_key;
+ 	struct lock_class_key invalidate_lock_key;
+ 	struct lock_class_key i_mutex_dir_key;
++
++	struct lock_class_key d_lookup_key;
+ };
+ 
+ #define MODULE_ALIAS_FS(NAME) MODULE_ALIAS("fs-" NAME)
+
+From 11f6be214ba3ba33592ade7d0645f235de727999 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 3 Oct 2026 08:35:43 +1000
+Subject: [PATCH 10/12] VFS: rename lookup_map to dep_map
+
+lockdep has a number of macros which assume the lockdep_map is in a
+field called "dep_map".  If dentry.lookup_map is renamed to dep_map
+these macros can be used.
+
+In this patch we can now use might_lock().  In future
+lockdep_set_class() will be used.
+
+Fixes: 59492f9991dc ("VFS: add lockdep monitoring of DCACHE_PAR_LOOKUP lock.")
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20261002223746.3248726-3-neilb@ownmail.net
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/dcache.c            | 15 +++++++--------
+ include/linux/dcache.h |  6 +++---
+ 2 files changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 7581ee2981d10b..c8116c5805c0ee 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1958,7 +1958,7 @@ static struct dentry *__d_alloc(struct super_block *sb, const struct qstr *name)
+ 	dentry->waiters = NULL;
+ 	INIT_HLIST_NODE(&dentry->d_sib);
+ 
+-	lockdep_init_map(&dentry->lookup_map, "DCACHE_PAR_LOOKUP",
++	lockdep_init_map(&dentry->dep_map, "DCACHE_PAR_LOOKUP",
+ 			 &sb->s_type->d_lookup_key, 0);
+ 
+ 	if (dentry->d_op && dentry->d_op->d_init) {
+@@ -2040,7 +2040,7 @@ struct dentry *d_duplicate(struct dentry *dentry)
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	new->d_flags |= DCACHE_PAR_LOOKUP;
+-	lock_map_acquire_try(&new->lookup_map);
++	lock_map_acquire_try(&new->dep_map);
+ 	spin_lock(&parent->d_lock);
+ 	new->d_parent = dget_dlock(parent);
+ 	hlist_add_head(&new->d_sib, &parent->d_children);
+@@ -2806,12 +2806,11 @@ static void d_wait_lookup(struct dentry *dentry)
+ {
+ 	if (likely(d_in_lookup(dentry))) {
+ 		/*
+-		 * Tell lockdep we will wait for the lookup lock, after
+-		 * dropping ->d_lock, but won't actually take it.
++		 * Tell lockdep we may wait for the lookup lock, after
++		 * dropping ->d_lock.
+ 		 */
+ 		spin_release(&dentry->d_lock.dep_map, _THIS_IP_);
+-		lock_map_acquire(&dentry->lookup_map);
+-		lock_map_release(&dentry->lookup_map);
++		might_lock(dentry);
+ 		spin_acquire(&dentry->d_lock.dep_map, 0, 1, _THIS_IP_);
+ 
+ 		dentry->d_flags |= DCACHE_LOOKUP_WAITERS;
+@@ -2936,7 +2935,7 @@ struct dentry *__d_alloc_parallel(struct dentry *parent,
+ 	}
+ 	hlist_bl_add_head(&new->d_in_lookup_hash, b);
+ 	hlist_bl_unlock(b);
+-	lock_map_acquire_try(&new->lookup_map);
++	lock_map_acquire_try(&new->dep_map);
+ 	return new;
+ mismatch:
+ 	spin_unlock(&dentry->d_lock);
+@@ -3035,7 +3034,7 @@ static void __d_lookup_unhash(struct dentry *dentry)
+ 	b = in_lookup_hash(dentry->d_parent, dentry->d_name.hash);
+ 	hlist_bl_lock(b);
+ 	dentry->d_flags &= ~DCACHE_PAR_LOOKUP;
+-	lock_map_release(&dentry->lookup_map);
++	lock_map_release(&dentry->dep_map);
+ 	__hlist_bl_del(&dentry->d_in_lookup_hash);
+ 	hlist_bl_unlock(b);
+ 	dentry->waiters = NULL;
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index adf239f8205f5c..796282817181a3 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -117,7 +117,7 @@ struct dentry {
+ 					 */
+ 
+ 	/* lockdep tracking of DCACHE_PAR_LOOKUP locks */
+-	struct lockdep_map		lookup_map;
++	struct lockdep_map		dep_map;
+ 	struct list_head d_lru;		/* LRU list */
+ 	struct hlist_node d_sib;	/* child of parent list */
+ 	struct hlist_head d_children;	/* our children */
+@@ -571,7 +571,7 @@ unsigned long vfs_pressure_ratio(unsigned long val);
+ static inline void d_lookup_release(struct dentry *dentry)
+ {
+ 	if (d_in_lookup(dentry))
+-		lock_map_release(&dentry->lookup_map);
++		lock_map_release(&dentry->dep_map);
+ }
+ 
+ /**
+@@ -585,7 +585,7 @@ static inline void d_lookup_release(struct dentry *dentry)
+ static inline void d_lookup_acquire(struct dentry *dentry)
+ {
+ 	if (d_in_lookup(dentry))
+-		lock_map_acquire_try(&dentry->lookup_map);
++		lock_map_acquire_try(&dentry->dep_map);
+ }
+ 
+ /**
+
+From a5478f5c226bfa551170b6b07227c2793b699ee5 Mon Sep 17 00:00:00 2001
+From: NeilBrown <neil@brown.name>
+Date: Sat, 3 Oct 2026 08:35:44 +1000
+Subject: [PATCH 11/12] ovl: provide private lockdep class for dentry->dep_map
+
+Now that d_alloc_parallel() locking is tracked by lockdep, ovl needs to
+take care that it doesn't trigger on deliberate recursion into
+subordinate filesystems.  As ovl can stack over itself, the use
+of the per-file_system_type d_lookup_key is not enough.
+
+So provide a .d_init() function to update the map as it already done for
+i_rwsem and ovl_inode.lock.
+
+Reported-and-tested-by: "Borah, Chaitanya Kumar" <chaitanya.kumar.borah@intel.com>
+Link: https://lore.kernel.org/all/e3772a51-eabc-4c31-b73d-f3187bf1b3b2@intel.com/
+Fixes: 59492f9991dc ("VFS: add lockdep monitoring of DCACHE_PAR_LOOKUP lock.")
+Signed-off-by: NeilBrown <neil@brown.name>
+Link: https://patch.msgid.link/20261002223746.3248726-4-neilb@ownmail.net
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/overlayfs/inode.c     |  1 -
+ fs/overlayfs/overlayfs.h |  2 ++
+ fs/overlayfs/super.c     | 19 +++++++++++++++++++
+ 3 files changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+index 401cb8c75520cb..bf40198c8b8a30 100644
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -816,7 +816,6 @@ static const struct address_space_operations ovl_aops = {
+  * - OVL_I(inode)->lock			(ovl_inode_lock[1])
+  * - upper_mnt->mnt_sb->s_writers	(ovl_want_write[0])
+  */
+-#define OVL_MAX_NESTING FILESYSTEM_MAX_STACK_DEPTH
+ 
+ static inline void ovl_lockdep_annotate_inode_mutex_key(struct inode *inode)
+ {
+diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
+index e0d8c6152e9fc5..64cbe4c4bd3e5c 100644
+--- a/fs/overlayfs/overlayfs.h
++++ b/fs/overlayfs/overlayfs.h
+@@ -16,6 +16,8 @@
+ #undef pr_fmt
+ #define pr_fmt(fmt) "overlayfs: " fmt
+ 
++#define OVL_MAX_NESTING FILESYSTEM_MAX_STACK_DEPTH
++
+ enum ovl_path_type {
+ 	__OVL_PATH_UPPER	= (1 << 0),
+ 	__OVL_PATH_MERGE	= (1 << 1),
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index e487597337e8f4..08147799e47c63 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -163,10 +163,28 @@ static int ovl_dentry_weak_revalidate(struct dentry *dentry, unsigned int flags)
+ 	return ovl_dentry_revalidate_common(dentry, flags, true);
+ }
+ 
++#ifdef CONFIG_LOCKDEP
++static int ovl_dentry_init(struct dentry *dentry)
++{
++	static struct lock_class_key ovl_d_lock_key[OVL_MAX_NESTING];
++	int depth = dentry->d_sb->s_stack_depth - 1;
++
++	if (WARN_ON_ONCE(depth < 0 || depth >= OVL_MAX_NESTING))
++		depth = 0;
++
++	lockdep_set_class(dentry, &ovl_d_lock_key[depth]);
++
++	return 0;
++}
++#else
++#define ovl_dentry_init NULL
++#endif
++
+ static const struct dentry_operations ovl_dentry_operations = {
+ 	.d_real = ovl_d_real,
+ 	.d_revalidate = ovl_dentry_revalidate,
+ 	.d_weak_revalidate = ovl_dentry_weak_revalidate,
++	.d_init = ovl_dentry_init,
+ };
+ 
+ #if IS_ENABLED(CONFIG_UNICODE)
+@@ -176,6 +194,7 @@ static const struct dentry_operations ovl_dentry_ci_operations = {
+ 	.d_weak_revalidate = ovl_dentry_weak_revalidate,
+ 	.d_hash = generic_ci_d_hash,
+ 	.d_compare = generic_ci_d_compare,
++	.d_init = ovl_dentry_init,
+ };
+ #endif
+ 
+
+From 31fbbc8bb1ca256f3d27d1172ad3493d46d29c73 Mon Sep 17 00:00:00 2001
+From: Randy Dunlap <rdunlap@infradead.org>
+Date: Wed, 30 Sep 2026 19:17:45 -0700
+Subject: [PATCH 12/12] VFS: d_duplicate: repair comments to avoid kernel-doc
+ warnings
+
+Use a typical list style for comments to prevent kernel-doc warnings:
+
+Documentation/filesystems/api-summary:20: ../fs/dcache.c:2029: ERROR: Unexpected indentation. [docutils]
+Documentation/filesystems/api-summary:20: ../fs/dcache.c:2030: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+
+Also, modify the spelling of "whiteout" to match all other uses in
+the kernel source tree and to be consistent on the same line.
+
+Fixes: 33d76519f0cc ("VFS: add d_duplicate()")
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://patch.msgid.link/20261001021745.2160005-1-rdunlap@infradead.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/dcache.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index c8116c5805c0ee..8c972006caf67e 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -2008,11 +2008,12 @@ EXPORT_SYMBOL(d_alloc);
+  * @dentry: the dentry to duplicate
+  *
+  * Some rename operations need to be combined with another operation
+- * inside the filesystem.
+- * 1/ A cluster filesystem when renaming to an in-use file might need to
+- *   first "silly-rename" that target out of the way before the main rename
+- * 2/ A filesystem that supports white-out might want to create a whiteout
+- *   in place of the file being moved.
++ * inside the filesystem:
++ *
++ * 1. A cluster filesystem when renaming to an in-use file might need to
++ *    first "silly-rename" that target out of the way before the main rename
++ * 2. A filesystem that supports whiteout might want to create a whiteout
++ *    in place of the file being moved.
+  *
+  * For this they need two dentries which temporarily have the same name,
+  * before one is renamed.  d_duplicate() provides for this.  Given a
