@@ -2,7 +2,7 @@
 import argparse,bisect,csv,gzip,json,lzma,statistics,tarfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);p.add_argument('--m10',action='store_true',help='read the existing four-family M10 phase observations');p.add_argument('--stream-plan',type=Path,help='report ordered versions, failures and their application windows');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);p.add_argument('--m10',action='store_true',help='read the existing four-family M10 phase observations');p.add_argument('--stream-plan',type=Path,help='report ordered versions, failures and their application windows');p.add_argument('--producer-failures',type=Path,help='existing per-commit producer report, joined only for absent packages');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 if a.stream_plan:
     stream_plan=json.loads(a.stream_plan.read_text());a.switching_only=True;a.switches=len(stream_plan['records'])+1
 def read_json(path,default=None):
@@ -176,10 +176,14 @@ if a.m10:
 if a.stream_plan:
     steps=controller.get('steps',[]);step_rows=[];entry_rows=[];candidate_rows=[]
     transitions_by_index={r['index']:r for r in controller.get('transitions',[])}
+    producer_failures={r['commit']:r for r in csv.DictReader(a.producer_failures.open())}if a.producer_failures else{}
     for index,planned in enumerate(stream_plan['records'],1):
         observed=next((r for r in steps if r['index']==index),{})
         functions=observed.get('functions',[])
         errors=[] if planned.get('package')else[planned.get('cause','no produced package')]
+        if not planned.get('package')and planned['commit']in producer_failures:
+            prior=producer_failures[planned['commit']]
+            errors.append('retained current-source producer: '+prior.get('cause',''))
         receipt=read_json(a.source/('guest/stream-'+str(index-1)+'/publication.json'),{})
         loads={copy['load']['program']:copy['load'] for function in receipt.get('functions',[])
                for copy in function.get('copies',[])if copy.get('load')}
@@ -213,11 +217,12 @@ if a.stream_plan:
         def percentile(values,q):
             values=sorted(values);return values[max(0,__import__('math').ceil(q*len(values))-1)]if values else None
         prefix=planned.get('prefix_complete')
-        full=bool(observed.get('applied'))and bound==len(text)and len(functions)==requested and not errors
+        full=bool(observed.get('applied'))and bound==len(text)and len(functions)==requested
         row=dict(index=index,stage=planned.get('stage'),commit=planned['commit'],
             aliases=';'.join(x['commit']for x in planned.get('aliases',[])),
             package_present=bool(planned.get('package')),observed=bool(observed),
             any_entry_applied=observed.get('applied'),all_produced_text_entries_applied=full,
+            all_produced_entries_loaded=full and not errors,
             source_prefix_complete=prefix,requested_entries=requested,produced_text_entries=len(text),
             table_only_entries=sum(r['table_only']for r in functions),bound_entries=bound,
             cumulative_bound_functions=observed.get('cumulative_bound_functions'),
