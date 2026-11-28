@@ -320,3 +320,28 @@ address matches at offsets0/8/16 are candidates, not automatic causal verdicts;
 the instruction and the page's owner history still need to establish a return
 while live. Release regression2151 continues independently; neither repair
 has been claimed complete, and the agent loop remains paused.
+
+## Lifecycle diagnostic2155 result
+
+The untimed first-arm diagnostic returned1 (03:37:40--03:46:38UTC), with
+1375 unique ring records, one BUG event, two Oops headers and no completion
+marker. The two allocator-frame observations are console/ring copies, not
+two independent crashes. Each has148 address correspondences:74 map_page.pgd
+records for RAX at descriptor offset0 and74 for RCX at offset8; they all
+refer to one descriptor and one recorded owner. No ring sequence was parsed
+for the allocator frame, so correspondence alone cannot establish ordering.
+
+The retained load IR of the bind calls Native copy_table/free_mapping, and
+the fault stack has Native copy_table+0x4c. No copy_table.alloc or free_mapping
+record occurs. The diagnostic therefore did not cover those helper bodies:
+installing a separate shared entry does not rewrite direct Native helper
+calls inside the caller. Earlier retention tests cannot establish that their
+no-op free_mapping ran for these calls. The prior claim that retention was
+falsified as a sufficient mechanism was too strong; coverage is unresolved.
+
+The corrupted descriptor corresponds to a previously installed PGD-level
+copy. Its exact freeing/writing operation is still absent. Next repair the
+component's helper closure/recording coverage, retaining the original lifetime
+behavior for diagnosis, then identify the writer before another timed arm.
+All raw, selected request/receipt and lifecycle addresses remain under
+component/recording-results. This diagnostic supplies no timing result.

@@ -1,0 +1,34 @@
+{
+  "job": 2155,
+  "returncode": 1,
+  "untimed": true,
+  "completion_markers": 0,
+  "ring_records": 1375,
+  "functions": {
+    "ebpfos_ptview_prepare.text": 75,
+    "ebpfos_ptview_bind.root": 5,
+    "map_page.pgd": 324,
+    "map_page.pud": 321,
+    "map_page.pmd": 324,
+    "map_page.text": 323,
+    "ebpfos_ptview_mm_free.root": 3
+  },
+  "allocator_frames": [
+    {
+      "function": "__rmqueue_pcplist",
+      "offset": "7eb",
+      "ring_sequence": null,
+      "candidate_matches": 148,
+      "unique_candidate_pages": 1
+    },
+    {
+      "function": "__rmqueue_pcplist",
+      "offset": "7eb",
+      "ring_sequence": null,
+      "candidate_matches": 148,
+      "unique_candidate_pages": 1
+    }
+  ],
+  "coverage": "No copy_table.alloc/free_mapping events; Native copy_table frame remains. Root publication alone does not establish helper coverage.",
+  "metrics_available": false
+}
