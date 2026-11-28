@@ -54,6 +54,12 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
     out.mkdir(parents=True,exist_ok=True)
     def one(item):
         proposal=Path(item['proposal']);paths=set()
+        overlay=proposal/'effective-source-overlay.json'
+        if overlay.exists():
+            flat=[Path(row['external-contents'])for row in json.loads(overlay.read_text())['roots']
+                  if row.get('external-contents')and not Path(row['external-contents']).exists()
+                  and any(Path(row['external-contents']+suffix).exists()for suffix in ['.xz','.zst'])]
+            if flat:restore_retained(sorted(set(flat)),proposal/'named-fault-flat-inputs',jobs=jobs)
         for directory in [proposal,*map(Path,item['units'])]:
             for packed in directory.iterdir():
                 if packed.name.endswith(('.bc.zst','.bc.xz')):
