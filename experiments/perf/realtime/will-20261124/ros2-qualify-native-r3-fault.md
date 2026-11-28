@@ -2087,3 +2087,44 @@ startup snapshots and selected trial are in independent-filters-start-2341.
 Growing startup logs are not final evidence; final raw must be retained when
 the job ends. Actual probe/filter coverage, invalid unlink ownership and
 publication outcome remain pending. No scoped timed measurement is repeated.
+
+### Independent filters2341 and retained analysis2345
+
+2341 ended20:49:11UTC,return1 after300.711s. Its7292-line serial has1BUG,
+2Oops and0completion markers. The fault stack includes
+get_page_from_freelist+0x30c, __alloc_frozen_pages_noprof+0x108,
+get_free_pages_noprof+0xd and the recording bind+0x6e8. An unnamed fault
+instruction is not assigned an allocator offset without slot correspondence.
+
+2345/trial1795899431041436293 returned0 in2.800s, decoding all10760976
+stream bytes, compressed456783B, with0collector errors and3perf loss
+records.19831decision allocations,13202frees of182distinct pointers and
+6649head writes were delivered. Both probe definitions registered0. For the
+first notified group, both software event groups opened4/4CPU descriptors
+and one hardware watch registered0. Thus the previous EEXIST defect is
+repaired. The guest emitted8head notifications but the observer processed
+only1group before kmsg EPIPE32. No malformed unlink or linked-free candidate
+was captured for that group. This does not cover the fault's other PCP heads.
+All34finalraw/queue/report files are retained in
+component/recording-results/independent-filters-run-2341.
+
+### Observation route review
+
+Repeated partial observations have not established the earlier owner error;
+closed graph retention and decision retention both failed publication.
+The current route depends on asynchronous head notifications and has now
+missed the fault interval despite successful event registration. Continuing
+to vary the retention component without a causal writer is not justified.
+
+The next observation uses one once-filtered, all-CPU software unlink event,
+active before publication and independent of head notification delivery.
+It records every allocator unlink except the observer's own native threads;
+the bounded parallel two-pass reader keeps abnormal prev!=head or next==node
+records and histories for those pages, discarding unrelated valid samples
+only from the derived report, never from the compressed raw stream.
+A companion free-insertion probe records old next/prev in the frozen direct
+map range, independent of a particular head address; these are candidates,
+not proof of double free. Existing per-head hardware watches stay optional
+additional evidence. The original untimed first arm, recording component,
+600s bound and decision-callsite observations remain unchanged. No allocator
+check, publication criterion, image, Native, timing setting or paper changes.
