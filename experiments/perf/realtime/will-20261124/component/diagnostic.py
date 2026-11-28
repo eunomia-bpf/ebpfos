@@ -24,6 +24,10 @@ def main():
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
                   page_lifecycle_ring=True)
     a.out.mkdir(parents=True, exist_ok=True)
+    config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
+        '-chardev', 'file,id=ptviewtrace,path='+str(a.out/'allocator.trace'),
+        '-device', 'virtio-serial-pci,id=ptviewserial',
+        '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
                   question='Which retained ptview page is returned before the PCP unlink fails?',
                   sequence='existing printk ring sequence from /dev/kmsg', config=config)
