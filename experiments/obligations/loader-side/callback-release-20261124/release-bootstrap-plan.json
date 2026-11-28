@@ -7,7 +7,7 @@
     "--applications",
     "/workspaces/store/apps/static",
     "--run",
-    "20261128-verify-ext4-release-bootstrap",
+    "20261128-usecase-ext4-release-corrected",
     "--image",
     "native",
     "--package",
@@ -30,12 +30,14 @@
     "--capture-release-trace-offset",
     "72",
     "--bootstrap-package",
-    "/workspaces/store/trees/edit-loop-native/raw/retirement-bootstrap-20261127/package",
+    "/workspaces/store/trees/edit-loop-native/raw/retirement-release-20261128/package",
     "--callback-witness"
   ],
   "boundary": "original eleven segments and ten transitions; retained callback witness after loader exit; no userspace candidate FD holder; live corrected kernel journal retains graphs until guest shutdown",
   "image_build": false,
-  "component_producer_job": 2136,
+  "component_producer_job": 2294,
   "disk_source": "retained will-20261124/run-plan.json; mounted-config paths belonged to phobos",
-  "unstarted_previous_job": 2141
+  "unstarted_previous_job": 2141,
+  "owner": "USECASE",
+  "source_commit": "8916a0f05c7e7c03cc38f613522a2f75619fc32d"
 }
