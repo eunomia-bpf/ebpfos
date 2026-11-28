@@ -17,8 +17,10 @@ $bb mount -t bpf bpf /sys/fs/bpf
 $bb mkdir -p /sys/fs/cgroup/agent-view /sys/fs/cgroup/agent-stock
 $bb cat /proc/filesystems > /output/filesystem-support.txt
 set +e
+echo CASE_REALTIME_START > /dev/console
 /usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/agent-view /switch/image.tsv -- /usr/local/bin/workspace-trace --MODE component /output/observations.jsonl /sys/fs/cgroup/agent-view /agentfs_lifecycle_trace.txt > /output/controller.stdout 2>/output/controller.stderr
 status=$?
+echo CASE_REALTIME_END > /dev/console
 echo "$status" > /output/controller.rc
 $bb dmesg > /output/dmesg
 echo "$status" > /output/complete
