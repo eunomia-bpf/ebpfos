@@ -1,0 +1,21 @@
+{
+  "job": 2293,
+  "trial": "1795877889840989946",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T14:58:10.320302149Z",
+      "start": "2026-11-28T14:58:10.442251202Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "code_commit": "eaa96f1660",
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-view-trigger",
+  "prepare_rc": 0,
+  "shell_count": 4,
+  "python_parse_rc": 0,
+  "available_gib_before": 27,
+  "timed_cohort": false,
+  "image_build": false
+}

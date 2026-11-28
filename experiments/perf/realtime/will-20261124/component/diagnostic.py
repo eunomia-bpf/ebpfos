@@ -93,9 +93,9 @@ def guest_head_watch():
             report(dict(event='kmsg_error', errno=error.errno));continue
         match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
         if not match: continue
-        # Loading the bootstrap generated millions of irrelevant source events
+        # Component loading generated millions of irrelevant source events
         # and never reached view preparation in2291. Start at its first zone
-        # notification, before the scoped rule can publish or bind an mm.
+        # notification, emitted before scoped rule publication and mm binding.
         if not sources_enabled:
             for cpu_streams in streams.values():
                 for source_fd, _, _ in cpu_streams: fcntl.ioctl(source_fd,0x2400,0)

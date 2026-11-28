@@ -1520,10 +1520,31 @@ component/recording-results/once-filter-run-2291 as ordered48MiB gzip parts.
 11,777,429frees,7,717,719batched frees,14,527decision allocations,8751loss
 records and0target pages. These data do not identify a corrupting writer.
 
-Tracing allpage sources during bootstrap loading keeps this diagnostic
+Tracing allpage sources during component loading keeps this diagnostic
 from reaching its target stage before the alarm. The observer now leaves
 the already-open RAW events disabled until the first existing PTVIEW_WATCH
-notification in view preparation,before scoped rule publication and mm
-binding. The recording component,first-arm commands and600s diagnostic
+notification in view preparation. That notification is emitted before
+scoped rule publication and mm binding;the observer receives it
+asynchronously,so delivered coverage still needs the actual registrations.
+The recording component,first-arm commands and600s diagnostic
 alarm remain the same. This changes observation only;the corrected
 component and original1640scoped set remain pending.
+
+
+The exact boot Native and its symbol ELF match at the retained entries
+__mmdrop,__rmqueue_pcplist,ebpfos_operations_for_object and
+ ebpfos_ptview_bind:2,000bytes per entry compared in memory after decoding
+its existing bzImage,without writing or compiling another image. This
+rules out the suspected file-time skew for these instruction windows only.
+The earlier invalid new_slab unlink remains named at
+__rmqueue_pcplist+0x7f2;neither that correspondence nor a repeated-free
+callchain establishes the earlier ownership violation.
+
+2293/trial1795877889840989946 is selectedVERIFY/kvm/8GiB reference,
+start14:58:10UTC,27GiBavailable before,codeeaa96f1660. Fouractual
+shell scripts pass sh-n and the staged Python parses. The original
+recording package,first arm and600s diagnostic remain unchanged;RAW
+source enable now follows the existing preparation notification. Its
+selected request and prepared scripts are retained beside2291. Actual
+head coverage,loss and writer correspondence await its output;no scoped
+p99/deadline/interval/TPS result or corrected-component success is claimed.
