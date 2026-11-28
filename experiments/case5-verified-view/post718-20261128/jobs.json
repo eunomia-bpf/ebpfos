@@ -5,9 +5,11 @@
     "arm": "aot-out",
     "request": "/workspaces/store/queue/job-2306/trials/1795881835271188147/request.json",
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-28T16:03:55.727156539Z",
-        "start": "2026-11-28T16:03:55.873083088Z"
+        "start": "2026-11-28T16:03:55.873083088Z",
+        "end": "2026-11-28T16:04:59.587092232Z",
+        "result": "Success"
       }
     },
     "command": [
@@ -39,8 +41,11 @@
     "arm": "aot-census-view",
     "request": "/workspaces/store/queue/job-2307/trials/1795881850967554490/request.json",
     "status": {
-      "Stashed": {
-        "enqueue_at": null
+      "Done": {
+        "enqueued_at": "2026-11-28T16:04:11.487337349Z",
+        "start": "2026-11-28T16:04:59.707301032Z",
+        "end": "2026-11-28T16:09:18.414775621Z",
+        "result": "Success"
       }
     },
     "command": [

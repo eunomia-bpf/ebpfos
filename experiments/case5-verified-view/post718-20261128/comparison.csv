@@ -1,0 +1,3 @@
+case,expected_bytes,outside_bytes,inside_bytes,outside,inside
+shared_write,262144,98836,116828,FAIL,FAIL
+shared_read,262144,165200,205348,FAIL,FAIL
