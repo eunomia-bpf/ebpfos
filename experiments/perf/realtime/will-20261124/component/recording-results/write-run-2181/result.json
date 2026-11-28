@@ -1,0 +1,18 @@
+{
+  "job": 2181,
+  "returncode": 1,
+  "ring_records": 1025,
+  "pcp_snapshots": 312,
+  "node_snapshots": 26,
+  "completion": 0,
+  "watchpoint_arms": 4,
+  "watchpoint_writes": 62,
+  "allocator_frames": 8,
+  "matched_recorded_pages": 12,
+  "root_count": 4,
+  "root_at_head": 2,
+  "roots_with_watched_zone": 2,
+  "unwatched_roots": 2,
+  "writer": "unidentified",
+  "boundary": "Four CPU heads cover the first zone only; later roots use another zone. Final root remains at CPU2 PCP head after allocation and matches fault registers; earlier writer is not observed."
+}

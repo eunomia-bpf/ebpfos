@@ -558,3 +558,26 @@ selected request is retained in component/recording-results/2181-request.json.gz
 It is running without a terminal receipt;no writer,publication repair or
 new deadline/p99/interval/TPS result is established. The completed release
 regression2171 is retained separately;the agent loop stays paused for case3.
+
+## Four-CPU observer2181 result and zone coverage
+
+2181 returned1 at05:19:58UTC. Full raw and receipt are retained in
+component/recording-results/write-run-2181. It has1025 lifecycle records,
+312 PCP snapshots,26 node snapshots,four roots,3 BUG markers,8 Oops headers
+and0 completion markers. Four watchpoints armed OK and62 writes were
+retained:29 at free_frozen_page_commit+0x64 and33 at
+__rmqueue_pcplist+0x7f2. These observe only the initial zone's CPU heads.
+The first two roots use those heads;the last two use another zone,whose
+heads were not armed. The observer retains only root0's writes over4.178s;
+its later notifications were not consumed before the debugger disconnected.
+
+The final root appears at its CPU2 order0 PCP head in both after-allocation
+and before-table-allocation snapshots. It matches RAX as the page descriptor
+and RCX at descriptor+8 in six duplicated allocator frames. No prior
+allocation or return of that page appears in the retained lifecycle events.
+These facts locate the stale PCP membership but do not establish its earlier
+writer. Root descriptor next=0 and prev=LIST_POISON2 also occur in all the
+earlier successful roots,so those descriptor values alone are not the cause.
+The allocator unlinks at+0x7eb;the observed+0x7f2 is the later poison store.
+No corrected-component or timed arm result follows;all new performance
+metrics remain unavailable. No forty-arm cohort is repeated.
