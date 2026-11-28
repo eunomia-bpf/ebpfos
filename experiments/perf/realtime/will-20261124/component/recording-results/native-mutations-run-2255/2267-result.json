@@ -1,0 +1,22 @@
+{
+  "job": 2267,
+  "returncode": 0,
+  "bytes": 12894409147,
+  "selected_count": 241724,
+  "loss_markers": 2341,
+  "cpu3_loss_markers": 361,
+  "cpu3_last_bounded_loss_after": 357.80895,
+  "cpu3_null_before_loss_after": [
+    328.678334,
+    332.638958,
+    334.019808,
+    339.943422,
+    349.747939,
+    349.857056
+  ],
+  "cpu3_null_after_losses": 0,
+  "head_change_interval_us": 544541,
+  "bounded_cpu3_loss_overlaps": 0,
+  "writer": "unidentified",
+  "boundary": "No delivered CPU3 loss interval overlaps the stale-head change. Six markers lack a preceding chunk clock; all have a following clock before350s. Six Native probes omit free_pcppages_bulk drain and any non-Native stores, so this is not complete writer coverage."
+}

@@ -1172,3 +1172,17 @@ clock within its bounded input chunk;missing boundary clocks stay null.
 2267/trial1795865671578263995 selects the same-gzip analysis,VERIFY/heavy.
 The earlier writer,corrected component and scoped timed arm remain pending.
 No new guest,benchmark replay,image build,check,tuning or paper edit occurs.
+
+
+## Retained loss-clock analysis2267
+
+2267 ended11:36:10UTC,return0,same2255 trace only:12894409147 decoded
+bytes,241724 selected records and2341 loss markers. CPU3 has361 markers;
+its last bounded loss ends357.808950s. Six markers lack a preceding
+chunk clock,but all have following clocks before350s;none lacks a following
+clock. No delivered CPU3 loss interval overlaps465.044630--465.589171,
+the544541us stale-head change interval. This does not establish complete
+writer coverage:the six probes omit free_pcppages_bulk drain stores and
+any non-Native execution. The earlier writer remains unidentified. Full
+analysis,terminal queue records and summary are retained beside2255.
+No guest,timed cohort,image build,publication check or paper edit occurred.
