@@ -1,0 +1,18 @@
+{
+  "job": 2272,
+  "trial": "1795869288241266125",
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T12:34:48.689667411Z",
+      "start": "2026-11-28T12:34:48.980414697Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "code_commit": "6383965808",
+  "component_job": 2271,
+  "component_producer_returncode": 0,
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-allzone-perf",
+  "timed_cohort": false,
+  "writer": "pending"
+}
