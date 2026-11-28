@@ -1,0 +1,18 @@
+{
+  "job": 2276,
+  "trial": "1795870835234090552",
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T13:00:35.710118556Z",
+      "start": "2026-11-28T13:00:35.856984253Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "code_commit": "184767b856",
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-decision-ownership",
+  "timed_cohort": false,
+  "question": "Correspond decision allocation, resolve return, put reference and kfree pointer with the captured repeated PCP free path.",
+  "image_build": false
+}

@@ -1296,3 +1296,25 @@ and its earlier ownership violation still need correspondence before a
 root fix. Full raw,perf samples and selected page history are retained in
 recording-results/allzone-perf-run-2272. No corrected publication or scoped
 timing result exists;1704/1725/2009 and bounded release2171 are unchanged.
+
+
+## Decision ownership correspondence2276
+
+The retained2272 samples place the first observed invalid unlink at
+__rmqueue_pcplist+0x7f2 in new_slab,called by
+ebpfos_rule_resolve+0x3f through ebpfos_operations_for_object+0x8c.
+Its sampled next equals the removed node. The later filemap unlink has
+the same relation. Before that unlink,the page is returned through
+__mmdrop and then through the decision-put path;the latter recurs after
+the slab allocation. This names the observed invalid unlink and repeated
+free path,not yet the decision ownership violation.
+
+The frozen Native body keeps the locally resolved decision in R12,passes
+it to ebpfos_rule_decision_put at+0xe4,and resumes at+0xe9. Decision put
+tail-calls kfree at+0x47. Existing committed diagnostic184767b856 adds
+Native resolve-return/put-entry and filtered kmalloc/kfree observations
+for that correspondence.2276 is the untimed first-arm diagnostic using
+the same recording component and original commands,not the1640 timed set.
+All-zone perf output in2272 was4049400bytes;the new trace selects only
+the two decision allocation/free call sites. No image is compiled.
+The corrected component and scoped metrics remain pending.
