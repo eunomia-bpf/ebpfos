@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "2134 application gain withheld;confirmed cancelled-session process leak fixed;single corrective cohort2144 running",
+  "status": "corrective cohort2144complete0;keep fixed read-only GET by original median rule",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -169,11 +169,11 @@
     "--resume"
   ],
   "resumed_cohort_returncode": 0,
-  "decision": "withheld",
-  "cohort_result": "r28-cohort-result.json",
-  "median_get_rps_delta": 9634.63,
-  "median_get_p99_ms_delta": 3.168,
-  "candidate_kernel_get_replies": 4980611,
+  "decision": "keep",
+  "cohort_result": "r28-corrective-result.json",
+  "median_get_rps_delta": 50327.46,
+  "median_get_p99_ms_delta": -2.016,
+  "candidate_kernel_get_replies": 5000000,
   "candidate_total_gets": 5000000,
   "candidate_shutdown_socket_entries": [
     0,
@@ -193,5 +193,10 @@
   "corrective_cohort_receipt": "/workspaces/store/queue/job-2144/trials/1795834742670049178/receipt.json",
   "corrective_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-cohort-cancel-fix-20261128",
   "corrective_first_control_rps": 34728.25,
-  "corrective_first_control_p99_ms": 2.695
+  "corrective_first_control_p99_ms": 2.695,
+  "corrective_cohort_returncode": 0,
+  "corrective_cohort_decision": "keep",
+  "corrective_result": "r28-corrective-result.json",
+  "median_paired_throughput_percent": 144.9179270478645,
+  "original_2134_application_decision": "withheld due cancelled-session runner defect"
 }

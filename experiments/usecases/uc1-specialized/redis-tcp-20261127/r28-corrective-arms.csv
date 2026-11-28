@@ -1,0 +1,11 @@
+pair,arm,get_rps,get_p99_ms,job,package,kernel_get_replies,fast_path_share_percent,redis_get_delta,snapshot_entries,integrity_mismatches,remaining_socket_entries,shutdown_running_pids,verified,trusted,published,restored,publication_error,restoration_error,host_load1_max,host_vcpu_runqueue_wait_ms,host_window_seconds
+0,control,34728.25,2.695,2144,,0,0.0,1000000,100001,0,0,0,0,0,0,0,0,0,3.2,63.08869,29.054283461
+0,candidate,85055.71,0.615,2144,/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package,1000000,100.0,0,100001,0,0,0,0,2,2,2,0,0,3.85,10.13926,11.151508107
+1,candidate,85055.71,0.599,2144,/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package,1000000,100.0,0,100001,0,0,0,0,2,2,2,0,0,3.93,8.55119,12.022261935
+1,control,36644.8,2.543,2144,,0,0.0,1000000,100001,0,0,0,0,0,0,0,0,0,4.06,13.80304,27.05474314
+2,control,35980.29,2.623,2144,,0,0.0,1000000,100001,0,0,0,0,0,0,0,0,0,4.25,12.92914,27.555263382
+2,candidate,83284.75,0.607,2144,/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package,1000000,100.0,0,100001,0,0,0,0,2,2,2,0,0,4.21,6.35313,12.026915902
+3,candidate,86896.07,0.599,2144,/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package,1000000,100.0,0,100001,0,0,0,0,2,2,2,0,0,3.96,15.65924,11.248101287
+3,control,35341.93,2.655,2144,,0,0.0,1000000,100001,0,0,0,0,0,0,0,0,0,4.47,17.93529,28.556834458
+4,control,35667.15,2.599,2144,,0,0.0,1000000,100001,0,0,0,0,0,0,0,0,0,4.51,14.37454,27.883442146
+4,candidate,88833.62,0.583,2144,/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package,1000000,100.0,0,100001,0,0,0,0,2,2,2,0,0,4.28,10.2348,11.023018488

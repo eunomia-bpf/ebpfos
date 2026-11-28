@@ -1,0 +1,51 @@
+{
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "throughput_delta": 50327.46000000001,
+      "p99_delta_ms": -2.08
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "throughput_delta": 48410.91,
+      "p99_delta_ms": -1.9440000000000002
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "throughput_delta": 47304.46,
+      "p99_delta_ms": -2.016
+    },
+    {
+      "pair": 3,
+      "valid": true,
+      "throughput_delta": 51554.14000000001,
+      "p99_delta_ms": -2.056
+    },
+    {
+      "pair": 4,
+      "valid": true,
+      "throughput_delta": 53166.469999999994,
+      "p99_delta_ms": -2.016
+    }
+  ],
+  "complete": true,
+  "median_throughput_delta": 50327.46000000001,
+  "median_p99_delta_ms": -2.016,
+  "decision": "keep",
+  "job": 2144,
+  "source_commit": "0b5504c8b6",
+  "runner_fix_commit": "3e35bd24a8",
+  "median_paired_percent": 144.9179270478645,
+  "median_paired_p99_percent": -77.17996289424862,
+  "candidate_total_kernel_gets": 5000000,
+  "candidate_total_gets": 5000000,
+  "candidate_fast_path_share_percent": 100,
+  "all_integrity_mismatches": 0,
+  "old_cancelled_process_samples": 0,
+  "job_owned_running_processes_after_completion": [],
+  "original_2134_decision": "withheld due cancelled-process runner defect;raw retained",
+  "authority": "coordinator02:46/02:50 permits one rerun for named runner cancellation defect;all10fresh;no tuning/quiet-host gate"
+}

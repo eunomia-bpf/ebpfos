@@ -1,3 +1,60 @@
+# Corrective receive-path GET cohort2144: keep
+
+The single authorized corrective cohort completes0 with10fresh valid arms.
+By the original positive-median rule,keep the fixed read-only GET component:
+median of5candidate-minus-stock throughput differences+50327.46req/s;
+median paired relative difference+144.9179%. Median paired p99 difference
+-2.016ms (median paired relative difference-77.1800%). All5positive throughput
+differences are descriptive,not a new retention condition.
+
+|Pair|Stock GET/s|Receive GET/s|GET delta/s|Stock p99ms|Receive p99ms|p99 deltams|
+|---|---:|---:|---:|---:|---:|---:|
+|0|34728.25|85055.71|+50327.46|2.695|0.615|-2.080|
+|1|36644.80|85055.71|+48410.91|2.543|0.599|-1.944|
+|2|35980.29|83284.75|+47304.46|2.623|0.607|-2.016|
+|3|35341.93|86896.07|+51554.14|2.655|0.599|-2.056|
+|4|35667.15|88833.62|+53166.47|2.599|0.583|-2.016|
+
+Controls now34728..36645GET/s,candidates83285..88834;the earlier4k-control
+collapse is absent. Every candidate answers its full1million GETs in kernel,
+5million total/100%fast-pathshare. All10actual100001-value snapshots mismatch0.
+All5candidates are the exact unchanged r3package/source0b5504c8b6,actually
+trusted2/verified0,publish/restore2/2,errors0. All10normalshutdowns finish with
+no running Redis process and0tracked socket entries. Independent raw CSV
+reparse matches all reported values. No WARNING/BUG/Oops/panic/inet-release
+warning headers appear. Preflight2130 separately observes2binaryGET hits
+and0Rediswakes;the timed cohort has no complete wakeup trace,so do not
+extend that count to every timed request.
+
+The runner fix3e35bd24a8 addresses cancelled separately-sessioned descendants;
+real queue probes2142/2143 reproduce3survivors then verify0with an unrelated
+sibling preserved.2144starts after the coordinator's exact-PID cleanup of
+2125/2127 and is the one02:46/02:50authorized rerun for that named defect.
+Every timed visible-process snapshot has only its own QEMU,no old cancelled
+PIDs;the completed job's own recorded process identities have0running members.
+Host load1 maxima3.20..4.51 and all per-vCPU runqueue waits remain in raw/CSV;
+no quiet-host condition,tuning,outlier removal or additional rerun occurred.
+This is paired evidence after a named runner correction,not a significance
+proof or a claim about arbitrary host conditions.2134remains WITHHELD and
+is never merged into2144or presented as the application gain.
+
+Same2GiB4vCPU/host0-3,Redis7.2.5/io4,seed42,GETn1000000/c32/r100000/d256;
+identical NativeSETwarmup/prefill and Native-oracle100001-key snapshot.
+Scope remains fixed36-byte GET/16-byte key/256-byte preloaded DB0values in
+this read-only phase. Other requests delegate to stock. This is not general
+write-coherent Redis caching,a complete item19safety proof or persistent/
+abrupt-kill callback ownership. Ordinary/site2131/2132 reports are unchanged:
+acceptordinary-13/site3fail180pending,closeordinaryverified/site2fail19pending;
+operator authority makes these reports independent of trusted publication.
+Image/kernel/Native/compiler/verifier/JIT/settings and paper remain unchanged.
+
+Full10arm raw,exports,commands,inputs,serial,memory,pinning,host observations,
+job receipt and ownership journal are in cohort-2144. r28-corrective-arms.csv,
+r28-corrective-pairs.csv and r28-corrective-result.json hold the exact results.
+The corrective cohort is finished;no second corrective rerun is authorized.
+
+---
+
 ## Named runner defect after2134:cancelled detached-session descendants
 
 2134 application gain remains withheld. Its host snapshots show2additional
