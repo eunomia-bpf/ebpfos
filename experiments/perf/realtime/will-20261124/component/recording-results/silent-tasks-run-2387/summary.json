@@ -1,0 +1,19 @@
+{
+  "job": "2387",
+  "trial": "1795909910143607574",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-silent-tasks",
+  "returncode": 1,
+  "elapsed_seconds": 47.515,
+  "peak_pss_bytes": 407713792,
+  "serial_bytes": 264,
+  "serial_lines": 8,
+  "linux_version_records": 0,
+  "fault_records": 0,
+  "completion_markers": 0,
+  "cpu_snapshot_delivered": false,
+  "task_snapshot_delivered": false,
+  "failure": "TimeoutError during pin_vcpus QMP qmp_capabilities handshake",
+  "native_btf_layout_written": true,
+  "new_scoped_metrics": false,
+  "boundary": "The guest attempt ends before any Linux version record or component-publication evidence. There is no CPU or saved-task snapshot. This startup failure does not attribute the earlier silent phase or allocator corruption. The original compressed serial, request, receipt, worker traceback and memory observations remain at their original store paths. Continue the incomplete untimed diagnosis with unchanged component, commands, guest settings and snapshot/wall bounds; do not repeat the timed arm."
+}

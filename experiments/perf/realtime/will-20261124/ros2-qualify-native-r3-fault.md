@@ -2585,3 +2585,16 @@ component, original untimed first-arm command,120s scheduled snapshot and
 600s wall bound remain. Actual phase/cause attribution is pending; no new
 scoped metrics or corrected-publication success is claimed. Selection:
 silent-tasks-start-2387/selection.json; full raw remains in the store.
+
+2387 ends23:52:38UTC,return1/47.515s. The pin_vcpus callback times out
+in the QMP qmp_capabilities handshake. Its264-byte,8-line serial has no
+Linux version, allocator fault or completion record. Neither page-writes
+nor saved-task stacks are produced; the successful BTF layout preparation
+does not establish guest observation. Peak observed PSS is407,713,792bytes,
+without budget excess. Full compressed serial and queue evidence stay in
+the store; compact result: silent-tasks-run-2387/summary.json. This is a
+named pre-publication startup failure, not evidence about the earlier
+allocator defect or the silent phase of2381. Continue the incomplete
+untimed saved-task diagnosis with unchanged component/commands/settings
+and120s snapshot/600s wall bounds, preserving this failed attempt. No
+scoped timed arm is repeated, and no new performance metric is available.
