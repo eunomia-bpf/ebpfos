@@ -2252,3 +2252,5 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 - 2026-11-27 ~19:16 UTC，operator：「只要有 ebpf 的都是反面例子」。收益候选调研中，凡是用 eBPF 实现的工作（论文、补丁、项目）都只作对照，不作候选。
 
 - 2026-11-28 ~05:45 UTC，operator：「你看看还能不能找更多的 case? 说起来 nameext 那种 agent sandbox 场景? 看看我们的记录?」
+
+- 2026-11-28 ~05:55 UTC，operator：「namei_ext 有人提及过类似的吗? 因为 name ext 没有发布, 所以 ebpfos 也可以复用其中的一个?」
