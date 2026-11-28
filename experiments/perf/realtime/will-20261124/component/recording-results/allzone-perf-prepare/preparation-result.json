@@ -1,0 +1,19 @@
+{
+  "producer_job": 2271,
+  "producer_returncode": 0,
+  "entries": 5,
+  "replaced_definitions": 8,
+  "image_build": false,
+  "guest_run": false,
+  "shells": 4,
+  "shell_returncodes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "guest_python_compile": 0,
+  "perf_launchers": 1,
+  "native_kprobes": 0,
+  "publication": false
+}

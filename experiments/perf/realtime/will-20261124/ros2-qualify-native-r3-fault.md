@@ -1267,3 +1267,13 @@ all-vCPU fault/stall snapshot remains available. No image is compiled.
 The recording component alone is re-produced by the existing producer;
 the original first-arm commands and600s diagnostic alarm remain unchanged.
 Actual perf registration and writer attribution await the real guest.
+
+
+2271/trial1795869149607465870 completed12:32:45UTC,return0. The existing
+producer retained8 replaced definitions and5 publication roots as one
+recording component package. The package,changed flat source,overlay and
+terminal queue records are retained in recording-results/allzone-perf-prepare.
+Actual guest preparation has4 shells,all sh-n0,one perf observer launcher,
+0 Native kprobe installations and a Python-compile0 observer. Actual perf
+registration/publication/writer evidence remains pending. No image or
+timing cohort was rebuilt or rerun.
