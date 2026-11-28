@@ -1,0 +1,32 @@
+{
+  "job": 2361,
+  "trial": "1795903433350542058",
+  "returncode": 1,
+  "wall_limit_seconds": 600,
+  "serial_lines": 2077,
+  "completion_markers": 0,
+  "hardware_opens": 16,
+  "hardware_open_errors": 0,
+  "actual_head_notices": 0,
+  "seed_correspondence": "not observed",
+  "head_samples": 4291300,
+  "head_writer_functions": {
+    "free_frozen_page_commit+0x64": 2142541,
+    "free_pcppages_bulk+0xf5": 215,
+    "__rmqueue_pcplist+0x702": 3224,
+    "__rmqueue_pcplist+0x7f2": 2145320
+  },
+  "cross_cpu_writer_functions": {},
+  "lost_records": 41,
+  "lost_events": 430638,
+  "decoded_bytes": 1392315808,
+  "total_bytes": 1392315808,
+  "analysis_job": 2363,
+  "analysis_returncode": 0,
+  "analysis_elapsed_seconds": 9.863,
+  "previous_reader_job": 2362,
+  "previous_reader_failure": "MemoryError retaining repeated hardware samples",
+  "new_scoped_metrics": false,
+  "repaired_publication": false,
+  "boundary": "No actual head notice or publication completion; loss and unobserved seed correspondence prevent exclusion of a cross-CPU corruptor."
+}

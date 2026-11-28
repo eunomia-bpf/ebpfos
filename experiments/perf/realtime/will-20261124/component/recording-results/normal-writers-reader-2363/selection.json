@@ -1,0 +1,32 @@
+{
+  "job": 2363,
+  "request": "/workspaces/store/queue/job-2363/trials/1795904243286529596/request.json",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T22:17:23.754157258Z",
+      "start": "2026-11-28T22:17:23.877754470Z",
+      "end": "2026-11-28T22:17:33.740706306Z",
+      "result": "Success"
+    }
+  },
+  "lane": "VERIFY",
+  "memory_gib": 8.0,
+  "command": [
+    "prlimit",
+    "--as=8589934592",
+    "--",
+    "python3",
+    "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--config",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ros2-scopes-retain/config.json",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ptview-record-allzones-20261128/package",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-normal-writers",
+    "--analyze-decisions"
+  ]
+}

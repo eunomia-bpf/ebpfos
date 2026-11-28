@@ -2306,3 +2306,42 @@ distinguished by their actual mutation and locking context. This changes
 only analysis of retained observations. The corrected component and1640
 scoped arm remain outstanding;no new deadline,execution,interval or TPS
 metric is claimed.
+
+2361 ends22:13:55UTC at the original600s diagnostic bound,return1,
+with2,077serial lines,no fault and no completion marker. All16 hardware
+and8RAW registrations succeed,but there are no actual head notices or
+seed-correspondence observations before termination. Its1,392,315,808-byte
+stream compresses to88MiB;collector error is null and its1GiB bound is not
+reached. This is an incomplete pre-publication observation,not a repaired
+publication or exclusion of a foreign writer.
+
+2362's reader exhausts its8GiB address-space bound while expanding repeated
+hardware observations.380c1813e4 summarizes only the all-CPU Normal-head
+mode by perf event ID,instruction and execution CPU,retaining first/last
+representatives per complete-record chunk and every invalid unlink. Other
+modes keep their original selection. All raw observations remain retained.
+A1MiB comparison preserves all3,132write counts in9groups with18samples.
+The initial control compared deliberately changed registration metadata;
+the corrected comparison excludes that input field and preserves decoded
+counts and byte boundaries. Both control results remain in
+normal-writers-reader-2363.
+
+2363/trial1795904243286529596 returns0 in9.863s and decodes every stream
+byte:4,291,300head writes,all on the monitored head's owning CPU,plus
+13,714decision allocations and0observed decision frees. There are41loss
+records totaling430,638events. The writer counts are2,145,320at
+__rmqueue_pcplist+0x7f2,3,224at+0x702,2,142,541at
+free_frozen_page_commit+0x64 and215at free_pcppages_bulk+0xf5.
+The result does not reach the publication interval being investigated.
+All39final raw/report/selected-trial files and its compact result are in
+normal-writers-run-2361;large compressed input is retained as ordered parts.
+
+The next observation omits the owner's own head on each execution CPU.
+Its12hardware watches still cover each of the four Normal heads from every
+other CPU,while avoiding the millions of ordinary local-allocation traps
+which consumed2361's interval before publication. Local writes and other
+zones/migratetypes are outside this observation;actual registrations,seed
+correspondence and losses remain evidence. This is an untimed observer
+change,not a component or benchmark change. The earlier malformed unlink
+and its ownership cause remain unresolved,and1640 scoped metrics remain
+outstanding.

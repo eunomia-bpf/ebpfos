@@ -1,0 +1,9 @@
+{
+  "bytes": 1048440,
+  "count_match": true,
+  "compact_samples": 18,
+  "expanded_samples": 3132,
+  "groups": 9,
+  "payload_metadata_match": true,
+  "correction": "Initial control compared intentionally different registration inputs. This comparison covers decoded counts and byte boundaries; both control outputs retained."
+}
