@@ -125,7 +125,7 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
             if library.ZSTD_isError(compressed):raise RuntimeError('libzstd compression error: '+str(path))
             with temporary.open('wb') as stream:stream.write(buffer.raw[:compressed])
         in_place=recompress or keep_name
-        suffix='.xz' if codec=='xz' else '.zst'
+        suffix={'xz':'.xz','gzip':'.gz'}.get(codec,'.zst')
         destination=path if in_place else path.with_name(path.name+suffix)
         if not in_place and destination.exists() and not filecmp.cmp(temporary,destination,shallow=False):
             # A logical IR path must restore its current bytes. Archive the
@@ -167,6 +167,15 @@ def restore_retained(paths,result,*,jobs,codec=None):
     library.ZSTD_isError.argtypes=[C.c_size_t];library.ZSTD_isError.restype=C.c_uint
     before=os.statvfs(result)
     def one(path):
+        packed_gzip=path.with_name(path.name+'.gz')
+        if codec=='gzip'or(packed_gzip.exists()and not path.with_name(path.name+'.zst').exists()and not path.with_name(path.name+'.xz').exists()):
+            import gzip,shutil
+            pending=path.with_name(path.name+'.restoring')
+            with gzip.open(packed_gzip,'rb')as source,pending.open('wb')as stream:
+                shutil.copyfileobj(source,stream)
+            size=packed_gzip.stat().st_size;written=pending.stat().st_size
+            os.replace(pending,packed_gzip);packed_gzip.rename(path)
+            return dict(source=str(packed_gzip),restored=str(path),before_bytes=size,after_bytes=written)
         packed_xz=path.with_name(path.name+'.xz')
         if codec=='xz' or (not path.with_name(path.name+'.zst').exists() and packed_xz.exists()):
             pending=path.with_name(path.name+'.restoring')
