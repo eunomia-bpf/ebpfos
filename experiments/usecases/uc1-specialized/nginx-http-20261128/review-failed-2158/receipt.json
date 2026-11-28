@@ -1,0 +1,20 @@
+{
+  "lane": "USECASE",
+  "task": {
+    "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2158/trials/1795837311411276295/request.json --home /workspaces/store/queue",
+    "path": "/workspaces/repository",
+    "group": "heavy",
+    "priority": 0,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T03:41:51.842145138Z",
+        "start": "2026-11-28T03:41:51.880905161Z",
+        "end": "2026-11-28T03:41:52.267185932Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    }
+  },
+  "returncode": 1
+}
