@@ -603,3 +603,7 @@ new image/component build, no changed check or benchmark tuning, and no paper
 edit. A separately specified useful continuation would need new evidence or
 a demonstrated repair that addresses the missing comparison; the completed
 finite reports in the standing VERIFY brief are not repeated.
+
+## Named runner-defect cohort2261: first new pair
+
+2261 is running with the authorized repaired runner and original five-pair protocol. Its first two arms/one pair have runner/measure0: image/r4 TPS263.880210/750.722271,scan2052.695/1883.595ms,all recorded phase integrity/client/worker/pg_amcheck0 and disk unmount0. Same1GiB relation files show extents58→57 and21→19; full per-file table, file growth and host context are preserved in pg-cohort-runnerfix-2261/first-pair.md with both original raw archives. No partial-prefix keep verdict; four pairs remain, reader2262 waits on original job completion. Historical two pairs and every old failure remain unchanged and are not pooled.

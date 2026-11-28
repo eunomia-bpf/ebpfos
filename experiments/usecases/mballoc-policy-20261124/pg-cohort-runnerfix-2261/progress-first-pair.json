@@ -1,0 +1,405 @@
+{
+  "cohort_job": 2261,
+  "completed_pairs": 1,
+  "planned_pairs": 5,
+  "decision": null,
+  "scan_benefit_ms": 169.10000000000014,
+  "tps_benefit": 486.842061,
+  "arms": [
+    {
+      "pair": "00",
+      "arm": "original",
+      "scan_ms": 2052.695,
+      "tps": 263.88021,
+      "pg_p99_ms": 1029.778,
+      "metrics": {
+        "nginx.requests": {
+          "value": 17600.36,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 67.43,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 11772.88,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 20.031,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 16891.32,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 12.951,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 263.88021,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 60.634,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 1029.778,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      },
+      "phase_integrity": {
+        "midrun": "0",
+        "after-withdraw": "0",
+        "before-publication": "0"
+      },
+      "returncodes": {
+        "launch.rc": "0",
+        "database-integrity.rc": "0",
+        "service-data-unmount.rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "redis.worker-rc": "0",
+        "redis.client-rc": "0",
+        "database.worker-rc": "0",
+        "database.client-rc": "0"
+      },
+      "publication": null,
+      "host_load1_max": 25.53,
+      "host_runqueue_wait_ms": 76330.014735,
+      "extent_summary": {
+        "relation": {
+          "files_over_64k": 59,
+          "extents": 159,
+          "bytes": 3151151016,
+          "max_extents": 58,
+          "top": [
+            {
+              "path": "/policy-rel/data/base/5/16396.1",
+              "size": 1073741824,
+              "extents": 21,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16396",
+              "size": 1073741824,
+              "extents": 58,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16396.2",
+              "size": 540827648,
+              "extents": 6,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16408",
+              "size": 449249280,
+              "extents": 6,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16398",
+              "size": 999424,
+              "extents": 1,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/1/1255",
+              "size": 802816,
+              "extents": 1,
+              "class": "relation"
+            }
+          ]
+        },
+        "wal": {
+          "files_over_64k": 64,
+          "extents": 67,
+          "bytes": 1073741824,
+          "max_extents": 2,
+          "top": [
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000DE",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000D0",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000B8",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000D4",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000DF",
+              "size": 16777216,
+              "extents": 2,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000AB",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            }
+          ]
+        },
+        "all_files": 1040
+      },
+      "archive": {
+        "file": "00-original.raw.tar.gz",
+        "bytes": 1389974,
+        "files": 178
+      }
+    },
+    {
+      "pair": "00",
+      "arm": "r4",
+      "scan_ms": 1883.595,
+      "tps": 750.722271,
+      "pg_p99_ms": 59.879,
+      "metrics": {
+        "nginx.requests": {
+          "value": 16044.21,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "nginx.p99": {
+          "value": 8.09,
+          "unit": "ms",
+          "rate": false,
+          "errors": {
+            "connect_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "timeouts": 0,
+            "http_errors": 0
+          }
+        },
+        "redis.set": {
+          "value": 16695.61,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.set.p99": {
+          "value": 14.687,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "redis.get": {
+          "value": 20364.53,
+          "unit": "requests/s",
+          "rate": true,
+          "errors": {}
+        },
+        "redis.get.p99": {
+          "value": 6.959,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.transactions": {
+          "value": 750.722271,
+          "unit": "transactions/s",
+          "rate": true,
+          "errors": {}
+        },
+        "postgres.latency": {
+          "value": 21.313,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        },
+        "postgres.p99": {
+          "value": 59.879,
+          "unit": "ms",
+          "rate": false,
+          "errors": {}
+        }
+      },
+      "phase_integrity": {
+        "midrun": "0",
+        "after-withdraw": "0",
+        "published": "0",
+        "before-withdraw": "0",
+        "before-publication": "0"
+      },
+      "returncodes": {
+        "launch.rc": "0",
+        "database-integrity.rc": "0",
+        "service-data-unmount.rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "redis.worker-rc": "0",
+        "redis.client-rc": "0",
+        "database.worker-rc": "0",
+        "database.client-rc": "0"
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "publication_attempted": true,
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 18.69,
+      "host_runqueue_wait_ms": 3134.40854,
+      "extent_summary": {
+        "relation": {
+          "files_over_64k": 59,
+          "extents": 155,
+          "bytes": 3156885416,
+          "max_extents": 57,
+          "top": [
+            {
+              "path": "/policy-rel/data/base/5/16396.1",
+              "size": 1073741824,
+              "extents": 19,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16396",
+              "size": 1073741824,
+              "extents": 57,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16396.2",
+              "size": 544415744,
+              "extents": 7,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16408",
+              "size": 449249280,
+              "extents": 5,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/5/16398",
+              "size": 3129344,
+              "extents": 1,
+              "class": "relation"
+            },
+            {
+              "path": "/policy-rel/data/base/1/1255",
+              "size": 802816,
+              "extents": 1,
+              "class": "relation"
+            }
+          ]
+        },
+        "wal": {
+          "files_over_64k": 64,
+          "extents": 65,
+          "bytes": 1073741824,
+          "max_extents": 2,
+          "top": [
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000E0",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000D3",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000E3",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000CD",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000E5",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            },
+            {
+              "path": "/policy-wal/pg_wal/0000000100000000000000C9",
+              "size": 16777216,
+              "extents": 1,
+              "class": "wal"
+            }
+          ]
+        },
+        "all_files": 1040
+      },
+      "archive": {
+        "file": "00-r4.raw.tar.gz",
+        "bytes": 2218900,
+        "files": 212
+      }
+    }
+  ],
+  "limits": "Prefix only, no keep/withdraw decision. Old two historical pairs stay separate. Host context covers client windows after scan. File growth differs after the same60s workload because transaction counts differ; compare identical-size files explicitly rather than treating aggregate counts as equal-work causal proof."
+}
