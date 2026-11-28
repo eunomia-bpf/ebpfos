@@ -1548,3 +1548,30 @@ source enable now follows the existing preparation notification. Its
 selected request and prepared scripts are retained beside2291. Actual
 head coverage,loss and writer correspondence await its output;no scoped
 p99/deadline/interval/TPS result or corrected-component success is claimed.
+
+
+## View-triggered observation2293 and retained analysis2297
+
+2293 ends15:02:32UTC,return1,after262.078s. It retains4559serial lines,
+281PTVIEW events,8zone notifications,4DMA watch registrations and0completion.
+The1,320,424-byte delivered stream compresses to76,794bytes without a collector
+error. The allocator fault remains __rmqueue_pcplist+0x7eb;it occurs while
+Normal-zone watch registration has not yet completed. Raw logs remain compressed.
+2297 reads this same stream,return0:2300alloc,483free,359batched-free,30decision
+alloc,14decision free and811PCP samples;93target pages,131selected events.
+One CPU1 page-allocation loss record contains2688lost events. The single
+repeated-allocation candidate has a CPU3 new_slab allocation followed2.688ms
+later by a JIT bind allocation;it does not establish an ownership violation.
+None of494delivered unlink samples has prev different from its head or
+next equal to the removed node. This prefix does not identify the earlier writer.
+Fullraw,decoded histories and both selected trial records are retained in
+component/recording-results/view-trigger-run-2293. No new scoped metrics exist.
+
+Route review:the earlier2146 retention body still called Native map_page and
+free_mapping through direct helper imports,as the2155 IR already established.
+That result cannot rule out retention with the helper closure actually inside
+the component. The next version inlines copy_table/map_page/free_mapping into
+its public roots and retains the existing decision-get reference for the VM
+lifetime without replacing/releasing an mm lease. This addresses the concrete
+repair-coverage defect;it is not a claim that2272's earlier invalid new_slab
+unlink at __rmqueue_pcplist+0x7f2 was caused by a proven decision double free.
