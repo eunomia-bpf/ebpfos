@@ -1,0 +1,26 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.sites",
+    "replay",
+    "--config",
+    "experiments/usecases/uc1-specialized/redis-tcp-20261127/live-takeover/site-config.json",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/redis-live-takeover-sites-20261128",
+    "--image",
+    "native"
+  ],
+  "cwd": "/workspaces/repository",
+  "lane": "USECASE",
+  "group": "kvm",
+  "memory_gib": 12.0,
+  "task": "2186",
+  "key": "job-2186",
+  "cleanup": true
+}
