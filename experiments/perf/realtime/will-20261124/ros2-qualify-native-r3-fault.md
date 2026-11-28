@@ -816,3 +816,38 @@ package and600s wall alarm,without debugger stops. Request,configuration and
 prepared shells are retained in recording-results/events-only-prepare.
 Delivery,loss and original-writer evidence await its own terminal artifacts;
 no new timed arm,corrected component or performance result is claimed.
+
+
+## Event-only2234: bounded observation without an allocator fault
+
+2234 returned1 at09:12:15UTC after its600s alarm (600.000234157s measured).
+The5636-line console has0 BUG/Oops/completion markers and1013 lifecycle
+records:4 roots,23 copy allocations,7 table returns and1 root return.
+There are324 PCP snapshots/28 nodes,0 root-at-head snapshots and0 allocator
+frames. This observation does not reproduce the original fault or finish
+its first arm. Its recording component keeps the frozen lifetime behavior.
+
+2236 analyses the retained6951862090 bytes and returns0. The full raw trace
+is retained in104 numbered gzip byte parts,with metadata/serial/queue
+receipts beside it and the original still in the shared store. There are
+54445500 events:10102839 alloc,16201496 free,9708644 free_batched,
+6173325 alloc_zone_locked and12259196 pcpu_drain;21995 selected records
+cover102 pages.61 loss markers report110516 lost events. Printk and ftrace
+timestamps do not yet establish loss-free coverage of a root lifetime. Missing final
+per-CPU counters remain missing because the arm did not complete.
+
+The printk timestamps and ftrace mono clock have not been aligned at an
+identical event. Raw timestamp comparison therefore does not establish
+that a root was returned while its binding was live. No earlier writer or
+corrected-publication result is inferred from this no-fault observation.
+The next observation avoids pre-publication allocation recording:the
+existing bpf_kernel_rule_link_create return probe activates the five events
+when the original publication succeeds,before image-link forks and its
+child joins the cgroup. An _printk entry probe records the existing PTVIEW
+format/PFN/owner fields on the same ftrace clock. These probes only select
+and report diagnostic events;they do not decide publication. Earlier
+allocation events remain unobserved by this window. The original component,
+first-arm commands,600s alarm,images and measurement settings stay fixed.
+
+Case3 remains open with no new deadline/execution/interval/TPS value;
+1704/1725/2009 and bounded release2171 remain unchanged. Agent loop paused.

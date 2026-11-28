@@ -1,0 +1,47 @@
+{
+  "job": 2234,
+  "returncode": 1,
+  "wall": {
+    "limit_seconds": 600.0,
+    "elapsed_seconds": 600.000234156847,
+    "expired": true
+  },
+  "analysis_job": 2236,
+  "analysis_returncode": 0,
+  "bytes": 6951862090,
+  "trace_parts": 104,
+  "events": {
+    "mm_page_alloc": 10102839,
+    "mm_page_free": 16201496,
+    "mm_page_free_batched": 9708644,
+    "mm_page_alloc_zone_locked": 6173325,
+    "mm_page_pcpu_drain": 12259196
+  },
+  "event_total": 54445500,
+  "loss_markers": 61,
+  "lost_events": 110516,
+  "target_pages": 102,
+  "selected_events": 21995,
+  "serial_lines": 5636,
+  "ring_records": 1013,
+  "lifecycle_counts": {
+    "ebpfos_ptview_prepare.text": 75,
+    "ebpfos_ptview_bind.root": 4,
+    "copy_table.alloc": 23,
+    "map_page.pgd": 226,
+    "map_page.pud": 226,
+    "map_page.pmd": 225,
+    "map_page.text": 225,
+    "ebpfos_ptview_mm_free.root": 1,
+    "free_mapping.table": 7,
+    "free_mapping.root": 1
+  },
+  "pcp_snapshots": 324,
+  "node_snapshots": 28,
+  "BUG": 0,
+  "Oops": 0,
+  "completion": 0,
+  "root_at_head": 0,
+  "corrected_component": false,
+  "new_timed_metrics": null
+}
