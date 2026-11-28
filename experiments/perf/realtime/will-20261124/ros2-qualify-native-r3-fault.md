@@ -2128,3 +2128,11 @@ not proof of double free. Existing per-head hardware watches stay optional
 additional evidence. The original untimed first arm, recording component,
 600s bound and decision-callsite observations remain unchanged. No allocator
 check, publication criterion, image, Native, timing setting or paper changes.
+
+The compressed collector stops receiving at1GiB of compressed output and
+records whether it reached that storage bound; its last record may be
+partial. This bounds diagnostic storage, does not terminate or decide
+publication, and never deletes delivered raw data. The reader now normalizes
+software unlink records into the existing bounded allocator-selection path,
+including self-next as malformed even when prev still equals head. Full
+software unlink counts remain separate from selected abnormal/page histories.

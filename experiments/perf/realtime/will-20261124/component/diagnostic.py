@@ -87,9 +87,9 @@ def guest_head_watch():
         event = trace/('events/kmem/'+name)
         open_raw(name,event,'call_site == '+hex(site)+' && '+exclude)
     # The six Native mutation probes used this same instruction boundary.
-    # Filter RAW records before ring delivery instead of trapping every valid
-    # allocation with a hardware execute breakpoint. No allocator is replaced.
-    unlink_probe = linked_free_probe = False
+    # Software samples cover the interval before asynchronous head notices.
+    # The bounded host reader selects malformed unlinks from the complete
+    # compressed stream. No allocator is replaced.
     def register_probe(definition):
         # seq_lseek rejects SEEK_END. TextIO append seeks during open, before
         # issuing a write; use the same write-only operation as shell echo.
@@ -108,7 +108,8 @@ def guest_head_watch():
         register_probe('p:ptview_unlink_before __rmqueue_pcplist+0x7eb '
                        'page=%ax:u64 node=%cx:u64 next=%dx:u64 prev=%si:u64 head=%r13:u64\n')
         report(dict(event='unlink_probe',errno=0))
-        unlink_probe = True
+        fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before',exclude)
+        report(dict(event='unlink_filter',mode='all_heads',opened=len(fds),expected=len(streams)))
     except OSError as error:
         probe_error('unlink_probe',error)
     try:
@@ -116,7 +117,10 @@ def guest_head_watch():
                        'page=%dx:u64 next=+8(%dx):u64 prev=+16(%dx):u64 '
                        'head=%di:u64 first=%r10:u64\n')
         report(dict(event='linked_free_probe',errno=0))
-        linked_free_probe = True
+        expression = ('((next >= 0xffff888000000000 && next < 0xffffc88000000000) || '
+                      '(prev >= 0xffff888000000000 && prev < 0xffffc88000000000)) && '+exclude)
+        fds = open_raw('ptview_free_linked',trace/'events/kprobes/ptview_free_linked',expression)
+        report(dict(event='linked_free_filter',mode='direct_map_links',opened=len(fds),expected=len(streams)))
     except OSError as error:
         probe_error('linked_free_probe',error)
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
@@ -134,27 +138,8 @@ def guest_head_watch():
         zone, cpu, address = int(zone), int(cpu), int(address,16)
         if address in seen: continue
         seen.add(address)
-        # Frozen PCP order0 has UNMOVABLE, MOVABLE and RECLAIMABLE heads,
-        # each a 16-byte list_head. Notifications name the first of the three.
-        # PERF_EVENT_IOC_SET_FILTER is one-shot in the frozen kernel. Open
-        # independent events for this new head group, each filtered once;
-        # existing groups remain active without changing their predicates.
-        unlink_heads = [address+16*index for index in range(3)]
-        expression = '('+' || '.join('(head == '+hex(head)+' && prev != '+hex(head)+')'
-                                    for head in sorted(unlink_heads))+') && '+exclude
-        if unlink_probe:
-            fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before',expression)
-            report(dict(event='unlink_filter',heads=len(unlink_heads),groups=len(seen),
-                        opened=len(fds),expected=len(streams)))
-        # A page whose old next or prev still names a notified PCP head is
-        # a candidate for being inserted while linked. Retain the pre-store
-        # fields and caller; this observation never changes the insertion.
-        expression = '('+' || '.join('(next == '+hex(head)+' || prev == '+hex(head)+')'
-                                    for head in sorted(unlink_heads))+') && '+exclude
-        if linked_free_probe:
-            fds = open_raw('ptview_free_linked',trace/'events/kprobes/ptview_free_linked',expression)
-            report(dict(event='linked_free_filter',heads=len(unlink_heads),groups=len(seen),
-                        opened=len(fds),expected=len(streams)))
+        # Head notices only add hardware writer observations. Software
+        # sources already cover every head on every execution CPU.
         attr = ctypes.create_string_buffer(128)
         flags = 4 | 16 | 64 | (1 << 22)
         struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
@@ -177,6 +162,8 @@ class CompressedPerfStream:
         import tempfile
         import threading
         self.out, self.bytes, self.error = Path(out), 0, None
+        self.compressed_limit_bytes = 1 << 30
+        self.compressed_limit_reached = False
         self.tmp = tempfile.TemporaryDirectory(prefix='ptview-stream-')
         self.path = str(Path(self.tmp.name)/'socket')
         self.server = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
@@ -200,6 +187,9 @@ class CompressedPerfStream:
                     except socket.timeout:continue
                     if not data:break
                     stream.write(data);self.bytes += len(data)
+                    if stream.fileobj.tell() >= self.compressed_limit_bytes:
+                        self.compressed_limit_reached = True
+                        break
         except Exception as error:self.error=repr(error)
         finally:
             if connection is not None:connection.close()
@@ -207,7 +197,9 @@ class CompressedPerfStream:
     def finish(self):
         self.stopping.set();self.thread.join();self.server.close();self.tmp.cleanup()
         (self.out/'perf-stream.json').write_text(json.dumps(dict(bytes=self.bytes,
-            error=self.error,compression='gzip-1',boundary='Collector stop may omit a still-running guest tail.'))+'\n')
+            error=self.error,compression='gzip-1',compressed_limit_bytes=self.compressed_limit_bytes,
+            compressed_limit_reached=self.compressed_limit_reached,
+            boundary='Collector stop or compressed size bound may omit a still-running guest tail.'))+'\n')
 
 
 def main():
@@ -799,12 +791,20 @@ def decision_record_slice(spec):
     samples, traces, lost, discovered = [], [], [], set()
     sample_count = unlink_count = 0
     for kind, row in perf_stream_records(io.BytesIO(data), registrations, offset):
+        if kind == 'trace' and row['kind'] == 'ptview_unlink_before':
+            fields = row['fields']
+            row = dict(time=row['time_ns'],pid=row['pid'],cpu=row['cpu'],
+                ip=0xffffffff8145ceeb,chain=row['chain'],offset=row['offset'],
+                source='ptview_unlink_before',registers={register:fields[field] for register,field in
+                    (('RAX','page'),('RCX','node'),('RDX','next'),('RSI','prev'),('R13','head'))})
+            kind = 'pcp'
         if kind == 'pcp':
             sample_count += 1
             registers = row['registers']
             unlink = row['ip'] == 0xffffffff8145ceeb
             unlink_count += unlink
-            invalid = unlink and registers.get('RSI') != registers.get('R13')
+            invalid = unlink and (registers.get('RSI') != registers.get('R13') or
+                                  registers.get('RCX') == registers.get('RDX'))
             if targets is None:
                 keep = not unlink or invalid
                 if invalid or registers.get('RCX') == registers.get('RDX'):
@@ -878,7 +878,7 @@ def decision_report(out):
             registers=registers,source=sample.get('source','hardware_breakpoint'))
         if function == '__rmqueue_pcplist+0x7eb':
             boundary_counts[function] += 1
-            if registers.get('RSI') != registers.get('R13'):
+            if registers.get('RSI') != registers.get('R13') or entry['self_next']:
                 invalid_unlinks.append(entry)
                 selected_pages.add(registers['RAX'])
         pointer_register = {'ebpfos_rule_resolve+0x3f':'RAX',
@@ -912,7 +912,7 @@ def decision_report(out):
         allocation_count=len(allocations),free_count=len(frees),distinct_free_pointers=len({f['ptr'] for f in frees}),
         decision_boundary_samples=dict(boundary_counts),invalid_unlinks=invalid_unlinks,
         decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
-        filtered_unlink_samples=len(raw_unlinks),
+        filtered_unlink_samples=len(raw_unlinks)+sum(sample.get('source')=='ptview_unlink_before' for sample in perf['samples']),
         linked_free_candidates=linked_frees,
         unlink_probe_registrations=[r for r in perf['registrations'] if r.get('event') in
                                     ('unlink_probe','unlink_filter','linked_free_probe','linked_free_filter')],
