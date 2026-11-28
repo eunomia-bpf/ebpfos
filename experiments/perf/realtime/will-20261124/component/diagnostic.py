@@ -383,23 +383,35 @@ def analyze_trace(out, archive):
     print(json.dumps({k:v for k,v in result.items() if k not in ('page_events','losses')}))
 
 def mutation_slice(spec):
-    """Count trace records and retain mutation rows for observed mapping pages."""
+    """Keep mapping-page mutations, all invalid unlinks and lifecycle clocks."""
     import re
     from collections import Counter
     data, targets = spec
     counts = Counter(x.decode() for x in re.findall(rb": (pcp_\w+):", data))
-    selected = []
+    target = re.compile(b'|'.join(targets))
+    selected, invalid, lifecycle = [], [], []
     for line in data.splitlines():
-        if b": pcp_" not in line or not any(t in line for t in targets):
-            continue
-        m = re.search(rb"\[(\d+)\].*? (\d+\.\d+): (pcp_\w+):", line)
-        if m:
-            fields = {k.decode(): int(v, 16) for k, v in re.findall(
-                rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
-            selected.append(dict(cpu=int(m[1]), time=float(m[2]),
-                                 event=m[3].decode(), **fields))
-    return dict(counts=counts, selected=selected, bytes=len(data),
-                loss_markers=data.count(b"LOST"))
+        if b": pcp_" in line:
+            bad = b': pcp_unlink_before:' in line and (
+                b'next=0x0 ' in line or b'prev=0xdead000000000122' in line)
+            if not bad and not target.search(line):
+                continue
+            m = re.search(rb"\[(\d+)\].*? (\d+\.\d+): (pcp_\w+):", line)
+            if m:
+                fields = {k.decode(): int(v, 16) for k, v in re.findall(
+                    rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
+                row = dict(cpu=int(m[1]), time=float(m[2]),
+                           event=m[3].decode(), **fields)
+                selected.append(row)
+                if bad:
+                    invalid.append(row)
+        elif b': ptview_life:' in line:
+            m = re.search(rb"\[(\d+)\].*? (\d+\.\d+): ptview_life:", line)
+            if m:
+                lifecycle.append(dict(cpu=int(m[1]), time=float(m[2]),
+                                      header=line.decode(errors='replace')))
+    return dict(counts=counts, selected=selected, invalid=invalid,
+                lifecycle=lifecycle, bytes=len(data), loss_markers=data.count(b"LOST"))
 
 
 def analyze_mutations(out):
@@ -421,6 +433,7 @@ def analyze_mutations(out):
                 return
             yield block + stream.readline()
     counts, selected = Counter(), []
+    invalid, lifecycle = [], []
     total = losses = 0
     workers = os.cpu_count() or 1
     with gzip.open(out/'allocator.trace.gz', 'rb') as stream, \
@@ -430,14 +443,16 @@ def analyze_mutations(out):
             for result in pool.map(mutation_slice, ((b, targets) for b in batch)):
                 counts.update(result['counts'])
                 selected.extend(result['selected'])
+                invalid.extend(result['invalid'])
+                lifecycle.extend(result['lifecycle'])
                 total += result['bytes']
                 losses += result['loss_markers']
     result = dict(bytes=total, counts=dict(counts), target_words=len(targets),
                   selected_count=len(selected), loss_markers=losses,
-                  selected=selected)
+                  selected=selected, invalid=invalid, lifecycle=lifecycle)
     with gzip.open(out/'native-mutations.json.gz', 'wt') as stream:
         json.dump(result, stream)
-    print(json.dumps({k:v for k,v in result.items() if k != 'selected'}))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('selected', 'invalid', 'lifecycle')}))
 
 
 if __name__ == '__main__':
