@@ -396,3 +396,14 @@ next/prev and every online CPU's order0 PCP-list head/first for the root's
 zone. READ_ONCE snapshots are not an atomic cross-CPU census; differences
 locate an interval,not an instruction writer. No locks,allocation,check or
 allocator-policy change is added. All previous lifetime behavior remains.
+
+Producer2164/trial1795839059959001248 completed0 and emitted the five public
+roots with PCP/root snapshots. The one untimed diagnostic2165/trial
+1795839295832295260 started04:14:56UTC using that package and the original
+first-arm workload. It records the currently unresolved stale-PCP interval;
+no timing result or corrected-publication claim is made. Production metadata,
+logs and selected request are retained in component/recording-results/pcp-run.
+Release2151 has independently completed11/11 segments and10/10 transitions,
+with0 publication/restoration/detach errors. Its retained result review leaves
+callback execution and whole-graph retention open; it does not close either
+repair or resume the paused agent loop.
