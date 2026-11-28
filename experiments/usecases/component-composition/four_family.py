@@ -21,6 +21,8 @@ usage: four_family.py --tree T --out DIR --scheduler P --file-systems P \\
 import argparse
 import json
 import sys
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -66,17 +68,61 @@ def component(pair_path, family, holder=None):
     return dict(family=family, holder=source['holder'], versions=versions)
 
 
+def reproduce_recorded(tree, out):
+    """Restore the recorded M10 definitions through the existing component producer."""
+    root=Path(__file__).resolve().parents[3]
+    families=[('scheduler','alloc_pid','kernel/pid.c'),
+              ('file_systems','filemap_get_entry','mm/filemap.c'),
+              ('network','inet_hash_connect','net/ipv4/inet_hashtables.c'),
+              ('drivers','loop_add','drivers/block/loop.c')]
+    import importlib
+    scan=importlib.import_module('experiments.usecases.component-composition.alternate').scan
+    out.mkdir(parents=True,exist_ok=True)
+    tasks=[]
+    for family,name,source in families:
+        original=subprocess.check_output(['git','-C',str(root/'kernel'),'show',
+            'c6426300d83284b1a41d6fc039ca20944912e017:'+source],text=True)
+        begin,end=next((a,b)for n,a,b in scan(original)if n==name)
+        definition=out/(name+'-image.c');definition.write_text(original[begin:end]+'\n')
+        for label,body in [('image',definition),('changed',Path(__file__).with_name('agent-variants')/(name+'.c'))]:
+            folder=out/name/label
+            command=[sys.executable,str(root/'experiments/perf/realtime/will-20261124/component/prepare.py'),
+                '--tree',str(tree),'--out',str(folder),'--definition',str(body),
+                '--source',source,'--recipe',str(Path(source).parent/('.'+Path(source).stem+'.o.cmd')),
+                '--roots',name]
+            tasks.append((name,label,folder,command))
+    def produce(task):
+        name,label,folder,command=task;folder.mkdir(parents=True,exist_ok=True)
+        (folder/'command.json').write_text(json.dumps(command,indent=2)+'\n')
+        with(folder/'producer.log').open('w')as log:
+            result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+        (folder/'producer.rc').write_text(str(result.returncode)+'\n')
+        return dict(function=name,version=label,returncode=result.returncode,package=str(folder/'package'))
+    with ThreadPoolExecutor(max_workers=4)as pool:results=list(pool.map(produce,tasks))
+    (out/'production.json').write_text(json.dumps(results,indent=2)+'\n')
+    components=[dict(family=family,holder='function:'+name,versions=[
+        dict(release=label,functions=[name],candidate=str(out/name/label/'package'))
+        for label in ['image','changed']])for family,name,_ in families]
+    (out/'pair.json').write_text(json.dumps(dict(components=components),indent=2)+'\n')
+    print(json.dumps(results))
+    return int(any(r['returncode']for r in results))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--scheduler', type=Path, required=True)
-    parser.add_argument('--file-systems', type=Path, required=True)
-    parser.add_argument('--network', type=Path, required=True)
-    parser.add_argument('--driver', type=Path, required=True)
+    parser.add_argument('--recorded',action='store_true',help='produce the four committed M10 versions')
+    parser.add_argument('--tree',type=Path)
+    parser.add_argument('--scheduler', type=Path)
+    parser.add_argument('--file-systems', type=Path)
+    parser.add_argument('--network', type=Path)
+    parser.add_argument('--driver', type=Path)
     for name in ('scheduler', 'file_systems', 'network', 'drivers'):
         parser.add_argument('--' + name.replace('_', '-') + '-holder',
                             help='holder to take from that pair (default: its first)')
     args = parser.parse_args()
+    if args.recorded:
+        return reproduce_recorded(args.tree,args.out)
     components = [component(args.scheduler, 'scheduler', args.scheduler_holder),
                   component(args.file_systems, 'file_systems', args.file_systems_holder),
                   component(args.network, 'network', args.network_holder),

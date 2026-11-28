@@ -1,0 +1,24 @@
+{
+  "instruction": "Coordinator2026-11-28 13:40; supersedes prior wait boundary",
+  "order": [
+    "M10 marked four-family high frequency with continuous nginx/Redis",
+    "correct release component and one retained-callback regression"
+  ],
+  "components": [
+    "alloc_pid",
+    "filemap_get_entry",
+    "inet_hash_connect",
+    "loop_add"
+  ],
+  "versions": [
+    "frozen image definition",
+    "committed agent-variants definition"
+  ],
+  "named_input_failure": "recorded raw/components/pair-four-refresh-20261116 and compose-state/shared.dat/e7 disk absent after migration; um760 SSH TCP22 timeout",
+  "repair": "existing four_family.py --recorded invokes existing component prepare.py per supplied definition; same source recipe and frozen image, no image/compiler rebuild",
+  "run": "single boot using existing scoped.launch/analyze plus2273 continuous clients;13 rounds x4 components x2 versions=104 publications and104 restores; existing hardware witness/deferred/shared-object probes unchanged",
+  "memory": "meminfo at start and each10 completed phase switches; full raw records",
+  "guarantees": "report existing observed operation/body identities, other-task hits, deferred completion and actual retirement evidence; unknown joins remain unknown, not zero",
+  "repeat": "one cohort once; named runner/component defects repaired and retained; no noise retry",
+  "paper_edit": false
+}
