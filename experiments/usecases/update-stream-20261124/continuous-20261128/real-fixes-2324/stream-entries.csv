@@ -1,0 +1,69 @@
+index,commit,target,program,program_id,target_btf_id,table_only,load_error,execution_tier,final_load_error,final_program_id,target_binding_error,refusal
+5,9f32cd529c7b3f3cc71739fb9b5f2e5f2501eab1,get_data,get_data,33,85467,False,0,trusted,0,33,0,
+7,8f4a16200785f49cf02c5b71bdfe7a9dab63f23a,__sched_fork,__sched_fork,62,56122,True,0,trusted,0,62,,
+12,708f6926f61f71e09b5e9fd668b9882ccd46e69f,internal_create_group,internal_create_group,106,87506,False,0,trusted,0,106,0,
+13,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,post_alloc_hook,post_alloc_hook,137,97493,False,0,trusted,0,137,0,
+13,2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6,prep_new_page,prep_new_page,135,97600,False,0,trusted,0,135,0,
+15,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset,rb_iter_reset,175,99373,False,0,trusted,0,175,0,
+15,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_dropped,ring_buffer_iter_dropped,173,101018,False,0,trusted,0,173,0,
+15,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,ring_buffer_iter_advance,ring_buffer_iter_advance,171,101017,False,0,trusted,0,171,0,
+16,fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8,flush_rcu_sheaves_on_cache,flush_rcu_sheaves_on_cache,204,84343,False,0,trusted,0,204,0,
+18,81b582784518196eff1050212a046bc29d3a05dd,irq_work_sync,irq_work_sync,232,88411,False,0,trusted,0,232,0,
+20,cefc3d1c1d828355e8d4f265a3cd902f39a3f610,ns_ioctl,ns_ioctl,267,93098,False,0,trusted,0,267,0,
+21,004a777879ff629f6e0ca3d09ad09fa3452bcc4d,dma_map_resource,dma_map_resource,295,79158,False,0,trusted,0,295,0,
+22,a4153538fcd2361c4e0039eb103265492d26044e,srcu_gp_start_if_needed,srcu_gp_start_if_needed,326,104753,False,0,trusted,0,326,0,
+22,a4153538fcd2361c4e0039eb103265492d26044e,process_srcu,process_srcu,323,98595,False,0,trusted,0,323,0,
+23,555702282d4536a865dfffb1cd4f6028f196e7e8,memfd_add_seals,memfd_add_seals,354,90812,False,0,trusted,0,354,0,
+25,f611db9b771b2b6775357555d2517af044fca4f0,try_to_unmap_one,try_to_unmap_one,386,109935,False,0,trusted,0,386,0,
+26,dd3dba6c2270f0da97218e11ecbb1fc52f30119e,serial8250_handle_irq,serial8250_handle_irq,414,102977,False,0,trusted,0,414,0,
+27,dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29,zap_other_threads,zap_other_threads,442,113020,False,0,trusted,0,442,0,
+28,ee1f40759a50b1800c98c1c369afd5b3e44ad987,dentry_create,dentry_create,471,77994,False,0,trusted,0,471,0,
+31,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigio,send_sigio,514,102821,False,0,trusted,0,514,0,
+31,bfcc8e8d8a495bb34cae9e620adfb75fb13a3954,send_sigurg,send_sigurg,512,102828,False,0,trusted,0,512,0,
+36,ad1cafa1bdaa71da85d71cac053838bbe97852b6,release_task,release_task,565,100159,False,0,trusted,0,565,0,
+36,ad1cafa1bdaa71da85d71cac053838bbe97852b6,lock_task_sighand,lock_task_sighand,562,89907,False,0,trusted,0,562,0,
+37,4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3,rhashtable_walk_start_check,rhashtable_walk_start_check,594,100966,False,0,trusted,0,594,0,
+38,159fdc3e01dca5fdbc412fcd8b239895733a270d,event_enable_trigger_free,event_enable_trigger_free,625,81839,False,0,trusted,0,625,0,
+38,159fdc3e01dca5fdbc412fcd8b239895733a270d,enable_trigger_private_data_free,enable_trigger_private_data_free,622,80835,False,0,trusted,0,622,0,
+40,57027f36023190c727527668932f439bcc2ceb62,trace_user_fault_read,trace_user_fault_read,657,109544,False,0,trusted,0,657,0,
+42,1ddf73ad334f2030a19052c1bbfc393eeca93749,trace_probe_match_command_args,trace_probe_match_command_args,692,108936,False,0,trusted,0,692,0,
+44,b174d40adda6678c52cf5268a7bb0a21967b16a8,__trace_probe_log_err,__trace_probe_log_err,720,57440,False,0,trusted,0,720,0,
+46,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_get_link,proc_ns_get_link,751,98398,False,0,trusted,0,751,0,
+46,21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b,proc_ns_readlink,proc_ns_readlink,749,98402,False,0,trusted,0,749,0,
+49,ebefca49e4c69df24ba9307bfe0806230301d5c6,create_kmalloc_caches,create_kmalloc_caches,0,77561,True,0,,-2,0,,"The function panic with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.169.12816'.
+verification time 518 usec
+stack depth 0+0+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+49,ebefca49e4c69df24ba9307bfe0806230301d5c6,new_kmalloc_cache,new_kmalloc_cache,0,92707,True,0,,-2,0,,"The function panic with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.169.12816'.
+verification time 265 usec
+stack depth 0+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+49,ebefca49e4c69df24ba9307bfe0806230301d5c6,do_kmem_cache_create,do_kmem_cache_create,795,79299,False,0,trusted,0,795,0,
+57,83c756f3f7a5b1ef720d710de9dfd035b5caadd3,regex_match_full,regex_match_full,847,100042,False,0,trusted,0,847,0,
+59,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,walk_page_range_debug,walk_page_range_debug,878,112312,False,0,trusted,0,878,0,
+59,3cc26c8907db0f5d1ff8043b5851ee572e9b3c98,vmap_range_noflush,vmap_range_noflush,0,112008,False,-2,,-2,0,,"ldimm64 failed to find the address for kernel symbol '.str.27.13351'.
+verification time 404 usec
+stack depth 200+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+60,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_remove_from_context,__perf_remove_from_context,909,55334,False,0,trusted,0,909,0,
+60,1e7abfeb23c12bf46f6457e4a3e1a1a300d50619,__perf_event_disable,__perf_event_disable,906,55314,False,0,trusted,0,906,0,
+61,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,ring_buffer_subbuf_order_set,938,101067,False,0,trusted,0,938,0,
+63,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_iterate,eventfs_iterate,0,82418,False,0,,-2,0,,"ldimm64 failed to find the address for kernel symbol '.str.13.22222'.
+verification time 916 usec
+stack depth 64
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+63,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_dir,eventfs_create_dir,0,82408,False,0,,-22,0,,
+63,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_create_events_dir,eventfs_create_events_dir,0,82409,False,0,,-22,0,,
+63,004f7232e49730448f91665e76bdd7dff8e0c638,eventfs_remove_rec,eventfs_remove_rec,970,82426,False,0,trusted,0,970,0,
+65,74bb1eaf72d185a78c879eb2678ea500f82f46a8,eventfs_remove_rec,eventfs_remove_rec,1010,82426,False,0,trusted,0,1010,0,
+67,2d2b2ed7bdcc6df4942292318c5455b5e94ba525,setattr_prepare,setattr_prepare,1045,103273,False,0,trusted,0,1045,0,
+74,19b4be0717fa83265d66aea836b7022d898422cf,futex_pivot_pending,futex_pivot_pending,1080,85140,False,0,trusted,0,1080,0,
+75,36e6dc9f9caeb5885a51b102187b51af1d0de19d,futex_hash_allocate,futex_hash_allocate,1109,85125,False,0,trusted,0,1109,0,
+77,ff252ed45c8263525f2f54d81c5fa6d547fba344,futex_hash_allocate,futex_hash_allocate,1138,85125,False,0,trusted,0,1138,0,
+78,12cd315a7b6a7d7db3f69d98bfe3909275e9451d,futex_private_hash_put,futex_private_hash_put,1166,85144,False,0,trusted,0,1166,0,

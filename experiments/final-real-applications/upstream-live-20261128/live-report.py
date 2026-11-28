@@ -202,6 +202,9 @@ if a.stream_plan:
         if observed.get('selection_returncode'):errors.append('policy selection errno '+str(observed.get('selection_errno')))
         text=[r for r in functions if not r['table_only']]
         bound=observed.get('bound_entries',0)
+        if functions and not text and not observed.get('applied'):
+            errors.append('only table-only programs loaded; no text entry bound: '+
+                          ', '.join(r['target']for r in functions))
         requested=planned.get('entries',0)
         if isinstance(requested,list):requested=len(requested)
         transition=transitions_by_index.get(index,{})

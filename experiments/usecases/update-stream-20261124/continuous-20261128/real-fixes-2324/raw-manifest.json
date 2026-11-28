@@ -1,0 +1,27 @@
+[
+  {
+    "path": "clients-2.raw.tar.gz",
+    "bytes": 50245195,
+    "files": 8
+  },
+  {
+    "path": "metadata.raw.tar.gz",
+    "bytes": 37802066,
+    "files": 356
+  },
+  {
+    "path": "clients-3.raw.tar.gz",
+    "bytes": 50405012,
+    "files": 8
+  },
+  {
+    "path": "clients-1.raw.tar.gz",
+    "bytes": 50488002,
+    "files": 8
+  },
+  {
+    "path": "clients-0.raw.tar.gz",
+    "bytes": 50618211,
+    "files": 8
+  }
+]
