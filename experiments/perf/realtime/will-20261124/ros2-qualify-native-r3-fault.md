@@ -595,3 +595,9 @@ without requesting another asynchronous stop,removing the prior observer's
 unconsumed-notification stop wait. This is an untimed diagnostic on the
 same original-lifetime component and first-arm commands,not a timed repeat
 or a guest allocator/lifetime correction. No writer is yet identified.
+
+PCP mutation observation2182/trial1795843588200662783 was submitted after
+2307ddf6af,with the same recording component and first-arm commands. The
+selected live request confirms VERIFY/kvm,8GiB memory reference,and output
+20261128-verify-ptview-pcp-mutations. Its selected request is retained beside
+2181. Actual mutation history and a causal correction remain pending.
