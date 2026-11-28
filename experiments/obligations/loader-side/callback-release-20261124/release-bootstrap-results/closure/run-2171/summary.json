@@ -1,0 +1,72 @@
+{
+  "job": 2171,
+  "returncode": 0,
+  "segments": 11,
+  "transitions": 10,
+  "linked_entries": 800,
+  "restored_entries": 800,
+  "linked_operations": 36,
+  "restored_operations": 36,
+  "publication_error": 0,
+  "restoration_error": 0,
+  "detach_errno": 0,
+  "candidate_live": 842,
+  "candidate_rollback": 800,
+  "published_programs": 800,
+  "published_retained": 800,
+  "published_lost": 0,
+  "unpublished_lost": 42,
+  "live_link_members": 614,
+  "link_members_retained": 614,
+  "file_writes": 100,
+  "probe_failures": 10,
+  "workqueue_events": {
+    "live": {
+      "workqueue_queue_work:": 0,
+      "workqueue_execute_start:": 0,
+      "workqueue_execute_end:": 0
+    },
+    "rollback": {
+      "workqueue_queue_work:": 0,
+      "workqueue_execute_start:": 0,
+      "workqueue_execute_end:": 0
+    }
+  },
+  "callback_execution": "BPF ext4_end_io_rsv_work queue/start/end after loader exit",
+  "image_build": false,
+  "tiers": {
+    "verified": 0,
+    "trusted": 842
+  },
+  "retained_published_jit_bytes": 24217537,
+  "retained_published_memlock_bytes": 14647296,
+  "callback_event_counts": {
+    "workqueue_queue_work": {
+      "before_marker": 1019,
+      "after_marker": 100
+    },
+    "workqueue_execute_start": {
+      "before_marker": 1019,
+      "after_marker": 100
+    },
+    "workqueue_execute_end": {
+      "before_marker": 1019,
+      "after_marker": 100
+    }
+  },
+  "callback_complete_triplets": 1119,
+  "callback_post_loader_triplets": 100,
+  "callback_unmatched_events": 0,
+  "callback_post_loader_unique_work": 10,
+  "callback_jit_provider": {
+    "program_id": 164,
+    "btf_id": 147,
+    "type_id": 16677,
+    "function": "ext4_end_io_rsv_work",
+    "address": 18446744072104615936,
+    "length": 4096
+  },
+  "loader_exit_marker_uptime_seconds": 1525.19,
+  "post_marker_first_trace_seconds": 1525.343784,
+  "inode_constructor_join": "unavailable: kretprobe registration EINVAL; no inode/work equality claim"
+}

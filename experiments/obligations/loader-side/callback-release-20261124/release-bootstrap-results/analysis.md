@@ -95,3 +95,46 @@ Closure diagnostics2174/2175 completed0. Original entry_alloc verifies
 -22/global_linkage at instruction20;site rejected/pending418. Full diagnostic
 raw is retained in closure/sites-2174. These results do not gate trusted2171,
 which is still running;no callback completion claim follows from them.
+
+## Corrected release closure2171: retained publication and callbacks
+
+2171/trial1795840152131441094 completed0 at05:03:16UTC. The original eleven
+segments and ten transitions completed;loader,build,pgbench and pg_check all
+returned0. Entry publication/restoration is800/800;operations36/36;publication,
+restoration and detach errors are0/0/0. The single entry_alloc repair remains
+on global link1,detached=false,in before/live/rollback snapshots. The trusted
+candidate has842 loaded programs,with800 published programs.
+
+Joining each receipt copy's publication flag and program ID to both inventories
+shows800/800 published programs still present after rollback,0 published
+programs lost. Every614 distinct live entry-link member also remains. The42
+missing programs all have publication=null;they are not the published graph.
+This corrects the previous800/842 inventory ambiguity. Retained published
+JIT bytes total24217537 and reported memlock bytes14647296;these are different
+program-info quantities,not total guest physical memory. The kernel journal
+retains the published graphs without a userspace candidate FD holder.
+
+The live/rollback trace-file snapshots are empty because trace_pipe streams
+those events into the retained serial capture. Reading that stream supplies
+1119 queue/start/end triplets for BPF ext4_end_io_rsv_work,with0 unmatched
+events. After CS2_CALLBACK_POST_LOADER there are100 complete triplets on10
+work addresses. The callback address exported from ext4_alloc_inode program164
+is exactly the sole enabled workqueue filter address. This is positive BPF
+callback execution after the original candidate loader exited,alongside
+100 completed file writes. callback-events.csv retains all3357 parsed events.
+
+Ten release probes and three callback constructor/queue/execute probes still
+fail with EINVAL. The constructor inode/work join is unavailable;the record
+does not assign a work pointer to an individual kept inode or claim complete
+callback coverage. Existing upstream workqueue events were enabled and supply
+the positive execution evidence above despite those separate failed probes.
+
+The requested bounded release/retirement correction is now published live
+and its retained regression completes,including the post-loader callback
+witness. It deliberately retains code for the guest lifetime,not an eventual
+reclamation proof. Normal/site2174/2175 remain beside trusted publication:
+original entry_alloc verified/site accepted;corrected closure-22/global_linkage,
+site rejected/pending418. No verifier verdict decided publication. All top-level
+raw,full guest export,queue receipts,per-program retention CSV and summary are
+retained under closure/run-2171. The agent loop remains paused because the
+case3 scoped publication repair is still open;no regression was repeated.

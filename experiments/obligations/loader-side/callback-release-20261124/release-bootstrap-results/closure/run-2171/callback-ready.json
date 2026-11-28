@@ -1,0 +1,67 @@
+{
+  "pid": 10517,
+  "created_ns": 1221321593780,
+  "files": [
+    {
+      "path": "/tmp/nginx/html/retirement/kept-0",
+      "fd": 3,
+      "inode": 19,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-1",
+      "fd": 4,
+      "inode": 20,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-2",
+      "fd": 5,
+      "inode": 21,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-3",
+      "fd": 6,
+      "inode": 22,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-4",
+      "fd": 7,
+      "inode": 23,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-5",
+      "fd": 8,
+      "inode": 24,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-6",
+      "fd": 9,
+      "inode": 25,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-7",
+      "fd": 10,
+      "inode": 26,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-8",
+      "fd": 11,
+      "inode": 27,
+      "device": 65024
+    },
+    {
+      "path": "/tmp/nginx/html/retirement/kept-9",
+      "fd": 12,
+      "inode": 28,
+      "device": 65024
+    }
+  ],
+  "lifetime": "FDs remain open through all post-loader writes; no callback execution inferred"
+}
