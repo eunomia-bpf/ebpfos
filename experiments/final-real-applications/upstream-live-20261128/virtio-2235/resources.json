@@ -1,0 +1,9 @@
+{
+  "budget_bytes": 12884901888,
+  "returncode": 0,
+  "sampled_tree_rss_peak_bytes": 1760559104,
+  "sampled_tree_pss_peak_bytes": 1739714560,
+  "pss_fallback_processes": 3,
+  "aggregate_budget_exceeded": false,
+  "owned_live_members": 0
+}

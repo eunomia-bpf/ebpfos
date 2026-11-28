@@ -1,0 +1,462 @@
+{
+  "decision": "KEEP",
+  "complete": true,
+  "primary": "selected-interface HTTP p99",
+  "paired_differences_ms": [
+    -0.9819399999999998,
+    -0.4822900000000008,
+    5.479336,
+    -2.126755000000001,
+    -0.08687099999999859
+  ],
+  "median_difference_ms": -0.4822900000000008,
+  "original_outcomes_passed": true,
+  "segments": 11,
+  "pairs": 5,
+  "client_timestamp_files": 16,
+  "transaction_receipts": [
+    {
+      "file": "tx-1-1.json.gz",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 101
+      },
+      "linked_entries": 96,
+      "restored_entries": 96,
+      "linked_operations": 6,
+      "restored_operations": 6,
+      "publication_error": 0,
+      "restoration_error": 0
+    }
+  ],
+  "controller": {
+    "functions": 48,
+    "operations": 6,
+    "transitions": [
+      {
+        "index": 1,
+        "selection": 1,
+        "begin_ns": 192632239132,
+        "end_ns": 192632500987,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 2,
+        "selection": 0,
+        "begin_ns": 222653086942,
+        "end_ns": 222653602593,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 3,
+        "selection": 1,
+        "begin_ns": 252663168118,
+        "end_ns": 252663200919,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 4,
+        "selection": 0,
+        "begin_ns": 282666844369,
+        "end_ns": 282666878380,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 5,
+        "selection": 1,
+        "begin_ns": 312668638720,
+        "end_ns": 312668682021,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 6,
+        "selection": 0,
+        "begin_ns": 342683556186,
+        "end_ns": 342683934064,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 7,
+        "selection": 1,
+        "begin_ns": 372694518960,
+        "end_ns": 372694650743,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 8,
+        "selection": 0,
+        "begin_ns": 402698912306,
+        "end_ns": 402698994987,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 9,
+        "selection": 1,
+        "begin_ns": 432703935685,
+        "end_ns": 432703978366,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 10,
+        "selection": 0,
+        "begin_ns": 462718637617,
+        "end_ns": 462718672448,
+        "returncode": 0,
+        "errno": 0
+      }
+    ],
+    "selections": [
+      {
+        "segment": 0,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 2,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 228
+      },
+      {
+        "segment": 1,
+        "variant": "upstream",
+        "returncode": 0,
+        "epoch": 3,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 229
+      },
+      {
+        "segment": 2,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 4,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 228
+      },
+      {
+        "segment": 3,
+        "variant": "upstream",
+        "returncode": 0,
+        "epoch": 5,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 229
+      },
+      {
+        "segment": 4,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 6,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 228
+      },
+      {
+        "segment": 5,
+        "variant": "upstream",
+        "returncode": 0,
+        "epoch": 7,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 229
+      },
+      {
+        "segment": 6,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 8,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 228
+      },
+      {
+        "segment": 7,
+        "variant": "upstream",
+        "returncode": 0,
+        "epoch": 9,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 229
+      },
+      {
+        "segment": 8,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 10,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 228
+      },
+      {
+        "segment": 9,
+        "variant": "upstream",
+        "returncode": 0,
+        "epoch": 11,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 229
+      },
+      {
+        "segment": 10,
+        "variant": "image",
+        "returncode": 0,
+        "epoch": 12,
+        "versions": 1,
+        "detached": 0,
+        "policy_program_id": 228
+      }
+    ],
+    "component_loads": 1,
+    "policy_loads": 2,
+    "segments": 11,
+    "detach_returncode": 0,
+    "detach_errno": 0,
+    "resident_during_baseline": {
+      "ownership": "outer publisher plus retained graph/program and operations FDs",
+      "function_program_ids": [
+        214,
+        212,
+        210,
+        208,
+        206,
+        204,
+        202,
+        200,
+        198,
+        194,
+        192,
+        190,
+        184,
+        180,
+        178,
+        176,
+        174,
+        172,
+        170,
+        168,
+        166,
+        164,
+        162,
+        160,
+        158,
+        156,
+        154,
+        152,
+        150,
+        148,
+        146,
+        144,
+        142,
+        140,
+        138,
+        136,
+        134,
+        132,
+        130,
+        128,
+        126,
+        124,
+        122,
+        120,
+        118,
+        116,
+        114,
+        112
+      ],
+      "operations_map_ids": [
+        5,
+        6,
+        16,
+        49,
+        96,
+        105
+      ],
+      "reclamation_claim": false
+    }
+  },
+  "keys_checked": 8000,
+  "mismatched_keys": [],
+  "client_errors": [],
+  "http_continuity_failures": 0,
+  "switches": [
+    {
+      "transition": "cold_publication",
+      "index": 0,
+      "variant": "upstream",
+      "begin_host_ns": 10332263438357640,
+      "end_host_ns": 10332404676828132,
+      "host_bracket_ms": 141238.470492,
+      "guest_bracket_ms": null,
+      "max_inter_response_gap_ms": 825.66242,
+      "max_inflight_request_ms": 825.65997,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 1,
+      "variant": "upstream",
+      "begin_host_ns": 10332434970901576,
+      "end_host_ns": 10332434996556876,
+      "host_bracket_ms": 25.6553,
+      "guest_bracket_ms": 0.269555,
+      "max_inter_response_gap_ms": 17.940096,
+      "max_inflight_request_ms": 17.937386,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 2,
+      "variant": "image",
+      "begin_host_ns": 10332464757936144,
+      "end_host_ns": 10332464762851008,
+      "host_bracket_ms": 4.914864,
+      "guest_bracket_ms": 1.003261,
+      "max_inter_response_gap_ms": 11.241076,
+      "max_inflight_request_ms": 11.237586,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 3,
+      "variant": "upstream",
+      "begin_host_ns": 10332494810391348,
+      "end_host_ns": 10332494814813820,
+      "host_bracket_ms": 4.422472,
+      "guest_bracket_ms": 0.037321,
+      "max_inter_response_gap_ms": 8.042169,
+      "max_inflight_request_ms": 8.036358,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 4,
+      "variant": "image",
+      "begin_host_ns": 10332524742982384,
+      "end_host_ns": 10332524754936866,
+      "host_bracket_ms": 11.954482,
+      "guest_bracket_ms": 0.038651,
+      "max_inter_response_gap_ms": 12.445102,
+      "max_inflight_request_ms": 12.426622,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 5,
+      "variant": "upstream",
+      "begin_host_ns": 10332554809502432,
+      "end_host_ns": 10332554819155404,
+      "host_bracket_ms": 9.652972,
+      "guest_bracket_ms": 0.049851,
+      "max_inter_response_gap_ms": 12.272038,
+      "max_inflight_request_ms": 12.264758,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 6,
+      "variant": "image",
+      "begin_host_ns": 10332585124677348,
+      "end_host_ns": 10332585136313664,
+      "host_bracket_ms": 11.636316,
+      "guest_bracket_ms": 0.881208,
+      "max_inter_response_gap_ms": 32.272908,
+      "max_inflight_request_ms": 32.265998,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 7,
+      "variant": "upstream",
+      "begin_host_ns": 10332615011519652,
+      "end_host_ns": 10332615016594520,
+      "host_bracket_ms": 5.074868,
+      "guest_bracket_ms": 0.138583,
+      "max_inter_response_gap_ms": 10.500171,
+      "max_inflight_request_ms": 10.495561,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 8,
+      "variant": "image",
+      "begin_host_ns": 10332644799931268,
+      "end_host_ns": 10332646217836648,
+      "host_bracket_ms": 1417.90538,
+      "guest_bracket_ms": 0.553311,
+      "max_inter_response_gap_ms": 14.964825,
+      "max_inflight_request_ms": 14.961755,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 9,
+      "variant": "upstream",
+      "begin_host_ns": 10332675061868048,
+      "end_host_ns": 10332675072755646,
+      "host_bracket_ms": 10.887598,
+      "guest_bracket_ms": 0.380048,
+      "max_inter_response_gap_ms": 11.638555,
+      "max_inflight_request_ms": 11.630785,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "update",
+      "index": 10,
+      "variant": "image",
+      "begin_host_ns": 10332705100921112,
+      "end_host_ns": 10332705106264746,
+      "host_bracket_ms": 5.343634,
+      "guest_bracket_ms": 3.996614,
+      "max_inter_response_gap_ms": 15.041417,
+      "max_inflight_request_ms": 15.034907,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "bootstrap_restore",
+      "index": 0,
+      "variant": "image",
+      "begin_host_ns": 10332404676828132,
+      "end_host_ns": 10332404677168860,
+      "host_bracket_ms": 0.340728,
+      "guest_bracket_ms": 21.106502,
+      "max_inter_response_gap_ms": 11.480761,
+      "max_inflight_request_ms": 11.474271,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "prepared_graph",
+      "index": 0,
+      "variant": "image",
+      "begin_host_ns": 10332404969724950,
+      "end_host_ns": 10332404973041240,
+      "host_bracket_ms": 3.31629,
+      "guest_bracket_ms": 198.934197,
+      "max_inter_response_gap_ms": 15.506765,
+      "max_inflight_request_ms": 15.503645,
+      "clients_with_observations": 16
+    },
+    {
+      "transition": "detach",
+      "index": 11,
+      "variant": "image",
+      "begin_host_ns": 10332735237898168,
+      "end_host_ns": 10332735246250564,
+      "host_bracket_ms": 8.352396,
+      "guest_bracket_ms": 3.568915,
+      "max_inter_response_gap_ms": 21.228437,
+      "max_inflight_request_ms": 21.222367,
+      "clients_with_observations": 16
+    }
+  ],
+  "scope": "five disjoint B-U pairs in one boot; same time-ordered sequence, not independent boot replicates; received UART brackets include observation/scheduling latency; response gaps are not isolated kernel pauses"
+}

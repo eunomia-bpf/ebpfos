@@ -1,0 +1,59 @@
+# Reviewer item1: live upstream component replacement
+
+Virtio2235 completed with **KEEP** under the rule written in e5a9c66d75: five disjoint selected-interface HTTP p99 differences(upstream-baseline) have median **-0.482290ms**. The original application outcomes passed. This is a measured within-boot comparison; the bindings were restored at completion, with no persistent installation or kernel reclamation claim.
+
+The unchanged101-entry upstream source package was reused from virtio-net-retained-runtime-20261124. [Source/commit/list evidence](../upstream-diffs/commit-notes-20261128.md) records the direction: the selected rc1 omits a later busy-poll callback fix present in the baseline. There is no author-stated ordinary HTTP/Redis speedup to infer. No image/kernel/Native/component/compiler/verifier/JIT build was run.
+
+One Native boot used2GiB/4vCPU/host0-3, original16 persistent host clients and two real virtio NICs. Both NICs share the global driver version; peer is a second observed interface. Eleven requested30s windows alternate B/U/.../B. The five comparisons are(0,1),(2,3),(4,5),(6,7),(8,9); finalB10 observes continuing service. All per-request issue/completion timestamps and late completions remain. Older automatic adjacent-pair outputs are raw observations, not extra independent pairs.
+
+Cells below are **req/s / p99ms**, using the existing request-issue attribution and host-received segment boundaries.
+
+| Window | Version | HTTP selected | HTTP peer | Redis SET | Redis GET |
+|---|---|---:|---:|---:|---:|
+| 0 | baseline | 917.389 / 12.826979 | 811.911 / 13.628156 | 869.602 / 15.650428 | 871.269 / 15.332422 |
+| 1 | upstream | 1062.827 / 11.845039 | 1000.997 / 12.070753 | 1040.959 / 13.997804 | 1046.990 / 13.826341 |
+| 2 | baseline | 1118.877 / 10.465420 | 1138.067 / 10.255766 | 1303.241 / 10.501710 | 1296.912 / 10.527931 |
+| 3 | upstream | 1167.628 / 9.983130 | 1164.119 / 10.062901 | 1336.776 / 10.433689 | 1341.623 / 10.218005 |
+| 4 | baseline | 1164.923 / 10.048621 | 1153.803 / 10.230125 | 1315.949 / 10.339447 | 1336.325 / 10.342117 |
+| 5 | upstream | 1008.229 / 15.527957 | 942.002 / 17.086919 | 944.445 / 21.049153 | 955.009 / 21.103824 |
+| 6 | baseline | 1103.763 / 11.986052 | 1058.456 / 13.002763 | 1045.319 / 16.669521 | 1040.125 / 16.461566 |
+| 7 | upstream | 1190.891 / 9.859297 | 1196.137 / 10.024731 | 1357.727 / 10.222985 | 1373.701 / 10.175064 |
+| 8 | baseline | 1151.737 / 10.224585 | 1150.160 / 10.408839 | 1331.961 / 10.300137 | 1333.363 / 10.429619 |
+| 9 | upstream | 1166.836 / 10.137714 | 1166.469 / 10.251486 | 1345.261 / 10.318537 | 1339.923 / 10.459600 |
+| 10 | baseline | 1153.429 / 10.252915 | 1167.452 / 10.104203 | 1319.207 / 10.704505 | 1323.626 / 10.459850 |
+
+| Stream | Median paired req/s difference | Median paired rate difference | Median paired p99 difference ms | Median paired p99 difference |
+|---|---:|---:|---:|---:|
+| HTTP selected | +48.750778 | +4.357115% | -0.482290 | -4.608415% |
+| HTTP peer | +26.052154 | +2.289159% | -0.192865 | -1.880552% |
+| Redis SET | +33.535035 | +2.573202% | -0.068021 | -0.647714% |
+| Redis GET | +44.711024 | +3.447500% | -0.309926 | -2.943845% |
+
+Primary p99 differences ms: -0.981940,-0.482290,+5.479336,-2.126755,-0.086871. Each percentage is computed within its pair before taking the median. No all-pairs, magnitude, confidence or quiet-host gate was added. The same boot and fixed B-before-U order retain drift/cache/in-flight-operation confounds; the result is not an isolated driver-mechanism or universal speedup claim.
+
+| Transition | Update-call wall ms | Guest marker span ms | Received marker span ms | Max inter-response interval ms | Max in-flight request ms |
+|---|---:|---:|---:|---:|---:|
+| cold_publication 0 | N/A | N/A | 141238.470492 | 825.662420 | 825.659970 |
+| update 1 | 0.261855 | 0.269555 | 25.655300 | 17.940096 | 17.937386 |
+| update 2 | 0.515651 | 1.003261 | 4.914864 | 11.241076 | 11.237586 |
+| update 3 | 0.032801 | 0.037321 | 4.422472 | 8.042169 | 8.036358 |
+| update 4 | 0.034011 | 0.038651 | 11.954482 | 12.445102 | 12.426622 |
+| update 5 | 0.043301 | 0.049851 | 9.652972 | 12.272038 | 12.264758 |
+| update 6 | 0.377878 | 0.881208 | 11.636316 | 32.272908 | 32.265998 |
+| update 7 | 0.131783 | 0.138583 | 5.074868 | 10.500171 | 10.495561 |
+| update 8 | 0.082681 | 0.553311 | 1417.905380 | 14.964825 | 14.961755 |
+| update 9 | 0.042681 | 0.380048 | 10.887598 | 11.638555 | 11.630785 |
+| update 10 | 0.034831 | 3.996614 | 5.343634 | 15.041417 | 15.034907 |
+| bootstrap_restore 0 | N/A | 21.106502 | 0.340728 | 11.480761 | 11.474271 |
+| prepared_graph 0 | N/A | 198.934197 | 3.316290 | 15.506765 | 15.503645 |
+| detach 11 | N/A | 3.568915 | 8.352396 | 21.228437 | 21.222367 |
+
+The cold-publication bracket covers preparation/load and bootstrap publication until the controller begins restoring its bootstrap link. Traffic continued: its largest observed response interval was825.662420ms over the141.238470492s received bracket. Update-call wall time uses the controller interval around rt_kernel_rule_update; guest marker spans also include marker overhead. Received UART markers can be delayed or batched: update8 has a1417.905380ms received span versus0.553311ms guest span; bootstrap restoration has the converse compression. The client gaps are the largest consecutive-response intervals intersecting those received brackets, including neighboring completions. Raw per-client rows/timestamps expose this uncertainty. An exact isolated kernel pause is unmeasured.
+
+Actual upstream load was trusted101/verified0. Publication/restoration was96/96 entries and6/6 operations maps, both errors0; five init/hotplug targets lacked resident bindings. The prepared graph reused48 direct function members and6 map FDs. All ten policy updates and final detach returned0. During baseline selection those FDs and the publisher keep upstream code resident; the recorded ownership does not establish final reclamation. Retirement2472 remains VERIFY-owned. The fixed supporting Native map_create package separately loaded trusted1 and published/restored1/1 with both errors0.
+
+All8000 final immutable/latest-writer values matched master and replica; HTTP connection identity and bytes stayed valid; client errors and mismatched-key lists were empty. Both real virtio devices had positive RX/TX traffic, and device identities stayed fixed. Host-load maxima across windows ranged7.74–18.19; summed four-vCPU run-queue waits ranged16163.590919–37425.198324ms per window. The existing full host samples, requested/observed window durations and per-arm contention remain in the raw data.
+
+Parent2235 sampled peak RSS1760559104B/PSS1739714560B, three RSS-fallback process observations,12GiB budget not exceeded, owned live members0. Posthoc2239 completed0 without a guest. virtio-2235 retains44 per-window stream rows,20 five-pair rows,16 complete client timestamp populations, every transition/client gap, complete original run/result and five raw archives totaling48209161B. Queue requests/receipts and supporting dependency are separate readable JSON files. Source/metrics are linked to the prewritten plan; no earlier cohort was repeated.
+
+Ext4 phase2238 is the next single Native five-pair cohort under continuous pgbench on the existing ext4 snapshot. It uses the unchanged2470 transport of the mixed2241 source candidate and an explicit whole-version FD holder. Its result is pending. Simultaneous two-PostgreSQL scoped composition code/preparation is committed and not yet executed; it will be reported separately.
