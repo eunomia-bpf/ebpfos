@@ -1,0 +1,108 @@
+[
+  {
+    "job": "2299",
+    "request": "/workspaces/store/queue/job-2299/trials/1795878995836694056/request.json",
+    "selected": {
+      "command": [
+        "python3",
+        "experiments/perf/realtime/run.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--retain-loop-version",
+        "--loop-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+        "--run",
+        "20261128-verify-ros2-scopes-closed",
+        "--compare-loop-scopes",
+        "--map-create-native-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--map-create-aot-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--bootstrap-package",
+        "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-closed-20261128/package",
+        "--guest-console-seconds",
+        "600",
+        "ros2-pairs"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "kvm",
+      "memory_gib": 8,
+      "priority": 0,
+      "task": "2299",
+      "key": "job-2299",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2299"
+    },
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-28T15:16:36.303352343Z",
+        "start": "2026-11-28T15:16:36.488678711Z"
+      }
+    }
+  },
+  {
+    "job": "2300",
+    "request": "/workspaces/store/queue/job-2300/trials/1795878997374746159/request.json",
+    "selected": {
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.sites",
+        "replay",
+        "--config",
+        "experiments/perf/realtime/will-20261124/component/site-config.json",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-closed-sites-20261128",
+        "--image",
+        "native"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "kvm",
+      "memory_gib": 8,
+      "priority": 0,
+      "task": "2300",
+      "key": "job-2300",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2300"
+    },
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-28T15:16:37.808280922Z"
+      }
+    }
+  },
+  {
+    "job": "2301",
+    "request": "/workspaces/store/queue/job-2301/trials/1795879037248838072/request.json",
+    "selected": {
+      "command": [
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.sites",
+        "review",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-closed-sites-20261128"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "VERIFY",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2301",
+      "key": "job-2301",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2301"
+    },
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-28T15:17:17.766984331Z"
+      }
+    }
+  }
+]

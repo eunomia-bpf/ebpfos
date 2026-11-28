@@ -1594,3 +1594,17 @@ This is the concrete helper-coverage repair,not a proven cause of the earlier
 invalid new_slab unlink. The changed component justifies the next original
 scoped set;its execution outcome and metrics are still pending. Standalone
 normal/site results are diagnostic and do not decide trusted publication.
+
+
+2299/trial1795878995836694056 starts15:16:36UTC,VERIFY/kvm/8GiB,
+using the original forty-arm1640 set and the closed retention package.
+Four actual launch shells pass sh-n;each has one shared bootstrap publisher,
+zero scope options on it,a background lifetime holder and readiness before
+its nested map-create/scoped publisher. No trace,quiet-host timing or new gate
+is added. The changed helper closure is the named implementation defect for
+this attempt;successful production does not establish allocator repair.
+2300/trial1795878997374746159 independently replays the existing normal/site
+requests;the site review is queued after those data. Neither job gates2299.
+An initial direct submit call omitted the helper's required priority key and
+raised KeyError before queue creation;the actual selected submissions supply0.
+Deadline,execution p99,completion-interval p99/max and pgbench TPS await2299.
