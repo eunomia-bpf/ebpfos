@@ -140,6 +140,17 @@ if a.m10:
             if len(parts)>=2 and parts[1].isdigit():row[parts[0].rstrip(':')]=int(parts[1])
         memory.append(row)
     memory.sort(key=lambda r:r['index']);csvout('memory-every-ten-switches.csv',memory)
+    publications=[]
+    for phase in phases:
+        receipt=read_json(a.source/('guest/'+phase['phase']+'.transaction.json'),{})
+        publications.append(dict(phase=phase['phase'],**{k:receipt.get(k) for k in
+            ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}))
+    summary['transaction_receipts']=publications
+    summary['original_outcomes_passed']=(source.get('passed')is True
+        and source.get('m10_controller_returncode')==0
+        and len(publications)==a.switches
+        and all(r.get('returncode')==0 and r.get('publication_error')==0
+            and r.get('restoration_error')==0 for r in publications))
     qualified=[r for r in phases if r.get('in_flight_at_publication')is True and r.get('in_flight_body_matches_phase')is not None]
     witnessed=[r for r in phases if r.get('methods_executed',0)>0]
     hardware=[r for r in read_json(a.source/'witness.json',[])if r.get('hardware_hit') and not r.get('retirement_watch')]
