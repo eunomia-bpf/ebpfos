@@ -1318,3 +1318,24 @@ the same recording component and original commands,not the1640 timed set.
 All-zone perf output in2272 was4049400bytes;the new trace selects only
 the two decision allocation/free call sites. No image is compiled.
 The corrected component and scoped metrics remain pending.
+
+
+## Decision2276: hashed trace pointers prevent the page join
+
+2276 ended13:06:05UTC,return1,11887serial lines and0completion.
+The two Native decision kprobes return EINVAL;both selected kmem
+tracepoints enable0. Retained6668PCP samples decode all2046184bytes,
+with0delivered lost records.6838selected allocations and3frees are
+delivered. The frees use2distinct pointer renderings;both match40-byte
+decision allocations. Their text ptr fields are31/30-bit hashed `%p`
+renderings,not raw addresses. They cannot join the page descriptor
+registers. No decision ownership violation or corrected component is
+claimed from that failed join. Full raw,queue and parsed records are in
+recording-results/decision-ownership-run-2276.
+
+The existing observer now reads those same filtered kmem events through
+standard perf RAW samples and retains the running kernel tracepoint
+formats beside the event IDs. No kprobe is required. The decoder matches
+all13024retained2272samples field-for-field and all4049400bytes.
+This corrects the named pointer-rendering observation defect;it changes
+no image,publication decision,workload command or timed cohort.
