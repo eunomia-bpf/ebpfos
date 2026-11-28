@@ -1,0 +1,42 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261128-usecase-virtio-100-switches",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--within-boot-switches",
+    "100",
+    "--segment-seconds",
+    "2",
+    "--switch-markers",
+    "--record-update-memory"
+  ],
+  "cohort_runs": 1,
+  "objective": "100 upstream/image transitions under unchanged continuous nginx and Redis clients",
+  "comparison": "switching diagnostic; no new application KEEP/WITHDRAW decision",
+  "existing_reference": "virtio-2235/jobs.json",
+  "memory": "existing update-memory.jsonl; report initial and every tenth completed switch, all original samples retained",
+  "markers": {
+    "mapped_files": 205,
+    "M10V1_literal_matches": 0,
+    "operation_version_mixing": "unobserved: unchanged package has no per-operation version body markers",
+    "other_scope_execution": "unobserved: both virtio devices use the global graph; no untreated application cgroup in softirq",
+    "deferred_completion": "unobserved without qualified queue/start/end version identity",
+    "withdrawn_code_dispatch": "unobserved without per-dispatch version/invalidation join"
+  },
+  "release_regression": "existing corrected closure2169/regression2171 already executed once; reuse full raw and report limits, no rerun",
+  "image_build": false
+}
