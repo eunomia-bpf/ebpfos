@@ -637,17 +637,6 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
             previous->getFunctionType()->print(errs());errs()<<'\n';previous->getAttributes().print(errs());
             errs() << "component unit ABI mismatch: " << function.getName() << '\n'; return nullptr;
           }
-          if (!component_link::sameUnitSourceTypes(function, *previous)) {
-            auto describe=[](StringRef label,Function &value) {
-              errs()<<"source_type_side "<<label<<" module="<<value.getParent()->getModuleIdentifier()<<'\n';
-              value.getFunctionType()->print(errs());errs()<<'\n';value.getAttributes().print(errs());
-              if(auto *saved=value.getMetadata("ebpfos.source.value-abi"))saved->printTree(errs(),value.getParent());
-              else if(auto *scope=value.getSubprogram())scope->getType()->printTree(errs(),value.getParent());
-              else errs()<<"source_prototype absent\n";
-            };
-            describe("incoming",function);describe("retained",*previous);
-            errs() << "component unit source type mismatch: " << function.getName() << '\n'; return nullptr;
-          }
         }
     UnitConstantTypes constantTypes;
     ValueToValueMapTy constantNames;
