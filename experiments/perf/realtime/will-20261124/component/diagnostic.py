@@ -382,8 +382,68 @@ def analyze_trace(out, archive):
     with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool: list(pool.map(retain,files))
     print(json.dumps({k:v for k,v in result.items() if k not in ('page_events','losses')}))
 
+def mutation_slice(spec):
+    """Count trace records and retain mutation rows for observed mapping pages."""
+    import re
+    from collections import Counter
+    data, targets = spec
+    counts = Counter(x.decode() for x in re.findall(rb": (pcp_\w+):", data))
+    selected = []
+    for line in data.splitlines():
+        if b": pcp_" not in line or not any(t in line for t in targets):
+            continue
+        m = re.search(rb"\[(\d+)\].*? (\d+\.\d+): (pcp_\w+):", line)
+        if m:
+            fields = {k.decode(): int(v, 16) for k, v in re.findall(
+                rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
+            selected.append(dict(cpu=int(m[1]), time=float(m[2]),
+                                 event=m[3].decode(), **fields))
+    return dict(counts=counts, selected=selected, bytes=len(data),
+                loss_markers=data.count(b"LOST"))
+
+
+def analyze_mutations(out):
+    """Stream the retained gzip in bounded parallel batches; start no guest."""
+    import gzip
+    import os
+    from collections import Counter
+    from concurrent.futures import ProcessPoolExecutor
+    from itertools import islice
+    out = Path(out)
+    life = json.loads((out/'lifecycle.json').read_text())
+    targets = tuple(format(p, 'x').encode() for p in sorted(
+        {e['page'] for e in life['events']} |
+        {e['page'] + 8 for e in life['events']}))
+    def chunks(stream):
+        while True:
+            block = stream.read(4*1024*1024)
+            if not block:
+                return
+            yield block + stream.readline()
+    counts, selected = Counter(), []
+    total = losses = 0
+    workers = os.cpu_count() or 1
+    with gzip.open(out/'allocator.trace.gz', 'rb') as stream, \
+            ProcessPoolExecutor(max_workers=workers) as pool:
+        parts = chunks(stream)
+        while batch := list(islice(parts, workers)):
+            for result in pool.map(mutation_slice, ((b, targets) for b in batch)):
+                counts.update(result['counts'])
+                selected.extend(result['selected'])
+                total += result['bytes']
+                losses += result['loss_markers']
+    result = dict(bytes=total, counts=dict(counts), target_words=len(targets),
+                  selected_count=len(selected), loss_markers=losses,
+                  selected=selected)
+    with gzip.open(out/'native-mutations.json.gz', 'wt') as stream:
+        json.dump(result, stream)
+    print(json.dumps({k:v for k,v in result.items() if k != 'selected'}))
+
+
 if __name__ == '__main__':
-    if len(sys.argv)>1 and sys.argv[1]=='--analyze-trace':
+    if len(sys.argv)>1 and sys.argv[1]=='--analyze-mutations':
+        analyze_mutations(sys.argv[2])
+    elif len(sys.argv)>1 and sys.argv[1]=='--analyze-trace':
         analyze_trace(sys.argv[2],sys.argv[3])
     else:
         main()
