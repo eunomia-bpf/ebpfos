@@ -2496,3 +2496,24 @@ commands and requests are resolved from queue tasks. Selection evidence
 is in two-unit-scoped-start-2381/selection.json. Both outcomes are pending;
 no executed repair, earlier-writer attribution or new scoped metric is
 claimed from the selected jobs.
+
+2381 ends23:32:39UTC,return1/664.423s. Only the first planned arm is
+attempted; no arm completes. Its351-byte,11-line serial has no loader
+progress, fault or completion marker and no final bootstrap/publication
+receipt is exported. This does not establish whether the repair ran,
+whether a lock stalled or whether the earlier allocator fault recurred.
+Do not repeat this unchanged timed arm. A bounded untimed stopped-CPU
+snapshot is needed to identify the silent phase before another source fix.
+
+2382 ends23:31:49UTC,outer return0/613.754s but inner guest return1.
+Its951-byte,26-line serial has eight load starts and seven terminal object
+progress records. Retained mm_retain/decision_put and original mm_retain
+record rc0; retained bind/mm_free/rule_bind_view and original mm_free record
+rc-13. All ten final normal records and submitted-input logs are missing;
+the collected normal results are incomplete and site results open. Progress
+rc values are preserved separately, without inventing full verifier verdicts
+or rejection causes. The grouped five-function IDs also expose an ambiguity
+in the report's original-version lookup, which must match function as well
+as group/image. Neither observation controls trusted publication. Full raw
+and reports remain outside Git; two-unit-run-2381/summary.json holds the
+compact result. No new deadline, p99, interval or TPS measurement exists.
