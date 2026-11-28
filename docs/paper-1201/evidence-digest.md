@@ -52,10 +52,11 @@
 
 ### 4. verify 节的数字是现行的（66–70%，不是 9.6%）—— 完成，带一处旧镜像问题
 
-eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-network 70.0%、03-filesystems 66.8%、04-isolation 66.2%、01-minimal 69.9%。9.6% 只出现在"Early in the work"一句里，是历史对照。
+eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-network 70.0%、03-filesystems 66.8%、04-isolation 66.2%、01-minimal 69.9%。9.6% 只出现在"Early in the work"一句里，是历史对照。四个份额与各自计数逐一对得上：15,540/22,217 = 69.946%、18,794/26,867 = 69.952%、20,539/30,738 = 66.820%、20,980/31,692 = 66.200%（`draft/numbers.tex` 第 13/22/31/41 行）。
 
 问题：
-- 01-minimal 和 02-network 的值来自内核 7538567c23（2026-11-18）。它比 c642 早 101 个提交，numbers.tex 注释却称之为 final。摘要里"66.2% 到 70.0%"的上端就是这个旧内核的数。
+- 01-minimal 和 02-network 的值来自内核 7538567c23（2026-11-18）。它比 c642 早 **101 个提交**（`kernel` 里 `rev-list --count 7538567c23..c6426300d8` = 101，已核），numbers.tex 文件头注释却称这批为 "Final values"。摘要里"66.2% 到 70.0%"的上端就是这个旧内核的数。04 与 03 的表头写 sweep cut d7eaa641dc（比 c642 早 1 个提交），行注释写 c642——同一文件里两处不一致，这是论文侧的，本 lane 不改。
+- numbers.tex 的 `\RfourTrusted{10,712}` 是 compiled−verified（31,692−20,980），而记录的分层表是 trusted 8,165 / unknown 2,547；两者相加正好 10,712，所以不是矛盾，是两个不同的"trusted"口径。
 - 这些份额是下界。分层的记录数是 trusted 8,165 / unknown 2,547 / verified 20,980（`measure/rungs/04-isolation/2026-11-20/analysis.md` 第 76 行）。**2,547 这个 unknown 层记录没有给出 SIGKILL 与超预算的拆分**——该记录里能查到的停因表是 **1,967 retired_init_text / 21 aot_outside_core_text / 6 runtime_hang**，另有"缺记录的诊断 10,711"。早先这行写的"2,039 个 SIGKILL、354 个超过 60 s 预算"在任何记录里都找不到来源，已改成记录里实际有的数。
 
 ### 5. 最终镜像上的 LTP/kselftest —— 完成（范围有限）
