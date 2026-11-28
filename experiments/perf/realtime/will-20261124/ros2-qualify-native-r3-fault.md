@@ -1796,3 +1796,21 @@ separate from selected evidence. Full compressed input stays unchanged.
 This changes no guest, component, publication rule or timed cohort.
 Python parses and diff whitespace checks pass; actual retained-data decoding
 and earlier ownership attribution remain pending.
+
+2321/trial1795892306690398605 completes0 in12.853s using the committed
+bounded reader and an8GiB process address-space limit. All1,062,319,488
+bytes decode:2,759,378unlink executions,8,501decision allocations,0decision
+frees,7loss records/3,375lost events. There are0invalid unlinks,0head-watch
+registrations,0view lifecycle records and0completion markers. Consequently
+this run does not cover the failing view interval; the absence of an invalid
+unlink is not evidence that publication is repaired.
+
+The named observation defect is enabling every allocator execution before
+component loading finishes. Execute registration now starts at the first
+existing PTVIEW_WATCH notification, while the two filtered RAW decision
+sources still start before publication. Zone-head registrations, original
+recording component, first-arm workload and600s untimed bound are unchanged.
+Registration itself remains asynchronous: missing early coverage must still
+be reported. No corrected component or scoped timing is claimed. The
+existing retention helper is also exposed for complete compressed diagnostic
+and selected-trial archival; it does not inspect or gate publication.

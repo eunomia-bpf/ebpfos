@@ -83,24 +83,27 @@ def guest_head_watch():
                 fcntl.ioctl(fd,0x2400,0)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
-    # Observe list_del before either neighbour write. A stale prev can avoid
-    # the head-write watch entirely; the execute sample retains that unlink.
-    # The two populated-zone head slots remain unchanged beside this slot.
-    for name, address in (('__rmqueue_pcplist+0x7eb',0xffffffff8145ceeb),):
-        for cpu in streams:
-            try:
-                attr = ctypes.create_string_buffer(128)
-                struct.pack_into('<IIQQQQQIIQQ',attr,0,5,128,0,1,0x500af,0,
-                                 4|16|64,1,4,address,8)
-                struct.pack_into('<Q',attr,96,0xff03ff)
-                fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
-                if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
-                identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
-                ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
-                streams[cpu].append((fd,ring,identity[0]))
-                report(dict(event='decision_register',name=name,cpu=cpu,id=identity[0],errno=0))
-            except OSError as error:
-                report(dict(event='decision_register',name=name,cpu=cpu,errno=error.errno))
+    # Arm this high-volume instruction observation at the existing first view
+    # notification. Tracing every allocator call during component loading
+    # prevented2314 from reaching that interval within its fixed wall bound.
+    # RAW decision events above still cover the preceding allocation interval.
+    def arm_unlink():
+        for name, address in (('__rmqueue_pcplist+0x7eb',0xffffffff8145ceeb),):
+            for cpu in streams:
+                try:
+                    attr = ctypes.create_string_buffer(128)
+                    struct.pack_into('<IIQQQQQIIQQ',attr,0,5,128,0,1,0x500af,0,
+                                     4|16|64,1,4,address,8)
+                    struct.pack_into('<Q',attr,96,0xff03ff)
+                    fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
+                    if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
+                    identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
+                    ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
+                    streams[cpu].append((fd,ring,identity[0]))
+                    report(dict(event='decision_register',name=name,cpu=cpu,id=identity[0],errno=0))
+                except OSError as error:
+                    report(dict(event='decision_register',name=name,cpu=cpu,errno=error.errno))
+    unlink_armed = False
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -112,6 +115,8 @@ def guest_head_watch():
             report(dict(event='kmsg_error', errno=error.errno));continue
         match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
         if not match: continue
+        if not unlink_armed:
+            arm_unlink();unlink_armed = True
         zone, cpu, address = match.groups();zone, cpu, address = int(zone), int(cpu), int(address,16)
         if address in seen: continue
         seen.add(address)
@@ -484,18 +489,33 @@ def analyze_trace(out, archive):
         page_events=rows,completion_markers=lifecycle['completion_markers'],
         boundary='Trace starts after bootstrap. Event loss and cross-CPU ordering do not establish absence of earlier writes. Stacks are post-trigger records joined to the preceding event on the same CPU, with the trace function checked. Range boundaries and loss may omit stacks. Decompressed trace parts concatenate in numeric filename order to the original bytes.')
     (out/'trace-analysis.json').write_text(json.dumps(result,indent=2)+'\n')
-    archive.mkdir(parents=True,exist_ok=True)
-    files=list(out.rglob('*'))
-    def retain(path):
-        if not path.is_file() or path.name=='allocator.trace': return
-        dest=archive/path.relative_to(out)
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        if path.suffix=='.gz': shutil.copyfile(path,dest)
-        else:
-            with path.open('rb') as src,gzip.open(str(dest)+'.gz','wb',compresslevel=1) as dst:
-                shutil.copyfileobj(src,dst)
-    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool: list(pool.map(retain,files))
+    retain_report(out, archive)
     print(json.dumps({k:v for k,v in result.items() if k not in ('page_events','losses')}))
+
+
+def retain_report(out, archive, trials=()):
+    """Compress the complete diagnostic and selected queue trials for git."""
+    import gzip
+    import os
+    import shutil
+    from concurrent.futures import ThreadPoolExecutor
+    out, archive = Path(out), Path(archive)
+    files = [(path, archive/path.relative_to(out)) for path in out.rglob('*')
+             if path.is_file() and path.name != 'allocator.trace']
+    for trial in map(Path, trials):
+        job = trial.parent.parent.name
+        files.extend((path, archive/'queue'/job/trial.name/path.relative_to(trial))
+                     for path in trial.rglob('*') if path.is_file())
+    def retain(pair):
+        path, dest = pair
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if path.suffix == '.gz':shutil.copyfile(path, dest)
+        else:
+            with path.open('rb') as src, gzip.open(str(dest)+'.gz','wb',compresslevel=1) as dst:
+                shutil.copyfileobj(src,dst)
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool:
+        list(pool.map(retain, files))
+    print(json.dumps(dict(retained_files=len(files),archive=str(archive))))
 
 def mutation_slice(spec):
     """Keep mapping-page mutations, all invalid unlinks and lifecycle clocks."""
@@ -975,7 +995,9 @@ def page_report(out):
 
 
 if __name__ == '__main__':
-    if len(sys.argv)>1 and sys.argv[1]=='--analyze-mutations':
+    if len(sys.argv)>1 and sys.argv[1]=='--retain':
+        retain_report(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif len(sys.argv)>1 and sys.argv[1]=='--analyze-mutations':
         analyze_mutations(sys.argv[2])
     elif len(sys.argv)>1 and sys.argv[1]=='--analyze-trace':
         analyze_trace(sys.argv[2],sys.argv[3])
