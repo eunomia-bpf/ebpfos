@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "request_length": 40,
+  "response_length": 4336,
+  "headers": "HTTP/1.1 200 OK\r\nServer: nginx/1.27.0\r\nDate: Sat, 28 Nov 2026 03:35:52 GMT\r\nContent-Type: text/html\r\nContent-Length: 4096\r\nLast-Modified: Sat, 28 Nov 2026 03:35:46 GMT\r\nConnection: keep-alive\r\nETag: \"6b0a4c12-1000\"\r\nAccept-Ranges: bytes",
+  "body_bytes": 4096,
+  "body_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "date_offset": 45,
+  "workload": "retained five-second warmup only; no timed cohort"
+}

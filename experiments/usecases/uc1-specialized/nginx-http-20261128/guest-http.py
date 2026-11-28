@@ -2,14 +2,26 @@
 import base64,hashlib,json,socket,struct,subprocess,threading,time
 from pathlib import Path
 OUT=Path('/output')
+def read_response(f,head=False):
+ status=f.readline()
+ if not status:raise RuntimeError('EOF before HTTP status')
+ headers=[]
+ while True:
+  line=f.readline()
+  if not line:raise RuntimeError('EOF in HTTP headers')
+  headers.append(line)
+  if line==b'\r\n':break
+ length=0
+ if not head and status.split()[1] not in (b'204',b'304'):
+  length=int(next(l.split(b':',1)[1] for l in headers if l.lower().startswith(b'content-length:')))
+ body=f.read(length)
+ if len(body)!=length:raise RuntimeError('short HTTP body')
+ return status+b''.join(headers)+body
+
 def response(wire):
  with socket.create_connection(('127.0.0.1',8080),timeout=5) as s:
-  s.sendall(wire);data=b''
-  while b'\r\n\r\n' not in data:data+=s.recv(8192)
-  header,body=data.split(b'\r\n\r\n',1)
-  length=int(next(l.split(b':',1)[1] for l in header.split(b'\r\n') if l.lower().startswith(b'content-length:')))
-  while len(body)<length:body+=s.recv(8192)
-  return header+b'\r\n\r\n'+body
+  s.sendall(wire)
+  with s.makefile('rb') as f:return read_response(f,wire.startswith(b'HEAD '))
 
 def probe():
  capture=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_TCP);capture.settimeout(.2)
