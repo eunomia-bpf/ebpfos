@@ -1,0 +1,16 @@
+{
+  "job": 2290,
+  "trial": "1795875403999481570",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T14:16:44.480814519Z",
+      "start": "2026-11-28T14:16:44.619708703Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8.0,
+  "code_commit": "a3de5f4dcb",
+  "retained_input_only": true,
+  "new_guest": false
+}

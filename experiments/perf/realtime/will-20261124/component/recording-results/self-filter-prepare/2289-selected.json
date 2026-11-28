@@ -1,0 +1,21 @@
+{
+  "job": 2289,
+  "trial": "1795875375173888459",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T14:16:15.604207495Z",
+      "start": "2026-11-28T14:16:15.782895617Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "code_commit": "a3de5f4dcb",
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-self-filter",
+  "timed_cohort": false,
+  "image_build": false,
+  "prepare_rc": 0,
+  "shell_count": 4,
+  "helper_compile_rc": 0,
+  "available_gib_before": 27
+}

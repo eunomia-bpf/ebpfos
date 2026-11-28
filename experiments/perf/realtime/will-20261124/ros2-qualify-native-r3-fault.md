@@ -1457,3 +1457,23 @@ needs the same exclusion across its threads. This is a named observation
 feedback defect,not a reason to rerun a timed cohort. Full2288report and
 selected queue trial are retained beside2280raw. Corrected publication and
 1640scoped results remain pending;1704/1725/2009 are unchanged.
+
+
+## Observer source-thread exclusion
+
+a3de5f4dcb applies the existing trace-reader exclusion to RAW perf events:
+each event filter keeps its original decision call-site predicate and
+excludes the observer's currently running native thread IDs. The filters
+are refreshed after each drain thread starts,including head-watch drainers.
+Filter results are reported as observations,never publication decisions.
+PERF_RECORD_LOST now also retains its standard event ID and lost count.
+No image,Native body,component definition,workload command or timing changes.
+
+Four actual generated shell scripts pass sh-n and the staged observer parses.
+2289/trial1795875375173888459 is selected VERIFY/kvm/8GiB reference,
+start14:16:15UTC,with27GiBavailable before submission. It keeps the original
+recording component,first-arm commands and600s diagnostic window.2290/
+trial1795875403999481570 reads2280's retained gzip only to attribute its
+loss records. Prepared scripts and both selected requests are retained in
+component/recording-results/self-filter-prepare. Actual filtering,loss and
+earlier-writer attribution await the run;no repair or scoped metrics claimed.
