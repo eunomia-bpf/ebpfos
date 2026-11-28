@@ -1865,3 +1865,24 @@ emission, trusted publication and the original first-arm outcome remain to
 be observed. If it removes the blocker, the original1640scoped commands are
 used once with this bootstrap. Verifier and site diagnostics remain beside
 publication. No image, Native, kernel, budget, timing setting or paper changes.
+
+2328/trial1795894711194035943 completes0 in12.098s on91824a6b56.
+The existing producer emits exactly one trusted publication root,
+ebpfos_rule_decision_put. The package plan contains that root only;
+CC/LD/AR command-line counts in its worker log are0/0/0. Frozen image,
+Native and kernel are not rebuilt. Full producer data and actual queue
+trial are compressed in component/recording-results/decision-retain-prepare-2328.
+
+The existing run.py dry-run prepares all four actual Native/AOT and
+workloads/process shell variants successfully. Its40-arm plan preserves
+the original1640order,10pairs,1000us period,60s workload,5s warmup,
+four threads and original load commands. Only the run name and retained
+bootstrap component change. Each shell starts the global bootstrap owner
+in the background, waits for its ready event before map_create and keeps
+it installed through guest export. The prepared shells and plan are
+compressed in component/recording-results/decision-scopes-preview.
+The ordinary/site request dry-run also succeeds for the original and
+retained decision-put bodies. These requests report independently and do
+not gate the trusted publication. Actual guest publication, completion,
+deadline misses,execution p99,completion-interval p99/max and pgbench TPS
+remain pending; producer success alone supplies none of those results.

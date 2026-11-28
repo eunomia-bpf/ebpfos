@@ -2,39 +2,21 @@
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
   "requests": [
     {
-      "id": "ptview-ebpfos_ptview_bind-original",
-      "baseline": "ptview-ebpfos_ptview_bind-original",
+      "id": "decision-put-original",
+      "baseline": "decision-put-original",
       "family": "ptview-bootstrap",
       "files": "{tree}/inputs/prepared/export/files.json",
       "functions": [
-        "ebpfos_ptview_bind"
+        "ebpfos_rule_decision_put"
       ]
     },
     {
-      "id": "ptview-ebpfos_ptview_bind-repair",
-      "baseline": "ptview-ebpfos_ptview_bind-original",
+      "id": "decision-put-retained",
+      "baseline": "decision-put-original",
       "family": "ptview-bootstrap",
       "files": "{tree}/raw/ptview-retain-closed-20261128/package/files.json",
       "functions": [
-        "ebpfos_ptview_bind"
-      ]
-    },
-    {
-      "id": "ptview-ebpfos_ptview_mm_free-original",
-      "baseline": "ptview-ebpfos_ptview_mm_free-original",
-      "family": "ptview-bootstrap",
-      "files": "{tree}/inputs/prepared/export/files.json",
-      "functions": [
-        "ebpfos_ptview_mm_free"
-      ]
-    },
-    {
-      "id": "ptview-ebpfos_ptview_mm_free-repair",
-      "baseline": "ptview-ebpfos_ptview_mm_free-original",
-      "family": "ptview-bootstrap",
-      "files": "{tree}/raw/ptview-retain-closed-20261128/package/files.json",
-      "functions": [
-        "ebpfos_ptview_mm_free"
+        "ebpfos_rule_decision_put"
       ]
     }
   ]
