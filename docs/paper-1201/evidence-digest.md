@@ -199,7 +199,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
   - 同 guest 双实例：6379 已发布 24,035.345、6380 未发布 5,378.495 GET/s（共享 CPU，不是配对速度比）；
   - 已建立连接接管（2187）：32 个源端口全部 origin=`established_receive`、405,780 次内核回复；2188 把双实例慢的原因定到 cache_miss（6379 的 32 个负载端口最终全因 cache_miss 委派，1,776,168 次内核回复；4 种 miss 键都不在实际安装的 99,997 键缓存里）。
 
-还缺：c642 上 peer 相对整机配置的配对数字。现有 peer 对照（指针追逐 48.6–59.9 ns/op、1.038 倍）来自 2026-11-17 的旧镜像。调试代价只有单窗口。11-27/28 的 KEEP 是"候选 vs 对照"的静态/在线比，**不是**"bound vs machine configuration"的 peer 数字。
+还缺：c642 上 peer 相对整机配置的配对数字。现有 peer 对照来自 2026-11-17 的旧镜像，且**是两个不同的量，不能并成一句**：①指针追逐（`init_on_alloc` 关/开）peer ns/op 中位 machine-off 48.6（IQR 45.0–67.6）、process-on 59.5（47.0–67.7）、process-on-cgroup 59.9（49.1–62.8）——**不是 1.038 倍**（59.9/48.6 = 1.233，区间重叠）；②**1.038 倍是 PostgreSQL 写 tmpfs 页缓存的吞吐比**：绑定臂 1279.82 TPS 对整机臂 1233.60 TPS（区间 1206.61–1335.57 与 1209.62–1296.77 重叠），记录只说"在此负载的 run-to-run 散布之下没显出第二遍清零"。早先我把这两个数写成一个括号，已拆开（`case1-per-process-config/analysis.md` 第 39–101 行）。调试代价只有单窗口。11-27/28 的 KEEP 是"候选 vs 对照"的静态/在线比，**不是**"bound vs machine configuration"的 peer 数字。
 
 ### Case 2 agent 以普通用户改自己的内核 —— 部分
 
