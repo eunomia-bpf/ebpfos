@@ -1663,3 +1663,30 @@ completion-interval p99/max and TPS remain unavailable;the1704,1725,2009
 rows remain unchanged. The earlier observed invalid unlink is still
 __rmqueue_pcplist+0x7f2 in new_slab;its earlier ownership cause is open.
 No timed repeat is scheduled on this unchanged component.
+
+## Decision allocation/release instruction-boundary observation
+
+The retained2272 writer records place two decision-release page returns
+around the first observed invalid new_slab unlink at
+__rmqueue_pcplist+0x7f2. The allocated decision address and the argument
+actually passed to decision_put are still missing from that run. The
+closed graph/lease retention component2302 also faults, so retention alone
+has not identified or corrected the earlier ownership error.
+
+The existing untimed observer now records Native instruction boundaries at
+ebpfos_rule_resolve+0x3f (RAX after kmalloc) and
+ebpfos_operations_for_object+0xe4 (RDI before decision_put). Two execute
+slots and the two populated-zone head slots fit the four hardware slots
+per CPU. Actual registration errors and delivered loss remain evidence.
+The existing two call-site-filtered RAW kmalloc/kfree events start before
+rule publication; full page-allocation/free events are omitted. This
+avoids the all-page source volume which prevented earlier observations
+from reaching view preparation, while retaining the decision interval
+which a view-triggered start could miss. Collector-thread filters and
+streamed gzip remain. This observes ownership; it adds no publication check.
+
+Only the existing diagnostic and its retained-data reader change. The
+actual staged guest Python parses, and git diff --check is clean. The
+original recording component, first-arm command and600s diagnostic limit
+are unchanged. The1640 timed cohort is not repeated on the failed closed
+component. No image, Native kernel, settings, verifier or paper changes.

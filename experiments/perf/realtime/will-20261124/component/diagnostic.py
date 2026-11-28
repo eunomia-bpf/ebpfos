@@ -26,7 +26,6 @@ def guest_head_watch():
     port = os.open('/dev/vport0p1', os.O_WRONLY)
     lock, seen = threading.Lock(), set()
     streams = {cpu: [] for cpu in range(os.cpu_count())}
-    sources_enabled = False
     def report(row):
         print('PTVIEW_PERF '+json.dumps(row), flush=True)
     def drain(cpu):
@@ -62,8 +61,9 @@ def guest_head_watch():
     trace = Path('/sys/kernel/tracing')
     if not (trace/'events/kmem/kmalloc/id').exists():
         subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(trace)])
-    for name, site in (('kmalloc',0xffffffff813e03df),('kfree',0xffffffff813def39),
-                       ('mm_page_alloc',None),('mm_page_free',None),('mm_page_free_batched',None)):
+    # Follow decision ownership from its original allocation; all-page events
+    # hid that interval under loss and traced the virtio sink's own allocator.
+    for name, site in (('kmalloc',0xffffffff813e03df),('kfree',0xffffffff813def39)):
         event = trace/('events/kmem/'+name)
         for cpu in range(os.cpu_count()):
             fd = -1
@@ -80,8 +80,28 @@ def guest_head_watch():
                 streams[cpu].append((fd,ring,identity[0]))
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
                     sample_type=0x104a6,format=(event/'format').read_text()))
+                fcntl.ioctl(fd,0x2400,0)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
+    # Two execute slots per CPU retain the allocation result and the actual
+    # argument immediately before decision_put, beside the two zone heads.
+    # They observe Native instruction boundaries without relocated kprobes.
+    for name, address in (('ebpfos_rule_resolve+0x3f',0xffffffff813e03df),
+                          ('ebpfos_operations_for_object+0xe4',0xffffffff813def34)):
+        for cpu in streams:
+            try:
+                attr = ctypes.create_string_buffer(128)
+                struct.pack_into('<IIQQQQQIIQQ',attr,0,5,128,0,1,0x500af,0,
+                                 4|16|64,1,4,address,1)
+                struct.pack_into('<Q',attr,96,0xff03ff)
+                fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
+                if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
+                identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
+                ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
+                streams[cpu].append((fd,ring,identity[0]))
+                report(dict(event='decision_register',name=name,cpu=cpu,id=identity[0],errno=0))
+            except OSError as error:
+                report(dict(event='decision_register',name=name,cpu=cpu,errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -93,14 +113,6 @@ def guest_head_watch():
             report(dict(event='kmsg_error', errno=error.errno));continue
         match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
         if not match: continue
-        # Component loading generated millions of irrelevant source events
-        # and never reached view preparation in2291. Start at its first zone
-        # notification, emitted before scoped rule publication and mm binding.
-        if not sources_enabled:
-            for cpu_streams in streams.values():
-                for source_fd, _, _ in cpu_streams: fcntl.ioctl(source_fd,0x2400,0)
-            sources_enabled = True
-            report(dict(event='sources_enabled',events=sum(map(len,streams.values()))))
         zone, cpu, address = match.groups();zone, cpu, address = int(zone), int(cpu), int(address,16)
         if address in seen: continue
         seen.add(address)
@@ -192,7 +204,7 @@ def main():
         '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
                   stopped_cpu_observation=a.observe_stall,
-                  question=('Which page allocation/free first overlaps prior ownership across the guest queues?'
+                  question=('Does the local decision release use its allocated object before the first invalid PCP unlink?'
                             if a.watch_pcp else 'Which retained ptview page is returned before the PCP unlink fails?'),
                   sequence=('console lifecycle records' if a.watch_pcp else
                             'existing printk ring sequence from /dev/kmsg'), config=config)
@@ -744,13 +756,23 @@ def decision_report(out):
     from collections import defaultdict
     samples_by_page = defaultdict(list)
     selected_pages = set()
+    boundary_counts = Counter()
     for sample in perf['samples']:
         registers = sample['registers']
         function = symbol(sample['ip'])
         chain = [symbol(a) for a in sample['chain'] if a<0xffffffffffff0000]
         entry = dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
             function=function,chain=chain,self_next=registers.get('RCX')==registers.get('RDX'),registers=registers)
-        for descriptor in {registers.get('RAX'),registers.get('RDX')}:
+        pointer_register = {'ebpfos_rule_resolve+0x3f':'RAX',
+                            'ebpfos_operations_for_object+0xe4':'RDI'}.get(function)
+        descriptors = {registers.get('RAX'),registers.get('RDX')}
+        if pointer_register:
+            pointer = registers.get(pointer_register,0)
+            boundary_counts[function] += 1
+            if 0xffff888000000000 <= pointer < 0xffffc88000000000:
+                descriptors = {0xffffea0000000000 + (((pointer & ~4095)-0xffff888000000000)//4096)*64}
+                entry['pointer_register'] = pointer_register
+        for descriptor in descriptors:
             if descriptor is not None:samples_by_page[descriptor].append(entry)
         if function.startswith('free_frozen_page_commit') and any(c.startswith('ebpfos_operations_for_object+') for c in chain):
             selected_pages.add(registers['RDX'])
@@ -768,6 +790,8 @@ def decision_report(out):
     result = dict(serial_lines=len(text.splitlines()),completion_markers=text.count('RT_COMPONENT_COMPLETE'),
         probe_status=re.findall(r'PTVIEW_DECISION_(?:PROBE|EVENT) (\w+) (\d+)',text),
         allocation_count=len(allocations),free_count=len(frees),distinct_free_pointers=len({f['ptr'] for f in frees}),
+        decision_boundary_samples=dict(boundary_counts),
+        decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
         raw_tracepoint_samples=len(perf['trace_samples']),pointer_rendering='raw' if perf['trace_samples'] else 'hashed',
         samples=len(perf['samples']),decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
