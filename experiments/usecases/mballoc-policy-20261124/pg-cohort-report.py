@@ -49,7 +49,7 @@ for metric in ('scan_ms','tps'):
  values=[r[metric+'_benefit']for r in pairs if r[metric+'_benefit']is not None];median=statistics.median(values)if len(values)==5 else None
  decisions[metric]=dict(benefits=values,median_benefit=median,decision='INCOMPLETE'if median is None else'KEEP'if median>0 and outcomes else'WITHDRAW')
 history=Path(__file__).with_name('pg-cohort-pairs.csv')
-summary=dict(decisions=decisions,original_outcomes_passed=outcomes,arms=rows,extent_rows=sum(len(r[1])for r in results),historical_pairs_separate=[r for r in csv.DictReader(history.open())if r['pair']in ('00','01')],historical_not_pooled=True,limits='Five new pairs only; shared-host load and runqueue retained, no significance claim. r4 trusted tier does not establish static verification. Startup database-cgroup and nested global client-window publications are not separately reconstructed by a final single receipt. Historical extents have incomplete directory populations and do not establish a comparable layout gain. New disk_unmount_rc is reported separately, without adding a performance gate. Extents are original read-only debugfs measurements of per-arm disks retained in Workspace, not copied into Git. Finite-client status flags remain observations; original phase integrity, pg_amcheck and publication outcomes are separate.')
+summary=dict(decisions=decisions,original_outcomes_passed=outcomes,arms=rows,extent_rows=sum(len(r[1])for r in results),historical_pairs_separate=[r for r in csv.DictReader(history.open())if r['pair']in ('00','01')],historical_not_pooled=True,limits='Five new pairs only; shared-host load and runqueue retained, no significance claim. r4 trusted tier does not establish static verification. Startup database-cgroup and nested global client-window publications are not separately reconstructed by a final single receipt. Historical extents have incomplete directory populations and do not establish a comparable layout gain. New disk_unmount_rc is reported separately, without adding a performance gate. Extents are original read-only debugfs measurements of per-arm disks retained in Workspace, not copied into Git. The coordinator may losslessly gzip closed measured images; raw and gzip storage observations are recorded separately, and both image forms are excluded from archives. If both forms exist, gzip may still be in progress. Gunzip before any later image-dependent operation. Finite-client status flags remain observations; original phase integrity, pg_amcheck and publication outcomes are separate.')
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 def archive(item):
  row,extents,source,extent_dir=item;tag=row['pair']+'-'+row['arm'];target=a.out/(tag+'.raw.tar.gz');count=0
@@ -58,13 +58,17 @@ def archive(item):
    if not root.exists():continue
    for path in sorted(root.rglob('*')):
     if path.is_file()or path.is_symlink():f.add(path,arcname=prefix+'/'+str(path.relative_to(root)),recursive=False);count+=1
- disk=raw/('pair-'+tag+'.ext4');stat=disk.stat()if disk.exists()else None
- return dict(file=target.name,files=count,bytes=target.stat().st_size,disk=str(disk),disk_bytes=stat.st_size if stat else None,disk_allocated_bytes=stat.st_blocks*512 if stat else None)
+ disk=raw/('pair-'+tag+'.ext4');compressed=Path(str(disk)+'.gz')
+ def observed_stat(path):
+  try:return path.stat()
+  except FileNotFoundError:return None
+ stat=observed_stat(disk);packed=observed_stat(compressed)
+ return dict(file=target.name,files=count,bytes=target.stat().st_size,disk=str(disk),disk_bytes=stat.st_size if stat else None,disk_allocated_bytes=stat.st_blocks*512 if stat else None,compressed_disk=str(compressed)if packed else None,compressed_disk_bytes=packed.st_size if packed else None,compressed_disk_allocated_bytes=packed.st_blocks*512 if packed else None,disk_storage_observed='raw_and_gzip'if stat and packed else'gzip_only'if packed else'raw_only'if stat else'absent')
 with ThreadPoolExecutor(max_workers=4)as pool:manifest=list(pool.map(archive,results))
 target=a.out/'cohort-metadata.raw.tar.gz'
 with tarfile.open(target,'w:gz',compresslevel=1)as f:
  for path in sorted(raw.iterdir()):
-  if path.is_file()and path.suffix!='.ext4':f.add(path,arcname=path.name,recursive=False)
+  if path.is_file()and not path.name.endswith(('.ext4','.ext4.gz')):f.add(path,arcname=path.name,recursive=False)
 manifest.append(dict(file=target.name,bytes=target.stat().st_size))
 (a.out/'raw-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(json.dumps(dict(decisions=decisions,original_outcomes_passed=outcomes,extent_rows=summary['extent_rows'],archives=len(manifest))))
