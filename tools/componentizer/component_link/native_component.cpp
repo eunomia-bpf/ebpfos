@@ -34,6 +34,50 @@ static std::string text(const json::Object &object, StringRef key) {
   if (!value || value->empty()) report_fatal_error("missing native component name");
   return value->str();
 }
+// Each C varargs call already supplies a complete physical operand list.
+// Keep that list in its native import's BTF instead of asking a fixed BPF
+// call descriptor to represent an ellipsis. The native relocation target,
+// operand values, extension attributes and original function stay unchanged.
+static void specializeVariadicImports(Module &module) {
+  SmallVector<CallBase *,16> calls;
+  for(Function &function:module)for(BasicBlock &block:function)for(Instruction &instruction:block)
+    if(auto *call=dyn_cast<CallBase>(&instruction))
+      if(auto *callee=call->getCalledFunction();callee && callee->isDeclaration() &&
+          !callee->isIntrinsic() && callee->isVarArg())calls.push_back(call);
+  DIBuilder debug(module,true);
+  for(CallBase *call:calls) {
+    Function *callee=call->getCalledFunction();auto *scope=callee->getSubprogram();
+    if(!scope || !scope->getType())continue;
+    auto source=scope->getType()->getTypeArray();
+    SmallVector<Type *,16> parameters;SmallVector<Metadata *,16> descriptions;
+    descriptions.push_back(source.size()?source[0]:nullptr);
+    bool represented=true;
+    for(unsigned index=0;index<call->arg_size();++index) {
+      Type *type=call->getArgOperand(index)->getType();parameters.push_back(type);
+      if(index<callee->arg_size() && index+1<source.size())descriptions.push_back(source[index+1]);
+      else if(type->isPointerTy())descriptions.push_back(debug.createPointerType(nullptr,64));
+      else if(type->isIntegerTy())descriptions.push_back(debug.createBasicType(
+          "__component_vararg_bits",type->getIntegerBitWidth(),dwarf::DW_ATE_unsigned));
+      else {represented=false;break;}
+    }
+    if(!represented)continue;
+    auto *physical=FunctionType::get(callee->getReturnType(),parameters,false);
+    std::string target=ebpfos::nativeImportTarget(*callee).str();
+    std::string name=ebpfos::nativeImportName(module,target,physical);
+    auto *entry=module.getFunction(name);
+    if(!entry) {
+      entry=Function::Create(physical,GlobalValue::ExternalLinkage,name,module);
+      entry->copyAttributesFrom(callee);entry->setCallingConv(callee->getCallingConv());
+      entry->setSection(".ksyms");entry->setDSOLocal(false);
+      auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray(descriptions));
+      entry->setSubprogram(debug.createFunction(scope->getScope(),name,name,scope->getFile(),
+          scope->getLine(),signature,scope->getScopeLine(),scope->getFlags(),DISubprogram::SPFlagZero));
+      ebpfos::renameNativeImport(*entry,name,target);
+    }
+    call->setCalledFunction(entry);
+  }
+  debug.finalize();
+}
 static bool operationsMaps(Module &module, const json::Object &component,
  DIBuilder &debug, DIFile *file, DIType *integer, bool prefixed) {
   auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
@@ -206,6 +250,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     function.deleteBody();function.setSection("");
     function.setLinkage(GlobalValue::ExternalLinkage);
   }
+  specializeVariadicImports(*module);
   // Retained lowered units can still carry ordinary native declarations.
   // Describe their existing boundary just as Source extraction does, so
   // LLVM emits the extern DATASEC records consumed by libbpf.
