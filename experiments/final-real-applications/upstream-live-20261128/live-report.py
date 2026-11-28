@@ -2,7 +2,9 @@
 import argparse,bisect,csv,gzip,json,lzma,statistics,tarfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);p.add_argument('--m10',action='store_true',help='read the existing four-family M10 phase observations');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);p.add_argument('--m10',action='store_true',help='read the existing four-family M10 phase observations');p.add_argument('--stream-plan',type=Path,help='report ordered versions, failures and their application windows');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+if a.stream_plan:
+    stream_plan=json.loads(a.stream_plan.read_text());a.switching_only=True;a.switches=len(stream_plan['records'])+1
 def read_json(path,default=None):
  for ext,reader in [('',lambda p:p.read_bytes()),('.gz',lambda p:gzip.decompress(p.read_bytes())),('.xz',lambda p:lzma.decompress(p.read_bytes()))]:
   candidate=Path(str(path)+ext)
@@ -171,6 +173,66 @@ if a.m10:
         limit='post-detach hardware watch at each recorded program entry through the original3s ID query and subsequent3s vmalloc query; private interior entry points and physical reclamation remain separately bounded')
     csvout('m10-withdrawn-root-watches.csv',[{k:r.get(k)for k in ['composition_phase','program_id','arm_reply','hardware_hit','begin_host_ns','stop_host_ns','after_watch_code_reply','task_comm','observed_cgroup_id','expected_cgroup_id','task_matches_application','observer_error']}for r in watched])
     (a.out/'m10-observations.json.gz').write_bytes(gzip.compress(json.dumps(m10).encode(),compresslevel=1))
+if a.stream_plan:
+    steps=controller.get('steps',[]);step_rows=[];entry_rows=[];candidate_rows=[]
+    transitions_by_index={r['index']:r for r in controller.get('transitions',[])}
+    for index,planned in enumerate(stream_plan['records'],1):
+        observed=next((r for r in steps if r['index']==index),{})
+        functions=observed.get('functions',[])
+        errors=list(observed.get('errors',[]))
+        receipt=read_json(a.source/('guest/stream-'+str(index-1)+'/publication.json'),{})
+        loads={copy['load']['program']:copy['load'] for function in receipt.get('functions',[])
+               for copy in function.get('copies',[])if copy.get('load')}
+        for member in functions:
+            load=loads.get(member['program'],{})
+            binding=load.get('target_binding')or{}
+            entry_rows.append(dict(index=index,commit=planned['commit'],**member,
+                target_binding_error=binding.get('error'),
+                refusal=load.get('native_rejection')or load.get('rejection')))
+        text=[r for r in functions if not r['table_only']]
+        bound=observed.get('bound_entries',0)
+        requested=planned.get('entries',0)
+        if isinstance(requested,list):requested=len(requested)
+        transition=transitions_by_index.get(index,{})
+        duration=(transition['end_ns']-transition['begin_ns'])/1e6 if transition else None
+        cg=[r['max_inter_response_gap_ms']for r in gaps if r['transition']=='update'and r['index']==index and r['max_inter_response_gap_ms']is not None]
+        def percentile(values,q):
+            values=sorted(values);return values[max(0,__import__('math').ceil(q*len(values))-1)]if values else None
+        prefix=planned.get('prefix_complete')
+        full=bool(observed.get('applied'))and bound==len(text)and len(functions)==requested and not errors
+        row=dict(index=index,stage=planned.get('stage'),commit=planned['commit'],
+            aliases=';'.join(x['commit']for x in planned.get('aliases',[])),
+            package_present=bool(planned.get('package')),observed=bool(observed),
+            any_entry_applied=observed.get('applied'),all_produced_text_entries_applied=full,
+            source_prefix_complete=prefix,requested_entries=requested,produced_text_entries=len(text),
+            table_only_entries=sum(r['table_only']for r in functions),bound_entries=bound,
+            cumulative_bound_functions=observed.get('cumulative_bound_functions'),
+            named_causes='; '.join(errors),selection_returncode=observed.get('selection_returncode'),
+            selection_errno=observed.get('selection_errno'),policy_syscall_ms=duration,
+            client_gap_population=len(cg),client_gap_median_ms=statistics.median(cg)if cg else None,
+            client_gap_p95_ms=percentile(cg,.95),client_gap_p99_ms=percentile(cg,.99),
+            client_gap_max_ms=max(cg)if cg else None,loader_returncode=observed.get('loader_returncode'))
+        step_rows.append(row)
+        candidate_rows.append(dict(index=index,commit=planned['commit'],observable_version=planned.get('stage',planned['commit']),
+            independent_version=True,any_entry_applied=observed.get('applied'),source_prefix_complete=prefix))
+        for alias in planned.get('aliases',[]):
+            candidate_rows.append(dict(index=index,commit=alias['commit'],observable_version=planned.get('stage',planned['commit']),
+                independent_version=False,any_entry_applied=None,source_prefix_complete=False))
+    csvout('stream-steps.csv',step_rows);csvout('stream-entries.csv',entry_rows);csvout('stream-candidates.csv',candidate_rows)
+    csvout('stream-windows.csv',[dict(row,version_commit=stream_plan['records'][int(row['segment'])-1]['commit']
+        if 1<=int(row['segment'])<=len(stream_plan['records'])else'image')for row in segments])
+    summary.update(decision='STREAM_OBSERVATIONS',pairs=0,primary=None,
+        distinct_version_records=len(step_rows),candidate_records=len(candidate_rows),
+        any_entry_applied=sum(r['any_entry_applied']is True for r in step_rows),
+        all_produced_text_entries_applied=sum(r['all_produced_text_entries_applied']for r in step_rows),
+        per_step=step_rows,rollback_returncode=controller.get('rollback_returncode'),
+        complete=bool(source)and len(steps)==len(step_rows)and len(segments)==(len(step_rows)+2)*len(kinds),
+        original_outcomes_passed=source.get('passed')is True,
+        controller=controller,scope='One ordered cumulative entry stream and one final image rollback; aliases are not independent updates. '
+            'Per-step syscall has one observation; client-gap quantiles describe clients, not repeated publications. '
+            'Incomplete source prefixes, table-only bodies and unexecuted entries do not establish complete patch application. '
+            'Host UART and guest PG clock limitations remain; no benefit verdict or physical reclamation claim.')
+    summary.pop('m10_guarantees',None)
 supporting=read_json(a.source/'guest/map-create-publication.json')
 summary['supporting_dependency_receipt']={k:supporting.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}if supporting else None
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
