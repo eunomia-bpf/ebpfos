@@ -2562,3 +2562,15 @@ the earlier allocator writer. Inactive-task saved stacks were not observed;
 that is the next missing observation, without repeating the timed arm or
 adding allocator checks. No corrected-publication or performance claim is
 supported by these idle CPU records. Summary: silent-bootstrap-run-2385.
+
+The same stopped-CPU observer now also walks the process-leader list and
+reads saved switch frames/stacks. Offsets come from the frozen Native BTF:
+task_struct.tasks904, thread2376, thread_struct.sp24 and saved frame bp40/
+return48; task_struct is2560bytes. It uses the existing bpftool/BTF reader,
+not offsets from the live source checkout. Up to512leader records and their
+16KiB stacks are retained in compressed raw, including raw memory on which
+later frame interpretation depends. This does not enumerate every thread
+in a group, and a running task's saved SP may be stale. It adds no guest
+instruction, software probe, breakpoint, publication condition or timing run.
+The next untimed observation addresses the specific missing inactive-task
+evidence in2385; four idle CPU records alone cannot choose a source fix.

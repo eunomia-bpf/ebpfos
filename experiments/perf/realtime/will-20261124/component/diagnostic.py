@@ -463,6 +463,21 @@ class PageWriteObservation:
         self.buffer, self.worker = b'', None
         self.snapshot_after_seconds, self.timer = snapshot_after_seconds, None
         self.start_lock = Lock()
+        self.task_layout = None
+        if snapshot_after_seconds is not None:
+            from tools.aot.elf import btf_dump
+            import subprocess
+            wanted = {'task_struct', 'thread_struct', 'inactive_task_frame'}
+            types = {row['name']:row for row in btf_dump(native)
+                     if row.get('kind') == 'STRUCT' and row.get('name') in wanted}
+            fields = {name:{member['name']:member['bits_offset']//8
+                           for member in row['members']} for name,row in types.items()}
+            symbols = subprocess.check_output(['nm', '-n', str(native)], text=True)
+            init_task = next(int(row.split()[0], 16) for row in symbols.splitlines()
+                             if len(row.split()) == 3 and row.split()[2] == 'init_task')
+            self.task_layout = dict(init_task=init_task, fields=fields,
+                task_bytes=types['task_struct']['size'], frame_bytes=types['inactive_task_frame']['size'])
+            (out/'task-layout.json').write_text(json.dumps(self.task_layout, indent=2)+'\n')
 
     def begin_observation(self):
         import threading
@@ -498,6 +513,8 @@ class PageWriteObservation:
                     scheduled_snapshot_seconds=self.snapshot_after_seconds))
                 engine.register_number('rip')
                 self.capture_stall(engine, record)
+                if self.task_layout is not None:
+                    self.capture_tasks(engine, record)
             except Exception as error:
                 record(dict(event='observer_error',error=str(error)))
             finally:
@@ -537,6 +554,62 @@ class PageWriteObservation:
                 rbp = int.from_bytes(raw[:8], 'little')
             record(dict(event='stall_cpu', thread=thread, selected=selected,
                 registers=registers, stack_chunks=chunks, frames=frames, **row))
+
+    def capture_tasks(self, engine, record):
+        """Read process leaders and their saved stacks while CPUs are stopped.
+
+        The task list and saved switch-frame layout come from this Native's
+        BTF. Raw stacks are compressed; no guest code or breakpoint is added.
+        Running-task saved SPs can be stale, so these are observations rather
+        than an unwind proof or an assertion about every thread in a group.
+        """
+        import gzip
+        layout = self.task_layout
+        task_fields = layout['fields']['task_struct']
+        thread_fields = layout['fields']['thread_struct']
+        frame_fields = layout['fields']['inactive_task_frame']
+        def memory(address, length):
+            chunks = [bytes.fromhex(engine.request(f'm{at:x},{min(1024,address+length-at):x}'))
+                      for at in range(address, address+length, 1024)]
+            return b''.join(chunks)
+        def integer(raw, offset, width=8):
+            return int.from_bytes(raw[offset:offset+width], 'little')
+        task = layout['init_task']
+        seen = set()
+        with gzip.open(self.out/'task-stacks.jsonl.gz', 'wt', compresslevel=1) as stream:
+            while task not in seen and len(seen) < 512:
+                seen.add(task)
+                try:
+                    raw = memory(task, layout['task_bytes'])
+                    row = dict(event='saved_task', task=task,
+                        pid=integer(raw, task_fields['pid'], 4),
+                        tgid=integer(raw, task_fields['tgid'], 4),
+                        state=integer(raw, task_fields['__state'], 4),
+                        comm=raw[task_fields['comm']:task_fields['comm']+16].split(b'\0',1)[0].decode(errors='replace'),
+                        mm=integer(raw, task_fields['mm']),
+                        stack=integer(raw, task_fields['stack']),
+                        saved_sp=integer(raw, task_fields['thread']+thread_fields['sp']))
+                    if row['stack'] and row['saved_sp']:
+                        stack = memory(row['stack'], 16384)
+                        row['stack_bytes_hex'] = stack.hex()
+                        offset = row['saved_sp']-row['stack']
+                        if 0 <= offset <= len(stack)-layout['frame_bytes']:
+                            row['saved_return'] = integer(stack, offset+frame_fields['ret_addr'])
+                            bp = integer(stack, offset+frame_fields['bp'])
+                            frames = []
+                            while row['stack'] <= bp < row['stack']+len(stack)-16 and bp not in frames:
+                                frames.append(bp)
+                                bp = integer(stack, bp-row['stack'])
+                            row['frame_returns'] = [integer(stack, bp-row['stack']+8) for bp in frames]
+                    stream.write(json.dumps(row)+'\n')
+                    task = integer(raw, task_fields['tasks'])-task_fields['tasks']
+                except Exception as error:
+                    stream.write(json.dumps(dict(event='saved_task_error', task=task, error=str(error)))+'\n')
+                    record(dict(event='saved_task_error', observed=len(seen)))
+                    break
+            record(dict(event='saved_task_summary', observed=len(seen),
+                bound_reached=len(seen)==512, returned_to_init=task==layout['init_task'],
+                scope='process leaders; saved SP can be stale for a running task'))
 
     def finish(self):
         self.stopping.set()
