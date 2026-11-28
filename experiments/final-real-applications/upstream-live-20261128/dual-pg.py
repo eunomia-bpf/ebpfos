@@ -34,7 +34,7 @@ def guest_main():
   if loader and loader.poll()is None:loader.terminate();loader.wait()
  finally:
   for name,process,stdout,stderr,record in clients:
-   if process.poll()is None:process.send_signal(signal.SIGINT)
+   if process.poll()is None:process.send_signal(signal.SIGALRM)
    record['returncode']=process.wait();stdout.close();stderr.close()
   if tail and tail.poll()is None:tail.terminate();tail.wait()
   for stream in streams:stream.close()

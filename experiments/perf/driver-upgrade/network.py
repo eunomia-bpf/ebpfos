@@ -629,8 +629,7 @@ if [ -e /output/callback-witness/ready.json ]; then
   $bb sleep .05
  done
 fi
-'''if getattr(a,'callback_witness',False)else'')+('$bb touch /output/segment-workloads-stop\n'if a.build_data_disk else'')+(captures['rollback']if captures else'')+(''''''+('wait "$segment_build_pid"\necho $? > /output/segment-build-loop.rc\n'if a.build_data_disk else'')+'''kill -INT "$segment_pg_pid"
-wait "$segment_pg_pid"
+'''if getattr(a,'callback_witness',False)else'')+('$bb touch /output/segment-workloads-stop\n'if a.build_data_disk else'')+(captures['rollback']if captures else'')+(''''''+('wait "$segment_build_pid"\necho $? > /output/segment-build-loop.rc\n'if a.build_data_disk else'')+('kill -ALRM "$segment_pg_pid"\n'if getattr(a,'postgres_data_disk',None)else'kill -INT "$segment_pg_pid"\n')+'''wait "$segment_pg_pid"
 echo $? > /output/segment-pgbench.rc
 pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 -h /data/pg/socket -U postgres postgres > /output/segment-pg-check.txt 2>/output/segment-pg-check.stderr
 echo $? > /output/segment-pg-check.rc
