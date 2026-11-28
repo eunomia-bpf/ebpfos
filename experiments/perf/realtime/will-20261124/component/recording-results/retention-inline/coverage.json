@@ -1,0 +1,12 @@
+[
+  {
+    "function": "ebpfos_ptview_bind",
+    "free_mapping_refs": 0,
+    "free_page_calls": 0
+  },
+  {
+    "function": "ebpfos_ptview_mm_free",
+    "free_mapping_refs": 0,
+    "free_page_calls": 0
+  }
+]

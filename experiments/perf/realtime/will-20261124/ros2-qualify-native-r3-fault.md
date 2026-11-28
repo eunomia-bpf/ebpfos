@@ -429,3 +429,12 @@ publication roots. This is a correction of the component's actual lifetime
 behavior,not a new allocator hypothesis. Its load IR must be retained beside
 the run; the earlier PCP writer remains unidentified. No extra call-path
 check,image build,period change or timing-policy change is introduced.
+
+Producer2168 completed0 and emitted the two trusted view roots. Both retained
+load IR bodies contain0 free_mapping references and0 free_page calls: unlike
+2146,this component actually removes the Native free-helper path from the
+changed roots. The scoped arm now uses this corrected coverage before bind,
+with the original1640 forty-arm commands,1000us period and unchanged inputs.
+Normal/site diagnostics use the same component beside the scoped run and
+are not publication dependencies. This still does not identify the original
+PCP writer or establish successful scoped execution before a real result.
