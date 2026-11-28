@@ -1,0 +1,7 @@
+{
+  "job": 2200,
+  "trial": "1795847366215434080",
+  "returncode": 0,
+  "output": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-trace-userspace-20261128",
+  "kernel_or_image_build": false
+}
