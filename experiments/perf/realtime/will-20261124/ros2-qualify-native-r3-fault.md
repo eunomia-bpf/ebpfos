@@ -1038,3 +1038,13 @@ image,measurement command or period. The recording package and first-arm
 commands remain unchanged. The earlier PCP writer and corrected component
 remain pending;no timed cohort is repeated or new performance row claimed.
 1704/1725/2009 and bounded release2171 remain unchanged;agent loop paused.
+
+
+2249/trial1795860762592934532 selects the committed stall snapshot as
+VERIFY/kvm,8GiB reference,with25GiB available before submission. Actual
+prepared4 shells pass sh-n and the configuration records stopped-CPU
+observation enabled. The selected request is retained beside preparation.
+No debugger breakpoint is armed by this mode;the first reported RCU stall
+triggers one all-vCPU snapshot. Actual stopped PCs,stack bytes,frame chains
+and any observation error await this job's own records. The earlier writer,
+corrected publication and scoped1640 timing remain unresolved.
