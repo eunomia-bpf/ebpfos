@@ -220,7 +220,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 按操作员记录 9b2312e512 重判 30 次构建提交，**5 组 kept**：1794（−1.708308873 s）、1860（−0.652358035 s）、1875（−16.950225115 s）、1921（−0.176892355 s），加 1623；首个 kept 收益为 1623，自 producer 1452 起 25,777.788270558 s（`case2-result.md`，78289b0587）。
 - 服务侧 tcp_poll 中位 −87.8 ms kept，但 **trusted 1 / verified 0**，普通验证第 100 条指令 −13 拒绝（1903，4bb9b583b4）。
 - 全内核构建环的候选走的是**另一层**：2060 的五个候选、2069 的 word8 五臂、2073、以及 1921 的五个候选**实际加载 verified 1 / trusted 0**，发布/恢复 1 个入口、错误 0（`linux-kernel-agent-20261127/analysis.md`）。所以 case 2 既有 verified 层发布，也有 trusted 层发布，两者并存；verified 层本身没带来更好结果（2060 中位 +19.257882332 s、word8 +7.360024626 s 都 WITHDRAW）。
-- 全内核构建环：7 个新提案 5 拒 2 撤回（memset 中位 +19.257882332 s、word8 +7.360024626 s），首个全内核五对（复用 1508/1510）准备就绪、未计时（b86656c76d）。
+- 全内核构建环：7 个新提案 5 拒 2 撤回（memset 中位 +19.257882332 s、word8 +7.360024626 s），首个全内核五对（复用 1508/1510 的 clockevents 包，两臂普通/对照 verified 0、候选站点 OPEN46）准备就绪、**未计时**（b86656c76d）。
+- 11-28 20:40 又准备了一个（`build-wide-20261128/plan.md`）：走 Native `handle_mm_fault` 入口替换 `do_read_fault` 的冷读填充，复用既有 runner 与 `case2-keep-rule.json` 的五对中位规则，**尚未生产、未计时**。
 
 还缺：
 - 真实 agent 在 LLVM、npm 上的任务时间。已跑 Linux tools/lib/api、libbpf，以及 11-27 起的全内核构建环（首个全内核五对未计时）。
