@@ -1,0 +1,17 @@
+{
+  "job": "2323",
+  "trial": "1795892469460147602",
+  "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2323/trials/1795892469460147602/request.json --home /workspaces/store/queue",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T19:01:09.963248433Z",
+      "start": "2026-11-28T19:01:10.084851254Z"
+    }
+  },
+  "code": "375c54c734",
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8,
+  "available_gib_preflight": 22,
+  "process_address_space_gib": 12
+}

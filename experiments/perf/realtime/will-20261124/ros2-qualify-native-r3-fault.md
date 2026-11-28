@@ -1814,3 +1814,13 @@ Registration itself remains asynchronous: missing early coverage must still
 be reported. No corrected component or scoped timing is claimed. The
 existing retention helper is also exposed for complete compressed diagnostic
 and selected-trial archival; it does not inspect or gate publication.
+
+2323/trial1795892469460147602 starts19:01:10UTC from375c54c734,
+VERIFY/kvm/8GiB reference and12GiB process address-space limit,with22GiB
+available at preflight. All four actual staged shells pass sh-n and the
+staged observer parses. The selected queue request and prepared data are
+retained in recording-results/unlink-view-trigger-prepare-2323. It runs
+only the original untimed first arm; the new execution-registration timing
+is not a component repair. Earliest invalid unlink, actual registration
+coverage and losses remain to be collected. Original1640scoped set remains
+pending,1704/1725/2009 unchanged,with no new scoped metric or repair claim.
