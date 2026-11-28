@@ -1,0 +1,8 @@
+{
+  "job": 2206,
+  "trial": "1795848148346735061",
+  "returncode": 0,
+  "binary": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128/trace",
+  "sha256": "491881e5f6d31ce6979a3ae99643c17e3cca182ec364db42494a5a180a4d05eb",
+  "kernel_or_image_build": false
+}
