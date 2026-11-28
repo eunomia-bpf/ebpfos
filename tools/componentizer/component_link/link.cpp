@@ -569,7 +569,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
           for(auto *description:descriptions) {
             auto *old=description->getVariable();
             auto *revised=DIGlobalVariable::getDistinct(context,old->getScope(),
-                old->getName(),global.getName(),old->getFile(),old->getLine(),old->getType(),
+                global.getName(),global.getName(),old->getFile(),old->getLine(),old->getType(),
                 false,old->isDefinition(),old->getStaticDataMemberDeclaration(),
                 old->getTemplateParams(),old->getAlignInBits(),old->getAnnotations());
             global.addDebugInfo(DIGlobalVariableExpression::get(context,revised,description->getExpression()));
