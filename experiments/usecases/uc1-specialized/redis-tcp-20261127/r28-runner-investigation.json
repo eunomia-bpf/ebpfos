@@ -244,5 +244,12 @@
   },
   "fix": "journal PID+start identities;durable cancellation callback and handled-signal path reap owned descendants across sessions;pidfd signals prevent PID-reuse targeting",
   "current_old_pids": "historical2125/2127-associated roots/QEMUs already gone at inspection;no foreign job killed",
-  "causal_limit": "extra untracked VMs and cancellation leak verified;not a proof that every throughput/p99 difference is solely caused by them"
+  "causal_limit": "extra untracked VMs and cancellation leak verified;not a proof that every throughput/p99 difference is solely caused by them",
+  "coordinator_confirmation": "02:50UTC coordinator confirms2125/2127 run.py and both4vCPU guests survived queue cancellation until02:49 exact-PID cleanup;rerun authorized for this named bug",
+  "corrective_first_control": {
+    "job": 2144,
+    "get_rps": 34728.25,
+    "p99_ms": 2.695,
+    "scope": "one control arm;no paired-gain verdict"
+  }
 }

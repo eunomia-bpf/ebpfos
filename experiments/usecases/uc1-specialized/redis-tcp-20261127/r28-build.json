@@ -191,5 +191,7 @@
   "runner_fix_commit": "3e35bd24a8",
   "corrective_cohort_job": 2144,
   "corrective_cohort_receipt": "/workspaces/store/queue/job-2144/trials/1795834742670049178/receipt.json",
-  "corrective_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-cohort-cancel-fix-20261128"
+  "corrective_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-cohort-cancel-fix-20261128",
+  "corrective_first_control_rps": 34728.25,
+  "corrective_first_control_p99_ms": 2.695
 }
