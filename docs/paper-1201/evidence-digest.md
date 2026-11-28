@@ -262,13 +262,13 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 | RQ | 状态 | 依据与缺口 |
 |---|---|---|
-| RQ1 自动化与覆盖 | 部分 | 六个数已发布，但 01/02 来自 7538567c23；LTP 214、kselftest 125 一致；执行计数只有下界 996（phobos） |
+| RQ1 自动化与覆盖 | 部分 | 六个数已发布，但 01/02 来自 7538567c23；LTP 214、kselftest 125 一致；执行计数下界 996（phobos），并入最终镜像四个计数臂后 **1,286 个不同入口 / 31,692 个定义的 3.68%**（b6d4eaf4eb） |
 | RQ2 换成不同实现 | 部分 | virtio、ext4 全包换上并回滚，Native/AOT 各 10 对；差别不可归因；策略：**W2 namei 真实构建已跑并撤回**（中位 +5.769 s，8e8b6431d1），**W3 Bazel action 已跑并撤回**（+395.42 ms / +10.45%，14f169a4f8），W1 1429 的 1,293 个根只编出 655 个（2214b99ea4）未运行；系统调用：namei select_portal 未开始；case 4 P1 mballoc 十格终局 incomplete（693995ca44）；第 21 项 14 个版本 824 行中 43 行产出、781 行 producer 失败，在线成功 0（7508b77419、b448d997d9） |
 | RQ3 组合 | 完成（功能） | M10 16 个阶段；ext4 两个 cgroup 2385/2400；case 4。都是 trusted 层；2400 写明没有证明 peer 零执行 |
 | RQ4 保证 | 部分 | 第 8 项完成（混用 0）；退役缺口 2472 只靠实验侧 holder 绕开（见矛盾 6）；重复启动 Native 6 次 2 过 4 败，AOT 7 次 3 过 4 败，失败原因是 guest OOM 或 HTTP 连续性；释放代码派发观测为 0：Native 646 次回调、AOT 765 次 |
 | RQ5 安全准入 | 部分 | 函数级份额 66–70%（下界）；整组件：ext4 Native 106/842（12.6%）、AOT 99/842（11.8%）、virtio 21/101（20.8%）；分层替换 1338（virtio，2534a0b29c）、1386（ext4 Native，72c1a60eab）、1720（ext4 AOT 99/743，c83292f1b4）通过，virtio AOT 分层未运行；检查器误拒 11/28；真实修复 102/103 open |
 | RQ6 代价 | 部分 | 共享主机真实应用表已有；安静主机 120 臂**已跑**（105 读/15 排除，三臂同轮次，`quiet-host-20261124` 3fc22b9429：nginx aot/sto 0.6275、PostgreSQL 0.5049、Redis SET/GET 见报告）；逐调用代价缺 |
-| RQ7 用途 | 部分 | case 1、4 有数（4 的收益为负），case 2 五个 kept 组（78289b0587），case 3 有 PREEMPT_RT 对照（4c0229a235），case 5 有 gVisor/VM 对照（048ec1cdf0）、漏洞仍缺；第 25 项对照表 8 行（84e75b2d48），只有 sched_ext 有历史计时 |
+| RQ7 用途 | 部分 | case 1、4 有数（4 的收益为负），case 2 五个 kept 组（78289b0587），case 3 有 PREEMPT_RT 对照（4c0229a235），case 5 有 gVisor 容器臂 0.073、verified 视图 0.676、VM 对照（048ec1cdf0）与 7.1.8 后回归（内外都 FAIL），3 个 CVE 仍缺；第 25 项对照表 8 行（84e75b2d48），只有 sched_ext 有历史计时 |
 
 ---
 
