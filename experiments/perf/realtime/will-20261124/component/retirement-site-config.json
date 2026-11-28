@@ -2,39 +2,21 @@
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
   "requests": [
     {
-      "id": "retirement-entry_retire_work-original",
-      "baseline": "retirement-entry_retire_work-original",
+      "id": "retirement-entry_alloc-original",
+      "baseline": "retirement-entry_alloc-original",
       "family": "retirement-bootstrap",
       "files": "{tree}/inputs/prepared/export/files.json",
       "functions": [
-        "entry_retire_work"
+        "entry_alloc"
       ]
     },
     {
-      "id": "retirement-entry_retire_work-repair",
-      "baseline": "retirement-entry_retire_work-original",
+      "id": "retirement-entry_alloc-repair",
+      "baseline": "retirement-entry_alloc-original",
       "family": "retirement-bootstrap",
-      "files": "{tree}/raw/retirement-bootstrap-20261127/package/files.json",
+      "files": "{tree}/raw/retirement-bootstrap-closure-20261128/package/files.json",
       "functions": [
-        "entry_retire_work"
-      ]
-    },
-    {
-      "id": "retirement-entry_release_work-original",
-      "baseline": "retirement-entry_release_work-original",
-      "family": "retirement-bootstrap",
-      "files": "{tree}/inputs/prepared/export/files.json",
-      "functions": [
-        "entry_release_work"
-      ]
-    },
-    {
-      "id": "retirement-entry_release_work-repair",
-      "baseline": "retirement-entry_release_work-original",
-      "family": "retirement-bootstrap",
-      "files": "{tree}/raw/retirement-bootstrap-20261127/package/files.json",
-      "functions": [
-        "entry_release_work"
+        "entry_alloc"
       ]
     }
   ]

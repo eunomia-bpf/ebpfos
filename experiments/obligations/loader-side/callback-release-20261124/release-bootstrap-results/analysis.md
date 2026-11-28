@@ -72,3 +72,13 @@ package. The producer now compiles every supplied definition while selecting
 only --roots for publication,matching source_proposal's existing separation
 of functions and targets. This retains the supplied private providers in the
 component closure without publishing them as independent image entries.
+
+Producer2169/trial1795840036910526426 completed0. The entry_alloc load IR
+contains both private callback definitions and stores their actual function
+references:0 Native-address relocations for either helper. Both definitions
+and their caller therefore form one trusted component root. This corrects
+the missing worker-pointer coverage of2151/2166/2167. Full production,
+selected requests and load IR are retained under closure/. The next retained
+callback regression uses this component before candidate publication,with
+the original11 segments/10 transitions/30s commands and no userspace candidate
+FD holder. Normal/site diagnostics are beside publication,not a gate.
