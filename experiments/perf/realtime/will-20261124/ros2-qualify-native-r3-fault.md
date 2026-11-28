@@ -2264,3 +2264,26 @@ component/recording-results/generic-unlink-reader-2360/selection.json.
 Actual newly selected earlier removals and their histories await this
 analysis. A new invalid row must be joined to its preceding mutations
 before assigning an earlier owner or preparing the corrected component.
+
+2360 returned0 in121.218s,decoding all12894409147bytes of2255.
+Its241724selected rows contain exactly two malformed unlink-before events,
+both CPU3:465.589171 has prev different from head and next equal to head;
+465.589318 has next0 and poison prev. The first was present among earlier
+selected mapping-page rows but omitted from the old invalid list. No
+additional earlier malformed unlink was found in the delivered stream.
+All mutation counts and2341loss markers remain unchanged. The first
+prev names another page descriptor,node-aligned;four delivered mutations
+for that neighbor occur on CPU0,with its successful allocation at465.585455.
+This is not evidence of the writer which made CPU3's head name the root.
+Full derived report,result and selected final trial are retained in
+generic-unlink-reader-2360. No guest or timed command was repeated.
+
+The earlier all-CPU write observer2334 watched only CPU3-owned heads and
+faulted on CPU2. The next observer covers all four Normal-zone order0
+unmovable heads,on all four execution CPUs,using all four hardware slots
+per CPU. Retained seed addresses allow arming before asynchronous notices.
+It omits software allocator probes and execution traps;the filtered decision
+RAW sources remain. Actual registrations and seed correspondence are
+reported beside the result. Other zones/migratetypes and any interval
+before arming remain outside this observation. No allocator or publication
+check,component body,image,Native,benchmark or paper changes.

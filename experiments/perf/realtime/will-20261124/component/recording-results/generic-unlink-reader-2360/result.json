@@ -1,0 +1,49 @@
+{
+  "job": 2360,
+  "trial": "1795902829319258857",
+  "returncode": 0,
+  "elapsed_seconds": 121.218,
+  "bytes": 12894409147,
+  "counts": {
+    "pcp_unlink_before": 9979835,
+    "pcp_unlink_after": 9979831,
+    "pcp_free_before": 13986278,
+    "pcp_free_after": 13986273,
+    "pcp_bulk_before": 5891267,
+    "pcp_bulk_after": 5891270
+  },
+  "selected_count": 241724,
+  "loss_markers": 2341,
+  "invalid_count": 2,
+  "invalid_unlinks": [
+    {
+      "cpu": 3,
+      "time": 465.589171,
+      "event": "pcp_unlink_before",
+      "page": 18446719884534886848,
+      "node": 18446719884534886856,
+      "next": 18446612687369181920,
+      "prev": 18446719884536264456,
+      "head": 18446612687369181920,
+      "first": 18446719884534886856,
+      "last": 18446719884534886856,
+      "function": "__rmqueue_pcplist+0x7eb"
+    },
+    {
+      "cpu": 3,
+      "time": 465.589318,
+      "event": "pcp_unlink_before",
+      "page": 18446719884534886848,
+      "node": 18446719884534886856,
+      "next": 0,
+      "prev": 16045481047390945570,
+      "head": 18446612687369181920,
+      "first": 18446719884534886856,
+      "last": 18446719884536264456,
+      "function": "__rmqueue_pcplist+0x7eb"
+    }
+  ],
+  "new_guest": false,
+  "repaired_publication": false,
+  "new_scoped_metrics": false
+}
