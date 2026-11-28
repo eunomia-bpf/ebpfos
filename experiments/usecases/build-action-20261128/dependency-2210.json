@@ -1,0 +1,15 @@
+{
+  "source_commit": "623fcce634",
+  "source_config": "configs/benchmarks/workload-sources.mk",
+  "source_fetch_recipe": "mk/workload.mk",
+  "version": "6.5.0",
+  "url": "https://github.com/bazelbuild/bazel/releases/download/6.5.0/bazel-6.5.0-linux-x86_64",
+  "path": "/workspaces/store/trees/edit-loop-native/raw/bazel-action-dependencies-20261128/bazel-6.5.0-linux-x86_64",
+  "bytes": 54809867,
+  "curl_returncode": 0,
+  "sha256": "a40ac69263440761199fcb8da47ad4e3f328cbe79ffbf4ecc14e5ba252857307",
+  "expected_sha256": "a40ac69263440761199fcb8da47ad4e3f328cbe79ffbf4ecc14e5ba252857307",
+  "original_pin_matches": true,
+  "image_or_kernel_build": false,
+  "executed": false
+}
