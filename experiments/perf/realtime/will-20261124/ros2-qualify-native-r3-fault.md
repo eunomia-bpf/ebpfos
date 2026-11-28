@@ -2380,3 +2380,19 @@ that shape,but this remains a hypothesis. Existing mutation probes cover PCP
 removal,free and drain,not each buddy-to-PCP tail insertion. The next sparse
 observation must retain that earlier insertion boundary rather than repeat
 ambiguous hardware head watches or the unchanged failed timed arm.
+
+The sparse observer now records the Native inlined buddy-to-PCP insertion
+at__rmqueue_pcplist+0x6f2,before its first list_add_tail store,and+0x702,
+after all four stores. RDI is the returned page,RAX its node,R12 the head,
+and RCX the old tail. The removal source records page-valued prev,null next
+or poison prev,without hardware watches. This is diagnostic selection only;
+it adds no allocator check or publication gate. Four staged shells pass sh-n
+and the staged observer parses;actual probe registration and earlier page
+ownership still require the guest result. Prepared files are retained in
+component/recording-results/buddy-refill-prepare. The frozen image,Native,
+component package and original untimed first-arm command remain unchanged.
+
+The2364/2365 result paths above were staged by VERIFY and concurrently
+included in VIEW commit abd1f1e282. Their observations and analysis belong to
+VERIFY;VIEW's timestamp source and its validation remain VIEW's work. The
+committed evidence is preserved and no history is rewritten.

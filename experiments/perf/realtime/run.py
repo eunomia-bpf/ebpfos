@@ -537,7 +537,8 @@ echo $? > /output/stress.rc
             observer = import_module('experiments.perf.realtime.will-20261124.component.diagnostic')
             helper = output/'pcp-head-watch.py'
             helper.write_text(inspect.getsource(observer.guest_head_watch)+
-                              '\nguest_head_watch('+repr(config.get('pcp_watch_seeds', []))+')\n')
+                              '\nguest_head_watch('+repr(config.get('pcp_watch_seeds', []))+', refill='+
+                              repr(config.get('pcp_watch_refill', False))+')\n')
             files[helper.name] = helper
             stream = '/usr/bin/python3.12 /pcp-head-watch.py > /dev/console 2>&1 &\n'+stream
         script = SETUP + stream + script.removeprefix(SETUP)

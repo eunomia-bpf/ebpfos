@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.realtime.run import collect_ros2
 
 
-def guest_head_watch(seeds=()):
+def guest_head_watch(seeds=(), refill=False):
     """Record Linux perf breakpoint samples; this body is staged in the guest."""
     import array
     import ctypes
@@ -154,14 +154,34 @@ def guest_head_watch(seeds=()):
                        'page=%ax:u64 node=%cx:u64 next=%dx:u64 prev=%si:u64 head=%r13:u64\n')
         report(dict(event='unlink_probe',errno=0))
         expression = exclude
-        if seeded_heads:
+        if refill:
+            # Select the observed earlier malformed shape without trapping
+            # every valid removal. PCP heads are below vmemmap; a page node
+            # in prev is the missing predecessor evidence, not a refusal.
+            expression = '(prev >= 0xffffea0000000000 || next == 0 || prev == 0xdead000000000122) && '+exclude
+        elif seeded_heads:
             expression = '('+' || '.join('(head == '+hex(head)+' && prev != '+hex(head)+')'
                                          for head in sorted(seeded_heads))+') && '+exclude
         fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before',expression)
-        report(dict(event='unlink_filter',mode='seeded_invalid' if seeded_heads else 'all_heads',
+        report(dict(event='unlink_filter',mode='page_prev' if refill else ('seeded_invalid' if seeded_heads else 'all_heads'),
                     heads=len(seeded_heads),opened=len(fds),expected=len(streams)))
     except OSError as error:
         probe_error('unlink_probe',error)
+    if refill:
+        # Native rmqueue_bulk is inlined here. At +0x6f2 RCX is the old
+        # tail, RDI the buddy page, R12 the PCP head, RAX its new list node.
+        # +0x702 follows all four list_add_tail stores. Observe both sides
+        # before the subsequent list_del, with no hardware watchpoints.
+        for name, offset in (('ptview_refill_before',0x6f2),('ptview_refill_after',0x702)):
+            try:
+                register_probe('p:'+name+' __rmqueue_pcplist+'+hex(offset)+
+                    ' page=%di:u64 node=%ax:u64 prev=%cx:u64 head=%r12:u64 '
+                    'first=+0(%r12):u64 last=+8(%r12):u64\n')
+                report(dict(event='refill_probe',name=name,errno=0))
+                fds = open_raw(name,trace/('events/kprobes/'+name),exclude)
+                report(dict(event='refill_filter',name=name,opened=len(fds),expected=len(streams)))
+            except OSError as error:
+                probe_error('refill_probe',error)
     try:
         register_probe('p:ptview_free_linked free_frozen_page_commit+0x55 '
                        'page=%dx:u64 next=+8(%dx):u64 prev=+16(%dx):u64 '
@@ -192,7 +212,7 @@ def guest_head_watch(seeds=()):
         report(dict(event='head_notice',zone=zone,cpu=cpu,address=address))
         if address in seen: continue
         seen.add(address)
-        if seeded_heads:
+        if seeded_heads or refill:
             # Seed coverage is reported beside the actual notification; it
             # never refuses or changes publication. No high-volume head trap.
             report(dict(event='seed_correspondence',zone=zone,cpu=cpu,
@@ -266,6 +286,7 @@ def main():
     p.add_argument('--watch-seed', type=Path, help='retained perf report supplying observed head addresses before asynchronous notifications')
     p.add_argument('--watch-normal-head-writes', action='store_true', help='observe each seeded Normal-zone unmovable head on every CPU, without software allocator probes')
     p.add_argument('--watch-foreign-head-writes', action='store_true', help='in Normal-head mode observe each head only from CPUs other than its owner')
+    p.add_argument('--watch-refill', action='store_true', help='observe buddy-to-PCP tail insertions and sparse malformed removals without hardware watches')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     if a.analyze_pages:
@@ -276,7 +297,8 @@ def main():
         return
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
-                  page_lifecycle_ring='perf' if a.watch_pcp else True)
+                  page_lifecycle_ring='perf' if a.watch_pcp else True,
+                  pcp_watch_refill=a.watch_refill)
     if a.watch_seed:
         import gzip
         seed = json.loads(gzip.decompress(a.watch_seed.read_bytes()))
@@ -813,7 +835,7 @@ def perf_stream_records(stream, registrations, initial_offset=0):
             fields = {}
             for name,offset,width in formats[identity]:
                 if name in ('ptr','call_site','bytes_req','bytes_alloc','pfn','order','migratetype','gfp_flags',
-                            'page','node','next','prev','head','first'):
+                            'page','node','next','prev','head','first','last'):
                     offset,width=int(offset),int(width)
                     fields[name]=int.from_bytes(payload[offset:offset+width],'little')
             yield 'trace', dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,
@@ -1058,6 +1080,10 @@ def decision_report(out):
         decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
         filtered_unlink_samples=len(raw_unlinks)+sum(sample.get('source')=='ptview_unlink_before' for sample in perf['samples']),
         linked_free_candidates=linked_frees,
+        refill_observations=dict(Counter(row['kind'] for row in perf['trace_samples']
+            if row['kind'].startswith('ptview_refill_'))),
+        refill_histories=[row for row in perf['trace_samples']
+            if row['kind'].startswith('ptview_refill_') and row['fields']['page'] in selected_pages],
         unlink_probe_registrations=[r for r in perf['registrations'] if r.get('event') in
                                     ('unlink_probe','unlink_filter','linked_free_probe','linked_free_filter')],
         raw_tracepoint_samples=perf['trace_sample_count'],
@@ -1075,7 +1101,7 @@ def decision_report(out):
         faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
     (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
     print(json.dumps({k:v for k,v in result.items() if k not in
-        ('joined','invalid_unlinks','linked_free_candidates','first_cross_cpu_writes')}))
+        ('joined','invalid_unlinks','linked_free_candidates','first_cross_cpu_writes','refill_histories')}))
     print(json.dumps(dict(invalid_unlink_count=len(invalid_unlinks),linked_free_candidate_count=len(linked_frees))))
     for row in joined:
         print(json.dumps(dict(allocation_count=len(row['allocations']),free_count=len(row['frees']),

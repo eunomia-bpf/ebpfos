@@ -1,0 +1,12 @@
+{
+  "shells": 4,
+  "returncodes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "observer_parse": "ok",
+  "refill_enabled": true,
+  "hardware_head_mode": false
+}
