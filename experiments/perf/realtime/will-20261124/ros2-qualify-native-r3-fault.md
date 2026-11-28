@@ -2287,3 +2287,22 @@ RAW sources remain. Actual registrations and seed correspondence are
 reported beside the result. Other zones/migratetypes and any interval
 before arming remain outside this observation. No allocator or publication
 check,component body,image,Native,benchmark or paper changes.
+
+2361/trial1795903433350542058 starts22:03:53UTC on3de126f80e,
+selected VERIFY/kvm,8GiB reference and12GiB address-space bound,with19GiB
+available before submission. Its actual staged four shells pass sh-n and
+the staged observer parses. The original untimed first-arm commands,
+recording package and600s bound are unchanged. Startup files and selected
+request are retained in component/recording-results/normal-writers-start-2361;
+these are not final guest evidence. Actual registration coverage,seed
+correspondence,loss and writer attribution await the result.
+
+The retained-data reader now joins each hardware sample's perf event ID to
+its monitored head and owner CPU. It records writer function counts and
+the first16 cross-CPU writes,retaining watched address,registers and call
+chain in the compressed report. A remote writer is an observation,not by
+itself a corruption finding: legitimate remote drains also need to be
+distinguished by their actual mutation and locking context. This changes
+only analysis of retained observations. The corrected component and1640
+scoped arm remain outstanding;no new deadline,execution,interval or TPS
+metric is claimed.

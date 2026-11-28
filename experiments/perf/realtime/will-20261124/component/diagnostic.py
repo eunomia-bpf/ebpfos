@@ -959,6 +959,10 @@ def decision_report(out):
     samples_by_page = defaultdict(list)
     selected_pages = set()
     boundary_counts = Counter()
+    head_registrations = {row['id']:row for row in perf['registrations']
+        if row.get('event') == 'register' and row.get('errno') == 0}
+    head_writers, foreign_writers = Counter(), Counter()
+    first_foreign_writes = []
     invalid_unlinks = []
     linked_frees = [dict(time_ns=row['time_ns'],pid=row['pid'],cpu=row['cpu'],
                         fields=row['fields'],chain=[symbol(a) for a in row['chain'] if a<0xffffffffffff0000])
@@ -976,6 +980,15 @@ def decision_report(out):
         entry = dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
             function=function,chain=chain,self_next=registers.get('RCX')==registers.get('RDX'),
             registers=registers,source=sample.get('source','hardware_breakpoint'))
+        watched = head_registrations.get(sample.get('id'))
+        if watched is not None:
+            owner = watched.get('owner_cpu', watched['cpu'])
+            entry.update(watched_address=watched['address'], owner_cpu=owner,
+                         cross_cpu_writer=sample['cpu'] != owner)
+            head_writers[function] += 1
+            if entry['cross_cpu_writer']:
+                foreign_writers[function] += 1
+                first_foreign_writes.append(entry)
         if function == '__rmqueue_pcplist+0x7eb':
             boundary_counts[function] += 1
             if registers.get('RSI') != registers.get('R13') or entry['self_next']:
@@ -1018,13 +1031,18 @@ def decision_report(out):
                                     ('unlink_probe','unlink_filter','linked_free_probe','linked_free_filter')],
         raw_tracepoint_samples=perf['trace_sample_count'],
         linked_free_observations=perf['linked_free_observations'],
+        head_writer_functions=dict(head_writers),
+        cross_cpu_writer_functions=dict(foreign_writers),
+        first_cross_cpu_writes=sorted(first_foreign_writes,
+                                     key=lambda row:row['time_ns'])[:16],
         pointer_rendering='raw' if perf['trace_sample_count'] else 'hashed',
         samples=perf['total_pcp_samples'],selected_samples=len(perf['samples']),
         decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
         faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
     (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
-    print(json.dumps({k:v for k,v in result.items() if k not in ('joined','invalid_unlinks','linked_free_candidates')}))
+    print(json.dumps({k:v for k,v in result.items() if k not in
+        ('joined','invalid_unlinks','linked_free_candidates','first_cross_cpu_writes')}))
     print(json.dumps(dict(invalid_unlink_count=len(invalid_unlinks),linked_free_candidate_count=len(linked_frees))))
     for row in joined:
         print(json.dumps(dict(allocation_count=len(row['allocations']),free_count=len(row['frees']),
