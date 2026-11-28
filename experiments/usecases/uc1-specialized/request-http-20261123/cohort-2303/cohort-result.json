@@ -1,0 +1,50 @@
+{
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "throughput_delta": 56131.56,
+      "p99_delta_ms": -1.0000000000000002,
+      "other_throughput_delta": 12352.45,
+      "other_p99_delta_ms": -0.06999999999999984
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "throughput_delta": 58616.100000000006,
+      "p99_delta_ms": -2.1099999999999994,
+      "other_throughput_delta": 12649.650000000001,
+      "other_p99_delta_ms": 1.3300000000000005
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "throughput_delta": 55126.5,
+      "p99_delta_ms": -0.8200000000000001,
+      "other_throughput_delta": 12645.91,
+      "other_p99_delta_ms": -0.23999999999999977
+    },
+    {
+      "pair": 3,
+      "valid": true,
+      "throughput_delta": 61094.520000000004,
+      "p99_delta_ms": -1.11,
+      "other_throughput_delta": 11752.869999999999,
+      "other_p99_delta_ms": 0.10000000000000009
+    },
+    {
+      "pair": 4,
+      "valid": true,
+      "throughput_delta": 62212.32,
+      "p99_delta_ms": -0.9600000000000002,
+      "other_throughput_delta": 12766.21,
+      "other_p99_delta_ms": -0.48
+    }
+  ],
+  "complete": true,
+  "median_throughput_delta": 58616.100000000006,
+  "median_p99_delta_ms": -1.0000000000000002,
+  "median_other_throughput_delta": 12645.91,
+  "median_other_p99_delta_ms": -0.06999999999999984,
+  "decision": "keep"
+}
