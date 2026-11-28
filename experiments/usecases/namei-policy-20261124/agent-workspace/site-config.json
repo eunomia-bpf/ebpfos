@@ -1,0 +1,44 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "lookup_fast-original",
+      "baseline": "lookup_fast-original",
+      "family": "agent-workspace",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "lookup_fast"
+      ]
+    },
+    {
+      "id": "lookup_fast-view",
+      "baseline": "lookup_fast-original",
+      "family": "agent-workspace",
+      "files": "{tree}/raw/agent-workspace-view-r1-20261128/package/files.json",
+      "functions": [
+        "lookup_fast"
+      ]
+    },
+    {
+      "id": "iterate_dir-original",
+      "baseline": "iterate_dir-original",
+      "family": "agent-workspace",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "iterate_dir"
+      ]
+    },
+    {
+      "id": "iterate_dir-view",
+      "baseline": "iterate_dir-original",
+      "family": "agent-workspace",
+      "files": "{tree}/raw/agent-workspace-view-r1-20261128/package/files.json",
+      "functions": [
+        "iterate_dir"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "mount_bpffs": true,
+  "verifier_log_bytes": 301989888
+}
