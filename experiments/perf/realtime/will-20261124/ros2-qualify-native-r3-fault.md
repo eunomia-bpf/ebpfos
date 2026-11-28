@@ -446,3 +446,24 @@ retention roots before the unchanged original40-arm set. Independent normal
 replay2172 and site review2173 are queued;neither gates publication. The
 actual selected request is retained beside2168's coverage and load IR.
 No scoped deadline/p99/interval/TPS or writer conclusion is available yet.
+
+## In-root retention scoped attempt2170
+
+2170 returned1 at04:34:11UTC:0/40 arms complete,3844 serial lines,1 BUG,
+2 Oops headers and0 completion markers. The Native allocator faults at
+__rmqueue_pcplist+0x7eb through the BPF copy_table+0x7c and repaired
+bind+0x2b6. The in-root retention change is insufficient in this run; the
+prior writer remains unidentified. No repeated timing arm was submitted.
+Full raw,receipt and result.json are retained in component/results-2170.
+
+| job/arm | execution over1000us | execution p99us | interval p99/maxus | TPS |
+|---|---:|---:|---:|---:|
+|1704 global Native|20/15394|258.286|1311.389/6195.458|748.833055|
+|1725 Native control|143/18849|873.789|3781.7/896456.4|265.19|
+|2009 PREEMPT_RT|20/18555|189.99|1244.53/130784.665|962.42183|
+|2170 scoped in-root retention|unavailable|unavailable|unavailable|unavailable|
+
+Normal/site2172/2173 returned0 as diagnostic jobs. Bind original normal
+control-22 has verbose-28/truncated;repair-13. Both mm_free versions are-13.
+Site pending counts are326/315 for bind and13/13 for mm_free;all four rows
+are rejected. These remain beside trusted publication,never its gate.

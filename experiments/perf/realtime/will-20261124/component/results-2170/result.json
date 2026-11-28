@@ -1,0 +1,73 @@
+{
+  "job": 2170,
+  "returncode": 1,
+  "completed_arms": 0,
+  "planned_arms": 40,
+  "serial_lines": 3844,
+  "bugs": 1,
+  "oops": 2,
+  "completion": 0,
+  "frames": [
+    {
+      "function": "__rmqueue_pcplist",
+      "offset": "7eb",
+      "count": 2
+    },
+    {
+      "function": "get_page_from_freelist",
+      "offset": "30c",
+      "count": 1
+    },
+    {
+      "function": "___slab_alloc",
+      "offset": "29a",
+      "count": 1
+    },
+    {
+      "function": "__alloc_frozen_pages_noprof",
+      "offset": "108",
+      "count": 1
+    },
+    {
+      "function": "get_free_pages_noprof",
+      "offset": "d",
+      "count": 1
+    },
+    {
+      "function": "bpf_prog_d6e6891ef95445b4___wk_btf_636f70795f7461626c65",
+      "offset": "7c",
+      "count": 1
+    },
+    {
+      "function": "bpf_prog_7cb5b28db3961037_ebpfos_ptview_bind",
+      "offset": "2b6",
+      "count": 1
+    },
+    {
+      "function": "ebpfos_rule_bind_view",
+      "offset": "ac",
+      "count": 1
+    },
+    {
+      "function": "task_rule_resolve",
+      "offset": "94",
+      "count": 1
+    },
+    {
+      "function": "do_syscall_64",
+      "offset": "b7",
+      "count": 1
+    },
+    {
+      "function": "entry_SYSCALL_64_after_hwframe",
+      "offset": "4b",
+      "count": 1
+    }
+  ],
+  "deadline_misses": null,
+  "execution_p99_us": null,
+  "interval_p99_us": null,
+  "interval_max_us": null,
+  "pgbench_tps": null,
+  "writer": "unidentified"
+}

@@ -1,0 +1,104 @@
+{
+  "ptview-retain-inline-sites-20261128": {
+    "normal": [
+      {
+        "function": "ebpfos_ptview_bind",
+        "status": "incomplete",
+        "load_error": -28,
+        "first_error_class": "incomplete",
+        "log_truncated": true,
+        "instruction": 89
+      },
+      {
+        "function": "ebpfos_ptview_bind",
+        "status": "rejected",
+        "load_error": -13,
+        "first_error_class": "pointer_provenance",
+        "log_truncated": false,
+        "instruction": 14
+      },
+      {
+        "function": "ebpfos_ptview_mm_free",
+        "status": "rejected",
+        "load_error": -13,
+        "first_error_class": "offset_bounds",
+        "log_truncated": false,
+        "instruction": 22
+      },
+      {
+        "function": "ebpfos_ptview_mm_free",
+        "status": "rejected",
+        "load_error": -13,
+        "first_error_class": "offset_bounds",
+        "log_truncated": false,
+        "instruction": 22
+      }
+    ],
+    "site": [
+      {
+        "id": "ptview-ebpfos_ptview_bind-original",
+        "status": "rejected",
+        "pending": 326,
+        "failures": 1,
+        "covered": 0
+      },
+      {
+        "id": "ptview-ebpfos_ptview_bind-repair",
+        "status": "rejected",
+        "pending": 315,
+        "failures": 1,
+        "covered": 0
+      },
+      {
+        "id": "ptview-ebpfos_ptview_mm_free-original",
+        "status": "rejected",
+        "pending": 13,
+        "failures": 1,
+        "covered": 2
+      },
+      {
+        "id": "ptview-ebpfos_ptview_mm_free-repair",
+        "status": "rejected",
+        "pending": 13,
+        "failures": 1,
+        "covered": 2
+      }
+    ]
+  },
+  "retirement-closure-sites-20261128": {
+    "normal": [
+      {
+        "function": "entry_alloc",
+        "status": "verified",
+        "load_error": 0,
+        "first_error_class": "verified",
+        "log_truncated": false,
+        "instruction": 72
+      },
+      {
+        "function": "entry_alloc",
+        "status": "rejected",
+        "load_error": -22,
+        "first_error_class": "global_linkage",
+        "log_truncated": false,
+        "instruction": 20
+      }
+    ],
+    "site": [
+      {
+        "id": "retirement-entry_alloc-original",
+        "status": "accepted",
+        "pending": 0,
+        "failures": 0,
+        "covered": 1
+      },
+      {
+        "id": "retirement-entry_alloc-repair",
+        "status": "rejected",
+        "pending": 418,
+        "failures": 1,
+        "covered": 0
+      }
+    ]
+  }
+}

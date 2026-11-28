@@ -89,3 +89,9 @@ original2470 package,11 segments/10 transitions/30s commands and will disks
 are unchanged. Its normal replay2174 and site review2175 are queued beside
 publication. The selected requests are retained under closure/. No new
 callback,retention,restoration or completion result is available yet.
+
+Closure diagnostics2174/2175 completed0. Original entry_alloc verifies
+(load_error0),site accepted/pending0. Corrected closure normal-load rejects
+-22/global_linkage at instruction20;site rejected/pending418. Full diagnostic
+raw is retained in closure/sites-2174. These results do not gate trusted2171,
+which is still running;no callback completion claim follows from them.
