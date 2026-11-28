@@ -813,7 +813,10 @@ def decision_record_slice(spec):
                 keep = unlink and not invalid and bool(
                     {registers.get('RAX'),registers.get('RDX')} & targets)
             if keep:samples.append(row)
-        elif kind == 'trace' and targets is None:traces.append(row)
+        elif kind == 'trace' and targets is None:
+            traces.append(row)
+            if row['kind'] == 'ptview_free_linked':
+                discovered.add(row['fields']['page'])
         elif kind == 'lost' and targets is None:lost.append(row)
         elif kind == 'metadata':metadata = row
     return dict(samples=samples,trace_samples=traces,lost=lost,targets=discovered,

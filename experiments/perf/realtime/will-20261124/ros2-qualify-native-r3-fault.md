@@ -2147,3 +2147,15 @@ software-record branch. Its real coverage remains for the next guest.
 All four actual prepared shells pass sh-n and the staged observer parses.
 Seven prepared files and the reader trial are retained in software-all-prepare
 and software-all-reader-2348. No timed arm or repaired publication is claimed.
+
+2349/trial1795899662940253444 selected VERIFY/kvm/8GiB reference,
+12GiB address-space limit, start21:01:03UTC,22GiB host available before
+submission. Selected task path/request/lane/group/memory are read back.
+It runs the original untimed first arm and recording package with the
+all-head software observer, not a timed cohort or a changed repair body.
+Prepared commands and startup snapshots are retained in software-all-start-2349;
+final raw must be retained after completion. The companion reader's second
+pass also selects preceding valid unlinks for linked-free candidate pages,
+so their history is not limited to pages already identified by an invalid
+unlink. Actual registrations, delivered loss and earlier ownership remain
+pending. No scoped latency or TPS result exists.
