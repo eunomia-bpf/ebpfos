@@ -17,7 +17,7 @@ def main():
     p.add_argument('--package', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
-    p.add_argument('--watch-pcp', action='store_true', help='untimed QEMU writes to all guest CPU order0 PCP heads')
+    p.add_argument('--watch-pcp', action='store_true', help='untimed frozen Native PCP insertion and removal instructions')
     a = p.parse_args()
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
@@ -30,7 +30,7 @@ def main():
     if a.watch_pcp and not a.prepare_only:
         import tempfile
         with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
-            observer = PageWriteObservation(Path(tmp)/'gdb', a.out)
+            observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux')
             config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
                 '-gdb', 'unix:'+str(observer.path)+',server=on,wait=off']
             try:
@@ -128,90 +128,89 @@ def lifecycle_report(out):
 
 
 class PageWriteObservation:
-    """Observe all guest CPU order0 PCP heads; no admission use."""
-    def __init__(self, path, out):
-        from queue import SimpleQueue
+    """Observe frozen Native PCP mutations across every CPU and zone."""
+    def __init__(self, path, out, native):
+        import subprocess
         from threading import Event
+        symbols = {}
+        for line in subprocess.check_output(['nm', '-n', str(native)], text=True).splitlines():
+            parts = line.split()
+            if len(parts) == 3 and parts[2] in ('__rmqueue_pcplist', 'free_frozen_page_commit'):
+                symbols[parts[2]] = int(parts[0], 16)
+        # Offsets from the retained Native disassembly, before either list store.
+        self.points = {symbols['__rmqueue_pcplist'] + 0x7eb: 'unlink',
+                       symbols['free_frozen_page_commit'] + 0x55: 'free'}
         self.path, self.out = path, out
-        self.pending, self.stopping = SimpleQueue(), Event()
-        self.buffer, self.latest, self.worker, self.engine = b'', None, None, None
+        self.stopping = Event()
+        self.buffer, self.latest, self.worker = b'', None, None
 
     def serial(self, process, data):
         import re
         import threading
         self.buffer += data
         lines = self.buffer.split(b'\n'); self.buffer = lines.pop()
-        changed = False
         for raw in lines:
-            line = raw.decode(errors='replace')
-            m = re.search(r'PTVIEW ebpfos_ptview_bind.root pfn=([0-9a-f]+) page=([0-9a-f]+) cpu=(\d+) owner=([0-9a-f]+)', line)
+            m = re.search(rb'PTVIEW ebpfos_ptview_bind.root pfn=([0-9a-f]+) page=([0-9a-f]+) cpu=(\d+) owner=([0-9a-f]+)', raw)
             if m:
                 pfn, page, cpu, owner = m.groups()
-                self.latest = dict(page=int(page,16), cpu=int(cpu), owner=int(owner,16), heads={})
-                self.pending.put(dict(self.latest)); changed = True
-            m = re.search(r'PTVIEW_PCP root.afteralloc owner=([0-9a-f]+) cpu=(\d+) index=0 head=([0-9a-f]+)', line)
-            if m and self.latest:
-                owner, cpu, head = m.groups()
-                if int(owner,16)==self.latest['owner']:
-                    # Allocations migrate across all four guest CPUs. Observe
-                    # each order0 PCP head, not just the root allocation CPU.
-                    self.latest['heads'][int(cpu)] = int(head,16)
-                    self.pending.put(dict(self.latest, heads=dict(self.latest['heads']))); changed = True
-        if changed:
-            if self.worker is None:
-                self.worker = threading.Thread(target=self.observe, daemon=True); self.worker.start()
+                self.latest = dict(page=int(page,16), cpu=int(cpu), owner=int(owner,16))
+                if self.worker is None:
+                    self.worker = threading.Thread(target=self.observe, daemon=True)
+                    self.worker.start()
 
     def observe(self):
         import socket
-        import select
         from tools.kvm_guest.observation import JitObservation
-        engine = self.engine = JitObservation(self.path, self.out)
-        armed, current = set(), None
+        engine = JitObservation(self.path, self.out)
         with (self.out/'page-writes.jsonl').open('a', buffering=1) as log:
             def record(row):
                 log.write(json.dumps(row)+'\n')
             try:
                 engine.sock = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
                 engine.sock.connect(str(self.path))
-                # The first '?' handshake supplies the initial stopped state,
-                # as in JitObservation.begin. A second interrupt while already
-                # stopped has no new stop packet and leaves the guest halted.
-                stop = engine.request('?')
-                record(dict(event='initial_stop', stop=stop))
+                record(dict(event='initial_stop', stop=engine.request('?')))
+                engine.register_number('rip')
+                for address, event in self.points.items():
+                    record(dict(event='arm', mutation=event, address=address,
+                                reply=engine.request(f'Z1,{address:x},1')))
                 engine.request('Hc-1')
                 while not self.stopping.is_set():
-                    if 'watch:' in stop or 'awatch:' in stop:
-                        row = engine.read_stop(dict(address=0,length=0),stop)
-                        row.update(event='write', root=current)
-                        row['memory'] = {str(address):engine.request(f'm{address:x},8') for address in sorted(armed)}
-                        record(row)
-                    changed = False
-                    while not self.pending.empty():
-                        current = self.pending.get(); changed = True
-                    if changed:
-                        for address in sorted(armed):
-                            record(dict(event='remove',address=address,reply=engine.request(f'z2,{address:x},8')))
-                        armed = set(current['heads'].values())
-                        for address in sorted(armed):
-                            record(dict(event='arm',root=current,address=address,
-                                reply=engine.request(f'Z2,{address:x},8'),
-                                memory=engine.request(f'm{address:x},8')))
                     engine.send('c')
-                    while True:
-                        if self.stopping.is_set() or not self.pending.empty():
-                            engine.sock.sendall(b'\x03'); stop = engine.receive(); break
-                        if not select.select([engine.sock], [], [], .1)[0]:continue
-                        byte = engine.sock.recv(1, socket.MSG_PEEK)
-                        if byte == b'+':
-                            engine.sock.recv(1); continue
-                        stop = engine.receive(); break
+                    stop = engine.receive()
                     if stop.startswith(('W','X')):
                         record(dict(event='exit',stop=stop)); break
+                    row = engine.read_stop(dict(address=0,length=0),stop)
+                    event = self.points.get(row['rip'])
+                    if event is None:
+                        record(dict(event='other_stop', **row)); continue
+                    blob = bytes.fromhex(row['registers_reply'])
+                    registers = {name:int.from_bytes(blob[offset:offset+size], 'little')
+                        for name,(offset,size) in engine.offsets.items()
+                        if name in ('rax','rcx','rdx','rsi','rdi','rsp','rbp','r13')}
+                    if event == 'unlink':
+                        page, head = registers['rax'], registers['r13']
+                        next_node, prev_node = registers['rdx'], registers['rsi']
+                    else:
+                        page, head = registers['rdx'], registers['rdi']
+                        next_node, prev_node = None, head
+                    row.update(event=event,root=self.latest,registers=registers,
+                               page=page,head=head,next_node=next_node,prev_node=prev_node,
+                               node_memory=engine.request(f'm{page+8:x},10'),
+                               head_memory=engine.request(f'm{head:x},10'),
+                               stack_memory=engine.request(f'm{registers["rsp"]:x},180'))
+                    record(row)
+                    address = row['rip']
+                    engine.request(f'z1,{address:x},1')
+                    engine.request('Hc'+row.get('gdb_thread','-1'))
+                    engine.send('s')
+                    record(dict(event='step',mutation=event,stop=engine.receive()))
+                    engine.request('Hc-1')
+                    engine.request(f'Z1,{address:x},1')
             except Exception as error:
                 record(dict(event='observer_error',error=str(error)))
             finally:
                 try:
-                    for address in sorted(armed):engine.request(f'z2,{address:x},8')
+                    for address in self.points:engine.request(f'z1,{address:x},1')
                     engine.request('D')
                 except Exception as error:record(dict(event='detach_error',error=str(error)))
                 if engine.sock:engine.sock.close()

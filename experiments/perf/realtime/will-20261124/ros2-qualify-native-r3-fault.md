@@ -581,3 +581,17 @@ earlier successful roots,so those descriptor values alone are not the cause.
 The allocator unlinks at+0x7eb;the observed+0x7f2 is the later poison store.
 No corrected-component or timed arm result follows;all new performance
 metrics remain unavailable. No forty-arm cohort is repeated.
+
+## Observe the existing allocator mutation instructions
+
+The observer now uses two existing upstream QEMU execution breakpoints,at
+Native __rmqueue_pcplist+0x7eb and free_frozen_page_commit+0x55,immediately
+before the first list mutation in each path. These capture all CPUs/zones
+without following one root zone. Each stop retains the complete registers,
+node/head bytes and stack bytes,then steps over the original instruction
+and rearms. It starts after the first root notification and keeps the
+earlier interval explicitly unobserved. Root notifications update context
+without requesting another asynchronous stop,removing the prior observer's
+unconsumed-notification stop wait. This is an untimed diagnostic on the
+same original-lifetime component and first-arm commands,not a timed repeat
+or a guest allocator/lifetime correction. No writer is yet identified.
