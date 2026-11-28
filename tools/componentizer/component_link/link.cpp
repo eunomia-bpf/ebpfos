@@ -10,6 +10,7 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Linker/Linker.h"
 #include "llvm/ADT/StringExtras.h"
+#include "../idioms/constant_copy_bytes.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
@@ -547,6 +548,14 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     pipeline.run(*unit, modules);
     modules.clear();
     if(CompiledUnits) {
+      // Extraction gives source literals weak_odr linkage for transport.
+      // Their local spellings are not shared allocations across source units:
+      // LLVM must rename each permitted copy with all of its references.
+      for(GlobalVariable &global:unit->globals())
+        if(ebpfos::permitsConstantPoolCopy(global)) {
+          global.setLinkage(GlobalValue::PrivateLinkage);
+          global.setComdat(nullptr);
+        }
       // Separate root units from one source version share their new C
       // allocations. Coalesce those definitions before LLVM renames local
       // symbols; Native imports and ordinary private temporaries keep their
