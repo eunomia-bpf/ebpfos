@@ -407,7 +407,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 | RQ6 | 部分 | 真实应用代价 1.014–1.142（numbers.tex，phobos 共享主机）；安静主机 120 臂同轮次三臂：nginx Native/stock 0.7803、AOT/stock 0.6275（AOT/Native 0.8066）；PG 0.5325 / 0.5049（AOT/Native 0.9426）（3fc22b9429） | numbers.tex，quiet-host-20261124（3fc22b9429） |
 | RQ7 | 部分 | 见第二节 | — |
 | Case 1 | 部分 | 7/7 对 0/7；PostgreSQL 绑定 1414.72/1669.16 TPS | final-20261122，summary.md（1b94a0d705） |
-| Case 2 | 部分 | 检查器 10/10 拒绝；按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921），中位 −1.708 / −0.652 / −16.950 / −0.177 s；首个 kept 收益 1623，距 producer 1452 共 25,777.788270558 s；tcp_poll 中位 −87.8 ms 但 verified 0，全内核构建环候选是 verified 1 / trusted 0 且无收益 | will-agent-20261124（d06a80de48）、case2-result.md（78289b0587）、linux-kernel-agent-20261127/analysis.md（4bb9b583b4）、9b2312e512 |
+| Case 2 | 部分 | 检查器 10/10 拒绝；按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921），中位 −1.708 / −0.652 / −16.950 / −0.177 s；首个 kept 收益 1623，距 producer 1452 共 25,777.788270558 s；tcp_poll 中位 −87.8 ms 但 verified 0，全内核构建环候选是 verified 1 / trusted 0 且无收益 | will-agent-20261124（d06a80de48）、case2-result.md（78289b0587）、linux-kernel-agent-20261127/analysis.md（b86656c76d）、9b2312e512 |
 | Case 3 | 部分 | 超限比 1.662，19/20；PREEMPT_RT 对照已跑（超期 0.108% vs Native 0.759%），作用域臂仍阻塞 | ros2-scoped（10c8e95a68），will-20261127/preempt-rt.md（4c0229a235） |
 | Case 4 | 部分 | 按请求：完整请求代价 1.672/1.559（负收益），但**两类 URI 共存 2303 KEEP**（选中 +58,616.10 req/s、其他 +12,645.91，固定两类负载）；整驱动在线换上 2235：p99 −0.482290 ms / −4.61%、吞吐 +4.36%（KEEP）；ext4 在线 2259 −32.6 TPS（WITHDRAW） | request-http（e041b5c002、93d11219ec），upstream-live-20261128（152d7924d0） |
 | Case 5 | 部分 | 静态 61.7%（1,368/2,218）；容器相对 Native 视图外：gVisor 0.073（2008 的 637.83 对 1618 的 8,778.70）、verified 视图 0.676（1622）；视图内臂 1674：nginx 为 native 的 69.9%、PG 93.3%，视图本身（同镜像 aot-out → 视图内）nginx −10.9%、PG +3.8%、26/26 程序退出码相同；容器/peer 逐臂比值 gVisor 0.038–0.059、stock VM 0.895–1.150、Native 对照 0.723–1.286；phobos 三臂 2360–2362 的视图内 1,368 次加载全 trusted；7.1.8 后 memfd 回归内外都 FAIL；3 个 CVE 仍缺 | case5-verified-view（ddecdcdb79）；gvisor-20261127（370426148f）；gvisor-vm-20261124（048ec1cdf0）；post718-20261128（bc5b2614b7） |
@@ -446,7 +446,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
    - 真实修复的判定改成按"类型判定的槽位"计：103 对里两端都拒 26、两端都过 11、**0 个"拒→过"**（66 对至少一侧未定：基础设施 28+9+1、未记录 22、未完成 5+1）；换成 **206 个版本槽**口径是 63 拒 / 22 verified / 66 基础设施 / 44 未记录 / 11 未完成，即 121 个槽无终局判定。两套分母不可互换（defect-pairs-20261128，11398c714f）；40 对内存安全集里"旧拒新过"1 对（MS010），但记录写明该对的缺陷位置不是修复针对的并发 UAF，故不算针对性检出（292a673a6e）。
    仍缺：
    - 在 safety 和 eval 里按类别写出这 11 个拒绝（9 个 stock 拒绝的类别，2 个源协议发现要单列）；
-   - ~~case 4 或 case 2 的 verified 层发布。~~ **11-27/28 已满足**：case 2 的全内核构建环候选**实际加载 verified 1 / trusted 0**，并发布/恢复 1 个入口、错误 0（2060 的五个候选、2069 的 word8 五臂、2073 都是这样；`linux-kernel-agent-20261127/analysis.md`，4bb9b583b4 同一链）。但注意：**verified 层不等于有收益**——2060 memset 中位 +19.257882332 s、word8 +7.360024626 s，都按预写规则 WITHDRAW；1921 的 −0.176892355 s KEEP 也是五候选 verified 1/trusted 0。所以"case 2 有 verified 层发布"成立、"verified 层带来更好结果"不成立。
+   - ~~case 4 或 case 2 的 verified 层发布。~~ **11-27/28 已满足**：case 2 的全内核构建环候选**实际加载 verified 1 / trusted 0**，并发布/恢复 1 个入口、错误 0（2060 的五个候选、2069 的 word8 五臂、2073 都是这样；`linux-kernel-agent-20261127/analysis.md`，b86656c76d）。但注意：**verified 层不等于有收益**——2060 memset 中位 +19.257882332 s、word8 +7.360024626 s，都按预写规则 WITHDRAW；1921 的 −0.176892355 s KEEP 也是五候选 verified 1/trusted 0。所以"case 2 有 verified 层发布"成立、"verified 层带来更好结果"不成立。
 
 ## 2026-11-25 22:10 UTC 状态（coordinator，按审稿人十二项逐条对照已推送的结果）
 
