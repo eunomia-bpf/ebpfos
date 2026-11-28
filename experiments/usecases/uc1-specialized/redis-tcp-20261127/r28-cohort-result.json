@@ -34,7 +34,7 @@
   "complete": true,
   "median_throughput_delta": 9634.63,
   "median_p99_delta_ms": 3.1679999999999993,
-  "decision": "keep",
+  "decision": "withheld",
   "job": 2134,
   "source_commit": "0b5504c8b6",
   "actual_candidate_package": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package",
@@ -43,5 +43,7 @@
   "candidate_fast_path_share_max_percent": 100.0,
   "candidate_total_kernel_gets": 4980611,
   "observed_kernel_warning_headers": 0,
-  "context": "pair00 Native control retained across named lifecycle repair;oldr2 candidate excluded;all host contention retained;no timing rerun or outlier removal"
+  "context": "pair00 Native control retained across named lifecycle repair;oldr2 candidate excluded;all host contention retained;no timing rerun or outlier removal",
+  "runner_formula_decision": "keep",
+  "coordinator_instruction": "02:46UTC:do not record2134 as a gain;investigate control collapse and host/guest state first;rerun once only for named runner defect"
 }

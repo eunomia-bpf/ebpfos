@@ -1,3 +1,11 @@
+Coordinator02:46UTC correction:2134 is NOT recorded as an application gain.
+The original throughput formula returns keep,but control collapse requires
+cause investigation first. Preserve all raw deltas and p99;do not infer that
+host load alone is the cause. Check independent guest state/publication,
+restore path,host scheduling/cancelled-job descendants,and21:00..02:43UTC
+coordinator-machine sleep. Only a named runner defect authorizes one rerun.
+The historical formula-based paragraph below is superseded by this status.
+
 # Receive-path GET r3: completed five-pair result
 
 2134 complete0:all ten selected arms valid. Keep by the prewritten positive

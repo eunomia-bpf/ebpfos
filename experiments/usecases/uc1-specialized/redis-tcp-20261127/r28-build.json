@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "r3 GET-only resumed five-pair cohort complete0;keep by prewritten median",
+  "status": "2134 measured complete;application gain WITHHELD by coordinator02:46 pending runner/control investigation",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -169,7 +169,7 @@
     "--resume"
   ],
   "resumed_cohort_returncode": 0,
-  "decision": "keep",
+  "decision": "withheld",
   "cohort_result": "r28-cohort-result.json",
   "median_get_rps_delta": 9634.63,
   "median_get_p99_ms_delta": 3.168,
@@ -185,5 +185,6 @@
   "all_integrity_mismatches": 0,
   "retained_control_job": 2125,
   "retained_control_pair": 0,
-  "old_r2_candidate_excluded": true
+  "old_r2_candidate_excluded": true,
+  "runner_formula_decision": "keep"
 }
