@@ -2,7 +2,7 @@
 
 Question: what do continuous nginx and Redis clients observe during100 upstream/image selections in one boot, and which requested M10 guarantees can this unchanged package establish?
 
-2273/trial1795870269065627562 ran12:51:09.658--12:56:26.620UTC and returned0. Dependent reader2274 returned0. The protocol was committed before submission. This is the sole cohort: the2235 harness, retained101-program virtio package, existing map-create Native dependency,2GiB/four-vCPU guest and host0--3 placement;101 two-second segments and100 updates. No image, kernel, compiler, application or component was rebuilt. No new runtime check or benefit rule was added.
+2273/trial1795870269065627562 ran12:51:09.659--12:56:26.497UTC and returned0. Dependent reader2274 returned0. The protocol was committed before submission. This is the sole cohort: the2235 harness, retained101-program virtio package, existing map-create Native dependency,2GiB/four-vCPU guest and host0--3 placement;101 two-second segments and100 updates. No image, kernel, compiler, application or component was rebuilt. No new runtime check or benefit rule was added.
 
 | observation | original result |
 |---|---:|
