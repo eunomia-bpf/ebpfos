@@ -1,0 +1,88 @@
+{
+  "job": 2238,
+  "trial": "1795857701408610950",
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/perf/driver-upgrade/network.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--applications",
+      "/workspaces/store/apps/static",
+      "--run",
+      "20261128-upstream-ext4-live-five",
+      "--image",
+      "native",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+      "--map-create-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+      "--within-boot-switches",
+      "10",
+      "--segment-seconds",
+      "30",
+      "--switch-markers",
+      "--record-update-memory",
+      "--postgres-data-disk",
+      "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+      "--retain-stored-addresses",
+      "--retained-version",
+      "ext4/upstream-native-2470"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "kvm",
+    "memory_gib": 12.0
+  },
+  "receipt": {
+    "job": "2238",
+    "key": "job-2238",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2238/trials/1795857701408610950/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "kvm",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-28T09:21:41.855184295Z",
+          "start": "2026-11-28T09:21:41.866030483Z",
+          "end": "2026-11-28T09:53:31.264162293Z",
+          "result": {
+            "Failed": 1
+          }
+        }
+      }
+    },
+    "ended": 1795859611.5873148,
+    "returncode": 1
+  },
+  "memory": [
+    {
+      "budget_bytes": 12884901888,
+      "declared_budget_bytes": 12884901888,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "event": "start"
+    },
+    {
+      "budget_bytes": 12884901888,
+      "declared_budget_bytes": 12884901888,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 1,
+      "sampled_tree_rss_peak_bytes": 3678351360,
+      "sampled_tree_pss_peak_bytes": 3657244672,
+      "pss_fallback_processes": 6,
+      "aggregate_budget_exceeded": false,
+      "event": "end"
+    }
+  ],
+  "owned_live_members": []
+}
