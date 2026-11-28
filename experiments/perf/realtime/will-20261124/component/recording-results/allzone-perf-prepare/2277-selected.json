@@ -1,0 +1,20 @@
+{
+  "job": 2277,
+  "trial": "1795871536294405077",
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T13:12:16.756353995Z",
+      "start": "2026-11-28T13:12:16.944892628Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "code_commit": "b83fcc8354",
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-decision-raw",
+  "timed_cohort": false,
+  "raw_tracepoint_pointer_fields": true,
+  "guest_observer_compile": 0,
+  "question": "Which decision allocation and free owns the repeated PCP page?",
+  "image_build": false
+}
