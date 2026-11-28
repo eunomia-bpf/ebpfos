@@ -281,6 +281,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 还缺：3 个 CVE 复现程序的结果（仍"to prepare"）。（gVisor/VM 对照已有：`gvisor-vm-20261124`（048ec1cdf0），1540–1590，数字见下节更正。）
 
+选测试的一步也有结论（`view-selection-20261128/analysis.md`，a3c5358a9b）：`publication-1622.csv` 把 1,368 个 verified 与保留定义接上（1,334 已绑定、34 未绑定），但**memfd_pos 那一对不构成正面例子**——它没有执行到被替换的那个 memfd 函数。记录只完成了 fs/overlayfs 的候选扫描（v7.1.8 之后的补丁，按上下文名筛），并写明"hunk 上下文名只是搜索候选、不是证明"、尚未选定测试。所以 case 5 现在既没有"视图内修好某个已知缺陷"的正面数字，也还没有"换掉的函数确实被执行"的证据。
+
 ---
 
 ## 三、RQ1–RQ7
