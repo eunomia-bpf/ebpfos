@@ -189,7 +189,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 已有证据：
 - c642 上 1910–1921（final-20261122）：选中进程映射 page 0 在 7/7 次启动中成功，peer 0/7，两镜像都是，trusted 层。
-- PostgreSQL 绑定臂中位 1414.72/1669.16 TPS（Native 2023 / AOT 2030）。整机臂 1417.98/1521.63 TPS 来自另一批作业，没有配对。
+- PostgreSQL 绑定臂中位 1414.72/1669.16 TPS（Native 2023 / AOT 2030，各三窗 30 s、发布/恢复错误 0、receipt 记 verified 0 / trusted 1；`final-current-20261123/analysis.md`）。整机臂 1417.98/1521.63 TPS 来自更早的另一批共享主机窗口，记录原文"these observations support successful bound application execution, **not a paired causal speedup**"；同文件还限定：这一臂只特化 socket 分配路径上的 `sk_alloc`，**不测** page-cache 分配策略，也不代表 PostgreSQL 的每一次分配。
 - 调试：nginx 原版/调试版吞吐 0.959（Native）和 1.018（AOT），都是单窗口，主机峰值 11.35/36.22。Native 2209 和 AOT 2216 都由 Linux list 检查器抓到注入的损坏，机器继续运行。
 - Wine64 共 16,384 个值全部一致。
 - 汇总在 summary.md（1b94a0d705）。
