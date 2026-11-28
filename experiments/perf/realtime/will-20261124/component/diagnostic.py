@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.realtime.run import collect_ros2
 
 
-def guest_head_watch():
+def guest_head_watch(seeds=()):
     """Record Linux perf breakpoint samples; this body is staged in the guest."""
     import array
     import ctypes
@@ -104,12 +104,20 @@ def guest_head_watch():
         # The session reader reports only the registration errno and counts.
         try: report(dict(event='probe_error_log',source=event,text=(trace/'error_log').read_text()[-4096:]))
         except OSError: pass
+    seeded_heads = {row['address'] + 16 * index for row in seeds for index in range(3)}
+    for row in seeds:
+        report(dict(row,event='head_seed'))
     try:
         register_probe('p:ptview_unlink_before __rmqueue_pcplist+0x7eb '
                        'page=%ax:u64 node=%cx:u64 next=%dx:u64 prev=%si:u64 head=%r13:u64\n')
         report(dict(event='unlink_probe',errno=0))
-        fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before',exclude)
-        report(dict(event='unlink_filter',mode='all_heads',opened=len(fds),expected=len(streams)))
+        expression = exclude
+        if seeded_heads:
+            expression = '('+' || '.join('(head == '+hex(head)+' && prev != '+hex(head)+')'
+                                         for head in sorted(seeded_heads))+') && '+exclude
+        fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before',expression)
+        report(dict(event='unlink_filter',mode='seeded_invalid' if seeded_heads else 'all_heads',
+                    heads=len(seeded_heads),opened=len(fds),expected=len(streams)))
     except OSError as error:
         probe_error('unlink_probe',error)
     try:
@@ -119,6 +127,9 @@ def guest_head_watch():
         report(dict(event='linked_free_probe',errno=0))
         expression = ('((next >= 0xffff888000000000 && next < 0xffffc88000000000) || '
                       '(prev >= 0xffff888000000000 && prev < 0xffffc88000000000)) && '+exclude)
+        if seeded_heads:
+            expression = '('+' || '.join('(next == '+hex(head)+' || prev == '+hex(head)+')'
+                                         for head in sorted(seeded_heads))+') && '+exclude
         fds = open_raw('ptview_free_linked',trace/'events/kprobes/ptview_free_linked',expression)
         report(dict(event='linked_free_filter',mode='direct_map_links',opened=len(fds),expected=len(streams)))
     except OSError as error:
@@ -136,8 +147,15 @@ def guest_head_watch():
         if not match: continue
         zone, cpu, address = match.groups()
         zone, cpu, address = int(zone), int(cpu), int(address,16)
+        report(dict(event='head_notice',zone=zone,cpu=cpu,address=address))
         if address in seen: continue
         seen.add(address)
+        if seeded_heads:
+            # Seed coverage is reported beside the actual notification; it
+            # never refuses or changes publication. No high-volume head trap.
+            report(dict(event='seed_correspondence',zone=zone,cpu=cpu,
+                        matched=address in seeded_heads))
+            continue
         # Head notices only add hardware writer observations. Software
         # sources already cover every head on every execution CPU.
         attr = ctypes.create_string_buffer(128)
@@ -214,6 +232,7 @@ def main():
     p.add_argument('--analyze-pages', action='store_true', help='stream retained page-source records without starting a guest')
     p.add_argument('--analyze-decisions', action='store_true', help='read retained perf data without starting a guest')
     p.add_argument('--watch-pcp', action='store_true', help='untimed head writes and filtered malformed unlinks for all notified order0 PCP heads')
+    p.add_argument('--watch-seed', type=Path, help='retained perf report supplying observed head addresses before asynchronous notifications')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     if a.analyze_pages:
@@ -225,6 +244,11 @@ def main():
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
                   page_lifecycle_ring='perf' if a.watch_pcp else True)
+    if a.watch_seed:
+        import gzip
+        seed = json.loads(gzip.decompress(a.watch_seed.read_bytes()))
+        config['pcp_watch_seeds'] = [{k:r[k] for k in ('zone','cpu','address')}
+            for r in seed['registrations'] if r.get('event') == 'register' and r.get('errno') == 0]
     a.out.mkdir(parents=True, exist_ok=True)
     capture = None if a.prepare_only else CompressedPerfStream(a.out)
     chardev = ('file,id=ptviewtrace,path='+str(a.out/'allocator.trace') if capture is None else
@@ -806,7 +830,7 @@ def decision_record_slice(spec):
     samples, traces, lost, discovered = [], [], [], set()
     sample_count = unlink_count = trace_count = linked_free_count = 0
     heads = {r['address'] + 16 * index for r in registrations
-             if r.get('event') == 'register' and r.get('errno') == 0
+             if r.get('event') in ('register','head_seed','head_notice') and r.get('errno',0) == 0
              for index in range(3)}
     for kind, row in perf_stream_records(io.BytesIO(data), registrations, offset):
         if kind == 'trace':
