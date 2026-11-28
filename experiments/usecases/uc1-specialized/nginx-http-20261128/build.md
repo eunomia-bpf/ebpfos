@@ -1,0 +1,1 @@
+Single component source 6f65082f8a, existing producer 2154/trial1795837027016063027 completed 0; two roots inet_accept and tcp_close, support callback rc_ready. Package raw/nginx-http-component-20261128/package. No image or Native/toolchain build. Trusted finite preflight 2156 submitted after runner 66513e1c3f; ordinary/site reports remain separate from actual publication.

@@ -1,0 +1,371 @@
+[
+  {
+    "object": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/inet_accept/bound/bound-0.o",
+    "program": "inet_accept",
+    "target": "inet_accept",
+    "tier": "auto",
+    "source_sections": [
+      ".text.inet_accept"
+    ],
+    "text_target": true,
+    "scope_records": {
+      "inet_accept": {
+        "source_origins": {
+          "inet_accept": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/ebpfos/source/net/ipv4/af_inet.c",
+              "line": 793,
+              "linkage_name": "",
+              "name": "inet_accept",
+              "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/include/linux/list.h",
+                "line": 43,
+                "linkage_name": "",
+                "name": "INIT_LIST_HEAD",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/skbuff.h",
+                "line": 1432,
+                "linkage_name": "",
+                "name": "alloc_skb_fclone",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/skbuff.h",
+                "line": 1729,
+                "linkage_name": "",
+                "name": "skb_end_offset",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/skbuff.h",
+                "line": 2942,
+                "linkage_name": "",
+                "name": "skb_reserve",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1413,
+                "linkage_name": "",
+                "name": "__sk_stream_memory_free",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1423,
+                "linkage_name": "",
+                "name": "sk_stream_memory_free",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1711,
+                "linkage_name": "",
+                "name": "lock_sock",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/tcp.h",
+                "line": 1203,
+                "linkage_name": "",
+                "name": "tcp_skb_pcount_set",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/lib/string.c",
+                "line": 673,
+                "linkage_name": "memcmp",
+                "name": "memcmp",
+                "unit": "/ebpfos/build/lib/string.c"
+              },
+              {
+                "file": "/ebpfos/source/lib/string.c",
+                "line": 713,
+                "linkage_name": "bcmp",
+                "name": "bcmp",
+                "unit": "/ebpfos/build/lib/string.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                "line": 14,
+                "linkage_name": "",
+                "name": "rc_detach",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                "line": 23,
+                "linkage_name": "",
+                "name": "rc_receive",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/state.h",
+                "line": 40,
+                "linkage_name": "",
+                "name": "rc_connection",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              }
+            ],
+            "instructions_without_location": 40,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          },
+          "sk_wmem_schedule": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/ebpfos/source/include/net/sock.h",
+              "line": 1577,
+              "linkage_name": "",
+              "name": "sk_wmem_schedule",
+              "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1571,
+                "linkage_name": "",
+                "name": "sk_has_account",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              }
+            ],
+            "instructions_without_location": 0,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          },
+          "rc_ready": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+              "line": 101,
+              "linkage_name": "",
+              "name": "rc_ready",
+              "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/include/linux/list.h",
+                "line": 43,
+                "linkage_name": "",
+                "name": "INIT_LIST_HEAD",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/skbuff.h",
+                "line": 1432,
+                "linkage_name": "",
+                "name": "alloc_skb_fclone",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/skbuff.h",
+                "line": 1729,
+                "linkage_name": "",
+                "name": "skb_end_offset",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/skbuff.h",
+                "line": 2942,
+                "linkage_name": "",
+                "name": "skb_reserve",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1413,
+                "linkage_name": "",
+                "name": "__sk_stream_memory_free",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1423,
+                "linkage_name": "",
+                "name": "sk_stream_memory_free",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1571,
+                "linkage_name": "",
+                "name": "sk_has_account",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1577,
+                "linkage_name": "sk_wmem_schedule",
+                "name": "sk_wmem_schedule",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1810,
+                "linkage_name": "",
+                "name": "sock_owned_by_user",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/tcp.h",
+                "line": 1203,
+                "linkage_name": "",
+                "name": "tcp_skb_pcount_set",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/ebpfos/source/lib/string.c",
+                "line": 673,
+                "linkage_name": "memcmp",
+                "name": "memcmp",
+                "unit": "/ebpfos/build/lib/string.c"
+              },
+              {
+                "file": "/ebpfos/source/lib/string.c",
+                "line": 713,
+                "linkage_name": "bcmp",
+                "name": "bcmp",
+                "unit": "/ebpfos/build/lib/string.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                "line": 5,
+                "linkage_name": "",
+                "name": "rc_find",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                "line": 14,
+                "linkage_name": "",
+                "name": "rc_detach",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                "line": 23,
+                "linkage_name": "",
+                "name": "rc_receive",
+                "unit": "/ebpfos/source/net/ipv4/af_inet.c"
+              }
+            ],
+            "instructions_without_location": 39,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "object": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/tcp_close/bound/bound-0.o",
+    "program": "tcp_close",
+    "target": "tcp_close",
+    "tier": "auto",
+    "source_sections": [
+      ".text.tcp_close"
+    ],
+    "text_target": true,
+    "scope_records": {
+      "tcp_close": {
+        "source_origins": {
+          "tcp_close": {
+            "compiler_generated": false,
+            "definition": {
+              "file": "/ebpfos/source/net/ipv4/tcp.c",
+              "line": 3316,
+              "linkage_name": "",
+              "name": "tcp_close",
+              "unit": "/ebpfos/source/net/ipv4/tcp.c"
+            },
+            "inlined": [
+              {
+                "file": "/ebpfos/source/arch/x86/include/asm/atomic.h",
+                "line": 91,
+                "linkage_name": "",
+                "name": "arch_atomic_fetch_add",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                "line": 941,
+                "linkage_name": "",
+                "name": "raw_atomic_fetch_sub_release",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                "line": 397,
+                "linkage_name": "",
+                "name": "atomic_fetch_sub_release",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/refcount.h",
+                "line": 387,
+                "linkage_name": "",
+                "name": "__refcount_sub_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/refcount.h",
+                "line": 430,
+                "linkage_name": "",
+                "name": "__refcount_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/linux/refcount.h",
+                "line": 448,
+                "linkage_name": "",
+                "name": "refcount_dec_and_test",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 1711,
+                "linkage_name": "",
+                "name": "lock_sock",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/ebpfos/source/include/net/sock.h",
+                "line": 2008,
+                "linkage_name": "",
+                "name": "sock_put",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                "line": 5,
+                "linkage_name": "",
+                "name": "rc_find",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              },
+              {
+                "file": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/receive.h",
+                "line": 14,
+                "linkage_name": "",
+                "name": "rc_detach",
+                "unit": "/ebpfos/source/net/ipv4/tcp.c"
+              }
+            ],
+            "instructions_without_location": 3,
+            "locations_without_source_scope": 0,
+            "outlined_source_gaps": null,
+            "source_owners": []
+          }
+        }
+      }
+    }
+  }
+]
