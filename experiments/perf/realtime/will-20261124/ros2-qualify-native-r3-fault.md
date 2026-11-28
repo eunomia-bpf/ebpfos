@@ -289,3 +289,20 @@ release regression is now2151, using the exact unstarted command without a
 success dependency on the failed scoped arm. It retains the2136 trusted
 release component and post-loader callback witness. This does not replay a
 completed callback cohort or establish that case3 is repaired.
+
+## Page-lifecycle diagnostic preparation
+
+Coordinator03:27UTC requests an untimed recording component to find the
+unrecorded writer, with no image change. ptview-record.c preserves the frozen
+function bodies and adds records at table/text/root allocation, installation,
+restoration and return. Eight roots form one trusted component. Each record
+contains PFN, struct-page address, function/event, sampled CPU and owner.
+Sequence numbers come from the existing printk ring, read as /dev/kmsg; no
+new counter, allocation, ring implementation or lifetime behavior is added.
+The diagnostic shell streams that ring to the existing serial capture as
+well as /output so an oops cannot hide records behind an incomplete export.
+It runs only the original failing first scoped arm and is explicitly untimed.
+This restores original reclamation for the diagnostic, rather than recording
+the retention candidate which suppresses the suspected returns. A named
+page/path requires correspondence with the PCP error registers; preparation
+alone is not evidence of the writer. Normal/site results remain diagnostic.

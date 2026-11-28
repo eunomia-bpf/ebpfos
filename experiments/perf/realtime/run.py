@@ -527,6 +527,11 @@ echo $? > /output/stress.rc
         case = import_module('experiments.usecases.uc1-specialized.application_cases')
         script = case.with_map_create_version(SimpleNamespace(map_create_package=Path(bootstrap)),
                                              output, files, script, name='bootstrap',keep_published=True)
+    if config.get('page_lifecycle_ring'):
+        # Untimed lifecycle component: keep printk's own record sequence even
+        # when an oops prevents the ordinary final /output export.
+        stream = '/bin/busybox cat /dev/kmsg | /bin/busybox tee /output/ptview-kmsg > /dev/console &\n'
+        script = SETUP + stream + script.removeprefix(SETUP)
     if config.get('boot_only'):
         # Keep the full mapped input payload and the normal QMP/pinning path.
         # This diagnostic launches no ROS2 workload or component publisher.
