@@ -233,6 +233,32 @@ class Components:
     def list(self, *, kind=None):
         return [c for c in self.catalog['components'] if kind is None or c['kind'] == kind]
 
+    def with_source_storage(self, units, owners):
+        """Publish an explicitly selected source storage owner's holders together.
+
+        A source-version allocation then has one object/map instance across
+        its initializer, readers and destructor. Membership still comes from
+        the existing component catalog and retained producer index.
+        """
+        with Path(units).open()as stream:rows=list(csv.DictReader(stream,delimiter='\t'))
+        groups=[dict(c)for c in self.list()]
+        for owner in owners:
+            marker='/candidate-units/'+owner.strip('/')+'/compiled/'
+            names={row['function']for row in rows if marker in row['unit']}
+            selected=[c for c in groups if names.intersection(c['members'])]
+            if not selected:continue
+            merged=dict(selected[0],id='source-storage:'+owner,kind='source-storage',storage_owner=owner)
+            for key in ('members','entry_points','private_members'):
+                merged[key]=sorted({name for c in selected for name in c.get(key,[])})
+            for key in ('entry_bindings','bindings','operations_tables','callable_bindings'):
+                values=[]
+                for c in selected:
+                    for row in c.get(key,[]):
+                        if row not in values:values.append(row)
+                if values:merged[key]=values
+            groups=[c for c in groups if c not in selected]+[merged]
+        return Components(dict(self.catalog,components=groups))
+
     def get(self, name):
         return next(c for c in self.list() if c['id'] == name)
 

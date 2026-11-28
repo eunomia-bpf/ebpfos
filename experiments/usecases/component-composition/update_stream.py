@@ -215,7 +215,7 @@ def project_stream(tree,plan,out,*,dry_run=False):
 
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                   native_formals=None,native_pointer_fields=None,reuse_source_units=False,
-                  native_unit_library=None,component_catalog=None):
+                  native_unit_library=None,component_catalog=None,storage_owners=()):
     """Use the existing Source, composition, emission and target-binding paths."""
     from importlib import import_module
     from runtime.link.components import Components
@@ -293,6 +293,9 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         with units.open('w',newline='') as stream:
             writer=csv.writer(stream,delimiter='\t',lineterminator='\n')
             writer.writerow(['function','unit']);writer.writerows(sorted(providers.items()))
+    if storage_owners:
+        catalog=catalog.with_source_storage(units,storage_owners)
+        result['source_storage_owners']=list(storage_owners)
     compiler=tree/'compiler';emitted=projection.parent/'component-version'
     entries,native=compile_components(catalog,None,emitted,units=units,
         linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
@@ -335,6 +338,7 @@ def main():
     parser.add_argument('--native-formals',type=Path,help='existing frozen Native unused-formal facts for component Source adaptation')
     parser.add_argument('--native-pointer-fields',type=Path,help='existing frozen Native pointer-field call facts for component Source adaptation')
     parser.add_argument('--reuse-source-units',action='store_true',help='compose retained candidate units again without a Source frontend')
+    parser.add_argument('--storage-owner',action='append',default=[],help='source owner whose selected holders share one component data instance')
     parser.add_argument('--native-unit-library',type=Path,help='explicit Native ABI unchanged-provider TSV; proposed bodies keep their own units')
     args=parser.parse_args()
     if args.rebase_projection:
@@ -346,7 +350,7 @@ def main():
             args.produce_stage,args.catalog_entries.resolve()if args.catalog_entries else None,jobs=args.jobs,dry_run=args.dry_run,
             native_formals=args.native_formals,native_pointer_fields=args.native_pointer_fields,
             reuse_source_units=args.reuse_source_units,native_unit_library=args.native_unit_library,
-            component_catalog=args.component_catalog)))
+            component_catalog=args.component_catalog,storage_owners=args.storage_owner)))
         return
     if args.adapt_projection:
         print(json.dumps(adapt_source_projection(args.tree.resolve(),args.adapt_projection.resolve(),
