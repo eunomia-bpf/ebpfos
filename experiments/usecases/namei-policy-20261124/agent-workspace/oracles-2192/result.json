@@ -1,0 +1,13 @@
+{
+  "job": 2192,
+  "controller_rc": 1,
+  "trusted": 2,
+  "verified": 0,
+  "linked_entries": 2,
+  "restored_entries": 2,
+  "publication_error": 0,
+  "restoration_error": 0,
+  "oracle_rows": 0,
+  "named_bug": "fixture created in the already hidden view",
+  "fuse_available": false
+}

@@ -1,11 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include <linux/bpf.h>
 #include <linux/mount.h>
-/* The retained trace changes targets only after its workers have joined.
- * command 1 captures the next awbranch lookup; command 2 releases the pinned
- * target on the next lookup. Userspace never reads or supplies these pointers. */
+#include <linux/file.h>
+/* Workers join before target changes. command 1 pins the caller's O_PATH
+ * directory FD; command 2 releases the pin on the next lookup. No userspace
+ * kernel address is supplied, read or persisted. */
 struct aw_target { struct path path; };
-struct aw_command { u32 command; u32 reserved; };
+struct aw_command { u32 command; u32 target_fd; };
 struct {
  int (*type)[BPF_MAP_TYPE_ARRAY]; int (*max_entries)[1];
  u32 *key; struct aw_target *value; int (*pinning)[1];

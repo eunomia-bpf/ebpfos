@@ -8,13 +8,29 @@ static struct dentry *lookup_fast(struct nameidata *nd)
   (unsigned long)BPF_FUNC_map_lookup_elem)(&uc_aw_command, &zero);
  struct aw_target *target = ((void *(*)(const void *,const void *))
   (unsigned long)BPF_FUNC_map_lookup_elem)(&uc_aw_target, &zero);
- bool capture = command && command->command == 1 && nd->last.len == 8 &&
-  !memcmp(nd->last.name, "awbranch", 8);
- if (command && command->command == 2 && target) {
-  struct path old = target->path;
-  target->path.dentry = NULL; target->path.mnt = NULL;
-  command->command = 0;
-  if (old.dentry) path_put(&old);
+ if (command && command->command && target) {
+  struct path old;
+  /* path_put may leave the fast refcount path; do not do it in RCU-walk. */
+  if ((nd->flags & LOOKUP_RCU) && !try_to_unlazy(nd))
+   return ERR_PTR(-ECHILD);
+  if (command->command == 1) {
+   struct file *file = fget_raw(command->target_fd);
+   if (file) {
+    if (d_is_dir(file->f_path.dentry)) {
+     struct path next = file->f_path;
+     path_get(&next);
+     old = target->path; target->path = next;
+     command->command = 0;
+     if (old.dentry) path_put(&old);
+    }
+    fput(file);
+   }
+  } else if (command->command == 2) {
+   old = target->path;
+   target->path.dentry = NULL; target->path.mnt = NULL;
+   command->command = 0;
+   if (old.dentry) path_put(&old);
+  }
  }
  if (aw_hidden(nd->last.name, nd->last.len)) return ERR_PTR(-ENOENT);
  if (target && target->path.dentry && nd->last.len == 2 &&
@@ -30,8 +46,6 @@ static struct dentry *lookup_fast(struct nameidata *nd)
   path_put(&old);
   return dget(target->path.dentry);
  }
- if (capture && (nd->flags & LOOKUP_RCU) && !try_to_unlazy(nd))
-  return ERR_PTR(-ECHILD);
  parent = nd->path.dentry;
 
 	/*
@@ -75,12 +89,5 @@ static struct dentry *lookup_fast(struct nameidata *nd)
 		dput(dentry);
 		return ERR_PTR(status);
 	}
- if (capture && target && d_is_dir(dentry)) {
-  struct path old = target->path;
-  target->path.dentry = dget(dentry);
-  target->path.mnt = mntget(nd->path.mnt);
-  command->command = 0;
-  if (old.dentry) path_put(&old);
- }
  return dentry;
 }

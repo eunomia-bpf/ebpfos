@@ -12,14 +12,16 @@ def bpf(cmd,data):
 def command_fd():
  s=ctypes.create_string_buffer(b'/sys/fs/bpf/uc_aw_command');return bpf(7,struct.pack('QII',ctypes.addressof(s),0,0))
 
-def command(fd,value=None):
- k=ctypes.create_string_buffer(struct.pack('I',0));v=ctypes.create_string_buffer(struct.pack('II',value or 0,0))
+def command(fd,value=None,target_fd=0):
+ k=ctypes.create_string_buffer(struct.pack('I',0));v=ctypes.create_string_buffer(struct.pack('II',value or 0,target_fd))
  bpf(1 if value is None else 2,struct.pack('IIQQQ',fd,0,ctypes.addressof(k),ctypes.addressof(v),0));return struct.unpack_from('II',v)[0]
 
 def move(name):
  (CG/name/'cgroup.threads').write_text(str(threading.get_native_id()))
 
 def setup():
+ (CG/'cgroup.procs').write_text(str(os.getpid()))
+ move('stock')
  for name,text in [('ws','native'),('base/awbranch','base'),('upper/awbranch','upper')]:
   p=ROOT/name;p.mkdir(parents=True,exist_ok=True)
   (p/'main.txt').write_text(text);(p/'deleted.txt').write_text('present')
@@ -38,7 +40,8 @@ def main():
  setup();fd=command_fd();rows=[];errors=[]
  try:
   for epoch in ['base','upper']:
-   move('view');command(fd,1);os.stat(ROOT/epoch/'awbranch');captured=command(fd)==0;move('stock')
+   target_fd=os.open(ROOT/epoch/'awbranch',os.O_PATH|os.O_DIRECTORY)
+   move('view');command(fd,1,target_fd);os.stat(ROOT/'ws');captured=command(fd)==0;move('stock');os.close(target_fd)
    rows.append(dict(epoch=epoch,operation='capture',pass_=captured))
    gate=threading.Barrier(2)
    def worker(scope):
