@@ -1,0 +1,109 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Called under the existing TCP receive serialization or accept's lock_sock.
+ * Complete replies are queued before consuming their complete request. No
+ * wait, user copy, task work, new hook or kernel helper is introduced. */
+static __always_inline struct rc_connection *rc_find(struct sock *sk)
+{
+ u64 key = (unsigned long)sk;
+ return ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
+  (&uc1_http_sock, &key);
+}
+/* Permanent delegation also ends the socket's ownership of this callback.
+ * Restore the original field before handing bytes to userspace;no future
+ * task-scoped close is needed for a connection which has left the fast path. */
+static __always_inline void rc_detach(struct sock *sk)
+{
+ u64 key = (unsigned long)sk;
+ write_lock_bh(&sk->sk_callback_lock);
+ WRITE_ONCE(sk->sk_data_ready, sock_def_readable);
+ write_unlock_bh(&sk->sk_callback_lock);
+ ((long (*)(const void *, const void *))(unsigned long)BPF_FUNC_map_delete_elem)
+  (&uc1_http_sock, &key);
+}
+static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
+{
+ struct tcp_sock *tp = tcp_sk(sk);
+ struct sk_buff *input, *reply;
+ unsigned int zero = 0;
+ struct rc_config *cfg;
+ struct rc_stats *stats;
+ unsigned char *data;
+ struct tm tm;
+ unsigned int year;
+ u32 offset;
+
+ int mss;
+ if (c->blocked) return 0;
+ /* Select the one server/request shape; all other bytes remain untouched. */
+ if (sk->sk_num != 8080 || sk->sk_rcv_saddr != htonl(INADDR_LOOPBACK)) goto delegate;
+ if (sk->sk_state != TCP_ESTABLISHED || tp->urg_data ||
+     (sk->sk_shutdown & (RCV_SHUTDOWN | SEND_SHUTDOWN)) || sk->sk_err)
+  goto delegate;
+ cfg = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
+  (&uc1_http_config, &zero);
+ if (!cfg || !cfg->request_len) goto delegate;
+ input = tcp_recv_skb(sk, tp->copied_seq, &offset);
+ if (!input) return 1;
+ if (offset > input->len || input->len - offset != cfg->request_len ||
+     TCP_SKB_CB(input)->tcp_flags & TCPHDR_FIN) goto delegate;
+ if (skb_copy_bits(input, offset, c->request, cfg->request_len)) goto delegate;
+ if (memcmp(c->request, cfg->request, cfg->request_len)) goto delegate;
+ /* Linear atomic skb uses the stock TCP headroom,checksum,queue and memory
+  * accounting APIs. Nothing is consumed on allocation/memory refusal. */
+ if (!sk_stream_memory_free(sk)) goto delegate;
+ reply = alloc_skb_fclone(MAX_TCP_HEADER + cfg->response_len, GFP_ATOMIC);
+ if (!reply) goto delegate;
+ reply->truesize = SKB_TRUESIZE(skb_end_offset(reply));
+ if (!sk_wmem_schedule(sk, reply->truesize)) {
+  __kfree_skb(reply); goto delegate;
+ }
+ skb_reserve(reply, MAX_TCP_HEADER);
+ reply->ip_summed = CHECKSUM_PARTIAL;
+ INIT_LIST_HEAD(&reply->tcp_tsorted_anchor);
+ data = skb_put(reply, cfg->response_len);
+ memcpy(data, cfg->response, cfg->response_len);
+ /* nginx's Date changes every second; reproduce all 29 wire bytes. */
+ time64_to_tm(ktime_get_real_seconds(), 0, &tm);
+ data += cfg->date_offset;
+ memcpy(data, cfg->weekdays + tm.tm_wday * 3, 3);
+ data[3] = ','; data[4] = ' ';
+ data[5] = '0' + tm.tm_mday / 10; data[6] = '0' + tm.tm_mday % 10; data[7] = ' ';
+ memcpy(data + 8, cfg->months + tm.tm_mon * 3, 3); data[11] = ' ';
+ year = tm.tm_year + 1900;
+ data[12] = '0' + year / 1000; data[13] = '0' + year / 100 % 10;
+ data[14] = '0' + year / 10 % 10; data[15] = '0' + year % 10; data[16] = ' ';
+ data[17] = '0' + tm.tm_hour / 10; data[18] = '0' + tm.tm_hour % 10; data[19] = ':';
+ data[20] = '0' + tm.tm_min / 10; data[21] = '0' + tm.tm_min % 10; data[22] = ':';
+ data[23] = '0' + tm.tm_sec / 10; data[24] = '0' + tm.tm_sec % 10;
+ data[25] = ' '; data[26] = 'G'; data[27] = 'M'; data[28] = 'T';
+ tcp_skb_entail(sk, reply);
+ WRITE_ONCE(tp->write_seq, tp->write_seq + cfg->response_len);
+ TCP_SKB_CB(reply)->end_seq += cfg->response_len;
+ tcp_skb_pcount_set(reply, 0);
+ tcp_read_done(sk, cfg->request_len);
+ c->hits++;
+ stats = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
+  (&uc1_http_stats, &zero);
+ if (stats) {
+  __sync_fetch_and_add(&stats->hits, 1);
+  __sync_fetch_and_add(&stats->bytes, cfg->response_len);
+ }
+ mss = tcp_current_mss(sk);
+ tcp_push(sk, 0, mss, tp->nonagle, cfg->response_len);
+ /* A coalesced/pipelined remainder is delegated without skipping bytes.
+  * Once delegated,this connection never races a later fast reply past nginx. */
+ if (tp->rcv_nxt != tp->copied_seq) goto delegate;
+ return 1;
+delegate:
+ c->blocked = 1;
+ return 0;
+}
+static noinline void rc_ready(struct sock *sk)
+{
+ struct rc_connection *c;
+ /* tcp_set_rcvlowat and user-owned receive callbacks retain their original
+  * behavior;softirq calls already hold the TCP socket's BH serialization. */
+ if (sock_owned_by_user(sk)) { rc_detach(sk); sock_def_readable(sk); return; }
+ c = rc_find(sk);
+ if (!c || !rc_receive(sk, c)) { rc_detach(sk); sock_def_readable(sk); }
+}
