@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT));HERE=Path(
 from experiments.perf.attribution.applications import SETUP,python_runtime_files,runtime_dependencies
 from experiments.perf.realtime.run import execute
 from tools.toolchain import HOME
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');p.add_argument('--mode',choices=['threads','process'],default='threads');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 files=python_runtime_files();files['guest-aw.py']=HERE/'guest.py';loader=HOME/'llvm-bpf/bin/image-link';files['usr/local/bin/image-link']=loader;files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
 files.update({'switch/'+k:Path(v)for k,v in json.loads((a.package/'files.json').read_text()).items()})
 script=SETUP+"""
@@ -26,5 +26,6 @@ $bb dmesg > /output/dmesg
 echo "$status" > /output/complete
 exit "$status"
 """
-subprocess.run(['sh','-n'],input=script,text=True,check=True);(a.out/'launch.sh').write_text(script);(a.out/'prepared.json').write_text(json.dumps(dict(package=str(a.package),files={k:str(v)for k,v in files.items()},purpose='same-process view and epoch oracles; no performance verdict',host_cpus=[0,1,2,3],guest_memory_mib=2048),indent=2)+'\n')
+script=script.replace('/usr/bin/python3.12 /guest-aw.py >','/usr/bin/python3.12 /guest-aw.py '+a.mode+' >')
+subprocess.run(['sh','-n'],input=script,text=True,check=True);(a.out/'launch.sh').write_text(script);(a.out/'prepared.json').write_text(json.dumps(dict(package=str(a.package),files={k:str(v)for k,v in files.items()},purpose=a.mode+' view and epoch oracles; no performance verdict',host_cpus=[0,1,2,3],guest_memory_mib=2048),indent=2)+'\n')
 if not a.prepare_only:execute(a.tree,a.out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),30,files,script,timeout_seconds=600)

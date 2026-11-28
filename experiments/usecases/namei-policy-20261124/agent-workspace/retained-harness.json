@@ -1,0 +1,47 @@
+{
+  "commit": "623fcce634",
+  "files": [
+    {
+      "path": "analysis/agent_workspace/analyze.py",
+      "sha256": "0a210fa77ca9e45a782c4958e09d77e724f9dd24c25ed883e8fb2005217e94d8",
+      "bytes": 29197
+    },
+    {
+      "path": "bench/workloads/namei_ext_baselines.c",
+      "sha256": "96287913680339766f5a9cc4db61376ef50272559ff2d30bfd973ddfbc7a99e9",
+      "bytes": 36026
+    },
+    {
+      "path": "configs/benchmarks/agent_workspace.mk",
+      "sha256": "eb54f2f42dd1cce33f2f0807476a7a228dd20947aba60e797c063e06ffcf63a3",
+      "bytes": 978
+    },
+    {
+      "path": "experiments/agent_workspace/agentfs_lifecycle_trace.txt",
+      "sha256": "7e514e3eea7672603c07982dc12703c9b68174a8b023307d37955b1922226c53",
+      "bytes": 2210
+    },
+    {
+      "path": "experiments/agent_workspace/namei_ext_agent_workspace.c",
+      "sha256": "424036c33036cc7bb2f2ea98fba64181c4d76dc8416122699112eca58de0d7c3",
+      "bytes": 63937
+    },
+    {
+      "path": "experiments/agent_workspace/namei_ext_agent_workspace_fuse.c",
+      "sha256": "838199cece90f9bead556b4ad6bd8410fa4b04da8c3d0d4ec85f8168f13b30bb",
+      "bytes": 61120
+    },
+    {
+      "path": "experiments/agent_workspace_rq3/semantic_oracles.h",
+      "sha256": "e2244de5ad9f1a4d7af019177b824852bfc1d38fb82500493ccaae3f78a4c7f1",
+      "bytes": 7348
+    },
+    {
+      "path": "mk/experiments/agent_workspace_rq2.mk",
+      "sha256": "ab55f262e9cf76adc6cda7feca13249e4bfca53b8456d0bf9e586e0d9170aa0b",
+      "bytes": 33183
+    }
+  ],
+  "executed_on_ebpfos": false,
+  "baseline_numbers_reused": false
+}
