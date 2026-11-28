@@ -1,0 +1,52 @@
+{
+  "job": 2364,
+  "request": "/workspaces/store/queue/job-2364/trials/1795904427384938680/request.json",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T22:20:27.836019146Z",
+      "start": "2026-11-28T22:20:27.958214724Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--config",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ros2-scopes-retain/config.json",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ptview-record-allzones-20261128/package",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-foreign-writers",
+    "--watch-pcp",
+    "--observe-stall",
+    "--watch-seed",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-software-all/perf-analysis.json.gz",
+    "--watch-normal-head-writes",
+    "--watch-foreign-head-writes",
+    "--wall-seconds",
+    "600"
+  ],
+  "preparation": {
+    "shells": 4,
+    "returncodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "observer_parse": "ok",
+    "seed_heads": 4,
+    "expected_hardware_watches": 12,
+    "expected_watches_per_cpu": 3
+  },
+  "boundary": "Startup snapshot only. Final head registrations, Normal-zone seed correspondence, losses and guest fault remain pending."
+}

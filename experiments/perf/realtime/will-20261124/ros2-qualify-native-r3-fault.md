@@ -2345,3 +2345,16 @@ correspondence and losses remain evidence. This is an untimed observer
 change,not a component or benchmark change. The earlier malformed unlink
 and its ownership cause remain unresolved,and1640 scoped metrics remain
 outstanding.
+
+2364/trial1795904427384938680 starts22:20:27UTC,selected VERIFY/kvm,
+8GiB reference and12GiB address-space bound,with19GiB available before
+submission. Code29f04efa38 adds the foreign-only observation to the same
+recording package and original untimed first-arm command;600s remains its
+wall bound. The actual four staged shells pass sh-n,the staged Python
+parses,and its configuration resolves four Normal seeds into12foreign
+head watches,three per execution CPU. Actual registration success is not
+inferred from preparation. Startup files and the selected request are
+retained in foreign-writers-start-2364;final evidence remains pending.
+Summarized writer reports explicitly label the first16 retained samples
+as representatives rather than every intervening write. No new scoped
+performance metric or corrected-component success is available.
