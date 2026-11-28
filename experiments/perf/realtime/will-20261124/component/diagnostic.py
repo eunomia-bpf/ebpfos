@@ -17,6 +17,7 @@ def main():
     p.add_argument('--package', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
+    p.add_argument('--watch-pcp', action='store_true', help='untimed QEMU writes to the latest root descriptor and its PCP head')
     a = p.parse_args()
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
@@ -26,12 +27,22 @@ def main():
                   question='Which retained ptview page is returned before the PCP unlink fails?',
                   sequence='existing printk ring sequence from /dev/kmsg', config=config)
     (a.out/'diagnostic.json').write_text(json.dumps(record, indent=2)+'\n')
-    collect_ros2(a.tree, a.applications, a.out/'00-native-workloads', 'native',
-                 config, interference=True, keep_failed=True, prepare_only=a.prepare_only)
+    if a.watch_pcp and not a.prepare_only:
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
+            observer = PageWriteObservation(Path(tmp)/'gdb', a.out)
+            config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
+                '-gdb', 'unix:'+str(observer.path)+',server=on,wait=off']
+            try:
+                collect_ros2(a.tree, a.applications, a.out/'00-native-workloads', 'native',
+                    config, interference=True, keep_failed=True, serial_observer=observer.serial)
+            finally:
+                observer.finish()
+    else:
+        collect_ros2(a.tree, a.applications, a.out/'00-native-workloads', 'native',
+                     config, interference=True, keep_failed=True, prepare_only=a.prepare_only)
 
 
-if __name__ == '__main__':
-    main()
 
 
 def lifecycle_report(out):
@@ -114,3 +125,95 @@ def lifecycle_report(out):
                           pcp_snapshots=len(pcp_snapshots), node_snapshots=len(node_snapshots),
                           root_at_head=sum(x['root_at_head'] is True for x in pcp_snapshots))))
     return result
+
+
+class PageWriteObservation:
+    """Observe writes to a root's list node and sampled PCP head; no admission use."""
+    def __init__(self, path, out):
+        from queue import SimpleQueue
+        from threading import Event
+        self.path, self.out = path, out
+        self.pending, self.stopping = SimpleQueue(), Event()
+        self.buffer, self.latest, self.worker, self.engine = b'', None, None, None
+
+    def serial(self, process, data):
+        import re
+        import threading
+        self.buffer += data
+        lines = self.buffer.split(b'\n'); self.buffer = lines.pop()
+        changed = False
+        for raw in lines:
+            line = raw.decode(errors='replace')
+            m = re.search(r'PTVIEW ebpfos_ptview_bind.root pfn=([0-9a-f]+) page=([0-9a-f]+) cpu=(\d+) owner=([0-9a-f]+)', line)
+            if m:
+                pfn, page, cpu, owner = m.groups()
+                self.latest = dict(page=int(page,16), cpu=int(cpu), owner=int(owner,16))
+                self.pending.put(dict(self.latest)); changed = True
+            m = re.search(r'PTVIEW_PCP root.afteralloc owner=([0-9a-f]+) cpu=(\d+) index=0 head=([0-9a-f]+)', line)
+            if m and self.latest:
+                owner, cpu, head = m.groups()
+                if int(owner,16)==self.latest['owner'] and int(cpu)==self.latest['cpu']:
+                    self.pending.put(dict(self.latest, head=int(head,16))); changed = True
+        if changed:
+            if self.worker is None:
+                self.worker = threading.Thread(target=self.observe, daemon=True); self.worker.start()
+
+    def observe(self):
+        import socket
+        import select
+        from tools.kvm_guest.observation import JitObservation
+        engine = self.engine = JitObservation(self.path, self.out)
+        armed, current = set(), None
+        with (self.out/'page-writes.jsonl').open('a', buffering=1) as log:
+            def record(row):
+                log.write(json.dumps(row)+'\n')
+            try:
+                engine.sock = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+                engine.sock.connect(str(self.path))
+                engine.request('?'); engine.request('Hc-1')
+                engine.sock.sendall(b'\x03'); stop = engine.receive()
+                while not self.stopping.is_set():
+                    if 'watch:' in stop or 'awatch:' in stop:
+                        row = engine.read_stop(dict(address=0,length=0),stop)
+                        row.update(event='write', root=current)
+                        row['memory'] = {str(address):engine.request(f'm{address:x},8') for address in sorted(armed)}
+                        record(row)
+                    changed = False
+                    while not self.pending.empty():
+                        current = self.pending.get(); changed = True
+                    if changed:
+                        for address in sorted(armed):
+                            record(dict(event='remove',address=address,reply=engine.request(f'z2,{address:x},8')))
+                        armed = {current['page']+8,current['page']+16}
+                        if current.get('head'): armed.add(current['head'])
+                        for address in sorted(armed):
+                            record(dict(event='arm',root=current,address=address,
+                                reply=engine.request(f'Z2,{address:x},8'),
+                                memory=engine.request(f'm{address:x},8')))
+                    engine.send('c')
+                    while True:
+                        if self.stopping.is_set() or not self.pending.empty():
+                            engine.sock.sendall(b'\x03'); stop = engine.receive(); break
+                        if not select.select([engine.sock], [], [], .1)[0]:continue
+                        byte = engine.sock.recv(1, socket.MSG_PEEK)
+                        if byte == b'+':
+                            engine.sock.recv(1); continue
+                        stop = engine.receive(); break
+                    if stop.startswith(('W','X')):
+                        record(dict(event='exit',stop=stop)); break
+            except Exception as error:
+                record(dict(event='observer_error',error=str(error)))
+            finally:
+                try:
+                    for address in sorted(armed):engine.request(f'z2,{address:x},8')
+                    engine.request('D')
+                except Exception as error:record(dict(event='detach_error',error=str(error)))
+                if engine.sock:engine.sock.close()
+
+    def finish(self):
+        self.stopping.set()
+        if self.worker:self.worker.join(timeout=10)
+
+
+if __name__ == '__main__':
+    main()

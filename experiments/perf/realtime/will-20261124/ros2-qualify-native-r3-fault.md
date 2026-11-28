@@ -467,3 +467,19 @@ Normal/site2172/2173 returned0 as diagnostic jobs. Bind original normal
 control-22 has verbose-28/truncated;repair-13. Both mm_free versions are-13.
 Site pending counts are326/315 for bind and13/13 for mm_free;all four rows
 are rejected. These remain beside trusted publication,never its gate.
+
+## Untimed write-observation continuation
+
+After2170,the existing root/PCP snapshots still do not identify a writer.
+The diagnostic runner now reuses QEMU RSP reads from JitObservation and arms
+three upstream write-watchpoints: the latest recorded root's list next/prev
+and its sampled CPU's order0 PCP head. Every observed write retains the
+stopped CPU/registers,instruction bytes and watched memory in page-writes.jsonl;
+there is no guest policy,refusal or allocator replacement. Root notifications
+can arrive after a write and CPUs can migrate: an unobserved interval remains
+unobserved. Debugger pauses make this run explicitly untimed. It reuses2164's
+original-lifetime recording package and only the original first scoped arm.
+No forty-arm timing set is repeated. Exact Native instruction correspondence
+and ownership still have to establish the writer;watch preparation is not a
+root-cause claim. The only shared runner change passes an optional serial
+observer to its existing QEMU launch path.

@@ -367,7 +367,7 @@ def ros2_metrics(output, image):
 
 
 def collect_ros2(tree, applications, output, image, config, interference=False, host_scheduler_trace=False,
-                 bind=None, keep_failed=False, prepare_only=False, sampled=False):
+                 bind=None, keep_failed=False, prepare_only=False, sampled=False, serial_observer=None):
     """One ROS 2 dataflow boot.
 
     `bind` runs the controller manager under a published kernel rule, so that
@@ -551,7 +551,7 @@ echo $? > /output/stress.rc
                 host_scheduler_trace=host_scheduler_trace,serial_observer=callback,
                 sample_interval=SAMPLE_INTERVAL))
     if witness:case.observed_jit_boot(tree,image,output,boot,None)
-    else:boot()
+    else:boot(callback=serial_observer)
     if sampled:
         (output/'rips.txt').write_text(''.join(f'{rip:x}\n' for rip in rips))
     if config.get('boot_only'):
