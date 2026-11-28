@@ -14,12 +14,12 @@ static __always_inline void rc_detach(struct sock *sk, u32 reason)
 {
  u64 key=(unsigned long)sk;
  struct rc_connection *c=rc_find(sk);
- struct rc_control *control=rc_control();
+ u64 *sequence=rc_sequence();
  struct rc_event event={};
  if (c) {
   event.id=c->sent; event.hits=c->hits; event.origin=c->consumed;
   __builtin_memcpy(event.request,c->request,RC_GET_BYTES);
- } else if (control) event.id=__sync_fetch_and_add(&control->next_id,1)+1;
+ } else if (sequence) event.id=__sync_fetch_and_add(sequence,1)+1;
  event.reason=reason; event.local_port=sk->sk_num;
  event.remote_port=ntohs(inet_sk(sk)->inet_dport); event.state=sk->sk_state;
  ((long (*)(const void *,const void *,const void *,unsigned long))(unsigned long)BPF_FUNC_map_update_elem)
@@ -112,11 +112,12 @@ static __always_inline void rc_adopt(struct sock *sk,u32 origin)
 {
  struct rc_control *control=rc_control();
  struct rc_connection *c;
- if (!control || !READ_ONCE(control->enabled) || rc_blocked(sk) ||
+ u64 *sequence=rc_sequence();
+ if (!sequence || !control || !READ_ONCE(control->enabled) || rc_blocked(sk) ||
      READ_ONCE(sk->sk_data_ready)!=sock_def_readable) return;
  c=rc_connection(sk);
  if (!c) return;
- c->sent=__sync_fetch_and_add(&control->next_id,1)+1;
+ c->sent=__sync_fetch_and_add(sequence,1)+1;
  c->consumed=origin; c->pending=1;
  write_lock_bh(&sk->sk_callback_lock);
  WRITE_ONCE(sk->sk_data_ready,rc_ready);

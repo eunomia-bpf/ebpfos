@@ -61,7 +61,7 @@ enum rc_reason {
  RC_FIN, RC_COPY, RC_SHAPE, RC_MISS, RC_MEMORY, RC_ALLOC, RC_WMEM,
  RC_REMAINDER, RC_OWNED, RC_MISSING, RC_WITHDRAW, RC_CLOSE
 };
-struct rc_control { u64 next_id; u32 enabled, reserved; };
+struct rc_control { u32 enabled, reserved; };
 struct rc_event {
  u64 id, hits;
  u32 reason, origin, local_port, remote_port, state, reserved;
@@ -101,4 +101,16 @@ static inline void rc_clear_block(struct sock *sk)
 {
  u64 key=(unsigned long)sk;
  ((long (*)(const void *,const void *))(unsigned long)BPF_FUNC_map_delete_elem)(&uc1_red_block,&key);
+}
+
+/* Sequence is separate from the control-plane value so an enable/disable
+ * map update cannot overwrite a concurrent program-side ID increment. */
+struct {
+ int (*type)[BPF_MAP_TYPE_ARRAY]; int (*max_entries)[1];
+ u32 *key; u64 *value; int (*pinning)[1];
+} uc1_red_seq __attribute__((weak, visibility("default"), section(".maps"), used));
+static inline u64 *rc_sequence(void)
+{
+ u32 zero=0;
+ return ((void *(*)(const void *,const void *))(unsigned long)BPF_FUNC_map_lookup_elem)(&uc1_red_seq,&zero);
 }
