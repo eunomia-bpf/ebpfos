@@ -1,0 +1,34 @@
+{
+  "job": 2268,
+  "trial": "1795867090299021772",
+  "returncode": 0,
+  "selected_page_events": 430,
+  "fault_pfn": 1267911,
+  "last_page_events": [
+    {
+      "cpu": 0,
+      "time": 465.57979,
+      "event": "mm_page_alloc",
+      "pfn": 1267911,
+      "order": 0,
+      "targets": [
+        1267911
+      ]
+    },
+    {
+      "cpu": 3,
+      "time": 465.589171,
+      "event": "mm_page_alloc",
+      "pfn": 1267911,
+      "order": 0,
+      "targets": [
+        1267911
+      ]
+    }
+  ],
+  "allocation_gap_us": 9381,
+  "loss_overlaps": 0,
+  "cpu3_drain_events_in_head_change_interval": 0,
+  "writer": "unidentified",
+  "boundary": "The retained page has CPU0 and CPU3 allocations without a delivered free between them. No delivered loss marker overlaps that9.381ms interval on any CPU. The six Native mutation points do not explain how CPU3 acquires the stale head; no corrected component or timing result is established."
+}

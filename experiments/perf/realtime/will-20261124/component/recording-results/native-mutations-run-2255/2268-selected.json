@@ -1,0 +1,15 @@
+{
+  "job": 2268,
+  "trial": "1795867090299021772",
+  "queue_status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T11:58:14.231256457Z",
+      "start": "2026-11-28T11:58:14.341932827Z",
+      "end": "2026-11-28T11:59:57.909405528Z",
+      "result": "Success"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "heavy",
+  "code_commit": "4c0803a234"
+}

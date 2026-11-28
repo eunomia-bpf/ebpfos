@@ -1186,3 +1186,15 @@ writer coverage:the six probes omit free_pcppages_bulk drain stores and
 any non-Native execution. The earlier writer remains unidentified. Full
 analysis,terminal queue records and summary are retained beside2255.
 No guest,timed cohort,image build,publication check or paper edit occurred.
+
+
+## Retained page-transition join2268
+
+2268 returned0 on the same2255 gzip and retains430 selected page events.
+The fault page has an allocation on CPU0 at465.579790 and another on CPU3
+at465.589171,9381us later,without a delivered free between them. No
+delivered loss interval on any CPU overlaps that interval. CPU3 has0
+PCP-drain events in465.044630--465.589318. These observations locate
+repeated allocation ownership before the root copy;they do not identify
+the writer which changes CPU3 head to that page. All raw/queue/analysis
+records are retained beside2255. No new guest or timed cohort ran.
