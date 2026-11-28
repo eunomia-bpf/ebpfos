@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "kmalloc": 283994,
+    "mm_page_alloc": 10106000,
+    "mm_page_free": 12099686,
+    "mm_page_free_batched": 8698731,
+    "pcp_samples": 25348,
+    "kfree": 276269
+  },
+  "decoded_bytes": 7836387048,
+  "total_bytes": 7836387048,
+  "boundary": "Repeated source events are candidates, not an ownership proof. mm_page_free precedes allocator insertion; batched free is the same operation and is retained without counting a second release. Cross-CPU timestamp and delivered-loss limits remain.",
+  "job": 2288,
+  "returncode": 0,
+  "targets": 120,
+  "histories": 120,
+  "selected_events": 53599,
+  "anomalies": 4531,
+  "lost_records": 21992,
+  "timed_cohort": false
+}

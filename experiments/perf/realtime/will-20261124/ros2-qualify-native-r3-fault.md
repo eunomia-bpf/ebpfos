@@ -1430,3 +1430,30 @@ The previous no-callchain2277record remains identical:366459kmalloc,
 trial,cancellation and ownership cleanup are retained beside it. No earlier
 ownership violation or corrected-component success is inferred before this
 analysis returns.1704/1725/2009 remain unchanged;1640 scoped set is pending.
+
+
+## Corrected retained reader2288
+
+2288 completed0 in96.999s. All7836387048bytes decode:10106000page
+allocations,12099686page frees,8698731batched-free records,283994decision
+allocations,276269decision frees and25348PCP samples.120target pages retain
+53599events. There are21992PERF_RECORD_LOST records;these are records,not
+a decoded lost-event count.4531repeated source candidates comprise4526
+allocations and5frees. The5free candidates use CPU1/PID182's same
+free_unref_folios/truncate_inode_pages_range path,317-329ms apart. Missing
+allocation events under loss prevent a double-free attribution.
+
+All20RAW registrations and7head watches report0;one of8delivered zone/CPU
+notifications has no registered watch. The fault's head matches zone0/CPU3,
+which is registered. Its770selected page events end after a pgd allocation,
+__mmdrop free and a __tlb_remove_folio_pages_size allocation;the missing
+unlink observation and loss prevent locating the earlier ownership error.
+No target-root sample establishes a new invalid unlink in this run.
+
+The page-source trace also records allocations from its own virtio writer
+(alloc_buf/port_fops_write) and corresponding buffer frees. The existing
+trace_pipe collector already excludes its reader PID;the RAW perf observer
+needs the same exclusion across its threads. This is a named observation
+feedback defect,not a reason to rerun a timed cohort. Full2288report and
+selected queue trial are retained beside2280raw. Corrected publication and
+1640scoped results remain pending;1704/1725/2009 are unchanged.
