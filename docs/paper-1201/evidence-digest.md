@@ -328,7 +328,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | 12 | 完成（静态） | 6a5e88c459 |
 | 13 | 暂停 | 论文改动暂停 |
 | 14 | 工具完成，义务 open | 上游包 0 discharged/80 open |
-| 15 | 部分 | 整 ext4/virtio 上游版本、M10、case 2 五个版本都已跑（2353/2354）；路径查找系统调用按作用域生效已跑（df4a689910）；缺的是"safety.tex 写每个版本满足哪几条"这段文字 |
+| 15 | 部分 | 整 ext4/virtio 上游版本、M10、case 2 五个版本都已跑（2353/2354）；按文件作用域的 ext4 mballoc 策略已跑并撤回（十格 PostgreSQL 队列终局 incomplete，五次配对 scan 中位 −93.107 ms / TPS −18.032753，693995ca44；更早的单启动 1611/1613 见 df4a689910）——但那是**文件系统分配策略**，不是路径查找系统调用；**namei 的 select_portal 系统调用部分仍没跑**（见第 23 项与 §八 1）；缺的是"safety.tex 写每个版本满足哪几条"这段文字 |
 | 16–18 | 暂停 | 论文 |
 | 19 | 收尾（大量 open） | 41ddf9dc73 |
 | 20 | 部分 | 视图外 1618、视图内 1622（4,096 MiB）与匹配三臂 1674 都完成；gVisor 容器臂 2008 = 0.073（370426148f）、VM 对照 1540–1590（048ec1cdf0）、7.1.8 后回归 2306/2307 内外都 FAIL（bc5b2614b7）；3 个 CVE 复现仍 "to prepare"；视图内 1622 的 1,368 个加载在 phobos 2362 上是全 trusted |
