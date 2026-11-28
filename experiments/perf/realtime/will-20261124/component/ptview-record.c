@@ -30,6 +30,25 @@ static __always_inline void *copy_table(struct ptview_mm *binding, void *source)
  list_for_each_entry(table, &binding->tables, node) if (table->page == source) return source;
  table = kmalloc(sizeof(*table), GFP_KERNEL);
  if (!table) return NULL;
+
+ {
+  struct page *record_page = virt_to_page(binding->root);
+  struct zone *record_zone = page_zone(record_page);
+  unsigned int record_cpu, record_index;
+  _printk(KERN_INFO "PTVIEW_NODE table.beforepage owner=%lx page=%lx next=%lx prev=%lx\n",
+   (unsigned long)binding, (unsigned long)record_page,
+   (unsigned long)READ_ONCE(record_page->pcp_list.next),
+   (unsigned long)READ_ONCE(record_page->pcp_list.prev));
+  for_each_online_cpu(record_cpu) {
+   struct per_cpu_pages *record_pcp = per_cpu_ptr(record_zone->per_cpu_pageset, record_cpu);
+   for (record_index = 0; record_index < MIGRATE_PCPTYPES; ++record_index) {
+    struct list_head *record_head = &record_pcp->lists[record_index];
+    _printk(KERN_INFO "PTVIEW_PCP table.beforepage owner=%lx cpu=%u index=%u head=%lx first=%lx\n",
+     (unsigned long)binding, record_cpu, record_index,
+     (unsigned long)record_head, (unsigned long)READ_ONCE(record_head->next));
+   }
+  }
+ }
  table->page = (void *)__get_free_page(GFP_KERNEL);
  if (!table->page) {kfree(table);return NULL;}
  _printk(KERN_INFO "PTVIEW copy_table.alloc pfn=%lx page=%lx cpu=%u owner=%lx\n", page_to_pfn(virt_to_page(table->page)), (unsigned long)(virt_to_page(table->page)), raw_smp_processor_id(), (unsigned long)(binding));
@@ -89,6 +108,25 @@ int ebpfos_ptview_bind(struct ebpfos_ptview *view)
   next->root = (pgd_t *)__get_free_page(GFP_KERNEL);
   if (!next->root) {kfree(next);next = NULL;error = -ENOMEM;goto out;}
   _printk(KERN_INFO "PTVIEW ebpfos_ptview_bind.root pfn=%lx page=%lx cpu=%u owner=%lx\n", page_to_pfn(virt_to_page(next->root)), (unsigned long)(virt_to_page(next->root)), raw_smp_processor_id(), (unsigned long)(next));
+
+ {
+  struct page *record_page = virt_to_page(next->root);
+  struct zone *record_zone = page_zone(record_page);
+  unsigned int record_cpu, record_index;
+  _printk(KERN_INFO "PTVIEW_NODE root.afteralloc owner=%lx page=%lx next=%lx prev=%lx\n",
+   (unsigned long)next, (unsigned long)record_page,
+   (unsigned long)READ_ONCE(record_page->pcp_list.next),
+   (unsigned long)READ_ONCE(record_page->pcp_list.prev));
+  for_each_online_cpu(record_cpu) {
+   struct per_cpu_pages *record_pcp = per_cpu_ptr(record_zone->per_cpu_pageset, record_cpu);
+   for (record_index = 0; record_index < MIGRATE_PCPTYPES; ++record_index) {
+    struct list_head *record_head = &record_pcp->lists[record_index];
+    _printk(KERN_INFO "PTVIEW_PCP root.afteralloc owner=%lx cpu=%u index=%u head=%lx first=%lx\n",
+     (unsigned long)next, record_cpu, record_index,
+     (unsigned long)record_head, (unsigned long)READ_ONCE(record_head->next));
+   }
+  }
+ }
   refcount_inc(&view->refs);__module_get(view->owner);next->view = view;
   memcpy(next->root, mm->pgd, PAGE_SIZE);
   /* Prepare from this mm's original kernel half, never another view's. */

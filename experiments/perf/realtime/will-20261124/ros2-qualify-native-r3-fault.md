@@ -389,3 +389,10 @@ table-page allocation. It distinguishes a stale head already returned by
 Native allocation from one changed by intervening preparation/kmalloc. No
 new check,refusal,lifetime change,allocator replacement or timed run follows.
 Full2163 raw and receipt are in component/recording-results/inline-run.
+
+The next component adds two read-only PCP snapshots to the same recording
+definitions: root.afteralloc and table.beforepage. Each records root-node
+next/prev and every online CPU's order0 PCP-list head/first for the root's
+zone. READ_ONCE snapshots are not an atomic cross-CPU census; differences
+locate an interval,not an instruction writer. No locks,allocation,check or
+allocator-policy change is added. All previous lifetime behavior remains.
