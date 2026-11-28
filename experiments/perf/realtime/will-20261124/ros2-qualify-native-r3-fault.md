@@ -2022,3 +2022,10 @@ record the failing registration stage if needed. Also software predicates
 must cover all three order0 migration lists, rather than only the notified
 index0 head; hardware slots still observe index0 only. These are observation
 coverage repairs, not allocator checks or benchmark changes.
+
+Observer registration now uses write-only os.open/os.write without a seek.
+If registration still fails, its kernel error_log tail stays in raw serial.
+Software predicates cover all24order0 migration heads in the frozen2zone,
+4CPU setup; the existing7/8hardware notifications remain index0 observations.
+No compiled component or frozen input changes. Actual guest registration
+remains to be checked; Python syntax parsing passed.

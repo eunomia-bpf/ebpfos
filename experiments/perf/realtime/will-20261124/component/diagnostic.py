@@ -90,23 +90,35 @@ def guest_head_watch():
     # Filter RAW records before ring delivery instead of trapping every valid
     # allocation with a hardware execute breakpoint. No allocator is replaced.
     unlink_fds, linked_free_fds, unlink_heads = [], [], set()
+    def register_probe(definition):
+        # seq_lseek rejects SEEK_END. TextIO append seeks during open, before
+        # issuing a write; use the same write-only operation as shell echo.
+        fd = os.open(trace/'kprobe_events', os.O_WRONLY | os.O_APPEND)
+        try:
+            os.write(fd, definition.encode())
+        finally:
+            os.close(fd)
+    def probe_error(event, error):
+        report(dict(event=event,errno=error.errno))
+        # Keep the kernel parser's own diagnostic with the guest transcript.
+        # The session reader reports only the registration errno and counts.
+        try: report(dict(event='probe_error_log',source=event,text=(trace/'error_log').read_text()[-4096:]))
+        except OSError: pass
     try:
-        with (trace/'kprobe_events').open('a') as probes:
-            probes.write('p:ptview_unlink_before __rmqueue_pcplist+0x7eb '
-                         'page=%ax:u64 node=%cx:u64 next=%dx:u64 prev=%si:u64 head=%r13:u64\n')
+        register_probe('p:ptview_unlink_before __rmqueue_pcplist+0x7eb '
+                       'page=%ax:u64 node=%cx:u64 next=%dx:u64 prev=%si:u64 head=%r13:u64\n')
         report(dict(event='unlink_probe',errno=0))
         unlink_fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before','head == 0')
     except OSError as error:
-        report(dict(event='unlink_probe',errno=error.errno))
+        probe_error('unlink_probe',error)
     try:
-        with (trace/'kprobe_events').open('a') as probes:
-            probes.write('p:ptview_free_linked free_frozen_page_commit+0x55 '
-                         'page=%dx:u64 next=+8(%dx):u64 prev=+16(%dx):u64 '
-                         'head=%di:u64 first=%r10:u64\n')
+        register_probe('p:ptview_free_linked free_frozen_page_commit+0x55 '
+                       'page=%dx:u64 next=+8(%dx):u64 prev=+16(%dx):u64 '
+                       'head=%di:u64 first=%r10:u64\n')
         report(dict(event='linked_free_probe',errno=0))
         linked_free_fds = open_raw('ptview_free_linked',trace/'events/kprobes/ptview_free_linked','head == 0')
     except OSError as error:
-        report(dict(event='linked_free_probe',errno=error.errno))
+        probe_error('linked_free_probe',error)
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -122,7 +134,9 @@ def guest_head_watch():
         zone, cpu, address = int(zone), int(cpu), int(address,16)
         if address in seen: continue
         seen.add(address)
-        unlink_heads.add(address)
+        # Frozen PCP order0 has UNMOVABLE, MOVABLE and RECLAIMABLE heads,
+        # each a 16-byte list_head. Notifications name the first of the three.
+        unlink_heads.update(address+16*index for index in range(3))
         expression = '('+' || '.join('(head == '+hex(head)+' && prev != '+hex(head)+')'
                                     for head in sorted(unlink_heads))+') && '+exclude
         for fd in unlink_fds:
