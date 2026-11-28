@@ -26,3 +26,22 @@ JIT and memlock fields with live/rollback inventories and post-loader workqueue
 events. Separate held code, missing inventory, aggregate meminfo/vmalloc and
 physical reclaimed bytes; missing observations stay unknown. Old2169/2171
 results remain historical controls and do not close this new run.
+
+## Corrected component2294 and single regression2295 completed
+
+The13:40 follow-up above completed through the new corrected component and
+unique regression2295;it does not reuse2171 as this step's result. The global
+trusted entry_alloc/private-worker closure stays published as program6/link1
+through before/live/rollback. Original11segments/10transitions,800entries/36ops
+publication/restoration,all application return codes and8000 key checks pass.
+800 published candidates remain;42 unpublished candidates disappear. Retained
+published JIT24217537B/memlock14647296B and disappeared programs' prior
+JIT207665B/memlock225280B are separate program-info quantities;physical
+reclaimed-byte total is unknown.
+
+Post-loader trace supplies114 complete BPF ext4_end_io_rsv_work triplets on11
+work addresses,0 unmatched;100 witness writes finish. Only7 queues join a
+unique witness write by PID/time. Ten failed release probes and three failed
+callback probes leave private release-worker execution and constructor
+identity unobserved. This establishes bounded conservative-retention evidence,
+not complete safe physical retirement. Full [2295 report and raw data](../../obligations/loader-side/callback-release-20261124/release-bootstrap-results/release-2294/run-2295/analysis.md).

@@ -1,0 +1,418 @@
+{
+  "job": 2295,
+  "returncode": 0,
+  "research_questions": [
+    "RQ2",
+    "RQ4",
+    "RQ5"
+  ],
+  "segments": 11,
+  "transitions": 10,
+  "publication": {
+    "returncode": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 842
+    },
+    "linked_entries": 800,
+    "restored_entries": 800,
+    "linked_operations": 36,
+    "restored_operations": 36,
+    "publication_error": 0,
+    "restoration_error": 0
+  },
+  "workload_status": {
+    "segment-loader.rc": "0",
+    "segment-build-loop.rc": "0",
+    "segment-pgbench.rc": "0",
+    "segment-pg-check.rc": "0"
+  },
+  "detach_errno": 0,
+  "retention": {
+    "published": {
+      "programs": 800,
+      "live": 800,
+      "held": 800,
+      "absent": 0,
+      "live_jit_bytes": 24217537,
+      "live_memlock_bytes": 14647296,
+      "held_jit_bytes": 24217537,
+      "held_memlock_bytes": 14647296
+    },
+    "unpublished": {
+      "programs": 42,
+      "live": 42,
+      "held": 0,
+      "absent": 42,
+      "live_jit_bytes": 207665,
+      "live_memlock_bytes": 225280,
+      "held_jit_bytes": 0,
+      "held_memlock_bytes": 0
+    }
+  },
+  "repair": {
+    "before": {
+      "program_id": 6,
+      "tier": "trusted",
+      "jit_bytes": 3881,
+      "memlock_bytes": 8192,
+      "link_id": 1,
+      "detached": false,
+      "cgroup_id": 0,
+      "owners": [
+        {
+          "pid": 68,
+          "comm": "image-link"
+        }
+      ]
+    },
+    "live": {
+      "program_id": 6,
+      "tier": "trusted",
+      "jit_bytes": 3881,
+      "memlock_bytes": 8192,
+      "link_id": 1,
+      "detached": false,
+      "cgroup_id": 0,
+      "owners": [
+        {
+          "pid": 68,
+          "comm": "image-link"
+        }
+      ]
+    },
+    "rollback": {
+      "program_id": 6,
+      "tier": "trusted",
+      "jit_bytes": 3881,
+      "memlock_bytes": 8192,
+      "link_id": 1,
+      "detached": false,
+      "cgroup_id": 0,
+      "owners": [
+        {
+          "pid": 68,
+          "comm": "image-link"
+        }
+      ]
+    }
+  },
+  "clients": {
+    "passed": true,
+    "errors": [],
+    "startup_error": null,
+    "keys_checked": 8000,
+    "mismatched_keys": [],
+    "http_continuity_failures": 0,
+    "max_response_gap_ms": 4776.90439
+  },
+  "aggregate_meminfo_kib": [
+    {
+      "snapshot": "meminfo-before-apps.gz",
+      "MemTotal": 2039812,
+      "MemFree": 1551852,
+      "MemAvailable": 1542884,
+      "Buffers": 0,
+      "Cached": 415508,
+      "SwapCached": 0,
+      "Active": 16,
+      "Inactive": 2076,
+      "Active(anon)": 16,
+      "Inactive(anon)": 2076,
+      "Active(file)": 0,
+      "Inactive(file)": 0,
+      "Unevictable": 415496,
+      "Mlocked": 0,
+      "SwapTotal": 0,
+      "SwapFree": 0,
+      "Dirty": 0,
+      "Writeback": 0,
+      "AnonPages": 2220,
+      "Mapped": 3328,
+      "Shmem": 0,
+      "KReclaimable": 0,
+      "Slab": 10204,
+      "SReclaimable": 0,
+      "SUnreclaim": 10204,
+      "KernelStack": 1040,
+      "PageTables": 748,
+      "SecPageTables": 0,
+      "NFS_Unstable": 0,
+      "Bounce": 0,
+      "WritebackTmp": 0,
+      "CommitLimit": 1019904,
+      "Committed_AS": 6024,
+      "VmallocTotal": 34359738367,
+      "VmallocUsed": 5260,
+      "VmallocChunk": 0,
+      "Percpu": 816,
+      "Balloon": 0,
+      "GPUActive": 0,
+      "GPUReclaim": 0,
+      "DirectMap4k": 30568,
+      "DirectMap2M": 2066432,
+      "DirectMap1G": 0
+    },
+    {
+      "snapshot": "meminfo-after-apps.gz",
+      "MemTotal": 2039812,
+      "MemFree": 253440,
+      "MemAvailable": 363732,
+      "Buffers": 6072,
+      "Cached": 829876,
+      "SwapCached": 0,
+      "Active": 25576,
+      "Inactive": 103356,
+      "Active(anon)": 40,
+      "Inactive(anon)": 2336,
+      "Active(file)": 25536,
+      "Inactive(file)": 101020,
+      "Unevictable": 708792,
+      "Mlocked": 0,
+      "SwapTotal": 0,
+      "SwapFree": 0,
+      "Dirty": 348,
+      "Writeback": 0,
+      "AnonPages": 2372,
+      "Mapped": 3520,
+      "Shmem": 8,
+      "KReclaimable": 0,
+      "Slab": 787908,
+      "SReclaimable": 0,
+      "SUnreclaim": 787908,
+      "KernelStack": 1216,
+      "PageTables": 2160,
+      "SecPageTables": 0,
+      "NFS_Unstable": 0,
+      "Bounce": 0,
+      "WritebackTmp": 0,
+      "CommitLimit": 1019904,
+      "Committed_AS": 6436,
+      "VmallocTotal": 34359738367,
+      "VmallocUsed": 129880,
+      "VmallocChunk": 0,
+      "Percpu": 1152,
+      "Balloon": 0,
+      "GPUActive": 0,
+      "GPUReclaim": 0,
+      "DirectMap4k": 851816,
+      "DirectMap2M": 1245184,
+      "DirectMap1G": 0
+    }
+  ],
+  "physical_reclaimed_bytes": null,
+  "physical_memory_limit": "Program disappearance and reported JIT/memlock are not physical page accounting; aggregate meminfo spans the applications, not an isolated reclamation window.",
+  "callbacks": {
+    "ready": {
+      "pid": 5729,
+      "created_ns": 1051498821625,
+      "files": [
+        {
+          "path": "/tmp/nginx/html/retirement/kept-0",
+          "fd": 3,
+          "inode": 16,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-1",
+          "fd": 4,
+          "inode": 17,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-2",
+          "fd": 5,
+          "inode": 20,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-3",
+          "fd": 6,
+          "inode": 21,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-4",
+          "fd": 7,
+          "inode": 22,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-5",
+          "fd": 8,
+          "inode": 23,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-6",
+          "fd": 9,
+          "inode": 24,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-7",
+          "fd": 10,
+          "inode": 25,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-8",
+          "fd": 11,
+          "inode": 26,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-9",
+          "fd": 12,
+          "inode": 27,
+          "device": 65024
+        }
+      ],
+      "lifetime": "FDs remain open through all post-loader writes; no callback execution inferred"
+    },
+    "done": {
+      "pid": 5729,
+      "completed_ns": 1358498144146,
+      "writes": 100,
+      "scope": "file writes only; qualifying callback count comes only from trace joins"
+    },
+    "post_loader_barrier_ns": 1357430000000,
+    "events": 3075,
+    "event_counts": {
+      "workqueue_queue_work": 1025,
+      "workqueue_execute_start": 1025,
+      "workqueue_execute_end": 1025
+    },
+    "complete_triplets": 1025,
+    "post_loader_triplets": 114,
+    "post_loader_work_addresses": 11,
+    "post_loader_writes_uniquely_matched": 7,
+    "unmatched": {},
+    "pending_queues": 0,
+    "running": 0,
+    "unparsed_trace_lines": 0,
+    "panic_or_invalid_opcode": false,
+    "providers": [
+      {
+        "program_id": 164,
+        "btf_id": 147,
+        "type_id": 16677,
+        "function": "ext4_end_io_rsv_work",
+        "address": 18446744072104615936,
+        "length": 4096
+      }
+    ],
+    "failed_callback_probes": 3,
+    "post_loader_queue_pids": {
+      "17384": 1,
+      "53": 1,
+      "4544": 1,
+      "17367": 13,
+      "17396": 14,
+      "4557": 1,
+      "4552": 2,
+      "4543": 1,
+      "4545": 2,
+      "121": 6,
+      "120": 3,
+      "5729": 7,
+      "17399": 1,
+      "17400": 1,
+      "17193": 29,
+      "119": 3,
+      "17389": 7,
+      "91": 6,
+      "4546": 1,
+      "17377": 1,
+      "17403": 1,
+      "131": 2,
+      "123": 2,
+      "17366": 1,
+      "17418": 1,
+      "17434": 1,
+      "17441": 1,
+      "0": 1,
+      "17484": 1,
+      "4558": 1,
+      "4554": 1
+    },
+    "failed_release_probes": 10,
+    "private_release_worker_execution": "unobserved: Native release probes failed and private component worker bodies were not separately traced",
+    "inode_constructor_join": "unobserved: constructor probe EINVAL; no inode/work address equality claim"
+  },
+  "release_trace": [
+    {
+      "definition": "p:usecase_release/entry_release_control entry_release_work \n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/entry_free_control entry_free \n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/code_put_control bpf_entry_code_put \n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/prog_free_control bpf_prog_free \n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/jit_free_control bpf_jit_free \n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/entry_release entry_release_work argument=%di:x64\n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/entry_free entry_free argument=%di:x64\n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/code_put bpf_entry_code_put argument=%di:x64\n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/prog_free bpf_prog_free argument=%di:x64 function_candidate=+72(%di):x64\n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "definition": "p:usecase_release/jit_free bpf_jit_free argument=%di:x64 function_candidate=+72(%di):x64\n",
+      "error": "[Errno 22] Invalid argument",
+      "trace_error_log": ""
+    },
+    {
+      "trace_reader_pid": 2360
+    }
+  ],
+  "worker_labelled_build_commands": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "image_build": false,
+  "run_status": "completed",
+  "interpretation": "supports retained published graphs with post-loader callback execution; early physical reclamation and exhaustive escaped-address retirement remain unestablished",
+  "application_builds": {
+    "completed": 25,
+    "returncodes": {
+      "0": 25
+    },
+    "elf_returncodes": {
+      "0": 25
+    },
+    "validation_returncodes": {
+      "0": 25
+    }
+  }
+}
