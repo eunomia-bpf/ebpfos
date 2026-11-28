@@ -390,3 +390,14 @@ One caveat kept honest: these are three single boots, not a paired cohort, and
 host load differs per arm (`host-contention.jsonl`). The 16 % gradient from
 native to aot-out is large enough to survive that; the ~4 % shifts between
 aot-out and aot-census-view are not, and are reported as observed, not causal.
+
+## The differing test (VIEW, 2026-11-28)
+
+The retained programs above exercise functions whose bodies the view replaces
+with the same text as the image, so their results agree by construction. One
+post-v7.1.8 upstream fix does change a published body on the container path:
+`timestamp_truncate` (55a0c9100064, 2026-11-05). A userspace `utimensat` test
+at the filesystem's own `s_time_max`/`s_time_min` reports `cleared` outside the
+view and `kept` inside it, one component compiled by the existing producer,
+with the same image and services. Full rationale, both arms' observations and
+limits: [tstamp/analysis.md](tstamp/analysis.md).

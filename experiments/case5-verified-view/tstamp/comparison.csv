@@ -1,0 +1,2 @@
+case,outside_result,inside_result,outside_rc,inside_rc
+timestamp_endpoint_subsecond,cleared,kept,1,0
