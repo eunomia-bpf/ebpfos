@@ -374,7 +374,7 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 1. **"任何组件，包括策略和系统调用，都能换成真正不同的实现"只有 ext4 和 virtio 的小版本升级，而且测不出可归因的差别。**
    补跑：把 namei_ext 的 select_portal 策略写成路径查找函数的新版本（第 23 项的系统调用部分），在 c642 上按 cgroup 发布。用 agent_workspace 负载跑 Native/AOT 各 10 对，同时跑一个 peer cgroup 用原版，并和 namei_ext 的钩子版对照，报告查找密集负载的吞吐差别。如果时间允许，再加 P1 ext4 mballoc 按 cgroup 的策略，报告 PostgreSQL 长跑后的碎片和吞吐。
 2. **性能没有原版基线，全部在争用的共享主机上测。**
-   补跑：在 will 上用 quiet.lock 独占，执行 quiet-host-20261124/config.json 的四条三臂命令（stock→Native→AOT，各 10 轮，共 120 臂），并补跑 ext4 Native 同一次启动的 11 段。论文表改用这批数，报告 AOT/stock 和 Native/stock。
+   补跑（已执行，结论见 §七 第 3 项）：`quiet-host-20261124/config.json` 的四条三臂命令（stock→Native→AOT，各 10 轮，共 120 臂）在 will 上用 `--quiet-lock` 跑过一遍；quiet 标记只是本 lane 声明，其他 lane 的 guest 仍可与它重叠（cycle 0 就被 1638 挤过，Redis 因此重跑 1646），并补跑 ext4 Native 同一次启动的 11 段。论文表改用这批数，报告 AOT/stock 和 Native/stock。
 3. **case 3、case 5 的决定性数字是空的，case 2 没有真实 agent 的收益。**
    补跑：
    - case 3：1530 产出 loop 包后，做 Native/AOT 资格运行，再跑 40 个计时臂；另加一组共享配置臂，报告控制环延迟分布相对 1 ms 周期，以及 PostgreSQL 吞吐。
