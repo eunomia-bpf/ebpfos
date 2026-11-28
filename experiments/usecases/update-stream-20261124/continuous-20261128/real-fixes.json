@@ -1381,7 +1381,7 @@
       ],
       "producer_result": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/current-admission/result.json",
       "producer_result_present": true,
-      "source_kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+      "source_kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
       "entry_maps": [
         "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/current-admission/new-2/prepared/entries.json"
       ],
@@ -1414,13 +1414,16 @@
           "roots_not_packaged": []
         }
       ],
-      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/package",
-      "preparation": "packaged",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-zap-layout-repair-20261128/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/package",
+      "preparation": "current-source repair: packaged",
       "normal_load": "unobserved in this run",
       "publication": "unobserved",
       "baseline_compatibility": "historical source kernels retained; current binding/layout correspondence not established",
+      "historical_package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/package",
+      "historical_source_kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-zap-layout-repair-20261128/missing-component-packages.json",
       "commit_unix": 1781869668,
-      "cause": "packaged"
+      "cause": "current-source repair: packaged"
     },
     {
       "commit": "ee1f40759a50b1800c98c1c369afd5b3e44ad987",
@@ -1876,7 +1879,7 @@
       ],
       "producer_result": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ad1cafa1bdaa71da85d71cac053838bbe97852b6/current-admission/result.json",
       "producer_result_present": true,
-      "source_kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+      "source_kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
       "entry_maps": [
         "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ad1cafa1bdaa71da85d71cac053838bbe97852b6/current-admission/new-4/prepared/entries.json",
         "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ad1cafa1bdaa71da85d71cac053838bbe97852b6/current-admission/new-5/prepared/entries.json"
@@ -1940,13 +1943,16 @@
           "roots_not_packaged": []
         }
       ],
-      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package",
-      "preparation": "packaged",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-repair-20261128/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package",
+      "preparation": "current-source repair: packaged",
       "normal_load": "unobserved in this run",
       "publication": "unobserved",
       "baseline_compatibility": "historical source kernels retained; current binding/layout correspondence not established",
+      "historical_package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-real-fixes-20261126/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package",
+      "historical_source_kernel": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-repair-20261128/missing-component-packages.json",
       "commit_unix": 1784902886,
-      "cause": "packaged"
+      "cause": "current-source repair: packaged"
     },
     {
       "commit": "4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3",

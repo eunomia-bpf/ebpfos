@@ -1,0 +1,41 @@
+{
+  "observations": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-repair-20261128/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package/object-0.o",
+      "fields": {
+        "task_struct.real_cred": 1552,
+        "task_struct.sighand": 1648,
+        "task_struct.signal": 1640,
+        "cred.ucounts": 112
+      }
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-repair-20261128/ad1cafa1bdaa71da85d71cac053838bbe97852b6/package/object-1.o",
+      "fields": {
+        "task_struct.real_cred": 1552,
+        "task_struct.sighand": 1648,
+        "task_struct.signal": 1640,
+        "cred.ucounts": 112
+      }
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/update-stream-zap-layout-repair-20261128/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/package/object-0.o",
+      "fields": {
+        "task_struct.real_cred": 1552,
+        "task_struct.sighand": 1648,
+        "task_struct.signal": 1640,
+        "cred.ucounts": 112
+      }
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "fields": {
+        "task_struct.real_cred": 1552,
+        "task_struct.sighand": 1648,
+        "task_struct.signal": 1640,
+        "cred.ucounts": 112
+      }
+    }
+  ],
+  "scope": "Host object and actual Native BTF observations, no guest execution, admission gate or complete layout proof"
+}

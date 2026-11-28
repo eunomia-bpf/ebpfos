@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT))
 STREAM = 'raw/update-stream-c642-20261124'
 
 
-def stream_plans(tree,out):
+def stream_plans(tree,out,repairs=()):
     """Describe retained inputs without recompiling or hashing their objects."""
     from concurrent.futures import ThreadPoolExecutor
     sources=list(csv.DictReader((ROOT/'experiments/usecases/update-stream-20261124/stream.csv').open()))
@@ -43,6 +43,15 @@ def stream_plans(tree,out):
             aliases=[dict(order=n,commit=by_order[n]['commit'])for n in (19,20)]if row['order']==18 else[],
             cause='component unit source type mismatch: _raw_spin_lock'if not row.get('package')else''))
     fixes=json.loads((tree/'raw/update-stream-real-fixes-20261126/real-fix-packages.json').read_text())['records']
+    replacements={r['commit']:dict(r,result=str(path))for path in repairs
+                  for r in json.loads(Path(path).read_text())['records']}
+    for row in fixes:
+        if row['commit']in replacements:
+            repair=replacements[row['commit']]
+            row.update(historical_package=row.get('package'),historical_source_kernel=row.get('source_kernel'),
+                package=repair.get('package'),source_kernel=repair['source_kernel'],
+                entries=len(repair['entries']),layout_repair_result=repair['result'],
+                preparation='current-source repair: '+repair['status'])
     def dated(row):
         stamp=subprocess.check_output(['git','-C',str(tree/'kernel'),'show','-s','--format=%ct',row['commit']],text=True).strip()
         return dict(row,commit_unix=int(stamp),cause=row.get('preparation',''))
@@ -231,6 +240,7 @@ def main():
     parser.add_argument('--stage', action='append', default=[])
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
+    parser.add_argument('--stream-repair-result',type=Path,action='append',default=[],help='replace a known historical-layout package with its current producer result')
     parser.add_argument('--holder-files', type=Path,
                         help='write the existing version-holder payload map from already packaged real fixes; no packaging or compilation')
     parser.add_argument('--produce-missing-real-fixes', type=Path,
@@ -241,7 +251,7 @@ def main():
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
     if args.stream_plans:
-        print(json.dumps(stream_plans(args.tree,args.out)))
+        print(json.dumps(stream_plans(args.tree,args.out,args.stream_repair_result)))
         return
     if args.produce_missing_real_fixes is not None:
         result = produce_missing_real_fixes(args.tree, args.produce_missing_real_fixes,
