@@ -110,9 +110,13 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
+    p.add_argument('--analyze-decisions', action='store_true', help='read retained perf data without starting a guest')
     p.add_argument('--watch-pcp', action='store_true', help='untimed guest perf writes to every populated zone order0 PCP head')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
+    if a.analyze_decisions:
+        decision_report(a.out)
+        return
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
                   page_lifecycle_ring='perf' if a.watch_pcp else True)
@@ -676,3 +680,7 @@ def decision_report(out):
             mutation_count=len(row['mutations']),functions=dict(Counter(m['function'] for m in row['mutations'])),
             self_next_count=sum(m['self_next'] for m in row['mutations']))))
     return result
+
+
+if __name__ == '__main__':
+    main()
