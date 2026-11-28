@@ -574,7 +574,7 @@ upgrade_pid=$!
 def segmented_publication_script(a,captures=None):
     control=('/usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console '
         '--segment-seconds '+str(a.segment_seconds)+' --switches '+str(a.within_boot_switches)+
-        (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk else''))
+        (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk or getattr(a,'postgres_data_disk',None) else''))
     if getattr(a,'retain_stored_addresses',False):
         control+=' --retain-stored-addresses --retained-version '+shlex.quote(a.retained_version)
         if getattr(a,'stored_site_inventory',None):
@@ -589,7 +589,10 @@ def segmented_publication_script(a,captures=None):
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
-'''+('echo CS2_SWITCH bootstrap_begin 0 upstream > /dev/console\n'if getattr(a,'switch_markers',False)else'')+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
+'''+(segment_database(a)[1].replace('-T330 ','-T'+str(int(a.seconds*2+30))+' ')+''' &
+segment_pg_pid=$!
+$bb touch /output/segment-workloads-ready
+'''if getattr(a,'postgres_data_disk',None)else'')+('echo CS2_SWITCH bootstrap_begin 0 upstream > /dev/console\n'if getattr(a,'switch_markers',False)else'')+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
 '''+command+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
@@ -620,15 +623,13 @@ if [ -e /output/callback-witness/ready.json ]; then
   $bb sleep .05
  done
 fi
-'''if getattr(a,'callback_witness',False)else'')+('$bb touch /output/segment-workloads-stop\n'if a.build_data_disk else'')+(captures['rollback']if captures else'')+('''wait "$segment_build_pid"
-echo $? > /output/segment-build-loop.rc
-kill -INT "$segment_pg_pid"
+'''if getattr(a,'callback_witness',False)else'')+('$bb touch /output/segment-workloads-stop\n'if a.build_data_disk else'')+(captures['rollback']if captures else'')+(''''''+('wait "$segment_build_pid"\necho $? > /output/segment-build-loop.rc\n'if a.build_data_disk else'')+'''kill -INT "$segment_pg_pid"
 wait "$segment_pg_pid"
 echo $? > /output/segment-pgbench.rc
 pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 -h /data/pg/socket -U postgres postgres > /output/segment-pg-check.txt 2>/output/segment-pg-check.stderr
 echo $? > /output/segment-pg-check.rc
 su -s /bin/sh -c 'pg_ctl -D /data/pg/data -m fast -w stop' postgres > /output/segment-pg-stop.txt 2>&1
-'''if a.build_data_disk else'')+'''
+'''if a.build_data_disk or getattr(a,'postgres_data_disk',None) else'')+'''
 snapshot rollback-1
 $bb touch /output/upgrade-done
 echo CS2_UPGRADE_DONE > /dev/console
@@ -643,6 +644,12 @@ def segment_database(a):
     timed=next(line for line in database.splitlines()if line.startswith('pgbench ')and'/output/database.txt'in line)
     before=database.split(timed,1)[0]
     return before.replace('/tmp/pg','/data/pg'),timed.replace('/tmp/pg','/data/pg')
+
+
+def segment_postgres_setup(a):
+    # Reuse the canonical data input through the existing QEMU snapshot path.
+    device='/dev/vdb'if a.workload_disk else'/dev/vda'
+    return '$bb mkdir -p /data\n$bb mount -t ext4 '+device+' /data\n'+segment_database(a)[0]
 
 
 def segment_build_setup(a):
@@ -707,7 +714,7 @@ done
                 release_trace_offset=getattr(a,'capture_release_trace_offset',None),callback_offsets=callback_offsets)
                 for moment in ('before','live','rollback')}
         if getattr(a,'within_boot_switches',0):
-            setup=segment_build_setup(a)if a.build_data_disk else''
+            setup=segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
         else:
             setup='';publication=publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False))
@@ -891,6 +898,7 @@ def main():
     parser.add_argument('--stored-image-plan',type=Path,
         help='plan the sites were reviewed against; defaults to the staged package image.tsv')
     parser.add_argument('--segment-seconds',type=float,default=30)
+    parser.add_argument('--postgres-data-disk',type=Path,help='existing ext4 data input for continuous pgbench without a compiler workload')
     parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')
     a=parser.parse_args()
     if a.within_boot_switches:
@@ -937,10 +945,11 @@ def main():
                       'libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
                       'usr/local/bin/bpftool':a.tree/'build/tools/bpf/bpftool/bpftool'})
         files.update(runtime_dependencies({k:v for k,v in files.items()if k.endswith('.so')or k.endswith('/bpftool')},()))
-        if a.build_data_disk:
+        if a.build_data_disk or a.postgres_data_disk:
             from experiments.perf.attribution.compilation import stage_files
             from experiments.perf.attribution.applications import application_files
-            files.update(stage_files());files.update(application_files(a.applications,('database',),'postgres',postgres_tools=('pg_amcheck',)))
+            if a.build_data_disk:files.update(stage_files())
+            files.update(application_files(a.applications,('database',),'postgres',postgres_tools=('pg_amcheck',)))
     if a.measured_window and a.package:
         from experiments.perf.attribution.applications import runtime_dependencies
         tracing={'usr/local/bin/strace':Path(shutil.which('strace'))}
@@ -989,10 +998,10 @@ def main():
         options+=['-qmp',f'unix:{qmp},server=on,wait=off']
     if a.workload_disk:
         options+=['-drive',f'if=virtio,format=raw,file={a.workload_disk},snapshot=on']
-    if a.build_data_disk:
+    if a.build_data_disk or a.postgres_data_disk:
         from experiments.perf.attribution.compilation import disk_args
         options+=[option.replace('readonly=on','snapshot=on')if a.within_boot_switches else option
-                  for option in disk_args(a.build_data_disk)]
+                  for option in disk_args(a.postgres_data_disk or a.build_data_disk)]
     for side,network,mac in [('selected',71,'52:54:00:71:00:01'),('peer',72,'52:54:00:72:00:01')]:
         forward=f'hostfwd=tcp:127.0.0.1:{ports[side]}-10.{network}.0.15:8080'
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'
@@ -1099,7 +1108,7 @@ def main():
             (out/'host-error.json').write_text(json.dumps(state, default=str)+'\n')
     if state.get('error') or not state.get('report',{}).get('passed'): raise ValueError('CS2 network baseline failed; raw retained')
     if gzip.decompress((out/'guest/complete.gz').read_bytes()).strip()!=b'baseline-complete': raise ValueError('guest incomplete')
-    if a.within_boot_switches and a.build_data_disk:within_boot_guest_results(out,phase_events)
+    if a.within_boot_switches and (a.build_data_disk or a.postgres_data_disk):within_boot_guest_results(out,phase_events)
     devices={}
     for side in ('selected','peer'):
         driver=gzip.decompress((out/f'guest/{side}-driver-after.gz').read_bytes()).decode()
