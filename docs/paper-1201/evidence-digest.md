@@ -246,7 +246,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 已有证据：
 - 静态份额：路径上 2,218 个定义中 1,368 个 verified（61.7%）。
-- phobos 上的三臂 2360–2362 功能完成，但视图内一臂加载的是 1368 个 trusted，"verified 视图"在运行时没有 verified 语义。
+- phobos 上的三臂 2360–2362 功能完成（`view-20261123/analysis.md`）：2,048 MiB、四 vCPU、同一 ext4 数据盘，镜像 c642。选中 nginx 单 30 s 窗口 **51,709.47 / 50,690.56 / 42,350.73 req/s**（Native-out / AOT-out / 视图内），另加可信 peer 与 PostgreSQL；每臂一窗、带队列争用，**不是交替配对**。视图内发布并恢复 1,334 个入口、错误 0，但 **1,368 次加载全部走 trusted**，所以运行时没有 verified 语义，也不证明闭包。
 - will 上的视图外臂 1463/1464 完成（cbb9a088a6），视图内 1459 OOM（ddecdcdb79）。
 - 复现程序：dev_in_maps、set_layers_via_fds 已编译；3 个 CVE 复现程序"still to prepare"；mremap_vdso 是 SKIP。**11-24 起已运行**：1618（Native 视图外）与 1622（AOT verified 视图）14 个程序，1622 在那 13 个共享程序上给出与 1618 相同的结果（`reproducers-will-20261124/inside-outside-1622.csv`）；2008 容器在 gVisor 下跑同一组（`gvisor-20261127/analysis.md`）。
 - 2008 容器在 gVisor 下：不可信 nginx **637.83 req/s**，相对 Native 视图外 1618（8,778.70）为 **0.073**；同一容器在 verified 视图内 1622 是 5,932.42（0.676），即视图内是 gVisor 的 9.30 倍。可信 peer 在 gVisor 旁反而更快（18,021.86 req/s、755.28 TPS），因为容器同窗口内消耗的请求少得多。三次运行主机负载不同（1618 procs_running 9–10、2008 近空闲 1），**不作配对比**。
