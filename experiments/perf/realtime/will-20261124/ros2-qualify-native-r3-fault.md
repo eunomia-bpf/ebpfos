@@ -550,3 +550,11 @@ and one sampled head. No recording component,guest behavior,CPU placement,
 allocator,admission or timed command changes. This corrects diagnostic
 coverage;the continuation remains untimed. Initial missed intervals remain
 unobserved. No forty-arm timing set is repeated and no writer is yet named.
+
+The untimed four-CPU continuation is2181/trial1795842910028964721,started
+05:15:10UTC. Its live selected request confirms VERIFY/kvm,8GiB memory
+reference,the original recording component and first-arm commands. The
+selected request is retained in component/recording-results/2181-request.json.gz.
+It is running without a terminal receipt;no writer,publication repair or
+new deadline/p99/interval/TPS result is established. The completed release
+regression2171 is retained separately;the agent loop stays paused for case3.
