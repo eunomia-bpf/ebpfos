@@ -17,6 +17,7 @@ def main():
     p.add_argument('--package', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
+    p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
     p.add_argument('--watch-pcp', action='store_true', help='untimed frozen Native PCP insertion and removal instructions')
     a = p.parse_args()
     config = json.loads(a.config.read_text())
@@ -27,20 +28,33 @@ def main():
                   question='Which retained ptview page is returned before the PCP unlink fails?',
                   sequence='existing printk ring sequence from /dev/kmsg', config=config)
     (a.out/'diagnostic.json').write_text(json.dumps(record, indent=2)+'\n')
-    if a.watch_pcp and not a.prepare_only:
-        import tempfile
-        with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
-            observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux')
-            config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
-                '-gdb', 'unix:'+str(observer.path)+',server=on,wait=off']
-            try:
-                collect_ros2(a.tree, a.applications, a.out/'00-native-workloads', 'native',
-                    config, interference=True, keep_failed=True, serial_observer=observer.serial)
-            finally:
-                observer.finish()
-    else:
-        collect_ros2(a.tree, a.applications, a.out/'00-native-workloads', 'native',
-                     config, interference=True, keep_failed=True, prepare_only=a.prepare_only)
+    import signal
+    import time
+    started = time.monotonic()
+    def wall_expired(signum, frame):
+        (a.out/'wall-clock.json').write_text(json.dumps(dict(
+            limit_seconds=a.wall_seconds, elapsed_seconds=time.monotonic()-started,
+            expired=True))+'\n')
+        raise TimeoutError('untimed diagnostic wall-clock limit')
+    signal.signal(signal.SIGALRM, wall_expired)
+    signal.setitimer(signal.ITIMER_REAL, a.wall_seconds)
+    try:
+        if a.watch_pcp and not a.prepare_only:
+            import tempfile
+            with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
+                observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux')
+                config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
+                    '-gdb', 'unix:'+str(observer.path)+',server=on,wait=off']
+                try:
+                    collect_ros2(a.tree, a.applications, a.out/'00-native-workloads', 'native',
+                        config, interference=True, keep_failed=True, serial_observer=observer.serial)
+                finally:
+                    observer.finish()
+        else:
+            collect_ros2(a.tree, a.applications, a.out/'00-native-workloads', 'native',
+                         config, interference=True, keep_failed=True, prepare_only=a.prepare_only)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
 
 
 

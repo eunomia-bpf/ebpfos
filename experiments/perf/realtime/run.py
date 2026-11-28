@@ -532,6 +532,21 @@ echo $? > /output/stress.rc
         # when an oops prevents the ordinary final /output export.
         stream = '/bin/busybox cat /dev/kmsg | /bin/busybox tee /output/ptview-kmsg > /dev/console &\n'
         script = SETUP + stream + script.removeprefix(SETUP)
+        # Record upstream allocator events after bootstrap, without debugger
+        # pauses in allocator critical sections. Keep them in serial on failure.
+        from runtime.measure.native_trace import capture_start, capture_end
+        events = ('kmem/mm_page_alloc', 'kmem/mm_page_free',
+                  'kmem/mm_page_free_batched', 'kmem/mm_page_alloc_zone_locked',
+                  'kmem/mm_page_pcpu_drain')
+        trace = capture_start(events, stack_events=events[:3])
+        trace += ('/bin/busybox cat "$trace_root/trace_pipe" | '
+                  '/bin/busybox tee /output/ptview-pages.trace > /dev/console &\n')
+        child = output/'after-bootstrap.sh'
+        child.write_text(child.read_text().replace(SETUP, SETUP+trace, 1))
+        workload = output/'shared-workload.sh'
+        marker = 'echo CASE_REALTIME_END > /dev/console'
+        workload.write_text(workload.read_text().replace(marker,
+            'trace_root=/sys/kernel/tracing\n'+capture_end('ptview-pages')+marker, 1))
     if config.get('boot_only'):
         # Keep the full mapped input payload and the normal QMP/pinning path.
         # This diagnostic launches no ROS2 workload or component publisher.
