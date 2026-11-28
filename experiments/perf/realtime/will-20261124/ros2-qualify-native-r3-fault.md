@@ -2551,3 +2551,14 @@ the original first-arm command, current component and600s wall bound stay.
 Actual snapshot delivery and silent-phase attribution remain pending.
 Selection and host-control summaries are compact files in recording-results;
 all guest logs, stacks and queue evidence remain in their original raw paths.
+
+2385 ends23:47:51UTC,return1/601.005s at its original600s wall bound.
+Its319-byte,10-line serial has0loader-progress/fault/completion records.
+The scheduled snapshot actually delivers four CPU records,0observer errors
+and0frame-pointer frames, with all four instruction pointers at frozen
+Native default_idle+0x12. The13,667-byte original snapshot and register map
+remain in raw. This does not identify a waiting publisher, a lock cycle or
+the earlier allocator writer. Inactive-task saved stacks were not observed;
+that is the next missing observation, without repeating the timed arm or
+adding allocator checks. No corrected-publication or performance claim is
+supported by these idle CPU records. Summary: silent-bootstrap-run-2385.

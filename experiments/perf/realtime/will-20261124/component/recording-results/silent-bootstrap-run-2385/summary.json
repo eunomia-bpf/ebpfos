@@ -1,0 +1,21 @@
+{
+  "job": "2385",
+  "trial": "1795909069526447366",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-silent-bootstrap",
+  "returncode": 1,
+  "elapsed_seconds": 601.005,
+  "wall_bound_seconds": 600,
+  "peak_pss_bytes": 1548792832,
+  "serial_bytes": 319,
+  "serial_lines": 10,
+  "loader_progress_records": 0,
+  "fault_records": 0,
+  "completion_markers": 0,
+  "snapshot_cpu_count": 4,
+  "snapshot_functions": {"default_idle+0x12": 4},
+  "snapshot_frame_count": 0,
+  "observer_error_count": 0,
+  "snapshot_raw_bytes": 13667,
+  "new_scoped_metrics": false,
+  "boundary": "One stopped-CPU snapshot delivered successfully, without software probes or breakpoints. Four idle CPUs do not identify a waiting publisher, an allocator corruptor or a lock cycle. Saved inactive-task stacks were not observed. The original600s bound expired; no executed corrected publication or performance result is established. Full compressed serial and original CPU/register/stack records remain at out; nothing is deleted."
+}
