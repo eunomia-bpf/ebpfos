@@ -195,3 +195,32 @@ partial/final data are retained in
 [production-20261124](../../experiments/usecases/update-stream-20261124/production-20261124/analysis.md).
 A Paused label describes the wrapper; it does not establish that the separate
 producer session has stopped. No image, kernel or guest setting changed.
+
+## Durable cancellation cleanup across nested sessions (2026-11-28)
+
+USECASE's Redis investigation found the same defect outside the original
+one-session assumption. Cancelled2125/2127-associated Python/QEMU processes
+were reparented and remained visible in2134's timed host snapshots;the queue
+listed2running jobs while4QEMUs competed. The retained first control preceded
+those descendants. Collapsed controls already occurred before the reported
+21:00Windows sleep. The2134 application gain is withheld,all data retained.
+
+The terminating-signal handler cannot handle default queue SIGKILL;killpg of
+the command also misses descendants which create their own sessions. Real
+queue probe2142 leaves its root,nested-session child andleaf alive after
+cancellation. The repair records process PID/start-time identities in each
+trial's owned-processes.json and runs descendant cleanup both in handled
+signals and in the durable Killed completion callback. It freezes owned
+parents while collecting children and signals via pidfd,so PID reuse cannot
+target another job. No environment/credential record is needed. The callback
+cleanup report is cancel-cleanup.jsonl. Historical jobs without the journal
+still require explicit ownership investigation;no retroactive owner is guessed.
+
+Equivalent probe2143 leaves0running owned descendants and an unrelated sibling
+alive. Both probe sets were cleaned. Evidence and timing limits are retained
+in experiments/usecases/uc1-specialized/redis-tcp-20261127/runner-cancel-audit
+and r28-runner-investigation.json. This verifies cancellation of the observed
+nested-session structure,not an arbitrary unrecorded process-creation proof.
+Coordinator02:46UTC authorized one corrected full cohort only for this named
+runner defect. The component,benchmark,images,settings and legitimate parallel
+jobs remain unchanged;quiet-host reruns are not authorized.

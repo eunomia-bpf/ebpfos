@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "2134 measured complete;application gain WITHHELD by coordinator02:46 pending runner/control investigation",
+  "status": "2134 application gain withheld;confirmed cancelled-session process leak fixed;single corrective cohort2144 running",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -186,5 +186,10 @@
   "retained_control_job": 2125,
   "retained_control_pair": 0,
   "old_r2_candidate_excluded": true,
-  "runner_formula_decision": "keep"
+  "runner_formula_decision": "keep",
+  "named_runner_defect": "cancelled detached-session descendants survive wrapper death",
+  "runner_fix_commit": "3e35bd24a8",
+  "corrective_cohort_job": 2144,
+  "corrective_cohort_receipt": "/workspaces/store/queue/job-2144/trials/1795834742670049178/receipt.json",
+  "corrective_raw": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-cohort-cancel-fix-20261128"
 }
