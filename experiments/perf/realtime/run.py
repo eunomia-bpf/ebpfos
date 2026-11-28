@@ -532,24 +532,29 @@ echo $? > /output/stress.rc
         # when an oops prevents the ordinary final /output export.
         stream = '/bin/busybox cat /dev/kmsg | /bin/busybox tee /output/ptview-kmsg > /dev/console &\n'
         script = SETUP + stream + script.removeprefix(SETUP)
-        # Trace only after candidate loading, before the unchanged cgroup move.
+        # image-link joins its child before exec, so trace before that fork.
         # The diagnostic's virtserialport retains raw events without UART load.
         from runtime.measure.native_trace import capture_start, capture_end
         events = ('kmem/mm_page_alloc', 'kmem/mm_page_free',
                   'kmem/mm_page_free_batched', 'kmem/mm_page_alloc_zone_locked',
                   'kmem/mm_page_pcpu_drain')
-        trace = capture_start(events, stack_events=events[:3])
+        trace = ('printf "PTVIEW_TRACE_PORT\\n" > /dev/vport0p1\n'
+                 'echo "PTVIEW_TRACE_PORT_RC $?" > /dev/console\n')
+        trace += capture_start(events)
         trace += ('/bin/busybox cat "$trace_root/trace_pipe" > /dev/vport0p1 &\n'
                   'trace_reader_pid=$!\n'
                   'echo "$trace_reader_pid" > "$trace_root/set_event_notrace_pid"\n'
+                  'for trace_event in kmem/mm_page_alloc kmem/mm_page_free kmem/mm_page_free_batched; do\n'
+                  ' echo "stacktrace if common_pid != $trace_reader_pid" > "$trace_root/events/$trace_event/trigger"\n'
+                  ' echo "PTVIEW_TRACE_TRIGGER_RC $trace_event $?" > /dev/console\n'
+                  'done\n'
                   'echo ptview_trace_start > "$trace_root/trace_marker"\n'
                   'echo PTVIEW_TRACE_START > /dev/console\n')
-        workload = output/'shared-workload.sh'
-        marker = 'echo CASE_REALTIME_END > /dev/console'
-        stop_trace = ('trace_root=/sys/kernel/tracing\n'+
-            capture_end('ptview-pages', streamed=True)+
+        child = output/'after-bootstrap.sh'
+        stop_trace = (capture_end('ptview-pages', streamed=True)+
             '/bin/busybox cat /output/ptview-pages.trace-stats > /dev/vport0p1\n')
-        workload.write_text(trace+workload.read_text().replace(marker,stop_trace+marker,1))
+        child.write_text(trace+child.read_text().replace(
+            'exit "$status"',stop_trace+'exit "$status"',1))
     if config.get('boot_only'):
         # Keep the full mapped input payload and the normal QMP/pinning path.
         # This diagnostic launches no ROS2 workload or component publisher.
