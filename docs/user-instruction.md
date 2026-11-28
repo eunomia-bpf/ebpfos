@@ -2258,3 +2258,5 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 - 2026-11-28 ~15:30 UTC，operator：「继续做. 要做到真实的应用, 都做了吗? 我们现在的实验符合 osdi 的要求吗? 不符合的可以不急, 先做论文需要的」。协调员据此：lane 继续只跑真实应用；先补论文正文已写出、还缺数据的实验，按 OSDI 标准做的加强（更多对、安静主机、更多应用）排在后面。
 
 - 2026-11-28 ~15:45 UTC，operator：「保留：完整内核构建 −0.84%、LLVM −4.9%；不保留：npm??? 你怎么决定的? 另外性能为啥没有更好?」
+
+- 2026-11-28 ~15:50 UTC，operator：「* case 3：没有决定性数字。 * case 4：没有收益。 * case 5：缺陷那组没有有用的结果。 * verifier：在 103 对真实修复上没有抓到任何一个 bug。这个得继续做, 得想办法有收益, 让 assistant 去想」
