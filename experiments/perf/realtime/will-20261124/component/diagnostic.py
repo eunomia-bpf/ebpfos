@@ -241,6 +241,7 @@ class PageWriteObservation:
 
 def trace_slice(spec):
     """Read independent byte ranges; keep selected page events and their stacks."""
+    from bisect import bisect_left
     import gzip
     import re
     from collections import Counter
@@ -251,7 +252,8 @@ def trace_slice(spec):
             dst.write(stream.read(end-begin))
     header = re.compile(rb'\[(\d+)\].*? (\d+\.\d+): (mm_\w+):.*?pfn=0x([0-9a-f]+) order=(\d+)')
     counts, rows, losses = Counter(), [], []
-    stacks, stack_cpu = {}, None
+    previous, current = {}, None
+    stack_mismatches = 0
     clock = re.compile(rb'\[(\d+)\].*? (\d+\.\d+):')
     with open(path, 'rb') as stream:
         stream.seek(begin)
@@ -260,32 +262,36 @@ def trace_slice(spec):
             offset = stream.tell()
             line = stream.readline()
             if not line: break
-            if offset >= end: break
+            if offset >= end and (not current or not line.lstrip().startswith(b'=>')): break
             stamp = clock.search(line)
             if b'<stack trace>' in line and stamp:
-                stack_cpu = int(stamp[1]);stacks[stack_cpu] = []
+                current = previous.get(int(stamp[1]))
                 continue
             if b'=>' in line:
                 function = re.search(rb'=> ([\w.]+(?:\+0x[0-9a-f]+/0x[0-9a-f]+)?)',line)
-                if function and stack_cpu is not None: stacks[stack_cpu].append(function[1].decode())
+                if function and current is not None:
+                    if not current['stack'] and function[1].decode() != '__do_trace_'+current['event']:
+                        stack_mismatches += 1;current = None
+                    else: current['stack'].append(function[1].decode())
                 continue
             match = header.search(line)
             if match:
                 cpu, timestamp, name, pfn, order = match.groups()
                 pfn, order = int(pfn,16), int(order)
                 counts[name.decode()] += 1
-                covered = [x for x in targets if pfn <= x < pfn+(1 << order)]
-                stack = stacks.pop(int(cpu),[])
-                stack_cpu = None
+                covered = targets[bisect_left(targets,pfn):bisect_left(targets,pfn+(1 << order))]
+                current = None
+                previous[int(cpu)] = None
                 if covered:
                     current = dict(offset=offset,cpu=int(cpu),time=float(timestamp),
-                        event=name.decode(),pfn=pfn,order=order,targets=covered,stack=stack)
+                        event=name.decode(),pfn=pfn,order=order,targets=covered,stack=[])
                     rows.append(current)
+                    previous[int(cpu)] = current
             elif b'LOST' in line:
                 loss = re.search(rb'LOST (\d+) EVENTS',line)
                 losses.append(dict(offset=offset,count=int(loss[1]) if loss else None))
-                stacks.clear();stack_cpu = None
-    return dict(events=dict(counts),selected=rows,losses=losses)
+                previous.clear();current = None
+    return dict(events=dict(counts),selected=rows,losses=losses,stack_mismatches=stack_mismatches)
 
 
 def analyze_trace(out, archive):
@@ -305,15 +311,17 @@ def analyze_trace(out, archive):
     archive.mkdir(parents=True,exist_ok=True)
     specs = [(str(path),b,min(b+block,size),targets,str(archive)) for b in range(0,size,block)]
     counts, rows, losses = Counter(), [], []
+    stack_mismatches = 0
     with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
         for result in pool.map(trace_slice,specs):
             counts.update(result['events']);rows.extend(result['selected']);losses.extend(result['losses'])
+            stack_mismatches += result['stack_mismatches']
     rows.sort(key=lambda r:r['offset'])
     result = dict(bytes=size,events=dict(counts),selected_events=len(rows),
-        target_pages=len(targets),loss_markers=len(losses),
+        stack_mismatches=stack_mismatches,target_pages=len(targets),loss_markers=len(losses),
         lost_events=sum(x['count'] or 0 for x in losses),losses=losses,
         page_events=rows,completion_markers=lifecycle['completion_markers'],
-        boundary='Trace starts after bootstrap. Event loss and cross-CPU ordering do not establish absence of earlier writes. A range boundary may omit the preceding stack. Decompressed trace parts concatenate in numeric filename order to the original bytes.')
+        boundary='Trace starts after bootstrap. Event loss and cross-CPU ordering do not establish absence of earlier writes. Stacks are post-trigger records joined to the preceding event on the same CPU, with the trace function checked. Range boundaries and loss may omit stacks. Decompressed trace parts concatenate in numeric filename order to the original bytes.')
     (out/'trace-analysis.json').write_text(json.dumps(result,indent=2)+'\n')
     archive.mkdir(parents=True,exist_ok=True)
     files=list(out.rglob('*'))
