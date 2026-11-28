@@ -251,3 +251,12 @@ forty-arm commands are unchanged. The retention change removes immediate
 mapping-graph reclamation, the named defect under investigation after2138.
 No root-cause or successful-publication claim follows from production.
 Normal/site diagnostics use the new component and remain beside publication.
+
+Retention diagnostics2147/2148 completed0. Original bind's normal control is
+-22; its verbose terminal is-28/truncated. Retention bind is-13 in both.
+Both free_mapping versions verify; both mm_free versions are-13. Site rows
+are bind original/repair rejected (pending326/315), free_mapping both accepted,
+and mm_free both rejected (pending13 each). Full logs, reports and production
+receipt are retained in component/results-2145. They do not gate trusted2146.
+2146 selected trial1795835712650518550 starts03:15:13UTC with unchanged forty
+arms and the retention component. Actual publication and timed results pending.

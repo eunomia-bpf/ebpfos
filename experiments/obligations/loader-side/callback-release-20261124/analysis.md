@@ -300,3 +300,13 @@ ones. The existing callback witness runs after candidate-loader exit; no
 userspace candidate program-FD holder is added, so the corrected kernel
 journal supplies the lifetime. The repair publisher itself remains installed
 until the guest stops. Normal/site2140 is separate from publication.
+
+The selected2141 never started: its receipt is DependencyFailed after2138.
+No release regression was consumed. Diagnostic2140's outer command returned0,
+but its nested guest returned1 with only15 serial lines and no normal verdict;
+there are zero BUG/Oops events. This is incomplete guest evidence, not a code
+refusal or successful admission. The existing standalone site review reports
+that missing evidence. The unstarted callback regression is queued again
+behind the changed scoped run2146, using the same2136 trusted release component,
+original eleven segments/ten transitions and the retained post-loader witness.
+No userspace candidate FD holder or new diagnostic run is added.

@@ -7,7 +7,7 @@
     "--applications",
     "/workspaces/store/apps/static",
     "--run",
-    "20261127-verify-ext4-release-bootstrap",
+    "20261128-verify-ext4-release-bootstrap",
     "--image",
     "native",
     "--package",
@@ -36,5 +36,6 @@
   "boundary": "original eleven segments and ten transitions; retained callback witness after loader exit; no userspace candidate FD holder; live corrected kernel journal retains graphs until guest shutdown",
   "image_build": false,
   "component_producer_job": 2136,
-  "disk_source": "retained will-20261124/run-plan.json; mounted-config paths belonged to phobos"
+  "disk_source": "retained will-20261124/run-plan.json; mounted-config paths belonged to phobos",
+  "unstarted_previous_job": 2141
 }
