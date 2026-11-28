@@ -114,3 +114,11 @@ post-shutdown socket entry,so it is not a qualified gain or reusable repaired
 candidate. Preserve all values. Resume reuses only the valid stock arm;any
 candidate reuse requires the same package identity and actual completed
 socket drainage. No oldr2 candidate is silently mixed into the r3 cohort.
+
+Coordinator02:46UTC withholds2134gain and authorizes one rerun for a named
+runner defect only. Confirmed queue cancellation leaves detached-session
+command/QEMU descendants after wrapper death (real probes2142/2143). After
+the identity-journal/durable-callback fix,one full corrective5pair cohort
+uses unchanged r3component and original GET settings/median rule,all10arms
+fresh at T/raw/redis-tcp-receive-cohort-cancel-fix-20261128. No oldbaseline
+reuse,no quiet-host exclusion/no further rerun.2134 remains withheld/raw kept.

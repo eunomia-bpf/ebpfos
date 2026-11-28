@@ -1,3 +1,41 @@
+## Named runner defect after2134:cancelled detached-session descendants
+
+2134 application gain remains withheld. Its host snapshots show2additional
+QEMUs outside the2running queue jobs in all9new timed arms. The retained
+control0 instead has only its own QEMU. Recorded cancelled-job ancestry and
+pinning artifacts associate these extra VMs with2125/2127;the old2125 runner
+itself is visible reparented toPID1. No currently live process was killed from
+that historical inference:those PIDs were already gone at inspection.
+
+The queue wrapper launched its command in another session;default queue
+SIGKILL bypassed its Python signal handler. The completion callback only
+wrote a receipt. Nested QEMU sessions could also evade killpg. Real queue
+probe2142 reproduces it:after cancellation,root/nested/leaf allstillrunning.
+The repair journals PID/start-time identities and cleans their descendants
+through the durable callback even after wrapper death,using pidfd signals.
+Probe2143(defaultqueuecancel,same nested sessions) leaves0running descendants;
+an unrelated sibling remains alive. Probe processes were explicitly cleaned.
+No image,component,benchmark setting or verifier rule changed.
+
+Control collapse precedes Windows sleep:slowcandidate0 runs20:40..20:42UTC;
+control1 runs20:53..20:57,well before21:00. Later arms finish21:51 during the
+reported sleep. Within timed windows,wall-minus-monotonic step changes stay
+below30microseconds;there is no sleep-sized gap. Each control boots a fresh
+QEMU/initramfs,hasno shared disk,no candidatepackage/loader and publication
+null. Candidate restoration/drain receipts arecomplete. These observations
+identify a host runner resource leak rather than demonstrated guest component
+carryover. They do not prove all performance change was caused by that leak.
+
+Per coordinator02:46UTC's explicit named-runner-defect exception,run exactly
+one corrective full five-pair GET cohort after this cancellation repair.
+Same r3 package/Native image/2GiB4CPU/host0-3/seed42/millionGET/client32/random
+100000/data256/warmup/prefill,same original median rule. Use a fresh output
+path,all10arms new,no retained oldbaseline. Legitimate concurrent jobs remain;
+no quiet-host condition,outlier filter or tuning is added. Preserve2134 and
+its formula result,do not present it as a gain or silently merge the cohorts.
+Full timeline/reproduction/fix evidence:r28-runner-investigation.json and
+runner-cancel-audit. No second corrective rerun is authorized by this record.
+
 Coordinator02:46UTC correction:2134 is NOT recorded as an application gain.
 The original throughput formula returns keep,but control collapse requires
 cause investigation first. Preserve all raw deltas and p99;do not infer that

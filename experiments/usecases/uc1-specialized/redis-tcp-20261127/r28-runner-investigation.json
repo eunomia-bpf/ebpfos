@@ -1,0 +1,248 @@
+{
+  "status": "confirmed runner cancellation defect;2134 application gain remains withheld",
+  "arms": [
+    {
+      "pair": 0,
+      "arm": "control",
+      "start_utc": "2026-11-27T20:21:40.594074+00:00",
+      "end_utc": "2026-11-27T20:22:10.660862+00:00",
+      "wall_seconds": 30.066787858,
+      "mono_seconds": 30.066809979,
+      "max_wall_minus_mono_step_seconds": 2.1621e-05,
+      "qemu_pids": [
+        3681912
+      ],
+      "orphan_3684457_samples": 0,
+      "orphan_3685262_samples": 0,
+      "samples": 28,
+      "control_has_package": false,
+      "control_has_loader": false,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-h5zqo5h0/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 0,
+      "arm": "candidate",
+      "start_utc": "2026-11-27T20:40:01.036811+00:00",
+      "end_utc": "2026-11-27T20:42:17.335201+00:00",
+      "wall_seconds": 136.298389553,
+      "mono_seconds": 136.298384523,
+      "max_wall_minus_mono_step_seconds": 4.68e-06,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3691156,
+        3692265
+      ],
+      "orphan_3684457_samples": 26,
+      "orphan_3685262_samples": 26,
+      "samples": 123,
+      "control_has_package": true,
+      "control_has_loader": true,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-c2fbi6vf/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 1,
+      "arm": "candidate",
+      "start_utc": "2026-11-27T20:47:04.433285+00:00",
+      "end_utc": "2026-11-27T20:48:15.088760+00:00",
+      "wall_seconds": 70.65547555,
+      "mono_seconds": 70.65547228,
+      "max_wall_minus_mono_step_seconds": 2.68e-06,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3694183,
+        3695425
+      ],
+      "orphan_3684457_samples": 14,
+      "orphan_3685262_samples": 14,
+      "samples": 65,
+      "control_has_package": true,
+      "control_has_loader": true,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-gtmh0bp_/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 1,
+      "arm": "control",
+      "start_utc": "2026-11-27T20:53:49.087398+00:00",
+      "end_utc": "2026-11-27T20:57:30.132360+00:00",
+      "wall_seconds": 221.044961556,
+      "mono_seconds": 221.044963506,
+      "max_wall_minus_mono_step_seconds": 7.73e-06,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3695425,
+        3696631
+      ],
+      "orphan_3684457_samples": 41,
+      "orphan_3685262_samples": 41,
+      "samples": 197,
+      "control_has_package": false,
+      "control_has_loader": false,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-4a53ncb8/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 2,
+      "arm": "control",
+      "start_utc": "2026-11-27T21:03:05.694970+00:00",
+      "end_utc": "2026-11-27T21:07:16.792693+00:00",
+      "wall_seconds": 251.097723311,
+      "mono_seconds": 251.097724471,
+      "max_wall_minus_mono_step_seconds": 1.682e-05,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3723359,
+        3724284
+      ],
+      "orphan_3684457_samples": 46,
+      "orphan_3685262_samples": 46,
+      "samples": 224,
+      "control_has_package": false,
+      "control_has_loader": false,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-1vbdeag4/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 2,
+      "arm": "candidate",
+      "start_utc": "2026-11-27T21:13:12.443143+00:00",
+      "end_utc": "2026-11-27T21:14:05.572718+00:00",
+      "wall_seconds": 53.129575412,
+      "mono_seconds": 53.129574762,
+      "max_wall_minus_mono_step_seconds": 1.094e-05,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3724284,
+        3726024
+      ],
+      "orphan_3684457_samples": 11,
+      "orphan_3685262_samples": 11,
+      "samples": 48,
+      "control_has_package": true,
+      "control_has_loader": true,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-0q3n46j3/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 3,
+      "arm": "candidate",
+      "start_utc": "2026-11-27T21:21:07.235482+00:00",
+      "end_utc": "2026-11-27T21:22:00.357906+00:00",
+      "wall_seconds": 53.122423829,
+      "mono_seconds": 53.122424569,
+      "max_wall_minus_mono_step_seconds": 3.74e-06,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3727499,
+        3728316
+      ],
+      "orphan_3684457_samples": 11,
+      "orphan_3685262_samples": 11,
+      "samples": 49,
+      "control_has_package": true,
+      "control_has_loader": true,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-o425f49y/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 3,
+      "arm": "control",
+      "start_utc": "2026-11-27T21:28:35.029927+00:00",
+      "end_utc": "2026-11-27T21:31:55.983962+00:00",
+      "wall_seconds": 200.954034199,
+      "mono_seconds": 200.954033779,
+      "max_wall_minus_mono_step_seconds": 2.1371e-05,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3728316,
+        3729848,
+        3731343
+      ],
+      "orphan_3684457_samples": 37,
+      "orphan_3685262_samples": 37,
+      "samples": 181,
+      "control_has_package": false,
+      "control_has_loader": false,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-_xqtp47g/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 4,
+      "arm": "control",
+      "start_utc": "2026-11-27T21:38:43.742588+00:00",
+      "end_utc": "2026-11-27T21:42:41.251196+00:00",
+      "wall_seconds": 237.508607877,
+      "mono_seconds": 237.508607187,
+      "max_wall_minus_mono_step_seconds": 2.88e-06,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3731343,
+        3732355
+      ],
+      "orphan_3684457_samples": 44,
+      "orphan_3685262_samples": 44,
+      "samples": 215,
+      "control_has_package": false,
+      "control_has_loader": false,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-ni9jn9a_/run-guest/initramfs.gz"
+    },
+    {
+      "pair": 4,
+      "arm": "candidate",
+      "start_utc": "2026-11-27T21:49:05.207137+00:00",
+      "end_utc": "2026-11-27T21:50:57.946420+00:00",
+      "wall_seconds": 112.739283482,
+      "mono_seconds": 112.739283372,
+      "max_wall_minus_mono_step_seconds": 4.24e-06,
+      "qemu_pids": [
+        3684457,
+        3685262,
+        3734163,
+        3735208
+      ],
+      "orphan_3684457_samples": 22,
+      "orphan_3685262_samples": 22,
+      "samples": 102,
+      "control_has_package": true,
+      "control_has_loader": true,
+      "shared_disk": false,
+      "initrd": "/var/tmp/realtime-x_ioi6at/run-guest/initramfs.gz"
+    }
+  ],
+  "notes": [
+    "collapsedcandidate0 andcontrol1 predate21:00UTC sleep",
+    "each arm has fresh initrd/QEMU,no writable shared disk;controls no candidate package/loader",
+    "snapshot PIDs demonstrate extra QEMUs outside the two running queue jobs;PID ownership is checked against retained initial job ancestry",
+    "wall/monotonic deltas expose no sleep-sized gap inside timed sample windows"
+  ],
+  "named_defect": "queue cancellation did not reap descendants in separately created sessions",
+  "reproduction": {
+    "before_job": 2142,
+    "alive_after_cancel": [
+      true,
+      true,
+      true
+    ],
+    "after_job": 2143,
+    "alive_after_cancel_fixed": [
+      false,
+      false,
+      false
+    ],
+    "unrelated_sibling_survived": true
+  },
+  "fix": "journal PID+start identities;durable cancellation callback and handled-signal path reap owned descendants across sessions;pidfd signals prevent PID-reuse targeting",
+  "current_old_pids": "historical2125/2127-associated roots/QEMUs already gone at inspection;no foreign job killed",
+  "causal_limit": "extra untracked VMs and cancellation leak verified;not a proof that every throughput/p99 difference is solely caused by them"
+}

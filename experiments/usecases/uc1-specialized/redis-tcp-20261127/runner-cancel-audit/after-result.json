@@ -1,0 +1,60 @@
+{
+  "job": "2143",
+  "queue_status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T02:56:33.562495413Z",
+      "start": "2026-11-28T02:56:33.685519160Z",
+      "end": "2026-11-28T02:57:13.254929703Z",
+      "result": "Killed"
+    }
+  },
+  "identities": [
+    {
+      "pid": 3768094,
+      "start_ticks": 1030991283,
+      "session": 3768094
+    },
+    {
+      "pid": 3768095,
+      "start_ticks": 1030991286,
+      "session": 3768095
+    },
+    {
+      "pid": 3768096,
+      "start_ticks": 1030991289,
+      "session": 3768096
+    }
+  ],
+  "alive_after_default_cancel": [
+    false,
+    false,
+    false
+  ],
+  "unrelated_alive": true,
+  "cleanup_reports": [
+    {
+      "wall_ns": 1795834633588836578,
+      "killed": [
+        {
+          "pid": 3768096,
+          "start_ticks": 1030991289,
+          "ppid": 3768095,
+          "session": 3768096
+        },
+        {
+          "pid": 3768095,
+          "start_ticks": 1030991286,
+          "ppid": 3768094,
+          "session": 3768095
+        },
+        {
+          "pid": 3768094,
+          "start_ticks": 1030991283,
+          "ppid": 1,
+          "session": 3768094
+        }
+      ],
+      "recorded": 3
+    }
+  ]
+}

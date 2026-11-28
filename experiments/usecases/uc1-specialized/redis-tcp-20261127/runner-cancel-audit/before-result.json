@@ -1,0 +1,33 @@
+{
+  "job": "2142",
+  "queue_status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T02:54:31.994493822Z",
+      "start": "2026-11-28T02:54:32.022625644Z",
+      "end": "2026-11-28T02:55:17.607966759Z",
+      "result": "Killed"
+    }
+  },
+  "identities": [
+    {
+      "pid": 3767846,
+      "start_ticks": 1030979117,
+      "session": 3767846
+    },
+    {
+      "pid": 3767847,
+      "start_ticks": 1030979120,
+      "session": 3767847
+    },
+    {
+      "pid": 3767848,
+      "start_ticks": 1030979123,
+      "session": 3767848
+    }
+  ],
+  "alive_after_default_cancel": [
+    true,
+    true,
+    true
+  ]
+}

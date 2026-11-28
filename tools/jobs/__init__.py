@@ -23,6 +23,82 @@ def memory_budget(spec, *, available_gib=None, reserve_gib=12):
     return declared
 
 
+def _process_identity(pid):
+    try:
+        row=(Path('/proc')/str(pid)/'stat').read_text().rsplit(')',1)[1].split()
+        return dict(pid=int(pid),start_ticks=int(row[19]),ppid=int(row[1]),session=int(row[3]))
+    except (OSError,ValueError,IndexError):
+        return None
+
+
+def _owned_processes(previous):
+    # Start times prevent a recycled PID from acquiring job ownership. Retain
+    # observed descendants after reparenting,including separately owned sessions.
+    found={};pending=list(previous)
+    while pending:
+        expected=pending.pop();current=_process_identity(expected['pid'])
+        if not current or current['start_ticks']!=expected['start_ticks'] or current['pid']in found:
+            continue
+        found[current['pid']]=current
+        try:
+            tasks=(Path('/proc')/str(current['pid'])/'task').iterdir()
+            for task in tasks:
+                try:children=map(int,(task/'children').read_text().split())
+                except (OSError,ValueError):continue
+                for pid in children:
+                    child=_process_identity(pid)
+                    if child and child['ppid']==current['pid']:pending.append(child)
+        except OSError:
+            pass
+    return sorted(found.values(),key=lambda row:row['pid'])
+
+
+def _record_owned(trial,members):
+    with tempfile.NamedTemporaryFile(mode='w',dir=trial,delete=False)as stream:
+        json.dump(members,stream);temporary=stream.name
+    os.replace(temporary,Path(trial)/'owned-processes.json')
+
+
+def reap_owned(trial):
+    """Cancel only recorded job descendants,including nested process sessions.
+
+    Queue SIGKILL cannot run limited_call's signal handler. The durable queue
+    completion callback therefore performs the same cleanup. No command lines
+    or environments enter the ownership journal.
+    """
+    trial=Path(trial);journal=trial/'owned-processes.json'
+    if not journal.exists():return None # Historical jobs predate the journal.
+    with file_lock(trial/'cancel-cleanup.lock'):
+        members=json.loads(journal.read_text());stopped={};killed=[]
+        def send(row,number):
+            try:
+                descriptor=os.pidfd_open(row['pid'])
+                try:
+                    current=_process_identity(row['pid'])
+                    if current and current['start_ticks']==row['start_ticks']:
+                        signal.pidfd_send_signal(descriptor,number)
+                        return True
+                finally:os.close(descriptor)
+            except ProcessLookupError:
+                pass
+            return False
+        # Freeze parents before walking their children so cancellation cannot
+        # race a running child into another newly detached session.
+        while True:
+            members=_owned_processes(members)
+            fresh=[row for row in members if (row['pid'],row['start_ticks'])not in stopped]
+            if not fresh:break
+            for row in fresh:
+                if send(row,signal.SIGSTOP):stopped[(row['pid'],row['start_ticks'])]=row
+            members=_owned_processes(list(stopped.values()))
+        for row in reversed(list(stopped.values())):
+            if send(row,signal.SIGKILL):killed.append(row)
+        report=dict(wall_ns=time.time_ns(),killed=killed,recorded=len(stopped))
+        with (trial/'cancel-cleanup.jsonl').open('a')as stream:
+            stream.write(json.dumps(report)+'\n')
+        return report
+
+
 def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
                  cgroup_root=Path('/sys/fs/cgroup'), declared_budget=None):
     """Record resources and propagate the command's own result."""
@@ -36,17 +112,16 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
         child = subprocess.Popen(command, cwd=cwd, stdout=log, stderr=log,
                                  stdin=subprocess.DEVNULL, env=environment,
                                  start_new_session=True)
+        members=[item] if (item:=_process_identity(child.pid)) is not None else []
+        _record_owned(trial,members)
         # An external kill (the queue stopping the job) reaches this process
         # only; the session Popen started keeps running, so its make and
         # compiler children outlive the receipt and keep the tree lock. Kill
-        # the whole session before letting the signal through (measured
-        # 2026-11-13: a cancelled job's 51 descendants still held tree.lock).
+        # its recorded descendants before letting a handled signal through.
+        # Nested sessions require the same durable cleanup after queue SIGKILL.
         previous = {}
         def reap(signal_number, frame):
-            try:
-                os.killpg(child.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+            reap_owned(trial)
             handler = previous.get(signal_number)
             if callable(handler):
                 handler(signal_number, frame)
@@ -56,6 +131,9 @@ def limited_call(command, *, cwd, log, environment, budget, trial, interval=.2,
         for signal_number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
             previous[signal_number] = signal.signal(signal_number, reap)
         while child.poll() is None:
+            current_members=_owned_processes(members)
+            if current_members!=members:
+                members=current_members;_record_owned(trial,members)
             sample = process_tree_memory(child.pid)
             peak = max(peak, sample['rss_kib']*1024)
             proportional_peak = max(proportional_peak, sample['pss_kib']*1024)
@@ -201,6 +279,8 @@ def callback(identity, home=HOME):
         return
     request = task_request(task)
     spec = json.loads(request.read_text())
+    if task['status']['Done'].get('result')=='Killed':
+        reap_owned(request.parent)
     receipt = dict(job=str(identity), key=spec['key'], snapshot=spec.get('snapshot'), lane=spec.get('lane'),
                    task={name: task.get(name) for name in
                    ('command', 'path', 'group', 'priority', 'status')},
