@@ -35,7 +35,7 @@
 - ext4 Native 的同一次启动比较 2472 在回滚后 panic，跳进 int3 填充的已释放代码。见第 8 项和 RQ4。
 - 两组合运行（2385/2400）是不计时的功能窗口，没有"两个组合同时运行时各自表现"的数字。
 
-### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺失）
+### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
 见第二节。
 
@@ -46,8 +46,8 @@
 - 原版 Linux 首看 1395（stock-linux-20261124/results-1395，309f2d6670）。Ubuntu 主线预编译 7.1.8-070108-generic，40 臂，在 will 上运行。中位数：nginx 43,550 req/s、p99 3.835 ms；PostgreSQL 3,469 TPS、p99 22.44 ms；Redis GET 37,343、SET 31,577 req/s；libbpf 编译 6.206 s。和 AOT 普查 1331 并发，load1 最高 14.8。
 
 还缺：
-- 同一主机、同一时段的 stock/Native/AOT 三臂比较（第 26 项，120 臂）。配置在 quiet-host-20261124（11cca0b519），0 臂执行。
-- 现有 Native/AOT 表在 phobos，stock 在 will，两者不能相除。例：stock libbpf 6.21 s，phobos 上的 Native 是 4.26 s。
+- ~~同一主机、同一时段的 stock/Native/AOT 三臂比较（第 26 项，120 臂），0 臂执行~~ ——**已跑完**：120 臂、读 105、排除 15，三臂同轮次（quiet-host-20261124，3fc22b9429），nginx Native/stock 0.7803、AOT/stock 0.6275，PostgreSQL 0.5325/0.5049，见第七节第 3 项。
+- 现有 Native/AOT 百分比表（numbers.tex）来自 phobos，stock 1395 在 will，**两者不能相除**（stock libbpf 6.21 s 对 phobos Native 4.26 s）。will 上的 stock 与 1950–1952 的 Native/AOT 也不是同批轮次；唯一同轮次三方比较是第 26 项（`quiet-host-20261124`）。
 - stock 和 c642 的配置差 724 项（第 22 项记录），抢占模式没有读到。
 
 ### 4. verify 节的数字是现行的（66–70%，不是 9.6%）—— 完成，带一处旧镜像问题
@@ -257,7 +257,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | RQ3 组合 | 完成（功能） | M10 16 个阶段；ext4 两个 cgroup 2385/2400；case 4。都是 trusted 层；2400 写明没有证明 peer 零执行 |
 | RQ4 保证 | 部分 | 第 8 项完成（混用 0）；退役缺口 2472 只靠实验侧 holder 绕开（见矛盾 6）；重复启动 Native 6 次 2 过 4 败，AOT 7 次 3 过 4 败，失败原因是 guest OOM 或 HTTP 连续性；释放代码派发观测为 0：Native 646 次回调、AOT 765 次 |
 | RQ5 安全准入 | 部分 | 函数级份额 66–70%（下界）；整组件：ext4 Native 106/842（12.6%）、AOT 99/842（11.8%）、virtio 21/101（20.8%）；分层替换 1338（virtio，2534a0b29c）、1386（ext4 Native，72c1a60eab）通过，AOT 分层未运行；检查器误拒 11/28；真实修复 102/103 open |
-| RQ6 代价 | 部分 | 共享主机真实应用表已有；原版只有首看；安静主机 120 臂 0 执行；逐调用代价缺 |
+| RQ6 代价 | 部分 | 共享主机真实应用表已有；安静主机 120 臂**已跑**（105 读/15 排除，三臂同轮次，`quiet-host-20261124` 3fc22b9429：nginx aot/sto 0.6275、PostgreSQL 0.5049、Redis SET/GET 见报告）；逐调用代价缺 |
 | RQ7 用途 | 部分 | case 1、4 有数（4 的收益为负），case 2 部分，case 3、5 缺决定性数字；第 25 项对照表 8 行（84e75b2d48），只有 sched_ext 有历史计时 |
 
 ---
@@ -269,10 +269,10 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | A1 退役回归 | 部分 | 每次启动约 100 次回调，派发到已释放代码 0 次；靠 holder 保活，冻结释放路径的缺口没有修；13 次启动中 8 次整体失败 |
 | A2 verified 层 | 部分 | virtio 21/80、ext4 Native 106/736 分层替换通过；AOT 没有运行；ext4 还有 331 个 open |
 | A3 原版基线 | 部分 | 1395 首看 40 臂，和普查并发 |
-| A4 安静主机 | 缺失 | 120 臂 0 执行 |
+| A4 安静主机 | 完成（有排除） | 120 臂，105 读、15 排除并逐条记录等待；三臂同轮次（`quiet-host-20261124`，3fc22b9429），主机并非独占 |
 | A5 第 23 项策略和系统调用 | 缺失 | 没有任何运行时结果 |
 | A6 高频切换 | 完成 | 混用 0 |
-| A7 case 决定性数字 | 部分 | case 3、5 缺 |
+| A7 case 决定性数字 | 部分 | case 3 有 PREEMPT_RT 对照（4c0229a235），case 5 有 gVisor/VM 对照（048ec1cdf0），漏洞仍缺 |
 | B1 真实更新流 | 部分 | 0 个完整更新 |
 | B2 对照表 | 部分 | 8 行，case 5 一行待数据 |
 | B3 执行计数 | 部分 | 996 下界 |
