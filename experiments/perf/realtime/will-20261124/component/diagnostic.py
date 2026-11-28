@@ -26,6 +26,7 @@ def guest_head_watch(seeds=(), refill=False):
     port = os.open('/dev/vport0p1', os.O_WRONLY)
     lock, seen = threading.Lock(), set()
     streams = {cpu: [] for cpu in range(os.cpu_count())}
+    deferred = []
     def report(row):
         print('PTVIEW_PERF '+json.dumps(row), flush=True)
     def drain(cpu):
@@ -69,14 +70,16 @@ def guest_head_watch(seeds=(), refill=False):
                 struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x104a6,0,1|4|16|64)
                 fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
                 if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
-                fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
+                if expression:
+                    fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
                 report(dict(event='observer_filter',cpu=cpu,name=name,threads=len(tids),errno=0))
                 identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
                 ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
                 streams[cpu].append((fd,ring,identity[0]))
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
                     sample_type=0x104a6,format=(event/'format').read_text()))
-                fcntl.ioctl(fd,0x2400,0)
+                if refill and name.startswith('ptview_refill_'): deferred.append(fd)
+                else: fcntl.ioctl(fd,0x2400,0)
                 descriptors.append(fd)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
@@ -158,7 +161,10 @@ def guest_head_watch(seeds=(), refill=False):
             # Select the observed earlier malformed shape without trapping
             # every valid removal. PCP heads are below vmemmap; a page node
             # in prev is the missing predecessor evidence, not a refusal.
-            expression = '(prev >= 0xffffea0000000000 || next == 0 || prev == 0xdead000000000122) && '+exclude
+            # Registration itself has reached the allocator fault. Include
+            # observer threads at this sparse boundary, rather than hiding
+            # their malformed unlink along with their ordinary allocations.
+            expression = 'prev >= 0xffffea0000000000 || next == 0 || prev == 0xdead000000000122'
         elif seeded_heads:
             expression = '('+' || '.join('(head == '+hex(head)+' && prev != '+hex(head)+')'
                                          for head in sorted(seeded_heads))+') && '+exclude
@@ -178,7 +184,7 @@ def guest_head_watch(seeds=(), refill=False):
                     ' page=%di:u64 node=%ax:u64 prev=%cx:u64 head=%r12:u64 '
                     'first=+0(%r12):u64 last=+8(%r12):u64\n')
                 report(dict(event='refill_probe',name=name,errno=0))
-                fds = open_raw(name,trace/('events/kprobes/'+name),exclude)
+                fds = open_raw(name,trace/('events/kprobes/'+name),'')
                 report(dict(event='refill_filter',name=name,opened=len(fds),expected=len(streams)))
             except OSError as error:
                 probe_error('refill_probe',error)
@@ -196,6 +202,11 @@ def guest_head_watch(seeds=(), refill=False):
         report(dict(event='linked_free_filter',mode='direct_map_links',opened=len(fds),expected=len(streams)))
     except OSError as error:
         probe_error('linked_free_probe',error)
+    # Keep the paired refill boundaries disabled until all event definitions,
+    # filters and rings exist. Opening a later ring must not be mistaken for
+    # an observed insertion with a missing post-store sample.
+    for fd in deferred:
+        fcntl.ioctl(fd,0x2400,0)
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))

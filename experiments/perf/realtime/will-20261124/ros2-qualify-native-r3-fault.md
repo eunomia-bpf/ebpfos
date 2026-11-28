@@ -2410,3 +2410,27 @@ store has not executed yet;the previously observed malformed prev is
 therefore already present at that boundary. The upstream insertion or
 ownership cause still requires the retained guest observations. No
 corrected component or new scoped metric is claimed.
+
+2367 ends22:58:05UTC,return1,at the original600s bound.2370's retained
+reader returns0 and decodes all54,672bytes with0loss records:124decision
+allocations,0decision frees,63refill-before observations and0refill-after
+or malformed-unlink observations. The5,139-line transcript retains one
+__rmqueue_pcplist+0x7eb fault and0completion markers. Both refill probes
+and the unlink probe have four successful opens,but the observer never
+reports ready or actual head notices. Its final registration is the linked
+free probe definition,without a completed event open. Full compressed raw
+and queue records stay at the paths in buddy-refill-run-2367/summary.json;
+only this compact summary and counts are committed.
+
+This identifies a recording blind spot rather than a new allocator cause:
+the observer excludes its own threads even from malformed unlinks,and its
+paired insertion probes become active during different registration
+intervals. Sparse refill mode now includes observer threads at malformed
+unlinks and both insertion boundaries,and opens the paired refill events
+disabled before enabling the completed set. Sparse unlink recording stays
+active during later registration. Existing other modes retain their
+exclusion and activation behavior. The63pre-store observations therefore
+do not demonstrate missing post-store execution or double insertion.
+The earlier malformed465.589171unlink and the later poisoned unlink remain
+the observed failure sequence;the responsible earlier writer is unresolved.
+No component repair or new1640scoped measurement is claimed by this change.
