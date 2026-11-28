@@ -1899,3 +1899,41 @@ growing guest files there are startup snapshots, not final evidence.
 The component's actual publication, earlier unlink outcome and scoped
 metrics still require the run's final raw data. No causal repair or benefit
 is claimed from successful emission or queue startup.
+
+## Decision-retention first-arm outcome2329
+
+2329/trial1795894854031481624 ends19:48:21UTC with return1 after
+446.240s. The first Native/workloads arm retains3,841serial lines,
+1,021loaded definitions and no completion or timed-workload marker.
+The recorded loop publication lasts793,197,919ns. The guest again faults
+at __rmqueue_pcplist+0x7eb, through copy_table+0x4c,
+ebpfos_ptview_bind+0x1ea and ebpfos_rule_bind_view+0xac.
+The earlier malformed new_slab unlink at+0x7f2 remains the identified
+earlier invalid unlink; its ownership cause is not established.
+
+The prepared script starts the retained decision-put bootstrap owner before
+map_create, and waits for its ready file. Its stdout and final publication
+receipt remain inside the failed guest and were not exported. The serial
+transcript therefore does not independently establish that root's publication
+or execution. There is no successful repair or new scoped performance row.
+No subsequent timed arm was started; the unchanged component is not rerun.
+Complete final output and the selected queue trial are compressed in
+component/recording-results/decision-scopes-run-2329.
+
+2330's replay command returns0, but its underlying site-load guest returns1
+without RT_COMPONENT_COMPLETE or verifications.json.2331 returns0 and
+reports both original and retained decision-put OPEN/incomplete because
+that verdict file is missing. These are infrastructure-incomplete diagnostics,
+not ordinary verifier acceptances or refusals. All24files and both queue
+trials are retained in recording-results/decision-retain-sites-2330.
+
+The next observation corrects a coverage omission: the current per-CPU perf
+watch for each PCP head runs only on its owning CPU. It cannot observe a
+different CPU writing that address. Earlier retained evidence already has a
+CPU0 allocation followed by a malformed CPU3 unlink without an intervening
+delivered free. The CPU3 heads of the populated zones will be watched on
+every CPU. The high-volume allocator execute breakpoint is omitted from
+this head-writer observation; RAW decision sources remain unchanged.
+This is an untimed observer correction, not a component repair or a claim
+that a cross-CPU writer has been found. Other owners' heads and the interval
+before asynchronous registration remain outside this observation.
