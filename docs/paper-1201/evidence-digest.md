@@ -432,3 +432,21 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | case 5 gVisor（2008） | experiments/case5-verified-view/gvisor-20261127/analysis.md（370426148f） | 不可信 nginx 在 gVisor 下 **637.83 req/s**（原生 8,778.70 的 0.073；verified 视图是它的 9.30 倍），p99 76.72 ms；可信 peer 18,021.86 req/s / 755.28 TPS；完整性 0/0/0 与 pg failed tx 0；mseal_test 0→4、map_populate 0→1、madv_populate 1→4 是 gVisor 下不同的项（各跑一次，非配对） |
 | W2 namei 真实构建（2211） | experiments/usecases/namei-policy-20261124/agent-workspace/analysis.md（8e8b6431d1） | **WITHDRAW**：五对差值 +10.003 / −10.346 / +10.579 / −6.068 / +5.769 s，中位 **+5.769 s**；每对第一臂都更慢，保留为顺序关联；trusted 2、发布恢复 2/2；十个 ELF 的 SHA256 全为 `3360723d…`；load1 3.71–5.71 |
 | W3 build-action（2228） | experiments/usecases/build-action-20261128/analysis.md（14f169a4f8） | **WITHDRAW**：2048 输入主指标差值中位 **+395.4216465 ms（+10.4500506%）**；20 臂全部通过；10 次 trusted 2 / 发布恢复 2/2、错误 0；10 次 4096 容量探针全部回收 |
+
+### 同两天、prompt 名单之外已发布的记录（DATA 补，同一读法）
+
+上一张表按 prompt 点名的 19 项写；11-27/28 另有这些已推送的记录，同样一行一条，未合并进上面的数字。
+
+| 项 | 记录与提交 | 数字 |
+|---|---|---|
+| case 1 Redis 系统调用快捷路径（2107） | experiments/usecases/uc1-specialized/redis-syscall-shortcut-20261127/analysis.md（f1b6ec48a5） | 五对：GET 差 −563.15 / −1814.89 / +1822.13 / +301.31 / +4.74 req/s，中位 **+4.74**；GET p99 中位 **0 ms**；SET 差中位 **−505.34 req/s**、SET p99 中位 +0.008 ms。预写规则**按操作逐项判**：GET keep、SET withdraw，组件混合，保留与否归协调者。100000 键快照与二进制哨兵全一致，0 错值；五候选 trusted 2 / verified 0、发布恢复 2/2、错误 0 |
+| case 1 Redis 已建立连接接管（2187） | …/redis-tcp-20261127/live-takeover/analysis.md（2d2d5b7b85） | 32 个负载源端口全部命中 origin=established_receive，405,780 次内核回复；7 条因 cache_miss、25 条因撤回交回 Redis；三段名义吞吐 22,233.922 / 16,823.840 / 22,163.925 GET/s，p99 中位 4.111 / 12.063 / 3.759 ms；入口事务 50.964805 ms；trusted 3 / 发布恢复 3/3、错误 0 |
+| case 1 Redis 双实例原因（2188） | 同上 | 6379 的 32 个负载端口全部匹配 accept 事件，**最终全部因 cache_miss 交回**，共 1,776,168 次内核回复；4 种 miss 键均不在安装的 99,997 键缓存里。给出每连接原因，不倒填 2180 的原因 |
+| case 4 两类 HTTP 请求共存（2303） | …/request-http-20261123/cohort-2303/analysis.md（93d11219ec） | 五对：选中类中位差 **+58,616.10 req/s**（配对百分比中位 +296.6018%），选中 p99 中位差 −1.000 ms，**KEEP**；**其他类**中位差 +12,645.91 req/s、p99 −0.070 ms（逐对 −0.070/+1.330/−0.240/+0.100/−0.480）；五候选 trusted 2 / 发布恢复 2/2；load1 3.51–13.73。别处增益来自固定两类负载下的共存，不是任意文件的加速 |
+| case 5 7.1.8 后文件位置回归（2306/2307） | experiments/case5-verified-view/post718-20261128/analysis.md（bc5b2614b7）、outside-2306/analysis.md（c33c24bf2a） | 同一上游 selftest 在冻结 AOT 镜像上视图外/视图内各跑一次，**两处都 FAIL**：shared_write 文件大小 98,836 / 116,828 B、shared_read 最终偏移 165,200 / 205,348 B，期望均 262,144 B；TAP 0 pass / 2 fail / 0 skip。视图内实际加载 1368 verified，发布恢复 1334/1334、错误 0。两臂单次运行：nginx 11,433.44 / 8,288.99 req/s、PG 762.466072 / 695.783540 TPS，load1 8.46 / 10.88。字节损失差异是竞争结果，**不是视图收益指标** |
+| case 2 提案 1794（libbpf） | experiments/usecases/uc2-agent-self-change/will-agent-20261124/next5-idmap-inline/cohort-1794/analysis.md（374f3f3346） | 五对中位 **−1.708308873 s**（对照中位 65.463567180 s 的 −2.610%），按 9b2312e512 的 KEEP |
+| case 2 提案 1860（current_time 查询位） | …/next9-time/analysis.md（374f3f3346） | 五对差 −0.652358035 / +27.935148469 / −10.613190813 / −6.977719676 / +1.069599533 s，中位 **−0.652358035 s**，**KEPT**（pair 01、04 更慢保留，无否决）；先前撤回被取代、未重跑；10 臂 16 个标量状态全 0；候选发布恢复 1/1、错误 0 |
+| case 2 提案 1921（percpu_counter 双侧阈值） | …/next12-counter-two-sided/analysis.md（78289b0587） | 五对差 −23.682980207 / +28.562804560 / −9.216862515 / +38.473939886 / −0.176892355 s，中位 **−0.176892355 s**，**KEEP**；10 臂 16 个返回码全 0，五候选 verified 1 / 发布恢复 1/1、错误 0；nginx 超时 128/144 保留；末臂 load1 16.18、run-queue wait 3,331,112.93 ms |
+| item 12 上游内存安全修复 40 对（MS031 等） | experiments/usecases/uc2-agent-self-change/memory-safety-fixes-20261127/analysis.md（292a673a6e） | 修复 `patch --batch` 的 `-R` 方向缺陷后，40 对共 80 个半边：**普通拒绝 66 / 普通通过 9 / 符号解析失败 2 / 生产失败 3**；成对：两端都拒 32、两端都过 4、**旧拒新过 1**、旧过新拒 0、两端基础设施失败 1、生产不完整 2。MS031（ext4_group_desc_csum）预检旧新**两端都通过**（83/82 条指令），即不是检出的上游缺陷 |
+| 块完成路径（1992/1993/2003 收尾） | …/uc1-specialized/block-index-20261127/analysis.md（c1a20a8413） | 三条限制具名关闭：请求来源作用域（IRQ 走全局 init_mm、BLK_CGROUP 未启用）、`request_queue.mq_ops`→`blk_mq_ops.complete` 缺对象 resolver/install 与寿命、`CONFIG_IO_URING` 未启用（三个 Native 系统调用为 ENOSYS）。guest oracle 4096 查询 0 值错。**未产生候选、未发布、未计时**，原五对未消耗 |
+| W2/W3 源码准备与存储缺口 | experiments/usecases/cross-component-policies-20261124/analysis.md（f69e5a2e0f） | 联合改写所需源码用户已列出；W2 的请求截止时间策略缺动态 owner 输入（现存 static-global 与 cached-owner-slot 机制都不提供），W3 的租户 NUMA 放置在这个 UMA 内核里不可测。源码/存储结论，无运行数字 |
