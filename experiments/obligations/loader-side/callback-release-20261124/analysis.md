@@ -316,3 +316,12 @@ covered; no normal verdict was recovered or inferred. Its full report and
 receipt are retained beside the2147/2148 diagnostics. The queued callback
 regression is2149/trial1795835961839520069, after2146; actual publication,
 post-loader callback execution and retained-memory observations remain pending.
+
+2146 also failed in the allocator;2149 stayed unstarted/DependencyFailed.
+2151/trial1795836213170806412 runs the unconsumed release regression directly,
+after the scoped attempt ended. Its component, eleven segments/ten switches,
+post-loader witness, placement and workload are unchanged. Queue state is
+read through the configured live Pueue client: its durable state file lagged
+the actual2149 DependencyFailed transition during this turn. No regression
+was restarted or duplicated. Case3 remains unresolved and the agent loop
+remains paused while the independent release result is pending.

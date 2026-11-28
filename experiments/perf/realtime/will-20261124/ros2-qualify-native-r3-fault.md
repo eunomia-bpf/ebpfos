@@ -260,3 +260,32 @@ and mm_free both rejected (pending13 each). Full logs, reports and production
 receipt are retained in component/results-2145. They do not gate trusted2146.
 2146 selected trial1795835712650518550 starts03:15:13UTC with unchanged forty
 arms and the retention component. Actual publication and timed results pending.
+
+## 2026-11-28 mapping-retention attempt2146
+
+Job2146 returned1 after03:15:13--03:19:50UTC. Its first arm has3821 serial
+lines,2 BUG markers,4 Oops headers and0 completion markers. No timed arm
+completed, so all deadline, execution p99, interval p99/max and TPS fields
+are unavailable. This is not a zero result. Full raw and receipts are in
+component/results-2146, with a machine-readable result.json.
+
+The fault includes __rmqueue_pcplist+0x7eb, the globally installed retention
+bind+0x2b6 and its copy_table+0x7c. Retaining the complete mapping graph did
+not remove the failure. This refutes immediate graph reclamation as a
+sufficient explanation/repair; the retained r3 and2146 logs still do not
+identify the earlier PCP-list corruptor. No further timed repeat is justified
+without another concrete implementation defect. The1026 loop-package roots
+include no allocator/PCP root, and __rmqueue_pcplist stays Native here.
+
+| job/arm | execution over1000us | execution p99us | interval p99/maxus | TPS |
+|---|---:|---:|---:|---:|
+|1704 global Native|20/15394|258.286|1311.389/6195.458|748.833055|
+|1725 Native control|143/18849|873.789|3781.7/896456.4|265.19|
+|2009 PREEMPT_RT|20/18555|189.99|1244.53/130784.665|962.42183|
+|2146 scoped retention|unavailable|unavailable|unavailable|unavailable|
+
+2149 was never started because its2146 dependency failed. The independent
+release regression is now2151, using the exact unstarted command without a
+success dependency on the failed scoped arm. It retains the2136 trusted
+release component and post-loader callback witness. This does not replay a
+completed callback cohort or establish that case3 is repaired.

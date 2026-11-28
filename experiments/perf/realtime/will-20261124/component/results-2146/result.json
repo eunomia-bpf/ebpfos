@@ -1,0 +1,139 @@
+{
+  "job": 2146,
+  "returncode": 1,
+  "attempted_arms": 1,
+  "completed_arms": 0,
+  "serial_lines": 3821,
+  "bug_markers": 2,
+  "oops_headers": 4,
+  "completion_markers": 0,
+  "function_offsets": [
+    {
+      "function": "__rmqueue_pcplist",
+      "offset": "7eb",
+      "count": 3
+    },
+    {
+      "function": "get_page_from_freelist",
+      "offset": "30c",
+      "count": 1
+    },
+    {
+      "function": "___slab_alloc",
+      "offset": "29a",
+      "count": 1
+    },
+    {
+      "function": "__alloc_frozen_pages_noprof",
+      "offset": "108",
+      "count": 2
+    },
+    {
+      "function": "get_free_pages_noprof",
+      "offset": "d",
+      "count": 2
+    },
+    {
+      "function": "bpf_prog_d6e6891ef95445b4___wk_btf_636f70795f7461626c65",
+      "offset": "7c",
+      "count": 1
+    },
+    {
+      "function": "bpf_prog_7cb5b28db3961037_ebpfos_ptview_bind",
+      "offset": "2b6",
+      "count": 1
+    },
+    {
+      "function": "ebpfos_rule_bind_view",
+      "offset": "ac",
+      "count": 1
+    },
+    {
+      "function": "task_rule_resolve",
+      "offset": "94",
+      "count": 1
+    },
+    {
+      "function": "do_syscall_64",
+      "offset": "b7",
+      "count": 2
+    },
+    {
+      "function": "entry_SYSCALL_64_after_hwframe",
+      "offset": "4b",
+      "count": 2
+    },
+    {
+      "function": "get_page_from_freelist",
+      "offset": "5f1",
+      "count": 1
+    },
+    {
+      "function": "tlb_remove_table",
+      "offset": "1e",
+      "count": 1
+    },
+    {
+      "function": "free_pgd_range",
+      "offset": "3b4",
+      "count": 1
+    },
+    {
+      "function": "free_pgtables",
+      "offset": "233",
+      "count": 1
+    },
+    {
+      "function": "exit_mmap",
+      "offset": "21a",
+      "count": 1
+    },
+    {
+      "function": "__mmput",
+      "offset": "11",
+      "count": 1
+    },
+    {
+      "function": "exec_mmap",
+      "offset": "177",
+      "count": 1
+    },
+    {
+      "function": "begin_new_exec",
+      "offset": "574",
+      "count": 1
+    },
+    {
+      "function": "load_elf_binary",
+      "offset": "1ef",
+      "count": 1
+    },
+    {
+      "function": "__kernel_read",
+      "offset": "149",
+      "count": 1
+    },
+    {
+      "function": "bprm_execve",
+      "offset": "26a",
+      "count": 1
+    },
+    {
+      "function": "do_execveat_common",
+      "offset": "153",
+      "count": 1
+    },
+    {
+      "function": "__x64_sys_execve",
+      "offset": "36",
+      "count": 1
+    }
+  ],
+  "period_us": 1000,
+  "deadline_misses": null,
+  "execution_p99_us": null,
+  "completion_interval_p99_us": null,
+  "completion_interval_max_us": null,
+  "pgbench_tps": null,
+  "conclusion": "Mapping-graph lifetime retention was not a sufficient repair. PCP-list corruption is observed; the earlier corrupting operation remains unrecorded."
+}
