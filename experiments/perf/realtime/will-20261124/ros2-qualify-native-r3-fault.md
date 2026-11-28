@@ -937,3 +937,38 @@ prepared shells are retained in recording-results/register-bridge-prepare.
 The original recording component and first-arm commands remain unchanged.
 Actual probe errors,clock bridge and writer evidence await this job's own
 records;no new timed result or corrected-publication success is claimed.
+
+
+## Register-bridge2240 terminal result and named probe defect
+
+2240/trial1795859075724643049 ended09:51:20UTC,return1,with0 recorded
+running descendants. Its4913 serial lines contain2 BUG events,4 Oops
+headers and0 completion markers. The original Native allocator failure
+recurs at __rmqueue_pcplist+0x7eb through the recording BPF bind+0x6e8,
+ebpfos_rule_bind_view+0xac and task_rule_resolve+0x94. A later fault is
+__get_pfnblock_flags_mask+0x44 through tracing_release_pipe+0x82.
+The lifecycle parser retains486 unique ring events,2 roots,12 table
+allocations,7 table returns,1 root return,175 PCP snapshots and14 node
+snapshots;no root-at-head snapshot or allocator-register correspondence.
+Interleaved console/ring fault copies are not independent executions.
+
+The complete29028549-byte trace has213563 page events,95 selected records
+for89 target pages,0 loss markers and0 stack mismatches. Publication return
+appears once at355.064357;page events cover355.112392--358.990804. There
+are0 lifecycle probe events. Raw,queue receipts and reports are retained in
+recording-results/register-bridge-run-2240. No root lifetime is assigned by
+comparing unaligned printk and trace clocks.
+
+Both _printk registrations return1. Their actual tracefs error_log names
+BAD_STRING at the format field (command offsets43 and41): String accepts
+only memory argument. Frozen trace_probe.c:1491 requires FETCH_OP_DEREF or
+another memory fetch for :string;FETCH_OP_ARG and FETCH_OP_REG are absent
+from that accepted list. The existing upstream kprobe_args_string.tc uses
++0(argument):string. Therefore neither disabled BTF arguments nor a variadic
+function refusal is the demonstrated cause. The named observation defect
+is the missing explicit dereference in fmt=$arg1:string and fmt=%di:string.
+The next shell uses fmt=+0($arg1):string and fmt=+0(%di):string for the same
+entry probe,with error capture retained. This changes no publication policy,
+component lifetime,image or timed command. The allocator's earlier corruptor
+remains unidentified;there is no new scoped timing or successful repair.
+1704/1725/2009 and bounded release2171 stay unchanged;agent loop paused.
