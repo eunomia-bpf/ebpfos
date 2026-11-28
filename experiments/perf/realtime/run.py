@@ -540,8 +540,24 @@ echo $? > /output/stress.rc
                   'kmem/mm_page_pcpu_drain')
         trace = ('printf "PTVIEW_TRACE_PORT\\n" > /dev/vport0p1\n'
                  'echo "PTVIEW_TRACE_PORT_RC $?" > /dev/console\n')
-        trace += capture_start(events)
-        trace += ('/bin/busybox cat "$trace_root/trace_pipe" > /dev/vport0p1 &\n'
+        trace += capture_start(())
+        trace += (
+            'echo \'p:ptview_life _printk fmt=$arg1:string pfn=$arg2:u64 page=$arg3:x64 cpu=$arg4:u32 owner=$arg5:x64\' >> "$trace_root/kprobe_events"\n'
+            'echo "PTVIEW_TRACE_LIFE_PROBE_RC $?" > /dev/console\n'
+            'echo \'fmt ~ "*PTVIEW *"\' > "$trace_root/events/kprobes/ptview_life/filter"\n'
+            'echo "PTVIEW_TRACE_LIFE_FILTER_RC $?" > /dev/console\n'
+            'echo 1 > "$trace_root/events/kprobes/ptview_life/enable"\n'
+            'echo "PTVIEW_TRACE_LIFE_ENABLE_RC $?" > /dev/console\n'
+        )
+        # Activate page records when the original scoped publication returns,
+        # after component loading and before its child joins the cgroup.
+        trace += ('echo \'r:ptview_publish bpf_kernel_rule_link_create retval=$retval:s32\' >> "$trace_root/kprobe_events"\n'
+                  'echo "PTVIEW_TRACE_PROBE_RC $?" > /dev/console\n')
+        for event in events:
+            trace += ('echo "enable_event:'+event.replace('/',':')+':1 if retval >= 0" > "$trace_root/events/kprobes/ptview_publish/trigger"\n'
+                      'echo "PTVIEW_TRACE_ENABLE_RC '+event+' $?" > /dev/console\n')
+        trace += ('echo 1 > "$trace_root/events/kprobes/ptview_publish/enable"\n'
+                  '/bin/busybox cat "$trace_root/trace_pipe" > /dev/vport0p1 &\n'
                   'trace_reader_pid=$!\n'
                   'echo "$trace_reader_pid" > "$trace_root/set_event_notrace_pid"\n'
                   'echo ptview_trace_start > "$trace_root/trace_marker"\n'
