@@ -254,8 +254,15 @@ if a.stream_plan:
     summary.pop('m10_guarantees',None)
 supporting=read_json(a.source/'guest/map-create-publication.json')
 summary['supporting_dependency_receipt']={k:supporting.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}if supporting else None
+# Raw snapshots and split archives stay with the raw tree. The repository
+# report contains the computed statistics and a small file/count index only.
+archive_root=a.source.parent/(a.source.name+'-report-raw')
+archive_root.mkdir(parents=True,exist_ok=True)
+if a.stream_plan:
+ summary['controller']={k:controller.get(k)for k in ('functions','operations','component_loads','policy_loads','segments','rollback_returncode','detach_returncode','detach_errno')}
+summary['raw_directory']=str(archive_root)
 (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-(a.out/'source-result.json.gz').write_bytes(gzip.compress(json.dumps(source).encode(),compresslevel=1))
+(archive_root/'source-result.json.gz').write_bytes(gzip.compress(json.dumps(source).encode(),compresslevel=1))
 # Small groups retain the entire original run without a single oversized file.
 allfiles=[p for p in a.source.rglob('*')if p.is_file()or p.is_symlink()]
 groups={}
@@ -264,10 +271,10 @@ for path in allfiles:
  group='clients-'+name.rsplit('-',1)[-1].split('.')[0]if name.startswith(('latencies-','worker-'))else'metadata'
  groups.setdefault(group,[]).append(path)
 def archive(item):
- group,files=item;target=a.out/(group+'.raw.tar.gz')
+ group,files=item;target=archive_root/(group+'.raw.tar.gz')
  with tarfile.open(target,'w:gz',compresslevel=1)as out:
   for path in sorted(files):out.add(path,arcname=str(path.relative_to(a.source)),recursive=False)
- return dict(path=target.name,bytes=target.stat().st_size,files=len(files))
+ return dict(path=str(target),bytes=target.stat().st_size,files=len(files))
 with ThreadPoolExecutor(max_workers=4)as pool:manifest=list(pool.map(archive,groups.items()))
 (a.out/'raw-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(json.dumps({k:summary[k]for k in ('decision','complete','paired_differences_ms','median_difference_ms','paired_throughput_differences','median_throughput_difference','original_outcomes_passed','segments','client_timestamp_files')}))
