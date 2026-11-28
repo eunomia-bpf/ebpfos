@@ -1,0 +1,42 @@
+{
+  "job": "2341",
+  "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2341/trials/1795898649957766148/request.json --home /workspaces/store/queue",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T20:44:10.411957193Z",
+      "start": "2026-11-28T20:44:10.555883314Z"
+    }
+  },
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--applications",
+      "/workspaces/store/apps/static",
+      "--config",
+      "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ros2-scopes-retain/config.json",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/ptview-record-allzones-20261128/package",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-independent-filters",
+      "--watch-pcp",
+      "--observe-stall",
+      "--wall-seconds",
+      "600"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "VERIFY",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "2341",
+    "key": "job-2341",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-2341"
+  }
+}

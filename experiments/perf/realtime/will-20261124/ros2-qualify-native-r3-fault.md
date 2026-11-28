@@ -2076,3 +2076,14 @@ recording component, decision-source filters and600s bound remain as before.
 Actual open/filter coverage must be read from the next guest, not inferred
 from this source change. This changes observation only, not the allocator,
 publication path, timed cohort or frozen images.
+
+2341/trial1795898649957766148 selected VERIFY/kvm/8GiB reference with a
+12GiB address-space limit, start20:44:10UTC,17GiB host available before
+submission. The selected command/request/lane/group/memory were read back.
+Four actual shell variants pass sh-n and the staged observer parses. The
+original recording package, first arm and600s diagnostic remain unchanged.
+Prepared seven files are retained in recording-results/independent-filters-prepare;
+startup snapshots and selected trial are in independent-filters-start-2341.
+Growing startup logs are not final evidence; final raw must be retained when
+the job ends. Actual probe/filter coverage, invalid unlink ownership and
+publication outcome remain pending. No scoped timed measurement is repeated.
