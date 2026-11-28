@@ -644,11 +644,12 @@ def perf_stream_records(stream, registrations, initial_offset=0):
         if kind==9 and identity in tracepoints:
             registration = tracepoints[identity]
             pid,tid,time = struct.unpack_from('<IIQ',data,8)
-            pos, chain = 24, []
+            cpu,reserved = struct.unpack_from('<II',data,24)
+            pos, chain = 32, []
             if registration['sample_type'] & 0x20:
                 count, = struct.unpack_from('<Q',data,pos);pos += 8
                 chain = list(struct.unpack_from('<'+'Q'*count,data,pos));pos += 8*count
-            cpu,reserved,size_raw = struct.unpack_from('<III',data,pos);pos += 12
+            size_raw, = struct.unpack_from('<I',data,pos);pos += 4
             payload = data[pos:pos+size_raw]
             fields = {}
             for name,offset,width in formats[identity]:
