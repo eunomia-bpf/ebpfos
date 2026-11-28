@@ -1,0 +1,69 @@
+[
+  {
+    "job": 2273,
+    "trial": "1795870269065627562",
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-28T12:51:09.533152650Z",
+        "start": "2026-11-28T12:51:09.658690942Z"
+      }
+    },
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261128-usecase-virtio-100-switches",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/virtio-net-retained-runtime-20261124",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--within-boot-switches",
+        "100",
+        "--segment-seconds",
+        "2",
+        "--switch-markers",
+        "--record-update-memory"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2274,
+    "trial": "1795870329256851464",
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-28T12:52:09.751899219Z"
+      }
+    },
+    "request": {
+      "command": [
+        "python3",
+        "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+        "--source",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261128-usecase-virtio-100-switches",
+        "--out",
+        "experiments/final-real-applications/upstream-live-20261128/virtio-high-frequency-2273",
+        "--switching-only",
+        "--switches",
+        "100"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 4.0
+    }
+  }
+]
