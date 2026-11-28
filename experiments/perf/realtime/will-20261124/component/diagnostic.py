@@ -89,7 +89,7 @@ def guest_head_watch():
     # The six Native mutation probes used this same instruction boundary.
     # Filter RAW records before ring delivery instead of trapping every valid
     # allocation with a hardware execute breakpoint. No allocator is replaced.
-    unlink_fds, unlink_heads = [], set()
+    unlink_fds, linked_free_fds, unlink_heads = [], [], set()
     try:
         with (trace/'kprobe_events').open('a') as probes:
             probes.write('p:ptview_unlink_before __rmqueue_pcplist+0x7eb '
@@ -98,6 +98,15 @@ def guest_head_watch():
         unlink_fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before','head == 0')
     except OSError as error:
         report(dict(event='unlink_probe',errno=error.errno))
+    try:
+        with (trace/'kprobe_events').open('a') as probes:
+            probes.write('p:ptview_free_linked free_frozen_page_commit+0x55 '
+                         'page=%dx:u64 next=+8(%dx):u64 prev=+16(%dx):u64 '
+                         'head=%di:u64 first=%r10:u64\n')
+        report(dict(event='linked_free_probe',errno=0))
+        linked_free_fds = open_raw('ptview_free_linked',trace/'events/kprobes/ptview_free_linked','head == 0')
+    except OSError as error:
+        report(dict(event='linked_free_probe',errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -122,6 +131,17 @@ def guest_head_watch():
                 report(dict(event='unlink_filter',heads=len(unlink_heads),errno=0))
             except OSError as error:
                 report(dict(event='unlink_filter',heads=len(unlink_heads),errno=error.errno))
+        # A page whose old next or prev still names a notified PCP head is
+        # a candidate for being inserted while linked. Retain the pre-store
+        # fields and caller; this observation never changes the insertion.
+        expression = '('+' || '.join('(next == '+hex(head)+' || prev == '+hex(head)+')'
+                                    for head in sorted(unlink_heads))+') && '+exclude
+        for fd in linked_free_fds:
+            try:
+                fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
+                report(dict(event='linked_free_filter',heads=len(unlink_heads),errno=0))
+            except OSError as error:
+                report(dict(event='linked_free_filter',heads=len(unlink_heads),errno=error.errno))
         attr = ctypes.create_string_buffer(128)
         flags = 4 | 16 | 64 | (1 << 22)
         struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
@@ -703,7 +723,7 @@ def perf_stream_records(stream, registrations, initial_offset=0):
             fields = {}
             for name,offset,width in formats[identity]:
                 if name in ('ptr','call_site','bytes_req','bytes_alloc','pfn','order','migratetype','gfp_flags',
-                            'page','node','next','prev','head'):
+                            'page','node','next','prev','head','first'):
                     offset,width=int(offset),int(width)
                     fields[name]=int.from_bytes(payload[offset:offset+width],'little')
             yield 'trace', dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,
@@ -827,6 +847,10 @@ def decision_report(out):
     selected_pages = set()
     boundary_counts = Counter()
     invalid_unlinks = []
+    linked_frees = [dict(time_ns=row['time_ns'],pid=row['pid'],cpu=row['cpu'],
+                        fields=row['fields'],chain=[symbol(a) for a in row['chain'] if a<0xffffffffffff0000])
+                    for row in perf['trace_samples'] if row['kind']=='ptview_free_linked']
+    selected_pages.update(row['fields']['page'] for row in linked_frees)
     raw_unlinks = [dict(time=row['time_ns'],pid=row['pid'],cpu=row['cpu'],
         ip=0xffffffff8145ceeb,chain=row['chain'],source='ptview_unlink_before',
         registers={register:row['fields'][field] for register,field in
@@ -876,15 +900,17 @@ def decision_report(out):
         decision_boundary_samples=dict(boundary_counts),invalid_unlinks=invalid_unlinks,
         decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
         filtered_unlink_samples=len(raw_unlinks),
-        unlink_probe_registrations=[r for r in perf['registrations'] if r.get('event') in ('unlink_probe','unlink_filter')],
+        linked_free_candidates=linked_frees,
+        unlink_probe_registrations=[r for r in perf['registrations'] if r.get('event') in
+                                    ('unlink_probe','unlink_filter','linked_free_probe','linked_free_filter')],
         raw_tracepoint_samples=len(perf['trace_samples']),pointer_rendering='raw' if perf['trace_samples'] else 'hashed',
         samples=perf['total_pcp_samples'],selected_samples=len(perf['samples']),
         decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
         faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
     (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
-    print(json.dumps({k:v for k,v in result.items() if k not in ('joined','invalid_unlinks')}))
-    print(json.dumps(dict(invalid_unlink_count=len(invalid_unlinks))))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('joined','invalid_unlinks','linked_free_candidates')}))
+    print(json.dumps(dict(invalid_unlink_count=len(invalid_unlinks),linked_free_candidate_count=len(linked_frees))))
     for row in joined:
         print(json.dumps(dict(allocation_count=len(row['allocations']),free_count=len(row['frees']),
             requested_bytes=dict(Counter(a.get('bytes_req') for a in row['allocations'])),

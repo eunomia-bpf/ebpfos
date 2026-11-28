@@ -1973,3 +1973,15 @@ owners without requiring eight hardware slots per CPU. The regular head
 watches again cover each zone's owning CPU. These are observation filters;
 no allocator instruction,publication decision or benchmark command changes.
 Registration timing and reported losses still limit the evidence.
+
+The same existing pre-insertion boundary at
+free_frozen_page_commit+0x55 supplies a second filtered RAW source. It
+retains a page only when its old next or prev still equals one of the
+notified PCP heads. These are candidates for insertion while linked,
+not a double-free proof. The raw page,next,prev,destination head,old first
+and callchain are retained before the Native insertion instruction.
+The decoder keeps these candidates separately from malformed unlinks
+and joins their pages to the existing decision allocation/free records.
+The frozen struct page places pcp_list after its flags word,matching the
+existing Native page+8 node correspondence. No image or component is
+recompiled for these two observation sources.
