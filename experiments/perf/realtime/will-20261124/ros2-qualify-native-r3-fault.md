@@ -361,3 +361,31 @@ The exact first-arm shell prepared successfully,then2163/trial
 1795838432422314248 started04:00:33UTC with the inline-recording package,
 original first-arm commands and original lifetime behavior. It is untimed.
 Its results are pending; no forty-arm timed set was repeated.
+
+## Inline lifecycle diagnostic2163 result
+
+2163 returned1 at04:04:51UTC. It records1957 distinct ring events:42 copy
+allocations,28 table returns,4 root returns,and no completion marker. Two
+BUG events/four Oops headers include duplicated console/ring observations.
+The copy/free records are now in the actual bind/mm_free component bodies.
+The47 distinct root/table pages contain no observed free-before-allocation
+or consecutive double free. The allocator descriptor matches only the root
+allocation at sequence2210;no return of that page is recorded. The previous
+seven table returns and one root return are different pages. An equal owner
+address across these generations can be slab reuse,not one binding identity.
+All intact unsequenced console records agree with the ring parser.
+
+Frozen disassembly correction: +0x7eb stores RSI at [RDX+8],not RDX at
+[RSI+8];RDX=0 and RSI=LIST_POISON2. Thus PCP reaches an already removed
+page descriptor with next0/poisoned prev. The failed Native allocation
+reaches the root descriptor which the previous allocation already returned.
+The earlier corrupting operation remains unidentified. This is not evidence
+of a ptview double free or a completed retention repair.
+
+Fresh result review: incomplete run,inconclusive writer hypothesis,dependency
+evidence only. The next discriminating recording compares the relevant PCP
+queue heads and root node immediately after root allocation and before each
+table-page allocation. It distinguishes a stale head already returned by
+Native allocation from one changed by intervening preparation/kmalloc. No
+new check,refusal,lifetime change,allocator replacement or timed run follows.
+Full2163 raw and receipt are in component/recording-results/inline-run.
