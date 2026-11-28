@@ -284,7 +284,7 @@ def entry_segments(args):
     original=next(row for row in inventory if row.get('type')=='entry' and
         any(p['pid']==os.getppid() for p in row.get('pids',[])))
     args.result.with_name('segment-bootstrap-link.json').write_text(json.dumps(original,indent=2)+'\n')
-    opened=[];link=-1;result={};retained={}
+    opened=[];link=-1;result={};retained={};scope=0
     marker=args.marker.open('w',buffering=1)
     try:
         if args.retain_stored_addresses:
@@ -308,11 +308,16 @@ def entry_segments(args):
         checked(lib.rt_component_link_detach(bootstrap),'restore image before segment zero')
         switch_marker(args,marker,'bootstrap_restore_end',0,'image')
         policies=[]
+        if args.selection_cgroup:
+            scope=os.open(args.selection_cgroup,os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC);opened.append(scope)
+            lib.rt_cgroup_rule_program.argtypes=[C.c_int,C.c_uint32,C.c_void_p,C.c_uint32]
+            result['selection_scope']=dict(cgroup=str(args.selection_cgroup),cgroup_id=os.fstat(scope).st_ino)
+        else:result['selection_scope']=dict(cgroup=None,cgroup_id=None)
         for selection in (0,1):
-            fd=checked(lib.rt_kernel_rule_query_program(None,0,selection,None,0),'global selection policy')
+            fd=checked(lib.rt_cgroup_rule_program(scope,selection,None,0)if scope else lib.rt_kernel_rule_query_program(None,0,selection,None,0),'selection policy')
             opened.append(fd);policies.append(fd)
         switch_marker(args,marker,'prepared_graph_begin',0,'image')
-        link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,0),'prepared global graph')
+        link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,scope),'prepared graph')
         switch_marker(args,marker,'prepared_graph_end',0,'image')
         result['resident_during_baseline']=dict(ownership='outer publisher plus retained graph/program and operations FDs',function_program_ids=[row['prog_id']for row in original['members']],operations_map_ids=original['operations_ids'],reclamation_claim=False)
         return segment_windows(args,result,marker,lib=lib,link=link,policies=policies,
@@ -458,6 +463,7 @@ def main():
     parser.add_argument('--callback-rounds',type=int,default=10,help='untimed witness write rounds; host control uses one, guest default remains ten')
     parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
     parser.add_argument('--switches',type=int,default=10)
+    parser.add_argument('--selection-cgroup',type=Path,help='reuse the existing cgroup rule API for this prepared graph')
     parser.add_argument('--switch-markers',action='store_true',help='record application-observed transition brackets on the existing marker stream')
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--result',type=Path,default=Path('/output/segment-controller.json'))

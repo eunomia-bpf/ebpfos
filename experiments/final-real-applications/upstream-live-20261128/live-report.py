@@ -2,7 +2,7 @@
 import argparse,bisect,csv,gzip,json,lzma,statistics,tarfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 def read_json(path,default=None):
  for ext,reader in [('',lambda p:p.read_bytes()),('.gz',lambda p:gzip.decompress(p.read_bytes())),('.xz',lambda p:lzma.decompress(p.read_bytes()))]:
   candidate=Path(str(path)+ext)
@@ -18,14 +18,15 @@ def number(row,key):
  except(ValueError,KeyError,TypeError):return None
 source=read_json(a.source/'result.json',{});events=source.get('phase_events')or read_json(a.source/'upgrade-markers.json',[])
 host=read_json(a.source/'host-results.json',{});controller=source.get('controller')or read_json(a.source/'guest/segment-controller.json',{})
+kinds=[('http','selected'),('http','peer'),('redis','selected'),('redis-get','selected')]+([('postgres','selected')]if a.primary=='postgres'else[])
 segments=[];f=a.source/'segments.csv'
 if f.exists():segments=list(csv.DictReader(f.open()))
 pairs=[]
 for pair in range(5):
- for kind,side in [('http','selected'),('http','peer'),('redis','selected'),('redis-get','selected')]:
+ for kind,side in kinds:
   chosen={int(r['segment']):r for r in segments if r['application']==kind and r['side']==side}
   base,up=chosen.get(2*pair,{}),chosen.get(2*pair+1,{})
-  row=dict(pair=pair,application=kind,side=side,baseline_segment=2*pair,upstream_segment=2*pair+1)
+  row=dict(pair=pair,application=kind,side=side,baseline_segment=2*pair,upstream_segment=2*pair+1,baseline_requests=number(base,'requests'),upstream_requests=number(up,'requests'))
   for metric in ('throughput','p99_ms'):
    b,u=number(base,metric),number(up,metric);row.update({metric+'_baseline':b,metric+'_upstream':u,metric+'_difference_upstream_minus_baseline':u-b if b is not None and u is not None else None,metric+'_relative_difference_percent':(u-b)/b*100 if b and u is not None else None})
   pairs.append(row)
@@ -42,22 +43,42 @@ brackets=[]
 for kind,indexes in [('update',range(1,11)),('bootstrap_restore',[0]),('prepared_graph',[0]),('detach',[11])]:
  for index in indexes:
   b,e=marks.get((kind+'_begin',index)),marks.get((kind+'_end',index))
-  if b and e:brackets.append(dict(transition=kind,index=index,variant=e['variant'],begin_host_ns=b['host_ns'],end_host_ns=e['host_ns'],host_bracket_ms=(e['host_ns']-b['host_ns'])/1e6,guest_bracket_ms=(e['guest_monotonic_ns']-b['guest_monotonic_ns'])/1e6 if e['guest_monotonic_ns']is not None and b['guest_monotonic_ns']is not None else None))
+  if b and e:brackets.append(dict(transition=kind,index=index,variant=e['variant'],begin_host_ns=b['host_ns'],end_host_ns=e['host_ns'],host_bracket_ms=(e['host_ns']-b['host_ns'])/1e6,begin_guest_ns=b['guest_realtime_ns'],end_guest_ns=e['guest_realtime_ns'],guest_bracket_ms=(e['guest_monotonic_ns']-b['guest_monotonic_ns'])/1e6 if e['guest_monotonic_ns']is not None and b['guest_monotonic_ns']is not None else None))
 b,e=marks.get(('bootstrap_begin',0)),marks.get(('bootstrap_restore_begin',0))
 if b and e:brackets.insert(0,dict(transition='cold_publication',index=0,variant='upstream',begin_host_ns=b['host_ns'],end_host_ns=e['host_ns'],host_bracket_ms=(e['host_ns']-b['host_ns'])/1e6,guest_bracket_ms=None))
 
-def client_gaps(path):
-    samples=json.loads(gzip.decompress(path.read_bytes()));completions=[x[1]for x in samples]
-    identity=path.name[len('latencies-'):-len('.json.gz')];rows=[]
+def observed_gaps(samples,identity,clock='host'):
+    samples=sorted(samples,key=lambda x:x[1]);completions=[x[1]for x in samples];rows=[]
     for bracket in brackets:
-        b,e=bracket['begin_host_ns'],bracket['end_host_ns'];lo=max(0,bisect.bisect_left(completions,b)-1);hi=min(len(samples),bisect.bisect_right(completions,e)+1)
+        b,e=(bracket.get('begin_guest_ns'),bracket.get('end_guest_ns'))if clock=='guest_realtime'else(bracket['begin_host_ns'],bracket['end_host_ns'])
+        if b is None or e is None:
+            rows.append(dict(client=identity,clock=clock,transition=bracket['transition'],index=bracket['index'],max_inter_response_gap_ms=None,max_inflight_request_ms=None,unavailable='no guest clock bracket for cold publication'));continue
+        lo=max(0,bisect.bisect_left(completions,b)-1);hi=min(len(samples),bisect.bisect_right(completions,e)+1)
         gaps=[samples[i][1]-samples[i-1][1]for i in range(max(1,lo),hi)if samples[i-1][1]<=e and samples[i][1]>=b]
         latency=[end-start for start,end in samples[lo:hi]if start<=e and end>=b]
         before=bisect.bisect_right(completions,b)-1;after=bisect.bisect_left(completions,e)
-        rows.append(dict(client=identity,transition=bracket['transition'],index=bracket['index'],begin_host_ns=b,end_host_ns=e,max_inter_response_gap_ms=max(gaps)/1e6 if gaps else None,max_inflight_request_ms=max(latency)/1e6 if latency else None,completion_before_ns=completions[before]if before>=0 else None,completion_after_ns=completions[after]if after<len(completions)else None,requests_observed=len(samples)))
+        rows.append(dict(client=identity,clock=clock,transition=bracket['transition'],index=bracket['index'],begin_ns=b,end_ns=e,max_inter_response_gap_ms=max(gaps)/1e6 if gaps else None,max_inflight_request_ms=max(latency)/1e6 if latency else None,completion_before_ns=completions[before]if before>=0 else None,completion_after_ns=completions[after]if after<len(completions)else None,requests_observed=len(samples)))
     return rows
+def client_gaps(path):
+    return observed_gaps(json.loads(gzip.decompress(path.read_bytes())),path.name[len('latencies-'):-len('.json.gz')])
+
 paths=sorted(a.source.glob('latencies-*.json.gz'))
 with ThreadPoolExecutor(max_workers=4)as pool:gaps=[row for group in pool.map(client_gaps,paths)for row in group]
+pg_rows=0;pg_errors=[]
+if a.primary=='postgres':
+    grouped={}
+    for path in a.source.glob('guest/segment-pgbench.*.gz'):
+        parts=path.name[len('segment-pgbench.'):-len('.gz')].split('.')
+        if not all(x.isdecimal()for x in parts):continue
+        with gzip.open(path,'rt')as stream:
+            for lineno,line in enumerate(stream,1):
+                fields=line.split()
+                try:
+                    client=int(fields[0]);end=int(fields[4])*10**9+int(fields[5])*1000;elapsed=round(float(fields[2])*1000)
+                except(ValueError,IndexError):pg_errors.append(dict(file=path.name,line=lineno,text=line.rstrip()));continue
+                grouped.setdefault(client,[]).append((end-elapsed,end));pg_rows+=1
+    with ThreadPoolExecutor(max_workers=4)as pool:
+        for rows in pool.map(lambda item:observed_gaps(item[1],'postgres-selected-'+str(item[0]),'guest_realtime'),grouped.items()):gaps.extend(rows)
 csvout('transition-brackets.csv',brackets);csvout('client-switch-gaps.csv',gaps)
 transitions=[]
 for b in brackets:
@@ -67,18 +88,20 @@ for b in brackets:
         values=[r[key]for r in selected if r[key]is not None];row[key]=max(values)if values else None
     row['clients_with_observations']=sum(r['max_inter_response_gap_ms']is not None for r in selected);transitions.append(row)
 csvout('switch-gaps.csv',transitions)
-primary=[r for r in pairs if r['application']=='http'and r['side']=='selected'];differences=[r['p99_ms_difference_upstream_minus_baseline']for r in primary if r['p99_ms_difference_upstream_minus_baseline']is not None]
-complete=len(differences)==5 and bool(source)and len(segments)==44
+primary=[r for r in pairs if r['application']==a.primary and r['side']=='selected'];metric='p99_ms'if a.primary=='http'else'throughput';differences=[r[metric+'_difference_upstream_minus_baseline']for r in primary if r[metric+'_difference_upstream_minus_baseline']is not None]
+complete=len(differences)==5 and bool(source)and len(segments)==11*len(kinds)and all((r['baseline_requests']or 0)>0 and(r['upstream_requests']or 0)>0 for r in primary)
 outcomes=source.get('passed')is True and controller.get('detach_returncode')==0 and len(controller.get('transitions',[]))==10 and all(r['returncode']==0 for r in controller.get('transitions',[]))
 median=statistics.median(differences)if differences else None
-decision='KEEP'if complete and outcomes and median<0 else'WITHDRAW'if complete else'INCOMPLETE'
+decision='KEEP'if complete and outcomes and (median<0 if a.primary=='http'else median>0) else'WITHDRAW'if complete else'INCOMPLETE'
 receipts=[]
 for entry in source.get('transactions',[]):
  r=entry['receipt'];receipts.append(dict(file=entry['file'],**{k:r.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','linked_operations','restored_operations','publication_error','restoration_error')}))
 outcomes=outcomes and source.get('upgrade_executed')is True and bool(receipts) and all(r.get('returncode')==0 and r.get('publication_error')==0 and r.get('restoration_error')==0 for r in receipts)
 complete=complete and bool(receipts) and all(all(r.get(k)is not None for k in ('returncode','publication_error','restoration_error'))for r in receipts)
-decision='KEEP'if complete and outcomes and median<0 else'WITHDRAW'if complete else'INCOMPLETE'
-summary=dict(decision=decision,complete=complete,primary='selected-interface HTTP p99',paired_differences_ms=differences,median_difference_ms=median,original_outcomes_passed=outcomes,segments=len(segments)//4,pairs=5,client_timestamp_files=len(paths),transaction_receipts=receipts,controller={k:controller.get(k)for k in ('functions','operations','transitions','selections','component_loads','policy_loads','segments','detach_returncode','detach_errno','resident_during_baseline')},keys_checked=host.get('keys_checked'),mismatched_keys=host.get('mismatched_keys'),client_errors=host.get('errors'),http_continuity_failures=host.get('http_continuity_failures'),switches=transitions,scope='five disjoint B-U pairs in one boot; same time-ordered sequence, not independent boot replicates; received UART brackets include observation/scheduling latency; response gaps are not isolated kernel pauses')
+decision='KEEP'if complete and outcomes and (median<0 if a.primary=='http'else median>0) else'WITHDRAW'if complete else'INCOMPLETE'
+summary=dict(decision=decision,complete=complete,primary='selected-interface HTTP p99'if a.primary=='http'else'PostgreSQL TPS',paired_differences_ms=differences,median_difference_ms=median,original_outcomes_passed=outcomes,segments=len(segments)//4,pairs=5,client_timestamp_files=len(paths),transaction_receipts=receipts,controller={k:controller.get(k)for k in ('functions','operations','transitions','selections','component_loads','policy_loads','segments','detach_returncode','detach_errno','resident_during_baseline','retained_version','selection_scope')},pg_transaction_rows=pg_rows,pg_log_parse_errors=pg_errors,keys_checked=host.get('keys_checked'),mismatched_keys=host.get('mismatched_keys'),client_errors=host.get('errors'),http_continuity_failures=host.get('http_continuity_failures'),switches=transitions,scope='five disjoint B-U pairs in one boot; same time-ordered sequence, not independent boot replicates; network gaps use received UART brackets including observation/scheduling latency; PG gaps use logged guest realtime; response gaps are not isolated kernel pauses')
+supporting=read_json(a.source/'guest/map-create-publication.json')
+summary['supporting_dependency_receipt']={k:supporting.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}if supporting else None
 for name,data in [('summary.json',summary),('source-result.json',source)]: (a.out/name).write_text(json.dumps(data,indent=2)+'\n')
 # Small groups retain the entire original run without a single oversized file.
 allfiles=[p for p in a.source.rglob('*')if p.is_file()or p.is_symlink()]
