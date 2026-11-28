@@ -251,6 +251,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 复现程序：dev_in_maps、set_layers_via_fds 已编译；3 个 CVE 复现程序"still to prepare"；mremap_vdso 是 SKIP。**11-24 起已运行**：1618（Native 视图外）与 1622（AOT verified 视图）14 个程序，1622 在那 13 个共享程序上给出与 1618 相同的结果（`reproducers-will-20261124/inside-outside-1622.csv`）；2008 容器在 gVisor 下跑同一组（`gvisor-20261127/analysis.md`）。
 - 2008 容器在 gVisor 下：不可信 nginx **637.83 req/s**，相对 Native 视图外 1618（8,778.70）为 **0.073**；同一容器在 verified 视图内 1622 是 5,932.42（0.676），即视图内是 gVisor 的 9.30 倍。可信 peer 在 gVisor 旁反而更快（18,021.86 req/s、755.28 TPS），因为容器同窗口内消耗的请求少得多。三次运行主机负载不同（1618 procs_running 9–10、2008 近空闲 1），**不作配对比**。
 - gVisor 下用户态程序：与 Native 相同 8 个（dev_in_maps、splice_read、test_mremap_vdso、gup_longterm、mremap_dontunmap、mrelease_test、mlock-random-test）；不同 3 个（mseal_test 0→4 "sealing not supported"、map_populate 0→1、madv_populate 1→4 skip）。
+- 4,096 MiB 匹配三臂（job 1674 补齐，`analysis.md` §"All three arms"）：native-out 7,274.26 req/s / PG 486.05 TPS；同镜像视图外 aot-out 5,704.78 / 436.79；视图内 aot-census-view 5,084.03 / 453.55（**1,368 verified、0 trusted**）。**视图本身的代价**是同一 AOT 镜像内 aot-out → 视图内：nginx **−10.9%**（p99 +0.9%）、PostgreSQL **+3.8%**（p99 −1.1%），两服务方向相反。相对 native：视图内 nginx 69.9%、PG 93.3%。26/26 个程序在三臂中退出码完全相同。注意这与 gvisor 记录里 1622 的 5,932.42 是同配置的另一次启动（1622 也是 aot-census-view），两数不合并。
 - 7.1.8 后的文件位置回归（2306/2307，`post718-20261128/analysis.md`）：同一上游 selftest 在冻结 AOT 镜像上视图外、视图内各跑一次，**两处都 FAIL**——shared_write 文件大小 98,836 / 116,828 B、shared_read 最终偏移 165,200 / 205,348 B（期望 262,144），TAP 0 pass / 2 fail；视图内实际加载 1,368 verified。所以"verified 视图"不修复缺失的 POSIX 序列化。
 
 还缺：3 个 CVE 复现程序的结果（仍"to prepare"）。（gVisor/VM 对照已有：`gvisor-vm-20261124`（048ec1cdf0），1540–1590，数字见下节更正。）
@@ -330,7 +331,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
     - 摘要本身还有两个 \todo：组件级替换、用例的测量结果。
 11. **case study 缺计划里的决定性数字（11-27/28 后只剩漏洞与作用域臂）：**
     - case 3：已有 PREEMPT_RT 对照（`will-20261127/preempt-rt.md`，4c0229a235），缺"共享 vs 作用域"的对比（2152 超时、per-process 臂被 `ebpfos_ptview_bind` 发布故障阻塞）；
-    - case 5：漏洞复现结果仍缺；gVisor/VM 对照已跑（`gvisor-vm-20261124`，048ec1cdf0）；
+    - case 5：3 个 CVE 复现程序仍 “to prepare”；gVisor 容器臂（2008）、verified 视图臂（1622）、VM 对照（`gvisor-vm-20261124`）与 7.1.8 后 memfd 回归（2306/2307）都已跑；
     - case 2：真实 agent 的任务时间与第一次保留的收益**都有**了（5 个 kept 组，首个 1623 距 producer 1452 共 25,777.788270558 s，78289b0587）；
     - case 4：收益（测出来是代价）。
 
@@ -354,7 +355,7 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | 项 | 状态 | 决定性数字 | 来源 |
 |---|---|---|---|
 | 1 整组件不同实现 | 部分 | virtio 10 对 0.983/0.995；ext4 10 对，AOT nginx 0.904；两 cgroup 2385/2400 功能通过；差别不可归因 | virtio-ten-pairs（acd954a799），paired-aot-2397（4301a078e2），paired-native-2396（e30fbbb2b6），scoped-aot-2400（d54572b111） |
-| 2 case 决定性数字 | 部分 | case 1 7/7 对 0/7（绑定 PG 1,414.72/1,669.16 TPS）；case 4 994,872 响应 0 错、代价 1.67/1.56；case 3 有计时（PREEMPT_RT 超期 20/18,555 vs Native 143/18,849）；case 5 有 gVisor/VM 对照，漏洞仍缺 | 第二节；`will-20261127/preempt-rt.md`（4c0229a235）；`gvisor-vm-20261124`（048ec1cdf0） |
+| 2 case 决定性数字 | 部分 | case 1 7/7 对 0/7（绑定 PG 1,414.72/1,669.16 TPS）；case 4 994,872 响应 0 错、代价 1.67/1.56；case 3 有计时（PREEMPT_RT 超期 20/18,555 vs Native 143/18,849）；case 5 有 gVisor 容器臂（2008：容器 637.83 对 Native 视图外 8,778.70 = 0.073）、verified 视图 0.676（1622）、VM 对照与 7.1.8 后回归（内外都 FAIL），3 个 CVE 仍缺 | 第二节；`will-20261127/preempt-rt.md`（4c0229a235）；`gvisor-vm-20261124`（048ec1cdf0）；`gvisor-20261127`（370426148f）；`post718-20261128`（bc5b2614b7） |
 | 3 原版基线 | 部分 | stock（1395）nginx 43,550.24 req/s、PG 3,469.48 TPS、Redis GET 37,343.40/s；1950–1952 的 Native/AOT 为 65,833.10/58,244.38、4,448.23/4,125.81、110,944.73/110,981.64；**两批不同轮次与主机负载，不能相除**；同轮次三臂在 1626–1646 | results-1395（309f2d6670），`three-way-20261128.md`，quiet-host（11cca0b519） |
 | 4 verify 数字 | 完成（有旧镜像问题） | 66.2–70.0% | numbers.tex，eval.tex |
 | 5 LTP/kselftest | 完成 | 214/214，125/125 | e345a1a264，f65ca35e26 |
