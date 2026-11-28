@@ -1,0 +1,55 @@
+{
+  "job": 2265,
+  "returncode": 0,
+  "bytes": 12894409147,
+  "selected_count": 241723,
+  "loss_markers": 2341,
+  "fault_page_mutation_counts": {
+    "pcp_free_before": 617,
+    "pcp_free_after": 617,
+    "pcp_bulk_before": 418,
+    "pcp_bulk_after": 418,
+    "pcp_unlink_before": 615,
+    "pcp_unlink_after": 614
+  },
+  "root_unlink_before": {
+    "cpu": 3,
+    "time": 465.589171,
+    "event": "pcp_unlink_before",
+    "page": 18446719884534886848,
+    "node": 18446719884534886856,
+    "next": 18446612687369181920,
+    "prev": 18446719884536264456,
+    "head": 18446612687369181920,
+    "first": 18446719884534886856,
+    "last": 18446719884534886856
+  },
+  "root_unlink_after": {
+    "cpu": 3,
+    "time": 465.589171,
+    "event": "pcp_unlink_after",
+    "page": 18446719884534886848,
+    "node": 18446719884534886856,
+    "head": 18446612687369181920,
+    "first": 18446719884534886856,
+    "last": 18446719884536264456
+  },
+  "failing_unlink": {
+    "cpu": 3,
+    "time": 465.589318,
+    "event": "pcp_unlink_before",
+    "page": 18446719884534886848,
+    "node": 18446719884534886856,
+    "next": 0,
+    "prev": 16045481047390945570,
+    "head": 18446612687369181920,
+    "first": 18446719884534886856,
+    "last": 18446719884536264456
+  },
+  "root_unlink_prev_is_head": false,
+  "root_unlink_next_is_head": true,
+  "root_unlink_after_head_still_root": true,
+  "last_selected_prior_head_time": 396.708514,
+  "writer": "unidentified",
+  "boundary": "Root allocation is already given a node whose prev is not this PCP head. Unlink leaves the root at head. The preceding writer is not yet captured; no ptview free is identified as the cause."
+}

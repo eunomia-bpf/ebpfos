@@ -1141,3 +1141,19 @@ targets and retains the failing PCP head's mutations within100ms of the
 fault.2265/trial1795865202017428907 selects that retained-data continuation
 as VERIFY/heavy. Full2264 selected rows,lifecycle correspondence,receipt and
 resources are retained beside2255. No guest or timed command is rerun.
+
+2265 completed11:27:59UTC,return0. Its241723 selected mutations include the
+faulty's root complete delivered descriptor matches:617 single frees and
+418 bulk before/after pairs,615 unlink-before and614 unlink-after records.
+The root allocation's unlink at465.589171 already has prev different from
+the actual head,while next equals head and first=last=node. Its after record
+still has first=node. The allocation returns this root at465.589174;the next
+table allocation reuses that stale first pointer at465.589318 and faults.
+This identifies the stale-head propagation through the root allocation;
+it does not name the earlier operation which first made the queue invalid.
+The preceding delivered selected mutation for this head is396.708514.
+
+6b4aee6bb2 extends the same retained-data analysis over that preceding
+head interval and retains delivered loss-marker text for inspection. It
+starts no guest and changes no publication or benchmark behavior. The
+component correction remains pending the earlier-writer evidence.
