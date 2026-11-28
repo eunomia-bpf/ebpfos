@@ -701,6 +701,14 @@ done
         script=script.replace(original,servers,1)
         script=script.replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit',
             'for side in selected peer; do nginx -p /tmp/nginx-$side/ -c /tmp/nginx-$side/nginx.conf -s quit; done')
+    if getattr(a,'m10_pair',None):
+        from importlib import import_module
+        m10=import_module('experiments.usecases.component-composition.scoped')
+        script=script.replace('echo CS2_NETWORK_READY > /dev/console',m10.network_launch(a)+'echo CS2_NETWORK_READY > /dev/console')
+        script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
+        script=script.replace(' CS2_WORKLOAD_START)',
+            ' COMPOSE_WITNESS_GO) $bb touch /output/m10-go-$2 ;;\n COMPOSE_WITNESS_RELEASE) $bb touch /output/m10-release-$2 ;;\n COMPOSE_WITNESS_CLOSED) $bb touch /output/m10-closed ;;\n CS2_WORKLOAD_START)')
+        return observed_launch(script)
     if a.package:
         captures=None
         if getattr(a,'capture_loader',False):
@@ -905,9 +913,14 @@ def main():
     parser.add_argument('--segment-seconds',type=float,default=30)
     parser.add_argument('--postgres-data-disk',type=Path,help='existing ext4 data input for continuous pgbench without a compiler workload')
     parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')
+    parser.add_argument('--m10-pair',type=Path,help='existing four-family M10 pair under continuous clients')
+    parser.add_argument('--m10-data-disk',type=Path,help='existing ext4 input, QEMU snapshot writes')
+    parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
     if a.within_boot_switches:
         a.measured_window=True;a.seconds=(a.within_boot_switches+1)*a.segment_seconds
+    if a.m10_pair:
+        a.witness=True;a.within_boot_switches=a.m10_rounds*8;a.measured_window=True;a.seconds=1800
     if a.retire_completed:
         from tools.kvm_guest import retire_launch_payload
         root=a.tree/'raw/driver-upgrade'/a.run
@@ -959,6 +972,9 @@ def main():
         from experiments.perf.attribution.applications import runtime_dependencies
         tracing={'usr/local/bin/strace':Path(shutil.which('strace'))}
         files.update(tracing);files.update(runtime_dependencies(tracing,()))
+    if a.m10_pair:
+        from importlib import import_module
+        import_module('experiments.usecases.component-composition.scoped').network_files(a,out,files)
     script=configured_launch(a)
     if a.package:
         from tools.toolchain import HOME
@@ -1001,6 +1017,8 @@ def main():
     elif diagnostic_directory:
         qmp=Path(diagnostic_directory.name)/'qmp.sock'
         options+=['-qmp',f'unix:{qmp},server=on,wait=off']
+    if a.m10_data_disk:
+        options+=['-drive',f'if=virtio,format=raw,file={a.m10_data_disk},snapshot=on']
     if a.workload_disk:
         options+=['-drive',f'if=virtio,format=raw,file={a.workload_disk},snapshot=on']
     if a.build_data_disk or a.postgres_data_disk:
@@ -1049,6 +1067,16 @@ def main():
                         args=(qmp,20,2,diagnostic_rips,stop),
                         kwargs=dict(interval=.1,records=diagnostic_records,diagnostics=diagnostic_errors))
                     diagnostic_worker.start()
+            if observer_jit and line.startswith(b'COMPOSE_WITNESS_BEGIN '):
+                fields=line.decode().split()[1:];observer_jit.begin(fields)
+                observer_jit.row['composition_phase']=fields[1]
+                process.stdin.write(('COMPOSE_WITNESS_GO '+fields[1]+'\n').encode());process.stdin.flush()
+            elif observer_jit and line==b'COMPOSE_WITNESS_DONE':
+                phase=observer_jit.row['composition_phase'];observer_jit.end()
+                process.stdin.write(('COMPOSE_WITNESS_RELEASE '+phase+'\n').encode());process.stdin.flush()
+            elif observer_jit and line==b'COMPOSE_WITNESS_CLOSE':
+                if observer_jit.sock is not None:observer_jit.close()
+                process.stdin.write(b'COMPOSE_WITNESS_CLOSED\n');process.stdin.flush()
             if observer_jit and line.startswith(b'CS2_WITNESS_BEGIN '):
                 fields=line.decode().split()[1:]
                 observer_jit.begin(fields)
@@ -1139,6 +1167,14 @@ def main():
                 untimed_body_observer=a.witness,
                 passed=True,raw=str(out),devices=devices,
                 host_affinity=sorted(os.sched_getaffinity(0)),affinity_contract='shared pool inherited by QEMU, replica and host workers')
+    if a.m10_pair:
+        from importlib import import_module
+        pair=json.loads(a.m10_pair.read_text())
+        m10=import_module('experiments.usecases.component-composition.scoped')
+        result['m10']=m10.analyze(out,a.m10_rounds,pair,pair['components'],False)
+        status=out/'guest/m10-controller.rc.gz'
+        result['m10_controller_returncode']=int(gzip.decompress(status.read_bytes()))if status.exists()else None
+        result['passed']=result['passed']and result['m10_controller_returncode']==0 and all(row['loader_rc']==0 for row in result['m10']['phases'])
     if a.within_boot_switches:
         result['within_boot']=json.loads((out/'within-boot-summary.json').read_text())
         result['controller']=json.loads(gzip.decompress((out/'guest/segment-controller.json.gz').read_bytes()))if(out/'guest/segment-controller.json.gz').exists()else None

@@ -76,6 +76,7 @@ def reproduce_recorded(tree, out):
               ('network','inet_hash_connect','net/ipv4/inet_hashtables.c'),
               ('drivers','loop_add','drivers/block/loop.c')]
     import importlib
+    sys.path.insert(0,str(root))
     scan=importlib.import_module('experiments.usecases.component-composition.alternate').scan
     out.mkdir(parents=True,exist_ok=True)
     tasks=[]

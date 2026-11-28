@@ -158,7 +158,7 @@ def round_phases(index, components, combined):
 
 
 def launch(rounds, hold, witness, components, combined=False, sides=('left', 'right'),
-           verified_only=False):
+           verified_only=False, switch_markers=False):
     """Start both applications, then alternate scoped publications.
 
     Every step before the first publication writes a marker to the serial
@@ -227,6 +227,9 @@ say packages-merged
 $bb sh /snap.sh both-before
 set +e
 '''
+    if switch_markers:
+        script += '$bb cat /proc/meminfo > /output/m10-meminfo-0\n'
+    phase_number=0
     for index in range(rounds):
         # The same application over the same window with no publication: the
         # one-composition control each composed window is paired against.
@@ -288,6 +291,9 @@ set +e
                 # for that phase). `set -e` would otherwise end the controller
                 # here and the phases after it would never run, so the status
                 # is captured and the script continues.
+                phase_number += 1
+                if switch_markers:
+                    script += f'$bb printf \"CS2_SWITCH update_begin {phase_number} m10\\n\" > /dev/console\n'
                 script += (f'/compose-state switch before > /output/switch-before-{phase} 2>&1 || :\n'
                            f'loader_rc=0\n'
                            f'/image-link --result /output/{phase}.transaction.json '
@@ -305,6 +311,12 @@ set +e
                    f'ids=$($bb sed -n "s/^jit\\t[^\\t]*\\t\\([0-9]*\\)\\t.*/\\1/p" '
                    f'/output/{phase}.loader.log | $bb sort -u | $bb tr "\\n" " ")\n'
                    f'$bb sh -c "/compose-state reclaim 3 $ids" > /output/reclaim-{phase} 2>&1 || :\n')
+                if switch_markers:
+                    script += f'$bb printf \"CS2_SWITCH update_end {phase_number} m10\\n\" > /dev/console\n'
+                    if phase_number%10==0:
+                        script += f'$bb cat /proc/meminfo > /output/m10-meminfo-{phase_number}\n'
+                    if phase_number%10==0:
+                        script += f'$bb cat /proc/meminfo > /output/m10-meminfo-{phase_number}\n'
     if witness:
         script += r'''$bb printf 'COMPOSE_WITNESS_CLOSE\n' > /dev/ttyS0
 read -r reply < /dev/ttyS0
@@ -878,6 +890,49 @@ def report_retained(raw, out):
         scope='Control-operation durations are not global stop times. Application maxima include host scheduling and a four-second observation. Delayed ID query is after3s; vmalloc is read after another3s. vmalloc samples match the existing probe caller strings, not per-program physical pages.')
     (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     return summary
+
+
+def network_files(a, out, files):
+    """Map the existing M10 probes/packages into the continuous-client guest."""
+    import shutil
+    pair=json.loads(a.m10_pair.read_text());components=pair['components']
+    (out/'m10-pair.json').write_text(a.m10_pair.read_text())
+    for name,text in [('workload.sh',WORKLOAD),('start.sh',START),('snap.sh',SNAP)]:
+        target=out/name;target.write_text(text);files[name]=target
+    witness=WITNESS.replace('read -r reply < /dev/ttyS0 || reply=none',
+        'while [ ! -f /output/m10-go-$phase ]; do $bb sleep .01; done; reply=COMPOSE_WITNESS_GO',1)
+    witness=witness.replace('read -r reply < /dev/ttyS0 || reply=none',
+        'while [ ! -f /output/m10-release-$phase ]; do $bb sleep .01; done; reply=COMPOSE_WITNESS_RELEASE',1)
+    target=out/'w.sh';target.write_text(witness);files['w.sh']=target
+    for name,source in [('tcp-inq','tcp-inq.c'),('loop-ctl64','loop_ctl64.S')]:
+        target=out/name
+        subprocess.run(['clang-18','-static','-O2',*(['-nostdlib']if name=='loop-ctl64'else[]),
+            str(Path(__file__).with_name(source)),'-o',str(target)],check=True)
+        files[name]=target
+    workload=a.tree/'inputs/workloads'
+    subprocess.run(['make','-j4','-f',str(ROOT/'runtime/measure/Makefile'),'T='+str(a.tree),
+        str(workload/'compose-state'),str(workload/'shared.dat')],check=True)
+    files.update({'compose-state':workload/'compose-state','shared.dat':workload/'shared.dat',
+                  'image-link':tool_path('image-link')})
+    for index,component in enumerate(components):
+        for folder,version in zip(['image','changed'],component['versions']):
+            package=json.loads((Path(version['candidate'])/'files.json').read_text())
+            files.update({folder+'/'+str(index)+'/'+name:Path(path)for name,path in package.items()})
+
+
+def network_launch(a):
+    """Keep the original M10 phase probes while one owner reads serial commands."""
+    script=launch(a.m10_rounds,0,True,4,switch_markers=True)
+    script=script.replace('$bb losetup /dev/loop0 /disk.img\n$bb mount -t ext4 /dev/loop0 /data',
+                          '$bb mount -t ext4 /dev/vda /data')
+    script=script.replace('$bb losetup -d /dev/loop0','true')
+    script=script.replace('read -r reply < /dev/ttyS0',
+        'while [ ! -f /output/m10-closed ]; do $bb sleep .01; done')
+    script=script.replace('exec 2>/output/controller.stderr',
+        'exec 2>/output/m10-controller.stderr\n$bb cat /proc/meminfo > /output/m10-meminfo-0')
+    return ("(\nwhile [ ! -f /output/host-load-active ]; do /bin/busybox sleep .05; done\n"+
+        "trap 'rc=$?; echo $rc > /output/m10-controller.rc; /bin/busybox touch /output/upgrade-done; echo CS2_UPGRADE_DONE > /dev/console' EXIT\n"+
+        script+'\n) &\nupgrade_pid=$!\n')
 
 
 def main():
