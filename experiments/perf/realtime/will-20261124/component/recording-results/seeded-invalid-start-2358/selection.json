@@ -1,0 +1,37 @@
+{
+  "job": 2358,
+  "request": "/workspaces/store/queue/job-2358/trials/1795901335894513187/request.json",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T21:28:58.221048574Z",
+      "start": "2026-11-28T21:28:58.342953867Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--config",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ros2-scopes-retain/config.json",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ptview-record-allzones-20261128/package",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-seeded-invalid",
+    "--watch-pcp",
+    "--observe-stall",
+    "--watch-seed",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-software-all/perf-analysis.json.gz",
+    "--wall-seconds",
+    "600"
+  ],
+  "boundary": "Preparation/startup snapshot only; final guest raw must be retained after the job ends."
+}
