@@ -1,0 +1,131 @@
+{
+  "job": 2187,
+  "phases": [
+    {
+      "first_second": 1,
+      "last_second": 30,
+      "requests_per_second": 22233.92218708918,
+      "median_window_p99_ms": 4.111
+    },
+    {
+      "first_second": 31,
+      "last_second": 60,
+      "requests_per_second": 16823.839890818203,
+      "median_window_p99_ms": 12.063
+    },
+    {
+      "first_second": 61,
+      "last_second": 90,
+      "requests_per_second": 22163.92511178274,
+      "median_window_p99_ms": 3.759
+    }
+  ],
+  "execution": {
+    "returncode": 0,
+    "mode": "midrun",
+    "request_cap": 2147483647,
+    "stop_reason": "91-second duration; SIGINT to retained client, no reconnect/restart",
+    "checks": [
+      {
+        "phase": "before",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 71.395922182
+      },
+      {
+        "phase": "during",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 129.443620675
+      },
+      {
+        "phase": "after",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 164.582924293
+      }
+    ],
+    "client_start_monotonic": 71.397877315,
+    "client_stop_returncodes": {
+      "6379": -2
+    },
+    "errors": [],
+    "shutdown": {
+      "6379": 0
+    },
+    "final_drain": {
+      "monotonic": 164.602270724,
+      "running_pids": [],
+      "socket_entries": 0
+    }
+  },
+  "control_events": [
+    {
+      "event": "publication_start",
+      "monotonic": 101.399104084
+    },
+    {
+      "event": "eligibility_ready",
+      "monotonic": 122.579924911,
+      "child_ready": 122.570077342
+    },
+    {
+      "event": "eligibility_disable_start",
+      "monotonic": 131.399907343
+    },
+    {
+      "event": "callbacks_drained",
+      "monotonic": 133.170514819
+    },
+    {
+      "event": "entry_restored",
+      "monotonic": 134.612112712,
+      "returncode": 0
+    }
+  ],
+  "client_ports": 32,
+  "client_connections": 32,
+  "client_origins": {
+    "established_receive": 32
+  },
+  "client_reasons": {
+    "withdrawal": 25,
+    "cache_miss": 7
+  },
+  "client_kernel_replies": 405780,
+  "cache_miss_key_set": [
+    "6b65793a303030303030303031393734",
+    "6b65793a303030303030303333383735",
+    "6b65793a303030303030303531333734",
+    "6b65793a303030303030303831383330"
+  ],
+  "cache_miss_keys_present": 0,
+  "publication": {
+    "returncode": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 3
+    },
+    "linked_entries": 3,
+    "restored_entries": 3,
+    "publication_error": 0,
+    "restoration_error": 0
+  },
+  "passive_cleanup": {
+    "deleted": 32
+  },
+  "read_ms_max": 4170.633080000001,
+  "histogram_skew_max": 227
+}

@@ -1,0 +1,80 @@
+{
+  "ordinary_job": 2186,
+  "site_job": 2189,
+  "programs": [
+    {
+      "id": "inet_accept-original",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_truncated": false
+    },
+    {
+      "id": "inet_accept-takeover",
+      "verdict": "rejected",
+      "load_error": -13,
+      "log_truncated": false
+    },
+    {
+      "id": "tcp_recvmsg-original",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_truncated": false
+    },
+    {
+      "id": "tcp_recvmsg-takeover",
+      "verdict": "rejected",
+      "load_error": -22,
+      "log_truncated": false
+    },
+    {
+      "id": "tcp_close-original",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_truncated": false
+    },
+    {
+      "id": "tcp_close-takeover",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_truncated": false
+    }
+  ],
+  "sites": [
+    {
+      "id": "inet_accept-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "inet_accept-takeover",
+      "status": "rejected",
+      "failures": 1,
+      "pending": 1
+    },
+    {
+      "id": "tcp_recvmsg-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "tcp_recvmsg-takeover",
+      "status": "rejected",
+      "failures": 1,
+      "pending": 1
+    },
+    {
+      "id": "tcp_close-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "tcp_close-takeover",
+      "status": "open",
+      "failures": 0,
+      "pending": 1
+    }
+  ]
+}
