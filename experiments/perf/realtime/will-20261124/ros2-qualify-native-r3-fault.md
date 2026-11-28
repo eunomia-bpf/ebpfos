@@ -986,3 +986,11 @@ This fixes2240's named BAD_STRING observation defect. Actual registration
 and lifecycle/page ordering still require this continuation's own records.
 The recording component,original first-arm commands,600s diagnostic alarm,
 images and timed cohort remain unchanged. No allocator repair is claimed.
+
+
+2242/trial1795859661178884801 was selected live as VERIFY/kvm,8GiB
+reference,with27GiB available before submission. It runs the committed
+explicit-memory observation with the same recording package and original
+first-arm commands. The selected request is retained beside preparation.
+Actual registration,clock correspondence and earlier writer remain pending;
+no forty-arm replay or new scoped performance row is submitted.
