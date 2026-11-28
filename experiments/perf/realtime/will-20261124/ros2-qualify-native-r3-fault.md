@@ -1648,3 +1648,18 @@ console diagnostic remain unchanged. No prior timed measurement is repeated.
 The selected request and initial ownership/memory records are retained in
 closed-qmp-prepare-2302. Actual publication,allocator outcome and deadline,
 execution p99,completion interval p99/max and TPS remain pending.
+
+
+## Closed component scoped continuation2302
+
+2302 ends15:33:51UTC,return1. The first Native workloads arm reaches
+the published ebpfos_ptview_bind body at+0x309 and faults in
+__rmqueue_pcplist+0x7eb. There is1BUG,2Oops and0component completion;
+no timed arm completes. The closed graph/decision retention component
+does not remove the allocator failure. It is not a successful root repair.
+Full raw and selected queue records are compressed in
+recording-results/closed-run-2302. Deadline misses,execution p99,
+completion-interval p99/max and TPS remain unavailable;the1704,1725,2009
+rows remain unchanged. The earlier observed invalid unlink is still
+__rmqueue_pcplist+0x7f2 in new_slab;its earlier ownership cause is open.
+No timed repeat is scheduled on this unchanged component.

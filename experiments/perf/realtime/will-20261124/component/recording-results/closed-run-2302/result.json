@@ -1,0 +1,27 @@
+{
+  "job": 2302,
+  "returncode": 1,
+  "serial_lines": 3811,
+  "bugs": 1,
+  "oops": 2,
+  "completion": 0,
+  "arms_completed": 0,
+  "fault_symbols": [
+    "___slab_alloc+0x29a/0x2d0",
+    "__alloc_frozen_pages_noprof+0x108/0x210",
+    "__rmqueue_pcplist+0x7eb/0x930",
+    "bpf_prog_146fcf452b7631a1_ebpfos_ptview_bind+0x309/0x1000",
+    "do_syscall_64+0xb7/0x2d0",
+    "ebpfos_rule_bind_view+0xac/0x110",
+    "entry_SYSCALL_64_after_hwframe+0x4b/0x53",
+    "get_free_pages_noprof+0xd/0x40",
+    "get_page_from_freelist+0x30c/0xee0",
+    "task_rule_resolve+0x94/0x140"
+  ],
+  "execution_over_period": null,
+  "execution_p99_us": null,
+  "inter_completion_p99_us": null,
+  "inter_completion_max_us": null,
+  "postgres_tps": null,
+  "boundary": "Closed retained component reached published bind and allocator fault. It did not repair the earlier invalid PCP unlink; no completed timed arm."
+}
