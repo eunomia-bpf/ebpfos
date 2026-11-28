@@ -241,7 +241,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 还缺：
 - 共享和作用域的对比（2152 超时）；
 - 完整的延迟分布；
-- 作用域臂：本镜像上的 per-process 臂仍被 `ebpfos_ptview_bind` 发布故障阻塞（fe05ea8655，需重建内核，冻结期内不做）。
+- 作用域臂：本镜像上的 per-process 臂仍被 `ebpfos_ptview_bind` 发布故障阻塞（fe05ea8655，需重建内核，冻结期内不做）。11-28 又试一次（2329/trial1795894854031481624，19:40:54→19:48:21 UTC，446.240 s，返回 1）仍是同一处：guest 在 `__rmqueue_pcplist+0x7eb` 经 `copy_table+0x4c` → `ebpfos_ptview_bind+0x1ea` → `ebpfos_rule_bind_view+0xac` 故障；3,841 行串口、1,021 个已加载定义、无完成或计时标记，loop publication 793,197,919 ns。**没有新的作用域性能行**；2330/2331 是基础设施未完成（`verifications.json` 缺失），不算接受或拒绝（`ros2-qualify-native-r3-fault.md`，8fd6f48cfc）。
+  同一记录还给出一条普查遗漏：现有每 CPU 的 PCP head perf 监视只在**所属 CPU** 上跑，看不到别的 CPU 写同一地址；记录里已有"CPU0 分配、CPU3 畸形 unlink、中间无送达的 free"。这是观察器修正，不是跨 CPU 写入者已被找到的证据。
 
 11-27 补充（`will-20261127/preempt-rt.md`，4c0229a235）：**PREEMPT_RT 对照已跑**（作业 2009，Debian 官方 7.1.8+deb13-rt）。超期 20/18,555（0.108%）对 Native 对照 143/18,849（0.759%）、Native 全局组件臂 20/15,394（0.130%）；执行 p99 189.99 / 873.79 / 258.29 µs；最坏完成间隔 130.785 ms（一次 129.9 ms 日志超限）、缺失尝试 4,074 / 2,981 / 88；pgbench 962.42 / 265.19 / 748.83 TPS。三次运行主机负载不同（load1 3.41 / 7.60 / 6.96，run-queue wait 1,685 / 13,386 / 1,674 ms），内核也不止抢占模型不同，故**不是可归因对照**。
 
