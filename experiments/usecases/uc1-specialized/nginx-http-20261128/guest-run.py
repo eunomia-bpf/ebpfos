@@ -1,6 +1,7 @@
 """Populate nginx response template and run the unchanged wrk workload."""
 import hashlib,json,os,re,socket,struct,subprocess,sys,time
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
 from redis_bpf import map_open,map_update,map_lookup,bpf
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
@@ -59,8 +60,39 @@ def trace(start):
   (root/'tracing_on').write_text('0');text=(root/'trace').read_text();(OUT/'fast.trace').write_text(text)
   return sum('sched_wakeup:' in l for l in text.splitlines())
 
+def live_pids():
+ running=[]
+ for pid in (OUT/'nginx-pids').read_text().split():
+  try:
+   if Path('/proc/'+pid+'/stat').read_text().rsplit(')',1)[1].split()[0] not in ('Z','X'):running.append(int(pid))
+  except (FileNotFoundError,ProcessLookupError):pass
+ return running
+
+def shutdown(result,candidate):
+  shutdown=subprocess.run(['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit'],capture_output=True,text=True)
+  result['shutdown_returncode']=shutdown.returncode;drain=[];start=time.monotonic()
+  while True:
+   running=live_pids()
+   count=socket_count() if candidate else 0;last=dict(seconds=time.monotonic()-start,running_pids=running,socket_entries=count);drain.append(last)
+   (OUT/'shutdown-drain.json').write_text(json.dumps(drain)+'\n')
+   if not running and not count:break
+   progress('shutdown-drain '+str(len(running))+' processes '+str(count)+' sockets');time.sleep(.05)
+  result['shutdown_drain']=last;(OUT/'http-result.json').write_text(json.dumps(result,indent=2)+'\n')
+
+def after_restore():
+ result=json.loads((OUT/'http-result.json').read_text())
+ try:
+  result['after_withdraw_selected']=compare(WIRE,'after-withdraw-selected')
+  result['after_withdraw_other']=compare(WIRE.replace(b'GET / ',b'GET /other.dat ',1),'after-withdraw-other')
+  result['pids_after_withdraw']=live_pids()
+  if result['pids_after_withdraw']!=result['pids_before_withdraw']:raise RuntimeError('nginx PIDs changed through withdrawal')
+  result['after_withdraw_returncode']=0
+ except Exception as e:
+  result.update(returncode=1,after_withdraw_returncode=1,error=repr(e));raise
+ finally:shutdown(result,False)
+
 def main():
- candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';result=dict(candidate=candidate,preflight=preflight,returncode=1)
+ candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';classes=len(sys.argv)>3 and sys.argv[3]=='request-classes';result=dict(candidate=candidate,preflight=preflight,returncode=1)
  try:
   file=Path('/tmp/nginx/html/index.html');initial=file.read_bytes();result['file_sha256_before']=hashlib.sha256(initial).hexdigest()
   raw=oracle(WIRE);(OUT/'nginx-template.bin').write_bytes(raw)
@@ -72,6 +104,9 @@ def main():
    fd=map_open('uc1_http_config')
    try:map_update(fd,bytes(4),struct.pack('<4I512s8192s21s36s3x',len(WIRE),len(raw),offset,0,WIRE,raw,b'SunMonTueWedThuFriSat',b'JanFebMarAprMayJunJulAugSepOctNovDec'))
    finally:os.close(fd)
+  result['request_classes']=classes
+  other_wire=WIRE.replace(b'GET / ',b'GET /other.dat ',1)
+  if classes:result['other_before_bytes']=compare(other_wire,'other-before')
   result['before_bytes']=compare(WIRE,'before')
   if preflight:
    with socket.create_connection(('127.0.0.1',8080),timeout=5) as s,s.makefile('rb') as f:
@@ -90,33 +125,42 @@ def main():
    result['fallbacks']={name:compare(wire,name) for name,wire in forms.items()};result['fragment']=compare(WIRE,'fragment',True)
   else:
    before=stats() if candidate else dict(hits=0,bytes=0)
-   command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8080/'];result['command']=command
-   with open('/dev/console','w') as f:f.write('CASE_REALTIME_START\n')
-   start=time.monotonic()
-   with (OUT/'nginx.txt').open('w') as out,(OUT/'nginx.stderr').open('w') as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
-   result['benchmark_seconds']=time.monotonic()-start
-   with open('/dev/console','w') as f:f.write('CASE_REALTIME_END\n')
+   def bench(item):
+    name,url=item;command=['wrk','--latency','-t2','-c16','-d30s','http://127.0.0.1:8080/'+url]
+    with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
+     return dict(command=command,returncode=subprocess.run(command,stdout=out,stderr=err).returncode)
+   if classes:
+    with open('/dev/console','w')as f:f.write('CASE_REALTIME_START\n')
+    start=time.monotonic()
+    with ThreadPoolExecutor(max_workers=2)as pool:measured=list(pool.map(bench,[('nginx',''),('nginx-other','other.dat')]))
+    result['commands']=measured;rc=next((r['returncode']for r in measured if r['returncode']),0)
+    result['benchmark_seconds']=time.monotonic()-start
+    with open('/dev/console','w')as f:f.write('CASE_REALTIME_END\n')
+   else:
+    command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8080/'];result['command']=command
+    with open('/dev/console','w') as f:f.write('CASE_REALTIME_START\n')
+    start=time.monotonic()
+    with (OUT/'nginx.txt').open('w') as out,(OUT/'nginx.stderr').open('w') as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
+    result['benchmark_seconds']=time.monotonic()-start
+    with open('/dev/console','w') as f:f.write('CASE_REALTIME_END\n')
    after=stats() if candidate else before;result['benchmark_stats_delta']={k:after[k]-before[k]for k in before}
    text=(OUT/'nginx.txt').read_text();result['requests']=int(re.search(r'(\d+) requests in',text)[1]);result['fast_path_share']=result['benchmark_stats_delta']['hits']/result['requests']
    result['benchmark_returncode']=rc
    if rc:raise RuntimeError('wrk failed')
+  if classes:
+   result['other_after_bytes']=compare(other_wire,'other-after')
+   if Path('/tmp/nginx/html/other.dat').read_bytes()!=bytes(range(256))*32:raise RuntimeError('other file changed')
   result['after_bytes']=compare(WIRE,'after');result['file_sha256_after']=hashlib.sha256(file.read_bytes()).hexdigest();result['integrity_mismatches']=int(file.read_bytes()!=initial)
   if result['integrity_mismatches']:raise RuntimeError('file changed')
   result['returncode']=0
  except Exception as e:result['error']=repr(e);raise
  finally:
-  shutdown=subprocess.run(['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit'],capture_output=True,text=True)
-  result['shutdown_returncode']=shutdown.returncode;drain=[];start=time.monotonic()
-  while True:
-   running=[]
-   for pid in (OUT/'nginx-pids').read_text().split():
-    try:
-     state=Path('/proc/'+pid+'/stat').read_text().rsplit(')',1)[1].split()[0]
-     if state not in ('Z','X'):running.append(int(pid))
-    except (FileNotFoundError,ProcessLookupError):pass
-   count=socket_count() if candidate else 0;last=dict(seconds=time.monotonic()-start,running_pids=running,socket_entries=count);drain.append(last)
-   (OUT/'shutdown-drain.json').write_text(json.dumps(drain)+'\n')
-   if not running and not count:break
-   progress('shutdown-drain '+str(len(running))+' processes '+str(count)+' sockets');time.sleep(.05)
-  result['shutdown_drain']=last;(OUT/'http-result.json').write_text(json.dumps(result,indent=2)+'\n')
-if __name__=='__main__':main()
+  if classes:
+   while candidate and socket_count():time.sleep(.05)
+   result['pre_withdraw_socket_entries']=socket_count() if candidate else 0
+   result['pids_before_withdraw']=live_pids()
+   (OUT/'http-result.json').write_text(json.dumps(result,indent=2)+'\n')
+  else:shutdown(result,candidate)
+if __name__=='__main__':
+ if sys.argv[1]=='after-restore':after_restore()
+ else:main()
