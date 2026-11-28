@@ -22,6 +22,37 @@ def guest_head_watch():
     import struct
     import threading
     import time
+    # The head samples identified decision_put's free path. Retain the
+    # Native decision's allocation result, entry reference and kfree pointer
+    # to distinguish the first ownership violation from its PCP consequence.
+    import subprocess
+    from pathlib import Path
+    trace = Path('/sys/kernel/tracing')
+    if not (trace/'tracing_on').exists():
+        subprocess.run(['/bin/busybox', 'mount', '-t', 'tracefs', 'tracefs', str(trace)])
+    for name, value in (('tracing_on', '0'), ('current_tracer', 'nop'),
+                        ('trace_clock', 'mono'), ('events/enable', '0')):
+        (trace/name).write_text(value+'\n')
+    probes = (
+        ('decision_resolve', 'r:decision_resolve ebpfos_rule_resolve result=$retval:x64'),
+        ('decision_put', 'p:decision_put ebpfos_rule_decision_put decision=$arg1:x64 refs=+0($arg1):u32 count=+16($arg1):u32'))
+    for name, definition in probes:
+        try:
+            with (trace/'kprobe_events').open('a') as stream:stream.write(definition+'\n')
+            (trace/('events/kprobes/'+name+'/enable')).write_text('1\n')
+            print('PTVIEW_DECISION_PROBE '+name+' 0', flush=True)
+        except OSError as error:
+            print('PTVIEW_DECISION_PROBE '+name+' '+str(error.errno), flush=True)
+    for name, site in (('kmalloc', 0xffffffff813e03df), ('kfree', 0xffffffff813def39)):
+        try:
+            (trace/('events/kmem/'+name+'/filter')).write_text('call_site == '+hex(site)+'\n')
+            (trace/('events/kmem/'+name+'/enable')).write_text('1\n')
+            print('PTVIEW_DECISION_EVENT '+name+' 0', flush=True)
+        except OSError as error:
+            print('PTVIEW_DECISION_EVENT '+name+' '+str(error.errno), flush=True)
+    print('PTVIEW_DECISION_ERROR '+(trace/'error_log').read_text(), flush=True)
+    subprocess.Popen(['/bin/busybox', 'cat', str(trace/'trace_pipe')])
+    (trace/'tracing_on').write_text('1\n')
     libc = ctypes.CDLL(None, use_errno=True)
     port = os.open('/dev/vport0p1', os.O_WRONLY)
     lock, seen, streams = threading.Lock(), set(), []
