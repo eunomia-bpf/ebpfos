@@ -10,32 +10,48 @@ static struct dentry *lookup_fast(struct nameidata *nd)
   (unsigned long)BPF_FUNC_map_lookup_elem)(&uc_aw_target, &zero);
  if (command && command->command && target) {
   struct path old;
-  /* path_put may leave the fast refcount path; do not do it in RCU-walk. */
+  u32 op=command->command;
   if ((nd->flags & LOOKUP_RCU) && !try_to_unlazy(nd))
    return ERR_PTR(-ECHILD);
-  if (command->command == 1) {
-   struct file *file = fget_raw(command->target_fd);
+  if (op==2) {
+   old=target->path;target->path.dentry=NULL;target->path.mnt=NULL;
+   command->command=0;if (old.dentry) path_put(&old);
+  } else if (op==5) {
+   for (int i=0;i<3;i++) {
+    old=target->parents[i];target->parents[i].dentry=NULL;
+    target->parents[i].mnt=NULL;if (old.dentry) path_put(&old);
+   }
+   command->command=0;
+  } else {
+   struct file *file=fget_raw(command->target_fd);
    if (file) {
     if (d_is_dir(file->f_path.dentry)) {
-     struct path next = file->f_path;
-     path_get(&next);
-     old = target->path; target->path = next;
-     command->command = 0;
-     if (old.dentry) path_put(&old);
+     struct path next=file->f_path;
+     if (op==1) {
+      path_get(&next);old=target->path;target->path=next;
+      command->command=0;if (old.dentry) path_put(&old);
+     } else if (op==3 || op==4) {
+      if (op==3) for (int i=0;i<3;i++) {
+       old=target->parents[i];target->parents[i].dentry=NULL;
+       target->parents[i].mnt=NULL;if (old.dentry) path_put(&old);
+      }
+      for (int i=0;i<3;i++) if (!target->parents[i].dentry) {
+       path_get(&next);target->parents[i]=next;command->command=0;break;
+      }
+     }
     }
     fput(file);
    }
-  } else if (command->command == 2) {
-   old = target->path;
-   target->path.dentry = NULL; target->path.mnt = NULL;
-   command->command = 0;
-   if (old.dentry) path_put(&old);
   }
  }
- if (aw_hidden(nd->last.name, nd->last.len)) return ERR_PTR(-ENOENT);
- if (target && target->path.dentry && nd->last.len == 2 &&
+ bool policy=aw_scope(&nd->path);
+ if (policy) {aw_count(0);aw_count(1);}
+ if (policy && aw_hidden(nd->last.name, nd->last.len)) {aw_count(4);return ERR_PTR(-ENOENT);}
+ if (policy && nd->last.len == 2 &&
      nd->last.name[0] == 'w' && nd->last.name[1] == 's') {
   struct path old;
+  aw_count(3);
+  if (!target || !target->path.dentry) return ERR_PTR(-ENOENT);
   if ((nd->flags & LOOKUP_RCU) && !try_to_unlazy(nd))
    return ERR_PTR(-ECHILD);
   old = nd->path;
@@ -46,6 +62,7 @@ static struct dentry *lookup_fast(struct nameidata *nd)
   path_put(&old);
   return dget(target->path.dentry);
  }
+ if (policy) aw_count(6);
  parent = nd->path.dentry;
 
 	/*

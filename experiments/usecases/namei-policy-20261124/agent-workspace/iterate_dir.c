@@ -2,7 +2,7 @@ int iterate_dir(struct file *file, struct dir_context *ctx)
 {
 	struct inode *inode = file_inode(file);
 	int res = -ENOTDIR;
- struct aw_directory view = { .ctx = *ctx, .original = ctx };
+ struct aw_directory view = { .ctx = *ctx, .original = ctx, .policy = aw_scope(&file->f_path) };
  view.ctx.actor = aw_actor;
 
 	if (!file->f_op->iterate_shared)
