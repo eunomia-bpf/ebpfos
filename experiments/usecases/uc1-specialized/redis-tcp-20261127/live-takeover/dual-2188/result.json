@@ -1,0 +1,168 @@
+{
+  "job": 2188,
+  "services": [
+    {
+      "port": 6379,
+      "windows": 90,
+      "requests_per_second": 22803.387880587554,
+      "median_window_p99_ms": 14.626999999999999,
+      "client_ports": 32,
+      "matched_connections": 32,
+      "client_kernel_replies": 1776168,
+      "client_reasons": {
+        "cache_miss": 32
+      },
+      "client_origins": {
+        "accept": 32
+      },
+      "cache_miss_keys": [
+        "6b65793a303030303030303031393734",
+        "6b65793a303030303030303333383735",
+        "6b65793a303030303030303531333734",
+        "6b65793a303030303030303831383330"
+      ],
+      "cache_miss_keys_present": 0
+    },
+    {
+      "port": 6380,
+      "windows": 90,
+      "requests_per_second": 3857.8865388964105,
+      "median_window_p99_ms": 17.006999999999998,
+      "client_ports": 32,
+      "matched_connections": 0,
+      "client_kernel_replies": 0,
+      "client_reasons": {},
+      "client_origins": {},
+      "cache_miss_keys": [],
+      "cache_miss_keys_present": 0
+    }
+  ],
+  "execution": {
+    "returncode": 0,
+    "mode": "dual",
+    "request_cap": 2147483647,
+    "stop_reason": "91-second duration; SIGINT to retained client, no reconnect/restart",
+    "checks": [
+      {
+        "phase": "before",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 120.211525732
+      },
+      {
+        "phase": "before",
+        "port": 6380,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 124.604645371
+      },
+      {
+        "phase": "during",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 118767,
+        "oracle_get_requests": 100001,
+        "monotonic": 177.833367928
+      },
+      {
+        "phase": "during",
+        "port": 6380,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 128637,
+        "oracle_get_requests": 100001,
+        "monotonic": 196.146953444
+      },
+      {
+        "phase": "after",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 230.818952589
+      },
+      {
+        "phase": "after",
+        "port": 6380,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 232.424847034
+      }
+    ],
+    "client_start_monotonic": 138.095634295,
+    "client_stop_returncodes": {
+      "6379": -2,
+      "6380": -2
+    },
+    "errors": [],
+    "shutdown": {
+      "6379": 0,
+      "6380": 0
+    },
+    "final_drain": {
+      "monotonic": 234.013274798,
+      "running_pids": [],
+      "socket_entries": 0
+    }
+  },
+  "control_events": [
+    {
+      "event": "publication_start",
+      "monotonic": 124.604850315
+    },
+    {
+      "event": "eligibility_ready",
+      "monotonic": 138.092319984,
+      "child_ready": 138.088660876
+    },
+    {
+      "event": "eligibility_disable_start",
+      "monotonic": 232.43074932
+    },
+    {
+      "event": "callbacks_drained",
+      "monotonic": 233.278968249
+    },
+    {
+      "event": "entry_restored",
+      "monotonic": 233.95996856,
+      "returncode": 0
+    }
+  ],
+  "all_reasons": {
+    "wire_shape": 1,
+    "cache_miss": 32,
+    "short_request": 99,
+    "owned_by_user": 3
+  },
+  "publication": {
+    "returncode": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 3
+    },
+    "linked_entries": 3,
+    "restored_entries": 3,
+    "publication_error": 0,
+    "restoration_error": 0
+  },
+  "passive_cleanup": {
+    "deleted": 0
+  },
+  "installed_cache_entries": 99997
+}
