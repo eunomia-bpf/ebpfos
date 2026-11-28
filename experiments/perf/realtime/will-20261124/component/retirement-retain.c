@@ -1,6 +1,7 @@
 /* Published graphs may have private callbacks stored in surviving objects.
  * Keep their existing journal-owned references for this guest lifetime. Entry
- * rollback and source-module release still use the existing protocol. */
+ * rollback and source-module release still use the existing protocol.
+ * Unpublished journals have no escaped code and keep the original free path. */
 static void retained_entry_retire_work(struct work_struct *work)
 {
  (void)work;
@@ -18,7 +19,8 @@ static void retained_entry_release_work(struct work_struct *work)
  }
  if (!error) list_del_init(&set->sharing);
  mutex_unlock(&entry_lock);
- if (error) schedule_delayed_work(&set->release_work, HZ / 10);
+ if (!error && !set->published) entry_free(set);
+ else if (error) schedule_delayed_work(&set->release_work, HZ / 10);
 }
 
 /* Private callback names keep function pointers inside this component.
