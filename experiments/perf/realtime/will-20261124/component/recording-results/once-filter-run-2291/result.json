@@ -1,0 +1,29 @@
+{
+  "job": 2291,
+  "returncode": 1,
+  "serial_lines": 3814,
+  "completion_markers": 0,
+  "ptview_records": 0,
+  "head_notifications": 0,
+  "registered_heads": 0,
+  "raw_events": 20,
+  "filter_successes": 20,
+  "loaded_function_lines": 902,
+  "stream": {
+    "bytes": 7001259216,
+    "error": null,
+    "compression": "gzip-1",
+    "boundary": "Collector stop may omit a still-running guest tail."
+  },
+  "compressed_bytes": 288322925,
+  "page_counts": {
+    "kmalloc": 14527,
+    "mm_page_alloc": 8335096,
+    "mm_page_free": 11777429,
+    "mm_page_free_batched": 7717719
+  },
+  "lost_records": 8751,
+  "lost_events": 2798467,
+  "targets": 0,
+  "analysis_job": 2292
+}

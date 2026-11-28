@@ -1506,3 +1506,24 @@ decision. Fouractual shell scripts pass sh-n and the staged Python parses.
 start14:29:04UTC,26GiBavailable before,code0c62a14d4b;originalrecording
 component,first-arm commands and600s alarm unchanged. No1640timed set,
 image/Native build,tuning,paper edit or corrected-component claim.
+
+
+## Source-event observation before view preparation2291
+
+2291 ends14:39:06UTC,return1 at the original600s alarm. All20 RAW
+sources and20 one-shot exclusions install0,without EEXIST. It loads902
+function lines but reaches0 PTVIEW records,0zone notifications,0head
+registrations and0completion markers. The7,001,259,216-byte stream is
+288,322,925bytes compressed;allraw and queue receipts are retained in
+component/recording-results/once-filter-run-2291 as ordered48MiB gzip parts.
+2292 decodes the same stream completely,return0:8,335,096page allocations,
+11,777,429frees,7,717,719batched frees,14,527decision allocations,8751loss
+records and0target pages. These data do not identify a corrupting writer.
+
+Tracing allpage sources during bootstrap loading keeps this diagnostic
+from reaching its target stage before the alarm. The observer now leaves
+the already-open RAW events disabled until the first existing PTVIEW_WATCH
+notification in view preparation,before scoped rule publication and mm
+binding. The recording component,first-arm commands and600s diagnostic
+alarm remain the same. This changes observation only;the corrected
+component and original1640scoped set remain pending.
