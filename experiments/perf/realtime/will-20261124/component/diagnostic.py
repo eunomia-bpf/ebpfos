@@ -22,37 +22,6 @@ def guest_head_watch():
     import struct
     import threading
     import time
-    # The head samples identified decision_put's free path. Retain the
-    # Native decision's allocation result, entry reference and kfree pointer
-    # to distinguish the first ownership violation from its PCP consequence.
-    import subprocess
-    from pathlib import Path
-    trace = Path('/sys/kernel/tracing')
-    if not (trace/'tracing_on').exists():
-        subprocess.run(['/bin/busybox', 'mount', '-t', 'tracefs', 'tracefs', str(trace)])
-    for name, value in (('tracing_on', '0'), ('current_tracer', 'nop'),
-                        ('trace_clock', 'mono'), ('events/enable', '0')):
-        (trace/name).write_text(value+'\n')
-    probes = (
-        ('decision_resolve', 'r:decision_resolve ebpfos_rule_resolve result=$retval:x64'),
-        ('decision_put', 'p:decision_put ebpfos_rule_decision_put decision=$arg1:x64 refs=+0($arg1):u32 count=+16($arg1):u32'))
-    for name, definition in probes:
-        try:
-            with (trace/'kprobe_events').open('a') as stream:stream.write(definition+'\n')
-            (trace/('events/kprobes/'+name+'/enable')).write_text('1\n')
-            print('PTVIEW_DECISION_PROBE '+name+' 0', flush=True)
-        except OSError as error:
-            print('PTVIEW_DECISION_PROBE '+name+' '+str(error.errno), flush=True)
-    for name, site in (('kmalloc', 0xffffffff813e03df), ('kfree', 0xffffffff813def39)):
-        try:
-            (trace/('events/kmem/'+name+'/filter')).write_text('call_site == '+hex(site)+'\n')
-            (trace/('events/kmem/'+name+'/enable')).write_text('1\n')
-            print('PTVIEW_DECISION_EVENT '+name+' 0', flush=True)
-        except OSError as error:
-            print('PTVIEW_DECISION_EVENT '+name+' '+str(error.errno), flush=True)
-    print('PTVIEW_DECISION_ERROR '+(trace/'error_log').read_text(), flush=True)
-    subprocess.Popen(['/bin/busybox', 'cat', str(trace/'trace_pipe')])
-    (trace/'tracing_on').write_text('1\n')
     libc = ctypes.CDLL(None, use_errno=True)
     port = os.open('/dev/vport0p1', os.O_WRONLY)
     lock, seen, streams = threading.Lock(), set(), []
@@ -78,6 +47,31 @@ def guest_head_watch():
                 time.sleep(.002)
         except Exception as error:
             report(dict(event='reader_error', id=identity, error=str(error)))
+    # Standard perf RAW records retain pointer fields without trace_printk's
+    # %p rendering. The format is the running kernel's own tracepoint ABI.
+    import subprocess
+    from pathlib import Path
+    trace = Path('/sys/kernel/tracing')
+    if not (trace/'events/kmem/kmalloc/id').exists():
+        subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(trace)])
+    for name, site in (('kmalloc',0xffffffff813e03df),('kfree',0xffffffff813def39)):
+        event = trace/('events/kmem/'+name)
+        for cpu in range(os.cpu_count()):
+            fd = -1
+            try:
+                attr = ctypes.create_string_buffer(128)
+                struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x10486,0,4|16|64)
+                fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
+                if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
+                fcntl.ioctl(fd,0x40082406,('call_site == '+hex(site)).encode()+b'\0')
+                identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
+                ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
+                streams.append((fd,ring))
+                report(dict(event='decision_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
+                    sample_type=0x10486,format=(event/'format').read_text()))
+                threading.Thread(target=drain,args=(fd,ring,identity[0]),daemon=True).start()
+            except OSError as error:
+                report(dict(event='decision_tracepoint',name=name,cpu=cpu,errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -561,6 +555,15 @@ def perf_report(out):
     import struct
     from collections import Counter
     out = Path(out)
+    import re
+    registrations = []
+    serial = gzip.decompress((out/'00-native-workloads/run-serial.log.gz').read_bytes()).decode(errors='replace')
+    for line in serial.splitlines():
+        if 'PTVIEW_PERF ' in line:
+            try: registrations.append(json.JSONDecoder().raw_decode(line.split('PTVIEW_PERF ',1)[1])[0])
+            except (ValueError,TypeError): pass
+    tracepoints = {r['id']:r for r in registrations if r.get('event')=='decision_tracepoint' and r.get('errno')==0}
+    trace_samples = []
     raw = (out/'allocator.trace').read_bytes()
     at, samples, lost, counts = 0, [], [], Counter()
     names = ('RAX','RBX','RCX','RDX','RSI','RDI','RBP','RSP','RIP','RFLAGS',
@@ -572,7 +575,18 @@ def perf_report(out):
             break
         counts[kind] += 1
         data = raw[at+8:at+size]
-        if kind == 9:
+        identity = struct.unpack_from('<Q',data)[0] if kind==9 else None
+        if kind==9 and identity in tracepoints:
+            registration = tracepoints[identity]
+            pid,tid,time,cpu,reserved,size_raw = struct.unpack_from('<IIQIII',data,8)
+            payload = data[36:36+size_raw]
+            fields = {}
+            for name,offset,width in re.findall(r'field:[^;]*\b(\w+);\s*offset:(\d+);\s*size:(\d+);',registration['format']):
+                if name in ('ptr','call_site','bytes_req','bytes_alloc'):
+                    offset,width=int(offset),int(width)
+                    fields[name]=int.from_bytes(payload[offset:offset+width],'little')
+            trace_samples.append(dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,fields=fields))
+        elif kind == 9:
             identity, ip, pid, tid, time, address, cpu, reserved = struct.unpack_from('<QQIIQQII', data)
             pos = 48
             count, = struct.unpack_from('<Q',data,pos);pos += 8
@@ -584,7 +598,7 @@ def perf_report(out):
         elif kind in (2,5,6):
             lost.append(dict(kind=kind,offset=at,bytes=size))
         at += size
-    result = dict(counts=dict(counts),decoded_bytes=at,total_bytes=len(raw),lost=lost,samples=samples)
+    result = dict(counts=dict(counts),decoded_bytes=at,total_bytes=len(raw),lost=lost,samples=samples,trace_samples=trace_samples,registrations=registrations)
     (out/'perf-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),1))
     return result
 
@@ -607,6 +621,12 @@ def decision_report(out):
         fields.update(time=float(match[1]),kind=match[2])
         (allocations if match[2]=='kmalloc' else frees).append(fields)
     perf = perf_report(out)
+    if perf['trace_samples']:
+        allocations, frees = [], []
+        for sample in perf['trace_samples']:
+            fields = dict(sample['fields'],time=sample['time_ns']/1e9,kind=sample['kind'])
+            fields['ptr'] = hex(fields['ptr'])
+            (allocations if sample['kind']=='kmalloc' else frees).append(fields)
     symbols = []
     for line in subprocess.check_output(['nm','-n','/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux'],text=True).splitlines():
         fields = line.split()
@@ -625,7 +645,7 @@ def decision_report(out):
         mutations = []
         for sample in perf['samples']:
             registers = sample['registers']
-            if descriptor in (registers.get('RAX'),registers.get('RDX')):
+            if pointer.bit_length()==64 and descriptor in (registers.get('RAX'),registers.get('RDX')):
                 mutations.append(dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
                     function=symbol(sample['ip']),chain=[symbol(a) for a in sample['chain'] if a<0xffffffffffff0000],
                     self_next=registers.get('RCX')==registers.get('RDX'),registers=registers))
@@ -634,6 +654,7 @@ def decision_report(out):
     result = dict(serial_lines=len(text.splitlines()),completion_markers=text.count('RT_COMPONENT_COMPLETE'),
         probe_status=re.findall(r'PTVIEW_DECISION_(?:PROBE|EVENT) (\w+) (\d+)',text),
         allocation_count=len(allocations),free_count=len(frees),distinct_free_pointers=len({f['ptr'] for f in frees}),
+        raw_tracepoint_samples=len(perf['trace_samples']),pointer_rendering='raw' if perf['trace_samples'] else 'hashed',
         samples=len(perf['samples']),decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
         faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
