@@ -483,3 +483,30 @@ No forty-arm timing set is repeated. Exact Native instruction correspondence
 and ownership still have to establish the writer;watch preparation is not a
 root-cause claim. The only shared runner change passes an optional serial
 observer to its existing QEMU launch path.
+
+## Rebind-alias hypothesis review, 2026-11-28
+
+The coordinator proposed that copy_table could retain old private child-table
+frames in the next binding, followed by free_mapping returning those frames
+while next still references them. This remains a hypothesis, not the named
+cause of the allocator failure. The frozen bind already replaces every old
+changed PGD slot with old->original before saving next->original and walking
+map_page. A normal rebind therefore does not simply start from old->root.
+copy_table reuses only pages listed in the new binding's own tables list.
+The retained records do not include complete child-entry snapshots, so they
+cannot establish or exclude every cross-binding alias at the return point.
+
+Re-reading the retained2163 lifecycle JSON gives1957 events,32 root/table
+returns,and0 consecutive repeated returns of one recorded page without an
+intervening allocation. Each duplicated allocator frame matches one recorded
+page,with0 recorded returns of that page. These counts do not identify a
+previous writer or prove an unrecorded alias impossible. They do not justify
+publishing a speculative alias correction or repeating the timed set.
+
+The already-running2176/trial1795840893978860939 uses the committed untimed
+write observer from9fc4c001cb and the original-lifetime2164 recording package.
+It observes the root descriptor and sampled PCP head before the original
+first scoped arm;it is not another forty-arm timing cohort. Its selected
+queue request was checked live. Release-closure2171 remains running with the
+retained2470 package,11 original segments,10 transitions,and the corrected
+address-taken callback definitions. Both actual outcomes remain pending.
