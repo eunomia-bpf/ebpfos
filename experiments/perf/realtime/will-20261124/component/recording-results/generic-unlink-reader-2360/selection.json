@@ -1,0 +1,29 @@
+{
+  "job": "2360",
+  "request": "/workspaces/store/queue/job-2360/trials/1795902829319258857/request.json",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T21:53:49.844810823Z",
+      "start": "2026-11-28T21:53:50.097306695Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8.0,
+  "arguments": [
+    "prlimit",
+    "--as=8589934592",
+    "--",
+    "python3",
+    "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+    "--analyze-mutations",
+    "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-pcp-native-mutations"
+  ],
+  "input": "2255 retained compressed trace; no guest",
+  "controls": {
+    "valid_unlink_selected": false,
+    "wrong_prev_selected": true,
+    "self_next_selected": true,
+    "poison_null_selected": true
+  }
+}

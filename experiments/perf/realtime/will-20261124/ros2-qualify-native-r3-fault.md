@@ -2238,3 +2238,29 @@ operations_for_object+0x8c. The put+0xe4/kfree+0x47 path still does not
 prove a double free. No corrected component publication or new1640 scoped
 metric exists. Frozen images,Native,kernel,benchmark commands and paper
 remain unchanged.
+
+## Retained mutation-reader omission and continuation2360
+
+The original2255 text-trace reader selected unrelated malformed unlinks
+only when next was null or prev was LIST_POISON2. Consequently its earlier
+reports could omit the first malformed removal with a non-poison prev or
+self-next, before either terminal poison appeared. This is a reader
+omission; it supplies no new observation of an allocator writer by itself.
+
+a156ed86d2 applies the same first-node interpretation already used by the
+perf reader: prev differs from head, next equals node, or next is null.
+The existing parallel text decoder now keeps those rows independently of
+the mapping-page target set. Four small diagnostic inputs retain the
+three malformed cases and omit one valid unlink. These are host reader
+controls, not kernel execution or ownership proofs.
+
+2360/trial1795902829319258857 starts21:53:50UTC,selected VERIFY/heavy,
+8GiB reference and8GiB per-process address-space bound,with22GiB host
+available before submission. It re-reads2255's existing688795253-byte gzip
+and replaces only its derived report; original raw and previous2268 report
+remain retained. No new guest or timed arm is started. The selected actual
+request and control outcomes are in
+component/recording-results/generic-unlink-reader-2360/selection.json.
+Actual newly selected earlier removals and their histories await this
+analysis. A new invalid row must be joined to its preceding mutations
+before assigning an earlier owner or preparing the corrected component.
