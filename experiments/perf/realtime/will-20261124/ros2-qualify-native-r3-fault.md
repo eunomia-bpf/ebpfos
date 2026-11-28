@@ -851,3 +851,31 @@ first-arm commands,600s alarm,images and measurement settings stay fixed.
 
 Case3 remains open with no new deadline/execution/interval/TPS value;
 1704/1725/2009 and bounded release2171 remain unchanged. Agent loop paused.
+
+
+## Publication-triggered observation2237
+
+b4ac1708a3 uses the existing return event on bpf_kernel_rule_link_create
+with retval:s32 and five enable_event triggers,activating page records on
+successful return. The original image-link creates its link before fork and
+before the child's cgroup.procs write. The five pages events are not hard
+enabled during component loading. The recording component and original
+first-arm commands are unchanged;the diagnostic remains untimed/600s.
+
+Preparation passes sh-n for every actual script. The shell contains1 return
+probe,1 _printk entry probe,5 enable_event triggers,0 stacktrace triggers and
+1 trace-start marker. It uses set +e,so probe setup errors are recorded
+beside the arm and do not refuse its publication. No verifier/site result
+is connected to this observation setup.
+
+2237/trial1795857616916595238 was selected live as VERIFY/kvm at09:20:17UTC,
+8GiB reference,27GiB available before submission. Request,configuration and
+prepared shells are retained in recording-results/after-publish-prepare.
+Actual serial setup reports publication probe0 and all five enable triggers0.
+The _printk entry probe/filter/enable each report1;the same-clock lifecycle
+bridge is therefore not established. Its precise registration error is not
+yet retained in tracefs error_log;no unsupported cause is assigned. The arm
+continues. At initial inspection the host trace contains108 bytes of startup
+markers and0 publication/lifecycle/page events. This is a prefix observation,
+not a terminal fault,coverage or success result. Local/lane wait-job2237.
+Case3's original writer,corrected component and scoped timing remain pending.
