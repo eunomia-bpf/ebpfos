@@ -44,6 +44,15 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     assert current.stat().st_ino==alias.with_name(alias.name+'.xz').stat().st_ino
     restore_retained([retained_ir],tmp_path/'restore-xz',jobs=2,codec='xz')
     assert retained_ir.read_bytes()==second
+    # Gzip raw retention keeps both aliased bytes and the restore contract.
+    import gzip
+    gzip_alias=tmp_path/'gzip-alias.bc';share(retained_ir,gzip_alias)
+    compress_retained([retained_ir,gzip_alias],tmp_path/'retain-gzip',jobs=2,codec='gzip',level=1)
+    current=retained_ir.with_name(retained_ir.name+'.gz')
+    assert gzip.decompress(current.read_bytes())==second
+    assert current.stat().st_ino==gzip_alias.with_name(gzip_alias.name+'.gz').stat().st_ino
+    restore_retained([retained_ir],tmp_path/'restore-gzip',jobs=2)
+    assert retained_ir.read_bytes()==second
     from tools.aot.census_export import guest_capacity
     gib = 1 << 30
     cores = max(1, (os.cpu_count() or 4)//4)
