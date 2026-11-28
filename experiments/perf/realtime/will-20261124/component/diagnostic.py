@@ -238,5 +238,98 @@ class PageWriteObservation:
         if self.worker:self.worker.join(timeout=10)
 
 
+
+def trace_slice(spec):
+    """Read independent byte ranges; keep selected page events and their stacks."""
+    import gzip
+    import re
+    from collections import Counter
+    path, begin, end, targets, archive = spec
+    with open(path, "rb") as stream:
+        stream.seek(begin)
+        with gzip.open(Path(archive)/("allocator.trace.%012d.gz" % begin),"wb",compresslevel=1) as dst:
+            dst.write(stream.read(end-begin))
+    header = re.compile(rb'\[(\d+)\].*? (\d+\.\d+): (mm_\w+):.*?pfn=0x([0-9a-f]+) order=(\d+)')
+    counts, rows, losses = Counter(), [], []
+    stacks, stack_cpu = {}, None
+    clock = re.compile(rb'\[(\d+)\].*? (\d+\.\d+):')
+    with open(path, 'rb') as stream:
+        stream.seek(begin)
+        if begin: stream.readline()
+        while True:
+            offset = stream.tell()
+            line = stream.readline()
+            if not line: break
+            if offset >= end: break
+            stamp = clock.search(line)
+            if b'<stack trace>' in line and stamp:
+                stack_cpu = int(stamp[1]);stacks[stack_cpu] = []
+                continue
+            if b'=>' in line:
+                function = re.search(rb'=> ([\w.]+(?:\+0x[0-9a-f]+/0x[0-9a-f]+)?)',line)
+                if function and stack_cpu is not None: stacks[stack_cpu].append(function[1].decode())
+                continue
+            match = header.search(line)
+            if match:
+                cpu, timestamp, name, pfn, order = match.groups()
+                pfn, order = int(pfn,16), int(order)
+                counts[name.decode()] += 1
+                covered = [x for x in targets if pfn <= x < pfn+(1 << order)]
+                stack = stacks.pop(int(cpu),[])
+                stack_cpu = None
+                if covered:
+                    current = dict(offset=offset,cpu=int(cpu),time=float(timestamp),
+                        event=name.decode(),pfn=pfn,order=order,targets=covered,stack=stack)
+                    rows.append(current)
+            elif b'LOST' in line:
+                loss = re.search(rb'LOST (\d+) EVENTS',line)
+                losses.append(dict(offset=offset,count=int(loss[1]) if loss else None))
+                stacks.clear();stack_cpu = None
+    return dict(events=dict(counts),selected=rows,losses=losses)
+
+
+def analyze_trace(out, archive):
+    """Analyze retained records only; no guest or timing cohort is started."""
+    import gzip
+    import os
+    import shutil
+    from collections import Counter
+    from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+    out, archive = Path(out), Path(archive)
+    lifecycle = json.loads((out/'lifecycle.json').read_text())
+    fault = json.loads((out/'generic-fault.json').read_text())
+    targets = sorted({e['pfn'] for e in lifecycle['events']} |
+                     {e['pfn'] for e in fault['target_pfns']})
+    path = out/'allocator.trace'
+    size, block = path.stat().st_size, 64*1024*1024
+    archive.mkdir(parents=True,exist_ok=True)
+    specs = [(str(path),b,min(b+block,size),targets,str(archive)) for b in range(0,size,block)]
+    counts, rows, losses = Counter(), [], []
+    with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
+        for result in pool.map(trace_slice,specs):
+            counts.update(result['events']);rows.extend(result['selected']);losses.extend(result['losses'])
+    rows.sort(key=lambda r:r['offset'])
+    result = dict(bytes=size,events=dict(counts),selected_events=len(rows),
+        target_pages=len(targets),loss_markers=len(losses),
+        lost_events=sum(x['count'] or 0 for x in losses),losses=losses,
+        page_events=rows,completion_markers=lifecycle['completion_markers'],
+        boundary='Trace starts after bootstrap. Event loss and cross-CPU ordering do not establish absence of earlier writes. A range boundary may omit the preceding stack. Decompressed trace parts concatenate in numeric filename order to the original bytes.')
+    (out/'trace-analysis.json').write_text(json.dumps(result,indent=2)+'\n')
+    archive.mkdir(parents=True,exist_ok=True)
+    files=list(out.rglob('*'))
+    def retain(path):
+        if not path.is_file() or path.name=='allocator.trace': return
+        dest=archive/path.relative_to(out)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        if path.suffix=='.gz': shutil.copyfile(path,dest)
+        else:
+            with path.open('rb') as src,gzip.open(str(dest)+'.gz','wb',compresslevel=1) as dst:
+                shutil.copyfileobj(src,dst)
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as pool: list(pool.map(retain,files))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('page_events','losses')}))
+
 if __name__ == '__main__':
-    main()
+    if len(sys.argv)>1 and sys.argv[1]=='--analyze-trace':
+        analyze_trace(sys.argv[2],sys.argv[3])
+    else:
+        main()
