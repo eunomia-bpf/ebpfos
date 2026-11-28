@@ -181,7 +181,9 @@ def produce_missing_real_fixes(tree, inventory, out, *, dry_run=False):
                         # relaxation. Normal admission and trusted retry are
                         # later observations, never decisions of this adapter.
                         entries = proposal(tree, recipe, requested, work, overlay=overlay,
-                                           codegen_options=())
+                                           codegen_options=(),
+                                           native_entry_abi=record.get('native_entry_abi',False),
+                                           native_formals=record.get('native_formals'))
                         result['entries'].extend(dict(entry, tier='auto') for entry in entries)
                         attempt.update(status='prepared' if entries else 'no emitted entry',
                                        targets=[entry['target'] for entry in entries])

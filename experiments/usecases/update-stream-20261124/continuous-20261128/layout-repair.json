@@ -1,0 +1,21 @@
+{
+  "question": "Replace the known historical task/cred layout package with current frozen-source single components before its continuous application stream",
+  "records": [
+    {
+      "commit": "ad1cafa1bdaa71da85d71cac053838bbe97852b6",
+      "pairs": [
+        {"pair": "58", "function": "release_task"},
+        {"pair": "59", "function": "lock_task_sighand"}
+      ],
+      "patch": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ad1cafa1bdaa71da85d71cac053838bbe97852b6/change.patch",
+      "files": [
+        {"source": "kernel/exit.c"},
+        {"source": "kernel/signal.c"},
+        {"source": "kernel/time/posix-cpu-timers.c"}
+      ],
+      "native_entry_abi": true,
+      "native_formals": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+      "named_bug": "Old source5ee task_struct.real_cred0x590/cred.ucounts0x68 versus actual Native0x610/0x70; companion sighand0x5d8 versus0x670. Current-source projection retains the same fixed patch semantics."
+    }
+  ]
+}
