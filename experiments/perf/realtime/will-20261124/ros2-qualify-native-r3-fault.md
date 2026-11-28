@@ -527,3 +527,26 @@ now follows that same handshake and records its initial stop. This removes
 the duplicate stop wait which can leave an already-stopped guest halted;
 it changes no guest component,lifetime,benchmark setting or admission rule.
 The continuation is untimed and is not a repeated forty-arm cohort.
+
+## Write-observer2178 result and cross-CPU coverage correction
+
+2178 returned1 at05:10:39UTC. The initial-stop correction works:9 watchpoint
+arms receive OK and3304 writes are retained. The guest still faults at
+__rmqueue_pcplist+0x7eb;5021 serial lines have1 BUG,2 Oops headers and0
+completion markers. The lifecycle report has702 ring records,214 PCP
+snapshots,19 node snapshots and0 descriptor matches for its two allocator
+frames. Full raw and receipt are in recording-results/write-run-2178.
+
+The first fault's R13 equals the recorded CPU0 order0 PCP head,which was
+never armed. The last root notification came from CPU1,while the earlier
+notifications came from CPUs2/3. Watching only the root allocation CPU's PCP
+head therefore leaves the actual faulting queue unobserved after migration.
+The writes to watched root descriptors and sampled heads do not establish
+the earlier corruptor of CPU0's queue. They are retained without causal claims.
+
+The same observer now arms the four existing guest CPUs' order0 PCP heads
+from the already-recorded snapshots,instead of two root-descriptor words
+and one sampled head. No recording component,guest behavior,CPU placement,
+allocator,admission or timed command changes. This corrects diagnostic
+coverage;the continuation remains untimed. Initial missed intervals remain
+unobserved. No forty-arm timing set is repeated and no writer is yet named.

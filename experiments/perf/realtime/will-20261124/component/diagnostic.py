@@ -17,7 +17,7 @@ def main():
     p.add_argument('--package', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
-    p.add_argument('--watch-pcp', action='store_true', help='untimed QEMU writes to the latest root descriptor and its PCP head')
+    p.add_argument('--watch-pcp', action='store_true', help='untimed QEMU writes to all guest CPU order0 PCP heads')
     a = p.parse_args()
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
@@ -128,7 +128,7 @@ def lifecycle_report(out):
 
 
 class PageWriteObservation:
-    """Observe writes to a root's list node and sampled PCP head; no admission use."""
+    """Observe all guest CPU order0 PCP heads; no admission use."""
     def __init__(self, path, out):
         from queue import SimpleQueue
         from threading import Event
@@ -147,13 +147,16 @@ class PageWriteObservation:
             m = re.search(r'PTVIEW ebpfos_ptview_bind.root pfn=([0-9a-f]+) page=([0-9a-f]+) cpu=(\d+) owner=([0-9a-f]+)', line)
             if m:
                 pfn, page, cpu, owner = m.groups()
-                self.latest = dict(page=int(page,16), cpu=int(cpu), owner=int(owner,16))
+                self.latest = dict(page=int(page,16), cpu=int(cpu), owner=int(owner,16), heads={})
                 self.pending.put(dict(self.latest)); changed = True
             m = re.search(r'PTVIEW_PCP root.afteralloc owner=([0-9a-f]+) cpu=(\d+) index=0 head=([0-9a-f]+)', line)
             if m and self.latest:
                 owner, cpu, head = m.groups()
-                if int(owner,16)==self.latest['owner'] and int(cpu)==self.latest['cpu']:
-                    self.pending.put(dict(self.latest, head=int(head,16))); changed = True
+                if int(owner,16)==self.latest['owner']:
+                    # Allocations migrate across all four guest CPUs. Observe
+                    # each order0 PCP head, not just the root allocation CPU.
+                    self.latest['heads'][int(cpu)] = int(head,16)
+                    self.pending.put(dict(self.latest, heads=dict(self.latest['heads']))); changed = True
         if changed:
             if self.worker is None:
                 self.worker = threading.Thread(target=self.observe, daemon=True); self.worker.start()
@@ -188,8 +191,7 @@ class PageWriteObservation:
                     if changed:
                         for address in sorted(armed):
                             record(dict(event='remove',address=address,reply=engine.request(f'z2,{address:x},8')))
-                        armed = {current['page']+8,current['page']+16}
-                        if current.get('head'): armed.add(current['head'])
+                        armed = set(current['heads'].values())
                         for address in sorted(armed):
                             record(dict(event='arm',root=current,address=address,
                                 reply=engine.request(f'Z2,{address:x},8'),

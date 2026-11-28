@@ -1,0 +1,16 @@
+{
+  "job": 2178,
+  "returncode": 1,
+  "ring_records": 702,
+  "pcp_snapshots": 214,
+  "node_snapshots": 19,
+  "completion": 0,
+  "watchpoint_arms": 9,
+  "watchpoint_writes": 3304,
+  "allocator_frames": 2,
+  "matched_recorded_pages": 0,
+  "first_fault_pcp_cpu": 0,
+  "first_fault_head_ever_armed": false,
+  "writer": "unidentified",
+  "boundary": "Observer initial-stop repair worked; sampled CPU head misses the faulting CPU0 head. Next untimed continuation watches all four CPU order0 heads."
+}
