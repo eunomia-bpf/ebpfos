@@ -32,7 +32,7 @@ static __always_inline void rc_detach(struct sock *sk, u32 reason)
  write_unlock_bh(&sk->sk_callback_lock);
  ((long (*)(const void *,const void *))(unsigned long)BPF_FUNC_map_delete_elem)(&uc1_redis_sock,&key);
 }
-static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
+static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c, int respond)
 {
  struct tcp_sock *tp = tcp_sk(sk);
  struct sk_buff *input, *reply;
@@ -65,6 +65,9 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  entry = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
   (&uc1_redis_cache, &key);
  if (!entry) RC_DELEGATE(RC_MISS);
+ /* Established handover validates but leaves its first request to the
+  * original reader. Its native reply precedes later fast replies. */
+ if (!respond) return 1;
  /* Linear atomic skb uses the stock TCP headroom,checksum,queue and memory
   * accounting APIs. Nothing is consumed on allocation/memory refusal. */
  if (!sk_stream_memory_free(sk)) RC_DELEGATE(RC_MEMORY);
@@ -103,7 +106,7 @@ static noinline void rc_ready(struct sock *sk)
  if (sock_owned_by_user(sk)) { rc_detach(sk,RC_OWNED); sock_def_readable(sk); return; }
  c = rc_find(sk);
  if (!c) { rc_detach(sk,RC_MISSING); sock_def_readable(sk); }
- else if (!rc_receive(sk,c)) { rc_detach(sk,c->blocked); sock_def_readable(sk); }
+ else if (!rc_receive(sk,c,1)) { rc_detach(sk,c->blocked); sock_def_readable(sk); }
 }
 
 /* Also reached by established sockets on their first normal Redis receive
@@ -122,5 +125,5 @@ static __always_inline void rc_adopt(struct sock *sk,u32 origin)
  write_lock_bh(&sk->sk_callback_lock);
  WRITE_ONCE(sk->sk_data_ready,rc_ready);
  write_unlock_bh(&sk->sk_callback_lock);
- if (!rc_receive(sk,c)) rc_detach(sk,c->blocked);
+ if (!rc_receive(sk,c,origin==1)) rc_detach(sk,c->blocked);
 }
