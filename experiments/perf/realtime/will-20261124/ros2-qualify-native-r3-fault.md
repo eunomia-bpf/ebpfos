@@ -994,3 +994,47 @@ explicit-memory observation with the same recording package and original
 first-arm commands. The selected request is retained beside preparation.
 Actual registration,clock correspondence and earlier writer remain pending;
 no forty-arm replay or new scoped performance row is submitted.
+
+
+## Explicit-memory2242: lifecycle clock correspondence and bounded stall
+
+2242/trial1795859661178884801 ended10:04:22UTC,return1,after the600s
+alarm (600.000160815s measured). All _printk probe/filter/enable return0;
+tracefs error diagnostics are empty. No register fallback was needed.
+Its7170 serial lines contain0 BUG/Oops/completion markers and10 RCU-stall
+reports. The repeated RIP observations are queued_spin_lock_slowpath+0x68
+via decay_pcp_high+0x62/refresh_cpu_vm_stats+0xbd/vmstat_update+0xb.
+These are stall stacks,not ten allocator faults. The selected job has0
+running recorded descendants. No original copy_table fault is observed.
+
+The27783333-byte trace retains1 publication return,1316 lifecycle events
+and202039 page events. There are0 delivered loss markers/stack mismatches.
+Lifecycle events span234.895232--238.205740;publication is235.153746;
+page events span235.154090--238.209368. _printk's format string includes
+an actual newline,so its numeric probe fields are on the following line.
+Joining that continuation parses1316/1316 lifecycle events,not0. The1316
+contain75 text allocations,4 roots,28 table allocations,1200 mapping
+records,1 mm-free root record,7 table returns and1 root return.
+
+Same-clock lifetime correspondence records107 text/root/table intervals,
+8 with a captured explicit return and99 lacking a captured end. Within
+those delivered intervals there are0 earlier page frees and0 additional
+page allocations of an active recorded page. This is a bounded prefix
+observation,not absence of the original corruptor:the trace stops long
+before the alarm and lacks final per-CPU counters. The serial ring parser
+has1307 records;1273 exact function/PFN/descriptor/CPU/owner tuples match
+trace,with43 trace-only and34 ring-only. Later ring returns and missing
+trace tail cannot be assigned complete page histories. Complete raw and
+inspection JSON are retained in recording-results/memory-bridge-run-2242.
+
+The next untimed continuation reads all QEMU vCPU registers,remaining
+16KiB task-stack bytes and frame-pointer chains when the first existing
+RCU-stall report arrives. It reuses PageWriteObservation/JitObservation,
+sets no instruction/watch breakpoint,and detaches after that snapshot.
+The frozen config has KASAN disabled and x86 THREAD_SIZE_ORDER2. This
+observes the actual stalled CPUs rather than guessing a lock owner from
+one reporting worker. It changes no guest function,publication decision,
+image,measurement command or period. The recording package and first-arm
+commands remain unchanged. The earlier PCP writer and corrected component
+remain pending;no timed cohort is repeated or new performance row claimed.
+1704/1725/2009 and bounded release2171 remain unchanged;agent loop paused.
