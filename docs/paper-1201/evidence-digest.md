@@ -191,12 +191,16 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
   - nginx p99 8.23→8.64 ms，PostgreSQL p99 79.6→84.9 ms。
 - 编译加服务对照：30.13/30.10 s 对 30.29/30.41 s（e041b5c002）。
 
+11-27/28 更新（改写了上面的"没有收益/没有第一次保留"）：
+- 按操作员记录 9b2312e512 重判 30 次构建提交，**5 组 kept**：1794（−1.708308873 s）、1860（−0.652358035 s）、1875（−16.950225115 s）、1921（−0.176892355 s），加 1623；首个 kept 收益为 1623，自 producer 1452 起 25,777.788270558 s（`case2-result.md`，78289b0587）。
+- 服务侧 tcp_poll 中位 −87.8 ms kept，但 **trusted 1 / verified 0**，普通验证第 100 条指令 −13 拒绝（1903，4bb9b583b4）。
+- 全内核构建环：7 个新提案 5 拒 2 撤回（memset 中位 +19.257882332 s、word8 +7.360024626 s），首个全内核五对（复用 1508/1510）准备就绪、未计时（b86656c76d）。
+
 还缺：
-- 真实 agent 在 Linux、LLVM、npm 上的任务时间。只跑了 Linux tools/lib/api 和 libbpf。
-- 第一次保留下来的收益。
+- 真实 agent 在 LLVM、npm 上的任务时间。已跑 Linux tools/lib/api、libbpf，以及 11-27 起的全内核构建环（首个全内核五对未计时）。
 - 和 BPF token、microVM 的对照。
 
-### Case 3 实时控制环和通用负载并存 —— 缺失
+### Case 3 实时控制环和通用负载并存 —— 部分
 
 计划的决定性数字：控制环的最坏和尾部延迟相对周期；通用负载的吞吐。
 
@@ -227,7 +231,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 按文件的运行是同一函数体，不说明收益。
 - 都在 trusted 层。
 
-### Case 5 给不受信容器的 verified 内核视图 —— 缺失
+### Case 5 给不受信容器的 verified 内核视图 —— 缺失（隔离开销对照已有）
 
 计划的决定性数字：
 - 每个漏洞在视图内的结果；
