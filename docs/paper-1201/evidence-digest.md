@@ -421,7 +421,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
    已补：
    - case 3：PREEMPT_RT 对照已跑（作业 2009，`will-20261127/preempt-rt.md`，4c0229a235）——超期 20/18,555（0.108%）对 Native 对照 143/18,849（0.759%）；三次运行主机负载与内核都不同，只作参照。
    - case 2：按 9b2312e512 重判 30 个构建提交，5 组 kept，首个 kept 收益 1623 距 producer 1452 共 25,777.788270558 s（78289b0587）；tcp_poll −87.8 ms 但 verified 0。
-   - case 5：runsc 与 stock-kernel VM 两臂已跑（`gvisor-vm-20261124`，048ec1cdf0；VM 是同一 guest 内同一容器，非双 VM 部署），容器/peer 比值 gVisor 0.051、VM 0.918、Native 0.996。
+   - case 5：runsc 与 stock-kernel VM 两臂已跑（`gvisor-vm-20261124`，048ec1cdf0；VM 是同一 guest 内同一容器，非双 VM 部署），容器/peer 请求率比（逐臂，不是跨臂配对）：gVisor 六臂 0.038 / 0.052 / 0.051 / 0.044 / 0.052 / 0.059，stock VM 0.895 / 1.150 / 0.918 / 0.985 / 0.917，Native 对照 1.071 / 0.772 / 0.960 / 0.723 / 1.286 / 1.032；常被引的 0.051 / 0.918 / 0.996 只是各自的其中一个臂。
    仍缺：
    - case 3 的共享配置臂与 per-process 作用域臂（`ebpfos_ptview_bind` 发布故障 fe05ea8655，需重建内核）；
    - case 5 的 3 个 CVE 复现程序在视图内外的结果。
