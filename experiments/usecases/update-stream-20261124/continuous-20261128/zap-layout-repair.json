@@ -1,0 +1,14 @@
+{
+  "question": "Repair the second retained execution fault through the same current-source component producer",
+  "records": [
+    {
+      "commit": "dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29",
+      "pairs": [{"pair": "72", "function": "zap_other_threads"}],
+      "patch": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/change.patch",
+      "files": [{"source": "kernel/signal.c"}],
+      "native_entry_abi": true,
+      "native_formals": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/native-abi-inputs/native-unused-formals.json",
+      "named_bug": "Historical package loaded task+0x5d0 before the recorded NULL store at+0x70; replace with frozen current-source fixed version instead of replaying this known package fault."
+    }
+  ]
+}
