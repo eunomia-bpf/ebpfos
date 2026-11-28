@@ -352,7 +352,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
    另：`retirement-20261125.md` 的 stored-address holder 臂（1721）把保留量从 842 减到 381 个程序、释放 461 个、约还回 194 MiB slab，但**仍以同一个 cc1 OOM 失败**，所以减少保留量没消除构建环 OOM。
 7. **RQ3 的"还缺"写成"—"（本条已解决）。** 2400 原文写明 "No peer instruction-body hit is claimed"，没有穷尽地证明 peer 零执行；两组合都是 trusted、不计时。§三 RQ3 行与 §七 RQ3 行现在都带这句，状态写成"完成（功能）"而不是"完成"。2235 同向：peer 是同一全局驱动版本下的第二个被观测接口，所以"peer 零执行"本来就不成立。
 8. **"match native Linux" 的 native 是自己的 Native 构建。** LTP/kselftest 比的是带补丁的 Native 和 AOT，不是原版 Linux，eval.tex Setup 也只写了一台共享主机。will 上的新运行（stock、第 8 项、退役、第 24 项）在另一台主机上，和 phobos 上的表混用时，主机不同这一点没有在论文里说明。
-9. **摘要说"a switch takes effect at one instant"。** Native virtio 冷发布中位 17.8 s，AOT 52.6 ms；第 8 项观察到进行中的操作跨更新保持旧版本。后者和"每个逻辑操作只在一个版本下运行"一致，但"一瞬间"需要说清楚是策略切换（约 0.04–0.23 ms），不包括冷发布。
+9. **摘要说"a switch takes effect at one instant"。** Native virtio 冷发布中位 17.8 s，AOT 52.6 ms；第 8 项观察到进行中的操作跨更新保持旧版本。后者和"每个逻辑操作只在一个版本下运行"一致，但"一瞬间"需要说清楚**是哪个量**：策略更新系统调用中位 0.032686 ms / 最大 0.036433（Native virtio）、0.036842 / 0.038954（AOT virtio，component-within-boot-20261123），0.044866 / 0.059486（ext4 AOT 2471）；ext4 整组件 2259 的十次更新 0.054031–0.871327 ms；2317 的十二次逐步策略调用 0.062191–3.647284 ms、中位 0.169314。**没有一个是"约 0.04–0.23 ms"这样一个统一区间**——早先那行把不同来源的不同量并成了一个数，已改。冷发布（17.8 s / 52.6 ms / 几百到上千秒的括号）不在这个范围里。
 10. **摘要的主张缺证据（11-27/28 后部分补齐）。**
     - "from file systems and drivers to policies and system calls"：策略现在有两条真实构建并计时——W2 namei（2211，中位 +5.769 s）与 W3 Bazel action（2228，+10.45%），都 WITHDRAW（8e8b6431d1、14f169a4f8）；系统调用仍只有 case 4 的 map_create 版本和 per-task 系统调用表，namei select_portal 未做。所以这句可以写"策略已跑、代价为负"，不能写"策略可用"。
     - "zero run-time checks on ordinary calls"：只有 5 个命名位置的静态反汇编。
