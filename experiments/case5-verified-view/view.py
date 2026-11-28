@@ -218,6 +218,18 @@ def build_reproducers(args):
         return dict(case=name,source=str(source),binary=str(binary),
             build_returncode=returncode,elf_returncode=validation.returncode,
             bytes=binary.stat().st_size if binary.is_file() else None)
+    if args.selftest_group=='tstamp':
+        destination=args.tree/'inputs/correctness/case5/tstamp'
+        source=HERE/'tstamp/tstamp_test.c'
+        command=['cc','-O2','-Wall',str(source),'-o',str(destination/'tstamp_test')]
+        if args.dry_run:
+            print(json.dumps(dict(command=command,kernel_build=False,guest=False)));return 0
+        destination.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
+        with (args.out/'tstamp_test.build.txt').open('w')as log:
+            result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+        record=dict(describe('tstamp_test',source,destination/'tstamp_test',result.returncode),command=command)
+        (args.out/'build.json').write_text(json.dumps(dict(kernel_build=False,guest=False,records=[record]),indent=2)+'\n')
+        print(json.dumps(record));return int(record['build_returncode']or record['elf_returncode'])
     if args.selftest_group=='post718':
         destination=args.tree/'inputs/correctness/case5/post718'
         source=HERE/'post718-20261128/memfd_pos.c'
@@ -415,6 +427,9 @@ def application_arm(args):
     for binary in sorted((args.tree/'inputs/correctness/case5/mm').glob('*')):
         if binary.is_file() and os.access(binary,os.X_OK):
             files['kst/'+binary.name]=binary
+    if args.selftest_group=='tstamp':
+        files={'case5-view.py':Path(__file__).resolve(),
+            'kst/tstamp_test':args.tree/'inputs/correctness/case5/tstamp/tstamp_test'}
     if args.selftest_group=='post718':
         files={'case5-view.py':Path(__file__).resolve(),
             'kst/memfd_pos':args.tree/'inputs/correctness/case5/post718/memfd_pos'}
@@ -427,7 +442,7 @@ def application_arm(args):
     for name in sorted(key for key in files if key.startswith('kst/')):
         binary=Path(name).name
         command=('/bin/busybox sh -o pipefail -c "/'+name+' /service-data/nginx/lower-before | /bin/busybox cat"'
-            if binary=='splice_read' else '/'+name)
+            if binary=='splice_read' else '/'+name+' /service-data' if binary=='tstamp_test' else '/'+name)
         if gvisor:command=RUNSC+command
         tests+=('echo CASE5_TEST '+binary+' > /dev/console\n'
             '/bin/busybox timeout 40 '+command+' > /output/'+binary+'.out 2>&1\n'
@@ -493,7 +508,7 @@ def main():
     parser.add_argument('--prepare-runtime',action='store_true')
     parser.add_argument('--prepare-view',action='store_true',help='prepare retained census-selected objects with explicit verified requests')
     parser.add_argument('--build-reproducers',action='store_true',help='compile upstream userland overlayfs selftests only')
-    parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice','mm','post718'),default='overlayfs')
+    parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice','mm','post718','tstamp'),default='overlayfs')
     parser.add_argument('--service-data-disk',type=Path)
     parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')

@@ -35,8 +35,12 @@ def main():
     old_object, old_frames = retained[matches[0]][0], retained[matches[0]][4]
     stem = 'tstamp-' + args.function
     new_object, new_frames = stem + '.o.gz', stem + '.frames.tsv'
+    # The replaced row keeps the retained row's requested tier: the view asks
+    # for normal (verifier) loads, and the loader's own verdicts stay in the
+    # receipt. The component package's own `auto` spelling is a load mode, not
+    # a different request.
     retained[matches[0]] = [new_object, component[0][1], component[0][2],
-                            component[0][3], new_frames]
+                            retained[matches[0]][3], new_frames]
     files.pop(old_object, None)
     files.pop(old_frames, None)
     files[new_object] = str(out/new_object)
