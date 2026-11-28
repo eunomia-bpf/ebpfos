@@ -92,7 +92,7 @@ def guest_head_watch():
             try:
                 attr = ctypes.create_string_buffer(128)
                 struct.pack_into('<IIQQQQQIIQQ',attr,0,5,128,0,1,0x500af,0,
-                                 4|16|64,1,4,address,1)
+                                 4|16|64,1,4,address,8)
                 struct.pack_into('<Q',attr,96,0xff03ff)
                 fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
                 if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')

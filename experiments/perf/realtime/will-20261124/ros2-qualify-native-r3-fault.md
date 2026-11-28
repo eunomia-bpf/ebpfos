@@ -1722,3 +1722,11 @@ passes1,while the frozen arch/x86/kernel/hw_breakpoint.c execution branch
 accepts only sizeof(long),8on this target. Correcting that descriptor does
 not change the image,component,publication checks or benchmark. No scoped
 metrics are available,and no unchanged timed cohort is repeated.
+
+
+The observer's execute descriptor now supplies bp_len8,matching the frozen
+x86 ABI. The diff changes that one descriptor field;Python parses. Actual
+registration and allocation/release correspondence remain to be observed.
+This is an untimed continuation for the named EINVAL observer defect;the
+recording package,first-arm command,RAW filters and600s diagnostic remain
+unchanged. No scoped timed run is submitted on the failed retention body.
