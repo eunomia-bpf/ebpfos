@@ -404,7 +404,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 | Case 2 | 部分 | 检查器 10/10 拒绝；按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921），中位 −1.708 / −0.652 / −16.950 / −0.177 s；首个 kept 收益 1623，距 producer 1452 共 25,777.788270558 s；tcp_poll 中位 −87.8 ms 但 verified 0 | will-agent-20261124（d06a80de48）、case2-result.md（78289b0587）、9b2312e512 |
 | Case 3 | 部分 | 超限比 1.662，19/20；PREEMPT_RT 对照已跑（超期 0.108% vs Native 0.759%），作用域臂仍阻塞 | ros2-scoped（10c8e95a68），will-20261127/preempt-rt.md（4c0229a235） |
 | Case 4 | 部分 | 按请求：完整请求代价 1.672/1.559（负收益）；整驱动在线换上 2235：p99 −0.482290 ms / −4.61%、吞吐 +4.36%（KEEP）；ext4 在线 2259 −32.6 TPS（WITHDRAW） | request-http（e041b5c002），upstream-live-20261128（152d7924d0） |
-| Case 5 | 部分 | 静态 61.7%（1,368/2,218）；容器相对 Native 视图外：gVisor 0.073（2008 的 637.83 对 1618 的 8,778.70）、verified 视图 0.676（1622）；容器/peer 隔离比：gVisor 0.051、stock VM 0.918、Native 0.996；7.1.8 后 memfd 文件位置回归视图内外都 FAIL；3 个 CVE 仍缺 | case5-verified-view（ddecdcdb79）；gvisor-20261127（370426148f）；gvisor-vm-20261124（048ec1cdf0）；post718-20261128（bc5b2614b7） |
+| Case 5 | 部分 | 静态 61.7%（1,368/2,218）；容器相对 Native 视图外：gVisor 0.073（2008 的 637.83 对 1618 的 8,778.70）、verified 视图 0.676（1622）；视图内臂 1674：nginx 为 native 的 69.9%、PG 93.3%，视图本身（同镜像 aot-out → 视图内）nginx −10.9%、PG +3.8%、26/26 程序退出码相同；容器/peer 逐臂比值 gVisor 0.038–0.059、stock VM 0.895–1.150、Native 对照 0.723–1.286；phobos 三臂 2360–2362 的视图内 1,368 次加载全 trusted；7.1.8 后 memfd 回归内外都 FAIL；3 个 CVE 仍缺 | case5-verified-view（ddecdcdb79）；gvisor-20261127（370426148f）；gvisor-vm-20261124（048ec1cdf0）；post718-20261128（bc5b2614b7） |
 
 ---
 
