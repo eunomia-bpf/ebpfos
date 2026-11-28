@@ -1,0 +1,1 @@
+{"bytes": 179301981, "parts": ["allocator.trace.gz.part0000", "allocator.trace.gz.part0001", "allocator.trace.gz.part0002", "allocator.trace.gz.part0003"], "encoding": "Concatenate parts in listed order to recover the original gzip bytes."}

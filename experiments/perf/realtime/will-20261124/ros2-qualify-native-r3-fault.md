@@ -2159,3 +2159,55 @@ pass also selects preceding valid unlinks for linked-free candidate pages,
 so their history is not limited to pages already identified by an invalid
 unlink. Actual registrations, delivered loss and earlier ownership remain
 pending. No scoped latency or TPS result exists.
+
+## All-head software observation2349 and bounded reader2357
+
+2349/trial1795899662940253444 ended21:11:05UTC,return1 at the original
+600s diagnostic bound. All16 RAW descriptors and8 hardware head watches
+registered0; both software probes opened4/4 CPUs. The5700 serial lines
+contain8head notices,1166lifecycle records and0completion markers,with
+no delivered BUG/Oops/RIP frame. This is an incomplete publication,not
+a repaired allocator. The2619750984-byte stream is retained as179301981
+compressed bytes;collector error0 and the1GiB compressed bound was not hit.
+
+The first retained reader2352/trial1795900285913393790 failed with
+MemoryError while duplicating samples into its per-page join under8GiB AS.
+The broad free predicate had expanded target pages to ordinary page reuse.
+Its144492110-byte intermediate report and complete trial are retained.
+85412bc9e2 keeps the full raw input and all observation counts,while
+restricting the derived free-candidate/page join to old links naming an
+actually notified order0 head. No guest or publication behavior changes.
+
+2357/trial1795901066822745079 returned0 in39.339s on the same raw input,
+decoding all2619750984bytes. It counts9652100software unlinks,13680hardware
+samples,12472decision allocations,4767decision frees of26distinct pointers,
+and49240broad free observations. There are48loss records/110995lost events.
+No delivered software unlink has prev!=head or next==node;none of the broad
+free observations has an old link naming the24notified order0 heads.
+This does not exclude a missing earlier mutation or establish a repair.
+Hardware store PCs inside the kprobe trampoline are retained as addresses;
+they are not assigned a Native allocator offset without correspondence.
+All47finalraw/report/selected-trial files,including ordered byte-exact gzip
+parts,are retained in component/recording-results/software-all-run-2349.
+
+The all-allocation software stream did not reach completion within the
+original bound. The next diagnostic uses2349's retained8zone/CPU head
+addresses before asynchronous notifications to filter prev!=head directly
+in the existing perf observer. It separately records free insertions whose
+old links name those24heads. The actual guest notices and seed correspondence
+are reported beside the result,never used to permit/refuse publication.
+There are no hardware head traps in this seeded mode. Self-next with an
+otherwise matching prev is outside its unlink predicate;the raw free
+observations and their coverage are reported separately. No allocator,
+component,benchmark command,timeout,image,Native or paper is changed.
+
+2358/trial1795901335894513187 selected VERIFY/kvm/8GiB reference,
+12GiB AS,starts21:28:58UTC with14GiB available at preflight. The original
+recording package,untimed first arm and600s bound are unchanged. Four actual
+shells pass sh-n and the staged observer parses. Actual filter registration,
+seed correspondence,loss and earlier invalid unlink remain pending.
+The earlier observed invalid new_slab unlink remains
+__rmqueue_pcplist+0x7f2 through ebpfos_rule_resolve+0x3f and
+ebpfos_operations_for_object+0x8c;the preceding decision-put release path
+does not establish a double free. No corrected publication or new scoped
+deadline,execution p99,completion-interval p99/max or TPS is claimed.
