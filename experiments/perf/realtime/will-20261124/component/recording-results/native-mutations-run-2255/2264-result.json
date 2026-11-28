@@ -1,0 +1,29 @@
+{
+  "job": 2264,
+  "returncode": 0,
+  "bytes": 12894409147,
+  "loss_markers": 2341,
+  "selected_count": 236268,
+  "invalid_count": 1,
+  "trace_lifecycle_count": 1951,
+  "fault_function": "__rmqueue_pcplist",
+  "fault_offset": "0x7eb",
+  "fault_cpu": 3,
+  "fault_time": 465.589318,
+  "next_zero": true,
+  "prev_poison": true,
+  "node_is_head_first": true,
+  "root_correspondence": [
+    {
+      "function": "ebpfos_ptview_bind.root",
+      "time": 465.589174,
+      "cpu": 3,
+      "pfn": 19298577,
+      "page": 18446719884534886848,
+      "owner": 18446612687337963520
+    }
+  ],
+  "root_to_fault_seconds": 0.00014399999997749546,
+  "writer": "unidentified",
+  "boundary": "Trace identifies a seventh root omitted from serial-ring subset; selected mutations do not yet contain its complete preceding history."
+}

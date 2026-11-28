@@ -1,0 +1,13 @@
+{
+  "job": 2265,
+  "trial": "1795865202017428907",
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T11:26:44.724026343Z",
+      "start": "2026-11-28T11:26:44.840276492Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "heavy",
+  "code_commit": "baeb48e074"
+}

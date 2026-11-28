@@ -1125,3 +1125,19 @@ headers with their following numeric fields.2264/trial1795864956838964423
 selects VERIFY/heavy against the same gzip;no guest or timed arm is started.
 The original trace remains unchanged. The cause,corrected component and new
 scoped performance row remain pending;the prior comparison rows stand.
+
+2264 completed11:23:48UTC,return0. It retains one invalid unlink at
+__rmqueue_pcplist+0x7eb,CPU3,time465.589318:node=page+8=first,next0,
+prev=LIST_POISON2. The1951 same-clock lifecycle records include seven
+root allocations;the faulty descriptor is the seventh root at465.589174,
+144us before the failing table allocation. That root was absent from the
+1650 serial-ring subset. Its selected preceding mutations include valid
+CPU0 unlink/free traffic,with the last selected successful unlink at
+465.579788. This is a descriptor/clock correspondence,not yet the earlier
+writer. The first filtered pass did not select all events for this page.
+
+baeb48e074 adds this now-identified descriptor/node to the existing parser
+targets and retains the failing PCP head's mutations within100ms of the
+fault.2265/trial1795865202017428907 selects that retained-data continuation
+as VERIFY/heavy. Full2264 selected rows,lifecycle correspondence,receipt and
+resources are retained beside2255. No guest or timed command is rerun.
