@@ -603,8 +603,10 @@ echo $? > /output/stress.rc
         child = output/'after-bootstrap.sh'
         stop_trace = (capture_end('ptview-pages', streamed=True)+
             '/bin/busybox cat /output/ptview-pages.trace-stats > /dev/vport0p1\n')
-        child.write_text(trace+child.read_text().replace(
-            'exit "$status"',stop_trace+'exit "$status"',1))
+        # Console-only lifecycle observation retains notifications without probes.
+        if config['page_lifecycle_ring'] is True:
+            child.write_text(trace+child.read_text().replace(
+                'exit "$status"',stop_trace+'exit "$status"',1))
     if config.get('boot_only'):
         # Keep the full mapped input payload and the normal QMP/pinning path.
         # This diagnostic launches no ROS2 workload or component publisher.

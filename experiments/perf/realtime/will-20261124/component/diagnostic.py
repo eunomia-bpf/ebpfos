@@ -23,7 +23,7 @@ def main():
     a = p.parse_args()
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
-                  page_lifecycle_ring=not a.watch_pcp)
+                  page_lifecycle_ring='console' if a.watch_pcp else True)
     a.out.mkdir(parents=True, exist_ok=True)
     config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
         '-chardev', 'file,id=ptviewtrace,path='+str(a.out/'allocator.trace'),
