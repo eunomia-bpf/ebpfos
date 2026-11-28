@@ -52,14 +52,21 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
     if dry_run:return dict(records=records,Source_frontends_requested=False,
         image_compilation=dict(CC=0,LD=0,AR=0),dry_run=True)
     out.mkdir(parents=True,exist_ok=True)
+    # Several translation units name the same projected input. Restore that
+    # shared input once before dispatching independent make trees: restoration
+    # replaces its compressed representation, so two readers cannot consume it.
+    flat=set()
+    for item in records:
+        overlay=Path(item['proposal'])/'effective-source-overlay.json'
+        if not overlay.exists():continue
+        for row in json.loads(overlay.read_text())['roots']:
+            if not row.get('external-contents'):continue
+            path=Path(row['external-contents']).resolve()
+            if not path.exists()and any(Path(str(path)+suffix).exists()for suffix in ['.xz','.zst']):
+                flat.add(path)
+    if flat:restore_retained(sorted(flat),out/'flat-input-restoration',jobs=jobs)
     def one(item):
         proposal=Path(item['proposal']);paths=set()
-        overlay=proposal/'effective-source-overlay.json'
-        if overlay.exists():
-            flat=[Path(row['external-contents'])for row in json.loads(overlay.read_text())['roots']
-                  if row.get('external-contents')and not Path(row['external-contents']).exists()
-                  and any(Path(row['external-contents']+suffix).exists()for suffix in ['.xz','.zst'])]
-            if flat:restore_retained(sorted(set(flat)),proposal/'named-fault-flat-inputs',jobs=jobs)
         for directory in [proposal,*map(Path,item['units'])]:
             for packed in directory.iterdir():
                 if packed.name.endswith(('.bc.zst','.bc.xz')):
