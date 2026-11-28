@@ -142,12 +142,14 @@ if a.m10:
     memory.sort(key=lambda r:r['index']);csvout('memory-every-ten-switches.csv',memory)
     qualified=[r for r in phases if r.get('in_flight_at_publication')is True and r.get('in_flight_body_matches_phase')is not None]
     witnessed=[r for r in phases if r.get('methods_executed',0)>0]
+    hardware=[r for r in read_json(a.source/'witness.json',[])if r.get('hardware_hit') and not r.get('retirement_watch')]
+    scope_known=[r for r in hardware if r.get('task_matches_application')is not None]
     summary.update(decision='OBSERVATIONS_ONLY',complete=len(phases)==a.switches,
         primary=None,pairs=0,segments=None,m10_controller_returncode=source.get('m10_controller_returncode'),
         memory_every_ten_switches=memory,scope='original four-family M10 probes under continuous nginx/Redis; each phase publishes then restores; hardware witnesses sample body identity, not exhaustive instruction traces',
         m10_guarantees=dict(
             operation_version_consistency=dict(qualified_phases=len(qualified),body_mismatches=sum(r['in_flight_body_matches_phase']is False for r in qualified),multiple_observed_bodies=sum((r.get('bodies_recorded')or 0)>1 for r in qualified),limit='existing in-flight operation interval plus sampled body identity; not exhaustive nested entry/return tracing'),
-            other_scope_execution=dict(witnessed_phases=len(witnessed),other_task_hits=sum(r.get('other_task_executions')or 0 for r in witnessed),limit='hardware-hit population only; task identity and phase match retain their original scope'),
+            other_scope_execution=dict(witnessed_phases=len(witnessed),hardware_hits=len(hardware),hits_with_scope_identity=len(scope_known),scope_unknown_hits=len(hardware)-len(scope_known),other_task_hits=sum(r.get('task_matches_application')is False for r in scope_known),limit='hardware-hit population only; task identity and phase match retain their original scope'),
             deferred_completion=dict(phases=len(phases),completed=sum(r.get('deferred_completed')is True for r in phases),crossed_switch=sum(r.get('deferred_crossed_switch')is True for r in phases),limit='original AIO/timer completion fields; callback version inheritance is separate'),
             withdrawn_code_dispatch=dict(status='UNOBSERVED',limit='post-detach watched-root population is reported separately; physical invalidation must be joined to that observation')))
     watched=[r for r in read_json(a.source/'witness.json',[])if r.get('retirement_watch')]
