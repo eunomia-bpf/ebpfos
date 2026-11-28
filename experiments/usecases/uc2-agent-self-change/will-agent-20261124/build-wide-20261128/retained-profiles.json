@@ -1,0 +1,68 @@
+[
+  {
+    "job": 2049,
+    "source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/profile-2049/kernel-profile.json.gz",
+    "metadata": {
+      "sampler_exit_reason": "incomplete_qmp_stream",
+      "sampler_thread_cpu_seconds": 0.7161056690000001,
+      "sampler_wall_seconds": 114.33088084496558,
+      "instrumented": true,
+      "aggregate_cpus": 4,
+      "requested_snapshots": 36000,
+      "interval_seconds": 0.1,
+      "rip_count": 3620,
+      "phase_events": {
+        "BUILD_START": 10259383.286579384,
+        "BUILD_END": 10259813.27666226
+      },
+      "overlap_end_observed": true,
+      "sampling_valid": false,
+      "collection_valid": false,
+      "symbolization_status": "complete",
+      "window": "bounded prefix of host-observed BUILD execution",
+      "attribution": "all guest vCPUs, including concurrent services; not task-filtered",
+      "event_timing": "host serial polling; not exact guest task timestamps",
+      "observer_cost_scope": "sampler thread CPU only; excludes QEMU-side work and workload perturbation",
+      "hit_requested_budget": false,
+      "sampler_still_running": false,
+      "symbolization": "guest text symbol within image ELF function extent; other addresses unresolved",
+      "image_slide_bytes": 0,
+      "user_or_unknown_samples": 2366
+    }
+  },
+  {
+    "job": 2085,
+    "source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/profile-2085/kernel-profile.json",
+    "metadata": {
+      "sampler_exit_reason": "overlap_end_or_shutdown",
+      "sampler_diagnostics": {
+        "observation_ns": 3781842009,
+        "rounds": 1628
+      },
+      "sampler_thread_cpu_seconds": 1.25940151,
+      "sampler_wall_seconds": 166.90721645578742,
+      "instrumented": true,
+      "aggregate_cpus": 4,
+      "requested_snapshots": 36000,
+      "interval_seconds": 0.1,
+      "rip_count": 6512,
+      "phase_events": {
+        "BUILD_START": 10275527.939622544,
+        "BUILD_END": 10275694.84678727
+      },
+      "overlap_end_observed": true,
+      "sampling_valid": true,
+      "collection_valid": true,
+      "symbolization_status": "complete",
+      "window": "bounded prefix of host-observed BUILD execution",
+      "attribution": "all guest vCPUs, including concurrent services; not task-filtered",
+      "event_timing": "host serial polling; not exact guest task timestamps",
+      "observer_cost_scope": "sampler thread CPU only; excludes QEMU-side work and workload perturbation",
+      "hit_requested_budget": false,
+      "sampler_still_running": false,
+      "symbolization": "guest text symbol within image ELF function extent; other addresses unresolved",
+      "image_slide_bytes": 0,
+      "user_or_unknown_samples": 4917
+    }
+  }
+]
