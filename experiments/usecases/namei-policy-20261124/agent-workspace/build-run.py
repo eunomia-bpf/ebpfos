@@ -54,6 +54,8 @@ exit "$status"
    before=[i for i,t in known if t<=start];after=[i for i,t in known if t>=end]
    lo=before[-1]if before else 0;hi=after[0]if after else len(host)-1;selected=host[lo:hi+1]
    (armhost/'host-contention.jsonl').write_text(''.join(json.dumps(x)+'\n'for x in selected));brackets=dict(start=bounds['START'],end=bounds['END'],has_sample_before_start=bool(before),has_sample_after_end=bool(after))
+   observed=[x['monotonic_ns']for x in selected if'monotonic_ns'in x]
+   if observed:brackets.update(first_sample_minus_start_ns=observed[0]-start,last_sample_minus_end_ns=observed[-1]-end)
   metrics=contention_metrics(armhost,run=out/'run'/condition);metrics['scope']='host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation';metrics['boundaries']=brackets;(armhost/'contention.json').write_text(json.dumps(metrics,indent=2)+'\n')
   arm=dict(host=metrics)
   for key,name in [('build','build-metrics.json'),('worker','worker.json'),('lifecycle','arm-result.json'),('lease','lease-result.json'),('publication','publication.json')]:
@@ -70,6 +72,7 @@ exit "$status"
  else:success=False
  if row['guest']:
   success=success and len(row['guest']['rows'])==2 and all(x['lower_before']==x['lower_after']for x in row['guest']['rows'])
+ else:success=False
  if e['worker']and o['worker']:success=success and e['worker']['cgroup']==o['worker']['cgroup']and'/agent-build'in e['worker']['cgroup']
  row['required_outcomes_passed']=bool(success);(out/'result.json').write_text(json.dumps(row,indent=2)+'\n');print(json.dumps(dict(pair=pair,delta_ns=row.get('delta_ns'),required_outcomes_passed=bool(success))),flush=True);return row
 

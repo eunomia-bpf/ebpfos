@@ -1,0 +1,12 @@
+{
+  "prepare_only": true,
+  "prepared_pairs": 5,
+  "guests_executed": 0,
+  "image_build": false,
+  "new_build_disk": false,
+  "cgroup": "/sys/fs/cgroup/agent-build",
+  "same_guest_per_pair": true,
+  "source_task": "experiments/perf/attribution/compilation.py:guest_build",
+  "source_workload": "libbpf",
+  "rule_commit": "340d3d943332ff5e875522f733bb1c2a2de6307c"
+}

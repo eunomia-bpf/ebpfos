@@ -42,3 +42,7 @@ FUSE_FS=n，guest无FUSE。FUSE条件、完整四条件比较及真实五对buil
 cohort-2208保留20个完整raw压缩包及SHA256、source-result.json、arms.json、per-boot.csv、pairs.csv、summary.csv/JSON、原命令与报告作业2209。RSS采样峰421650432B、PSS采样峰381847552B（4个进程使用RSS fallback），12GiB参考预算未超，既有owner journal当前live成员0；不当成完整程序内存/生命周期证明。
 
 可用条件的这一次cohort已结束，不重复运行。完整FUSE/真实build比较仍受冻结配置约束；继续后续独立任务时保留这个未完成项。
+
+## 07:02Z real-task continuation
+
+Coordinator explicitly authorizes replacing FUSE with the available namespace/OverlayFS workspace for the real five-pair task; the FUSE gap no longer blocks that run. The rule is recorded first in build-plan.md (340d3d9433): median(eBPFOS−Overlay build wall_ns)<0 with existing successful build/ELF, workspace/lower integrity and publication/restoration. Each pair uses one guest and the identical agent-build cgroup for both arms, original standalone compilation.guest_build command, read-only existing workload disk, fresh branch outputs and fixed alternating order. No new build disk or duplicate Linux/services cohort. The existing CASE marker observer is active, with original raw host samples bracketed per arm and independent guest counters. Preparation yielded five scripts/metadata without a guest; this is not a measured result. W3 code is retained uncompiled until this real task ends.
