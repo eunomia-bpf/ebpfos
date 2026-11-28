@@ -74,7 +74,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 ### 6. 执行计数（bpf_stats）超过"running" —— 部分
 
 - bpf_stats 两臂都启用，但登记程序名为 0。这个接口不覆盖静态 AOT 定义，所以执行总数记为 unknown。
-- 宿主 perf kvm 作业 2303（restore-wait-20261123/item7，10c8e95a68）：95.71302034 s 内 1,599,204 条 guest RIP（698,780 条落在 ELF 函数范围内、900,424 条在外），映射到 996 个不同函数起址。这是偏向 VM exit 的下界，和 31,692 个 running 定义相比约 3.14%。
+- 宿主 perf kvm 作业 2303（restore-wait-20261123/item7，10c8e95a68）：95.71302034 s 内 1,599,204 条 guest RIP（698,780 条落在 ELF 函数范围内、900,424 条在外），映射到 996 个不同函数起址。这是偏向 VM exit 的下界，和 **31,691 个从 boot 运行的定义**（`running_ebpf_from_boot`，`measure/rungs/04-isolation/2026-11-20/analysis.md`）相比约 3.14%——注意 31,692 是**定义总数**，两者差 1，我先前把这一句的 31,691 误改成 31,692，已改回。
 
 11-26 补充（`retirement-20261125.md` §4，b6d4eaf4eb）：**最终 AOT 镜像上按负载的计数已有**——QMP `info registers -a` 停全部 vCPU 采样，nginx 10 轮 13,048 样本 / 495 个不同定义，Redis 14,640 / 254，PostgreSQL 14,640 / 200，ROS 2 单臂 744 / 24；三者并集 614，加 ROS 2 的 pollwake 共 615。与 2303 的 996 起址并集 **1,286 个不同入口，其中 1,165 个属于镜像的 31,692 个定义（3.68%）**。记录同时写明取样偏置：停 vCPU 读寄存器会把等锁方的自旋慢路径算进采样（nginx cycle 1 的 `queued_spin_lock_slowpath` 占 in-definition 样本 53.1%），所以**集合可用、频率不可用**。
 
@@ -295,7 +295,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 | RQ | 状态 | 依据与缺口 |
 |---|---|---|
-| RQ1 自动化与覆盖 | 部分 | 六个数已发布，但 01/02 来自 7538567c23；LTP 214、kselftest 125 一致；执行计数下界 996（phobos），并入最终镜像四个计数臂后 **1,286 个不同入口 / 31,692 个定义的 3.68%**（b6d4eaf4eb） |
+| RQ1 自动化与覆盖 | 部分 | 六个数已发布，但 01/02 来自 7538567c23；LTP 214、kselftest 125 一致；执行计数下界 996（phobos），并入最终镜像四个计数臂后 **1,286 个不同入口 / 31,691 个从 boot 运行定义的 3.68%**（分母 31,692 是定义总数；b6d4eaf4eb） |
 | RQ2 换成不同实现 | 部分 | virtio、ext4 全包换上并回滚，Native/AOT 各 10 对；差别不可归因；策略：**W2 namei 真实构建已跑并撤回**（中位 +5.769 s，8e8b6431d1），**W3 Bazel action 已跑并撤回**（+395.42 ms / +10.45%，14f169a4f8），W1 1429 的 1,293 个根只编出 655 个（2214b99ea4）未运行；系统调用：namei select_portal 未开始；case 4 P1 mballoc 十格终局 incomplete（693995ca44）；第 21 项首轮 14 个版本 824 行中 43 行产出、781 行 producer 失败（7508b77419、b448d997d9），此后**在线换上有结果**：2317 的 12 个记录 11 个（91.67%）至少一个 text entry 上线，2324 的 79 个提交 34 个（43.04%）至少 1 个上线、31 个干净加载；另 virtio 整驱动 2235 KEEP（p99 −4.61%） |
 | RQ3 组合 | 完成（功能） | M10 16 个阶段；ext4 两个 cgroup 2385/2400；case 4。都是 trusted 层；2400 写明没有证明 peer 零执行 |
 | RQ4 保证 | 部分 | 第 8 项完成（混用 0）；退役缺口 2472 只靠实验侧 holder 绕开（见矛盾 6）；重复启动 Native 6 次 2 过 4 败，AOT **8 次 4 过 4 败**（1417 是第 8 次，关账后到 8；早先的"AOT 7 次 3 过"是 1417 关账前的数），失败原因是 guest OOM 或 HTTP 连续性；释放代码派发观测为 0：Native 646 次回调、AOT 765 次 |
@@ -318,7 +318,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | A7 case 决定性数字 | 部分 | case 3 有 PREEMPT_RT 对照（4c0229a235）；case 5 有 gVisor 容器臂 0.073（370426148f）、will 上 4,096 MiB 三臂（1674: nginx 视图内为 native 的 69.9%、视图本身 −10.9%）、VM 对照（048ec1cdf0）与 7.1.8 后回归（内外都 FAIL，bc5b2614b7）；3 个 CVE 与 case 3 作用域臂仍缺 |
 | B1 真实更新流 | 部分 | 清单完成 26 个上游步骤（73c50b33a3）；**2317 在线跑通**：12 个记录中 11 个至少一个 text entry 上线（91.67%）、4 个全部产出上线（33.33%），19 trusted / 0 verified；逐步策略系统调用中位 0.169 ms；**2324 固定版本流**：79 个提交 34（43.04%）至少 1 个上线、32（40.51%）全部上线，100 次更新逐次最大间隔 10.935/26.446/51.933 ms（f79647c6ac、b5d78b99c3） |
 | B2 对照表 | 部分 | 8 行，case 5 一行待数据 |
-| B3 执行计数 | 部分 | 996 下界（2303）+ 最终镜像四臂，并集 1,286 个不同入口 / 3.68% |
+| B3 执行计数 | 部分 | 996 下界（2303）+ 最终镜像四臂，并集 1,286 个不同入口 / 31,691 个运行定义的 3.68% |
 | 1 | 部分 | 见审稿项 1 |
 | 2 | 完成 | e01ae929b6 |
 | 3 | 完成（功能）/部分（代价） | 见 case 1 |
@@ -374,7 +374,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 - ext4 692 个最终 IR：Native 2470 的 runtime-inputs 里 IR 为 0，README 说 IR 留在 phobos-vt；完整的回调和别名普查因此做不了。
 - 2396/2397 的完整原始 guest 归档。CSV、receipt 已进 Git。
-- 执行计数 996 的原始 perf 数据（2303）。11-26 起在同一最终镜像上补的计数臂（`retirement-20261125.md` 第 4 节，nginx/Redis/PostgreSQL/ROS 2）把集合并到 1,286 个不同入口，其中 1,165 个在镜像的 31,692 个定义内（3.68%）；原始在 will。
+- 执行计数 996 的原始 perf 数据（2303）。11-26 起在同一最终镜像上补的计数臂（`retirement-20261125.md` 第 4 节，nginx/Redis/PostgreSQL/ROS 2）把集合并到 1,286 个不同入口，其中 1,165 个在镜像的 31,692 个定义内、即 31,691 个从 boot 运行的 3.68%；原始在 will。
 - LTP 1975、kselftest 1976、真实应用 1950–1952、编译 2094、M10 1812、case 1/2/4、ROS2 2153、case 5 2360–2362 都是 phobos 时期的作业。Git 里有汇总和小 CSV，完整原始归档在 phobos 的 raw 目录。
 - case 5 phobos 三臂的单窗口服务吞吐和尾延迟只在 phobos exports 里。
 - **2472 的 producer 包**：producer 2474/2475 已在 Git（2,442 个成员、842 个运行时对象），但**0 个最终 IR**，所以 2472 的调用面无法从 Git 重新读出（`callback-release-20261124/analysis.md`，184a700a5d）。
@@ -394,7 +394,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 | 3 原版基线 | 部分 | stock（1395）nginx 43,550.24 req/s、PG 3,469.48 TPS、Redis GET 37,343.40/s；1950–1952 的 Native/AOT 为 65,833.10/58,244.38、4,448.23/4,125.81、110,944.73/110,981.64；**两批不同轮次与主机负载，不能相除**；同轮次三臂在 1626–1646 | results-1395（309f2d6670），`three-way-20261128.md`，quiet-host（11cca0b519） |
 | 4 verify 数字 | 完成（有旧镜像问题） | 66.2–70.0% | numbers.tex，eval.tex |
 | 5 LTP/kselftest | 完成 | 214/214，125/125 | e345a1a264，f65ca35e26 |
-| 6 执行计数 | 部分 | 下界 996（2303），与最终镜像四个计数臂（495/254/200/24）并集 **1,286 个不同入口**、其中 1,165 个在 31,692 个定义内（3.68%） | item7（10c8e95a68），retirement-20261125.md 第 4 节（b6d4eaf4eb） |
+| 6 执行计数 | 部分 | 下界 996（2303），与最终镜像四个计数臂（495/254/200/24）并集 **1,286 个不同入口**、其中 1,165 个在 31,692 个定义内、占 31,691 个运行定义的 3.68% | item7（10c8e95a68），retirement-20261125.md 第 4 节（b6d4eaf4eb） |
 | 7 零检查代价 | 部分 | 静态直接调用；规则 0/1/16 是噪声 | 6a5e88c459，59bd8d1644 |
 | 8 切换停顿 | 部分 | M10 发布 13.3 ms、间隔最大 111 ms；更新系统调用中位/最大 0.0327–0.0595 ms（virtio、ext4 2471 三次；2259 与 2317 更高，逐条见 §五 9）；Native 冷发布 17.8 s；**11-28 补整组件**：virtio 100 次更新逐次最大响应间隔 10.935/26.446/51.933 ms（min/中位/max），ext4 十次更新 PG 间隔 107.054–1,115.719 ms、HTTP 9.220–29.923 ms；冷发布仍是整个 loader（141.2 s / 1,034.9 s 括号，非原子切换） | 2ed81a3d1a，acd954a799，9644c7d158，b5d78b99c3，152d7924d0 |
 | 9 体积内存 | 部分 | bzImage 1.335 倍；MemTotal 差 15,128 KiB；启动后 MemAvailable 差 17,456 KiB、Slab 差 78 KiB（nginx 十臂中位）；ext4 整版本 JIT 24,425,202 B；只保留存地址可达的 381 个程序后 17,309,535 B（−7,115,667） | final-image-footprint（2ed81a3d1a），retirement-20261125.md §1（a21368e553） |
@@ -461,7 +461,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 | 3 原版 Linux 基线和真实应用 | 完成 | 第 26 项安静主机四种负载各 10 轮（3fc22b9429）：nginx Native/原版 0.782、AOT/原版 0.627；PostgreSQL 0.530、0.503；Redis GET 0.888；编译 0.873、0.922；Native 缺半虚拟化支持的配置差别写在旁边 |
 | 4 verify 一节重写 | 暂停 | operator："不需要花时间改论文."；数字在 docs/evaluation.md |
 | 5 最终镜像上的 LTP/kselftest | 完成 | LTP 214、kselftest 125 与 Native 一致 |
-| 6 执行过的函数数 | 下界 996；连同最终镜像四个计数臂并集 1,286（3.68% of 31,692） | 原始数据在离线的 phobos-vt；计数臂在 will（b6d4eaf4eb）；operator："跑完一遍不允许跑第二遍" |
+| 6 执行过的函数数 | 下界 996；连同最终镜像四个计数臂并集 1,286（3.68% of the 31,691 that run from boot; 1,165 of 31,692 definitions） | 原始数据在离线的 phobos-vt；计数臂在 will（b6d4eaf4eb）；operator："跑完一遍不允许跑第二遍" |
 | 7 零检查微基准 | 不做 | operator："要做到真实的应用, 不要跑 micro 了"；反汇编核对完成（6a5e88c459） |
 | 8 切换停顿 | 完成 | 发布中位 13.30 ms（efaa31d86b）；更新流换上中位 87 ms、撤回中位 0.24 ms |
 | 9 体积和内存 | 完成 | 规则代价（59bd8d1644）；保留旧版本 JIT 24.4 MB，只保留存地址程序后 17.3 MB（a8d4868a33） |
