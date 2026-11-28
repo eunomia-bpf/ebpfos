@@ -403,3 +403,32 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | 12 103 对真实修复 | 有结果 | 未抓到上游缺陷，102 对写明未定原因 |
 
 另：AOT ext4 分层替换完成（1720，c83292f1b4），99 个 verified、743 个 trusted 按请求加载，800/800 入口换上并恢复。
+
+---
+
+## 2026-11-27 / 11-28 结果（DATA，逐条一个记录、一个作业、一个提交；只写记录里有的）
+
+读法同前：每条一行，数字取自括号里的记录文件，提交是本仓里发布该记录的提交。没写“配对”的就是单次或并列窗口，不能当因果比值。
+
+| 项 | 记录与提交 | 数字 |
+|---|---|---|
+| case 1 Redis 内核 GET r2（2097） | experiments/usecases/uc1-specialized/redis-tcp-20261127/analysis.md（364b9e50cc） | 五对，GET 吞吐差中位 **+2,901.23 req/s**，p99 差中位 **−0.072 ms**，按预写中位规则 **KEEP**；trusted 2 / verified 0，发布恢复 2/2，值不符 0 |
+| case 1 Redis 修正 GET 组（2144） | 同上，`cohort-2144` | 五对，GET 差中位 **+50,327.46 req/s**（配对相对 +144.9179%），p99 差中位 **−2.016 ms**，**KEEP**；对照 34,728–36,645、候选 83,285–88,834 GET/s；36 字节 GET、16 字节 key、256 字节 value、DB0 |
+| case 1 nginx 静态 GET（2159） | experiments/usecases/uc1-specialized/nginx-http-20261128/analysis.md（f9753fde9b） | 差中位 **+60,099.85 req/s**（+473.2273%），p99 差中位 **−5.542 ms**（−19.7871%），**KEEP**；pair 2 的 p99 反而 +49.9 ms。2159 的 pair-02 stock 臂在 drain reader 里以 ESRCH 失败，续跑 2162 复用九臂、只重跑该 stock 臂（修复 6016cfcd86） |
+| case 1 nginx 运行中切换（2177） | experiments/usecases/uc1-specialized/live-combinations-20261128/analysis.md（89fd5a9a95） | 同一客户端连续 91 s，前/中/后 **27,437.886 / 216,307.230 / 31,922.590 req/s**，p99 6.371 / 0.1775 / 6.2515 ms；入口发布/撤回 38.692830 / 3.923440 ms |
+| case 1 Redis 运行中切换（2179） | 同上 | 28,535.866 / **19,956.482** / 28,854.650 GET/s（中段还要承担表填充与完整性读取）；中段 p99 4.395 ms |
+| case 1 双实例同 guest（2180） | 同上 | 6379 已发布 24,035.345 GET/s、每秒 p99 中位 12.755 ms；6380 未发布 5,378.495 GET/s、13.639 ms。同 guest 共享 CPU，**不是配对速度比** |
+| 审稿项 1 上游 virtio-net 在线换上（2235） | experiments/final-real-applications/upstream-live-20261128/analysis.md（152d7924d0） | **KEEP**：五对不重叠窗口的选中 HTTP p99 差（上游−基线）中位 **−0.482290 ms**；trusted 101 / verified 0；入口 96/96、操作表 6/6、错误 0；5 个 init/hotplug 无驻留绑定；load1 7.74–18.19 |
+| 审稿项 1 上游 ext4（2259） | …/upstream-live-20261128/ext4-2259/interpretation.md（152d7924d0） | **WITHDRAW**：五对 TPS 差 +234.03 / −32.63 / −99.99 / −3.30 / −35.62，中位 **−32.625 TPS**（配对相对 −5.768%）；trusted 842，入口 800/800、操作表 36/36，0 错误 |
+| 两个 PostgreSQL 组合同时跑（2251） | …/upstream-live-20261128/dual-pg-2251/interpretation.md（0b26b3fbba） | A=上游 / B=镜像 同时在线：中段 TPS **541.364003 / 553.063945**，p99 **142.917 / 132.297 ms**；ABI 稳定、pg_amcheck 0；A 的恢复窗口样本不完整，**不作因果判定** |
+| 项 11 高频切换（2273/2274） | …/virtio-high-frequency-2273/interpretation.md（b5d78b99c3） | 101 段 / 100 次更新全部 rc 0，trusted 101；更新括号内最大响应间隔 min 10.935 / 中位 26.446 / max 51.933 ms；整段运行单客户端最大间隔 870.425 ms；控制器系统调用 0.029–0.511 ms（中位 0.051）；M10 四项保证对该包 **UNOBSERVED** |
+| 项 11 带标记 M10（2285/2287） | …/m10-marked-2285/analysis.md（289645be97） | 104/104 阶段，body 不符 0，cgroup 命中 104/104 全匹配，AIO/timer 延迟完成 104/104 跨切换，104 次命中 0 次根派发；78 个已注水（0xcc）/26 个仍可执行；整段最大间隔 1,259.09 ms |
+| 2472 释放修复（2295） | experiments/obligations/loader-side/callback-release-20261124/release-bootstrap-results/release-2294/run-2295/analysis.md（8c8199e2aa） | 修正后的释放闭包在 11 段 / 10 次迁移里发布恢复 **800/800 + 36/36**，11 个工作地址上 114 组三元组 0 不匹配；800 个已发布候选仍在、42 个从清单消失；JIT 24,217,537 B / memlock 14,647,296 B；10 次 release 探针与 3 次 callback 探针失败；**物理回收字节数未知** |
+| case 2 提案 1875（libbpf 构建） | experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-result.md（78289b0587） | 五对 task time 差中位 **−16.950225115 s**，**KEEP**；按操作员记录 9b2312e512 的中位规则，qualifying 五组为 1623、1794、1860、1875、1921，首个 qualifying 收益为 1623，自 producer 1452 起 **25,777.788270558 s** |
+| case 2 提案 1875（整内核构建） | …/linux-kernel-1875-plan.md（e63071434f） | 作业 2011：五对中位 **−1.573127 s**，对照中位构建 202.09 s（0.84%），**KEEP**；Linux-subtree 组 2010（约 1.1 s 构建）未保留 |
+| case 3 PREEMPT_RT（2009） | experiments/perf/realtime/will-20261127/preempt-rt.md（4c0229a235） | Debian 官方 7.1.8 PREEMPT_RT：1000 µs 周期超期 **20/18,555（0.108%）**，p99 189.99 µs，完成间隔 p99 1.245 ms、最大 130.785 ms，缺 4,074 次，PG 962.42 TPS（p99 218.92），load1 3.41；对照 Native 1725：143/18,849（0.759%）、873.79 µs、3.782 ms、896.456 ms、265.19 TPS；与 1704（0.130%、258.29 µs、748.83 TPS）并列。**三臂各跑一次，不是配对** |
+| case 4 按请求（2112–2118） | experiments/usecases/uc1-specialized/request-http-20261123/analysis.md（e041b5c002） | 994,872 个被测请求、字节不符 0；选中整请求代价/基线 **1.672（Native）/ 1.559（AOT）**，其他请求 0.902 / 0.953，通用 1.101 / 1.004；进出绑定中位 56.35 / 46.07 与 66.65 / 59.68 µs；2117/2118 四个选中窗口在 nginx 任务内全部命中、四个其他类窗口无命中 |
+| case 4 按文件 mballoc（2261/2262） | experiments/usecases/mballoc-policy-20261124/pg-cohort-runnerfix-2261/interpretation.md（693995ca44） | **两项都 WITHDRAW**：scan 收益中位 **−93.107 ms**、TPS 收益中位 **−18.032753 TPS**（相对 −4.6769% / −2.3911%）；五对全新执行，复用既有 trusted r4 包、未编译；extent 16396 的 58→57 与 21→19 单列，不提升为应用 KEEP |
+| case 5 gVisor（2008） | experiments/case5-verified-view/gvisor-20261127/analysis.md（370426148f） | 不可信 nginx 在 gVisor 下 **637.83 req/s**（原生 8,778.70 的 0.073；verified 视图是它的 9.30 倍），p99 76.72 ms；可信 peer 18,021.86 req/s / 755.28 TPS；完整性 0/0/0 与 pg failed tx 0；mseal_test 0→4、map_populate 0→1、madv_populate 1→4 是 gVisor 下不同的项（各跑一次，非配对） |
+| W2 namei 真实构建（2211） | experiments/usecases/namei-policy-20261124/agent-workspace/analysis.md（8e8b6431d1） | **WITHDRAW**：五对差值 +10.003 / −10.346 / +10.579 / −6.068 / +5.769 s，中位 **+5.769 s**；每对第一臂都更慢，保留为顺序关联；trusted 2、发布恢复 2/2；十个 ELF 的 SHA256 全为 `3360723d…`；load1 3.71–5.71 |
+| W3 build-action（2228） | experiments/usecases/build-action-20261128/analysis.md（14f169a4f8） | **WITHDRAW**：2048 输入主指标差值中位 **+395.4216465 ms（+10.4500506%）**；20 臂全部通过；10 次 trusted 2 / 发布恢复 2/2、错误 0；10 次 4096 容量探针全部回收 |
