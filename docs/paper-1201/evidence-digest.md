@@ -56,7 +56,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 问题：
 - 01-minimal 和 02-network 的值来自内核 7538567c23（2026-11-18）。它比 c642 早 101 个提交，numbers.tex 注释却称之为 final。摘要里"66.2% 到 70.0%"的上端就是这个旧内核的数。
-- 这些份额是下界。04 有 2,547 个函数在得出结论前停下：2,039 个 SIGKILL，354 个超过 60 s 预算。
+- 这些份额是下界。分层的记录数是 trusted 8,165 / unknown 2,547 / verified 20,980（`measure/rungs/04-isolation/2026-11-20/analysis.md` 第 76 行）。**2,547 这个 unknown 层记录没有给出 SIGKILL 与超预算的拆分**——该记录里能查到的停因表是 **1,967 retired_init_text / 21 aot_outside_core_text / 6 runtime_hang**，另有"缺记录的诊断 10,711"。早先这行写的"2,039 个 SIGKILL、354 个超过 60 s 预算"在任何记录里都找不到来源，已改成记录里实际有的数。
 
 ### 5. 最终镜像上的 LTP/kselftest —— 完成（范围有限）
 
