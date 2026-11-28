@@ -174,7 +174,7 @@ if a.m10:
     csvout('m10-withdrawn-root-watches.csv',[{k:r.get(k)for k in ['composition_phase','program_id','arm_reply','hardware_hit','begin_host_ns','stop_host_ns','after_watch_code_reply','task_comm','observed_cgroup_id','expected_cgroup_id','task_matches_application','observer_error']}for r in watched])
     (a.out/'m10-observations.json.gz').write_bytes(gzip.compress(json.dumps(m10).encode(),compresslevel=1))
 if a.stream_plan:
-    steps=controller.get('steps',[]);step_rows=[];entry_rows=[];candidate_rows=[]
+    steps=controller.get('steps',[]);step_rows=[];entry_rows=[];candidate_rows=[];load_rows=[]
     transitions_by_index={r['index']:r for r in controller.get('transitions',[])}
     producer_failures={r['commit']:r for r in csv.DictReader(a.producer_failures.open())}if a.producer_failures else{}
     for index,planned in enumerate(stream_plan['records'],1):
@@ -185,6 +185,13 @@ if a.stream_plan:
             prior=producer_failures[planned['commit']]
             errors.append('retained current-source producer: '+prior.get('cause',''))
         receipt=read_json(a.source/('guest/stream-'+str(index-1)+'/publication.json'),{})
+        unique_loads={(copy['load'].get('object'),copy['load']['program']):copy['load']
+                      for function in receipt.get('functions',[])for copy in function.get('copies',[])if copy.get('load')}
+        for (obj,program),load in unique_loads.items():
+            load_rows.append(dict(index=index,commit=planned['commit'],object=obj,program=program,
+                program_id=load.get('program_id'),load_error=load.get('load_error'),execution_tier=load.get('execution_tier')))
+            if load.get('load_error')not in (None,0):
+                errors.append(str(obj)+'/'+program+': final load_error='+str(load['load_error']))
         loads={copy['load']['program']:copy['load'] for function in receipt.get('functions',[])
                for copy in function.get('copies',[])if copy.get('load')}
         log_path=a.source/('guest/stream-'+str(index-1)+'/loader.log.gz')
@@ -197,6 +204,7 @@ if a.stream_plan:
             load=loads.get(member['program'],{})
             binding=load.get('target_binding')or{}
             entry_rows.append(dict(index=index,commit=planned['commit'],**member,
+                receipt_copies_same_name=sum(program==member['program']for _,program in unique_loads),
                 final_load_error=load.get('load_error'),final_program_id=load.get('program_id'),
                 target_binding_error=binding.get('error'),
                 refusal=load.get('native_rejection')or load.get('rejection')))
@@ -226,6 +234,9 @@ if a.stream_plan:
             source_prefix_complete=prefix,requested_entries=requested,produced_text_entries=len(text),
             table_only_entries=sum(r['table_only']for r in functions),bound_entries=bound,
             cumulative_bound_functions=observed.get('cumulative_bound_functions'),
+            actual_load_records=len(unique_loads),actual_failed_load_records=sum(load.get('load_error')not in(None,0)for load in unique_loads.values()),
+            producer_failed_components=planned.get('repair_producer',{}).get('producer_failures'),
+            producer_backend_exceptions=planned.get('repair_producer',{}).get('native_backend_exceptions'),
             named_causes='; '.join(errors),selection_returncode=observed.get('selection_returncode'),
             selection_errno=observed.get('selection_errno'),policy_syscall_ms=duration,
             client_gap_population=len(cg),client_gap_median_ms=statistics.median(cg)if cg else None,
@@ -237,7 +248,7 @@ if a.stream_plan:
         for alias in planned.get('aliases',[]):
             candidate_rows.append(dict(index=index,commit=alias['commit'],observable_version=planned.get('stage',planned['commit']),
                 independent_version=False,any_entry_applied=None,source_prefix_complete=False))
-    csvout('stream-steps.csv',step_rows);csvout('stream-entries.csv',entry_rows);csvout('stream-candidates.csv',candidate_rows)
+    csvout('stream-steps.csv',step_rows);csvout('stream-entries.csv',entry_rows);csvout('stream-candidates.csv',candidate_rows);csvout('stream-loads.csv',load_rows)
     csvout('stream-windows.csv',[dict(row,version_commit=stream_plan['records'][int(row['segment'])-1]['commit']
         if 1<=int(row['segment'])<=len(stream_plan['records'])else'image')for row in segments])
     summary.update(decision='STREAM_OBSERVATIONS',pairs=0,primary=None,
