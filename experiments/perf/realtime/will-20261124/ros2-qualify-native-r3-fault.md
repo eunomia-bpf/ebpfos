@@ -601,3 +601,42 @@ PCP mutation observation2182/trial1795843588200662783 was submitted after
 selected live request confirms VERIFY/kvm,8GiB memory reference,and output
 20261128-verify-ptview-pcp-mutations. Its selected request is retained beside
 2181. Actual mutation history and a causal correction remain pending.
+
+## Mutation observer2182: coordinator stop and retained evidence
+
+The coordinator stopped2182 at07:40:26UTC after2h13m57.953s because console
+activity kept resetting the inactivity timeout. Queue receipt isKilled/1.
+Its recorded QEMU command identifies /var/tmp/realtime-625cc_i1/run-guest,
+whose retained serial.log was recovered byte-for-byte into the run archive.
+The live process identities from its journal now have0 running descendants.
+Archive job2215 completed0;full647923023-byte mutation JSONL,console,register
+layout,input records,first-stall excerpt,analysis and receipts are retained
+in component/recording-results/mutation-run-2182. Original files remain.
+
+The console has139 RCU-stall markers,244 decay_pcp_high frames,0 BUG/Oops
+markers and0 completion markers. The first RCU-stall stack is in
+io_serial_out/serial8250_handle_irq;later stacks repeat
+queued_spin_lock_slowpath+0x68,decay_pcp_high+0x62,refresh_cpu_vm_stats+0xbd
+and vmstat_update+0xb. This is not a reproduced __rmqueue_pcplist fault.
+Lifecycle parsing gives996 records,288 PCP snapshots,24 node snapshots,
+three roots,and0 allocator frames/root-at-head observations.
+
+Both mutation breakpoints armed OK. They retain136192 unlink and74709 free
+stops,210900 step records and13106 other stops. Registers agree with node
+memory and with the saved RIP throughout. One unlink,index472,has a prev
+pointer different from its head after the same page was unlinked at406.
+That page has0 matches in the ptview lifecycle log. PCP-only capture omits
+buddy/bulk transitions;14900 repeated-free and15054 repeated-unlink
+observations therefore do not establish double frees or duplicate allocations.
+Other stops also leave single-step coverage incomplete. The isolated list
+mismatch does not identify the original writer. No timed cohort or new
+performance row was completed.
+
+The next untimed diagnostic uses existing kernel kmem allocation/free/bulk/
+PCP-drain tracepoints through runtime.measure.native_trace,with existing
+stacktrace triggers and serial retention after bootstrap. It does not pause
+the allocator instruction stream. Per the coordinator's07:40 request,the
+diagnostic process has a600s wall-clock alarm with the existing guest cleanup
+path;console activity does not reset it. This bound applies to diagnostics,
+not to any timed benchmark command. No image,Native,guest component,check,
+admission rule or measurement setting is changed.

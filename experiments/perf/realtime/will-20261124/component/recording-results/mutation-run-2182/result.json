@@ -1,0 +1,33 @@
+{
+  "job": 2182,
+  "queue_result": "Killed",
+  "returncode": 1,
+  "completed_arms": 0,
+  "ring_records": 996,
+  "pcp_snapshots": 288,
+  "node_snapshots": 24,
+  "allocator_frames": 0,
+  "root_at_head": 0,
+  "completion_markers": 0,
+  "mutations": {
+    "initial_stop": 1,
+    "arm": 2,
+    "unlink": 136192,
+    "step": 210900,
+    "free": 74709,
+    "other_stop": 13106
+  },
+  "prev_not_head": 1,
+  "anomaly_mutation_index": 472,
+  "previous_same_page_unlink_index": 406,
+  "anomaly_page_in_lifecycle": false,
+  "register_memory_disagreement": 0,
+  "register_rip_disagreement": 0,
+  "rcu_stall_markers": 139,
+  "repeating_decay_pcp_high_frames": 244,
+  "bug_markers": 0,
+  "oops_markers": 0,
+  "original_owned_processes_running": 0,
+  "writer": "unidentified",
+  "boundary": "RCU stalls under allocator instruction observation; no original allocator fault. Isolated link mismatch is not tied to a ptview page. PCP-only traces omit buddy/bulk paths, and other stops leave coverage incomplete."
+}
