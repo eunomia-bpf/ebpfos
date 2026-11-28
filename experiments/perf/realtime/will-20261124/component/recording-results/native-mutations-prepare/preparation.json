@@ -1,0 +1,11 @@
+{
+  "shell_syntax_returncode": 0,
+  "shells": 4,
+  "native_mutation_probes": 6,
+  "mutation_error_capture": 1,
+  "instruction_breakpoints": 0,
+  "watch_breakpoints": 0,
+  "original_recording_package": true,
+  "original_first_arm_commands": true,
+  "publication_decisions_unchanged": true
+}

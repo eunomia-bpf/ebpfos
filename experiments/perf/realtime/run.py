@@ -562,6 +562,31 @@ echo $? > /output/stress.rc
             'echo 1 > "$trace_root/events/kprobes/ptview_life/enable"\n'
             'echo "PTVIEW_TRACE_LIFE_ENABLE_RC $?" > /dev/console\n'
         )
+        # Frozen Native list mutations, before and after each pointer update.
+        # Begin before scoped loading so a later root's first removal is retained.
+        # These observations do not participate in loading or publication.
+        mutations = (
+            ('pcp_unlink_before', '__rmqueue_pcplist+0x7eb',
+             'page=%ax:x64 node=%cx:x64 next=%dx:x64 prev=%si:x64 head=%r13:x64 first=+0(%r13):x64 last=+8(%r13):x64'),
+            ('pcp_unlink_after', '__rmqueue_pcplist+0x7fd',
+             'page=%ax:x64 node=%cx:x64 head=%r13:x64 first=+0(%r13):x64 last=+8(%r13):x64'),
+            ('pcp_bulk_before', '__rmqueue_pcplist+0x6e9',
+             'page=%di:x64 head=%r12:x64 first=+0(%r12):x64 last=+8(%r12):x64'),
+            ('pcp_bulk_after', '__rmqueue_pcplist+0x702',
+             'page=%di:x64 head=%r12:x64 first=+0(%r12):x64 last=+8(%r12):x64'),
+            ('pcp_free_before', 'free_frozen_page_commit+0x55',
+             'page=%dx:x64 head=%di:x64 first=%r10:x64 last=+8(%di):x64'),
+            ('pcp_free_after', 'free_frozen_page_commit+0x64',
+             'page=%dx:x64 head=%di:x64 first=+0(%di):x64 last=+8(%di):x64'),
+        )
+        for name, point, fields in mutations:
+            trace += ("echo 'p:"+name+' '+point+' '+fields+"' >> \"$trace_root/kprobe_events\"\n"
+                      'echo "PTVIEW_TRACE_MUTATION_PROBE_RC '+name+' $?" > /dev/console\n'
+                      'echo 1 > "$trace_root/events/kprobes/'+name+'/enable"\n'
+                      'echo "PTVIEW_TRACE_MUTATION_ENABLE_RC '+name+' $?" > /dev/console\n')
+        trace += ('printf "PTVIEW_MUTATION_ERROR_BEGIN\\n" > /dev/vport0p1\n'
+                  '/bin/busybox cat "$trace_root/error_log" > /dev/vport0p1\n'
+                  'printf "PTVIEW_MUTATION_ERROR_END\\n" > /dev/vport0p1\n')
         # Activate page records when the original scoped publication returns,
         # after component loading and before its child joins the cgroup.
         trace += ('echo \'r:ptview_publish bpf_kernel_rule_link_create retval=$retval:s32\' >> "$trace_root/kprobe_events"\n'

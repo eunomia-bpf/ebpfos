@@ -19,7 +19,7 @@ def main():
     p.add_argument('--prepare-only', action='store_true')
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
     p.add_argument('--watch-pcp', action='store_true', help='untimed frozen Native PCP insertion and removal instructions')
-    p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded RCU stall')
+    p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
@@ -148,7 +148,7 @@ def lifecycle_report(out):
 
 
 class PageWriteObservation:
-    """Observe frozen PCP mutations or snapshot all vCPUs at a recorded stall."""
+    """Observe frozen PCP mutations or snapshot all vCPUs at a recorded fault or stall."""
     def __init__(self, path, out, native, *, stall_only=False):
         import subprocess
         from threading import Event
@@ -172,7 +172,7 @@ class PageWriteObservation:
         lines = self.buffer.split(b'\n'); self.buffer = lines.pop()
         for raw in lines:
             if self.stall_only:
-                if b'rcu: INFO' in raw and self.worker is None:
+                if (b'rcu: INFO' in raw or b'BUG:' in raw) and self.worker is None:
                     self.worker = threading.Thread(target=self.observe, daemon=True)
                     self.worker.start()
                 continue

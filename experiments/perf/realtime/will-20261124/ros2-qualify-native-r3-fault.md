@@ -1068,3 +1068,20 @@ do not cover the faulty root. No prior writer or ownership error is yet
 established. Complete raw,queue records and analysis are retained under
 recording-results/stall-snapshot-run-2249. No timed arm or corrected
 publication succeeded;1704/1725/2009 and release2171 remain unchanged.
+
+
+## Native PCP mutation observation
+
+The next untimed first-arm continuation uses six kprobes on the existing
+frozen Native instructions: __rmqueue_pcplist+0x7eb/+0x7fd for list
+removal,+0x6e9/+0x702 for bulk insertion,and free_frozen_page_commit
++0x55/+0x64 for single-page insertion. Each pair records its actual
+descriptor,head and links before and after the existing stores. The
+instruction boundaries and registers were read from this Native ELF.
+Events start before scoped loading so the faulty root's initial allocation
+is not omitted by waiting for publication return. Registration/enable
+return codes and tracefs error diagnostics are retained; they do not
+refuse publication. The existing all-vCPU snapshot also starts on a BUG
+marker,covering2249's fault-before-stall outcome. No instruction/watch
+breakpoint is armed. This is an observation of the original recording
+component and first-arm commands,not a repeated timed cohort or a repair.
