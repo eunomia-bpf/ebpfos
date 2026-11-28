@@ -1,0 +1,14 @@
+{
+  "job": 2255,
+  "trial": "1795862007426616955",
+  "queue_status": {
+    "Stashed": {
+      "enqueue_at": null
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "code_commit": "6112f959ae",
+  "available_gib_before_submit": 23
+}
