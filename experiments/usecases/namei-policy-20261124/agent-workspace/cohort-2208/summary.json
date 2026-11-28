@@ -1,0 +1,276 @@
+{
+  "job": 2208,
+  "trial": "1795848230230121400",
+  "queue_state": {
+    "Done": {
+      "enqueued_at": "2026-11-28T06:43:50.743853468Z",
+      "start": "2026-11-28T06:43:50.971369022Z",
+      "end": "2026-11-28T06:47:57.925137669Z",
+      "result": "Success"
+    }
+  },
+  "receipt_returncode": 0,
+  "expected_arms": 20,
+  "completed_arms": 20,
+  "nonzero_arms": 0,
+  "failed_observation_rows": 0,
+  "case_rows": 1400,
+  "manifest_rows": 20,
+  "policy_counter_not_applicable": 70,
+  "host_metadata_missing_arms": 20,
+  "quantile_method": "retained analyze.py linear interpolation at (n-1)*p; summary is median of boot quantiles, not pooled p99",
+  "lifecycle_rate_definition": "sample count / whole loop wall seconds, including pre/postconditions and per-sample JSON logging",
+  "native_reference_definition": "physical base before view, 20 boots; no HIDE/REDIRECT capability and different phase from view",
+  "conditions": [
+    {
+      "condition": "native",
+      "metric": "lifecycle",
+      "boots": 20,
+      "samples": 20000,
+      "median_boot_p50_ns": 4940.0,
+      "median_boot_p99_ns": 212801.29999999996,
+      "median_lifecycle_rate_per_second": 34101.24189541443
+    },
+    {
+      "condition": "ebpfos",
+      "metric": "lifecycle",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 5475.0,
+      "median_boot_p99_ns": 85141.19999999991,
+      "median_lifecycle_rate_per_second": 46164.7389790116
+    },
+    {
+      "condition": "overlay",
+      "metric": "lifecycle",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 7975.25,
+      "median_boot_p99_ns": 242170.70499999978,
+      "median_lifecycle_rate_per_second": 25940.21927766158
+    },
+    {
+      "condition": "native",
+      "metric": "stat",
+      "boots": 20,
+      "samples": 20000,
+      "median_boot_p50_ns": 670.0,
+      "median_boot_p99_ns": 4170.0,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "ebpfos",
+      "metric": "stat",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 860.0,
+      "median_boot_p99_ns": 1251.5499999999986,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "overlay",
+      "metric": "stat",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 790.0,
+      "median_boot_p99_ns": 1580.999999999999,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "native",
+      "metric": "open",
+      "boots": 20,
+      "samples": 20000,
+      "median_boot_p50_ns": 1055.0,
+      "median_boot_p99_ns": 5380.349999999999,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "ebpfos",
+      "metric": "open",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 1135.0,
+      "median_boot_p99_ns": 4004.1549999999966,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "overlay",
+      "metric": "open",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 1970.0,
+      "median_boot_p99_ns": 117679.99999999994,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "native",
+      "metric": "access",
+      "boots": 20,
+      "samples": 20000,
+      "median_boot_p50_ns": 540.0,
+      "median_boot_p99_ns": 3766.304999999999,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "ebpfos",
+      "metric": "access",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 730.0,
+      "median_boot_p99_ns": 1727.4999999999977,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "overlay",
+      "metric": "access",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 625.0,
+      "median_boot_p99_ns": 1195.7499999999993,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "native",
+      "metric": "readdir",
+      "boots": 20,
+      "samples": 20000,
+      "median_boot_p50_ns": 2175.0,
+      "median_boot_p99_ns": 47879.8449999999,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "ebpfos",
+      "metric": "readdir",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 2325.5,
+      "median_boot_p99_ns": 75900.54999999999,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "overlay",
+      "metric": "readdir",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 4475.0,
+      "median_boot_p99_ns": 83965.54999999999,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "native",
+      "metric": "exec",
+      "boots": 20,
+      "samples": 20000,
+      "median_boot_p50_ns": 1558941.5,
+      "median_boot_p99_ns": 5437735.609999998,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "ebpfos",
+      "metric": "exec",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 1342689.25,
+      "median_boot_p99_ns": 4122566.205,
+      "median_lifecycle_rate_per_second": null
+    },
+    {
+      "condition": "overlay",
+      "metric": "exec",
+      "boots": 10,
+      "samples": 10000,
+      "median_boot_p50_ns": 1605548.25,
+      "median_boot_p99_ns": 4301756.35,
+      "median_lifecycle_rate_per_second": null
+    }
+  ],
+  "paired": [
+    {
+      "metric": "lifecycle",
+      "median_p50_delta_ns": -2485.0,
+      "median_p99_delta_ns": -150982.45499999996,
+      "median_p50_ratio_overlay_over_ebpfos": 1.4505897110465193,
+      "median_p99_ratio_overlay_over_ebpfos": 2.6631328280119906,
+      "median_rate_ratio_ebpfos_over_overlay": 1.8025742578349517,
+      "order_medians": {
+        "ebpfos": 1.4305301645338209,
+        "overlay": 1.461467889908257
+      }
+    },
+    {
+      "metric": "stat",
+      "median_p50_delta_ns": 60.0,
+      "median_p99_delta_ns": -144.5500000000004,
+      "median_p50_ratio_overlay_over_ebpfos": 0.9294117647058824,
+      "median_p99_ratio_overlay_over_ebpfos": 1.1135635777275659,
+      "median_rate_ratio_ebpfos_over_overlay": null,
+      "order_medians": {
+        "ebpfos": 0.9294117647058824,
+        "overlay": 0.9195402298850575
+      }
+    },
+    {
+      "metric": "open",
+      "median_p50_delta_ns": -830.0,
+      "median_p99_delta_ns": -114278.64499999993,
+      "median_p50_ratio_overlay_over_ebpfos": 1.7248283752860412,
+      "median_p99_ratio_overlay_over_ebpfos": 26.803730588050975,
+      "median_rate_ratio_ebpfos_over_overlay": null,
+      "order_medians": {
+        "ebpfos": 1.4196428571428572,
+        "overlay": 1.7391304347826086
+      }
+    },
+    {
+      "metric": "access",
+      "median_p50_delta_ns": 100.0,
+      "median_p99_delta_ns": -24.850000000000136,
+      "median_p50_ratio_overlay_over_ebpfos": 0.863013698630137,
+      "median_p99_ratio_overlay_over_ebpfos": 0.9471160275449115,
+      "median_rate_ratio_ebpfos_over_overlay": null,
+      "order_medians": {
+        "ebpfos": 0.8648648648648649,
+        "overlay": 0.863013698630137
+      }
+    },
+    {
+      "metric": "readdir",
+      "median_p50_delta_ns": -2154.5,
+      "median_p99_delta_ns": -11108.255000000041,
+      "median_p50_ratio_overlay_over_ebpfos": 1.9284623898735682,
+      "median_p99_ratio_overlay_over_ebpfos": 1.1798923219373005,
+      "median_rate_ratio_ebpfos_over_overlay": null,
+      "order_medians": {
+        "ebpfos": 1.934510986643688,
+        "overlay": 1.922077922077922
+      }
+    },
+    {
+      "metric": "exec",
+      "median_p50_delta_ns": -270416.0,
+      "median_p99_delta_ns": 208602.98499999847,
+      "median_p50_ratio_overlay_over_ebpfos": 1.1854893462745675,
+      "median_p99_ratio_overlay_over_ebpfos": 0.9501132550549181,
+      "median_rate_ratio_ebpfos_over_overlay": null,
+      "order_medians": {
+        "ebpfos": 1.2143803731482945,
+        "overlay": 1.1289349648557623
+      }
+    }
+  ],
+  "resource": {
+    "budget_bytes": 12884901888,
+    "declared_budget_bytes": 12884901888,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 421650432,
+    "sampled_tree_pss_peak_bytes": 381847552,
+    "pss_fallback_processes": 4,
+    "aggregate_budget_exceeded": false,
+    "owned_live_members": 0
+  },
+  "fuse_available": false,
+  "same_process_thread_view_passed": false,
+  "complete_four_way_comparison": false,
+  "performance_keep_decision": null
+}

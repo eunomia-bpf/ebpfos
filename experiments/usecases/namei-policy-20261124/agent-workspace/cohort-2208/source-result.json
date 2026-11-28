@@ -1,0 +1,618 @@
+{
+  "protocol": "retained ten alternating repetitions, 1000 samples per metric",
+  "fuse_available": false,
+  "complete_four_way_comparison": false,
+  "performance_keep_decision": null,
+  "rows": [
+    {
+      "repetition": 0,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/00-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848231.0901692,
+      "host_ended": 1795848246.5826418,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 0,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/00-overlay",
+      "returncode": 0,
+      "host_started": 1795848246.6447139,
+      "host_ended": 1795848262.1893764,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 1,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/01-overlay",
+      "returncode": 0,
+      "host_started": 1795848262.2544408,
+      "host_ended": 1795848272.9362228,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 1,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/01-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848273.010013,
+      "host_ended": 1795848285.2840095,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 2,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/02-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848285.353898,
+      "host_ended": 1795848297.0577927,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 2,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/02-overlay",
+      "returncode": 0,
+      "host_started": 1795848297.132917,
+      "host_ended": 1795848308.7657802,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 3,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/03-overlay",
+      "returncode": 0,
+      "host_started": 1795848308.842542,
+      "host_ended": 1795848320.4612274,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 3,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/03-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848320.5247815,
+      "host_ended": 1795848331.7042687,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 4,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/04-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848331.7623537,
+      "host_ended": 1795848344.3141522,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 4,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/04-overlay",
+      "returncode": 0,
+      "host_started": 1795848344.371781,
+      "host_ended": 1795848356.1186273,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 5,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/05-overlay",
+      "returncode": 0,
+      "host_started": 1795848356.1786087,
+      "host_ended": 1795848368.0344167,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 5,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/05-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848368.1126027,
+      "host_ended": 1795848379.3497617,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 6,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/06-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848379.4196827,
+      "host_ended": 1795848391.1920726,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 6,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/06-overlay",
+      "returncode": 0,
+      "host_started": 1795848391.2501433,
+      "host_ended": 1795848403.8040764,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 7,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/07-overlay",
+      "returncode": 0,
+      "host_started": 1795848403.862646,
+      "host_ended": 1795848417.4312224,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 7,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/07-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848417.4892743,
+      "host_ended": 1795848430.6921751,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 8,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/08-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848430.7631066,
+      "host_ended": 1795848442.9510767,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    },
+    {
+      "repetition": 8,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/08-overlay",
+      "returncode": 0,
+      "host_started": 1795848443.0341172,
+      "host_ended": 1795848454.609185,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 9,
+      "condition": "overlay",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/09-overlay",
+      "returncode": 0,
+      "host_started": 1795848454.6807592,
+      "host_ended": 1795848466.2441444,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 7,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      }
+    },
+    {
+      "repetition": 9,
+      "condition": "ebpfos",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/09-ebpfos",
+      "returncode": 0,
+      "host_started": 1795848466.3021924,
+      "host_ended": 1795848477.4984505,
+      "observation_rows": 12091,
+      "failures": [],
+      "not_applicable": 0,
+      "sample_counts": {
+        "nohook_stat_base_main_ns": 1000,
+        "nohook_readdir_base_ns": 1000,
+        "nohook_lifecycle_ns": 1000,
+        "nohook_open_base_ns": 1000,
+        "nohook_access_base_ns": 1000,
+        "nohook_exec_base_ns": 1000,
+        "namei_ext_lifecycle_ns": 1000,
+        "namei_ext_stat_main_ns": 1000,
+        "namei_ext_open_main_ns": 1000,
+        "namei_ext_access_main_ns": 1000,
+        "namei_ext_exec_tool_ns": 1000,
+        "namei_ext_readdir_ws_ns": 1000
+      },
+      "publication": {
+        "returncode": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 2
+        },
+        "linked_entries": 2,
+        "restored_entries": 2,
+        "publication_error": 0,
+        "restoration_error": 0
+      }
+    }
+  ]
+}

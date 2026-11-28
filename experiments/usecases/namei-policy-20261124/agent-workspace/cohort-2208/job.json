@@ -29,5 +29,14 @@
   "repetitions": 10,
   "samples_per_metric": 1000,
   "fuse_available": false,
-  "performance_keep_decision": null
+  "performance_keep_decision": null,
+  "final_queue_state": {
+    "Done": {
+      "enqueued_at": "2026-11-28T06:43:50.743853468Z",
+      "start": "2026-11-28T06:43:50.971369022Z",
+      "end": "2026-11-28T06:47:57.925137669Z",
+      "result": "Success"
+    }
+  },
+  "completed_arms": 20
 }
