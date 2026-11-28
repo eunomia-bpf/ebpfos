@@ -80,6 +80,40 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
     return result
 
 
+def repair_stream(tree,out,*,jobs=2,dry_run=False):
+    """Named-fault continuation of the existing ordered stream producer."""
+    from importlib import import_module
+    from runtime.link.image import prepare
+    manifest=json.loads((ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/upstream-ext4.json').read_text())
+    numbers=[r['order']for r in manifest['records']]
+    functions={'ext4_split_extent_at','ext4_fc_destroy_dentry_cache','ext4_fc_init_dentry_cache','ext4fs_dirhash'}
+    if dry_run:
+        return dict(stages=numbers,refresh=refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs,dry_run=True),
+                    storage_owners=['fs/ext4/fast_commit.c'],Source_frontends_requested=False,
+                    image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True)
+    out.mkdir(parents=True,exist_ok=True)
+    refreshed=refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
+    producer=import_module('experiments.usecases.component-composition.update_stream')
+    records=[]
+    for row in manifest['records']:
+        produced=producer.produce_stage(tree,
+            ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
+            tree/'raw/ext4-native-runtime-inputs-2470/entries.json',jobs=jobs,reuse_source_units=True,
+            storage_owners=['fs/ext4/fast_commit.c'])
+        folder=tree/STREAM/row['stage']/'component-version'
+        entries=json.loads((folder/'entries.json').read_text())
+        package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'
+        if entries:prepare(entries,package,pack_objects=False)
+        records.append(dict(row,entries=len(entries),package=str(package)if entries else None,
+            cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced))
+        (out/'upstream-repaired.json').write_text(json.dumps(dict(manifest,records=records,
+            named_fault_rerun_of=2317,complete_production=len(records)==len(numbers)),indent=2)+'\n')
+    result=dict(records=records,refresh=refreshed,manifest=str(out/'upstream-repaired.json'),
+                image_compilation=dict(CC=0,LD=0,AR=0),guest=False)
+    (out/'repair-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def stream_plans(tree,out,repairs=()):
     """Describe retained inputs without recompiling or hashing their objects."""
     from concurrent.futures import ThreadPoolExecutor
@@ -291,6 +325,7 @@ def main():
     parser.add_argument('--stage', action='append', default=[])
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--refresh-stream-inputs',action='store_true',help='resume selected Source stages in their existing proposal make trees')
+    parser.add_argument('--repair-stream',action='store_true',help='refresh and recompose the named-fault stream through the existing producer')
     parser.add_argument('--refresh-function',action='append',default=[])
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
@@ -304,6 +339,10 @@ def main():
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.repair_stream:
+        result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run)
+        print(json.dumps(result))
+        return
     if args.refresh_stream_inputs:
         result=refresh_stream_inputs(args.tree.resolve(),args.out.resolve(),
             list(map(int,args.stage)),set(args.refresh_function),jobs=args.jobs,dry_run=args.dry_run)
