@@ -592,6 +592,8 @@ def segmented_publication_script(a,captures=None):
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     command=child if getattr(a,'image_only_segments',False)else('/image-link --result /output/tx-1-1.json --jit-metadata '+
         ('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+'/switch/image.tsv -- '+child)
+    if getattr(a,'update_stream',None):
+        command=control.replace('--entry-segments','--update-stream /update-stream.json')
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
@@ -685,6 +687,10 @@ def configured_launch(a):
             'redis-cli INFO persistence > /output/redis-persistence-before\nsnapshot before',1)
         script=script.replace('snapshot after',
             'redis-cli INFO persistence > /output/redis-persistence-after\nsnapshot after',1)
+    if getattr(a,'update_stream',None) and not a.scope_pair:
+        script=script.replace('echo CS2_NETWORK_READY > /dev/console',
+            '$bb mkdir -p /sys/fs/cgroup\n$bb mount -t cgroup2 none /sys/fs/cgroup\n'
+            'echo CS2_NETWORK_READY > /dev/console',1)
     if a.scope_pair:
         original='nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n'
         servers='''$bb mkdir -p /sys/fs/cgroup
@@ -901,6 +907,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--switch-markers',action='store_true',help='log transition brackets for per-request application response-gap analysis')
     parser.add_argument('--within-boot-switches',type=int,default=0,help='one prepared global graph, alternating image/upstream segments')
+    parser.add_argument('--update-stream',type=Path,help='retained ordered version manifest; one boot, one final rollback')
     parser.add_argument('--image-only-segments',action='store_true',help='same segmented workload with package bytes staged but no experimental component load/publication')
     parser.add_argument('--retain-stored-addresses',action='store_true',help='experiment-side program FD holder survives rollback until guest shutdown')
     parser.add_argument('--record-update-memory',action='store_true',help='retain guest meminfo before load and before/after every segmented policy update')
@@ -917,6 +924,8 @@ def main():
     parser.add_argument('--m10-data-disk',type=Path,help='existing ext4 input, QEMU snapshot writes')
     parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
+    if a.update_stream:
+        a.within_boot_switches=len(json.loads(a.update_stream.read_text())['records'])+1
     if a.within_boot_switches:
         a.measured_window=True;a.seconds=(a.within_boot_switches+1)*a.segment_seconds
     if a.m10_pair:
@@ -968,6 +977,12 @@ def main():
             from experiments.perf.attribution.applications import application_files
             if a.build_data_disk:files.update(stage_files())
             files.update(application_files(a.applications,('database',),'postgres',postgres_tools=('pg_amcheck',)))
+    if a.update_stream:
+        files['update-stream.json']=a.update_stream
+        for index,row in enumerate(json.loads(a.update_stream.read_text())['records']):
+            if row.get('package'):
+                files.update({'stream/'+str(index)+'/'+name:Path(source) for name,source in
+                    json.loads((Path(row['package'])/'files.json').read_text()).items()})
     if a.measured_window and a.package:
         from experiments.perf.attribution.applications import runtime_dependencies
         tracing={'usr/local/bin/strace':Path(shutil.which('strace'))}
@@ -1191,6 +1206,10 @@ def main():
     executed=any(r['receipt'].get('publication_attempted') and
                  (r['receipt'].get('linked_entries',0) or r['receipt'].get('linked_operations',0))
                  for r in transactions)
+    if a.update_stream:
+        stream_result=out/'guest/segment-controller.json.gz'
+        if stream_result.exists():
+            executed=any(r.get('applied') for r in json.loads(gzip.decompress(stream_result.read_bytes())).get('steps',[]))
     experimental=bool(a.package)and not a.image_only_segments
     result=dict(baseline_only=not experimental,upgrade_requested=experimental,
                 input_package_staged=bool(a.package),image_only_control=a.image_only_segments,

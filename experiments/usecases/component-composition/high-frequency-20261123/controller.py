@@ -270,6 +270,139 @@ def image_segments(args):
         finally:args.result.write_text(json.dumps(result,indent=2)+'\n')
 
 
+def stream_segments(args):
+    """Select retained cumulative versions with the existing rule API.
+
+    Staging loaders target empty cgroups. Their children only hold a ready
+    file; applications never enter those groups. Program references survive
+    through the existing experiment holder, including final withdrawal.
+    """
+    manifest=json.loads(args.update_stream.read_text())
+    lib=C.CDLL(str(args.library),use_errno=True)
+    lib.bpf_link_get_fd_by_id.argtypes=[C.c_uint32]
+    lib.rt_kernel_rule_query_program.argtypes=[C.c_char_p,C.c_uint64,C.c_uint32,C.c_void_p,C.c_uint32]
+    lib.rt_kernel_rule_link.argtypes=[C.c_int,C.POINTER(Version),C.c_uint32,C.c_int]
+    lib.rt_kernel_rule_update.argtypes=[C.c_int,C.c_int,C.c_int]
+    lib.rt_component_link_detach.argtypes=[C.c_int]
+    lib.btf__load_vmlinux_btf.restype=C.c_void_p
+    lib.libbpf_get_error.argtypes=[C.c_void_p];lib.libbpf_get_error.restype=C.c_long
+    lib.btf__find_by_name_kind.argtypes=[C.c_void_p,C.c_char_p,C.c_uint32]
+    lib.btf__free.argtypes=[C.c_void_p]
+    types=lib.btf__load_vmlinux_btf();checked(lib.libbpf_get_error(types),'stream native BTF')
+    result=dict(steps=[],transitions=[],selections=[],staging=[],operations=0,
+                scope='cumulative loaded entry versions; table-only bodies are not text bindings; '
+                      'program holders survive to guest shutdown, no physical reclamation claim')
+    opened=[];versions=[];arrays=[];policies=[];current={};link=-1
+    marker=args.marker.open('w',buffering=1)
+    def save():args.result.write_text(json.dumps(result,indent=2)+'\n')
+    def window(index,variant):
+        for phase in ('begin','end'):
+            marker.write(f'CS2_SEGMENT {phase} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
+            if phase=='begin':time.sleep(args.segment_seconds)
+    try:
+        # A single rule holds every cumulative snapshot; only policy changes
+        # occur between live windows, without restoring the image in between.
+        for index,row in enumerate(manifest['records']):
+            step=dict(row,index=index+1,applied=False,staged=False,functions=[],errors=[])
+            result['steps'].append(step)
+            if row.get('package'):
+                folder=args.result.parent/('stream-'+str(index));folder.mkdir(exist_ok=True)
+                group=Path('/sys/fs/cgroup/update-stream-'+str(index));group.mkdir(exist_ok=True)
+                ready=folder/'ready';release=folder/'release';receipt=folder/'publication.json'
+                shell=f'/bin/busybox touch {ready}; while [ ! -e {release} ]; do /bin/busybox sleep .05; done'
+                command=['/image-link','--result',str(receipt),'--jit-metadata','--cgroup',str(group),
+                    '/stream/'+str(index)+'/image.tsv','--','/bin/busybox','sh','-c',shell]
+                begin=time.monotonic_ns()
+                with (folder/'loader.log').open('wb')as log:
+                    loader=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT)
+                    try:
+                        while not ready.exists()and loader.poll()is None:time.sleep(.02)
+                        if ready.exists():
+                            inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
+                            retained,held=retain_version(lib,inventory,loader.pid,row['commit'],folder/'retained.json')
+                            opened.extend(retained.values());step['retained_version']=held
+                            loaded_rows=json.loads(receipt.read_text()).get('functions',[])
+                            loads={copy['load']['program']:copy['load'] for function in loaded_rows
+                                   for copy in function.get('copies',[]) if copy.get('load')}
+                            plan=[line.split('\t')for line in Path('/stream/'+str(index)+'/image.tsv').read_text().splitlines()if line]
+                            for entry in plan:
+                                load=loads.get(entry[1],{})
+                                identity=load.get('program_id');btf=lib.btf__find_by_name_kind(types,entry[2].encode(),12)
+                                table_only=len(entry)>6 and entry[6]=='table'
+                                member=dict(target=entry[2],program=entry[1],program_id=identity,
+                                            target_btf_id=btf,table_only=table_only,
+                                            load_error=load.get('load_error'),execution_tier=load.get('execution_tier'))
+                                step['functions'].append(member)
+                                if identity in retained and btf>0 and not table_only:
+                                    current[btf]=Function(0,btf,retained[identity])
+                                elif not table_only:
+                                    step['errors'].append(entry[2]+': load_error='+str(load.get('load_error'))+' native_btf='+str(btf))
+                            links=json.loads(subprocess.check_output([str(args.bpftool),'-j','link','show']))
+                            stage_link=next(p for p in links if p.get('type')=='kernel_rule' and
+                                            any(owner['pid']==loader.pid for owner in p.get('pids',[])))
+                            fd=checked(lib.bpf_link_get_fd_by_id(stage_link['id']),'staging link')
+                            try:checked(lib.rt_component_link_detach(fd),'detach staging scope')
+                            finally:os.close(fd)
+                            step.update(staged=True,staging_link_id=stage_link['id'])
+                    except Exception as error:step['errors'].append(repr(error))
+                    finally:
+                        release.write_text('release\n')
+                        step['loader_returncode']=loader.wait()
+                step['staging_ns']=time.monotonic_ns()-begin
+                if receipt.exists():
+                    full=json.loads(receipt.read_text())
+                    step['receipt']={k:full.get(k)for k in ('returncode','publication_error','restoration_error',
+                        'loaded_programs','linked_entries','restored_entries','refused')}
+                    # Keep full diagnostics in the receipt file, never dump verifier states.
+                else:step['errors'].append('loader produced no receipt')
+            else:step['errors'].append(row.get('cause','no produced package'))
+            array=(Function*len(current))(*current.values());arrays.append(array)
+            versions.append(Version(0,0,0,len(current),0,C.addressof(array),0))
+            step['cumulative_bound_functions']=len(current)
+            save()
+        for selection in range(len(versions)+1):
+            fd=checked(lib.rt_kernel_rule_query_program(None,0,selection,None,0),'stream selection')
+            opened.append(fd);policies.append(fd)
+        versions_array=(Version*len(versions))(*versions)
+        switch_marker(args,marker,'prepared_graph_begin',0,'image')
+        link=checked(lib.rt_kernel_rule_link(policies[0],versions_array,len(versions),0),'stream version graph')
+        switch_marker(args,marker,'prepared_graph_end',0,'image')
+        if args.ready_file:args.ready_file.write_text('ready\n')
+        if args.go_file:
+            while not args.go_file.exists():time.sleep(.01)
+        window(0,'image');selected=0
+        for index,step in enumerate(result['steps'],1):
+            variant=step.get('stage',step['commit'][:12])
+            switch_marker(args,marker,'update_begin',index,variant)
+            begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[index],policies[selected])
+            end=time.monotonic_ns();error=C.get_errno()if rc<0 else 0
+            switch_marker(args,marker,'update_end',index,variant)
+            result['transitions'].append(dict(index=index,begin_ns=begin,end_ns=end,returncode=rc,errno=error))
+            if rc==0:selected=index
+            changed=[f for f in step['functions']if f['program_id'] and f['target_btf_id']>0 and not f['table_only']]
+            step.update(applied=rc==0 and step['staged']and bool(changed),bound_entries=len(changed),
+                        selection_returncode=rc,selection_errno=error)
+            if rc:step['errors'].append('policy update errno '+str(error))
+            result['selections'].append(dict(segment=index,variant=variant,selected_version=selected))
+            save();window(index,variant)
+        switch_marker(args,marker,'update_begin',len(versions)+1,'image')
+        begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[0],policies[selected])
+        result['transitions'].append(dict(index=len(versions)+1,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
+        switch_marker(args,marker,'update_end',len(versions)+1,'image')
+        result['rollback_returncode']=rc;save();window(len(versions)+1,'image')
+        result.update(segments=len(versions)+2,functions=len(current),component_loads=sum(s['staged']for s in result['steps']),policy_loads=len(policies))
+        return result
+    finally:
+        if link>=0:
+            switch_marker(args,marker,'detach_begin',len(versions)+2,'image')
+            result['detach_returncode']=lib.rt_component_link_detach(link)
+            result['detach_errno']=C.get_errno()if result['detach_returncode']<0 else 0
+            switch_marker(args,marker,'detach_end',len(versions)+2,'image');os.close(link)
+        for fd in reversed(opened):os.close(fd)
+        if types:lib.btf__free(types)
+        save();marker.close()
+
+
 def entry_segments(args):
     """Reuse a complete loaded graph; alternate global default/upstream policies."""
     lib=C.CDLL(str(args.library),use_errno=True)
@@ -453,6 +586,7 @@ def main():
     for name in ('library','a-plan','a-log','b-plan','b-log','cgroup'):
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--entry-segments',action='store_true')
+    parser.add_argument('--update-stream',type=Path,help='ordered retained packages staged in empty scopes')
     parser.add_argument('--image-only-segments',action='store_true',
         help='same workload windows and callback writes without loading or publishing an experimental graph')
     parser.add_argument('--build-loop',action='store_true')
@@ -520,8 +654,8 @@ def main():
     elif args.build_loop:raise SystemExit(build_loop(args))
     elif args.image_only_segments:print(json.dumps(image_segments(args)))
     else:
-        result=entry_segments(args)if args.entry_segments else run(args)
-        if args.entry_segments:args.result.write_text(json.dumps(result,indent=2)+'\n')
+        result=stream_segments(args)if args.update_stream else entry_segments(args)if args.entry_segments else run(args)
+        if args.entry_segments or args.update_stream:args.result.write_text(json.dumps(result,indent=2)+'\n')
         print(json.dumps(result))
 
 

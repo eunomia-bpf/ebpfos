@@ -29,6 +29,37 @@ sys.path.insert(0, str(ROOT))
 STREAM = 'raw/update-stream-c642-20261124'
 
 
+def stream_plans(tree,out):
+    """Describe retained inputs without recompiling or hashing their objects."""
+    from concurrent.futures import ThreadPoolExecutor
+    sources=list(csv.DictReader((ROOT/'experiments/usecases/update-stream-20261124/stream.csv').open()))
+    by_order={int(row['order']):row for row in sources}
+    packaged=json.loads((tree/'raw/update-stream-packages-20261125/packages.json').read_text())
+    records=[]
+    for row in packaged:
+        if row['order']in (19,20):continue
+        source=by_order[row['order']]
+        records.append(dict(row,subsystem=source['subsystem'],subject=source['subject'],
+            aliases=[dict(order=n,commit=by_order[n]['commit'])for n in (19,20)]if row['order']==18 else[],
+            cause='component unit source type mismatch: _raw_spin_lock'if not row.get('package')else''))
+    fixes=json.loads((tree/'raw/update-stream-real-fixes-20261126/real-fix-packages.json').read_text())['records']
+    def dated(row):
+        stamp=subprocess.check_output(['git','-C',str(tree/'kernel'),'show','-s','--format=%ct',row['commit']],text=True).strip()
+        return dict(row,commit_unix=int(stamp),cause=row.get('preparation',''))
+    with ThreadPoolExecutor(max_workers=16)as pool:fixes=list(pool.map(dated,fixes))
+    fixes.sort(key=lambda row:(row['commit_unix'],row['commit']))
+    out.mkdir(parents=True,exist_ok=True)
+    for name,rows in [('upstream-ext4',records),('real-fixes',fixes)]:
+        value=dict(records=rows,segment_seconds=30,order='existing upstream ancestry projection'if name=='upstream-ext4'else'upstream commit timestamp, commit ID tie break',
+            image='native',kernel='c6426300d83284b1a41d6fc039ca20944912e017',
+            C_frontends=0,image_compilation=dict(CC=0,LD=0,AR=0),
+            limitations='Source-prefix and historical source/layout limitations remain per record; successful entry selection is not proof of complete patch closure or execution of every entry.')
+        (out/(name+'.json')).write_text(json.dumps(value,indent=2)+'\n')
+    return dict(upstream_candidates=len(packaged),upstream_distinct_records=len(records),
+                virtio_new_runtime_candidates=sum(r['class']=='new_runtime_candidate'and r['subsystem']=='virtio-net'for r in sources),
+                fix_commits=len(fixes),fix_pairs=sum(len(r['pairs'])for r in fixes))
+
+
 def real_fix_records(inputs, pairs):
     """Read the producer's post-fix entry maps, keeping absent roots explicit."""
     groups = {}
@@ -197,6 +228,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--stage', action='append', default=[])
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
     parser.add_argument('--holder-files', type=Path,
                         help='write the existing version-holder payload map from already packaged real fixes; no packaging or compilation')
     parser.add_argument('--produce-missing-real-fixes', type=Path,
@@ -206,6 +238,9 @@ def main():
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.stream_plans:
+        print(json.dumps(stream_plans(args.tree,args.out)))
+        return
     if args.produce_missing_real_fixes is not None:
         result = produce_missing_real_fixes(args.tree, args.produce_missing_real_fixes,
                                            args.out, dry_run=args.dry_run)
