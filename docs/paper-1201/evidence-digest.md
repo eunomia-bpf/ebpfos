@@ -237,7 +237,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 按文件的运行是同一函数体，不说明收益。
 - 都在 trusted 层。
 
-### Case 5 给不受信容器的 verified 内核视图 —— 缺失（隔离开销对照已有）
+### Case 5 给不受信容器的 verified 内核视图 —— 部分（有 gVisor 与 VM 对照、程序清单和一次回归；缺 3 个 CVE）
 
 计划的决定性数字：
 - 每个漏洞在视图内的结果；
@@ -376,7 +376,7 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | Case 2 | 部分 | 检查器 10/10 拒绝；按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921），中位 −1.708 / −0.652 / −16.950 / −0.177 s；首个 kept 收益 1623，距 producer 1452 共 25,777.788270558 s；tcp_poll 中位 −87.8 ms 但 verified 0 | will-agent-20261124（d06a80de48）、case2-result.md（78289b0587）、9b2312e512 |
 | Case 3 | 部分 | 超限比 1.662，19/20；PREEMPT_RT 对照已跑（超期 0.108% vs Native 0.759%），作用域臂仍阻塞 | ros2-scoped（10c8e95a68），will-20261127/preempt-rt.md（4c0229a235） |
 | Case 4 | 部分 | 选中请求代价 1.672/1.559 | request-http（e041b5c002） |
-| Case 5 | 缺失 | 静态 61.7%；漏洞 0；gVisor/VM 对照**已有**（容器/peer：gVisor 0.051、VM 0.918、Native 0.996） | case5-verified-view（ddecdcdb79）；gvisor-vm-20261124（048ec1cdf0） |
+| Case 5 | 部分 | 静态 61.7%（1,368/2,218）；容器相对 Native 视图外：gVisor 0.073（2008 的 637.83 对 1618 的 8,778.70）、verified 视图 0.676（1622）；容器/peer 隔离比：gVisor 0.051、stock VM 0.918、Native 0.996；7.1.8 后 memfd 文件位置回归视图内外都 FAIL；3 个 CVE 仍缺 | case5-verified-view（ddecdcdb79）；gvisor-20261127（370426148f）；gvisor-vm-20261124（048ec1cdf0）；post718-20261128（bc5b2614b7） |
 
 ---
 
