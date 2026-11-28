@@ -97,3 +97,20 @@ Concrete app boundary: the artifact's [GET build script](https://raw.githubuserc
 The inspected [kernel-send TCP implementation](https://raw.githubusercontent.com/SJTU-IPADS/copier/kernel-send/net/ipv4/tcp.c) still reaches skb_copy_to_page_nocache in tcp_sendmsg_locked; its [socket helper](https://raw.githubusercontent.com/SJTU-IPADS/copier/kernel-send/include/net/sock.h) still invokes copy_from_iter_full in the ordinary route. Therefore replacing the ordinary TCP body alone is not evidence that the artifact's asynchronous GET service has been ported. The custom service's exact kernel syscall/worker/queue/cancellation closure still needs to be traced before naming an executable subset. This is an inspection limit, not proof that every transparent kernel implementation is impossible.
 
 Selection question: under unchanged Redis7.2.5/256-byte workload and frozen image, consider only a transparent kernel-copy subset that retains ordinary write buffer lifetime, fault/partial-copy results, ordering and completion semantics. It must identify how work is submitted/completed and how queued callbacks are drained before withdrawal, without requiring the application's custom syscall606 or its synchronization calls. The original modified-app/large-value gains do not establish a benefit for that subset. No new gain percentage is assigned, no source component is proposed as already runnable, and no measurement starts before coordinator selection. Current live-switch and simultaneous-scope observations remain the priority.
+
+## Copier 发送闭包定位（2026-11-28，供协调选择）
+
+本轮仅远端只读源码和本树文本核对，无第二份内核树、构建或测量。作者 kernel-send 固定为提交 `13fa2ee4a471c2541c459c897f6e16486c86d314`。GitHub 根递归树返回 truncated=true，随后分别读取 net/kernel/mm/lib/fs/arch 子树，六个子查询均未截断；不能拿根查询的缺项当实现不存在。
+
+| 部分 | 固定版本来源与已确认入口 | 迁移含义 |
+|---|---|---|
+| ABI | [syscall表](https://github.com/SJTU-IPADS/copier/blob/13fa2ee4a471c2541c459c897f6e16486c86d314/arch/x86/entry/syscalls/syscall_64.tbl)：602创建、603删除、605绑定、606发送；另有全局队列与lazy变体 | 原应用的普通write没有自动进入这些专用入口 |
+| 创建/停止 | [cp_thread.c](https://github.com/SJTU-IPADS/copier/blob/13fa2ee4a471c2541c459c897f6e16486c86d314/net/ipv4/cp_thread.c)：create_cp_thread创建上下文、保持调用者mm并启动worker，随后绑定；del_cp_thread设置停止、kthread_stop，再调用发送清理并释放上下文 | mm、线程与回调寿命在闭包内，不能只计发送函数 |
+| 队列/worker | [cp_send_thread.c](https://github.com/SJTU-IPADS/copier/blob/13fa2ee4a471c2541c459c897f6e16486c86d314/net/ipv4/cp_send_thread.c)：send_prep_cp_thread分配约2MiB队列并返回anon-inode FD；queue_mmap映射队列；send_bind写文件queue_fd_in；thread_background_cp_in执行复制并更新完成状态 | 作者使用新文件字段与worker上下文；empty_release本身返回0，不能据关闭FD就声称worker已停止 |
+| 发送/完成消费 | [cp_send.c](https://github.com/SJTU-IPADS/copier/blob/13fa2ee4a471c2541c459c897f6e16486c86d314/net/ipv4/cp_send.c)：sendto_copyer经专用inet/TCP路径进入tcp_sendmsg_locked_copyer；其迭代器复制把任务加入队列，仍有独立copyer发送/推送闭包 | 完成状态影响skb消费；存在cloned-skb分支在pskb_copy前等待descriptor。几个COPIER_WAIT宏调用是注释，不能写成每条发送路径均有同一等待 |
+
+[内核定义](https://github.com/SJTU-IPADS/copier/blob/13fa2ee4a471c2541c459c897f6e16486c86d314/include/copyer/copyer.h)还包含4096项队列、skb关联的完成状态以及worker借用/放弃mm的约定。[IPv4构建清单](https://github.com/SJTU-IPADS/copier/blob/13fa2ee4a471c2541c459c897f6e16486c86d314/net/ipv4/Makefile)同时纳入发送、接收、同步、worker等多个单元，不能把目录里所有实验变体都称为Redis GET必要路径。本文只定位上述发送路径，未证明其全部异常/取消/重传情形。
+
+冻结本树只读核对：syscall_64.tbl没有copyer/copier条目，去除注释后的include/linux/fs.h没有queue_fd_in标识符，include/linux/skbuff.h没有descriptor标识符。这里说的是作者字段/ABI不能原样引用，不是说现有组件系统不能用另一种存储或调用方式实现相应语义。没有为此增加检查、grant、helper或改镜像。
+
+**供选择的内核子集目标（推断，尚无C组件）**：保持现有应用的普通write/send接口，在所选服务的内核发送闭包内部提交复制任务，与可独立的skb准备重叠，在依赖有效载荷的消费及系统调用返回前完成必要同步，保持用户缓冲区寿命、缺页/部分复制、信号和顺序语义。队列、worker、调用者mm、完成状态的存储以及撤回排空必须一起说明；不能把作者的新增对象字段当冻结对象里已经存在，也不能仅重命名tcp_sendmsg_locked就称复现Copier。该透明子集的同步位置和可重叠工作尚待设计，原256B/32连接负载下没有已知收益数字。它与作者修改应用、专用syscall及大值测试的完整方案分列，协调者可据此选择是否进入组件实现；本轮没有据此启动生产器、guest或计时。
