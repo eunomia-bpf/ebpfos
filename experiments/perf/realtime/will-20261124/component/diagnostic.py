@@ -1064,6 +1064,8 @@ def decision_report(out):
         linked_free_observations=perf['linked_free_observations'],
         head_writer_functions=dict(head_writers),
         cross_cpu_writer_functions=dict(foreign_writers),
+        hardware_write_selection=perf['selection'],
+        cross_cpu_sample_selection='First16 retained cross-CPU samples by time; summarized modes retain chunk representatives, not every intervening write.',
         first_cross_cpu_writes=sorted(first_foreign_writes,
                                      key=lambda row:row['time_ns'])[:16],
         pointer_rendering='raw' if perf['trace_sample_count'] else 'hashed',
