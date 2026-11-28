@@ -1085,3 +1085,24 @@ refuse publication. The existing all-vCPU snapshot also starts on a BUG
 marker,covering2249's fault-before-stall outcome. No instruction/watch
 breakpoint is armed. This is an observation of the original recording
 component and first-arm commands,not a repeated timed cohort or a repair.
+
+## Native mutation diagnostic2255 and retained-trace analysis2263
+
+2255/trial1795862007426616955 ended10:51:54UTC,return1. Its6493
+serial lines contain1 BUG,2 Oops headers,0 RCU-stall markers and0 completion
+markers. All six Native mutation probes registered and enabled with return0.
+The1650 lifecycle events include550 PCP snapshots and45 node snapshots.
+The fault-triggered observer captured all four vCPUs:three in default_idle
+and one in io_serial_out;these delayed snapshots do not identify the writer.
+The interleaved RIP lines did not parse as intact symbolic allocator frames.
+
+Raw shells,serial,lifecycle,snapshots and selected queue records are retained
+in component/recording-results/native-mutations-run-2255. The complete
+688795253-byte allocator.trace.gz stays at the absolute trace_path in its
+result.json. An initial whole-file decode exhausted its process memory;
+no raw file was changed. cab0009c43 adds bounded parallel streaming analysis.
+2263/trial1795864128932738297 is selected VERIFY/heavy and running against
+that retained trace only. No new guest or timed cohort is submitted.
+The earlier writer and corrected component remain unresolved pending actual
+mutation correspondence. No new deadline,execution p99,interval p99/max or
+TPS exists;1704/1725/2009 and bounded release2171 remain unchanged.

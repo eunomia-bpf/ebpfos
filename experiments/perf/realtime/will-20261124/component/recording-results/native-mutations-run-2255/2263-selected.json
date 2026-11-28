@@ -1,0 +1,13 @@
+{
+  "job": 2263,
+  "trial": "1795864128932738297",
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T11:08:49.419319255Z",
+      "start": "2026-11-28T11:08:49.637639171Z"
+    }
+  },
+  "request": "/workspaces/store/queue/job-2263/trials/1795864128932738297/request.json",
+  "lane": "VERIFY",
+  "group": "heavy"
+}

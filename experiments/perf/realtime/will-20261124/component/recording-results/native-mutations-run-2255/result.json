@@ -1,0 +1,37 @@
+{
+  "job": 2255,
+  "trial": "1795862007426616955",
+  "returncode": 1,
+  "serial_lines": 6493,
+  "bugs": 1,
+  "oops": 2,
+  "completion_markers": 0,
+  "rcu_stalls": 0,
+  "lifecycle_functions": {
+    "ebpfos_ptview_prepare.text": 75,
+    "ebpfos_ptview_bind.root": 6,
+    "copy_table.alloc": 39,
+    "map_page.pgd": 378,
+    "map_page.pud": 378,
+    "map_page.pmd": 378,
+    "map_page.text": 378,
+    "ebpfos_ptview_mm_free.root": 2,
+    "free_mapping.table": 14,
+    "free_mapping.root": 2
+  },
+  "pcp_snapshots": 550,
+  "node_snapshots": 45,
+  "observer_events": {
+    "initial_stop": 1,
+    "stall_threads": 1,
+    "stall_cpu": 4
+  },
+  "snapshot_cpus": 4,
+  "probe_register_successes": 6,
+  "probe_enable_successes": 6,
+  "trace_path": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-pcp-native-mutations/allocator.trace.gz",
+  "trace_compressed_bytes": 688795253,
+  "trace_analysis_job": 2263,
+  "writer": "unidentified",
+  "boundary": "Full compressed trace remains at trace_path; bounded parallel analysis is running. No completed scoped timing arm."
+}
