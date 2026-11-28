@@ -1,0 +1,22 @@
+{
+  "serial_lines": 4539,
+  "completion_markers": 0,
+  "allocation_count": 7193,
+  "free_count": 684,
+  "distinct_free_pointers": 43,
+  "decision_boundary_samples": {},
+  "raw_tracepoint_samples": 7877,
+  "samples": 1652,
+  "decoded_bytes": 2917008,
+  "total_bytes": 2917008,
+  "lost_records": 3,
+  "faults": {
+    "__rmqueue_pcplist+0x7eb": 1
+  },
+  "execute_registrations": 8,
+  "execute_einval": 8,
+  "pcp_registrations": 8,
+  "pcp_registration_errors": 0,
+  "raw_files": 32,
+  "compressed_bytes": 1175416
+}

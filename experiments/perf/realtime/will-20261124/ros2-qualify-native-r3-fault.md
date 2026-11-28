@@ -1690,3 +1690,35 @@ actual staged guest Python parses, and git diff --check is clean. The
 original recording component, first-arm command and600s diagnostic limit
 are unchanged. The1640 timed cohort is not repeated on the failed closed
 component. No image, Native kernel, settings, verifier or paper changes.
+
+Job2304/trial1795881509755288001 selects VERIFY/kvm,8GiB memory
+reference,code b0da1060f6,and starts15:58:30UTC. Preflight available
+memory is22GiB. The selected request and startup resource/ownership files
+are compressed in recording-results/decision-boundaries-prepare-2304.
+All four actual generated shells pass sh -n and the staged guest observer
+parses. Actual execute-slot registrations,decision pointer correspondence,
+loss and allocator outcome remain pending;none is inferred from submission.
+
+
+## Decision-boundary observation2304 and retained analysis2308
+
+2304 ends16:03:47UTC,return1. Its4539serial lines contain2Oops,
+1fault at __rmqueue_pcplist+0x7eb and0component completion. The delivered
+2,917,008-byte stream compresses to180,672bytes with0collector errors.
+Eight PCP write registrations and eight RAW source registrations succeed.
+All eight decision execute registrations fail with EINVAL;0execute samples
+therefore do not establish an allocation/release pointer correspondence.
+
+2308 analyzes the same retained stream,return0:7193decision allocations,
+684frees/43distinct free pointers,1652PCP samples,3loss records. The selected
+page has3allocations/2frees and8mutations;the observed new_slab unlinks are
+__rmqueue_pcplist+0x7f2. Pointer reuse with intervening allocation is not a
+double-free finding. The earlier ownership cause remains open. Full raw,
+analysis and both actual queue trials are compressed in
+recording-results/decision-boundaries-run-2304.
+
+The named observer defect is the execute breakpoint length:diagnostic.py
+passes1,while the frozen arch/x86/kernel/hw_breakpoint.c execution branch
+accepts only sizeof(long),8on this target. Correcting that descriptor does
+not change the image,component,publication checks or benchmark. No scoped
+metrics are available,and no unchanged timed cohort is repeated.
