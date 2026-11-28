@@ -64,3 +64,11 @@ entry_alloc root. The existing experiment producer now inserts such helper
 definitions before the replaced root; it does not alter the image or the
 publication mechanism. The private names are required to preserve actual
 component function pointers instead of canonical Native addresses.
+
+Producer2167 also completed0,but selected only entry_alloc for compilation,
+so both private callback definitions were excluded and their address uses
+became unresolved Native-symbol relocations. No guest was started with this
+package. The producer now compiles every supplied definition while selecting
+only --roots for publication,matching source_proposal's existing separation
+of functions and targets. This retains the supplied private providers in the
+component closure without publishing them as independent image entries.
