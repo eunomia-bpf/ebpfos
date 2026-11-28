@@ -15,6 +15,7 @@
 #include "flexible_storage_extent.h"
 #include "data_descriptions.h"
 #include "program_storage.h"
+#include "../idioms/constant_copy_bytes.h"
 #include "side_storage.h"
 #include "program_string_storage.h"
 #include "scalar_storage_expression.h"
@@ -279,6 +280,9 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
   SmallPtrSet<GlobalVariable *,16> boundGlobals;
   ValueMap<GlobalVariable *,bool> inspected;
   auto bindGlobal=[&](GlobalVariable &global) {
+    // A version's address-insignificant literal is not a Native allocation,
+    // even when another compilation happens to use the same local spelling.
+    if(ebpfos::permitsConstantPoolCopy(global))return;
     SmallVector<DIGlobalVariableExpression *,2> source;
     ebpfos::sourceGlobalDebug(global,source);
     auto originalSource=source;
