@@ -9,6 +9,73 @@ sys.path.insert(0, str(ROOT))
 from experiments.perf.realtime.run import collect_ros2
 
 
+def guest_head_watch():
+    """Record Linux perf breakpoint samples; this body is staged in the guest."""
+    import array
+    import ctypes
+    import fcntl
+    import json
+    import mmap
+    import os
+    import re
+    import select
+    import struct
+    import threading
+    import time
+    libc = ctypes.CDLL(None, use_errno=True)
+    port = os.open('/dev/vport0p1', os.O_WRONLY)
+    lock, seen, streams = threading.Lock(), set(), []
+    def report(row):
+        print('PTVIEW_PERF '+json.dumps(row), flush=True)
+    def drain(fd, ring, identity):
+        offset, size = struct.unpack_from('<QQ', ring, 1040)
+        tail = 0
+        try:
+            while True:
+                head = struct.unpack_from('<Q', ring, 1024)[0]
+                if head - tail > size:
+                    report(dict(event='reader_overrun', id=identity, bytes=head-tail))
+                    tail = head
+                at, length = tail % size, head - tail
+                data = (ring[offset+at:offset+min(at+length,size)] +
+                        ring[offset:offset+max(0,at+length-size)])
+                with lock:
+                    while data:
+                        data = data[os.write(port, data):]
+                tail = head
+                struct.pack_into('<Q', ring, 1032, tail)
+                time.sleep(.002)
+        except Exception as error:
+            report(dict(event='reader_error', id=identity, error=str(error)))
+    kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
+    poll = select.poll();poll.register(kmsg, select.POLLIN)
+    report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
+    while True:
+        if not poll.poll(100): continue
+        try: text = os.read(kmsg, 8192).decode(errors='replace')
+        except BlockingIOError: continue
+        except OSError as error:
+            report(dict(event='kmsg_error', errno=error.errno));continue
+        match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
+        if not match: continue
+        zone, cpu, address = match.groups();zone, cpu, address = int(zone), int(cpu), int(address,16)
+        if address in seen: continue
+        seen.add(address)
+        attr = ctypes.create_string_buffer(128)
+        flags = 4 | 16 | 64 | (1 << 22)
+        struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
+        struct.pack_into('<Q', attr, 96, 0xff03ff)
+        fd = libc.syscall(298, ctypes.byref(attr), -1, cpu, -1, 8)
+        if fd < 0:
+            report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=ctypes.get_errno()))
+            continue
+        identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
+        ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
+        streams.append((fd,ring))
+        report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=0, id=identity[0]))
+        threading.Thread(target=drain, args=(fd,ring,identity[0]), daemon=True).start()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--tree', type=Path, required=True)
@@ -18,12 +85,12 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
-    p.add_argument('--watch-pcp', action='store_true', help='untimed writes to all four Normal-zone order0 PCP heads')
+    p.add_argument('--watch-pcp', action='store_true', help='untimed guest perf writes to every populated zone order0 PCP head')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
-                  page_lifecycle_ring='console' if a.watch_pcp else True)
+                  page_lifecycle_ring='perf' if a.watch_pcp else True)
     a.out.mkdir(parents=True, exist_ok=True)
     config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
         '-chardev', 'file,id=ptviewtrace,path='+str(a.out/'allocator.trace'),
@@ -31,7 +98,7 @@ def main():
         '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
                   stopped_cpu_observation=a.observe_stall,
-                  question=('Which instruction writes Normal-zone PCP heads before the original fault?'
+                  question=('Which instruction writes any populated-zone PCP head before the original fault?'
                             if a.watch_pcp else 'Which retained ptview page is returned before the PCP unlink fails?'),
                   sequence=('console lifecycle records' if a.watch_pcp else
                             'existing printk ring sequence from /dev/kmsg'), config=config)
@@ -47,7 +114,7 @@ def main():
     signal.signal(signal.SIGALRM, wall_expired)
     signal.setitimer(signal.ITIMER_REAL, a.wall_seconds)
     try:
-        if (a.watch_pcp or a.observe_stall) and not a.prepare_only:
+        if a.observe_stall and not a.prepare_only:
             import tempfile
             with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
                 observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux', stall_only=a.observe_stall)
@@ -150,57 +217,26 @@ def lifecycle_report(out):
 
 
 class PageWriteObservation:
-    """Watch Normal-zone PCP heads or snapshot all vCPUs at a fault or stall."""
+    """Snapshot all vCPUs at a recorded fault or stall."""
     def __init__(self, path, out, native, *, stall_only=False):
-        import subprocess
         from threading import Event
-        symbols = {}
-        for line in subprocess.check_output(['nm', '-n', str(native)], text=True).splitlines():
-            parts = line.split()
-            if len(parts) == 3:
-                symbols[parts[2]] = int(parts[0], 16)
-        self.expected_writes = {symbols['__rmqueue_pcplist'] + 0x7f2,
-            symbols['__rmqueue_pcplist'] + 0x702,
-            symbols['free_frozen_page_commit'] + 0x64,
-            symbols['free_pcppages_bulk'] + 0xf5}
-        self.stall_only = stall_only
         self.path, self.out = path, out
         self.stopping = Event()
-        self.buffer, self.latest, self.worker = b'', None, None
-        self.heads = {}
+        self.buffer, self.worker = b'', None
 
     def serial(self, process, data):
-        import re
         import threading
         self.buffer += data
         lines = self.buffer.split(b'\n'); self.buffer = lines.pop()
         for raw in lines:
-            if self.stall_only:
-                if (b'rcu: INFO' in raw or b'BUG:' in raw) and self.worker is None:
-                    self.worker = threading.Thread(target=self.observe, daemon=True)
-                    self.worker.start()
-                continue
-            m = re.search(rb'PTVIEW ebpfos_ptview_bind.root pfn=([0-9a-f]+) page=([0-9a-f]+) cpu=(\d+) owner=([0-9a-f]+)', raw)
-            if m and self.worker is None:
-                pfn, page, cpu, owner = m.groups()
-                self.latest = dict(pfn=int(pfn,16), page=int(page,16), cpu=int(cpu), owner=int(owner,16))
-            m = re.search(rb'PTVIEW_PCP root.afteralloc owner=([0-9a-f]+) cpu=(\d+) index=0 head=([0-9a-f]+)', raw)
-            if m and self.latest and self.worker is None:
-                owner, cpu, head = m.groups()
-                # Frozen x86 Normal zone is above the4GiB DMA32 boundary.
-                # Keep this zone across subsequent root allocations/migration.
-                if int(owner,16) == self.latest['owner'] and self.latest['pfn'] >= 0x100000:
-                    self.heads[int(cpu)] = int(head,16)
-                    if len(self.heads) == 4:
-                        self.worker = threading.Thread(target=self.observe, daemon=True)
-                        self.worker.start()
+            if (b'rcu: INFO' in raw or b'BUG:' in raw) and self.worker is None:
+                self.worker = threading.Thread(target=self.observe, daemon=True)
+                self.worker.start()
 
     def observe(self):
-        import re
         import socket
         from tools.kvm_guest.observation import JitObservation
         engine = JitObservation(self.path, self.out)
-        armed, captured = set(), set()
         with (self.out/'page-writes.jsonl').open('a', buffering=1) as log:
             def record(row):
                 log.write(json.dumps(row)+'\n')
@@ -209,39 +245,11 @@ class PageWriteObservation:
                 engine.sock.connect(str(self.path))
                 record(dict(event='initial_stop', stop=engine.request('?')))
                 engine.register_number('rip')
-                if self.stall_only:
-                    self.capture_stall(engine, record)
-                    return
-                for cpu, address in sorted(self.heads.items()):
-                    reply = engine.request(f'Z2,{address:x},8')
-                    record(dict(event='arm', cpu=cpu, address=address, reply=reply,
-                                root=self.latest, memory=engine.request(f'm{address:x},10')))
-                    if reply == 'OK': armed.add(address)
-                engine.request('Hc-1')
-                while not self.stopping.is_set():
-                    engine.send('c')
-                    stop = engine.receive()
-                    if stop.startswith(('W','X')):
-                        record(dict(event='exit',stop=stop)); break
-                    row = engine.read_stop(dict(address=0,length=0),stop)
-                    hit = re.search(r'(?:a?watch):([0-9a-f]+)',stop)
-                    if not hit:
-                        record(dict(event='other_stop', **row)); continue
-                    address = int(hit[1],16)
-                    row.update(event='head_write', address=address,
-                        memory=engine.request(f'm{address:x},10'),
-                        expected_native_writer=row['rip'] in self.expected_writes)
-                    record(row)
-                    if not row['expected_native_writer'] and row['rip'] not in captured:
-                        captured.add(row['rip'])
-                        self.capture_stall(engine, record)
-                        engine.request('Hc-1')
+                self.capture_stall(engine, record)
             except Exception as error:
                 record(dict(event='observer_error',error=str(error)))
             finally:
-                try:
-                    for address in sorted(armed):engine.request(f'z2,{address:x},8')
-                    engine.request('D')
+                try: engine.request('D')
                 except Exception as error:record(dict(event='detach_error',error=str(error)))
                 if engine.sock:engine.sock.close()
 

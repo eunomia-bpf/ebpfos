@@ -180,6 +180,17 @@ struct ebpfos_ptview *ebpfos_ptview_prepare(const struct ebpfos_ptview_change *c
   * composing overlapping changes into the same private snapshot. */
  for (i = 0; i < count; ++i)
   capacity += DIV_ROUND_UP(offset_in_page(changes[i].address) + changes[i].size, PAGE_SIZE);
+ /* Record every populated zone before the first view allocation. Guest perf
+  * watches use per-CPU debug-register slots, not four VM-wide addresses. */
+ {
+  struct zone *record_zone;
+  unsigned int record_cpu;
+  for_each_populated_zone(record_zone) for_each_online_cpu(record_cpu) {
+   struct per_cpu_pages *record_pcp = per_cpu_ptr(record_zone->per_cpu_pageset, record_cpu);
+   _printk(KERN_INFO "PTVIEW_WATCH zone=%u cpu=%u head=%lx\n",
+    zone_idx(record_zone), record_cpu, (unsigned long)&record_pcp->lists[0]);
+  }
+ }
  view = kvzalloc(struct_size(view, pages, capacity), GFP_KERNEL);
  if (!view) return ERR_PTR(-ENOMEM);
  refcount_set(&view->refs, 1);view->owner = owner;INIT_LIST_HEAD(&view->text);

@@ -1247,3 +1247,23 @@ The next observation uses the existing kernel perf breakpoint API per CPU
 and populated zone,rather than QEMU's four shared watch addresses. Frozen
 CONFIG_PERF_EVENTS and CONFIG_HAVE_HW_BREAKPOINT are enabled. It remains
 a non-timed first-arm diagnostic;no publication gate or image change.
+
+
+## Per-CPU populated-zone perf writer preparation
+
+The recording component now emits each populated zone's order0 unmovable
+head for every online CPU before the first view allocation. The existing
+--watch-pcp diagnostic stages its guest observer from diagnostic.py and
+uses Linux perf_event_open(PERF_TYPE_BREAKPOINT,HW_BREAKPOINT_W,8 bytes),
+one pinned event per zone and CPU. It retains event IDs and registration
+errno on console and streams standard perf_event records through the
+existing virtio port. Samples contain identifier,IP,TID,time,address,CPU,
+callchain and interrupted x86 registers(mask0xff03ff);sample_type0x500af
+follows the Linux perf_event ABI. Ring overruns and kernel lost/throttle
+records remain observation limits. Each ring has a reader thread;records
+are copied in batches without a project control protocol or publication
+decision. The four-address QEMU head watcher is removed;the existing
+all-vCPU fault/stall snapshot remains available. No image is compiled.
+The recording component alone is re-produced by the existing producer;
+the original first-arm commands and600s diagnostic alarm remain unchanged.
+Actual perf registration and writer attribution await the real guest.

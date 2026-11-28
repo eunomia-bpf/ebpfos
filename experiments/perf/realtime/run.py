@@ -531,6 +531,14 @@ echo $? > /output/stress.rc
         # Untimed lifecycle component: keep printk's own record sequence even
         # when an oops prevents the ordinary final /output export.
         stream = '/bin/busybox cat /dev/kmsg | /bin/busybox tee /output/ptview-kmsg > /dev/console &\n'
+        if config['page_lifecycle_ring'] == 'perf':
+            import inspect
+            from importlib import import_module
+            observer = import_module('experiments.perf.realtime.will-20261124.component.diagnostic')
+            helper = output/'pcp-head-watch.py'
+            helper.write_text(inspect.getsource(observer.guest_head_watch)+'\nguest_head_watch()\n')
+            files[helper.name] = helper
+            stream = '/usr/bin/python3.12 /pcp-head-watch.py > /dev/console 2>&1 &\n'+stream
         script = SETUP + stream + script.removeprefix(SETUP)
         # image-link joins its child before exec, so trace before that fork.
         # The diagnostic's virtserialport retains raw events without UART load.
