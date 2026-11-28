@@ -40,11 +40,14 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
         record=json.loads((folder/'production-result.json').read_text())
         index=Path(record['source_units'])
         data=index.read_text()if index.exists()else lzma.decompress(Path(str(index)+'.xz').read_bytes()).decode()
-        for row in csv.DictReader(data.splitlines(),delimiter='\t'):
+        rows=list(csv.DictReader(data.splitlines(),delimiter='\t'))
+        selected={str(Path(row['unit']).parent.parent.parent)for row in rows
+                  if not functions or row['function']in functions}
+        for row in rows:
             path=Path(row['unit'])
-            if functions and row['function']not in functions:continue
             if not path.is_relative_to(folder/'producer'):continue
             unit=path.parent;proposal=unit.parent.parent
+            if str(proposal)not in selected:continue
             if not (proposal/'proposal.mk').exists():continue
             item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
             item['units'].append(str(unit));item['functions'].append(row['function'])
@@ -107,8 +110,7 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False):
     out.mkdir(parents=True,exist_ok=True)
     refreshed=refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
     producer=import_module('experiments.usecases.component-composition.update_stream')
-    records=[]
-    for row in manifest['records']:
+    def one(row):
         produced=producer.produce_stage(tree,
             ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
             tree/'raw/ext4-native-runtime-inputs-2470/entries.json',jobs=jobs,reuse_source_units=True,
@@ -117,11 +119,18 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False):
         entries=json.loads((folder/'entries.json').read_text())
         package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'
         if entries:prepare(entries,package,pack_objects=False)
-        records.append(dict(row,entries=len(entries),package=str(package)if entries else None,
-            cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced))
-        (out/'upstream-repaired.json').write_text(json.dumps(dict(manifest,records=records,
-            startup_seconds=1800,named_fault_rerun_of=2317,
-            complete_production=len(records)==len(numbers)),indent=2)+'\n')
+        return dict(row,entries=len(entries),package=str(package)if entries else None,
+            cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced)
+    from concurrent.futures import ThreadPoolExecutor
+    records=[]
+    # Versions emit independently; the manifest and guest still follow commit
+    # order. Each version retains the existing bounded component worker pool.
+    with ThreadPoolExecutor(max_workers=jobs)as pool:
+        for row in pool.map(one,manifest['records']):
+            records.append(row)
+            (out/'upstream-repaired.json').write_text(json.dumps(dict(manifest,records=records,
+                startup_seconds=1800,named_fault_rerun_of=2317,
+                complete_production=len(records)==len(numbers)),indent=2)+'\n')
     result=dict(records=records,refresh=refreshed,manifest=str(out/'upstream-repaired.json'),
                 image_compilation=dict(CC=0,LD=0,AR=0),guest=False)
     (out/'repair-result.json').write_text(json.dumps(result,indent=2)+'\n')
