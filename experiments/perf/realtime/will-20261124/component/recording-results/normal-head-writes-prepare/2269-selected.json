@@ -1,0 +1,24 @@
+{
+  "job": 2269,
+  "trial": "1795867511538830565",
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T12:05:11.983094786Z",
+      "start": "2026-11-28T12:05:12.012886135Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "code_commit": "b3a95c0ba7",
+  "shells": 4,
+  "shell_syntax_returncodes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "native_kprobes": 0,
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-normal-head-writes",
+  "writer": "pending",
+  "timed_cohort": false
+}
