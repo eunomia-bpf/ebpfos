@@ -27,3 +27,6 @@ static int component_key_map_fd(struct namei_ext_harness_policy *policy,const ch
  if(ba_bpf(BPF_OBJ_GET_INFO_BY_FD,&a))return -errno;
  if(info.key_size!=sizeof(struct namei_ext_component_key)||info.value_size!=sizeof(uint32_t))return -EINVAL;return fd;
 }
+
+int namei_ext_cgroup_id(const char *path,uint64_t *id_out)
+{ struct stat st;if(stat(path,&st))return -errno;*id_out=st.st_ino;return 0; }
