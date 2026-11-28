@@ -705,3 +705,28 @@ the host file exists but was0 bytes at initial inspection. This establishes
 launch only,not event delivery or the allocator's writer. The selected
 request is retained beside preparation. Case3 repair and all new deadline/
 p99/interval/TPS metrics remain pending;the agent loop stays paused.
+
+## Virtserialport2229: trace setup follows the actual join
+
+2229 returned1 at08:15:58UTC. Its6410-line console has1 BUG,2 Oops headers
+and0 completion markers. The first fault remains __rmqueue_pcplist+0x7eb,
+through the recording BPF ebpfos_ptview_bind+0x6e8 and
+ebpfos_rule_bind_view+0xac. Lifecycle parsing retains1641 records,493 PCP
+snapshots,42 node snapshots,six roots,two allocator frames and0 recorded
+page matches/root-at-head observations. All raw,including the empty host
+trace and queue receipts,is retained in recording-results/virtio-run-2229.
+
+PTVIEW_TRACE_START appears0 times and allocator.trace is0 bytes. The script
+never enabled events before the failure. runtime/link/image_link.c:1043
+shows the child joins cgroup.procs before execvp;the later identical shell
+move was not the first join. This is an observation-window defect,not a
+measured virtserialport delivery failure or a new allocator cause.
+
+The next observation starts after bootstrap and before that actual child
+join,keeping the same host port. kernel/include/linux/trace_events.h:750
+also states that unfiltered triggers run before soft-disable/PID handling.
+The reader PID is therefore excluded from the three stacktrace triggers
+themselves through their existing common_pid filter,as well as from event
+output. A transport marker and setup return codes are recorded,not used to
+refuse publication. The600s wall alarm remains;no guest allocator,component,
+benchmark command or image is changed. The original writer is still unknown.

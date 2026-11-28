@@ -1,0 +1,18 @@
+{
+  "job": 2229,
+  "returncode": 1,
+  "completed_arms": 0,
+  "ring_records": 1641,
+  "pcp_snapshots": 493,
+  "node_snapshots": 42,
+  "allocator_frames": 2,
+  "root_at_head": 0,
+  "trace_start_markers": 0,
+  "host_trace_bytes": 0,
+  "serial_lines": 6410,
+  "bug_markers": 1,
+  "oops_markers": 2,
+  "completion_markers": 0,
+  "writer": "unidentified",
+  "boundary": "Allocator faults before shared-workload script starts. image-link child joins cgroup before exec; script-level cgroup-move prefix is too late."
+}
