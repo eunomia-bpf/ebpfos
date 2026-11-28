@@ -54,8 +54,23 @@ class ObservedHDR(OriginalHDR):
     (OUT/('client-connections-'+str(self.pid)+'.json')).write_text(json.dumps(dict(pid=self.pid,monotonic=time.monotonic(),connections=connections),indent=2)+'\n')
   return row
 base.RedisHDR=ObservedHDR
+def clear_passive():
+ result=dict(deleted=0)
+ try:fd=G.map_open('uc1_red_block')
+ except OSError as e:result['open_errno']=e.errno
+ else:
+  try:
+   while True:
+    nxt=ctypes.create_string_buffer(8)
+    try:G.bpf(4,struct.pack('IIQQQ',fd,0,0,ctypes.addressof(nxt),0))
+    except OSError as e:
+     if e.errno==2:break
+     raise
+    key=ctypes.create_string_buffer(bytes(nxt));G.bpf(3,struct.pack('IIQ',fd,0,ctypes.addressof(key)));result['deleted']+=1
+  finally:os.close(fd)
+ (OUT/'passive-cleanup.json').write_text(json.dumps(result)+'\n')
 if __name__=='__main__':
  if base.MODE=='lease':lease()
  elif base.MODE=='client':base.client(int(sys.argv[2]))
  elif base.MODE=='seed-second':sys.argv=['seed','seed'];base.engine(6380).main()
- else:base.main()
+ else:base.main();clear_passive()

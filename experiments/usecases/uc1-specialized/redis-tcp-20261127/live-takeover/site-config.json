@@ -1,0 +1,63 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "inet_accept-original",
+      "baseline": "inet_accept-original",
+      "family": "redis-live-takeover",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "inet_accept"
+      ]
+    },
+    {
+      "id": "inet_accept-takeover",
+      "baseline": "inet_accept-original",
+      "family": "redis-live-takeover",
+      "files": "{tree}/raw/redis-live-takeover-preview-20261128/package/files.json",
+      "functions": [
+        "inet_accept"
+      ]
+    },
+    {
+      "id": "tcp_recvmsg-original",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-live-takeover",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_recvmsg-takeover",
+      "baseline": "tcp_recvmsg-original",
+      "family": "redis-live-takeover",
+      "files": "{tree}/raw/redis-live-takeover-preview-20261128/package/files.json",
+      "functions": [
+        "tcp_recvmsg"
+      ]
+    },
+    {
+      "id": "tcp_close-original",
+      "baseline": "tcp_close-original",
+      "family": "redis-live-takeover",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    },
+    {
+      "id": "tcp_close-takeover",
+      "baseline": "tcp_close-original",
+      "family": "redis-live-takeover",
+      "files": "{tree}/raw/redis-live-takeover-preview-20261128/package/files.json",
+      "functions": [
+        "tcp_close"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "mount_bpffs": true,
+  "log_bytes": 301989888,
+  "retain_live_log": true
+}
