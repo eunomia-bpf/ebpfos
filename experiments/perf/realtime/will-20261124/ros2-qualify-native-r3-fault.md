@@ -353,3 +353,11 @@ callers instead of allowing imports of their old Native bodies. No new
 recording point, lifetime change, check or timing change is introduced.
 After production, retained load IR identifies whether copy_table and
 free_mapping are still external before the one untimed diagnostic continues.
+
+Producer2161/trial1795838325223974849 completed0,with five public roots.
+The retained bind/mm_free load IR has no external copy_table/free_mapping/
+map_page calls; their allocation/free records are present inside the roots.
+The exact first-arm shell prepared successfully,then2163/trial
+1795838432422314248 started04:00:33UTC with the inline-recording package,
+original first-arm commands and original lifetime behavior. It is untimed.
+Its results are pending; no forty-arm timed set was repeated.
