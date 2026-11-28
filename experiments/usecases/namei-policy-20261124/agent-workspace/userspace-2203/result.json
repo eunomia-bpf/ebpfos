@@ -1,0 +1,8 @@
+{
+  "job": 2203,
+  "trial": "1795847695026423498",
+  "returncode": 0,
+  "kernel_or_image_build": false,
+  "binary": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-overlay-userspace-20261128/trace",
+  "sha256": "66852e5381066d56e70fea23d38c29da491cd0940b9ecf52f05179bdba00f5a7"
+}
