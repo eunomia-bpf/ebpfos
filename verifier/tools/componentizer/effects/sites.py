@@ -237,9 +237,9 @@ def merge_replays(originals, replays):
     variant IDs, source-object references and function names join attempts;
     every earlier observation remains in the resulting record.
     """
-    selected = {(row['image'],row['id']):dict(row) for row in originals}
+    selected = {(row['image'],row['id'],row['origin'].get('function')):dict(row) for row in originals}
     for row in replays:
-        key = (row['image'],row['id'])
+        key = (row['image'],row['id'],row['origin'].get('function'))
         prior = selected.get(key)
         identity = ('id','baseline','function','pair','commit','version','variant','source_object','source_entry')
         if prior is None or any(prior['origin'].get(k) != row['origin'].get(k) for k in identity):
@@ -1099,6 +1099,13 @@ def self_census(census):
                 census=str(census), requested=len(rows), boundary='same retained artifact on both sides; original-site inheritance only')
 
 
+def matching_originals(records, record):
+    """A version group can hold several functions in the same guest."""
+    return [old for old in records if old['id'] == record.get('baseline', 'original')
+            and old['image'] == record['image']
+            and old['origin'].get('function') == record['origin'].get('function')]
+
+
 def review(out, contracts, deliveries=None, replays=None):
     gathered = collect_delivered(deliveries, out) if deliveries else collect(out)
     records = gathered['versions']
@@ -1106,7 +1113,7 @@ def review(out, contracts, deliveries=None, replays=None):
         records = merge_replays(records,collect_delivered(replay['deliveries'],replay['root'])['versions'])
     enriched = []
     for record in records:
-        before = [old for old in records if old['id'] == record.get('baseline', 'original') and old['image'] == record['image']]
+        before = matching_originals(records, record)
         schema = before[0]['submitted_inputs'][0] if len(before) == 1 and len(before[0]['submitted_inputs']) == 1 else None
         table = contracts.get('functions', {}).get(record['origin']['function'], {}) if 'functions' in contracts else contracts
         enriched.append(dict(record, boundary_table=table, schema_input=schema))
@@ -1115,7 +1122,7 @@ def review(out, contracts, deliveries=None, replays=None):
         programs = list(pool.map(program_report, records))
     results = []
     for after in programs:
-        originals = [item for item in programs if item['id'] == after.get('baseline', 'original') and item['image'] == after['image']]
+        originals = matching_originals(programs, after)
         if len(originals) != 1:
             result = dict(status='open', reason='one matching original program is required', failures=[], pending=[])
         else:

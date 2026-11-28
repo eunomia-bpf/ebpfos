@@ -2526,3 +2526,11 @@ This addresses2381's missing silent-phase observation, not an allocator
 correction or a performance run. The original first-arm command, component,
 guest settings and600s wall bound remain;120s after first serial is the
 diagnostic snapshot point. No timing claim will be taken from that guest.
+
+The standalone site reporter now joins a grouped version by function as
+well as version/image for both baseline selection and retained replay.
+Previously the five functions sharing one version ID produced five matching
+originals, and replay selection could overwrite sibling records. The
+existing grouped-replay control is extended to retain the sibling and
+select each exact function; no new test case or publication condition is
+added. This report correction does not supply missing2382verifier captures.

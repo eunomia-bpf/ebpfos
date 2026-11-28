@@ -517,7 +517,7 @@ def boundary_controls():
 
 
 def provenance_controls():
-    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals, projected_lines, projected_note_delta, merge_replays, fix_pair_summary
+    from verifier.tools.componentizer.effects.sites import compare_sites, notes, patch_lines, changed_notes, self_records, replay_requests, align_fix_notes, source_path, fix_note_totals, projected_lines, projected_note_delta, merge_replays, fix_pair_summary, matching_originals
     rows = []
     self_row = dict(object='entry.o',program='entry',function='entry',status='incomplete',control_status='verified',log_truncated=True)
     function = dict(function='entry',code=b'original',types={1:{'name':'object'}})
@@ -532,6 +532,12 @@ def provenance_controls():
     replayed = dict(prior,verdict='rejected',origin=dict(prior['origin'],object='new-name.o',entry=0))
     merged = merge_replays([prior],[replayed])
     assert len(merged)==1 and merged[0]['verdict']=='rejected' and merged[0]['prior_observations'][0]['verdict']=='incomplete'
+    sibling = dict(prior,origin=dict(prior['origin'],function='second'))
+    grouped = merge_replays([prior,sibling],[replayed])
+    assert len(grouped)==2 and grouped[1]['verdict']=='incomplete'
+    for row in (prior,sibling):
+        candidate = dict(row, baseline=prior['id'])
+        assert matching_originals([prior,sibling],candidate)==[row]
     for originals,new_rows in (([dict(prior,verdict='verified')],[replayed]),([prior],[dict(replayed,origin=dict(replayed['origin'],variant='other'))])):
         try:
             merge_replays(originals,new_rows)
@@ -539,7 +545,7 @@ def provenance_controls():
             pass
         else:
             raise AssertionError('completed controls and unrelated retained variants cannot be replaced by replay selection')
-    rows.append(dict(case='site-incomplete-replay-join',result='pass',detail='same retained variant joins across guest-local basenames, preserving history; completed or unrelated records remain distinct'))
+    rows.append(dict(case='site-incomplete-replay-join',result='pass',detail='version/image/function selects one baseline and replay across guest-local basenames; sibling functions and prior history remain distinct'))
     edits = [dict(side='after',file='unit.c',line=10,source='value = lookup();')]
     located = dict(sites=[dict(instruction=1,source=dict(file='/projected/unit.c',line=99,source='value = lookup();'))])
     aligned,gaps = align_fix_notes(located,edits,{'unit.c':'value = lookup();\n'},'after')
