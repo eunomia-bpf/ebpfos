@@ -16,7 +16,8 @@ int ebpfos_ptview_bind(struct ebpfos_ptview *view)
 	unsigned int i;
 	int error = 0;
 
-	mmap_write_lock(mm);
+	/* Published together with ebpfos_rule_bind_view, the sole kernel caller,
+	 * which holds mmap_lock through mapping and decision-lease replacement. */
 	old = mm->context.ptview;
 	if ((old ? old->view : NULL) == view) goto out;
 	if (view) {
@@ -52,7 +53,7 @@ int ebpfos_ptview_bind(struct ebpfos_ptview *view)
 	flush_tlb_mm(mm);
 	free_mapping(old);
 out:
-	mmap_write_unlock(mm);return error;
+	return error;
 }
 
 void ebpfos_ptview_mm_free(struct mm_struct *mm)

@@ -31,6 +31,7 @@ than a second source of module ownership.
 
 | Job | Start here |
 |---|---|
+| Prepare the case3 publication repair as one component across ptview and rule source units; compile units in parallel, then bind and package their roots together | [prepare.py](../experiments/perf/realtime/will-20261124/component/prepare.py); [repair-units.json](../experiments/perf/realtime/will-20261124/component/repair-units.json) selects the paired caller and decision-release roots. The existing shared bootstrap owns the package through guest shutdown. |
 | Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
 | Compare retained normal-verification censuses by exact function name; optionally read a Git-published baseline's verified membership, retaining its tier/cause without inventing raw statuses; reuse full diagnostic extraction and paginated output | [compare.py](../experiments/verified-share-1502-1802/compare.py); [will1101 comparison](../experiments/verified-share-1802-1101/analysis.md) |

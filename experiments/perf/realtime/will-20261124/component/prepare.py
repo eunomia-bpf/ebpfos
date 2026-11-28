@@ -50,15 +50,19 @@ def main():
     parser.add_argument('--source', default='kernel/ebpfos/ptview.c')
     parser.add_argument('--recipe', type=Path, default=Path('kernel/ebpfos/.ptview.o.cmd'))
     parser.add_argument('--roots', nargs='+', help='publication roots; other replaced definitions stay in their callers')
+    parser.add_argument('--additional-units', type=Path,
+                        help='additional source/recipe/definition/roots records in this same component')
     args = parser.parse_args()
 
     source = ROOT / 'kernel' / args.source
     scan = importlib.import_module('experiments.usecases.component-composition.alternate').scan
     functions = tuple(name for name, _, _ in scan(args.definition.read_text()))
     roots = tuple(args.roots or functions)
+    units = json.loads(args.additional_units.read_text()) if args.additional_units else []
     record = dict(targets=list(roots), definitions=list(functions), source=str(source),
                   definition=str(args.definition), recipe=str(args.recipe),
                   image_build=False, guest=False, publication=False)
+    if units: record['additional_units'] = units
     if args.dry_run:
         print(json.dumps(record))
         return
@@ -68,23 +72,41 @@ def main():
     from tools.aot.outputs import write_if_changed
     from runtime.link.image import prepare as package
 
-    changed_text = splice(source.read_text(), args.definition.read_text(), functions)
     args.out.mkdir(parents=True, exist_ok=True)
+    from tools.common import thread_map
+    specifications = [(source, args.definition, args.recipe, functions, roots, args.out)]
+    specifications.extend((ROOT / 'kernel' / unit['source'], ROOT / unit['definition'],
+        Path(unit['recipe']), None, unit['roots'], args.out / 'units' / Path(unit['source']).stem)
+        for unit in units)
+
+    def compile_unit(specification):
+        unit_source, definition, recipe, names, targets, unit_out = specification
+        if names is None:
+            names = [name for name, _, _ in scan(definition.read_text())]
+        unit_out.mkdir(parents=True, exist_ok=True)
+        changed_unit = unit_out / unit_source.name
+        write_if_changed(changed_unit, splice(unit_source.read_text(), definition.read_text(), names))
+        unit_overlay = unit_out / 'source-overlay.json'
+        write_if_changed(unit_overlay, json.dumps(dict(version=0, roots=[dict(type='file',
+            name=str(unit_source.resolve()), **{'external-contents': str(changed_unit.resolve()),
+            'use-external-name': False})]), indent=2) + '\n')
+        compiled = prepare(args.tree, recipe, list(names), unit_out / 'component',
+            source=unit_source, overlay=unit_overlay, targets=list(targets), original=True)
+        originals = json.loads((unit_out / 'component/original/prepared/entries.json').read_text())
+        return compiled, originals
+
+    entries, original_entries = [], []
+    with thread_map(compile_unit, specifications, jobs=len(specifications)) as results:
+        for compiled, originals in results:
+            entries.extend(compiled)
+            original_entries.extend(originals)
     changed = args.out / source.name
-    write_if_changed(changed, changed_text)
     overlay = args.out / 'source-overlay.json'
-    write_if_changed(overlay, json.dumps(dict(version=0, roots=[dict(type='file',
-        name=str(source.resolve()), **{'external-contents': str(changed.resolve()),
-        'use-external-name': False})]), indent=2) + '\n')
-    entries = prepare(args.tree, args.recipe, list(functions), args.out / 'component',
-                     source=source, overlay=overlay, targets=list(roots), original=True)
     compiler = args.tree / 'compiler'
     image = args.tree / 'inputs/native.vmlinux'
     resolver = TargetBindings(image, census=compiler / 'census-unit',
                               ids=compiler / 'koperation-ids')
     bound = args.out / 'bound'
-    original_entries = json.loads(
-        (args.out / 'component/original/prepared/entries.json').read_text())
     bind(entries, resolver, bound, codegen=compiler / 'bpf-codegen', bind_pools=True,
          original_entries=original_entries)
     entries = json.loads((bound / 'entries.json').read_text())

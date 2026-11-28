@@ -2456,3 +2456,18 @@ snapshots capture three idle CPUs and one serial writer, not the earlier
 writer. Full compressed raw and selected trials remain outside this
 repository at the paths in refill-inclusive-run-2371/summary.json. This
 observation supplies no causal repair or new scoped metric.
+
+The unfinished two-source draft is completed as one component through the
+existing producer. Both units compile in parallel and their entries bind
+together. Its rule unit retains decisions through guest shutdown, including
+the operations_for_object release path, and holds mmap_lock across bind and
+the following lease transfer. Its paired ptview bind body leaves that lock
+to its sole kernel caller; copy_table/map_page/free_mapping remain inline
+and mapping graphs and acquired mm leases remain retained. A repository
+call-site search finds no other kernel caller of ebpfos_ptview_bind.
+This closes a source-level unlock-before-lease-transfer interval and covers
+the decision release outside the earlier ptview-only component. Neither
+defect is established as the cause of the malformed PCP unlink. The next
+qualification must establish actual publication and helper coverage before
+the original scoped timed arm is attempted. No allocator predicate, verifier
+gate, benchmark setting, image or Native change is introduced.

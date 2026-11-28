@@ -1,0 +1,8 @@
+[
+  {
+    "source": "kernel/ebpfos/kernel_rule.c",
+    "recipe": "kernel/ebpfos/.kernel_rule.o.cmd",
+    "definition": "experiments/perf/realtime/will-20261124/component/decision-retain.c",
+    "roots": ["ebpfos_rule_decision_put", "ebpfos_rule_bind_view"]
+  }
+]
