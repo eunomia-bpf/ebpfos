@@ -61,18 +61,14 @@ def guest_head_watch():
     trace = Path('/sys/kernel/tracing')
     if not (trace/'events/kmem/kmalloc/id').exists():
         subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(trace)])
-    # Follow decision ownership from its original allocation; all-page events
-    # hid that interval under loss and traced the virtio sink's own allocator.
-    for name, site in (('kmalloc',0xffffffff813e03df),('kfree',0xffffffff813def39)):
-        event = trace/('events/kmem/'+name)
-        for cpu in range(os.cpu_count()):
-            fd = -1
+    def open_raw(name, event, expression):
+        descriptors = []
+        for cpu in streams:
             try:
                 attr = ctypes.create_string_buffer(128)
                 struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x104a6,0,1|4|16|64)
                 fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
                 if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
-                expression = ('call_site == '+hex(site)+' && ' if site is not None else '')+exclude
                 fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
                 report(dict(event='observer_filter',cpu=cpu,name=name,threads=len(tids),errno=0))
                 identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
@@ -81,12 +77,27 @@ def guest_head_watch():
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
                     sample_type=0x104a6,format=(event/'format').read_text()))
                 fcntl.ioctl(fd,0x2400,0)
+                descriptors.append(fd)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
-    # The retained malformed head belongs to CPU3. A CPU-scoped breakpoint
-    # observes writes by that execution CPU, not every write to its address.
-    # Watch each populated zone's CPU3 head on every CPU; omit the high-volume
-    # allocator execution breakpoint. Two zones use two slots on each CPU.
+        return descriptors
+    # Follow decision ownership from its original allocation; all-page events
+    # hid that interval under loss and traced the virtio sink's own allocator.
+    for name, site in (('kmalloc',0xffffffff813e03df),('kfree',0xffffffff813def39)):
+        event = trace/('events/kmem/'+name)
+        open_raw(name,event,'call_site == '+hex(site)+' && '+exclude)
+    # The six Native mutation probes used this same instruction boundary.
+    # Filter RAW records before ring delivery instead of trapping every valid
+    # allocation with a hardware execute breakpoint. No allocator is replaced.
+    unlink_fds, unlink_heads = [], set()
+    try:
+        with (trace/'kprobe_events').open('a') as probes:
+            probes.write('p:ptview_unlink_before __rmqueue_pcplist+0x7eb '
+                         'page=%ax:u64 node=%cx:u64 next=%dx:u64 prev=%si:u64 head=%r13:u64\n')
+        report(dict(event='unlink_probe',errno=0))
+        unlink_fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before','head == 0')
+    except OSError as error:
+        report(dict(event='unlink_probe',errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -98,25 +109,31 @@ def guest_head_watch():
             report(dict(event='kmsg_error', errno=error.errno));continue
         match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
         if not match: continue
-        zone, owner_cpu, address = match.groups()
-        zone, owner_cpu, address = int(zone), int(owner_cpu), int(address,16)
-        if owner_cpu != 3 or address in seen: continue
+        zone, cpu, address = match.groups()
+        zone, cpu, address = int(zone), int(cpu), int(address,16)
+        if address in seen: continue
         seen.add(address)
-        for cpu in streams:
-            attr = ctypes.create_string_buffer(128)
-            flags = 4 | 16 | 64 | (1 << 22)
-            struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
-            struct.pack_into('<Q', attr, 96, 0xff03ff)
-            fd = libc.syscall(298, ctypes.byref(attr), -1, cpu, -1, 8)
-            if fd < 0:
-                report(dict(event='register', zone=zone, cpu=cpu, owner_cpu=owner_cpu,
-                            address=address, errno=ctypes.get_errno()))
-                continue
-            identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
-            ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
-            streams[cpu].append((fd,ring,identity[0]))
-            report(dict(event='register', zone=zone, cpu=cpu, owner_cpu=owner_cpu,
-                        address=address, errno=0, id=identity[0]))
+        unlink_heads.add(address)
+        expression = '('+' || '.join('(head == '+hex(head)+' && prev != '+hex(head)+')'
+                                    for head in sorted(unlink_heads))+') && '+exclude
+        for fd in unlink_fds:
+            try:
+                fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
+                report(dict(event='unlink_filter',heads=len(unlink_heads),errno=0))
+            except OSError as error:
+                report(dict(event='unlink_filter',heads=len(unlink_heads),errno=error.errno))
+        attr = ctypes.create_string_buffer(128)
+        flags = 4 | 16 | 64 | (1 << 22)
+        struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)
+        struct.pack_into('<Q', attr, 96, 0xff03ff)
+        fd = libc.syscall(298, ctypes.byref(attr), -1, cpu, -1, 8)
+        if fd < 0:
+            report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=ctypes.get_errno()))
+            continue
+        identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
+        ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
+        streams[cpu].append((fd,ring,identity[0]))
+        report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=0, id=identity[0]))
 
 
 
@@ -171,7 +188,7 @@ def main():
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
     p.add_argument('--analyze-pages', action='store_true', help='stream retained page-source records without starting a guest')
     p.add_argument('--analyze-decisions', action='store_true', help='read retained perf data without starting a guest')
-    p.add_argument('--watch-pcp', action='store_true', help='untimed all-CPU writes to populated-zone CPU3 order0 PCP heads')
+    p.add_argument('--watch-pcp', action='store_true', help='untimed head writes and filtered malformed unlinks for all notified order0 PCP heads')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
     if a.analyze_pages:
@@ -193,7 +210,7 @@ def main():
         '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
                   stopped_cpu_observation=a.observe_stall,
-                  question=('Which CPU writes the populated-zone CPU3 PCP heads before publication fails?'
+                  question=('Which first-node unlink has a prev different from its notified PCP head before publication fails?'
                             if a.watch_pcp else 'Which retained ptview page is returned before the PCP unlink fails?'),
                   sequence=('console lifecycle records' if a.watch_pcp else
                             'existing printk ring sequence from /dev/kmsg'), config=config)
@@ -685,10 +702,12 @@ def perf_stream_records(stream, registrations, initial_offset=0):
             payload = data[pos:pos+size_raw]
             fields = {}
             for name,offset,width in formats[identity]:
-                if name in ('ptr','call_site','bytes_req','bytes_alloc','pfn','order','migratetype','gfp_flags'):
+                if name in ('ptr','call_site','bytes_req','bytes_alloc','pfn','order','migratetype','gfp_flags',
+                            'page','node','next','prev','head'):
                     offset,width=int(offset),int(width)
                     fields[name]=int.from_bytes(payload[offset:offset+width],'little')
-            yield 'trace', dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,fields=fields,chain=chain)
+            yield 'trace', dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,
+                               fields=fields,chain=chain,offset=initial_offset+at)
         elif kind == 9:
             identity, ip, pid, tid, time, address, cpu, reserved = struct.unpack_from('<QQIIQQII', data)
             pos = 48
@@ -808,12 +827,18 @@ def decision_report(out):
     selected_pages = set()
     boundary_counts = Counter()
     invalid_unlinks = []
-    for sample in perf['samples']:
+    raw_unlinks = [dict(time=row['time_ns'],pid=row['pid'],cpu=row['cpu'],
+        ip=0xffffffff8145ceeb,chain=row['chain'],source='ptview_unlink_before',
+        registers={register:row['fields'][field] for register,field in
+                   (('RAX','page'),('RCX','node'),('RDX','next'),('RSI','prev'),('R13','head'))})
+        for row in perf['trace_samples'] if row['kind']=='ptview_unlink_before']
+    for sample in perf['samples']+raw_unlinks:
         registers = sample['registers']
         function = symbol(sample['ip'])
         chain = [symbol(a) for a in sample['chain'] if a<0xffffffffffff0000]
         entry = dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
-            function=function,chain=chain,self_next=registers.get('RCX')==registers.get('RDX'),registers=registers)
+            function=function,chain=chain,self_next=registers.get('RCX')==registers.get('RDX'),
+            registers=registers,source=sample.get('source','hardware_breakpoint'))
         if function == '__rmqueue_pcplist+0x7eb':
             boundary_counts[function] += 1
             if registers.get('RSI') != registers.get('R13'):
@@ -850,6 +875,8 @@ def decision_report(out):
         allocation_count=len(allocations),free_count=len(frees),distinct_free_pointers=len({f['ptr'] for f in frees}),
         decision_boundary_samples=dict(boundary_counts),invalid_unlinks=invalid_unlinks,
         decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
+        filtered_unlink_samples=len(raw_unlinks),
+        unlink_probe_registrations=[r for r in perf['registrations'] if r.get('event') in ('unlink_probe','unlink_filter')],
         raw_tracepoint_samples=len(perf['trace_samples']),pointer_rendering='raw' if perf['trace_samples'] else 'hashed',
         samples=perf['total_pcp_samples'],selected_samples=len(perf['samples']),
         decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
