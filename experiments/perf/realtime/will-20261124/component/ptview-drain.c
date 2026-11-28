@@ -1,31 +1,12 @@
-/* One fixed version of the per-mm view functions of kernel/ebpfos/ptview.c.
- *
- * The defect (case 3, five reproductions): ebpfos_ptview_bind drains CPUs that
- * borrow this mm lazily only when it creates the first binding. A rebind
- * rewrites the root slots the previous binding installed and then
- * free_mapping() frees every page-table page that binding copied; a CPU still
- * walking this mm lazily reads and writes those freed pages, and the pagetable
- * page comes back from the allocator with a poisoned free list, which is the
- * __rmqueue_pcplist oops reached from copy_table.
- *
- * The fixed version drains in both directions, and it also drains on unbind
- * and on mm teardown, where the binding is freed with no replacement to
- * install. free_mapping itself is unchanged: it frees the pages it owns, and
- * the fix is that no CPU borrows them any more when it does.
+/* Retain each replaced per-mm mapping graph until this guest stops.
+ * The drain-only version still reached a poisoned PCP node in2138. Keep
+ * table pages, copied text, module and decision leases allocated together
+ * instead of reclaiming that graph while the guest continues. This is a
+ * lifetime-retention candidate, not proof of the earlier PCP corruptor.
  */
 static void free_mapping(struct ptview_mm *binding)
 {
-	struct ptview_table *table, *next;
-	struct module *owner;
-	if (!binding) return;
-	list_for_each_entry_safe(table, next, &binding->tables, node) {
-		free_page((unsigned long)table->page);kfree(table);
-	}
-	free_page((unsigned long)binding->root);
-	owner = binding->view->owner;
-	ebpfos_ptview_put(binding->view);
-	if (binding->release) binding->release(binding->lease);
-	kfree(binding);module_put(owner);
+ (void)binding;
 }
 
 int ebpfos_ptview_bind(struct ebpfos_ptview *view)
@@ -81,8 +62,7 @@ void ebpfos_ptview_mm_free(struct mm_struct *mm)
 	if (!old) return;
 	for_each_set_bit(i, old->changed, PTRS_PER_PGD) set_pgd(mm->pgd + i, old->original[i]);
 	mm->context.ptview = NULL;
-	/* Same window as the unbind above: the root slots just went back to the
-	 * shared tables and old's copies are about to be freed. */
+	/* Drain borrowers after restoring this mm; the old graph stays allocated. */
 	on_each_cpu_mask(mm_cpumask(mm), evict_lazy_borrower, mm, true);
 	free_mapping(old);
 }

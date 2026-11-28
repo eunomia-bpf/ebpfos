@@ -234,3 +234,12 @@ Next repair candidate retains old mapping pages, view and decision leases
 for the guest lifetime instead of freeing that graph immediately. This
 removes that reclamation path as a controlled implementation change; it
 is not evidence that the unrecorded PCP corruptor has been identified.
+
+The next component changes free_mapping to retain its entire graph, including
+its view and release lease; bind/unbind and mm teardown still restore the
+original slots and drain borrowers. The intentional allocation retention
+ends with the VM. The named change is removal of immediate mapping-graph
+reclamation in the failed drain-only version. A result that still faults
+will refute reclamation as a sufficient repair. No allocator, timing, image
+or admission policy is changed. Only this changed component can justify a
+new scoped attempt;2138 remains a failed observation.
