@@ -1,0 +1,367 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style type="text/css">
+body { font-size: 16px; }
+.cal_brief { text-align: center; }
+.cal_brief td:first-child { background: inherit; }
+.cal_brief td { background: #ccc; width: 5ex; padding: 2px; }
+.cal_big { text-align: center; padding: 0; margin: 0; }
+.cal_big td { padding: 0 2px; }
+.cal_mon { text-align: center; }
+.cal_mon th { font-size: small; padding: 0; margin: 0; }
+.cal_mon td { background: #ccc; width: 5ex; height: 1.5em;
+	padding: 2px; text-align: right; }
+.cal_mon td[colspan] { background: inherit; }
+.cal_mon sup { color: #F0F0F0; text-align: left; float: left;
+	margin-top: -2pt; font-weight: bold; }
+.cal_mon a { text-align: right; margin-left: -4em; float: right; }
+</style>
+
+<title>linux-kernel - Re: [PATCH 04/46] mm/memfd: make f_pos accesses atomic</title>
+
+
+</head>
+
+<BODY bgcolor="#E0E0E0" text="black" link="blue" alink="red" vlink="navy">
+
+
+
+<TABLE bgcolor="white" width="100%" border="0" cellspacing="0" cellpadding="0">
+<TR>
+<TD width="39%">
+<A HREF="https://lists.openwall.net">lists.openwall.net</A>
+<TD width="1%" rowspan="3">&nbsp;
+<TD width="60%" align="right" rowspan="3">
+<A HREF="/">lists</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/announce/">announce</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-users/">owl-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/owl-dev/">owl-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-users/">john-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/john-dev/">john-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwdqc-users/">passwdqc-users</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/yescrypt/">yescrypt</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/popa3d-users/">popa3d-users</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/oss-security/">oss-security</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/kernel-hardening/">kernel-hardening</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/musl/">musl</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/sabotage/">sabotage</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/tlsify/">tlsify</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/passwords/">passwords</A>&nbsp;
+/&nbsp;
+<A HREF="https://www.openwall.com/lists/crypt-dev/">crypt-dev</A>&nbsp;
+<A HREF="https://www.openwall.com/lists/xvendor/">xvendor</A>&nbsp;
+/&nbsp;
+<A HREF="/bugtraq/">Bugtraq</A>&nbsp;
+<A HREF="/full-disclosure/">Full-Disclosure</A>&nbsp;
+<A HREF="/linux-kernel/">linux-kernel</A>&nbsp;
+linux-<A HREF="/netdev/">netdev</A>&nbsp;
+<A HREF="/linux-ext4/">linux-ext4</A>&nbsp;
+<a href="/linux-hardening/">linux-hardening</a>&nbsp;
+<a href="/linux-cve-announce/">linux-cve-announce</a>&nbsp;
+<a href="/phc-discussions/">PHC</a>&nbsp;
+<TR><TD>
+<DIV><FONT SIZE="-2"><I>Open Source and information security mailing list archives</I></FONT></DIV>
+<TR><TD>&nbsp;
+</TABLE>
+
+<TABLE bgcolor="#B4D0DC" width="100%" border="0" cellspacing="0" cellpadding="1">
+<TR><TD>
+<TABLE width="100%" border="0" cellspacing="0" cellpadding="2">
+<TR><TD bgcolor="#ECF8FF">
+
+<a href="https://hashsuite.openwall.net/tutorial">
+Hash Suite: Windows password security audit tool. GUI, reports in PDF.</a>
+
+
+</TABLE>
+</TABLE>
+
+
+<a href="274">[&lt;prev]</a> <a href="276">[next&gt;]</a> <a href="257">[&lt;thread-prev]</a> <a href="281">[thread-next&gt;]</a> <a href=".">[day]</a> <a href="..">[month]</a> <a href="../..">[year]</a> <a href="../../..">[list]</a>
+<pre style="white-space: pre-wrap">
+Message-Id: &lt;179307206859.1171062.6841971971647864368.b4-reply@b4&gt;
+Date: Mon, 26 Oct 2026 20:34:28 -0700
+From: Gregory Price &lt;gourry&#64;...rry.net&gt;
+To: "David Hildenbrand (Arm)" &lt;david&#64;...nel.org&gt;
+Cc: Andrew Morton &lt;akpm&#64;...ux-foundation.org&gt;, 
+ Johannes Weiner &lt;hannes&#64;...xchg.org&gt;, Michal Hocko &lt;mhocko&#64;...nel.org&gt;, 
+ Qi Zheng &lt;qi.zheng&#64;...ux.dev&gt;, Shakeel Butt &lt;shakeel.butt&#64;...ux.dev&gt;, 
+ Lorenzo Stoakes &lt;ljs&#64;...nel.org&gt;, Kairui Song &lt;kasong&#64;...cent.com&gt;, 
+ Barry Song &lt;baohua&#64;...nel.org&gt;, Axel Rasmussen &lt;axelrasmussen&#64;...gle.com&gt;, 
+ Yuanchu Xie &lt;yuanchu&#64;...gle.com&gt;, Wei Xu &lt;weixugc&#64;...gle.com&gt;, 
+ Baoquan He &lt;baoquan.he&#64;...ux.dev&gt;, 
+ Baolin Wang &lt;baolin.wang&#64;...ux.alibaba.com&gt;, 
+ "Liam R. Howlett" &lt;liam&#64;...radead.org&gt;, Vlastimil Babka &lt;vbabka&#64;...nel.org&gt;, 
+ Mike Rapoport &lt;rppt&#64;...nel.org&gt;, Suren Baghdasaryan &lt;surenb&#64;...gle.com&gt;, 
+ Michal Hocko &lt;mhocko&#64;...e.com&gt;, Kees Cook &lt;kees&#64;...nel.org&gt;, 
+ Peter Zijlstra &lt;peterz&#64;...radead.org&gt;, Jann Horn &lt;jannh&#64;...gle.com&gt;, 
+ Pedro Falcato &lt;pfalcato&#64;...e.de&gt;, Hugh Dickins &lt;hughd&#64;...gle.com&gt;, 
+ Pasha Tatashin &lt;pasha.tatashin&#64;...een.com&gt;, 
+ Pratyush Yadav &lt;pratyush&#64;...nel.org&gt;, 
+ "Matthew Wilcox (Oracle)" &lt;willy&#64;...radead.org&gt;, Jan Kara &lt;jack&#64;...e.cz&gt;, 
+ Zi Yan &lt;ziy&#64;...dia.com&gt;, Lance Yang &lt;lance.yang&#64;...ux.dev&gt;, 
+ Rik van Riel &lt;riel&#64;...riel.com&gt;, Harry Yoo &lt;harry&#64;...nel.org&gt;, 
+ Alistair Popple &lt;apopple&#64;...dia.com&gt;, Nico Pache &lt;nico.pache&#64;...ux.dev&gt;, 
+ Ryan Roberts &lt;ryan.roberts&#64;....com&gt;, Dev Jain &lt;dev.jain&#64;....com&gt;, 
+ Usama Arif &lt;usama.arif&#64;...ux.dev&gt;, Kiryl Shutsemau &lt;kas&#64;...nel.org&gt;, 
+ Matthew Brost &lt;matthew.brost&#64;...el.com&gt;, John Hubbard &lt;jhubbard&#64;...dia.com&gt;, 
+ Peter Xu &lt;peterx&#64;...hat.com&gt;, Will Deacon &lt;will&#64;...nel.org&gt;, 
+ "Aneesh Kumar K.V" &lt;aneesh.kumar&#64;...nel.org&gt;, 
+ Nick Piggin &lt;npiggin&#64;...il.com&gt;, Oscar Salvador &lt;osalvador&#64;...e.de&gt;, 
+ Minchan Kim &lt;minchan&#64;...nel.org&gt;, Muchun Song &lt;muchun.song&#64;...ux.dev&gt;, 
+ Xu Xin &lt;xu.xin&#64;...ux.dev&gt;, Chengming Zhou &lt;chengming.zhou&#64;...ux.dev&gt;, 
+ Chris Li &lt;chrisl&#64;...nel.org&gt;, Kemeng Shi &lt;shikemeng&#64;...weicloud.com&gt;, 
+ Nhat Pham &lt;nphamcs&#64;...il.com&gt;, Youngjun Park &lt;youngjun.park&#64;....com&gt;, 
+ Gregory Price &lt;gourry&#64;...rry.net&gt;, Joshua Hahn &lt;joshua.hahnjy&#64;...il.com&gt;, 
+ Rakie Kim &lt;rakie.kim&#64;...com&gt;, Ying Huang &lt;ying.huang&#64;...ux.alibaba.com&gt;, 
+ Jason Gunthorpe &lt;jgg&#64;...pe.ca&gt;, linux-mm&#64;...ck.org, 
+ linux-kernel&#64;...r.kernel.org, kexec&#64;...ts.infradead.org, 
+ linux-fsdevel&#64;...r.kernel.org, linux-arch&#64;...r.kernel.org, 
+ linux-cxl&#64;...r.kernel.org, Josef Bacik &lt;josef&#64;...icpanda.com&gt;, 
+ stable&#64;...r.kernel.org
+Subject: Re: [PATCH 04/46] mm/memfd: make f_pos accesses atomic
+
+On 2026-10-27 00:17 +0100, David Hildenbrand (Arm) wrote:
+&gt; From: Josef Bacik &lt;josef&#64;...icpanda.com&gt;
+&gt; 
+&gt; Commit 9c225f2655e3 ("vfs: atomic f_pos accesses as per POSIX") made
+&gt; read(), write() and lseek() on a shared open file description of a regular
+&gt; file serialize on -&gt;f_pos_lock.  The flag that asks for it,
+&gt; FMODE_ATOMIC_POS, is set in do_dentry_open().  A memfd is a regular file
+&gt; too, but its struct file comes from alloc_file_pseudo() and never passes
+&gt; through do_dentry_open(), so it does not get the flag:
+&gt; 
+... snip ...
+&gt; 
+&gt; Fixes: 9183df25fe7b ("shm: add memfd_create() syscall")
+&gt; Cc: stable&#64;...r.kernel.org
+&gt; Signed-off-by: Josef Bacik &lt;josef&#64;...icpanda.com&gt;
+&gt; [ david: minor description tweaks ]
+&gt; Signed-off-by: David Hildenbrand (Arm) &lt;david&#64;...nel.org&gt;
+
+Reviewed-by: Gregory Price (Meta) &lt;gourry&#64;...rry.net&gt;
+Tested-by: Gregory Price (Meta) &lt;gourry&#64;...rry.net&gt;
+
+This one arguably should have at least a trivial selftest.
+
+Test attatched
+-- &gt;8 --
+From: Gregory Price &lt;gourry&#64;...rry.net&gt;
+Subject: [PATCH] selftests/memfd: test shared file position atomicity
+
+Without FMODE_ATOMIC_POS, concurrent reads or writes on a shared memfd
+can use the same file position. Two writers can overwrite each other's
+records:
+
+    CPU 1                         CPU 2
+    pos = file-&gt;f_pos
+                                  pos = file-&gt;f_pos
+    write a record at pos
+                                  write a record at pos
+    file-&gt;f_pos = pos + size
+                                  file-&gt;f_pos = pos + size
+
+Add separate shared-read and shared-write tests using the kselftest
+harness. Check the final offset, file size and exactly-once record delivery
+rather than requiring a particular interleaving.
+
+Signed-off-by: Gregory Price (Meta) &lt;gourry&#64;...rry.net&gt;
+---
+ tools/testing/selftests/memfd/.gitignore  |   1 +
+ tools/testing/selftests/memfd/Makefile    |   3 +-
+ tools/testing/selftests/memfd/memfd_pos.c | 136 ++++++++++++++++++++++
+ 3 files changed, 139 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/memfd/memfd_pos.c
+
+diff --git a/tools/testing/selftests/memfd/.gitignore b/tools/testing/selftests/memfd/.gitignore
+index dd9a051f608e2..574ab97ebd982 100644
+--- a/tools/testing/selftests/memfd/.gitignore
++++ b/tools/testing/selftests/memfd/.gitignore
+@@ -2,4 +2,5 @@
+ fuse_mnt
+ fuse_test
+ memfd_test
++memfd_pos
+ memfd-test-file
+diff --git a/tools/testing/selftests/memfd/Makefile b/tools/testing/selftests/memfd/Makefile
+index 163b6f68631c4..67a95c34541cd 100644
+--- a/tools/testing/selftests/memfd/Makefile
++++ b/tools/testing/selftests/memfd/Makefile
+@@ -2,7 +2,7 @@
+ CFLAGS += -D_FILE_OFFSET_BITS=64
+ CFLAGS += $(KHDR_INCLUDES)
+ 
+-TEST_GEN_PROGS := memfd_test
++TEST_GEN_PROGS := memfd_test memfd_pos
+ TEST_PROGS := run_fuse_test.sh run_hugetlbfs_test.sh
+ TEST_GEN_FILES := fuse_test fuse_mnt
+ 
+@@ -22,6 +22,7 @@ include ../lib.mk
+ 
+ $(OUTPUT)/fuse_mnt: LDLIBS += $(VAR_LDLIBS)
+ 
++$(OUTPUT)/memfd_pos: LDLIBS += -pthread
+ $(OUTPUT)/memfd_test: memfd_test.c common.c
+ $(OUTPUT)/fuse_test: fuse_test.c common.c
+ 
+diff --git a/tools/testing/selftests/memfd/memfd_pos.c b/tools/testing/selftests/memfd/memfd_pos.c
+new file mode 100644
+index 0000000000000..5f3749d13f561
+--- /dev/null
++++ b/tools/testing/selftests/memfd/memfd_pos.c
+@@ -0,0 +1,136 @@
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
++#include &lt;errno.h&gt;
++#include &lt;pthread.h&gt;
++#include &lt;stdatomic.h&gt;
++#include &lt;stdint.h&gt;
++#include &lt;stdlib.h&gt;
++#include &lt;sys/mman.h&gt;
++#include &lt;sys/stat.h&gt;
++#include &lt;unistd.h&gt;
++
++#include "../kselftest_harness.h"
++
++#define THREADS 4
++#define RECORDS 16384
++#define TOTAL (THREADS * RECORDS)
++
++struct worker {
++	int fd;
++	unsigned int id;
++	bool reading;
++	pthread_barrier_t *barrier;
++	atomic_uint *seen;
++	int error;
++};
++
++static void *transfer(void *arg)
++{
++	struct worker *w = arg;
++	unsigned int i;
++
++	pthread_barrier_wait(w-&gt;barrier);
++	for (i = 0; i &lt; RECORDS; i++) {
++		uint32_t value = w-&gt;id * RECORDS + i;
++		ssize_t n;
++
++		do {
++			n = w-&gt;reading ? read(w-&gt;fd, &amp;value, sizeof(value)) :
++				write(w-&gt;fd, &amp;value, sizeof(value));
++		} while (n &lt; 0 &amp;&amp; errno == EINTR);
++		if (n != sizeof(value) || value &gt;= TOTAL) {
++			w-&gt;error = 1;
++			break;
++		}
++		if (w-&gt;reading)
++			atomic_fetch_add(&amp;w-&gt;seen[value], 1);
++	}
++	return NULL;
++}
++
++FIXTURE(memfd_pos) {
++	int fd;
++	atomic_uint *seen;
++};
++
++FIXTURE_SETUP(memfd_pos)
++{
++	self-&gt;fd = memfd_create("position", MFD_CLOEXEC);
++	if (self-&gt;fd &lt; 0 &amp;&amp; errno == ENOSYS)
++		SKIP(return, "memfd_create unavailable");
++	ASSERT_GE(self-&gt;fd, 0);
++	self-&gt;seen = calloc(TOTAL, sizeof(*self-&gt;seen));
++	ASSERT_NE(self-&gt;seen, NULL);
++	for (unsigned int i = 0; i &lt; TOTAL; i++)
++		atomic_init(&amp;self-&gt;seen[i], 0);
++}
++
++FIXTURE_TEARDOWN(memfd_pos)
++{
++	close(self-&gt;fd);
++	free(self-&gt;seen);
++}
++
++static int run_workers(int fd, bool reading, atomic_uint *seen)
++{
++	pthread_barrier_t barrier;
++	pthread_t threads[THREADS];
++	struct worker workers[THREADS];
++	int ret = 0;
++	unsigned int i;
++
++	if (pthread_barrier_init(&amp;barrier, NULL, THREADS))
++		return 1;
++	for (i = 0; i &lt; THREADS; i++) {
++		workers[i] = (struct worker) {
++			.fd = fd, .id = i, .reading = reading,
++			.barrier = &amp;barrier, .seen = seen,
++		};
++		/* The harness isolates this test in a child; abort on setup failure. */
++		if (pthread_create(&amp;threads[i], NULL, transfer, &amp;workers[i]))
++			abort();
++	}
++	for (i = 0; i &lt; THREADS; i++) {
++		if (pthread_join(threads[i], NULL) || workers[i].error)
++			ret = 1;
++	}
++	pthread_barrier_destroy(&amp;barrier);
++	return ret;
++}
++
++/* Concurrent writes sharing an open file description must not overlap. */
++TEST_F(memfd_pos, shared_write)
++{
++	struct stat st;
++	uint32_t value;
++	unsigned int i;
++
++	ASSERT_EQ(run_workers(self-&gt;fd, false, self-&gt;seen), 0);
++	ASSERT_EQ(fstat(self-&gt;fd, &amp;st), 0);
++	ASSERT_EQ(st.st_size, (off_t)(TOTAL * sizeof(value)));
++	ASSERT_EQ(lseek(self-&gt;fd, 0, SEEK_CUR), st.st_size);
++	ASSERT_EQ(lseek(self-&gt;fd, 0, SEEK_SET), 0);
++	for (i = 0; i &lt; TOTAL; i++) {
++		ASSERT_EQ(read(self-&gt;fd, &amp;value, sizeof(value)), sizeof(value));
++		ASSERT_LT(value, TOTAL);
++		atomic_fetch_add(&amp;self-&gt;seen[value], 1);
++	}
++	for (i = 0; i &lt; TOTAL; i++)
++		ASSERT_EQ(atomic_load(&amp;self-&gt;seen[i]), 1);
++}
++
++/* Concurrent reads must consume every record exactly once. */
++TEST_F(memfd_pos, shared_read)
++{
++	uint32_t i;
++
++	for (i = 0; i &lt; TOTAL; i++)
++		ASSERT_EQ(write(self-&gt;fd, &amp;i, sizeof(i)), sizeof(i));
++	ASSERT_EQ(lseek(self-&gt;fd, 0, SEEK_SET), 0);
++	ASSERT_EQ(run_workers(self-&gt;fd, true, self-&gt;seen), 0);
++	ASSERT_EQ(lseek(self-&gt;fd, 0, SEEK_CUR), (off_t)(TOTAL * sizeof(i)));
++	for (i = 0; i &lt; TOTAL; i++)
++		ASSERT_EQ(atomic_load(&amp;self-&gt;seen[i]), 1);
++}
++
++TEST_HARNESS_MAIN
+
+-- 
+Gregory Price &lt;gourry&#64;...rry.net&gt;
+
+</pre>
+<p><a href="https://www.openwall.com/blists/">Powered by blists</a> - <a href="https://lists.openwall.net">more mailing lists</a>
+
+
+<p>
+
+
+
+
+</body>
+</html>
