@@ -913,3 +913,17 @@ This repairs observation coverage only;publication remains independent.
 There is no changed component,forty-arm replay or new deadline/execution/
 interval/TPS result.1704/1725/2009 and bounded release2171 stay unchanged.
 The agent loop remains paused for the unresolved case3 publication blocker.
+
+
+## Lifecycle probe diagnostic retention
+
+The untimed shell now sends tracefs error_log to the existing retained host
+port immediately after the original $argN registration. On failure it tries
+the same _printk entry probe using the frozen x86 SysV argument registers:
+DI/SI/DX/CX/R8 for format/PFN/descriptor/CPU/owner. The frozen _printk
+entry disassembly confirms this register assignment before its stack frame
+saves the variadic arguments. Both registration diagnostics are retained even
+if the guest later faults before export. The original error is not guessed
+from configuration or the fallback's result. Setup outcomes remain reports;
+no component or publication decision changes. This is an untimed observation
+coverage repair,not a repeat of the original forty-arm timed set.
