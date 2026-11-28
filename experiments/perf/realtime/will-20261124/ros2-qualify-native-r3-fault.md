@@ -510,3 +510,20 @@ first scoped arm;it is not another forty-arm timing cohort. Its selected
 queue request was checked live. Release-closure2171 remains running with the
 retained2470 package,11 original segments,10 transitions,and the corrected
 address-taken callback definitions. Both actual outcomes remain pending.
+
+## Write-observer2176 result and initial-stop correction
+
+2176 returned1 after the guest stopped making progress. Its4311 serial lines
+contain0 BUG/Oops and0 completion markers. The lifecycle reader retains76
+ring events,1 root,9 PCP snapshots and1 node snapshot. The observer retains
+0 watchpoint arms and0 writes,then debugger-disconnected/broken-pipe errors
+when QEMU exits. It supplies no earlier-writer evidence or timing result.
+All raw and the selected receipt are in recording-results/write-run-2176.
+
+The first-connection path requested '?' and then sent a second interrupt and
+waited for another stop packet before arming anything. The existing shared
+JitObservation.begin uses the initial '?' stop directly. The page observer
+now follows that same handshake and records its initial stop. This removes
+the duplicate stop wait which can leave an already-stopped guest halted;
+it changes no guest component,lifetime,benchmark setting or admission rule.
+The continuation is untimed and is not a repeated forty-arm cohort.

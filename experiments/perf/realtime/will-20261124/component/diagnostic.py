@@ -170,8 +170,12 @@ class PageWriteObservation:
             try:
                 engine.sock = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
                 engine.sock.connect(str(self.path))
-                engine.request('?'); engine.request('Hc-1')
-                engine.sock.sendall(b'\x03'); stop = engine.receive()
+                # The first '?' handshake supplies the initial stopped state,
+                # as in JitObservation.begin. A second interrupt while already
+                # stopped has no new stop packet and leaves the guest halted.
+                stop = engine.request('?')
+                record(dict(event='initial_stop', stop=stop))
+                engine.request('Hc-1')
                 while not self.stopping.is_set():
                     if 'watch:' in stop or 'awatch:' in stop:
                         row = engine.read_stop(dict(address=0,length=0),stop)

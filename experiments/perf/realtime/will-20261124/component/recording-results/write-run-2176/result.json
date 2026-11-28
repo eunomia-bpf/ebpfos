@@ -1,0 +1,15 @@
+{
+  "job": 2176,
+  "returncode": 1,
+  "ring_records": 76,
+  "roots": 1,
+  "pcp_snapshots": 9,
+  "node_snapshots": 1,
+  "allocator_frames": 0,
+  "completion": 0,
+  "watchpoint_arms": 0,
+  "watchpoint_writes": 0,
+  "observer_error": "QEMU debugger disconnected",
+  "writer": "unidentified",
+  "boundary": "No watchpoint was armed; first-connection duplicate stop wait is corrected before untimed continuation."
+}
