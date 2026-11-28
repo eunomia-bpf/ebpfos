@@ -239,7 +239,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - will 上的视图外臂 1463/1464 完成（cbb9a088a6），视图内 1459 OOM（ddecdcdb79）。
 - 复现程序：dev_in_maps、set_layers_via_fds 已编译，没有运行；3 个 CVE 复现程序"still to prepare"；mremap_vdso 是 SKIP。
 
-还缺：漏洞结果、gVisor/VM 对照、视图内一臂的完整运行。
+还缺：漏洞结果、视图内一臂的完整运行。（gVisor/VM 对照已有：`gvisor-vm-20261124`（048ec1cdf0），1540–1590，数字见下节更正。）
 
 ---
 
@@ -315,7 +315,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
     - 摘要本身还有两个 \todo：组件级替换、用例的测量结果。
 11. **case study 缺计划里的决定性数字：**
     - case 3：延迟对周期，以及共享和作用域对比；
-    - case 5：漏洞结果，以及和 gVisor/VM 对比；
+    - case 5：漏洞结果（gVisor/VM 对照已跑，见 `gvisor-vm-20261124`（048ec1cdf0））；
     - case 2：真实 agent 的任务时间，以及第一次保留的收益；
     - case 4：收益（测出来是代价）。
 
@@ -360,7 +360,7 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | Case 2 | 部分 | 检查器 10/10 拒绝；agent +3.9%，撤回 | will-agent-20261124（d06a80de48） |
 | Case 3 | 缺失 | 超限比 1.662，19/20；计时 0 | ros2-scoped（10c8e95a68），089f1f578b |
 | Case 4 | 部分 | 选中请求代价 1.672/1.559 | request-http（e041b5c002） |
-| Case 5 | 缺失 | 静态 61.7%；漏洞和 gVisor/VM 都是 0 | case5-verified-view（ddecdcdb79） |
+| Case 5 | 缺失 | 静态 61.7%；漏洞 0；gVisor/VM 对照**已有**（容器/peer：gVisor 0.051、VM 0.918、Native 0.996） | case5-verified-view（ddecdcdb79）；gvisor-vm-20261124（048ec1cdf0） |
 
 ---
 
@@ -373,7 +373,7 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 3. **case 3、case 5 的决定性数字是空的，case 2 没有真实 agent 的收益。**
    补跑：
    - case 3：1530 产出 loop 包后，做 Native/AOT 资格运行，再跑 40 个计时臂；另加一组共享配置臂，报告控制环延迟分布相对 1 ms 周期，以及 PostgreSQL 吞吐。
-   - case 5：用已编译的 dev_in_maps、set_layers_via_fds、splice_read 和 3 个 CVE 复现程序，跑视图内和视图外；再跑 runsc（gVisor）和 KVM VM 两臂，服务相同。
+   - case 5：用已编译的 dev_in_maps、set_layers_via_fds、splice_read 和 3 个 CVE 复现程序，跑视图内和视图外（runsc 与 stock-kernel VM 两臂已跑：`gvisor-vm-20261124`（048ec1cdf0）；VM 是同一 guest 内同一容器，非双 VM 部署）。
 4. **回滚安全：2472 证明冻结释放路径会跳进已释放代码，现在只靠 holder 永不释放来避开；13 次退役启动中 8 次整体失败。**
    补跑：
    - 剩余的 Native 1359–1362 和 AOT 1417；
@@ -429,6 +429,7 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | case 3 PREEMPT_RT（2009） | experiments/perf/realtime/will-20261127/preempt-rt.md（4c0229a235） | Debian 官方 7.1.8 PREEMPT_RT：1000 µs 周期超期 **20/18,555（0.108%）**，p99 189.99 µs，完成间隔 p99 1.245 ms、最大 130.785 ms，缺 4,074 次，PG 962.42 TPS（p99 218.92），load1 3.41；对照 Native 1725：143/18,849（0.759%）、873.79 µs、3.782 ms、896.456 ms、265.19 TPS；与 1704（0.130%、258.29 µs、748.83 TPS）并列。**三臂各跑一次，不是配对** |
 | case 4 按请求（2112–2118） | experiments/usecases/uc1-specialized/request-http-20261123/analysis.md（e041b5c002） | 994,872 个被测请求、字节不符 0；选中整请求代价/基线 **1.672（Native）/ 1.559（AOT）**，其他请求 0.902 / 0.953，通用 1.101 / 1.004；进出绑定中位 56.35 / 46.07 与 66.65 / 59.68 µs；2117/2118 四个选中窗口在 nginx 任务内全部命中、四个其他类窗口无命中 |
 | case 4 按文件 mballoc（2261/2262） | experiments/usecases/mballoc-policy-20261124/pg-cohort-runnerfix-2261/interpretation.md（693995ca44） | **两项都 WITHDRAW**：scan 收益中位 **−93.107 ms**、TPS 收益中位 **−18.032753 TPS**（相对 −4.6769% / −2.3911%）；五对全新执行，复用既有 trusted r4 包、未编译；extent 16396 的 58→57 与 21→19 单列，不提升为应用 KEEP |
+| case 5 隔离替代：gVisor 与 stock 内核 VM（1540–1590） | experiments/case5-verified-view/gvisor-vm-20261124/analysis.md、results.csv（048ec1cdf0） | 同一 runner、同一容器负载、同一窗口内比较容器与受信 peer（同二进制/配置/客户端）：**gVisor 6 窗**容器 68.69–109.98 req/s、p99 1,570–1,870 ms、每窗 19–56 次超时，容器/peer 请求比 **0.038–0.059（中位 0.051）**；**stock VM 5 窗**容器 1,742.95–3,056.74 req/s、p99 88.68–137.26 ms、**超时 0**，比值 0.895–1.150（中位 0.918）；**Native 对照 6 窗** 376.95–866.86 req/s、p99 1,030–1,640 ms，比值 0.723–1.286。相对 Native 对照均值：gVisor 容器吞吐 **0.113–0.181**、peer 1.99–3.90×、PG 1.03–1.61×；stock VM 容器 **2.86–5.02×**、peer 2.71–5.10×、PG 9.73–21.84×——**这是内核差别**（stock 配置有 HYPERVISOR_GUEST/PARAVIRT/KVM_GUEST/PARAVIRT_SPINLOCKS/PARAVIRT_CLOCK，报告 0.685–0.798 steal，Native 无 steal 记账），不是隔离代价。内存：gVisor sandbox 约 +55 MiB/容器，整 guest qemu 峰值 539,332/556,484/454,140 KiB；gVisor 启动约 10 s。每臂一个争用窗口、轮次交错，**绝对数带主机争用**；gVisor 用 hostinet，netstack 与 KVM 平台未跑 |
 | case 5 gVisor（2008） | experiments/case5-verified-view/gvisor-20261127/analysis.md（370426148f） | 不可信 nginx 在 gVisor 下 **637.83 req/s**（原生 8,778.70 的 0.073；verified 视图是它的 9.30 倍），p99 76.72 ms；可信 peer 18,021.86 req/s / 755.28 TPS；完整性 0/0/0 与 pg failed tx 0；mseal_test 0→4、map_populate 0→1、madv_populate 1→4 是 gVisor 下不同的项（各跑一次，非配对） |
 | W2 namei 真实构建（2211） | experiments/usecases/namei-policy-20261124/agent-workspace/analysis.md（8e8b6431d1） | **WITHDRAW**：五对差值 +10.003 / −10.346 / +10.579 / −6.068 / +5.769 s，中位 **+5.769 s**；每对第一臂都更慢，保留为顺序关联；trusted 2、发布恢复 2/2；十个 ELF 的 SHA256 全为 `3360723d…`；load1 3.71–5.71 |
 | W3 build-action（2228） | experiments/usecases/build-action-20261128/analysis.md（14f169a4f8） | **WITHDRAW**：2048 输入主指标差值中位 **+395.4216465 ms（+10.4500506%）**；20 臂全部通过；10 次 trusted 2 / 发布恢复 2/2、错误 0；10 次 4096 容量探针全部回收 |
