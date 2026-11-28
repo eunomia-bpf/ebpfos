@@ -692,7 +692,8 @@ def perf_stream_records(stream, registrations, initial_offset=0):
             abi, = struct.unpack_from('<Q',data,pos);pos += 8
             registers = dict(zip(selected,struct.unpack_from('<'+'Q'*len(selected),data,pos))) if abi else {}
             yield 'pcp', dict(id=identity,ip=ip,pid=pid,tid=tid,time=time,
-                address=address,cpu=cpu,misc=misc,chain=chain,abi=abi,registers=registers)
+                address=address,cpu=cpu,misc=misc,chain=chain,abi=abi,registers=registers,
+                offset=initial_offset+at)
         elif kind in (2,5,6):
             loss = dict(kind=kind,offset=initial_offset+at,bytes=size)
             if kind == 2:
@@ -704,17 +705,62 @@ def perf_stream_records(stream, registrations, initial_offset=0):
 
 
 def perf_report(out):
-    """Keep the full decoded report for the retained small writer datasets."""
+    """Select ownership evidence in bounded parallel passes over retained data."""
     import gzip
-    samples, trace_samples, lost = [], [], []
-    for kind,row in perf_records(out):
-        if kind=='pcp':samples.append(row)
-        elif kind=='trace':trace_samples.append(row)
-        elif kind=='lost':lost.append(row)
-        else:metadata=row
-    result=dict(metadata,samples=samples,trace_samples=trace_samples,lost=lost)
-    (Path(out)/'perf-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),1))
+    from collections import Counter
+    out = Path(out)
+    samples, trace_samples, lost, targets = [], [], [], set()
+    counts = Counter()
+    decoded = total = sample_count = unlink_count = 0
+    for part in parallel_page_records(out, None, worker=decision_record_slice):
+        samples.extend(part['samples']);trace_samples.extend(part['trace_samples'])
+        lost.extend(part['lost']);targets.update(part['targets'])
+        counts.update(part['metadata']['counts'])
+        decoded += part['metadata']['decoded_bytes'];total += part['metadata']['total_bytes']
+        sample_count += part['sample_count']
+        unlink_count += part['unlink_count']
+    # The first pass keeps all head writes and invalid unlinks. Recover the
+    # preceding valid unlinks for those same pages without retaining every
+    # allocator execution sample in memory.
+    for part in parallel_page_records(out, targets, worker=decision_record_slice):
+        samples.extend(part['samples'])
+    samples.sort(key=lambda row:row['offset'])
+    result=dict(counts=dict(counts),decoded_bytes=decoded,total_bytes=total,
+        registrations=perf_registrations(out),samples=samples,
+        trace_samples=trace_samples,lost=lost,total_pcp_samples=sample_count,
+        unlink_samples=unlink_count,
+        selection='All head writes, invalid unlinks and decision boundaries; valid unlinks for selected pages. Full input remains retained.')
+    with gzip.open(out/'perf-analysis.json.gz','wt',compresslevel=1) as stream:
+        json.dump(result,stream)
     return result
+
+
+def decision_record_slice(spec):
+    """Discard unrelated valid allocator unlinks while retaining their counts."""
+    import io
+    data, offset, registrations, targets = spec
+    samples, traces, lost, discovered = [], [], [], set()
+    sample_count = unlink_count = 0
+    for kind, row in perf_stream_records(io.BytesIO(data), registrations, offset):
+        if kind == 'pcp':
+            sample_count += 1
+            registers = row['registers']
+            unlink = row['ip'] == 0xffffffff8145ceeb
+            unlink_count += unlink
+            invalid = unlink and registers.get('RSI') != registers.get('R13')
+            if targets is None:
+                keep = not unlink or invalid
+                if invalid or registers.get('RCX') == registers.get('RDX'):
+                    discovered.add(registers.get('RAX'))
+            else:
+                keep = unlink and not invalid and bool(
+                    {registers.get('RAX'),registers.get('RDX')} & targets)
+            if keep:samples.append(row)
+        elif kind == 'trace' and targets is None:traces.append(row)
+        elif kind == 'lost' and targets is None:lost.append(row)
+        elif kind == 'metadata':metadata = row
+    return dict(samples=samples,trace_samples=traces,lost=lost,targets=discovered,
+        sample_count=sample_count,unlink_count=unlink_count,metadata=metadata)
 
 
 def decision_report(out):
@@ -783,6 +829,8 @@ def decision_report(out):
             selected_pages.add(registers['RDX'])
         if function.startswith('__rmqueue_pcplist') and entry['self_next']:
             selected_pages.add(registers['RAX'])
+    if perf['unlink_samples']:
+        boundary_counts['__rmqueue_pcplist+0x7eb'] = perf['unlink_samples']
     allocations_by_page, frees_by_page = defaultdict(list), defaultdict(list)
     for rows,index in ((allocations,allocations_by_page),(frees,frees_by_page)):
         for row in rows:
@@ -798,7 +846,8 @@ def decision_report(out):
         decision_boundary_samples=dict(boundary_counts),invalid_unlinks=invalid_unlinks,
         decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
         raw_tracepoint_samples=len(perf['trace_samples']),pointer_rendering='raw' if perf['trace_samples'] else 'hashed',
-        samples=len(perf['samples']),decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
+        samples=perf['total_pcp_samples'],selected_samples=len(perf['samples']),
+        decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
         faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
     (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
@@ -846,7 +895,7 @@ def page_record_slice(spec):
     return dict(counts=counts,lost=lost,targets=discovered,histories=dict(histories),metadata=metadata)
 
 
-def parallel_page_records(out, targets):
+def parallel_page_records(out, targets, *, worker=page_record_slice):
     """Bound memory while parsing independent complete-record chunks on all cores."""
     import gzip
     import os
@@ -878,7 +927,7 @@ def parallel_page_records(out, targets):
     with stream, ProcessPoolExecutor(max_workers=workers) as pool:
         parts=chunks(stream)
         while batch := list(islice(parts,workers)):
-            yield from pool.map(page_record_slice,batch)
+            yield from pool.map(worker,batch)
 
 
 def page_report(out):

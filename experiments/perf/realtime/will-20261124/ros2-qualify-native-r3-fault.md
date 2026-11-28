@@ -1778,3 +1778,21 @@ cohort repeats on the failed retention component.
 
 
 2314/trial1795884236833198194 selects VERIFY/kvm/8GiB reference from6362d1ed84,with14GiB available at preflight. Four actual staged shells pass sh -n and the staged Python parses. It observes the original untimed first arm with the recording component and streamed gzip;actual first invalid unlink and loss remain pending. No scoped timed cohort is submitted. Selected request and startup evidence are retained in recording-results/unlink-before-prepare-2314.
+
+## Bounded decoding of the retained pre-unlink stream
+
+2314 ends16:53:58UTC,return1 at the unchanged600s diagnostic limit.
+Its collector retains1,062,319,488bytes compressed to about67MiB with
+no collector error. The first retained-data analysis2318 was stopped:
+the old small-dataset reader retained every execution-breakpoint sample,
+reaching4,804,444KiB RSS after33s before producing a report. This is a
+reader memory defect; it establishes neither an earlier writer nor a repair.
+
+The reader now reuses its existing bounded parallel record decoder. Its
+first pass retains all head writes, invalid unlinks, decision boundaries,
+decision RAW events and losses. Its second pass recovers valid unlinks for
+the selected pages. Original record offsets and total sample counts remain
+separate from selected evidence. Full compressed input stays unchanged.
+This changes no guest, component, publication rule or timed cohort.
+Python parses and diff whitespace checks pass; actual retained-data decoding
+and earlier ownership attribution remain pending.
