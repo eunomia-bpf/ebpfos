@@ -1,0 +1,2120 @@
+{
+  "decision": "STREAM_OBSERVATIONS",
+  "complete": true,
+  "primary": null,
+  "paired_differences_ms": null,
+  "median_difference_ms": null,
+  "paired_throughput_differences": [],
+  "median_throughput_difference": null,
+  "original_outcomes_passed": true,
+  "segments": 14,
+  "pairs": 0,
+  "client_timestamp_files": 16,
+  "transaction_receipts": [],
+  "controller": {
+    "steps": [
+      {
+        "order": 1,
+        "stage": "stage-01",
+        "commit": "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+        "status": "projected",
+        "entries": 0,
+        "prefix_complete": "True",
+        "package": null,
+        "files": 0,
+        "subsystem": "ext4",
+        "subject": "fs: add icount_read_once() and stop open-coding ->i_count loads",
+        "aliases": [],
+        "cause": "component unit source type mismatch: _raw_spin_lock",
+        "index": 1,
+        "applied": false,
+        "staged": false,
+        "functions": [],
+        "errors": [
+          "component unit source type mismatch: _raw_spin_lock"
+        ],
+        "cumulative_bound_functions": 0,
+        "bound_entries": 0,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 4,
+        "stage": "stage-04",
+        "commit": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+        "status": "projected",
+        "entries": 2,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-04/package",
+        "files": 9,
+        "subsystem": "ext4",
+        "subject": "ext4: Use %pe to print PTR_ERR()",
+        "aliases": [],
+        "cause": "",
+        "index": 2,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "__ext4_read_dirblock",
+            "program": "__ext4_read_dirblock",
+            "program_id": 17,
+            "target_btf_id": 53349,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_split_extent_at",
+            "program": "ext4_split_extent_at",
+            "program_id": 0,
+            "target_btf_id": 83302,
+            "table_only": false,
+            "load_error": -524,
+            "execution_tier": null
+          }
+        ],
+        "errors": [
+          "ext4_split_extent_at: load_error=-524 native_btf=83302"
+        ],
+        "retained_version": {
+          "version": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 17,
+              "program": "__ext4_read_dirblock",
+              "bytes_jited": 5267,
+              "bytes_memlock": 4096,
+              "map_ids": [
+                9
+              ]
+            }
+          ],
+          "bytes_jited": 5267,
+          "bytes_memlock": 4096,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 426,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:17",
+              "version": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+              "kind": "program_fd",
+              "program_id": 17,
+              "fdinfo_program_id": 17,
+              "holder_pid": 426,
+              "fd": 5,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 24240902635,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19136512
+        },
+        "staging_link_id": 2,
+        "loader_returncode": 1,
+        "staging_ns": 1191022541,
+        "receipt": {
+          "returncode": -524,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 1
+          },
+          "linked_entries": 1,
+          "restored_entries": 1,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 1,
+        "bound_entries": 1,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 8,
+        "stage": "stage-08",
+        "commit": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+        "status": "projected",
+        "entries": 1,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-08/package",
+        "files": 7,
+        "subsystem": "ext4",
+        "subject": "ext4: fast commit: snapshot inode state before writing log",
+        "aliases": [],
+        "cause": "",
+        "index": 3,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 46,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          }
+        ],
+        "errors": [],
+        "retained_version": {
+          "version": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 46,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 89,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 89,
+          "bytes_memlock": 4096,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 437,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:46",
+              "version": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+              "kind": "program_fd",
+              "program_id": 46,
+              "fdinfo_program_id": 46,
+              "holder_pid": 437,
+              "fd": 6,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 24513638508,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19230720
+        },
+        "staging_link_id": 5,
+        "loader_returncode": 0,
+        "staging_ns": 626742717,
+        "receipt": {
+          "returncode": 0,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 1
+          },
+          "linked_entries": 1,
+          "restored_entries": 1,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 2,
+        "bound_entries": 1,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 9,
+        "stage": "stage-09",
+        "commit": "7f473f971382d73a58e386afa7efdaac294b89f0",
+        "status": "projected",
+        "entries": 1,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-09/package",
+        "files": 7,
+        "subsystem": "ext4",
+        "subject": "ext4: lockdep: handle i_data_sem subclassing for special inodes",
+        "aliases": [],
+        "cause": "",
+        "index": 4,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 74,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          }
+        ],
+        "errors": [],
+        "retained_version": {
+          "version": "7f473f971382d73a58e386afa7efdaac294b89f0",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 74,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 89,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 89,
+          "bytes_memlock": 4096,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 456,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:74",
+              "version": "7f473f971382d73a58e386afa7efdaac294b89f0",
+              "kind": "program_fd",
+              "program_id": 74,
+              "fdinfo_program_id": 74,
+              "holder_pid": 456,
+              "fd": 7,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 25370317253,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19230720
+        },
+        "staging_link_id": 8,
+        "loader_returncode": 0,
+        "staging_ns": 538899507,
+        "receipt": {
+          "returncode": 0,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 1
+          },
+          "linked_entries": 1,
+          "restored_entries": 1,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 2,
+        "bound_entries": 1,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 10,
+        "stage": "stage-10",
+        "commit": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+        "status": "projected",
+        "entries": 1,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-10/package",
+        "files": 7,
+        "subsystem": "ext4",
+        "subject": "ext4: fast commit: avoid waiting for FC_COMMITTING",
+        "aliases": [],
+        "cause": "",
+        "index": 5,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 102,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          }
+        ],
+        "errors": [],
+        "retained_version": {
+          "version": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 102,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 132,
+          "bytes_memlock": 4096,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 467,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:102",
+              "version": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+              "kind": "program_fd",
+              "program_id": 102,
+              "fdinfo_program_id": 102,
+              "holder_pid": 467,
+              "fd": 8,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 25665363764,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19230720
+        },
+        "staging_link_id": 11,
+        "loader_returncode": 0,
+        "staging_ns": 390559897,
+        "receipt": {
+          "returncode": 0,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 1
+          },
+          "linked_entries": 1,
+          "restored_entries": 1,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 2,
+        "bound_entries": 1,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 11,
+        "stage": "stage-11",
+        "commit": "2b9b216628fd9352f9c791701c8990d05736aa90",
+        "status": "projected",
+        "entries": 1,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-11/package",
+        "files": 7,
+        "subsystem": "ext4",
+        "subject": "ext4: fast commit: avoid self-deadlock in inode snapshotting",
+        "aliases": [],
+        "cause": "",
+        "index": 6,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 130,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          }
+        ],
+        "errors": [],
+        "retained_version": {
+          "version": "2b9b216628fd9352f9c791701c8990d05736aa90",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 130,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 132,
+          "bytes_memlock": 4096,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 485,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:130",
+              "version": "2b9b216628fd9352f9c791701c8990d05736aa90",
+              "kind": "program_fd",
+              "program_id": 130,
+              "fdinfo_program_id": 130,
+              "holder_pid": 485,
+              "fd": 9,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 26433081582,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19230720
+        },
+        "staging_link_id": 14,
+        "loader_returncode": 0,
+        "staging_ns": 608768578,
+        "receipt": {
+          "returncode": 0,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 1
+          },
+          "linked_entries": 1,
+          "restored_entries": 1,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 2,
+        "bound_entries": 1,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 12,
+        "stage": "stage-12",
+        "commit": "22d887e06a57261df58404c8dce50c4ef37549ed",
+        "status": "projected",
+        "entries": 4,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-12/package",
+        "files": 13,
+        "subsystem": "ext4",
+        "subject": "ext4: fast commit: avoid i_data_sem by dropping ext4_map_blocks() in snapshots",
+        "aliases": [],
+        "cause": "",
+        "index": 7,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_destroy_dentry_cache",
+            "program": "ext4_fc_destroy_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82838,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_dentry_cache",
+            "program": "ext4_fc_init_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82843,
+            "table_only": true,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 160,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_update_stats",
+            "program": "ext4_fc_update_stats",
+            "program_id": 158,
+            "target_btf_id": 82867,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          }
+        ],
+        "errors": [
+          "ext4_fc_destroy_dentry_cache: load_error=0 native_btf=82838"
+        ],
+        "retained_version": {
+          "version": "22d887e06a57261df58404c8dce50c4ef37549ed",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 158,
+              "program": "ext4_fc_update_stats",
+              "bytes_jited": 383,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 160,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 515,
+          "bytes_memlock": 8192,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 495,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:158",
+              "version": "22d887e06a57261df58404c8dce50c4ef37549ed",
+              "kind": "program_fd",
+              "program_id": 158,
+              "fdinfo_program_id": 158,
+              "holder_pid": 495,
+              "fd": 10,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:160",
+              "version": "22d887e06a57261df58404c8dce50c4ef37549ed",
+              "kind": "program_fd",
+              "program_id": 160,
+              "fdinfo_program_id": 160,
+              "holder_pid": 495,
+              "fd": 11,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 27274551880,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19230720
+        },
+        "staging_link_id": 17,
+        "loader_returncode": 1,
+        "staging_ns": 890492215,
+        "receipt": {
+          "returncode": -2,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 2
+          },
+          "linked_entries": 2,
+          "restored_entries": 2,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 3,
+        "bound_entries": 2,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 13,
+        "stage": "stage-13",
+        "commit": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+        "status": "projected",
+        "entries": 4,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-13/package",
+        "files": 13,
+        "subsystem": "ext4",
+        "subject": "ext4: fast commit: add lock_updates tracepoint",
+        "aliases": [],
+        "cause": "",
+        "index": 8,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_destroy_dentry_cache",
+            "program": "ext4_fc_destroy_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82838,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_dentry_cache",
+            "program": "ext4_fc_init_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82843,
+            "table_only": true,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 193,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_update_stats",
+            "program": "ext4_fc_update_stats",
+            "program_id": 191,
+            "target_btf_id": 82867,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          }
+        ],
+        "errors": [
+          "ext4_fc_destroy_dentry_cache: load_error=0 native_btf=82838"
+        ],
+        "retained_version": {
+          "version": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 191,
+              "program": "ext4_fc_update_stats",
+              "bytes_jited": 383,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 193,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 515,
+          "bytes_memlock": 8192,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 505,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:191",
+              "version": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+              "kind": "program_fd",
+              "program_id": 191,
+              "fdinfo_program_id": 191,
+              "holder_pid": 505,
+              "fd": 12,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:193",
+              "version": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+              "kind": "program_fd",
+              "program_id": 193,
+              "fdinfo_program_id": 193,
+              "holder_pid": 505,
+              "fd": 13,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 27640685281,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19230720
+        },
+        "staging_link_id": 20,
+        "loader_returncode": 1,
+        "staging_ns": 338477021,
+        "receipt": {
+          "returncode": -2,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 2
+          },
+          "linked_entries": 2,
+          "restored_entries": 2,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 3,
+        "bound_entries": 2,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 14,
+        "stage": "stage-14",
+        "commit": "56bb0b64f4b198bad5ce674509c10793d471148f",
+        "status": "projected",
+        "entries": 5,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-14/package",
+        "files": 15,
+        "subsystem": "ext4",
+        "subject": "ext4: fast commit: export snapshot stats in fc_info",
+        "aliases": [],
+        "cause": "",
+        "index": 9,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fast_commit_init",
+            "program": "ext4_fast_commit_init",
+            "program_id": 231,
+            "target_btf_id": 82826,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_destroy_dentry_cache",
+            "program": "ext4_fc_destroy_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82838,
+            "table_only": false,
+            "load_error": -2,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_dentry_cache",
+            "program": "ext4_fc_init_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82843,
+            "table_only": true,
+            "load_error": -2,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 226,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_update_stats",
+            "program": "ext4_fc_update_stats",
+            "program_id": 224,
+            "target_btf_id": 82867,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          }
+        ],
+        "errors": [
+          "ext4_fc_destroy_dentry_cache: load_error=-2 native_btf=82838"
+        ],
+        "retained_version": {
+          "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 224,
+              "program": "ext4_fc_update_stats",
+              "bytes_jited": 383,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 226,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 231,
+              "program": "ext4_fast_commit_init",
+              "bytes_jited": 594,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 1109,
+          "bytes_memlock": 12288,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 515,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:224",
+              "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+              "kind": "program_fd",
+              "program_id": 224,
+              "fdinfo_program_id": 224,
+              "holder_pid": 515,
+              "fd": 14,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:226",
+              "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+              "kind": "program_fd",
+              "program_id": 226,
+              "fdinfo_program_id": 226,
+              "holder_pid": 515,
+              "fd": 15,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:231",
+              "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+              "kind": "program_fd",
+              "program_id": 231,
+              "fdinfo_program_id": 231,
+              "holder_pid": 515,
+              "fd": 16,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 27991719717,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19234816
+        },
+        "staging_link_id": 23,
+        "loader_returncode": 1,
+        "staging_ns": 454881312,
+        "receipt": {
+          "returncode": -2,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 3
+          },
+          "linked_entries": 3,
+          "restored_entries": 3,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 4,
+        "bound_entries": 3,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 16,
+        "stage": "stage-16",
+        "commit": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+        "status": "projected",
+        "entries": 6,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-16/package",
+        "files": 17,
+        "subsystem": "ext4",
+        "subject": "ext4: improve str2hashbuf by processing 4-byte chunks and removing function pointers",
+        "aliases": [],
+        "cause": "",
+        "index": 10,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fast_commit_init",
+            "program": "ext4_fast_commit_init",
+            "program_id": 269,
+            "target_btf_id": 82826,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_destroy_dentry_cache",
+            "program": "ext4_fc_destroy_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82838,
+            "table_only": false,
+            "load_error": -2,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_dentry_cache",
+            "program": "ext4_fc_init_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82843,
+            "table_only": true,
+            "load_error": -2,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 265,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_update_stats",
+            "program": "ext4_fc_update_stats",
+            "program_id": 263,
+            "target_btf_id": 82867,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4fs_dirhash",
+            "program": "ext4fs_dirhash",
+            "program_id": 0,
+            "target_btf_id": 83416,
+            "table_only": false,
+            "load_error": -2,
+            "execution_tier": null
+          }
+        ],
+        "errors": [
+          "ext4_fc_destroy_dentry_cache: load_error=-2 native_btf=82838",
+          "ext4fs_dirhash: load_error=-2 native_btf=83416"
+        ],
+        "retained_version": {
+          "version": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 263,
+              "program": "ext4_fc_update_stats",
+              "bytes_jited": 383,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 265,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 269,
+              "program": "ext4_fast_commit_init",
+              "bytes_jited": 594,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 1109,
+          "bytes_memlock": 12288,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 646,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:263",
+              "version": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+              "kind": "program_fd",
+              "program_id": 263,
+              "fdinfo_program_id": 263,
+              "holder_pid": 646,
+              "fd": 17,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:265",
+              "version": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+              "kind": "program_fd",
+              "program_id": 265,
+              "fdinfo_program_id": 265,
+              "holder_pid": 646,
+              "fd": 18,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:269",
+              "version": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+              "kind": "program_fd",
+              "program_id": 269,
+              "fdinfo_program_id": 269,
+              "holder_pid": 646,
+              "fd": 19,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 28882820727,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19234816
+        },
+        "staging_link_id": 26,
+        "loader_returncode": 1,
+        "staging_ns": 751342175,
+        "receipt": {
+          "returncode": -2,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 3
+          },
+          "linked_entries": 3,
+          "restored_entries": 3,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 4,
+        "bound_entries": 3,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 17,
+        "stage": "stage-17",
+        "commit": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+        "status": "projected",
+        "entries": 5,
+        "prefix_complete": "True",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-17/package",
+        "files": 15,
+        "subsystem": "ext4",
+        "subject": "ext4; Convert __ext4_read_bh() to bh_submit()",
+        "aliases": [],
+        "cause": "",
+        "index": 11,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_destroy_dentry_cache",
+            "program": "ext4_fc_destroy_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82838,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_dentry_cache",
+            "program": "ext4_fc_init_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82843,
+            "table_only": true,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 303,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_update_stats",
+            "program": "ext4_fc_update_stats",
+            "program_id": 301,
+            "target_btf_id": 82867,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4fs_dirhash",
+            "program": "ext4fs_dirhash",
+            "program_id": 0,
+            "target_btf_id": 83416,
+            "table_only": false,
+            "load_error": -2,
+            "execution_tier": null
+          }
+        ],
+        "errors": [
+          "ext4_fc_destroy_dentry_cache: load_error=0 native_btf=82838",
+          "ext4fs_dirhash: load_error=-2 native_btf=83416"
+        ],
+        "retained_version": {
+          "version": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 301,
+              "program": "ext4_fc_update_stats",
+              "bytes_jited": 383,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 303,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 515,
+          "bytes_memlock": 8192,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 662,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:301",
+              "version": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+              "kind": "program_fd",
+              "program_id": 301,
+              "fdinfo_program_id": 301,
+              "holder_pid": 662,
+              "fd": 20,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:303",
+              "version": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+              "kind": "program_fd",
+              "program_id": 303,
+              "fdinfo_program_id": 303,
+              "holder_pid": 662,
+              "fd": 21,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 29837388231,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19357696
+        },
+        "staging_link_id": 29,
+        "loader_returncode": 1,
+        "staging_ns": 1378513182,
+        "receipt": {
+          "returncode": -2,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 2
+          },
+          "linked_entries": 2,
+          "restored_entries": 2,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 4,
+        "bound_entries": 2,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      },
+      {
+        "order": 18,
+        "stage": "stage-18",
+        "commit": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+        "status": "patch_did_not_apply",
+        "entries": 5,
+        "prefix_complete": "False",
+        "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-18/package",
+        "files": 15,
+        "subsystem": "ext4",
+        "subject": "ext4: Convert ext4_fc_submit_bh() to bh_submit()",
+        "aliases": [
+          {
+            "order": 19,
+            "commit": "786a9941c727d5cebdc40557bb28117c9d0c21ad"
+          },
+          {
+            "order": 20,
+            "commit": "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+          }
+        ],
+        "cause": "",
+        "index": 12,
+        "applied": true,
+        "staged": true,
+        "functions": [
+          {
+            "target": "ext4_fc_destroy_dentry_cache",
+            "program": "ext4_fc_destroy_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82838,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_dentry_cache",
+            "program": "ext4_fc_init_dentry_cache",
+            "program_id": 0,
+            "target_btf_id": 82843,
+            "table_only": true,
+            "load_error": 0,
+            "execution_tier": null
+          },
+          {
+            "target": "ext4_fc_init_inode",
+            "program": "ext4_fc_init_inode",
+            "program_id": 339,
+            "target_btf_id": 82844,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4_fc_update_stats",
+            "program": "ext4_fc_update_stats",
+            "program_id": 337,
+            "target_btf_id": 82867,
+            "table_only": false,
+            "load_error": 0,
+            "execution_tier": "trusted"
+          },
+          {
+            "target": "ext4fs_dirhash",
+            "program": "ext4fs_dirhash",
+            "program_id": 0,
+            "target_btf_id": 83416,
+            "table_only": false,
+            "load_error": -2,
+            "execution_tier": null
+          }
+        ],
+        "errors": [
+          "ext4_fc_destroy_dentry_cache: load_error=0 native_btf=82838",
+          "ext4fs_dirhash: load_error=-2 native_btf=83416"
+        ],
+        "retained_version": {
+          "version": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+          "policy": "whole loaded version; stored-address census incomplete",
+          "programs": [
+            {
+              "program_id": 337,
+              "program": "ext4_fc_update_stats",
+              "bytes_jited": 383,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            },
+            {
+              "program_id": 339,
+              "program": "ext4_fc_init_inode",
+              "bytes_jited": 132,
+              "bytes_memlock": 4096,
+              "map_ids": []
+            }
+          ],
+          "bytes_jited": 515,
+          "bytes_memlock": 8192,
+          "memory_complete": true,
+          "released_programs": 0,
+          "stored_address_selection": null,
+          "memory_boundary": "reported per-program fields; shared maps/BTF, allocator overhead and holder RSS are separate",
+          "holder_pid": 684,
+          "held_program_refs": [
+            {
+              "provider": "bpf_prog:337",
+              "version": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+              "kind": "program_fd",
+              "program_id": 337,
+              "fdinfo_program_id": 337,
+              "holder_pid": 684,
+              "fd": 22,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            },
+            {
+              "provider": "bpf_prog:339",
+              "version": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+              "kind": "program_fd",
+              "program_id": 339,
+              "fdinfo_program_id": 339,
+              "holder_pid": 684,
+              "fd": 23,
+              "fd_open": true,
+              "holder_alive": true,
+              "acquired_before_retirement": true
+            }
+          ],
+          "acquired_ns": 31302917266,
+          "release": "guest shutdown; no object teardown claimed",
+          "holder_rss_bytes": 19537920
+        },
+        "staging_link_id": 32,
+        "loader_returncode": 1,
+        "staging_ns": 1092111768,
+        "receipt": {
+          "returncode": -2,
+          "publication_error": 0,
+          "restoration_error": 0,
+          "loaded_programs": {
+            "verified": 0,
+            "trusted": 2
+          },
+          "linked_entries": 2,
+          "restored_entries": 2,
+          "refused": 0
+        },
+        "cumulative_bound_functions": 4,
+        "bound_entries": 2,
+        "selection_returncode": 0,
+        "selection_errno": 0
+      }
+    ],
+    "transitions": [
+      {
+        "index": 1,
+        "begin_ns": 61517493001,
+        "end_ns": 61517558392,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 2,
+        "begin_ns": 91521657282,
+        "end_ns": 91521917438,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 3,
+        "begin_ns": 121550605877,
+        "end_ns": 121552196953,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 4,
+        "begin_ns": 151604947131,
+        "end_ns": 151605134006,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 5,
+        "begin_ns": 181620471811,
+        "end_ns": 181620559913,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 6,
+        "begin_ns": 211627410895,
+        "end_ns": 211627528408,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 7,
+        "begin_ns": 241903542301,
+        "end_ns": 241907189585,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 8,
+        "begin_ns": 271966885102,
+        "end_ns": 271970070444,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 9,
+        "begin_ns": 301989961074,
+        "end_ns": 301990112827,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 10,
+        "begin_ns": 332013739942,
+        "end_ns": 332013802133,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 11,
+        "begin_ns": 362019926008,
+        "end_ns": 362020076852,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 12,
+        "begin_ns": 392031528009,
+        "end_ns": 392031721833,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 13,
+        "begin_ns": 422044957481,
+        "end_ns": 422045202336,
+        "returncode": 0,
+        "errno": 0
+      }
+    ],
+    "selections": [
+      {
+        "segment": 1,
+        "variant": "stage-01",
+        "selected_version": 1
+      },
+      {
+        "segment": 2,
+        "variant": "stage-04",
+        "selected_version": 2
+      },
+      {
+        "segment": 3,
+        "variant": "stage-08",
+        "selected_version": 3
+      },
+      {
+        "segment": 4,
+        "variant": "stage-09",
+        "selected_version": 4
+      },
+      {
+        "segment": 5,
+        "variant": "stage-10",
+        "selected_version": 5
+      },
+      {
+        "segment": 6,
+        "variant": "stage-11",
+        "selected_version": 6
+      },
+      {
+        "segment": 7,
+        "variant": "stage-12",
+        "selected_version": 7
+      },
+      {
+        "segment": 8,
+        "variant": "stage-13",
+        "selected_version": 8
+      },
+      {
+        "segment": 9,
+        "variant": "stage-14",
+        "selected_version": 9
+      },
+      {
+        "segment": 10,
+        "variant": "stage-16",
+        "selected_version": 10
+      },
+      {
+        "segment": 11,
+        "variant": "stage-17",
+        "selected_version": 11
+      },
+      {
+        "segment": 12,
+        "variant": "stage-18",
+        "selected_version": 12
+      }
+    ],
+    "staging": [],
+    "operations": 0,
+    "scope": "cumulative loaded entry versions; table-only bodies are not text bindings; program holders survive to guest shutdown, no physical reclamation claim",
+    "rollback_returncode": 0,
+    "segments": 14,
+    "functions": 4,
+    "component_loads": 11,
+    "policy_loads": 13,
+    "detach_returncode": 0,
+    "detach_errno": 0
+  },
+  "pg_transaction_rows": 200179,
+  "pg_log_parse_errors": [],
+  "keys_checked": 8000,
+  "mismatched_keys": [],
+  "client_errors": [],
+  "http_continuity_failures": 0,
+  "switches": [
+    {
+      "transition": "update",
+      "index": 1,
+      "variant": "stage-01",
+      "begin_host_ns": 10367498179721004,
+      "end_host_ns": 10367498189260932,
+      "host_bracket_ms": 9.539928,
+      "begin_guest_ns": 1795892177516994199,
+      "end_guest_ns": 1795892177517561192,
+      "guest_bracket_ms": 0.567283,
+      "max_inter_response_gap_ms": 305.177,
+      "max_inflight_request_ms": 305.174,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 2,
+      "variant": "stage-04",
+      "begin_host_ns": 10367528116801440,
+      "end_host_ns": 10367528126172744,
+      "host_bracket_ms": 9.371304,
+      "begin_guest_ns": 1795892207521652462,
+      "end_guest_ns": 1795892207521920088,
+      "guest_bracket_ms": 0.267576,
+      "max_inter_response_gap_ms": 665.771,
+      "max_inflight_request_ms": 665.766,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 3,
+      "variant": "stage-08",
+      "begin_host_ns": 10367558112217632,
+      "end_host_ns": 10367558122299204,
+      "host_bracket_ms": 10.081572,
+      "begin_guest_ns": 1795892237549838010,
+      "end_guest_ns": 1795892237552424059,
+      "guest_bracket_ms": 2.586049,
+      "max_inter_response_gap_ms": 139.761,
+      "max_inflight_request_ms": 139.757,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 4,
+      "variant": "stage-09",
+      "begin_host_ns": 10367588244750092,
+      "end_host_ns": 10367588263453304,
+      "host_bracket_ms": 18.703212,
+      "begin_guest_ns": 1795892267599891096,
+      "end_guest_ns": 1795892267605137226,
+      "guest_bracket_ms": 5.2463,
+      "max_inter_response_gap_ms": 200.375,
+      "max_inflight_request_ms": 200.371,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 5,
+      "variant": "stage-10",
+      "begin_host_ns": 10367617955291180,
+      "end_host_ns": 10367617962112632,
+      "host_bracket_ms": 6.821452,
+      "begin_guest_ns": 1795892297619768275,
+      "end_guest_ns": 1795892297620563513,
+      "guest_bracket_ms": 0.795478,
+      "max_inter_response_gap_ms": 106.465,
+      "max_inflight_request_ms": 106.461,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 6,
+      "variant": "stage-11",
+      "begin_host_ns": 10367648312314682,
+      "end_host_ns": 10367648321574324,
+      "host_bracket_ms": 9.259642,
+      "begin_guest_ns": 1795892327627407595,
+      "end_guest_ns": 1795892327627530268,
+      "guest_bracket_ms": 0.122763,
+      "max_inter_response_gap_ms": 358.262,
+      "max_inflight_request_ms": 358.258,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 7,
+      "variant": "stage-12",
+      "begin_host_ns": 10367678464992760,
+      "end_host_ns": 10367678474379906,
+      "host_bracket_ms": 9.387146,
+      "begin_guest_ns": 1795892357901676239,
+      "end_guest_ns": 1795892357907261216,
+      "guest_bracket_ms": 5.585167,
+      "max_inter_response_gap_ms": 207.325,
+      "max_inflight_request_ms": 207.32,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 8,
+      "variant": "stage-13",
+      "begin_host_ns": 10367708501471748,
+      "end_host_ns": 10367708528945892,
+      "host_bracket_ms": 27.474144,
+      "begin_guest_ns": 1795892387964293013,
+      "end_guest_ns": 1795892387970073594,
+      "guest_bracket_ms": 5.780811,
+      "max_inter_response_gap_ms": 137.17,
+      "max_inflight_request_ms": 137.166,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 9,
+      "variant": "stage-14",
+      "begin_host_ns": 10367738403527926,
+      "end_host_ns": 10367738420078320,
+      "host_bracket_ms": 16.550394,
+      "begin_guest_ns": 1795892417989956603,
+      "end_guest_ns": 1795892417990115957,
+      "guest_bracket_ms": 0.159294,
+      "max_inter_response_gap_ms": 177.523,
+      "max_inflight_request_ms": 177.518,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 10,
+      "variant": "stage-16",
+      "begin_host_ns": 10367768472360562,
+      "end_host_ns": 10367768481111214,
+      "host_bracket_ms": 8.750652,
+      "begin_guest_ns": 1795892448012702538,
+      "end_guest_ns": 1795892448013804133,
+      "guest_bracket_ms": 1.101485,
+      "max_inter_response_gap_ms": 114.72,
+      "max_inflight_request_ms": 114.7,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 11,
+      "variant": "stage-17",
+      "begin_host_ns": 10367798558921928,
+      "end_host_ns": 10367798562691048,
+      "host_bracket_ms": 3.76912,
+      "begin_guest_ns": 1795892478019921068,
+      "end_guest_ns": 1795892478020079002,
+      "guest_bracket_ms": 0.157914,
+      "max_inter_response_gap_ms": 591.931,
+      "max_inflight_request_ms": 591.926,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 12,
+      "variant": "stage-18",
+      "begin_host_ns": 10367828587462064,
+      "end_host_ns": 10367828597693458,
+      "host_bracket_ms": 10.231394,
+      "begin_guest_ns": 1795892508031523509,
+      "end_guest_ns": 1795892508031723813,
+      "guest_bracket_ms": 0.200274,
+      "max_inter_response_gap_ms": 420.682,
+      "max_inflight_request_ms": 420.677,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "update",
+      "index": 13,
+      "variant": "image",
+      "begin_host_ns": 10367858792892368,
+      "end_host_ns": 10367858812798952,
+      "host_bracket_ms": 19.906584,
+      "begin_guest_ns": 1795892538044625503,
+      "end_guest_ns": 1795892538045209256,
+      "guest_bracket_ms": 0.583933,
+      "max_inter_response_gap_ms": 532.359,
+      "max_inflight_request_ms": 532.354,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "prepared_graph",
+      "index": 0,
+      "variant": "image",
+      "begin_host_ns": 10367467695182496,
+      "end_host_ns": 10367467704415190,
+      "host_bracket_ms": 9.232694,
+      "begin_guest_ns": 1795892147508672004,
+      "end_guest_ns": 1795892147513335320,
+      "guest_bracket_ms": 4.664727,
+      "max_inter_response_gap_ms": 159.312,
+      "max_inflight_request_ms": 159.298,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    },
+    {
+      "transition": "detach",
+      "index": 14,
+      "variant": "image",
+      "begin_host_ns": 10367888465373814,
+      "end_host_ns": 10367888474050834,
+      "host_bracket_ms": 8.67702,
+      "begin_guest_ns": 1795892568051472255,
+      "end_guest_ns": 1795892568053302457,
+      "guest_bracket_ms": 1.830372,
+      "max_inter_response_gap_ms": 810.881,
+      "max_inflight_request_ms": 810.87,
+      "clients_with_observations": 32,
+      "client_errors_during_bracket": 0,
+      "client_error_attribution": "whole-run empty error list"
+    }
+  ],
+  "scope": "One ordered cumulative entry stream and one final image rollback; aliases are not independent updates. Per-step syscall has one observation; client-gap quantiles describe clients, not repeated publications. Incomplete source prefixes, table-only bodies and unexecuted entries do not establish complete patch application. Host UART and guest PG clock limitations remain; no benefit verdict or physical reclamation claim.",
+  "memory_every_ten_switches": [],
+  "switch_error_evidence": "whole-run client error arrays are empty",
+  "distinct_version_records": 12,
+  "candidate_records": 14,
+  "any_entry_applied": 11,
+  "all_produced_text_entries_applied": 4,
+  "per_step": [
+    {
+      "index": 1,
+      "stage": "stage-01",
+      "commit": "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "aliases": "",
+      "package_present": false,
+      "observed": true,
+      "any_entry_applied": false,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "True",
+      "requested_entries": 0,
+      "produced_text_entries": 0,
+      "table_only_entries": 0,
+      "bound_entries": 0,
+      "cumulative_bound_functions": 0,
+      "named_causes": "component unit source type mismatch: _raw_spin_lock",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.065391,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 18.19419,
+      "client_gap_p95_ms": 279.03,
+      "client_gap_p99_ms": 305.177,
+      "client_gap_max_ms": 305.177,
+      "loader_returncode": null
+    },
+    {
+      "index": 2,
+      "stage": "stage-04",
+      "commit": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "True",
+      "requested_entries": 2,
+      "produced_text_entries": 2,
+      "table_only_entries": 0,
+      "bound_entries": 1,
+      "cumulative_bound_functions": 1,
+      "named_causes": "ext4_split_extent_at: final load_error=-524; The function __ext4_error_inode with variable args is unsupported.; pipeline bug: load object-1.o: Unknown error 524 (-524)",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.260156,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 32.2614115,
+      "client_gap_p95_ms": 382.513,
+      "client_gap_p99_ms": 665.771,
+      "client_gap_max_ms": 665.771,
+      "loader_returncode": 1
+    },
+    {
+      "index": 3,
+      "stage": "stage-08",
+      "commit": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": true,
+      "source_prefix_complete": "True",
+      "requested_entries": 1,
+      "produced_text_entries": 1,
+      "table_only_entries": 0,
+      "bound_entries": 1,
+      "cumulative_bound_functions": 2,
+      "named_causes": "",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 1.591076,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 24.1701645,
+      "client_gap_p95_ms": 132.903,
+      "client_gap_p99_ms": 139.761,
+      "client_gap_max_ms": 139.761,
+      "loader_returncode": 0
+    },
+    {
+      "index": 4,
+      "stage": "stage-09",
+      "commit": "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": true,
+      "source_prefix_complete": "True",
+      "requested_entries": 1,
+      "produced_text_entries": 1,
+      "table_only_entries": 0,
+      "bound_entries": 1,
+      "cumulative_bound_functions": 2,
+      "named_causes": "",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.186875,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 25.0543285,
+      "client_gap_p95_ms": 127.896,
+      "client_gap_p99_ms": 200.375,
+      "client_gap_max_ms": 200.375,
+      "loader_returncode": 0
+    },
+    {
+      "index": 5,
+      "stage": "stage-10",
+      "commit": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": true,
+      "source_prefix_complete": "True",
+      "requested_entries": 1,
+      "produced_text_entries": 1,
+      "table_only_entries": 0,
+      "bound_entries": 1,
+      "cumulative_bound_functions": 2,
+      "named_causes": "",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.088102,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 24.6755135,
+      "client_gap_p95_ms": 99.157,
+      "client_gap_p99_ms": 106.465,
+      "client_gap_max_ms": 106.465,
+      "loader_returncode": 0
+    },
+    {
+      "index": 6,
+      "stage": "stage-11",
+      "commit": "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": true,
+      "source_prefix_complete": "True",
+      "requested_entries": 1,
+      "produced_text_entries": 1,
+      "table_only_entries": 0,
+      "bound_entries": 1,
+      "cumulative_bound_functions": 2,
+      "named_causes": "",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.117513,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 136.5592175,
+      "client_gap_p95_ms": 340.603,
+      "client_gap_p99_ms": 358.262,
+      "client_gap_max_ms": 358.262,
+      "loader_returncode": 0
+    },
+    {
+      "index": 7,
+      "stage": "stage-12",
+      "commit": "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "True",
+      "requested_entries": 4,
+      "produced_text_entries": 3,
+      "table_only_entries": 1,
+      "bound_entries": 2,
+      "cumulative_bound_functions": 3,
+      "named_causes": "ext4_fc_destroy_dentry_cache: final load_error=-2; ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.; pipeline bug: load object-1.o: No such file or directory (-2); libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624': -2; pipeline bug: load object-0.o: No such file or directory (-2)",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 3.647284,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 17.206348,
+      "client_gap_p95_ms": 170.961,
+      "client_gap_p99_ms": 207.325,
+      "client_gap_max_ms": 207.325,
+      "loader_returncode": 1
+    },
+    {
+      "index": 8,
+      "stage": "stage-13",
+      "commit": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "True",
+      "requested_entries": 4,
+      "produced_text_entries": 3,
+      "table_only_entries": 1,
+      "bound_entries": 2,
+      "cumulative_bound_functions": 3,
+      "named_causes": "ext4_fc_destroy_dentry_cache: final load_error=-2; ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.; pipeline bug: load object-1.o: No such file or directory (-2); libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624': -2; pipeline bug: load object-0.o: No such file or directory (-2)",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 3.185342,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 22.056531,
+      "client_gap_p95_ms": 130.567,
+      "client_gap_p99_ms": 137.17,
+      "client_gap_max_ms": 137.17,
+      "loader_returncode": 1
+    },
+    {
+      "index": 9,
+      "stage": "stage-14",
+      "commit": "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "True",
+      "requested_entries": 5,
+      "produced_text_entries": 4,
+      "table_only_entries": 1,
+      "bound_entries": 3,
+      "cumulative_bound_functions": 4,
+      "named_causes": "ext4_fc_destroy_dentry_cache: final load_error=-2; ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.; pipeline bug: load object-2.o: No such file or directory (-2); libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624': -2; pipeline bug: load object-1.o: No such file or directory (-2)",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.151753,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 23.046820500000003,
+      "client_gap_p95_ms": 173.67,
+      "client_gap_p99_ms": 177.523,
+      "client_gap_max_ms": 177.523,
+      "loader_returncode": 1
+    },
+    {
+      "index": 10,
+      "stage": "stage-16",
+      "commit": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "True",
+      "requested_entries": 6,
+      "produced_text_entries": 5,
+      "table_only_entries": 1,
+      "bound_entries": 3,
+      "cumulative_bound_functions": 4,
+      "named_causes": "ext4_fc_destroy_dentry_cache: final load_error=-2; ext4fs_dirhash: final load_error=-2; The function __ext4_warning_inode with variable args is unsupported.; The function __ext4_warning with variable args is unsupported.; ldimm64 failed to find the address for kernel symbol '.str'.; pipeline bug: load object-5.o: No such file or directory (-2); ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.; pipeline bug: load object-2.o: No such file or directory (-2); libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624': -2; pipeline bug: load object-1.o: No such file or directory (-2)",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.062191,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 21.650946,
+      "client_gap_p95_ms": 103.261,
+      "client_gap_p99_ms": 114.72,
+      "client_gap_max_ms": 114.72,
+      "loader_returncode": 1
+    },
+    {
+      "index": 11,
+      "stage": "stage-17",
+      "commit": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "aliases": "",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "True",
+      "requested_entries": 5,
+      "produced_text_entries": 4,
+      "table_only_entries": 1,
+      "bound_entries": 2,
+      "cumulative_bound_functions": 4,
+      "named_causes": "ext4_fc_destroy_dentry_cache: final load_error=-2; ext4fs_dirhash: final load_error=-2; The function __ext4_warning_inode with variable args is unsupported.; The function __ext4_warning with variable args is unsupported.; ldimm64 failed to find the address for kernel symbol '.str'.; pipeline bug: load object-4.o: No such file or directory (-2); ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.; pipeline bug: load object-1.o: No such file or directory (-2); libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624': -2; pipeline bug: load object-0.o: No such file or directory (-2)",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.150844,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 18.7778295,
+      "client_gap_p95_ms": 498.288,
+      "client_gap_p99_ms": 591.931,
+      "client_gap_max_ms": 591.931,
+      "loader_returncode": 1
+    },
+    {
+      "index": 12,
+      "stage": "stage-18",
+      "commit": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+      "aliases": "786a9941c727d5cebdc40557bb28117c9d0c21ad;aa17449d60c7f088d4ffb77044d88c4692fc76bb",
+      "package_present": true,
+      "observed": true,
+      "any_entry_applied": true,
+      "all_produced_text_entries_applied": false,
+      "source_prefix_complete": "False",
+      "requested_entries": 5,
+      "produced_text_entries": 4,
+      "table_only_entries": 1,
+      "bound_entries": 2,
+      "cumulative_bound_functions": 4,
+      "named_causes": "ext4_fc_destroy_dentry_cache: final load_error=-2; ext4fs_dirhash: final load_error=-2; The function __ext4_warning_inode with variable args is unsupported.; The function __ext4_warning with variable args is unsupported.; ldimm64 failed to find the address for kernel symbol '.str'.; pipeline bug: load object-4.o: No such file or directory (-2); ldimm64 failed to find the address for kernel symbol 'ext4_fc_range_cachep'.; pipeline bug: load object-1.o: No such file or directory (-2); libbpf: failed to find BTF for extern '__do_trace_contention_begin.5624': -2; pipeline bug: load object-0.o: No such file or directory (-2)",
+      "selection_returncode": 0,
+      "selection_errno": 0,
+      "policy_syscall_ms": 0.193824,
+      "client_gap_population": 32,
+      "client_gap_median_ms": 51.3832975,
+      "client_gap_p95_ms": 303.932,
+      "client_gap_p99_ms": 420.682,
+      "client_gap_max_ms": 420.682,
+      "loader_returncode": 1
+    }
+  ],
+  "rollback_returncode": 0,
+  "supporting_dependency_receipt": {
+    "returncode": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 1
+    },
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "publication_error": 0,
+    "restoration_error": 0
+  }
+}
