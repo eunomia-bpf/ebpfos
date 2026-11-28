@@ -2260,3 +2260,5 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 - 2026-11-28 ~15:35 UTC，operator：「保留：完整内核构建 −0.84%、LLVM −4.9%；不保留：npm??? 你怎么决定的? 另外性能为啥没有更好?」
 
 - 2026-11-28 ~15:37 UTC，operator：「* case 3：没有决定性数字。 * case 4：没有收益。 * case 5：缺陷那组没有有用的结果。 * verifier：在 103 对真实修复上没有抓到任何一个 bug。这个得继续做, 得想办法有收益, 让 assistant 去想」
+
+- 2026-11-28 ~15:47 UTC，operator：「有需要的话你可以派 2 个新的 assistant 来干活, 分配一些任务给他们. 总共 4-5 lane, 加上1 contributor」
