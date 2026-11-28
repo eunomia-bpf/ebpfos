@@ -1,0 +1,15 @@
+{
+  "job": 2269,
+  "trial": "1795867511538830565",
+  "returncode": 1,
+  "serial_lines": 4136,
+  "bugs": 2,
+  "oops": 4,
+  "completion_markers": 0,
+  "root_notifications": 0,
+  "watch_registrations": 0,
+  "write_records": 0,
+  "writer": "unidentified",
+  "observation_bug": "watch mode disabled page_lifecycle_ring and therefore the /dev/kmsg console forwarder; INFO-level root records did not reach serial_observer",
+  "boundary": "No watch was armed; this run does not test head writer coverage. Original allocator fault remains. No timed cohort or image build."
+}

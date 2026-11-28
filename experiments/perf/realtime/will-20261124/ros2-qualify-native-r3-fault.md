@@ -1217,3 +1217,18 @@ kprobes/trace stream so relocated probe instructions do not hide the writer.
 It reuses the original recording component,first-arm commands and600s
 diagnostic alarm. No image,publication policy,cohort or timing setting
 changes. Actual arming,writer and corrected-component outcome are pending.
+
+
+## Normal-zone2269: missing root notification
+
+2269 ended12:13:35UTC,return1,with2 BUG markers,4 Oops headers and0
+completion markers. The original __rmqueue_pcplist+0x7eb recurs. There
+are0 root notifications,0 watch registrations and0 write records. Setting
+page_lifecycle_ring=false removed both Native trace probes and the
+/dev/kmsg-to-console forwarder. INFO-level lifecycle records therefore did
+not reach serial_observer;the observer never started. This names an
+observation defect,not a failed hardware watch or an identified writer.
+Full run and queue records are retained in recording-results/normal-head-writes-run-2269.
+The correction keeps the existing ring forwarder while omitting trace
+installation in watch mode. The recording component and first-arm
+commands remain unchanged;no image,timed cohort or publication check ran.
