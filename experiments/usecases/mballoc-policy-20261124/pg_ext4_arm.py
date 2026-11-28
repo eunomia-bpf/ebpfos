@@ -119,6 +119,15 @@ def patch(disk, arm, record, scale=None, seconds=None, scan=False, prepare=False
             raise SystemExit('no guest file runs initdb')
         record['initdb_files'] = patched
         record.update(pgbench_scale=scale or 1, pgbench_seconds=seconds or 30)
+        # The host reads this real disk with debugfs after the guest. Finish
+        # the existing mount after all services, before the initramfs exports
+        # and powers off, so the host observes checkpointed inode metadata.
+        before, ending, after = script.rpartition('exit "$status"')
+        if ending:
+            script = before + ('/bin/busybox sync\n'
+                '/bin/busybox umount /service-data > /output/service-data-unmount.stdout '
+                '2>/output/service-data-unmount.stderr\n'
+                'echo $? > /output/service-data-unmount.rc\n') + ending + after
         args[1], args[2] = files, script
         record.update(data=rel, wal=wal, qemu_drive='if=virtio,format=raw,file='+str(disk))
         Path(out).mkdir(parents=True, exist_ok=True)
