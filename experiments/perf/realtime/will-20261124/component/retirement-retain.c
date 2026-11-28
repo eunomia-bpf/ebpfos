@@ -20,3 +20,18 @@ static void entry_release_work(struct work_struct *work)
  mutex_unlock(&entry_lock);
  if (error) schedule_delayed_work(&set->release_work, HZ / 10);
 }
+
+/* Bind future delayed work to this component's retained callback bodies. */
+
+static struct entry_set *entry_alloc(void)
+{
+ struct entry_set *set = kzalloc(sizeof(*set), GFP_KERNEL);
+ if (!set) return NULL;
+ INIT_LIST_HEAD(&set->sharing);
+ INIT_LIST_HEAD(&set->generations);
+ INIT_LIST_HEAD(&set->generation_node);
+ INIT_DELAYED_WORK(&set->release_work, entry_release_work);
+ INIT_DELAYED_WORK(&set->retire_work, entry_retire_work);
+ set->next_generation = 2;
+ return set;
+}

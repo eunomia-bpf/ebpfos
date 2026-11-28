@@ -45,3 +45,13 @@ the complete guest export, including capture/ and callback-witness/. Raw
 store path remains /workspaces/store/trees/edit-loop-native/raw/driver-upgrade/
 20261128-verify-ext4-release-bootstrap. No raw file was deleted. Independent
 normal/site diagnostics remain in component/results-2145,including2150.
+
+The frozen entry_alloc initializes delayed-work function pointers directly:
+entry_release_work at +0x63 and entry_retire_work at +0xb6. The shared
+publication path redirects direct calls, while those stored callback values
+still name Native bodies. Publishing only the two worker roots therefore
+does not establish coverage of the queued workers. The next component also
+carries entry_alloc, so its future work records can reference the corrected
+callback bodies. Production IR/relocations must establish that closure before
+running another callback regression. The completed2151 workload is retained;
+its zero errors do not repair the missing callback coverage.
