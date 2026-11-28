@@ -1824,3 +1824,44 @@ only the original untimed first arm; the new execution-registration timing
 is not a component repair. Earliest invalid unlink, actual registration
 coverage and losses remain to be collected. Original1640scoped set remains
 pending,1704/1725/2009 unchanged,with no new scoped metric or repair claim.
+
+## View-triggered2323 and shared decision lifetime intervention
+
+2323/trial1795892469460147602 ends19:11:11UTC,return1 at the original
+600s untimed diagnostic bound. Its collector retains71,131,544bytes with
+no collector error. Retained-data analysis2327/trial1795894510029577498
+returns0 in9.218s and decodes every byte:39,106decision allocations,
+24,781frees,97,973pre-unlink executions and42,621selected samples.
+All four execute and eight zone/CPU watches register0. There are six
+delivered loss records totaling5,913events. There are no observed invalid
+unlinks, no allocator RIP record and no component-completion marker.
+Consequently this bounded diagnostic does not establish a successful
+publication or disprove the earlier malformed unlink. Full compressed raw,
+decoded selections and both actual queue trials are retained in
+component/recording-results/unlink-view-trigger-run-2323.
+
+The earlier malformed unlink remains the retained2272 new_slab path at
+__rmqueue_pcplist+0x7f2, between page returns through
+ebpfos_operations_for_object+0xe9 after decision_put(local). The correspondence
+does not prove that the same decision was freed twice. Mapping-graph retention
+2298/2302 left this distinct decision-release path active and still faulted.
+
+The next single-component intervention replaces the shared
+ebpfos_rule_decision_put body with guest-lifetime retention of each resolved
+decision and its generation leases. It covers all callers, including object
+resolution before a task has a cached decision, and adds no call-path test.
+The existing producer compiles only that root from kernel_rule.c. Its output
+replaces the current bootstrap package in the same persistent component
+directory; earlier component bytes remain in the committed compressed evidence.
+The original Native ptview functions run with this version. The retained
+bootstrap is installed globally before the unchanged first-arm workload and
+kept until guest shutdown. Decision and generation allocations are deliberately
+retained for this bounded guest; no bounded-memory or reclamation result is
+claimed. This is a causal lifetime intervention, not an established root fix.
+
+The preparation dry-run resolves the existing kernel_rule recipe and one
+publication root, with image_build/guest/publication false. Actual component
+emission, trusted publication and the original first-arm outcome remain to
+be observed. If it removes the blocker, the original1640scoped commands are
+used once with this bootstrap. Verifier and site diagnostics remain beside
+publication. No image, Native, kernel, budget, timing setting or paper changes.
