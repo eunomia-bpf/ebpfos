@@ -16,7 +16,7 @@
 ### 1. 整个组件换成真正不同的上游实现，应用一直在跑，测出差别；两个进程跑不同组合 —— 部分
 
 已有证据：
-- virtio-net 换成 v7.2-rc1 版本：101 个程序（96 个入口加 6 个操作表）。Native、AOT 各 10 对交替启动（2324/2325），40 臂全部干净，HTTP、Redis 字节比较 0 错。上游/镜像的中位比：Native 选中 HTTP 吞吐 0.983、AOT 0.995；p99 为 1.030、0.993。来源 experiments/final-real-applications/virtio-ten-pairs-20261123/analysis.md（acd954a799）。
+- virtio-net 换成 v7.2-rc1 版本：101 个程序（96 个入口加 6 个操作表）。Native、AOT 各 10 对交替启动（**11-23 的 2324/2325**，trial 1795437921753193887 / 1795437922538605939；与 11-28 更新流复用了同一对 job 号），40 臂全部干净，HTTP、Redis 字节比较 0 错。上游/镜像的中位比：Native 选中 HTTP 吞吐 0.983、AOT 0.995；p99 为 1.030、0.993。来源 experiments/final-real-applications/virtio-ten-pairs-20261123/analysis.md（acd954a799）。
 - virtio-net 同一次启动 11 段 10 次切换（2423/2424）：Native 选中 HTTP 吞吐 0.992、AOT 1.035。来源 component-within-boot-20261123/analysis.md（9644c7d158）。
 - ext4 换成 v7.2-rc1 版本：692 个组件、842 个程序。Native 2381、AOT 2394 单次全包通过：800 个入口和 36 个操作表发布、回滚 0 错，842 个 trusted、0 个 verified。
 - ext4 编译加三服务，10 对交替：
@@ -140,7 +140,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 第 8 项（6593519d32、54a1cc0114）：
 - Native：4000 次更新，816,749 个完整双函数操作，混用 0，peer/unknown 入口 0；
 - AOT：656,769 个操作，混用 0；
-- 固定版本对照：774,870/630,265。
+- 固定版本对照：816,749/656,769 个成对操作（第 8 项）；103 对修复的固定版本对照见下节。
+- 11-28 的固定版本更新流 2324（79 个提交 / 103 个函数，同一 boot 内 81 个 30 s 窗口）：**34/79（43.04%）至少有 1 个新 text entry 被选中，32（40.51%）全部产出 text entry 被选中，31（39.24%）全部加载无失败**；不相交划分是 31 干净、1 个 text 集完整但 table-only 兄弟失败、2 个部分、26 个不可用、1 个只加载 table-only、18 个无包；44 次 trusted / 0 verified 加载、跨 35 个已 staged 版本（`continuous-20261128/analysis.md`，f79647c6ac）。
 - 观察到进行中的操作在更新后仍保持旧决定。
 
 边界：
@@ -479,4 +480,4 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | case 4 P1 mballoc 十格队列的终局（1675/1680/1611–1613/2261 汇总） | experiments/usecases/mballoc-policy-20261124/analysis.md（693995ca44） | 授权的十格 PostgreSQL 队列**终局为 incomplete**：十格都有终局尝试，但只有 pair 00/01 完整，原五对 keep 规则**没有结论**；`02-r4` 的 `pg_amcheck` 0 与发布恢复 1/1 不等于全部完整性（撤前/撤后 phase integrity 为 1，两个 HTTP 探针 Connection refused，Redis 字节一致），原因是该服务数据盘配置没有 `hold_services` 等待、nginx 在 30 s wrk 后退出。事后命名缺陷修好的 2261/2262 十臂五对已在上表 |
 | 修正释放组件 2294 本身（只读加载证据） | …/release-2294/analysis.md（8c8199e2aa） | 源码 `8916a0f05c`，单组件 producer 2294 产出一个 trusted `entry_alloc` 根：ELF 含两个私有回调，load IR 定义二者，`entry_alloc` 存**直接函数引用**、这两个 helper 的 Native 地址重定位为 0。**未重建镜像/内核/Native/编译器/验证器/JIT**。2295 用原 2470 包跑原协议（11 段/10 迁移/30 s），三份快照里全局 trusted 修复 prog 6 / link 1 都保持发布，回滚后 800 个候选仍在、42 个消失，**物理回收字节数未知**；100 次见证写完成，但**只有 7 次回调队列能与写入 PID/时间唯一对应** |
 | case 2 中位规则重判 30 次提交（9b2312e512） | experiments/usecases/uc2-agent-self-change/will-agent-20261124/analysis.md（374f3f3346） | lane 自加的一致/量级/确认三道门从未获批；按操作员记录 9b2312e512 改用"本轮自身指标的中位配对差有利 + 完整性/发布恢复通过"重判全部 30 次构建提交（`case2-cohort-rejudgement`，**未重跑**）。qualifying 为 **1623、1794、1860**（1624 另行不保留）；回溯最早合格完成点 1623 = 2026-11-25T03:25:42.965302738Z，距 producer 1452 为 **25,777.788270558 s**；1737/1739/1740/1741 与 W2 的 1701 仍未测。决定记录是 `case2-result.md` |
-| 上游更新流在运行中的应用里按提交顺序上线（2317） | experiments/usecases/update-stream-20261124/continuous-20261128/analysis.md（5b213534b9） | 冻结 Native/c642、2 GiB/4 vCPU、同一 boot 内 14 个 30 s 窗口、连续 HTTP/Redis/PG 客户端：**12 个不同记录中 11 个至少有 1 个在线 text entry 被选中（91.67%）**，**4 个 load 并选中其全部产出条目（33.33%）**；19 trusted / 0 verified 次程序加载；最终镜像选择更新与 detach 都返回 0；原服务结果通过（200,179 笔 PG 事务 0 失败、pg_amcheck 0、8,000 键 0 不符、HTTP 连续性失败 0）。12 次逐步策略系统调用 0.062191–3.647284 ms、中位 **0.169314 ms**（每次一个观测）；32 个客户端的逐窗口最大响应间隔 106.465–665.771 ms。**这是按时间排序的流，不是因果性能对比**（末窗口回到镜像、redis 从 919.7 降到 686.1 SET/s 等）。缺失：stage 01 缺包（45 个原组件链在 `_raw_spin_lock` 的 Source 类型对应失败）、7 个部分记录缺 Native 数据/提供者符号，19/20 只是别名 |
+| 上游更新流在运行中的应用里按提交顺序上线（2317 + 2324） | experiments/usecases/update-stream-20261124/continuous-20261128/analysis.md（5b213534b9，f79647c6ac） | **两条流，同一冻结 Native/c642、2 GiB/4 vCPU、连续 HTTP/Redis/PG 客户端。** (a) 2317：14 个 30 s 窗口，12 个记录中 **11 个至少 1 个在线 text entry 被选中（91.67%）**、4 个全部产出上线（33.33%），19 trusted / 0 verified；逐步策略系统调用 0.062191–3.647284 ms、中位 **0.169314 ms**。(b) 11-28 的 2324（trial 1795892528945381511；job 号与 11-23 virtio 十对复用）：79 个提交 / 103 个函数、81 个 30 s 窗口，**34/79（43.04%）至少 1 个新 text entry 上线、32（40.51%）全部产出上线、31（39.24%）全部加载无失败**；不相交划分 31 干净 / 1 text 完整但 table-only 兄弟失败 / 2 部分 / 26 不可用 / 1 仅 table-only / 18 无包；44 次 trusted / 0 verified 加载、跨 35 个 staged 版本；每步策略系统调用 0.064501–14.338387 ms、中位 **0.195825 ms**。两流共同：`release_task`/`lock_task_sighand`（窗口 36）与 `zap_other_threads`（窗口 27）修复后重新上线；PG 1,115,984 笔事务 0 失败、pg_amcheck 0、8,000 键 0 不符、HTTP 连续性失败 0；最终选择更新与 detach 都返回 0。 |
