@@ -1,0 +1,58 @@
+[
+  {
+    "function": "alloc_pid",
+    "version": "image",
+    "files": 5,
+    "archive": "alloc_pid-image.runtime.tar.gz",
+    "bytes": 12241
+  },
+  {
+    "function": "alloc_pid",
+    "version": "changed",
+    "files": 5,
+    "archive": "alloc_pid-changed.runtime.tar.gz",
+    "bytes": 12399
+  },
+  {
+    "function": "filemap_get_entry",
+    "version": "image",
+    "files": 5,
+    "archive": "filemap_get_entry-image.runtime.tar.gz",
+    "bytes": 49227
+  },
+  {
+    "function": "filemap_get_entry",
+    "version": "changed",
+    "files": 5,
+    "archive": "filemap_get_entry-changed.runtime.tar.gz",
+    "bytes": 49504
+  },
+  {
+    "function": "inet_hash_connect",
+    "version": "image",
+    "files": 5,
+    "archive": "inet_hash_connect-image.runtime.tar.gz",
+    "bytes": 14885
+  },
+  {
+    "function": "inet_hash_connect",
+    "version": "changed",
+    "files": 5,
+    "archive": "inet_hash_connect-changed.runtime.tar.gz",
+    "bytes": 15433
+  },
+  {
+    "function": "loop_add",
+    "version": "image",
+    "files": 5,
+    "archive": "loop_add-image.runtime.tar.gz",
+    "bytes": 22596
+  },
+  {
+    "function": "loop_add",
+    "version": "changed",
+    "files": 5,
+    "archive": "loop_add-changed.runtime.tar.gz",
+    "bytes": 22833
+  }
+]
