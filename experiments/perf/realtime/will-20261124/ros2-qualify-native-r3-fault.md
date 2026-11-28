@@ -1886,3 +1886,16 @@ retained decision-put bodies. These requests report independently and do
 not gate the trusted publication. Actual guest publication, completion,
 deadline misses,execution p99,completion-interval p99/max and pgbench TPS
 remain pending; producer success alone supplies none of those results.
+
+2329/trial1795894854031481624 starts19:40:54UTC frombb0f80b5dd,
+VERIFY/kvm/8GiB reference and12GiB address-space limit,with19GiB available
+at submission. Its selected request is the original40-arm scoped command
+with the decision-retention bootstrap.2330/trial1795894855103402129 queues
+the independent ordinary/site replay;2331/trial1795894871690199693 queues
+its review after2330. Actual queue-selected trial paths, lane, group and
+arguments were read back. Startup resources and the prepared cohort are
+retained in component/recording-results/decision-scopes-start-2329;
+growing guest files there are startup snapshots, not final evidence.
+The component's actual publication, earlier unlink outcome and scoped
+metrics still require the run's final raw data. No causal repair or benefit
+is claimed from successful emission or queue startup.
