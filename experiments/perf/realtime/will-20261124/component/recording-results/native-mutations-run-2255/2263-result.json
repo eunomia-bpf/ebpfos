@@ -1,0 +1,14 @@
+{
+  "bytes": 12894409147,
+  "counts": {
+    "pcp_unlink_before": 9979835,
+    "pcp_unlink_after": 9979831,
+    "pcp_free_before": 13986278,
+    "pcp_free_after": 13986273,
+    "pcp_bulk_before": 5891267,
+    "pcp_bulk_after": 5891270
+  },
+  "target_words": 226,
+  "selected_count": 236267,
+  "loss_markers": 2341
+}

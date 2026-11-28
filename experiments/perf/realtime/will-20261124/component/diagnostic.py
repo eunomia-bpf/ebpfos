@@ -390,7 +390,8 @@ def mutation_slice(spec):
     counts = Counter(x.decode() for x in re.findall(rb": (pcp_\w+):", data))
     target = re.compile(b'|'.join(targets))
     selected, invalid, lifecycle = [], [], []
-    for line in data.splitlines():
+    lines = data.splitlines()
+    for i, line in enumerate(lines):
         if b": pcp_" in line:
             bad = b': pcp_unlink_before:' in line and (
                 b'next=0x0 ' in line or b'prev=0xdead000000000122' in line)
@@ -409,7 +410,7 @@ def mutation_slice(spec):
             m = re.search(rb"\[(\d+)\].*? (\d+\.\d+): ptview_life:", line)
             if m:
                 lifecycle.append(dict(cpu=int(m[1]), time=float(m[2]),
-                                      header=line.decode(errors='replace')))
+                                      header=(line + b'\n' + (lines[i+1] if i+1 < len(lines) else b'')).decode(errors='replace')))
     return dict(counts=counts, selected=selected, invalid=invalid,
                 lifecycle=lifecycle, bytes=len(data), loss_markers=data.count(b"LOST"))
 
