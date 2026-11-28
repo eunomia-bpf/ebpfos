@@ -892,6 +892,23 @@ def report_retained(raw, out):
     return summary
 
 
+RETIRED = r'''phase=$1
+bb=/bin/busybox
+: > /output/reclaim-$phase
+ordinal=0
+while IFS="$($bb printf '\t')" read -r kind program id address length identity rc; do
+ [ "$kind" = jit ] && [ "$rc" = 0 ] && [ "$identity" = btf_function ] || continue
+ ordinal=$((ordinal+1))
+ participant=withdraw-$phase-$ordinal
+ $bb printf 'COMPOSE_RETIRED_BEGIN %s %s %s %s %s %s %s\n' "$ordinal" "$participant" "$id" "$address" "$length" "$identity" "$$" > /dev/ttyS0
+ while [ ! -f /output/m10-retired-go-$participant ]; do $bb sleep .01; done
+ /compose-state reclaim 3 "$id" >> /output/reclaim-$phase 2>&1
+ $bb printf 'COMPOSE_RETIRED_DONE\n' > /dev/ttyS0
+ while [ ! -f /output/m10-retired-release-$participant ]; do $bb sleep .01; done
+done < /output/$phase.loader.log
+'''
+
+
 def network_files(a, out, files):
     """Map the existing M10 probes/packages into the continuous-client guest."""
     import shutil
@@ -912,8 +929,10 @@ def network_files(a, out, files):
     workload=a.tree/'inputs/workloads'
     subprocess.run(['make','-j4','-f',str(ROOT/'runtime/measure/Makefile'),'T='+str(a.tree),
         str(workload/'compose-state'),str(workload/'shared.dat')],check=True)
+    from tools.toolchain import HOME
     files.update({'compose-state':workload/'compose-state','shared.dat':workload/'shared.dat',
-                  'image-link':tool_path('image-link')})
+                  'image-link':HOME/'llvm-bpf/bin/image-link'})
+    target=out/'retired.sh';target.write_text(RETIRED);files['retired.sh']=target
     for index,component in enumerate(components):
         for folder,version in zip(['image','changed'],component['versions']):
             package=json.loads((Path(version['candidate'])/'files.json').read_text())
@@ -926,6 +945,11 @@ def network_launch(a):
     script=script.replace('$bb losetup /dev/loop0 /disk.img\n$bb mount -t ext4 /dev/loop0 /data',
                           '$bb mount -t ext4 /dev/vda /data')
     script=script.replace('$bb losetup -d /dev/loop0','true')
+    script=script.replace('say packages-merged',
+        'say packages-merged\necho M10_SCOPE_IDS $($bb stat -c %i /sys/fs/cgroup/left) $($bb stat -c %i /sys/fs/cgroup/right) > /dev/ttyS0')
+    script=re.sub(r'\$bb sh -c "/compose-state reclaim 3 \$ids" > /output/reclaim-([^\s]+) 2>&1 \|\| :',
+        lambda m:'$bb sh /retired.sh '+m[1],script)
+
     script=script.replace('read -r reply < /dev/ttyS0',
         'while [ ! -f /output/m10-closed ]; do $bb sleep .01; done')
     script=script.replace('exec 2>/output/controller.stderr',

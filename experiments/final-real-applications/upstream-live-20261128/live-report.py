@@ -149,7 +149,14 @@ if a.m10:
             operation_version_consistency=dict(qualified_phases=len(qualified),body_mismatches=sum(r['in_flight_body_matches_phase']is False for r in qualified),multiple_observed_bodies=sum((r.get('bodies_recorded')or 0)>1 for r in qualified),limit='existing in-flight operation interval plus sampled body identity; not exhaustive nested entry/return tracing'),
             other_scope_execution=dict(witnessed_phases=len(witnessed),other_task_hits=sum(r.get('other_task_executions')or 0 for r in witnessed),limit='hardware-hit population only; task identity and phase match retain their original scope'),
             deferred_completion=dict(phases=len(phases),completed=sum(r.get('deferred_completed')is True for r in phases),crossed_switch=sum(r.get('deferred_crossed_switch')is True for r in phases),limit='original AIO/timer completion fields; callback version inheritance is separate'),
-            withdrawn_code_dispatch=dict(status='UNOBSERVED',limit='original hardware witness is disarmed before detach; delayed ID/vmalloc readings do not observe post-retirement dispatch')))
+            withdrawn_code_dispatch=dict(status='UNOBSERVED',limit='post-detach watched-root population is reported separately; physical invalidation must be joined to that observation')))
+    watched=[r for r in read_json(a.source/'witness.json',[])if r.get('retirement_watch')]
+    coverage=[r for r in watched if r.get('arm_reply')=='OK' and not r.get('observer_error') and r.get('guest_completed')]
+    summary['m10_guarantees']['withdrawn_code_dispatch'].update(
+        watched_roots=len(watched),completed_watches=len(coverage),
+        root_dispatch_hits=sum(r.get('hardware_hit')is True for r in coverage),
+        limit='post-detach hardware watch at each recorded program entry through the original3s ID query and subsequent3s vmalloc query; private interior entry points and physical reclamation remain separately bounded')
+    csvout('m10-withdrawn-root-watches.csv',[{k:r.get(k)for k in ['composition_phase','program_id','arm_reply','hardware_hit','begin_host_ns','stop_host_ns','after_watch_code_reply','task_comm','observed_cgroup_id','expected_cgroup_id','task_matches_application','observer_error']}for r in watched])
     (a.out/'m10-observations.json.gz').write_bytes(gzip.compress(json.dumps(m10).encode(),compresslevel=1))
 supporting=read_json(a.source/'guest/map-create-publication.json')
 summary['supporting_dependency_receipt']={k:supporting.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}if supporting else None

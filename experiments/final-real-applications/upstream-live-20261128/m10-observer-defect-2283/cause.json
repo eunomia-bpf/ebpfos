@@ -1,0 +1,10 @@
+{
+  "job": 2283,
+  "cause": "M10 observation coverage defect",
+  "evidence": [
+    "observed task has no expected identity; task_matches_application absent",
+    "hardware breakpoint disarmed before detach; no withdrawn-dispatch observation"
+  ],
+  "action": "preserve partial raw, stop invalid observation attempt, repair the existing observer and resume the one requested cohort",
+  "cohort_complete": false
+}

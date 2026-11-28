@@ -707,7 +707,7 @@ done
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',m10.network_launch(a)+'echo CS2_NETWORK_READY > /dev/console')
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
         script=script.replace(' CS2_WORKLOAD_START)',
-            ' COMPOSE_WITNESS_GO) $bb touch /output/m10-go-$2-$3 ;;\n COMPOSE_WITNESS_RELEASE) $bb touch /output/m10-release-$2-$3 ;;\n COMPOSE_WITNESS_CLOSED) $bb touch /output/m10-closed ;;\n CS2_WORKLOAD_START)')
+            ' COMPOSE_WITNESS_GO) $bb touch /output/m10-go-$2-$3 ;;\n COMPOSE_WITNESS_RELEASE) $bb touch /output/m10-release-$2-$3 ;;\n COMPOSE_WITNESS_CLOSED) $bb touch /output/m10-closed ;;\n COMPOSE_RETIRED_GO) $bb touch /output/m10-retired-go-$2 ;;\n COMPOSE_RETIRED_RELEASE) $bb touch /output/m10-retired-release-$2 ;;\n CS2_WORKLOAD_START)')
         return observed_launch(script)
     if a.package:
         captures=None
@@ -920,7 +920,7 @@ def main():
     if a.within_boot_switches:
         a.measured_window=True;a.seconds=(a.within_boot_switches+1)*a.segment_seconds
     if a.m10_pair:
-        a.witness=True;a.within_boot_switches=a.m10_rounds*8;a.measured_window=True;a.seconds=1800
+        a.witness=True;a.within_boot_switches=a.m10_rounds*8;a.measured_window=True;a.seconds=max(1800,a.m10_rounds*300)
     if a.retire_completed:
         from tools.kvm_guest import retire_launch_payload
         root=a.tree/'raw/driver-upgrade'/a.run
@@ -1031,6 +1031,7 @@ def main():
         options+=['-netdev',f'user,id={side},net=10.{network}.0.0/24,{forward}',
                   '-device',f'virtio-net-pci,netdev={side},mac={mac}']
     observer_jit=None
+    m10_scopes={}
     witness_directory=tempfile.TemporaryDirectory(prefix='nic-body-',dir='/var/tmp') if a.witness else None
     if a.witness:
         from tools.kvm_guest.observation import JitObservation
@@ -1041,6 +1042,24 @@ def main():
         offsets=struct_members(a.tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
         observer_jit.task_context=dict(percpu_offset=current_task_offset(a.tree,a.image),
             **{field+'_offset':offsets['task_struct.'+field] for field in ('comm','pid','tgid')})
+        if a.m10_pair:
+            membership=struct_members(a.tree/'inputs/native.vmlinux',
+                dict(task_struct=['cgroups'],css_set=['dfl_cgrp'],cgroup=['kn'],kernfs_node=['id']))
+            def m10_hit(observer,row):
+                def read(address,width=8):
+                    reply=observer.request(f'm{address:x},{width:x}')
+                    return int.from_bytes(bytes.fromhex(reply),'little')
+                task=row['observed_task']
+                css=read(task+membership['task_struct.cgroups'])
+                group=read(css+membership['css_set.dfl_cgrp'])
+                node=read(group+membership['cgroup.kn'])
+                identity=read(node+membership['kernfs_node.id'])
+                side=row['participant'].removeprefix('withdraw-').split('-')[0]
+                expected=m10_scopes.get(side)
+                row.update(observed_cgroup_id=identity,expected_cgroup_id=expected,
+                    task_matches_application=identity==expected if expected is not None else None,
+                    m10_membership_offsets=membership)
+            observer_jit.on_hit=m10_hit
         options+=['-gdb',f'unix:{observer_jit.path},server=on,wait=off']
     processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[]; pinned=[];thread=None; stop=threading.Event();started=threading.Event()
     def callback(process,data):
@@ -1067,6 +1086,20 @@ def main():
                         args=(qmp,20,2,diagnostic_rips,stop),
                         kwargs=dict(interval=.1,records=diagnostic_records,diagnostics=diagnostic_errors))
                     diagnostic_worker.start()
+            if line.startswith(b'M10_SCOPE_IDS '):
+                fields=line.decode().split();m10_scopes.update(left=int(fields[1]),right=int(fields[2]))
+                (out/'m10-scopes.json').write_text(json.dumps(m10_scopes)+'\n')
+            if observer_jit and line.startswith(b'COMPOSE_RETIRED_BEGIN '):
+                fields=line.decode().split()[1:];observer_jit.begin(fields)
+                observer_jit.row.update(composition_phase=fields[1],retirement_watch=True)
+                process.stdin.write(('COMPOSE_RETIRED_GO '+fields[1]+'\n').encode());process.stdin.flush()
+            elif observer_jit and line==b'COMPOSE_RETIRED_DONE':
+                phase=observer_jit.row['participant'];observer_jit.end()
+                row=observer_jit.row
+                observer_jit.sock.sendall(b'\x03');row['after_watch_stop']=observer_jit.receive()
+                row['after_watch_code_reply']=observer_jit.request(f'm{row["address"]:x},10')
+                observer_jit.send('c');observer_jit.save()
+                process.stdin.write(('COMPOSE_RETIRED_RELEASE '+phase+'\n').encode());process.stdin.flush()
             if observer_jit and line.startswith(b'COMPOSE_WITNESS_BEGIN '):
                 fields=line.decode().split()[1:];observer_jit.begin(fields)
                 observer_jit.row['composition_phase']=fields[1];observer_jit.row['m10_ordinal']=fields[0]
@@ -1174,7 +1207,7 @@ def main():
         result['m10']=m10.analyze(out,a.m10_rounds,pair,pair['components'],False)
         status=out/'guest/m10-controller.rc.gz'
         result['m10_controller_returncode']=int(gzip.decompress(status.read_bytes()))if status.exists()else None
-        result['passed']=result['passed']and result['m10_controller_returncode']==0 and all(row['loader_rc']==0 for row in result['m10']['phases'])
+        result['passed']=result['passed']and result['m10_controller_returncode']==0 and all(str(row['loader_rc'])=='0' for row in result['m10']['phases'])
     if a.within_boot_switches:
         result['within_boot']=json.loads((out/'within-boot-summary.json').read_text())
         result['controller']=json.loads(gzip.decompress((out/'guest/segment-controller.json.gz').read_bytes()))if(out/'guest/segment-controller.json.gz').exists()else None
