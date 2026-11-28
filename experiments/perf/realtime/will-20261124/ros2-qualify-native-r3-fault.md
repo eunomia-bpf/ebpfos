@@ -1277,3 +1277,22 @@ Actual guest preparation has4 shells,all sh-n0,one perf observer launcher,
 0 Native kprobe installations and a Python-compile0 observer. Actual perf
 registration/publication/writer evidence remains pending. No image or
 timing cohort was rebuilt or rerun.
+
+
+## All-zone perf2272: repeated free path captured
+
+2272 ended12:38:50UTC,return1,6569serial lines and0completion. All8
+zone/CPU watches registered0;13024samples/4049400bytes decode fully,with0
+delivered lost/throttle/overrun records. Faulthead0xffff88813bca99e0 is
+covered. Faultpage0xffffea0001dc2b40 is allocated to pgd_alloc at
+209.379809902s,freed through __mmdrop at210.818193560s,then enters
+free_frozen_page_commit from ebpfos_operations_for_object+0xe9 at
+210.867946284 and210.868261852s. Both latter chains pass file_view_open
+and bpf_prog_get_fd_by_id. The intervening new_slab unlink and the final
+filemap unlink each retain next=node,leaving a stale first pointer.
+The existing Native disassembly places+0xe9 after decision_put(local).
+This identifies a repeated-free path;the actual decision object/allocation
+and its earlier ownership violation still need correspondence before a
+root fix. Full raw,perf samples and selected page history are retained in
+recording-results/allzone-perf-run-2272. No corrected publication or scoped
+timing result exists;1704/1725/2009 and bounded release2171 are unchanged.
