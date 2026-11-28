@@ -927,3 +927,13 @@ if the guest later faults before export. The original error is not guessed
 from configuration or the fallback's result. Setup outcomes remain reports;
 no component or publication decision changes. This is an untimed observation
 coverage repair,not a repeat of the original forty-arm timed set.
+
+
+2240/trial1795859075724643049 selects the committed diagnostic as VERIFY/kvm,
+8GiB reference,with24GiB available before submission. Actual preparation
+passes sh-n for4 shells and contains1 register fallback,2 error captures,
+5 publication-enable triggers and0 stacktrace triggers. The request and
+prepared shells are retained in recording-results/register-bridge-prepare.
+The original recording component and first-arm commands remain unchanged.
+Actual probe errors,clock bridge and writer evidence await this job's own
+records;no new timed result or corrected-publication success is claimed.
