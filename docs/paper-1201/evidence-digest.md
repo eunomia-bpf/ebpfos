@@ -367,7 +367,9 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - case 5 phobos 三臂的单窗口服务吞吐和尾延迟只在 phobos exports 里。
 - **2472 的 producer 包**：producer 2474/2475 已在 Git（2,442 个成员、842 个运行时对象），但**0 个最终 IR**，所以 2472 的调用面无法从 Git 重新读出（`callback-release-20261124/analysis.md`，184a700a5d）。
 
-will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1416、第 24 项 1312–1338/1386、第 21 项（2317）、W1、case 2 agent、case 3 PREEMPT_RT（2009）、case 5 视图外臂、gVisor/VM（1540–1590，其 analysis 明写 will 16 CPU、与其他 lane 的 guest 并发）。W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0–3，**没有写主机名**，所以这两条不归入本节的 will 清单。
+will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1416、第 24 项 1312–1338/1386、第 21 项（2317）、W1、case 2 agent、case 3 PREEMPT_RT（2009）、case 5 视图外臂、gVisor/VM（1540–1590，其 analysis 明写 will 16 CPU、与其他 lane 的 guest 并发）。11-27/28 又在 will 上加了一批，本节要一起读：case 5 gVisor 臂 2008 与 7.1.8 后回归 2306/2307（`gvisor-20261127`、`post718-20261128`）；上游 virtio 在线换上 2235 与 ext4 2259、双 PG 2251、高频切换 2273/2274（`upstream-live-20261128`）；更新流 2317 与固定版本流 2324（`update-stream-20261124/continuous-20261128`）。它们的 job 号与 11-23 的 virtio 十对（2324/2325）复用，引用时要连同 trial 号写。
+
+W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0–3，**没有写主机名**，所以这两条不归入本节的 will 清单。
 
 ---
 
