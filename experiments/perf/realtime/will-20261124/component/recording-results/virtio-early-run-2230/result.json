@@ -7,13 +7,13 @@
   "source_bytes": 11837567688,
   "trace_parts": 177,
   "parsed_events": {
-    "mm_page_alloc": 4040413,
-    "mm_page_free": 10562961,
+    "mm_page_alloc": 4040414,
+    "mm_page_free": 10562962,
     "mm_page_free_batched": 8024109,
     "mm_page_pcpu_drain": 6943112,
     "mm_page_alloc_zone_locked": 2032225
   },
-  "event_total": 31602820,
+  "event_total": 31602822,
   "selected_events": 18617,
   "target_pages": 86,
   "stack_mismatches": 0,
@@ -59,5 +59,6 @@
     "entry_SYSCALL_64_after_hwframe+0x4b/0x53"
   ],
   "corrected_component": false,
-  "new_timed_metrics": null
+  "new_timed_metrics": null,
+  "line_boundary_event_correction": 2
 }

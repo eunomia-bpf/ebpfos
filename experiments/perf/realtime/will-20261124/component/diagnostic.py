@@ -257,7 +257,9 @@ def trace_slice(spec):
     clock = re.compile(rb'\[(\d+)\].*? (\d+\.\d+):')
     with open(path, 'rb') as stream:
         stream.seek(begin)
-        if begin: stream.readline()
+        if begin:
+            stream.seek(begin-1)
+            if stream.read(1) != b'\n': stream.readline()
         while True:
             offset = stream.tell()
             line = stream.readline()

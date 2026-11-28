@@ -764,7 +764,7 @@ original copy_table allocator fault is not reproduced in this trace.
 The11837567688-byte trace is retained as177 numbered gzip byte ranges.
 Concatenating their decompressed contents in numeric filename order restores
 all source bytes;the original remains in the shared store. Analysis2233
-on e1cf4b8540 returned0 with31602820 events:4040413 alloc,10562961 free,
+on e1cf4b8540 returned0;boundary correction gives31602822 events:4040414 alloc,10562962 free,
 8024109 free_batched,6943112 pcpu_drain and2032225 alloc_zone_locked.
 There are18617 selected records for86 lifecycle/register-derived pages,
 34596 loss markers reporting35262278 lost events,and0 stack-name mismatches.
@@ -794,3 +794,8 @@ for an evidence-grounded corrected component.1704/1725/2009 remain the rows
 already reported above;new deadline/execution/interval/TPS values are absent.
 Release2171's bounded published-graph/callback result remains complete;
 the agent loop remains paused for case3.
+
+Two exact newline-aligned byte boundaries skipped one alloc and one free
+record. The parser now preserves a complete first line at those boundaries;
+reading the two retained4096-byte windows restores both event counts,with0
+additional selected-page records. No trace source bytes or guest changed.
