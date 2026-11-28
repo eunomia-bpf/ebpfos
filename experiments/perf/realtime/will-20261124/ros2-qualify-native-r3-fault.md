@@ -1048,3 +1048,23 @@ No debugger breakpoint is armed by this mode;the first reported RCU stall
 triggers one all-vCPU snapshot. Actual stopped PCs,stack bytes,frame chains
 and any observation error await this job's own records. The earlier writer,
 corrected publication and scoped1640 timing remain unresolved.
+
+
+## Stall-snapshot2249: original allocator fault before a stall
+
+2249/trial1795860762592934532 ended10:21:42UTC,return1. The5603
+serial lines contain1 BUG,2 copies of the allocator RIP and0 completion
+markers. The original __rmqueue_pcplist+0x7eb recurs. There are0 RCU
+stall markers,so the stall observer never starts and there is no stopped
+vCPU snapshot; this is not an observer failure or a captured lock owner.
+
+The1018 lifecycle records contain75 text allocations,4 roots,21 table
+allocations,14 table returns and2 root returns. There are289 PCP and25
+node snapshots. One root-after-allocation snapshot still has that root
+at CPU1 order0 PCP head. The allocator RAX descriptor and RCX descriptor+8
+correspond to this last root. Its lifecycle record is absent from the
+delivered trace prefix,so the earlier same-clock no-collision intervals
+do not cover the faulty root. No prior writer or ownership error is yet
+established. Complete raw,queue records and analysis are retained under
+recording-results/stall-snapshot-run-2249. No timed arm or corrected
+publication succeeded;1704/1725/2009 and release2171 remain unchanged.

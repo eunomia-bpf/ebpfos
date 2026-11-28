@@ -1,0 +1,46 @@
+{
+  "job": 2249,
+  "trial": "1795860762592934532",
+  "returncode": 1,
+  "serial_lines": 5603,
+  "bugs": 1,
+  "oops": 2,
+  "completion_markers": 0,
+  "rcu_stalls": 0,
+  "snapshot_triggered": false,
+  "lifecycle_functions": {
+    "ebpfos_ptview_prepare.text": 75,
+    "ebpfos_ptview_bind.root": 4,
+    "copy_table.alloc": 21,
+    "map_page.pgd": 225,
+    "map_page.pud": 225,
+    "map_page.pmd": 225,
+    "map_page.text": 225,
+    "ebpfos_ptview_mm_free.root": 2,
+    "free_mapping.table": 14,
+    "free_mapping.root": 2
+  },
+  "pcp_snapshots": 289,
+  "node_snapshots": 25,
+  "root_at_head": 1,
+  "fault_function": "__rmqueue_pcplist",
+  "fault_offset": "0x7eb",
+  "descriptor_correspondences": 2,
+  "trace": {
+    "bytes": 7019148,
+    "events": {
+      "mm_page_alloc": 18484,
+      "mm_page_free": 12726,
+      "mm_page_free_batched": 11713,
+      "mm_page_alloc_zone_locked": 6171
+    },
+    "selected_events": 59,
+    "stack_mismatches": 0,
+    "target_pages": 100,
+    "loss_markers": 0,
+    "lost_events": 0,
+    "completion_markers": 0
+  },
+  "root_lifecycle_delivered": false,
+  "writer": "unidentified"
+}
