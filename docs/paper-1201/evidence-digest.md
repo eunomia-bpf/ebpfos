@@ -418,7 +418,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 1. **"任何组件，包括策略和系统调用，都能换成真正不同的实现"只有 ext4 和 virtio 的小版本升级，而且测不出可归因的差别（11-28 后：virtio 有了一次，策略跑了两次但都为负）。**
    已补：
    - virtio-net 整驱动在线换上 2235 测到 **p99 −0.482290 ms（−4.61%）/ 吞吐 +4.36%**（152d7924d0，trusted 101）；
-   - 策略两条都跑了：W2 namei 真实构建 +5.769 s 中位（WITHDRAW）、W3 Bazel action +10.45%（WITHDRAW）。
+   - 策略四条都跑了：W2 namei 真实构建 +5.769 s 中位（WITHDRAW）、W3 Bazel action +10.45%（WITHDRAW）、ext4 mballoc 按文件分配（十格 incomplete，scan −93.107 ms / TPS −18.032753，693995ca44）、case 4 两类 URI 共存 2303（**KEEP**，+58,616.10 / +12,645.91 req/s，93d11219ec——但这是"选择 + 共存"，不是"新策略实现"）。
    仍缺：系统调用部分。补跑：把 namei_ext 的 select_portal 策略写成路径查找函数的新版本（第 23 项的系统调用部分），在 c642 上按 cgroup 发布。用 agent_workspace 负载跑 Native/AOT 各 10 对，同时跑一个 peer cgroup 用原版，并和 namei_ext 的钩子版对照，报告查找密集负载的吞吐差别。如果时间允许，再加 P1 ext4 mballoc 按 cgroup 的策略，报告 PostgreSQL 长跑后的碎片和吞吐。
 2. **性能没有原版基线，全部在争用的共享主机上测。**
    补跑（已执行，结论见 §七 第 3 项）：`quiet-host-20261124/config.json` 的四条三臂命令（stock→Native→AOT，各 10 轮，共 120 臂）在 will 上用 `--quiet-lock` 跑过一遍；quiet 标记只是本 lane 声明，其他 lane 的 guest 仍可与它重叠（cycle 0 就被 1638 挤过，Redis 因此重跑 1646），并补跑 ext4 Native 同一次启动的 11 段。论文表改用这批数，报告 AOT/stock 和 Native/stock。
