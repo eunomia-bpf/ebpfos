@@ -389,20 +389,22 @@ def mutation_slice(spec):
     data, targets, focus = spec
     counts = Counter(x.decode() for x in re.findall(rb": (pcp_\w+):", data))
     target = re.compile(b'|'.join(targets))
-    heads = tuple((format(e['head'], 'x').encode(), e['time']) for e in focus)
-    selected, invalid, lifecycle = [], [], []
+    heads = tuple((format(e['head'], 'x').encode(), e['begin'], e['time']) for e in focus)
+    selected, invalid, lifecycle, loss_rows = [], [], [], []
     lines = data.splitlines()
     for i, line in enumerate(lines):
+        if b'LOST' in line:
+            loss_rows.append(line.decode(errors='replace'))
         if b": pcp_" in line:
             bad = b': pcp_unlink_before:' in line and (
                 b'next=0x0 ' in line or b'prev=0xdead000000000122' in line)
             matched = bool(target.search(line))
-            head_times = [t for h, t in heads if b'head=0x'+h in line]
+            head_times = [(begin, end) for h, begin, end in heads if b'head=0x'+h in line]
             if not bad and not matched and not head_times:
                 continue
             m = re.search(rb"\[(\d+)\].*? (\d+\.\d+): (pcp_\w+):", line)
             if m:
-                if not bad and not matched and not any(abs(float(m[2])-t) <= 0.1 for t in head_times):
+                if not bad and not matched and not any(begin <= float(m[2]) <= end for begin, end in head_times):
                     continue
                 fields = {k.decode(): int(v, 16) for k, v in re.findall(
                     rb"(page|node|next|prev|head|first|last)=0x([0-9a-f]+)", line)}
@@ -417,7 +419,7 @@ def mutation_slice(spec):
                 lifecycle.append(dict(cpu=int(m[1]), time=float(m[2]),
                                       header=(line + b'\n' + (lines[i+1] if i+1 < len(lines) else b'')).decode(errors='replace')))
     return dict(counts=counts, selected=selected, invalid=invalid,
-                lifecycle=lifecycle, bytes=len(data), loss_markers=data.count(b"LOST"))
+                lifecycle=lifecycle, loss_rows=loss_rows, bytes=len(data), loss_markers=data.count(b"LOST"))
 
 
 def analyze_mutations(out):
@@ -433,7 +435,11 @@ def analyze_mutations(out):
     focus = []
     if previous.exists():
         with gzip.open(previous, 'rt') as stream:
-            focus = json.load(stream).get('invalid', [])
+            prior = json.load(stream)
+            focus = prior.get('invalid', [])
+            for event in focus:
+                earlier = [e['time'] for e in prior['selected'] if e.get('head') == event['head'] and e['time'] < event['time'] - 0.1]
+                event['begin'] = max(earlier) if earlier else 0.0
     targets = tuple(format(p, 'x').encode() for p in sorted(
         {e['page'] for e in life['events']} |
         {e['page'] + 8 for e in life['events']} |
@@ -445,7 +451,7 @@ def analyze_mutations(out):
                 return
             yield block + stream.readline()
     counts, selected = Counter(), []
-    invalid, lifecycle = [], []
+    invalid, lifecycle, loss_rows = [], [], []
     total = losses = 0
     workers = os.cpu_count() or 1
     with gzip.open(out/'allocator.trace.gz', 'rb') as stream, \
@@ -457,14 +463,15 @@ def analyze_mutations(out):
                 selected.extend(result['selected'])
                 invalid.extend(result['invalid'])
                 lifecycle.extend(result['lifecycle'])
+                loss_rows.extend(result['loss_rows'])
                 total += result['bytes']
                 losses += result['loss_markers']
     result = dict(bytes=total, counts=dict(counts), target_words=len(targets),
                   selected_count=len(selected), loss_markers=losses,
-                  selected=selected, invalid=invalid, lifecycle=lifecycle)
+                  selected=selected, invalid=invalid, lifecycle=lifecycle, loss_rows=loss_rows)
     with gzip.open(out/'native-mutations.json.gz', 'wt') as stream:
         json.dump(result, stream)
-    print(json.dumps({k:v for k,v in result.items() if k not in ('selected', 'invalid', 'lifecycle')}))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('selected', 'invalid', 'lifecycle', 'loss_rows')}))
 
 
 if __name__ == '__main__':
