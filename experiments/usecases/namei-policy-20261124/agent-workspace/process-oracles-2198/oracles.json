@@ -1,0 +1,2390 @@
+{
+  "rows": [
+    {
+      "epoch": "base",
+      "operation": "capture",
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 0,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 1,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 2,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 3,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 4,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 5,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 6,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 7,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 8,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 9,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 10,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 11,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 12,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 13,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 14,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 15,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 16,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 17,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 18,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 19,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 20,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 21,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 22,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 23,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 24,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 25,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 26,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 27,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 28,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 29,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 30,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 31,
+      "pid": 85,
+      "tid": 85,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "base",
+        "header": "base header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 0,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 1,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 2,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 3,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 4,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 5,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 6,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 7,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 8,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 9,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 10,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 11,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 12,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 13,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 14,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 15,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 16,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 17,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 18,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 19,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 20,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 21,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 22,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 23,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 24,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 25,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 26,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 27,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 28,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 29,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 30,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "base",
+      "iteration": 31,
+      "pid": 86,
+      "tid": 86,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "operation": "capture",
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 0,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 1,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 2,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 3,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 4,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 5,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 6,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 7,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 8,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 9,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 10,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 11,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 12,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 13,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 14,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 15,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 16,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 17,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 18,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 19,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 20,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 21,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 22,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 23,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 24,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 25,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 26,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 27,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 28,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 29,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 30,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 31,
+      "pid": 87,
+      "tid": 87,
+      "scope": "view",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "upper",
+        "header": "upper header",
+        "hidden": true,
+        "names": [
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 0,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 1,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 2,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 3,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 4,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 5,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 6,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 7,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 8,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 9,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 10,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 11,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 12,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 13,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 14,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 15,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 16,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 17,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 18,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 19,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 20,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 21,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 22,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 23,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 24,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 25,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 26,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 27,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 28,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 29,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 30,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "epoch": "upper",
+      "iteration": 31,
+      "pid": 88,
+      "tid": 88,
+      "scope": "stock",
+      "operation": "stat/open/readdir",
+      "observed": {
+        "main": "native",
+        "header": "native header",
+        "hidden": false,
+        "names": [
+          "deleted.txt",
+          "main.txt",
+          "src"
+        ]
+      },
+      "pass_": true
+    },
+    {
+      "operation": "target_release",
+      "pass_": true
+    }
+  ],
+  "errors": [],
+  "failures": 0,
+  "same_process": false,
+  "performance_verdict": null
+}
