@@ -2037,3 +2037,33 @@ The four actual staged shells pass sh-n and the staged observer parses.
 Selected request/task path/lane/group/memory were read back. Startup
 snapshot is retained in recording-results/filtered-write-start-2338;
 final raw still needs retention after completion. No timed arm is submitted.
+
+### Filtered write diagnostic2338 and retained analysis2340
+
+2338/trial1795897757026376232 ended20:39:18UTC, return1 at the original
+600-second diagnostic bound. Its5327 serial lines contain0 completion
+markers; two unnamed instruction-pointer reports precede five
+queued_spin_lock_slowpath+0x68/+0x64 reports. This is not a corrected
+publication or a timed arm. The complete2976864-byte delivered perf stream
+is retained as172916 compressed bytes, with no collector error and an
+explicit possible omitted guest tail.
+
+2340/trial1795898546493379750 decoded all delivered bytes, return0.
+There are8133 decision allocations,1029 frees of2 distinct pointers,
+1077 head-write samples and0 delivered perf loss records. Both software
+probe definitions registered successfully, and all16 RAW event opens
+succeeded. Four notified heads acquired hardware watches; the remaining
+heads and the interval before registration are uncovered.
+
+The32 software filter updates all returned EEXIST17, yielding0 malformed
+unlink and0 linked-free candidate samples. Frozen
+kernel/kernel/trace/trace_events_filter.c:ftrace_profile_set_filter returns
+EEXIST when event->filter already exists. The initial head==0 filter cannot
+be replaced by later notification predicates. Thus absence of malformed
+samples says nothing about the allocator fault. This is a named observation
+defect, distinct from the unresolved allocator ownership error. All34 final
+raw/queue/report files are retained under
+component/recording-results/filtered-write-run-2338. Earlier invalid unlink
+remains __rmqueue_pcplist+0x7f2 in new_slab; its earlier ownership cause is
+not established. No new scoped latency or TPS result exists, and no image,
+Native, benchmark setting, publication check or paper was changed.

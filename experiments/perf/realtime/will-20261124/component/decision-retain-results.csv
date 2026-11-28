@@ -8,3 +8,5 @@ cross_cpu_head_diagnostic,2334,1795896018398315405,1,314.260,0,0,0
 cross_cpu_retained_analysis,2335,1795896365786372987,0,5.831,0,0,0
 filtered_unlink_diagnostic,2336,1795896668382887288,1,246.898,0,0,0
 filtered_unlink_retained_analysis,2337,1795897600396146497,0,2.232,0,0,0
+filtered_write_diagnostic,2338,1795897757026376232,1,600.996,0,0,0
+filtered_write_retained_analysis,2340,1795898546493379750,0,1.305,0,0,0
