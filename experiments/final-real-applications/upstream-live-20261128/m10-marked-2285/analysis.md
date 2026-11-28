@@ -41,12 +41,16 @@ memory-every-ten-switches.csv. At0 to100,MemAvailable7785188 to7662832KiB,
 Slab8916 to37236KiB,VmallocUsed5228 to5516KiB. These aggregate changes cannot be
 attributed solely to code retention or summed as reclaimed physical bytes.
 
-The reader's original_outcomes_passed=false in the original2287 output came
-from the absent segmented-controller interface.7a8d228e97 reads the actual104
-phase receipts for that field;the same raw data are reprocessed without a guest
-rerun. The raw source-result carries passed=true,m10_controller_returncode0.
+The original2287 original_outcomes_passed=false came from the absent segmented
+controller. Reader2296 completed0 using the same raw data and7a8d228e97;actual
+phase receipts now give original_outcomes_passed=true with104 receipts. No guest
+was repeated. The frozen image's delayed ID queries find78 programs absent and
+26 present. Final root bytes are poisoned0xcc for78 watches and still executable
+prologues for26. All104 root watches saw0 dispatches;this is bounded observation
+through the monitored interval,not exhaustive escape coverage or a physical
+reclaimed-byte total. Per-phase aggregate vmalloc decreases range0--24576B.
 
 Run status:completed. Tested hypothesis:supported only for the four stated
 observation populations;full four-guarantee proof remains open. This adds
-bounded RQ evidence and no performance-benefit verdict. Next is the newly
+bounded RQ2/RQ4/RQ5 evidence and no performance-benefit verdict. Next is the newly
 corrected release/retirement component and one retained-callback regression.

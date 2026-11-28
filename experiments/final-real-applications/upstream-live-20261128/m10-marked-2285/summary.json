@@ -6,11 +6,1260 @@
   "median_difference_ms": null,
   "paired_throughput_differences": null,
   "median_throughput_difference": null,
-  "original_outcomes_passed": false,
+  "original_outcomes_passed": true,
   "segments": null,
   "pairs": 0,
   "client_timestamp_files": 16,
-  "transaction_receipts": [],
+  "transaction_receipts": [
+    {
+      "phase": "left-c0-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-0",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-1",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-2",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-3",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-4",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-5",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-6",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-7",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-8",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-9",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-10",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-11",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c0-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c0-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c1-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c1-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c2-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c2-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "left-c3-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    },
+    {
+      "phase": "right-c3-12",
+      "returncode": 0,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "publication_error": 0,
+      "restoration_error": 0
+    }
+  ],
   "controller": {
     "functions": null,
     "operations": null,
