@@ -194,7 +194,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
   - 静态路径两种应用都远超对照：Redis GET +50,327.46 req/s（+144.9%，2144）、nginx 静态 GET +60,099.85 req/s（+473.2%，2159），各自按预写中位规则 KEEP；
   - 运行中切换：nginx 三段 27,437.886 / 216,307.230 / 31,922.590 req/s，Redis 28,535.866 / 19,956.482 / 28,854.650 GET/s；
   - 同 guest 双实例：6379 已发布 24,035.345、6380 未发布 5,378.495 GET/s（共享 CPU，不是配对速度比）；
-  - 已建立连接接管（2187）：32 个源端口全部 origin=`established_receive`、405,780 次内核回复；2188 把双实例慢的原因定到 cache_miss。
+  - 已建立连接接管（2187）：32 个源端口全部 origin=`established_receive`、405,780 次内核回复；2188 把双实例慢的原因定到 cache_miss（6379 的 32 个负载端口最终全因 cache_miss 委派，1,776,168 次内核回复；4 种 miss 键都不在实际安装的 99,997 键缓存里）。
 
 还缺：c642 上 peer 相对整机配置的配对数字。现有 peer 对照（指针追逐 48.6–59.9 ns/op、1.038 倍）来自 2026-11-17 的旧镜像。调试代价只有单窗口。11-27/28 的 KEEP 是"候选 vs 对照"的静态/在线比，**不是**"bound vs machine configuration"的 peer 数字。
 
