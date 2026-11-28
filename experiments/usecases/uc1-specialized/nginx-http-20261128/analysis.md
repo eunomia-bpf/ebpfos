@@ -7,3 +7,7 @@ The HTTP template is captured afresh from each arm's own nginx, retaining its La
 ## Finite functional preflight 2156
 
 Completed 0. Exact before/after HTTP responses matched nginx byte-for-byte; all seven fallback forms and fragmented input matched their forced-native nginx oracle, with no Date normalization. Two GETs on an established connection produced two kernel replies/8672 bytes and zero observed nginx sched_wakeup events. This trace covers only those two requests, not a timed cohort. File integrity mismatches0. Trusted2/verified0 actually published/restored2/2, errors0. Shutdown returned0; after0.055920084s no running nginx process or tracked socket remained. These are bounded normal-shutdown observations, not arbitrary-kill lifetime claims. Full raw responses, trace, publication, host/resource and launch artifacts are in preflight-2156. No timed application gain is inferred from preflight.
+
+## Ordinary verifier and item 19 reports
+
+Replay2157 and dependent review2160 completed0. Both stock roots verified. New accept ordinary rejection-13; new close verified. All retained level15 logs are untruncated. Site accept rejected3/pending362 (normal verifier, unmatched relaxation and additional shared write); close rejected2/pending19 (unmatched relaxation). No checker/policy/grant rewrite or complete safety-proof claim. Full raw in sites-2157/raw.tar.gz and complete review.json. These report outcomes do not gate the trusted publication already observed in2156. Earlier2158 report-order failure remains separate.

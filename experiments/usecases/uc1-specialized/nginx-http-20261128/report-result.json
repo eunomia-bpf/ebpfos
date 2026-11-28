@@ -1,0 +1,114 @@
+{
+  "ordinary_job": 2157,
+  "review_job": 2160,
+  "report_only": true,
+  "programs": [
+    {
+      "id": "inet_accept-original",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_level": 15,
+      "log_truncated": false
+    },
+    {
+      "id": "inet_accept-http-receive",
+      "verdict": "rejected",
+      "load_error": -13,
+      "log_level": 15,
+      "log_truncated": false
+    },
+    {
+      "id": "tcp_close-original",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_level": 15,
+      "log_truncated": false
+    },
+    {
+      "id": "tcp_close-http-receive",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_level": 15,
+      "log_truncated": false
+    }
+  ],
+  "sites": [
+    {
+      "id": "inet_accept-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0,
+      "failure_kinds": []
+    },
+    {
+      "id": "inet_accept-http-receive",
+      "status": "rejected",
+      "failures": 3,
+      "pending": 362,
+      "failure_kinds": [
+        "normal_verifier",
+        "new_relaxation_site",
+        "new_shared_write"
+      ]
+    },
+    {
+      "id": "tcp_close-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0,
+      "failure_kinds": []
+    },
+    {
+      "id": "tcp_close-http-receive",
+      "status": "rejected",
+      "failures": 2,
+      "pending": 19,
+      "failure_kinds": [
+        "new_relaxation_site",
+        "new_relaxation_site"
+      ]
+    }
+  ],
+  "ordinary": [
+    {
+      "function": "inet_accept",
+      "program": "inet_accept",
+      "status": "verified",
+      "load_error": 0,
+      "verified_error": 0,
+      "instruction": 22,
+      "first_error_class": "verified",
+      "log_truncated": false
+    },
+    {
+      "function": "inet_accept",
+      "program": "inet_accept",
+      "status": "rejected",
+      "load_error": -13,
+      "verified_error": -13,
+      "instruction": 5,
+      "first_error_class": "pointer_provenance",
+      "log_truncated": false
+    },
+    {
+      "function": "tcp_close",
+      "program": "tcp_close",
+      "status": "verified",
+      "load_error": 0,
+      "verified_error": 0,
+      "instruction": 20,
+      "first_error_class": "verified",
+      "log_truncated": false
+    },
+    {
+      "function": "tcp_close",
+      "program": "tcp_close",
+      "status": "verified",
+      "load_error": 0,
+      "verified_error": 0,
+      "instruction": 53,
+      "first_error_class": "verified",
+      "log_truncated": false
+    }
+  ]
+}
