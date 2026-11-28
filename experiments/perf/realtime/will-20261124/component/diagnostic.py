@@ -24,39 +24,36 @@ def guest_head_watch():
     import time
     libc = ctypes.CDLL(None, use_errno=True)
     port = os.open('/dev/vport0p1', os.O_WRONLY)
-    lock, seen, streams = threading.Lock(), set(), []
-    raw_filters = {}
-    def exclude_observers():
-        tids = [t.native_id for t in threading.enumerate() if t.native_id]
-        exclude = ' && '.join('common_pid != '+str(tid) for tid in tids)
-        errors = []
-        for descriptor, base in raw_filters.items():
-            expression = (base+' && ' if base else '')+exclude
-            try: fcntl.ioctl(descriptor,0x40082406,expression.encode()+b'\0')
-            except OSError as error: errors.append(error.errno)
-        report(dict(event='observer_filter',threads=len(tids),events=len(raw_filters),errors=errors))
+    lock, seen = threading.Lock(), set()
+    streams = {cpu: [] for cpu in range(os.cpu_count())}
     def report(row):
         print('PTVIEW_PERF '+json.dumps(row), flush=True)
-    def drain(fd, ring, identity):
-        offset, size = struct.unpack_from('<QQ', ring, 1040)
-        tail = 0
+    def drain(cpu):
+        tails = {}
         try:
             while True:
-                head = struct.unpack_from('<Q', ring, 1024)[0]
-                if head - tail > size:
-                    report(dict(event='reader_overrun', id=identity, bytes=head-tail))
-                    tail = head
-                at, length = tail % size, head - tail
-                data = (ring[offset+at:offset+min(at+length,size)] +
-                        ring[offset:offset+max(0,at+length-size)])
-                with lock:
-                    while data:
-                        data = data[os.write(port, data):]
-                tail = head
-                struct.pack_into('<Q', ring, 1032, tail)
+                for fd, ring, identity in streams[cpu]:
+                    offset, size = struct.unpack_from('<QQ', ring, 1040)
+                    tail = tails.get(fd,0)
+                    head = struct.unpack_from('<Q', ring, 1024)[0]
+                    if head - tail > size:
+                        report(dict(event='reader_overrun',id=identity,bytes=head-tail))
+                        tail = head
+                    at, length = tail % size, head - tail
+                    data = (ring[offset+at:offset+min(at+length,size)] +
+                            ring[offset:offset+max(0,at+length-size)])
+                    with lock:
+                        while data: data = data[os.write(port,data):]
+                    tails[fd] = head
+                    struct.pack_into('<Q', ring, 1032, head)
                 time.sleep(.002)
         except Exception as error:
-            report(dict(event='reader_error', id=identity, error=str(error)))
+            report(dict(event='reader_error',cpu=cpu,error=str(error)))
+    # Start the fixed collector set before setting any event's one-shot filter.
+    for cpu in streams:
+        threading.Thread(target=drain,args=(cpu,),daemon=True).start()
+    tids = [t.native_id for t in threading.enumerate() if t.native_id]
+    exclude = ' && '.join('common_pid != '+str(tid) for tid in tids)
     # Standard perf RAW records retain pointer fields without trace_printk's
     # %p rendering. The format is the running kernel's own tracepoint ABI.
     import subprocess
@@ -71,18 +68,18 @@ def guest_head_watch():
             fd = -1
             try:
                 attr = ctypes.create_string_buffer(128)
-                struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x104a6,0,4|16|64)
+                struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x104a6,0,1|4|16|64)
                 fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
                 if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
-                raw_filters[fd] = 'call_site == '+hex(site) if site is not None else ''
-                exclude_observers()
+                expression = ('call_site == '+hex(site)+' && ' if site is not None else '')+exclude
+                fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
+                report(dict(event='observer_filter',cpu=cpu,name=name,threads=len(tids),errno=0))
                 identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
                 ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
-                streams.append((fd,ring))
+                streams[cpu].append((fd,ring,identity[0]))
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
                     sample_type=0x104a6,format=(event/'format').read_text()))
-                threading.Thread(target=drain,args=(fd,ring,identity[0]),daemon=True).start()
-                exclude_observers()
+                fcntl.ioctl(fd,0x2400,0)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
@@ -109,10 +106,9 @@ def guest_head_watch():
             continue
         identity = array.array('Q', [0]);fcntl.ioctl(fd, 0x80082407, identity, True)
         ring = mmap.mmap(fd, 33*4096, flags=mmap.MAP_SHARED, prot=mmap.PROT_READ | mmap.PROT_WRITE)
-        streams.append((fd,ring))
+        streams[cpu].append((fd,ring,identity[0]))
         report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=0, id=identity[0]))
-        threading.Thread(target=drain, args=(fd,ring,identity[0]), daemon=True).start()
-        exclude_observers()
+
 
 
 class CompressedPerfStream:
