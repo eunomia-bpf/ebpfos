@@ -13,3 +13,11 @@ Live histogram reads are not atomic and consume observer CPU; worst capture552.4
 ## Remaining authorized work
 
 Redis continuous switch and two simultaneous Redis processes/cgroups remain to execute with the unchanged kept Redis package. Copier only after research and coordinator selection. Earlier five-pair results are separate and unchanged.
+
+## Redis2179 continuous switch
+
+One retained4thread/32connection/seed42 GET client ran91s with requestcap2147483647 and intentionalSIGINT(-2),rather than a million-request exit/restart.90HDR/counter windows retained. Nominal before/middle/after rates28535.866/19956.482/28854.650GET/s;median windowp993.847/4.395/3.731ms. Actualentrypublish24.115259ms,detach0.278576ms. Eligibility ready at38.337956s afterstart (includesexistingtablefill);disable begins60.005167s,callbacksdrained61.030572s,entryrestored61.470211s. Keep boundary windows.
+
+Allthree100001-key PING-first native snapshots identical,0mismatches. Actualtrusted2/verified0,pubrest2/2/errors0,service shutdown0/finalprocess0/socket0. Sampledmain callbackentries/hits0 throughout:existingclientconnectionsremainstock underaccept-onlyinstallation. Middlecachefill and integritysnapshotconsume resources and nativeGETs;do notinterpretmiddle slowdown asfastpath cost/gain. ActualnativeGET/clientcounterdeltas andknown200002snapshotrequests betweenwindows1and90 are saved forattribution. SnapshotintervalnativeGET delta139605 includes100001oracleGETsandconcurrentclientGETs;it isnotalloracletraffic.
+
+HDRreadworst54.914ms;livecounter/histogramreadsnon-atomic,fullskewandrawbinsretained. seconds.csv containsallwindows;median windowp99isnotpooledphasep99. IntentionalclientSIGINT isnot a requestfailure;preserveactualstdout/stderr andsnapshotintegrity separately. Rawcompleteguest/host/control/resources arein redis-midrun-2179/raw.tar.gz. No rerun.

@@ -1,0 +1,118 @@
+{
+  "job": 2179,
+  "phases": [
+    {
+      "phase": "before",
+      "requests_per_second": 28535.866304829775,
+      "median_window_p99_ms": 3.847
+    },
+    {
+      "phase": "middle",
+      "requests_per_second": 19956.481513246566,
+      "median_window_p99_ms": 4.395
+    },
+    {
+      "phase": "after",
+      "requests_per_second": 28854.649872908452,
+      "median_window_p99_ms": 3.731
+    }
+  ],
+  "control": {
+    "publish_ms": 24.115259,
+    "detach_ms": 0.278576
+  },
+  "events": [
+    {
+      "event": "publication_start",
+      "monotonic": 83.013846174
+    },
+    {
+      "event": "eligibility_ready",
+      "monotonic": 91.348338273,
+      "child_ready": 91.347193507
+    },
+    {
+      "event": "eligibility_disable_start",
+      "monotonic": 113.015548789
+    },
+    {
+      "event": "callbacks_drained",
+      "monotonic": 114.040954018
+    },
+    {
+      "event": "entry_restored",
+      "monotonic": 114.480592513,
+      "returncode": 0
+    }
+  ],
+  "execution": {
+    "returncode": 0,
+    "mode": "midrun",
+    "request_cap": 2147483647,
+    "stop_reason": "91-second duration; SIGINT to retained client, no reconnect/restart",
+    "checks": [
+      {
+        "phase": "before",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 53.008701661
+      },
+      {
+        "phase": "during",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 139605,
+        "oracle_get_requests": 100001,
+        "monotonic": 97.358838692
+      },
+      {
+        "phase": "after",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 145.324936623
+      }
+    ],
+    "client_start_monotonic": 53.010381929,
+    "client_stop_returncodes": {
+      "6379": -2
+    },
+    "errors": [],
+    "shutdown": {
+      "6379": 0
+    },
+    "final_drain": {
+      "monotonic": 145.340469377,
+      "running_pids": [],
+      "socket_entries": 0
+    }
+  },
+  "publication": {
+    "returncode": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "publication_error": 0,
+    "restoration_error": 0
+  },
+  "samples": 90,
+  "maximum_live_callbacks": 0,
+  "maximum_live_callback_hits": 0,
+  "client_completed_delta_1_to_90": 2292914,
+  "native_get_delta_1_to_90": 2492901,
+  "known_snapshot_gets_in_interval": 200002,
+  "read_ms_max": 54.91373099999919,
+  "histogram_skew_max": 19
+}
