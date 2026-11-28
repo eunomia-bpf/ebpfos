@@ -54,24 +54,26 @@ def guest_head_watch():
     trace = Path('/sys/kernel/tracing')
     if not (trace/'events/kmem/kmalloc/id').exists():
         subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(trace)])
-    for name, site in (('kmalloc',0xffffffff813e03df),('kfree',0xffffffff813def39)):
+    for name, site in (('kmalloc',0xffffffff813e03df),('kfree',0xffffffff813def39),
+                       ('mm_page_alloc',None),('mm_page_free',None),('mm_page_free_batched',None)):
         event = trace/('events/kmem/'+name)
         for cpu in range(os.cpu_count()):
             fd = -1
             try:
                 attr = ctypes.create_string_buffer(128)
-                struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x10486,0,4|16|64)
+                struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x104a6,0,4|16|64)
                 fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
                 if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
-                fcntl.ioctl(fd,0x40082406,('call_site == '+hex(site)).encode()+b'\0')
+                if site is not None:
+                    fcntl.ioctl(fd,0x40082406,('call_site == '+hex(site)).encode()+b'\0')
                 identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
                 ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
                 streams.append((fd,ring))
-                report(dict(event='decision_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
-                    sample_type=0x10486,format=(event/'format').read_text()))
+                report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
+                    sample_type=0x104a6,format=(event/'format').read_text()))
                 threading.Thread(target=drain,args=(fd,ring,identity[0]),daemon=True).start()
             except OSError as error:
-                report(dict(event='decision_tracepoint',name=name,cpu=cpu,errno=error.errno))
+                report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
     poll = select.poll();poll.register(kmsg, select.POLLIN)
     report(dict(event='ready', sample_type=0x500af, sample_regs_intr=0xff03ff))
@@ -101,6 +103,46 @@ def guest_head_watch():
         threading.Thread(target=drain, args=(fd,ring,identity[0]), daemon=True).start()
 
 
+class CompressedPerfStream:
+    """Stream the existing virtio chardev into gzip without a raw disk copy."""
+    def __init__(self, out):
+        import socket
+        import tempfile
+        import threading
+        self.out, self.bytes, self.error = Path(out), 0, None
+        self.tmp = tempfile.TemporaryDirectory(prefix='ptview-stream-')
+        self.path = str(Path(self.tmp.name)/'socket')
+        self.server = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+        self.server.bind(self.path);self.server.listen(1);self.server.settimeout(.2)
+        self.stopping = threading.Event()
+        self.thread = threading.Thread(target=self.run,daemon=True);self.thread.start()
+
+    def run(self):
+        import gzip
+        import socket
+        connection = None
+        try:
+            with gzip.open(self.out/'allocator.trace.gz','wb',compresslevel=1) as stream:
+                while not self.stopping.is_set() and connection is None:
+                    try:connection,_ = self.server.accept()
+                    except socket.timeout:continue
+                if connection is None:return
+                connection.settimeout(.2)
+                while not self.stopping.is_set():
+                    try:data=connection.recv(1024*1024)
+                    except socket.timeout:continue
+                    if not data:break
+                    stream.write(data);self.bytes += len(data)
+        except Exception as error:self.error=repr(error)
+        finally:
+            if connection is not None:connection.close()
+
+    def finish(self):
+        self.stopping.set();self.thread.join();self.server.close();self.tmp.cleanup()
+        (self.out/'perf-stream.json').write_text(json.dumps(dict(bytes=self.bytes,
+            error=self.error,compression='gzip-1',boundary='Collector stop may omit a still-running guest tail.'))+'\n')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--tree', type=Path, required=True)
@@ -121,13 +163,16 @@ def main():
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
                   page_lifecycle_ring='perf' if a.watch_pcp else True)
     a.out.mkdir(parents=True, exist_ok=True)
+    capture = None if a.prepare_only else CompressedPerfStream(a.out)
+    chardev = ('file,id=ptviewtrace,path='+str(a.out/'allocator.trace') if capture is None else
+               'socket,id=ptviewtrace,path='+capture.path+',server=off')
     config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
-        '-chardev', 'file,id=ptviewtrace,path='+str(a.out/'allocator.trace'),
+        '-chardev', chardev,
         '-device', 'virtio-serial-pci,id=ptviewserial',
         '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
                   stopped_cpu_observation=a.observe_stall,
-                  question=('Which instruction writes any populated-zone PCP head before the original fault?'
+                  question=('Which page allocation/free first overlaps prior ownership across the guest queues?'
                             if a.watch_pcp else 'Which retained ptview page is returned before the PCP unlink fails?'),
                   sequence=('console lifecycle records' if a.watch_pcp else
                             'existing printk ring sequence from /dev/kmsg'), config=config)
@@ -159,6 +204,7 @@ def main():
                          config, interference=True, keep_failed=True, prepare_only=a.prepare_only)
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
+        if capture is not None:capture.finish()
 
 
 
@@ -559,9 +605,10 @@ def perf_report(out):
         if 'PTVIEW_PERF ' in line:
             try: registrations.append(json.JSONDecoder().raw_decode(line.split('PTVIEW_PERF ',1)[1])[0])
             except (ValueError,TypeError): pass
-    tracepoints = {r['id']:r for r in registrations if r.get('event')=='decision_tracepoint' and r.get('errno')==0}
+    tracepoints = {r['id']:r for r in registrations if r.get('event') in ('decision_tracepoint','raw_tracepoint') and r.get('errno')==0}
     trace_samples = []
-    raw = (out/'allocator.trace').read_bytes()
+    raw = ((out/'allocator.trace').read_bytes() if (out/'allocator.trace').exists() else
+           gzip.decompress((out/'allocator.trace.gz').read_bytes()))
     at, samples, lost, counts = 0, [], [], Counter()
     names = ('RAX','RBX','RCX','RDX','RSI','RDI','RBP','RSP','RIP','RFLAGS',
              'CS','SS','DS','ES','FS','GS','R8','R9','R10','R11','R12','R13','R14','R15')
@@ -575,14 +622,19 @@ def perf_report(out):
         identity = struct.unpack_from('<Q',data)[0] if kind==9 else None
         if kind==9 and identity in tracepoints:
             registration = tracepoints[identity]
-            pid,tid,time,cpu,reserved,size_raw = struct.unpack_from('<IIQIII',data,8)
-            payload = data[36:36+size_raw]
+            pid,tid,time = struct.unpack_from('<IIQ',data,8)
+            pos, chain = 24, []
+            if registration['sample_type'] & 0x20:
+                count, = struct.unpack_from('<Q',data,pos);pos += 8
+                chain = list(struct.unpack_from('<'+'Q'*count,data,pos));pos += 8*count
+            cpu,reserved,size_raw = struct.unpack_from('<III',data,pos);pos += 12
+            payload = data[pos:pos+size_raw]
             fields = {}
             for name,offset,width in re.findall(r'field:[^;]*\b(\w+);\s*offset:(\d+);\s*size:(\d+);',registration['format']):
-                if name in ('ptr','call_site','bytes_req','bytes_alloc'):
+                if name in ('ptr','call_site','bytes_req','bytes_alloc','pfn','order','migratetype','gfp_flags'):
                     offset,width=int(offset),int(width)
                     fields[name]=int.from_bytes(payload[offset:offset+width],'little')
-            trace_samples.append(dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,fields=fields))
+            trace_samples.append(dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,fields=fields,chain=chain))
         elif kind == 9:
             identity, ip, pid, tid, time, address, cpu, reserved = struct.unpack_from('<QQIIQQII', data)
             pos = 48
@@ -621,6 +673,7 @@ def decision_report(out):
     if perf['trace_samples']:
         allocations, frees = [], []
         for sample in perf['trace_samples']:
+            if sample['kind'] not in ('kmalloc','kfree'):continue
             fields = dict(sample['fields'],time=sample['time_ns']/1e9,kind=sample['kind'])
             fields['ptr'] = hex(fields['ptr'])
             (allocations if sample['kind']=='kmalloc' else frees).append(fields)

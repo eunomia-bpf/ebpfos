@@ -1369,3 +1369,24 @@ The next observation follows all page allocation/free sources with standard
 RAW tracepoints and callchains,including queues not covered by the
 order0unmovable head watches. No corrected component or scoped result
 is claimed;no timed cohort,image rebuild,tuning or publication check ran.
+
+
+## Full page-source RAW observation
+
+The existing untimed observer now records kmem:mm_page_alloc,mm_page_free
+and mm_page_free_batched on every guest CPU,beside the two filtered
+decision events. Standard perf samples retain raw pfn/order fields and
+callchains;the running kernel event formats remain beside their IDs.
+These page-source events cover allocations outside the watched order0
+unmovable lists and higher-order page ranges. This addresses the named
+head-coverage gap;registration,loss and actual ownership correspondence
+remain observations to collect.
+
+The existing virtio output uses a local Unix chardev connected to a gzip
+reader,so the full raw stream is compressed while the guest runs. No
+uncompressed disk copy is created;perf-stream.json records delivered
+bytes and reader errors,and collector-stop tail omission remains explicit.
+The original first-arm commands,recording component and600s diagnostic
+alarm are unchanged. Existing stopped-vCPU observation also records the
+first fault or RCU-stall state. No image compile,timed cohort,publication
+check,tuning or paper edit is introduced.
