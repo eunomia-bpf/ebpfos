@@ -1,0 +1,21 @@
+{
+  "job": 2280,
+  "trial": "1795872798342489916",
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T13:33:18.762597179Z",
+      "start": "2026-11-28T13:33:19.064108851Z"
+    }
+  },
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "code_commit": "22619a72b2",
+  "output": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-page-ownership",
+  "timed_cohort": false,
+  "image_build": false,
+  "guest_observer_compile": 0,
+  "raw_page_source_callchains": true,
+  "stream_compression": "gzip-1",
+  "delivered_compressed_bytes": 207783521
+}
