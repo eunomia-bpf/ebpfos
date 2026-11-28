@@ -386,11 +386,11 @@ def mutation_slice(spec):
     """Keep mapping-page mutations, all invalid unlinks and lifecycle clocks."""
     import re
     from collections import Counter
-    data, targets, focus = spec
+    data, targets, focus, target_pfns = spec
     counts = Counter(x.decode() for x in re.findall(rb": (pcp_\w+):", data))
     target = re.compile(b'|'.join(targets))
     heads = tuple((format(e['head'], 'x').encode(), e['begin'], e['time']) for e in focus)
-    selected, invalid, lifecycle, loss_rows = [], [], [], []
+    selected, invalid, lifecycle, loss_rows, page_events = [], [], [], [], []
     lines = data.splitlines()
     clocks = {}
     for i, line in enumerate(lines):
@@ -409,6 +409,16 @@ def mutation_slice(spec):
                 before=entries[at-1][1] if at else None,
                 after=entries[at][1] if at < len(entries) else None,
                 raw=line.decode(errors='replace')))
+        if b": mm_" in line:
+            event = re.search(rb"\[(\d+)\].*? (\d+\.\d+): (mm_\w+):.*?pfn=0x([0-9a-f]+) order=(\d+)", line)
+            if event:
+                cpu, stamp, name, pfn, order = event.groups()
+                cpu, stamp, pfn, order = int(cpu), float(stamp), int(pfn, 16), int(order)
+                matches = [p for p in target_pfns if pfn <= p < pfn + (1 << order)]
+                in_interval = any(e['cpu'] == cpu and e['begin'] <= stamp <= e['time'] for e in focus)
+                if matches or in_interval:
+                    page_events.append(dict(cpu=cpu, time=stamp, event=name.decode(),
+                                            pfn=pfn, order=order, targets=matches))
         if b": pcp_" in line:
             bad = b': pcp_unlink_before:' in line and (
                 b'next=0x0 ' in line or b'prev=0xdead000000000122' in line)
@@ -433,7 +443,7 @@ def mutation_slice(spec):
                 lifecycle.append(dict(cpu=int(m[1]), time=float(m[2]),
                                       header=(line + b'\n' + (lines[i+1] if i+1 < len(lines) else b'')).decode(errors='replace')))
     return dict(counts=counts, selected=selected, invalid=invalid,
-                lifecycle=lifecycle, loss_rows=loss_rows, bytes=len(data), loss_markers=data.count(b"LOST"))
+                lifecycle=lifecycle, loss_rows=loss_rows, page_events=page_events, bytes=len(data), loss_markers=data.count(b"LOST"))
 
 
 def analyze_mutations(out):
@@ -464,28 +474,36 @@ def analyze_mutations(out):
             if not block:
                 return
             yield block + stream.readline()
+    sample = life['events'][0]
+    vmemmap_base = sample['page'] - sample['pfn'] * 64
+    target_pfns = sorted({e['pfn'] for e in life['events']} |
+        {(e['page'] - vmemmap_base) // 64 for e in focus} |
+        {(e['prev'] - 8 - vmemmap_base) // 64 for e in focus
+         if vmemmap_base <= e['prev'] < vmemmap_base + (1 << 40)})
     counts, selected = Counter(), []
-    invalid, lifecycle, loss_rows = [], [], []
+    invalid, lifecycle, loss_rows, page_events = [], [], [], []
     total = losses = 0
     workers = os.cpu_count() or 1
     with gzip.open(out/'allocator.trace.gz', 'rb') as stream, \
             ProcessPoolExecutor(max_workers=workers) as pool:
         parts = chunks(stream)
         while batch := list(islice(parts, workers)):
-            for result in pool.map(mutation_slice, ((b, targets, focus) for b in batch)):
+            for result in pool.map(mutation_slice, ((b, targets, focus, target_pfns) for b in batch)):
                 counts.update(result['counts'])
                 selected.extend(result['selected'])
                 invalid.extend(result['invalid'])
                 lifecycle.extend(result['lifecycle'])
                 loss_rows.extend(result['loss_rows'])
+                page_events.extend(result['page_events'])
                 total += result['bytes']
                 losses += result['loss_markers']
     result = dict(bytes=total, counts=dict(counts), target_words=len(targets),
                   selected_count=len(selected), loss_markers=losses,
-                  selected=selected, invalid=invalid, lifecycle=lifecycle, loss_rows=loss_rows)
+                  selected=selected, invalid=invalid, lifecycle=lifecycle, loss_rows=loss_rows,
+                  page_events=page_events)
     with gzip.open(out/'native-mutations.json.gz', 'wt') as stream:
         json.dump(result, stream)
-    print(json.dumps({k:v for k,v in result.items() if k not in ('selected', 'invalid', 'lifecycle', 'loss_rows')}))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('selected', 'invalid', 'lifecycle', 'loss_rows', 'page_events')}))
 
 
 if __name__ == '__main__':
