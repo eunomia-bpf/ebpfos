@@ -553,3 +553,95 @@ if __name__ == '__main__':
         analyze_trace(sys.argv[2],sys.argv[3])
     else:
         main()
+
+
+def perf_report(out):
+    """Decode the standard perf records already retained by the guest observer."""
+    import gzip
+    import struct
+    from collections import Counter
+    out = Path(out)
+    raw = (out/'allocator.trace').read_bytes()
+    at, samples, lost, counts = 0, [], [], Counter()
+    names = ('RAX','RBX','RCX','RDX','RSI','RDI','RBP','RSP','RIP','RFLAGS',
+             'CS','SS','DS','ES','FS','GS','R8','R9','R10','R11','R12','R13','R14','R15')
+    selected = [name for i,name in enumerate(names) if 0xff03ff & (1 << i)]
+    while at + 8 <= len(raw):
+        kind, misc, size = struct.unpack_from('<IHH', raw, at)
+        if size < 8 or at + size > len(raw):
+            break
+        counts[kind] += 1
+        data = raw[at+8:at+size]
+        if kind == 9:
+            identity, ip, pid, tid, time, address, cpu, reserved = struct.unpack_from('<QQIIQQII', data)
+            pos = 48
+            count, = struct.unpack_from('<Q',data,pos);pos += 8
+            chain = list(struct.unpack_from('<'+'Q'*count,data,pos));pos += 8*count
+            abi, = struct.unpack_from('<Q',data,pos);pos += 8
+            registers = dict(zip(selected,struct.unpack_from('<'+'Q'*len(selected),data,pos))) if abi else {}
+            samples.append(dict(id=identity,ip=ip,pid=pid,tid=tid,time=time,
+                address=address,cpu=cpu,misc=misc,chain=chain,abi=abi,registers=registers))
+        elif kind in (2,5,6):
+            lost.append(dict(kind=kind,offset=at,bytes=size))
+        at += size
+    result = dict(counts=dict(counts),decoded_bytes=at,total_bytes=len(raw),lost=lost,samples=samples)
+    (out/'perf-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),1))
+    return result
+
+
+def decision_report(out):
+    """Join existing decision tracepoints to the observed PCP mutations."""
+    import bisect
+    import gzip
+    import re
+    import subprocess
+    from collections import Counter
+    out = Path(out)
+    text = gzip.decompress((out/'00-native-workloads/run-serial.log.gz').read_bytes()).decode(errors='replace')
+    allocations, frees = [], []
+    for line in text.splitlines():
+        match = re.search(r'(\d+\.\d+): (kmalloc|kfree): (.*)',line)
+        if not match:
+            continue
+        fields = dict(re.findall(r'(\w+)=([^\s]+)',match[3]))
+        fields.update(time=float(match[1]),kind=match[2])
+        (allocations if match[2]=='kmalloc' else frees).append(fields)
+    perf = perf_report(out)
+    symbols = []
+    for line in subprocess.check_output(['nm','-n','/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux'],text=True).splitlines():
+        fields = line.split()
+        if len(fields)==3:
+            try:symbols.append((int(fields[0],16),fields[2]))
+            except ValueError:pass
+    addresses = [a for a,n in symbols]
+    def symbol(address):
+        index = bisect.bisect_right(addresses,address)-1
+        return symbols[index][1]+'+'+hex(address-symbols[index][0]) if index>=0 else 'context'
+    joined = []
+    for free in frees:
+        pointer = int(free['ptr'],16)
+        page = pointer & ~4095
+        descriptor = 0xffffea0000000000 + ((page-0xffff888000000000)//4096)*64
+        mutations = []
+        for sample in perf['samples']:
+            registers = sample['registers']
+            if descriptor in (registers.get('RAX'),registers.get('RDX')):
+                mutations.append(dict(time_ns=sample['time'],pid=sample['pid'],cpu=sample['cpu'],
+                    function=symbol(sample['ip']),chain=[symbol(a) for a in sample['chain'] if a<0xffffffffffff0000],
+                    self_next=registers.get('RCX')==registers.get('RDX'),registers=registers))
+        matching = [a for a in allocations if a.get('ptr')==free['ptr']]
+        joined.append(dict(free=free,matching_allocations=matching,mutations=mutations))
+    result = dict(serial_lines=len(text.splitlines()),completion_markers=text.count('RT_COMPONENT_COMPLETE'),
+        probe_status=re.findall(r'PTVIEW_DECISION_(?:PROBE|EVENT) (\w+) (\d+)',text),
+        allocation_count=len(allocations),free_count=len(frees),distinct_free_pointers=len({f['ptr'] for f in frees}),
+        samples=len(perf['samples']),decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
+        lost_records=len(perf['lost']),joined=joined,
+        faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
+    (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
+    print(json.dumps({k:v for k,v in result.items() if k!='joined'}))
+    for row in joined:
+        print(json.dumps(dict(allocation_matches=len(row['matching_allocations']),
+            requested_bytes=dict(Counter(a.get('bytes_req') for a in row['matching_allocations'])),
+            mutation_count=len(row['mutations']),mutations=[dict(function=m['function'],
+            chain=m['chain'],self_next=m['self_next']) for m in row['mutations']]))))
+    return result
