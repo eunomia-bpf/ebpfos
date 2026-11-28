@@ -12,3 +12,5 @@
 | 2201/2205，r3普通/site | lookup-13 pointer_provenance PC75/1失败230待定；iterate-22 global_linkage PC39/1失败77待定，未截断 | report-only；实际执行明确trusted，无verified-safe声明 |
 
 当前支持不同进程作用域中的完整trace，不支持已失败的同进程两线程展示。FUSE_FS=n，guest无FUSE；不能伪造FUSE或真实build/FUSE对照。原5.51us/62.64us为参考，不是eBPFOS数字。下一步仅运行已写协议的一次可用条件RQ2 cohort；所有新性能结论尚待实际数据。
+
+可用条件的唯一RQ2 cohort作业2208/trial1795848230230121400已启动（2026-11-28T06:43:50.971Z）。20个臂/10轮交替，每项1000样本；每boot保留Native lower参考及独立whole-loop wall-rate。初始三个臂返回0、各12091行，每个12种metric各1000样本；这不是整组结论。原始输出/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128，完整命令见cohort-2208。全部结束后统一汇总，不补跑以改善中位数；FUSE及五对build/FUSE仍未执行。

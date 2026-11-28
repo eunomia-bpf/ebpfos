@@ -1,0 +1,33 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/usecases/namei-policy-20261124/agent-workspace/cohort.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package",
+    "--ebpfos-userspace",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+    "--overlay-userspace",
+    "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128"
+  ],
+  "cwd": "/workspaces/repository",
+  "lane": "USECASE",
+  "group": "kvm",
+  "memory_gib": 12.0,
+  "job": 2208,
+  "trial": "1795848230230121400",
+  "state_at_record": "running",
+  "source_commit": "6de341f0819a48d4b0fcc488107a89103d7d1919",
+  "cohort_source_sha256": "441711c86e0c83185c281e3fd591dc6984505cc5f35c2673d4947b22dfc48192",
+  "expected_arms": 20,
+  "repetitions": 10,
+  "samples_per_metric": 1000,
+  "fuse_available": false,
+  "performance_keep_decision": null
+}

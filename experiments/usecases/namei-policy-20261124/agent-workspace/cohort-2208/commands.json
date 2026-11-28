@@ -1,0 +1,362 @@
+[
+  {
+    "repetition": 0,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/00-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/00-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 0,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/00-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/00-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 1,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/01-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/01-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 1,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/01-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/01-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 2,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/02-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/02-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 2,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/02-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/02-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 3,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/03-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/03-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 3,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/03-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/03-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 4,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/04-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/04-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 4,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/04-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/04-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 5,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/05-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/05-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 5,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/05-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/05-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 6,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/06-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/06-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 6,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/06-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/06-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 7,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/07-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/07-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 7,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/07-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/07-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 8,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/08-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/08-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  },
+  {
+    "repetition": 8,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/08-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/08-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 9,
+    "condition": "overlay",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/09-overlay",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/overlay-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/09-overlay",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-overlay-userspace-20261128",
+      "--mode",
+      "rq2"
+    ]
+  },
+  {
+    "repetition": 9,
+    "condition": "ebpfos",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/09-ebpfos",
+    "command": [
+      "/usr/bin/python3",
+      "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/trace-run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-cohort-20261128/09-ebpfos",
+      "--userspace",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-rq2-ebpfos-userspace-20261128",
+      "--mode",
+      "rq2",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-view-r3-20261128/package"
+    ]
+  }
+]
