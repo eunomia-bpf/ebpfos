@@ -643,5 +643,5 @@ def decision_report(out):
         print(json.dumps(dict(allocation_matches=len(row['matching_allocations']),
             requested_bytes=dict(Counter(a.get('bytes_req') for a in row['matching_allocations'])),
             mutation_count=len(row['mutations']),mutations=[dict(function=m['function'],
-            chain=m['chain'],self_next=m['self_next']) for m in row['mutations']]))))
+            chain=m['chain'],self_next=m['self_next']) for m in row['mutations']])))
     return result
